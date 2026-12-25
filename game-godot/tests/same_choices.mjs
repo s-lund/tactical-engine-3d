@@ -1,6 +1,6 @@
 // Does Godot offer and send the same choices as the browser version, in the same state of the game?
 //   node game-godot/tests/same_choices.mjs <Godot program> [seconds] [file to keep the states in]
-// Starts a rules server of its own (folder for saves: temporary), plays a sandbox fight, opens every demonstration and some named test cases, readies every weapon and spell on the way, and asks the browser's own code (tests/browser_controls.mjs):
+// Starts eight rules servers of its own, one for each player (folders for saves: temporary). They play a sandbox fight, open every demonstration and some named test cases, ready every weapon and spell on the way, and ask the browser's own code (tests/browser_controls.mjs):
 // clicks and right clicks on every tile, portraits, every button in every list with what it sends, slots, heights, shares, questions, tied heroes, the keys step by step, what is said about each target.
 // tests/same_choices.gd then asks the real controls of the Godot version the same, in several processes side by side.
 import { spawn } from "node:child_process";

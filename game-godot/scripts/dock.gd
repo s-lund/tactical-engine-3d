@@ -27,9 +27,9 @@ func _init(hud_: Hud) -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	add_theme_constant_override("separation", 6)
 	drawer = Part.new(hud, "Drawer")
-	flight = Part.new(hud, "Flight")
+	flight = Part.new(hud, "Flight", "Flight movement")
 	notice = Part.new(hud, "Notice")
-	strip = Part.new(hud, "Strip")
+	strip = Part.new(hud, "Strip", "Armed action")
 	row = Part.new(hud, "Row")
 	for p: Part in [drawer, flight, notice, strip, row]:
 		p.size_flags_horizontal = SIZE_SHRINK_CENTER
@@ -116,11 +116,13 @@ func _take(a: Dictionary) -> void:
 func _drawer(s: Dictionary, o: Dictionary) -> void:
 	var v := Ui.column(8)
 	_box(drawer).add_child(v)
+	drawer.accessibility_name = o.tab + " panel"
 	var columns := clampi(floori((room() - 60) / (COLUMN + 6)), 2, 4 if o.tab == "Spells" else 3)
 	var wide := columns * (COLUMN + 6) + 12
 	var head := Ui.row(8)
 	head.add_child(Ui.label(o.tab, 20, Ui.ACCENT, Ui.display()))
 	if o.tab == "Spells":
+		head.accessibility_name = "Spell level quick filter"
 		if o.levels.size() > 1:
 			head.add_child(Ui.label("Spell level", 16, Color("#E2D6BC")))
 			for l: int in [-1] + o.levels: head.add_child(drawer.waits(Ui.choice("All" if l < 0 else "Cantrips" if l == 0 else str(l), "Level_%d" % l, l == o.level, open.bind("Spells", l), "All" if l < 0 else "Cantrips" if l == 0 else "Level %d" % l)))
@@ -135,8 +137,9 @@ func _drawer(s: Dictionary, o: Dictionary) -> void:
 	var shown: Array = o.groups[o.tab].filter(func(a: Dictionary) -> bool: return o.tab != "Spells" or o.level < 0 or a.get("spell_level") == o.level)
 	_scroll = ScrollContainer.new()
 	_scroll.name = "Cards"
+	if o.tab == "Spells": _scroll.accessibility_name = "Spell level filter: " + ("All" if o.level < 0 else "Cantrips" if o.level == 0 else str(o.level))
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_scroll.follow_focus = true
+	_scroll.follow_focus = hud.by_keyboard
 	var grid := GridContainer.new()
 	grid.columns = columns
 	for k: String in ["h_separation", "v_separation"]: grid.add_theme_constant_override(k, 6)
@@ -244,6 +247,7 @@ func _utilities(s: Dictionary) -> VBoxContainer:
 func _place(me: Dictionary) -> void:
 	var line := Ui.row(18)
 	_box(row).add_child(line)
+	line.accessibility_name = "Party deployment"
 	var v := Ui.column(4)
 	var head := Ui.row(14)
 	head.add_child(Ui.label("Place your party", 24, Ui.ACCENT, Ui.display()))
@@ -282,6 +286,7 @@ func _row(s: Dictionary, me: Dictionary, f: Figure, o: Dictionary, gear: Diction
 	var can := Ui.row(8, true)
 	can.size_flags_vertical = SIZE_SHRINK_CENTER
 	var attacks: Array = Clicks.list(s, "combat_actions").filter(func(a: Dictionary) -> bool: return a.group == "attack")
+	can.accessibility_name = ", ".join((["Weapon attacks"] if attacks else []) + (["Combat weapon sets"] if gear else []))
 	for a: Dictionary in attacks: can.add_child(_card(row, s, a, 218))
 	for k: String in o.groups:
 		if o.groups[k].is_empty(): continue

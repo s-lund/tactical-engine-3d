@@ -6,6 +6,9 @@ var sent: Array = []
 var bad := 0
 var sums := {}
 var _from := ""
+var _seen := ""      ## every text the controls have shown for this state, one after the other, without spaces
+var _lacking := {}      ## what only the browser says -> where
+
 
 func _ready() -> void:
 	get_window().size = Vector2i(1920, 1080)
@@ -16,6 +19,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var cases: Array = JSON.parse_string(FileAccess.get_file_as_string(OS.get_cmdline_user_args()[-1]))
 	for c: Dictionary in cases: await _compare(c)
+	for t: String in _lacking: print("FAULT texts, only in the browser: \"%s\" (%d times, %s)" % [t, _lacking[t][1], _lacking[t][0]])
 	print("SUM ", JSON.stringify(sums))
 	get_tree().quit(1 if bad else 0)
 
@@ -43,6 +47,8 @@ func _compare(c: Dictionary) -> void:
 	battle.focus = {}
 	battle.show_state(s)
 	battle.acting = false
+	_seen = ""
+	_look()
 	sums["states"] = sums.get("states", 0) + 1
 	_tiles(s, want.answers, null)
 	for i: int in want.right.size():
@@ -54,6 +60,7 @@ func _compare(c: Dictionary) -> void:
 	for list: String in want.panels: await _panel(s, list, want.panels[list])
 	for h: String in want.heights:
 		battle.fly_at(float(h))
+		_look()
 		_buttons("height " + h, want.heights[h].buttons)
 		_tiles(s, want.heights[h].answers, float(h))
 		battle.fly_at(null)
@@ -82,6 +89,7 @@ func _panel(s: Dictionary, list: String, want: Array) -> void:
 	elif list == "last earlier":
 		var ups: Array = hud.questions.find_children("Earlier_*", "Button", true, false).filter(func(b: Button) -> bool: return not b.disabled)
 		(ups[-1] as Button).pressed.emit()
+	_look()
 	_buttons("list " + list, want)
 	if list in ["Actions", "Abilities", "Spells"]: hud.dock.open("")
 
@@ -91,9 +99,11 @@ func _buttons(where: String, want: Array) -> void:
 	var from: Node = hud.questions if hud.questions.open() else hud.root
 	var mine := {}
 	var hands: Button = hud.root.find_child("Hands", true, false)
-	if hands and not hud.dock._hands_open: hands.pressed.emit()
+	if hands and not hud.dock._hands_open:
+		hands.pressed.emit()
+		_look()
 	for b: Button in from.find_children("*", "Button", true, false):
-		if not b.is_visible_in_tree() or hud.party.is_ancestor_of(b) or b.name in [&"Tab_Actions", &"Tab_Abilities", &"Tab_Spells", &"ClosePanel", &"Hands", &"Mute", &"Sound", &"Help", &"LogFold", &"TurnLeft", &"TurnRight"] or ["Level_", "Height_", "About_", "Log_", "Less_", "More_"].any(func(x: String) -> bool: return (b.name as String).begins_with(x)): continue
+		if not b.is_visible_in_tree() or hud.party.is_ancestor_of(b) or b.name in [&"Tab_Actions", &"Tab_Abilities", &"Tab_Spells", &"ClosePanel", &"Hands", &"Mute", &"Sound", &"Help", &"LogFold", &"Menu", &"TurnLeft", &"TurnRight"] or ["Level_", "Height_", "About_", "Log_", "Less_", "More_"].any(func(x: String) -> bool: return (b.name as String).begins_with(x)): continue
 		var off: bool = b.disabled or b is Card and not b.usable
 		sent.clear()
 		battle.inspected = "before"
@@ -128,13 +138,54 @@ func _keys(s: Dictionary, want: Dictionary) -> void:
 		if says: same("texts", "keys", want.hint, battle.hud._cue_hint.text)
 
 static func _plain(t: String) -> String:
-	for x: String in [" ", "\n", "\t", "·"]: t = t.replace(x, "")
+	for x: String in [" ", "\n", "\t", "·", "—"]: t = t.replace(x, "")
 	return t.to_lower()
 
-## Every text on the controls has to be somewhere in the browser version too, except those that are new here or that both write on the map (numbers, death saves).
+## Pressing every button in the browser has also opened the volumes and the help, folded the log and looked at a hero.
+func _open_all(s: Dictionary, said: Array) -> void:
+	var hud: Node = battle.hud
+	if "Sound & Motion" in said:
+		hud.corner.volumes(true)
+		hud.help.open()
+		_look()
+		hud.help.close()
+		hud.corner.volumes(false)
+	if "Expand combat log" in said:
+		var fold: Button = hud.root.find_child("LogFold", true, false)
+		for i in 2:
+			fold.pressed.emit()
+			_look()
+	for u: Dictionary in s.units:
+		if not "Inspecting " + u.name in said: continue
+		battle.inspected = u.id
+		hud.corner.show_state(s)
+		_look()
+	battle.inspected = ""
+	hud.corner.show_state(s)
+
+## Only in the browser version: choosing at a new level comes with step 6; heights are buttons here, not a list with a first line.
+const LATER := ["Character choices for ", "Optional character choices available", "Choose a height"]
+## Every text on the controls has to be somewhere in the browser version too, except those that are new here (the title is there also while the heroes are placed) or that both write on the map (numbers, death saves).
 const NEW := ["Turn:", "Attacks", "Spells", "Healing", "All", "No entries yet.", "Turn"]
 func _words(s: Dictionary, want: Dictionary) -> void:
 	var there := _plain(want.words)
 	for l: Node in battle.hud.root.find_children("*", "Label", true, false):
-		if not l.is_visible_in_tree() or l.text == "" or s.get("world") and battle.hud.log_box.is_ancestor_of(l) or battle.hud.cue.is_ancestor_of(l) or battle.hud.banner.is_ancestor_of(l) or battle.hud.card.is_ancestor_of(l) or battle.hud.numbers.is_ancestor_of(l) or l == battle.hud.note or l.text in NEW or l.text.length() < 2: continue
+		if not l.is_visible_in_tree() or l.text == "" or s.get("world") and battle.hud.log_box.is_ancestor_of(l) or battle.hud.cue.is_ancestor_of(l) or battle.hud.banner.is_ancestor_of(l) or battle.hud.card.is_ancestor_of(l) or battle.hud.numbers.is_ancestor_of(l) or l == battle.hud.note or l.name == &"Title" and (s.deployment_pending or Clicks.list(s, "initiative_ties")) or l.text in NEW or l.text.length() < 2: continue
 		same("texts", "\"%s\"" % l.text, true, _plain(l.text) in there)
+	_open_all(s, want.said)
+	for t: String in want.said:
+		if t.length() < 2 or LATER.any(func(x: String) -> bool: return t.begins_with(x)): continue
+		sums["texts of the browser"] = sums.get("texts of the browser", 0) + 1
+		if _plain(t) in _seen: continue
+		bad += 1
+		_lacking[t] = [_lacking[t][0] if _lacking.has(t) else _from, _lacking[t][1] + 1 if _lacking.has(t) else 1]
+
+## Collects what stands on the controls, what a screen reader says and what appears under the mouse.
+func _look() -> void:
+	if battle.hud.help.visible: _read(battle.hud.help)
+	_read(battle.hud.root)
+
+func _read(from: Node) -> void:
+	for c: Control in from.find_children("*", "Control", true, false):
+		if not c.is_visible_in_tree(): continue
+		for t: String in [c.get("text") if c.get("text") is String else "", c.get("placeholder_text") if c is LineEdit else "", c.get_parsed_text() if c is RichTextLabel else "", c.accessibility_name, c.accessibility_description, c.tooltip_text]: _seen += _plain(t)

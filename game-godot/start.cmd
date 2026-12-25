@@ -1,6 +1,7 @@
 @echo off
 rem Starts the Godot version of the game while it is being built.  It starts and ends its own rules server.
-rem   start.cmd                          a sandbox fight
+rem   start.cmd                          credits and main menu
+rem   start.cmd -- --start               straight into a sandbox fight with ready-made heroes
 rem   start.cmd -- --play --pace 3       a script plays it
 rem Another Godot than the one found here: set GODOT to the full path of the program.
 setlocal enabledelayedexpansion

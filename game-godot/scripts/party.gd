@@ -34,6 +34,7 @@ class Portrait extends Button:
 		name = ("Portrait_" + m.id as String).validate_node_name()
 		accessibility_name = m.name + " portrait"
 		tooltip_text = "%s · HP %d/%d%s" % [m.name, hp, m.hp_max, " · Concentrating (%s)" % holds.replace("_", " ") if holds else ""]
+		if holds: accessibility_description = "Concentrating: " + holds.replace("_", " ")
 		custom_minimum_size = Vector2(96, 112 if small else 132)
 		_picture = Ui.picture("portraits", m.kind)
 		pressed.connect(press)

@@ -1,7 +1,8 @@
 # made by Godot
 .godot/
-# brought in by tools/import_models.py and tools/import_art.py, too large for Git for now
+# brought in by tools/import_models.py, import_bodies.py and import_art.py, too large for Git for now
 /models/
+/heroes/
 /sprites/
 /art/
 # made by tools/pack.py and by the picture scripts

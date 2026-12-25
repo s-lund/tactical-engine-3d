@@ -27,6 +27,7 @@ bad, played, tried, sums = 0, [], set(), [0, 0, 0, 0]
 for log, r in running:
     bad += r.wait() != 0
     log.close()
+    if r.returncode: print(f"{log.name}: the program ended with {r.returncode} ({r.returncode & 0xFFFFFFFF:#x})")
     lines = pathlib.Path(log.name).read_text("utf8").splitlines()
     demo = ""
     for line in lines:

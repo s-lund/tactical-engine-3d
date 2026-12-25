@@ -1,6 +1,8 @@
 class_name Autoplay extends Node
 ## Plays alone, only with events of the mouse, or with --keys only of the keyboard, on what is on the screen, as a player would.  Shows that the controls are enough, and finds faults while nobody looks.
 ##   --play  [--fights 1] [--pace 3] [--keys] [--shots folder] [--limit 240]      a sandbox fight to its end
+##   --play  --menus ...      from the credits over the menus to a new hero, a party and a fight with it, and once back to the menu
+##   --play  --menus --fights 0 ...      only until the heroes stand on the map
 ##   --play  --demos troll,wight  [--wishes 10] ...      demonstrations: heroes in turn try what they can do, each thing once, aim, confirm, answer questions, end their turns (tests/demos.py plays all of them)
 ## Ends with 0 if everything came to its end, nothing was without effect and nothing was refused that should have worked.
 var game: Node
@@ -11,6 +13,7 @@ var fights := 1
 var limit := 240.0
 var _busy := false
 var _done := {}      ## what was tried in this turn
+var _been := {}      ## how often a turn began on a tile: a place that leads nowhere, behind a wall for instance, gets dearer until another one wins
 var _turn := ""
 var _taken := {}
 var _clicks := 0
@@ -73,10 +76,30 @@ func _process(dt: float) -> void:
 		_fault("not finished after %d s; acting %s, state %s" % [limit, battle.acting, [battle.state.get("round_number"), battle.state.get("active_unit_id"), battle.state.get("pending_decision"), battle.played, battle.settled]])
 		_finish(2)
 		return
+	if game.menus and game.menus.visible:
+		if _busy: return
+		_busy = true
+		await _through_menus()
+		_busy = false
+		return
 	if battle.state.is_empty() and _refused:
 		_finish(1)
 		return
 	if _busy or battle.state.is_empty(): return
+	if not _seen and battle.figures:
+		_seen = true
+		_own_figures()
+		if fights == 0:
+			_busy = true      # only looking, nobody plays on meanwhile
+			await get_tree().create_timer(1).timeout
+			await shot("heroes")
+			battle.stage.zoom_to = 260
+			for f: Figure in battle.figures.values().filter(func(x: Figure) -> bool: return x.actor is HeroModel):
+				battle.stage.target_to = f.position + Vector3.UP * .8
+				await get_tree().create_timer(1.2).timeout
+				await shot("near_" + f.unit.name)
+			_finish(0)
+			return
 	if battle.acting:
 		var pb := Link.playback_of(battle.state)
 		if pb.get("kind") == "move" and battle.figures.has(pb.unit_id):
@@ -89,6 +112,107 @@ func _process(dt: float) -> void:
 	_busy = true
 	await _next()
 	_busy = false
+
+# ---------------------------------------------------------------- menus
+var _asked := {}      ## what was pressed on which screen, and how often
+var _been_back := false
+var _seen := false
+
+## One thing on the screen that is open.
+func _through_menus() -> void:
+	var m: Menus = game.menus
+	if m.busy or not m.ready_ and m.screen != "credits":
+		await get_tree().process_frame
+		return
+	await get_tree().create_timer(.15).timeout
+	var where := m.screen
+	if where == "create": where += "_" + HeroDraft.STEPS[m.creator.d.step][0]
+	_asked[where] = _asked.get(where, 0) + 1
+	if _asked[where] > 40:
+		_fault("the menus do not go on from %s: %s" % [where, m.error])
+		_finish(2)
+		return
+	await shot("menu_" + where)
+	match where:
+		"credits": await press("Dismiss")
+		"menu":
+			if m.link.state.get("scenario_id"): await press("Continue")
+			else: await press("NewGame")
+		"scenario": await press("Scenario_sandbox")
+		"party":
+			if m.heroes.size() < 2: await press("CreateHero")
+			else:
+				for h: Dictionary in m.heroes: if not h.id in m.party_ids:
+					await press("Hero_" + h.id)
+					return
+				await shot("menu_party_chosen")
+				await press("StartParty")
+		"create_name":
+			var f := _top().find_child("HeroName", true, false) as LineEdit
+			if f == null: return
+			if m.creator.d.draft.name == "":
+				if keys: await _reach(f)
+				else: await _mouse(f.get_global_rect().get_center())
+				for c: String in ["Mira", "Tobren"][mini(m.heroes.size(), 1)]:
+					var k := InputEventKey.new()
+					k.unicode = c.unicode_at(0)
+					k.pressed = true
+					get_viewport().push_input(k, true)
+				await get_tree().process_frame
+			await press("Next")
+		"create_species":
+			if await _pick("species", "elf" if m.heroes.is_empty() else "dwarf", m.creator.d.draft.species_id): await press("Next")
+		"create_look":
+			var way: Array = LOOKS[mini(m.heroes.size(), 1)]
+			if _look_at < way.size():
+				var what: String = way[_look_at]
+				_look_at += 1
+				if what.begins_with("Slide_"): await _slide(_top().find_child(what, true, false) as HSlider)
+				else: await press(what)
+				if m.creator.page.stand:
+					while m.creator.page.stand.busy(): await get_tree().process_frame
+				await get_tree().create_timer(.5).timeout
+				await shot("menu_look_%d_%d" % [m.heroes.size(), _look_at])
+			elif await press("Next"): _look_at = 0
+		"create_class":
+			if await _pick("class", "cleric" if m.heroes.is_empty() else "fighter", m.creator.d.draft.class_id): await press("Next")
+		"create_confirm":
+			if m.creator.preview.is_empty(): return
+			if m.creator.portraits.is_empty() or m.creator.d.draft.get("appearance_kind") or m.heroes.size(): await press("CreateDone")
+			else: await press("Portrait_" + m.creator.portraits[-1].kind)
+		_: if not await press("Next"): await get_tree().process_frame
+
+## What is chosen for the first and the second hero in the step for body and face.
+const LOOKS := [["Pick_look_body_female", "Slide_height", "Look_face", "Slide_nose_long", "Slide_age", "LookUndo", "LookRight", "Look_hair", "Pick_look_hair_braid", "Look_colours", "Pick_look_skin_tan", "Pick_look_hair_colour_ginger", "LookWhole"],
+	["Look_hair", "Pick_look_beard_forked", "Pick_look_hair_undercut", "Look_colours", "Pick_look_hair_colour_white"]]
+var _look_at := 0
+
+func _slide(s: HSlider) -> void:
+	if keys:
+		if not await _reach(s): _fault("the keyboard does not get to " + s.name)
+		for i in 5: await key(KEY_RIGHT)
+	else: await _mouse(s.get_global_rect().position + s.size * Vector2(.85, .5))
+	if s and is_instance_valid(s) and s.value < .3: _fault("%s does not move" % s.name)
+
+## Every hero with a look of its own stands on the map with it.  What they look like is told in a short word, to compare it with the next time (tests/same_look.py).
+func _own_figures() -> void:
+	for f: Figure in battle.figures.values():
+		if not Roster.has(f.unit): continue
+		if not f.actor is HeroModel:
+			_fault("%s has no figure of its own" % f.unit.name)
+			continue
+		var all := PackedByteArray()
+		for x: MeshInstance3D in f.actor.meshes: for i in x.mesh.get_surface_count(): all.append_array((x.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX] as PackedVector3Array).to_byte_array())
+		var h := HashingContext.new()
+		h.start(HashingContext.HASH_MD5)
+		h.update(all)
+		h.update(JSON.stringify((f.actor as HeroModel).look, "", true).to_utf8_buffer())
+		print("own figure: %s %s, %d points" % [f.unit.name, h.finish().hex_encode(), all.size() / 12])
+
+func _pick(group: String, id: String, now: String) -> bool:
+	if now == id: return true
+	await press("Pick_%s_%s" % [group, id])
+	return false
 
 func _fault(text: String) -> void:
 	_faults += 1
@@ -126,7 +250,7 @@ func key(code: Key, shift := false) -> void:
 		await get_tree().process_frame
 
 func press(name_: String) -> bool:
-	var b := battle.hud.root.find_child(name_.validate_node_name(), true, false) as Button
+	var b := _top().find_child(name_.validate_node_name(), true, false) as Button
 	if b == null or b.disabled or (b is Card and not b.usable) or not b.is_visible_in_tree(): return false
 	print("  button ", b.accessibility_name if b.accessibility_name else name_)
 	if keys:
@@ -135,18 +259,26 @@ func press(name_: String) -> bool:
 			return false
 		await key(KEY_ENTER)
 		return true
-	var list := b.get_parent().get_parent() as ScrollContainer
+	var above := b.get_parent()
+	while above and not above is ScrollContainer: above = above.get_parent()
+	var list := above as ScrollContainer
 	for i in 200:      # turns the wheel until the button shows
 		var place := list.get_global_rect() if list else Rect2()
-		if list == null or place.grow(1).has_point(b.get_global_rect().get_center()): break
+		if list == null or place.has_point(b.get_global_rect().get_center() + Vector2(0, 12)) and place.has_point(b.get_global_rect().get_center() - Vector2(0, 12)): break
 		var w := InputEventMouseButton.new()
 		w.button_index = MOUSE_BUTTON_WHEEL_DOWN if b.global_position.y > place.position.y else MOUSE_BUTTON_WHEEL_UP
-		w.pressed = true
 		w.position = place.get_center()
-		get_viewport().push_input(w, true)
+		for down: bool in [true, false]:      # without the second one the window goes on sending everything to what was below the wheel
+			w.pressed = down
+			get_viewport().push_input(w.duplicate(), true)
 		await get_tree().process_frame
 	await _mouse(b.get_global_rect().get_center() - (Vector2(20, 0) if b is Card else Vector2.ZERO))
 	return true
+
+func _top() -> Control: return game.menus.root if game.menus and game.menus.visible else battle.hud.root
+func _together(a: Control, b: Control) -> bool:
+	if _top() == battle.hud.root: return battle.hud._in_cards(a) and battle.hud._in_cards(b)
+	return a.get_meta("group", "") != "" and a.get_meta("group") == b.get_meta("group", "")
 
 ## Tab until the keyboard is there; inside the cards of a list the arrows.
 func _reach(c: Control) -> bool:
@@ -154,7 +286,7 @@ func _reach(c: Control) -> bool:
 		var now := get_viewport().gui_get_focus_owner()
 		if now == c: return true
 		if not is_instance_valid(c): return false
-		if now and battle.hud._in_cards(now) and battle.hud._in_cards(c):
+		if now and _together(now, c):
 			var way := c.get_global_rect().get_center() - now.get_global_rect().get_center()
 			if absf(way.y) > 24: await key(KEY_DOWN if way.y > 0 else KEY_UP)
 			else: await key(KEY_RIGHT if way.x > 0 else KEY_LEFT)
@@ -254,6 +386,7 @@ func _next() -> void:
 		_turn = turn
 		_done.clear()
 		print("round %d, %s" % [s.round_number, s.active_unit_id])
+		for u: Dictionary in s.units: if u.id == s.active_unit_id: _been[_spot(u.position)] = _been.get(_spot(u.position), 0) + 1
 	var foes: Array = s.units.filter(func(u: Dictionary) -> bool: return u.controller == "ai" and u.hp > 0)
 	var me := {}
 	for u: Dictionary in s.units: if u.id == s.selected_unit_id: me = u
@@ -264,8 +397,13 @@ func _next() -> void:
 			return
 		await press("EndTurn")
 		return
+	if game.menus and not _been_back and s.round_number >= 2:
+		_been_back = true
+		await _expect_menu()
+		return
 	if s.round_number >= 3 and not _taken.has("turned") and shots:
-		await press("TurnLeft")
+		if keys: await key(KEY_Q)      # the buttons are for the mouse
+		else: await press("TurnLeft")
 		await get_tree().create_timer(.9).timeout
 		await shot("turned")
 	if me.hp > 0:
@@ -297,17 +435,27 @@ func _next() -> void:
 				var d := 0.0
 				if foes: d = foes.map(func(f: Dictionary) -> int: return _apart(t, f.position)).min()
 				else: d = absf(t.y - 2) + absf(t.x - 7) * .3
-				d += .01 * (absf(t.x - me.position.x) + absf(t.y - me.position.y))
+				d += .01 * (absf(t.x - me.position.x) + absf(t.y - me.position.y)) + 2 * _been.get(_spot(t), 0)
 				if d < best:
 					best = d
 					goal = t
 			var now := 9999.0
-			if foes: now = foes.map(func(f: Dictionary) -> int: return _apart(me.position, f.position)).min()
+			if foes: now = foes.map(func(f: Dictionary) -> int: return _apart(me.position, f.position)).min() + 2 * (_been.get(_spot(me.position), 1) - 1)
 			if goal and best < now and _once("walk %d,%d" % [goal.x, goal.y]):
 				_walks += 1
 				print("  walks to %d,%d" % [goal.x, goal.y])
 				if await tile(int(goal.x), int(goal.y)): return
 	if not await press("EndTurn"): await get_tree().create_timer(.2).timeout
+
+func _spot(p: Dictionary) -> Vector2i: return Vector2i(int(p.x), int(p.y))
+
+## Once in the middle of a fight to the menu and back.
+func _expect_menu() -> void:
+	if not await press("Menu"):
+		_fault("no way to the menu")
+		return
+	await get_tree().process_frame
+	if not game.menus.visible or battle.visible: _fault("the menu does not open")
 
 func _place(s: Dictionary) -> void:
 	shot("placing", .1)

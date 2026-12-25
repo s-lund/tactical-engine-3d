@@ -9,16 +9,23 @@ The task is in [prompts/1-game-to-godot.md](../prompts/1-game-to-godot.md). With
 | 2 One whole fight, packed trial | done. Which of the 23 kinds are shown as model: all, until the user says otherwise (`show` in the card) |
 | 3 The rest of the battle map | done, shown to the user |
 | 4 The rest of the controls in a fight, keyboard included | done, shown to the user |
-| 5 Menus, party, character creator … 10 Game to install | open |
+| 5 A Start, menus, party, character creator | done, shown to the user |
+| 5 B Body and head of the hero's own | done for human, elf and dwarf, shown to the user; the other six species keep the figure of their portrait by the owner's decision |
+| 6 Adventures … 10 Game to install | open |
 
 ## Start
 
-- `game-godot/start.cmd`, or `godot --path game-godot`. The game starts its own rules server on a free port and ends it.
+- `game-godot/start.cmd`, or `godot --path game-godot`: credits, then the main menu. The game starts its own rules server on a free port and ends it.
+- `… -- --start [troll_demo=true]`: straight into a fight with the ready-made heroes, without credits and menu. `--play`, `--demos` and `--keys` skip them too.
+- `… -- --play --menus [--keys]`: the script begins at the credits, makes two heroes and a party, fights, goes to the menu and back once.
+- Without `--data` the heroes and parties of `engine-backend/data` are used, those of the browser version.
+- A half-finished hero and party are kept in `user://setup.json`, `--setup file` chooses another file. With `--data` or `--play` nothing is kept.
 - `… -- --play [--fights 2] [--pace 3] [--shots folder] [--start troll_demo=true]`: a script plays with mouse events. `--data folder` chooses the folder for saves; scripts never use `engine-backend/data`.
 - `… -- --play --keys`: the same with the keyboard alone. `--demos troll,wight` plays demonstrations one after the other, in each at most `--wishes 10` different actions and spells for three turns.
 - Volumes, mute and less movement are kept in `user://settings.cfg`. Scripts neither read nor write it.
 - `… -- --time morning|dusk|night|room|rain|sea`: another light than the one that belongs to the place. `--mute`: no sound; a script that plays is silent unless `--sound`.
-- Models and drawings are not in Git: `python game-godot/tools/import_models.py` and `import_art.py` bring them back from `workshop-3d/` and `assets/`.
+- Models, drawings and the bodies of heroes are not in Git: `python game-godot/tools/import_models.py`, `import_art.py` and `import_bodies.py` bring them back from `workshop-3d/` and `assets/`. Without `game-godot/heroes/` the game runs too; heroes then have the figure of their portrait.
+- Finished figures of heroes are kept in `user://heroes`, the last 24, about 6 MB each; with `--data` beside that folder. They may be deleted at any time.
 
 ## Where things are
 
@@ -35,6 +42,13 @@ The task is in [prompts/1-game-to-godot.md](../prompts/1-game-to-godot.md). With
 | `scripts/questions.gd` | everything that waits for an answer: reactions, shares, small map, tied heroes, end of a fight |
 | `scripts/hover.gd`, `preview.gd`, `vitals.gd` | card beside the mouse; parts of the chance to hit (`lib/targetPreview.ts`); effects and loss of maximum hit points |
 | `scripts/help.gd`, `settings.gd` | help for the fight; volumes, mute, less movement |
+| `scripts/menus.gd`, `entry.gd` | credits, main menu, adventures, party, saved parties, list of saves: lists, errors with "Try again", Tab between groups and arrows inside; one entry of a list |
+| `scripts/hero_draft.gd`, `creator.gd`, `hero_sheet.gd` | the hero being made, line by line from `CharacterCreator.tsx`, `ScoreAllocation.tsx`, `SpellPicker.tsx`, without any drawing; its ten steps on the screen; the summary of a hero |
+| `scripts/look_page.gd`, `hero_stand.gd` | the step "Appearance": body, face, hair, colours, chance, undo; the figure beside it that can be turned and seen close up |
+| `scripts/hero_look.gd` | what a look is: the same fields as `HeroLook` in `engine-backend/models.py`; what each species begins with, what exists, chance |
+| `scripts/hero_shape.gd`, `hero_head.gd`, `drape.gd`, `shelf.gd` | builds body, clothes, head and hair out of `heroes/`, in threads, as `workshop-3d/dressing-room/figure.js` and `heads.js` do; keeps the finished figure |
+| `scripts/hero_model.gd`, `roster.gd` | the finished figure as an actor on the map; which unit of a fight is which hero |
+| `fonts/` | Alegreya SC and Alegreya Sans with their licences, in Git |
 | `scripts/ui.gd`, `numbers.gd` | look of panels and buttons, scaling with the window; numbers above figures |
 | `scripts/autoplay.gd` | the scripted player, with mouse events or with keys |
 | `scripts/land.gd` | the ground of a fight: landscape, rooms, water, heights, pits, measured walls, what is in sight |
@@ -46,6 +60,8 @@ The task is in [prompts/1-game-to-godot.md](../prompts/1-game-to-godot.md). With
 | `scripts/actor.gd`, `model.gd`, `drawing.gd`, `kinds.gd` | a kind as 3D model or as drawing; which exist is read from the folders |
 | `scripts/stage.gd`, `finish.gd`, `lamp.gd`, `shaders/` | camera, light, ground, last touch of the picture |
 | `scenes/showroom.tscn`, `clearing.tscn`, `compare.tscn` | all 80 kinds; the clearing of the demo; one kind as sprite and as model (`scripts/compare.gd` tells how to call it) |
+| `scripts/metric.gd` | puts feet, miles, pounds and gallons into metric at the moment a text is shown |
+| `tools/import_bodies.py` | makes `heroes/` out of the workshop's bodies, faces, hair, clothes, weapons and movements: about a minute, then Godot reads the pictures |
 | `tools/pack.py`, `record_files.py`, `server_files.json` | the packed trial, and the files the server needs, recorded |
 
 ## Tests
@@ -58,20 +74,26 @@ The task is in [prompts/1-game-to-godot.md](../prompts/1-game-to-godot.md). With
 | `G --headless --path game-godot --script res://tests/playback.gd` | hidden unit walking, everything confirmed once, stopping, falling, end of a fight, number and weapon meet for every model |
 | `G --headless --path game-godot --script res://tests/demos.gd` | all 64 demonstrations open, everybody stands on their tile |
 | `node game-godot/tests/same_choices.mjs G [seconds]` | the real controls offer and send the same as the browser's own components, in about 300 states from a sandbox fight, all demonstrations and 15 test cases of `scripts/qa_fixtures.py`: clicks and right clicks on every tile, portraits, every button in every list, slots, heights, shares, tied heroes, keys step by step, parts of the chance to hit, texts. About a minute; `browser_controls.mjs` runs the browser's code, `serve_cases.py` is the server with the test cases |
+| `node game-godot/tests/same_heroes.mjs G [seed]` | a hero of each of the 12 classes, with random species, backgrounds, scores, skills, equipment and spells: the creator offers, locks and says the same as the browser's own components at every step, sends the same, and the server stores the same hero. Credits against `NOTICE`, ten more menu screens. Half a minute |
+| `G --path game-godot res://tests/menus.tscn -- --size 2560x1440 --out <pictures>` | every screen of the menus with short and with very long lists; no answer, refusal and trying again; keyboard alone; what is half-finished survives a restart; a server that dies; the step "Appearance". With `--headless` and without `--out` only the checks. `--only creator`, `look`, `chance` or `lists` runs one part, so that all four can run at the same time in half a minute |
+| `python game-godot/tests/metric.py G [<file>]` | puts every text the server and the stories can say into metric, lists what is left with a unit in it, and checks 60 wordings; a quarter of a minute |
+| `node game-godot/tests/same_body.mjs G` | eight heroes built in Godot and by the workshop's own `figure.js`, compared point by point; half a minute |
+| `python game-godot/tests/same_look.py G [--shots <pictures>]` | two heroes made by a script, with the mouse and with the keyboard alone; the game is closed and opened again twice, once without the kept figures; the figures on the map have to be the same in every point. About a minute |
+| `G --path game-godot --resolution 1920x1080 res://tests/heroes.tscn -- --shot picture.png --row classes --pose attack` | pictures of heroes: all classes, sizes, faces, colours, and `--row map` for invisible, lying, enlarged, reduced, as a wolf |
 | `python game-godot/tests/play_demos.py G [--keys]` | all 64 demonstrations played with the mouse, or with the keyboard alone; two to three minutes each |
 | `node game-godot/tests/same_sounds.mjs G` | 2400 mixed blows, shots, swings and steps have the same sounds as in the browser's own code; left, right, wind and silence measured at the end of the sound |
 | `uv run --project engine-backend --locked python game-godot/tests/states.py <folder> [parts]`, then `G --path game-godot res://tests/look.tscn -- --states <folder> --only spells_ --out <pictures>` | pictures of rooms, figures, spells, blows, light and all panels (`panels`, `--only panel_`), without a server; `tests/look.gd` tells the other choices |
 | `G --headless --path game-godot --script res://tests/movements.gd` | every movement of every model |
-| `G --path game-godot res://tests/speed.tscn -- --size 2560x1440 --walk` | time per picture with 13 figures in 3D; `--state file.json` takes one of the states above |
+| `G --path game-godot res://tests/speed.tscn -- --size 2560x1440 --walk` | time per picture with 13 figures in 3D; `--state file.json` takes one of the states above, `--heroes` gives four of them bodies of their own |
 | `python game-godot/tests/packed.py <folder>` | the packed game from a foreign folder, without Python and Godot in `PATH`: a whole fight, no file of the project opened, nothing left running (needs psutil) |
 
-`scripts/verify.py` on 25 December 2026: everything passes except two tests in `test_campaign_arc_migration.py`. They ask Git for commit `19d20985` of the older project, which this copy does not contain. They fail without the Godot version too.
+`scripts/verify.py` on 25 December 2026: everything passes except two tests in `test_campaign_arc_migration.py`. They ask Git for commit `19d20985` of the older project, which this copy does not contain. They fail without the Godot version too. Since commit `1a178fd` (the Ostrobard arc) two tests in `test_campaign_combat_restart.py` fail as well, `test_recorded_live_fights_resume_on_their_own_build_and_fall_back_on_any_other` and `test_saves_from_before_autosaving_open_with_it_off_and_keep_their_choices`. They fail on that commit without the changes of step 5 too, and pass on the commit before it with them.
 
-Speed at 2560x1440 with 13 figures or with every panel full: scripts 1 ms, graphics card 5 ms per picture (60 a second allow 16). On this computer something outside the game holds windows at 30 pictures a second, so 60 were not seen, only worked out.
+Speed at 2560x1440 with 13 figures or with every panel full: scripts 1 ms, graphics card 5 ms per picture (60 a second allow 16). On this computer something outside the game holds windows at 30 pictures a second, so 60 were not seen, only worked out. Four heroes with bodies of their own take the graphics card about a third longer than four of the ready-made figures (measured one after the other while other programs used the card: 17.7 against 13.4 ms, so the 5 ms are not comparable); hair is most of it.
 
 ## Packed trial
 
-`python game-godot/tools/pack.py <new folder outside the project> --godot <Godot program>`. As of step 4: 1160 MB, of which 852 MB pictures, models and sounds, 181 MB Godot, 104 MB Python, 23 MB server and texts. Packed for an installer about a quarter of the pictures' size is left (measured on samples).
+`python game-godot/tools/pack.py <new folder outside the project> --godot <Godot program>`. As of step 5, part B: 1542 MB, of which 1234 MB pictures, models and sounds, 181 MB Godot, 104 MB Python, 23 MB server and texts. The bodies of the heroes are 356 MB of it: pictures of clothes and skin 151, bodies and clothes 128, heads and hair 46, movements 23, the rest small. 310 MB had been estimated. Step 5, part A had 1161 MB; where the other 25 MB of the growth come from was not looked into. Packed for an installer about a quarter of the pictures' size is left (measured on samples).
 
 - Makeshift, because nothing was downloaded: the program is the Godot editor with the game beside it, and the server runs in a copy of the Python that uv installed. Export templates and a program of its own for the server come with a yes.
 - `tools/server_files.json` lists what the server opens outside its `.py` files, recorded while all its tests ran (`tools/record_files.py`). Of the pictures of the heroes it only wants to know whether they exist; empty files stand in for them.
@@ -102,12 +124,44 @@ Speed at 2560x1440 with 13 figures or with every panel full: scripts 1 ms, graph
 - Less movement also stops the zoom at critical hits and the gliding of the camera. The setting of the system counts too.
 - The log is also there in fights of an adventure, where the browser version shows it in another panel.
 - **New texts**, reviewed against `docs/writing/guide.md` as short labels: the filter of the log (All, Attacks, Spells, Healing) and one row "Keyboard" in the help. All others are the browser's own.
+- **Menus and creator:** no menus to unfold, every choice lies open as buttons. Portraits have a list of their own that scrolls, so there can be many more of them. The four lists of a wizard's spells are tabs, Magic Initiate is one of them.
+- Beside a locked "Next" stands what is missing. The browser version only locks the button.
+- What goes on lies at the bottom right, what goes back at the left or top right.
+- "New fight" at the end of a fight takes the same heroes again; "Menu" is there too.
+- Lists follow the focus only while the keyboard is in use, or a click at the edge of a list would be lost.
+- A half-finished hero and party also survive a restart, not only a reload as in the browser version.
+- As in the browser version, one can leave "Class" with too few weapon masteries; the last step then says so and locks "Create".
+- **New texts of the menus**, reviewed against `docs/writing/guide.md` as labels and messages (each says what happens or what to do, none promises something the game cannot do yet): "Quit", "The current fight will not be kept.", "Try again", "Loading…", "Adventures cannot be started in this version yet.", "Saved games cannot be loaded in this version yet.", "The rules server stopped. It is being started again.", the same with "this fight is lost", "The rules server does not start. What it said is in …", "Portrait", "The portrait does not change your equipped items or stats.", "Could not load the portraits. Your suggested portrait is still available.", "Choose n class skills, or clear them all for the default set.", "Choose n expertise skills, or clear them all.", "Spend all 27 points to continue.", "Fill every spell list to continue.", "Finish Magic Initiate (…) to continue.", "Choose two different abilities.", "Class skills — n/m", "Expertise — n/m", "Step n of 9", "Review", "Rename party". All others are the browser's own.
+- **Appearance:** the look belongs to a new hero only; heroes made before keep the figure of their portrait. There is no step to change the look later.
+- As long as nothing about the head was chosen, another body brings its own face and hair along. Another species keeps what was chosen; an elf gets pointed ears, and the others do not keep them.
+- "Undo" goes back up to 80 steps, one slider moved is one step. It ends with the step. A double click on a slider sets it back to the middle, and near the middle it stays there. The arrow keys move it by a tenth.
+- **New texts of the step**, reviewed against `docs/writing/guide.md` as labels: the names of the parts, sliders, styles and colours (those of the workshop, with American spelling), "Drag to turn, or press Q and E. Scroll to move closer.", "Whole figure", "Head", "Turn left", "Turn right", "Random body" (face, hair, colors), "Random everything", "Reset face", "Undo", "Own color", "Height and build do not change your stats.", "There is no beard for this face.", "On the map, this species keeps the figure of its portrait. You choose the portrait on the Confirm step.", "This copy of the game has no bodies to choose from. …", "Preparing heroes…".
+- Skin below clothes is taken away where nobody can see it, or it would show through when a hero falls. The workshop's tool does not do that.
 - Every window has its own session and its own server. The session is not kept over a restart, because the server ends with the window.
+
+## Step 5, part B: how it is done
+
+- **Storing.** One optional field `look` in `CharacterDraft` and `CharacterRecord` (`engine-backend/models.py`), left out when empty, so old files stay the same byte for byte. No rule reads it, nonsense is refused, `tests/test_hero_look.py` checks it. It does not appear in the description of the API, so the browser version's generated types did not change. The portrait stays in `kind`, as before. The state of a fight does not change: a unit has the id of the stored hero, and Godot reads the look from `/characters`.
+- **Which unit is which hero.** Same id and same `kind`. Turned into a wolf it is the wolf, changed back it is itself again. Who chooses drawings in the settings sees the drawing of the portrait.
+- **Building** takes 1 to 4 s the first time, in threads, and begins as soon as a hero is made or chosen for the party. Afterwards the figure lies ready (0.1 s). In the creator, in shirt and hose, a change of the face shows after 0.1 to 0.5 s; colours at once.
+- **Clothes until step 8**, by class: barbarian, fighter, ranger, rogue: the outfits of today's models. Cleric: mail over gambeson, mace and shield. Paladin: half plate without helmet, sword and shield. Druid: hide, staff. Bard: studded leather, rapier and dagger. Monk: tunic, quarterstaff. Sorcerer: shirt and vest, dagger. Warlock and wizard: robe, staff. So a fighter with a greatsword still carries sword and shield.
+- **Species.** Human and elf: man or woman. Dwarf: one body. Every one of the three faces can be chosen for every body. Dragonborn, gnome, goliath, halfling, orc and tiefling keep the figure of their portrait; the step shows that figure and says so.
+- There is no movement for casting a spell; the attack stands in, as with today's models. Hair under hoods and helmets is not carried over; heroes go bareheaded until step 8.
+
+## Units: metric (decision of the owner, 25 December 2026)
+
+- **Players of the Godot version read meters, kilometers, kilograms and liters**, with American spelling. The height of a hero is in centimeters.
+- The rules PDF, the server, stored games and the browser version stay in feet and pounds. Godot converts a text when it shows it (`scripts/metric.gd`), so every text of the server is covered, also those of later steps. New texts of the Godot version may be written in either.
+- 5 feet = 1.5 m, as on the map; a mile = 1.5 km; a pound = 0.5 kg; a gallon = 4 l; a yard = 0.9 m. These are round values, so distances stay whole numbers of tiles. A cubic foot is 0.027 m³.
+- Labels, buttons and hints ask Godot's translation, and that is where the conversion sits. `text` keeps the original, so the comparisons with the browser version still compare the same words. Controls that draw their letters themselves call `Metric.of()`.
+- Left alone: "at your feet", a farmer's yard and the like. Written-out numbers become figures: "ten feet" is "3 meters".
 
 ## Known faults
 
+- **Server, new monster `griffon` (commit `1a178fd`):** its demonstration stops with `'ClawGrappleSpec' object has no attribute 'eligible_sizes'`. Two classes of that name exist: the one in `srd/creatures_ostrobard.py` calls the field `max_target_sizes`, the one in `srd/creatures_vasan.py` `eligible_sizes`. It was left alone. The 64 older demonstrations and the other three new ones are played to their end.
 - **Server, in both versions:** in the demonstration `visual_f6` "End Turn" is refused with `botanical_flight_encounter_mismatch` (`engine-backend/adventure/botanical_flight.py`). Not changed; the message appears above the controls.
 - Models, for the other job: hems of the fallen mage (up to 29 cm), coat of the ranger (19 cm) and strips of the barbarian (12 cm) go through the ground when they lie; shoes sink in 2–3 cm. Nothing was changed on them.
 - `skeleton` `idle` has no full drawing, only the small sheet; its green edges are taken out while cutting.
+- A fallen monk shows a tiny speck of skin at the left and right edge of the collar, a barbarian and a cleric a light spot there at most.
 - Rights of sprites, portraits, bodies and sounds are partly unclear: [RIGHTS.md](RIGHTS.md).
-- Fonts: Alegreya is not there yet, a font of the system stands in. It has to be downloaded, which needs a yes.
+- Once, of many runs of the demonstrations by keyboard, one of the hidden programs ended with an error code although all its fights were played without a fault. More than 150 further programs ended cleanly, so the cause is not known. `play_demos.py` now names the program, its code and its log.

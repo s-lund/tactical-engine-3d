@@ -15,10 +15,12 @@ const HURT := Color("#D0503A")
 const MISS := Color("#9C8F76")
 
 static var _fonts := {}
+
+## The fonts of the browser version lie in fonts/, with their licence.  If they are missing, one of the system stands in.
 static func _font(file: String, names: PackedStringArray, weight: int) -> Font:
 	if not _fonts.has(file):
-		if ResourceLoader.exists("res://art/fonts/" + file): _fonts[file] = load("res://art/fonts/" + file)
-		else:      # until the free fonts of the browser version are here
+		if ResourceLoader.exists("res://fonts/" + file): _fonts[file] = load("res://fonts/" + file)
+		else:
 			var f := SystemFont.new()
 			f.font_names = names
 			f.font_weight = weight
@@ -124,7 +126,7 @@ static func button(text: String, name_: String, press: Callable, kind := "", say
 	b.text = text
 	b.name = name_.validate_node_name()
 	b.accessibility_name = says if says else text
-	b.pressed.connect(press)
+	if press.is_valid(): b.pressed.connect(press)
 	if kind == "gold" or kind == "rust":
 		var gold := kind == "gold"
 		b.add_theme_font_override("font", display())
@@ -191,6 +193,9 @@ static func column(gap := 6) -> VBoxContainer:
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return v
 
+## Lists roll to what gets the keyboard, but only when it is used: under the mouse a card that is half in sight would slip away between press and release, and the click be lost.
+static func follow(n: Node, on: bool) -> void: for s: ScrollContainer in n.find_children("*", "ScrollContainer", true, false): s.follow_focus = on
+
 static func clear(n: Node) -> void:
 	for c in n.get_children():
 		n.remove_child(c)
@@ -199,7 +204,7 @@ static func clear(n: Node) -> void:
 ## Writes one line into a control that draws itself; what does not fit ends in "…".
 static func write(on: CanvasItem, text: String, at: Vector2, wide: float, size: int, colour: Color, font: Font = null, middle := false) -> void:
 	var l := TextLine.new()
-	l.add_string(text, font if font else plain(), size)
+	l.add_string(Metric.of(text), font if font else plain(), size)
 	l.width = wide
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	l.alignment = HORIZONTAL_ALIGNMENT_CENTER if middle else HORIZONTAL_ALIGNMENT_LEFT

@@ -82,28 +82,9 @@ def newest(card):
         card["held"] = json.load(open(J(SHOP, "bodies", "out", "holds.json"), encoding="utf8"))["holds"][card["type"]][card["height"]][card["weapons"]]["held"]
     return card
 
-def figure(kind):
-    folder = FIGURES[kind]; card = newest(json.load(open(J(LIGHT, folder, kind + ".json"), encoding="utf8"))); g = Glb(J(LIGHT, folder, kind + ".glb")); nodes = g.g["nodes"]; bones = set(g.g["skins"][0]["joints"]); fig = M.Figure(nodes, card); ix = fig.ix
-    if card.get("grade"): grade(g, card["grade"])
-    idle, T = fig.idle(); walk, Tw, far = fig.walk(); first = fig.first
-
-    # ---- weapons: each in a slot below its bone, which the movements move
-    slots = []; things = [(h["item"], h["bone"], h) for h in card["held"]] + ([("arrow", first["items"][1]["bone"], None)] if card["weapons"] == "bow" else [])
-    for item, bone, h in things:
-        mesh = g.take(Glb(J(LIGHT, "heroes", "held", item + ".glb")), 0); moving = bake_shape(g, mesh, (h or {}).get("shape", {})); nodes.append(dict(name=item, mesh=mesh)); at = place(h["rotation_xyzw"], h["position"]) if h else dict(scale=[HIDDEN] * 3)
-        nodes.append(dict(name=f"slot_{item}", children=[len(nodes) - 1], **at)); nodes[ix[bone]].setdefault("children", []).append(len(nodes) - 1); slots.append(dict(item=item, bone=bone, h=h, node=len(nodes) - 1, mesh=len(nodes) - 2, moving=moving))
-    # ---- eyes that close in death (the wolf): taken from the skin and hung below the head, so that a movement can hide them
-    lids = []
-    if fig.beast:
-        inverse = g.read(g.g["skins"][0]["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1); joints = g.g["skins"][0]["joints"]
-        for n, x in list(enumerate(nodes)):
-            if x.get("name") not in card.get("eyes", []): continue
-            for p in g.g["meshes"][x["mesh"]]["primitives"]:
-                a = p["attributes"]; j = g.read(a["JOINTS_0"]); w = g.read(a["WEIGHTS_0"]); bone = int(j[0][w[0].argmax()]); assert (np.take_along_axis(j, w.argmax(1)[:, None], 1) == bone).all() and w.max(1).min() > .99, "an eye that is not fixed to one bone"
-                I = inverse[bone]; a["POSITION"] = g.write((g.read(a["POSITION"]) @ I[:3, :3].T + I[:3, 3]).astype(np.float32), "VEC3", bounds=True); a["NORMAL"] = g.write(M.unit(g.read(a["NORMAL"]) @ I[:3, :3].T).astype(np.float32), "VEC3"); del a["JOINTS_0"], a["WEIGHTS_0"]
-            x.pop("skin", None); up = next(y for y in nodes if n in y.get("children", [])); up["children"].remove(n); nodes[joints[bone]].setdefault("children", []).append(n); lids.append(n)
-
-    # ---- movements
+def movements(g, fig, card, bones, slots, lids=()):
+    """Writes everything a figure can do as animations into g.  slots: the things in its hands.  Returns what its card says about them, and weapons that go far from the hand."""
+    nodes = g.g["nodes"]; idle, T = fig.idle(); walk, Tw, far = fig.walk(); first = fig.first
     def track(an, node, path, t, v):
         v = np.asarray(v, float); v = steady(v) if path == "rotation" else v; still = np.abs(v - v[:1]).max() < (2e-4 if path == "rotation" else 2e-5); step = path == "scale"
         if still: t, v = t[:1] * 0, v[:1]
@@ -148,6 +129,31 @@ def figure(kind):
         for s in slots:      # a weapon that leaves the hand
             k = next((e for e in c["items"] if e and e["item"] == s["item"]), None)
             if k and s["h"] and a not in ("down", "rise"): d = np.linalg.norm(k["place"][rows, :3], axis=1).max(); checks.append(f"{name}/{s['item']} {d:.2f}") if d > .35 else None
+    return said, checks, idle
+
+
+def figure(kind):
+    folder = FIGURES[kind]; card = newest(json.load(open(J(LIGHT, folder, kind + ".json"), encoding="utf8"))); g = Glb(J(LIGHT, folder, kind + ".glb")); nodes = g.g["nodes"]; bones = set(g.g["skins"][0]["joints"]); fig = M.Figure(nodes, card); ix = fig.ix
+    if card.get("grade"): grade(g, card["grade"])
+    first = fig.first
+
+    # ---- weapons: each in a slot below its bone, which the movements move
+    slots = []; things = [(h["item"], h["bone"], h) for h in card["held"]] + ([("arrow", first["items"][1]["bone"], None)] if card["weapons"] == "bow" else [])
+    for item, bone, h in things:
+        mesh = g.take(Glb(J(LIGHT, "heroes", "held", item + ".glb")), 0); moving = bake_shape(g, mesh, (h or {}).get("shape", {})); nodes.append(dict(name=item, mesh=mesh)); at = place(h["rotation_xyzw"], h["position"]) if h else dict(scale=[HIDDEN] * 3)
+        nodes.append(dict(name=f"slot_{item}", children=[len(nodes) - 1], **at)); nodes[ix[bone]].setdefault("children", []).append(len(nodes) - 1); slots.append(dict(item=item, bone=bone, h=h, node=len(nodes) - 1, mesh=len(nodes) - 2, moving=moving))
+    # ---- eyes that close in death (the wolf): taken from the skin and hung below the head, so that a movement can hide them
+    lids = []
+    if fig.beast:
+        inverse = g.read(g.g["skins"][0]["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1); joints = g.g["skins"][0]["joints"]
+        for n, x in list(enumerate(nodes)):
+            if x.get("name") not in card.get("eyes", []): continue
+            for p in g.g["meshes"][x["mesh"]]["primitives"]:
+                a = p["attributes"]; j = g.read(a["JOINTS_0"]); w = g.read(a["WEIGHTS_0"]); bone = int(j[0][w[0].argmax()]); assert (np.take_along_axis(j, w.argmax(1)[:, None], 1) == bone).all() and w.max(1).min() > .99, "an eye that is not fixed to one bone"
+                I = inverse[bone]; a["POSITION"] = g.write((g.read(a["POSITION"]) @ I[:3, :3].T + I[:3, 3]).astype(np.float32), "VEC3", bounds=True); a["NORMAL"] = g.write(M.unit(g.read(a["NORMAL"]) @ I[:3, :3].T).astype(np.float32), "VEC3"); del a["JOINTS_0"], a["WEIGHTS_0"]
+            x.pop("skin", None); up = next(y for y in nodes if n in y.get("children", [])); up["children"].remove(n); nodes[joints[bone]].setdefault("children", []).append(n); lids.append(n)
+
+    said, checks, idle = movements(g, fig, card, bones, slots, lids)
     for i in bones: nodes[i] |= place(idle.rot[i][0], idle.pos[i][0])      # without a movement it stands in its hold
     root = nodes[g.g["scenes"][0]["nodes"][0]]; root["translation"] = [a + b for a, b in zip(root.get("translation", [0, 0, 0]), (0, fig.lift, 0))]
 

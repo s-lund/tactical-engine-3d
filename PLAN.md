@@ -25,11 +25,19 @@
     spells, weather and sound.
   - [x] Step 4: the rest of the controls in a fight, with mouse and with keyboard alone, compared
     with the browser's own components; all 64 demonstrations are played by a script.
-  - [ ] Steps 5–10: menus, adventures, campaign, own heroes, installer.
+  - [x] Step 5, part A: credits, main menu, parties, list of saves and the character creator in
+    nine steps, with mouse and with keyboard alone; heroes of all 12 classes compared with the
+    browser's own components.
+  - [x] Step 5, part B: body, face, hair and colours of the hero's own for human, elf and dwarf, from
+    the creator to the map, the same after reopening; the server keeps them in one optional field
+    (`look`). The other six species keep the figure of their portrait.
+  - [ ] Steps 6–10: adventures, campaign, equipment in 3D, last gaps, installer.
   [State and tests](game-godot/PROGRESS.md) · [Gaps](game-godot/PARITY.md) ·
   Findings: [fight](learnings/2026-12-25-godot-battle.md),
   [battle map](learnings/2026-12-25-godot-battle-map.md),
-  [controls](learnings/2026-12-25-godot-controls.md).
+  [controls](learnings/2026-12-25-godot-controls.md),
+  [menus](learnings/2026-12-25-godot-menus.md),
+  [heroes](learnings/2026-12-25-godot-heroes.md).
 
 - [x] **MS-3 · TKT-132 · Integrated milestone check (24 December 2026)** — Every
   spell of levels 0–6 and every feat below level 19 was compared with the rules PDF,

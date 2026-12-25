@@ -4,6 +4,6 @@ render_mode cull_back;
 #include "figure.gdshaderinc"
 
 void fragment() {
-	if (fract(52.9829189 * fract(dot(floor(FRAGCOORD.xy), vec2(0.06711056, 0.00583715)))) > seen) discard;
+	if (scattered_away(FRAGCOORD.xy)) discard;
 	figure(UV, COLOR.rgb, VIEW, INV_VIEW_MATRIX, ALBEDO, ROUGHNESS, METALLIC, SPECULAR, NORMAL, TANGENT, BINORMAL, IRRADIANCE, EMISSION);
 }

@@ -1,0 +1,88 @@
+extends Node3D
+## Pictures of heroes with bodies of their own.   godot --path game-godot --resolution 1920x1080 res://tests/heroes.tscn -- --shot picture.png [--row classes|bodies|faces|colours|map] [--pose attack] [--moment .5] [--species elf] [--close] [--apart 1.3] [--near n [--whole]] [--without Head] [--light dusk] [--drawn fighter]
+var stage := Stage.new()
+var people: Array[Actor] = []
+
+func _ready() -> void:
+	HeroShape.folder = "user://figures_of_tests"
+	add_child(stage)
+	var a := Cli.read()
+	stage.lay_ground(30, 12, func(px: float, pz: float) -> Array: return [.5 * Stage.patchy(px * .3, pz * .3), 0, 0, 0], 0)
+	if a.has("light"): stage.light(a.light)
+	seed(int(a.get("seed", "3")))
+	var species: String = a.get("species", "human")
+	var row := []      # [look, class]
+	match a.get("row", "classes"):
+		"classes":
+			var starts := []
+			for s: String in HeroLook.SPECIES: for b: String in HeroLook.bodies(s): starts.append([s, b])
+			for c: String in HeroLook.card().classes:
+				var s: Array = starts[row.size() % starts.size()]
+				var l := HeroLook.start(s[0], s[1])
+				if row.size() >= starts.size(): for part: String in ["body", "face", "hair", "colours"]: l = HeroLook.chance(l, part, s[0])
+				row.append([l, c])
+		"bodies": for b: String in HeroLook.bodies(species): for h: float in [-1.0, 0.0, 1.0]: for w: float in [-1.0, 0.0, 1.0]:
+			var l := HeroLook.start(species, b)
+			l.merge({height = h, build = w}, true)
+			row.append([l, a.get("class", "")])
+		"faces": for b: String in HeroLook.bodies(species): for i in 5:
+			var l := HeroLook.start(species, b)
+			if i: for part: String in ["face", "hair", "colours"]: l = HeroLook.chance(l, part, species)
+			row.append([l, a.get("class", "")])
+		"colours": for c: String in HeroLook.SKINS.values():
+			var l := HeroLook.start(species)
+			l.merge({skin = c, eyes = HeroLook.EYES.values()[row.size() % 9], hair_colour = HeroLook.card().colours.values()[row.size() % HeroLook.card().colours.size()]}, true)
+			row.append([l, a.get("class", "")])
+	if a.get("row") == "map": _as_on_the_map()
+	var start := Time.get_ticks_msec()
+	for r: Array in row:
+		var made := HeroShape.finished(r[0], HeroModel.outfit_of(r[1]), 8)
+		var t := Time.get_ticks_msec()
+		people.append(HeroModel.new(r[0], r[1], made))
+		print("%s %s: %d ms, put together %d ms" % [r[0].body, r[1], Time.get_ticks_msec() - start, Time.get_ticks_msec() - t])
+		start = Time.get_ticks_msec()
+	if a.has("drawn"): people.append(Kinds.make(a.drawn, "3d"))
+	var apart := float(a.get("apart", "1.3"))
+	if people.is_empty(): apart = .9
+	for i in people.size():
+		var p := people[i]
+		p.position.x = (i - (people.size() - 1) / 2.0) * apart
+		add_child(p)
+		p.hold_pose(a.get("pose", "idle"))
+		if a.has("moment"): (p as Model).player.seek(float(a.moment), true)
+		p.update(0)
+		if a.has("without"): for m in (p as Model).meshes: if m.name == a.without: m.hide()
+	var cam := Camera3D.new()
+	add_child(cam)
+	cam.fov = 20
+	if a.has("close"):
+		cam.position = Vector3(float(a.get("from", "0")), 1.72, people.size() * apart * 1.65)
+		cam.look_at(Vector3(float(a.get("from", "0")), 1.62, 0))
+	else:
+		cam.position = Vector3(float(a.get("from", "0")), 1.9, maxi(people.size(), 9) * apart * 1.72)
+		cam.look_at(Vector3(float(a.get("from", "0")), .95, 0))
+	if a.has("near"):
+		var tall := people[int(a.near)].tall
+		cam.position = Vector3(people[int(a.near)].position.x + .35, tall * (.98 if not a.has("whole") else .6), 2.0 if not a.has("whole") else 6.4)
+		cam.look_at(Vector3(people[int(a.near)].position.x, tall * (.9 if not a.has("whole") else .5), 0))
+	cam.current = true
+	for i in 20: await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(a.get("shot", "user://heroes.png"))
+	get_tree().quit()
+
+## The same hero as the server may describe it: well, invisible, lying, dead, enlarged, reduced, turned into a wolf, changed back.
+func _as_on_the_map() -> void:
+	Roster.learn([{id = "me", kind = "druid", species_id = "elf", class_id = "druid", look = HeroLook.start("elf", "female")}, {id = "old", kind = "fighter", species_id = "orc", class_id = "fighter", look = null}])
+	var u := {id = "me", name = "Me", kind = "druid", controller = "player", position = {x = 0.0, y = 0.0}, facing = "S", hp = 9, hp_max = 9, conditions = []}
+	var i := 0
+	for change: Dictionary in [{}, {conditions = ["invisible"]}, {conditions = ["prone"]}, {hp = 0, conditions = ["unconscious"]}, {conditions = ["enlarged"]}, {conditions = ["reduced"]}, {kind = "wild_shape_wolf"}, {}, {id = "old", kind = "fighter"}]:
+		var now := u.merged(change, true)
+		var f := Figure.new(now, stage)
+		add_child(f)
+		f.position.x = (i - 4) * 1.2
+		var own: bool = f.actor is HeroModel
+		if own != (now.kind == "druid"): print("FAULT %s: %s" % [change, "a figure of its own" if own else "the figure of the portrait"])
+		for n in 30: f.update(.05)
+		i += 1
+	print("on the map: %d looked at" % i)

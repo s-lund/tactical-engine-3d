@@ -41,6 +41,7 @@ func _title(text: String) -> Label:
 func _tie(s: Dictionary) -> void:
 	var v := _panel()
 	v.add_child(_title("Choose the order of tied heroes"))
+	panel.accessibility_name = "Order tied heroes"
 	v.add_child(Ui.words("These heroes rolled the same Initiative. Their order stays fixed for this fight.", WIDE))
 	for i in _tied.size():
 		var id: String = _tied[i]
@@ -99,7 +100,7 @@ func _ask(s: Dictionary, d: Dictionary) -> void:
 	if by_map: _map(v, s, d, places)
 	var scroll := ScrollContainer.new()      # some questions have very many answers
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.follow_focus = true
+	scroll.follow_focus = hud.by_keyboard
 	var many := Ui.row(8, true)
 	many.custom_minimum_size.x = WIDE
 	scroll.add_child(many)
@@ -197,6 +198,7 @@ func _end() -> void:
 		battle.outcome = ""
 		battle.stay = true
 		hud.show_state(battle.state)))
+	row.add_child(Ui.button("Menu", "EndMenu", func() -> void: hud.menu.emit()))
 	v.add_child(row)
 
 ## The picture of what is asked about, or a shield.

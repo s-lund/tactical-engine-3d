@@ -29,7 +29,8 @@ static func angle(way: String) -> float: return WAYS.get(way, 0) * PI / 4
 func _init(u: Dictionary, stage: Stage) -> void:
 	id = u.id
 	name = id.validate_node_name()
-	actor = Kinds.make(u.kind)
+	actor = Roster.actor(u)
+	if actor == null: actor = Kinds.make(u.kind)
 	scenery = u.controller == "scenery"
 	span = Vector2i(u.get("footprint_w", 1), u.get("footprint_h", 1))
 	add_child(actor)

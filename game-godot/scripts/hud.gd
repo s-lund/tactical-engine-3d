@@ -5,6 +5,7 @@ signal act(action: Dictionary)
 signal again      ## a new fight
 signal turn(way: int)
 signal cancel
+signal menu      ## back to the main menu; the fight stays where it is
 
 var battle: Battle
 var parts: Array[Part] = []
@@ -23,7 +24,10 @@ var note := Label.new()
 var cue := PanelContainer.new()      ## what the keyboard is on
 var numbers: Numbers
 var signs: Signs
-var by_keyboard := false      ## the last choice came from the keyboard: show where it is
+var by_keyboard := false:      ## the last choice came from the keyboard: show where it is
+	set(on):
+		if on != by_keyboard: Ui.follow(root, on)
+		by_keyboard = on
 var banner := VBoxContainer.new()      ## the turn that begins (TurnBanner.tsx)
 var _cue_text := Ui.label("", 18, Color("#EDE5D2"), Ui.strong())
 var _cue_hint := Ui.label("", 16, Color("#B0A287"))
@@ -55,11 +59,11 @@ func _init(battle_: Battle) -> void:
 	map.focus_exited.connect(map.queue_redraw)
 	root.add_child(map)
 	questions = Questions.new(self, "Questions")
-	party = Party.new(self, "Party")
+	party = Party.new(self, "Party", "Party")
 	_place(party, Control.PRESET_TOP_LEFT, Vector2(14, 14))
 	corner = Corner.new(self, "Corner")
 	_place(corner, Control.PRESET_TOP_LEFT, Vector2(124, 14))
-	order = Order.new(self, "Order")
+	order = Order.new(self, "Order", "Initiative order")
 	top.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	top.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	top.offset_top = 12
@@ -298,6 +302,7 @@ func tab(way: int) -> void:
 	all[i].grab_focus()
 
 func _input(e: InputEvent) -> void:
+	if not visible: return
 	if e is InputEventMouseButton and e.pressed: by_keyboard = false
 	if not e is InputEventKey or not e.pressed: return
 	by_keyboard = true

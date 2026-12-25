@@ -60,6 +60,8 @@ class Medal extends Control:
 		_picture = Ui.picture("portraits", r[1])
 		custom_minimum_size = Vector2(68, 92)
 		tooltip_text = "%s · Initiative %d (Roll %s)%s" % [e.name, e.count, " / ".join(e.rolls.map(func(x: float) -> String: return str(int(x)))), " · Surprised" if e.surprised else ""]
+		accessibility_name = e.name + " portrait"
+		accessibility_description = tooltip_text + (" · Down" if (e.get("downed", false) and hp <= 0) or e.get("inactive", false) else "")
 		mouse_filter = Control.MOUSE_FILTER_PASS
 	func _draw() -> void:
 		var foe: bool = e.controller == "ai"

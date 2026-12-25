@@ -31,8 +31,9 @@ Canonical root instructions. Scoped rules live in [engine-backend/AGENTS.md](eng
 ## Godot version
 
 - **Same boundary as the browser client:** `game-godot/` paints the server's lists and sends choices; it works out no rule. The task is [prompts/1-game-to-godot.md](prompts/1-game-to-godot.md), the state [PROGRESS.md](game-godot/PROGRESS.md), the gaps [PARITY.md](game-godot/PARITY.md).
-- **Models:** `python game-godot/tools/import_models.py [kind]` brings them in from `workshop-3d/`. A folder `game-godot/models/<kind>/` with `<kind>.glb` and `<kind>.json` is enough for a new one. `models/`, `sprites/` and `art/` are made by scripts and not in Git; `assets/sprites` is only read.
+- **Models:** `python game-godot/tools/import_models.py [kind]` brings them in from `workshop-3d/`. A folder `game-godot/models/<kind>/` with `<kind>.glb` and `<kind>.json` is enough for a new one. `python game-godot/tools/import_bodies.py` makes `heroes/`, the bodies, faces, hair and clothes of the creator. `models/`, `sprites/`, `art/` and `heroes/` are made by scripts and not in Git; `assets/sprites` is only read.
 - **Own server for tests:** never port 8000, never `engine-backend/data`. Browser and Godot never share a session.
+- **Units:** players of the Godot version read metric. `game-godot/scripts/metric.gd` converts when a text is shown; rules, server, stored games and the browser client stay in feet and pounds.
 - **Look at it:** `--headless` draws nothing. Take pictures from a window (`-- --play --shots <folder>`) and open every one.
 
 ## Workflow & skill router

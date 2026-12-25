@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator, model_serializer, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator, model_serializer, model_validator
+from pydantic.json_schema import SkipJsonSchema
 
 
 Facing = Literal["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
@@ -1445,6 +1446,42 @@ class CharacterAppearanceUpdate(BaseModel):
     art_prompt: str | None = Field(default=None, max_length=4000)
 
 
+LookName = Annotated[str, Field(pattern=r'^[a-z][a-z0-9_]{0,31}$')]
+LookColour = Annotated[str, Field(pattern=r'^#[0-9a-f]{6}$')]
+LookDial = Annotated[float, Field(ge=-1, le=1, allow_inf_nan=False)]
+
+
+class HeroLook(BaseModel):
+    """Body, face, hair and colours a player gave a hero (game-godot/scripts/hero_look.gd).
+
+    Appearance only: no rule reads it. Which bodies, hair styles and sliders exist
+    is the client's business, so names are checked for form and not against a list.
+    `kind` stays the portrait, and the figure for clients that know no looks.
+    """
+
+    model_config = ConfigDict(extra='forbid')
+
+    body: LookName
+    face: LookName
+    height: LookDial = 0
+    build: LookDial = 0
+    sliders: dict[LookName, LookDial] = Field(default_factory=dict, max_length=64)
+    hair: LookName | None = None
+    beard: LookName | None = None
+    hair_colour: LookColour
+    skin: LookColour
+    eyes: LookColour
+
+
+def _checked_look(value: dict[str, object] | None) -> dict[str, object] | None:
+    return None if value is None else HeroLook.model_validate(value).model_dump()
+
+
+# Kept as plain data and left out of the published schema: the browser client does
+# not know looks, and its generated types stay as they are.
+StoredLook = SkipJsonSchema[Annotated[dict[str, object] | None, AfterValidator(_checked_look)]]
+
+
 class CharacterDraft(BaseModel):
     rogue_language: str = ""
     mastery_weapons: list[str] | None = None
@@ -1481,6 +1518,7 @@ class CharacterDraft(BaseModel):
     subclass: str = ""
     magic_missile_split: bool = False
     magic_initiate: MagicInitiateGrant | None = None
+    look: StoredLook = None
 
 
 class CharacterRecord(BaseModel):
@@ -1498,6 +1536,8 @@ class CharacterRecord(BaseModel):
 
     schema_version: Literal[1] = 1
     art_prompt: str = Field(default='', max_length=4000)
+    # Left out while there is none, so records without a look stay as they were.
+    look: StoredLook = Field(default=None, exclude_if=lambda value: value is None)
 
     id: str
     name: str

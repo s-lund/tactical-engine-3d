@@ -35,7 +35,7 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `PersistentAreas`, `NativeWebObject`, `AuthoredObject` | `scripts/areas.gd`, `scripts/thing.gd` | done | spells for which the browser version has no picture of their own (it draws vines for them) get a quiet glow in their colour |
 | `WeatherRain`, `AmbientParticles`, `AmbientMist` | `scripts/weather.gd` | done | rain, as in the browser version, only when it is asked for: `--time rain` |
 | `HitPointMaximumLoss` | `scripts/vitals.gd` (`loss`) | done | |
-| `BattleHUD` | `scripts/hud.gd`, `dock.gd`, `corner.gd` | partly | the fight is complete; the button "Menu" comes with step 5, supplies and what belongs to a campaign with steps 6 and 7 |
+| `BattleHUD` | `scripts/hud.gd`, `dock.gd`, `corner.gd` | partly | the fight is complete, "Menu" included; supplies and what belongs to a campaign come with steps 6 and 7 |
 | `CombatActionBrowser` | `scripts/dock.gd` (`Drawer`), `card.gd` | done | |
 | `CombatDecision` | `scripts/questions.gd` | done | |
 | `CombatWeaponSets` | `scripts/dock.gd` (`_weapons`) | done | |
@@ -44,12 +44,17 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `PartyPortraitBar` | `scripts/party.gd` | done | |
 | `CombatLogPanel` | `scripts/record.gd` | done | the filter is new; lines of the story come with step 6 |
 | `TargetHoverCard` | `scripts/hover.gd`, `scripts/preview.gd` | done | |
-| `HelpOverlay` | `scripts/help.gd` | partly | the fight; the rest with step 5 |
+| `HelpOverlay` | `scripts/help.gd` | done | |
 | `AudioControls` | `scripts/corner.gd`, `scripts/settings.gd`, `scripts/sounds.gd` | done | |
 | `SceneReadiness` | `scripts/autoplay.gd` | not needed | evidence for tests in the browser; the scripted player does this here |
-| `StartupCredits`, `MainMenu`, `ScenarioSelect`, `FrameShell` | | open | step 5 |
-| `PartySelect`, `SavedParties`, `LoadGame` | | open | step 5, loading and saving step 6 |
-| `CharacterCreator`, `ScoreAllocation`, `SpellPicker`, `AppearancePicker`, `CharacterSummary`, `CharacterPortrait` | | open | step 5 |
+| `StartupCredits`, `MainMenu`, `FrameShell` | `scripts/menus.gd` | done | "Quit" is new |
+| `ScenarioSelect` | `scripts/menus.gd` | partly | the sandbox starts; adventures are listed and start with step 6 |
+| `PartySelect` | `scripts/menus.gd` | done | |
+| `SavedParties` | `scripts/menus.gd` | partly | list, review and renaming; setting out on an adventure with step 6 |
+| `LoadGame` | `scripts/menus.gd` | partly | all three lists; loading with step 6, the campaign with step 7 |
+| `CharacterCreator`, `ScoreAllocation`, `SpellPicker` | `scripts/creator.gd`, `hero_draft.gd` | done | the step "Appearance" (`look_page.gd`) with body and head of the hero's own does not exist in the browser version; it shows such a hero with the portrait |
+| `AppearancePicker` | `scripts/creator.gd` (`_confirm`) | done | choice of a portrait; "Request custom art" is left out by the owner's decision |
+| `CharacterSummary`, `CharacterPortrait` | `scripts/hero_sheet.gd`, `entry.gd` | done | |
 | `LevelUpPanel`, `SpellChoicesPanel` | | open | step 6 |
 | `LocationViewport`, `WorldHUD`, `SiteMap`, `EquipmentPanel` | | open | step 6 |
 | `CampaignSaves`, `CampaignManualSaves` | | open | step 7 |
@@ -66,9 +71,11 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `sendAction` | `act` | done |
 | `formatApiErrorDetail` | `_why` | done |
 | `queryValuesFromSearch`, `normalizeAdventureId`, `adventureIdFromSearch`, `checkIdFromSearch` | `--start` on the command line | not needed (address line of the browser) |
-| `fetchParties`, `createParty`, `renameParty`, `startPartyAdventure`, `importPartySave` | | open (steps 5 and 6) |
-| `fetchCharacterOptions`, `fetchSpellOptions`, `previewCharacter`, `fetchAppearances`, `fetchCharacters`, `createCharacter` | | open (step 5) |
-| `fetchScenarios`, `startGame`, `fetchSaves`, `loadSave`, `writeSave` | | open (steps 5 and 6) |
+| `fetchParties`, `createParty`, `renameParty` | `ask` in `scripts/menus.gd` | done |
+| `startPartyAdventure`, `importPartySave` | | open (step 6) |
+| `fetchCharacterOptions`, `fetchSpellOptions`, `previewCharacter`, `fetchAppearances`, `fetchCharacters`, `createCharacter` | `ask` in `scripts/creator.gd`, `menus.gd` | done |
+| `fetchScenarios`, `startGame`, `fetchSaves` | `start`, and `ask` in `scripts/menus.gd` | done |
+| `loadSave`, `writeSave` | | open (step 6) |
 | `fetchCampaigns`, `fetchActiveCampaign`, `createCampaign`, `resumeCampaign`, `setLiveCombatAutosave`, `sendCampaignIntent`, `sendCampaignCombat`, `fetchQuietMovement`, `fetchCampaignManualSaves`, `saveCampaignGame`, `loadCampaignManualSave` | | open (step 7) |
 
 The way of talking to the server (`lib/sessionTransport.ts`: headers, one request at a time, repeating, 409) is in `scripts/link.gd`, what a click means (`lib/arena-pointer.ts`, `app/hooks/useArenaInput.ts`) in `scripts/clicks.gd`, the keyboard on the map (`lib/arena-focus.ts`) in `scripts/keys.gd`, the parts of a chance (`lib/targetPreview.ts`) in `scripts/preview.gd`. `tests/same_choices.mjs` compares these and every button with the browser's own code; `tests/same_sounds.mjs` does the same for the sounds of blows, shots and steps.

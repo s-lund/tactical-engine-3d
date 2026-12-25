@@ -12,6 +12,10 @@ func _init() -> void:
 	for k in DirAccess.get_directories_at("res://sprites"): _card(drawings, k, "res://sprites/%s/sprite.json" % k)
 	for k in DirAccess.get_directories_at("res://models"): _card(models, k, "res://models/%s/%s.json" % [k, k])
 
+## This node is there in the game and in every test, so all texts are metric from the first one on.
+func _enter_tree() -> void: Metric.begin()
+func _exit_tree() -> void: Metric.end()
+
 func _card(into: Dictionary, kind: String, path: String) -> void:
 	if not FileAccess.file_exists(path): return
 	var c: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))

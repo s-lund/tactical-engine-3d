@@ -214,14 +214,16 @@ and drawings are not in Git; these bring them back from `workshop-3d/` and `asse
 ```sh
 python game-godot/tools/import_models.py
 python game-godot/tools/import_art.py
+python game-godot/tools/import_bodies.py
 ```
 
 A new model is a folder `game-godot/models/<kind>/` with `<kind>.glb` and `<kind>.json`.
 No folder, or `"show": "sprite"` in the card, means that the sprite is drawn.
 
-So far fights can be played, in the sandbox and in all demonstrations, with the mouse
-or with the keyboard alone. Missing: menus, character creator, adventures, campaign
-and the installer. [PROGRESS.md](game-godot/PROGRESS.md) has the state, the
+So far one can make heroes, with a body and a face of their own for human, elf and
+dwarf, put together a party and play fights with it, in the sandbox and in all
+demonstrations, with the mouse or with the keyboard alone. Missing: adventures, saving
+and loading, campaign and the installer. [PROGRESS.md](game-godot/PROGRESS.md) has the state, the
 tests and the open points, [PARITY.md](game-godot/PARITY.md) every single component.
 
 ## Rules attribution

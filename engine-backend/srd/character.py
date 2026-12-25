@@ -531,6 +531,7 @@ def finalize_character(draft: CharacterDraft, character_id: str | None = None) -
         languages=languages,
         kind=resolve_appearance(draft, suggest_kind(draft.species_id, draft.class_id)),
         art_prompt=draft.art_prompt.strip(),
+        look=draft.look,
         loadout_id=draft.loadout_id or loadout.id,
         granted_abilities=granted,
         spell_selection=selected_spells,

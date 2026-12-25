@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Brings bodies, faces, hair, clothes, weapons and movements for heroes made by the player into the Godot version.
+python game-godot/tools/import_bodies.py              everything, then lets Godot read it: about two minutes
+      --no-godot   do not start Godot at the end      --only shapes | moves   only that half (both keep heroes.json)
+
+Everything goes to game-godot/heroes/, which is left out of Git; this script brings it back.  workshop-3d/ is only read.
+  heroes.json           what there is: types of body, sliders, hair, colours, what each class wears and holds
+  shapes/, heads/, held/   points, shape keys and triangles in files of their own (see shelf() below and scripts/shelf.gd): a third of what they would need as GLB
+  pictures/             the pictures on them, each once, at most 1024 pixels wide (the faces 2048)
+  moves/<type>_<height>_<weapons>/   skeleton with movements as GLB and a card, as models/<kind>/ has them, but without a body and with empty hands
+  styles/               small pictures to choose hair, beards and faces by
+Needs numpy and Pillow."""
+import base64, concurrent.futures as cf, functools, glob, hashlib, io, json, os, shutil, struct, subprocess, sys, re, zlib
+import numpy as np
+from PIL import Image
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from glb import Glb, KIND
+import import_models as IM, moves as M
+from import_models import GAME, HIDDEN, J, SHOP
+
+OUT = J(GAME, "heroes"); BODIES = J(SHOP, "bodies", "out"); HEADS = J(SHOP, "library", "heads"); TYPES = ("male", "female", "dwarf"); HEIGHTS = ("small", "normal", "tall")
+# What a class wears and holds until its equipment is shown piece by piece (step 8).  Names from workshop-3d/bodies/out: gear.json and holds.json.
+CLASSES = dict(barbarian=("as_barbarian", "axe"), bard=("studded", "rapier_dagger"), cleric=("mail_gambeson", "mace_heater"), druid=("hide", "staff"), fighter=("as_fighter", "sword_shield"), monk=("tunic", "quarterstaff"), paladin=("half_plate", "sword_kite"),
+               ranger=("as_ranger", "bow"), rogue=("as_elf_rogue", "daggers"), sorcerer=("bandit", "daggers"), warlock=("as_mage", "staff"), wizard=("as_mage", "staff"))
+OFF = ("head", "head_under")      # nothing on the head: hair does not lie under hoods and helmets here
+PLAIN = dict(shirt="shirt_olive", hose="hose_wool"); CLOTH = dict(shirt=("Linen", 0x857b68), hose=("Wool", 0x4d4036))      # who has no clothes yet stands in these two, in plain linen and wool
+SHAPES = ("small", "tall", "thin", "strong", "small_thin", "small_strong", "tall_thin", "tall_strong")
+IRIS = ((.7065, .2975), (.2915, .7085)); REACH = .1165      # where the two irises lie in the picture of the eyes, and how large they are
+
+load = lambda *p: json.load(open(J(*p), encoding="utf8")); bits = lambda s: np.unpackbits(np.frombuffer(base64.b64decode(s), np.uint8)).astype(bool)
+linear = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+half = lambda x: np.floor(np.asarray(x, float) + .5)      # rounds as JavaScript does
+
+
+# ---------------------------------------------------------------- the files
+def shelf(path, meta, blocks):
+    """One file with many arrays: length of the head (4 bytes), the head as JSON, then every array packed for itself, so that a face need not unpack sliders that nobody moved.
+    blocks: name -> array.  Whole numbers are kept as int32, u8 as bytes, everything else as float32: that is what Godot's packed arrays are."""
+    head, body = {}, bytearray()
+    for name, a in blocks.items():
+        a = np.ascontiguousarray(a); a = a if a.dtype == np.uint8 else a.astype("<i4") if a.dtype.kind in "iu" else a.astype("<f4"); z = zlib.compress(a.tobytes(), 9); head[name] = [len(body), len(z), a.nbytes]; body.extend(z)
+    h = json.dumps(dict(meta, blocks=head), separators=(",", ":"), ensure_ascii=False).encode(); os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".part", "wb") as f: f.write(struct.pack("<I", len(h)) + h + body)
+    os.replace(path + ".part", path); return 4 + len(h) + len(body)
+
+def fine(x, n): return np.round(np.asarray(x, float) * n) / n      # few digits in twos: packs well and stays exact as float32
+
+def turned(ix): return ix.reshape(-1, 3)[:, [0, 2, 1]].ravel()      # Godot wants the corners of a triangle the other way round
+
+def weights(j, w, to):
+    """Bones by our numbers, weights in steps of 1/256 that add up to one."""
+    w = np.maximum(w.astype(float), 0); w /= np.maximum(w.sum(1, keepdims=True), 1e-9); q = np.round(w * 256); q[np.arange(len(q)), q.argmax(1)] += 256 - q.sum(1); return np.asarray(to)[j.astype(int)] * (q > 0), q / 256
+
+def picture(data, most=1024):
+    """Puts a picture where all can use it; the same one only once.  Returns its name."""
+    name = hashlib.md5(data).hexdigest()[:12]; there = glob.glob(J(OUT, "pictures", name + ".*"))
+    if there: return os.path.basename(there[0])
+    im = Image.open(io.BytesIO(data)); ext = "png" if im.format == "PNG" else "jpg"; path = J(OUT, "pictures", f"{name}.{ext}"); os.makedirs(J(OUT, "pictures"), exist_ok=True); part = J(OUT, "pictures", f"part{os.getpid()}_{name}")      # a name that another process does not take for the finished picture
+    if max(im.size) <= most: open(part, "wb").write(data)
+    else: im = im.resize([max(4, round(x * most / max(im.size))) for x in im.size], Image.LANCZOS); im.save(part, "PNG" if ext == "png" else "JPEG", **({} if ext == "png" else dict(quality=95, subsampling=0)))
+    os.replace(part, path); return os.path.basename(path)
+
+def material(g, folder, i, most=1024):
+    """What a surface looks like: pictures by name, factors as they are (linear)."""
+    m = g.g["materials"][i]; p = m.get("pbrMetallicRoughness", {})
+    def pic(t):
+        if not t: return None
+        im = g.g["images"][g.g["textures"][t["index"]]["source"]]
+        if "uri" in im: return picture(open(J(folder, im["uri"]), "rb").read(), most)
+        v = g.g["bufferViews"][im["bufferView"]]; at = v.get("byteOffset", 0); return picture(bytes(g.b[at:at + v["byteLength"]]), most)
+    f = p.get("baseColorFactor", [1, 1, 1, 1]); out = dict(name=m["name"], colour=[round(x, 4) for x in f[:3]], rough=round(p.get("roughnessFactor", 1), 3), metal=round(p.get("metallicFactor", 1), 3), albedo=pic(p.get("baseColorTexture")), orm=pic(p.get("metallicRoughnessTexture")), normal=pic(m.get("normalTexture")))
+    if out["normal"]: out["bump"] = round(m["normalTexture"].get("scale", 1), 3)
+    return out
+
+def parts(g):
+    """All primitives of a file: name, extras, primitive."""
+    for n in g.g["nodes"]:
+        if "mesh" in n:
+            m = g.g["meshes"][n["mesh"]]
+            for p in m["primitives"]: yield n.get("name", m.get("name")), {**n.get("extras", {}), **m.get("extras", {})}, p
+
+def bones_of(g, names): return [names.index(g.g["nodes"][j]["name"]) for j in g.g["skins"][0]["joints"]] if g.g.get("skins") else None
+
+def numbers(g, i):
+    """Like Glb.read(), also for shape keys that name only the points they move."""
+    a = g.g["accessors"][i]; out = g.read(i).astype(float) if "bufferView" in a else np.zeros((a["count"], 3)); s = a.get("sparse")
+    if s:
+        at = lambda x, t, n: np.frombuffer(g.b, t, n, g.g["bufferViews"][x["bufferView"]].get("byteOffset", 0) + x.get("byteOffset", 0)); out[at(s["indices"], KIND[s["indices"]["componentType"]], s["count"])] = at(s["values"], KIND[a["componentType"]], 3 * s["count"]).reshape(-1, 3)
+    return out
+
+def tangents(V, N, uv, ix):
+    """Which way the picture runs on the surface, as Godot's own import works it out.  Kept from the middle body for all others: they differ too little to see it."""
+    T = ix.reshape(-1, 3); a, b, c = (V[T[:, k]].astype(float) for k in range(3)); p, q, r = (uv[T[:, k]].astype(float) for k in range(3)); d1, d2, u1, u2 = b - a, c - a, q - p, r - p; area = u1[:, 0] * u2[:, 1] - u2[:, 0] * u1[:, 1]; way = np.where(area < 0, -1., 1.)[:, None]
+    t = M.unit((d1 * u2[:, 1:] - d2 * u1[:, 1:]) * way); s = M.unit((d2 * u1[:, :1] - d1 * u2[:, :1]) * way); at, bt = np.zeros_like(N, float), np.zeros_like(N, float)
+    for k, (x, y, z) in enumerate(((a, b, c), (b, c, a), (c, a, b))): f = np.arccos(np.clip((M.unit(y - x) * M.unit(z - x)).sum(1), -1, 1))[:, None]; np.add.at(at, T[:, k], t * f); np.add.at(bt, T[:, k], s * f)
+    at -= N * (at * N).sum(1, keepdims=True); lost = np.linalg.norm(at, axis=1) < 1e-6; at[lost] = np.cross(N[lost], [.577, .577, .577]); return np.c_[M.unit(at), np.where((np.cross(N, at) * bt).sum(1) > 0, -1., 1.)]
+
+def mesh(g, p, extras, to, blocks, k, step, normals=False):
+    """The arrays of one primitive as blocks 'k/...'.  Returns the names of its shape keys."""
+    a = p["attributes"]; V = g.read(a["POSITION"]); blocks[f"{k}/v"] = fine(V, step); blocks[f"{k}/n"] = fine(g.read(a["NORMAL"]), 512); blocks[f"{k}/ix"] = turned(g.read(p["indices"])[:, 0].astype(int))
+    if "TEXCOORD_0" in a: blocks[f"{k}/uv"] = fine(g.read(a["TEXCOORD_0"]), 8192)
+    if "material" in p and g.g["materials"][p["material"]].get("normalTexture"): blocks[f"{k}/t"] = fine(tangents(V, g.read(a["NORMAL"]), g.read(a["TEXCOORD_0"]), g.read(p["indices"])[:, 0].astype(int)), 128)
+    if to is not None: blocks[f"{k}/j"], blocks[f"{k}/w"] = weights(g.read(a["JOINTS_0"]), g.read(a["WEIGHTS_0"]), to)
+    if "COLOR_0" in a: c = g.read(a["COLOR_0"]); c = c if c.shape[1] == 4 else np.c_[c, np.ones(len(c))]; blocks[f"{k}/c"] = fine(c, 512)
+    names = extras.get("targetNames", []); there = []
+    for name, t in zip(names, p.get("targets", [])):
+        d = fine(numbers(g, t["POSITION"]), step)
+        if not d.any(): continue
+        blocks[f"{k}/{name}"] = d; there.append(name)
+        if normals and "NORMAL" in t: blocks[f"{k}/{name}.n"] = fine(numbers(g, t["NORMAL"]), 512)
+    return there
+
+
+# ---------------------------------------------------------------- clothes, bodies, weapons
+def cloth(job):
+    t, key, names = job; f = J(BODIES, "gear", t, key + ".glb"); g = Glb(f); blocks, meshes = {}, []
+    for k, (name, ex, p) in enumerate(parts(g)): meshes.append(dict(name=name, look=material(g, os.path.dirname(f), p["material"]), shapes=mesh(g, p, ex, bones_of(g, names), blocks, k, 8192)))
+    return shelf(J(OUT, "shapes", t, key + ".bin"), dict(meshes=meshes), blocks)
+
+def plain(job):
+    """Shirt and hose for somebody without clothes, as Figure.tuck() and collar() in workshop-3d/character-creator/figure.js make them: the shirt tucked in, the tab at the back of its neck laid down."""
+    t, names, neck = job; got = {}
+    for part, key in PLAIN.items(): g = Glb(J(BODIES, "gear", t, key + ".glb")); got[part] = (g, [(n, ex, p, g.read(p["attributes"]["POSITION"]).astype(float), g.read(p["indices"])[:, 0].astype(int)) for n, ex, p in parts(g)])
+    A = 32; way = lambda V: np.floor((np.arctan2(V[:, 0], V[:, 2]) / 2 / np.pi + .5) * A).astype(int) % A; top = np.full(A, -9.)
+    for *_, V, _ in got["hose"][1]: np.maximum.at(top, way(V), V[:, 1])
+    low = np.minimum(np.minimum(top, np.roll(top, -1)), np.roll(top, 1)) - .022; size = 0
+    for part, (g, all_) in got.items():
+        blocks, meshes = {}, []
+        for k, (name, ex, p, V, ix) in enumerate(all_):
+            if part == "shirt":
+                T = ix.reshape(-1, 3); T = T[((np.abs(V[:, 0]) > .245) | (V[:, 1] > low[way(V)]))[T].any(1)]; ang = np.degrees(np.arctan2(V[:, 0] - neck[0], neck[2] - V[:, 2])); r = np.hypot(V[:, 0] - neck[0], V[:, 2] - neck[2]); edge = [[-9., 0, 0] for _ in range(12)]
+                for i in np.flatnonzero(r < .1):
+                    e = int(np.floor(ang[i] / 8)) + 6
+                    if 0 <= e < 12 and V[i, 1] > edge[e][0]: edge[e] = [V[i, 1], r[i], ang[i]]
+                (y0, r0, a0), (y1, r1, a1) = (min(l, key=lambda x: x[0]) for l in (edge[:4], edge[8:]))
+                if y0 >= 0 and y1 >= 0:
+                    f = (ang - a0) / (a1 - a0); y = y0 * (1 - f) + y1 * f; flat = (r <= .1) & (ang >= a0) & (ang <= a1) & (V[:, 1] > y); q = np.maximum(1, (r0 * (1 - f) + r1 * f - .002) / np.maximum(r, 1e-6)); V = V.copy()
+                    V[flat, 0] = neck[0] + (V[flat, 0] - neck[0]) * q[flat]; V[flat, 2] = neck[2] + (V[flat, 2] - neck[2]) * q[flat]; V[flat, 1] = y[flat]; T = T[~flat[T].all(1)]
+                ix = T.ravel()
+            shapes = mesh(g, p, ex, bones_of(g, names), blocks, k, 8192); blocks[f"{k}/v"] = fine(V, 8192); blocks[f"{k}/ix"] = turned(ix)
+            if part == "shirt":      # what is tucked in lies a little further in than in the workshop, or a tip of it shows through the hose
+                inside = (np.abs(V[:, 0]) <= .245) & (V[:, 1] < top[way(V)] - .004) & (V[:, 1] > .5); go = np.zeros_like(V); go[inside] = -M.unit((V * [1, 0, 1])[inside]) * .008; blocks[f"{k}/tucked"] = fine(go, 8192); shapes.append("tucked")
+            normal = material(g, J(BODIES, "gear", t), p["material"])["normal"]; name, c = CLOTH[part]
+            meshes.append(dict(name=name, look=dict(name=name, colour=[round(float(linear((c >> s & 255) / 255)), 4) for s in (16, 8, 0)], rough=.95, metal=0, albedo=None, orm=None, normal=normal, bump=.35), shapes=shapes))
+        size += shelf(J(OUT, "shapes", t, f"plain_{part}.bin"), dict(meshes=meshes), blocks)
+    return size
+
+def body(job):
+    """Bare skin: which skin point each of its points is, and how light it is there.  Underclothes are never seen: everybody wears something."""
+    t, names = job; g = Glb(J(BODIES, t + ".glb")); blocks, meshes = {}, []
+    for name, ex, p in parts(g):
+        if name != "Body": continue
+        shapes = mesh(g, p, ex, bones_of(g, names), blocks, 0, 8192, normals=True); blocks["0/at"] = np.frombuffer(base64.b64decode(ex["skin"]), "<u2").astype(int); blocks["0/shade"] = blocks.pop("0/c")[:, 0]; meshes.append(dict(name="Body", shapes=shapes))
+    S = load(SHOP, "character-creator", "skin.json")
+    for f in TYPES: blocks["edge/" + f] = np.frombuffer(base64.b64decode(S["edge"][f]), np.uint8)
+    return shelf(J(OUT, "shapes", t, "body.bin"), dict(meshes=meshes, mean=S["mean"], under=S["under"]), blocks)
+
+def weapon(item):
+    f = J(BODIES, "held", item + ".glb"); g = Glb(f); blocks, meshes = {}, []
+    for k, (name, ex, p) in enumerate(parts(g)): meshes.append(dict(name=name, look=material(g, os.path.dirname(f), p["material"]), shapes=mesh(g, p, ex, None, blocks, k, 65536, normals=True)))
+    return shelf(J(OUT, "held", item + ".bin"), dict(meshes=meshes), blocks)
+
+
+# ---------------------------------------------------------------- heads
+def smooth(V, ix, weld, spots):
+    a, b, c = V[ix[0::3]], V[ix[1::3]], V[ix[2::3]]; n = np.cross(b - a, c - a); s = np.zeros((spots, 3))
+    for k in range(3): np.add.at(s, weld[ix[k::3]], n)
+    return M.unit(s[weld])
+
+def solid(g, p, ex, to, blocks, k):
+    """Face or eyes: sliders as shape keys; points on a seam of the picture are the same spot; N0: what the made normals have that worked out ones do not."""
+    shapes = mesh(g, p, ex, to, blocks, k, 65536); V = g.read(p["attributes"]["POSITION"]).astype(float); ix = g.read(p["indices"])[:, 0].astype(int); q = half(V * 2e5).astype(np.int64); _, first, weld = np.unique(q, axis=0, return_index=True, return_inverse=True); weld = weld.ravel()
+    blocks[f"{k}/weld"] = weld; blocks[f"{k}/n0"] = fine(blocks.pop(f"{k}/n") - smooth(V, ix, weld, len(first)), 1024); return dict(shapes=shapes, spots=len(first), look=material(g, HEADS, p["material"], 2048))
+
+def strands(g, p, ex, blocks, k):
+    """Hair: rings of four points.  c: the middle of each ring, o: its four points seen from there, glue: the four points of the face it goes along with, much: how much each counts."""
+    a = p["attributes"]; V = g.read(a["POSITION"]).astype(float); C = V.reshape(-1, 4, 3).mean(1); rings = np.frombuffer(base64.b64decode(ex["rings"]), np.uint8); assert rings.sum() == len(C)
+    blocks[f"{k}/c"] = fine(C, 65536); blocks[f"{k}/o"] = fine(V - C.repeat(4, 0), 1 << 18); blocks[f"{k}/n"] = fine(g.read(a["NORMAL"]), 128); blocks[f"{k}/uv"] = fine(g.read(a["TEXCOORD_0"]), 4096); ix = g.read(p["indices"])[:, 0].astype(int); blocks[f"{k}/ix"] = turned(ix); blocks[f"{k}/rings"] = rings; blocks[f"{k}/t"] = fine(tangents(V, g.read(a["NORMAL"]), g.read(a["TEXCOORD_0"]), ix), 64)
+    blocks[f"{k}/glue"] = g.read(a["_BIND"])[::4].astype(int); blocks[f"{k}/much"] = g.read(a["_BINDW"])[::4].astype(float)
+    if ex.get("plait"): blocks[f"{k}/plait"] = np.frombuffer(base64.b64decode(ex["plait"]), np.uint8)
+    return dict(look=material(g, HEADS, p["material"]), plait=bool(ex.get("plait"))), C
+
+def irises(data):
+    """How light the middle of each iris is: the colour that the player chooses is laid on relative to it."""
+    a = np.asarray(Image.open(io.BytesIO(data)).convert("RGB")).max(2); n = a.shape[0]; out = []
+    for u, v in IRIS:
+        r = int(np.ceil(REACH * n * 1.05)); x0, y0 = int(half(u * n)) - r, int(half(v * n)) - r; y, x = np.mgrid[0:2 * r, 0:2 * r]; q = np.hypot(x - r, y - r) / (REACH * n); ring = np.sort(a[y0:y0 + 2 * r, x0:x0 + 2 * r][(q > .5) & (q < .75)]); out.append(int(ring[len(ring) >> 1]) or 40)
+    return out
+
+@functools.cache
+def clothes(t, pieces):
+    """Points of everything worn, on the body as it was made, for the question: what lies under it?"""
+    from scipy.spatial import cKDTree
+    cloth = []
+    for k in pieces:
+        c = Glb(J(BODIES, "gear", t, PLAIN.get(k.removeprefix("plain_"), k) + ".glb"))
+        for *_, p in parts(c): V = c.read(p["attributes"]["POSITION"]).astype(float); T = c.read(p["indices"])[:, 0].astype(int).reshape(-1, 3); cloth += [V, V[T].mean(1)]
+    cloth = np.concatenate(cloth); return cloth, cKDTree(cloth)
+
+def under(V, N, t, pieces):
+    """Which points of skin have cloth within 4 cm in front of them."""
+    cloth, tree = clothes(t, tuple(pieces)); r = np.zeros(len(V), bool)
+    for i, near in enumerate(tree.query_ball_point(V, .042)):
+        if near: d = cloth[near] - V[i]; out = d @ N[i]; r[i] = ((out > -.004) & (np.linalg.norm(d - out[:, None] * N[i], axis=1) < .012)).any()
+    return r
+
+def covered(job):
+    """The points of the body under an outfit.  The game sets them a little further in, or a bent back would come through a thin tunic."""
+    outfit, t, pieces = job; g = Glb(J(BODIES, t + ".glb")); bits = np.zeros(19200, bool)
+    for name, ex, p in parts(g):
+        if name == "Body": bits[np.frombuffer(base64.b64decode(ex["skin"]), "<u2").astype(int)[under(g.read(p["attributes"]["POSITION"]).astype(float), M.unit(g.read(p["attributes"]["NORMAL"]).astype(float)), t, pieces)]] = True
+    return outfit, t, base64.b64encode(np.packbits(bits).tobytes()).decode()
+
+def collar(job):
+    """The neck of a face reaches far down below the collar.  For one outfit: 1 = under cloth, 2 = so far under it that nobody can ever look in there."""
+    from scipy.spatial import cKDTree
+    face, t, o, pieces, chin = job; g = Glb(J(HEADS, "faces", face + ".glb")); p = next(p for part, _, p in parts(g) if part == "Head"); V, N = (g.read(p["attributes"][x]).astype(float) for x in ("POSITION", "NORMAL"))
+    n = load(HEADS, "necks", f"{t}_normal_normal.json"); f = n["faces"][face]; P = np.array(f["place"], float); V[np.frombuffer(base64.b64decode(f["points"]), "<u2").astype(int)] += np.frombuffer(base64.b64decode(f["shift"]), "<i2").reshape(-1, 3) * n["unit"]
+    V, N = V @ P[:3, :3].T + P[:3, 3], M.unit(N @ P[:3, :3].T); low = np.flatnonzero(V[:, 1] < (P[:3, :3] @ np.array(chin) + P[:3, 3])[1] + .02); tree = cKDTree(V[low]); u = under(V[low], N[low], t, pieces); r = np.zeros(len(V), np.uint8); r[low] = u
+    for i, near in enumerate(tree.query_ball_point(V[low], .028)): r[low[i]] += u[i] and u[near].all()
+    return face, f"{t}/{o}", r
+
+def face(job):
+    name, names = job; g = Glb(J(HEADS, "faces", name + ".glb")); blocks, meta = {}, {}
+    for part, ex, p in parts(g):
+        if part == "Brows": meta["brows"] = strands(g, p, ex, blocks, "brows")[0]
+        else: meta[part.lower()] = solid(g, p, ex, bones_of(g, names), blocks, part.lower())
+        if part == "Eyes": v = g.g["bufferViews"][g.g["images"][g.g["textures"][g.g["materials"][p["material"]]["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"]]["bufferView"]]; meta["iris"] = irises(bytes(g.b[v["byteOffset"]:v["byteOffset"] + v["byteLength"]]))
+    necks = {}      # how this face sits on the nine bodies of each type
+    for t in TYPES:
+        for h in HEIGHTS:
+            for b in ("thin", "normal", "strong"):
+                n = load(HEADS, "necks", f"{t}_{h}_{b}.json"); f = n["faces"][name]; p = np.frombuffer(base64.b64decode(f["points"]), "<u2").astype(int); s = np.frombuffer(base64.b64decode(f["shift"]), "<i2").reshape(-1, 3) * n["unit"]; assert "neck/points" not in blocks or (blocks["neck/points"] == p).all()
+                blocks["neck/points"] = p; blocks[f"neck/{t}_{h}_{b}"] = fine(s, 65536); necks[f"{t}_{h}_{b}"] = np.array(f["place"]).T.ravel().tolist()      # column by column
+    return shelf(J(OUT, "heads", name + ".bin"), dict(meta, necks=necks), blocks)
+
+def style(job):
+    """Hair or beard for one face: strands, the shadow of their roots on the skin, and cords or rings that go along with the strands beside them."""
+    kind, name, f = job; g = Glb(J(HEADS, kind, name, f + ".glb")); blocks, meta, C = {}, dict(ties=[]), None; all_ = {n: (ex, p) for n, ex, p in parts(g)}
+    if "Strands" in all_: ex, p = all_["Strands"]; meta["strands"], C = strands(g, p, ex, blocks, "strands")
+    if "Roots" in all_:
+        ex, p = all_["Roots"]; a = p["attributes"]; c = g.read(a["COLOR_0"]); blocks |= {"roots/of": g.read(a["_BIND"])[:, 0].astype(int), "roots/uv": fine(g.read(a["TEXCOORD_0"]), 8192), "roots/c": fine(c if c.shape[1] == 4 else np.c_[c, np.ones(len(c))], 512), "roots/ix": turned(g.read(p["indices"])[:, 0].astype(int))}; meta["roots"] = dict(look=material(g, HEADS, p["material"]))
+    for n in ("Cord", "Ring"):
+        if n not in all_: continue
+        ex, p = all_[n]; k = f"tie{len(meta['ties'])}"; mesh(g, p, {}, None, blocks, k, 65536); V = g.read(p["attributes"]["POSITION"]).astype(float); many = ex["solid"]; near = np.full((len(V) // many, 24), -1)
+        for i in range(len(near)): d = np.linalg.norm(C - V[i * many:(i + 1) * many].mean(0), axis=1); o = np.argsort(d, kind="stable"); o = o[d[o] < .02][:24]; near[i, :len(o)] = o
+        blocks[f"{k}/near"] = near; meta["ties"].append(dict(many=many, look=material(g, HEADS, p["material"])))
+    return shelf(J(OUT, "heads", f"{kind}_{name}_{f}.bin"), meta, blocks)
+
+
+# ---------------------------------------------------------------- movements
+def moves(job):
+    """For one type and height and every set of weapons: skeleton and movements, without a body.  In the hands are empty things (a grain of dust) that the game exchanges for the weapons."""
+    t, h, loadouts = job; B = load(BODIES, "bodies.json"); rec = load(BODIES, "attacks", f"{t}_{h}.json"); holds = load(BODIES, "holds.json")["holds"][t][h]; src = Glb(J(BODIES, t + ".glb")).g["nodes"]; by = {n["name"]: n for n in src if "mesh" not in n}; T = B["types"][t]; out = []
+    at = np.array(T["joints"], float) + (np.array(T["shapes"][h], float) if h != "normal" else 0); names, up = B["bones"], B["parent"]; turn = []
+    for i, n in enumerate(names): q = np.array(by[n]["rotation"], float); turn.append(q if up[i] < 0 else M.mul(turn[up[i]], q))
+    for l in loadouts:
+        g = Glb.__new__(Glb); g.b = bytearray(); g.g = dict(asset=dict(version="2.0", generator="game-godot import_bodies"), **{k: [] for k in ("nodes", "meshes", "materials", "textures", "images", "samplers", "accessors", "bufferViews", "animations")}); nodes = g.g["nodes"]
+        for i, n in enumerate(names): p = at[i] if up[i] < 0 else M.rot(M.inv(turn[up[i]]), at[i] - at[up[i]]); nodes.append(dict(name=n, translation=p.tolist(), rotation=list(by[n]["rotation"]), children=[k for k, u in enumerate(up) if u == i]))
+        dust = lambda skin, shapes: dict(primitives=[dict(attributes=dict(POSITION=g.write(np.array([[0, 0, 0], [0, .0005, 0], [.0005, 0, 0]], np.float32), "VEC3", bounds=True), NORMAL=g.write(np.array([[0, 0, 1.]] * 3, np.float32), "VEC3"), TEXCOORD_0=g.write(np.array([[0, 0], [0, 1.], [1., 0]], np.float32), "VEC2"), **(dict(JOINTS_0=g.write(np.zeros((3, 4), np.uint8), "VEC4"), WEIGHTS_0=g.write(np.array([[1, 0, 0, 0.]] * 3, np.float32), "VEC4")) if skin else {})), indices=g.write(np.array([0, 1, 2], np.uint16)[:, None], "SCALAR"), **(dict(targets=[dict(POSITION=g.write(np.zeros((3, 3), np.float32) + .0001, "VEC3", bounds=True)) for _ in shapes]) if shapes else {}))], **(dict(extras=dict(targetNames=list(shapes)), weights=[0.] * len(shapes)) if shapes else {}))
+        inverse = np.stack([np.linalg.inv(matrix(turn[i], at[i])).T.ravel() for i in range(len(names))]).astype(np.float32); g.g["skins"] = [dict(inverseBindMatrices=g.write(inverse, "MAT4"), joints=list(range(len(names))), skeleton=0)]; g.g["meshes"].append(dust(True, ())); nodes.append(dict(name="Skin", mesh=0, skin=0)); root = [i for i, u in enumerate(up) if u < 0]
+        nodes.append(dict(name="Hero", children=[*root, len(nodes) - 1])); g.g["scenes"] = [dict(nodes=[len(nodes) - 1])]; g.g["scene"] = 0
+        does = sorted(k.split("/")[1] for k in rec["clips"] if k.split("/")[0] == l and k.split("/")[1] not in ("defend", "hit", "down", "rise")); card = dict(type=t, height=h, weapons=l, attacks=does, fps=rec["fps"], held=holds[l]["held"], clips={k: rec["clips"][f"{l}/{k}"] for k in [*does, "defend", "hit", "down", "rise"] if f"{l}/{k}" in rec["clips"]})
+        fig = M.Figure(nodes, card); first = fig.first; slots = []
+        for item, bone, hold in [(x["item"], x["bone"], x) for x in card["held"]] + ([("arrow", first["items"][1]["bone"], None)] if l == "bow" else []):
+            moving = ["drawn"] if item == "bow_long" else []; g.g["meshes"].append(dust(False, moving)); nodes.append(dict(name=item, mesh=len(g.g["meshes"]) - 1)); nodes.append(dict(name=f"slot_{item}", children=[len(nodes) - 1], **(IM.place(hold["rotation_xyzw"], hold["position"]) if hold else dict(scale=[HIDDEN] * 3))))
+            nodes[fig.ix[bone]]["children"].append(len(nodes) - 1); slots.append(dict(item=item, bone=bone, h=hold, node=len(nodes) - 1, mesh=len(nodes) - 2, moving=moving))
+        for n in nodes:
+            if not n.get("children", 1): del n["children"]
+        said, checks, idle = IM.movements(g, fig, card, range(len(names)), slots)
+        for i in range(len(names)): nodes[i] |= IM.place(idle.rot[i][0], idle.pos[i][0])
+        points = dict(shoot=dict(bone="hand_l", at=[0, 0, 0])) if l == "bow" else {}
+        if l == "staff": e = first["items"][0]; r = round(first["hit"][0] * first["fps"]); points["shoot"] = dict(bone="hand_r", at=[round(float(x), 4) for x in M.rot(e["place"][r, 3:], np.array([0, .75, 0])) + e["place"][r, :3]])
+        name = f"{t}_{h}_{l}"; size = g.save(J(OUT, "moves", name, name + ".glb"))
+        with open(J(OUT, "moves", name, name + ".json"), "w", encoding="utf8", newline="\n") as f: json.dump(dict(animations=said, points=points, legs=round(fig.legs, 6), pelvis=np.round(np.asarray(fig_rest(nodes, names, up, at, turn)), 6).tolist(), held=[dict(item=s["item"], shape=(s["h"] or {}).get("shape", {})) for s in slots]), f, indent=1)
+        out.append((name, size, checks))
+    return out
+
+def fig_rest(nodes, names, up, at, turn):
+    """Where the hips are in the plain stance, seen from the bone above: the movements are told from there."""
+    i = names.index("pelvis"); return M.rot(M.inv(turn[up[i]]), at[i] - at[up[i]])
+
+def matrix(q, p): m = np.eye(4); m[:3, :3] = np.stack([M.rot(q, v) for v in np.eye(3)], 1); m[:3, 3] = p; return m
+
+
+# ---------------------------------------------------------------- what there is
+def card(G, B, L, W):
+    sets = sorted({s for s, _ in CLASSES.values()}); more = load(BODIES, "attacks", "skin.json"); on = lambda s, t: [k for k in G["sets"][s]["wears"][t] if t in G["pieces"][k]["types"] and G["items"][G["pieces"][k]["item"]]["slot"] not in OFF]
+    outfits = {s: {t: dict(pieces=on(s, t), skin=more[t][s]) for t in TYPES} for s in sets} | {"": {t: dict(pieces=["plain_shirt", "plain_hose"]) for t in TYPES}}; pieces = {}
+    for s in sets:
+        for t in TYPES:
+            for k in outfits[s][t]["pieces"]: x = G["pieces"][k]; y = x["types"][t]; e = pieces.setdefault(k, dict(slot=G["items"][x["item"]]["slot"], types={})); e["types"][t] = dict(hides=y["hides"], covers={a: b for a, b in y.get("covers", {}).items()})
+    for part, k in PLAIN.items(): x = G["pieces"][k]; pieces["plain_" + part] = dict(slot=G["items"][x["item"]]["slot"], types={t: dict(hides=x["types"][t]["hides"], covers={}) for t in TYPES})
+    turns = {t: {n["name"]: n["rotation"] for n in Glb(J(BODIES, t + ".glb")).g["nodes"] if "mesh" not in n and "rotation" in n} for t in TYPES}
+    return dict(version=1, bones=B["bones"], parent=B["parent"], types={t: dict(joints=B["types"][t]["joints"], shapes=B["types"][t]["shapes"], sizes=B["types"][t]["sizes"], turns=[turns[t][b] for b in B["bones"]]) for t in TYPES},
+                faces={k: {a: f[a] for a in ("name", "beards", "size", "centre", "chin", "eyes")} for k, f in L["faces"].items()}, sliders=L["sliders"], hair={k: dict(name=x["name"], faces=list(x["files"])) for k, x in L["hair"].items()}, beards={k: dict(name=x["name"], faces=list(x["files"])) for k, x in L["beards"].items()}, colours=L["colours"],
+                classes={k: dict(outfit=o, weapons=w) for k, (o, w) in CLASSES.items()}, outfits=outfits, pieces=pieces)
+
+
+def main():
+    a = sys.argv[1:]; only = a[a.index("--only") + 1] if "--only" in a else ""
+    if not os.path.isdir(BODIES): sys.exit("workshop-3d/ is not here.  It is too large for Git; see workshop-3d/MOVED.md or ask for a copy.")
+    G, B, L, W = load(BODIES, "gear.json"), load(BODIES, "bodies.json"), load(HEADS, "heads.json"), load(BODIES, "holds.json"); names = B["bones"]; os.makedirs(OUT, exist_ok=True); c = card(G, B, L, W)
+    for d in [d for d in ("shapes", "heads", "held", "pictures", "styles") if only != "moves"] + (["moves"] if only != "shapes" else []): shutil.rmtree(J(OUT, d), ignore_errors=True)
+    loadouts = sorted({w for _, w in CLASSES.values()}); items = sorted({i for l in loadouts for i in W["loadouts"][l]["items"]} | {"arrow"}); MB = lambda x: f"{sum(x) / 1e6:.0f} MB"
+    with cf.ProcessPoolExecutor(max(2, min(20, (os.cpu_count() or 4) * 3 // 4))) as pool:
+        if only != "moves":
+            jobs = sorted({(t, k) for o in c["outfits"].values() for t, x in o.items() for k in x["pieces"] if not k.startswith("plain_")}); r = [pool.map(cloth, [(t, k, names) for t, k in jobs], chunksize=2), pool.map(plain, [(t, names, B["types"][t]["joints"][names.index("neck_01")]) for t in TYPES]), pool.map(body, [(t, names) for t in TYPES]), pool.map(weapon, items), pool.map(face, [(f, names) for f in L["faces"]]), pool.map(style, [(kind, k, f) for kind in ("hair", "beards") for k, x in L[kind].items() for f in x["files"]])]
+            for title, x in zip(("clothes", "shirt and hose", "bodies", "weapons", "faces", "hair and beards"), r): x = list(x); print(f"{title}: {len(x)} files, {MB(x)}", flush=True)
+            os.makedirs(J(OUT, "styles"), exist_ok=True)
+            for f, x in L["faces"].items(): shutil.copyfile(J(HEADS, x["img"]), J(OUT, "styles", f"face_{f}.png"))
+            for kind in ("hair", "beards"):
+                for k, x in L[kind].items():
+                    for f, p in x["img"].items(): shutil.copyfile(J(HEADS, p), J(OUT, "styles", f"{kind}_{k}_{f}.png"))
+            r = {f: {} for f in L["faces"]}
+            for f, k, x in pool.map(collar, sorted(((f, t, o, x["pieces"], L["faces"][f]["chin"]) for f in L["faces"] for o, y in c["outfits"].items() for t, x in y.items()), key=lambda x: (x[1], x[2]))): r[f][k] = x
+            for f, x in r.items(): shelf(J(OUT, "heads", f"collars_{f}.bin"), {}, x)
+            p = glob.glob(J(OUT, "pictures", "*")); print(f"pictures: {len(p)}, {MB(map(os.path.getsize, p))} as files", flush=True)
+        if only != "shapes":
+            r = [y for x in pool.map(moves, [(t, h, [l]) for t in TYPES for h in HEIGHTS for l in loadouts]) for y in x]; print(f"movements: {len(r)} files, {MB(y[1] for y in r)}"); far = [f"{n}: {', '.join(k)}" for n, _, k in r if k]
+            if far: print("CHECK weapons far from the hand:", "; ".join(far))
+        for o, t, b in pool.map(covered, [(o, t, x["pieces"]) for o, y in c["outfits"].items() for t, x in y.items()]): c["outfits"][o][t]["press"] = b
+    made = hashlib.md5()      # finished heroes in user:// are made anew when anything here has changed
+    for f in sorted(glob.glob(J(OUT, "shapes", "*", "*.bin")) + glob.glob(J(OUT, "heads", "*.bin"))): made.update(open(f, "rb").read())
+    made.update(json.dumps(c, sort_keys=True).encode())
+    c["version"] = made.hexdigest()[:12]
+    with open(J(OUT, "heroes.json"), "w", encoding="utf8", newline="\n") as f: json.dump(c, f, separators=(",", ":"), ensure_ascii=False)
+    if "--no-godot" in a: return
+    exe = IM.godot()
+    if not exe: sys.exit("Godot was not found.  Set GODOT to its .exe, then: godot --headless --path game-godot --import")
+    r = subprocess.run([exe, "--headless", "--path", GAME, "--import"], capture_output=True, text=True, encoding="utf8", errors="replace"); bad = [l for l in (r.stdout + r.stderr).splitlines() if re.search("error|fail", l, re.I)]; print("Godot has read everything" if not bad and r.returncode == 0 else "Godot: " + "\n".join(bad[:20]))
+
+
+if __name__ == "__main__": main()

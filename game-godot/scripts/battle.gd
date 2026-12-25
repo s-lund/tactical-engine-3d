@@ -44,6 +44,7 @@ var _skipped := ""
 
 func _init() -> void:
 	add_child(stage)
+	Stage.on_map = stage
 	land = Land.new(stage)
 	add_child(land)
 	marks = Marks.new(land)

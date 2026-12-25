@@ -1,6 +1,6 @@
 extends Node
 ## How long a frame takes with 13 figures in 3D on the map of a fight.  Needs a visible window:
-##   godot --path game-godot res://tests/speed.tscn -- [--size 2560x1440] [--drawn] [--walk] [--state file.json] [--time rain] [--times 4] [--without actors|scenery|ground|shadow|finish|msaa]
+##   godot --path game-godot res://tests/speed.tscn -- [--size 2560x1440] [--drawn] [--heroes] [--walk] [--state file.json] [--time rain] [--times 4] [--without actors|scenery|ground|shadow|finish|msaa]
 const KINDS := ["fighter", "mage", "cleric", "elf_rogue", "goblin_shaman", "goblin_club_shield", "goblin_spear", "goblin_club_shield", "orc_warrior", "troll", "ranger", "barbarian", "wild_shape_wolf"]
 const THINGS := [["round_shrub", 5, 14, 1], ["thorny_hedge", 13, 8, 1], ["mossy_cobble", 3, 12, 1], ["cracked_menhir", 11, 12, 1], ["huge_boulder", 4, 7, 2], ["oak_tree", 7, 9, 2], ["birch_tree", 4, 10, 1], ["pine_tree", 10, 10, 1], ["dead_scrub", 11, 11, 1]]
 var battle := Battle.new()
@@ -9,6 +9,7 @@ var n := 0
 var began := 0
 
 func _ready() -> void:
+	HeroShape.folder = "user://figures_of_tests"
 	seed(3)
 	var args := Cli.read()
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
@@ -18,6 +19,10 @@ func _ready() -> void:
 	var without: PackedStringArray = args.get("without", "").split(",")
 	if not "actors" in without:
 		for i in KINDS.size(): units.append({id = "u%d" % i, name = KINDS[i], kind = KINDS[i], controller = "ai" if i > 3 else "player", position = {x = 2 + i % 5 * 2.0, y = 2 + i / 5 * 3.0}, facing = ["S", "E", "N", "W"][i % 4], hp = 10, hp_max = 10, armor_class = 12, action_available = true, bonus_available = true})
+		if args.has("heroes"):      # the four players with bodies of their own
+			Roster.learn(range(4).map(func(k: int) -> Dictionary:
+				units[k].kind = "fighter"
+				return {id = "u%d" % k, kind = "fighter", species_id = ["human", "elf", "dwarf", "human"][k], class_id = ["fighter", "ranger", "barbarian", "wizard"][k], look = HeroLook.start(["human", "elf", "dwarf", "human"][k], ["male", "female", "dwarf", "female"][k])}))
 	if not "scenery" in without:
 		for t: Array in THINGS: units.append({id = t[0], name = t[0], kind = t[0], controller = "scenery", position = {x = t[1], y = t[2]}, facing = "S", hp = 1, hp_max = 1, footprint_w = t[3], footprint_h = t[3], armor_class = 1})
 	add_child(battle)

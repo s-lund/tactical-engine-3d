@@ -65,7 +65,7 @@ func _put(text: String, x: float, y: float, wide: float, size_: int, colour: Col
 	p.max_lines_visible = most
 	p.text_overrun_behavior = TextServer.OVERRUN_TRIM_WORD_ELLIPSIS
 	p.break_flags = TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE | TextServer.BREAK_MANDATORY
-	p.add_string(text, font if font else Ui.plain(), size_)
+	p.add_string(Metric.of(text), font if font else Ui.plain(), size_)
 	_lines.append({p = p, at = Vector2(x, y), c = colour})
 	return y + p.get_size().y
 

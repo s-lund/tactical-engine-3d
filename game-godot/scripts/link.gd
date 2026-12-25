@@ -146,6 +146,15 @@ func begin(how := "encounter=attacking&approach=S") -> bool:
 	_newly = false
 	return good
 
+## Begins a scenario with the player's own heroes.  Answers why it does not work, or "".
+func start(scenario: String, heroes: Array) -> String:
+	var a := await ask(HTTPClient.METHOD_POST, "/game/start", {scenario_id = scenario, party_ids = heroes})
+	if not a.ok: return a.error if a.error else "Could not start"
+	_newly = true
+	take(a.data)
+	_newly = false
+	return ""
+
 static func playback_of(s: Dictionary) -> Dictionary:
 	if s.get("playback") is Dictionary: return s.playback
 	if s.get("move_playback") is Dictionary: return (s.move_playback as Dictionary).merged({kind = "move"})

@@ -1,0 +1,335 @@
+class_name LookPage extends RefCounted
+## The step after the species: body, face, hair and colors of the hero, with the figure beside it.  What there is to choose is in hero_look.gd; the look is kept in the draft of the hero.
+const LEFT := 420.0
+const RIGHT := Creator.WIDE - LEFT - 24
+const TABS := [["body", "Body"], ["face", "Face"], ["hair", "Hair"], ["colours", "Colors"]]
+const MOST := 80      ## steps back
+var creator: Creator
+var tab := "body"
+var stand: HeroStand
+var _before: Array[Dictionary] = []
+var _last := ""      # what was changed last, and when: a slider that is being moved is one step
+var _when := 0
+var _undo: Button
+
+func _init(creator_: Creator) -> void: creator = creator_
+
+func look() -> Dictionary: return creator.d.draft.look
+func species() -> String: return creator.d.draft.species_id
+
+## The sheet is about to be cleared: the figure stays.
+func rescue() -> void: if stand and stand.get_parent(): stand.get_parent().remove_child(stand)
+func leave() -> void:
+	rescue()
+	if stand: stand.queue_free()
+	stand = null
+	_before.clear()
+	_last = ""
+	Shelf.forget()
+
+func draw(v: Container) -> void:
+	if stand == null:
+		stand = HeroStand.new()
+		stand.undo.connect(back)
+		stand.near_to = 1.0 if tab in ["face", "hair"] else 0.0
+		stand.near = stand.near_to
+	var two := Ui.row(24)
+	two.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(two)
+	var left := Ui.column(8)
+	left.custom_minimum_size.x = LEFT
+	stand.custom_minimum_size = Vector2(LEFT, 560)
+	stand.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_child(stand)
+	var line := Ui.row(8)
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	for b: Array in [["⟲", "LookLeft", func() -> void: stand.turn(-.6), "Turn left"], ["⟳", "LookRight", func() -> void: stand.turn(.6), "Turn right"], ["Whole figure", "LookWhole", func() -> void: stand.near_to = 0, ""], ["Head", "LookHead", func() -> void: stand.near_to = 1, ""]]:
+		var x := Ui.button(b[0], b[1], b[2], "small", b[3])
+		x.set_meta("group", "stand")
+		if b[3]: x.add_theme_font_size_override("font_size", 26)
+		line.add_child(x)
+	left.add_child(line)
+	var how := Ui.words("Drag to turn, or press Q and E. Scroll to move closer.", LEFT, 16, Creator.NOTE)
+	how.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	left.add_child(how)
+	two.add_child(left)
+	var right := Ui.column(12)
+	right.custom_minimum_size.x = RIGHT
+	two.add_child(right)
+	if not creator.d.draft.get("look") is Dictionary:
+		right.add_child(Ui.words(("On the map, this species keeps the figure of its portrait." if HeroLook.card() else "This copy of the game has no bodies to choose from. On the map, your hero has the figure of the portrait.") + " You choose the portrait on the Confirm step.", RIGHT, 20, Color("#E2D6BC")))
+		line.get_child(3).visible = false
+		_show_portrait()
+		return
+	stand.modulate.a = 1
+	stand.show_look(look())
+	var tabs := Ui.row(8)
+	tabs.accessibility_name = "Part"
+	for t: Array in TABS:
+		var b := Ui.choice(t[1], "Look_" + t[0], t[0] == tab, func() -> void:
+			tab = t[0]
+			if tab in ["face", "hair"]: stand.near_to = 1
+			elif tab == "body": stand.near_to = 0
+			creator.menus.draw())
+		_as_choice(b, t[0] == tab, "look_tabs", t[0])
+		if t[0] == tab: b.set_meta("home", true)
+		b.custom_minimum_size = Vector2(110, 44)
+		b.add_theme_font_size_override("font_size", 20)
+		tabs.add_child(b)
+	right.add_child(tabs)
+	var page := Ui.column(12)
+	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right.add_child(page)
+	call("_" + tab, page)
+	var end := Ui.row(8, true)
+	end.custom_minimum_size.x = RIGHT
+	var part: String = TABS.filter(func(t: Array) -> bool: return t[0] == tab)[0][1]
+	end.add_child(Ui.button("Random " + part.to_lower(), "LookChance", func() -> void: change(HeroLook.chance(look(), tab, species())), "small"))
+	end.add_child(Ui.button("Random everything", "LookChanceAll", func() -> void:
+		var l := HeroLook.start(species(), HeroLook.bodies(species()).pick_random())
+		for t: Array in TABS: l = HeroLook.chance(l, t[0], species())
+		change(l), "small"))
+	if tab == "face": end.add_child(Ui.button("Reset face", "LookReset", func() -> void: change(look().merged({sliders = HeroLook.ELF.duplicate() if species() == "elf" else {}}, true)), "small"))
+	_undo = Ui.button("Undo", "LookUndo", back, "small")
+	_undo.tooltip_text = "Ctrl+Z"
+	_undo.disabled = _before.is_empty()
+	end.add_child(_undo)
+	right.add_child(end)
+
+## Which portrait is chosen, or would be suggested for the hero as it is now, the server knows.
+func _show_portrait() -> void:
+	stand.modulate.a = 0.0 if stand.actor == null or stand.actor is HeroModel else 1.0
+	var a := await creator.menus.link.ask(HTTPClient.METHOD_POST, "/characters/preview", creator.d.hero(), 10)
+	if stand == null or not stand.is_inside_tree() or creator.d.draft.get("look") is Dictionary: return
+	if not a.ok or not Kinds.models.has(a.data.record.kind): return
+	stand.show_kind(a.data.record.kind)
+	stand.near_to = 0
+	stand.modulate.a = 1
+
+# ---------------------------------------------------------------- changes
+func _remember(what: String) -> void:
+	var now := Time.get_ticks_msec()
+	if what == "" or what != _last or now - _when > 1200:
+		_before.append(look().duplicate(true))
+		if _before.size() > MOST: _before.pop_front()
+	_last = what
+	_when = now
+	if is_instance_valid(_undo): _undo.disabled = false
+
+func _take(l: Dictionary) -> void:
+	creator.d.patch({look = l})
+	stand.show_look(l)
+	creator.menus.keep()
+
+## Another choice: the page is drawn anew.
+func change(l: Dictionary) -> void:
+	_remember("")
+	_take(l)
+	creator.menus.draw()
+
+## A slider or a color that is being moved.
+func move(what: String, l: Dictionary) -> void:
+	_remember(what)
+	_take(l)
+
+func back() -> void:
+	if _before.is_empty(): return
+	_last = ""
+	_take(_before.pop_back())
+	creator.menus.draw()
+
+func _with(k: String, to: Variant) -> Dictionary: return look().merged({k: to}, true)
+
+# ---------------------------------------------------------------- the pages
+static func _as_choice(b: BaseButton, on: bool, group: String, id: Variant) -> void:
+	b.toggle_mode = true
+	b.set_pressed_no_signal(on)
+	b.toggled.connect(func(_x: bool) -> void: b.set_pressed_no_signal(on))
+	b.set_meta("group", group)
+	b.set_meta("pick", id)
+	b.set_meta("on", on)
+
+func _title(into: Container, text: String) -> void: into.add_child(Ui.label(text, 20, Ui.ACCENT, Ui.strong()))
+
+func _pick(into: Container, title: String, group: String, all: Dictionary, now: Variant, choose: Callable) -> void:
+	_title(into, title)
+	var line := Ui.row(8, true)
+	line.accessibility_name = title
+	line.custom_minimum_size.x = RIGHT
+	for id: String in all:
+		var b := Ui.choice(all[id], "Pick_%s_%s" % [group, id], id == now, func() -> void: if id != now: choose.call(id))
+		_as_choice(b, id == now, group, id)
+		b.custom_minimum_size = Vector2(110, 44)
+		b.add_theme_font_size_override("font_size", 19)
+		line.add_child(b)
+	into.add_child(line)
+
+## A slider with its name before it, and behind it which way it was moved.
+func _slide(id: String, title: String, lo: String, hi: String, now: float, least: float, says: Callable, moved: Callable, wide: float, group: String) -> Control:
+	var line := Ui.row(8)
+	var l := Ui.label(title, 18, Ui.TEXT)
+	l.custom_minimum_size.x = 104
+	line.add_child(l)
+	var s := HSlider.new()
+	s.name = "Slide_" + id
+	s.min_value = least
+	s.max_value = 1
+	s.step = .02
+	s.value = now
+	s.scrollable = false
+	s.custom_minimum_size = Vector2(wide - 104 - 84 - 16, 30)
+	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	s.accessibility_name = "%s, from %s to %s" % [title, lo, hi]
+	s.tooltip_text = "%s – %s" % [lo, hi]
+	s.set_meta("group", group)
+	var word := Ui.label(says.call(now), 16, Creator.NOTE)
+	word.custom_minimum_size.x = 84
+	s.value_changed.connect(func(x: float) -> void:
+		if absf(x) < .035 and x != 0:
+			s.value = 0      # the middle is easy to find again
+			return
+		word.text = says.call(x)
+		moved.call(x))
+	s.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.double_click and e.button_index == MOUSE_BUTTON_LEFT:
+			s.accept_event()
+			s.set_value.call_deferred(0)
+		elif e is InputEventKey and e.pressed and e.keycode in [KEY_LEFT, KEY_RIGHT]:
+			s.accept_event()
+			s.value = snappedf(s.value + (.1 if e.keycode == KEY_RIGHT else -.1), .1))
+	line.add_child(s)
+	line.add_child(word)
+	return line
+
+static func _word(lo: String, hi: String) -> Callable: return func(x: float) -> String: return "" if absf(x) < .01 else hi if x > 0 else lo
+
+func _body(v: Container) -> void:
+	var names := {}
+	for b: String in HeroLook.bodies(species()): names[b] = HeroLook.card().faces[b].name
+	if names.size() > 1: _pick(v, "Body", "look_body", names, look().body, func(id: String) -> void: change(HeroLook.other_body(look(), species(), id)))
+	_title(v, "Size")
+	v.add_child(_slide("height", "Height", "short", "tall", look().height, -1, func(x: float) -> String: return "%d cm" % HeroLook.centimetres(_with("height", x)), func(x: float) -> void: move("height", _with("height", x)), 560, "look_size"))
+	v.add_child(_slide("build", "Build", "slender", "strong", look().build, -1, _word("slender", "strong"), func(x: float) -> void: move("build", _with("build", x)), 560, "look_size"))
+	v.add_child(Ui.words("Height and build do not change your stats.", RIGHT, 18, Creator.NOTE))
+
+func _face(v: Container) -> void:
+	var c := HeroLook.card()
+	var names := {}
+	for f: String in c.faces: names[f] = c.faces[f].name
+	_pick(v, "Face", "look_face", names, look().face, func(id: String) -> void: change(HeroLook.clean(_with("face", id))))
+	var two := Ui.row(24)
+	v.add_child(two)
+	var columns := [Ui.column(1), Ui.column(1)]
+	for x: Control in columns: two.add_child(x)
+	var group := ""
+	for k: String in c.sliders:
+		var s: Dictionary = c.sliders[k]
+		var into: Container = columns[0 if s.group in ["Face", "Eyes and brows"] else 1]
+		if s.group != group:
+			group = s.group
+			into.add_child(Ui.label(group, 18, Ui.ACCENT, Ui.strong()))
+		into.add_child(_slide(k, s.name, s.lo, s.hi, look().sliders.get(k, 0.0), 0 if s.get("one_way") else -1, _word(s.lo, s.hi), func(x: float) -> void:
+			var all: Dictionary = look().sliders.duplicate()
+			if x: all[k] = x
+			else: all.erase(k)
+			move(k, _with("sliders", all)), (RIGHT - 24) / 2, "slide_" + group.to_snake_case()))      # Tab goes from one part of the face to the next
+
+func _hair(v: Container) -> void:
+	var c := HeroLook.card()
+	for part: Array in [["Hair", "hair", c.hair, "hair"], ["Beard", "beard", c.beards, "beards"]]:
+		_title(v, part[0])
+		if part[1] == "beard" and not c.faces[look().face].beards:
+			v.add_child(Ui.words("There is no beard for this face.", RIGHT, 18, Creator.NOTE))
+			continue
+		var grid := GridContainer.new()
+		grid.columns = 7
+		grid.accessibility_name = part[0]
+		for k: String in ["h_separation", "v_separation"]: grid.add_theme_constant_override(k, 6)
+		var now: Variant = look().get(part[1])
+		for id: Variant in [null] + part[2].keys():
+			var b := Style.new("None" if id == null else part[2][id].name, null if id == null else load("res://heroes/styles/%s_%s_%s.png" % [part[3], id, look().face]), id == now, func() -> void: if id != now: change(_with(part[1], id)))
+			b.name = "Pick_look_%s_%s" % [part[1], id if id else "none"]
+			_as_choice(b, id == now, "look_" + part[1], id)
+			grid.add_child(b)
+		v.add_child(grid)
+
+func _colours(v: Container) -> void:
+	var hair := {}
+	for k: String in HeroLook.card().colours: hair[(k.left(1).to_upper() + k.substr(1)).replace("Grey", "Gray")] = HeroLook.card().colours[k]
+	for part: Array in [["Skin", "skin", HeroLook.SKINS], ["Eyes", "eyes", HeroLook.EYES], ["Hair", "hair_colour", hair]]:
+		var now: String = look()[part[1]]
+		_title(v, part[0])
+		var line := Ui.row(8, true)
+		line.accessibility_name = part[0]
+		line.custom_minimum_size.x = RIGHT
+		for n: String in part[2]:
+			var on: bool = part[2][n] == now
+			var b := Swatch.new(n, Color(part[2][n]), on, func() -> void: if not on: change(_with(part[1], part[2][n])))
+			b.name = "Pick_look_%s_%s" % [part[1], n.to_snake_case()]
+			_as_choice(b, on, "look_" + part[1], part[2][n])
+			line.add_child(b)
+		var own := ColorPickerButton.new()
+		own.name = "Own_" + part[1]
+		own.color = Color(now)
+		own.edit_alpha = false
+		own.custom_minimum_size = Vector2(96, 48)
+		own.accessibility_name = "%s: own color" % part[0]
+		own.tooltip_text = "Own color"
+		own.set_meta("group", "look_" + part[1])
+		own.set_meta("on", not now in part[2].values())
+		var p := own.get_picker()
+		for k: String in ["sampler_visible", "presets_visible", "color_modes_visible", "sliders_visible", "can_add_swatches"]: p.set(k, false)
+		var name_ := Ui.label("", 17, Creator.NOTE)
+		var write := func(c: String) -> void: name_.text = HeroLook.named(part[2], c)
+		own.color_changed.connect(func(c: Color) -> void:
+			move(part[1], _with(part[1], "#" + c.to_html(false)))
+			write.call("#" + c.to_html(false)))
+		own.popup_closed.connect(func() -> void: if look()[part[1]] != now: creator.menus.draw.call_deferred())      # not while the window is closing
+		line.add_child(own)
+		v.add_child(line)
+		write.call(now)
+		v.add_child(name_)
+
+## A way to wear hair or beard, with its picture.
+class Style extends Button:
+	var label: String
+	var picture: Texture2D
+	var on: bool
+	func _init(label_: String, picture_: Texture2D, on_: bool, press: Callable) -> void:
+		label = label_
+		picture = picture_
+		on = on_
+		accessibility_name = label
+		tooltip_text = label
+		custom_minimum_size = Vector2(99, 122)
+		pressed.connect(press)
+		for k: String in ["normal", "hover", "pressed"]: add_theme_stylebox_override(k, Ui.box(Color("#3B2A13") if on else Color("#181410") if k == "normal" else Color("#2A2119"), Ui.ACCENT if on else Color("#4A3D2F") if k == "normal" else Color("#8D7348"), 0))
+	func _draw() -> void:
+		if picture: draw_texture_rect(picture, Rect2(9, 4, size.x - 18, size.x - 18), false)
+		else:
+			var m := Vector2(size.x / 2, size.x / 2 - 5)
+			draw_arc(m, 20, 0, TAU, 48, Ui.DIM, 3, true)
+			draw_line(m + Vector2(14, -14), m + Vector2(-14, 14), Ui.DIM, 3, true)
+		var p := TextParagraph.new()
+		p.width = size.x - 6
+		p.max_lines_visible = 2
+		p.text_overrun_behavior = TextServer.OVERRUN_TRIM_WORD_ELLIPSIS
+		p.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		p.line_spacing = -4
+		p.add_string(label, Ui.strong() if on else Ui.plain(), 14)
+		p.draw(get_canvas_item(), Vector2(3, size.x - 14 + (36 - minf(p.get_size().y, 36)) / 2), Color("#F4E6C6") if on else Color("#C5B291"))
+
+class Swatch extends Button:
+	var colour: Color
+	var on: bool
+	func _init(label: String, colour_: Color, on_: bool, press: Callable) -> void:
+		colour = colour_
+		on = on_
+		accessibility_name = label
+		tooltip_text = label
+		custom_minimum_size = Vector2(48, 48)
+		pressed.connect(press)
+		for k: String in ["normal", "hover", "pressed"]: add_theme_stylebox_override(k, Ui.box(Color("#181410"), Ui.ACCENT if on else Color("#4A3D2F") if k == "normal" else Color("#8D7348"), 0))
+	func _draw() -> void:
+		draw_rect(Rect2(6, 6, size.x - 12, size.y - 12), colour)
+		if on: draw_rect(Rect2(3, 3, size.x - 6, size.y - 6), Ui.ACCENT, false, 2)

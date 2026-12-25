@@ -1,5 +1,5 @@
 class_name Corner extends Part
-## Top left: sound, less movement and help (AudioControls.tsx, HelpOverlay.tsx), and whom the player is looking at (the inspector in BattleHUD.tsx).
+## Top left: what is being played, sound, less movement, help and the way to the menu (AudioControls.tsx, HelpOverlay.tsx), and whom the player is looking at (the inspector); all as in BattleHUD.tsx.
 var _tools: Part
 var _who: Part
 var _more: Part      ## volumes
@@ -13,7 +13,7 @@ func _init(hud_: Hud, name_: String) -> void:
 	var v := Ui.column(6)
 	add_child(v)
 	_tools = Part.new(hud, "Tools")
-	_more = Part.new(hud, "Volumes")
+	_more = Part.new(hud, "Volumes", "Audio and motion preferences")
 	_who = Part.new(hud, "Inspector")
 	_below.mouse_filter = MOUSE_FILTER_IGNORE
 	for p: Part in [_tools, _more, _who]:
@@ -23,7 +23,7 @@ func _init(hud_: Hud, name_: String) -> void:
 	visible = true
 
 func show_state(s: Dictionary) -> void:
-	_tools.build(["tools"], _build_tools)
+	_tools.build([title(s)], _build_tools.bind(title(s)))
 	_show_volumes()
 	var u := Clicks.unit(s, battle.inspected) if battle.inspected else {}
 	var f: Figure = battle.figures.get(u.get("id", ""))
@@ -35,11 +35,22 @@ func step() -> void:
 	_below.visible = meets
 	_below.custom_minimum_size.y = maxf(0, hud.top.position.y + hud.order.size.y - position.y - _tools.size.y - 4) if meets else 0.0
 
-func _build_tools() -> void:
+## As app/page.tsx names it; the campaign follows with step 7.
+static func title(s: Dictionary) -> String:
+	if not s.get("world") is Dictionary: return "Player team sandbox"
+	return s.world.title if s.world.get("title") else "Adventure"
+
+func _build_tools(title_: String) -> void:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", Ui.box(Ui.PANEL, Ui.BORDER, 9, 8))
+	var all := Ui.column(6)
+	p.add_child(all)
+	var t := Ui.words(title_, 208, 18, Color("#E2D6BC"))
+	t.name = "Title"
+	t.add_theme_font_override("font", Ui.display())
+	all.add_child(t)
 	var row := Ui.row(6)
-	p.add_child(row)
+	all.add_child(row)
 	_mute = Ui.button("", "Mute", func() -> void:
 		Settings.muted = not Settings.muted
 		Settings.write()
@@ -55,6 +66,13 @@ func _build_tools() -> void:
 	help.tooltip_text = "Combat help & shortcuts"
 	help.custom_minimum_size = Vector2(38, 34)
 	row.add_child(help)
+	var gap := Control.new()
+	gap.size_flags_horizontal = SIZE_EXPAND_FILL
+	gap.mouse_filter = MOUSE_FILTER_IGNORE
+	row.add_child(gap)
+	var menu := Ui.button("Menu", "Menu", func() -> void: if not battle.acting: hud.menu.emit(), "small")      # like the browser version: not while something moves
+	menu.custom_minimum_size.y = 34
+	row.add_child(menu)
 	_tools.add_child(p)
 	_paint_mute()
 

@@ -5,8 +5,10 @@ var battle: Battle
 var _shows: Variant = null
 var _waits: Array[Array] = []      ## [button, may be used when nobody acts]
 
-func _init(hud_: Hud, name_: String) -> void:
+## says: what a screen reader calls it, as in the browser version.
+func _init(hud_: Hud, name_: String, says := "") -> void:
 	hud = hud_
+	accessibility_name = says
 	battle = hud.battle
 	name = name_
 	mouse_filter = MOUSE_FILTER_IGNORE

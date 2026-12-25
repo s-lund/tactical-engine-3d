@@ -11,6 +11,7 @@ const TIMES := {      # dusk and night as in map-visualizer/lib/look.config.ts, 
 	rain = {key = ["#b9c0c4", 2.6, 250, 45], sky = ["#5d6f7c", "#282622", 1.5], own = Vector3(.25, .27, .285), room = .36, lamp = 1.2, back = "#0a0c0d", saturation = .98},
 	sea = {key = ["#6fb3b0", 2.3, 235, 62], sky = ["#2f6a70", "#0f2a2a", 1.7], own = Vector3(.13, .235, .245), room = .3, lamp = 1.2, back = "#04100f", corners = .45},
 }
+static var on_map: Stage      ## the one of the fight
 var camera := Camera3D.new()
 var sun := DirectionalLight3D.new()
 var world := WorldEnvironment.new()

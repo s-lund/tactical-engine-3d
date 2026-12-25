@@ -33,6 +33,12 @@ func start(args: Dictionary) -> void:
 	else: data = ProjectSettings.globalize_path("res://").path_join("../engine-backend/data").simplify_path()
 	_run()
 
+## After it could not start: the player asks for another try.
+func again() -> void:
+	_tries = 0
+	if data: _run()
+	else: ready_at.emit(url)      # a server of somebody else, that may be there by now
+
 func _run() -> void:
 	var own := ProjectSettings.globalize_path("user://server")
 	DirAccess.make_dir_recursive_absolute(own)

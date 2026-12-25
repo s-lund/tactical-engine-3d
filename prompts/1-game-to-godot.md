@@ -84,13 +84,14 @@ Tell me if one of them turns out to be wrong. Do not change it silently.
 | `workshop-3d/battle-map/README.md`, then `map.js`, `hero.js`, `drawing.js`, `ground.js`, `scenery.js`, `look.js` | The demo. It already solves sprites beside 3D, walking, outline and light, for three.js |
 | `workshop-3d/library/README.md`, `workshop-3d/attacks/README.md` | The models and movements, and how they are used in Godot |
 | `workshop-3d/attacks/godot/attacks.gd`, `workshop-3d/.claude/skills/weapon-holds/assets/godot/weapon_hold.gd` | Godot scripts that exist and were tested in 4.7.2 |
-| `workshop-3d/character-creator/README.md`, `workshop-3d/bodies/README.md`, `workshop-3d/heads/README.md` | Only for step 8: heroes with a body, face and gear of their own |
+| `workshop-3d/character-creator/README.md`, `workshop-3d/bodies/README.md`, `workshop-3d/heads/README.md` | For step 5, part B, and step 8: heroes with a body, face and gear of their own |
 
 Look at the demo as well: `workshop-3d/battle-map/start.cmd`, then http://127.0.0.1:8152/
 
 ## Facts, checked on 25 December 2026
 
 **Size and view**
+- **Players read metric** (owner's decision, 25 December 2026): meters, kilometers, kilograms, liters, with American spelling. Only the Godot version converts, when it shows a text (`game-godot/scripts/metric.gd`); rules, server and the browser version stay as they are.
 - A tile is 1.5 units wide, and the models are in metres. A tile is 5 feet, so 1 unit = 1 metre and nothing needs scaling. Heights in feet × 0.3 give metres.
 - `gridToWorld` in `map-visualizer/lib/gridCoords.ts` puts the middle of the grid at the origin.
 - The camera is orthographic, looks down 39.3 degrees (`atan(18 / 22)`), starts at 45 degrees and turns in quarters with Q and E.
@@ -221,21 +222,22 @@ Then pack exactly this much, with the server inside, as a first trial. If packin
 **Step 4: The rest of the controls in a fight**, including the keyboard. A whole fight has to work without the mouse, as in the browser.
 *Done when:* every demo in `SPECIAL_DEMOS` can be played as in the browser. **Stop.**
 
-**Step 5: Start, menus and character creator.** From the start over credits and main menu to a new hero, a party and the start of a sandbox fight. The lists of parties and saves are there too; saving and loading itself comes with step 6, because the sandbox cannot be saved. The creator takes every choice, limit and reason from the server (`/meta/character-options`, `/meta/spell-options`, `/characters/preview`). For the looks it offers the same 14 appearances as today (`/meta/appearances`), turning in 3D where a model exists.
-*Done when:* I can make a hero of each of the 12 classes, and the server stores the same hero as after the same choices in the browser. **Stop.**
+**Step 5: Start, menus and character creator.** *(Changed on 25 December 2026: the player's own body and head moved here from step 8.)* From the start over credits and main menu to a new hero, a party and the start of a sandbox fight. The lists of parties and saves are there too; saving and loading itself comes with step 6, because the sandbox cannot be saved. The creator takes every choice, limit and reason from the server (`/meta/character-options`, `/meta/spell-options`, `/characters/preview`).
+
+- **Part A: menus and creator.** The nine steps of the browser. The hero's picture is chosen from premade portraits, to begin with the 14 of `/meta/appearances`; there will be more. "Request custom art" is left out of the Godot version; a hero that already has such a text keeps it unchanged. A way to quit the program is new. Until part B is done the map shows the figure that belongs to the portrait.
+- **Part B: body and head**, right after the species: type, height and build; face with sliders; hair and beard; colours of skin, eyes and hair, as in `workshop-3d/character-creator`. The figure can be turned and seen close up, with random and undo. First a proposal (how the look is stored, how the figure is built, what the six other species get, what the hero wears until step 8, size of the package), then wait for my yes.
+
+*Part A is done when:* I can go from the start over credits and menu to a new hero, a party and a sandbox fight with that party, and make a hero of each of the 12 classes, and the server stores the same hero as after the same choices in the browser. **Stop.**
+*Part B is done when:* the hero stands on the map with a body and head of their own, walks, fights, falls, and looks the same after closing and reopening. **Stop.**
 
 **Step 6: The two adventures**, The Drowned Mill and Hollowbeck, with fights, new levels, saving and loading in between.
 *Done when:* both can be played from beginning to end without a browser. **Stop.**
 
 **Step 7: The Blackmarsh campaign.** First districts, trade, rest and room map, then the five regions one after the other. **Stop after the districts and after every region.**
 
-**Step 8: Heroes of my own in 3D.** This is new, the browser cannot do it. Bodies, heads, hair, outfits, weapons and movements for it are finished; only the code that puts them together in Godot is missing. In the creator the player shapes body, face, hair and colours, as in `workshop-3d/character-creator`, and the hero visibly wears and carries what the server lists under `equipped` (for example `chain_mail`, `greatsword`). **First make a proposal and wait for my yes**, because it needs decisions:
-- The server so far stores only one of the 14 appearances. It needs a new, optional field for the look. Old saves have to work unchanged.
-- The figure is put together by `character-creator/figure.js` and `dressing-room/heads.js` in `workshop-3d/`, about 73 KB of JavaScript. Port it, or let a tool build the figure once and store it?
-- We have three types of body (man, woman, dwarf), each in many sizes, but the game has nine species. What do dragonborn, gnome, goliath, halfling, orc and tiefling get, and what makes an elf an elf?
-- Which equipment of the server has a matching piece in `workshop-3d/library`, and what is shown for the rest?
+**Step 8: The hero's equipment in 3D.** *(Changed on 25 December 2026: body and head are part of step 5.)* This is new, the browser cannot do it. The hero visibly wears and carries exactly what the server lists under `equipped` (for example `chain_mail`, `greatsword`), piece by piece. Outfits, weapons and movements for it are finished in `workshop-3d/`. **First make a proposal and wait for my yes**, because it needs a decision: which equipment of the server has a matching piece in `workshop-3d/library`, and what is shown for the rest?
 
-**Stop** when the first hero of my own stands on the map.
+**Stop** when the first hero stands on the map in the equipment the server lists.
 
 **Step 9: Close the gaps.** Go through the list in `PARITY.md` (see below) and close every gap, or name it. Then tell me whether the browser version can go. **Stop.**
 

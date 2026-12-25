@@ -8,6 +8,7 @@ const LEAVES := preload("res://shaders/leaves.gdshader")
 const THIN := preload("res://shaders/scenery_thin.gdshader")
 const FAINT := preload("res://shaders/figure_thin.gdshader")
 static var _made := {}      ## material of the file -> ours, shared by all figures of a kind
+var _own := {}      ## mesh -> the material of each of its surfaces, while it is solid
 static var _line: ShaderMaterial
 
 var card: Dictionary
@@ -19,18 +20,22 @@ var _flash := 0.0
 var _name := ""
 var stride := 1.0      ## how much faster than its own pace it walks
 
-func _init(kind_: String, card_: Dictionary) -> void:
+## body: a figure that is put together already (hero_model.gd) instead of the one in the file of this kind.
+func _init(kind_: String, card_: Dictionary, body: Node3D = null) -> void:
 	kind = kind_
 	card = card_
 	tall = card.get("height_m", 1.7)
 	_scenery = Kinds.is_scenery(kind)
-	var body: Node3D = load("res://models/%s/%s.glb" % [kind, kind]).instantiate()
+	if body == null: body = load("res://models/%s/%s.glb" % [kind, kind]).instantiate()
 	add_child(body)
 	for p in body.find_children("*", "AnimationPlayer", true, false): player = p
 	for s in body.find_children("*", "Skeleton3D", true, false): skeleton = s
 	for m: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
 		meshes.append(m)
-		for i in m.mesh.get_surface_count(): _dress(m, i)
+		_own[m] = []
+		for i in m.mesh.get_surface_count():
+			_own[m].append(_dress(m, i))
+			if _own[m][i]: m.set_surface_override_material(i, _own[m][i])
 		m.extra_cull_margin = 1.5
 	if _scenery:
 		var how: Dictionary = Kinds.drawings.get(kind, {})
@@ -51,9 +56,10 @@ func _init(kind_: String, card_: Dictionary) -> void:
 		stand()
 		player.seek(randf() * player.current_animation_length, true)
 
-func _dress(m: MeshInstance3D, i: int) -> void:
+## Our material for a surface.
+func _dress(m: MeshInstance3D, i: int) -> Material:
 	var src := m.mesh.surface_get_material(i) as BaseMaterial3D
-	if src == null: return
+	if src == null: return null
 	if _scenery and src.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA:      # glass: a faint warm film, or the lamp inside would turn it white
 		if not _made.has(src):
 			var g := StandardMaterial3D.new()
@@ -62,9 +68,8 @@ func _dress(m: MeshInstance3D, i: int) -> void:
 			g.albedo_color = Color(.79, .54, .29, .13)
 			g.cull_mode = BaseMaterial3D.CULL_DISABLED
 			_made[src] = g
-		m.set_surface_override_material(i, _made[src])
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		return
+		return _made[src]
 	if not _made.has(src):
 		var s := ShaderMaterial.new()
 		var leafy := src.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
@@ -79,15 +84,17 @@ func _dress(m: MeshInstance3D, i: int) -> void:
 		if _scenery:
 			s.set_shader_parameter("leaves", leafy)
 			if src.emission_enabled: s.set_shader_parameter("glow", 3.0 if src.resource_name == "flame" else .6)
-		else:
-			if _line == null:
-				_line = ShaderMaterial.new()
-				_line.shader = OUTLINE
-				_line.render_priority = 1
-			s.next_pass = _line
+		else: s.next_pass = _outline()
 		_made[src] = s
-	m.set_surface_override_material(i, _made[src])
 	if src.resource_name == "flame": m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return _made[src]
+
+static func _outline() -> ShaderMaterial:
+	if _line == null:
+		_line = ShaderMaterial.new()
+		_line.shader = OUTLINE
+		_line.render_priority = 1
+	return _line
 
 func _tell(what: String, value: Variant) -> void:
 	for m in meshes: m.set_instance_shader_parameter(what, value)
@@ -180,14 +187,16 @@ func see(part: float) -> void:
 	if (was < .995) == (part < .995): return
 	for m in meshes:
 		for i in m.mesh.get_surface_count():
-			var s := _made.get(m.mesh.surface_get_material(i)) as ShaderMaterial
-			if s == null: continue
-			if part < .995 and not s.has_meta("thin"):
-				var t: ShaderMaterial = s.duplicate()
-				t.shader = THIN if _scenery else FAINT
-				t.next_pass = null
-				s.set_meta("thin", t)
-			m.set_surface_override_material(i, s.get_meta("thin") if part < .995 else s)
+			var s := _own[m][i] as ShaderMaterial
+			if s: m.set_surface_override_material(i, _thin(s) if part < .995 else s)
+
+func _thin(s: ShaderMaterial) -> Material:
+	if not s.has_meta("thin"):
+		var t: ShaderMaterial = s.duplicate()
+		if s.shader in [FIGURE, SOLID, LEAVES]: t.shader = THIN if _scenery else FAINT      # the others can do both
+		t.next_pass = null
+		s.set_meta("thin", t)
+	return s.get_meta("thin")
 
 func update(dt: float) -> void:
 	rotation.y = heading
