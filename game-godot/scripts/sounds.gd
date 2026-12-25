@@ -1,8 +1,5 @@
 class_name Sounds extends Node
 ## What one hears (audioEngine.ts, combatAudioProfile.ts): swings, shots, blows by weapon, spell and armour, steps by ground, wind, rain and the hush of rooms.  Nobody who is hidden makes a sound.
-const MASTER := .7
-const EFFECTS := .8
-const AROUND := .35
 const SIDES := 5      ## places from left to right
 const HEAVY := ["fighter", "paladin"]
 const MAIL := ["cleric", "ranger", "bandit_captain"]
@@ -36,8 +33,8 @@ static var _streams := {}
 func _init(battle_: Battle) -> void:
 	battle = battle_
 	if AudioServer.get_bus_index("Around") < 0:
-		_bus("Around", "Master", AROUND)
-		_bus("Effects", "Master", EFFECTS)
+		_bus("Around", "Master", Settings.around)
+		_bus("Effects", "Master", Settings.effects)
 		for i in SIDES:
 			var p := AudioEffectPanner.new()
 			p.pan = lerpf(-.65, .65, i / (SIDES - 1.0))
@@ -82,7 +79,7 @@ func _put(n: String, loud: float, rate := 1.0, at: Variant = null, after := 0.0)
 func _sound(n: String, loud: float, rate: float, at: Variant) -> void:
 	heard.append(n)
 	if heard.size() > 400: heard = heard.slice(200)
-	if muted: return
+	if muted or Settings.muted: return
 	for p in _free:
 		if p.playing: continue
 		p.stream = _stream(n)
@@ -106,8 +103,10 @@ func step(dt: float) -> void:
 			var l := _later[i]
 			_later.remove_at(i)
 			_sound(l.name, l.loud, l.rate, l.at)
-	var quiet := muted or not battle.visible or (is_inside_tree() and DisplayServer.get_name() != "headless" and get_window().mode == Window.MODE_MINIMIZED)
-	AudioServer.set_bus_volume_linear(0, 0.0 if quiet else MASTER)
+	var quiet := muted or Settings.muted or not battle.visible or (is_inside_tree() and DisplayServer.get_name() != "headless" and get_window().mode == Window.MODE_MINIMIZED)
+	AudioServer.set_bus_volume_linear(0, 0.0 if quiet else Settings.all)
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Effects"), Settings.effects)
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Around"), Settings.around)
 	for b: Dictionary in _beds.values():
 		b.now = lerpf(b.now, b.to, 1 - exp(-dt / .35))
 		var p: AudioStreamPlayer = b.player

@@ -1,7 +1,8 @@
 class_name Autoplay extends Node
-## Plays a sandbox fight alone, only with mouse events on what is on the screen, as a player would.  Shows that the controls are enough, and finds faults while nobody looks.
-##   --play  [--fights 1] [--pace 3] [--shots folder] [--limit 240]
-## Ends with 0 if every fight came to its end and nothing was refused that should have worked.
+## Plays alone, only with events of the mouse, or with --keys only of the keyboard, on what is on the screen, as a player would.  Shows that the controls are enough, and finds faults while nobody looks.
+##   --play  [--fights 1] [--pace 3] [--keys] [--shots folder] [--limit 240]      a sandbox fight to its end
+##   --play  --demos troll,wight  [--wishes 10] ...      demonstrations: heroes in turn try what they can do, each thing once, aim, confirm, answer questions, end their turns (tests/demos.py plays all of them)
+## Ends with 0 if everything came to its end, nothing was without effect and nothing was refused that should have worked.
 var game: Node
 var battle: Battle
 var link: Link
@@ -20,6 +21,17 @@ var _idle := 0.0
 var _placed := false
 var _walks := 0
 var _frames := 0
+var keys := false
+var demos: Array = []
+var _demo := ""
+var _wishes := 10      ## how many things are tried in a demonstration
+var _tried := {}      ## in this demonstration
+var _ever := {}      ## in all of them
+var _turns := 0
+var _aims := {}
+var _hope := {}      ## what was done last and has to have an effect
+var _faults := 0
+var _pressed := 0
 var _times: Array[Vector3] = []      ## of every frame: ms on the clock, ms the graphics card worked, ms of our scripts
 
 func _init(game_: Node) -> void:
@@ -29,6 +41,13 @@ func _init(game_: Node) -> void:
 	fights = int(game.args.get("fights", "1"))
 	limit = float(game.args.get("limit", "240"))
 	shots = game.args.get("shots", "")
+	keys = game.args.has("keys")
+	_wishes = int(game.args.get("wishes", "10"))
+	if game.args.get("demos"):
+		demos = Array((game.args.demos as String).split(","))
+		_demo = demos.pop_front()
+		game._start = _demo + "_demo=true"
+		print("demo ", _demo)
 	link.refused.connect(func(t: String) -> void:
 		_refused.append(t)
 		print("refused: ", t))
@@ -51,7 +70,7 @@ func _process(dt: float) -> void:
 		RenderingServer.viewport_set_measure_render_time(v, true)
 		_times.append(Vector3(dt * 1000, RenderingServer.viewport_get_measured_render_time_gpu(v), Performance.get_monitor(Performance.TIME_PROCESS) * 1000))
 	if (Time.get_ticks_msec() - _began) / 1000.0 > limit:
-		print("FAULT: not finished after %d s; acting %s, state %s" % [limit, battle.acting, [battle.state.get("round_number"), battle.state.get("active_unit_id"), battle.state.get("pending_decision"), battle.played, battle.settled]])
+		_fault("not finished after %d s; acting %s, state %s" % [limit, battle.acting, [battle.state.get("round_number"), battle.state.get("active_unit_id"), battle.state.get("pending_decision"), battle.played, battle.settled]])
 		_finish(2)
 		return
 	if battle.state.is_empty() and _refused:
@@ -65,45 +84,85 @@ func _process(dt: float) -> void:
 			if f.route.size() == 2: shot("walk_" + f.unit.controller)
 		return
 	_idle += dt
-	if _idle < .12: return
+	if _idle < (.12 if game._sent == 0 else 9.0): return
 	_idle = 0.0
 	_busy = true
 	await _next()
 	_busy = false
 
-# ---------------------------------------------------------------- mouse
-func _mouse(at: Vector2) -> void:
-	_clicks += 1
-	var v := get_viewport()
+func _fault(text: String) -> void:
+	_faults += 1
+	print("FAULT%s: %s" % [" in " + _demo if _demo else "", text])
+
+# ---------------------------------------------------------------- mouse and keyboard
+func _move(at: Vector2) -> void:
 	var m := InputEventMouseMotion.new()
 	m.position = at
-	v.push_input(m, true)
+	m.relative = Vector2.ONE
+	get_viewport().push_input(m, true)
 	await get_tree().process_frame
+
+func _mouse(at: Vector2, which := MOUSE_BUTTON_LEFT) -> void:
+	_clicks += 1
+	await _move(at)
 	for down: bool in [true, false]:
 		var b := InputEventMouseButton.new()
-		b.button_index = MOUSE_BUTTON_LEFT
+		b.button_index = which
 		b.pressed = down
 		b.position = at
-		b.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
-		v.push_input(b, true)
+		b.button_mask = MOUSE_BUTTON_MASK_LEFT if down and which == MOUSE_BUTTON_LEFT else 0
+		get_viewport().push_input(b, true)
 		await get_tree().process_frame
 
-func key(code: Key) -> void:
+func key(code: Key, shift := false) -> void:
+	_pressed += 1
 	for down: bool in [true, false]:
 		var k := InputEventKey.new()
 		k.keycode = code
+		k.physical_keycode = code
+		k.shift_pressed = shift
 		k.pressed = down
 		get_viewport().push_input(k, true)
 		await get_tree().process_frame
 
 func press(name_: String) -> bool:
-	var b := battle.hud.root.find_child(name_, true, false) as Button
-	if b == null or b.disabled or not b.is_visible_in_tree(): return false
-	print("  button ", b.text if b.text else name_)
-	await _mouse(b.get_global_rect().get_center())
+	var b := battle.hud.root.find_child(name_.validate_node_name(), true, false) as Button
+	if b == null or b.disabled or (b is Card and not b.usable) or not b.is_visible_in_tree(): return false
+	print("  button ", b.accessibility_name if b.accessibility_name else name_)
+	if keys:
+		if not await _reach(b):
+			_fault("the keyboard does not get to " + name_)
+			return false
+		await key(KEY_ENTER)
+		return true
+	var list := b.get_parent().get_parent() as ScrollContainer
+	for i in 200:      # turns the wheel until the button shows
+		var place := list.get_global_rect() if list else Rect2()
+		if list == null or place.grow(1).has_point(b.get_global_rect().get_center()): break
+		var w := InputEventMouseButton.new()
+		w.button_index = MOUSE_BUTTON_WHEEL_DOWN if b.global_position.y > place.position.y else MOUSE_BUTTON_WHEEL_UP
+		w.pressed = true
+		w.position = place.get_center()
+		get_viewport().push_input(w, true)
+		await get_tree().process_frame
+	await _mouse(b.get_global_rect().get_center() - (Vector2(20, 0) if b is Card else Vector2.ZERO))
 	return true
 
+## Tab until the keyboard is there; inside the cards of a list the arrows.
+func _reach(c: Control) -> bool:
+	for i in 260:
+		var now := get_viewport().gui_get_focus_owner()
+		if now == c: return true
+		if not is_instance_valid(c): return false
+		if now and battle.hud._in_cards(now) and battle.hud._in_cards(c):
+			var way := c.get_global_rect().get_center() - now.get_global_rect().get_center()
+			if absf(way.y) > 24: await key(KEY_DOWN if way.y > 0 else KEY_UP)
+			else: await key(KEY_RIGHT if way.x > 0 else KEY_LEFT)
+		else: await key(KEY_TAB)
+	return false
+
 func tile(x: int, y: int) -> bool:
+	if keys: return await _tile_by_key(x, y)
 	var at := battle.stage.camera.unproject_position(battle.marks.place(x, y))
 	var v := get_viewport().get_visible_rect().size
 	if not Rect2(Vector2(40, 40), v - Vector2(80, 80)).has_point(at) or _covered(at) or battle.aim(at) != Vector2i(x, y):      # somewhere else on the tile
@@ -118,13 +177,30 @@ func tile(x: int, y: int) -> bool:
 			battle.stage.target_to = battle.marks.place(x, y)      # move the map until the tile is free
 			await get_tree().create_timer(.8).timeout
 			at = battle.stage.camera.unproject_position(battle.marks.place(x, y))
-			if battle.aim(at) != Vector2i(x, y): return false
+			if battle.aim(at) != Vector2i(x, y) or _covered(at):
+				print("  tile %d,%d cannot be clicked: at %s of %s, there is %s, covered %s" % [x, y, at, v, battle.aim(at), _covered(at)])
+				return false
 	await _mouse(at)
 	return true
 
-func _covered(p: Vector2) -> bool:
-	for c: Control in [battle.hud.bottom, battle.hud.log_box, battle.hud.order]: if c.is_visible_in_tree() and c.get_global_rect().has_point(p): return true
+func _tile_by_key(x: int, y: int) -> bool:
+	if not await _reach(battle.hud.map):
+		_fault("the keyboard does not get to the map")
+		return false
+	var all: Array = Keys.stops(battle.state, battle.height).list
+	var want := -1
+	for i in all.size(): if Keys.tile_of(battle.state, {at = all[i]}) == Vector2i(x, y) or all[i].get("id") == Clicks.unit_on(battle.state, x, y, Clicks.targets(battle.state)).get("id", ""): want = i
+	if want < 0: return false
+	for i in all.size() + 1:
+		if battle.focus and battle.focus.at == all[want]:
+			await key(KEY_ENTER)
+			return true
+		await key(KEY_RIGHT if want <= all.size() / 2 else KEY_LEFT)
+	_fault("the arrows do not get to tile %d,%d" % [x, y])
 	return false
+
+func _covered(p: Vector2) -> bool:
+	return battle.hud.over_controls(p)
 
 # ---------------------------------------------------------------- choosing
 func _once(what: String) -> bool:
@@ -142,12 +218,23 @@ func _next() -> void:
 	if s.initiative_ties:
 		shot("order_of_heroes", .1)
 		await get_tree().create_timer(.2).timeout
+		var last: String = s.initiative_ties[0][-1]
+		if _once("earlier " + last) and await press("Earlier_" + last): return
 		await press("ConfirmOrder")
 		return
 	if s.get("pending_decision"):
 		shot("question", .1)
 		await get_tree().create_timer(.2).timeout
-		await press("Option_%d" % (s.pending_decision.options.size() - 1))
+		var d: Dictionary = s.pending_decision
+		var n: int = d.options.size()
+		if _demo or keys:      # an answer that does something, if there is one
+			for i in n: if d.options[i].id != "skip" and await press("Option_%d" % i): return
+		await press("Option_%d" % (n - 1))
+		return
+	if _hope and s.state_revision == _hope.revision and _refused.size() == _hope.refused: _fault("without effect: " + _hope.what)
+	_hope = {}
+	if _demo:
+		await _show(s)
 		return
 	if battle.outcome:
 		_ends.append("%s in round %d" % [battle.outcome, s.round_number])
@@ -160,7 +247,7 @@ func _next() -> void:
 		await press("NewFight")
 		_placed = false
 		return
-	if battle.hud.middle.get_child_count(): return
+	if battle.hud.questions.open(): return
 	if battle._skip_at > 0: return      # an unconscious hero: the turn ends by itself
 	var turn := "%d %s" % [s.round_number, s.active_unit_id]
 	if turn != _turn:
@@ -172,7 +259,8 @@ func _next() -> void:
 	for u: Dictionary in s.units: if u.id == s.selected_unit_id: me = u
 	if me.is_empty():
 		for u: Dictionary in s.units: if u.id == s.active_unit_id and u.controller == "player" and _once("select"):
-			await tile(int(u.position.x), int(u.position.y))
+			if keys: await press("Portrait_" + u.id)
+			else: await tile(int(u.position.x), int(u.position.y))
 			return
 		await press("EndTurn")
 		return
@@ -185,10 +273,10 @@ func _next() -> void:
 		var aims: Array = s.attackable_unit_ids
 		if s.get("armed_action_id") == null:
 			if me.hp <= me.hp_max / 2.0 and s.combat_actions.any(func(a: Dictionary) -> bool: return a.id == "second_wind" and a.enabled) and _once("second_wind"):
-				if await press("Action_second_wind"): return
+				if await _use(s, "second_wind"): return
 			for spell: String in ["fire_bolt", "sacred_flame", "guiding_bolt"]:
 				if foes and s.combat_actions.any(func(a: Dictionary) -> bool: return a.id == spell and a.enabled) and _once("arm " + spell):
-					if await press("Action_" + spell): return
+					if await _use(s, spell): return
 		if aims and (s.get("armed_action_id") or s.combat_actions.any(func(a: Dictionary) -> bool: return a.group == "attack" and a.enabled)):
 			var near := {}
 			for u: Dictionary in foes: if aims.any(func(a: Dictionary) -> bool: return a.unit_id == u.id) and (near.is_empty() or u.hp < near.hp): near = u
@@ -197,11 +285,11 @@ func _next() -> void:
 				if await tile(int(near.position.x), int(near.position.y)):
 					return
 		if s.get("armed_action_id"):
-			if _once("disarm") and await press("Action_" + s.armed_action_id): return
+			if _once("disarm") and await press("CancelAim"): return
 			if _once("disarm with Esc"):
 				await key(KEY_ESCAPE)
 				return
-			print("FAULT: cannot let go of ", s.armed_action_id)
+			_fault("cannot let go of " + s.armed_action_id)
 		if s.reachable_tiles and me.action_available:
 			var goal := {}
 			var best := 9999.0
@@ -226,7 +314,8 @@ func _place(s: Dictionary) -> void:
 	var own: Array = s.units.filter(func(u: Dictionary) -> bool: return u.controller == "player")
 	if not _placed:
 		if s.selected_unit_id == null:
-			await tile(int(own[0].position.x), int(own[0].position.y))
+			if keys: await press("Portrait_" + own[0].id)
+			else: await tile(int(own[0].position.x), int(own[0].position.y))
 			return
 		_placed = true
 		await shot("placing_chosen", .1)
@@ -236,6 +325,147 @@ func _place(s: Dictionary) -> void:
 				return
 	await press("ConfirmFormation")
 
+## Presses the card of an action, in whatever list it is.
+func _use(s: Dictionary, id: String) -> bool:
+	var g := Dock.groups(s)
+	for k: String in g:
+		if g[k].any(func(a: Dictionary) -> bool: return a.id == id) and battle.hud.dock.opened(s).tab != k:
+			if not await press("Tab_" + k): return false
+			await get_tree().process_frame
+			await get_tree().process_frame
+	return await press("Action_" + id)
+
+func _expect(what: String) -> void: _hope = {what = what, revision = battle.state.state_revision, refused = _refused.size()}
+
+# ---------------------------------------------------------------- demonstrations
+func _show(s: Dictionary) -> void:
+	if battle.outcome or _turns >= 3 or _wishes_done() >= _wishes and s.get("armed_action_id") == null:
+		await _next_demo()
+		return
+	if battle.hud.questions.open() or battle._skip_at > 0: return
+	var me := Clicks.me(s)
+	if s.get("active_side") == "enemy" and me.is_empty():
+		if _once("enemy") : return
+		_expect("End Turn")
+		if not await press("EndTurn"):
+			print("  the enemies are on turn and nothing can be chosen")
+			await _next_demo()
+		return
+	if s.get("armed_action_id"):
+		await _aim(s)
+		return
+	if me:
+		if _demo and shots and not _taken.has("demo_" + _demo): await shot("demo_" + _demo, .2)
+		var new: Array = Clicks.list(s, "combat_actions").filter(func(a: Dictionary) -> bool: return a.get("enabled", true) and not _tried.has(me.id + a.id))
+		new.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _ever.get(a.id, 0) < _ever.get(b.id, 0) if _ever.get(a.id, 0) != _ever.get(b.id, 0) else a.id < b.id)
+		if new and _wishes_done() < _wishes:
+			var a: Dictionary = new[0]
+			_tried[me.id + a.id] = true
+			_ever[a.id] = _ever.get(a.id, 0) + 1
+			_aims.clear()
+			if not await _use(s, a.id): _fault("no button for " + a.id)
+			else: _expect(a.id)
+			return
+		if Clicks.list(s, "flight_moves") and not _tried.has("fly"):
+			_tried.fly = true
+			var up: Array = s.flight_moves.filter(func(m: Dictionary) -> bool: return m.height_feet > battle.feet(me) and Clicks.unit_on(s, m.x, m.y).is_empty())
+			if up and await press("Height_%d" % up[-1].height_feet):
+				await get_tree().process_frame
+				if await tile(int(up[-1].x), int(up[-1].y)): _expect("fly")
+				return
+		var free: Array = Clicks.list(s, "reachable_tiles").filter(func(t: Dictionary) -> bool: return Clicks.unit_on(s, t.x, t.y).is_empty())
+		if free and not _tried.has("walk" + me.id):
+			_tried["walk" + me.id] = true
+			_walks += 1
+			for t: Dictionary in [free[free.size() / 2], free[0], free[-1]]:
+				if await tile(int(t.x), int(t.y)):
+					_expect("walk to %d,%d" % [t.x, t.y])
+					return
+			_fault("no way to walk")
+	for u: Dictionary in Clicks.list(s, "party"):      # the next hero, where the server lets one choose
+		if s.initiative_order and u.id != s.active_unit_id or u.get("downed", false) or _tried.has("hero" + u.id) or u.id == s.get("selected_unit_id"): continue
+		_tried["hero" + u.id] = true
+		if await press("Portrait_" + u.id):
+			_expect("portrait of " + u.id)
+			return
+	_turns += 1
+	for k: String in _tried.keys(): if k.begins_with("hero") or k.begins_with("walk"): _tried.erase(k)
+	_done.clear()
+	if await press("EndTurn"): _expect("End Turn")
+	else: await _next_demo()
+
+func _wishes_done() -> int: return _tried.keys().filter(func(k: String) -> bool: return not k.begins_with("hero") and not k.begins_with("walk") and k != "fly").size()
+
+## Something is ready: choose slot, targets or place, confirm; if there is nothing to aim at, let go of it.
+func _aim(s: Dictionary) -> void:
+	var a := Clicks.armed(s)
+	var tries: int = _aims.get("n", 0)
+	_aims.n = tries + 1
+	var chosen := Clicks.list(s, "selected_target_ids")
+	if tries < 9:
+		var slots := Clicks.list(s, "cast_slot_choices")
+		if slots.size() > 1 and not _aims.has("slot"):
+			_aims.slot = true
+			if await press("Slot_%d" % slots[-1]):
+				_expect("slot")
+				return
+		var most := int(s.cast_target_limit) if s.get("cast_target_limit") != null else 1
+		var foes: Array = s.units.filter(func(u: Dictionary) -> bool: return u.controller == "ai" and u.hp > 0 and not u.get("concealed", false))
+		if a.get("target_filter") == "area":
+			if s.get("area_target"):
+				for c: String in ["Confirm", "Confirm_blue"]: if await press(c):
+					_expect("confirm " + a.id)
+					return
+			var near: Array = Clicks.list(s, "area_aim_tiles").duplicate()
+			near.sort_custom(func(p: Dictionary, q: Dictionary) -> bool: return _far(p, foes) < _far(q, foes))
+			if near:
+				var t: Dictionary = near[mini(tries * 3, near.size() - 1)]
+				if await tile(int(t.x), int(t.y)):
+					_expect("aim %s at %d,%d" % [a.id, t.x, t.y])
+					return
+		else:
+			for c: String in Clicks.list(s, "condition_choices"): if await press("Condition_" + c): return
+			if a.id == "guidance" and chosen and s.get("skill_choices") and await press("Skill_" + s.skill_choices[0]): return
+			var more: Array = Clicks.list(s, "attackable_unit_ids").filter(func(t: Dictionary) -> bool: return not t.unit_id in chosen)
+			if chosen.size() < most and more or chosen.is_empty() and more:
+				var u := Clicks.unit(s, more[mini(tries, more.size() - 1)].unit_id)
+				if u and await tile(int(u.position.x), int(u.position.y)):
+					_expect("%s at %s" % [a.id, u.id])
+					return
+			if await press("Confirm"):
+				_expect("confirm " + a.id)
+				return
+			for t: Dictionary in Clicks.list(s, "ability_tiles").slice(tries): if Clicks.unit_on(s, t.x, t.y).is_empty() and await tile(int(t.x), int(t.y)):
+				_expect("%s on %d,%d" % [a.id, t.x, t.y])
+				return
+		print("  nothing to aim at with ", a.id)
+	if tries % 2:
+		_expect("Cancel")
+		if await press("CancelAim"): return
+	_expect("Esc")
+	await key(KEY_ESCAPE)
+	if tries > 14:
+		_fault("cannot let go of " + a.id)
+		await _next_demo()
+
+static func _far(p: Dictionary, foes: Array) -> float: return 0.0 if foes.is_empty() else foes.map(func(f: Dictionary) -> int: return _apart(p, f.position)).min()
+
+func _next_demo() -> void:
+	_ends.append("%s (%d)" % [_demo, _wishes_done()])
+	if demos.is_empty():
+		_finish(0)
+		return
+	_demo = demos.pop_front()
+	_tried.clear()
+	_done.clear()
+	_aims.clear()
+	_hope = {}
+	_turns = 0
+	_placed = false
+	print("demo ", _demo)
+	game._start = _demo + "_demo=true"
+	await game.begin()
+
 func _finish(code: int) -> void:
 	set_process(false)
 	if _times:
@@ -244,7 +474,8 @@ func _finish(code: int) -> void:
 			l.sort()
 			return l[int(p * (l.size() - 1))]
 		print("window %s, frame: middle %.1f ms, 95 of 100 under %.1f, worst %.1f; graphics card middle %.1f, 95 of 100 under %.1f; scripts middle %.1f, 95 of 100 under %.1f" % [get_window().size, part.call(0, .5), part.call(0, .95), part.call(0, 1.0), part.call(1, .5), part.call(1, .95), part.call(2, .5), part.call(2, .95)])
-	print("fights: ", ", ".join(_ends))
-	print("mouse clicks %d, blows %d, walks %d, refused %d, frames a second %d" % [_clicks, battle.log_blows.size(), _walks, _refused.size(), roundi(_frames * 1000.0 / maxf(1, Time.get_ticks_msec() - _began))])
+	print("%s: %s" % ["demonstrations, and how many things were tried" if _demo else "fights", ", ".join(_ends)])
+	if _ever: print("tried: ", " ".join(_ever.keys()))
+	print("mouse clicks %d, keys %d, faults %d, blows %d, walks %d, refused %d, frames a second %d" % [_clicks, _pressed, _faults, battle.log_blows.size(), _walks, _refused.size(), roundi(_frames * 1000.0 / maxf(1, Time.get_ticks_msec() - _began))])
 	await get_tree().process_frame
-	get_tree().quit(code if code else (1 if _refused.size() else 0))
+	get_tree().quit(code if code else 1 if _faults or _refused and not _demo else 0)

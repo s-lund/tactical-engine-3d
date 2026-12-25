@@ -2,7 +2,7 @@
 
 Every component of `map-visualizer/components` and every function of `map-visualizer/lib/api.ts`.
 **done**: does the same · **partly**: what is missing is named · **open**: not begun · **not needed**.
-"Step" is the step of `prompts/1-game-to-godot.md` that brings the rest. As of step 3 (25 December 2026).
+"Step" is the step of `prompts/1-game-to-godot.md` that brings the rest. As of step 4 (25 December 2026).
 
 ## Components
 
@@ -20,32 +20,32 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `PitShaft` | `scripts/land.gd` (`_dig`) | done | |
 | `MeasuredStructures` | `scripts/land.gd` (`_measure`, `_open_walls`) | done | walls in front of a visible room are cut down |
 | `GridTiles` | `scripts/marks.gd`, `shaders/marks.gdshader` | done | |
-| `TacticalMarkers` | `scripts/marks.gd`, `scripts/figure.gd` | partly | selected, active, target; focus of the keyboard (step 4) |
+| `TacticalMarkers` | `scripts/marks.gd`, `scripts/figure.gd` | done | the focus of the keyboard included |
 | `PathPreview` | `scripts/marks.gd` (`way`), `scripts/signs.gd` | done | |
 | `MeasuredAbilityArea` | `scripts/marks.gd` (`_show_points`) | done | |
 | `SpriteBillboard` | `scripts/drawing.gd`, `model.gd`, `actor.gd`, `figure.gd` | done | |
 | `UnitStatusIcons` | `scripts/signs.gd`, rings in `scripts/figure.gd` | done | that somebody who lies there is down and prone gets no sign |
 | `ProjectileBillboard` | `scripts/bolt.gd` | done | |
 | `ImpactVfx` | `scripts/effects.gd`, colours in `scripts/look.gd` | done | a spell over many tiles is one wave with flames, frost or sparks, not a ring on each tile |
-| `CombatVfxLayer` | `scripts/effects.gd`, `scripts/stage.gd` (`shake`, `punch`) | done | less movement on request (step 4) |
+| `CombatVfxLayer` | `scripts/effects.gd`, `scripts/stage.gd` (`shake`, `punch`) | done | less movement on request (`scripts/settings.gd`) |
 | `DamageNumbers` | `scripts/numbers.gd` | done | rolls against dying included |
 | `BattleDecals` | `scripts/effects.gd` (`trace`) | done | traces stay where the blow fell and do not follow the wounded |
 | `TurnBanner` | `scripts/hud.gd` (`_announce`) | done | |
 | `ReactionSpotlight` | `scripts/effects.gd` (`_tie`), `scripts/stage.gd` (`hush`) | done | |
 | `PersistentAreas`, `NativeWebObject`, `AuthoredObject` | `scripts/areas.gd`, `scripts/thing.gd` | done | spells for which the browser version has no picture of their own (it draws vines for them) get a quiet glow in their colour |
 | `WeatherRain`, `AmbientParticles`, `AmbientMist` | `scripts/weather.gd` | done | rain, as in the browser version, only when it is asked for: `--time rain` |
-| `HitPointMaximumLoss` | | open | step 4 |
-| `BattleHUD` | `scripts/hud.gd` | partly | simple controls for the sandbox: actions, spells, end turn, cancel; the rest in step 4 |
-| `CombatActionBrowser` | `scripts/hud.gd` (`_bottom`) | partly | buttons in a row; groups, slots, targets for several (step 4) |
-| `CombatDecision` | `scripts/hud.gd` (`_middle`) | partly | options and shares; special forms (step 4) |
-| `CombatWeaponSets` | | open | step 4 |
-| `FlightMovement` | | open | step 4 |
-| `Initiative` | `scripts/hud.gd` (`_order`, order of tied heroes) | partly | order of ties by buttons; keyboard (step 4) |
-| `PartyPortraitBar` | | open | step 4 |
-| `CombatLogPanel` | `scripts/hud.gd` | partly | text; folding and filter (step 4) |
-| `TargetHoverCard` | `scripts/hud.gd` (`look_at_unit`) | partly | hit points, armour, conditions, chance to hit; parts of the chance (step 4) |
-| `HelpOverlay` | | open | steps 4 and 5 |
-| `AudioControls` | `scripts/sounds.gd` | partly | the sound itself is there (`lib/audioEngine.ts`, `lib/combatAudioProfile.ts`); switch and volumes (step 4). Until then `--mute` |
+| `HitPointMaximumLoss` | `scripts/vitals.gd` (`loss`) | done | |
+| `BattleHUD` | `scripts/hud.gd`, `dock.gd`, `corner.gd` | partly | the fight is complete; the button "Menu" comes with step 5, supplies and what belongs to a campaign with steps 6 and 7 |
+| `CombatActionBrowser` | `scripts/dock.gd` (`Drawer`), `card.gd` | done | |
+| `CombatDecision` | `scripts/questions.gd` | done | |
+| `CombatWeaponSets` | `scripts/dock.gd` (`_weapons`) | done | |
+| `FlightMovement` | `scripts/dock.gd` (`Flight`) | done | tiles in the air can be reached with the keyboard too |
+| `Initiative` | `scripts/order.gd`, `scripts/questions.gd` (tied heroes) | done | |
+| `PartyPortraitBar` | `scripts/party.gd` | done | |
+| `CombatLogPanel` | `scripts/record.gd` | done | the filter is new; lines of the story come with step 6 |
+| `TargetHoverCard` | `scripts/hover.gd`, `scripts/preview.gd` | done | |
+| `HelpOverlay` | `scripts/help.gd` | partly | the fight; the rest with step 5 |
+| `AudioControls` | `scripts/corner.gd`, `scripts/settings.gd`, `scripts/sounds.gd` | done | |
 | `SceneReadiness` | `scripts/autoplay.gd` | not needed | evidence for tests in the browser; the scripted player does this here |
 | `StartupCredits`, `MainMenu`, `ScenarioSelect`, `FrameShell` | | open | step 5 |
 | `PartySelect`, `SavedParties`, `LoadGame` | | open | step 5, loading and saving step 6 |
@@ -71,4 +71,4 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `fetchScenarios`, `startGame`, `fetchSaves`, `loadSave`, `writeSave` | | open (steps 5 and 6) |
 | `fetchCampaigns`, `fetchActiveCampaign`, `createCampaign`, `resumeCampaign`, `setLiveCombatAutosave`, `sendCampaignIntent`, `sendCampaignCombat`, `fetchQuietMovement`, `fetchCampaignManualSaves`, `saveCampaignGame`, `loadCampaignManualSave` | | open (step 7) |
 
-The way of talking to the server (`lib/sessionTransport.ts`: headers, one request at a time, repeating, 409) is in `scripts/link.gd`, what a click means (`lib/arena-pointer.ts`) in `scripts/clicks.gd`. `tests/same_choices.mjs` compares the second with the browser's code, tile by tile; `tests/same_sounds.mjs` does the same for the sounds of blows, shots and steps.
+The way of talking to the server (`lib/sessionTransport.ts`: headers, one request at a time, repeating, 409) is in `scripts/link.gd`, what a click means (`lib/arena-pointer.ts`, `app/hooks/useArenaInput.ts`) in `scripts/clicks.gd`, the keyboard on the map (`lib/arena-focus.ts`) in `scripts/keys.gd`, the parts of a chance (`lib/targetPreview.ts`) in `scripts/preview.gd`. `tests/same_choices.mjs` compares these and every button with the browser's own code; `tests/same_sounds.mjs` does the same for the sounds of blows, shots and steps.

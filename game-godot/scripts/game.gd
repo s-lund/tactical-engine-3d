@@ -4,7 +4,7 @@ extends Node
 ##   ... -- --start troll_demo=true                             one of the demonstrations of the server
 ##   ... -- --play [--fights 1] [--pace 3] [--shots folder]     a script plays with the mouse, to the end
 ##   ... -- --time rain                                         another light: morning, dusk, night, room, rain, sea
-##   ... -- --mute                                              without sound (a script that plays is silent unless --sound)
+##   ... -- --mute                                              without sound, whatever is set (a script that plays is silent unless --sound)
 ##   ... -- --data folder                                       other folder for characters and saves
 var host := Host.new()
 var link := Link.new()
@@ -17,6 +17,7 @@ var _start := "encounter=attacking&approach=S"
 
 func _ready() -> void:
 	args = Cli.read()
+	if not args.has("play"): Settings.read()
 	_start = args.get("start", _start)
 	if args.has("size"): get_window().size = Vector2i(int(args.size.get_slice("x", 0)), int(args.size.get_slice("x", 1)))
 	add_child(host)
@@ -67,7 +68,7 @@ func say(text: String) -> void:
 
 ## Letters and buttons keep their size relative to the window.
 func _scale() -> void:
-	get_window().content_scale_factor = clampf(get_window().size.y / 1080.0, .7, 4)
+	Ui.fit(get_window())
 	if battle.state: battle.fit()
 
 func begin() -> void:

@@ -50,8 +50,8 @@ func _shape() -> void:
 	look.set_shader_parameter("count", Vector2(w, h))
 	look.set_shader_parameter("grid", .10 if land.heights.is_empty() else .0)
 
-## s: state of the game.  quiet: somebody is acting, so only what can be seen is painted.
-func show_state(s: Dictionary, quiet: bool) -> void:
+## s: state of the game.  quiet: somebody is acting, so only what can be seen is painted.  height: the one chosen for flying; then the tiles that can be reached there.
+func show_state(s: Dictionary, quiet: bool, height: Variant = null) -> void:
 	_see(s)
 	var im := Image.create(w, h, false, Image.FORMAT_RGBA8)
 	im.fill(Color8(0, 0, 0, 0))
@@ -65,7 +65,7 @@ func show_state(s: Dictionary, quiet: bool) -> void:
 	var points: Array = []
 	if not quiet and s.deployment_pending: put.call(s.deployment_targets if s.deployment_targets else s.deployment_tiles, 0, 2)
 	elif not quiet:
-		if not s.get("armed_action_id"): put.call(s.reachable_tiles, 0, 1)      # while one aims, only the aim counts
+		if not s.get("armed_action_id"): put.call(s.reachable_tiles if height == null or not Clicks.list(s, "flight_moves") else s.flight_moves.filter(func(m: Dictionary) -> bool: return m.height_feet == height), 0, 1)      # while one aims, only the aim counts
 		if s.get("ability_points"): points = s.ability_points
 		else: put.call(s.get("ability_tiles"), 1, 1)
 		put.call(s.get("strike_tiles"), 2, 1)
@@ -133,6 +133,12 @@ func point(tile: Vector2i, span := Vector2i.ONE, colour := Color("#E6D9B4")) -> 
 	look.set_shader_parameter("pointer", Vector2(tile))
 	look.set_shader_parameter("pointer_size", Vector2(span))
 	look.set_shader_parameter("pointer_colour", colour)
+
+## Where the keyboard is: a light frame over a dark one, with a second one inside if it is on somebody.  at: from Keys.seen, or {}.
+func focus(at: Dictionary) -> void:
+	look.set_shader_parameter("focus", Vector2(at.tile) if at else Vector2(-9, -9))
+	look.set_shader_parameter("focus_size", Vector2(at.span) if at else Vector2.ONE)
+	look.set_shader_parameter("focus_unit", at.get("unit", false))
 
 ## The way the server would take: a ribbon with dots, and a ring where it ends.
 func way(path: Array) -> void:

@@ -12,6 +12,9 @@ uniform vec3 spell_colour : source_color = vec3(.6, .53, .78);
 uniform vec2 pointer = vec2(-9.0);	// tile under the mouse
 uniform vec2 pointer_size = vec2(1.0);
 uniform vec3 pointer_colour : source_color = vec3(.9, .85, .7);
+uniform vec2 focus = vec2(-9.0);	// tile the keyboard is on
+uniform vec2 focus_size = vec2(1.0);
+uniform bool focus_unit = false;
 uniform float grid = .10;
 global uniform float wind_time;
 
@@ -75,6 +78,18 @@ void fragment() {
 		vec2 e = min(q, pointer_size - q);
 		over(c, pointer_colour, .10);
 		over(c, pointer_colour, .95 * line(min(e.x, e.y), .05, aa) * step(max(e.x, e.y), .32));	// corners
+	}
+	q = p - focus;
+	if (all(greaterThanEqual(q, vec2(0.0))) && all(lessThan(q, focus_size))) {
+		vec2 e = min(q, focus_size - q);
+		float d = min(e.x, e.y), corner = step(max(e.x, e.y), .38);
+		over(c, vec3(.94, .89, .79), .16);
+		over(c, vec3(.02, .017, .014), .80 * line(d - .07, .085, aa) * step(max(e.x, e.y), .42));
+		over(c, vec3(.96, .92, .81), .98 * line(abs(d - .07), .05, aa) * corner);
+		if (focus_unit) {	// a square on its corner below somebody
+			vec2 m = abs(q - focus_size * .5) / focus_size;
+			over(c, vec3(.96, .92, .81), .85 * line(abs(m.x + m.y - .44) * min(focus_size.x, focus_size.y), .022, aa));
+		}
 	}
 	ALBEDO = c.rgb;
 	ALPHA = c.a;

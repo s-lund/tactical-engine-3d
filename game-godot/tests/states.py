@@ -7,7 +7,8 @@
   blow_*    one blow of every kind, for look.tscn with --moments
   spells_*  every lasting spell the browser version draws, several on one map
   sight_*   a torch in a place without light
-A second argument names the parts to write (figures,spells).  Uses the server's own code with a data folder of its own; nothing is saved in the project."""
+  panel_*   the controls: long lists of spells, slots, areas, questions, tied heroes, flying, sets of weapons, a full party, long texts; "_do" says what is pressed before the picture
+A second argument names the parts to write (figures,panels).  Uses the server's own code with a data folder of its own; nothing is saved in the project."""
 import json, os, pathlib, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -168,6 +169,99 @@ def sight():
     put("sight_torch", s)
 
 
+def panels():
+    sys.path.insert(0, str(HERE.parent.parent / "scripts"))
+    from pydantic import TypeAdapter
+    from models import ActionRequest
+    from qa_fixtures import make_case, make_reliability_world
+    action = TypeAdapter(ActionRequest)
+
+    def do(game, *wishes):
+        """What a player would send, one after the other; whoever acts is confirmed at once."""
+        s = game.to_state()
+        for w in [None, *wishes]:
+            if w:
+                w = {"unit_id": s.selected_unit_id, **w} if w["type"] in ("arm", "cast", "attack", "move", "select") else w
+                s = game.apply(action.validate_python({"action": w}).action)
+            for _ in range(20):
+                pb = s.playback or s.move_playback
+                if not pb: break
+                s = game.apply(action.validate_python({"action": {"type": f"settle_{getattr(pb, 'kind', 'move') if s.playback else 'move'}"}, "playback_id": pb.id}).action)
+        return s
+
+    def show(name, state, *steps, **change):
+        s = state if isinstance(state, dict) else state.model_dump(mode="json")
+        put(f"panel_{name}", {**s, **change, "_do": list(steps)})
+        return s
+
+    show("placing", do(make_case("keyboard-parity"), {"type": "select", "unit_id": "fighter-1"}), "key:Right", "key:Right")
+    game = make_case("combat-controls")
+    s = do(game)
+    if not s.selected_unit_id: s = do(game, {"type": "select", "unit_id": s.active_unit_id or next(u.id for u in s.units if u.controller == "player")})
+    plain = show("spells", s, "press:Tab_Spells")
+    show("spells_3", s, "press:Tab_Spells", "press:Level_3", "about:0", "about:4")
+    show("actions", s, "press:Tab_Actions")
+    show("abilities", s, "press:Tab_Abilities", "key:Tab")
+    foe = next(u for u in s.units if u.controller == "ai")
+    from demo_catalog import SPECIAL_DEMOS
+    from game import GameSession
+    burning = GameSession()
+    getattr(burning, SPECIAL_DEMOS["visual_f3"])()
+    f = do(burning)
+    if f.selected_unit_id != "mage-1": do(burning, {"type": "select", "unit_id": "mage-1"})
+    f = do(burning, {"type": "arm", "action_id": "fireball"})
+    near = min(f.area_aim_tiles, key=lambda t: min(abs(t.x - u.position.x) + abs(t.y - u.position.y) for u in f.units if u.controller == "ai"))
+    show("fireball", do(burning, {"type": "cast", "ability_id": "fireball", "target": {"x": near.x, "y": near.y}}), "key:Right")
+    for name in ("bless", "faerie_fire", "blindness_deafness", "guidance", "magic_missile", "fire_bolt"):
+        try: show(name, do(game, {"type": "arm", "action_id": name}), f"hover:{foe.id}")
+        except Exception as x: print("not possible:", name, str(x)[:90])
+        else: do(game, {"type": "arm", "action_id": None})
+    show("ties", do(make_case("initiative-ties"), {"type": "confirm_deployment"}))
+    show("question", do(make_case("combat-engine-healing")))
+    show("question_alert", do(make_case("c1-features")))
+    q = show("question_reaction", do(make_case("c5-uncanny")))
+    far = [{"id": f"to-{x}-{y}", "label": f"Move to ({x}, {y})", "target": {"x": x, "y": y}} for x in range(4, 11) for y in range(3, 9)]
+    show("question_map", q, pending_decision={**q["pending_decision"], "id": 99, "label": "Hill's Tumble", "detail": "Choose where the target lands.", "options": far + [{"id": "skip", "label": "Skip"}], "allocations": []})
+    show("question_long", q, pending_decision={**q["pending_decision"], "id": 98, "label": "Mass Healing Word: Spell selections", "detail": "A long question that needs more than one line, because it explains what happens to everybody in reach and what it costs. " * 2, "pool": 6,
+        "options": [{"id": f"o{i}", "label": f"Use the {w} answer of this list, which has a rather long name"} for i, w in enumerate("first second third fourth fifth sixth seventh eighth ninth".split())] + [{"id": "skip", "label": "Skip"}],
+        "allocations": [{"unit_id": f"a{i}", "name": n, "maximum": 3, "recommended": 1} for i, n in enumerate(("Sister Maren", "Aldous the Unusually Long-Named", "Bram", "Wren", "Pip"))]})
+    game = make_case("c5-fly")
+    s = do(game)
+    me = s.selected_unit_id or s.active_unit_id
+    if s.selected_unit_id != me: s = do(game, {"type": "select", "unit_id": me})
+    try:
+        s = do(game, {"type": "arm", "action_id": "fly"}, {"type": "cast", "ability_id": "fly", "target_id": me})
+        if s.cast_requires_confirmation: s = do(game, {"type": "cast", "ability_id": "fly", "confirm": True})
+    except ValueError as x: print("not possible: fly", x)
+    heights = sorted({m.height_feet for m in s.flight_moves})
+    show("fly", s, f"press:Height_{int(heights[len(heights) // 2])}" if heights else "", "key:Right")
+    game = make_reliability_world("reliability-supplies")
+    s = do(game, {"type": "confirm_deployment"})
+    if s.initiative_ties: s = do(game, {"type": "initiative_order", "unit_ids": s.initiative_ties[0]})
+    for _ in range(4):
+        if s.active_side == "player": break
+        s = do(game, {"type": "end_turn"})
+    show("gear", do(game, {"type": "select", "unit_id": s.active_unit_id}), "press:Hands")
+    # everything at once: thirteen in a fight, a party of six, many spells on one hero, lost maximum hit points, long names
+    effect = lambda i, n: {"id": n.lower().replace(" ", "_"), "label": n, "detail": "a detail that takes some room" if i % 3 == 0 else "", "remaining_rounds": i + 1, "icon": n.lower().replace(" ", "_"), "color": None}
+    many = [effect(i, n) for i, n in enumerate(("Bless", "Haste", "Shield of Faith", "Mage Armor", "Longstrider", "Aid", "Death Ward", "Protection from Evil and Good", "Stoneskin"))]
+    s = json.loads(json.dumps(plain))
+    hero = next(u for u in s["units"] if u["id"] == s["selected_unit_id"])
+    hero.update(effects=many, hp_max_reduction=7, name="Seraphina of the Long Name")
+    ai = next(u for u in s["units"] if u["controller"] == "ai")
+    ai.update(effects=many[:7], hp_max_reduction=4, conditions=["prone", "poisoned", "frightened"])
+    names = ("Seraphina of the Long Name", "Brother Aldric", "Wren", "Pip", "Old Tobias", "Marigold")
+    kinds = ("cleric", "fighter", "elf_rogue", "mage", "fighter", "cleric")
+    s["party"] = [{**(s["party"][0] if s["party"] else {}), "id": hero["id"] if i == 0 else f"p{i}", "name": n, "kind": kinds[i], "hp": (30, 12, 3, 0, 18, 25)[i], "hp_max": 30, "downed": i == 3, "action_available": i != 1, "bonus_available": i != 2, "hp_max_reduction": 7 if i in (0, 4) else 0} for i, n in enumerate(names)]
+    s["units"] += [{**json.loads(json.dumps(hero)), "id": f"p{i}", "name": names[i], "kind": kinds[i], "effects": many[i:i + 4], "hp_max_reduction": 0, "hp": s["party"][i]["hp"], "hp_max": 30, "position": {"x": i, "y": 0, "z": 0}} for i in range(1, 6)]
+    s["initiative_order"] = [{"unit_id": hero["id"] if i == 6 else f"p{i}" if 0 < i < 6 else ai["id"] if i == 0 else f"x{i}", "name": (names + ("Goblin Sharpshooter", "Blackmarsh Ghoul", "Troll", "Specter", "Giant Rat", "Bandit", "Bandit Captain"))[i], "controller": "player" if 0 < i < 7 else "ai", "count": 20 - i, "rolls": [18 - i, 4], "surprised": i == 9, "downed": i == 3, "inactive": False} for i in range(13)]
+    s.update(active_unit_id=hero["id"], round_number=4, _full=True)
+    s["combat_log"] = [{"id": i, "kind": ("attack", "damage", "spell", "heal", "check")[i % 5], "text": f"{names[i % 6]} attacks {ai['name']}: d20 (14) + 7 = 21 vs AC 15, a hit for 11 slashing damage ({i})."} for i in range(60)]
+    show("full", s, "press:Tab_Spells", f"look:{ai['id']}", f"hover:{ai['id']}")
+    show("full_sound", s, "press:Sound", "key:Tab")
+    show("help", s, "press:Help")
+
+
 if __name__ == "__main__":
-    for part in (rooms, fixtures, figures, spells, blows, sight):
+    for part in (rooms, fixtures, figures, spells, blows, sight, panels):
         if len(sys.argv) < 3 or part.__name__ in sys.argv[2].split(","): part()

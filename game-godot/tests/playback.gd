@@ -61,7 +61,7 @@ func _initialize() -> void:
 	var rolled := func(id: String, who: String) -> Dictionary: return {unit_id = id, name = id, controller = who, count = 9.0, rolls = [9.0], surprised = false}
 	var turn := {initiative_order = [rolled.call("fighter-1", "player"), rolled.call("a", "ai")], active_unit_id = "fighter-1", auto_end_turn = true}
 	battle.show_state(state([unit("fighter-1", "fighter", "player", 5, 5), unit("a", "troll", "ai", 9, 9, 0)], turn))
-	check("no enemy standing in sight: won", battle.outcome == "won" and battle.hud.middle.get_child_count() == 1)
+	check("no enemy standing in sight: won", battle.outcome == "won" and battle.hud.questions.open())
 	battle.show_state(state([unit("fighter-1", "fighter", "player", 5, 5, 0), unit("a", "troll", "ai", 9, 9)], turn))
 	sent.clear()
 	await run(1.6)
@@ -69,7 +69,7 @@ func _initialize() -> void:
 	battle.show_state(state([unit("fighter-1", "fighter", "player", 5, 5, 0), unit("a", "troll", "ai", 9, 9)], turn.merged({playback = {id = 1.0, kind = "combat", attacker_id = "a", defender_id = "a", attacker_facing = "S", defender_facing = "S", outcome = "hit", damage = 0.0, delivery = "buff", target_results = []}})))
 	check("the end stays on the screen while somebody still acts", battle.outcome == "lost")
 	battle.show_state(state([unit("fighter-1", "fighter", "player", 5, 5, 4), unit("a", "troll", "ai", 9, 9)], turn))
-	check("a hero gets up again: the fight goes on", battle.outcome == "" and battle.hud.middle.get_child_count() == 0)
+	check("a hero gets up again: the fight goes on", battle.outcome == "" and not battle.hud.questions.open())
 	await run(1.6)
 	check("a turn without choices ends by itself, once", sent.filter(func(d: Dictionary) -> bool: return d.action.type == "end_turn").size() == 1, str(sent.map(func(d: Dictionary) -> String: return d.action.type)))
 

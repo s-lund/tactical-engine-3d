@@ -219,9 +219,9 @@ python game-godot/tools/import_art.py
 A new model is a folder `game-godot/models/<kind>/` with `<kind>.glb` and `<kind>.json`.
 No folder, or `"show": "sprite"` in the card, means that the sprite is drawn.
 
-So far one whole sandbox fight can be played with the mouse. Missing: landscapes,
-weather, sounds, the rest of the controls, menus, character creator, adventures,
-campaign and the installer. [PROGRESS.md](game-godot/PROGRESS.md) has the state, the
+So far fights can be played, in the sandbox and in all demonstrations, with the mouse
+or with the keyboard alone. Missing: menus, character creator, adventures, campaign
+and the installer. [PROGRESS.md](game-godot/PROGRESS.md) has the state, the
 tests and the open points, [PARITY.md](game-godot/PARITY.md) every single component.
 
 ## Rules attribution

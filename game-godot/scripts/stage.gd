@@ -101,7 +101,7 @@ func height() -> float: return float(get_viewport().get_visible_rect().size.y) i
 func look(dt: float) -> void:
 	clock += dt
 	RenderingServer.global_shader_parameter_set("wind_time", clock)
-	yaw = yaw_to if absf(yaw_to - yaw) < .001 or dt == 0 else yaw + (yaw_to - yaw) * (1 - exp(-dt * 9))
+	yaw = yaw_to if absf(yaw_to - yaw) < .001 or dt == 0 or Settings.calm else yaw + (yaw_to - yaw) * (1 - exp(-dt * 9))
 	target = target_to if dt == 0 else target.lerp(target_to, 1 - exp(-dt * 6))
 	zoom = zoom_to if dt == 0 else zoom * pow(zoom_to / zoom, 1 - exp(-dt * 12))
 	camera.position = target + Vector3(sin(yaw) * cos(up), sin(up), cos(yaw) * cos(up)) * 50
@@ -118,8 +118,12 @@ func look(dt: float) -> void:
 	Drawing.view_up = up
 	RenderingServer.global_shader_parameter_set("view_yaw", yaw)
 
-func shake(much: float) -> void: _trauma = minf(1, _trauma + much)
-func punch() -> void: _punch = 0.0
+func shake(much: float) -> void: if not Settings.calm: _trauma = minf(1, _trauma + much)
+func punch() -> void: if not Settings.calm: _punch = 0.0
+## Brings a place into view: glides there, or with less movement is there at once.
+func show_place(at: Vector3) -> void:
+	target_to = at
+	if Settings.calm: target = at
 ## Ground and scenery step back, because somebody has to decide.
 func hush(part: float) -> void: _hush_to = part
 

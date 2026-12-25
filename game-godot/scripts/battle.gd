@@ -23,7 +23,10 @@ var stay := false      ## the player wants to look at the map after the end
 var hovered: Figure
 var way_costs := ""      ## what the way to the tile under the mouse costs
 var hover_tile := Vector2i(-1, -1)
-var inspected := ""
+var inspected := ""      ## whom the player is looking at (right click)
+var height: Variant = null      ## the height in feet chosen for flying
+var focus := {}      ## where the keyboard is on the map (Keys)
+var _whose := ""      ## the fight and the hero the two above belong to
 var pace := 1.0      ## 2 = everything twice as fast
 var played := ""      ## the last movement shown
 var settled := ""      ## the last movement confirmed
@@ -58,7 +61,7 @@ func _init() -> void:
 	hud = Hud.new(self)
 	add_child(hud)
 	hud.act.connect(func(a: Dictionary) -> void:
-		if not a: return
+		if a.is_empty() or acting: return
 		sounds.chosen(a, state)
 		wish.emit(a, {}))
 	hud.turn.connect(stage.turn)
@@ -89,6 +92,12 @@ class Waiter: signal over
 # ---------------------------------------------------------------- the state of the server
 func show_state(s: Dictionary) -> void:
 	state = s
+	var whose := "%s:%s" % [s.session_instance, s.get("selected_unit_id")]
+	if whose != _whose:
+		_whose = whose
+		inspected = ""
+		height = null
+	focus = Keys.still(focus, Keys.stops(s, height))
 	var map := "%s %dx%d" % [s.session_instance, s.width, s.height]
 	if map != _map: _new_map(s, map)
 	land.show_state(s)
@@ -133,7 +142,7 @@ func show_state(s: Dictionary) -> void:
 		var k := "%s:%d:%s:%d" % [s.session_instance, s.round_number, s.active_unit_id, s.state_revision]
 		if k != _skipped:
 			_skipped = k
-			_skip_at = _clock + 1.2
+			_skip_at = _clock + (.65 if Settings.calm else 1.2)
 	if pb.get("kind") != "combat": _saves(s)
 	_paint()
 
@@ -167,9 +176,11 @@ func _saves(s: Dictionary) -> void:
 	elif c.outcome in ["died", "critical_failure"]: sounds.press("reaction")
 
 ## Everything on the map stands still for a moment.
-func hold(seconds: float) -> void: _held = maxf(_held, seconds)
+func hold(seconds: float) -> void: if not Settings.calm: _held = maxf(_held, seconds)
 
-func forget() -> void: _map = ""      # a new fight begins
+func forget() -> void:      # a new fight begins
+	_map = ""
+	hud.forget()
 
 func _new_map(s: Dictionary, map: String) -> void:
 	_map = map
@@ -233,7 +244,7 @@ func _judge(s: Dictionary) -> void:
 	if outcome and outcome != was: may_stop = false
 
 func _paint() -> void:
-	marks.show_state(state, acting)
+	marks.show_state(state, acting, height)
 	lights.show_state(state)
 	areas.show_state(state)
 	weather.show_state(state)
@@ -422,7 +433,8 @@ func _bring_into_view(f: Figure) -> void:
 	if f == null: return
 	var v := get_viewport().get_visible_rect().size
 	var p := stage.camera.unproject_position(f.position)
-	if p.x < v.x * .12 or p.x > v.x * .88 or p.y < v.y * .2 or p.y > v.y * .78: stage.target_to = f.position
+	var edge := Vector2(0, 0) if Settings.calm else Vector2(.12, .2)      # with less movement only if one could not see it at all, and then at once
+	if p.x < v.x * edge.x or p.x > v.x * (1 - edge.x) or p.y < v.y * edge.y or p.y > v.y * (1 - maxf(edge.y, .12)): stage.show_place(f.position)
 
 # ---------------------------------------------------------------- every frame
 func _process(dt: float) -> void: step(dt * pace)
@@ -502,49 +514,114 @@ func aim(at: Vector2) -> Vector2i:
 	return Vector2i(int(best.unit.position.x), int(best.unit.position.y)) if best else tile_under(at)
 
 func _point() -> void:
-	hover_tile = Vector2i(-1, -1) if _mouse.x < 0 or state.is_empty() else aim(_mouse)
-	var foes := Clicks.targets(state) if state and not acting else {}
+	if state.is_empty(): return
+	var quiet := acting or asks()
+	var by_key := {} if quiet else Keys.seen(state, focus)
+	hover_tile = by_key.tile if by_key else Vector2i(-1, -1) if _mouse.x < 0 else aim(_mouse)
+	var foes := Clicks.targets(state) if not acting else {}
 	var on := Clicks.unit_on(state, hover_tile.x, hover_tile.y, foes) if hover_tile.x >= 0 else {}
 	var now: Figure = figures.get(on.get("id", ""))
 	if hovered and is_instance_valid(hovered) and hovered != now: hovered.actor.rim(Color.BLACK)
 	hovered = now
 	if hovered and not hovered.scenery: hovered.actor.rim(Color(.5, .09, .04) if foes.has(hovered.id) else Color(.045, .038, .022))
 	hud.look_at_unit(hovered, foes.get(hovered.id, {}) if hovered else {})
-	var what := {} if acting or hover_tile.x < 0 else Clicks.tile(state, hover_tile.x, hover_tile.y)
-	Input.set_default_cursor_shape(Input.CURSOR_CROSS if hovered and foes.has(hovered.id) else Input.CURSOR_POINTING_HAND if what.has("action") else Input.CURSOR_ARROW)
-	if hovered and not hovered.scenery: marks.point(Vector2i(int(on.position.x), int(on.position.y)), hovered.span, Marks.RED if foes.has(hovered.id) else Color("#E6D9B4"))
-	else: marks.point(hover_tile if what.has("action") or hover_tile.x < 0 else Vector2i(-9, -9))
+	var what := {} if quiet or hover_tile.x < 0 else Clicks.tile(state, hover_tile.x, hover_tile.y, height)
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW if by_key else Input.CURSOR_CROSS if hovered and foes.has(hovered.id) else Input.CURSOR_POINTING_HAND if what.get("action") else Input.CURSOR_ARROW)
+	marks.focus(by_key)
+	if by_key: marks.point(Vector2i(-9, -9))
+	elif hovered and not hovered.scenery: marks.point(Vector2i(int(on.position.x), int(on.position.y)), hovered.span, Marks.RED if foes.has(hovered.id) else Color("#E6D9B4"))
+	else: marks.point(hover_tile if what.get("action") or hover_tile.x < 0 else Vector2i(-9, -9))
+	var mode: String = Keys.stops(state, height).mode if by_key else ""
+	hud.tell_focus(Keys.told(state, focus, mode) if by_key else "", Keys.hint(mode) if by_key else "")
 	var way: Variant = null
-	if what.get("action", {}).get("type") == "move": way = state.reachable_routes.get("%d,%d" % [hover_tile.x, hover_tile.y])
+	if (what.get("action") if what.get("action") else {}).get("type") == "move": way = state.reachable_routes.get("%d,%d" % [hover_tile.x, hover_tile.y])
 	marks.way(way.get("path", []) if way else [])
 	way_costs = ""
 	if way:
 		way_costs = _number(way.get("cost", 0))
 		for u: Dictionary in state.units: if u.id == state.selected_unit_id and u.get("movement_remaining") != null: way_costs += " / " + _number(u.movement_remaining)
+func point_again() -> void: _point()
+## The mouse as if it were on a place of the map (for pictures).
+func point_at(place: Vector3) -> void:
+	_mouse = stage.camera.unproject_position(place)
+	_point()
 
 static func _number(n: float) -> String: return str(int(n)) if is_equal_approx(n, roundf(n)) else "%.1f" % n
 
+## A question is open that has to be answered first.
+func asks() -> bool: return state.get("pending_decision") is Dictionary or not Clicks.list(state, "initiative_ties").is_empty() or hud.covered()
+
 func click(at: Vector2) -> void:
-	if state.is_empty() or acting: return
+	if state.is_empty() or acting or asks(): return
 	var t := aim(at)
 	if t.x >= 0: click_tile(t)
 
-func click_tile(t: Vector2i) -> void:
-	var r := Clicks.tile(state, t.x, t.y)
+func click_tile(t: Vector2i) -> void: choose(Clicks.tile(state, t.x, t.y, height))
+
+## Does what Clicks says a tile, a right click or a portrait means.
+func choose(r: Dictionary) -> void:
+	var was := inspected
+	if r.has("inspect"): inspected = r.inspect if r.inspect else ""
 	if r.get("say"): hud.say(r.say)
 	if r.get("first"): wish.emit(r.first, {})
 	if r.get("action"): wish.emit(r.action, {})
+	elif inspected != was: hud.show_state(state)
+
+func fly_at(feet_: Variant) -> void:
+	height = feet_
+	focus = {}
+	_paint()
+
+## The hero comes into view if a list that opens would cover them.
+func show_hero() -> void:
+	var f: Figure = figures.get(state.get("selected_unit_id"))
+	if f and hud.over_controls(stage.camera.unproject_position(f.position)): stage.show_place(f.position)
+
+## A key while the map has the keyboard.  True if it belongs to the map.
+func key(e: InputEventKey) -> bool:
+	var r := Keys.press(e, focus, state, acting or asks(), height)
+	if r.used:
+		_mouse = Vector2(-1, -1)      # one pointer at a time
+		focus = r.focus
+		if focus: _show_tile(Keys.tile_of(state, focus))
+		_point()
+		if r.get("tile", Vector2i(-1, -1)).x >= 0: click_tile(r.tile)
+	return r.used
+
+## The map moves if the place is outside the picture or below the controls.
+func _show_tile(t: Vector2i) -> void:
+	var p := stage.camera.unproject_position(marks.place(t.x, t.y))
+	var v := get_viewport().get_visible_rect().size
+	if not Rect2(Vector2(60, 60), v - Vector2(120, 120)).has_point(p) or hud.over_controls(p): stage.show_place(marks.place(t.x, t.y))
+
+## Esc: first the focus, then a walk stops, or the weapon or spell is put away.
+func escape() -> void:
+	if state.is_empty(): return
+	focus = {}
+	if acting:
+		if may_stop: stop_walk()
+	elif not asks() and state.get("armed_action_id") and state.get("selected_unit_id"): wish.emit(Clicks.disarm(state), {})
+	_point()
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouse: _mouse = e.position
+	if e is InputEventMouseMotion and e.relative != Vector2.ZERO: focus = {}      # the mouse takes over
+	if state.is_empty(): return
 	if stage.steer(e):
 		stage.target_to = stage.target_to.clamp(Vector3(-marks.w, 0, -marks.h) * .75, Vector3(marks.w, 0, marks.h) * .75)
 		_point()
 		return
 	if e is InputEventMouseMotion: _point()
-	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
-		if e.pressed: _down_at = e.position
-		elif e.position.distance_to(_down_at) < 8: click(e.position)
-	elif e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_ESCAPE:
-		if may_stop: stop_walk()
-		elif not acting and state.get("armed_action_id") and state.get("selected_unit_id"): wish.emit({type = "arm", unit_id = state.selected_unit_id, action_id = null}, {})
+	elif e is InputEventMouseButton and e.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
+		if e.pressed:
+			_down_at = e.position
+			hud.map.grab_focus(true)
+		elif e.position.distance_to(_down_at) < 8:
+			focus = {}
+			if e.button_index == MOUSE_BUTTON_LEFT: click(e.position)
+			elif not acting and not asks():
+				var t := aim(e.position)
+				if t.x >= 0:
+					var r := Clicks.right(state, t.x, t.y)
+					if r.get("action"): sounds.press("click")
+					choose(r)
