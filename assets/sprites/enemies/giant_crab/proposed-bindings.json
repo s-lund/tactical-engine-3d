@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "status": "proposal_source_only",
+  "asset_key": "giant_crab",
+  "package": "blackmarsh_vasan_slice1@1",
+  "prepared_by": "feat/blackmarsh-vasan parallel thread",
+  "runtime_integrated": false,
+  "public_assets_created": false,
+  "check_a_pixel_and_contact_review": {
+    "status": "PASS",
+    "date": "2026-12-12",
+    "script": ".agents/skills/asset-creation/scripts/check_sheet.py",
+    "target_height": 148,
+    "poses_verified": [
+      "idle",
+      "attack",
+      "defend",
+      "hit"
+    ],
+    "visual_inspection": "All 4 gray/checker contact sheets (idle, attack, defend, hit), all SW & SE diagonal raw frames across all 4 poses, and giant_crab_portrait.png (384x512) personally inspected via read_file. hit_void_seeds.json cleared the enclosed pocket in hit_6_E cleanly."
+  },
+  "pending_sequential_gates": [
+    "Register giant_crab sheets and portrait entries below (plus the 8 Vasan leader portraits) in assets_index.json and run `scripts/sync_assets.py --write` after the map-visualizer/ lock releases.",
+    "Add `giant_crab` to UnitKind / sprites.ts IDLE + POSES + PORTRAITS and portraitForKind.",
+    "Run Check B (live 4 isometric yaws + 3 combat poses on battle map) and Check C (HUD portrait verification) via Playwright MCP and read every captured PNG."
+  ],
+  "proposed_assets_index_entries": {
+    "sprites/enemies/giant_crab/giant_crab/giant_crab_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "giant_crab",
+      "category": "enemies",
+      "note": "Blackmarsh Vasan Slice 1 (2706) Giant Crab combatant. SRD 5.2 (p. 347): NOTICE.",
+      "poses": {
+        "idle": "sprites/enemies/giant_crab/giant_crab/giant_crab_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/giant_crab/giant_crab/giant_crab_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/giant_crab/giant_crab/giant_crab_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/giant_crab/giant_crab/giant_crab_hit_spritesheet_2048x256.png"
+      },
+      "frontend_bindings": [
+        {
+          "group": "IDLE",
+          "id": "giant_crab"
+        }
+      ]
+    },
+    "sprites/enemies/giant_crab/giant_crab/giant_crab_attack_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "giant_crab",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "giant_crab",
+          "pose": "attack"
+        }
+      ]
+    },
+    "sprites/enemies/giant_crab/giant_crab/giant_crab_defend_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "giant_crab",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "giant_crab",
+          "pose": "defend"
+        }
+      ]
+    },
+    "sprites/enemies/giant_crab/giant_crab/giant_crab_hit_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "giant_crab",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "giant_crab",
+          "pose": "hit"
+        }
+      ]
+    },
+    "sprites/portraits/giant_crab/giant_crab_portrait.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 1,
+      "frame_size": [
+        384,
+        512
+      ],
+      "kind": "giant_crab",
+      "category": "portraits",
+      "role": "portrait",
+      "aspect": "3:4",
+      "frontend_bindings": [
+        {
+          "group": "PORTRAITS",
+          "id": "giant_crab"
+        }
+      ]
+    }
+  },
+  "checksums": {
+    "assets/sprites/enemies/giant_crab/giant_crab/giant_crab_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/giant_crab/giant_crab/giant_crab_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 372891,
+      "sha256": "3c37bfee7baebb8f7344d1ee09eb7e250dbc41d40e8392f32683c5654c1edce6",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/giant_crab/giant_crab/giant_crab_attack_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/giant_crab/giant_crab/giant_crab_attack_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 328241,
+      "sha256": "0612d28b6feca21375a36787763b43c3707413faeb13d30c199529415a5646b5",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/giant_crab/giant_crab/giant_crab_defend_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/giant_crab/giant_crab/giant_crab_defend_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 397777,
+      "sha256": "c6df0d6c3f6bb22a25544d42cf0ada6a500caf979ea8c00c10fcfd3791f9a3aa",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/giant_crab/giant_crab/giant_crab_hit_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/giant_crab/giant_crab/giant_crab_hit_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 328126,
+      "sha256": "14d7e00413be385bf574c3a037b920f99719891bd9dfce57038f9f34522f89e0",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/portraits/giant_crab/giant_crab_portrait.png": {
+      "source_path": "assets/sprites/portraits/giant_crab/giant_crab_portrait.png",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 362033,
+      "sha256": "2724d57ac7e260f1dae60eebb4cde4fe6078429ab30bc8849d948a4c42987f66",
+      "fully_opaque": true
+    }
+  }
+}

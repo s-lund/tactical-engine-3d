@@ -1,0 +1,30 @@
+{
+  "species": "dog",
+  "category": "enemies",
+  "path": "sprites/enemies/dogs",
+  "kind_pattern": "scavenger_dog",
+  "notes": "Three mill scavenger-dog kinds: scavenger, lean, brindle.",
+  "variants": [
+    {
+      "kind": "scavenger_dog",
+      "loadout": "scavenger",
+      "stem": "scavenger_dog",
+      "sheet": "sprites/enemies/dogs/scavenger/scavenger_dog_spritesheet_2048x256.png",
+      "target_height": 140
+    },
+    {
+      "kind": "scavenger_dog_lean",
+      "loadout": "lean",
+      "stem": "scavenger_dog_lean",
+      "sheet": "sprites/enemies/dogs/lean/scavenger_dog_lean_spritesheet_2048x256.png",
+      "target_height": 140
+    },
+    {
+      "kind": "scavenger_dog_brindle",
+      "loadout": "brindle",
+      "stem": "scavenger_dog_brindle",
+      "sheet": "sprites/enemies/dogs/brindle/scavenger_dog_brindle_spritesheet_2048x256.png",
+      "target_height": 140
+    }
+  ]
+}

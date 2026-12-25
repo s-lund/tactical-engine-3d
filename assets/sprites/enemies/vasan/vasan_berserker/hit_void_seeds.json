@@ -1,0 +1,30 @@
+{
+  "vasan_berserker_hit_0_S.png": [
+    [0.3525, 0.4199],
+    [0.5586, 0.4004]
+  ],
+  "vasan_berserker_hit_1_SW.png": [
+    [0.3896, 0.4355]
+  ],
+  "vasan_berserker_hit_2_W.png": [
+    [0.4082, 0.4492]
+  ],
+  "vasan_berserker_hit_3_NW.png": [
+    [0.3955, 0.5088]
+  ],
+  "vasan_berserker_hit_4_N.png": [
+    [0.6309, 0.4395],
+    [0.3906, 0.4395]
+  ],
+  "vasan_berserker_hit_5_NE.png": [
+    [0.4004, 0.4053],
+    [0.6191, 0.4668]
+  ],
+  "vasan_berserker_hit_6_E.png": [
+    [0.5889, 0.4375]
+  ],
+  "vasan_berserker_hit_7_SE.png": [
+    [0.3975, 0.4307],
+    [0.5859, 0.4385]
+  ]
+}

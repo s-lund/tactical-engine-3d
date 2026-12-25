@@ -1,0 +1,26 @@
+{
+  "crystalline_skeleton_0_S.png": [
+    [0.6592, 0.6221]
+  ],
+  "crystalline_skeleton_1_SW.png": [
+    [0.583, 0.584]
+  ],
+  "crystalline_skeleton_7_SE.png": [
+    [0.376, 0.6162],
+    [0.3643, 0.7744]
+  ],
+  "crystalline_skeleton_attack_0_S.png": [
+    [0.3779, 0.5977]
+  ],
+  "crystalline_skeleton_attack_1_SW.png": [
+    [0.3711, 0.6084],
+    [0.5947, 0.5107]
+  ],
+  "crystalline_skeleton_attack_6_E.png": [
+    [0.5557, 0.6211]
+  ],
+  "crystalline_skeleton_hit_1_SW.png": [
+    [0.6211, 0.5635],
+    [0.6055, 0.6309]
+  ]
+}

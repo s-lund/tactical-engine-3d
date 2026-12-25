@@ -1,0 +1,28 @@
+{
+  "format": "asset-proposed-bindings",
+  "version": 1,
+  "kind": "reef_crab_matriarch",
+  "status": "indexed_and_wired",
+  "note": "Reef Crab Matriarch (2706 Hunting Island Large 2x2 Boss, target_height=190) all 4 combat poses (idle, attack, defend, hit; 32/32 frames Check A PASS) and 384x512 portrait indexed in assets_index.json, synced to map-visualizer/public/assets/, and wired into UnitKind, SPECIAL_DEMOS (?check=reef_crab_matriarch), and VASAN_STANDIN_KINDS.",
+  "portrait": "/assets/sprites/portraits/reef_crab_matriarch/reef_crab_matriarch_portrait.png",
+  "completed_sheets": {
+    "idle": {
+      "path": "assets/sprites/enemies/giant_crab/reef_crab_matriarch/reef_crab_matriarch_spritesheet_2048x256.png",
+      "check_sheet": "PASS"
+    },
+    "attack": {
+      "path": "assets/sprites/enemies/giant_crab/reef_crab_matriarch/reef_crab_matriarch_attack_spritesheet_2048x256.png",
+      "check_sheet": "PASS"
+    },
+    "defend": {
+      "path": "assets/sprites/enemies/giant_crab/reef_crab_matriarch/reef_crab_matriarch_defend_spritesheet_2048x256.png",
+      "check_sheet": "PASS"
+    },
+    "hit": {
+      "path": "assets/sprites/enemies/giant_crab/reef_crab_matriarch/reef_crab_matriarch_hit_spritesheet_2048x256.png",
+      "check_sheet": "PASS",
+      "void_seeds": "assets/sprites/enemies/giant_crab/reef_crab_matriarch/hit_void_seeds.json"
+    }
+  },
+  "pending_poses": []
+}

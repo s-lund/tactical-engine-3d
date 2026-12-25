@@ -1,0 +1,23 @@
+{
+  "species": "troll",
+  "category": "enemies",
+  "path": "sprites/enemies/troll",
+  "kind_pattern": "{species}",
+  "notes": "Staged Blackmarsh Borders (Slice 1, hex 0702) Troll sprite package. Source package only: assets_index.json registration, map-visualizer/public/ sync, UnitKind union entry, portraitForKind wiring, and live 4-yaw battle-map / HUD portrait visual checks (Check B & C) remain sequential integration gates once the visualizer lock releases. SRD 5.2 creature statistics (rules/SRD_CC_v5.2.pdf p. 330) are attributed in NOTICE. No fifth downed pose is commissioned; existing idle fallback applies on downed.",
+  "variants": [
+    {
+      "kind": "troll",
+      "loadout": "troll",
+      "stem": "troll",
+      "sheet": "sprites/enemies/troll/troll/troll_spritesheet_2048x256.png",
+      "target_height": 210,
+      "poses": {
+        "idle": "sprites/enemies/troll/troll/troll_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/troll/troll/troll_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/troll/troll/troll_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/troll/troll/troll_hit_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/troll/troll_portrait.png"
+    }
+  ]
+}

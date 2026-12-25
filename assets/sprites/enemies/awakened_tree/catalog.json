@@ -1,0 +1,24 @@
+{
+  "species": "awakened_tree",
+  "category": "enemies",
+  "path": "sprites/enemies/awakened_tree",
+  "kind_pattern": "{species}_{loadout}",
+  "notes": "Reviewed botanical awakened marsh alder identity with five directional pose sheets (idle, attack, defend, hit, downed) and 3:4 HUD portrait. SRD-derived creature material points to NOTICE.",
+  "variants": [
+    {
+      "kind": "awakened_tree_natural",
+      "loadout": "natural",
+      "stem": "awakened_tree_natural",
+      "sheet": "sprites/enemies/awakened_tree/natural/awakened_tree_natural_spritesheet_2048x256.png",
+      "target_height": 210,
+      "poses": {
+        "idle": "sprites/enemies/awakened_tree/natural/awakened_tree_natural_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/awakened_tree/natural/awakened_tree_natural_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/awakened_tree/natural/awakened_tree_natural_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/awakened_tree/natural/awakened_tree_natural_hit_spritesheet_2048x256.png",
+        "downed": "sprites/enemies/awakened_tree/natural/awakened_tree_natural_downed_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/awakened_tree_natural/awakened_tree_natural_portrait.png"
+    }
+  ]
+}

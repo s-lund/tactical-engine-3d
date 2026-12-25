@@ -1,0 +1,112 @@
+{
+  "stem": "giant_sea_serpent",
+  "status": "ready_for_integration",
+  "check_a": "PASS (4/4 sheets: idle, attack, defend, hit; target_height=210; void_seeds.json applied; all 4 contact sheets + 8 SW/SE raw_frames visually verified)",
+  "check_b_c": "Awaiting sequential integration (do not edit assets_index.json, map-visualizer, or engine-backend in parallel worker phase)",
+  "size_category": "Huge (3x3)",
+  "target_height": 210,
+  "void_seeds": "assets/sprites/enemies/giant_sea_serpent/void_seeds.json",
+  "assets_index_entries": {
+    "sprites/enemies/giant_sea_serpent/giant_sea_serpent_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "giant_sea_serpent",
+      "category": "enemies",
+      "note": "Blackmarsh Smoking Bay (1112 Imperial Fleet) Giant Sea Serpent boss combatant. Huge (3x3) footprint, target height 210. Giant Constrictor Snake baseline, SRD 5.2 (p. 347, rules/SRD_CC_v5.2.pdf): NOTICE.",
+      "poses": {
+        "idle": "sprites/enemies/giant_sea_serpent/giant_sea_serpent_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/giant_sea_serpent/giant_sea_serpent_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/giant_sea_serpent/giant_sea_serpent_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/giant_sea_serpent/giant_sea_serpent_hit_spritesheet_2048x256.png"
+      },
+      "frontend_bindings": [
+        {
+          "group": "IDLE",
+          "id": "giant_sea_serpent",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/enemies/giant_sea_serpent/giant_sea_serpent_attack_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "giant_sea_serpent",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "giant_sea_serpent",
+          "pose": "attack",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/enemies/giant_sea_serpent/giant_sea_serpent_defend_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "giant_sea_serpent",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "giant_sea_serpent",
+          "pose": "defend",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/enemies/giant_sea_serpent/giant_sea_serpent_hit_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "giant_sea_serpent",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "giant_sea_serpent",
+          "pose": "hit",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/portraits/giant_sea_serpent/giant_sea_serpent_portrait.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 1,
+      "frame_size": [384, 512],
+      "kind": "giant_sea_serpent",
+      "category": "portraits",
+      "role": "portrait",
+      "aspect": "3:4",
+      "note": "Blackmarsh Smoking Bay (1112) Giant Sea Serpent HUD portrait (384x512, 3:4). Giant Constrictor Snake baseline, SRD 5.2 (p. 347, rules/SRD_CC_v5.2.pdf): NOTICE.",
+      "frontend_bindings": [
+        {
+          "group": "PORTRAITS",
+          "id": "giant_sea_serpent",
+          "query": "v=1"
+        }
+      ]
+    }
+  },
+  "backend_wiring": {
+    "unit_kind": "giant_sea_serpent",
+    "debug_check_query": "?check=giant_sea_serpent",
+    "smoking_bay_standin_kinds_file": "engine-backend/srd/creatures_smoking_bay.py",
+    "smoking_bay_standin_kinds_replacements": {
+      "giant_sea_serpent": "giant_sea_serpent"
+    }
+  },
+  "downed_fallback": "No downed sheet commissioned; visualizer uses existing missing-pose fallback."
+}

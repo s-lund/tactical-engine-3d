@@ -1,0 +1,24 @@
+{
+  "species": "giant_spider",
+  "category": "enemies",
+  "path": "sprites/enemies/giant_spider",
+  "kind_pattern": "{species}_{loadout}",
+  "notes": "Reviewed botanical natural marsh spider identity with five directional pose sheets (idle, attack, defend, hit, downed) and 3:4 HUD portrait. SRD-derived creature material points to NOTICE.",
+  "variants": [
+    {
+      "kind": "giant_spider_natural",
+      "loadout": "natural",
+      "stem": "giant_spider_natural",
+      "sheet": "sprites/enemies/giant_spider/natural/giant_spider_natural_spritesheet_2048x256.png",
+      "target_height": 210,
+      "poses": {
+        "idle": "sprites/enemies/giant_spider/natural/giant_spider_natural_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/giant_spider/natural/giant_spider_natural_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/giant_spider/natural/giant_spider_natural_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/giant_spider/natural/giant_spider_natural_hit_spritesheet_2048x256.png",
+        "downed": "sprites/enemies/giant_spider/natural/giant_spider_natural_downed_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/giant_spider_natural/giant_spider_natural_portrait.png"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "species": "black_pudding",
+  "category": "enemies",
+  "path": "sprites/enemies/black_pudding",
+  "kind_pattern": "{species}",
+  "notes": "Blackmarsh Borders (Slice 2, hex 0309) Black Pudding combatant sprite package (Monsters -> Black Pudding pp. 262-263, rules/SRD_CC_v5.2.pdf; attribution in NOTICE). All 4 poses (idle, attack, defend, hit; 32 frames) stitched at target_height 180 and passed check_sheet.py plus contact-sheet and SW/SE visual review; 384x512 HUD portrait synced. No fifth downed pose is commissioned; existing idle fallback applies on downed.",
+  "variants": [
+    {
+      "kind": "black_pudding",
+      "loadout": "black_pudding",
+      "stem": "black_pudding",
+      "sheet": "sprites/enemies/black_pudding/black_pudding/black_pudding_spritesheet_2048x256.png",
+      "target_height": 180,
+      "poses": {
+        "idle": "sprites/enemies/black_pudding/black_pudding/black_pudding_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/black_pudding/black_pudding/black_pudding_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/black_pudding/black_pudding/black_pudding_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/black_pudding/black_pudding/black_pudding_hit_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/black_pudding/black_pudding_portrait.png"
+    }
+  ]
+}

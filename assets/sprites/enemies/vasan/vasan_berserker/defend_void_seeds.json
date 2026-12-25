@@ -1,0 +1,24 @@
+{
+  "vasan_berserker_defend_1_SW.png": [
+    [0.377, 0.2979]
+  ],
+  "vasan_berserker_defend_2_W.png": [
+    [0.373, 0.2949]
+  ],
+  "vasan_berserker_defend_3_NW.png": [
+    [0.3535, 0.251]
+  ],
+  "vasan_berserker_defend_4_N.png": [
+    [0.3691, 0.2842],
+    [0.6514, 0.29]
+  ],
+  "vasan_berserker_defend_5_NE.png": [
+    [0.6299, 0.3105]
+  ],
+  "vasan_berserker_defend_6_E.png": [
+    [0.583, 0.2705]
+  ],
+  "vasan_berserker_defend_7_SE.png": [
+    [0.625, 0.2822]
+  ]
+}

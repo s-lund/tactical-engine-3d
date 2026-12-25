@@ -1,0 +1,16 @@
+{
+  "species": "bandit",
+  "category": "enemies",
+  "path": "sprites/enemies/bandits",
+  "kind_pattern": "{species}_{loadout}",
+  "notes": "One folder per loadout. Stem and UnitKind are bandit_<loadout>. Sheet lives in that folder.",
+  "variants": [
+    {
+      "kind": "bandit_short_sword",
+      "loadout": "short_sword",
+      "stem": "bandit_short_sword",
+      "sheet": "sprites/enemies/bandits/short_sword/bandit_short_sword_spritesheet_2048x256.png",
+      "target_height": 210
+    }
+  ]
+}

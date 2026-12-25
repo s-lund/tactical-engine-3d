@@ -1,0 +1,23 @@
+{
+  "species": "ochre_jelly",
+  "category": "enemies",
+  "path": "sprites/enemies/ochre_jelly",
+  "kind_pattern": "{species}",
+  "notes": "Blackmarsh Borders (Slice 2, hex 0309) Ochre Jelly combatant sprite package (Monsters -> Ochre Jelly p. 309, rules/SRD_CC_v5.2.pdf; attribution in NOTICE). All 4 poses (idle, attack, defend, hit; 32 frames) stitched at target_height 164 and passed check_sheet.py plus contact-sheet and SW/SE visual review; 384x512 HUD portrait synced. No fifth downed pose is commissioned; existing idle fallback applies on downed.",
+  "variants": [
+    {
+      "kind": "ochre_jelly",
+      "loadout": "ochre_jelly",
+      "stem": "ochre_jelly",
+      "sheet": "sprites/enemies/ochre_jelly/ochre_jelly/ochre_jelly_spritesheet_2048x256.png",
+      "target_height": 164,
+      "poses": {
+        "idle": "sprites/enemies/ochre_jelly/ochre_jelly/ochre_jelly_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/ochre_jelly/ochre_jelly/ochre_jelly_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/ochre_jelly/ochre_jelly/ochre_jelly_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/ochre_jelly/ochre_jelly/ochre_jelly_hit_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/ochre_jelly/ochre_jelly_portrait.png"
+    }
+  ]
+}

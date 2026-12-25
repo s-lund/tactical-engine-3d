@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "integrated",
+  "asset_key": "wraith",
+  "package": "blackmarsh_legacy_slice1@1",
+  "runtime_integrated": true,
+  "public_assets_created": true,
+  "pixel_review": "PASS: all 4 poses (idle, attack, defend, hit; 32 frames) passed check_sheet.py and all 4 contact sheets + 1_SW/7_SE frames + 3:4 portrait were personally inspected via read_file.",
+  "sheets": {
+    "idle": {
+      "source_path": "assets/sprites/enemies/wraith/wraith_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "af85ee9214d9b829b7a2d1387f880fbebcf16643c0a610dd6eb250ff45018844",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "attack": {
+      "source_path": "assets/sprites/enemies/wraith/wraith_attack_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "cefdbc47c267b83fa61db17ad2a8ade71df8c08fbda0e2ad6a413904060cae47",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "defend": {
+      "source_path": "assets/sprites/enemies/wraith/wraith_defend_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "3ea729dcaca069bc6a96473fca5c4973c248e5876a498f1e25ca661f5a9adcde",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "hit": {
+      "source_path": "assets/sprites/enemies/wraith/wraith_hit_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "f39b99ef3c03d17078a71e16be90e184437bce4500fbd50636c061136d30857d",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    }
+  },
+  "portrait": {
+    "source_path": "assets/sprites/portraits/wraith/wraith_portrait.png",
+    "width": 384,
+    "height": 512,
+    "mode": "RGB",
+    "sha256": "a84a36111fee6306d3c0e9324c145a25bea845ee69ff3d4245c30d6f94fed0dc"
+  }
+}

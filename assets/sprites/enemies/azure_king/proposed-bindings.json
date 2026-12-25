@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "format": "asset-proposed-bindings",
+  "status": "proposal_source_only",
+  "asset_key": "azure_king",
+  "package": "blackmarsh_smoking_bay_azure_court@1",
+  "prepared_by": "Model 3 (Smoking Bay Azure Court parallel asset pipeline)",
+  "runtime_integrated": false,
+  "public_assets_created": false,
+  "check_a_pixel_and_contact_review": {
+    "status": "PASS",
+    "date": "2026-12-18",
+    "script": ".agents/skills/asset-creation/scripts/check_sheet.py",
+    "target_height": 210,
+    "poses_verified": [
+      "idle",
+      "attack",
+      "defend",
+      "hit"
+    ],
+    "void_seeds": "assets/sprites/enemies/azure_king/void_seeds.json",
+    "contact_sheets": {
+      "idle": "tmp/visual-checks/m3-azure-court/azure_king_contact.png",
+      "attack": "tmp/visual-checks/m3-azure-court/azure_king_attack_contact.png",
+      "defend": "tmp/visual-checks/m3-azure-court/azure_king_defend_contact.png",
+      "hit": "tmp/visual-checks/m3-azure-court/azure_king_hit_contact.png"
+    },
+    "visual_inspection": "All 4 gray/checker contact sheets (idle, attack, defend, hit; 32/32 frames check_sheet.py PASS at target_height=210), all 8 diagonal raw_frames/*_1_SW.png & *_7_SE.png across all 4 poses, and azure_king_portrait.png (384x512 opaque RGB) personally inspected via read_file. Reviewed void_seeds.json cleared all enclosed trident-vs-mantle/arm pockets on idle 4_N & 6_E, defend 5_NE, and hit 0_S, 2_W & 7_SE cleanly; attack required zero void seeds."
+  },
+  "pending_sequential_gates": [
+    "Merge proposed_assets_index_entries below into assets_index.json and run `scripts/sync_assets.py --write`.",
+    "Wire backend UnitKind (`azure_king`), SPECIAL_DEMOS (`?check=azure_king`), SMOKING_BAY_STANDIN_KINDS['azure_king'] = 'azure_king', and SMOKING_BAY_PORTRAITS['azure_king'] = ('The Azure King', '2416 Seamount Grottos (Ftr12)', '/assets/sprites/portraits/azure_king/azure_king_portrait.png').",
+    "Confirm frontend generated bindings for IDLE['azure_king'], POSES['azure_king'] (attack/defend/hit), PORTRAITS['azure_king'], and NPC_PORTRAITS['The Azure King'].",
+    "Run Check B (live 4 isometric yaws + 3 combat poses on battle map next to mage/fighter) and Check C (HUD inspect/NPC portrait verification) via Playwright MCP and read every captured PNG."
+  ],
+  "proposed_backend_bindings": {
+    "engine-backend/models.py": {
+      "UnitKind_add": "azure_king"
+    },
+    "engine-backend/srd/creatures_smoking_bay.py": {
+      "SMOKING_BAY_STANDIN_KINDS": {
+        "azure_king": "azure_king"
+      }
+    },
+    "engine-backend/campaign_arcs_smoking_bay.py": {
+      "SMOKING_BAY_PORTRAITS": {
+        "azure_king": [
+          "The Azure King",
+          "2416 Seamount Grottos (Ftr12)",
+          "/assets/sprites/portraits/azure_king/azure_king_portrait.png"
+        ]
+      }
+    }
+  },
+  "proposed_assets_index_entries": {
+    "sprites/enemies/azure_king/azure_king_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "azure_king",
+      "category": "enemies",
+      "note": "Blackmarsh Smoking Bay (2416 Azure King's Grottos) Ftr12 Merman Monarch boss. X1 adaptation of SRD 5.2 Gladiator (p. 286) + Merfolk Amphibious/Swim (p. 305): rules/SRD_CC_v5.2.pdf; NOTICE.",
+      "poses": {
+        "idle": "sprites/enemies/azure_king/azure_king_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/azure_king/azure_king_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/azure_king/azure_king_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/azure_king/azure_king_hit_spritesheet_2048x256.png"
+      },
+      "frontend_bindings": [
+        {
+          "group": "IDLE",
+          "id": "azure_king"
+        }
+      ]
+    },
+    "sprites/enemies/azure_king/azure_king_attack_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "azure_king",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "azure_king",
+          "pose": "attack"
+        }
+      ]
+    },
+    "sprites/enemies/azure_king/azure_king_defend_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "azure_king",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "azure_king",
+          "pose": "defend"
+        }
+      ]
+    },
+    "sprites/enemies/azure_king/azure_king_hit_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "azure_king",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "azure_king",
+          "pose": "hit"
+        }
+      ]
+    },
+    "sprites/portraits/azure_king/azure_king_portrait.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 1,
+      "frame_size": [384, 512],
+      "kind": "azure_king",
+      "category": "portraits",
+      "role": "portrait",
+      "aspect": "3:4",
+      "frontend_bindings": [
+        {
+          "group": "PORTRAITS",
+          "id": "azure_king"
+        },
+        {
+          "group": "NPC_PORTRAITS",
+          "id": "The Azure King"
+        }
+      ]
+    }
+  },
+  "checksums": {
+    "assets/sprites/enemies/azure_king/azure_king_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/azure_king/azure_king_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 265478,
+      "sha256": "5dd3599f56f63112a5454519565c88344591b89d9c886c0e364da5680713f5ce",
+      "binary_alpha": true,
+      "void_seeds": "assets/sprites/enemies/azure_king/void_seeds.json",
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/azure_king/azure_king_attack_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/azure_king/azure_king_attack_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 311835,
+      "sha256": "7d561fd3e29711a5cf073260cf7e7c8979cba9bcaf249db2b3d8c8a82cdabd2e",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/azure_king/azure_king_defend_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/azure_king/azure_king_defend_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 282369,
+      "sha256": "34bd23f8f27b9dce9e910f696049470cf28b16bd3a14e70ac8efb68e6e629e67",
+      "binary_alpha": true,
+      "void_seeds": "assets/sprites/enemies/azure_king/void_seeds.json",
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/azure_king/azure_king_hit_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/azure_king/azure_king_hit_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 301352,
+      "sha256": "067176579aa4ae331ed9c6e09a4cdab1494b02eb7cdb1b769ba55cd17504b856",
+      "binary_alpha": true,
+      "void_seeds": "assets/sprites/enemies/azure_king/void_seeds.json",
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/portraits/azure_king/azure_king_portrait.png": {
+      "source_path": "assets/sprites/portraits/azure_king/azure_king_portrait.png",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 365646,
+      "sha256": "4cd69afddaee314faef6435a893b192189c1b98104cc744371f98c4184cbb569",
+      "fully_opaque": true
+    }
+  }
+}

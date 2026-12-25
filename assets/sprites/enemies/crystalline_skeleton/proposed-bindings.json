@@ -1,0 +1,113 @@
+{
+  "stem": "crystalline_skeleton",
+  "status": "ready_for_integration",
+  "check_a": "PASS (4/4 sheets: idle, attack, defend, hit; target_height=210; void_seeds.json applied to idle/attack/hit; all 4 contact sheets + 8 SW/SE raw_frames visually verified)",
+  "check_b_c": "Awaiting sequential integration (do not edit assets_index.json, map-visualizer, or engine-backend in parallel worker phase)",
+  "size_category": "Huge (3x3)",
+  "target_height": 210,
+  "void_seeds": "assets/sprites/enemies/crystalline_skeleton/void_seeds.json",
+  "assets_index_entries": {
+    "sprites/enemies/crystalline_skeleton/crystalline_skeleton_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "crystalline_skeleton",
+      "category": "enemies",
+      "note": "Blackmarsh Smoking Bay (2714 Foaming Trench) Rebuilding Crystalline Skeleton boss combatant. Huge (3x3) footprint, target height 210. Stone Golem baseline, SRD 5.2 (p. 327, rules/SRD_CC_v5.2.pdf): NOTICE.",
+      "poses": {
+        "idle": "sprites/enemies/crystalline_skeleton/crystalline_skeleton_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/crystalline_skeleton/crystalline_skeleton_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/crystalline_skeleton/crystalline_skeleton_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/crystalline_skeleton/crystalline_skeleton_hit_spritesheet_2048x256.png"
+      },
+      "frontend_bindings": [
+        {
+          "group": "IDLE",
+          "id": "crystalline_skeleton",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/enemies/crystalline_skeleton/crystalline_skeleton_attack_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "crystalline_skeleton",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "crystalline_skeleton",
+          "pose": "attack",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/enemies/crystalline_skeleton/crystalline_skeleton_defend_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "crystalline_skeleton",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "crystalline_skeleton",
+          "pose": "defend",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/enemies/crystalline_skeleton/crystalline_skeleton_hit_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "crystalline_skeleton",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "crystalline_skeleton",
+          "pose": "hit",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/portraits/crystalline_skeleton/crystalline_skeleton_portrait.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 1,
+      "frame_size": [384, 512],
+      "kind": "crystalline_skeleton",
+      "category": "portraits",
+      "role": "portrait",
+      "aspect": "3:4",
+      "note": "Blackmarsh Smoking Bay (2714) Rebuilding Crystalline Skeleton HUD portrait (384x512, 3:4). Stone Golem baseline, SRD 5.2 (p. 327, rules/SRD_CC_v5.2.pdf): NOTICE.",
+      "frontend_bindings": [
+        {
+          "group": "PORTRAITS",
+          "id": "crystalline_skeleton",
+          "query": "v=1"
+        }
+      ]
+    }
+  },
+  "backend_wiring": {
+    "unit_kind": "crystalline_skeleton",
+    "debug_check_query": "?check=crystalline_skeleton",
+    "smoking_bay_standin_kinds_file": "engine-backend/srd/creatures_smoking_bay.py",
+    "smoking_bay_standin_kinds_replacements": {
+      "crystalline_skeleton_partial": "crystalline_skeleton",
+      "crystalline_skeleton_colossus": "crystalline_skeleton"
+    }
+  },
+  "downed_fallback": "No downed sheet commissioned; visualizer uses existing missing-pose fallback."
+}

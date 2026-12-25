@@ -1,0 +1,23 @@
+{
+  "species": "vasan",
+  "category": "enemies",
+  "path": "sprites/enemies/vasan/vasan_berserker",
+  "kind_pattern": "{species}_{loadout}",
+  "notes": "Staged Blackmarsh Vasan Succession Vasan Berserker combatant sprite package (SRD 5.2 Monsters -> Berserker p. 260, rules/SRD_CC_v5.2.pdf; attribution in NOTICE). All 4 poses (idle, attack, defend, hit; 32 frames at target_height=210) passed check_sheet.py and contact-sheet + SW/SE raw-frame inspection; 384x512 RGB HUD portrait staged. No fifth downed pose is commissioned; existing idle fallback applies on downed. Source package only: assets_index.json, map-visualizer/public/, UnitKind registration, and live Check B/C verification remain sequential integration gates.",
+  "variants": [
+    {
+      "kind": "vasan_berserker",
+      "loadout": "berserker",
+      "stem": "vasan_berserker",
+      "sheet": "sprites/enemies/vasan/vasan_berserker/vasan_berserker_spritesheet_2048x256.png",
+      "target_height": 210,
+      "poses": {
+        "idle": "sprites/enemies/vasan/vasan_berserker/vasan_berserker_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/vasan/vasan_berserker/vasan_berserker_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/vasan/vasan_berserker/vasan_berserker_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/vasan/vasan_berserker/vasan_berserker_hit_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/vasan_berserker/vasan_berserker_portrait.png"
+    }
+  ]
+}

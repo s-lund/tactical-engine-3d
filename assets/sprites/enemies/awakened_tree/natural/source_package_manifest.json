@@ -1,0 +1,862 @@
+{
+  "kind": "awakened_tree_natural",
+  "source_only": true,
+  "writer": "/root/bm25b",
+  "separate_pixel_reviewer": "/root",
+  "review_status": "pixel and source integrity accepted by separate coordinator review, 3 October 2026",
+  "review_history": [
+    {
+      "manifest_sha256": "cb82725570ca19f53264cbf360c026293760326127e8eaa93fb14dee7338965d",
+      "reviewer": "/root",
+      "evidence": "Personally read all four gray/checker contacts and final portrait; independently matched all82 declared source package SHA256 and byte lengths."
+    },
+    {
+      "manifest_sha256": "5dd07870b3dcf318d563e85ae2155b6458553b72fd926531411b87997bc2e637",
+      "reviewer": "/root",
+      "kind": "version2 source transport integrity",
+      "evidence": "Independently checked all84 working/staged blobs, hashes, byte lengths and PNG headers/modes; verified exactly six newline-only JSON differences and all82 original rows/pins retained. Prior raster pixel review remains unchanged; actual map/HUD gate pending."
+    }
+  ],
+  "actual_map_HUD_downstate_gate": "pending sole visualizer worker /root",
+  "downed": "not commissioned; existing idle fallback disclosed",
+  "directions": [
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE",
+    "E",
+    "SE"
+  ],
+  "files": [
+    {
+      "path": "assets/sprites/enemies/awakened_tree/.gitattributes",
+      "sha256": "25867fde73ddb22fdb8d0c228a843c9e277b33cc8d060b06d717299f32ebdb4c",
+      "bytes": 98
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/catalog.json",
+      "sha256": "2293196ca24e270cce471593581c95b77af9d4cf60abd880ef2a5eeb1357cee1",
+      "bytes": 1353
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/awakened_tree_natural_attack_spritesheet_2048x256.png",
+      "sha256": "487405999115c27cfbd4bce0b840e878a5f9275d6cd0e094f8159b3121f248d2",
+      "bytes": 320191,
+      "size": [
+        2048,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/awakened_tree_natural_defend_spritesheet_2048x256.png",
+      "sha256": "f6f4198bb133b368ecf25923106a4cc37256cc2e7b7d5c68cefd1a19c6339254",
+      "bytes": 280856,
+      "size": [
+        2048,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/awakened_tree_natural_hit_spritesheet_2048x256.png",
+      "sha256": "bf4da0834d876021bad620be00b1a8c0c5afa6627795728eae259497e69969e8",
+      "bytes": 293701,
+      "size": [
+        2048,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/awakened_tree_natural_spritesheet_2048x256.png",
+      "sha256": "d16cb1c44a57f63ccc1e3a0c307c413d465f469c4dac8037692c72d793197604",
+      "bytes": 297342,
+      "size": [
+        2048,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_0_S.png",
+      "sha256": "834612b24f64c64e2dee1db3a8a67b7618767d2caa96618c649e098644bb53fa",
+      "bytes": 43882,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_1_SW.png",
+      "sha256": "2a9c45de0e3dc84cd88ee07f639a47710a12ac73d20d72fb947ede0a1e0da725",
+      "bytes": 38941,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_2_W.png",
+      "sha256": "127537d8b7942ea5a9f8cb6abfe96c979bbae4f071775438b6996e3ff5faa0ec",
+      "bytes": 29856,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_3_NW.png",
+      "sha256": "914bf6964bf51fa0c078e41866425c6b5b875d91f358446a757a1cef6e04b475",
+      "bytes": 36309,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_4_N.png",
+      "sha256": "fee06658edeeadb89e82bec55cd8b7c9e20f0ccb13dbcbde3f021088e88d15c1",
+      "bytes": 42607,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_5_NE.png",
+      "sha256": "ea3c1844195082420ac0f83981f6f65f2fe96e0a5fc7391f0d7b4b49d89011e7",
+      "bytes": 38096,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_6_E.png",
+      "sha256": "6c30e7c87cfbeba358d518ae2d64978a204f03d9f338d68a204810c9c90a02ac",
+      "bytes": 30975,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_7_SE.png",
+      "sha256": "14977b645a34ad06d902ad7eea0b9472ae37529c8ebce68707d1445b142b243d",
+      "bytes": 41782,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_attack_0_S.png",
+      "sha256": "0bf5f27d9183841d0ae58a02871eb16854b112ca96c255f40a7c37e44144a701",
+      "bytes": 42663,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_attack_1_SW.png",
+      "sha256": "220167ca199517573e8143facc0a2218dc2f94ee7fdeb4d44f06ebd91b323507",
+      "bytes": 43863,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_attack_2_W.png",
+      "sha256": "3d5e67a2cd2b208c1b5b9adb1e7f033f101378c0593f0ccf3df0d6ec54a32515",
+      "bytes": 34959,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_attack_3_NW.png",
+      "sha256": "979af109a807cef8e3d74cff8a11ca2e2ebd28063a8a17a439c31706c2e350ae",
+      "bytes": 38881,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_attack_4_N.png",
+      "sha256": "8d9ebdfa5043248148b9c030ac062fd97853149bc921fe83f34580263b8aa6d1",
+      "bytes": 45749,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_attack_5_NE.png",
+      "sha256": "ae41b5800763a236c97adc5bfc7500dc1fd4def0bf3ffaea3523c1be869f4aa0",
+      "bytes": 42027,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_attack_6_E.png",
+      "sha256": "c31b0ab8cc605a7c4d43bb63020e48bba25fe6d88c11bc92c2e5be85a9b6833c",
+      "bytes": 35646,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_attack_7_SE.png",
+      "sha256": "7ea0b293a5b48e9712e68b3bfc6c1468bf22ae9145a11ca678d2061eb7677402",
+      "bytes": 40628,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_defend_0_S.png",
+      "sha256": "0963ecc91108f11ab7c2ee917142a2aca1a4971102375169095fbe66710d2684",
+      "bytes": 42312,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_defend_1_SW.png",
+      "sha256": "2fe1b841d1bf58ad591f6a017d2126b723e93315fea47d7ca1bd031505890976",
+      "bytes": 37772,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_defend_2_W.png",
+      "sha256": "039661b870700de7c4dd7fbd9f9c27b8425aa0d11b7865c1309d9d5a96ef9db7",
+      "bytes": 31203,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_defend_3_NW.png",
+      "sha256": "d34f2ad9407b18ef8e2d8f6518c2b69967e98be7dfa7baad3c12d064e78967f6",
+      "bytes": 33015,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_defend_4_N.png",
+      "sha256": "6b6a61737305db71565118c074baff95c0f91493171da3822e81f009ac2ea9a3",
+      "bytes": 37511,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_defend_5_NE.png",
+      "sha256": "4f66ec42e071f282dd074f341c586366fe1f0156b351e756add97f55e4a8541d",
+      "bytes": 34574,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_defend_6_E.png",
+      "sha256": "23ef3d4855cfbb2fb426744e1ac0a22e35b3ed930509029dbf33330eb4d6c3a4",
+      "bytes": 29325,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_defend_7_SE.png",
+      "sha256": "8c1ee868148c771d6f076044f48d677f5fec8e6acbfa9a439dbe1221b4172148",
+      "bytes": 39949,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_hit_0_S.png",
+      "sha256": "03ace7a5c58901f0bf977c415c98925c524663b88ed4b488b5873708de35b546",
+      "bytes": 44026,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_hit_1_SW.png",
+      "sha256": "f49b375730cf666adf5036f9ecd25ca944a2e52e0c010bce4729c5d1a4975c3f",
+      "bytes": 40409,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_hit_2_W.png",
+      "sha256": "e958932dc8660c75c3d435cfdd02f85243bd42803ea6870351a7b8ca836a0f7a",
+      "bytes": 32135,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_hit_3_NW.png",
+      "sha256": "8c90ad92c6a02f51824e44f7448a9e5d586697604dbfbda73e5ea1307bc9119b",
+      "bytes": 31795,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_hit_4_N.png",
+      "sha256": "675c4631352a17a216db60bd03a77c5c3c4ace71f1dd23d1be69ea246cfb18ef",
+      "bytes": 36600,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_hit_5_NE.png",
+      "sha256": "a6cec5617d9996686a57aaf36b209ff4a6f51163ef857fd1382afc0b486d9d51",
+      "bytes": 36462,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_hit_6_E.png",
+      "sha256": "798c356cda934e57a42ef62c98c5c4a8e97e64444f68431ebd620000f7bcdc98",
+      "bytes": 34305,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/raw_frames/awakened_tree_natural_hit_7_SE.png",
+      "sha256": "d99885971082e920407f3058d21113c8498c73dd6ca84dafce663125c324f20c",
+      "bytes": 41914,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+      "sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+      "bytes": 1316977,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+      "sha256": "602fc3a4d03dda19c750eda3b922f065c78c076d0709e5e7578be89caf8682f8",
+      "bytes": 1219410,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+      "sha256": "2e1d04293a36b189e1d8779e72654a7d0c3d2355dbadb960727d95381620fd28",
+      "bytes": 1435499,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+      "sha256": "059cad8f30da857347d75a484d7992ac944752b56c1f805538dd18dc6c432af9",
+      "bytes": 1154822,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_4_N.png",
+      "sha256": "03b3cb1ff5af8cf85986006ff73d45fd431999d30a9d20c483b74eb8e977af25",
+      "bytes": 1703026,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_5_NE.png",
+      "sha256": "8c0b162e12871e31afb02a44009518c126538f63d60cb57316d394205f467e3b",
+      "bytes": 1667999,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+      "sha256": "49a3407559613c1082c8f41405f31c5efd4434f9bab9a6503a5d6f8d86673108",
+      "bytes": 1261253,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+      "sha256": "611d0db4772bb46226b3edeece47f43ad60cb0bb18340e76c33322425df02014",
+      "bytes": 1261824,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+      "sha256": "d2bacc3a5305ae22c63dde284833a7652eda0eb07eadfc651bf1efa98740babf",
+      "bytes": 1559071,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_1_SW.png",
+      "sha256": "7708a48428181ff2a60c25f0dcaaf0325cd367e2ecd2389025311f8d49eca6c5",
+      "bytes": 1344091,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_2_W.png",
+      "sha256": "60652754b271004ad6c56fd57ef3032fefbf4f62952324f80e7595ad152f6ad9",
+      "bytes": 1547737,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_3_NW.png",
+      "sha256": "03c0ec4967873e7c4b3437669dfda7cf2843588a1aa3627b4b75675c1df148e3",
+      "bytes": 1346618,
+      "size": [
+        1145,
+        1374
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_4_N.png",
+      "sha256": "d18d7cb85488a016465984e29c8130b5dc7103effeaf8210e066147fa8f3184a",
+      "bytes": 1306267,
+      "size": [
+        1240,
+        1269
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_5_NE.png",
+      "sha256": "ab458692c3df959be2fbfd6160ed06692ecd445f785017cda65bf9dd8b26c924",
+      "bytes": 1299809,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_6_E.png",
+      "sha256": "30127066e1409d2435aaa85b0a1de7393740049a67b57b006c48648467bb5845",
+      "bytes": 1537162,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_7_SE.png",
+      "sha256": "a0a03dd4809480e97c4d65add38452831e92615944e74d11d70d73bd02922814",
+      "bytes": 1216297,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png",
+      "sha256": "947c33ba7eec9e239cdc165867420b9e0e5114a2be819807001197218f0c706e",
+      "bytes": 1255591,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_1_SW.png",
+      "sha256": "ce0c8cae665568a260456ca3f9b15fe31e30664463dceccc99b9842ecd24db25",
+      "bytes": 1584259,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_2_W.png",
+      "sha256": "570667342882c2d06169375693684a3f6943d239bb945a08613fea97e5555a8a",
+      "bytes": 1337328,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_3_NW.png",
+      "sha256": "926d71be0c0012b17a6f6983c900e52816662b29fdadad0097a3d9d83e5d8275",
+      "bytes": 1090358,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_4_N.png",
+      "sha256": "5f02356c726641946daf135cc4fdcc605f6e059be29300e9957fd3ccd9a94269",
+      "bytes": 1445111,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_5_NE.png",
+      "sha256": "a4d3055efe50663dd42fb3109037b37b46513dcedeaaaf1c9b4c813d879b644f",
+      "bytes": 1529216,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_6_E.png",
+      "sha256": "13469167927237d46d596b6430ef6eef2107d806d510501f13620585abcdd5a9",
+      "bytes": 1460716,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_7_SE.png",
+      "sha256": "a1d26fb8f5d35eeec21611c64e6e2fe582e24cf981617acbf5fcf72e787fda86",
+      "bytes": 1587323,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_0_S.png",
+      "sha256": "08420d6fb02bfbc43a9c96538e1a96360416aea6b3cf6decb15d51980c6b6566",
+      "bytes": 1252308,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_1_SW.png",
+      "sha256": "55c84806ef3d8dfe6f81ea097c1af02717a37a2b6a3b99976739096cbfe81542",
+      "bytes": 1527606,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_2_W.png",
+      "sha256": "5b8a0f295d4e7cf6d7fc2ad07b02913e2a45569db6a2d416ad07cfa9da80fde0",
+      "bytes": 1425589,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_3_NW.png",
+      "sha256": "6ffff159834bff116f948dc60e2b34077ee2d7affdffc8a3bb6f26c9a7e0bea2",
+      "bytes": 1236334,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_4_N.png",
+      "sha256": "b12885d90b00f8387bedf7b372856610d898323d7df40d11042104da98bc90ca",
+      "bytes": 1480628,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_5_NE.png",
+      "sha256": "22e2764dd491ac1e3d534fcb681edc71be35a535f347f6f5523b9d9ead19e01e",
+      "bytes": 1560858,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_6_E.png",
+      "sha256": "3d5d6a1bf1295849395d24aef7584982b2a6ec862f414ce64255a071367790e3",
+      "bytes": 1368170,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_7_SE.png",
+      "sha256": "f240a6978024831b2914760752e6b31ccda8366bc311e265b6f0ae8a196d917c",
+      "bytes": 1515698,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/generation_manifest.json",
+      "sha256": "191359b76e574202a52568829fdd078d7ec41dd02eb69df12bf95fabb7e7e00a",
+      "bytes": 126091
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/awakened_tree_natural_attack_0_S-v1.png",
+      "sha256": "ceed0f4ee2dd28a4be5946c1fb1e3deb7edbc8f5f3c3ac6ca4bcac231137966f",
+      "bytes": 1247694,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/awakened_tree_natural_attack_2_W-v1.png",
+      "sha256": "fc35c80598ee23ad3d4dd3e30709d658288aee1ce1f759fbeef4ab59a125fde5",
+      "bytes": 1283116,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/awakened_tree_natural_attack_3_NW-v1.png",
+      "sha256": "dd53d006f16559a5cf9535c1aa20d5e709f92c53c94b0b2723bf63d70d581d9f",
+      "bytes": 1272017,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/awakened_tree_natural_attack_4_N-v1.png",
+      "sha256": "508b913f80e6fbefbbbc9b01622337e231a6c5db3898f61250eef4c4b7efd939",
+      "bytes": 1332044,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/awakened_tree_natural_attack_6_E-v1.png",
+      "sha256": "25dd2fb83d2126aef70ce35f7bab8ad0f8924a926fb547920336bda153b253d8",
+      "bytes": 1600594,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/generation_manifest.json",
+      "sha256": "c6222d8b5c38505a04695189c9439d684b68d4770bc90b83d5428b862b83fdd9",
+      "bytes": 20105
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/void_seed_review.json",
+      "sha256": "d4c94b2a2b88c2355da05e83d927baea9cc5ab944538cdf6eb05e31cd0f56ef0",
+      "bytes": 631
+    },
+    {
+      "path": "assets/sprites/enemies/awakened_tree/natural/source_renders/void_seeds.json",
+      "sha256": "8039b38ab247a03dc10c080a2226286c63521f330484392653ea30cd1b34a3ce",
+      "bytes": 39455
+    },
+    {
+      "path": "assets/sprites/portraits/awakened_tree_natural/.gitattributes",
+      "sha256": "25867fde73ddb22fdb8d0c228a843c9e277b33cc8d060b06d717299f32ebdb4c",
+      "bytes": 98
+    },
+    {
+      "path": "assets/sprites/portraits/awakened_tree_natural/awakened_tree_natural_portrait.png",
+      "sha256": "a76b6c6a1cc899a399cd0c6e79c1e868764e7caad8c487294442c49b8147e79d",
+      "bytes": 400412,
+      "size": [
+        384,
+        512
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/portraits/awakened_tree_natural/portrait_preparation.json",
+      "sha256": "6d4cc6fd9bc704f60b40837d83fc0f07ed64dc3f16e8c0aedb425dff2387cd4d",
+      "bytes": 279
+    },
+    {
+      "path": "assets/sprites/portraits/awakened_tree_natural/source_renders/awakened_tree_natural_portrait_source.png",
+      "sha256": "2d6c138ac96cfeedf2e35ee136a3090a23300324676faef21f58c66de4495326",
+      "bytes": 2987979,
+      "size": [
+        1086,
+        1448
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/portraits/awakened_tree_natural/source_renders/generation_manifest.json",
+      "sha256": "8e36aee4b1d28e59ebffb084dbf93f2604a92bd851382fd0ba161fd24eee9252",
+      "bytes": 3400
+    }
+  ],
+  "ignored_review_contacts": {
+    "idle": {
+      "path": "tmp/bm25b/awakened_tree_idle_contact.png",
+      "sha256": "9639206a5703931b1b86203967b92d051626bc78b960111c5b3e376ec2562604"
+    },
+    "attack": {
+      "path": "tmp/bm25b/awakened_tree_attack_contact.png",
+      "sha256": "245f491e5733c58eec490689321e78b49e5825e363ae15e6181137bb26e1368f"
+    },
+    "defend": {
+      "path": "tmp/bm25b/awakened_tree_defend_contact.png",
+      "sha256": "05552fc9e5444726f04a8a3d82317e5331f12b5f0a89763e3b25990492101799"
+    },
+    "hit": {
+      "path": "tmp/bm25b/awakened_tree_hit_contact.png",
+      "sha256": "ca538a91f932848c8db478c4a13044e9235e744c261de3296d868dac92291c75"
+    }
+  },
+  "package_revision": 2,
+  "supersedes": {
+    "git_revision": "9cee1be92cbc1f8aa9719ffcd84181d8a6bdbc54",
+    "manifest_sha256": "d8d6ee0866a819237a981bd381acfdbbb28e0f19ac8cad64ec4d77bfa3358a4d",
+    "previous_manifest_and_source_review_history_retained": true,
+    "source_only_transport_correction": true
+  },
+  "metadata_transport": {
+    "policy": "Scoped *.json -text preserves reviewed original metadata bytes on Git stage/checkout; .gitattributes -text preserves pinned policy files. CR-at-EOL is a legitimate terminator; normal whitespace checks remain.",
+    "original_reviewed_file_count": 82,
+    "final_file_count": 84,
+    "reviewed_source_or_image_bytes_changed": false,
+    "root_attributes_or_git_configuration_changed": false,
+    "transport_integrity_review": "accepted by separate coordinator /root, 3 October 2026"
+  }
+}

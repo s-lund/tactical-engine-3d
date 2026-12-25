@@ -1,0 +1,976 @@
+[
+  {
+    "frame": "awakened_tree_natural_0_S.png",
+    "pose": "idle",
+    "direction": "S",
+    "prompt": "Use case: stylized-concept. Asset type: one square source render for an isometric CRPG combat sprite, not a sheet or scene. Create a single isolated full-body awakened marsh alder, directly facing South/front, centered on pure #000000 void with no ground, no floor, no shadow catcher, no other objects, no text. Camera elevated about 40 degrees down from horizontal, showing the top of its roots and branch shoulders. Photoreal PBR grimdark rendering, sober muted earth colors and softly readable lighting like the existing realistic armored fighter and dark-robed mage style. Identity: broad weathered grey-brown alder trunk; two thick irregular branch arms; compact planted root feet; restrained shallow bark face with sober dark knot eyes and small bark mouth; irregular high branching crown with sparse muted grey-green alder leaves. It is an intelligent living Plant, no clothing, armor, weapon, jewelry, glow, smoke or magical particles. Neutral planted idle stance, both branch arms relaxed, no attack or walking. Keep the entire crown, branch ends and root feet visible within a square canvas with clear black margin, silhouette taller than wide, root soles level and compact beneath the trunk. Bark and roots must read as solid opaque textured volume, not black silhouettes or transparent gaps through the trunk. This is a single creature portrait of its full body for later fitting to a 256-square cell.",
+    "references": [],
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-e62cde59-c814-4c32-9ba9-db3118e2267d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-e62cde59-c814-4c32-9ba9-db3118e2267d.png",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+    "source_sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+    "inspection": "South source and canonical gray/checker 256 preview personally read; compact roots, complete taller-than-wide branch crown, muted identity, no floor/glow/equipment; binary alpha bbox69,31,186,241.",
+    "reference_pins": [],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_1_SW.png",
+    "pose": "idle",
+    "direction": "SW",
+    "prompt": "Use case: identity-preserve. Asset type: one square isometric combat-sprite source render. Input image 1 is the accepted awakened marsh alder idle South identity, material, proportions and branch/root anatomy reference. Produce this SAME creature in an idle Southwest view by orbiting its whole body 45 degrees: its bark face, nose, chest, hips and planted root feet all face bottom-left, visibly looking LEFT. Keep the camera fixed at elevated approximately40 degrees downward. Left-facing three-quarter front, not front-facing and not looking right; do not mirror or redesign the asymmetrical crown. Preserve broad weathered grey-brown trunk, same sober bark face, same sparse muted grey-green alder leaves, two thick irregular branch arms relaxed, compact root feet, photoreal PBR grimdark texture and readable soft light. Entire full-body silhouette centered/taller than wide, complete crown/branches/roots with black margins, root soles at common base. Pure #000000 void, no floor/shadows/scene/other creatures/text/equipment/glow. One held planted idle pose, not walk/attack.",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png"
+    ],
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-62268381-aab0-4d67-abbe-ad2b4f87f308.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-62268381-aab0-4d67-abbe-ad2b4f87f308.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "602fc3a4d03dda19c750eda3b922f065c78c076d0709e5e7578be89caf8682f8",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_2_W.png",
+    "direction": "W",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png"
+    ],
+    "prompt": "Use case: identity-preserve. Single square full-body isometric combat sprite source. Images1 and2 are SAME accepted awakened marsh alder: image1 South identity/proportions/anatomy, image2 nearest successful Southwest idle. Orbit the SAME creature to due WEST, a true LEFT PROFILE: bark nose/face project left, trunk front points left, both branch arms and root feet agree, not front or three-quarter. Camera remains40 degrees down; show naturally occluded far face/arm/roots, never paste a frontal face on side bark. Preserve the exact grey-brown textured alder, asymmetrical high branching crown, sparse muted grey-green leaves, relaxed two branch arms and compact rooted idle stance. Same crown-to-root and shoulder/hip proportions, no walking. Taller-than-wide complete silhouette centered with all root soles level and clear black canvas margins. Photoreal PBR grimdark, solid readable bark. Pure #000000 void, no floor/shadow/scene/text/equipment/glow/other creatures. Do not mirror South or redesign branches.",
+    "pose": "idle",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-3a5a3d8e-159f-485a-87be-47e84ef06ad4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-3a5a3d8e-159f-485a-87be-47e84ef06ad4.png",
+    "inspection": "Generated original personally read: correct profile/front-quarter direction, same grey-brown alder branch/root identity, complete silhouettes and no floor/glow/equipment. Final contact/individual pixel review pending.",
+    "source_sha256": "2e1d04293a36b189e1d8779e72654a7d0c3d2355dbadb960727d95381620fd28",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+        "sha256": "602fc3a4d03dda19c750eda3b922f065c78c076d0709e5e7578be89caf8682f8",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_7_SE.png",
+    "direction": "SE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. Single square full-body isometric combat sprite source. Image1 is the accepted awakened marsh alder idle South identity/material/proportion/anatomy reference. Orbit its WHOLE body45 degrees into SOUTHEAST: right-facing three-quarter front; bark face and nose visibly point BOTTOM-RIGHT, looking RIGHT. Chest, hips, branch arms and planted root feet agree. Preserve its asymmetrical crown rather than mirroring branches, broad grey-brown trunk, sober shallow bark face, sparse muted grey-green alder leaves, relaxed two thick branch arms, compact root feet and exact crown/shoulder/hip/root proportions. Elevated camera40 degrees down, natural rear occlusion. One planted idle, no walk/attack. Complete taller-than-wide creature centered with all branches/roots visible and black margins; root soles common base. Photoreal PBR grimdark solid readable bark. Pure #000000 void, no floor/shadow/other creatures/scene/text/equipment/glow.",
+    "pose": "idle",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-62f35fca-cea0-4e07-9be1-6c247bbc31d3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-62f35fca-cea0-4e07-9be1-6c247bbc31d3.png",
+    "inspection": "Generated original personally read: correct profile/front-quarter direction, same grey-brown alder branch/root identity, complete silhouettes and no floor/glow/equipment. Final contact/individual pixel review pending.",
+    "source_sha256": "611d0db4772bb46226b3edeece47f43ad60cb0bb18340e76c33322425df02014",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_3_NW.png",
+    "direction": "NW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat sprite source. Image1 South governs accepted alder identity/anatomy/proportions; image2 West is nearest good profile. Orbit this SAME awakened marsh alder to NORTHWEST, back-left three-quarter: whole trunk chest and compact root feet point TOP-LEFT, its front face turns away left and is mostly naturally hidden. Show the BACK and left side of crown/trunk, not a frontal face pasted on rear bark. Preserve exact grey-brown weathered bark, asymmetric high crown, sparse muted grey-green alder leaves, two thick branch arms relaxed, same shoulder/hip/root proportions and planted idle stance. Fixed camera40degrees elevated downward, no walking. Taller-than-wide full creature centered with entire branch/root silhouette and black margins; root soles level. Photoreal PBR grimdark solid readable volumes on pure #000000 void. No floor/shadow/scene/text/equipment/glow/other creatures. Do not mirror or redesign.",
+    "pose": "idle",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-5bf83e13-0ba7-4d5c-a6f7-654bbc2eb80c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-5bf83e13-0ba7-4d5c-a6f7-654bbc2eb80c.png",
+    "inspection": "Generated source personally read: rear-left naturally hides face; east is true right profile; same asymmetric alder anatomy/proportions, no floor/gear/glow. Final contacts pending.",
+    "source_sha256": "059cad8f30da857347d75a484d7992ac944752b56c1f805538dd18dc6c432af9",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+        "sha256": "2e1d04293a36b189e1d8779e72654a7d0c3d2355dbadb960727d95381620fd28",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_6_E.png",
+    "direction": "E",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat sprite source. Image1 accepted South governs identity/anatomy/proportions; image2 Southeast is nearest good front-right idle. Orbit SAME awakened marsh alder to due EAST, true RIGHT PROFILE: bark face/nose points right, chest and compact planted root feet also right. Far eye/arm/roots occlude naturally, no frontal face pasted on side. Preserve exact weathered grey-brown trunk, asymmetrical high branching crown, sparse muted grey-green alder leaves, two thick irregular branch arms relaxed, same crown/shoulder/hip/root proportions and solid readable bark. Camera fixed40degrees down. One taller-than-wide planted idle, full creature centered with branch/root ends visible and black margin, root soles level. Pure #000000 void, no floor/shadow/scene/text/gear/glow/other creatures. Do not mirror or redesign.",
+    "pose": "idle",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-13412d6e-181a-4af5-937f-8eec91681ae2.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-13412d6e-181a-4af5-937f-8eec91681ae2.png",
+    "inspection": "Generated source personally read: rear-left naturally hides face; east is true right profile; same asymmetric alder anatomy/proportions, no floor/gear/glow. Final contacts pending.",
+    "source_sha256": "49a3407559613c1082c8f41405f31c5efd4434f9bab9a6503a5d6f8d86673108",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+        "sha256": "611d0db4772bb46226b3edeece47f43ad60cb0bb18340e76c33322425df02014",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_4_N.png",
+    "direction": "N",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat sprite source. Image1 accepted South identity/anatomy/proportions; image2 Northwest is nearest valid rear view. Orbit SAME awakened marsh alder to due NORTH, completely straight BACK view, facing away from camera. Show rear bark/crown/trunk/roots only: NO face, eyes, mouth or nose on its back. Whole planted body points north, two branch arms relaxed on either side. Preserve exact asymmetric high branching crown, sparse muted grey-green alder leaves, weathered grey-brown trunk/root feet and sober photoreal PBR grimdark textures, same crown/shoulder/hip/root proportions. Camera stays40degrees elevated downward. Complete taller-than-wide full creature centered, all branch/root ends within black margin, compact level root soles, no walk or attack. Pure #000000 void, no floor/shadow/equipment/scene/text/glow/other creatures. No mirroring/redesign.",
+    "pose": "idle",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-b5574fcc-eecf-412a-9d6d-c7ee6eb18745.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_4_N.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-b5574fcc-eecf-412a-9d6d-c7ee6eb18745.png",
+    "inspection": "Generated source personally read: North straight back with no face; Northeast rear-right with face naturally hidden; same alder anatomy, complete silhouettes, no floor/gear/glow. Final contacts pending.",
+    "source_sha256": "03b3cb1ff5af8cf85986006ff73d45fd431999d30a9d20c483b74eb8e977af25",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+        "sha256": "059cad8f30da857347d75a484d7992ac944752b56c1f805538dd18dc6c432af9",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_5_NE.png",
+    "direction": "NE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat sprite source. Image1 accepted South governs identity/anatomy/proportions; image2 East is nearest good right profile. Orbit SAME awakened marsh alder to NORTHEAST, back-right three-quarter: trunk/chest/compact root feet point TOP-RIGHT; its front face turns away to the right and is naturally mostly hidden. Show BACK and right side, not a frontal face on rear bark. Preserve exact asymmetrical high crown, sparse muted grey-green alder leaves, broad weathered grey-brown trunk, two relaxed thick branch arms and compact planted root feet, same crown/shoulder/hip/root proportions. Camera fixed40degrees down. Taller-than-wide full creature centered with complete crown/branches/roots, root soles level and black margins. Photoreal PBR grimdark readable solid bark on pure #000000 void. No floor/shadow/scene/equipment/text/glow/other creatures, no walk/attack, no mirroring or redesign.",
+    "pose": "idle",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-6b621d45-4f5c-445e-b3d0-f07138673f2e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_5_NE.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-6b621d45-4f5c-445e-b3d0-f07138673f2e.png",
+    "inspection": "Generated source personally read: North straight back with no face; Northeast rear-right with face naturally hidden; same alder anatomy, complete silhouettes, no floor/gear/glow. Final contacts pending.",
+    "source_sha256": "8c0b162e12871e31afb02a44009518c126538f63d60cb57316d394205f467e3b",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+        "sha256": "49a3407559613c1082c8f41405f31c5efd4434f9bab9a6503a5d6f8d86673108",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_attack_0_S.png",
+    "pose": "attack",
+    "direction": "S",
+    "prompt": "Use case: precise-object-edit. Input image1 is the tree ATTACK South render to correct. Change ONLY the small stray pink/magenta tip on the outermost root at the bottom-right of the image: replace that colored artifact with the same weathered grey-brown wood/bark as its adjacent root. Preserve the exact entire creature, South-facing committed diagonal-down right-arm Slam, face/crown/leaf pattern, bark texture, anatomy, planted root soles, proportions, camera, lighting, square canvas and pure black void. No other color or pose changes, no additions, no glow/text/scene. The result must contain no pink/magenta artifact; this is ordinary grey-brown living alder wood.",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/awakened_tree_natural_attack_0_S-v1.png"
+    ],
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-7027086c-60da-4239-8840-f6aed65562c2.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+    "disposition": "focused color-artifact correction; inspect before pose orbit",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-7027086c-60da-4239-8840-f6aed65562c2.png",
+    "inspection": "Personally read focused correction: stray pink root-tip removed, same front-facing planted diagonal-down anatomical-right Slam, sober bark/leaf/root identity preserved; accepted source pose master, contact cleanup still pending.",
+    "source_sha256": "d2bacc3a5305ae22c63dde284833a7652eda0eb07eadfc651bf1efa98740babf",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/awakened_tree_natural_attack_0_S-v1.png",
+        "sha256": "ceed0f4ee2dd28a4be5946c1fb1e3deb7edbc8f5f3c3ac6ca4bcac231137966f",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/awakened_tree_natural_attack_0_S-v1.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_defend_0_S.png",
+    "pose": "defend",
+    "direction": "S",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat DEFEND held-pose source render. Image1 is accepted awakened marsh alder idle South identity/anatomy/proportions. Preserve exact weathered grey-brown trunk and sober bark face, asymmetric high crown/sparse muted grey-green alder leaves, two thick irregular branch arms, compact root feet. Still South/front facing, camera40degrees down, all roots planted. Change only pose to a compact BRACE/GUARD: both existing branch forearms lifted diagonally across the front of trunk protecting chest, branch hands together near upper trunk but bark face unobscured. Slightly hunch shoulders, firm level soles, not a strike or flinch; no extra arms/hands. Same crown/shoulder/hip/root proportions, complete taller-than-wide silhouette with black margins around all branch/root ends. Photoreal PBR sober grimdark solid readable bark, pure #000000 void, no floor/shadow/scene/target/text/armor/weapon/glow/particles or pink/magenta tips. One held pose, not filmstrip/walk/death.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-0179ea8a-4640-488c-b983-adcb9de07ee8.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-0179ea8a-4640-488c-b983-adcb9de07ee8.png",
+    "inspection": "Personally read generated South master: same alder identity/proportions, compact guard (defend) versus upright trunk/shoulder recoil (hit), roots planted/no new gear/glow/filmstrip. Accepted source master, final contacts pending.",
+    "source_sha256": "947c33ba7eec9e239cdc165867420b9e0e5114a2be819807001197218f0c706e",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_hit_0_S.png",
+    "pose": "hit",
+    "direction": "S",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat HIT held-pose source render. Image1 is accepted awakened marsh alder idle South identity/anatomy/proportions. Preserve exact weathered grey-brown bark face/trunk, asymmetric high crown/sparse muted grey-green alder leaves, two existing branch arms, compact root feet. Keep South/front facing and camera40degrees down. Change only action to recoil from a blow: trunk shoulders pull slightly back and twist, bark face jerks back slightly, existing branch arms momentarily drawn inward/off balance but no guard and no strike. Both root feet remain planted and level; living upright creature, not broken trunk/death crumple/ground pose. Preserve crown-to-sole body scale and branches/leaves, complete taller-than-wide silhouette and visible black margins. Photoreal PBR grimdark solid readable bark, pure #000000 void, no floor/shadow/scene/attacker/blood/text/equipment/glow/particles/pink tips. One held recoil pose, no filmstrip/walk/second action.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-89a19c2f-8d84-4662-a8a2-506009f2fe49.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_0_S.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-89a19c2f-8d84-4662-a8a2-506009f2fe49.png",
+    "inspection": "Personally read generated South master: same alder identity/proportions, compact guard (defend) versus upright trunk/shoulder recoil (hit), roots planted/no new gear/glow/filmstrip. Accepted source master, final contacts pending.",
+    "source_sha256": "08420d6fb02bfbc43a9c96538e1a96360416aea6b3cf6decb15d51980c6b6566",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_attack_1_SW.png",
+    "pose": "attack",
+    "direction": "SW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat ATTACK held pose. Image1 matching SW IDLE is authority for exact alder identity, asymmetric crown/anatomy, material and SW orientation. Image2 accepted SOUTH ATTACK is authority for ONE planted anatomical-right-arm diagonal-forward/down SLAM and compact other arm. Apply that SAME action to matching SW whole-body orientation: face/chest/hips/root feet point BOTTOM-LEFT, a LEFT-facing three-quarter front; bark nose looks left. Do not mirror or swap arms: the striking branch is the same anatomical right branch, with naturally occluded far parts. Same grey-brown textured trunk/sober bark face/sparse grey-green leaves/root anatomy and crown-to-sole body proportions. Camera40degrees down, root soles compact/planted/level; weight forward, no walk/lunge off anchor. Complete taller-than-wide silhouette with all branch/root ends and black margins. Pure #000000 void, photoreal PBR grimdark, no floor/shadow/target/impact/scene/text/gear/glow/pink tips. One held Slam, not guard, hit, idle, filmstrip or second action.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-37541c2e-de70-480e-a465-715cda7c9b4f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_1_SW.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-37541c2e-de70-480e-a465-715cda7c9b4f.png",
+    "inspection": "Generated original personally read: correct left/right whole-body Slam, anatomical right striking branch retained (other arm knot remains), planted roots, complete silhouette/body proportions, no gear/glow/pink tip. Final contacts pending.",
+    "source_sha256": "7708a48428181ff2a60c25f0dcaaf0325cd367e2ecd2389025311f8d49eca6c5",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+        "sha256": "602fc3a4d03dda19c750eda3b922f065c78c076d0709e5e7578be89caf8682f8",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "sha256": "d2bacc3a5305ae22c63dde284833a7652eda0eb07eadfc651bf1efa98740babf",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_attack_7_SE.png",
+    "pose": "attack",
+    "direction": "SE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat ATTACK held pose. Image1 matching SE IDLE is authority for exact alder identity, asymmetric crown/anatomy, material and SE orientation. Image2 accepted SOUTH ATTACK is authority for ONE planted anatomical-right-arm diagonal-forward/down SLAM and compact other arm. Apply that SAME action to matching SE whole-body orientation: face/chest/hips/root feet point BOTTOM-RIGHT, a RIGHT-facing three-quarter front; bark nose looks right. Do not mirror or swap arms: the striking branch is the same anatomical right branch, with naturally occluded far parts. Same grey-brown textured trunk/sober bark face/sparse grey-green leaves/root anatomy and crown-to-sole body proportions. Camera40degrees down, root soles compact/planted/level; weight forward, no walk/lunge off anchor. Complete taller-than-wide silhouette with all branch/root ends and black margins. Pure #000000 void, photoreal PBR grimdark, no floor/shadow/target/impact/scene/text/gear/glow/pink tips. One held Slam, not guard, hit, idle, filmstrip or second action.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-05b7a548-62ef-4377-8ec7-34a9ac03ca19.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_7_SE.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-05b7a548-62ef-4377-8ec7-34a9ac03ca19.png",
+    "inspection": "Generated original personally read: correct left/right whole-body Slam, anatomical right striking branch retained (other arm knot remains), planted roots, complete silhouette/body proportions, no gear/glow/pink tip. Final contacts pending.",
+    "source_sha256": "a0a03dd4809480e97c4d65add38452831e92615944e74d11d70d73bd02922814",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+        "sha256": "611d0db4772bb46226b3edeece47f43ad60cb0bb18340e76c33322425df02014",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "sha256": "d2bacc3a5305ae22c63dde284833a7652eda0eb07eadfc651bf1efa98740babf",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_attack_5_NE.png",
+    "pose": "attack",
+    "direction": "NE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_5_NE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_6_E.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat ATTACK held pose. Image1 matching NE IDLE governs accepted awakened alder exact branch/root identity and rear orientation. Image2 nearest valid profile ATTACK governs same planted anatomical-right branch-arm forward/down SLAM with other arm compact. Orbit SAME action into NE: BACK-RIGHT three-quarter, front/strike points TOP-RIGHT; face mostly hidden. Chest/hips/roots/striking branch agree; show back bark with natural occlusion, no front-facing eyes/mouth pasted on back. Preserve asymmetrical grey-brown high sparse grey-green crown, bark texture, shoulders/hips/compact root anatomy and crown-to-sole proportions. Do not mirror, swap arms, invent extra limbs or show the far arm through trunk. Camera40degrees down, all root soles planted/level, same compact anchor. Complete taller-than-wide creature with visible margin around crown/striking branch/root ends; no width-driven body shrink. Photoreal PBR grimdark, pure #000000 void, no floor/shadow/scene/target/impact/gear/text/glow/pink tips. One committed held Slam, not guard/hit/idle/walk/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-29a49b16-b93d-46df-b1d8-3fc963d60230.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-29a49b16-b93d-46df-b1d8-3fc963d60230.png",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_5_NE.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "ab458692c3df959be2fbfd6160ed06692ecd445f785017cda65bf9dd8b26c924",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_5_NE.png",
+        "sha256": "8c0b162e12871e31afb02a44009518c126538f63d60cb57316d394205f467e3b",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_5_NE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_6_E.png",
+        "sha256": "25dd2fb83d2126aef70ce35f7bab8ad0f8924a926fb547920336bda153b253d8",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/awakened_tree_natural_attack_6_E-v1.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_defend_1_SW.png",
+    "pose": "defend",
+    "direction": "SW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat DEFEND held pose. Image1 accepted SOUTHWEST IDLE governs exact alder anatomy/identity/asymmetric crown and LEFT-facing three-quarter direction. Image2 accepted SOUTH DEFEND governs compact brace/guard: existing branch forearms lifted diagonally across front trunk, hands together near upper trunk, bark face unobscured. Apply SAME guard to Southwest: bark face/nose/chest/hips/root feet point BOTTOM-LEFT and nose visibly LEFT, natural far-arm occlusion; do not mirror/swap limbs. Same weathered grey-brown bark/sparse muted grey-green leaves/crown-to-sole proportions, both compact root soles planted/level, shoulders slightly hunched. Camera40degrees down; complete taller-than-wide creature with branch/root ends inside black margins. Solid readable photoreal PBR grimdark on pure #000000 void, no floor/shadow/scene/gear/text/glow/pink tips. One held guard, not prayer performance/attack/recoil/idle/walk/death/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-310ea75b-924e-4669-9149-d6143e6dfc4d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-310ea75b-924e-4669-9149-d6143e6dfc4d.png",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_1_SW.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "ce0c8cae665568a260456ca3f9b15fe31e30664463dceccc99b9842ecd24db25",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+        "sha256": "602fc3a4d03dda19c750eda3b922f065c78c076d0709e5e7578be89caf8682f8",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png",
+        "sha256": "947c33ba7eec9e239cdc165867420b9e0e5114a2be819807001197218f0c706e",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_defend_7_SE.png",
+    "pose": "defend",
+    "direction": "SE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat DEFEND held pose. Image1 accepted SE IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted SOUTH DEFEND governs compact brace/guard: existing branch forearms lifted diagonally across front trunk, hands together near upper trunk, bark face unobscured. Apply SAME guard to SOUTHEAST; bark face/nose/chest/hips/root feet point BOTTOM-RIGHT, nose visibly RIGHT, natural far-arm occlusion; do not mirror/swap limbs. Same weathered grey-brown bark/sparse muted grey-green leaves/crown-to-sole proportions, both compact root soles planted/level, shoulders slightly hunched. Camera40degrees down; complete taller-than-wide creature with branch/root ends inside black margins. Solid readable photoreal PBR grimdark on pure #000000 void, no floor/shadow/scene/gear/text/glow/pink tips. One held guard, not prayer performance/attack/recoil/idle/walk/death/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-08a4a4bc-5e5a-4f6e-a73b-f6e243ba6efc.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_7_SE.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-08a4a4bc-5e5a-4f6e-a73b-f6e243ba6efc.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "a1d26fb8f5d35eeec21611c64e6e2fe582e24cf981617acbf5fcf72e787fda86",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+        "sha256": "611d0db4772bb46226b3edeece47f43ad60cb0bb18340e76c33322425df02014",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png",
+        "sha256": "947c33ba7eec9e239cdc165867420b9e0e5114a2be819807001197218f0c706e",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_defend_2_W.png",
+    "pose": "defend",
+    "direction": "W",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat DEFEND held pose. Image1 accepted W IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted SOUTH DEFEND governs compact brace/guard: existing branch forearms lifted diagonally across front trunk, hands together near upper trunk, bark face unobscured. Apply SAME guard to WEST true left-facing profile; nose/chest/hips/root feet point LEFT, compact guard visible from side, far arm naturally occluded; do not mirror/swap limbs. Same weathered grey-brown bark/sparse muted grey-green leaves/crown-to-sole proportions, both compact root soles planted/level, shoulders slightly hunched. Camera40degrees down; complete taller-than-wide creature with branch/root ends inside black margins. Solid readable photoreal PBR grimdark on pure #000000 void, no floor/shadow/scene/gear/text/glow/pink tips. One held guard, not prayer performance/attack/recoil/idle/walk/death/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-dcf34a5d-1104-4d82-9dd0-7ff4ed58cded.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_2_W.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-dcf34a5d-1104-4d82-9dd0-7ff4ed58cded.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "570667342882c2d06169375693684a3f6943d239bb945a08613fea97e5555a8a",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+        "sha256": "2e1d04293a36b189e1d8779e72654a7d0c3d2355dbadb960727d95381620fd28",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png",
+        "sha256": "947c33ba7eec9e239cdc165867420b9e0e5114a2be819807001197218f0c706e",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_defend_6_E.png",
+    "pose": "defend",
+    "direction": "E",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat DEFEND held pose. Image1 accepted E IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted S DEFEND governs compact brace/guard: existing branch forearms lifted diagonally across front trunk, hands together near upper trunk, bark face unobscured when visible. Apply SAME guard to EAST true right-facing profile; nose/chest/hips/root feet point RIGHT, compact guard visible from side, far arm naturally occluded; do not mirror/swap limbs or expose front through back. Same weathered grey-brown bark/sparse muted grey-green leaves/crown-to-sole proportions, both compact root soles planted/level, shoulders slightly hunched. Camera40degrees down; complete taller-than-wide creature with branch/root ends inside black margins. Solid readable photoreal PBR grimdark on pure #000000 void, no floor/shadow/scene/gear/text/glow/pink tips. One held guard, not prayer performance/attack/recoil/idle/walk/death/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-44fead91-9b49-4c44-a4ba-45258b30b24c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_6_E.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-44fead91-9b49-4c44-a4ba-45258b30b24c.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "13469167927237d46d596b6430ef6eef2107d806d510501f13620585abcdd5a9",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+        "sha256": "49a3407559613c1082c8f41405f31c5efd4434f9bab9a6503a5d6f8d86673108",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png",
+        "sha256": "947c33ba7eec9e239cdc165867420b9e0e5114a2be819807001197218f0c706e",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_defend_3_NW.png",
+    "pose": "defend",
+    "direction": "NW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_2_W.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat DEFEND held pose. Image1 accepted NW IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted W DEFEND governs compact brace/guard: existing branch forearms lifted diagonally across front trunk, hands together near upper trunk, bark face unobscured when visible. Apply SAME guard to NORTHWEST rear-left three-quarter; back trunk dominates, root feet and upper trunk point TOP-LEFT, arms guarding IN FRONT and mostly occluded naturally by trunk; only a small LEFT-side edge of bark face may show; do not mirror/swap limbs or expose front through back. Same weathered grey-brown bark/sparse muted grey-green leaves/crown-to-sole proportions, both compact root soles planted/level, shoulders slightly hunched. Camera40degrees down; complete taller-than-wide creature with branch/root ends inside black margins. Solid readable photoreal PBR grimdark on pure #000000 void, no floor/shadow/scene/gear/text/glow/pink tips. One held guard, not prayer performance/attack/recoil/idle/walk/death/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-4a294e6f-964b-4ddd-8f4d-fa7885056953.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_3_NW.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-4a294e6f-964b-4ddd-8f4d-fa7885056953.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "926d71be0c0012b17a6f6983c900e52816662b29fdadad0097a3d9d83e5d8275",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+        "sha256": "059cad8f30da857347d75a484d7992ac944752b56c1f805538dd18dc6c432af9",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_2_W.png",
+        "sha256": "570667342882c2d06169375693684a3f6943d239bb945a08613fea97e5555a8a",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_defend_5_NE.png",
+    "pose": "defend",
+    "direction": "NE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_5_NE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_6_E.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat DEFEND held pose. Image1 accepted NE IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted E DEFEND governs compact brace/guard: existing branch forearms lifted diagonally across front trunk, hands together near upper trunk, bark face unobscured when visible. Apply SAME guard to NORTHEAST rear-right three-quarter; back trunk dominates, root feet and upper trunk point TOP-RIGHT, arms guarding IN FRONT and mostly occluded naturally by trunk; only a small RIGHT-side edge of bark face may show; do not mirror/swap limbs or expose front through back. Same weathered grey-brown bark/sparse muted grey-green leaves/crown-to-sole proportions, both compact root soles planted/level, shoulders slightly hunched. Camera40degrees down; complete taller-than-wide creature with branch/root ends inside black margins. Solid readable photoreal PBR grimdark on pure #000000 void, no floor/shadow/scene/gear/text/glow/pink tips. One held guard, not prayer performance/attack/recoil/idle/walk/death/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-6664cf78-9ad6-4427-8d0e-7d1de9ff7452.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_5_NE.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-6664cf78-9ad6-4427-8d0e-7d1de9ff7452.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "a4d3055efe50663dd42fb3109037b37b46513dcedeaaaf1c9b4c813d879b644f",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_5_NE.png",
+        "sha256": "8c0b162e12871e31afb02a44009518c126538f63d60cb57316d394205f467e3b",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_5_NE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_6_E.png",
+        "sha256": "13469167927237d46d596b6430ef6eef2107d806d510501f13620585abcdd5a9",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_6_E.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_defend_4_N.png",
+    "pose": "defend",
+    "direction": "N",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_4_N.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_3_NW.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat DEFEND held pose. Image1 accepted N IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted NW DEFEND governs compact brace/guard: existing branch forearms lifted diagonally across front trunk, hands together near upper trunk, bark face unobscured when visible. Apply SAME guard to NORTH straight rear view; BACK of trunk and crown faces camera, root feet point TOP, arms guarding IN FRONT away from viewer and mostly hidden by trunk; NO face, eyes, nose or mouth visible through the back; do not mirror/swap limbs or expose front through back. Same weathered grey-brown bark/sparse muted grey-green leaves/crown-to-sole proportions, both compact root soles planted/level, shoulders slightly hunched. Camera40degrees down; complete taller-than-wide creature with branch/root ends inside black margins. Solid readable photoreal PBR grimdark on pure #000000 void, no floor/shadow/scene/gear/text/glow/pink tips. One held guard, not prayer performance/attack/recoil/idle/walk/death/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-a598925f-c7a4-40bd-8c08-4bb75be72630.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_4_N.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-a598925f-c7a4-40bd-8c08-4bb75be72630.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "5f02356c726641946daf135cc4fdcc605f6e059be29300e9957fd3ccd9a94269",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_4_N.png",
+        "sha256": "03b3cb1ff5af8cf85986006ff73d45fd431999d30a9d20c483b74eb8e977af25",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_4_N.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_3_NW.png",
+        "sha256": "926d71be0c0012b17a6f6983c900e52816662b29fdadad0097a3d9d83e5d8275",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_defend_3_NW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_hit_1_SW.png",
+    "pose": "hit",
+    "direction": "SW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat HIT held pose. Image1 accepted SW IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted SOUTH HIT governs recoil: trunk shoulders pull slightly back and twist, bark face jerks back slightly, existing branch arms momentarily drawn inward/off balance, no guard and no strike. Apply SAME recoil to SOUTHWEST front-left three-quarter: nose/chest/hips/root feet point BOTTOM-LEFT and nose visibly LEFT; keep natural far-arm occlusion and no limb swaps/mirroring. Preserve exact weathered grey-brown bark/trunk face, sparse muted grey-green leaves, two existing branch arms, compact root feet and crown-to-sole proportions. Both root feet planted and level; living upright creature, not broken/dead/ground pose. Camera40degrees down; complete taller-than-wide silhouette, all branch/root tips inside black margins. Photoreal PBR grimdark solid readable bark on pure #000000 void, no floor/shadow/scene/attacker/blood/text/equipment/glow/particles/pink tips. One held recoil, no filmstrip/walk/idle/guard/strike.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-4150a2e1-7fe1-4ad3-803b-a1da1b0080f2.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_1_SW.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-4150a2e1-7fe1-4ad3-803b-a1da1b0080f2.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "55c84806ef3d8dfe6f81ea097c1af02717a37a2b6a3b99976739096cbfe81542",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+        "sha256": "602fc3a4d03dda19c750eda3b922f065c78c076d0709e5e7578be89caf8682f8",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_1_SW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_0_S.png",
+        "sha256": "08420d6fb02bfbc43a9c96538e1a96360416aea6b3cf6decb15d51980c6b6566",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_hit_7_SE.png",
+    "pose": "hit",
+    "direction": "SE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat HIT held pose. Image1 accepted SE IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted SOUTH HIT governs recoil: trunk shoulders pull slightly back and twist, bark face jerks back slightly, existing branch arms momentarily drawn inward/off balance, no guard and no strike. Apply SAME recoil to SOUTHEAST front-right three-quarter: nose/chest/hips/root feet point BOTTOM-RIGHT and nose visibly RIGHT; keep natural far-arm occlusion and no limb swaps/mirroring. Preserve exact weathered grey-brown bark/trunk face, sparse muted grey-green leaves, two existing branch arms, compact root feet and crown-to-sole proportions. Both root feet planted and level; living upright creature, not broken/dead/ground pose. Camera40degrees down; complete taller-than-wide silhouette, all branch/root tips inside black margins. Photoreal PBR grimdark solid readable bark on pure #000000 void, no floor/shadow/scene/attacker/blood/text/equipment/glow/particles/pink tips. One held recoil, no filmstrip/walk/idle/guard/strike.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-6b9d4d5e-694b-48b4-ba3a-f95244bd60b4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_7_SE.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-6b9d4d5e-694b-48b4-ba3a-f95244bd60b4.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "f240a6978024831b2914760752e6b31ccda8366bc311e265b6f0ae8a196d917c",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+        "sha256": "611d0db4772bb46226b3edeece47f43ad60cb0bb18340e76c33322425df02014",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_7_SE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_0_S.png",
+        "sha256": "08420d6fb02bfbc43a9c96538e1a96360416aea6b3cf6decb15d51980c6b6566",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_hit_2_W.png",
+    "pose": "hit",
+    "direction": "W",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_1_SW.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat HIT held pose. Image1 accepted W IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted SW HIT governs recoil: trunk shoulders pull slightly back and twist, bark face jerks back slightly, existing branch arms momentarily drawn inward/off balance, no guard and no strike. Apply SAME recoil to WEST true left-facing profile: nose/chest/hips/root feet point LEFT, recoil leans upper trunk slightly backwards toward RIGHT; keep natural far-arm occlusion and no limb swaps/mirroring. Preserve exact weathered grey-brown bark/trunk face, sparse muted grey-green leaves, two existing branch arms, compact root feet and crown-to-sole proportions. Both root feet planted and level; living upright creature, not broken/dead/ground pose. Camera40degrees down; complete taller-than-wide silhouette, all branch/root tips inside black margins. Photoreal PBR grimdark solid readable bark on pure #000000 void, no floor/shadow/scene/attacker/blood/text/equipment/glow/particles/pink tips. One held recoil, no filmstrip/walk/idle/guard/strike.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-ec11ac12-5c6a-4a84-a99d-8d8049bdfa8a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_2_W.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-ec11ac12-5c6a-4a84-a99d-8d8049bdfa8a.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "5b8a0f295d4e7cf6d7fc2ad07b02913e2a45569db6a2d416ad07cfa9da80fde0",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+        "sha256": "2e1d04293a36b189e1d8779e72654a7d0c3d2355dbadb960727d95381620fd28",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_1_SW.png",
+        "sha256": "55c84806ef3d8dfe6f81ea097c1af02717a37a2b6a3b99976739096cbfe81542",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_1_SW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_hit_6_E.png",
+    "pose": "hit",
+    "direction": "E",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_7_SE.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat HIT held pose. Image1 accepted E IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted SE HIT governs recoil: trunk shoulders pull slightly back and twist, bark face jerks back slightly, existing branch arms momentarily drawn inward/off balance, no guard and no strike. Apply SAME recoil to EAST true right-facing profile: nose/chest/hips/root feet point RIGHT, recoil leans upper trunk slightly backwards toward LEFT; keep natural far-arm occlusion and no limb swaps/mirroring. Preserve exact weathered grey-brown bark/trunk face, sparse muted grey-green leaves, two existing branch arms, compact root feet and crown-to-sole proportions. Both root feet planted and level; living upright creature, not broken/dead/ground pose. Camera40degrees down; complete taller-than-wide silhouette, all branch/root tips inside black margins. Photoreal PBR grimdark solid readable bark on pure #000000 void, no floor/shadow/scene/attacker/blood/text/equipment/glow/particles/pink tips. One held recoil, no filmstrip/walk/idle/guard/strike.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-813f587e-042c-4c46-b696-dcfa8a6fa648.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_6_E.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-813f587e-042c-4c46-b696-dcfa8a6fa648.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "3d5d6a1bf1295849395d24aef7584982b2a6ec862f414ce64255a071367790e3",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+        "sha256": "49a3407559613c1082c8f41405f31c5efd4434f9bab9a6503a5d6f8d86673108",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_7_SE.png",
+        "sha256": "f240a6978024831b2914760752e6b31ccda8366bc311e265b6f0ae8a196d917c",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_7_SE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_hit_3_NW.png",
+    "pose": "hit",
+    "direction": "NW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_2_W.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat HIT held pose. Image1 accepted NW IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted W HIT governs recoil: trunk shoulders pull slightly back and twist, bark face jerks back slightly, existing branch arms momentarily drawn inward/off balance, no guard and no strike. Apply SAME recoil to NORTHWEST rear-left three-quarter: back trunk dominates, feet/hips point TOP-LEFT, upper trunk leans slightly backwards toward BOTTOM-RIGHT; only a small LEFT-side bark-face edge may show; keep natural far-arm occlusion and no limb swaps/mirroring or front visible through back. Preserve exact weathered grey-brown bark/trunk face, sparse muted grey-green leaves, two existing branch arms, compact root feet and crown-to-sole proportions. Both root feet planted and level; living upright creature, not broken/dead/ground pose. Camera40degrees down; complete taller-than-wide silhouette, all branch/root tips inside black margins. Photoreal PBR grimdark solid readable bark on pure #000000 void, no floor/shadow/scene/attacker/blood/text/equipment/glow/particles/pink tips. One held recoil, no filmstrip/walk/idle/guard/strike.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-8cd9cc58-ed9d-4760-8154-352e71b4447f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_3_NW.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-8cd9cc58-ed9d-4760-8154-352e71b4447f.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "6ffff159834bff116f948dc60e2b34077ee2d7affdffc8a3bb6f26c9a7e0bea2",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+        "sha256": "059cad8f30da857347d75a484d7992ac944752b56c1f805538dd18dc6c432af9",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_2_W.png",
+        "sha256": "5b8a0f295d4e7cf6d7fc2ad07b02913e2a45569db6a2d416ad07cfa9da80fde0",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_hit_5_NE.png",
+    "pose": "hit",
+    "direction": "NE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_5_NE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_6_E.png"
+    ],
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat HIT held pose. Image1 accepted NE IDLE governs exact alder anatomy/identity/asymmetric crown and direction. Image2 accepted E HIT governs recoil: trunk shoulders pull slightly back and twist, bark face jerks back slightly, existing branch arms momentarily drawn inward/off balance, no guard and no strike. Apply SAME recoil to NORTHEAST rear-right three-quarter: back trunk dominates, feet/hips point TOP-RIGHT, upper trunk leans slightly backwards toward BOTTOM-LEFT; only a small RIGHT-side bark-face edge may show; keep natural far-arm occlusion and no limb swaps/mirroring or front visible through back. Preserve exact weathered grey-brown bark/trunk face, sparse muted grey-green leaves, two existing branch arms, compact root feet and crown-to-sole proportions. Both root feet planted and level; living upright creature, not broken/dead/ground pose. Camera40degrees down; complete taller-than-wide silhouette, all branch/root tips inside black margins. Photoreal PBR grimdark solid readable bark on pure #000000 void, no floor/shadow/scene/attacker/blood/text/equipment/glow/particles/pink tips. One held recoil, no filmstrip/walk/idle/guard/strike.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-20990155-542d-4467-99c0-e489a14b015b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_5_NE.png",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-20990155-542d-4467-99c0-e489a14b015b.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "22e2764dd491ac1e3d534fcb681edc71be35a535f347f6f5523b9d9ead19e01e",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_5_NE.png",
+        "sha256": "8c0b162e12871e31afb02a44009518c126538f63d60cb57316d394205f467e3b",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_5_NE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_6_E.png",
+        "sha256": "3d5d6a1bf1295849395d24aef7584982b2a6ec862f414ce64255a071367790e3",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_6_E.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_hit_4_N.png",
+    "pose": "hit",
+    "direction": "N",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_4_N.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_3_NW.png"
+    ],
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_4_N.png",
+    "prompt": "Use case: identity-preserve. One square full-body isometric combat HIT held pose. Image1 accepted NORTH IDLE governs exact alder anatomy/identity/asymmetric crown and straight BACK direction. Image2 accepted NORTHWEST HIT governs recoil: upper trunk shoulders lean slightly backwards toward viewer and twist slightly; branch arms drawn inward/off balance near hips, no guard and no strike. Apply SAME recoil to NORTH straight rear: back trunk/crown faces camera, feet/hips point TOP, no face/eyes/nose/mouth visible through the back. Preserve exact weathered grey-brown bark, sparse muted grey-green leaves, two existing branch arms, compact root feet and crown-to-sole proportions. Both root feet planted and level; living upright creature, not broken/dead/ground pose. Camera40degrees down; complete taller-than-wide silhouette, all branch/root tips inside black margins. Photoreal PBR grimdark solid readable bark on pure #000000 void, no floor/shadow/scene/attacker/blood/text/equipment/glow/particles/pink tips. One held recoil, no filmstrip/walk/idle/guard/strike.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-f8b8910d-a495-47e8-9ec7-9100f96de9a2.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-f8b8910d-a495-47e8-9ec7-9100f96de9a2.png",
+    "inspection": "Personally read native generated raster: direction follows matching idle reference, planted complete roots, same bark/crown/branch identity; held pose distinct, no glow/gear/filmstrip. Final gray/checker source contact and live consuming-map acceptance remain separate.",
+    "source_sha256": "b12885d90b00f8387bedf7b372856610d898323d7df40d11042104da98bc90ca",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_4_N.png",
+        "sha256": "03b3cb1ff5af8cf85986006ff73d45fd431999d30a9d20c483b74eb8e977af25",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_4_N.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_3_NW.png",
+        "sha256": "6ffff159834bff116f948dc60e2b34077ee2d7affdffc8a3bb6f26c9a7e0bea2",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_hit_3_NW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_attack_2_W.png",
+    "pose": "attack",
+    "direction": "W",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_2_W.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. Correct ONE square full-body isometric ATTACK held-pose source render. Image1 accepted W IDLE is exact identity/direction and UPRIGHT BODY ALIGNMENT authority. Image2 current W ATTACK shows a DEFECT: upper trunk/crown leans far sideways and arm overreaches beyond the planted roots. Replace that faulty lean/reach, not the identity. Image3 SOUTH ATTACK defines anatomical RIGHT branch-arm committed downward Slam. Keep WEST true LEFT-facing profile; nose/chest/hips/root feet point LEFT, camera40degrees down. Copy the idle trunk/crown/hip/root stance positions: upper trunk and crown stand upright DIRECTLY ABOVE midpoint of the two root feet, root soles equal level, no sideways lunge/crossed stance. Change only the existing anatomical RIGHT branch arm into a SHORT committed forward-and-down strike close to torso, branch hand at knee-height IN FRONT and just within/near the root-foot spread; bent elbow, never long arm extended out sideways. Other branch arm stays compact behind/near trunk. No arm swap/mirror/addition. Preserve weathered grey-brown bark face/asymmetric high crown/sparse muted grey-green leaves and compact complete root feet, same crown-to-sole proportions. Whole silhouette centered on canvas, taller than wide, narrow idle-width body with only modest action extension, all branch/root ends inside black margins. Photoreal PBR sober grimdark solid readable bark on pure #000000 void, no floor/shadow/scene/target/gear/text/glow/particles/pink tips. One committed short Slam, not idle/guard/recoil/walk/death/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-dbc58036-1798-4434-b2b9-ea8701516b4b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_2_W.png",
+    "revision": "v2 centering fix",
+    "inspection": "Personally read corrected generated original and final gray/checker attack contact; anatomical-right held strike preserved, trunk above planted roots, canonical full attack sheet checker PASS. Source-only local pixel acceptance; separate root review/live map pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-dbc58036-1798-4434-b2b9-ea8701516b4b.png",
+    "source_sha256": "60652754b271004ad6c56fd57ef3032fefbf4f62952324f80e7595ad152f6ad9",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+        "sha256": "2e1d04293a36b189e1d8779e72654a7d0c3d2355dbadb960727d95381620fd28",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_2_W.png",
+        "sha256": "fc35c80598ee23ad3d4dd3e30709d658288aee1ce1f759fbeef4ab59a125fde5",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/awakened_tree_natural_attack_2_W-v1.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "sha256": "d2bacc3a5305ae22c63dde284833a7652eda0eb07eadfc651bf1efa98740babf",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_attack_6_E.png",
+    "pose": "attack",
+    "direction": "E",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_6_E.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. Correct ONE square full-body isometric ATTACK held-pose source render. Image1 accepted E IDLE is exact identity/direction and UPRIGHT BODY ALIGNMENT authority. Image2 current E ATTACK shows a DEFECT: upper trunk/crown leans far sideways and arm overreaches beyond the planted roots. Replace that faulty lean/reach, not the identity. Image3 SOUTH ATTACK defines anatomical RIGHT branch-arm committed downward Slam. Keep EAST true RIGHT-facing profile; nose/chest/hips/root feet point RIGHT, camera40degrees down. Copy the idle trunk/crown/hip/root stance positions: upper trunk and crown stand upright DIRECTLY ABOVE midpoint of the two root feet, root soles equal level, no sideways lunge/crossed stance. Change only the existing anatomical RIGHT branch arm into a SHORT committed forward-and-down strike close to torso, branch hand at knee-height IN FRONT and just within/near the root-foot spread; bent elbow, never long arm extended out sideways. Other branch arm stays compact behind/near trunk. No arm swap/mirror/addition. Preserve weathered grey-brown bark face/asymmetric high crown/sparse muted grey-green leaves and compact complete root feet, same crown-to-sole proportions. Whole silhouette centered on canvas, taller than wide, narrow idle-width body with only modest action extension, all branch/root ends inside black margins. Photoreal PBR sober grimdark solid readable bark on pure #000000 void, no floor/shadow/scene/target/gear/text/glow/particles/pink tips. One committed short Slam, not idle/guard/recoil/walk/death/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-c21702f3-304a-47a7-b089-06f0b28650ab.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_6_E.png",
+    "revision": "v2 centering fix",
+    "inspection": "Personally read corrected generated original and final gray/checker attack contact; anatomical-right held strike preserved, trunk above planted roots, canonical full attack sheet checker PASS. Source-only local pixel acceptance; separate root review/live map pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-c21702f3-304a-47a7-b089-06f0b28650ab.png",
+    "source_sha256": "30127066e1409d2435aaa85b0a1de7393740049a67b57b006c48648467bb5845",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+        "sha256": "49a3407559613c1082c8f41405f31c5efd4434f9bab9a6503a5d6f8d86673108",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_6_E.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_6_E.png",
+        "sha256": "25dd2fb83d2126aef70ce35f7bab8ad0f8924a926fb547920336bda153b253d8",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/rejected/awakened_tree_natural_attack_6_E-v1.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "sha256": "d2bacc3a5305ae22c63dde284833a7652eda0eb07eadfc651bf1efa98740babf",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_attack_4_N.png",
+    "pose": "attack",
+    "direction": "N",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_4_N.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_2_W.png"
+    ],
+    "prompt": "Use case: identity-preserve. Correct ONE square full-body isometric ATTACK held-pose source render. Image1 accepted N IDLE governs exact anatomy/crown/bark/direction. Image2 accepted SOUTH ATTACK is action ownership master: anatomical RIGHT branch arm (viewer's LEFT when front-facing South) performs short committed forward/downward Slam, opposite arm compact. Image3 accepted WEST corrected attack keeps torso upright over root feet with compact strike. Apply exact same single-arm action to NORTH straight REAR; back trunk faces camera, NO face. Anatomical RIGHT shoulder/branch arm is on VIEWER'S RIGHT in this rear view. That viewer-right arm alone performs short downward Slam near the right root foot. Viewer-left arm remains compact/resting; do not make viewer-left arm the committed striker. Never mirror/swap arms. Preserve grey-brown bark knots/sparse grey-green alder crown/compact complete roots and two original arms; no equipment. UPRIGHT trunk/crown directly over midpoint of the planted roots, level soles, short held strike inside/near root spread, no lateral lunge or wide reach. Camera40degrees down, taller-than-wide full silhouette centered inside black margins. Natural rear occlusion, no bark face showing through back. Photoreal PBR sober grimdark on pure #000000 void. No floor/shadow/scene/target/text/glow/particles/pink tips/blood. One held Slam, not idle/guard/hit/walk/death/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-45e09edd-2aa5-4499-ad49-8cf4a8e00abd.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_4_N.png",
+    "revision": "v2 rear anatomical right-arm continuity fix",
+    "inspection": "Personally read corrected generated original and final gray/checker attack contact; anatomical-right held strike preserved, trunk above planted roots, canonical full attack sheet checker PASS. Source-only local pixel acceptance; separate root review/live map pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-45e09edd-2aa5-4499-ad49-8cf4a8e00abd.png",
+    "source_sha256": "d18d7cb85488a016465984e29c8130b5dc7103effeaf8210e066147fa8f3184a",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_4_N.png",
+        "sha256": "03b3cb1ff5af8cf85986006ff73d45fd431999d30a9d20c483b74eb8e977af25",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_4_N.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "sha256": "d2bacc3a5305ae22c63dde284833a7652eda0eb07eadfc651bf1efa98740babf",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_2_W.png",
+        "sha256": "60652754b271004ad6c56fd57ef3032fefbf4f62952324f80e7595ad152f6ad9",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "awakened_tree_natural_attack_3_NW.png",
+    "pose": "attack",
+    "direction": "NW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_2_W.png"
+    ],
+    "prompt": "Use case: identity-preserve. Correct ONE square full-body isometric ATTACK held-pose source render. Image1 accepted NW IDLE governs exact anatomy/crown/bark/direction. Image2 accepted SOUTH ATTACK is action ownership master: anatomical RIGHT branch arm (viewer's LEFT when front-facing South) performs short committed forward/downward Slam, opposite arm compact. Image3 accepted WEST corrected attack keeps torso upright over root feet with compact strike. Apply exact same single-arm action to NORTHWEST rear-left three-quarter; back trunk dominates and feet/hips point TOP-LEFT. Anatomical RIGHT shoulder/branch arm starts from the rear-view RIGHT side and is farther from camera. That arm alone strikes forward/down in front of the trunk away from viewer, with natural trunk occlusion; do not substitute the near viewer-left arm. Other arm remains compact near hip. Never mirror/swap arms. Preserve grey-brown bark knots/sparse grey-green alder crown/compact complete roots and two original arms; no equipment. UPRIGHT trunk/crown directly over midpoint of the planted roots, level soles, short held strike inside/near root spread, no lateral lunge or wide reach. Camera40degrees down, taller-than-wide full silhouette centered inside black margins. Natural rear occlusion, no bark face showing through back. Photoreal PBR sober grimdark on pure #000000 void. No floor/shadow/scene/target/text/glow/particles/pink tips/blood. One held Slam, not idle/guard/hit/walk/death/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-32466eb0-1c11-4b02-9a00-e9c57fd00e60.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_3_NW.png",
+    "revision": "v2 rear anatomical right-arm continuity fix",
+    "inspection": "Personally read corrected generated original and final gray/checker attack contact; anatomical-right held strike preserved, trunk above planted roots, canonical full attack sheet checker PASS. Source-only local pixel acceptance; separate root review/live map pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-32466eb0-1c11-4b02-9a00-e9c57fd00e60.png",
+    "source_sha256": "03c0ec4967873e7c4b3437669dfda7cf2843588a1aa3627b4b75675c1df148e3",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+        "sha256": "059cad8f30da857347d75a484d7992ac944752b56c1f805538dd18dc6c432af9",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_3_NW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "sha256": "d2bacc3a5305ae22c63dde284833a7652eda0eb07eadfc651bf1efa98740babf",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_2_W.png",
+        "sha256": "60652754b271004ad6c56fd57ef3032fefbf4f62952324f80e7595ad152f6ad9",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_attack_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  }
+]

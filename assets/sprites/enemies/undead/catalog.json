@@ -1,0 +1,38 @@
+{
+  "species": "undead",
+  "category": "enemies",
+  "path": "sprites/enemies/undead",
+  "notes": "Undead variants including Hollowbeck burial-clothes combatants and the BM22 lower-works Wight officer. Sandbox skeleton stays under skeletons/no_armor_sword.",
+  "variants": [
+    {
+      "kind": "zombie",
+      "loadout": "zombie",
+      "stem": "zombie",
+      "sheet": "sprites/enemies/undead/zombie/zombie_spritesheet_2048x256.png"
+    },
+    {
+      "kind": "ghoul",
+      "loadout": "ghoul",
+      "stem": "ghoul",
+      "sheet": "sprites/enemies/undead/ghoul/ghoul_spritesheet_2048x256.png"
+    },
+    {
+      "kind": "specter",
+      "loadout": "specter",
+      "stem": "specter",
+      "sheet": "sprites/enemies/undead/specter/specter_spritesheet_2048x256.png"
+    },
+    {
+      "kind": "burial_skeleton",
+      "loadout": "skeleton_burial",
+      "stem": "burial_skeleton",
+      "sheet": "sprites/enemies/undead/skeleton_burial/burial_skeleton_spritesheet_2048x256.png"
+    },
+    {
+      "kind": "wight",
+      "loadout": "wight",
+      "stem": "wight",
+      "sheet": "sprites/enemies/undead/wight/wight_spritesheet_2048x256.png"
+    }
+  ]
+}

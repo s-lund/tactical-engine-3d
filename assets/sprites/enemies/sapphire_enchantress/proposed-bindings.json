@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "format": "asset-proposed-bindings",
+  "status": "proposal_source_only",
+  "asset_key": "sapphire_enchantress",
+  "package": "blackmarsh_smoking_bay_azure_court@1",
+  "prepared_by": "Model 3 (Smoking Bay Azure Court parallel asset pipeline)",
+  "runtime_integrated": false,
+  "public_assets_created": false,
+  "check_a_pixel_and_contact_review": {
+    "status": "PASS",
+    "date": "2026-12-18",
+    "script": ".agents/skills/asset-creation/scripts/check_sheet.py",
+    "target_height": 210,
+    "poses_verified": [
+      "idle",
+      "attack",
+      "defend",
+      "hit"
+    ],
+    "void_seeds": "assets/sprites/enemies/sapphire_enchantress/void_seeds.json",
+    "contact_sheets": {
+      "idle": "tmp/visual-checks/m3-azure-court/sapphire_enchantress_contact.png",
+      "attack": "tmp/visual-checks/m3-azure-court/sapphire_enchantress_attack_contact.png",
+      "defend": "tmp/visual-checks/m3-azure-court/sapphire_enchantress_defend_contact.png",
+      "hit": "tmp/visual-checks/m3-azure-court/sapphire_enchantress_hit_contact.png"
+    },
+    "visual_inspection": "All 4 gray/checker contact sheets (idle, attack, defend, hit; 32/32 frames check_sheet.py PASS at target_height=210), all 8 diagonal raw_frames/*_1_SW.png & *_7_SE.png across all 4 poses, and sapphire_enchantress_portrait.png (384x512 opaque RGB) personally inspected via read_file. Reviewed void_seeds.json cleared all enclosed staff-vs-robe/sleeve black pockets across idle (0_S, 3_NW, 4_N, 7_SE), attack (0_S, 1_SW, 4_N, 6_E), and hit (1_SW, 2_W, 3_NW) cleanly; defend required zero void seeds. Consistent right-hand unlit sapphire driftwood staff handedness and zero glow verified across all 32 frames."
+  },
+  "pending_sequential_gates": [
+    "Merge proposed_assets_index_entries below into assets_index.json and run `scripts/sync_assets.py --write`.",
+    "Wire backend UnitKind (`sapphire_enchantress`), SPECIAL_DEMOS (`?check=sapphire_enchantress`), SMOKING_BAY_STANDIN_KINDS['sapphire_enchantress'] = 'sapphire_enchantress', and SMOKING_BAY_PORTRAITS['sapphire'] = ('Sapphire Enchantress', '2416 Advisor (Mu12)', '/assets/sprites/portraits/sapphire_enchantress/sapphire_enchantress_portrait.png').",
+    "Confirm frontend generated bindings for IDLE['sapphire_enchantress'], POSES['sapphire_enchantress'] (attack/defend/hit), PORTRAITS['sapphire_enchantress'], and NPC_PORTRAITS['Sapphire Enchantress'].",
+    "Run Check B (live 4 isometric yaws + 3 combat poses on battle map next to mage/fighter) and Check C (HUD inspect/NPC portrait verification) via Playwright MCP and read every captured PNG."
+  ],
+  "proposed_backend_bindings": {
+    "engine-backend/models.py": {
+      "UnitKind_add": "sapphire_enchantress"
+    },
+    "engine-backend/srd/creatures_smoking_bay.py": {
+      "SMOKING_BAY_STANDIN_KINDS": {
+        "sapphire_enchantress": "sapphire_enchantress"
+      }
+    },
+    "engine-backend/campaign_arcs_smoking_bay.py": {
+      "SMOKING_BAY_PORTRAITS": {
+        "sapphire": [
+          "Sapphire Enchantress",
+          "2416 Advisor (Mu12)",
+          "/assets/sprites/portraits/sapphire_enchantress/sapphire_enchantress_portrait.png"
+        ]
+      }
+    }
+  },
+  "proposed_assets_index_entries": {
+    "sprites/enemies/sapphire_enchantress/sapphire_enchantress_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "sapphire_enchantress",
+      "category": "enemies",
+      "note": "Blackmarsh Smoking Bay (2416 Azure King's Grottos) Mu12 Merman Archmage Advisor boss. X1 adaptation of SRD 5.2 Archmage (p. 302) + Merfolk Amphibious/Swim (p. 305): rules/SRD_CC_v5.2.pdf; NOTICE.",
+      "poses": {
+        "idle": "sprites/enemies/sapphire_enchantress/sapphire_enchantress_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/sapphire_enchantress/sapphire_enchantress_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/sapphire_enchantress/sapphire_enchantress_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/sapphire_enchantress/sapphire_enchantress_hit_spritesheet_2048x256.png"
+      },
+      "frontend_bindings": [
+        {
+          "group": "IDLE",
+          "id": "sapphire_enchantress"
+        }
+      ]
+    },
+    "sprites/enemies/sapphire_enchantress/sapphire_enchantress_attack_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "sapphire_enchantress",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "sapphire_enchantress",
+          "pose": "attack"
+        }
+      ]
+    },
+    "sprites/enemies/sapphire_enchantress/sapphire_enchantress_defend_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "sapphire_enchantress",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "sapphire_enchantress",
+          "pose": "defend"
+        }
+      ]
+    },
+    "sprites/enemies/sapphire_enchantress/sapphire_enchantress_hit_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [256, 256],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "kind": "sapphire_enchantress",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "sapphire_enchantress",
+          "pose": "hit"
+        }
+      ]
+    },
+    "sprites/portraits/sapphire_enchantress/sapphire_enchantress_portrait.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 1,
+      "frame_size": [384, 512],
+      "kind": "sapphire_enchantress",
+      "category": "portraits",
+      "role": "portrait",
+      "aspect": "3:4",
+      "frontend_bindings": [
+        {
+          "group": "PORTRAITS",
+          "id": "sapphire_enchantress"
+        },
+        {
+          "group": "NPC_PORTRAITS",
+          "id": "Sapphire Enchantress"
+        }
+      ]
+    }
+  },
+  "checksums": {
+    "assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 241036,
+      "sha256": "6fd0a2002a27814d0bfd4faa80900acf4b4665dc0d669613ce239e50293d9931",
+      "binary_alpha": true,
+      "void_seeds": "assets/sprites/enemies/sapphire_enchantress/void_seeds.json",
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_attack_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_attack_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 249324,
+      "sha256": "e2fe556ebe71e194271438f7054951ebc53ae135e63a4033e09a347f233fdd89",
+      "binary_alpha": true,
+      "void_seeds": "assets/sprites/enemies/sapphire_enchantress/void_seeds.json",
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_defend_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_defend_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 262603,
+      "sha256": "2bca2e8e97e7cb53e0576d1023ca94169ef2d3e01e2823a82f3417de124f62e8",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_hit_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_hit_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 289956,
+      "sha256": "15b29b06763bb9763fa306ea4e14f3a6c096fcce8bb92a49456104562b321c95",
+      "binary_alpha": true,
+      "void_seeds": "assets/sprites/enemies/sapphire_enchantress/void_seeds.json",
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/portraits/sapphire_enchantress/sapphire_enchantress_portrait.png": {
+      "source_path": "assets/sprites/portraits/sapphire_enchantress/sapphire_enchantress_portrait.png",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 355183,
+      "sha256": "2e8d787767a26822817a9194436650275f7377a7250c8a0d13822807173613d7",
+      "fully_opaque": true
+    }
+  }
+}

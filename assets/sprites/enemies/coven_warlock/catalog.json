@@ -1,0 +1,23 @@
+{
+  "species": "coven_warlock",
+  "category": "enemies",
+  "path": "sprites/enemies/coven_warlock",
+  "kind_pattern": "{species}",
+  "notes": "Blackmarsh Atacyl's Legacy (Slice 1, hex 1214) Elder Maren Vael / Aging Coven Warlock combatant sprite package (X1 CR 4 adapted on SRD 5.2 Cultist Fanatic p. 275 / Mage p. 302 / Warlock pp. 73-75, rules/SRD_CC_v5.2.pdf; attribution in NOTICE). All 4 poses (idle, attack, defend, hit; 32 frames) passed check_sheet.py and contact-sheet inspection; 384x512 HUD portrait synced.",
+  "variants": [
+    {
+      "kind": "coven_warlock",
+      "loadout": "coven_warlock",
+      "stem": "coven_warlock",
+      "sheet": "sprites/enemies/coven_warlock/coven_warlock_spritesheet_2048x256.png",
+      "target_height": 210,
+      "poses": {
+        "idle": "sprites/enemies/coven_warlock/coven_warlock_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/coven_warlock/coven_warlock_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/coven_warlock/coven_warlock_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/coven_warlock/coven_warlock_hit_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/coven_warlock/coven_warlock_portrait.png"
+    }
+  ]
+}

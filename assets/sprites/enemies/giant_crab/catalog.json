@@ -1,0 +1,37 @@
+{
+  "species": "giant_crab",
+  "category": "enemies",
+  "path": "sprites/enemies/giant_crab",
+  "kind_pattern": "{species}",
+  "notes": "Staged Blackmarsh Vasan (Slice 1, hex 2706 Giant-Crab Hunting Island) Giant Crab combatant sprite package (SRD 5.2 Animals -> Giant Crab p. 347, rules/SRD_CC_v5.2.pdf; attribution in NOTICE). All 4 poses (idle, attack, defend, hit; 32 frames) passed check_sheet.py (--target-height 148) and contact-sheet + SW/SE raw-frame inspection; 384x512 HUD portrait staged. Source package only: assets_index.json, map-visualizer/public/, UnitKind registration, and live Check B/C verification remain sequential integration gates once the visualizer lock releases.",
+  "variants": [
+    {
+      "kind": "giant_crab",
+      "loadout": "giant_crab",
+      "stem": "giant_crab",
+      "sheet": "sprites/enemies/giant_crab/giant_crab/giant_crab_spritesheet_2048x256.png",
+      "target_height": 148,
+      "poses": {
+        "idle": "sprites/enemies/giant_crab/giant_crab/giant_crab_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/giant_crab/giant_crab/giant_crab_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/giant_crab/giant_crab/giant_crab_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/giant_crab/giant_crab/giant_crab_hit_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/giant_crab/giant_crab_portrait.png"
+    },
+    {
+      "kind": "reef_crab_matriarch",
+      "loadout": "reef_crab_matriarch",
+      "stem": "reef_crab_matriarch",
+      "sheet": "sprites/enemies/giant_crab/reef_crab_matriarch/reef_crab_matriarch_spritesheet_2048x256.png",
+      "target_height": 190,
+      "poses": {
+        "idle": "sprites/enemies/giant_crab/reef_crab_matriarch/reef_crab_matriarch_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/giant_crab/reef_crab_matriarch/reef_crab_matriarch_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/giant_crab/reef_crab_matriarch/reef_crab_matriarch_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/giant_crab/reef_crab_matriarch/reef_crab_matriarch_hit_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/reef_crab_matriarch/reef_crab_matriarch_portrait.png"
+    }
+  ]
+}

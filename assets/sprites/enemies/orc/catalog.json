@@ -1,0 +1,23 @@
+{
+  "species": "orc",
+  "category": "enemies",
+  "path": "sprites/enemies/orc",
+  "kind_pattern": "{species}_{loadout}",
+  "notes": "Blackmarsh Raven (1911/2109/2207) Orc Warrior combatant sprite package (SRD 5.2 Orc species + Warrior/Tough chassis, pp. 86, 329, 333-334, rules/SRD_CC_v5.2.pdf; attribution in NOTICE). All 4 poses (idle, attack, defend, hit; 32/32 frames) passed check_sheet.py and visual inspection; 384x512 HUD portrait indexed and synced.",
+  "variants": [
+    {
+      "kind": "orc_warrior",
+      "loadout": "warrior",
+      "stem": "orc_warrior",
+      "sheet": "sprites/enemies/orc/orc_warrior/orc_warrior_spritesheet_2048x256.png",
+      "target_height": 210,
+      "poses": {
+        "idle": "sprites/enemies/orc/orc_warrior/orc_warrior_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/orc/orc_warrior/orc_warrior_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/orc/orc_warrior/orc_warrior_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/orc/orc_warrior/orc_warrior_hit_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/orc_warrior/orc_warrior_portrait.png"
+    }
+  ]
+}

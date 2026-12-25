@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "status": "proposal_source_only",
+  "asset_key": "vasan_huscarl",
+  "package": "blackmarsh_vasan_combatants@1",
+  "prepared_by": "blackmarsh-vasan sprite subagent",
+  "runtime_integrated": false,
+  "public_assets_created": false,
+  "check_a_pixel_and_contact_review": {
+    "status": "PASS",
+    "date": "2026-12-13",
+    "script": ".agents/skills/asset-creation/scripts/check_sheet.py",
+    "target_height": 210,
+    "poses_verified": [
+      "idle",
+      "attack",
+      "defend",
+      "hit"
+    ],
+    "visual_inspection": "All 4 gray/checker contact sheets (idle, attack, defend, hit), all SW & SE diagonal raw frames across all 4 poses, and vasan_huscarl_portrait.png (384x512 opaque RGB) personally inspected via read_file. idle_void_seeds.json (6_E axe-shin pocket), attack_void_seeds.json (0_S and 4_N arm pockets), and hit_void_seeds.json (6_E arm-haft-torso pocket) cleared all enclosed background pockets cleanly; defend required zero void seeds."
+  },
+  "pending_sequential_gates": [
+    "Register vasan_huscarl sheets and portrait entries below in assets_index.json and run `scripts/sync_assets.py --write`.",
+    "Add `vasan_huscarl` to UnitKind / sprites.ts IDLE + POSES + PORTRAITS and portraitForKind.",
+    "Run Check B (live 4 isometric yaws + 3 combat poses on battle map) and Check C (HUD portrait verification) via Playwright MCP and read every captured PNG."
+  ],
+  "proposed_assets_index_entries": {
+    "sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "vasan_huscarl",
+      "category": "enemies",
+      "note": "Blackmarsh Vasan Succession armored hearth-guard huscarl. SRD 5.2 Monsters -> Warriors -> Warrior Infantry (pp. 333-334) & Warrior Veteran (p. 334): NOTICE.",
+      "poses": {
+        "idle": "sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_hit_spritesheet_2048x256.png"
+      },
+      "frontend_bindings": [
+        {
+          "group": "IDLE",
+          "id": "vasan_huscarl"
+        }
+      ]
+    },
+    "sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_attack_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "vasan_huscarl",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "vasan_huscarl",
+          "pose": "attack"
+        }
+      ]
+    },
+    "sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_defend_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "vasan_huscarl",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "vasan_huscarl",
+          "pose": "defend"
+        }
+      ]
+    },
+    "sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_hit_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "vasan_huscarl",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "vasan_huscarl",
+          "pose": "hit"
+        }
+      ]
+    },
+    "sprites/portraits/vasan_huscarl/vasan_huscarl_portrait.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 1,
+      "frame_size": [
+        384,
+        512
+      ],
+      "kind": "vasan_huscarl",
+      "category": "portraits",
+      "role": "portrait",
+      "aspect": "3:4",
+      "frontend_bindings": [
+        {
+          "group": "PORTRAITS",
+          "id": "vasan_huscarl"
+        }
+      ]
+    }
+  },
+  "checksums": {
+    "assets/sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 239762,
+      "sha256": "157d4893917275fdd12f60dcbde4f16dae644ed12e90b9225786b772a4a5d68b",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_attack_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_attack_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 255458,
+      "sha256": "0aa29e6ee39f1b72fd3297997f43b56916958e8a018dbbe46876452c26d265b4",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_defend_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_defend_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 243729,
+      "sha256": "e1bc5799b449051b2ff15b872a86ca3e6c613fd8583f433e5369a609ca707c66",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_hit_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_hit_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 285176,
+      "sha256": "98df85ca677dd0842ecf653a91158695294efc51d7f3149fcdb3dc078eb8efaa",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/portraits/vasan_huscarl/vasan_huscarl_portrait.png": {
+      "source_path": "assets/sprites/portraits/vasan_huscarl/vasan_huscarl_portrait.png",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 384756,
+      "sha256": "9e9d459f1d0b01e5f938bc186b8a15bb090cd4df2a7d627131bb3e9aacb4d9b5",
+      "fully_opaque": true
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "integrated",
+  "asset_key": "darkheart_wraith",
+  "package": "blackmarsh_legacy_slice1@1",
+  "runtime_integrated": true,
+  "public_assets_created": true,
+  "pixel_review": "PASS: all 4 poses (idle, attack, defend, hit; 32 frames) passed check_sheet.py and all 4 contact sheets + 3:4 portrait were personally inspected via read_file. Live Playwright Check B (4 yaws + 3 poses) and Check C (HUD inspect card HP 127/127) passed.",
+  "sheets": {
+    "idle": {
+      "source_path": "assets/sprites/enemies/darkheart_wraith/darkheart_wraith_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "c480d36007d9013c1c740697f96990ca5228d012b2e9f100f94998770abf46fb",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "attack": {
+      "source_path": "assets/sprites/enemies/darkheart_wraith/darkheart_wraith_attack_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "a7a9b915913d5c86ad86113b3d46a5ff77c341350056eab979464f6c584b79ec",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "defend": {
+      "source_path": "assets/sprites/enemies/darkheart_wraith/darkheart_wraith_defend_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "2c59f6369daf4a409b856f929a62455d8426481255145c8935785ea96f5e7f8a",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "hit": {
+      "source_path": "assets/sprites/enemies/darkheart_wraith/darkheart_wraith_hit_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "874c7c7d359fd21956ac176f3f243a1911efd22e5707eb63f741f292366ec467",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    }
+  },
+  "portrait": {
+    "source_path": "assets/sprites/portraits/darkheart_wraith/darkheart_wraith_portrait.png",
+    "width": 384,
+    "height": 512,
+    "mode": "RGB",
+    "sha256": "137310393e1593336c0c141085826fe9029df62460aed2a07960353bb51a420b"
+  }
+}

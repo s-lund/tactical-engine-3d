@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "status": "proposal_source_only",
+  "package": "blackmarsh_borders_slice1@1",
+  "prepared_by": "feat/blackmarsh-borders parallel thread (Phase 1)",
+  "runtime_integrated": false,
+  "public_assets_created": false,
+  "check_a_pixel_and_contact_review": {
+    "status": "PASS",
+    "date": "2026-12-10",
+    "script": ".agents/skills/asset-creation/scripts/check_sheet.py",
+    "poses_verified": [
+      "idle",
+      "attack",
+      "defend",
+      "hit"
+    ],
+    "visual_inspection": "All 4 gray/checker contact sheets (tmp/visual-checks/troll*_contact.png), all 8 diagonal raw frames (1_SW & 7_SE across all 4 poses), and troll_portrait.png (384x512) were personally inspected via read_file. Binary alpha verified across all 4 sheets; idle void seeds recorded in idle_void_seeds.json."
+  },
+  "pending_sequential_gates": [
+    "Register entries below in assets_index.json and run `scripts/sync_assets.py --write` once the map-visualizer/ lock releases.",
+    "Add `\"troll\"` to UnitKind / sprites.ts IDLE + POSES + PORTRAITS (via sync_assets.py) and portraitForKind if required.",
+    "Run Check B (live battle-map 4-yaw orbit screenshot via Playwright MCP with Troll placed as Large 2x2 combatant) and Check C (HUD portrait inspection) and read every captured PNG.",
+    "Slice 2 art note: ochre_jelly and black_pudding stat blocks & split/corrosive mechanics are already implemented and tested in engine-backend/srd/creatures_borders.py; their sprite sheets and portraits are scoped to Slice 2 (hex 0309 Ruined Wizard's Keep)."
+  ],
+  "proposed_assets_index_entries": {
+    "sprites/enemies/troll/troll/troll_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "troll",
+      "category": "enemies",
+      "note": "Blackmarsh Borders Slice 1 (0702) Troll combatant. Large (2x2) footprint. SRD 5.2 (p. 330): NOTICE.",
+      "poses": {
+        "idle": "sprites/enemies/troll/troll/troll_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/troll/troll/troll_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/troll/troll/troll_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/troll/troll/troll_hit_spritesheet_2048x256.png"
+      },
+      "frontend_bindings": [
+        {
+          "group": "IDLE",
+          "id": "troll"
+        }
+      ]
+    },
+    "sprites/enemies/troll/troll/troll_attack_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "troll",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "troll",
+          "pose": "attack"
+        }
+      ]
+    },
+    "sprites/enemies/troll/troll/troll_defend_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "troll",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "troll",
+          "pose": "defend"
+        }
+      ]
+    },
+    "sprites/enemies/troll/troll/troll_hit_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "troll",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "troll",
+          "pose": "hit"
+        }
+      ]
+    },
+    "sprites/portraits/troll/troll_portrait.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 1,
+      "frame_size": [
+        384,
+        512
+      ],
+      "kind": "troll",
+      "category": "portraits",
+      "role": "portrait",
+      "aspect": "3:4",
+      "note": "Blackmarsh Borders Troll HUD portrait (384x512, 3:4). SRD 5.2 (p. 330): NOTICE.",
+      "frontend_bindings": [
+        {
+          "group": "PORTRAITS",
+          "id": "troll"
+        }
+      ]
+    }
+  },
+  "checksums": {
+    "assets/sprites/enemies/troll/troll/troll_spritesheet_2048x256.png": {
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "binary_alpha": true,
+      "bytes": 308720,
+      "sha256": "6dc6e0fbf812c5e09b81fac7cdbcd7d0f4a4ed164b52b70422395d8d8b9cdb4b"
+    },
+    "assets/sprites/enemies/troll/troll/troll_attack_spritesheet_2048x256.png": {
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "binary_alpha": true,
+      "bytes": 313157,
+      "sha256": "795cc152a704f0f063b7fb1183234a98b6a942e210b25835467a884e0faa8ed8"
+    },
+    "assets/sprites/enemies/troll/troll/troll_defend_spritesheet_2048x256.png": {
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "binary_alpha": true,
+      "bytes": 276306,
+      "sha256": "f0aa587bc6990d859ef7364d948c9627d8a080fe3c361da5f13aa20e6f4f8009"
+    },
+    "assets/sprites/enemies/troll/troll/troll_hit_spritesheet_2048x256.png": {
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "binary_alpha": true,
+      "bytes": 309271,
+      "sha256": "30f7c9f6e49dbcc617dbd6a1089dee1a2619a42688012171e95bae2e39e8d48d"
+    },
+    "assets/sprites/portraits/troll/troll_portrait.png": {
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "bytes": 347235,
+      "sha256": "99d6d6eedbae4ff22c03a14e1c843fc2bec4231efe59be7debe987ef05f3343b"
+    }
+  }
+}

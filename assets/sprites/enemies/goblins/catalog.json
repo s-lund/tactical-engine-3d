@@ -1,0 +1,30 @@
+{
+  "species": "goblin",
+  "category": "enemies",
+  "path": "sprites/enemies/goblins",
+  "kind_pattern": "{species}_{loadout}",
+  "notes": "One folder per loadout. Stem and UnitKind are goblin_<loadout>. Sheet lives in that folder.",
+  "variants": [
+    {
+      "kind": "goblin_shaman",
+      "loadout": "shaman",
+      "stem": "goblin_shaman",
+      "sheet": "sprites/enemies/goblins/shaman/goblin_shaman_spritesheet_2048x256.png",
+      "target_height": 168
+    },
+    {
+      "kind": "goblin_spear",
+      "loadout": "spear",
+      "stem": "goblin_spear",
+      "sheet": "sprites/enemies/goblins/spear/goblin_spear_spritesheet_2048x256.png",
+      "target_height": 168
+    },
+    {
+      "kind": "goblin_club_shield",
+      "loadout": "club_shield",
+      "stem": "goblin_club_shield",
+      "sheet": "sprites/enemies/goblins/club_shield/goblin_club_shield_spritesheet_2048x256.png",
+      "target_height": 168
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "integrated",
+  "asset_key": "coven_warlock",
+  "package": "blackmarsh_legacy_slice1@1",
+  "runtime_integrated": true,
+  "public_assets_created": true,
+  "pixel_review": "PASS: all 4 poses (idle, attack, defend, hit; 32 frames) passed check_sheet.py and all 4 contact sheets + 1_SW/7_SE frames + 3:4 portrait were personally inspected via read_file.",
+  "sheets": {
+    "idle": {
+      "source_path": "assets/sprites/enemies/coven_warlock/coven_warlock_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "14363752aba653a28dab028b6bbc5960b3106c9d54bcc7bab848dbea3d153d84",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "attack": {
+      "source_path": "assets/sprites/enemies/coven_warlock/coven_warlock_attack_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "098840d22d68a0a36e45aeee08b05b0b44e8129a340f26238932e4f70bd587f2",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "defend": {
+      "source_path": "assets/sprites/enemies/coven_warlock/coven_warlock_defend_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "4bf63c56317a57dacd16c7ca424ecaef6dcac8bb4110ca5de66d4de35c866548",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "hit": {
+      "source_path": "assets/sprites/enemies/coven_warlock/coven_warlock_hit_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "sha256": "6130691ac535760ce70a7491cc363da7cfe562fd7c51b5ed884fde83e62f3b6a",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    }
+  },
+  "portrait": {
+    "source_path": "assets/sprites/portraits/coven_warlock/coven_warlock_portrait.png",
+    "width": 384,
+    "height": 512,
+    "mode": "RGB",
+    "sha256": "2e04238be0403c65f79bc23d587db82d0e7e26cb7c05fd7c21d3b0f0a2ab6b7d"
+  }
+}

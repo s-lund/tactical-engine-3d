@@ -1,0 +1,88 @@
+{
+  "giant_sea_serpent_0_S.png": [
+    [0.2461, 0.6846]
+  ],
+  "giant_sea_serpent_3_NW.png": [
+    [0.7803, 0.6572]
+  ],
+  "giant_sea_serpent_4_N.png": [
+    [0.2461, 0.6846]
+  ],
+  "giant_sea_serpent_5_NE.png": [
+    [0.2461, 0.6846]
+  ],
+  "giant_sea_serpent_6_E.png": [
+    [0.2451, 0.6846]
+  ],
+  "giant_sea_serpent_7_SE.png": [
+    [0.2451, 0.6846]
+  ],
+  "giant_sea_serpent_attack_0_S.png": [
+    [0.6133, 0.6592],
+    [0.2578, 0.5996],
+    [0.501, 0.3682]
+  ],
+  "giant_sea_serpent_attack_1_SW.png": [
+    [0.4541, 0.4355],
+    [0.6133, 0.6592],
+    [0.2744, 0.5967]
+  ],
+  "giant_sea_serpent_attack_3_NW.png": [
+    [0.7803, 0.6572]
+  ],
+  "giant_sea_serpent_attack_4_N.png": [
+    [0.2451, 0.6846]
+  ],
+  "giant_sea_serpent_attack_5_NE.png": [
+    [0.2451, 0.6846]
+  ],
+  "giant_sea_serpent_attack_7_SE.png": [
+    [0.5449, 0.4355],
+    [0.3857, 0.6592],
+    [0.7246, 0.5967]
+  ],
+  "giant_sea_serpent_defend_0_S.png": [
+    [0.5312, 0.3584]
+  ],
+  "giant_sea_serpent_defend_1_SW.png": [
+    [0.502, 0.3721]
+  ],
+  "giant_sea_serpent_defend_3_NW.png": [
+    [0.5029, 0.376]
+  ],
+  "giant_sea_serpent_defend_4_N.png": [
+    [0.2451, 0.6846]
+  ],
+  "giant_sea_serpent_defend_5_NE.png": [
+    [0.5225, 0.3965]
+  ],
+  "giant_sea_serpent_defend_7_SE.png": [
+    [0.4971, 0.3721]
+  ],
+  "giant_sea_serpent_hit_0_S.png": [
+    [0.2451, 0.6846]
+  ],
+  "giant_sea_serpent_hit_1_SW.png": [
+    [0.6924, 0.5273],
+    [0.2451, 0.6846]
+  ],
+  "giant_sea_serpent_hit_2_W.png": [
+    [0.7539, 0.6846]
+  ],
+  "giant_sea_serpent_hit_3_NW.png": [
+    [0.7803, 0.6572]
+  ],
+  "giant_sea_serpent_hit_4_N.png": [
+    [0.2451, 0.6846]
+  ],
+  "giant_sea_serpent_hit_5_NE.png": [
+    [0.2451, 0.6846]
+  ],
+  "giant_sea_serpent_hit_6_E.png": [
+    [0.2451, 0.6846]
+  ],
+  "giant_sea_serpent_hit_7_SE.png": [
+    [0.3066, 0.5273],
+    [0.7539, 0.6846]
+  ]
+}

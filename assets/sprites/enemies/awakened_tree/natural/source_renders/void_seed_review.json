@@ -1,0 +1,11 @@
+{
+  "reviewer": "/root/bm25b",
+  "method": "Read all three annotated full source contacts and all71 body candidate crops; then read the corrected W/E attack originals and their33 annotated candidates, and corrected NW/N originals and their25 candidates. Replaced only changed-source seeds. All selected candidates visibly empty crown/branch/finger/root gaps; no eye or bark-shadow components selected. Source originals and rejected predecessors unchanged.",
+  "new_reviewed_counts": {
+    "attack": 144,
+    "defend": 127,
+    "hit": 129
+  },
+  "total_seeds": 552,
+  "map_acceptance": "pending sole visualizer worker"
+}

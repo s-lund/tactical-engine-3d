@@ -1,0 +1,964 @@
+[
+  {
+    "frame": "giant_spider_natural_0_S.png",
+    "pose": "idle",
+    "direction": "S",
+    "references": [],
+    "prompt": "Use case: stylized-concept. Asset type: ONE full-body isometric giant marsh SPIDER combat sprite SOURCE render, neutral IDLE stance facing SOUTH/front directly toward viewer. Grounded classic grimdark game art, photoreal PBR with muted painterly-readable brown surfaces. Camera40degrees down from above, no perspective exaggeration. Real arachnid anatomy: low broad dark-brown hairy abdomen behind lower compact cephalothorax, exactly EIGHT jointed hairy walking legs (four emerging from each side of cephalothorax), small paired front pedipalps distinct from walking legs, restrained dark bead eyes and natural chelicerae/fangs. No human head/hands, tail, wings, equipment, armor, glow or poison smoke. All eight complete legs visible as allowed by natural front-view occlusion, leg tips intact; neutral stable planted stance, walking legs moderately bent and folded compactly around body, no extreme lateral spread. Keep low broad physical body, fore-to-aft body depth and arched bent legs readable from elevated camera; complete silhouette fits tall centered square composition with generous black margins, no tiny creature/oversized empty space. Both front contact tips level and centered symmetrically; no lifted attack limbs, no walk stride. Pure #000000 void background, no floor, cast shadow, environment, web, enemy, target, text, border, watermark or other object. Solid opaque fur/carapace detail, no transparent body or soft mist fringes. One still idle pose, no sheet, filmstrip, multiple views or animation.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-a0b182d1-01a8-4e8d-8d1d-8f199c378de8.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-a0b182d1-01a8-4e8d-8d1d-8f199c378de8.png",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+    "inspection": "Personally read generated South original and canonical gray/checker single-cell contact. Eight walking legs plus two small pedipalps, low broad planted body, complete appendages/no glow/equipment. Canonical cell geometry/alpha checker PASS; closed void cleanup and full package/live map gate pending.",
+    "source_sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+    "reference_pins": [],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_1_SW.png",
+    "pose": "idle",
+    "direction": "SW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body isometric GIANT SPIDER idle source view. Reference accepted SOUTH identity governs exact dark-brown hairy abdomen/carpace markings, sober bead eyes/natural fangs, leg joint lengths and compact low broad planted stance. Orbit same spider to SOUTHWEST front-left three-quarter: head/eyes/chelicerae point BOTTOM-LEFT and abdomen recedes TOP-RIGHT; camera remains40degrees down. Exactly EIGHT walking legs, four per cephalothorax side, same small paired front pedipalps distinct from walking legs, no leg duplication/removal or mirrored anatomical markings. Natural far-leg occlusion but every silhouette leg tip complete inside margins. Preserve the South pose/body scale and low belly, both closest contacts level, compact bent walking legs around body rather than extreme lateral spread. Complete centered silhouette fits square with black margins, full abdomen/legs and opaque brown fur/carapace. Grounded photoreal PBR sober grimdark, pure #000000 void; no floor/shadow/environment/web/target/text/frame/glow/poison mist/human features/armor/equipment. One neutral held idle, no walk stride/attack/guard/recoil/death/sheet/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-ecef5e6e-b1f2-4054-b09e-d50e17d3f05b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_1_SW.png",
+    "inspection": "Personally read generated native direction raster; final cell/contact and source integrity checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-ecef5e6e-b1f2-4054-b09e-d50e17d3f05b.png",
+    "source_sha256": "347cd74b6d122ba517cf3807c2d8681557bc000db11f795387d60575e7e3d702",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_7_SE.png",
+    "pose": "idle",
+    "direction": "SE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body isometric GIANT SPIDER idle source view. Reference accepted SOUTH identity governs exact dark-brown hairy abdomen/carpace markings, sober bead eyes/natural fangs, leg joint lengths and compact low broad planted stance. Orbit same spider to SOUTHEAST front-right three-quarter: head/eyes/chelicerae point BOTTOM-RIGHT and abdomen recedes TOP-LEFT; camera remains40degrees down. Exactly EIGHT walking legs, four per cephalothorax side, same small paired front pedipalps distinct from walking legs, no leg duplication/removal or mirrored anatomical markings. Natural far-leg occlusion but every silhouette leg tip complete inside margins. Preserve the South pose/body scale and low belly, both closest contacts level, compact bent walking legs around body rather than extreme lateral spread. Complete centered silhouette fits square with black margins, full abdomen/legs and opaque brown fur/carapace. Grounded photoreal PBR sober grimdark, pure #000000 void; no floor/shadow/environment/web/target/text/frame/glow/poison mist/human features/armor/equipment. One neutral held idle, no walk stride/attack/guard/recoil/death/sheet/filmstrip.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-fca12b01-3b99-43a1-a594-a942205c761b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_7_SE.png",
+    "inspection": "Personally read generated native direction raster; final cell/contact and source integrity checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-fca12b01-3b99-43a1-a594-a942205c761b.png",
+    "source_sha256": "288788469e5e52c48891cb0cc3500729157b4311e7cf36b1cf2a64f944aed0ad",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_2_W.png",
+    "pose": "idle",
+    "direction": "W",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_2_W-v1.png"
+    ],
+    "prompt": "Use case: identity-preserve. Generate ONE full-body giant spider idle direction W. Match exact accepted brown hairy spider identity and anatomical eight walking legs plus smallpairedpedipalps in image1, and the compact TALL silhouette proportions in image2. The head aims left, round abdomen behind it toward right, elevated isometric camera40degrees; this is a side-facing full body with enough high camera view to show dorsal body. Do NOT flatten it into a wide horizontal spider side silhouette. Keep original image2 body center, leg length, overall vertical silhouette and high arched leg knees; body occupies upper central third and full articulated legs extend toward bottom. Fold frontmost and rearmost legs inward so body and tips remain centered within a silhouette substantially TALLER THAN WIDE, total width900pixels and height1100pixels; complete rounded abdomen, every leg visible or naturally far-side occluded, ampleblackmargin. Four NEAR-SIDE walking legs must stand with FOUR tips on one identical bottom contact row, evenly spread under body, two on each side of the image centerline; fronttoe and backtoe both touch this same row. No one/two feet hanging lower than others, no broadside sprawl, no tiny narrow body or humanoid posture. Preserve furry natural knee/joint anatomy and natural lowbelly under archedknees. Neutral heldidle only, no stride, bite, liftedfoot or guard. Full body on opaque pure #000000 void, opaque photoreal PBR brown fur with readable markings. No web, glow, poisoncloud, floor, ground shadow, UI, words, collage, sheet, equipment or armor.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-1a59e73e-0c8d-480e-a366-3c268f659a21.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+    "inspection": "Personally read native raster and gray/checker cell contact; canonical 210px height/top31/foot15 and foot-centroid checks PASS. Final enclosed-background and full eight-direction sheet checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-1a59e73e-0c8d-480e-a366-3c268f659a21.png",
+    "revision": 3,
+    "source_sha256": "a341e9135b8e4628dd78274d2966975020400184becc9e47977a497c673a1f36",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_2_W-v1.png",
+        "sha256": "28f7ef9a06060115324ed3326a12cca390accd1d9330f1684a69608fcb3be169",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_2_W-v1.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_6_E.png",
+    "pose": "idle",
+    "direction": "E",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_6_E-v1.png"
+    ],
+    "prompt": "Use case: identity-preserve. Generate ONE full-body giant spider idle direction E. Match exact accepted brown hairy spider identity and anatomical eight walking legs plus smallpairedpedipalps in image1, and the compact TALL silhouette proportions in image2. The head aims right, round abdomen behind it toward left, elevated isometric camera40degrees; this is a side-facing full body with enough high camera view to show dorsal body. Do NOT flatten it into a wide horizontal spider side silhouette. Keep original image2 body center, leg length, overall vertical silhouette and high arched leg knees; body occupies upper central third and full articulated legs extend toward bottom. Fold frontmost and rearmost legs inward so body and tips remain centered within a silhouette substantially TALLER THAN WIDE, total width900pixels and height1100pixels; complete rounded abdomen, every leg visible or naturally far-side occluded, ampleblackmargin. Four NEAR-SIDE walking legs must stand with FOUR tips on one identical bottom contact row, evenly spread under body, two on each side of the image centerline; fronttoe and backtoe both touch this same row. No one/two feet hanging lower than others, no broadside sprawl, no tiny narrow body or humanoid posture. Preserve furry natural knee/joint anatomy and natural lowbelly under archedknees. Neutral heldidle only, no stride, bite, liftedfoot or guard. Full body on opaque pure #000000 void, opaque photoreal PBR brown fur with readable markings. No web, glow, poisoncloud, floor, ground shadow, UI, words, collage, sheet, equipment or armor.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-cebaba3c-5580-4726-8e25-a31b3b4e324e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+    "inspection": "Personally read native raster and gray/checker cell contact; canonical 210px height/top31/foot15 and foot-centroid checks PASS. Final enclosed-background and full eight-direction sheet checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-cebaba3c-5580-4726-8e25-a31b3b4e324e.png",
+    "revision": 3,
+    "source_sha256": "249dd78e7c2b9be307e6b4377a28f2f98c7b446b62ef9c1bebe2c1d6fb6a21d3",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_6_E-v1.png",
+        "sha256": "97a3e9579d6eb7a77fbfb6f489a1258fb4d9b5da41f83e8bc1cd294caed9b68a",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_6_E-v1.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_3_NW.png",
+    "pose": "idle",
+    "direction": "NW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE full-body isometric GIANT SPIDER NW idle. Exact same accepted brown hairy spider from image1 SOUTH and image2 corrected side idle: preserve rounded marked abdomen, cephalothorax proportions, eight walking legs (four per side), two small pairedpedipalps, sober natural fangs and bead eyes, joint lengths and fur. Orbit to REAR three-quarter NW, head/chelicerae directed AWAY toward UPPER-LEFT, bulbous abdomen closest viewer at LOWER-RIGHT. Main visible surface is BACK and side of abdomen, dorsal rear cephalothorax partly behind it, no forward-facing eye mask painted on abdomen; tiny head/eye sideedge only if physically visible. Camera40degrees down. Keep compact tall-ish whole silhouette, bent planted legs close enough to torso to fit squarecell: opaque complete tips, no wide sprawl, low natural belly under arched legs, no tall humanoid stance. The lowest near-side planted leg tips share a horizontal contact row with their centroid directly below whole body center; no one extreme toe hangs below allothers. Preserve completeeight-leganatomy with natural rearbodyocclusion and distinct articulated joints; no new limbs. Full figure centered, silhouette taller than wide, generous pureblackmargins. Grounded photoreal PBR natural brown fur, no web/floor/shadow/text/glow/mist/equipment/armor/UI/collage/filmstrip. Pure opaque #000000 background. One neutral held idle, no stride, liftedleg, bite, guard, recoil or death.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-b329eb19-53dc-4303-ba8e-1d44e5af9aae.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+    "inspection": "Personally read native generated rear-direction raster; canonical full-sheet and contact checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-b329eb19-53dc-4303-ba8e-1d44e5af9aae.png",
+    "source_sha256": "9316b0a4d85bbdd83fa5a9750103058e2fdb09eae54454e74401b924836e7931",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+        "sha256": "a341e9135b8e4628dd78274d2966975020400184becc9e47977a497c673a1f36",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_5_NE.png",
+    "pose": "idle",
+    "direction": "NE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE full-body isometric GIANT SPIDER NE idle. Exact same accepted brown hairy spider from image1 SOUTH and image2 corrected side idle: preserve rounded marked abdomen, cephalothorax proportions, eight walking legs (four per side), two small pairedpedipalps, sober natural fangs and bead eyes, joint lengths and fur. Orbit to REAR three-quarter NE, head/chelicerae directed AWAY toward UPPER-RIGHT, bulbous abdomen closest viewer at LOWER-LEFT. Main visible surface is BACK and side of abdomen, dorsal rear cephalothorax partly behind it, no forward-facing eye mask painted on abdomen; tiny head/eye sideedge only if physically visible. Camera40degrees down. Keep compact tall-ish whole silhouette, bent planted legs close enough to torso to fit squarecell: opaque complete tips, no wide sprawl, low natural belly under arched legs, no tall humanoid stance. The lowest near-side planted leg tips share a horizontal contact row with their centroid directly below whole body center; no one extreme toe hangs below allothers. Preserve completeeight-leganatomy with natural rearbodyocclusion and distinct articulated joints; no new limbs. Full figure centered, silhouette taller than wide, generous pureblackmargins. Grounded photoreal PBR natural brown fur, no web/floor/shadow/text/glow/mist/equipment/armor/UI/collage/filmstrip. Pure opaque #000000 background. One neutral held idle, no stride, liftedleg, bite, guard, recoil or death.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-4c7c625a-8014-4545-a919-fdd5ffd80070.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+    "inspection": "Personally read native generated rear-direction raster; canonical full-sheet and contact checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-4c7c625a-8014-4545-a919-fdd5ffd80070.png",
+    "source_sha256": "ea07b6eb90d58457fc5d300b62678e24897edaeed1d9cb7c8995f0b1560c06ec",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+        "sha256": "249dd78e7c2b9be307e6b4377a28f2f98c7b446b62ef9c1bebe2c1d6fb6a21d3",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_4_N.png",
+    "pose": "idle",
+    "direction": "N",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE full-body GIANT SPIDER rear NORTH idle. Exact accepted spider identity from South and rearNW/NE references, brown hairy rounded patternedabdomen, unchanged cephalothorax and articulatedeightwalkinglegs/four each side. View camera40degrees down. Spider head points straight AWAY toward TOP; abdomen closestviewer centeredlower, head naturally occluded behind abdomen but dorsal headtop maybevisible beyondit. No eyes, fangs or face painted on abdomen; no frontface visible on rear. Legpairing/jointanatomypreserved, smallpedipalps hidden at farhead naturally, no ninthlimb. Neutral planted compact tall-ish silhouette with allcomplete tips in blackmargins, lowest tips evenly distributed aboutbodycenter and level contact line. Abdomen not rotatedsideways, body natural lowbelly underarchedknees. OpaquephotorealPBR brownfur on pure #000000void; no floor/shadow/web/glow/mist/equipment/armor/UI/text/frame/collage/filmstrip. Neutralheldidle no stride, attack, guard, recoil or death.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-5f0b6fa5-dca4-44b1-97d7-772b9be62eef.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_4_N.png",
+    "inspection": "Personally read native generated raster; source cell/full-sheet/contact checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-5f0b6fa5-dca4-44b1-97d7-772b9be62eef.png",
+    "source_sha256": "7d53103a88e58cf5535c508132f3b16d10ca2e936ee4f7f8cf597c4ce4cf7466",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+        "sha256": "9316b0a4d85bbdd83fa5a9750103058e2fdb09eae54454e74401b924836e7931",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+        "sha256": "ea07b6eb90d58457fc5d300b62678e24897edaeed1d9cb7c8995f0b1560c06ec",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_attack_0_S.png",
+    "pose": "attack",
+    "direction": "S",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE full-body SOUTH-facing GIANT SPIDER held ATTACK pose source master, elevated40degree isometric camera. Exact same accepted natural dark-brown hairy eight-legged spider as reference, same roundedabdomen/markings/beadeyecluster/fur/legjointlengths and two SMALL pairedpedipalps distinct from eightwalkinglegs. Held instant before BITE: cephalothorax lowers very slightly toward viewer, naturalpairedcheliceraefangs part ready to bite; frontwalkinglegpair flexes tightly toward torso, remaininglegs firmlyplanted supporting samecenteredbody. Threatening but restrained, not a longstride, leap, giantjawstretch or death. Keep complete compact taller-than-wide silhouette with allfeetinside margins, lowbelly natural archedknees. Lowest plantedleg tips share horizontal ground row and centroid underbodycenter; no extreme lower toe. Preserve exactlyeightwalkinglegs/four per side and two tinyfrontpedipalps; no newlimbs/tusks/armor. This pose also supplies held creature attack presentation before separately-owned web resolution, so do NOT draw webprojectile/line/beam/poisoncloud/aura/effect. OpaquephotorealPBR fur on pure #000000void, no floor/shadow/environment/glow/text/UI/collage/sheet/filmstrip. Oneheldattack only.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-7403c2e0-40d7-4ac0-83f3-5cee132faa62.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+    "inspection": "Personally read native generated raster; source cell/full-sheet/contact checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-7403c2e0-40d7-4ac0-83f3-5cee132faa62.png",
+    "source_sha256": "d70fd7d9614152ad899e5e0c6dccb4b47d6ebc149aaaee056b04ee5686d8c000",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_defend_0_S.png",
+    "pose": "defend",
+    "direction": "S",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body SOUTH-facing GIANT SPIDER DEFEND heldpose master, camera40degrees down. Same accepted exact darkbrown hairy spider from idle reference: roundedabdomen/markings/eyegroup/fangs/legjointlengths, exactlyeight walkinglegs/four each cephalothoraxside and two small separate frontpedipalps. Defensive bracedinstant: cephalothorax draws back slightly underabdomen, frontpair of walkinglegs bent closer to face/torso, otherlegs spread only a little and planted, knees stayarched. Pairedpedipalps tucked tightly around naturalfangs; compactguard spider body not humanblock. Keepbody low naturalbelly, noraisedhumanstance or shields. Complete whole spider silhouette tallerthanwide with margins and exactlyeightlegs; lowest plantedtips sharehorizontal rowcentroid belowbodycenter, no oneextremefootbelow others. Preserveidentityandscale, leg tipsallinsidecanvas. OpaquephotorealPBRfur/carapace on pure #000000void; no web/effect/glow/poisoncloud/floor/shadow/environment/text/UI/frame/collage/sheet/filmstrip. One helddefend, noattack/stride/leap/death.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-82c45c84-6aef-47a1-b92b-8010fa07d092.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+    "inspection": "Personally read native generated South pose master; canonical cell/contact checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-82c45c84-6aef-47a1-b92b-8010fa07d092.png",
+    "source_sha256": "99ba05bc68de2ba6c54ed7c9c513787dee6ca7ffc834dbb00209d989911961d4",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_hit_0_S.png",
+    "pose": "hit",
+    "direction": "S",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body SOUTH-facing GIANT SPIDER HIT recoil heldpose master, camera40degrees down. Sameacceptedexact darkbrown hairy spider identity from idle: roundedmarkedabdomen, cephalothorax, soberbeadeyes, naturalfangs, articulatedexacteight walkinglegs/four eachside and two tinyseparate frontpedipalps. A living short flinch: cephalothorax and frontpedipalps recoil a small amount toward abdomen, body angles back onlyslightly, frontwalkinglegs bend inward/asymmetric while otherlegs remainplanted. Readable painrecoil with no humanexpression, no flipped/dead/collapsed spider, no severedlegs, no blood orimpactgraphic. Keepbody centerandlowbelly, compactarchedknees, complete silhouette tallerthanwide with safeblackmargins, naturalanatomy alltipspreserved. Lowest plantedleg tips levelcontactrow withcentroid underbodycenter; no soleextremetoe. Preservebody/leglengthsandmarkedfur. OpaquephotorealPBRfur on pure #000000void; no floor/shadow/environment/web/glow/mist/effect/text/UI/collage/sheet/filmstrip. One heldhitpose noattack/stride/leap/guard/death.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-cda0cea8-52e9-48b7-9657-1497b2979746.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+    "inspection": "Personally read native generated South pose master; canonical cell/contact checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-cda0cea8-52e9-48b7-9657-1497b2979746.png",
+    "source_sha256": "90b85d39709954cba76a5a536e0ff27c258cf6adc73dbb082fbc7d0d0d50db21",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_attack_1_SW.png",
+    "pose": "attack",
+    "direction": "SW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_1_SW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER ATTACK heldpose facing SW. Image1 accepted SAME-DIRECTION idle owns exact facing (head LOWER-LEFT, roundedabdomen behind toward UPPER-RIGHT), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH attack master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master held bite readiness: cephalothorax a little lower, paired naturalcheliceraefangs parted to bite, frontwalkinglegpair flexed inward, otherlegs planted. No longreach, stride, leap, projectile, webthread/film, poisoncloud, glow or spell effect. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One heldattack only.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-6a31eb6b-76fe-41e0-9707-84b4eb72bcef.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_1_SW.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-6a31eb6b-76fe-41e0-9707-84b4eb72bcef.png",
+    "source_sha256": "a29cd1a1671de9727424efa76c3b9c10c407a9733dcb4cf3d72723ebe601cda4",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_1_SW.png",
+        "sha256": "347cd74b6d122ba517cf3807c2d8681557bc000db11f795387d60575e7e3d702",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_1_SW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "sha256": "d70fd7d9614152ad899e5e0c6dccb4b47d6ebc149aaaee056b04ee5686d8c000",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_attack_2_W.png",
+    "pose": "attack",
+    "direction": "W",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER ATTACK heldpose facing W. Image1 accepted SAME-DIRECTION idle owns exact facing (head LEFT, roundedabdomen behind toward RIGHT), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH attack master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master held bite readiness: cephalothorax a little lower, paired naturalcheliceraefangs parted to bite, frontwalkinglegpair flexed inward, otherlegs planted. No longreach, stride, leap, projectile, webthread/film, poisoncloud, glow or spell effect. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One heldattack only.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-312ac641-a36b-468d-8f7f-23a5e96a0d7b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_2_W.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-312ac641-a36b-468d-8f7f-23a5e96a0d7b.png",
+    "source_sha256": "89f96522bdf367dc3f8164b8590fdd75f868d20ad2d807760aa4f93cbae62f78",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+        "sha256": "a341e9135b8e4628dd78274d2966975020400184becc9e47977a497c673a1f36",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "sha256": "d70fd7d9614152ad899e5e0c6dccb4b47d6ebc149aaaee056b04ee5686d8c000",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_attack_6_E.png",
+    "pose": "attack",
+    "direction": "E",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER ATTACK heldpose facing E. Image1 accepted SAME-DIRECTION idle owns exact facing (head RIGHT, roundedabdomen behind toward LEFT), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH attack master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master held bite readiness: cephalothorax a little lower, paired naturalcheliceraefangs parted to bite, frontwalkinglegpair flexed inward, otherlegs planted. No longreach, stride, leap, projectile, webthread/film, poisoncloud, glow or spell effect. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One heldattack only.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-94313737-39ff-40f2-ba89-7d3370b6a659.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_6_E.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-94313737-39ff-40f2-ba89-7d3370b6a659.png",
+    "source_sha256": "d13f4f4ddcd9da9c97b460f62e4e6fd8dbc49cf0eabe05143934fd3bef8208b5",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+        "sha256": "249dd78e7c2b9be307e6b4377a28f2f98c7b446b62ef9c1bebe2c1d6fb6a21d3",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "sha256": "d70fd7d9614152ad899e5e0c6dccb4b47d6ebc149aaaee056b04ee5686d8c000",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_attack_7_SE.png",
+    "pose": "attack",
+    "direction": "SE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_7_SE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_7_SE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve / precise foot-stance correction. ONE full-body GIANT SPIDER SE heldattack. Image1 acceptedSEidleowns exactdirection/compactbodyandplantedstance; image2 sameSEattackowns fangreadiness but its foregroundlegs extend too far right; image3 acceptedSouthattackowns bitepose. Keep samebodyfacingLOWER-RIGHT head, markedroundabdomenUPPER-LEFT,40degreeelevatedcamera, sameeightwalkinglegs/fourperside plus twotinypedipalps, allfur/bodyproportions. Correct only source legstance: fold the leftmost/backleg tipscloser inward so fullsilhouette is distinctly tallerthanwide with15percentblackside margins; front/near walkinglegs remain compact supportingbody. THREE nearest plantedlegtipstakeidenticalhorizontalbottomcontactrow, one atx500,one627,one754 in1254square, weightedcenter EXACTimagecenter627. No solitarytiptofarbottomright and no spreadtoe outsidebodymargins. Keep originalbodylowbelly underarchedknees, no new/missinglimbs or humanstance. Completebodycentered, headlowerfangspread heldbite readiness; no leap/stride/projectile/web/aura/mist/glow/floor/shadow/equipment/text/UI/collage/sheet/filmstrip. OpaquephotorealPBRbrownfur onpure#000000void.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-27f7f2c9-adf5-402e-bd10-7f3a8fb4f6aa.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_7_SE.png",
+    "inspection": "Personally read native generated raster; canonical cell/contact checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-27f7f2c9-adf5-402e-bd10-7f3a8fb4f6aa.png",
+    "revision": 2,
+    "source_sha256": "662c656b05248c20f0dc1bd871afa7bf39c21ed327a141b532cb9302b6940bf7",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_7_SE.png",
+        "sha256": "288788469e5e52c48891cb0cc3500729157b4311e7cf36b1cf2a64f944aed0ad",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_7_SE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_7_SE.png",
+        "sha256": "cf13036b04024b98372cf943520f4fd03e9a54450a2eafe7a02feac92f94330f",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_attack_7_SE-v1.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "sha256": "d70fd7d9614152ad899e5e0c6dccb4b47d6ebc149aaaee056b04ee5686d8c000",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_attack_3_NW.png",
+    "pose": "attack",
+    "direction": "NW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER ATTACK heldpose facing NW. Image1 accepted SAME-DIRECTION idle owns exact facing (head UPPER-LEFT away, roundedabdomen behind toward LOWER-RIGHT near), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH attack master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master held bite readiness: cephalothorax a little lower, paired naturalcheliceraefangs parted to bite, frontwalkinglegpair flexed inward, otherlegs planted. No longreach, stride, leap, projectile, webthread/film, poisoncloud, glow or spell effect. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One heldattack only.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-81eac81c-0fdf-4370-8c64-dc3133198d8c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_3_NW.png",
+    "inspection": "Personally read native generated raster; canonical cell/contact checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-81eac81c-0fdf-4370-8c64-dc3133198d8c.png",
+    "source_sha256": "4d9bd3e8e25ef2696e55b4c87d500a9235f79dfb9f1c47f9fb28d944b0e45222",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+        "sha256": "9316b0a4d85bbdd83fa5a9750103058e2fdb09eae54454e74401b924836e7931",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "sha256": "d70fd7d9614152ad899e5e0c6dccb4b47d6ebc149aaaee056b04ee5686d8c000",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_attack_4_N.png",
+    "pose": "attack",
+    "direction": "N",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_4_N.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve / precise rear orientation correction. ONE full-body NORTH rear-facing GIANT SPIDER heldattack. Image1 acceptedNorthidle is authoritative exactrearorientation: rounded markedabdomen nearestviewer bottomcenter, dorsalcephalothorax behindit furtheraway TOP, all8walkinglegs compactarched/planted. Image2 Southattack only defines smallforwardcephalothoraxlowering and frontwalkinglegbends, not facevisibility. Bite targets directionAWAY directlyTOP. From this rearview, eyes and fangs must be COMPLETELY HIDDEN behind dorsalhead/abdomen because they are onthefar/frontface. Neverdraw eyebeads, tusks, frontface or raisedpedipalps facingtheviewer atTOP; visiblefarhead is hairy dorsalcarapace only. Frontwalkinglegpair bends tighter towardfarhead; legsremainexact8/fourperside, smallpedipalps hiddenfarbody naturally. Tinyforwardcrouch, bellynatural lowunderarchedknees, body/legproportionsandcompactplantedfootstanceidenticalNorthidle. Tall-ish silhouettecompletealltips safemargins, lowesttips horizontalcentroidunderbodycenter. OpaquephotorealPBRnaturalbrownfur pure#000000void. No armor/effect/web/projectile/floor/shadow/text/UI/filmstrip. Oneheldattack noleap/stride/death.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-7f0bd40e-1e77-4727-b9ad-6d4491c596fa.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_4_N.png",
+    "inspection": "Personally read native corrected rear head/fang occlusion; canonical cell/contact check pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-7f0bd40e-1e77-4727-b9ad-6d4491c596fa.png",
+    "revision": 2,
+    "source_sha256": "1a02aa7b0311937c9d95a08484e673915c4fabb63393f24f9d6772d34f900ba1",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_4_N.png",
+        "sha256": "7d53103a88e58cf5535c508132f3b16d10ca2e936ee4f7f8cf597c4ce4cf7466",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_4_N.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "sha256": "d70fd7d9614152ad899e5e0c6dccb4b47d6ebc149aaaee056b04ee5686d8c000",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_attack_5_NE.png",
+    "pose": "attack",
+    "direction": "NE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve / precise rear head orientation correction. ONE full-body NORTHEAST rear-threequarter GIANT SPIDER heldattack. Image1 acceptedNEidle governs exact headawayorientation: cephalothorax towardUPPER-RIGHT, rounded markedabdomen nearestviewerLOWER-LEFT. Image2 Southattack defines verysmallbitecrouch/frontlegbends only. Do notrotateheadtowardviewer. Headfront/fangs aim AWAY UPPER-RIGHT; dorsalhead/abdomen dominatesview, eyecluster hiddenexceptatmostTHREEtinybeads at farupper-rightedgeasimage1. No fullfrontaleyecluster or broadpairfangs facingBOTTOM-RIGHT/camera. Naturalpairedfangs mostlyhiddenfarfronthead. Tightfrontwalkinglegbendnearawayhead, otherlegsfirmlyplanted. Sameexactbrownmarkedhairy spider, eightwalkinglegs/fourperside, twotinypedipalps naturallyhiddenfarbody, no added/missinglimbs. Camera40degreesdown, lowbellyunderarchedknees, preserveimage1compacttallerthanwide silhouette/plantedfootcentroidcenter/safemargins alltipscomplete. OpaquephotorealPBRbrownfur pure#000000void. No armor/effect/web/projectile/floor/shadow/text/UI/filmstrip. Oneheldattack noleap/stride/death.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-fa502475-b41b-4f06-9c7c-acce79b6ce51.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_5_NE.png",
+    "inspection": "Personally read native corrected rear head/fang occlusion; canonical cell/contact check pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-fa502475-b41b-4f06-9c7c-acce79b6ce51.png",
+    "revision": 2,
+    "source_sha256": "a3b5a8598d0254e1fc38ac69c182153d0256e2b9306675224b787aaf7c36249c",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+        "sha256": "ea07b6eb90d58457fc5d300b62678e24897edaeed1d9cb7c8995f0b1560c06ec",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "sha256": "d70fd7d9614152ad899e5e0c6dccb4b47d6ebc149aaaee056b04ee5686d8c000",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_defend_1_SW.png",
+    "pose": "defend",
+    "direction": "SW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_1_SW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER DEFEND heldpose facing SW. Image1 accepted SAME-DIRECTION idle owns exact facing (head LOWER-LEFT, roundedabdomen behind toward UPPER-RIGHT), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH defend master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master braced defense: cephalothorax tucked slightly back under abdomen, frontpair of walkinglegs tightly bent near face/torso, pairedpedipalps closed/tucked aroundnatural fangs. Rearlegs remainplanted. No humanblock, shields, stride, leap or effect. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One helddefend only.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-a0bfd0c5-0934-46b7-a4b0-dc0a1d258452.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_1_SW.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-a0bfd0c5-0934-46b7-a4b0-dc0a1d258452.png",
+    "source_sha256": "b504ce63ce9b5a95872f3869640314b83b04ecfb74c3d37a0c3719a0bdb537d0",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_1_SW.png",
+        "sha256": "347cd74b6d122ba517cf3807c2d8681557bc000db11f795387d60575e7e3d702",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_1_SW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "sha256": "99ba05bc68de2ba6c54ed7c9c513787dee6ca7ffc834dbb00209d989911961d4",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_defend_7_SE.png",
+    "pose": "defend",
+    "direction": "SE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_7_SE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER DEFEND heldpose facing SE. Image1 accepted SAME-DIRECTION idle owns exact facing (head LOWER-RIGHT, roundedabdomen behind toward UPPER-LEFT), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH defend master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master braced defense: cephalothorax tucked slightly back under abdomen, frontpair of walkinglegs tightly bent near face/torso, pairedpedipalps closed/tucked aroundnatural fangs. Rearlegs remainplanted. No humanblock, shields, stride, leap or effect. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One helddefend only.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-e67ec2a4-a819-4d61-a6b1-b174c855d2ea.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_7_SE.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-e67ec2a4-a819-4d61-a6b1-b174c855d2ea.png",
+    "source_sha256": "ff18de6e9a0bf1a3f09105a3e335e63a82b53fa501fc3b12767144cd0b326770",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_7_SE.png",
+        "sha256": "288788469e5e52c48891cb0cc3500729157b4311e7cf36b1cf2a64f944aed0ad",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_7_SE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "sha256": "99ba05bc68de2ba6c54ed7c9c513787dee6ca7ffc834dbb00209d989911961d4",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_defend_2_W.png",
+    "pose": "defend",
+    "direction": "W",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER DEFEND heldpose facing W. Image1 accepted SAME-DIRECTION idle owns exact facing (head LEFT, roundedabdomen behind toward RIGHT), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH defend master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master braced defense: cephalothorax tucked slightly back under abdomen, frontpair of walkinglegs tightly bent near face/torso, pairedpedipalps closed/tucked aroundnatural fangs. Rearlegs remainplanted. No humanblock, shields, stride, leap or effect. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One helddefend only.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-6c38db5e-e980-4829-8bdc-06afdb7cb08e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_2_W.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-6c38db5e-e980-4829-8bdc-06afdb7cb08e.png",
+    "source_sha256": "1921f78c229497c8cf2b21723b1aae237e4230da36f04b760320c0134727cf80",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+        "sha256": "a341e9135b8e4628dd78274d2966975020400184becc9e47977a497c673a1f36",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "sha256": "99ba05bc68de2ba6c54ed7c9c513787dee6ca7ffc834dbb00209d989911961d4",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_defend_6_E.png",
+    "pose": "defend",
+    "direction": "E",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER DEFEND heldpose facing E. Image1 accepted SAME-DIRECTION idle owns exact facing (head RIGHT, roundedabdomen behind toward LEFT), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH defend master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master braced defense: cephalothorax tucked slightly back under abdomen, frontpair of walkinglegs tightly bent near face/torso, pairedpedipalps closed/tucked aroundnatural fangs. Rearlegs remainplanted. No humanblock, shields, stride, leap or effect. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One helddefend only.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-f900d435-76cf-4280-a821-ba2a0f92c4e1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_6_E.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-f900d435-76cf-4280-a821-ba2a0f92c4e1.png",
+    "source_sha256": "a211f2b28106ed092d0914bfc26bdd0389cb03e064ffebc13058a4ed4645e290",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+        "sha256": "249dd78e7c2b9be307e6b4377a28f2f98c7b446b62ef9c1bebe2c1d6fb6a21d3",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "sha256": "99ba05bc68de2ba6c54ed7c9c513787dee6ca7ffc834dbb00209d989911961d4",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_defend_3_NW.png",
+    "pose": "defend",
+    "direction": "NW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER DEFEND heldpose facing NW. Image1 accepted SAME-DIRECTION idle owns exact facing (head UPPER-LEFT away, roundedabdomen behind toward LOWER-RIGHT near), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH defend master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master braced defense: cephalothorax tucked slightly back under abdomen, frontpair of walkinglegs tightly bent near face/torso, pairedpedipalps closed/tucked aroundnatural fangs. Rearlegs remainplanted. No humanblock, shields, stride, leap or effect. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One helddefend only. Rearthreequarter lock: head must point away with dorsalhead dominant; preserve acceptedidle tiny sideeyeedge only, no full front eyecluster or fangpair pointing towardviewer. Pose legbends/recoil seen primarily fromback.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-9e643281-acfe-41ba-823d-f78b2fd6b524.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_3_NW.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-9e643281-acfe-41ba-823d-f78b2fd6b524.png",
+    "source_sha256": "b09e914a161902499983d15a246ef86a62257704597beb63485628377fab9944",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+        "sha256": "9316b0a4d85bbdd83fa5a9750103058e2fdb09eae54454e74401b924836e7931",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "sha256": "99ba05bc68de2ba6c54ed7c9c513787dee6ca7ffc834dbb00209d989911961d4",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_defend_5_NE.png",
+    "pose": "defend",
+    "direction": "NE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER DEFEND heldpose facing NE. Image1 accepted SAME-DIRECTION idle owns exact facing (head UPPER-RIGHT away, roundedabdomen behind toward LOWER-LEFT near), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH defend master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master braced defense: cephalothorax tucked slightly back under abdomen, frontpair of walkinglegs tightly bent near face/torso, pairedpedipalps closed/tucked aroundnatural fangs. Rearlegs remainplanted. No humanblock, shields, stride, leap or effect. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One helddefend only. Rearthreequarter lock: head must point away with dorsalhead dominant; preserve acceptedidle tiny sideeyeedge only, no full front eyecluster or fangpair pointing towardviewer. Pose legbends/recoil seen primarily fromback.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-7e27e566-ac0b-4b25-880f-e84ea9bbf665.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_5_NE.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-7e27e566-ac0b-4b25-880f-e84ea9bbf665.png",
+    "source_sha256": "3165bc0e3bad83af17616f8644c820d436ce1cab31e29474dabaf1eabeee6708",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+        "sha256": "ea07b6eb90d58457fc5d300b62678e24897edaeed1d9cb7c8995f0b1560c06ec",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "sha256": "99ba05bc68de2ba6c54ed7c9c513787dee6ca7ffc834dbb00209d989911961d4",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_defend_4_N.png",
+    "pose": "defend",
+    "direction": "N",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_4_N.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER DEFEND heldpose facing N. Image1 accepted SAME-DIRECTION idle owns exact facing (head TOP away, roundedabdomen behind toward BOTTOM near), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH defend master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master braced defense: cephalothorax tucked slightly back under abdomen, frontpair of walkinglegs tightly bent near face/torso, pairedpedipalps closed/tucked aroundnatural fangs. Rearlegs remainplanted. No humanblock, shields, stride, leap or effect. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One helddefend only. NORTH rear lock: eyecluster and all fang/pedipalp frontsurfaces hidden on farfront side; dorsal head ONLY visible, never eyes/fangs facing viewer on farTOP. Upperbody pose can be subtle due rearocclusion.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-e149b5c3-5ef1-44d7-9b2f-074ccba6ac38.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_4_N.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-e149b5c3-5ef1-44d7-9b2f-074ccba6ac38.png",
+    "source_sha256": "1b2015949fa9728dcedc49c958b8c8a69fc0a96770ff91702614124f63b98521",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_4_N.png",
+        "sha256": "7d53103a88e58cf5535c508132f3b16d10ca2e936ee4f7f8cf597c4ce4cf7466",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_4_N.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "sha256": "99ba05bc68de2ba6c54ed7c9c513787dee6ca7ffc834dbb00209d989911961d4",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_hit_2_W.png",
+    "pose": "hit",
+    "direction": "W",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER HIT heldpose facing W. Image1 accepted SAME-DIRECTION idle owns exact facing (head LEFT, roundedabdomen behind toward RIGHT), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH hit master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master living short recoil: cephalothorax shifts slightly back and a little asymmetrically towardabdomen, pedipalps drawn back, frontwalkinglegs bend inward; remaininglegsstayplanted. No flipped/dead/collapsedbody, severedlegs, blood, impacteffect, leap orstride. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One heldhit only.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-589fdd8d-ccca-4f9b-a904-de37706f1962.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_2_W.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-589fdd8d-ccca-4f9b-a904-de37706f1962.png",
+    "source_sha256": "fa256b2bac61a0768cc4e7fb11998bc4a5038e1ab26cbedf628333230ee96586",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+        "sha256": "a341e9135b8e4628dd78274d2966975020400184becc9e47977a497c673a1f36",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "sha256": "90b85d39709954cba76a5a536e0ff27c258cf6adc73dbb082fbc7d0d0d50db21",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_hit_1_SW.png",
+    "pose": "hit",
+    "direction": "SW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_1_SW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve / source foot-stance correction. ONE full-body GIANT SPIDER living HIT recoil SW. Image1 accepted same-directionidle owns EXACT compactfootstance, legtippositions and body proportions; image2 Southhit owns small asymmetric upperbodyflinch ONLY. Preserve image1direction headLOWER-LEFT, markedroundedabdomenUPPER-RIGHT, elevated40degcamera. Keep ALL eightwalkinglegtippositions identicalimage1: no toe shifts sideways or downward, no walkingleg lifted/overextended; bendupperlegjoints subtly withoutmoving plantedtippositions. Three nearest plantedtips shareONEhorizontalbottomcontactrow, spread symmetrically underwholebodycenter withcollectivecentroid exactlyimagecenter. Compact tall-ish complete silhouettewith15percentblackside margins; no widegroundspread causingfeet/abdomenclipping. Hit shown by SMALL cephalothoraxflinch back towardabdomen and slightasymmetry, naturalfang/palp recoil; legs remain supportbody. Sameexacteightwalkinglegs/four eachside, twoseparate tinypedipalps, soberbeadeyes, naturalfangs, brownfurandmarkedcarapace. Do not changeanatomy, extendleglengths, turn intohuman, deathcollapse, biterangeorstride. OpaquephotorealPBRnaturalbrownfur onpure#000000void. No floor/shadow/web/glow/mist/impactgraphic/blood/armor/text/UI/collage/sheet/filmstrip. Oneheldlivinghitpose.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-a710ae9b-7bf3-43bb-8fd2-a71a290292a9.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_1_SW.png",
+    "inspection": "Personally read native source foot-stance correction; canonical cell/contact checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-a710ae9b-7bf3-43bb-8fd2-a71a290292a9.png",
+    "revision": 2,
+    "source_sha256": "918e6d9d5e9acb6ba653c6bd6ee1807f8ad59d86a923d24e6cdda71c86a4ca90",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_1_SW.png",
+        "sha256": "347cd74b6d122ba517cf3807c2d8681557bc000db11f795387d60575e7e3d702",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_1_SW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "sha256": "90b85d39709954cba76a5a536e0ff27c258cf6adc73dbb082fbc7d0d0d50db21",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_hit_7_SE.png",
+    "pose": "hit",
+    "direction": "SE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_7_SE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve / source foot-stance correction. ONE full-body GIANT SPIDER living HIT recoil SE. Image1 accepted same-directionidle owns EXACT compactfootstance, legtippositions and body proportions; image2 Southhit owns small asymmetric upperbodyflinch ONLY. Preserve image1direction headLOWER-RIGHT, markedroundedabdomenUPPER-LEFT, elevated40degcamera. Keep ALL eightwalkinglegtippositions identicalimage1: no toe shifts sideways or downward, no walkingleg lifted/overextended; bendupperlegjoints subtly withoutmoving plantedtippositions. Three nearest plantedtips shareONEhorizontalbottomcontactrow, spread symmetrically underwholebodycenter withcollectivecentroid exactlyimagecenter. Compact tall-ish complete silhouettewith15percentblackside margins; no widegroundspread causingfeet/abdomenclipping. Hit shown by SMALL cephalothoraxflinch back towardabdomen and slightasymmetry, naturalfang/palp recoil; legs remain supportbody. Sameexacteightwalkinglegs/four eachside, twoseparate tinypedipalps, soberbeadeyes, naturalfangs, brownfurandmarkedcarapace. Do not changeanatomy, extendleglengths, turn intohuman, deathcollapse, biterangeorstride. OpaquephotorealPBRnaturalbrownfur onpure#000000void. No floor/shadow/web/glow/mist/impactgraphic/blood/armor/text/UI/collage/sheet/filmstrip. Oneheldlivinghitpose.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-789e6b84-e4d8-4b25-8b16-f36cce50333a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_7_SE.png",
+    "inspection": "Personally read native source foot-stance correction; canonical cell/contact checks pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-789e6b84-e4d8-4b25-8b16-f36cce50333a.png",
+    "revision": 2,
+    "source_sha256": "9597effc5ab567b45da65bbe66cecb3d0d84ebe238abc32ebdb1c0cfa2921f78",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_7_SE.png",
+        "sha256": "288788469e5e52c48891cb0cc3500729157b4311e7cf36b1cf2a64f944aed0ad",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_7_SE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "sha256": "90b85d39709954cba76a5a536e0ff27c258cf6adc73dbb082fbc7d0d0d50db21",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_hit_6_E.png",
+    "pose": "hit",
+    "direction": "E",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER HIT heldpose facing E. Image1 accepted SAME-DIRECTION idle owns exact facing (head RIGHT, roundedabdomen behind toward LEFT), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH hit master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master living short recoil: cephalothorax shifts slightly back and a little asymmetrically towardabdomen, pedipalps drawn back, frontwalkinglegs bend inward; remaininglegsstayplanted. No flipped/dead/collapsedbody, severedlegs, blood, impacteffect, leap orstride. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One heldhit only.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-0365a334-4e77-4a62-a071-e1aca2462426.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_6_E.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-0365a334-4e77-4a62-a071-e1aca2462426.png",
+    "source_sha256": "902ba7aee7a1cceaeab5b84e5e2027ad6f27bef277b774cd5e637020ccfa0b4e",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+        "sha256": "249dd78e7c2b9be307e6b4377a28f2f98c7b446b62ef9c1bebe2c1d6fb6a21d3",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "sha256": "90b85d39709954cba76a5a536e0ff27c258cf6adc73dbb082fbc7d0d0d50db21",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_hit_3_NW.png",
+    "pose": "hit",
+    "direction": "NW",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER HIT heldpose facing NW. Image1 accepted SAME-DIRECTION idle owns exact facing (head UPPER-LEFT away, roundedabdomen behind toward LOWER-RIGHT near), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH hit master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master living short recoil: cephalothorax shifts slightly back and a little asymmetrically towardabdomen, pedipalps drawn back, frontwalkinglegs bend inward; remaininglegsstayplanted. No flipped/dead/collapsedbody, severedlegs, blood, impacteffect, leap orstride. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One heldhit only. Rearthreequarter lock: head must point away with dorsalhead dominant; preserve acceptedidle tiny sideeyeedge only, no full front eyecluster or fangpair pointing towardviewer. Pose legbends/recoil seen primarily fromback.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-92e0a9a9-c694-4d6b-a860-ff5a591b45e0.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_3_NW.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-92e0a9a9-c694-4d6b-a860-ff5a591b45e0.png",
+    "source_sha256": "e9bbfcc7332bbe9efdfa1382d88e8e35079f54457590f4d020439e084dc3e80e",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+        "sha256": "9316b0a4d85bbdd83fa5a9750103058e2fdb09eae54454e74401b924836e7931",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "sha256": "90b85d39709954cba76a5a536e0ff27c258cf6adc73dbb082fbc7d0d0d50db21",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_hit_5_NE.png",
+    "pose": "hit",
+    "direction": "NE",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER HIT heldpose facing NE. Image1 accepted SAME-DIRECTION idle owns exact facing (head UPPER-RIGHT away, roundedabdomen behind toward LOWER-LEFT near), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH hit master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master living short recoil: cephalothorax shifts slightly back and a little asymmetrically towardabdomen, pedipalps drawn back, frontwalkinglegs bend inward; remaininglegsstayplanted. No flipped/dead/collapsedbody, severedlegs, blood, impacteffect, leap orstride. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One heldhit only. Rearthreequarter lock: head must point away with dorsalhead dominant; preserve acceptedidle tiny sideeyeedge only, no full front eyecluster or fangpair pointing towardviewer. Pose legbends/recoil seen primarily fromback.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-42698cf4-6ee3-4e7f-8345-4081e0eb6269.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_5_NE.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-42698cf4-6ee3-4e7f-8345-4081e0eb6269.png",
+    "source_sha256": "229191f28a44764729101f355b310c7a4ec02179899cf198706c9b6474425fe3",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+        "sha256": "ea07b6eb90d58457fc5d300b62678e24897edaeed1d9cb7c8995f0b1560c06ec",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "sha256": "90b85d39709954cba76a5a536e0ff27c258cf6adc73dbb082fbc7d0d0d50db21",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  },
+  {
+    "frame": "giant_spider_natural_hit_4_N.png",
+    "pose": "hit",
+    "direction": "N",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_4_N.png",
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve. ONE square full-body GIANT SPIDER HIT heldpose facing N. Image1 accepted SAME-DIRECTION idle owns exact facing (head TOP away, roundedabdomen behind toward BOTTOM near), body/legproportions, compact plantedfootstance and blackmargins. Image2 accepted SOUTH hit master owns exact pose; orbit that pose to image1direction, do not invent a different action. Same South-master living short recoil: cephalothorax shifts slightly back and a little asymmetrically towardabdomen, pedipalps drawn back, frontwalkinglegs bend inward; remaininglegsstayplanted. No flipped/dead/collapsedbody, severedlegs, blood, impacteffect, leap orstride. Keep camera40degrees down and natural low spider belly under archedknees. Preserve exact darkbrown hairy markedabdomen/cephalothorax, soberbeadeyes/naturalfangs, eight walkinglegs/four per side plus two small separatepedipalps; no new/missinglimbs. Natural farleg/rearheadocclusion; rearviews show back/abdomen and never a frontface painted on abdomen. Preserve image1 compact whole silhouette tallerthanwide, alltipspresent inside generousblackmargins. The lowest PLANTED tips should remain at samehorizontal contactrow withcentroid under wholebodycenter; alter upperbody/legbends forpose only, not one toe droopingbelow rest. Do not turn into wide horizontal sideview or tallhuman stance. OpaquephotorealPBRbrownfur on pure #000000void. No floor, groundshadow, environment, armor, equipment, text, UI, frame, sheet, collage or filmstrip. One heldhit only. NORTH rear lock: eyecluster and all fang/pedipalp frontsurfaces hidden on farfront side; dorsal head ONLY visible, never eyes/fangs facing viewer on farTOP. Upperbody pose can be subtle due rearocclusion.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-ca8d6008-2df1-4e5e-a2d3-c37f6dc62eb0.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_4_N.png",
+    "inspection": "Personally read native generated pose raster; canonical cell/sheet/contact/background review pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-ca8d6008-2df1-4e5e-a2d3-c37f6dc62eb0.png",
+    "source_sha256": "58d20ff9b023bb1aa787b78d33c984bc97a8cb9cdb37836cea382841671b1fc5",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_4_N.png",
+        "sha256": "7d53103a88e58cf5535c508132f3b16d10ca2e936ee4f7f8cf597c4ce4cf7466",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_4_N.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      },
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "sha256": "90b85d39709954cba76a5a536e0ff27c258cf6adc73dbb082fbc7d0d0d50db21",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  }
+]

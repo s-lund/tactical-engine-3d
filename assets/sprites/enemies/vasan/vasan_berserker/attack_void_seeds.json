@@ -1,0 +1,20 @@
+{
+  "vasan_berserker_attack_0_S.png": [
+    [0.5957, 0.3555]
+  ],
+  "vasan_berserker_attack_1_SW.png": [
+    [0.6162, 0.3535],
+    [0.3311, 0.6221]
+  ],
+  "vasan_berserker_attack_2_W.png": [
+    [0.5996, 0.3291],
+    [0.4336, 0.4463]
+  ],
+  "vasan_berserker_attack_4_N.png": [
+    [0.3809, 0.3799],
+    [0.6055, 0.4707]
+  ],
+  "vasan_berserker_attack_5_NE.png": [
+    [0.5645, 0.4609]
+  ]
+}

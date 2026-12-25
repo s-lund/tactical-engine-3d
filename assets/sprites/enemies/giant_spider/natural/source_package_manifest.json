@@ -1,0 +1,889 @@
+{
+  "kind": "giant_spider_natural",
+  "source_only": true,
+  "writer": "/root/bm25b",
+  "separate_pixel_reviewer": "/root",
+  "review_status": "pixel and source integrity accepted by separate coordinator review, 3 October 2026",
+  "review_history": [
+    {
+      "manifest_sha256": "0a70dfc217356520842fa022b5c321ad335f1459db45e23642535599e5427c2b",
+      "reviewer": "/root",
+      "evidence": "Personally read all four gray/checker contacts, SW/SE comparison and painted384x512 portrait; accepted coherent directions/stance/pedipalps/fangs/gaps with no obvious floating or masking defect. Independently checked all86 manifest paths, exact bytes/hashes and PNG dimensions/modes via PNG header validation, with no pixel mutation. Source-only review; actual map2x2/four-yaw/allposes/HUD/downed idle fallback remains pending."
+    }
+  ],
+  "actual_map_HUD_downstate_gate": "pending sole visualizer worker /root",
+  "downed": "not commissioned; existing idle fallback disclosed",
+  "directions": [
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE",
+    "E",
+    "SE"
+  ],
+  "files": [
+    {
+      "path": "assets/sprites/enemies/giant_spider/.gitattributes",
+      "sha256": "25867fde73ddb22fdb8d0c228a843c9e277b33cc8d060b06d717299f32ebdb4c",
+      "bytes": 98
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/catalog.json",
+      "sha256": "76337f7f6f48131440aad7112f2109bb91c78695409c17bf11269f4355f97cc6",
+      "bytes": 1338
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/giant_spider_natural_attack_spritesheet_2048x256.png",
+      "sha256": "84102b65b24ec0fc4161169dc1bd74d3be43d9c42c6278a03dcea13e13929518",
+      "bytes": 493280,
+      "size": [
+        2048,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/giant_spider_natural_defend_spritesheet_2048x256.png",
+      "sha256": "79d715e79a865362dff5e170d849230f5c49400567ed7f4efafdfb1e9b820a18",
+      "bytes": 505405,
+      "size": [
+        2048,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/giant_spider_natural_hit_spritesheet_2048x256.png",
+      "sha256": "2431a01fb46a88b635878ad1ad1af7b6762d939f552e051e54e5615b4a840a4d",
+      "bytes": 477123,
+      "size": [
+        2048,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/giant_spider_natural_spritesheet_2048x256.png",
+      "sha256": "0b19007e75c238955c6a9311b3a59d224c43cfbee1e58b2de260aae45942b632",
+      "bytes": 493003,
+      "size": [
+        2048,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_0_S.png",
+      "sha256": "4601bdd8a3d1af0cfda9a1e3eb1ce96f7e15ca090a8b945785cf0b46323a049e",
+      "bytes": 58220,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_1_SW.png",
+      "sha256": "f4f5182507270c3f0da45c083c4fd03d78050d750da6c55ac50753156cbc3ef9",
+      "bytes": 59186,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_2_W.png",
+      "sha256": "db1cc3b7125dacc5666049532d566143af45d81062b5e66cbc6a3fcaf95d6130",
+      "bytes": 68086,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_3_NW.png",
+      "sha256": "2011539cdc1c805545f6acf5e9e189d04ebd2d720dd61a8b39728741da1751c9",
+      "bytes": 61365,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_4_N.png",
+      "sha256": "c858e84d6b8f7a5a85e78f114232f0bf65273265bf0b175b9eb51011c443bf32",
+      "bytes": 71672,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_5_NE.png",
+      "sha256": "914fe6ee46f04da4c705cd5c379b5310395d03786e0f920e8b04b0202df378eb",
+      "bytes": 61640,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_6_E.png",
+      "sha256": "e9816d432351dea7c19e575934812b18d7527828de52ded1bfa1ef83956bc1ac",
+      "bytes": 60222,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_7_SE.png",
+      "sha256": "5f90adaab703e7c245328063a60e80be48e8abaf17aa81209a3eee9d7c7fed7d",
+      "bytes": 56268,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_attack_0_S.png",
+      "sha256": "2e9480b60328b64fb218aa017dd5e6a06dc68a07b3b5d0de2631bb169938428a",
+      "bytes": 58476,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_attack_1_SW.png",
+      "sha256": "52533298222862142716927f98e17aa3b2c02ebe120aaaa107dcdde150d20fd9",
+      "bytes": 60026,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_attack_2_W.png",
+      "sha256": "66300be4c1f9839f14fffc646952852ef3a9a9abc6b1c26a1cff5f67d5252a67",
+      "bytes": 67828,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_attack_3_NW.png",
+      "sha256": "0ef3fe49a944ef80b9bf3a4e72955078e68f15fede94bc73b871cdf662099a2d",
+      "bytes": 62637,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_attack_4_N.png",
+      "sha256": "03cbf0daf38e8d989a941bd21c6e42bb3d9ef551bb67b2d76f1d6d848e63a323",
+      "bytes": 70908,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_attack_5_NE.png",
+      "sha256": "57b351a96954de1dd6ab17398547b85a28d13d39c9ceb79d33c429c32ba31eac",
+      "bytes": 61011,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_attack_6_E.png",
+      "sha256": "b2537c13cce863290812255b95c9caa3d27458b80aaf479460d74d66241a7df4",
+      "bytes": 56189,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_attack_7_SE.png",
+      "sha256": "dc797a9a555fd91c4521c8b10a7e881b6cf914254cc1a5a0ad81f843b27c6681",
+      "bytes": 59010,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_defend_0_S.png",
+      "sha256": "4bcd58da79e0c7eade61fd8cc97fdd83ff8be790711029016468243083d90b4e",
+      "bytes": 57396,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_defend_1_SW.png",
+      "sha256": "482511c2e16586327d65ca2abd42b2338f8b4f017600f0620bd2672de4839f81",
+      "bytes": 62024,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_defend_2_W.png",
+      "sha256": "524ec373fe3e3a620dd9c8a6ea2fe098bf090cbbdfa58253e57abb89519de003",
+      "bytes": 72488,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_defend_3_NW.png",
+      "sha256": "81a4f6a515b06624b703e417a545db0f0d37943bb7e9e48aa5d8a595483a7ef2",
+      "bytes": 59623,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_defend_4_N.png",
+      "sha256": "f322d6a9a480f4ffeb7a40a8ee52748707a1819779f3f30288c96da386cbec84",
+      "bytes": 71867,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_defend_5_NE.png",
+      "sha256": "473569072b923b41ab3ea3ef3a1d676b16233bc32266b9cafb66b4522d368e25",
+      "bytes": 59464,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_defend_6_E.png",
+      "sha256": "670758ea9ea25056c6df0820ab3a41732d9a3bcc30acba05a7f0d9a1bc770f8a",
+      "bytes": 64906,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_defend_7_SE.png",
+      "sha256": "b35b7cd03cd18477268aaf4d3d1f1b3fde410400cfe366efd58a292fde5e2a12",
+      "bytes": 60050,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_hit_0_S.png",
+      "sha256": "d910684acb4e8e6d8cd6884b068a6b719017e5d7b61d13b922efaf88bee251ed",
+      "bytes": 48725,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_hit_1_SW.png",
+      "sha256": "7276220244779912a762163a772e7635b1aedc62fbd8967ba49c4a823dd23515",
+      "bytes": 57498,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_hit_2_W.png",
+      "sha256": "1181268d15e892d90128cf558d4f78f7217e1c4c1da1ec73f528598975e90fe0",
+      "bytes": 70256,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_hit_3_NW.png",
+      "sha256": "916a38dca8eba0f0f488f4623fa8384ded0694939a39ff3605cd4031d85aec76",
+      "bytes": 58973,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_hit_4_N.png",
+      "sha256": "92c3585166de3e9bd39a69186f4f30f34656cd964426ffd39b5afdfc9b1464a3",
+      "bytes": 71402,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_hit_5_NE.png",
+      "sha256": "4ceb34bb881ed9a51c8680daefe46326a940e06281ea5e190caac11e4352f988",
+      "bytes": 59877,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_hit_6_E.png",
+      "sha256": "5f75af99af108d0adb7572cabc2b52734e6c72421a92e9f2d72f0216b62f1d4f",
+      "bytes": 58611,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/raw_frames/giant_spider_natural_hit_7_SE.png",
+      "sha256": "7e67c7e4e32ffc60f472d9f402f6a2f10f47fd9b13cbbb2d063dc48abc6355f3",
+      "bytes": 55399,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/generation_manifest.json",
+      "sha256": "ff02e62aa17529ef29391485aef8407d8e5c2b97ace5339b46f204820b8f27e4",
+      "bytes": 130232
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+      "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+      "bytes": 1666578,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_1_SW.png",
+      "sha256": "347cd74b6d122ba517cf3807c2d8681557bc000db11f795387d60575e7e3d702",
+      "bytes": 1609091,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_2_W.png",
+      "sha256": "a341e9135b8e4628dd78274d2966975020400184becc9e47977a497c673a1f36",
+      "bytes": 1558997,
+      "size": [
+        1134,
+        1387
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_3_NW.png",
+      "sha256": "9316b0a4d85bbdd83fa5a9750103058e2fdb09eae54454e74401b924836e7931",
+      "bytes": 1501027,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_4_N.png",
+      "sha256": "7d53103a88e58cf5535c508132f3b16d10ca2e936ee4f7f8cf597c4ce4cf7466",
+      "bytes": 1721623,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_5_NE.png",
+      "sha256": "ea07b6eb90d58457fc5d300b62678e24897edaeed1d9cb7c8995f0b1560c06ec",
+      "bytes": 1576003,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_6_E.png",
+      "sha256": "249dd78e7c2b9be307e6b4377a28f2f98c7b446b62ef9c1bebe2c1d6fb6a21d3",
+      "bytes": 1458891,
+      "size": [
+        1134,
+        1387
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_7_SE.png",
+      "sha256": "288788469e5e52c48891cb0cc3500729157b4311e7cf36b1cf2a64f944aed0ad",
+      "bytes": 1669862,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_0_S.png",
+      "sha256": "d70fd7d9614152ad899e5e0c6dccb4b47d6ebc149aaaee056b04ee5686d8c000",
+      "bytes": 1497243,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_1_SW.png",
+      "sha256": "a29cd1a1671de9727424efa76c3b9c10c407a9733dcb4cf3d72723ebe601cda4",
+      "bytes": 1596154,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_2_W.png",
+      "sha256": "89f96522bdf367dc3f8164b8590fdd75f868d20ad2d807760aa4f93cbae62f78",
+      "bytes": 1532582,
+      "size": [
+        1134,
+        1387
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_3_NW.png",
+      "sha256": "4d9bd3e8e25ef2696e55b4c87d500a9235f79dfb9f1c47f9fb28d944b0e45222",
+      "bytes": 1511208,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_4_N.png",
+      "sha256": "1a02aa7b0311937c9d95a08484e673915c4fabb63393f24f9d6772d34f900ba1",
+      "bytes": 1750272,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_5_NE.png",
+      "sha256": "a3b5a8598d0254e1fc38ac69c182153d0256e2b9306675224b787aaf7c36249c",
+      "bytes": 1627861,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_6_E.png",
+      "sha256": "d13f4f4ddcd9da9c97b460f62e4e6fd8dbc49cf0eabe05143934fd3bef8208b5",
+      "bytes": 1387394,
+      "size": [
+        1134,
+        1387
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_attack_7_SE.png",
+      "sha256": "662c656b05248c20f0dc1bd871afa7bf39c21ed327a141b532cb9302b6940bf7",
+      "bytes": 1580138,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_0_S.png",
+      "sha256": "99ba05bc68de2ba6c54ed7c9c513787dee6ca7ffc834dbb00209d989911961d4",
+      "bytes": 1583335,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_1_SW.png",
+      "sha256": "b504ce63ce9b5a95872f3869640314b83b04ecfb74c3d37a0c3719a0bdb537d0",
+      "bytes": 1547694,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_2_W.png",
+      "sha256": "1921f78c229497c8cf2b21723b1aae237e4230da36f04b760320c0134727cf80",
+      "bytes": 1600850,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_3_NW.png",
+      "sha256": "b09e914a161902499983d15a246ef86a62257704597beb63485628377fab9944",
+      "bytes": 1551180,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_4_N.png",
+      "sha256": "1b2015949fa9728dcedc49c958b8c8a69fc0a96770ff91702614124f63b98521",
+      "bytes": 1925840,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_5_NE.png",
+      "sha256": "3165bc0e3bad83af17616f8644c820d436ce1cab31e29474dabaf1eabeee6708",
+      "bytes": 1529667,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_6_E.png",
+      "sha256": "a211f2b28106ed092d0914bfc26bdd0389cb03e064ffebc13058a4ed4645e290",
+      "bytes": 1569075,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_defend_7_SE.png",
+      "sha256": "ff18de6e9a0bf1a3f09105a3e335e63a82b53fa501fc3b12767144cd0b326770",
+      "bytes": 1766664,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_0_S.png",
+      "sha256": "90b85d39709954cba76a5a536e0ff27c258cf6adc73dbb082fbc7d0d0d50db21",
+      "bytes": 1448776,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_1_SW.png",
+      "sha256": "918e6d9d5e9acb6ba653c6bd6ee1807f8ad59d86a923d24e6cdda71c86a4ca90",
+      "bytes": 1547879,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_2_W.png",
+      "sha256": "fa256b2bac61a0768cc4e7fb11998bc4a5038e1ab26cbedf628333230ee96586",
+      "bytes": 1484220,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_3_NW.png",
+      "sha256": "e9bbfcc7332bbe9efdfa1382d88e8e35079f54457590f4d020439e084dc3e80e",
+      "bytes": 1676353,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_4_N.png",
+      "sha256": "58d20ff9b023bb1aa787b78d33c984bc97a8cb9cdb37836cea382841671b1fc5",
+      "bytes": 1566336,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_5_NE.png",
+      "sha256": "229191f28a44764729101f355b310c7a4ec02179899cf198706c9b6474425fe3",
+      "bytes": 1689347,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_6_E.png",
+      "sha256": "902ba7aee7a1cceaeab5b84e5e2027ad6f27bef277b774cd5e637020ccfa0b4e",
+      "bytes": 1460346,
+      "size": [
+        1134,
+        1387
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_hit_7_SE.png",
+      "sha256": "9597effc5ab567b45da65bbe66cecb3d0d84ebe238abc32ebdb1c0cfa2921f78",
+      "bytes": 1555974,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/generation_manifest.json",
+      "sha256": "0be28e72e523143c2bd9da83abc3ea412c4dc12ac20c9256321a4b92087e75dd",
+      "bytes": 39637
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_2_W-v1.png",
+      "sha256": "28f7ef9a06060115324ed3326a12cca390accd1d9330f1684a69608fcb3be169",
+      "bytes": 1915630,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_2_W-v2.png",
+      "sha256": "0c8a2d247f5eddeadcdc27a8b97002bbd40f73676ad6e4bd346f9026b738d331",
+      "bytes": 1489416,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_6_E-v1.png",
+      "sha256": "97a3e9579d6eb7a77fbfb6f489a1258fb4d9b5da41f83e8bc1cd294caed9b68a",
+      "bytes": 1585368,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_6_E-v2.png",
+      "sha256": "97c763f68f0bcecbfca35b7b579afc4c64eb81bb93de3a5442c05e996d0625a3",
+      "bytes": 1454147,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_attack_4_N-v1.png",
+      "sha256": "59ca32c6e7f0e6a4e62bcff3616fd2fa80512548c1c94e92d7d013c9231909d2",
+      "bytes": 1735023,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_attack_5_NE-v1.png",
+      "sha256": "d16cb4a827d64f531d1d44822e3b302f2ad6ad5a3522b56019303b96db55544a",
+      "bytes": 1807304,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_attack_7_SE-v1.png",
+      "sha256": "cf13036b04024b98372cf943520f4fd03e9a54450a2eafe7a02feac92f94330f",
+      "bytes": 1606484,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_hit_1_SW-v1.png",
+      "sha256": "fa970fdae2ed5ec0a6380e782aaf354ed16ba160ebb1a9370e173d493e026736",
+      "bytes": 1842141,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/rejected/giant_spider_natural_hit_7_SE-v1.png",
+      "sha256": "567bc36b3e6d70fb4397d7e53f5d54105bc2fb8a0363d5fae7c6d44a2afb6fc9",
+      "bytes": 1768521,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/void_seed_review.json",
+      "sha256": "3ea25fc49856962f20e0d4cee225b114427e8133184fd907477ef4984dd36421",
+      "bytes": 187796
+    },
+    {
+      "path": "assets/sprites/enemies/giant_spider/natural/source_renders/void_seeds.json",
+      "sha256": "eadbe89d752b81c81775a84d65331048e33b0f2a62e816598c7d4faff257dee5",
+      "bytes": 9165
+    },
+    {
+      "path": "assets/sprites/portraits/giant_spider_natural/.gitattributes",
+      "sha256": "25867fde73ddb22fdb8d0c228a843c9e277b33cc8d060b06d717299f32ebdb4c",
+      "bytes": 98
+    },
+    {
+      "path": "assets/sprites/portraits/giant_spider_natural/giant_spider_natural_portrait.png",
+      "sha256": "795b5e3e7b75ea9e3350543febcd5740b55d8bbfe3bb68801f60e5666223c652",
+      "bytes": 362157,
+      "size": [
+        384,
+        512
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/portraits/giant_spider_natural/portrait_preparation.json",
+      "sha256": "3c86d383972e0ecca486508926dd1694a098142d1ff24d84200e6d1a64f1763d",
+      "bytes": 279
+    },
+    {
+      "path": "assets/sprites/portraits/giant_spider_natural/source_renders/generation_manifest.json",
+      "sha256": "3eb1881f7b399b3d336dd2862e441e8d8e1af58935bbd30398fec2106ce88dc6",
+      "bytes": 3266
+    },
+    {
+      "path": "assets/sprites/portraits/giant_spider_natural/source_renders/giant_spider_natural_portrait_source.png",
+      "sha256": "6e4d38d91cb198cd87fbb6b78c42a1dbc5a79c6e5cbded22cabd0a82f6c5b346",
+      "bytes": 2713691,
+      "size": [
+        1086,
+        1448
+      ],
+      "mode": "RGB"
+    }
+  ],
+  "ignored_review_contacts": {
+    "idle": {
+      "path": "tmp/bm25b/giant_spider_idle_contact.png",
+      "sha256": "3eefad0be631920e0582a3a495405219f226271cd5dc3f893061864bc431ff67"
+    },
+    "attack": {
+      "path": "tmp/bm25b/giant_spider_attack_contact.png",
+      "sha256": "4ccead0f6a409e5f75ec584f732b91014076ab23a5b1642edbeb548dfab0dc06"
+    },
+    "defend": {
+      "path": "tmp/bm25b/giant_spider_defend_contact.png",
+      "sha256": "012d71dc26e252af4d69d34979a62a0d18952759664f2ae86efb2a7d5782bf97"
+    },
+    "hit": {
+      "path": "tmp/bm25b/giant_spider_hit_contact.png",
+      "sha256": "22355c2c506f78ddb4b608b159e87f9fcdcbeebfbb4d4ead2d518148370a7bbd"
+    }
+  },
+  "metadata_transport": {
+    "policy": "Scoped *.json -text preserves exact reviewed source JSON bytes on Git stage/checkout; .gitattributes -text also preserves the two pinned policy files.",
+    "reviewed_source_or_image_bytes_changed": false,
+    "original_reviewed_manifest_sha256": "0a70dfc217356520842fa022b5c321ad335f1459db45e23642535599e5427c2b",
+    "additional_files": 2,
+    "tree_and_root_attributes_or_config_changed": false,
+    "whitespace": "Scoped CR-at-EOL recognition treats retained CRLF as legitimate terminators while retaining blank-at-eol, blank-at-eof and space-before-tab checks; no shared Git configuration or image/checker policy changes."
+  }
+}

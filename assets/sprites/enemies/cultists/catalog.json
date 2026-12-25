@@ -1,0 +1,19 @@
+{
+  "species": "cultist",
+  "category": "enemies",
+  "path": "sprites/enemies/cultists",
+  "variants": [
+    {
+      "kind": "cultist",
+      "loadout": "cultist",
+      "stem": "cultist",
+      "sheet": "sprites/enemies/cultists/cultist/cultist_spritesheet_2048x256.png"
+    },
+    {
+      "kind": "cultist_fanatic",
+      "loadout": "cultist_fanatic",
+      "stem": "cultist_fanatic",
+      "sheet": "sprites/enemies/cultists/cultist_fanatic/cultist_fanatic_spritesheet_2048x256.png"
+    }
+  ]
+}

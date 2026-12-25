@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "status": "proposal_source_only",
+  "asset_key": "vasan_berserker",
+  "package": "blackmarsh_vasan_combatants@1",
+  "prepared_by": "blackmarsh-vasan sprite subagent",
+  "runtime_integrated": false,
+  "public_assets_created": false,
+  "check_a_pixel_and_contact_review": {
+    "status": "PASS",
+    "date": "2026-12-13",
+    "script": ".agents/skills/asset-creation/scripts/check_sheet.py",
+    "target_height": 210,
+    "poses_verified": [
+      "idle",
+      "attack",
+      "defend",
+      "hit"
+    ],
+    "visual_inspection": "All 4 gray/checker contact sheets (idle, attack, defend, hit), all SW & SE diagonal raw frames across all 4 poses, and vasan_berserker_portrait.png (384x512 opaque RGB) personally inspected via read_file. idle_void_seeds.json, attack_void_seeds.json, defend_void_seeds.json, and hit_void_seeds.json cleared all enclosed arm/haft background pockets cleanly; 4_N and 5_NE trousers brightened to prevent hem shadow tunneling."
+  },
+  "pending_sequential_gates": [
+    "Register vasan_berserker sheets and portrait entries below in assets_index.json and run `scripts/sync_assets.py --write`.",
+    "Add `vasan_berserker` to UnitKind / sprites.ts IDLE + POSES + PORTRAITS and portraitForKind.",
+    "Run Check B (live 4 isometric yaws + 3 combat poses on battle map) and Check C (HUD portrait verification) via Playwright MCP and read every captured PNG."
+  ],
+  "proposed_assets_index_entries": {
+    "sprites/enemies/vasan/vasan_berserker/vasan_berserker_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "vasan_berserker",
+      "category": "enemies",
+      "note": "Blackmarsh Vasan Succession coastal-clan berserker raider. SRD 5.2 Monsters -> Berserker (p. 260): NOTICE.",
+      "poses": {
+        "idle": "sprites/enemies/vasan/vasan_berserker/vasan_berserker_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/vasan/vasan_berserker/vasan_berserker_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/vasan/vasan_berserker/vasan_berserker_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/vasan/vasan_berserker/vasan_berserker_hit_spritesheet_2048x256.png"
+      },
+      "frontend_bindings": [
+        {
+          "group": "IDLE",
+          "id": "vasan_berserker"
+        }
+      ]
+    },
+    "sprites/enemies/vasan/vasan_berserker/vasan_berserker_attack_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "vasan_berserker",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "vasan_berserker",
+          "pose": "attack"
+        }
+      ]
+    },
+    "sprites/enemies/vasan/vasan_berserker/vasan_berserker_defend_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "vasan_berserker",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "vasan_berserker",
+          "pose": "defend"
+        }
+      ]
+    },
+    "sprites/enemies/vasan/vasan_berserker/vasan_berserker_hit_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "vasan_berserker",
+      "category": "enemies",
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "vasan_berserker",
+          "pose": "hit"
+        }
+      ]
+    },
+    "sprites/portraits/vasan_berserker/vasan_berserker_portrait.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 1,
+      "frame_size": [
+        384,
+        512
+      ],
+      "kind": "vasan_berserker",
+      "category": "portraits",
+      "role": "portrait",
+      "aspect": "3:4",
+      "frontend_bindings": [
+        {
+          "group": "PORTRAITS",
+          "id": "vasan_berserker"
+        }
+      ]
+    }
+  },
+  "checksums": {
+    "assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 218699,
+      "sha256": "cf22d0fb5b6f8f47d5d65529960a7a38312ef7ae31e054f367871ff2d3f971b5",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_attack_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_attack_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 254094,
+      "sha256": "9139bcc3bdcbaf6cfdb5f07e43b0be7baebd215d7950806caa81d266e90d398b",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_defend_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_defend_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 224717,
+      "sha256": "69383a5f00a06a17e32f390852c38220c95a4cf33674433fb46d693ec331a364",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_hit_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_hit_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 237093,
+      "sha256": "80ca13b48e21a07ad7ddafd87b11125532b6a95a08df55f867a2e2160c8b4bf9",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/portraits/vasan_berserker/vasan_berserker_portrait.png": {
+      "source_path": "assets/sprites/portraits/vasan_berserker/vasan_berserker_portrait.png",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 357778,
+      "sha256": "29280b3810a382b04c83667e2ea7a5f2514dd41b3b3d50fa6f2aae00579eac46",
+      "fully_opaque": true
+    }
+  }
+}

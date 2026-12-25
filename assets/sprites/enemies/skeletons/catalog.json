@@ -1,0 +1,16 @@
+{
+  "species": "skeleton",
+  "category": "enemies",
+  "path": "sprites/enemies/skeletons",
+  "kind_pattern": "{species}_{loadout}",
+  "notes": "Legacy kind is skeleton, not skeleton_no_armor_sword. New enemy species should use {species}_{loadout}.",
+  "variants": [
+    {
+      "kind": "skeleton",
+      "loadout": "no_armor_sword",
+      "stem": "skeleton",
+      "sheet": "sprites/enemies/skeletons/no_armor_sword/skeleton_spritesheet_2048x256.png",
+      "target_height": 210
+    }
+  ]
+}

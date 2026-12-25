@@ -1,0 +1,26 @@
+{
+  "format": "asset-proposed-bindings",
+  "version": 1,
+  "kind": "king_suduk",
+  "status": "indexed_and_wired",
+  "note": "King Suduk (2207 Bloodcrusher Orc King) complete 4-pose 8-direction package (idle/attack/defend/hit; all 32 frames check_sheet.py PASS) indexed in assets_index.json, bound to existing 384x512 portrait under PORTRAITS['king_suduk'], and wired in RAVEN_PHASE1_KINDS['king_suduk'] and ?check=king_suduk.",
+  "portrait": "/assets/sprites/portraits/king_suduk/king_suduk_portrait.png",
+  "completed_sheets": {
+    "idle": {
+      "path": "assets/sprites/enemies/king_suduk/king_suduk_spritesheet_2048x256.png",
+      "check_sheet": "PASS"
+    },
+    "attack": {
+      "path": "assets/sprites/enemies/king_suduk/king_suduk_attack_spritesheet_2048x256.png",
+      "check_sheet": "PASS"
+    },
+    "defend": {
+      "path": "assets/sprites/enemies/king_suduk/king_suduk_defend_spritesheet_2048x256.png",
+      "check_sheet": "PASS"
+    },
+    "hit": {
+      "path": "assets/sprites/enemies/king_suduk/king_suduk_hit_spritesheet_2048x256.png",
+      "check_sheet": "PASS"
+    }
+  }
+}
