@@ -254,7 +254,7 @@ I compare part by part, so check this before you show me something:
 - Commit and push only when I say so.
 - At each stop tell me in plain words what is finished, what the sprite still does better, what differs on purpose, and what you decided without me.
 
-## Progress & lessons from Steps 1–2 (Trial)
+## Progress & lessons from Steps 1–3 (Part 1)
 
 ### Status
 - **Step 1 (Overview): DONE.** All 23 finished comparison sheets and notes are in `library/compare/`; all 57 remaining kinds were audited across their 8 views.
@@ -262,7 +262,15 @@ I compare part by part, so check this before you show me something:
   - `bandit_short_sword` (`1.78 m`, `164,611` tris, `v1`) — assembled from modular gear via `library/people/assemble.py` with shared `shirt_bandit`, `vest_bandit`, `belt_rope` (fitted across all 27 bodies) and steep `sword_short` hold (`hang_steep`).
   - `skeleton` (`1.75 m`, `103,704` tris, `v2` — alt-trial mesh paired with our v1 animations; v1 archived in `library/monsters/skeleton/v1/`).
   - `scavenger_dog` (`0.78 m`, `176,568` tris, `v2` — alt-trial mesh paired with our v1 animations; v1 archived in `library/monsters/scavenger_dog/v1/`).
-- **Next:** **Step 3 (Group A)** — start with the first partial stop: **bandits (`river_bandit`, `kessel`), cultists (`cultist`, `cultist_fanatic`, `coven_warlock`), and Vasan warriors (`vasan_berserker`, `vasan_huscarl`)**, then stop and show the user in the live viewer.
+- **Step 3, Part 1 (Group A — Bandits, Cultists, Vasan Warriors): DONE, APPROVED & DELIVERED.** All 7 models passed `game-godot/tests/movements.gd` (`all fine`), 3.5×–5.8× close-up live viewer inspection, and are delivered to `game-godot/models/`:
+  - `river_bandit` (`1.78 m`, `140,556` tris, 7 moves) — shared bandit gear + `crossbow_light` (+ spanning props `bolt`, `goat_lever`, `goat_claw`).
+  - `kessel` (`1.80 m`, `163,780` tris, 7 moves) — shared bandit gear + new `pendant_kessel` + new 1.80× fighting hand-axe `axe_kessel` (`single_hew`).
+  - `cultist` (`1.76 m`, `163,102` tris, 8 moves) — new `robe_cultist` (hood worn down), `belt_rope_cultist`, shared `dagger` hold (`single_thrust`, `slash`).
+  - `cultist_fanatic` (`1.80 m`, `147,524` tris, 9 moves) — new `robe_fanatic`, `sash_narrow`, shared `dagger` hold + new `cast_free` animation (`cast`, `points.shoot` on `hand_l`).
+  - `coven_warlock` (`1.68 m`, `152,419` tris, 9 moves) — new `robe_warlock`, gravity-draped wool `capelet_hooded_warlock`, `belt_bones`, `staff_bones` (`staff_bones` hold) + new `cast_staff` animation (`cast`, `points.shoot` on `hand_l`).
+  - `vasan_berserker` (`1.88 m`, `193,227` tris, 7 moves) — reused `mantle_fur`, `boots_fur`, `trousers_wide`, `belt_wide`, `axe_two_handed` + new eyelet-laced `tunic_berserker` and 3D fur `skirt_fur_belt`.
+  - `vasan_huscarl` (`1.90 m`, `180,117` tris, 7 moves) — reused `tunic_wool` (desaturated charcoal), `mail_riveted`, `coif_mail`, `helm_nasal`, `axe_bearded` + new `javelin_back` and `shield_round_vasan` (`axe_round_shield` hold).
+- **Next:** **Step 3, Part 2 (remaining Group A humanoids)** — undead (`wight`, `zombie`, `darkheart_wraith`), elves/nobles/sea-folk (`autarch_elana`, `azure_king`, `sapphire_enchantress`), orc leaders (`king_suduk`, `kinkaris`), class/party variants (`human_male_fighter_two_handed_sword`, `dwarf_paladin`, `human_female_cleric`, `elf_mage`, `bard`, `monk`, `sorcerer`, `woodland_druid`), and townsfolk (`wren`, `npc_hessian`, `npc_ned`, `npc_sela`, `npc_tam`, `miller_corpse`).
 
 ### Decisions already locked
 - Apply multiplicative Cycles crease AO + dusk `GRADE` + subtle upward gaze on new Group A figures so they read clearly from the 39° map camera.
@@ -270,11 +278,16 @@ I compare part by part, so check this before you show me something:
 - `spiritual_weapon`: floating glowing golden-amber warhammer (Group D).
 - Height adjustments to pass on to the Godot job (do not edit `game-godot/tools/kinds.py` directly): `miller_corpse` (~0.42 m lying) and `rat_swarm` (~0.40 m).
 
-### Learned in Step 2 — apply from Step 3 onward
+### Learned in Steps 2–3 (Part 1) — apply from Step 3 Part 2 onward
 - **Animations stay ours:** Our workshop animations (`attacks/`, `game-godot/tools/moves.py`, `monsters/shared/moves_engine.py`) were clearly superior and remain the single motion authority for all figures and monsters.
 - **Humanoids (Group A — `library/people/assemble.py`):**
-  - Never run Blender `DECIMATE` on alpha hair/beard/eyebrow/braid cards (`Hair`, `Beard`, `Eyebrows`, `Head`, `*braid*`) — decimation stretches alpha cards into sharp spikes. Keep them undecimated (`keep_full`) and trim triangles from opaque cloth/body instead.
-  - Avoid `"parted"` wig hair on short-haired men (it is a long wig with back spikes); inspect every new head/hair at ~4× close-up zoom.
+  - Never run Blender `DECIMATE` on alpha hair/beard/eyebrow/braid cards (`Hair`, `Beard`, `Eyebrows`, `Head`, `*braid*`) — decimation stretches alpha cards into sharp spikes. Keep them undecimated (`keep_full`), keep `mail|coif|capelet|hood` at `>= 0.65`, and trim triangles from opaque cloth/body instead. Always pass `--python-exit-code 1` to Blender and delete stale `*_baked.glb` before baking so a Blender script failure can never silently reuse an old bake.
+  - **Natural shoulders (`shoulder_drop`):** MPFB male rest clavicles sit nearly flat; apply `shoulder_drop` (`7°–9.5°` downward clavicle tilt counter-rotated at `upperarm`) and keep robe/tunic `shirt.shirt()` shoulder `radii` fitted (`~0.060–0.064 m`, flaring toward the cuffs) to avoid rectangular shrugging shoulders.
+  - **Matte weathered skin:** Clamp `HeadSkin` ORM roughness floor to `>= 0.84` with subtle skin grit, and apply the procedural tileable weathered skin albedo + micro-pore normal map (`_make_skin_maps`) to `Body` so bare arms, chests, and faces never look oily or plastic.
+  - **Armor & hood hair/beard clipping:** Enable `clip_beard_to_armor` whenever a bearded figure wears `coif_mail` or a gorget so zero beard strands poke through armor rings; enable `braid_inside_hood` + gravity-draped open-front cloth hoods (`F.hang`, soft downward nape folds, woven relief, single-shell ragged capelet hems) so hoods read as real cloth and zero hair pierces the back or sides.
+  - **Ground contact on robes & sleeves:** `assemble.py` adds automatic `skirt_front_l/r` and `sleeve_l/r` floor-drape helper bones for `^robe` garments so wide robe skirts and hanging cuffs stay locked to thighs/forearms while standing and fold cleanly onto the floor during `down`/`rise`.
+  - **Shield forearm clearance & real lacing:** Give center-grip round shields `>= 10 cm` grip-to-board standoff so armored forearms never poke through the shield face; punch real grommet eyelets onto measured slit borders (`s.on("front")`) and thread cords eyelet-to-eyelet.
+  - **Head variety & proportions:** Vary hairstyle (`short`, `swept`, `shoulder`, `shaved`, `ponytail`, `undercut`, `tonsure`, `bowl`), beard (`stubble`, `goatee`, `short`, `full`, `moustache`), face bone sliders, age, and skin tone across humanoids so bandits/cultists never share one generic face; use `calf_slim` (`~0.80`) on high-build muscular presets when lower legs look swollen; avoid `"parted"` wig hair on short-haired men.
   - Note: whenever running Blender scripts that require MPFB (e.g. `arm.py solve`), set `BLENDER_USER_RESOURCES` to `$env:LOCALAPPDATA\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Blender Foundation\Blender\5.2`.
 - **Creatures & reshaped humanoids (Groups B, C, D — `monsters/shared/sdf_kit.py` & `bake_crevice_ao.py`):**
   - For skeletal/organic anatomy and beasts where warping human/wolf meshes or projecting 2D sprite RGB produces blobby heads, floating joints, or blurry faces, sculpt directly in millimetres with `sdf_kit.py`:
