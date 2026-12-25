@@ -1,0 +1,404 @@
+{
+  "format": "blackmarsh-original-import-evaluation",
+  "procedure_version": 2,
+  "evaluator": "/root",
+  "actual_executable_commit": "d3738a71e6ebe6d0e835a5a5ebc53eb256f3995f",
+  "actual_executable_verify": "https://github.com/s-lund/tactical-engine/actions/runs/37135609895",
+  "dependencies": [
+    {
+      "id": "blackmarsh_opening",
+      "package_version": 1,
+      "ir": {
+        "bytes": 46892,
+        "sha256_raw": "8edd83b795972932ba9b8b95b34d03754ccb4fa46d3a3907f53ec997e7c63ce0",
+        "sha256_lf": "8edd83b795972932ba9b8b95b34d03754ccb4fa46d3a3907f53ec997e7c63ce0"
+      },
+      "catalog": {
+        "bytes": 58112,
+        "sha256_raw": "7b5180bd57aa31d2f6d1c99b97c7c3f9cc54136f977af62aa7ae6acb37959f4d",
+        "sha256_lf": "7b5180bd57aa31d2f6d1c99b97c7c3f9cc54136f977af62aa7ae6acb37959f4d"
+      },
+      "bindings": {
+        "bytes": 1010,
+        "sha256_raw": "49635a9e16b7ace1c0834a52553faa9a9a1b07f32656442008ca5c4a6344277b",
+        "sha256_lf": "49635a9e16b7ace1c0834a52553faa9a9a1b07f32656442008ca5c4a6344277b"
+      }
+    },
+    {
+      "id": "blackmarsh_undercastle",
+      "package_version": 3,
+      "ir": {
+        "bytes": 77087,
+        "sha256_raw": "e76d78e84ef2dcdf6c596e60d6c067595d24cc5a929a891f291d6594df4b699e",
+        "sha256_lf": "e76d78e84ef2dcdf6c596e60d6c067595d24cc5a929a891f291d6594df4b699e"
+      },
+      "catalog": {
+        "bytes": 86587,
+        "sha256_raw": "a30f30a9c5dce85632715ebe380125bb645daa2aff8e9026f15280869b305e7b",
+        "sha256_lf": "a30f30a9c5dce85632715ebe380125bb645daa2aff8e9026f15280869b305e7b"
+      },
+      "bindings": {
+        "bytes": 1257,
+        "sha256_raw": "f354a4b83df796f60514f6784abae0905930c532766984fd89c4ea8b60ad77a3",
+        "sha256_lf": "f354a4b83df796f60514f6784abae0905930c532766984fd89c4ea8b60ad77a3"
+      }
+    },
+    {
+      "id": "blackmarsh_undercastle_l2",
+      "package_version": 1,
+      "ir": {
+        "bytes": 85208,
+        "sha256_raw": "1388e76b3b3367ed55e33a9dd6c537238600e3f6947c59494176f7c9454cbc39",
+        "sha256_lf": "1388e76b3b3367ed55e33a9dd6c537238600e3f6947c59494176f7c9454cbc39"
+      },
+      "catalog": {
+        "bytes": 70025,
+        "sha256_raw": "c343dd76528d38474cc0d76d909e5f667258f79a62c922d88527db732be69cba",
+        "sha256_lf": "c343dd76528d38474cc0d76d909e5f667258f79a62c922d88527db732be69cba"
+      },
+      "bindings": {
+        "bytes": 1692,
+        "sha256_raw": "5f333f9305fbd1b8806c204b49f18489390f74f6e48e66d04a31c1578ca5ecd0",
+        "sha256_lf": "5f333f9305fbd1b8806c204b49f18489390f74f6e48e66d04a31c1578ca5ecd0"
+      }
+    }
+  ],
+  "dependency_inputs": [
+    {
+      "path": "docs/adventures/blackmarsh/imports/v2/run-01/candidate.yaml",
+      "bytes": 58930,
+      "sha256_raw": "a13e4991978307c02d428787d43989330a9945fdb4c818358307a9d0d309d70b",
+      "sha256_lf": "a13e4991978307c02d428787d43989330a9945fdb4c818358307a9d0d309d70b"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/undercastle-r3/candidate.yaml",
+      "bytes": 92111,
+      "sha256_raw": "1ef80cca92d8dc0a752a8ed72271a6acb926580727e13580e828406fc958b2ac",
+      "sha256_lf": "1ef80cca92d8dc0a752a8ed72271a6acb926580727e13580e828406fc958b2ac"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/run-01/candidate.yaml",
+      "bytes": 76871,
+      "sha256_raw": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f",
+      "sha256_lf": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f"
+    },
+    {
+      "path": "engine-backend/adventure/fixtures/blackmarsh_opening.bindings.json",
+      "bytes": 1184,
+      "sha256_raw": "4fbfd3df1449a45578d62ad303be9b89a9d607390d26aa75a51f5e088d8770d8",
+      "sha256_lf": "4fbfd3df1449a45578d62ad303be9b89a9d607390d26aa75a51f5e088d8770d8"
+    },
+    {
+      "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle.bindings.json",
+      "bytes": 1444,
+      "sha256_raw": "019d9d678480213a3b1e4f492acdf898048109937237915ebb4e2bca81511390",
+      "sha256_lf": "019d9d678480213a3b1e4f492acdf898048109937237915ebb4e2bca81511390"
+    },
+    {
+      "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle_l2.bindings.json",
+      "bytes": 1940,
+      "sha256_raw": "bea8e8b98aade96002e2b44013d54cf0912d5c22c92bc59a6b2f7eea3ce8816e",
+      "sha256_lf": "bea8e8b98aade96002e2b44013d54cf0912d5c22c92bc59a6b2f7eea3ce8816e"
+    },
+    {
+      "path": "content/text/blackmarsh_opening.yaml",
+      "bytes": 56254,
+      "sha256_raw": "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53",
+      "sha256_lf": "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53"
+    },
+    {
+      "path": "content/text/blackmarsh_undercastle.yaml",
+      "bytes": 81766,
+      "sha256_raw": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404",
+      "sha256_lf": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404"
+    },
+    {
+      "path": "content/text/supplements/blackmarsh_undercastle-r3.yaml",
+      "bytes": 2440,
+      "sha256_raw": "884186181306914f9a90d0ec8bdde0a00fc8048e8bf711d4cdb4cd22d629ae6a",
+      "sha256_lf": "fdff7e662a86ebb7c83053ac979f03e293adcd257def100b04e6eef2fd503b76"
+    },
+    {
+      "path": "content/text/blackmarsh_undercastle_l2.yaml",
+      "bytes": 67312,
+      "sha256_raw": "f2292306c70bc3ba17670f89f86e6f42297bf8403963a53bab8e43c8a822cc8d",
+      "sha256_lf": "f2292306c70bc3ba17670f89f86e6f42297bf8403963a53bab8e43c8a822cc8d"
+    },
+    {
+      "path": "engine-backend/campaign_packages.py",
+      "bytes": 7871,
+      "sha256_raw": "e3d1c80e2fcde4f77eaf3514efa63b87d23f7819500a65fd71e78edc695ace34",
+      "sha256_lf": "e3d1c80e2fcde4f77eaf3514efa63b87d23f7819500a65fd71e78edc695ace34"
+    },
+    {
+      "path": "engine-backend/campaign_presentation_l2.py",
+      "bytes": 1284,
+      "sha256_raw": "a668a6dbf142a4ae4f0aa84189dd6304be6fa5259c7cf805d58e4deffb2134e9",
+      "sha256_lf": "a668a6dbf142a4ae4f0aa84189dd6304be6fa5259c7cf805d58e4deffb2134e9"
+    },
+    {
+      "path": "engine-backend/adventure/composition_current.py",
+      "bytes": 5327,
+      "sha256_raw": "4ad9298b480c7c71635ee8f74ed1868f2bbf0c63821c70eb2c909a5d400ab33d",
+      "sha256_lf": "400c233519f459f935a2c8f87b77327e21d4fa2606845e7519e7d71af9f11dd1"
+    },
+    {
+      "path": "engine-backend/adventure/composition_v6.py",
+      "bytes": 1927,
+      "sha256_raw": "f49576dfcab1f8e9143768700867e4e071aec6a8102320ae93211ed479ef3ebe",
+      "sha256_lf": "85c85bc58a38238a0f837b1e4376bd3755533ec9f16e0b38ecdb2e91182c3118"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v6.py",
+      "bytes": 9534,
+      "sha256_raw": "9b8d6b68c1d43599b5bcbcde651bd5c5cd06ef195cff571688500b4a4a19499d",
+      "sha256_lf": "610f0cf7fef6a2247d15069102641d0a979fd3ab22b58858a718e7f40cc62b1f"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v6_validation.py",
+      "bytes": 24562,
+      "sha256_raw": "8b74e557b8b5b94715a539129a1e5735366f149a64bc5bd14cbf9bec810cc45d",
+      "sha256_lf": "8af1e86375fc0727210fb953226a2ab18a70ab0e9ecaecf1ca3639d200b87124"
+    }
+  ],
+  "trials": [
+    {
+      "trial": "run-01",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "sha256_raw": "eec24d791f12eebe7b40ec9e14d794bc9e0a499c68348c870885151928b5a65e",
+          "bytes": 244869
+        },
+        "generation-report.md": {
+          "sha256_raw": "83188acf0b95b6c3c7e51f0ab39bb652e5e2ee718f0a5726c3265737e23ba400",
+          "bytes": 325662
+        }
+      },
+      "publication_sha": "dfa31b1fc99a491ca9548a9ab8debfd5550eaf0b",
+      "verify_url": "https://github.com/s-lund/tactical-engine/actions/runs/37131857376",
+      "verify_status": "completed",
+      "verify_conclusion": "success",
+      "initial_transcript": {
+        "sha256_raw": "eda67965422c7a2585d22e5e2e4f0af17b75228a13ea7c67ebabd03501fbf8da",
+        "bytes": 2630210
+      },
+      "complete_publication_transcript": {
+        "sha256_raw": "e50788a3709eba0781f04102a8a8f63ba2866bbfb6acd3d26017287b7341a0c8",
+        "bytes": 3452354
+      },
+      "model": "gpt-6.1-sol",
+      "settings": {
+        "effort": "xhigh",
+        "reasoning_effort": "unavailable",
+        "summary": "detailed",
+        "collaboration_mode": {
+          "mode": "default",
+          "settings": {
+            "model": "gpt-6.1-sol",
+            "reasoning_effort": "xhigh",
+            "developer_instructions": null
+          }
+        }
+      },
+      "static_cli_exit": 1,
+      "stage": "semantic_static",
+      "exception_type": "CandidateError",
+      "error": "Candidate validation failed:\n$.facts[3].text: text kind label must be one of ['message']\n$.facts[4].text: text kind label must be one of ['message']\n$.facts[5].text: text kind label must be one of ['message']\n$.facts[6].text: text kind label must be one of ['message']\n$.encounters[0].noise_locations: noise location repeats the encounter location\n$.rewards[3]: reward event needs one quest or encounter owner\n$.actions[28].resolution.failure.effects[1]: combat start must be a confirmed fixed player action\n$.actions[28].resolution.failure: start_encounter must be the sole effect; no premature rewards or resolution\n$.actions[48].resolution.result.effects[0]: combat start must be a confirmed fixed player action\n$.actions[50].resolution.result.effects[0]: combat start must be a confirmed fixed player action\n$.actions[52].resolution.result.effects[0]: combat start must be a confirmed fixed player action\n$.actions[54].resolution.result.effects[0]: combat start must be a confirmed fixed player action",
+      "composition": "not_reached",
+      "runtime_admission": "not_performed",
+      "source_acceptance": "rejected"
+    },
+    {
+      "trial": "run-02",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "sha256_raw": "c145d0e6418b93ac7f9cbd8679d86abf48db5ca88cda9ef335c4f218a8909782",
+          "bytes": 249893
+        },
+        "generation-report.md": {
+          "sha256_raw": "26d47753c80a43274f09150f3878d6704a1f8b4ec5349c3a50d2eeb7a1d19559",
+          "bytes": 31080
+        }
+      },
+      "publication_sha": "4428c751cbaa4946fb4aadd92d7e281c5dbb3207",
+      "verify_url": "https://github.com/s-lund/tactical-engine/actions/runs/37133757749",
+      "verify_status": "completed",
+      "verify_conclusion": "success",
+      "initial_transcript": {
+        "sha256_raw": "ac598d6db8663e74eccb32ae7e8d93e1ab36693dbdc059d410b297e0097a8bcc",
+        "bytes": 3246643
+      },
+      "complete_publication_transcript": {
+        "sha256_raw": "679b57f0f7b055d36b658ac821aec4c64be88e116a23504b0d8d4a34cdaaff46",
+        "bytes": 4224032
+      },
+      "model": "gpt-6.1-sol",
+      "settings": {
+        "effort": "xhigh",
+        "summary": "detailed",
+        "collaboration_mode": {
+          "mode": "default",
+          "settings": {
+            "model": "gpt-6.1-sol",
+            "reasoning_effort": "xhigh",
+            "developer_instructions": null
+          }
+        }
+      },
+      "static_cli_exit": 1,
+      "stage": "candidate_model",
+      "exception_type": "ValidationError",
+      "error": "5 validation errors for Candidate\nextends.1.locations.0.name\n  Field required [type=missing, input_value={'id': 'loc.bmu.gate', 'site': 'site.bm.castle'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nfacts.3.text\n  Field required [type=missing, input_value={'id': 'observation.bmb.h...rivation': 'authored'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nfacts.4.text\n  Field required [type=missing, input_value={'id': 'observation.bmb.g...rivation': 'authored'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nfacts.5.text\n  Field required [type=missing, input_value={'id': 'observation.bmb.c...rivation': 'authored'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nfacts.6.text\n  Field required [type=missing, input_value={'id': 'observation.bmb.c...rivation': 'authored'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing",
+      "composition": "not_reached",
+      "runtime_admission": "not_performed",
+      "source_acceptance": "rejected"
+    },
+    {
+      "trial": "run-03",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "sha256_raw": "ed5ac4d3167df5392d1bceb361f1590ee15a64668a31fad00a8d0cc0f0138946",
+          "bytes": 192097
+        },
+        "generation-report.md": {
+          "sha256_raw": "5c1a0e412dcf24339ba9498e1eda9815d80a0cfd41c1ceaf5c88f71eb47b0c26",
+          "bytes": 32150
+        }
+      },
+      "publication_sha": "25ffe3bb2a7606e259ce9445b2836c50a1706927",
+      "verify_url": "https://github.com/s-lund/tactical-engine/actions/runs/37133804974",
+      "verify_status": "completed",
+      "verify_conclusion": "success",
+      "initial_transcript": {
+        "sha256_raw": "a1ee6a33b85319eb0df5bd2cfced4a9d99717f26300caa643525d45233423592",
+        "bytes": 2698173
+      },
+      "complete_publication_transcript": {
+        "sha256_raw": "8b1de222d57048223f916c28524ed841668966aaf75758f821dfb3af754a5a56",
+        "bytes": 3296719
+      },
+      "model": "gpt-6.1-sol",
+      "settings": {
+        "effort": "xhigh",
+        "summary": "detailed",
+        "collaboration_mode": {
+          "mode": "default",
+          "settings": {
+            "model": "gpt-6.1-sol",
+            "reasoning_effort": "xhigh",
+            "developer_instructions": null
+          }
+        }
+      },
+      "static_cli_exit": 1,
+      "stage": "semantic_static",
+      "exception_type": "CandidateError",
+      "error": "Candidate validation failed:\n$.facts[3].text: text kind label must be one of ['message']\n$.facts[4].text: text kind label must be one of ['message']\n$.facts[5].text: text kind label must be one of ['message']\n$.facts[6].text: text kind label must be one of ['message']\n$.rewards[3]: reward event needs one quest or encounter owner\n$.actions[24].resolution.failure.effects[1]: combat start must be a confirmed fixed player action\n$.actions[24].resolution.failure: start_encounter must be the sole effect; no premature rewards or resolution\n$.actions[25].resolution.result.effects[0]: combat start must be a confirmed fixed player action\n$.actions[27].resolution.result.effects[0]: combat start must be a confirmed fixed player action\n$.actions[29].resolution.result.effects[0]: combat start must be a confirmed fixed player action\n$.actions[31].resolution.result.effects[0]: combat start must be a confirmed fixed player action",
+      "composition": "not_reached",
+      "runtime_admission": "not_performed",
+      "source_acceptance": "rejected"
+    },
+    {
+      "trial": "run-04",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "sha256_raw": "165141bac8f049f621eae0a0db9be9a76916bc67a7e38dc578de1141ff698528",
+          "bytes": 257475
+        },
+        "generation-report.md": {
+          "sha256_raw": "d2fd35051b99ad6e7d4a6d9d4d2bb31e04b23760e8637c46c961a0fe4922377d",
+          "bytes": 23383
+        }
+      },
+      "publication_sha": "ad8a74d9b003c74d94738adc5db30e71137b67bb",
+      "verify_url": "https://github.com/s-lund/tactical-engine/actions/runs/37137123586",
+      "verify_status": "completed",
+      "verify_conclusion": "success",
+      "initial_transcript": {
+        "sha256_raw": "68ebab9ccab5218cdac519f32af4ff5d2f491abc164934956d624aa2d1ac0af0",
+        "bytes": 4644897
+      },
+      "complete_publication_transcript": {
+        "sha256_raw": "31e32334726de671139171eb48dc6c1497cab551b1b2561612210e59a1494340",
+        "bytes": 5439426
+      },
+      "model": "gpt-6.1-sol",
+      "settings": {
+        "effort": "xhigh",
+        "summary": "detailed",
+        "collaboration_mode": {
+          "mode": "default",
+          "settings": {
+            "model": "gpt-6.1-sol",
+            "reasoning_effort": "xhigh",
+            "developer_instructions": null
+          }
+        }
+      },
+      "static_cli_exit": 1,
+      "stage": "semantic_static",
+      "exception_type": "CandidateError",
+      "error": "Candidate validation failed:\n$.rewards[3]: reward event needs one quest or encounter owner\n$.actions[28].resolution.failure.effects[1]: combat start must be a confirmed fixed player action\n$.actions[28].resolution.failure: start_encounter must be the sole effect; no premature rewards or resolution",
+      "composition": "not_reached",
+      "runtime_admission": "not_performed",
+      "source_acceptance": "rejected"
+    },
+    {
+      "trial": "run-05",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "sha256_raw": "9bfb25d3fe488e074358ba9a0bef7421ed1d678f39ca522991ae05bdae1188c3",
+          "bytes": 227238
+        },
+        "generation-report.md": {
+          "sha256_raw": "ef3f1772c700628dbe99c68d8bf51f15d37b4706328c25539b492f86ad19e273",
+          "bytes": 26081
+        }
+      },
+      "publication_sha": "15a3fc6c3885f802164da69385079dea14250cfe",
+      "verify_url": "https://github.com/s-lund/tactical-engine/actions/runs/37138038171",
+      "verify_status": "completed",
+      "verify_conclusion": "success",
+      "initial_transcript": {
+        "sha256_raw": "9d38356e21c01f506f524f83c22edce23548217ada8e4bfb1aa1b582cbf36c4d",
+        "bytes": 2713130
+      },
+      "complete_publication_transcript": {
+        "sha256_raw": "50a3b379a26caa66920b562ebe0e3f77355e678aebd7b83a3b7a15404db948c4",
+        "bytes": 3586863
+      },
+      "model": "gpt-6.1-sol",
+      "settings": {
+        "effort": "xhigh",
+        "summary": "detailed",
+        "collaboration_mode": {
+          "mode": "default",
+          "settings": {
+            "model": "gpt-6.1-sol",
+            "reasoning_effort": "xhigh",
+            "developer_instructions": null
+          }
+        }
+      },
+      "static_cli_exit": 1,
+      "stage": "semantic_static",
+      "exception_type": "CandidateError",
+      "error": "Candidate validation failed:\n$.facts[3].text: text kind label must be one of ['message']\n$.facts[4].text: text kind label must be one of ['message']\n$.facts[5].text: text kind label must be one of ['message']\n$.facts[6].text: text kind label must be one of ['message']\n$.encounters[0].noise_locations: noise location repeats the encounter location\n$.rewards[3]: reward event needs one quest or encounter owner\n$.actions[28].resolution.failure.effects[1]: combat start must be a confirmed fixed player action\n$.actions[28].resolution.failure: start_encounter must be the sole effect; no premature rewards or resolution",
+      "composition": "not_reached",
+      "runtime_admission": "not_performed",
+      "source_acceptance": "rejected"
+    }
+  ],
+  "all_five_initial_outputs_pass": false,
+  "procedure_ready": false,
+  "limitations": [
+    "Runtime JSONL does not export collaboration dispatch inputs; the approved exact prompt/input rows are preserved separately.",
+    "Coordinator reviewed tool-access reads/writes against the explicit procedural allowlist. Shared tools/filesystem are not capability isolation.",
+    "All original outputs are rejected before composition. Constructed/pinned actual dependencies do not imply successful candidate composition.",
+    "Rejection is conclusive; exhaustive independent oracle acceptance was not performed for inadmissible outputs.",
+    "Runs01–03 publication introduced upstream tracking settings contrary to the publication instructions. They were removed; whole shared config byte identity is not claimed.",
+    "Run04 initial long shell write failed before process creation (Windows error206); the subsequent Add File operations preserved the first actual raw output.",
+    "Git checkout newline conversion was detected on integration; all committed blobs matched exact initial raw bytes and those same bytes were restored to the working files without content edits.",
+    "The first dependency-pinning setup used an incorrect supplement path and failed before dependency construction/composition; its script and partial pins were retained separately."
+  ]
+}

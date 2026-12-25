@@ -1,0 +1,45 @@
+{
+  "id": "blackmarsh-bm04-v1-generator-packet",
+  "base_commit": "dd15c96cf10db775b79b7a8c5057ee85dcf085c7",
+  "content_inputs": [
+    {
+      "path": "docs/adventures/blackmarsh/OPENING.md",
+      "sha256_lf": "a2cb9c5a6a4aa0e3f3228504aeb93472fa67c2764349b1dfa1e75e75da5e2988"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/CONTRACTS.md",
+      "sha256_lf": "a16e90465206764ba90fc349a9606a21e83adabe640b2c3f4651606b12a1bad1"
+    },
+    {
+      "path": "content/text/blackmarsh_opening.yaml",
+      "sha256_lf": "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/adventures/blackmarsh/OPENING.md",
+      "sha256_lf": "a2cb9c5a6a4aa0e3f3228504aeb93472fa67c2764349b1dfa1e75e75da5e2988"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/CONTRACTS.md",
+      "sha256_lf": "a16e90465206764ba90fc349a9606a21e83adabe640b2c3f4651606b12a1bad1"
+    },
+    {
+      "path": "content/text/blackmarsh_opening.yaml",
+      "sha256_lf": "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53"
+    },
+    {
+      "path": "docs/adventure-candidates/v1.schema.json",
+      "sha256_lf": "082688c4fd87b45efd342f5272fbf07b7bde881d7ef070a312551884ad5bef14"
+    },
+    {
+      "path": "docs/adventure-candidates.md",
+      "sha256_lf": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/IMPORT_PROCEDURE.md",
+      "sha256_lf": "d54086218e374d6b84e72c9a1680b4aca29e813332314c935ad7a577558bd7ea"
+    }
+  ],
+  "isolation": "Six input files only. Oracle, prior candidates, evaluator code and tests excluded. Fresh context required for each run."
+}

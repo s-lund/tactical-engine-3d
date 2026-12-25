@@ -1,0 +1,122 @@
+{
+  "format": "district-presentation",
+  "version": 1,
+  "package_id": "blackmarsh_legacy_slice1",
+  "assets": [
+    {
+      "request": "asset.bml.background.bluff_overlook",
+      "url": "/assets/scenes/blackmarsh_legacy/bluff_overlook-v1.png"
+    },
+    {
+      "request": "asset.bml.background.gatehouse",
+      "url": "/assets/scenes/blackmarsh_legacy/conclave_gatehouse-v1.png"
+    },
+    {
+      "request": "asset.bml.background.scriptorium",
+      "url": "/assets/scenes/blackmarsh_legacy/ruined_scriptorium-v1.png"
+    },
+    {
+      "request": "asset.bml.background.sanctum",
+      "url": "/assets/scenes/blackmarsh_legacy/darkheart_sanctum-v1.png"
+    },
+    {
+      "request": "asset.bml.background.coven_shrine",
+      "url": "/assets/scenes/blackmarsh_legacy/coven_island_shrine-v1.png"
+    },
+    {
+      "request": "asset.bml.site_map.conclave",
+      "url": "/assets/scenes/blackmarsh_legacy/conclave_map-v1.png"
+    },
+    {
+      "request": "asset.bml.site_map.coven_island",
+      "url": "/assets/scenes/blackmarsh_legacy/coven_island_shrine-v1.png"
+    },
+    {
+      "request": "asset.bml.portrait.darkheart",
+      "url": "/assets/sprites/portraits/darkheart_wraith/darkheart_wraith_portrait.png"
+    },
+    {
+      "request": "asset.bml.portrait.wraith",
+      "url": "/assets/sprites/portraits/wraith/wraith_portrait.png"
+    },
+    {
+      "request": "asset.bml.portrait.coven_warlock",
+      "url": "/assets/sprites/portraits/coven_warlock/coven_warlock_portrait.png"
+    }
+  ],
+  "maps": [
+    {
+      "id": "map.bml.conclave",
+      "title_text_id": "bml.name.conclave_site",
+      "site": "site.bml.conclave",
+      "background": "asset.bml.site_map.conclave",
+      "marker_size": 9.0,
+      "aspect_ratio": 1.5,
+      "entrance": "loc.bml.bluff_overlook",
+      "nodes": [
+        {
+          "location": "loc.bml.bluff_overlook",
+          "x": 18.0,
+          "y": 76.0,
+          "image": "asset.bml.background.bluff_overlook"
+        },
+        {
+          "location": "loc.bml.gatehouse",
+          "x": 40.0,
+          "y": 60.0,
+          "image": "asset.bml.background.gatehouse"
+        },
+        {
+          "location": "loc.bml.scriptorium",
+          "x": 34.0,
+          "y": 36.0,
+          "image": "asset.bml.background.scriptorium"
+        },
+        {
+          "location": "loc.bml.barracks",
+          "x": 62.0,
+          "y": 48.0,
+          "image": "asset.bml.background.scriptorium"
+        },
+        {
+          "location": "loc.bml.sanctum",
+          "x": 76.0,
+          "y": 28.0,
+          "image": "asset.bml.background.sanctum"
+        }
+      ],
+      "edges": [
+        {"route": "route.bml.bluff_gatehouse"},
+        {"route": "route.bml.gatehouse_scriptorium"},
+        {"route": "route.bml.gatehouse_barracks"},
+        {"route": "route.bml.barracks_sanctum"}
+      ]
+    },
+    {
+      "id": "map.bml.coven_island",
+      "title_text_id": "bml.name.coven_site",
+      "site": "site.bml.coven_island",
+      "background": "asset.bml.site_map.coven_island",
+      "marker_size": 9.0,
+      "aspect_ratio": 1.5,
+      "entrance": "loc.bml.coven_landing",
+      "nodes": [
+        {
+          "location": "loc.bml.coven_landing",
+          "x": 28.0,
+          "y": 72.0,
+          "image": "asset.bml.background.coven_shrine"
+        },
+        {
+          "location": "loc.bml.coven_shrine",
+          "x": 64.0,
+          "y": 42.0,
+          "image": "asset.bml.background.coven_shrine"
+        }
+      ],
+      "edges": [
+        {"route": "route.bml.landing_shrine"}
+      ]
+    }
+  ]
+}

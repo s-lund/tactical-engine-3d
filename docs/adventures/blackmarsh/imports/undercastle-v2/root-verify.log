@@ -1,0 +1,196 @@
+
+--- Backend pytest ---
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+..............................................s....ss................... [ 66%]
+........................................................................ [ 70%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+...........................................                              [100%]
+1624 passed, 3 skipped in 498.57s (0:08:18)
+PASS: Backend pytest (500.5s)
+
+--- Reviewed text assets ---
+PASS: reviewed text assets and legacy prose inventory
+PASS: Reviewed text assets (1.7s)
+
+--- Strict adventure candidate schema ---
+PASS: candidate schema export matches typed models
+PASS: Strict adventure candidate schema (0.8s)
+
+--- Asset manifests ---
+Asset validation: PASS
+PASS: Asset manifests (0.8s)
+
+--- Directional presentation coverage ---
+Presentation coverage: PASS (22 directional identities)
+PASS: Directional presentation coverage (2.8s)
+
+--- Generated asset copies and mappings ---
+Asset generation: PASS
+PASS: Generated asset copies and mappings (1.1s)
+
+--- Full image decoding ---
+Full image decode: 842/842 passed
+PASS: Full image decoding (11.1s)
+
+--- Deterministic fixture catalog ---
+PASS: 85 demo aliases and 45 named cases
+PASS: Deterministic fixture catalog (6.9s)
+
+--- Importer rules inventory ---
+PASS: importer creature/item/ability inventory
+PASS: Importer rules inventory (0.6s)
+
+--- Source traceability: blackmarsh ---
+Coverage traceability: 143 entries; semantic review remains separate.
+review_required: Blackmarsh Blank.jpg (0 text units)
+  visual_source: Inspect the original image; no geography or text was extracted.
+review_required: Blackmarsh Map Rev 3.pdf (1 text units)
+  reader_warning: Xref table not zero-indexed. ID numbers for objects will be corrected.
+  layout_review: Inspect source layout, tables and graphics; plain text extraction does not certify their coverage.
+  no_text page 1: No text extracted; may be blank or image-only. Visual inspection required; no automatic OCR performed.
+review_required: Blackmarsh Rev 5.pdf (24 text units)
+  reader_warning: Xref table not zero-indexed. ID numbers for objects will be corrected.
+  layout_review: Inspect source layout, tables and graphics; plain text extraction does not certify their coverage.
+  sparse_text page 14: Only a small amount of text was extracted; a page number does not account for map or image content.
+review_required: Blackmarsh_Southland_Combined_Rev_1.jpg (0 text units)
+  visual_source: Inspect the original image; no geography or text was extracted.
+review_required: Blackmarsh_Ver_11.rtf (1 text units)
+  layout_review: Inspect source layout, tables and graphics; plain text extraction does not certify their coverage.
+review_required: Castle Blackmarsh Blank.jpg (0 text units)
+  visual_source: Inspect the original image; no geography or text was extracted.
+review_required: Castle Blackmarsh Rev 1.pdf (1 text units)
+  reader_warning: Xref table not zero-indexed. ID numbers for objects will be corrected.
+  layout_review: Inspect source layout, tables and graphics; plain text extraction does not certify their coverage.
+  no_text page 1: No text extracted; may be blank or image-only. Visual inspection required; no automatic OCR performed.
+text_extracted: combined_map_notes.txt (1 text units)
+Extraction only: source fidelity, rights, maps, rules conversion and playability require separate review.
+PASS: Source traceability: blackmarsh (1.3s)
+
+--- Source coverage table: blackmarsh ---
+PASS: 143 coverage rows
+PASS: Source coverage table: blackmarsh (0.5s)
+
+--- Adventure candidate v2 schema ---
+PASS: candidate v2 schema export matches typed models
+PASS: Adventure candidate v2 schema (1.0s)
+
+--- Adventure candidate v3 schema ---
+PASS: candidate v3 schema matches typed models
+PASS: Adventure candidate v3 schema (1.0s)
+
+--- Opening extension surface ---
+PASS: opening extension surface matches the registered package
+PASS: Opening extension surface (1.5s)
+
+--- Authoring freeze: blackmarsh/opening-freeze.json ---
+PASS: frozen file hashes match (UTF-8, LF normalized)
+PASS: Authoring freeze: blackmarsh/opening-freeze.json (0.8s)
+
+--- Authoring freeze: blackmarsh/undercastle-freeze.json ---
+PASS: frozen file hashes match (UTF-8, LF normalized)
+PASS: Authoring freeze: blackmarsh/undercastle-freeze.json (0.8s)
+
+--- Authoring freeze: blackmarsh/candidate-contract-freeze.json ---
+PASS: frozen file hashes match (UTF-8, LF normalized)
+PASS: Authoring freeze: blackmarsh/candidate-contract-freeze.json (0.8s)
+
+--- Authoring freeze: blackmarsh/candidate-contract-v2-freeze.json ---
+PASS: frozen file hashes match (UTF-8, LF normalized)
+PASS: Authoring freeze: blackmarsh/candidate-contract-v2-freeze.json (0.8s)
+
+--- Authoring freeze: blackmarsh/candidate-contract-v3-freeze.json ---
+PASS: frozen file hashes match (UTF-8, LF normalized)
+PASS: Authoring freeze: blackmarsh/candidate-contract-v3-freeze.json (0.8s)
+
+--- Authoring freeze: blackmarsh/undercastle-v2-freeze.json ---
+PASS: frozen file hashes match (UTF-8, LF normalized)
+PASS: Authoring freeze: blackmarsh/undercastle-v2-freeze.json (0.8s)
+
+--- Import procedure freeze: docs\adventures\blackmarsh\imports\undercastle\procedure-freeze.json ---
+PASS: frozen file hashes match (UTF-8, LF normalized)
+PASS: Import procedure freeze: docs\adventures\blackmarsh\imports\undercastle\procedure-freeze.json (0.8s)
+
+--- Import procedure freeze: docs\adventures\blackmarsh\imports\undercastle-v2\procedure-freeze.json ---
+PASS: frozen file hashes match (UTF-8, LF normalized)
+PASS: Import procedure freeze: docs\adventures\blackmarsh\imports\undercastle-v2\procedure-freeze.json (0.9s)
+
+--- Import procedure freeze: docs\adventures\blackmarsh\imports\v2\procedure-freeze.json ---
+PASS: frozen file hashes match (UTF-8, LF normalized)
+PASS: Import procedure freeze: docs\adventures\blackmarsh\imports\v2\procedure-freeze.json (0.8s)
+
+--- Capability inventory ---
+PASS: capability inventory matches 172 catalog entries
+PASS: Capability inventory (0.7s)
+
+--- C2 spell inventory ---
+PASS: 135 eligible spell rows
+PASS: C2 spell inventory (0.7s)
+
+--- Agent configuration adapters ---
+PASS: agent adapters match canonical sources
+PASS: Agent configuration adapters (0.2s)
+
+--- Fresh Next route types ---
+Generating route types...
+✓ Types generated successfully
+PASS: Fresh Next route types (0.7s)
+
+--- Frontend TypeScript ---
+PASS: Frontend TypeScript (7.4s)
+
+--- Frontend lint (zero warnings) ---
+PASS: Frontend lint (zero warnings) (12.2s)
+
+--- Compile frontend assertions ---
+PASS: Compile frontend assertions (2.1s)
+
+--- Frontend assertions: api-init.test ---
+Initialization coalescing and failed-resume assertions passed
+PASS: Frontend assertions: api-init.test (0.1s)
+
+--- Frontend assertions: api.test ---
+api search parsing ok
+PASS: Frontend assertions: api.test (0.1s)
+
+--- Frontend assertions: campaign-api.test ---
+Campaign delayed-response and restart assertions passed
+PASS: Frontend assertions: campaign-api.test (0.2s)
+
+--- Frontend assertions: occlusion.test ---
+occlusion tests ok
+PASS: Frontend assertions: occlusion.test (0.1s)
+
+--- Frontend assertions: qa-camera.test ---
+QA camera assertions passed
+PASS: Frontend assertions: qa-camera.test (0.1s)
+
+--- Frontend assertions: scores.test ---
+score assignment helpers ok
+PASS: Frontend assertions: scores.test (0.1s)
+
+--- Frontend assertions: sessionTransport.test ---
+Session transport retry/revision assertions passed
+PASS: Frontend assertions: sessionTransport.test (0.1s)
+
+--- Frontend assertions: spellMetadata.test ---
+PASS: Frontend assertions: spellMetadata.test (0.1s)
+
+Verification PASSED

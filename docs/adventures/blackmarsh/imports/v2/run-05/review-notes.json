@@ -1,0 +1,13 @@
+{
+  "primary_manual_review": "pass",
+  "method": "Primary read all 23 actions, 24 scenes, routes, locations, quests, rewards, encounter, assets and remaining entity tables against frozen source/oracle; no gameplay execution.",
+  "distinct_observations": [
+    "The charter flag is flag.bm.charter rather than flag.bm.charter_unlocked: $.flags[0], $.actions[0].resolution.result.effects[1], $.routes[2].requires consistently map the same false-initial, acceptance-only durable unlock. There is no producer clearing it after settlement.",
+    "$.actions[8..11] retain full/partial/abandoned and physical supplies delivery with independent state/reward ownership; no shared completion flag exists.",
+    "$.scenes[13..15] preserve lower observation and manual clearance across unattempted, failed and cleared rack states.",
+    "$.scenes[16..18] provide explicit fact-guarded free rereads; $.scenes[20..23] separate first inspection, free revisit and actual source/cache presence.",
+    "Interior maps are separate per room. Actual art, reveal masks and lighting remain unimplemented, as declared.",
+    "Evidence labels direct text-catalog references extracted while the same entities cite authored contract provenance. This denotes copying reviewed catalog assets, not a claim that the original Blackmarsh source supplied the new named actors or observations."
+  ],
+  "runtime_proven": false
+}

@@ -1,0 +1,60 @@
+{
+ "id": "control_water",
+ "status": "implemented",
+ "owner": "TKT-68",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:control_water",
+    "registry:c5_l4_l6:control_water_repeat",
+    "registry:c5_l4_l6:control_water_escape"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.control_water:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "control_water",
+  "asset": "assets/sprites/abilities/icons/control_water.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Concentration-bound 10-minute (100-round) effect tracked on the single backend world clock and carried between exploration and combat; transient water changes clear when Concentration ends or time expires (A1)."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_control_water.py::test_flood_standing_and_large_body_wave_with_capsize",
+   "tests/test_c5_control_water.py::test_part_water_and_redirect_flow_geometry_and_clearing",
+   "tests/test_c5_control_water.py::test_whirlpool_pull_str_save_damage_and_athletics_escape",
+   "tests/test_c5_control_water.py::test_repeat_and_switch_magic_action_without_second_slot_and_concentration_end",
+   "tests/test_c5_control_water.py::test_cancelling_the_mode_prompt_spends_nothing",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l4.py::test_exploration_cast_costs_one_slot_and_reloads",
+   "tests/test_spell_closeout_l4.py::test_control_water_floods_parts_and_switches_the_mill_water",
+   "tests/test_spell_closeout_l4.py::test_control_water_from_exploration_reloads_and_follows_the_party_into_the_fight"
+  ],
+  "reload": "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l4-spells/control_water_prompt.png and control_water.png (2026-12-21, 1600x900): offered and cast in combat from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "persistent_world_change"
+  ],
+  "note": "Scoped to authored adventure locations, routes, and combat arenas with explicit WaterGeometry; transient water changes clear when Concentration ends (A1).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

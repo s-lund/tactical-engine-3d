@@ -1,0 +1,220 @@
+schema_version: 1
+id: blackmarsh_smoking_bay_slice1
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes maritime depth, currents, light, and wreckage in present tense without deciding player feelings
+    or promoting rumors to facts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One concrete maritime detail, then the tactical or diplomatic feature that matters.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmsb.thil
+  role: character
+  characterization: Thil the Cowled, 102-year-old retired explorer overseeing Viz Club auctions and Emporium trade at Castle
+    Blackmarsh (0913).
+  voice:
+    register: Dry, exact arcane merchant.
+    cadence: Crisp appraisals, exact gold and Viz counts, polite skepticism of dockside rumors.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmsb.neptar
+  role: character
+  characterization: King Neptar (Ftr4), ruler of 86 mermen at hex 1107 mourning his son slain by the 0909 Water Elemental.
+  voice:
+    register: Solemn, ocean-deep sovereign.
+    cadence: Measured grief, clear bearings across the reef, binding gratitude for aid.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmsb.travvarn
+  role: character
+  characterization: Lord Travvarn (Ftr7, Church of Sarrath) commanding the Ochre Empire search vessel at hex 2618 with Archon
+    Devers (Clr5).
+  voice:
+    register: Lawful, iron-disciplined myrmidon.
+    cadence: Formal challenges, strict accounting of his lost expedition, measured respect for honest parley.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmsb1.title
+  kind: label
+  text: Smoking Bay — Wrecks, Maelstrom & Viz
+  context: Slice 1 arc title.
+  source: docs/adventures/blackmarsh/smoking_bay/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 3080eadebd8d36c3ca9eb60ab4138e5bfa013ff7279ee45ce722d5d0af23e970
+- id: bmsb1.site.harbor
+  kind: label
+  text: Castle Blackmarsh Harbor & Viz Club
+  context: Site title for hex 0913 Smoking Bay departure and Viz trade hub.
+  source: Blackmarsh 0913, Viz Club & Emporium (RTF L43-46, L133, L250-262).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: b0f03f7359863fbfc2aa1de5b504a5233c214fd421112dcee1ace4e82684b0f0
+- id: bmsb1.site.neptar
+  kind: label
+  text: King Neptar's Funeral Grotto
+  context: Site title for hex 1107.
+  source: Blackmarsh 1107 (RTF L284).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: e572222b89fe203f9a631c7e3bbada31fec7602b5a7457f2913513b6f5435ee9
+- id: bmsb1.site.maelstrom
+  kind: label
+  text: Western Bay Maelstrom
+  context: Site title for hex 0909.
+  source: Blackmarsh 0909 & Rumor 14 (RTF L140, L216).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 913258a6ffb8fb0d8ef1bf906d07a9ae08616d414d9a913346b9f580bef9fdcc
+- id: bmsb1.site.imperial_fleet
+  kind: label
+  text: Sunken Imperial Treasure Fleet
+  context: Site title for hex 1112.
+  source: Blackmarsh 1112 (RTF L286).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 5c534b753e215ef934aa293556b65f42115c05b13ef0e80d0038275b78ed1fc4
+- id: bmsb1.site.ochre_lagoon
+  kind: label
+  text: Sunken Ochre Expedition Lagoon
+  context: Site title for hex 1816.
+  source: Blackmarsh 1816 (RTF L355).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 17dce4ff6ebd9a01e53423c1adbf73f8a81987cda52377cbe91116fe40d52865
+- id: bmsb1.site.ochre_ship
+  kind: label
+  text: Ochre Empire Search Ship
+  context: Site title for hex 2618.
+  source: Blackmarsh 2618 & Rumor 17 (RTF L143, L404).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 872d7861371604efe767c870d6fc8cc690ee7a40297ab0a48814b0fe388148ad
+- id: bmsb1.loc.harbor_viz_club
+  kind: narration
+  speaker: narrator
+  text: Salt spray blows across John Abrams's charter quay beneath Castle Blackmarsh. Above the seawall, the gilded doors
+    of The Viz Club and Thil the Cowled's Emporium trade diving draughts, spell scrolls, and physical Viz while Lord Mazardan's
+    factor weighs offerings at 200 gp per Viz rather than the 1,000 gp whispered in dock taverns.
+  context: Exploration scene for 0913 harbor departure & Viz economy hub.
+  source: Blackmarsh 0913, Rumor 7, Viz Club (RTF L43-46, L133, L250-262).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 4eb2425b1e15f5ce7d39fc57ddf9f464a49947762fa0fc7827c6dee566598ffb
+- id: bmsb1.loc.neptar_grotto
+  kind: narration
+  speaker: narrator
+  text: Thirty-five feet below the western kelp shelf, eighty-six mermen hover in silent crescent around a coral bier. King
+    Neptar bows his scarred crest over the body of his son, slain by the great water elemental churning the maelstrom to the
+    southwest.
+  context: Exploration scene for 1107 King Neptar's Funeral.
+  source: Blackmarsh 1107 (RTF L284).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: cfc0dce68fa7e26942f4d3caa8ada1728ccce774b9a9aba88998ef45c13fc8a8
+- id: bmsb1.loc.maelstrom_0909
+  kind: narration
+  speaker: narrator
+  text: A half-mile vortex spins dark foam across western Smoking Bay, dragging splintered spars toward a shallow rubble basin
+    fifty feet down. Between surges, chests of coin and iridescent Viz gleam amid shattered keels guarded by a towering sixteen-hit-die
+    Water Elemental.
+  context: Exploration scene for 0909 Maelstrom & Water Elemental.
+  source: Blackmarsh 0909 & Rumor 14 (RTF L140, L216).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 0cbd211be8970874800ca52450aab6dce23bcbdde54768b97b30195585cd3c48
+- id: bmsb1.loc.imperial_fleet_1112
+  kind: narration
+  speaker: narrator
+  text: Twelve crumbling Bright Empire galleys rest along the sixty-foot rubble seabed, their cracked holds spilling gold,
+    adamant ingots, and wax-sealed crates of Viz. Dozens of circling sharks patrol the timbers alongside a massive twelve-hit-die
+    sea serpent coiled through the flagship ribs.
+  context: Exploration scene for 1112 Sunken Imperial Treasure Fleet.
+  source: Blackmarsh 1112 (RTF L286).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: e41b80d0383cdad41771651337ca21498e9a6d2f28a077ec265ad16b0496d52e
+- id: bmsb1.loc.ochre_lagoon_1816
+  kind: narration
+  speaker: narrator
+  text: Forty feet beneath the turquoise lagoon, an Ochre Empire scout vessel lies split across volcanic rock five years after
+    its voyage. Iron-bound bribery chests, sealed expedition stores, and a waterproof brass log-tube rest beneath prowling
+    reef scavengers.
+  context: Exploration scene for 1816 Sunken Ochre Empire Expedition.
+  source: Blackmarsh 1816 (RTF L355).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: a053e1696bf960806f165f457bca20c34a6d4e6a0c064abaf41b61e555f5cb7d
+- id: bmsb1.loc.ochre_ship_2618
+  kind: narration
+  speaker: narrator
+  text: A single dragon-prowed caravel flying Ochre Empire colors beats slowly along the outer soundings, search pennants
+    snapping in the wind. On the quarterdeck stand Lord Travvarn of the Church of Sarrath and Archon Devers, scouring the
+    coast for their missing scout ship rather than leading any invasion fleet.
+  context: Exploration scene for 2618 Ochre Empire Search Ship.
+  source: Blackmarsh 2618 & Rumor 17 (RTF L143, L404).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 434450e7df839182a8fb4662b214238deaa30acba695c0b5252a7c788243e273
+- id: bmsb1.dlg.thil_viz
+  kind: dialogue
+  speaker: actor.bmsb.thil
+  delivery:
+    intention: inform
+    emotion: dry
+    direction: Matter-of-fact appraisal behind the Emporium counter.
+  text: Physical Viz fuels a spell without burning a slot, or counts as a hundred gold toward a proper commission. As for
+    Mazardan's thousand-gold tale, his factor pays two hundred flat and not a copper more.
+  context: Thil the Cowled explaining Viz rules and Rumor 7 partial truth at 0913.
+  source: Blackmarsh Viz & Rumor 7 (RTF L43-46, L133, L256-259).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 6ecbe6478d4afd18576948872d85b192d94beb86ad26070c6c61250a5a7c0dd9
+- id: bmsb1.dlg.neptar_grief
+  kind: dialogue
+  speaker: actor.bmsb.neptar
+  delivery:
+    intention: implore
+    emotion: solemn
+    direction: Measured grief beside the coral bier beneath the kelp shelf.
+  text: My son swam too close to the western whirlpool and was crushed inside its living tide. Break that elemental at the
+    basin's eye, and every reef-spear of my hall will speak your name before the Azure King.
+  context: King Neptar speaking at 1107 funeral grotto.
+  source: Blackmarsh 1107 (RTF L284).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 88ae72eea779e6909b4b592ddb6332c96696d61241ac2abfe4a75dd94e5584a4
+- id: bmsb1.dlg.travvarn_hail
+  kind: dialogue
+  speaker: actor.bmsb.travvarn
+  delivery:
+    intention: challenge
+    emotion: stern
+    direction: Command voice hailing across open water from the quarterdeck.
+  text: Hold your oars and state your banner. We are no invasion army, whatever tavern tongues wag in Blackmarsh. Five years
+    ago our scouts vanished in these waters; if you carry word of their fate, speak plainly.
+  context: Lord Travvarn hailing from 2618 Ochre Search Ship.
+  source: Blackmarsh 2618 & Rumor 17 (RTF L143, L404).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: c42ec1ce0c91fcb75d418a4964836d4bf8323b5479bfab7da444b35630405582

@@ -1,0 +1,55 @@
+{
+ "id": "commune",
+ "status": "implemented",
+ "owner": "TKT-82",
+ "closeout": "TKT-115",
+ "grants": [
+  "paladin/oath_of_devotion@17"
+ ],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Commune requires a 1-minute (or 11-minute Ritual) casting time during exploration.",
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105); Casting Time 1 minute or Ritual per Spell Descriptions -> Commune (p. 116), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.commune:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "commune",
+  "asset": "assets/sprites/abilities/icons/commune.png"
+ },
+ "persistence": {
+  "kind": "permanent_record",
+  "note": "Independent per-caster cumulative 25% no-answer counter (last_rest_round-keyed) and Commune history persist across WorldSession snapshot reload and reset automatically on Long Rest."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_commune.py::test_commune_three_timely_questions_yes_no_unclear_and_ritual_route",
+   "tests/test_c5_commune.py::test_commune_repeat_no_answer_reload_long_rest_and_independence_from_divination",
+   "tests/test_c5_commune.py::test_commune_cleric_access_oath_grant_rejection_and_cancel",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_commune.py::test_commune_repeat_no_answer_reload_long_rest_and_independence_from_divination",
+  "playwright": "docs/visual/l5-spells/commune_prompt.png and commune.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "dm_oracle"
+  ],
+  "source": "docs/c5-l4-l6-spell-adaptations.md (A2; user-approved 2026-12-20)",
+  "note": "Explicit backend-supported authored yes/no/unclear question menu grounded in live WorldSession state; no free-form text parsing."
+ },
+ "known_deviations": []
+}

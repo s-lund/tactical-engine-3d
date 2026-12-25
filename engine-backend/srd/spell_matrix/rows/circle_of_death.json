@@ -1,0 +1,60 @@
+{
+ "id": "circle_of_death",
+ "status": "implemented",
+ "owner": "TKT-116",
+ "closeout": "TKT-116",
+ "grants": [
+  "warlock/mystic_arcanum@11"
+ ],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "warlock"
+    ],
+    "kind": "arcanum_only",
+    "reason": "Pact Magic slots stop at level 5; a level 6 Warlock spell is reachable only through Mystic Arcanum (class level 11).",
+    "srd": "Warlock Features table and Level 11: Mystic Arcanum (p. 75), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:circle_of_death",
+    "registry:l4_l6_area"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat-only in the shipped contract: srd.c5_l4_l6_spells.L4_L6_EXPLORATION_SPELLS lists the 12 exploration consumers and no out-of-combat effect is modelled for this spell. Confirmed at the level 6 closeout (TKT-116)."
+  }
+ },
+ "presentation": {
+  "icon": "circle_of_death",
+  "asset": "assets/sprites/abilities/icons/circle_of_death.png"
+ },
+ "persistence": {
+  "kind": "instant",
+  "note": "Selection and spent slots survive the end of the fight and a snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l4_l6_spells.py::test_l6_circle_of_death_8d8_necrotic",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l6.py::test_mystic_arcanum_casts_once_per_long_rest_without_a_pact_slot",
+   "tests/test_spell_closeout_l6.py::test_previews_match_the_cast"
+  ],
+  "reload": "tests/test_spell_closeout_l6.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ circle_of_death_prompt.png and circle_of_death.png (in combat); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

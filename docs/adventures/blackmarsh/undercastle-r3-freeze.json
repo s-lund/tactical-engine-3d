@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "blackmarsh-undercastle-r3",
+  "frozen_at": "2026-09-29T04:31:00.771980+00:00",
+  "scope": "BM17 package blackmarsh_undercastle@3: run-01 plus the recorded study-side statue erratum, its text supplement and the shared player bindings (part of the @2 and @3 fingerprints). The run-01 import and BM13 evidence stay under their own freezes.",
+  "files": [
+    {
+      "path": "docs/adventures/blackmarsh/undercastle-r3/candidate.yaml",
+      "sha256_lf": "1ef80cca92d8dc0a752a8ed72271a6acb926580727e13580e828406fc958b2ac"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/undercastle-r3/ERRATUM.md",
+      "sha256_lf": "ff102538b95d05227e8e28853c1328051fc0641e8c0e9f1b8d0a588a0418e94b"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/undercastle-r3/run-01-to-r3.patch",
+      "sha256_lf": "5e8e544df07b3490b96573c8595fcdafadcb0ab7a558959673f18eb56900d545"
+    },
+    {
+      "path": "content/text/supplements/blackmarsh_undercastle-r3.yaml",
+      "sha256_lf": "fdff7e662a86ebb7c83053ac979f03e293adcd257def100b04e6eef2fd503b76"
+    },
+    {
+      "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle.bindings.json",
+      "sha256_lf": "019d9d678480213a3b1e4f492acdf898048109937237915ebb4e2bca81511390"
+    }
+  ]
+}

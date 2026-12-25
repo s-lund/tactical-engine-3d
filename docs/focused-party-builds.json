@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "scope": "F1 reproducible build contract; F2-F5 bounded paths and journeys delivered; F6 release gate remains open; see docs/f5-journeys.md for limits",
+  "rules": "rules/SRD_CC_v5.2.pdf",
+  "license": "NOTICE",
+  "party_name": "Focused quartet",
+  "members": [
+    {
+      "draft": {
+        "name": "Ada", "class_id": "fighter", "species_id": "human", "size": "medium",
+        "background_id": "soldier", "score_method": "point_buy",
+        "scores": {"strength": 15, "dexterity": 14, "constitution": 13, "intelligence": 8, "wisdom": 10, "charisma": 12},
+        "background_asi": {"mode": "plus2_plus1", "plus2": "strength", "plus1": "constitution"},
+        "class_skills": ["perception", "survival"], "languages": ["common", "dwarvish", "goblin"],
+        "class_equipment": "A", "background_equipment": "A", "fighting_style": "defense",
+        "mastery_weapons": ["greatsword", "shortbow", "javelin"]
+      },
+      "subclass": "champion",
+      "advancement": {
+        "2": {"choices": {}},
+        "3": {"choices": {}},
+        "4": {"choices": {"ability_score_improvement": ["Strength +2"], "mastery_add": ["flail"]}}
+      }
+    },
+    {
+      "draft": {
+        "name": "Ember", "class_id": "sorcerer", "species_id": "human", "size": "medium",
+        "background_id": "criminal", "score_method": "point_buy",
+        "scores": {"strength": 10, "dexterity": 13, "constitution": 14, "intelligence": 8, "wisdom": 12, "charisma": 15},
+        "background_asi": {"mode": "plus2_plus1", "plus2": "constitution", "plus1": "dexterity"},
+        "class_skills": ["arcana", "persuasion"], "languages": ["common", "draconic", "elvish"],
+        "class_equipment": "A", "background_equipment": "A", "mastery_weapons": [],
+        "cantrips": ["fire_bolt", "ray_of_frost", "shocking_grasp", "sorcerous_burst"],
+        "prepared": ["magic_missile", "shield"]
+      },
+      "subclass": "draconic_sorcery",
+      "advancement": {
+        "2": {"choices": {"metamagic": ["empowered", "quickened"]}, "spells": {
+          "cantrips": ["fire_bolt", "ray_of_frost", "shocking_grasp", "sorcerous_burst"],
+          "prepared": ["magic_missile", "shield", "mage_armor", "burning_hands"]}},
+        "3": {"choices": {}, "spells": {
+          "cantrips": ["fire_bolt", "ray_of_frost", "shocking_grasp", "sorcerous_burst"],
+          "prepared": ["magic_missile", "shield", "mage_armor", "burning_hands", "web", "misty_step"]}},
+        "4": {"choices": {"ability_score_improvement": ["Charisma +2"]}, "spells": {
+          "cantrips": ["fire_bolt", "ray_of_frost", "shocking_grasp", "sorcerous_burst", "acid_splash"],
+          "prepared": ["magic_missile", "shield", "mage_armor", "burning_hands", "web", "misty_step", "mirror_image"]}}
+      }
+    },
+    {
+      "draft": {
+        "name": "Dawn", "class_id": "cleric", "species_id": "human", "size": "medium",
+        "background_id": "soldier", "score_method": "point_buy",
+        "scores": {"strength": 12, "dexterity": 14, "constitution": 13, "intelligence": 10, "wisdom": 15, "charisma": 8},
+        "background_asi": {"mode": "plus2_plus1", "plus2": "constitution", "plus1": "strength"},
+        "class_skills": ["insight", "religion"], "languages": ["common", "dwarvish", "elvish"],
+        "class_equipment": "A", "background_equipment": "A", "divine_order": "protector", "mastery_weapons": [],
+        "cantrips": ["guidance", "sacred_flame", "spare_the_dying"],
+        "prepared": ["bless", "cure_wounds", "healing_word", "guiding_bolt"]
+      },
+      "subclass": "life_domain",
+      "advancement": {
+        "2": {"choices": {}, "spells": {
+          "cantrips": ["guidance", "sacred_flame", "spare_the_dying"],
+          "prepared": ["bless", "cure_wounds", "healing_word", "guiding_bolt", "shield_of_faith"]}},
+        "3": {"choices": {}, "spells": {
+          "cantrips": ["guidance", "sacred_flame", "spare_the_dying"],
+          "prepared": ["healing_word", "guiding_bolt", "shield_of_faith", "hold_person", "spiritual_weapon", "protection_from_evil_and_good"]}},
+        "4": {"choices": {"ability_score_improvement": ["Wisdom +2"]}, "spells": {
+          "cantrips": ["guidance", "sacred_flame", "spare_the_dying", "thaumaturgy"],
+          "prepared": ["healing_word", "guiding_bolt", "shield_of_faith", "hold_person", "spiritual_weapon", "protection_from_evil_and_good", "protection_from_poison"]}}
+      }
+    },
+    {
+      "draft": {
+        "name": "Shade", "class_id": "rogue", "species_id": "human", "size": "medium",
+        "background_id": "criminal", "score_method": "point_buy",
+        "scores": {"strength": 12, "dexterity": 15, "constitution": 13, "intelligence": 14, "wisdom": 10, "charisma": 8},
+        "background_asi": {"mode": "plus2_plus1", "plus2": "dexterity", "plus1": "constitution"},
+        "class_skills": ["acrobatics", "investigation", "insight", "deception"],
+        "expertise_skills": ["stealth", "sleight_of_hand"],
+        "languages": ["common", "dwarvish", "elvish"], "rogue_language": "goblin",
+        "class_equipment": "A", "background_equipment": "A", "mastery_weapons": ["shortsword", "dagger"]
+      },
+      "subclass": "thief",
+      "advancement": {
+        "2": {"choices": {}},
+        "3": {"choices": {}},
+        "4": {"choices": {"ability_score_improvement": ["Dexterity +2"]}}
+      }
+    }
+  ],
+  "retained_spell_limits": {
+    "thaumaturgy": "Presentation-only fourth Cleric cantrip at L4; no story adjudication (W4).",
+    "command": "F3 implements the five commands; Drop retains owner-only weapon retrieval and the W7 hand abstraction.",
+    "alter_self": "F3 natural weapons, authored swimming and appearance presets; NPC reactions, broader underwater/story utility and arbitrary appearance art remain deferred."
+  }
+}

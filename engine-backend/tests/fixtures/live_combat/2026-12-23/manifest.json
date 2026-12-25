@@ -1,0 +1,4670 @@
+{
+ "bundles": {
+  "district": {
+   "before": {
+    "arcs": {
+     "active_arc": "none",
+     "active_combat": null,
+     "at_castle_hub": false,
+     "available_arcs": [
+      {
+       "active": false,
+       "arc": "borders",
+       "id": "blackmarsh_borders_slice1",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_borders",
+        "params": {
+         "slice": "slice1"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        5,
+        7
+       ],
+       "map_url": "/assets/scenes/blackmarsh_borders/borders_region_map-v1.png",
+       "slice": "slice1",
+       "started": false,
+       "subtitle": "Blackoak Castle, Muncaester Troll Caravan, Fishing Island Signals & Inuacus Keep",
+       "title": "Rangers & Disputed Borders \u2014 Slice 1 (0407 / 0702 / 0912 / 1113)"
+      },
+      {
+       "active": false,
+       "arc": "borders",
+       "id": "blackmarsh_borders_slice2",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_borders",
+        "params": {
+         "slice": "slice2"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        6,
+        7
+       ],
+       "map_url": "/assets/scenes/blackmarsh_borders/wizards_ooze_keep-v1.png",
+       "slice": "slice2",
+       "started": false,
+       "subtitle": "Ruined Wizard's Keep (Oozes), Sigrun's 3-Stage March & Jorvik Politics",
+       "title": "Rangers & Disputed Borders \u2014 Slice 2 (0309 / 0107 / 1316)"
+      },
+      {
+       "active": false,
+       "arc": "legacy",
+       "id": "blackmarsh_legacy_slice1",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_legacy",
+        "params": {},
+        "type": "regional_arc"
+       },
+       "level_band": [
+        5,
+        8
+       ],
+       "map_url": "/assets/scenes/blackmarsh_legacy/conclave_map-v1.png",
+       "slice": "slice1",
+       "started": false,
+       "subtitle": "Sun-Shutter Tactics, Undead Garrison, Coven Pact & Rumor 13",
+       "title": "Atacyl's Legacy (0918 Conclave & 1214 Coven)"
+      },
+      {
+       "active": false,
+       "arc": "raven",
+       "id": "blackmarsh_raven_slice1",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_raven",
+        "params": {
+         "slice": "slice1"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        6,
+        8
+       ],
+       "map_url": "/assets/scenes/blackmarsh_raven/raven_region_map-v1.png",
+       "slice": "slice1",
+       "started": false,
+       "subtitle": "Bedewald's Wessex Keep, Rinisar's Camp & Five-Headed Marsh Hydra",
+       "title": "Raven Pressure & Resistance \u2014 Slice 1 (1602 / 1905 / 1701)"
+      },
+      {
+       "active": false,
+       "arc": "raven",
+       "id": "blackmarsh_raven_slice2",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_raven",
+        "params": {
+         "slice": "slice2"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        8,
+        10
+       ],
+       "map_url": "/assets/scenes/blackmarsh_raven/raven_hq_map-v1.png",
+       "slice": "slice2",
+       "started": false,
+       "subtitle": "Bateater & Bloodcrusher Orcs, Tribute Place & Autarch Elana's Sanctuary",
+       "title": "Raven Pressure & Resistance \u2014 Slice 2 (1911 / 2109 / 2207 / 1807)"
+      },
+      {
+       "active": false,
+       "arc": "vasan",
+       "id": "blackmarsh_vasan_slice1",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_vasan",
+        "params": {
+         "slice": "slice1"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        6,
+        8
+       ],
+       "map_url": "/assets/scenes/blackmarsh_vasan/vasan_coast_map-v1.png",
+       "slice": "slice1",
+       "started": false,
+       "subtitle": "Ysby, Tavis's Shrine, Kostbera's Omens, the Giant-Crab Shoals & Egil Longhair's Sunrise Raid",
+       "title": "Vasan Coast \u2014 Slice 1 (2411 / 1515 / 2707 / 2706 / 2015 / 1406)"
+      },
+      {
+       "active": false,
+       "arc": "vasan",
+       "id": "blackmarsh_vasan_slice2",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_vasan",
+        "params": {
+         "slice": "slice2"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        8,
+        10
+       ],
+       "map_url": "/assets/scenes/blackmarsh_vasan/taldane_hall-v1.png",
+       "slice": "slice2",
+       "started": false,
+       "subtitle": "King Ragnar's Lost Signet, Daretop's Failing Chief, Chief Yngvar's Holmgang & the Thingstead",
+       "title": "Vasan Succession \u2014 Slice 2 (2505 / 2509 / 2704 / 0913)"
+      },
+      {
+       "active": false,
+       "arc": "smoking_bay",
+       "id": "blackmarsh_smoking_bay_slice1",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_smoking_bay",
+        "params": {
+         "slice": "slice1"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        8,
+        10
+       ],
+       "map_url": "/assets/scenes/blackmarsh_smoking_bay/smoking_bay_chart-v1.png",
+       "slice": "slice1",
+       "started": false,
+       "subtitle": "Maelstrom Water Elemental, King Neptar's Funeral, Imperial Wreck Fleet & Ochre Search Ship",
+       "title": "Smoking Bay \u2014 Slice 1 (0909 / 1107 / 1112 / 1816 / 2618)"
+      },
+      {
+       "active": false,
+       "arc": "smoking_bay",
+       "id": "blackmarsh_smoking_bay_slice2",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_smoking_bay",
+        "params": {
+         "slice": "slice2"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        10,
+        12
+       ],
+       "map_url": "/assets/scenes/blackmarsh_smoking_bay/azure_grottos_2416-v1.png",
+       "slice": "slice2",
+       "started": false,
+       "subtitle": "Moonlit Mermaid Viz, Six Submerged Pillars, Azure King's Grottos, Crystalline Skeleton & Dragon Turtle",
+       "title": "Smoking Bay \u2014 Slice 2 (2114 / 2410 / 2416 / 2714 / 1914)"
+      }
+     ],
+     "borders": null,
+     "castle_location": "loc.bm.landing",
+     "hub_hooks": [],
+     "legacy": null,
+     "party_max_level": 3,
+     "party_min_level": 3,
+     "raven": null,
+     "smoking_bay": null,
+     "vasan": null
+    },
+    "combat": null,
+    "party": [
+     {
+      "record": {
+       "advancement_feats": {},
+       "art_prompt": "",
+       "background_asi": {
+        "mode": "plus2_plus1",
+        "plus1": "dexterity",
+        "plus2": "strength"
+       },
+       "background_id": "soldier",
+       "carried": [
+        {
+         "id": "chain_mail",
+         "name": "Chain Mail",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "greatsword",
+         "name": "Greatsword",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "flail",
+         "name": "Flail",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "javelin",
+         "name": "Javelin",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "dungeoneers_pack",
+         "name": "Dungeoneer's Pack",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "spear",
+         "name": "Spear",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "shortbow",
+         "name": "Shortbow",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "arrows",
+         "name": "Arrows",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "gaming_set",
+         "name": "Gaming Set",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "healers_kit",
+         "name": "Healer's Kit",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "quiver",
+         "name": "Quiver",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "travelers_clothes",
+         "name": "Traveler's Clothes",
+         "qty": 1,
+         "quality": null
+        }
+       ],
+       "charisma": 12,
+       "class_id": "fighter",
+       "class_level": 3,
+       "constitution": 13,
+       "dexterity": 15,
+       "divine_order": "",
+       "draconic_hp_levels": 0,
+       "equipped": {
+        "active_set": 0,
+        "armor": "chain_mail",
+        "belt": null,
+        "boots": null,
+        "cloak": null,
+        "hands": null,
+        "head": null,
+        "neck": null,
+        "ring_left": null,
+        "ring_right": null,
+        "shield": false,
+        "weapon": "greatsword",
+        "weapon_sets": [
+         {
+          "main_hand": "greatsword",
+          "off_hand": null
+         },
+         {
+          "main_hand": null,
+          "off_hand": null
+         }
+        ]
+       },
+       "expertise_skills": [],
+       "fighting_style": "defense",
+       "gold_gp": 100,
+       "granted_abilities": [
+        "second_wind"
+       ],
+       "hp": 28,
+       "hp_max": 28,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h1",
+       "intelligence": 8,
+       "keen_senses_skill": null,
+       "kind": "fighter",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "level_choices": {},
+       "level_four_feat": "",
+       "light_state": {
+        "supplies_checked": true
+       },
+       "lineage": null,
+       "loadout_id": "sandbox_fighter_defense",
+       "lore_skills": [],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "mastery_weapons": [
+        "greatsword",
+        "club",
+        "javelin"
+       ],
+       "metamagic_choices": [],
+       "name": "Ada",
+       "origin_feat": "savage_attacker",
+       "primal_order": "",
+       "rogue_language": "",
+       "schema_version": 1,
+       "score_method": "class_array",
+       "size": "medium",
+       "skills": [
+        "athletics",
+        "intimidation",
+        "acrobatics",
+        "animal_handling",
+        "perception"
+       ],
+       "species_id": "human",
+       "spell_selection": {
+        "cantrips": [],
+        "land": [],
+        "prepared": [],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 1,
+       "stash": [],
+       "strength": 17,
+       "style_choice_level": 0,
+       "subclass": "champion",
+       "tools": [
+        "gaming_set"
+       ],
+       "wisdom": 10,
+       "xp": 900
+      },
+      "resources": [
+       {
+        "label": "HP",
+        "value": "28 / 28"
+       },
+       {
+        "label": "XP",
+        "value": "900"
+       },
+       {
+        "label": "Hit Point Dice",
+        "value": "3 / 3"
+       },
+       {
+        "label": "Second Wind",
+        "value": "2 / 2"
+       },
+       {
+        "label": "Action Surge",
+        "value": "1 / 1"
+       }
+      ],
+      "unit": {
+       "action_available": true,
+       "advancement_feats": {},
+       "aim_speed_locked": false,
+       "area_effects": [],
+       "armor_category": "heavy",
+       "armor_class": 17,
+       "attack_bonus": 5,
+       "attack_kind": "melee",
+       "attack_name": "Greatsword",
+       "attacked_this_turn": [],
+       "bonus_available": true,
+       "bystander": false,
+       "carried_light": {},
+       "carried_weapon_ids": [
+        "greatsword",
+        "flail",
+        "javelin",
+        "spear",
+        "shortbow"
+       ],
+       "charisma": 12,
+       "class_kit": "fighter",
+       "class_level": 3,
+       "command_turn": false,
+       "concealed": false,
+       "concentrating_ability": "",
+       "concentration_rounds_left": 0,
+       "concentration_target_ids": [],
+       "condition_immunities": [],
+       "conditions": [],
+       "constitution": 13,
+       "controller": "player",
+       "cover_degree": null,
+       "creature_type": "humanoid",
+       "damage_dice": 2,
+       "damage_die": 6,
+       "damage_immunities": [],
+       "damage_modifier": 3,
+       "damage_resistances": [],
+       "damage_type": "slashing",
+       "damage_vulnerabilities": [],
+       "darkvision_feet": 0,
+       "dead": false,
+       "death_cause": "unknown",
+       "death_failures": 0,
+       "death_round": null,
+       "death_successes": 0,
+       "dexterity": 15,
+       "divine_order": "",
+       "draconic_hp_levels": 0,
+       "dragging": false,
+       "dropped_held_items": [],
+       "dropped_weapon": false,
+       "dropped_weapon_at": null,
+       "effects": [],
+       "equipment_managed": true,
+       "equipped_weapon_id": "greatsword",
+       "expertise_skills": [],
+       "extended_concentration": false,
+       "extra_action": false,
+       "facing": "N",
+       "feature_uses": {
+        "action_surge": 1,
+        "heroic_inspiration": 1,
+        "second_wind": 2,
+        "w7_stealth_disadv": 1
+       },
+       "fighting_style": "defense",
+       "flight_altitude_feet": 0,
+       "footprint_h": 1,
+       "footprint_w": 1,
+       "free_hands": 0,
+       "frightened_of": "",
+       "granted_abilities": [
+        "second_wind",
+        "action_surge",
+        "tactical_mind"
+       ],
+       "guidance_skill": "",
+       "guiding_bolt_advantage_sides": 0,
+       "guiding_bolt_source_id": "",
+       "hit_dice_spent": 0,
+       "hover_z": 0,
+       "hp": 28,
+       "hp_max": 28,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h1",
+       "intelligence": 8,
+       "interaction_tools": false,
+       "kind": "fighter",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "last_weapon_hit_id": "",
+       "level_choices": {
+        "species_id": "human"
+       },
+       "level_four_feat": "",
+       "leveled_spell_this_turn": false,
+       "light_extra_ready": false,
+       "loadout_id": "sandbox_fighter_defense",
+       "lore_skills": [],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "managed_conditions": [],
+       "mastery_marks": [],
+       "mastery_rest_pending": false,
+       "mastery_used": [],
+       "mastery_weapons": [
+        "greatsword",
+        "club",
+        "javelin"
+       ],
+       "melee_attack": 5,
+       "melee_damage": 3,
+       "melee_defense": 17,
+       "metamagic_cast": {},
+       "metamagic_choices": [],
+       "metamagic_readied": "",
+       "moved_this_turn": false,
+       "movement_max": 6.0,
+       "movement_mode": "ground",
+       "movement_remaining": 6.0,
+       "name": "Ada",
+       "object_burning": false,
+       "object_damageable": false,
+       "object_flammable": false,
+       "object_magical": false,
+       "object_unsecured": false,
+       "offhand_profile": {},
+       "origin_feat": "savage_attacker",
+       "pending_command": {},
+       "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+       },
+       "primal_order": "",
+       "proficiency_bonus": 2,
+       "projectile_asset": null,
+       "projectile_style": null,
+       "range_feet": 5,
+       "reaction_available": true,
+       "recoverable_gear": [],
+       "recovery_rounds": 0,
+       "revealed_to": [],
+       "rogue_language": "",
+       "sacred_weapon": {},
+       "save_advantages": [],
+       "senses": [],
+       "size": "medium",
+       "skills": [
+        "athletics",
+        "intimidation",
+        "acrobatics",
+        "animal_handling",
+        "perception"
+       ],
+       "sleeps": true,
+       "sorcerous_restoration_used": false,
+       "speed_feet": 30,
+       "spell_choice_revision": 0,
+       "spell_modifiers": {},
+       "spell_rest_pending": false,
+       "spell_selection": {
+        "cantrips": [],
+        "land": [],
+        "prepared": [],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 1,
+       "spell_slots_1": 0,
+       "spell_slots_1_max": 0,
+       "spell_slots_2": 0,
+       "spell_slots_2_max": 0,
+       "spell_slots_3": 0,
+       "spell_slots_3_max": 0,
+       "spell_slots_4": 0,
+       "spell_slots_4_max": 0,
+       "spell_slots_5": 0,
+       "spell_slots_5_max": 0,
+       "spell_slots_6": 0,
+       "spell_slots_6_max": 0,
+       "spellcasting_ability": "",
+       "spiritual_weapon_x": null,
+       "spiritual_weapon_y": null,
+       "stable": false,
+       "status_sources": [],
+       "steady_aim": false,
+       "stealth_dc": null,
+       "strength": 17,
+       "style_choice_level": 0,
+       "subclass": "champion",
+       "submerged": false,
+       "surrendered": false,
+       "temp_hp": 0,
+       "timed_condition_sources": {},
+       "timed_conditions": {},
+       "timed_spell_modifiers": {},
+       "tools": [
+        "gaming_set"
+       ],
+       "weapon_properties": [
+        "two_handed"
+       ],
+       "wild_shape_backup": {},
+       "wisdom": 10
+      }
+     },
+     {
+      "record": {
+       "advancement_feats": {},
+       "art_prompt": "",
+       "background_asi": {
+        "mode": "plus2_plus1",
+        "plus1": "intelligence",
+        "plus2": "constitution"
+       },
+       "background_id": "sage",
+       "carried": [
+        {
+         "id": "dagger",
+         "name": "Dagger",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "quarterstaff",
+         "name": "Quarterstaff",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "robe",
+         "name": "Robe",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "spellbook",
+         "name": "Spellbook",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "quarterstaff",
+         "name": "Quarterstaff",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "calligraphers_supplies",
+         "name": "Calligrapher's Supplies",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "book_history",
+         "name": "History Book",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "parchment",
+         "name": "Parchment",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "robe",
+         "name": "Robe",
+         "qty": 1,
+         "quality": null
+        }
+       ],
+       "charisma": 10,
+       "class_id": "wizard",
+       "class_level": 3,
+       "constitution": 15,
+       "dexterity": 12,
+       "divine_order": "",
+       "draconic_hp_levels": 0,
+       "equipped": {
+        "active_set": 0,
+        "armor": null,
+        "belt": null,
+        "boots": null,
+        "cloak": null,
+        "hands": null,
+        "head": null,
+        "neck": null,
+        "ring_left": null,
+        "ring_right": null,
+        "shield": false,
+        "weapon": "dagger",
+        "weapon_sets": [
+         {
+          "main_hand": "dagger",
+          "off_hand": null
+         },
+         {
+          "main_hand": null,
+          "off_hand": null
+         }
+        ]
+       },
+       "expertise_skills": [],
+       "fighting_style": "",
+       "gold_gp": 0,
+       "granted_abilities": [
+        "fire_bolt",
+        "light",
+        "mage_hand",
+        "mage_armor",
+        "magic_missile",
+        "sleep",
+        "thunderwave",
+        "arcane_recovery",
+        "acid_splash",
+        "chill_touch",
+        "charm_person"
+       ],
+       "hp": 17,
+       "hp_max": 17,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h2",
+       "intelligence": 16,
+       "keen_senses_skill": null,
+       "kind": "mage",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "level_choices": {},
+       "level_four_feat": "",
+       "light_state": {
+        "supplies_checked": true
+       },
+       "lineage": null,
+       "loadout_id": "sandbox_wizard",
+       "lore_skills": [],
+       "magic_initiate": [
+        {
+         "ability": "intelligence",
+         "cantrips": [
+          "acid_splash",
+          "chill_touch"
+         ],
+         "level_1_spell": "charm_person",
+         "spell_list": "wizard"
+        }
+       ],
+       "magic_missile_split": true,
+       "magical_discoveries": [],
+       "mastery_weapons": [],
+       "metamagic_choices": [],
+       "name": "Ember",
+       "origin_feat": "magic_initiate_wizard",
+       "primal_order": "",
+       "rogue_language": "",
+       "schema_version": 1,
+       "score_method": "class_array",
+       "size": "medium",
+       "skills": [
+        "arcana",
+        "history",
+        "insight",
+        "investigation",
+        "perception"
+       ],
+       "species_id": "human",
+       "spell_selection": {
+        "cantrips": [
+         "fire_bolt",
+         "light",
+         "mage_hand"
+        ],
+        "land": [],
+        "prepared": [
+         "mage_armor",
+         "magic_missile",
+         "sleep",
+         "thunderwave",
+         "alarm",
+         "burning_hands"
+        ],
+        "savant": [
+         "acid_arrow",
+         "continual_flame"
+        ],
+        "spellbook": [
+         "mage_armor",
+         "magic_missile",
+         "sleep",
+         "thunderwave",
+         "alarm",
+         "burning_hands",
+         "chromatic_orb",
+         "color_spray",
+         "comprehend_languages",
+         "detect_magic"
+        ],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 3,
+       "stash": [],
+       "strength": 8,
+       "style_choice_level": 0,
+       "subclass": "evoker",
+       "tools": [
+        "calligraphers_supplies"
+       ],
+       "wisdom": 14,
+       "xp": 900
+      },
+      "resources": [
+       {
+        "label": "HP",
+        "value": "17 / 17"
+       },
+       {
+        "label": "XP",
+        "value": "900"
+       },
+       {
+        "label": "Hit Point Dice",
+        "value": "3 / 3"
+       },
+       {
+        "label": "Level 1 spell slots",
+        "value": "4 / 4"
+       },
+       {
+        "label": "Level 2 spell slots",
+        "value": "2 / 2"
+       },
+       {
+        "label": "Magic Initiate Wizard Free",
+        "value": "1 / 1"
+       }
+      ],
+      "unit": {
+       "action_available": true,
+       "advancement_feats": {},
+       "aim_speed_locked": false,
+       "area_effects": [],
+       "armor_category": "none",
+       "armor_class": 11,
+       "attack_bonus": 3,
+       "attack_kind": "melee",
+       "attack_name": "Dagger",
+       "attacked_this_turn": [],
+       "bonus_available": true,
+       "bystander": false,
+       "carried_light": {},
+       "carried_weapon_ids": [
+        "dagger",
+        "quarterstaff",
+        "quarterstaff"
+       ],
+       "charisma": 10,
+       "class_kit": "wizard",
+       "class_level": 3,
+       "command_turn": false,
+       "concealed": false,
+       "concentrating_ability": "",
+       "concentration_rounds_left": 0,
+       "concentration_target_ids": [],
+       "condition_immunities": [],
+       "conditions": [],
+       "constitution": 15,
+       "controller": "player",
+       "cover_degree": null,
+       "creature_type": "humanoid",
+       "damage_dice": 1,
+       "damage_die": 4,
+       "damage_immunities": [],
+       "damage_modifier": 1,
+       "damage_resistances": [],
+       "damage_type": "piercing",
+       "damage_vulnerabilities": [],
+       "darkvision_feet": 0,
+       "dead": false,
+       "death_cause": "unknown",
+       "death_failures": 0,
+       "death_round": null,
+       "death_successes": 0,
+       "dexterity": 12,
+       "divine_order": "",
+       "draconic_hp_levels": 0,
+       "dragging": false,
+       "dropped_held_items": [],
+       "dropped_weapon": false,
+       "dropped_weapon_at": null,
+       "effects": [],
+       "equipment_managed": true,
+       "equipped_weapon_id": "dagger",
+       "expertise_skills": [],
+       "extended_concentration": false,
+       "extra_action": false,
+       "facing": "N",
+       "feature_uses": {
+        "heroic_inspiration": 1,
+        "magic_initiate_wizard_free": 1
+       },
+       "fighting_style": "",
+       "flight_altitude_feet": 0,
+       "footprint_h": 1,
+       "footprint_w": 1,
+       "free_hands": 1,
+       "frightened_of": "",
+       "granted_abilities": [
+        "fire_bolt",
+        "light",
+        "mage_hand",
+        "mage_armor",
+        "magic_missile",
+        "sleep",
+        "thunderwave",
+        "alarm",
+        "burning_hands",
+        "arcane_recovery",
+        "scholar",
+        "acid_splash",
+        "chill_touch",
+        "charm_person"
+       ],
+       "guidance_skill": "",
+       "guiding_bolt_advantage_sides": 0,
+       "guiding_bolt_source_id": "",
+       "hit_dice_spent": 0,
+       "hover_z": 0,
+       "hp": 17,
+       "hp_max": 17,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h2",
+       "intelligence": 16,
+       "interaction_tools": false,
+       "kind": "mage",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "last_weapon_hit_id": "",
+       "level_choices": {
+        "species_id": "human"
+       },
+       "level_four_feat": "",
+       "leveled_spell_this_turn": false,
+       "light_extra_ready": false,
+       "loadout_id": "sandbox_wizard",
+       "lore_skills": [],
+       "magic_missile_split": true,
+       "magical_discoveries": [],
+       "managed_conditions": [],
+       "mastery_marks": [],
+       "mastery_rest_pending": false,
+       "mastery_used": [],
+       "mastery_weapons": [],
+       "melee_attack": 3,
+       "melee_damage": 1,
+       "melee_defense": 11,
+       "metamagic_cast": {},
+       "metamagic_choices": [],
+       "metamagic_readied": "",
+       "moved_this_turn": false,
+       "movement_max": 6.0,
+       "movement_mode": "ground",
+       "movement_remaining": 6.0,
+       "name": "Ember",
+       "object_burning": false,
+       "object_damageable": false,
+       "object_flammable": false,
+       "object_magical": false,
+       "object_unsecured": false,
+       "offhand_profile": {},
+       "origin_feat": "magic_initiate_wizard",
+       "pending_command": {},
+       "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+       },
+       "primal_order": "",
+       "proficiency_bonus": 2,
+       "projectile_asset": null,
+       "projectile_style": null,
+       "range_feet": 5,
+       "reaction_available": true,
+       "recoverable_gear": [],
+       "recovery_rounds": 0,
+       "revealed_to": [],
+       "rogue_language": "",
+       "sacred_weapon": {},
+       "save_advantages": [],
+       "senses": [],
+       "size": "medium",
+       "skills": [
+        "arcana",
+        "history",
+        "insight",
+        "investigation",
+        "perception"
+       ],
+       "sleeps": true,
+       "sorcerous_restoration_used": false,
+       "speed_feet": 30,
+       "spell_choice_revision": 0,
+       "spell_modifiers": {
+        "magic_initiate": {
+         "grants": [
+          {
+           "ability": "intelligence",
+           "cantrips": [
+            "acid_splash",
+            "chill_touch"
+           ],
+           "level_1_spell": "charm_person",
+           "spell_list": "wizard"
+          }
+         ]
+        }
+       },
+       "spell_rest_pending": false,
+       "spell_selection": {
+        "cantrips": [
+         "fire_bolt",
+         "light",
+         "mage_hand"
+        ],
+        "land": [],
+        "prepared": [
+         "mage_armor",
+         "magic_missile",
+         "sleep",
+         "thunderwave",
+         "alarm",
+         "burning_hands"
+        ],
+        "savant": [
+         "acid_arrow",
+         "continual_flame"
+        ],
+        "spellbook": [
+         "mage_armor",
+         "magic_missile",
+         "sleep",
+         "thunderwave",
+         "alarm",
+         "burning_hands",
+         "chromatic_orb",
+         "color_spray",
+         "comprehend_languages",
+         "detect_magic"
+        ],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 3,
+       "spell_slots_1": 4,
+       "spell_slots_1_max": 4,
+       "spell_slots_2": 2,
+       "spell_slots_2_max": 2,
+       "spell_slots_3": 0,
+       "spell_slots_3_max": 0,
+       "spell_slots_4": 0,
+       "spell_slots_4_max": 0,
+       "spell_slots_5": 0,
+       "spell_slots_5_max": 0,
+       "spell_slots_6": 0,
+       "spell_slots_6_max": 0,
+       "spellcasting_ability": "intelligence",
+       "spiritual_weapon_x": null,
+       "spiritual_weapon_y": null,
+       "stable": false,
+       "status_sources": [],
+       "steady_aim": false,
+       "stealth_dc": null,
+       "strength": 8,
+       "style_choice_level": 0,
+       "subclass": "evoker",
+       "submerged": false,
+       "surrendered": false,
+       "temp_hp": 0,
+       "timed_condition_sources": {},
+       "timed_conditions": {},
+       "timed_spell_modifiers": {},
+       "tools": [
+        "calligraphers_supplies"
+       ],
+       "weapon_properties": [
+        "finesse",
+        "light"
+       ],
+       "wild_shape_backup": {},
+       "wisdom": 14
+      }
+     },
+     {
+      "record": {
+       "advancement_feats": {},
+       "art_prompt": "",
+       "background_asi": {
+        "mode": "plus2_plus1",
+        "plus1": "wisdom",
+        "plus2": "intelligence"
+       },
+       "background_id": "acolyte",
+       "carried": [
+        {
+         "id": "chain_shirt",
+         "name": "Chain Shirt",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "shield",
+         "name": "Shield",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "mace",
+         "name": "Mace",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "holy_symbol",
+         "name": "Holy Symbol",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "priests_pack",
+         "name": "Priest's Pack",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "calligraphers_supplies",
+         "name": "Calligrapher's Supplies",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "book_prayers",
+         "name": "Prayer Book",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "holy_symbol",
+         "name": "Holy Symbol",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "parchment",
+         "name": "Parchment",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "robe",
+         "name": "Robe",
+         "qty": 1,
+         "quality": null
+        }
+       ],
+       "charisma": 12,
+       "class_id": "cleric",
+       "class_level": 3,
+       "constitution": 13,
+       "dexterity": 8,
+       "divine_order": "protector",
+       "draconic_hp_levels": 0,
+       "equipped": {
+        "active_set": 0,
+        "armor": "chain_shirt",
+        "belt": null,
+        "boots": null,
+        "cloak": null,
+        "hands": null,
+        "head": null,
+        "neck": null,
+        "ring_left": null,
+        "ring_right": null,
+        "shield": true,
+        "weapon": "mace",
+        "weapon_sets": [
+         {
+          "main_hand": "mace",
+          "off_hand": "shield"
+         },
+         {
+          "main_hand": null,
+          "off_hand": null
+         }
+        ]
+       },
+       "expertise_skills": [],
+       "fighting_style": "",
+       "gold_gp": 0,
+       "granted_abilities": [
+        "sacred_flame",
+        "guidance",
+        "thaumaturgy",
+        "bless",
+        "cure_wounds",
+        "guiding_bolt",
+        "shield_of_faith",
+        "light",
+        "mending",
+        "detect_magic"
+       ],
+       "hp": 21,
+       "hp_max": 21,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h3",
+       "intelligence": 12,
+       "keen_senses_skill": null,
+       "kind": "cleric",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "level_choices": {},
+       "level_four_feat": "",
+       "light_state": {
+        "supplies_checked": true
+       },
+       "lineage": null,
+       "loadout_id": "sandbox_cleric_protector",
+       "lore_skills": [],
+       "magic_initiate": [
+        {
+         "ability": "wisdom",
+         "cantrips": [
+          "light",
+          "mending"
+         ],
+         "level_1_spell": "detect_magic",
+         "spell_list": "cleric"
+        }
+       ],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "mastery_weapons": [],
+       "metamagic_choices": [],
+       "name": "Dawn",
+       "origin_feat": "magic_initiate_cleric",
+       "primal_order": "",
+       "rogue_language": "",
+       "schema_version": 1,
+       "score_method": "class_array",
+       "size": "medium",
+       "skills": [
+        "insight",
+        "religion",
+        "history",
+        "medicine",
+        "perception"
+       ],
+       "species_id": "human",
+       "spell_selection": {
+        "cantrips": [
+         "sacred_flame",
+         "guidance",
+         "thaumaturgy"
+        ],
+        "land": [],
+        "prepared": [
+         "guiding_bolt",
+         "shield_of_faith",
+         "protection_from_evil_and_good",
+         "augury",
+         "blindness_deafness",
+         "continual_flame"
+        ],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 3,
+       "stash": [],
+       "strength": 14,
+       "style_choice_level": 0,
+       "subclass": "life_domain",
+       "tools": [
+        "calligraphers_supplies"
+       ],
+       "wisdom": 16,
+       "xp": 900
+      },
+      "resources": [
+       {
+        "label": "HP",
+        "value": "21 / 21"
+       },
+       {
+        "label": "XP",
+        "value": "900"
+       },
+       {
+        "label": "Hit Point Dice",
+        "value": "3 / 3"
+       },
+       {
+        "label": "Level 1 spell slots",
+        "value": "4 / 4"
+       },
+       {
+        "label": "Level 2 spell slots",
+        "value": "2 / 2"
+       },
+       {
+        "label": "Channel Divinity",
+        "value": "2 / 2"
+       },
+       {
+        "label": "Magic Initiate Cleric Free",
+        "value": "1 / 1"
+       }
+      ],
+      "unit": {
+       "action_available": true,
+       "advancement_feats": {},
+       "aim_speed_locked": false,
+       "area_effects": [],
+       "armor_category": "medium",
+       "armor_class": 14,
+       "attack_bonus": 4,
+       "attack_kind": "melee",
+       "attack_name": "Mace",
+       "attacked_this_turn": [],
+       "bonus_available": true,
+       "bystander": false,
+       "carried_light": {},
+       "carried_weapon_ids": [
+        "mace"
+       ],
+       "charisma": 12,
+       "class_kit": "cleric",
+       "class_level": 3,
+       "command_turn": false,
+       "concealed": false,
+       "concentrating_ability": "",
+       "concentration_rounds_left": 0,
+       "concentration_target_ids": [],
+       "condition_immunities": [],
+       "conditions": [],
+       "constitution": 13,
+       "controller": "player",
+       "cover_degree": null,
+       "creature_type": "humanoid",
+       "damage_dice": 1,
+       "damage_die": 6,
+       "damage_immunities": [],
+       "damage_modifier": 2,
+       "damage_resistances": [],
+       "damage_type": "bludgeoning",
+       "damage_vulnerabilities": [],
+       "darkvision_feet": 0,
+       "dead": false,
+       "death_cause": "unknown",
+       "death_failures": 0,
+       "death_round": null,
+       "death_successes": 0,
+       "dexterity": 8,
+       "divine_order": "protector",
+       "draconic_hp_levels": 0,
+       "dragging": false,
+       "dropped_held_items": [],
+       "dropped_weapon": false,
+       "dropped_weapon_at": null,
+       "effects": [],
+       "equipment_managed": true,
+       "equipped_weapon_id": "mace",
+       "expertise_skills": [],
+       "extended_concentration": false,
+       "extra_action": false,
+       "facing": "N",
+       "feature_uses": {
+        "channel_divinity": 2,
+        "heroic_inspiration": 1,
+        "magic_initiate_cleric_free": 1
+       },
+       "fighting_style": "",
+       "flight_altitude_feet": 0,
+       "footprint_h": 1,
+       "footprint_w": 1,
+       "free_hands": 0,
+       "frightened_of": "",
+       "granted_abilities": [
+        "sacred_flame",
+        "guidance",
+        "thaumaturgy",
+        "guiding_bolt",
+        "shield_of_faith",
+        "protection_from_evil_and_good",
+        "augury",
+        "blindness_deafness",
+        "continual_flame",
+        "aid",
+        "bless",
+        "cure_wounds",
+        "lesser_restoration",
+        "divine_spark_heal",
+        "divine_spark_harm",
+        "turn_undead",
+        "light",
+        "mending",
+        "detect_magic"
+       ],
+       "guidance_skill": "",
+       "guiding_bolt_advantage_sides": 0,
+       "guiding_bolt_source_id": "",
+       "hit_dice_spent": 0,
+       "hover_z": 0,
+       "hp": 21,
+       "hp_max": 21,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h3",
+       "intelligence": 12,
+       "interaction_tools": false,
+       "kind": "cleric",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "last_weapon_hit_id": "",
+       "level_choices": {
+        "species_id": "human"
+       },
+       "level_four_feat": "",
+       "leveled_spell_this_turn": false,
+       "light_extra_ready": false,
+       "loadout_id": "sandbox_cleric_protector",
+       "lore_skills": [],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "managed_conditions": [],
+       "mastery_marks": [],
+       "mastery_rest_pending": false,
+       "mastery_used": [],
+       "mastery_weapons": [],
+       "melee_attack": 4,
+       "melee_damage": 2,
+       "melee_defense": 14,
+       "metamagic_cast": {},
+       "metamagic_choices": [],
+       "metamagic_readied": "",
+       "moved_this_turn": false,
+       "movement_max": 6.0,
+       "movement_mode": "ground",
+       "movement_remaining": 6.0,
+       "name": "Dawn",
+       "object_burning": false,
+       "object_damageable": false,
+       "object_flammable": false,
+       "object_magical": false,
+       "object_unsecured": false,
+       "offhand_profile": {},
+       "origin_feat": "magic_initiate_cleric",
+       "pending_command": {},
+       "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+       },
+       "primal_order": "",
+       "proficiency_bonus": 2,
+       "projectile_asset": null,
+       "projectile_style": null,
+       "range_feet": 5,
+       "reaction_available": true,
+       "recoverable_gear": [],
+       "recovery_rounds": 0,
+       "revealed_to": [],
+       "rogue_language": "",
+       "sacred_weapon": {},
+       "save_advantages": [],
+       "senses": [],
+       "size": "medium",
+       "skills": [
+        "insight",
+        "religion",
+        "history",
+        "medicine",
+        "perception"
+       ],
+       "sleeps": true,
+       "sorcerous_restoration_used": false,
+       "speed_feet": 30,
+       "spell_choice_revision": 0,
+       "spell_modifiers": {
+        "magic_initiate": {
+         "grants": [
+          {
+           "ability": "wisdom",
+           "cantrips": [
+            "light",
+            "mending"
+           ],
+           "level_1_spell": "detect_magic",
+           "spell_list": "cleric"
+          }
+         ]
+        }
+       },
+       "spell_rest_pending": false,
+       "spell_selection": {
+        "cantrips": [
+         "sacred_flame",
+         "guidance",
+         "thaumaturgy"
+        ],
+        "land": [],
+        "prepared": [
+         "guiding_bolt",
+         "shield_of_faith",
+         "protection_from_evil_and_good",
+         "augury",
+         "blindness_deafness",
+         "continual_flame"
+        ],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 3,
+       "spell_slots_1": 4,
+       "spell_slots_1_max": 4,
+       "spell_slots_2": 2,
+       "spell_slots_2_max": 2,
+       "spell_slots_3": 0,
+       "spell_slots_3_max": 0,
+       "spell_slots_4": 0,
+       "spell_slots_4_max": 0,
+       "spell_slots_5": 0,
+       "spell_slots_5_max": 0,
+       "spell_slots_6": 0,
+       "spell_slots_6_max": 0,
+       "spellcasting_ability": "wisdom",
+       "spiritual_weapon_x": null,
+       "spiritual_weapon_y": null,
+       "stable": false,
+       "status_sources": [],
+       "steady_aim": false,
+       "stealth_dc": null,
+       "strength": 14,
+       "style_choice_level": 0,
+       "subclass": "life_domain",
+       "submerged": false,
+       "surrendered": false,
+       "temp_hp": 0,
+       "timed_condition_sources": {},
+       "timed_conditions": {},
+       "timed_spell_modifiers": {},
+       "tools": [
+        "calligraphers_supplies"
+       ],
+       "weapon_properties": [],
+       "wild_shape_backup": {},
+       "wisdom": 16
+      }
+     },
+     {
+      "record": {
+       "advancement_feats": {},
+       "art_prompt": "",
+       "background_asi": {
+        "mode": "plus2_plus1",
+        "plus1": "constitution",
+        "plus2": "dexterity"
+       },
+       "background_id": "criminal",
+       "carried": [
+        {
+         "id": "leather",
+         "name": "Leather Armor",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "shortsword",
+         "name": "Shortsword",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "dagger",
+         "name": "Dagger",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "longbow",
+         "name": "Longbow",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "thieves_tools",
+         "name": "Thieves' Tools",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "burglars_pack",
+         "name": "Burglar's Pack",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "dagger",
+         "name": "Dagger",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "dagger",
+         "name": "Dagger",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "thieves_tools",
+         "name": "Thieves' Tools",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "crowbar",
+         "name": "Crowbar",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "pouch",
+         "name": "Pouch",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "travelers_clothes",
+         "name": "Traveler's Clothes",
+         "qty": 1,
+         "quality": null
+        }
+       ],
+       "charisma": 8,
+       "class_id": "rogue",
+       "class_level": 3,
+       "constitution": 14,
+       "dexterity": 17,
+       "divine_order": "",
+       "draconic_hp_levels": 0,
+       "equipped": {
+        "active_set": 0,
+        "armor": "leather",
+        "belt": null,
+        "boots": null,
+        "cloak": null,
+        "hands": null,
+        "head": null,
+        "neck": null,
+        "ring_left": null,
+        "ring_right": null,
+        "shield": false,
+        "weapon": "shortsword",
+        "weapon_sets": [
+         {
+          "main_hand": "shortsword",
+          "off_hand": null
+         },
+         {
+          "main_hand": null,
+          "off_hand": null
+         }
+        ]
+       },
+       "expertise_skills": [
+        "stealth",
+        "sleight_of_hand"
+       ],
+       "fighting_style": "",
+       "gold_gp": 0,
+       "granted_abilities": [],
+       "hp": 21,
+       "hp_max": 21,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h4",
+       "intelligence": 14,
+       "keen_senses_skill": null,
+       "kind": "elf_rogue",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish",
+        "thieves_cant"
+       ],
+       "level_choices": {},
+       "level_four_feat": "",
+       "light_state": {
+        "supplies_checked": true
+       },
+       "lineage": null,
+       "loadout_id": "sandbox_rogue",
+       "lore_skills": [],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "mastery_weapons": [
+        "shortsword",
+        "club"
+       ],
+       "metamagic_choices": [],
+       "name": "Shade",
+       "origin_feat": "alert",
+       "primal_order": "",
+       "rogue_language": "",
+       "schema_version": 1,
+       "score_method": "class_array",
+       "size": "medium",
+       "skills": [
+        "sleight_of_hand",
+        "stealth",
+        "acrobatics",
+        "athletics",
+        "deception",
+        "insight",
+        "perception"
+       ],
+       "species_id": "human",
+       "spell_selection": {
+        "cantrips": [],
+        "land": [],
+        "prepared": [],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 1,
+       "stash": [],
+       "strength": 12,
+       "style_choice_level": 0,
+       "subclass": "thief",
+       "tools": [
+        "thieves_tools"
+       ],
+       "wisdom": 10,
+       "xp": 900
+      },
+      "resources": [
+       {
+        "label": "HP",
+        "value": "21 / 21"
+       },
+       {
+        "label": "XP",
+        "value": "900"
+       },
+       {
+        "label": "Hit Point Dice",
+        "value": "3 / 3"
+       }
+      ],
+      "unit": {
+       "action_available": true,
+       "advancement_feats": {},
+       "aim_speed_locked": false,
+       "area_effects": [],
+       "armor_category": "light",
+       "armor_class": 14,
+       "attack_bonus": 5,
+       "attack_kind": "melee",
+       "attack_name": "Shortsword",
+       "attacked_this_turn": [],
+       "bonus_available": true,
+       "bystander": false,
+       "carried_light": {},
+       "carried_weapon_ids": [
+        "shortsword",
+        "dagger",
+        "longbow",
+        "dagger",
+        "dagger"
+       ],
+       "charisma": 8,
+       "class_kit": "rogue",
+       "class_level": 3,
+       "command_turn": false,
+       "concealed": false,
+       "concentrating_ability": "",
+       "concentration_rounds_left": 0,
+       "concentration_target_ids": [],
+       "condition_immunities": [],
+       "conditions": [],
+       "constitution": 14,
+       "controller": "player",
+       "cover_degree": null,
+       "creature_type": "humanoid",
+       "damage_dice": 1,
+       "damage_die": 6,
+       "damage_immunities": [],
+       "damage_modifier": 3,
+       "damage_resistances": [],
+       "damage_type": "piercing",
+       "damage_vulnerabilities": [],
+       "darkvision_feet": 0,
+       "dead": false,
+       "death_cause": "unknown",
+       "death_failures": 0,
+       "death_round": null,
+       "death_successes": 0,
+       "dexterity": 17,
+       "divine_order": "",
+       "draconic_hp_levels": 0,
+       "dragging": false,
+       "dropped_held_items": [],
+       "dropped_weapon": false,
+       "dropped_weapon_at": null,
+       "effects": [],
+       "equipment_managed": true,
+       "equipped_weapon_id": "shortsword",
+       "expertise_skills": [
+        "stealth",
+        "sleight_of_hand"
+       ],
+       "extended_concentration": false,
+       "extra_action": false,
+       "facing": "N",
+       "feature_uses": {
+        "heroic_inspiration": 1
+       },
+       "fighting_style": "",
+       "flight_altitude_feet": 0,
+       "footprint_h": 1,
+       "footprint_w": 1,
+       "free_hands": 1,
+       "frightened_of": "",
+       "granted_abilities": [
+        "cunning_action",
+        "cunning_action_disengage"
+       ],
+       "guidance_skill": "",
+       "guiding_bolt_advantage_sides": 0,
+       "guiding_bolt_source_id": "",
+       "hit_dice_spent": 0,
+       "hover_z": 0,
+       "hp": 21,
+       "hp_max": 21,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h4",
+       "intelligence": 14,
+       "interaction_tools": true,
+       "kind": "elf_rogue",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish",
+        "thieves_cant"
+       ],
+       "last_weapon_hit_id": "",
+       "level_choices": {
+        "species_id": "human"
+       },
+       "level_four_feat": "",
+       "leveled_spell_this_turn": false,
+       "light_extra_ready": false,
+       "loadout_id": "sandbox_rogue",
+       "lore_skills": [],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "managed_conditions": [],
+       "mastery_marks": [],
+       "mastery_rest_pending": false,
+       "mastery_used": [],
+       "mastery_weapons": [
+        "shortsword",
+        "club"
+       ],
+       "melee_attack": 5,
+       "melee_damage": 3,
+       "melee_defense": 14,
+       "metamagic_cast": {},
+       "metamagic_choices": [],
+       "metamagic_readied": "",
+       "moved_this_turn": false,
+       "movement_max": 6.0,
+       "movement_mode": "ground",
+       "movement_remaining": 6.0,
+       "name": "Shade",
+       "object_burning": false,
+       "object_damageable": false,
+       "object_flammable": false,
+       "object_magical": false,
+       "object_unsecured": false,
+       "offhand_profile": {},
+       "origin_feat": "alert",
+       "pending_command": {},
+       "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+       },
+       "primal_order": "",
+       "proficiency_bonus": 2,
+       "projectile_asset": null,
+       "projectile_style": null,
+       "range_feet": 5,
+       "reaction_available": true,
+       "recoverable_gear": [],
+       "recovery_rounds": 0,
+       "revealed_to": [],
+       "rogue_language": "",
+       "sacred_weapon": {},
+       "save_advantages": [],
+       "senses": [],
+       "size": "medium",
+       "skills": [
+        "sleight_of_hand",
+        "stealth",
+        "acrobatics",
+        "athletics",
+        "deception",
+        "insight",
+        "perception"
+       ],
+       "sleeps": true,
+       "sorcerous_restoration_used": false,
+       "speed_feet": 30,
+       "spell_choice_revision": 0,
+       "spell_modifiers": {},
+       "spell_rest_pending": false,
+       "spell_selection": {
+        "cantrips": [],
+        "land": [],
+        "prepared": [],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 1,
+       "spell_slots_1": 0,
+       "spell_slots_1_max": 0,
+       "spell_slots_2": 0,
+       "spell_slots_2_max": 0,
+       "spell_slots_3": 0,
+       "spell_slots_3_max": 0,
+       "spell_slots_4": 0,
+       "spell_slots_4_max": 0,
+       "spell_slots_5": 0,
+       "spell_slots_5_max": 0,
+       "spell_slots_6": 0,
+       "spell_slots_6_max": 0,
+       "spellcasting_ability": "",
+       "spiritual_weapon_x": null,
+       "spiritual_weapon_y": null,
+       "stable": false,
+       "status_sources": [],
+       "steady_aim": false,
+       "stealth_dc": null,
+       "strength": 12,
+       "style_choice_level": 0,
+       "subclass": "thief",
+       "submerged": false,
+       "surrendered": false,
+       "temp_hp": 0,
+       "timed_condition_sources": {},
+       "timed_conditions": {},
+       "timed_spell_modifiers": {},
+       "tools": [
+        "thieves_tools"
+       ],
+       "weapon_properties": [
+        "finesse",
+        "light"
+       ],
+       "wild_shape_backup": {},
+       "wisdom": 10
+      }
+     }
+    ],
+    "revision": 5,
+    "view": {
+     "accept_defeat": null,
+     "actions": [],
+     "containers": [],
+     "currency_gp": 100,
+     "description": {
+      "id": "bm.landing.description",
+      "text": "The landing stones run up to a worn path beneath the tower. Above, empty windows break the curve of the wall. A small boat lies pulled clear of the water beside the path."
+     },
+     "dialogue_actor": null,
+     "document": null,
+     "documents": [],
+     "elapsed_rounds": 7220,
+     "exits": [
+      {
+       "confirmation": null,
+       "destination": "loc.bm.harbor",
+       "duration_rounds": 7200,
+       "id": "route.bm.charter",
+       "label": {
+        "id": "bm.choice.return",
+        "text": "Return to Castle Blackmarsh \u2014 half a day, free"
+       }
+      }
+     ],
+     "location": "loc.bm.landing",
+     "messages": [],
+     "mode": "explore",
+     "name": {
+      "id": "bm.name.landing",
+      "text": "Lighthouse landing"
+     },
+     "paragraphs": [],
+     "pending_check": null,
+     "quests": [
+      {
+       "id": "quest.bm.survey",
+       "objective": {
+        "id": "bm.objective.survey",
+        "text": "Record the landing, beacon room and accessible lower passage; report to Mara."
+       },
+       "progress": [
+        {
+         "done": false,
+         "id": "exterior",
+         "text": {
+          "id": "bm.name.landing",
+          "text": "Lighthouse landing"
+         }
+        },
+        {
+         "done": false,
+         "id": "beacon",
+         "text": {
+          "id": "bm.name.beacon",
+          "text": "Beacon room"
+         }
+        },
+        {
+         "done": false,
+         "id": "lower",
+         "text": {
+          "id": "bm.name.lower",
+          "text": "Lower vestibule"
+         }
+        }
+       ],
+       "status": "active",
+       "terminal": false,
+       "title": {
+        "id": "bm.quest.survey",
+        "text": "Survey the Lanis lighthouse"
+       }
+      },
+      {
+       "id": "quest.bm.supplies",
+       "objective": {
+        "id": "bm.objective.supplies",
+        "text": "Bring the marked repair bundle to Mara at the temple."
+       },
+       "progress": [
+        {
+         "done": false,
+         "id": "delivered",
+         "text": {
+          "id": "bm.objective.supplies",
+          "text": "Bring the marked repair bundle to Mara at the temple."
+         }
+        }
+       ],
+       "status": "active",
+       "terminal": false,
+       "title": {
+        "id": "bm.quest.supplies",
+        "text": "Return the temple supplies"
+       }
+      }
+     ],
+     "revision": 5,
+     "shop": null,
+     "speakers": [
+      "actor.bm.tavin"
+     ]
+    }
+   },
+   "cid": "ac8baf64-38fd-4340-82cc-ad711542aa72",
+   "digest": "96657def4060800d343a6e09974694696871366346ec41d599e74c6d5f47af19",
+   "facts": {
+    "decision": false,
+    "gold": 100,
+    "hp": {
+     "Ada": 28,
+     "Bera": 0,
+     "Dawn": 21,
+     "Ember": 17,
+     "Shade": 21,
+     "Tavin": 11
+    },
+    "playback": "combat",
+    "revision": 12,
+    "round": 1,
+    "slots": {
+     "Dawn": [
+      4,
+      2,
+      0,
+      0
+     ],
+     "Ember": [
+      3,
+      2,
+      0,
+      0
+     ]
+    },
+    "xp": [
+     900,
+     900,
+     900,
+     900
+    ]
+   },
+   "files": {
+    "district/campaign_manual_saves.sqlite3": "e8a89f597257550691223f906345e45b33a8e2e9cd89efd30dba20854bb75f28",
+    "district/campaigns.sqlite3": "a9d1953f9934ea28e8e7707a2f54c0741a85af19130316b598531b4687421934"
+   },
+   "save": "25bc178d-9259-4c75-9513-cac87b7a3c6b"
+  },
+  "regional": {
+   "before": {
+    "arcs": {
+     "active_arc": "smoking_bay",
+     "active_combat": null,
+     "at_castle_hub": true,
+     "available_arcs": [
+      {
+       "active": false,
+       "arc": "borders",
+       "id": "blackmarsh_borders_slice1",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_borders",
+        "params": {
+         "slice": "slice1"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        5,
+        7
+       ],
+       "map_url": "/assets/scenes/blackmarsh_borders/borders_region_map-v1.png",
+       "slice": "slice1",
+       "started": false,
+       "subtitle": "Blackoak Castle, Muncaester Troll Caravan, Fishing Island Signals & Inuacus Keep",
+       "title": "Rangers & Disputed Borders \u2014 Slice 1 (0407 / 0702 / 0912 / 1113)"
+      },
+      {
+       "active": false,
+       "arc": "borders",
+       "id": "blackmarsh_borders_slice2",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_borders",
+        "params": {
+         "slice": "slice2"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        6,
+        7
+       ],
+       "map_url": "/assets/scenes/blackmarsh_borders/wizards_ooze_keep-v1.png",
+       "slice": "slice2",
+       "started": false,
+       "subtitle": "Ruined Wizard's Keep (Oozes), Sigrun's 3-Stage March & Jorvik Politics",
+       "title": "Rangers & Disputed Borders \u2014 Slice 2 (0309 / 0107 / 1316)"
+      },
+      {
+       "active": false,
+       "arc": "legacy",
+       "id": "blackmarsh_legacy_slice1",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_legacy",
+        "params": {},
+        "type": "regional_arc"
+       },
+       "level_band": [
+        5,
+        8
+       ],
+       "map_url": "/assets/scenes/blackmarsh_legacy/conclave_map-v1.png",
+       "slice": "slice1",
+       "started": false,
+       "subtitle": "Sun-Shutter Tactics, Undead Garrison, Coven Pact & Rumor 13",
+       "title": "Atacyl's Legacy (0918 Conclave & 1214 Coven)"
+      },
+      {
+       "active": false,
+       "arc": "raven",
+       "id": "blackmarsh_raven_slice1",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_raven",
+        "params": {
+         "slice": "slice1"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        6,
+        8
+       ],
+       "map_url": "/assets/scenes/blackmarsh_raven/raven_region_map-v1.png",
+       "slice": "slice1",
+       "started": false,
+       "subtitle": "Bedewald's Wessex Keep, Rinisar's Camp & Five-Headed Marsh Hydra",
+       "title": "Raven Pressure & Resistance \u2014 Slice 1 (1602 / 1905 / 1701)"
+      },
+      {
+       "active": false,
+       "arc": "raven",
+       "id": "blackmarsh_raven_slice2",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_raven",
+        "params": {
+         "slice": "slice2"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        8,
+        10
+       ],
+       "map_url": "/assets/scenes/blackmarsh_raven/raven_hq_map-v1.png",
+       "slice": "slice2",
+       "started": false,
+       "subtitle": "Bateater & Bloodcrusher Orcs, Tribute Place & Autarch Elana's Sanctuary",
+       "title": "Raven Pressure & Resistance \u2014 Slice 2 (1911 / 2109 / 2207 / 1807)"
+      },
+      {
+       "active": false,
+       "arc": "vasan",
+       "id": "blackmarsh_vasan_slice1",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_vasan",
+        "params": {
+         "slice": "slice1"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        6,
+        8
+       ],
+       "map_url": "/assets/scenes/blackmarsh_vasan/vasan_coast_map-v1.png",
+       "slice": "slice1",
+       "started": false,
+       "subtitle": "Ysby, Tavis's Shrine, Kostbera's Omens, the Giant-Crab Shoals & Egil Longhair's Sunrise Raid",
+       "title": "Vasan Coast \u2014 Slice 1 (2411 / 1515 / 2707 / 2706 / 2015 / 1406)"
+      },
+      {
+       "active": false,
+       "arc": "vasan",
+       "id": "blackmarsh_vasan_slice2",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_vasan",
+        "params": {
+         "slice": "slice2"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        8,
+        10
+       ],
+       "map_url": "/assets/scenes/blackmarsh_vasan/taldane_hall-v1.png",
+       "slice": "slice2",
+       "started": false,
+       "subtitle": "King Ragnar's Lost Signet, Daretop's Failing Chief, Chief Yngvar's Holmgang & the Thingstead",
+       "title": "Vasan Succession \u2014 Slice 2 (2505 / 2509 / 2704 / 0913)"
+      },
+      {
+       "active": true,
+       "arc": "smoking_bay",
+       "id": "blackmarsh_smoking_bay_slice1",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_smoking_bay",
+        "params": {
+         "slice": "slice1"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        8,
+        10
+       ],
+       "map_url": "/assets/scenes/blackmarsh_smoking_bay/smoking_bay_chart-v1.png",
+       "slice": "slice1",
+       "started": true,
+       "subtitle": "Maelstrom Water Elemental, King Neptar's Funeral, Imperial Wreck Fleet & Ochre Search Ship",
+       "title": "Smoking Bay \u2014 Slice 1 (0909 / 1107 / 1112 / 1816 / 2618)"
+      },
+      {
+       "active": false,
+       "arc": "smoking_bay",
+       "id": "blackmarsh_smoking_bay_slice2",
+       "launch_intent": {
+        "arc": "hub",
+        "method": "enter_smoking_bay",
+        "params": {
+         "slice": "slice2"
+        },
+        "type": "regional_arc"
+       },
+       "level_band": [
+        10,
+        12
+       ],
+       "map_url": "/assets/scenes/blackmarsh_smoking_bay/azure_grottos_2416-v1.png",
+       "slice": "slice2",
+       "started": false,
+       "subtitle": "Moonlit Mermaid Viz, Six Submerged Pillars, Azure King's Grottos, Crystalline Skeleton & Dragon Turtle",
+       "title": "Smoking Bay \u2014 Slice 2 (2114 / 2410 / 2416 / 2714 / 1914)"
+      }
+     ],
+     "borders": null,
+     "castle_location": "loc.bm.harbor",
+     "hub_hooks": [],
+     "legacy": null,
+     "party_max_level": 8,
+     "party_min_level": 8,
+     "raven": null,
+     "smoking_bay": {
+      "actions": [
+       {
+        "arc": "smoking_bay",
+        "category": "action",
+        "detail": "Live SRD 5.2 Underwater Combat: Whelm, Freeze (-20 ft on Cold), Fire Resistance & Impeded Weapons.",
+        "enabled": true,
+        "id": "sb:0909:fight",
+        "label": "Dive into the 0909 Maelstrom \u2014 Battle 16-HD Water Elemental (Underwater 3D Combat)",
+        "method": "start_tactical_combat",
+        "params": {
+         "encounter_id": "encounter.bmsb.0909_maelstrom"
+        },
+        "reason": null,
+        "variant": "combat"
+       },
+       {
+        "arc": "smoking_bay",
+        "category": "action",
+        "detail": "Requires King Neptar's bearings (1107) or 2410 Tier 2 Pillar calming (4/6 Viz).",
+        "enabled": true,
+        "id": "sb:0909:stealth",
+        "label": "Ride Calmed Bearings to Salvage Seabed Basin (+900 gp, +6 Viz)",
+        "method": "resolve_maelstrom_stealth",
+        "params": {},
+        "reason": null,
+        "variant": "primary"
+       },
+       {
+        "arc": "smoking_bay",
+        "category": "rest",
+        "detail": null,
+        "enabled": true,
+        "id": "sb:rest:short",
+        "label": "Short Rest Aboard Vessel (1 hr)",
+        "method": "short_rest",
+        "params": {},
+        "reason": null,
+        "variant": "default"
+       },
+       {
+        "arc": "smoking_bay",
+        "category": "rest",
+        "detail": null,
+        "enabled": true,
+        "id": "sb:rest:long",
+        "label": "Long Rest at Safe Anchorage (8 hr)",
+        "method": "long_rest",
+        "params": {},
+        "reason": null,
+        "variant": "default"
+       }
+      ],
+      "campaign_day": 1,
+      "clocks": [
+       {
+        "clock_id": "clock.bm.2618.ochre_search",
+        "deadline_rounds": 201600,
+        "elapsed_rounds": 0,
+        "label": "2618 Ochre Search Ship Patrol",
+        "max_stages": 1,
+        "stage": 0,
+        "stages_fired": [],
+        "status": "dormant"
+       },
+       {
+        "clock_id": "clock.bm.2714.crystalline_rebuild",
+        "deadline_rounds": 403200,
+        "elapsed_rounds": 0,
+        "label": "2714 Crystalline Skeleton Reconstruction",
+        "max_stages": 2,
+        "stage": 0,
+        "stages_fired": [],
+        "status": "dormant"
+       }
+      ],
+      "days_until_full_moon": 3,
+      "depth_feet": 50,
+      "description": "A half-mile vortex spins dark foam across western Smoking Bay, dragging splintered spars toward a shallow rubble basin fifty feet down. Between surges, chests of coin and iridescent Viz gleam amid shattered keels guarded by a towering sixteen-hit-die Water Elemental.",
+      "dive_warnings": [
+       "Rough water / Maelstrom surge: creatures without a Swim Speed, Freedom of Movement, or calmed currents face DC 15 Strength (Athletics) checks."
+      ],
+      "elapsed_rounds": 6000,
+      "factions": [
+       {
+        "faction_id": "faction.bm.azure_court",
+        "known": true,
+        "leader": "Azure King & Sapphire Enchantress",
+        "name": "Azure King's Merfolk Court",
+        "price_multiplier": 0.9,
+        "reputation": 20,
+        "tier": "cordial"
+       },
+       {
+        "faction_id": "faction.bm.ochre_empire",
+        "known": false,
+        "leader": "Lord Travvarn & Archon Devers",
+        "name": "Ochre Empire Expedition (Church of Sarrath)",
+        "price_multiplier": 1.0,
+        "reputation": -10,
+        "tier": "neutral"
+       },
+       {
+        "faction_id": "faction.bm.viz_club",
+        "known": true,
+        "leader": "Thil the Cowled & Lord Mazardan's Factor",
+        "name": "The Viz Club & Northern Explorers",
+        "price_multiplier": 1.0,
+        "reputation": 5,
+        "tier": "neutral"
+       }
+      ],
+      "hex_code": "0909",
+      "is_full_moon": false,
+      "knowledge": [
+       {
+        "canonical_truth": "true",
+        "evidence_note": null,
+        "knowledge_id": "fact.bmsb.dragon_turtle_sleeping",
+        "status": "unheard",
+        "summary": "An unmodified CR 17 Dragon Turtle sleeps in Sheltered Bay (1914); waking it recklessly is lethal."
+       },
+       {
+        "canonical_truth": "true",
+        "evidence_note": "King Neptar's 86 mermen mourn his son slain by the 0909 Water Elemental.",
+        "knowledge_id": "fact.bmsb.neptar_son_slain",
+        "status": "verified_true",
+        "summary": "King Neptar's son was slain by the 16-HD Water Elemental at the 0909 Maelstrom."
+       },
+       {
+        "canonical_truth": "true",
+        "evidence_note": null,
+        "knowledge_id": "fact.bmsb.ochre_single_search_ship",
+        "status": "unheard",
+        "summary": "Lord Travvarn commands a single Ochre Empire search vessel seeking the wrecked 1816 scout ship, not an invasion."
+       },
+       {
+        "canonical_truth": "true",
+        "evidence_note": null,
+        "knowledge_id": "fact.bmsb.sapphire_wizard_bond",
+        "status": "unheard",
+        "summary": "The Sapphire Enchantress advises the Azure King and is the current lover of the Wizard of the Isle (1309)."
+       },
+       {
+        "canonical_truth": "true",
+        "evidence_note": null,
+        "knowledge_id": "fact.bmsb.skeleton_rebuilding",
+        "status": "unheard",
+        "summary": "A giant crystalline skeleton 100 ft beneath foaming waters at 2714 is assembling itself more completely each lunar cycle."
+       },
+       {
+        "canonical_truth": "partial",
+        "evidence_note": null,
+        "knowledge_id": "rumor.bm.07",
+        "status": "rumor_heard",
+        "summary": "Lord Mazardan of Oldan Hold is rumored to pay 1,000 gp per Viz (partially false: he actually offers 200 gp per Viz)."
+       },
+       {
+        "canonical_truth": "true",
+        "evidence_note": null,
+        "knowledge_id": "rumor.bm.14",
+        "status": "rumor_heard",
+        "summary": "A strange maelstrom churns in western Smoking Bay with sunken treasure on the seabed."
+       },
+       {
+        "canonical_truth": "false",
+        "evidence_note": null,
+        "knowledge_id": "rumor.bm.17",
+        "status": "rumor_heard",
+        "summary": "False rumor claiming Myrmidons of Sarrath lead an invasion force into Blackmarsh."
+       }
+      ],
+      "location_id": "loc.bmsb.maelstrom_0909",
+      "location_name": "0909 \u2014 Western Bay Maelstrom",
+      "lunar_illumination_pct": 78,
+      "lunar_phase": "Waxing Gibbous",
+      "map_url": "/assets/scenes/blackmarsh_smoking_bay/smoking_bay_chart-v1.png",
+      "messages": [
+       "Sailed to hex 0909 (4 hr)."
+      ],
+      "party_gp": 1485,
+      "party_xp": 152000,
+      "pillar_tier_title": "Unlit (0/6 Viz)",
+      "pillars_infused": 0,
+      "portraits": [
+       {
+        "id": "sb:maelstrom",
+        "name": "Maelstrom Water Elemental",
+        "role": "0909 Vortex (16 HD / CR 9)",
+        "url": "/assets/sprites/portraits/water_elemental/water_elemental_portrait.png"
+       }
+      ],
+      "scene_url": "/assets/scenes/blackmarsh_smoking_bay/maelstrom_0909-v1.png",
+      "site_status": {
+       "0909_maelstrom": "active_vortex",
+       "1107_neptar": "blessed",
+       "1112_imperial_fleet": "guarded",
+       "1816_ochre_lagoon": "sunken",
+       "1914_dragon_turtle": "sleeping",
+       "2114_mermaids": "awaiting_full_moon",
+       "2410_pillars": "0/6",
+       "2416_azure_grottos": "unresolved",
+       "2618_ochre_ship": "unresolved",
+       "2714_crystalline": "partial"
+      },
+      "slice": "slice1",
+      "title": "Smoking Bay Exploration & Viz (L8\u201312)",
+      "travel_legs": [
+       {
+        "arc": "smoking_bay",
+        "category": "action",
+        "detail": "4 hr \u00b7 35 ft dive",
+        "enabled": true,
+        "id": "sb:travel:loc.bmsb.neptar_grotto",
+        "label": "Sail to 1107 \u2014 King Neptar's Funeral Grotto",
+        "method": "travel_to",
+        "params": {
+         "destination": "loc.bmsb.neptar_grotto"
+        },
+        "reason": null,
+        "variant": "travel"
+       },
+       {
+        "arc": "smoking_bay",
+        "category": "action",
+        "detail": "4 hr \u00b7 60 ft dive",
+        "enabled": true,
+        "id": "sb:travel:loc.bmsb.imperial_fleet_1112",
+        "label": "Sail to 1112 \u2014 Sunken Imperial Treasure Fleet",
+        "method": "travel_to",
+        "params": {
+         "destination": "loc.bmsb.imperial_fleet_1112"
+        },
+        "reason": null,
+        "variant": "travel"
+       }
+      ],
+      "viz_by_form": {
+       "azure_pearl": 3
+      },
+      "viz_club_invited": false,
+      "viz_club_member": false,
+      "viz_total": 3,
+      "water_breathing_active": true
+     },
+     "vasan": null
+    },
+    "combat": null,
+    "party": [
+     {
+      "record": {
+       "advancement_feats": {},
+       "art_prompt": "",
+       "background_asi": {
+        "mode": "plus2_plus1",
+        "plus1": "dexterity",
+        "plus2": "strength"
+       },
+       "background_id": "soldier",
+       "carried": [
+        {
+         "id": "chain_mail",
+         "name": "Chain Mail",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "greatsword",
+         "name": "Greatsword",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "flail",
+         "name": "Flail",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "javelin",
+         "name": "Javelin",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "dungeoneers_pack",
+         "name": "Dungeoneer's Pack",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "spear",
+         "name": "Spear",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "shortbow",
+         "name": "Shortbow",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "arrows",
+         "name": "Arrows",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "gaming_set",
+         "name": "Gaming Set",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "healers_kit",
+         "name": "Healer's Kit",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "quiver",
+         "name": "Quiver",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "travelers_clothes",
+         "name": "Traveler's Clothes",
+         "qty": 1,
+         "quality": null
+        }
+       ],
+       "charisma": 12,
+       "class_id": "fighter",
+       "class_level": 8,
+       "constitution": 13,
+       "dexterity": 15,
+       "divine_order": "",
+       "draconic_hp_levels": 0,
+       "equipped": {
+        "active_set": 0,
+        "armor": "chain_mail",
+        "belt": null,
+        "boots": null,
+        "cloak": null,
+        "hands": null,
+        "head": null,
+        "neck": null,
+        "ring_left": null,
+        "ring_right": null,
+        "shield": false,
+        "weapon": "greatsword",
+        "weapon_sets": [
+         {
+          "main_hand": "greatsword",
+          "off_hand": null
+         },
+         {
+          "main_hand": null,
+          "off_hand": null
+         }
+        ]
+       },
+       "expertise_skills": [],
+       "fighting_style": "defense",
+       "gold_gp": 1485,
+       "granted_abilities": [
+        "second_wind"
+       ],
+       "hp": 76,
+       "hp_max": 76,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h1",
+       "intelligence": 8,
+       "keen_senses_skill": null,
+       "kind": "fighter",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "level_choices": {},
+       "level_four_feat": "",
+       "light_state": {
+        "supplies_checked": true
+       },
+       "lineage": null,
+       "loadout_id": "sandbox_fighter_defense",
+       "lore_skills": [],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "mastery_weapons": [
+        "greatsword",
+        "club",
+        "javelin"
+       ],
+       "metamagic_choices": [],
+       "name": "Ada",
+       "origin_feat": "savage_attacker",
+       "primal_order": "",
+       "rogue_language": "",
+       "schema_version": 1,
+       "score_method": "class_array",
+       "size": "medium",
+       "skills": [
+        "athletics",
+        "intimidation",
+        "acrobatics",
+        "animal_handling",
+        "perception"
+       ],
+       "species_id": "human",
+       "spell_selection": {
+        "cantrips": [],
+        "land": [],
+        "prepared": [],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 1,
+       "stash": [],
+       "strength": 17,
+       "style_choice_level": 0,
+       "subclass": "champion",
+       "tools": [
+        "gaming_set"
+       ],
+       "wisdom": 10,
+       "xp": 38000
+      },
+      "resources": [
+       {
+        "label": "HP",
+        "value": "76 / 76"
+       },
+       {
+        "label": "XP",
+        "value": "38000"
+       },
+       {
+        "label": "Hit Point Dice",
+        "value": "8 / 8"
+       },
+       {
+        "label": "Second Wind",
+        "value": "3 / 3"
+       },
+       {
+        "label": "Action Surge",
+        "value": "1 / 1"
+       }
+      ],
+      "unit": {
+       "action_available": true,
+       "advancement_feats": {},
+       "aim_speed_locked": false,
+       "area_effects": [],
+       "armor_category": "heavy",
+       "armor_class": 17,
+       "attack_bonus": 6,
+       "attack_kind": "melee",
+       "attack_name": "Greatsword",
+       "attacked_this_turn": [],
+       "bonus_available": true,
+       "bystander": false,
+       "carried_light": {},
+       "carried_weapon_ids": [
+        "greatsword",
+        "flail",
+        "javelin",
+        "spear",
+        "shortbow"
+       ],
+       "charisma": 12,
+       "class_kit": "fighter",
+       "class_level": 8,
+       "command_turn": false,
+       "concealed": false,
+       "concentrating_ability": "",
+       "concentration_rounds_left": 0,
+       "concentration_target_ids": [],
+       "condition_immunities": [],
+       "conditions": [],
+       "constitution": 13,
+       "controller": "player",
+       "cover_degree": null,
+       "creature_type": "humanoid",
+       "damage_dice": 2,
+       "damage_die": 6,
+       "damage_immunities": [],
+       "damage_modifier": 3,
+       "damage_resistances": [],
+       "damage_type": "slashing",
+       "damage_vulnerabilities": [],
+       "darkvision_feet": 0,
+       "dead": false,
+       "death_cause": "unknown",
+       "death_failures": 0,
+       "death_round": null,
+       "death_successes": 0,
+       "dexterity": 15,
+       "divine_order": "",
+       "draconic_hp_levels": 0,
+       "dragging": false,
+       "dropped_held_items": [],
+       "dropped_weapon": false,
+       "dropped_weapon_at": null,
+       "effects": [],
+       "equipment_managed": true,
+       "equipped_weapon_id": "greatsword",
+       "expertise_skills": [],
+       "extended_concentration": false,
+       "extra_action": false,
+       "facing": "N",
+       "feature_uses": {
+        "action_surge": 1,
+        "heroic_inspiration": 1,
+        "second_wind": 3,
+        "w7_stealth_disadv": 1
+       },
+       "fighting_style": "defense",
+       "flight_altitude_feet": 0,
+       "footprint_h": 1,
+       "footprint_w": 1,
+       "free_hands": 0,
+       "frightened_of": "",
+       "granted_abilities": [
+        "second_wind",
+        "action_surge",
+        "tactical_mind"
+       ],
+       "guidance_skill": "",
+       "guiding_bolt_advantage_sides": 0,
+       "guiding_bolt_source_id": "",
+       "hit_dice_spent": 0,
+       "hover_z": 0,
+       "hp": 76,
+       "hp_max": 76,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h1",
+       "intelligence": 8,
+       "interaction_tools": false,
+       "kind": "fighter",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "last_weapon_hit_id": "",
+       "level_choices": {
+        "species_id": "human"
+       },
+       "level_four_feat": "",
+       "leveled_spell_this_turn": false,
+       "light_extra_ready": false,
+       "loadout_id": "sandbox_fighter_defense",
+       "lore_skills": [],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "managed_conditions": [],
+       "mastery_marks": [],
+       "mastery_rest_pending": false,
+       "mastery_used": [],
+       "mastery_weapons": [
+        "greatsword",
+        "club",
+        "javelin"
+       ],
+       "melee_attack": 6,
+       "melee_damage": 3,
+       "melee_defense": 17,
+       "metamagic_cast": {},
+       "metamagic_choices": [],
+       "metamagic_readied": "",
+       "moved_this_turn": false,
+       "movement_max": 6.0,
+       "movement_mode": "ground",
+       "movement_remaining": 6.0,
+       "name": "Ada",
+       "object_burning": false,
+       "object_damageable": false,
+       "object_flammable": false,
+       "object_magical": false,
+       "object_unsecured": false,
+       "offhand_profile": {},
+       "origin_feat": "savage_attacker",
+       "pending_command": {},
+       "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+       },
+       "primal_order": "",
+       "proficiency_bonus": 3,
+       "projectile_asset": null,
+       "projectile_style": null,
+       "range_feet": 5,
+       "reaction_available": true,
+       "recoverable_gear": [],
+       "recovery_rounds": 0,
+       "revealed_to": [],
+       "rogue_language": "",
+       "sacred_weapon": {},
+       "save_advantages": [],
+       "senses": [],
+       "size": "medium",
+       "skills": [
+        "athletics",
+        "intimidation",
+        "acrobatics",
+        "animal_handling",
+        "perception"
+       ],
+       "sleeps": true,
+       "sorcerous_restoration_used": false,
+       "speed_feet": 30,
+       "spell_choice_revision": 0,
+       "spell_modifiers": {},
+       "spell_rest_pending": false,
+       "spell_selection": {
+        "cantrips": [],
+        "land": [],
+        "prepared": [],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 1,
+       "spell_slots_1": 0,
+       "spell_slots_1_max": 0,
+       "spell_slots_2": 0,
+       "spell_slots_2_max": 0,
+       "spell_slots_3": 0,
+       "spell_slots_3_max": 0,
+       "spell_slots_4": 0,
+       "spell_slots_4_max": 0,
+       "spell_slots_5": 0,
+       "spell_slots_5_max": 0,
+       "spell_slots_6": 0,
+       "spell_slots_6_max": 0,
+       "spellcasting_ability": "",
+       "spiritual_weapon_x": null,
+       "spiritual_weapon_y": null,
+       "stable": false,
+       "status_sources": [],
+       "steady_aim": false,
+       "stealth_dc": null,
+       "strength": 17,
+       "style_choice_level": 0,
+       "subclass": "champion",
+       "submerged": false,
+       "surrendered": false,
+       "temp_hp": 0,
+       "timed_condition_sources": {},
+       "timed_conditions": {},
+       "timed_spell_modifiers": {},
+       "tools": [
+        "gaming_set"
+       ],
+       "weapon_properties": [
+        "two_handed"
+       ],
+       "wild_shape_backup": {},
+       "wisdom": 10
+      }
+     },
+     {
+      "record": {
+       "advancement_feats": {},
+       "art_prompt": "",
+       "background_asi": {
+        "mode": "plus2_plus1",
+        "plus1": "intelligence",
+        "plus2": "constitution"
+       },
+       "background_id": "sage",
+       "carried": [
+        {
+         "id": "spear",
+         "name": "Spear",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "dagger",
+         "name": "Dagger",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "arcane_focus",
+         "name": "Arcane Focus",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "dungeoneers_pack",
+         "name": "Dungeoneer's Pack",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "quarterstaff",
+         "name": "Quarterstaff",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "calligraphers_supplies",
+         "name": "Calligrapher's Supplies",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "book_history",
+         "name": "History Book",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "parchment",
+         "name": "Parchment",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "robe",
+         "name": "Robe",
+         "qty": 1,
+         "quality": null
+        }
+       ],
+       "charisma": 15,
+       "class_id": "sorcerer",
+       "class_level": 8,
+       "constitution": 16,
+       "dexterity": 13,
+       "divine_order": "",
+       "draconic_hp_levels": 0,
+       "equipped": {
+        "active_set": 0,
+        "armor": null,
+        "belt": null,
+        "boots": null,
+        "cloak": null,
+        "hands": null,
+        "head": null,
+        "neck": null,
+        "ring_left": null,
+        "ring_right": null,
+        "shield": false,
+        "weapon": "spear",
+        "weapon_sets": [
+         {
+          "main_hand": "spear",
+          "off_hand": null
+         },
+         {
+          "main_hand": null,
+          "off_hand": null
+         }
+        ]
+       },
+       "expertise_skills": [],
+       "fighting_style": "",
+       "gold_gp": 0,
+       "granted_abilities": [
+        "light",
+        "prestidigitation",
+        "shocking_grasp",
+        "sorcerous_burst",
+        "burning_hands",
+        "detect_magic",
+        "innate_sorcery",
+        "acid_splash",
+        "chill_touch",
+        "alarm"
+       ],
+       "hp": 62,
+       "hp_max": 62,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h2",
+       "intelligence": 9,
+       "keen_senses_skill": null,
+       "kind": "sorcerer",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "level_choices": {},
+       "level_four_feat": "",
+       "light_state": {
+        "supplies_checked": true
+       },
+       "lineage": null,
+       "loadout_id": "sandbox_sorcerer",
+       "lore_skills": [],
+       "magic_initiate": [
+        {
+         "ability": "charisma",
+         "cantrips": [
+          "acid_splash",
+          "chill_touch"
+         ],
+         "level_1_spell": "alarm",
+         "spell_list": "wizard"
+        }
+       ],
+       "magic_missile_split": true,
+       "magical_discoveries": [],
+       "mastery_weapons": [],
+       "metamagic_choices": [],
+       "name": "Ember",
+       "origin_feat": "magic_initiate_wizard",
+       "primal_order": "",
+       "rogue_language": "",
+       "schema_version": 1,
+       "score_method": "class_array",
+       "size": "medium",
+       "skills": [
+        "arcana",
+        "history",
+        "deception",
+        "insight",
+        "perception"
+       ],
+       "species_id": "human",
+       "spell_selection": {
+        "cantrips": [
+         "light",
+         "prestidigitation",
+         "shocking_grasp",
+         "sorcerous_burst",
+         "dancing_lights"
+        ],
+        "land": [],
+        "prepared": [
+         "burning_hands",
+         "detect_magic",
+         "charm_person",
+         "color_spray",
+         "comprehend_languages",
+         "disguise_self",
+         "expeditious_retreat",
+         "false_life",
+         "feather_fall",
+         "fog_cloud",
+         "grease",
+         "ice_knife"
+        ],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 8,
+       "stash": [],
+       "strength": 10,
+       "style_choice_level": 0,
+       "subclass": "draconic_sorcery",
+       "tools": [
+        "calligraphers_supplies"
+       ],
+       "wisdom": 12,
+       "xp": 38000
+      },
+      "resources": [
+       {
+        "label": "HP",
+        "value": "62 / 62"
+       },
+       {
+        "label": "XP",
+        "value": "38000"
+       },
+       {
+        "label": "Hit Point Dice",
+        "value": "8 / 8"
+       },
+       {
+        "label": "Level 1 spell slots",
+        "value": "4 / 4"
+       },
+       {
+        "label": "Level 2 spell slots",
+        "value": "3 / 3"
+       },
+       {
+        "label": "Level 3 spell slots",
+        "value": "3 / 3"
+       },
+       {
+        "label": "Level 4 spell slots",
+        "value": "2 / 2"
+       },
+       {
+        "label": "Innate Sorcery",
+        "value": "2 / 2"
+       },
+       {
+        "label": "Sorcery Points",
+        "value": "8 / 8"
+       },
+       {
+        "label": "Magic Initiate Wizard Free",
+        "value": "1 / 1"
+       }
+      ],
+      "unit": {
+       "action_available": true,
+       "advancement_feats": {},
+       "aim_speed_locked": false,
+       "area_effects": [],
+       "armor_category": "none",
+       "armor_class": 11,
+       "attack_bonus": 3,
+       "attack_kind": "melee",
+       "attack_name": "Spear",
+       "attacked_this_turn": [],
+       "bonus_available": true,
+       "bystander": false,
+       "carried_light": {},
+       "carried_weapon_ids": [
+        "spear",
+        "dagger",
+        "quarterstaff"
+       ],
+       "charisma": 15,
+       "class_kit": "sorcerer",
+       "class_level": 8,
+       "command_turn": false,
+       "concealed": false,
+       "concentrating_ability": "",
+       "concentration_rounds_left": 0,
+       "concentration_target_ids": [],
+       "condition_immunities": [],
+       "conditions": [],
+       "constitution": 16,
+       "controller": "player",
+       "cover_degree": null,
+       "creature_type": "humanoid",
+       "damage_dice": 1,
+       "damage_die": 6,
+       "damage_immunities": [],
+       "damage_modifier": 0,
+       "damage_resistances": [],
+       "damage_type": "piercing",
+       "damage_vulnerabilities": [],
+       "darkvision_feet": 0,
+       "dead": false,
+       "death_cause": "unknown",
+       "death_failures": 0,
+       "death_round": null,
+       "death_successes": 0,
+       "dexterity": 13,
+       "divine_order": "",
+       "draconic_hp_levels": 8,
+       "dragging": false,
+       "dropped_held_items": [],
+       "dropped_weapon": false,
+       "dropped_weapon_at": null,
+       "effects": [],
+       "equipment_managed": true,
+       "equipped_weapon_id": "spear",
+       "expertise_skills": [],
+       "extended_concentration": false,
+       "extra_action": false,
+       "facing": "N",
+       "feature_uses": {
+        "heroic_inspiration": 1,
+        "innate_sorcery": 2,
+        "magic_initiate_wizard_free": 1,
+        "sorcery_points": 8
+       },
+       "fighting_style": "",
+       "flight_altitude_feet": 0,
+       "footprint_h": 1,
+       "footprint_w": 1,
+       "free_hands": 1,
+       "frightened_of": "",
+       "granted_abilities": [
+        "light",
+        "prestidigitation",
+        "shocking_grasp",
+        "sorcerous_burst",
+        "dancing_lights",
+        "burning_hands",
+        "detect_magic",
+        "charm_person",
+        "color_spray",
+        "comprehend_languages",
+        "disguise_self",
+        "expeditious_retreat",
+        "false_life",
+        "feather_fall",
+        "fog_cloud",
+        "grease",
+        "ice_knife",
+        "alter_self",
+        "chromatic_orb",
+        "command",
+        "dragons_breath",
+        "fear",
+        "fly",
+        "arcane_eye",
+        "charm_monster",
+        "innate_sorcery",
+        "font_convert_slot",
+        "font_create_slot",
+        "metamagic_empowered",
+        "metamagic_quickened",
+        "font_convert_slot_2",
+        "font_create_slot_2",
+        "acid_splash",
+        "chill_touch",
+        "alarm"
+       ],
+       "guidance_skill": "",
+       "guiding_bolt_advantage_sides": 0,
+       "guiding_bolt_source_id": "",
+       "hit_dice_spent": 0,
+       "hover_z": 0,
+       "hp": 62,
+       "hp_max": 62,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h2",
+       "intelligence": 9,
+       "interaction_tools": false,
+       "kind": "sorcerer",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "last_weapon_hit_id": "",
+       "level_choices": {
+        "species_id": "human"
+       },
+       "level_four_feat": "",
+       "leveled_spell_this_turn": false,
+       "light_extra_ready": false,
+       "loadout_id": "sandbox_sorcerer",
+       "lore_skills": [],
+       "magic_missile_split": true,
+       "magical_discoveries": [],
+       "managed_conditions": [],
+       "mastery_marks": [],
+       "mastery_rest_pending": false,
+       "mastery_used": [],
+       "mastery_weapons": [],
+       "melee_attack": 3,
+       "melee_damage": 0,
+       "melee_defense": 11,
+       "metamagic_cast": {},
+       "metamagic_choices": [],
+       "metamagic_readied": "",
+       "moved_this_turn": false,
+       "movement_max": 6.0,
+       "movement_mode": "ground",
+       "movement_remaining": 6.0,
+       "name": "Ember",
+       "object_burning": false,
+       "object_damageable": false,
+       "object_flammable": false,
+       "object_magical": false,
+       "object_unsecured": false,
+       "offhand_profile": {},
+       "origin_feat": "magic_initiate_wizard",
+       "pending_command": {},
+       "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+       },
+       "primal_order": "",
+       "proficiency_bonus": 3,
+       "projectile_asset": null,
+       "projectile_style": null,
+       "range_feet": 5,
+       "reaction_available": true,
+       "recoverable_gear": [],
+       "recovery_rounds": 0,
+       "revealed_to": [],
+       "rogue_language": "",
+       "sacred_weapon": {},
+       "save_advantages": [],
+       "senses": [],
+       "size": "medium",
+       "skills": [
+        "arcana",
+        "history",
+        "deception",
+        "insight",
+        "perception"
+       ],
+       "sleeps": true,
+       "sorcerous_restoration_used": false,
+       "speed_feet": 30,
+       "spell_choice_revision": 0,
+       "spell_modifiers": {
+        "magic_initiate": {
+         "grants": [
+          {
+           "ability": "charisma",
+           "cantrips": [
+            "acid_splash",
+            "chill_touch"
+           ],
+           "level_1_spell": "alarm",
+           "spell_list": "wizard"
+          }
+         ]
+        }
+       },
+       "spell_rest_pending": false,
+       "spell_selection": {
+        "cantrips": [
+         "light",
+         "prestidigitation",
+         "shocking_grasp",
+         "sorcerous_burst",
+         "dancing_lights"
+        ],
+        "land": [],
+        "prepared": [
+         "burning_hands",
+         "detect_magic",
+         "charm_person",
+         "color_spray",
+         "comprehend_languages",
+         "disguise_self",
+         "expeditious_retreat",
+         "false_life",
+         "feather_fall",
+         "fog_cloud",
+         "grease",
+         "ice_knife"
+        ],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 8,
+       "spell_slots_1": 4,
+       "spell_slots_1_max": 4,
+       "spell_slots_2": 3,
+       "spell_slots_2_max": 3,
+       "spell_slots_3": 3,
+       "spell_slots_3_max": 3,
+       "spell_slots_4": 2,
+       "spell_slots_4_max": 2,
+       "spell_slots_5": 0,
+       "spell_slots_5_max": 0,
+       "spell_slots_6": 0,
+       "spell_slots_6_max": 0,
+       "spellcasting_ability": "charisma",
+       "spiritual_weapon_x": null,
+       "spiritual_weapon_y": null,
+       "stable": false,
+       "status_sources": [],
+       "steady_aim": false,
+       "stealth_dc": null,
+       "strength": 10,
+       "style_choice_level": 0,
+       "subclass": "draconic_sorcery",
+       "submerged": false,
+       "surrendered": false,
+       "temp_hp": 0,
+       "timed_condition_sources": {},
+       "timed_conditions": {},
+       "timed_spell_modifiers": {},
+       "tools": [
+        "calligraphers_supplies"
+       ],
+       "weapon_properties": [
+        "versatile"
+       ],
+       "wild_shape_backup": {},
+       "wisdom": 12
+      }
+     },
+     {
+      "record": {
+       "advancement_feats": {},
+       "art_prompt": "",
+       "background_asi": {
+        "mode": "plus2_plus1",
+        "plus1": "wisdom",
+        "plus2": "intelligence"
+       },
+       "background_id": "acolyte",
+       "carried": [
+        {
+         "id": "chain_shirt",
+         "name": "Chain Shirt",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "shield",
+         "name": "Shield",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "mace",
+         "name": "Mace",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "holy_symbol",
+         "name": "Holy Symbol",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "priests_pack",
+         "name": "Priest's Pack",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "calligraphers_supplies",
+         "name": "Calligrapher's Supplies",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "book_prayers",
+         "name": "Prayer Book",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "holy_symbol",
+         "name": "Holy Symbol",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "parchment",
+         "name": "Parchment",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "robe",
+         "name": "Robe",
+         "qty": 1,
+         "quality": null
+        }
+       ],
+       "charisma": 12,
+       "class_id": "cleric",
+       "class_level": 8,
+       "constitution": 13,
+       "dexterity": 8,
+       "divine_order": "protector",
+       "draconic_hp_levels": 0,
+       "equipped": {
+        "active_set": 0,
+        "armor": "chain_shirt",
+        "belt": null,
+        "boots": null,
+        "cloak": null,
+        "hands": null,
+        "head": null,
+        "neck": null,
+        "ring_left": null,
+        "ring_right": null,
+        "shield": true,
+        "weapon": "mace",
+        "weapon_sets": [
+         {
+          "main_hand": "mace",
+          "off_hand": "shield"
+         },
+         {
+          "main_hand": null,
+          "off_hand": null
+         }
+        ]
+       },
+       "expertise_skills": [],
+       "fighting_style": "",
+       "gold_gp": 0,
+       "granted_abilities": [
+        "sacred_flame",
+        "guidance",
+        "thaumaturgy",
+        "bless",
+        "cure_wounds",
+        "guiding_bolt",
+        "shield_of_faith",
+        "light",
+        "mending",
+        "detect_magic"
+       ],
+       "hp": 62,
+       "hp_max": 62,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h3",
+       "intelligence": 12,
+       "keen_senses_skill": null,
+       "kind": "cleric",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "level_choices": {},
+       "level_four_feat": "",
+       "light_state": {
+        "supplies_checked": true
+       },
+       "lineage": null,
+       "loadout_id": "sandbox_cleric_protector",
+       "lore_skills": [],
+       "magic_initiate": [
+        {
+         "ability": "wisdom",
+         "cantrips": [
+          "light",
+          "mending"
+         ],
+         "level_1_spell": "detect_magic",
+         "spell_list": "cleric"
+        }
+       ],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "mastery_weapons": [],
+       "metamagic_choices": [],
+       "name": "Dawn",
+       "origin_feat": "magic_initiate_cleric",
+       "primal_order": "",
+       "rogue_language": "",
+       "schema_version": 1,
+       "score_method": "class_array",
+       "size": "medium",
+       "skills": [
+        "insight",
+        "religion",
+        "history",
+        "medicine",
+        "perception"
+       ],
+       "species_id": "human",
+       "spell_selection": {
+        "cantrips": [
+         "sacred_flame",
+         "guidance",
+         "thaumaturgy",
+         "resistance"
+        ],
+        "land": [],
+        "prepared": [
+         "guiding_bolt",
+         "shield_of_faith",
+         "protection_from_evil_and_good",
+         "augury",
+         "blindness_deafness",
+         "continual_flame",
+         "enhance_ability",
+         "gentle_repose",
+         "hold_person",
+         "locate_object",
+         "bane",
+         "command"
+        ],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 8,
+       "stash": [],
+       "strength": 14,
+       "style_choice_level": 0,
+       "subclass": "life_domain",
+       "tools": [
+        "calligraphers_supplies"
+       ],
+       "wisdom": 16,
+       "xp": 38000
+      },
+      "resources": [
+       {
+        "label": "HP",
+        "value": "62 / 62"
+       },
+       {
+        "label": "XP",
+        "value": "38000"
+       },
+       {
+        "label": "Hit Point Dice",
+        "value": "8 / 8"
+       },
+       {
+        "label": "Level 1 spell slots",
+        "value": "4 / 4"
+       },
+       {
+        "label": "Level 2 spell slots",
+        "value": "3 / 3"
+       },
+       {
+        "label": "Level 3 spell slots",
+        "value": "3 / 3"
+       },
+       {
+        "label": "Level 4 spell slots",
+        "value": "2 / 2"
+       },
+       {
+        "label": "Channel Divinity",
+        "value": "3 / 3"
+       },
+       {
+        "label": "Magic Initiate Cleric Free",
+        "value": "1 / 1"
+       }
+      ],
+      "unit": {
+       "action_available": true,
+       "advancement_feats": {},
+       "aim_speed_locked": false,
+       "area_effects": [],
+       "armor_category": "medium",
+       "armor_class": 14,
+       "attack_bonus": 5,
+       "attack_kind": "melee",
+       "attack_name": "Mace",
+       "attacked_this_turn": [],
+       "bonus_available": true,
+       "bystander": false,
+       "carried_light": {},
+       "carried_weapon_ids": [
+        "mace"
+       ],
+       "charisma": 12,
+       "class_kit": "cleric",
+       "class_level": 8,
+       "command_turn": false,
+       "concealed": false,
+       "concentrating_ability": "",
+       "concentration_rounds_left": 0,
+       "concentration_target_ids": [],
+       "condition_immunities": [],
+       "conditions": [],
+       "constitution": 13,
+       "controller": "player",
+       "cover_degree": null,
+       "creature_type": "humanoid",
+       "damage_dice": 1,
+       "damage_die": 6,
+       "damage_immunities": [],
+       "damage_modifier": 2,
+       "damage_resistances": [],
+       "damage_type": "bludgeoning",
+       "damage_vulnerabilities": [],
+       "darkvision_feet": 0,
+       "dead": false,
+       "death_cause": "unknown",
+       "death_failures": 0,
+       "death_round": null,
+       "death_successes": 0,
+       "dexterity": 8,
+       "divine_order": "protector",
+       "draconic_hp_levels": 0,
+       "dragging": false,
+       "dropped_held_items": [],
+       "dropped_weapon": false,
+       "dropped_weapon_at": null,
+       "effects": [],
+       "equipment_managed": true,
+       "equipped_weapon_id": "mace",
+       "expertise_skills": [],
+       "extended_concentration": false,
+       "extra_action": false,
+       "facing": "N",
+       "feature_uses": {
+        "channel_divinity": 3,
+        "heroic_inspiration": 1,
+        "magic_initiate_cleric_free": 1
+       },
+       "fighting_style": "",
+       "flight_altitude_feet": 0,
+       "footprint_h": 1,
+       "footprint_w": 1,
+       "free_hands": 0,
+       "frightened_of": "",
+       "granted_abilities": [
+        "sacred_flame",
+        "guidance",
+        "thaumaturgy",
+        "resistance",
+        "guiding_bolt",
+        "shield_of_faith",
+        "protection_from_evil_and_good",
+        "augury",
+        "blindness_deafness",
+        "continual_flame",
+        "enhance_ability",
+        "gentle_repose",
+        "hold_person",
+        "locate_object",
+        "bane",
+        "command",
+        "aid",
+        "bless",
+        "cure_wounds",
+        "lesser_restoration",
+        "mass_healing_word",
+        "revivify",
+        "aura_of_life",
+        "death_ward",
+        "divine_spark_heal",
+        "divine_spark_harm",
+        "turn_undead",
+        "light",
+        "mending",
+        "detect_magic"
+       ],
+       "guidance_skill": "",
+       "guiding_bolt_advantage_sides": 0,
+       "guiding_bolt_source_id": "",
+       "hit_dice_spent": 0,
+       "hover_z": 0,
+       "hp": 62,
+       "hp_max": 62,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h3",
+       "intelligence": 12,
+       "interaction_tools": false,
+       "kind": "cleric",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish"
+       ],
+       "last_weapon_hit_id": "",
+       "level_choices": {
+        "species_id": "human"
+       },
+       "level_four_feat": "",
+       "leveled_spell_this_turn": false,
+       "light_extra_ready": false,
+       "loadout_id": "sandbox_cleric_protector",
+       "lore_skills": [],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "managed_conditions": [],
+       "mastery_marks": [],
+       "mastery_rest_pending": false,
+       "mastery_used": [],
+       "mastery_weapons": [],
+       "melee_attack": 5,
+       "melee_damage": 2,
+       "melee_defense": 14,
+       "metamagic_cast": {},
+       "metamagic_choices": [],
+       "metamagic_readied": "",
+       "moved_this_turn": false,
+       "movement_max": 6.0,
+       "movement_mode": "ground",
+       "movement_remaining": 6.0,
+       "name": "Dawn",
+       "object_burning": false,
+       "object_damageable": false,
+       "object_flammable": false,
+       "object_magical": false,
+       "object_unsecured": false,
+       "offhand_profile": {},
+       "origin_feat": "magic_initiate_cleric",
+       "pending_command": {},
+       "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+       },
+       "primal_order": "",
+       "proficiency_bonus": 3,
+       "projectile_asset": null,
+       "projectile_style": null,
+       "range_feet": 5,
+       "reaction_available": true,
+       "recoverable_gear": [],
+       "recovery_rounds": 0,
+       "revealed_to": [],
+       "rogue_language": "",
+       "sacred_weapon": {},
+       "save_advantages": [],
+       "senses": [],
+       "size": "medium",
+       "skills": [
+        "insight",
+        "religion",
+        "history",
+        "medicine",
+        "perception"
+       ],
+       "sleeps": true,
+       "sorcerous_restoration_used": false,
+       "speed_feet": 30,
+       "spell_choice_revision": 0,
+       "spell_modifiers": {
+        "magic_initiate": {
+         "grants": [
+          {
+           "ability": "wisdom",
+           "cantrips": [
+            "light",
+            "mending"
+           ],
+           "level_1_spell": "detect_magic",
+           "spell_list": "cleric"
+          }
+         ]
+        }
+       },
+       "spell_rest_pending": false,
+       "spell_selection": {
+        "cantrips": [
+         "sacred_flame",
+         "guidance",
+         "thaumaturgy",
+         "resistance"
+        ],
+        "land": [],
+        "prepared": [
+         "guiding_bolt",
+         "shield_of_faith",
+         "protection_from_evil_and_good",
+         "augury",
+         "blindness_deafness",
+         "continual_flame",
+         "enhance_ability",
+         "gentle_repose",
+         "hold_person",
+         "locate_object",
+         "bane",
+         "command"
+        ],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 8,
+       "spell_slots_1": 4,
+       "spell_slots_1_max": 4,
+       "spell_slots_2": 3,
+       "spell_slots_2_max": 3,
+       "spell_slots_3": 3,
+       "spell_slots_3_max": 3,
+       "spell_slots_4": 2,
+       "spell_slots_4_max": 2,
+       "spell_slots_5": 0,
+       "spell_slots_5_max": 0,
+       "spell_slots_6": 0,
+       "spell_slots_6_max": 0,
+       "spellcasting_ability": "wisdom",
+       "spiritual_weapon_x": null,
+       "spiritual_weapon_y": null,
+       "stable": false,
+       "status_sources": [],
+       "steady_aim": false,
+       "stealth_dc": null,
+       "strength": 14,
+       "style_choice_level": 0,
+       "subclass": "life_domain",
+       "submerged": false,
+       "surrendered": false,
+       "temp_hp": 0,
+       "timed_condition_sources": {},
+       "timed_conditions": {},
+       "timed_spell_modifiers": {},
+       "tools": [
+        "calligraphers_supplies"
+       ],
+       "weapon_properties": [],
+       "wild_shape_backup": {},
+       "wisdom": 16
+      }
+     },
+     {
+      "record": {
+       "advancement_feats": {},
+       "art_prompt": "",
+       "background_asi": {
+        "mode": "plus2_plus1",
+        "plus1": "constitution",
+        "plus2": "dexterity"
+       },
+       "background_id": "criminal",
+       "carried": [
+        {
+         "id": "leather",
+         "name": "Leather Armor",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "shortsword",
+         "name": "Shortsword",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "dagger",
+         "name": "Dagger",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "longbow",
+         "name": "Longbow",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "thieves_tools",
+         "name": "Thieves' Tools",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "burglars_pack",
+         "name": "Burglar's Pack",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "dagger",
+         "name": "Dagger",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "dagger",
+         "name": "Dagger",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "thieves_tools",
+         "name": "Thieves' Tools",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "crowbar",
+         "name": "Crowbar",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "pouch",
+         "name": "Pouch",
+         "qty": 1,
+         "quality": null
+        },
+        {
+         "id": "travelers_clothes",
+         "name": "Traveler's Clothes",
+         "qty": 1,
+         "quality": null
+        }
+       ],
+       "charisma": 8,
+       "class_id": "rogue",
+       "class_level": 8,
+       "constitution": 14,
+       "dexterity": 17,
+       "divine_order": "",
+       "draconic_hp_levels": 0,
+       "equipped": {
+        "active_set": 0,
+        "armor": "leather",
+        "belt": null,
+        "boots": null,
+        "cloak": null,
+        "hands": null,
+        "head": null,
+        "neck": null,
+        "ring_left": null,
+        "ring_right": null,
+        "shield": false,
+        "weapon": "shortsword",
+        "weapon_sets": [
+         {
+          "main_hand": "shortsword",
+          "off_hand": null
+         },
+         {
+          "main_hand": null,
+          "off_hand": null
+         }
+        ]
+       },
+       "expertise_skills": [
+        "stealth",
+        "sleight_of_hand"
+       ],
+       "fighting_style": "",
+       "gold_gp": 0,
+       "granted_abilities": [],
+       "hp": 62,
+       "hp_max": 62,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h4",
+       "intelligence": 14,
+       "keen_senses_skill": null,
+       "kind": "elf_rogue",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish",
+        "thieves_cant"
+       ],
+       "level_choices": {},
+       "level_four_feat": "",
+       "light_state": {
+        "supplies_checked": true
+       },
+       "lineage": null,
+       "loadout_id": "sandbox_rogue",
+       "lore_skills": [],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "mastery_weapons": [
+        "shortsword",
+        "club"
+       ],
+       "metamagic_choices": [],
+       "name": "Shade",
+       "origin_feat": "alert",
+       "primal_order": "",
+       "rogue_language": "",
+       "schema_version": 1,
+       "score_method": "class_array",
+       "size": "medium",
+       "skills": [
+        "sleight_of_hand",
+        "stealth",
+        "acrobatics",
+        "athletics",
+        "deception",
+        "insight",
+        "perception"
+       ],
+       "species_id": "human",
+       "spell_selection": {
+        "cantrips": [],
+        "land": [],
+        "prepared": [],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 1,
+       "stash": [],
+       "strength": 12,
+       "style_choice_level": 0,
+       "subclass": "thief",
+       "tools": [
+        "thieves_tools"
+       ],
+       "wisdom": 10,
+       "xp": 38000
+      },
+      "resources": [
+       {
+        "label": "HP",
+        "value": "62 / 62"
+       },
+       {
+        "label": "XP",
+        "value": "38000"
+       },
+       {
+        "label": "Hit Point Dice",
+        "value": "8 / 8"
+       }
+      ],
+      "unit": {
+       "action_available": true,
+       "advancement_feats": {},
+       "aim_speed_locked": false,
+       "area_effects": [],
+       "armor_category": "light",
+       "armor_class": 14,
+       "attack_bonus": 6,
+       "attack_kind": "melee",
+       "attack_name": "Shortsword",
+       "attacked_this_turn": [],
+       "bonus_available": true,
+       "bystander": false,
+       "carried_light": {},
+       "carried_weapon_ids": [
+        "shortsword",
+        "dagger",
+        "longbow",
+        "dagger",
+        "dagger"
+       ],
+       "charisma": 8,
+       "class_kit": "rogue",
+       "class_level": 8,
+       "command_turn": false,
+       "concealed": false,
+       "concentrating_ability": "",
+       "concentration_rounds_left": 0,
+       "concentration_target_ids": [],
+       "condition_immunities": [],
+       "conditions": [],
+       "constitution": 14,
+       "controller": "player",
+       "cover_degree": null,
+       "creature_type": "humanoid",
+       "damage_dice": 1,
+       "damage_die": 6,
+       "damage_immunities": [],
+       "damage_modifier": 3,
+       "damage_resistances": [],
+       "damage_type": "piercing",
+       "damage_vulnerabilities": [],
+       "darkvision_feet": 0,
+       "dead": false,
+       "death_cause": "unknown",
+       "death_failures": 0,
+       "death_round": null,
+       "death_successes": 0,
+       "dexterity": 17,
+       "divine_order": "",
+       "draconic_hp_levels": 0,
+       "dragging": false,
+       "dropped_held_items": [],
+       "dropped_weapon": false,
+       "dropped_weapon_at": null,
+       "effects": [],
+       "equipment_managed": true,
+       "equipped_weapon_id": "shortsword",
+       "expertise_skills": [
+        "stealth",
+        "sleight_of_hand"
+       ],
+       "extended_concentration": false,
+       "extra_action": false,
+       "facing": "N",
+       "feature_uses": {
+        "heroic_inspiration": 1
+       },
+       "fighting_style": "",
+       "flight_altitude_feet": 0,
+       "footprint_h": 1,
+       "footprint_w": 1,
+       "free_hands": 1,
+       "frightened_of": "",
+       "granted_abilities": [
+        "cunning_action",
+        "cunning_action_disengage"
+       ],
+       "guidance_skill": "",
+       "guiding_bolt_advantage_sides": 0,
+       "guiding_bolt_source_id": "",
+       "hit_dice_spent": 0,
+       "hover_z": 0,
+       "hp": 62,
+       "hp_max": 62,
+       "hp_max_reduction": 0,
+       "hunter_rest_pending": false,
+       "hunters_prey": "",
+       "id": "h4",
+       "intelligence": 14,
+       "interaction_tools": true,
+       "kind": "elf_rogue",
+       "languages": [
+        "common",
+        "elvish",
+        "dwarvish",
+        "thieves_cant"
+       ],
+       "last_weapon_hit_id": "",
+       "level_choices": {
+        "species_id": "human"
+       },
+       "level_four_feat": "",
+       "leveled_spell_this_turn": false,
+       "light_extra_ready": false,
+       "loadout_id": "sandbox_rogue",
+       "lore_skills": [],
+       "magic_missile_split": false,
+       "magical_discoveries": [],
+       "managed_conditions": [],
+       "mastery_marks": [],
+       "mastery_rest_pending": false,
+       "mastery_used": [],
+       "mastery_weapons": [
+        "shortsword",
+        "club"
+       ],
+       "melee_attack": 6,
+       "melee_damage": 3,
+       "melee_defense": 14,
+       "metamagic_cast": {},
+       "metamagic_choices": [],
+       "metamagic_readied": "",
+       "moved_this_turn": false,
+       "movement_max": 6.0,
+       "movement_mode": "ground",
+       "movement_remaining": 6.0,
+       "name": "Shade",
+       "object_burning": false,
+       "object_damageable": false,
+       "object_flammable": false,
+       "object_magical": false,
+       "object_unsecured": false,
+       "offhand_profile": {},
+       "origin_feat": "alert",
+       "pending_command": {},
+       "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+       },
+       "primal_order": "",
+       "proficiency_bonus": 3,
+       "projectile_asset": null,
+       "projectile_style": null,
+       "range_feet": 5,
+       "reaction_available": true,
+       "recoverable_gear": [],
+       "recovery_rounds": 0,
+       "revealed_to": [],
+       "rogue_language": "",
+       "sacred_weapon": {},
+       "save_advantages": [],
+       "senses": [],
+       "size": "medium",
+       "skills": [
+        "sleight_of_hand",
+        "stealth",
+        "acrobatics",
+        "athletics",
+        "deception",
+        "insight",
+        "perception"
+       ],
+       "sleeps": true,
+       "sorcerous_restoration_used": false,
+       "speed_feet": 30,
+       "spell_choice_revision": 0,
+       "spell_modifiers": {},
+       "spell_rest_pending": false,
+       "spell_selection": {
+        "cantrips": [],
+        "land": [],
+        "prepared": [],
+        "savant": [],
+        "spellbook": [],
+        "warrior_cantrips": []
+       },
+       "spell_selection_level": 1,
+       "spell_slots_1": 0,
+       "spell_slots_1_max": 0,
+       "spell_slots_2": 0,
+       "spell_slots_2_max": 0,
+       "spell_slots_3": 0,
+       "spell_slots_3_max": 0,
+       "spell_slots_4": 0,
+       "spell_slots_4_max": 0,
+       "spell_slots_5": 0,
+       "spell_slots_5_max": 0,
+       "spell_slots_6": 0,
+       "spell_slots_6_max": 0,
+       "spellcasting_ability": "",
+       "spiritual_weapon_x": null,
+       "spiritual_weapon_y": null,
+       "stable": false,
+       "status_sources": [],
+       "steady_aim": false,
+       "stealth_dc": null,
+       "strength": 12,
+       "style_choice_level": 0,
+       "subclass": "thief",
+       "submerged": false,
+       "surrendered": false,
+       "temp_hp": 0,
+       "timed_condition_sources": {},
+       "timed_conditions": {},
+       "timed_spell_modifiers": {},
+       "tools": [
+        "thieves_tools"
+       ],
+       "weapon_properties": [
+        "finesse",
+        "light"
+       ],
+       "wild_shape_backup": {},
+       "wisdom": 10
+      }
+     }
+    ],
+    "revision": 4,
+    "view": {
+     "accept_defeat": null,
+     "actions": [],
+     "containers": [],
+     "currency_gp": 1485,
+     "description": {
+      "id": "bm.harbor.description",
+      "text": "Ropes knock against the mooring posts. Above the quay, the town wall runs between roofs and chimney pots. A broad lane leads toward the Temple of Thor; the Scholar\u2019s Inn stands farther along the street."
+     },
+     "dialogue_actor": null,
+     "document": null,
+     "documents": [],
+     "elapsed_rounds": 6000,
+     "exits": [
+      {
+       "confirmation": null,
+       "destination": "loc.bm.temple",
+       "duration_rounds": 10,
+       "id": "route.bm.harbor_temple",
+       "label": {
+        "id": "bm.name.temple",
+        "text": "Temple of Thor"
+       }
+      },
+      {
+       "confirmation": null,
+       "destination": "loc.bm.inn",
+       "duration_rounds": 10,
+       "id": "route.bm.harbor_inn",
+       "label": {
+        "id": "bm.name.inn",
+        "text": "Scholar\u2019s Inn"
+       }
+      },
+      {
+       "confirmation": null,
+       "destination": "loc.bmu.gate",
+       "duration_rounds": 10,
+       "id": "route.bmu.harbor_gate",
+       "label": {
+        "id": "bmu.name.gate",
+        "text": "Castle gate"
+       }
+      },
+      {
+       "confirmation": null,
+       "destination": "loc.bmu.dax",
+       "duration_rounds": 10,
+       "id": "route.bmu.harbor_dax",
+       "label": {
+        "id": "bmu.name.dax",
+        "text": "Dax Brothers Outfitters"
+       }
+      }
+     ],
+     "location": "loc.bm.harbor",
+     "messages": [],
+     "mode": "explore",
+     "name": {
+      "id": "bm.name.harbor",
+      "text": "Castle Blackmarsh harbor"
+     },
+     "paragraphs": [],
+     "pending_check": null,
+     "quests": [
+      {
+       "id": "quest.bm.survey",
+       "objective": {
+        "id": "bm.objective.survey",
+        "text": "Record the landing, beacon room and accessible lower passage; report to Mara."
+       },
+       "progress": [
+        {
+         "done": false,
+         "id": "exterior",
+         "text": {
+          "id": "bm.name.landing",
+          "text": "Lighthouse landing"
+         }
+        },
+        {
+         "done": false,
+         "id": "beacon",
+         "text": {
+          "id": "bm.name.beacon",
+          "text": "Beacon room"
+         }
+        },
+        {
+         "done": false,
+         "id": "lower",
+         "text": {
+          "id": "bm.name.lower",
+          "text": "Lower vestibule"
+         }
+        }
+       ],
+       "status": "offered",
+       "terminal": false,
+       "title": {
+        "id": "bm.quest.survey",
+        "text": "Survey the Lanis lighthouse"
+       }
+      }
+     ],
+     "revision": 4,
+     "shop": null,
+     "speakers": []
+    }
+   },
+   "cid": "a25deaa3-a715-408c-a2f7-dd4aac47acf3",
+   "digest": "d576ec242767f9e231949146824071953bdb8643992bd3de357b8d1b414128a7",
+   "facts": {
+    "decision": false,
+    "gold": 1485,
+    "hp": {
+     "Ada": 76,
+     "Dawn": 62,
+     "Ember": 62,
+     "Hunter Shark": 33,
+     "Shade": 62
+    },
+    "playback": "combat",
+    "revision": 5,
+    "round": 1,
+    "slots": {
+     "Dawn": [
+      3,
+      3,
+      3,
+      2
+     ],
+     "Ember": [
+      4,
+      3,
+      3,
+      2
+     ]
+    },
+    "xp": [
+     38000,
+     38000,
+     38000,
+     38000
+    ]
+   },
+   "files": {
+    "regional/campaign_manual_saves.sqlite3": "63e93a7bfed67808bc55e1e1a986148e4937cfe5a17e4b44abc8bca21473eee7",
+    "regional/campaigns.sqlite3": "609c67086bf2f66e9f5ff9ddb03d9a28b059594ecad9b959d507f4046280aea2"
+   },
+   "save": "c635d77a-ec83-49dd-acd8-3a3a16c9a048"
+  }
+ },
+ "engine_fingerprint": "84b536d0692dbf5463209effb9b0f81fd8debb67e14ae66347767c0d66bddbc2",
+ "format": "live-combat-bundle-v1"
+}

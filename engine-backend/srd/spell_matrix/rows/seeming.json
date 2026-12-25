@@ -1,0 +1,57 @@
+{
+ "id": "seeming",
+ "status": "implemented",
+ "owner": "TKT-94",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:seeming",
+    "registry:c5_l4_l6:seeming_study"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.seeming:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "seeming",
+  "asset": "assets/sprites/abilities/icons/seeming.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Non-concentration 8-hour (4800-round) per-recipient disguises persisted in equipment_state across WorldSnapshot reload and carried across exploration->combat transitions without altering underlying stats."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_seeming.py::test_willing_and_unwilling_per_recipient_disguises_and_save_outcomes",
+   "tests/test_c5_seeming.py::test_physical_inspection_study_observer_recognition_unchanged_stats_and_transition_expiry",
+   "tests/test_c5_seeming.py::test_live_cast_action_decide_skip_cancel_and_atomic_rejection",
+   "tests/test_c5_seeming.py::test_seeming_sight_concealment_live_study_cast_and_truesight_120",
+   "tests/test_c5_seeming.py::test_seeming_world_clock_sync_start_combat_w4_disguise_reload_and_unprepared_wizard",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_seeming.py::test_seeming_world_clock_sync_start_combat_w4_disguise_reload_and_unprepared_wizard",
+  "playwright": "docs/visual/l5-spells/seeming_prompt.png and seeming.png (in combat); seeming_exploration_prompt.png and seeming_exploration.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "precedent",
+  "topics": [
+   "illusion_appearance"
+  ],
+  "source": "docs/c2-combat-spells.md -> Accepted adaptations (user-approved 15 September 2026): illusions and suggestions use explicit backend-supported choices; free-form interpretation remains W4",
+  "note": "Per-recipient disguise picks from explicit appearance presets like Disguise Self."
+ },
+ "known_deviations": []
+}

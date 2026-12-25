@@ -1,0 +1,163 @@
+{
+  "assets": [
+    {
+      "request": "asset.bmb.background.apron",
+      "url": "/assets/scenes/blackmarsh_botanical/apron_fork-v1.png",
+      "repaired_span": {
+        "span": "span.bmb.west",
+        "url": "/assets/scenes/blackmarsh_botanical/apron_fork-repaired-v1.png"
+      }
+    },
+    {
+      "request": "asset.bmb.background.herbarium",
+      "url": "/assets/scenes/blackmarsh_botanical/herbarium-v1.png"
+    },
+    {
+      "request": "asset.bmb.background.glasshouse",
+      "url": "/assets/scenes/blackmarsh_botanical/glasshouse-v1.png"
+    },
+    {
+      "request": "asset.bmb.background.cistern",
+      "url": "/assets/scenes/blackmarsh_botanical/cistern-v1.png"
+    },
+    {
+      "request": "asset.bmb.background.court",
+      "url": "/assets/scenes/blackmarsh_botanical/cottage_court-v1.png"
+    },
+    {
+      "request": "asset.bmb.background.annex",
+      "url": "/assets/scenes/blackmarsh_botanical/reserve_annex-v1.png"
+    },
+    {
+      "request": "asset.bmb.portrait.spider",
+      "url": "/assets/sprites/portraits/giant_spider_natural/giant_spider_natural_portrait.png"
+    },
+    {
+      "request": "asset.bmb.portrait.tree",
+      "url": "/assets/sprites/portraits/awakened_tree_natural/awakened_tree_natural_portrait.png"
+    },
+    {
+      "request": "asset.bmb.site_map",
+      "url": "/assets/scenes/blackmarsh_botanical/dwellings-map-v1.png"
+    },
+    {
+      "request": "art.bmb.fork",
+      "url": "/assets/scenes/blackmarsh_botanical/path_fork-v1.png",
+      "repaired_span": {
+        "span": "span.bmb.west",
+        "url": "/assets/scenes/blackmarsh_botanical/path_fork-repaired-v1.png"
+      }
+    },
+    {
+      "request": "art.bmb.east_walk",
+      "url": "/assets/scenes/blackmarsh_botanical/east_walk-v1.png"
+    }
+  ],
+  "supplemental_assets": [
+    {
+      "id": "art.bmb.fork",
+      "role": "background",
+      "subjects": [
+        "loc.bmb.fork"
+      ],
+      "visibility": "exterior"
+    },
+    {
+      "id": "art.bmb.east_walk",
+      "role": "background",
+      "subjects": [
+        "loc.bmb.east_walk"
+      ],
+      "visibility": "exterior"
+    }
+  ],
+  "maps": [
+    {
+      "id": "map.bmb.dwellings",
+      "title_text_id": "bmb.site.name",
+      "site": "site.bmb.dwellings",
+      "background": "asset.bmb.site_map",
+      "marker_size": 9.0,
+      "aspect_ratio": 1.5,
+      "nodes": [
+        {
+          "location": "loc.bmb.apron",
+          "x": 14.0,
+          "y": 73.0,
+          "image": "asset.bmb.background.apron"
+        },
+        {
+          "location": "loc.bmb.fork",
+          "x": 39.0,
+          "y": 54.0,
+          "image": "art.bmb.fork"
+        },
+        {
+          "location": "loc.bmb.herbarium",
+          "x": 27.0,
+          "y": 38.0,
+          "image": "asset.bmb.background.herbarium"
+        },
+        {
+          "location": "loc.bmb.glasshouse",
+          "x": 62.0,
+          "y": 32.0,
+          "image": "asset.bmb.background.glasshouse"
+        },
+        {
+          "location": "loc.bmb.cistern",
+          "x": 77.0,
+          "y": 49.0,
+          "image": "asset.bmb.background.cistern"
+        },
+        {
+          "location": "loc.bmb.court",
+          "x": 69.0,
+          "y": 68.0,
+          "image": "asset.bmb.background.court"
+        },
+        {
+          "location": "loc.bmb.east_walk",
+          "x": 47.0,
+          "y": 66.0,
+          "image": "art.bmb.east_walk"
+        },
+        {
+          "location": "loc.bmb.annex",
+          "x": 88.0,
+          "y": 87.0,
+          "image": "asset.bmb.background.annex"
+        }
+      ],
+      "edges": [
+        {
+          "route": "route.bmb.apron_fork"
+        },
+        {
+          "route": "route.bmb.fork_herbarium"
+        },
+        {
+          "route": "route.bmb.west_span"
+        },
+        {
+          "route": "route.bmb.fork_east"
+        },
+        {
+          "route": "route.bmb.east_glasshouse"
+        },
+        {
+          "route": "route.bmb.glasshouse_cistern"
+        },
+        {
+          "route": "route.bmb.cistern_court"
+        },
+        {
+          "route": "route.bmb.court_east"
+        },
+        {
+          "route": "route.bmb.east_annex"
+        }
+      ]
+    }
+  ]
+}

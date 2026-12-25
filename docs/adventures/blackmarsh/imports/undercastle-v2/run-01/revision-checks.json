@@ -1,0 +1,81 @@
+{
+  "candidate_sha256_bytes": "fb81d4b4021674b06a1304b82968b6c34aa24999dcb8294d7b179ed68c36e2ad",
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\undercastle-v2\\revision_checks.py",
+    "-q",
+    "--tb=short",
+    "--junitxml=C:\\Users\\big10\\projects\\tactical-engine\\tmp\\bm13-v2\\revision-checks-01.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "....F.......                                                             [100%]\n================================== FAILURES ===================================\n_ test_revision_behavior[test_known_disarm_requires_light_and_failure_is_not_success_copy] _\ndocs\\adventures\\blackmarsh\\imports\\undercastle-v2\\revision_checks.py:31: in test_revision_behavior\n    function(**args)\nengine-backend\\tests\\test_undercastle_v3.py:109: in test_known_disarm_requires_light_and_failure_is_not_success_copy\n    rejected(s, lambda: act(s, 'action.bmu.disarm_needle', hero='shade'), 'light')\nengine-backend\\tests\\test_undercastle_routes.py:33: in rejected\n    with pytest.raises(ValueError, match=match):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: Regex pattern did not match.\nE     Expected regex: 'light'\nE     Actual message: 'action_unavailable'\n=========================== short test summary info ===========================\nFAILED docs/adventures/blackmarsh/imports/undercastle-v2/revision_checks.py::test_revision_behavior[test_known_disarm_requires_light_and_failure_is_not_success_copy]\n1 failed, 11 passed in 31.31s\n",
+  "stderr": "",
+  "cases": [
+    {
+      "name": "test_revision_behavior[test_letter_acquisition_portable_read_and_navigation]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revision_behavior[test_introduction_is_seen_on_first_conversation_without_buying]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revision_behavior[test_portable_document_and_greeting_survive_new_session]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revision_behavior[test_optional_box_opening_never_requires_potion_capacity]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revision_behavior[test_known_disarm_requires_light_and_failure_is_not_success_copy]",
+      "status": "failure",
+      "detail": "docs\\adventures\\blackmarsh\\imports\\undercastle-v2\\revision_checks.py:31: in test_revision_behavior\n    function(**args)\nengine-backend\\tests\\test_undercastle_v3.py:109: in test_known_disarm_requires_light_and_failure_is_not_success_copy\n    rejected(s, lambda: act(s, 'action.bmu.disarm_needle', hero='shade'), 'light')\nengine-backend\\tests\\test_undercastle_routes.py:33: in rejected\n    with pytest.raises(ValueError, match=match):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: Regex pattern did not match.\nE     Expected regex: 'light'\nE     Actual message: 'action_unavailable'"
+    },
+    {
+      "name": "test_revision_behavior[test_campaign_concession_covers_opening_encounter]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revision_behavior[test_stock_only_buyback_is_an_explicit_versioned_policy]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_documents_and_first_intro_through_player_api",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_first_pens_cache_after_terminal_chart[partial]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_first_pens_cache_after_terminal_chart[abandoned]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_collect_capacity_rejection_is_atomic",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_real_process_restart_preserves_letter_and_greeting",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "passed": 11,
+  "failed": 1,
+  "skipped": 0,
+  "scope": "Test-only registered raw candidate; BM12 assertions via candidate label/location lookup. win() is synthetic settlement; three real seeded fights separately identified. No UI proof."
+}

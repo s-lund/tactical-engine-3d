@@ -1,0 +1,15 @@
+{
+  "IDLE": "Record<Exclude<UnitKind, \"monster_web\" | \"authored_object\">, string>",
+  "TRUNK": "Partial<Record<UnitKind, string>>",
+  "POSES": "Partial<Record<UnitKind, Partial<Record<SpritePose, string>>>>",
+  "PROJECTILES": "Record<string, string>",
+  "ABILITY_ICONS": "Record<string, string>",
+  "AREA_TEXTURES": "Record<string, string>",
+  "PORTRAITS": "Partial<Record<UnitKind, string>>",
+  "NPC_PORTRAITS": "Record<string, string>",
+  "LOCATION_ART": "Record<string, string>",
+  "ITEM_ICONS": "Record<string, string>",
+  "DOCUMENT_PAGES": "Record<string, string>",
+  "GROUND_TILES": "Record<string, string>",
+  "LOCALE_GROUND": "Record<string, string>"
+}

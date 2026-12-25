@@ -1,0 +1,814 @@
+# HAND-AUTHORED DEVELOPMENT FIXTURE for BM11/BM12 engine work. It is NOT one of
+# the five independent BM13 imports, was not produced by the BM13 procedure, and
+# is never registered for player campaigns. Written from UNDERCASTLE.md,
+# UNDERCASTLE_CONTRACTS.md and content/text/blackmarsh_undercastle.yaml only; the
+# withheld oracle (undercastle-expectations.json) was not read.
+# This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+# Blackmarsh text/cartography: Robert S. Conley, copyright 2011, Bat in the Attic Games; CC BY 4.0. The undercastle level and all its occupants are original additions.
+format: adventure-candidate
+schema_version: 2
+profile: authored-district-v2
+id: blackmarsh_undercastle
+campaign: blackmarsh
+package_version: 1
+title: {text_id: bmu.name.undercastle_site}
+text_catalog: blackmarsh_undercastle
+rules_pdf: rules/SRD_CC_v5.2.pdf
+sources:
+  - {id: input.manuscript, path: docs/adventures/blackmarsh/UNDERCASTLE.md, sha256_lf: 6f8edcb4d74b42f5671ab2e671f6fb7d3859f3a8d784fd3e02969e50637db241}
+  - {id: input.contracts, path: docs/adventures/blackmarsh/UNDERCASTLE_CONTRACTS.md, sha256_lf: d888762ca8fef0a62c95fa94fea664501241129f437d8ca0bc3d219d012189d9}
+  - {id: input.text, path: content/text/blackmarsh_undercastle.yaml, sha256_lf: 95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404}
+entry: loc.bmu.gate
+party_size: 4
+entry_level: 1
+reward_review: "Development fixture. Contracts: ossuary 300, pens 400, loyalists 500 (fight or departure) party XP; full chart 60 gp and 1,200 party XP or partial 20 gp and 400 under one event; papers 25 gp and 300 party XP; the strongbox holds 40 gp and a Potion of Healing. Existing shared-event splitter. Paper review only."
+extends:
+  - package: blackmarsh_opening
+    package_version: 1
+    sites: [site.bm.castle]
+    locations:
+      - {id: loc.bm.harbor, site: site.bm.castle, name: {text_id: bm.name.harbor}}
+      - {id: loc.bm.temple, site: site.bm.castle, name: {text_id: bm.name.temple}}
+    actors:
+      - {id: actor.bm.mara, location: loc.bm.temple}
+    quests:
+      - {id: quest.bm.survey, states: [full, partial, refused, abandoned]}
+accept_defeat:
+  label: {text_id: bmu.choice.accept_defeat}
+  confirmation: {text_id: bmu.warning.accept_defeat}
+campaign_facts:
+  - id: fact.bm.temple_recommendation
+    type: boolean
+    evidence: &identity [{source: input.contracts, anchor: Identity and ownership, derivation: authored}]
+  - id: fact.bmu.admitted
+    type: boolean
+    evidence: *identity
+sites:
+  - id: site.bm.undercastle
+    evidence: &graph [{source: input.contracts, anchor: Location graph, derivation: authored}]
+    name: {text_id: bmu.name.undercastle_site}
+    source_key: blackmarsh.town.01
+    map_asset: asset.bmu.undercastle_map
+locations:
+  - id: loc.bmu.gate
+    evidence: *graph
+    site: site.bm.castle
+    name: {text_id: bmu.name.gate}
+    description: {fallback: {text_id: bmu.gate.description}}
+    lighting: bright
+    initially_known: true
+    map_layer: exterior
+  - id: loc.bmu.dax
+    evidence: *graph
+    site: site.bm.castle
+    name: {text_id: bmu.name.dax}
+    description: {fallback: {text_id: bmu.dax.description}}
+    lighting: bright
+    initially_known: true
+    map_layer: exterior
+  - id: loc.bmu.stair
+    evidence: *graph
+    site: site.bm.undercastle
+    name: {text_id: bmu.name.stair}
+    description: {fallback: {text_id: bmu.stair.description}}
+    lighting: dim
+    map_layer: interior
+    rest: {profile: existing_srd52_hub_rest, short_rest: true, long_rest_gp: null}
+  - id: loc.bmu.ossuary
+    evidence: *graph
+    site: site.bm.undercastle
+    name: {text_id: bmu.name.ossuary}
+    description:
+      variants:
+        - {when: {op: encounter_status, encounter: encounter.bmu.ossuary, state: combat}, text: {text_id: bmu.ossuary.cleared}}
+      fallback: {text_id: bmu.ossuary.guarded}
+    lighting: dark
+    map_layer: interior
+  - id: loc.bmu.gallery
+    evidence: *graph
+    site: site.bm.undercastle
+    name: {text_id: bmu.name.gallery}
+    description:
+      variants:
+        - {when: {op: carried_light, minimum_rounds: 0, active: true}, text: {text_id: bmu.gallery.lit}}
+      fallback: {text_id: bmu.gallery.dark}
+    lighting: dark
+    map_layer: interior
+  - id: loc.bmu.study
+    evidence: *graph
+    site: site.bm.undercastle
+    name: {text_id: bmu.name.study}
+    description:
+      variants:
+        - {when: {op: carried_light, minimum_rounds: 0, active: true}, text: {text_id: bmu.study.lit}}
+      fallback: {text_id: bmu.study.dark}
+    lighting: dark
+    map_layer: interior
+  - id: loc.bmu.pens
+    evidence: *graph
+    site: site.bm.undercastle
+    name: {text_id: bmu.name.pens}
+    description:
+      variants:
+        - {when: {op: encounter_status, encounter: encounter.bmu.pens, state: combat}, text: {text_id: bmu.pens.cleared}}
+      fallback: {text_id: bmu.pens.guarded}
+    lighting: dark
+    map_layer: interior
+  - id: loc.bmu.chapel
+    evidence: *graph
+    site: site.bm.undercastle
+    name: {text_id: bmu.name.chapel}
+    description:
+      variants:
+        - {when: {op: encounter_status, encounter: encounter.bmu.loyalists, state: departed}, text: {text_id: bmu.chapel.after_departed}}
+        - {when: {op: encounter_status, encounter: encounter.bmu.loyalists, state: combat}, text: {text_id: bmu.chapel.after_combat}}
+      fallback: {text_id: bmu.chapel.occupied}
+    lighting: dim
+    map_layer: interior
+routes:
+  - {id: route.bmu.harbor_gate, evidence: *graph, start: loc.bm.harbor, end: loc.bmu.gate, outbound_label: {text_id: bmu.name.gate}, return_label: {text_id: bm.name.harbor}, kind: local, duration_rounds: 10, requires: {op: always}}
+  - {id: route.bmu.harbor_dax, evidence: *graph, start: loc.bm.harbor, end: loc.bmu.dax, outbound_label: {text_id: bmu.name.dax}, return_label: {text_id: bm.name.harbor}, kind: local, duration_rounds: 10, requires: {op: always}}
+  - {id: route.bmu.gate_stair, evidence: *graph, start: loc.bmu.gate, end: loc.bmu.stair, outbound_label: {text_id: bmu.choice.descend}, return_label: {text_id: bmu.name.gate}, kind: passage, duration_rounds: 10, requires: {op: campaign_fact, fact: fact.bmu.admitted, value: true}}
+  - {id: route.bmu.stair_ossuary, evidence: *graph, start: loc.bmu.stair, end: loc.bmu.ossuary, outbound_label: {text_id: bmu.name.ossuary}, return_label: {text_id: bmu.name.stair}, kind: local, duration_rounds: 10, requires: {op: always}}
+  - {id: route.bmu.ossuary_gallery, evidence: *graph, start: loc.bmu.ossuary, end: loc.bmu.gallery, outbound_label: {text_id: bmu.name.gallery}, return_label: {text_id: bmu.name.ossuary}, kind: local, duration_rounds: 10, requires: &ossuary_cleared {op: encounter_status, encounter: encounter.bmu.ossuary, state: combat}}
+  - {id: route.bmu.ossuary_pens, evidence: *graph, start: loc.bmu.ossuary, end: loc.bmu.pens, outbound_label: {text_id: bmu.name.pens}, return_label: {text_id: bmu.name.ossuary}, kind: local, duration_rounds: 10, requires: *ossuary_cleared}
+  - {id: route.bmu.ossuary_chapel, evidence: *graph, start: loc.bmu.ossuary, end: loc.bmu.chapel, outbound_label: {text_id: bmu.name.chapel}, return_label: {text_id: bmu.name.ossuary}, kind: local, duration_rounds: 10, requires: *ossuary_cleared}
+  - {id: route.bmu.gallery_study, evidence: *graph, start: loc.bmu.gallery, end: loc.bmu.study, outbound_label: {text_id: bmu.name.study}, return_label: {text_id: bmu.name.gallery}, kind: local, duration_rounds: 10, requires: {op: always}}
+actors:
+  - {id: actor.bmu.ilvaren, evidence: *identity, name: {text_id: bmu.name.ilvaren}, location: loc.bmu.gate}
+  - {id: actor.bmu.wenna, evidence: *identity, name: {text_id: bmu.name.wenna}, location: loc.bmu.dax}
+  - {id: actor.bmu.sefton, evidence: *identity, name: {text_id: bmu.name.sefton}, location: loc.bmu.chapel}
+  - {id: actor.bmu.loyalist_1, evidence: *identity, name: {text_id: bmu.name.loyalist}, location: loc.bmu.chapel}
+  - {id: actor.bmu.loyalist_2, evidence: *identity, name: {text_id: bmu.name.loyalist}, location: loc.bmu.chapel}
+  - {id: actor.bmu.skeleton_1, evidence: *identity, location: loc.bmu.ossuary}
+  - {id: actor.bmu.skeleton_2, evidence: *identity, location: loc.bmu.ossuary}
+  - {id: actor.bmu.skeleton_3, evidence: *identity, location: loc.bmu.ossuary}
+  - {id: actor.bmu.skeleton_4, evidence: *identity, location: loc.bmu.ossuary}
+  - {id: actor.bmu.zombie_1, evidence: *identity, location: loc.bmu.ossuary}
+  - {id: actor.bmu.zombie_2, evidence: *identity, location: loc.bmu.ossuary}
+  - {id: actor.bmu.ghoul_1, evidence: *identity, location: loc.bmu.pens}
+  - {id: actor.bmu.ghoul_2, evidence: *identity, location: loc.bmu.pens}
+quests:
+  - id: quest.bmu.chart
+    evidence: &transitions [{source: input.contracts, anchor: Quest and fact transitions, derivation: authored}]
+    title: {text_id: bmu.quest.chart}
+    objective: {text_id: bmu.objective.chart}
+    giver: actor.bmu.ilvaren
+    states: [unavailable, offered, active, full, partial, abandoned]
+    initial: unavailable
+    terminal: [full, partial, abandoned]
+    required_success: [full]
+  - id: quest.bmu.papers
+    evidence: *transitions
+    title: {text_id: bmu.quest.papers}
+    objective: {text_id: bmu.objective.papers}
+    giver: actor.bmu.ilvaren
+    states: [unavailable, active, delivered]
+    initial: unavailable
+    terminal: [delivered]
+    required_success: [delivered]
+facts:
+  - {id: observation.bmu.stair, evidence: *transitions, text: {text_id: bmu.observation.stair}}
+  - {id: observation.bmu.ossuary, evidence: *transitions, text: {text_id: bmu.observation.ossuary}}
+  - {id: observation.bmu.gallery, evidence: *transitions, text: {text_id: bmu.observation.gallery}}
+  - {id: observation.bmu.study, evidence: *transitions, text: {text_id: bmu.observation.study}}
+  - {id: observation.bmu.pens, evidence: *transitions, text: {text_id: bmu.observation.pens}}
+  - {id: observation.bmu.chapel, evidence: *transitions, text: {text_id: bmu.observation.chapel}}
+flags:
+  - {id: flag.bmu.potions_bought, evidence: &services [{source: input.contracts, anchor: Services, derivation: authored}]}
+items:
+  - {id: item.bmu.papers, evidence: &traps [{source: input.contracts, anchor: Traps and the strongbox, derivation: authored}], name: {text_id: bmu.name.papers}, weight_lb: 2, kind: quest_bundle}
+item_sources:
+  - {id: source.bmu.papers, evidence: *traps, location: loc.bmu.study, item: item.bmu.papers, initially_revealed: true}
+caches:
+  - id: cache.bmu.pens
+    evidence: *traps
+    location: loc.bmu.pens
+    perception_dc: 12
+    policy: first_lit_inspection_each_living_member_no_retry
+    gear_pool: [chain_shirt, shield, healers_kit]
+    selection: one_missing_usable_or_none_frozen_on_discovery
+    reward_note: One useful missing item from the pool, or nothing.
+rewards:
+  - id: reward.bmu.chart
+    evidence: &rewards [{source: input.contracts, anchor: Reward and progression review, derivation: authored}]
+    quest: quest.bmu.chart
+    variants:
+      - {id: full, quest_status: full, gp: 60, party_xp: 1200}
+      - {id: partial, quest_status: partial, gp: 20, party_xp: 400}
+  - id: reward.bmu.papers
+    evidence: *rewards
+    quest: quest.bmu.papers
+    consumes_source: source.bmu.papers
+    variants:
+      - {id: delivered, quest_status: delivered, gp: 25, party_xp: 300}
+  - {id: reward.bmu.ossuary, evidence: *rewards, variants: [{id: resolved, gp: 0, party_xp: 300}]}
+  - {id: reward.bmu.pens, evidence: *rewards, variants: [{id: resolved, gp: 0, party_xp: 400}]}
+  - {id: reward.bmu.loyalists, evidence: *rewards, variants: [{id: resolved, gp: 0, party_xp: 500}]}
+encounters:
+  - id: encounter.bmu.ossuary
+    evidence: &encounters [{source: input.contracts, anchor: Encounters and exact rules, derivation: authored}]
+    location: loc.bmu.ossuary
+    width: 15
+    height: 15
+    deployment: attacking
+    approach: S
+    trigger: explicit_confirmed_action
+    salvage: dead_actors_declared_gear_only
+    reward_event: reward.bmu.ossuary
+    reward_variant: resolved
+    recovery: explicit_precombat_campaign_and_party_checkpoint
+    combatants:
+      - {actor: actor.bmu.skeleton_1, creature: {kind: srd, srd_ref: Skeleton}, x: 4, y: 3, facing: S, recoverable_gear: [shortbow, shortsword]}
+      - {actor: actor.bmu.skeleton_2, creature: {kind: srd, srd_ref: Skeleton}, x: 6, y: 3, facing: S, recoverable_gear: [shortbow, shortsword]}
+      - {actor: actor.bmu.skeleton_3, creature: {kind: srd, srd_ref: Skeleton}, x: 8, y: 3, facing: S, recoverable_gear: [shortbow, shortsword]}
+      - {actor: actor.bmu.skeleton_4, creature: {kind: srd, srd_ref: Skeleton}, x: 10, y: 3, facing: S, recoverable_gear: [shortbow, shortsword]}
+      - {actor: actor.bmu.zombie_1, creature: {kind: srd, srd_ref: Zombie}, x: 5, y: 6, facing: S, recoverable_gear: []}
+      - {actor: actor.bmu.zombie_2, creature: {kind: srd, srd_ref: Zombie}, x: 9, y: 6, facing: S, recoverable_gear: []}
+  - id: encounter.bmu.pens
+    evidence: *encounters
+    location: loc.bmu.pens
+    width: 15
+    height: 15
+    deployment: attacking
+    approach: S
+    trigger: explicit_confirmed_action
+    salvage: dead_actors_declared_gear_only
+    reward_event: reward.bmu.pens
+    reward_variant: resolved
+    recovery: explicit_precombat_campaign_and_party_checkpoint
+    noise_locations: [loc.bmu.study]
+    combatants:
+      - {actor: actor.bmu.ghoul_1, creature: {kind: srd, srd_ref: Ghoul}, x: 5, y: 4, facing: S, recoverable_gear: []}
+      - {actor: actor.bmu.ghoul_2, creature: {kind: srd, srd_ref: Ghoul}, x: 9, y: 4, facing: S, recoverable_gear: []}
+  - id: encounter.bmu.loyalists
+    evidence: *encounters
+    location: loc.bmu.chapel
+    width: 15
+    height: 15
+    deployment: attacking
+    approach: S
+    trigger: explicit_confirmed_action
+    salvage: dead_actors_declared_gear_only
+    reward_event: reward.bmu.loyalists
+    reward_variant: resolved
+    recovery: explicit_precombat_campaign_and_party_checkpoint
+    combatants:
+      - {actor: actor.bmu.sefton, creature: {kind: srd, srd_ref: Cultist Fanatic}, x: 7, y: 2, facing: S, recoverable_gear: [leather, holy_symbol]}
+      - {actor: actor.bmu.loyalist_1, creature: {kind: srd, srd_ref: Cultist}, x: 5, y: 4, facing: S, recoverable_gear: [leather, sickle]}
+      - {actor: actor.bmu.loyalist_2, creature: {kind: srd, srd_ref: Cultist}, x: 9, y: 4, facing: S, recoverable_gear: [leather, sickle]}
+traps:
+  - id: trap.bmu.statue
+    evidence: *traps
+    srd_trap: Fire-Casting Statue
+    location: loc.bmu.gallery
+    name: {text_id: bmu.name.statue}
+    trigger: {kind: route, route: route.bmu.gallery_study}
+    targets: all_living_heroes
+    save: {ability: dexterity, dc: 15}
+    damage: {dice: 2, die: 10, damage_type: fire}
+    on_success: half_damage
+    reset: rearm
+    discovery:
+      skill: perception
+      policy: each_eligible_living_hero_best_total_repeatable
+      requires_light: true
+      tiers: [{id: glyph, minimum_total: 10}, {id: plate, minimum_total: 15}]
+    disarm:
+      - {id: deface, method: carried_item_class, requires_tier: glyph, classes: [slashing_weapon, piercing_weapon, thieves_tools]}
+      - {id: wedge, method: consume_item, requires_tier: plate, item: iron_spikes, quantity: 1}
+    warning: {tier: plate, text: {text_id: bmu.warning.statue_cross}}
+    trigger_message: {text_id: bmu.statue.fires}
+    adaptation: "Declared exploration adaptation: the whole party crosses together inside the 15-foot Cone, every living hero saves, and the statue rearms after each crossing (the SRD resets it each turn). Detect Magic and the Arcana study are not implemented."
+  - id: trap.bmu.needle
+    evidence: *traps
+    srd_trap: Poisoned Needle
+    location: loc.bmu.study
+    trigger: {kind: lock, container: container.bmu.strongbox}
+    targets: triggering_hero
+    save: {ability: constitution, dc: 11}
+    damage: {dice: 1, die: 10, damage_type: poison}
+    on_success: half_damage
+    condition: {condition: poisoned, duration_rounds: 600}
+    reset: inert_after_trigger
+    discovery:
+      skill: perception
+      policy: each_eligible_living_hero_best_total_repeatable
+      requires_light: true
+      tiers: [{id: needle, minimum_total: 15}]
+    disarm:
+      - {id: tools, method: tool_check, requires_tier: needle, tool: thieves_tools, ability: dexterity, skill: sleight_of_hand, dc: 15, failure: trigger_on_hero}
+    trigger_message: {text_id: bmu.box.needle_triggered}
+    adaptation: "Declared adaptation: disarming needs a hero carrying Thieves' Tools, and the needle is inert after it triggers once."
+containers:
+  - id: container.bmu.strongbox
+    evidence: *traps
+    location: loc.bmu.study
+    name: {text_id: bmu.name.strongbox}
+    lock: {tool: thieves_tools, ability: dexterity, skill: sleight_of_hand, dc: 15}
+    trap: trap.bmu.needle
+    requires_light: true
+    force:
+      method: no_roll
+      noise: {encounter: encounter.bmu.pens, warning: {text_id: bmu.warning.force_box}}
+      adaptation: "Exploration abstraction of SRD Breaking Objects (iron, AC 19, Small resilient 10 HP): ten minutes, no roll; no weapon attacks are simulated."
+    contents: {gp: 40, items: [potion_of_healing]}
+    contents_policy: granted_on_open
+shops:
+  - id: shop.bmu.dax
+    evidence: *services
+    location: loc.bmu.dax
+    keeper: actor.bmu.wenna
+    markup_percent: 120
+    rounding: ceil_whole_gp
+    quality: dax
+    stock_policy: unlimited
+    buys: srd_half_cost_floor_whole_gp
+    stock:
+      - {item: dagger}
+      - {item: mace}
+      - {item: spear}
+      - {item: shortsword}
+      - {item: scimitar}
+      - {item: longsword}
+      - {item: greatsword}
+      - {item: shortbow}
+      - {item: longbow}
+      - {item: leather}
+      - {item: studded_leather}
+      - {item: chain_shirt}
+      - {item: chain_mail}
+      - {item: shield}
+      - {item: thieves_tools}
+      - {item: healers_kit}
+      - {item: iron_spikes_10, name: {text_id: bmu.name.iron_spikes}}
+      - {item: torches_5, name: {text_id: bmu.name.torch_pack}}
+services:
+  - {id: service.bmu.potions, evidence: *services, location: loc.bm.temple, item: potion_of_healing, price_gp: 40, stock_policy: unlimited}
+actions:
+  # Temple of Thor (extension of the opening's location and speaker).
+  - id: action.bmu.request_recommendation
+    evidence: *transitions
+    location: loc.bm.temple
+    speaker: actor.bm.mara
+    label: {text_id: bmu.choice.request_recommendation}
+    requires:
+      op: all
+      conditions:
+        - {op: quest_status, quest: quest.bm.survey, states: [full, partial]}
+        - {op: campaign_fact, fact: fact.bm.temple_recommendation, value: false}
+    duration_rounds: 0
+    once: true
+    resolution:
+      kind: fixed
+      result:
+        effects: [{op: set_campaign_fact, fact: fact.bm.temple_recommendation}]
+        messages: [{when: {op: always}, text: {text_id: bmu.mara.recommendation}}]
+  - id: action.bmu.ask_further_work
+    evidence: *transitions
+    location: loc.bm.temple
+    speaker: actor.bm.mara
+    label: {text_id: bmu.choice.ask_further_work}
+    requires: {op: quest_status, quest: quest.bm.survey, states: [refused, abandoned]}
+    duration_rounds: 0
+    resolution:
+      kind: fixed
+      result:
+        messages: [{when: {op: always}, text: {text_id: bmu.mara.no_recommendation}}]
+  - id: action.bmu.buy_potion
+    evidence: *services
+    location: loc.bm.temple
+    speaker: actor.bm.mara
+    label: {text_id: bmu.choice.buy_potion}
+    requires: {op: campaign_fact, fact: fact.bmu.admitted, value: true}
+    duration_rounds: 0
+    resolution:
+      kind: fixed
+      result:
+        effects: [{op: use_service, service: service.bmu.potions}, {op: set_flag, flag: flag.bmu.potions_bought, value: true}]
+  # Castle gate.
+  - id: action.bmu.read_recommendation
+    evidence: *transitions
+    location: loc.bmu.gate
+    label: {text_id: bmu.choice.read_recommendation}
+    requires: {op: campaign_fact, fact: fact.bm.temple_recommendation, value: true}
+    duration_rounds: 0
+    resolution: {kind: fixed, result: {}}
+  - id: action.bmu.accept_commission
+    evidence: *transitions
+    location: loc.bmu.gate
+    speaker: actor.bmu.ilvaren
+    label: {text_id: bmu.choice.accept_commission}
+    requires:
+      op: all
+      conditions:
+        - {op: campaign_fact, fact: fact.bm.temple_recommendation, value: true}
+        - {op: quest_status, quest: quest.bmu.chart, states: [offered]}
+    duration_rounds: 0
+    once: true
+    resolution:
+      kind: fixed
+      result:
+        effects:
+          - {op: transition_quest, quest: quest.bmu.chart, from_states: [offered], to_state: active}
+          - {op: transition_quest, quest: quest.bmu.papers, from_states: [unavailable], to_state: active}
+          - {op: set_campaign_fact, fact: fact.bmu.admitted}
+        messages:
+          - {when: {op: party_level_below, level: 2}, text: {text_id: bmu.ilvaren.warning_novice}}
+          - {when: {op: always}, text: {text_id: bmu.ilvaren.accepted}}
+  - id: action.bmu.report_full
+    evidence: *transitions
+    location: loc.bmu.gate
+    speaker: actor.bmu.ilvaren
+    label: {text_id: bmu.choice.report_full}
+    requires:
+      op: all
+      conditions:
+        - {op: quest_status, quest: quest.bmu.chart, states: [active]}
+        - &all_rooms {op: facts, facts: [observation.bmu.stair, observation.bmu.ossuary, observation.bmu.gallery, observation.bmu.study, observation.bmu.pens, observation.bmu.chapel], minimum: 6, maximum: 6}
+    duration_rounds: 0
+    once: true
+    resolution:
+      kind: fixed
+      result:
+        effects:
+          - {op: transition_quest, quest: quest.bmu.chart, from_states: [active], to_state: full}
+          - {op: claim_reward, event: reward.bmu.chart, variant: full}
+        messages:
+          - {when: {op: always}, text: {text_id: bmu.ilvaren.full}}
+          - {when: &chapel_charted {op: facts, facts: [observation.bmu.chapel], minimum: 1, maximum: 1}, text: {text_id: bmu.ilvaren.breach}}
+          - {when: {op: always}, text: {text_id: bmu.ending.full}}
+  - id: action.bmu.report_partial
+    evidence: *transitions
+    location: loc.bmu.gate
+    speaker: actor.bmu.ilvaren
+    label: {text_id: bmu.choice.report_partial}
+    confirmation: {text_id: bmu.warning.partial}
+    requires:
+      op: all
+      conditions:
+        - {op: quest_status, quest: quest.bmu.chart, states: [active]}
+        - {op: facts, facts: [observation.bmu.stair, observation.bmu.ossuary, observation.bmu.gallery, observation.bmu.study, observation.bmu.pens, observation.bmu.chapel], minimum: 1, maximum: 5}
+    duration_rounds: 0
+    once: true
+    resolution:
+      kind: fixed
+      result:
+        effects:
+          - {op: transition_quest, quest: quest.bmu.chart, from_states: [active], to_state: partial}
+          - {op: claim_reward, event: reward.bmu.chart, variant: partial}
+        messages:
+          - {when: {op: always}, text: {text_id: bmu.ilvaren.partial}}
+          - {when: *chapel_charted, text: {text_id: bmu.ilvaren.breach}}
+          - {when: {op: always}, text: {text_id: bmu.ending.partial}}
+  - id: action.bmu.abandon
+    evidence: *transitions
+    location: loc.bmu.gate
+    speaker: actor.bmu.ilvaren
+    label: {text_id: bmu.choice.abandon}
+    confirmation: {text_id: bmu.warning.abandon}
+    requires:
+      op: all
+      conditions:
+        - {op: quest_status, quest: quest.bmu.chart, states: [active]}
+        - {op: facts, facts: [observation.bmu.stair, observation.bmu.ossuary, observation.bmu.gallery, observation.bmu.study, observation.bmu.pens, observation.bmu.chapel], minimum: 0, maximum: 0}
+    duration_rounds: 0
+    once: true
+    resolution:
+      kind: fixed
+      result:
+        effects:
+          - {op: transition_quest, quest: quest.bmu.chart, from_states: [active], to_state: abandoned}
+        messages:
+          - {when: {op: always}, text: {text_id: bmu.ilvaren.abandoned}}
+          - {when: {op: always}, text: {text_id: bmu.ending.abandoned}}
+  - id: action.bmu.deliver_papers
+    evidence: *transitions
+    location: loc.bmu.gate
+    speaker: actor.bmu.ilvaren
+    label: {text_id: bmu.choice.deliver_papers}
+    requires:
+      op: all
+      conditions:
+        - {op: quest_status, quest: quest.bmu.papers, states: [active]}
+        - {op: source_state, source: source.bmu.papers, state: carried}
+    duration_rounds: 0
+    once: true
+    resolution:
+      kind: fixed
+      result:
+        effects:
+          - {op: consume_source, source: source.bmu.papers}
+          - {op: transition_quest, quest: quest.bmu.papers, from_states: [active], to_state: delivered}
+          - {op: claim_reward, event: reward.bmu.papers, variant: delivered}
+        messages: [{when: {op: always}, text: {text_id: bmu.ilvaren.papers}}]
+  - {id: action.bmu.leave_gate, evidence: *transitions, location: loc.bmu.gate, speaker: actor.bmu.ilvaren, label: {text_id: bmu.choice.leave}, requires: {op: always}, duration_rounds: 0, resolution: {kind: fixed, result: {}}}
+  # Dax Brothers Outfitters (the BM12 shop consumer adds buy/sell intents).
+  - id: action.bmu.ask_quality
+    evidence: *services
+    location: loc.bmu.dax
+    speaker: actor.bmu.wenna
+    label: {text_id: bmu.choice.ask_quality}
+    requires: {op: always}
+    duration_rounds: 0
+    resolution: {kind: fixed, result: {messages: [{when: {op: always}, text: {text_id: bmu.wenna.quality}}]}}
+  - id: action.bmu.ask_buyback
+    evidence: *services
+    location: loc.bmu.dax
+    speaker: actor.bmu.wenna
+    label: {text_id: bmu.choice.ask_buyback}
+    requires: {op: always}
+    duration_rounds: 0
+    resolution: {kind: fixed, result: {messages: [{when: {op: always}, text: {text_id: bmu.wenna.buyback}}]}}
+  - {id: action.bmu.leave_dax, evidence: *services, location: loc.bmu.dax, speaker: actor.bmu.wenna, label: {text_id: bmu.choice.leave}, requires: {op: always}, duration_rounds: 0, resolution: {kind: fixed, result: {}}}
+  # Charting (1 minute first time; dark rooms need carried light).
+  - id: action.bmu.chart_stair
+    evidence: *transitions
+    location: loc.bmu.stair
+    label: {text_id: bmu.choice.chart}
+    requires: {op: facts, facts: [observation.bmu.stair], minimum: 0, maximum: 0}
+    duration_rounds: 10
+    once: true
+    resolution: {kind: fixed, result: {effects: [{op: learn, fact: observation.bmu.stair}], messages: [{when: {op: always}, text: {text_id: bmu.observation.stair}}]}}
+  - id: action.bmu.chart_ossuary
+    evidence: *transitions
+    location: loc.bmu.ossuary
+    label: {text_id: bmu.choice.chart}
+    requires:
+      op: all
+      conditions:
+        - *ossuary_cleared
+        - {op: carried_light, minimum_rounds: 10, active: true}
+        - {op: facts, facts: [observation.bmu.ossuary], minimum: 0, maximum: 0}
+    duration_rounds: 10
+    once: true
+    resolution: {kind: fixed, result: {effects: [{op: learn, fact: observation.bmu.ossuary}], messages: [{when: {op: always}, text: {text_id: bmu.observation.ossuary}}]}}
+  - id: action.bmu.chart_gallery
+    evidence: *transitions
+    location: loc.bmu.gallery
+    label: {text_id: bmu.choice.chart}
+    requires:
+      op: all
+      conditions:
+        - {op: carried_light, minimum_rounds: 10, active: true}
+        - {op: facts, facts: [observation.bmu.gallery], minimum: 0, maximum: 0}
+    duration_rounds: 10
+    once: true
+    resolution: {kind: fixed, result: {effects: [{op: learn, fact: observation.bmu.gallery}], messages: [{when: {op: always}, text: {text_id: bmu.observation.gallery}}]}}
+  - id: action.bmu.chart_study
+    evidence: *transitions
+    location: loc.bmu.study
+    label: {text_id: bmu.choice.chart}
+    requires:
+      op: all
+      conditions:
+        - {op: carried_light, minimum_rounds: 10, active: true}
+        - {op: facts, facts: [observation.bmu.study], minimum: 0, maximum: 0}
+    duration_rounds: 10
+    once: true
+    resolution: {kind: fixed, result: {effects: [{op: learn, fact: observation.bmu.study}], messages: [{when: {op: always}, text: {text_id: bmu.observation.study}}]}}
+  # Gallery statue and study strongbox (1 minute each; forcing 10 minutes).
+  - id: action.bmu.search_gallery
+    evidence: *traps
+    location: loc.bmu.gallery
+    label: {text_id: bmu.choice.search_gallery}
+    requires: {op: all, conditions: [{op: trap_armed, trap: trap.bmu.statue, value: true}, {op: trap_found, trap: trap.bmu.statue, tier: plate, value: false}, {op: carried_light, minimum_rounds: 10, active: true}]}
+    duration_rounds: 10
+    resolution:
+      kind: fixed
+      result:
+        effects: [{op: search_trap, trap: trap.bmu.statue}]
+        messages:
+          - {when: {op: trap_found, trap: trap.bmu.statue, tier: glyph, value: false}, text: {text_id: bmu.search.nothing}}
+          - {when: {op: all, conditions: [{op: trap_found, trap: trap.bmu.statue, tier: glyph, value: true}, {op: trap_found, trap: trap.bmu.statue, tier: plate, value: false}]}, text: {text_id: bmu.search.glyph}}
+          - {when: {op: trap_found, trap: trap.bmu.statue, tier: plate, value: true}, text: {text_id: bmu.search.plate}}
+  - id: action.bmu.deface
+    evidence: *traps
+    location: loc.bmu.gallery
+    label: {text_id: bmu.choice.deface}
+    requires: {op: all, conditions: [{op: trap_armed, trap: trap.bmu.statue, value: true}, {op: trap_found, trap: trap.bmu.statue, tier: glyph, value: true}]}
+    duration_rounds: 10
+    resolution: {kind: fixed, result: {effects: [{op: disarm_trap, trap: trap.bmu.statue, method: deface}], messages: [{when: {op: always}, text: {text_id: bmu.statue.defaced}}]}}
+  - id: action.bmu.wedge
+    evidence: *traps
+    location: loc.bmu.gallery
+    label: {text_id: bmu.choice.wedge}
+    requires: {op: all, conditions: [{op: trap_armed, trap: trap.bmu.statue, value: true}, {op: trap_found, trap: trap.bmu.statue, tier: plate, value: true}]}
+    duration_rounds: 10
+    resolution: {kind: fixed, result: {effects: [{op: disarm_trap, trap: trap.bmu.statue, method: wedge}], messages: [{when: {op: always}, text: {text_id: bmu.statue.wedged}}]}}
+  - id: action.bmu.search_box
+    evidence: *traps
+    location: loc.bmu.study
+    label: {text_id: bmu.choice.search_box}
+    requires: {op: all, conditions: [{op: container_open, container: container.bmu.strongbox, value: false}, {op: trap_armed, trap: trap.bmu.needle, value: true}, {op: trap_found, trap: trap.bmu.needle, tier: needle, value: false}]}
+    duration_rounds: 10
+    resolution:
+      kind: fixed
+      result:
+        effects: [{op: search_trap, trap: trap.bmu.needle}]
+        messages:
+          - {when: {op: trap_found, trap: trap.bmu.needle, tier: needle, value: true}, text: {text_id: bmu.box.needle_found}}
+          - {when: {op: trap_found, trap: trap.bmu.needle, tier: needle, value: false}, text: {text_id: bmu.box.search_nothing}}
+  - id: action.bmu.disarm_needle
+    evidence: *traps
+    location: loc.bmu.study
+    label: {text_id: bmu.choice.disarm_needle}
+    requires: {op: all, conditions: [{op: trap_armed, trap: trap.bmu.needle, value: true}, {op: trap_found, trap: trap.bmu.needle, tier: needle, value: true}]}
+    duration_rounds: 10
+    resolution: {kind: fixed, result: {effects: [{op: disarm_trap, trap: trap.bmu.needle, method: tools}], messages: [{when: {op: trap_armed, trap: trap.bmu.needle, value: false}, text: {text_id: bmu.box.needle_disarmed}}]}}
+  - id: action.bmu.pick_lock
+    evidence: *traps
+    location: loc.bmu.study
+    label: {text_id: bmu.choice.pick_lock}
+    requires: {op: container_open, container: container.bmu.strongbox, value: false}
+    duration_rounds: 10
+    resolution:
+      kind: fixed
+      result:
+        effects: [{op: pick_lock, container: container.bmu.strongbox}]
+        messages:
+          - {when: {op: container_open, container: container.bmu.strongbox, value: true}, text: {text_id: bmu.box.picked}}
+          - {when: {op: container_open, container: container.bmu.strongbox, value: true}, text: {text_id: bmu.box.contents}}
+          - {when: {op: container_open, container: container.bmu.strongbox, value: false}, text: {text_id: bmu.box.pick_failed}}
+  - id: action.bmu.force_box
+    evidence: *traps
+    location: loc.bmu.study
+    label: {text_id: bmu.choice.force_box}
+    requires: {op: container_open, container: container.bmu.strongbox, value: false}
+    duration_rounds: 100
+    resolution:
+      kind: fixed
+      result:
+        effects: [{op: force_container, container: container.bmu.strongbox}]
+        messages:
+          - {when: {op: always}, text: {text_id: bmu.box.forced}}
+          - {when: {op: always}, text: {text_id: bmu.box.contents}}
+  - id: action.bmu.take_papers
+    evidence: *traps
+    location: loc.bmu.study
+    label: {text_id: bmu.choice.take_papers}
+    requires:
+      op: all
+      conditions:
+        - {op: quest_status, quest: quest.bmu.papers, states: [active]}
+        - {op: source_state, source: source.bmu.papers, state: available}
+        - {op: carried_light, minimum_rounds: 0, active: true}
+    duration_rounds: 0
+    resolution: {kind: fixed, result: {effects: [{op: take_source, source: source.bmu.papers}]}}
+  - id: action.bmu.chart_pens
+    evidence: *transitions
+    location: loc.bmu.pens
+    label: {text_id: bmu.choice.chart}
+    requires:
+      op: all
+      conditions:
+        - {op: encounter_status, encounter: encounter.bmu.pens, state: combat}
+        - {op: carried_light, minimum_rounds: 10, active: true}
+        - {op: facts, facts: [observation.bmu.pens], minimum: 0, maximum: 0}
+    duration_rounds: 10
+    once: true
+    resolution:
+      kind: fixed
+      result:
+        effects: [{op: learn, fact: observation.bmu.pens}, {op: inspect_cache, cache: cache.bmu.pens}]
+        messages:
+          - {when: {op: always}, text: {text_id: bmu.observation.pens}}
+          - {when: {op: cache_revealed, cache: cache.bmu.pens, value: true}, text: {text_id: bmu.cache.found}}
+  - id: action.bmu.chart_chapel
+    evidence: *transitions
+    location: loc.bmu.chapel
+    label: {text_id: bmu.choice.chart}
+    requires:
+      op: all
+      conditions:
+        - {op: any, conditions: [{op: encounter_status, encounter: encounter.bmu.loyalists, state: combat}, {op: encounter_status, encounter: encounter.bmu.loyalists, state: departed}]}
+        - {op: facts, facts: [observation.bmu.chapel], minimum: 0, maximum: 0}
+    duration_rounds: 10
+    once: true
+    resolution: {kind: fixed, result: {effects: [{op: learn, fact: observation.bmu.chapel}], messages: [{when: {op: always}, text: {text_id: bmu.observation.chapel}}]}}
+  # Encounters: confirmed starts, engine-only callbacks, departure alternative.
+  - id: action.bmu.attack_ossuary
+    evidence: *encounters
+    location: loc.bmu.ossuary
+    label: {text_id: bmu.choice.attack_ossuary}
+    confirmation: {text_id: bmu.warning.attack_ossuary}
+    requires: {op: encounter_status, encounter: encounter.bmu.ossuary, state: unresolved}
+    duration_rounds: 0
+    resolution: {kind: fixed, result: {effects: [{op: start_encounter, encounter: encounter.bmu.ossuary}]}}
+  - id: action.bmu.ossuary_resolved
+    evidence: *encounters
+    location: loc.bmu.ossuary
+    label: {text_id: bmu.choice.attack_ossuary}
+    trigger: combat_resolved
+    encounter: encounter.bmu.ossuary
+    requires: {op: encounter_status, encounter: encounter.bmu.ossuary, state: unresolved}
+    duration_rounds: 0
+    once: true
+    resolution: {kind: fixed, result: {effects: [{op: resolve_encounter, encounter: encounter.bmu.ossuary, method: combat}], messages: [{when: {op: always}, text: {text_id: bmu.ossuary.cleared}}]}}
+  - id: action.bmu.attack_pens
+    evidence: *encounters
+    location: loc.bmu.pens
+    label: {text_id: bmu.choice.attack_pens}
+    confirmation: {text_id: bmu.warning.attack_pens}
+    requires: {op: encounter_status, encounter: encounter.bmu.pens, state: unresolved}
+    duration_rounds: 0
+    resolution: {kind: fixed, result: {effects: [{op: start_encounter, encounter: encounter.bmu.pens}]}}
+  - id: action.bmu.pens_resolved
+    evidence: *encounters
+    location: loc.bmu.pens
+    label: {text_id: bmu.choice.attack_pens}
+    trigger: combat_resolved
+    encounter: encounter.bmu.pens
+    requires: {op: encounter_status, encounter: encounter.bmu.pens, state: unresolved}
+    duration_rounds: 0
+    once: true
+    resolution: {kind: fixed, result: {effects: [{op: resolve_encounter, encounter: encounter.bmu.pens, method: combat}], messages: [{when: {op: always}, text: {text_id: bmu.pens.cleared}}]}}
+  - id: action.bmu.let_leave
+    evidence: *encounters
+    location: loc.bmu.chapel
+    speaker: actor.bmu.sefton
+    label: {text_id: bmu.choice.let_leave}
+    requires: {op: encounter_status, encounter: encounter.bmu.loyalists, state: unresolved}
+    duration_rounds: 0
+    once: true
+    resolution: {kind: fixed, result: {effects: [{op: resolve_encounter, encounter: encounter.bmu.loyalists, method: departed}], messages: [{when: {op: always}, text: {text_id: bmu.sefton.departing}}]}}
+  - id: action.bmu.attack_loyalists
+    evidence: *encounters
+    location: loc.bmu.chapel
+    speaker: actor.bmu.sefton
+    label: {text_id: bmu.choice.attack_loyalists}
+    confirmation: {text_id: bmu.warning.attack_loyalists}
+    requires: {op: encounter_status, encounter: encounter.bmu.loyalists, state: unresolved}
+    duration_rounds: 0
+    resolution: {kind: fixed, result: {effects: [{op: start_encounter, encounter: encounter.bmu.loyalists}]}}
+  - id: action.bmu.loyalists_resolved
+    evidence: *encounters
+    location: loc.bmu.chapel
+    label: {text_id: bmu.choice.attack_loyalists}
+    trigger: combat_resolved
+    encounter: encounter.bmu.loyalists
+    requires: {op: encounter_status, encounter: encounter.bmu.loyalists, state: unresolved}
+    duration_rounds: 0
+    once: true
+    resolution: {kind: fixed, result: {effects: [{op: resolve_encounter, encounter: encounter.bmu.loyalists, method: combat}], messages: [{when: {op: always}, text: {text_id: bmu.chapel.after_combat}}]}}
+scenes:
+  - {id: scene.bmu.temple_request, evidence: *transitions, location: loc.bm.temple, speaker: actor.bm.mara,
+     requires: {op: all, conditions: [{op: quest_status, quest: quest.bm.survey, states: [full, partial]}, {op: campaign_fact, fact: fact.bm.temple_recommendation, value: false}]},
+     actions: [action.bmu.request_recommendation]}
+  - {id: scene.bmu.temple_unfiled, evidence: *transitions, location: loc.bm.temple, speaker: actor.bm.mara,
+     requires: {op: quest_status, quest: quest.bm.survey, states: [refused, abandoned]}, actions: [action.bmu.ask_further_work]}
+  - {id: scene.bmu.temple_potions, evidence: *services, location: loc.bm.temple, speaker: actor.bm.mara,
+     requires: {op: campaign_fact, fact: fact.bmu.admitted, value: true}, actions: [action.bmu.buy_potion]}
+  - {id: scene.bmu.temple_potions_first, evidence: *services, location: loc.bm.temple, speaker: actor.bm.mara,
+     requires: {op: all, conditions: [{op: campaign_fact, fact: fact.bmu.admitted, value: true}, {op: flag, flag: flag.bmu.potions_bought, value: false}]},
+     paragraphs: [{text_id: bmu.mara.potions}]}
+  - {id: scene.bmu.gate_no_letter, evidence: *transitions, location: loc.bmu.gate, speaker: actor.bmu.ilvaren,
+     requires: {op: campaign_fact, fact: fact.bm.temple_recommendation, value: false},
+     paragraphs: [{text_id: bmu.ilvaren.no_letter}], actions: [action.bmu.leave_gate]}
+  - {id: scene.bmu.gate_greeting, evidence: *transitions, location: loc.bmu.gate, speaker: actor.bmu.ilvaren,
+     requires: {op: all, conditions: [{op: campaign_fact, fact: fact.bm.temple_recommendation, value: true}, {op: quest_status, quest: quest.bmu.chart, states: [unavailable]}]},
+     paragraphs: [{text_id: bmu.ilvaren.offer}], actions: [action.bmu.leave_gate],
+     on_talk: [{op: transition_quest, quest: quest.bmu.chart, from_states: [unavailable], to_state: offered}]}
+  - {id: scene.bmu.gate_offer, evidence: *transitions, location: loc.bmu.gate, speaker: actor.bmu.ilvaren,
+     requires: {op: quest_status, quest: quest.bmu.chart, states: [offered]},
+     paragraphs: [{text_id: bmu.ilvaren.offer}], actions: [action.bmu.accept_commission, action.bmu.read_recommendation, action.bmu.leave_gate]}
+  - {id: scene.bmu.gate_active, evidence: *transitions, location: loc.bmu.gate, speaker: actor.bmu.ilvaren,
+     requires: {op: quest_status, quest: quest.bmu.chart, states: [active]},
+     actions: [action.bmu.report_full, action.bmu.report_partial, action.bmu.abandon, action.bmu.deliver_papers, action.bmu.read_recommendation, action.bmu.leave_gate]}
+  - {id: scene.bmu.gate_settled, evidence: *transitions, location: loc.bmu.gate, speaker: actor.bmu.ilvaren,
+     requires: {op: quest_status, quest: quest.bmu.chart, states: [full, partial, abandoned]},
+     paragraphs: [{text_id: bmu.ilvaren.repeat}], actions: [action.bmu.deliver_papers, action.bmu.leave_gate]}
+  - {id: scene.bmu.gate_letter, evidence: *transitions, location: loc.bmu.gate,
+     requires: {op: campaign_fact, fact: fact.bm.temple_recommendation, value: true}, actions: [action.bmu.read_recommendation]}
+  - {id: scene.bmu.dax, evidence: *services, location: loc.bmu.dax, speaker: actor.bmu.wenna, requires: {op: always},
+     paragraphs: [{text_id: bmu.wenna.welcome}], actions: [action.bmu.ask_quality, action.bmu.ask_buyback, action.bmu.leave_dax]}
+  - {id: scene.bmu.stair, evidence: *transitions, location: loc.bmu.stair, requires: {op: always}, actions: [action.bmu.chart_stair]}
+  - {id: scene.bmu.ossuary_guarded, evidence: *encounters, location: loc.bmu.ossuary,
+     requires: {op: encounter_status, encounter: encounter.bmu.ossuary, state: unresolved}, actions: [action.bmu.attack_ossuary]}
+  - {id: scene.bmu.ossuary_cleared, evidence: *transitions, location: loc.bmu.ossuary, requires: *ossuary_cleared, actions: [action.bmu.chart_ossuary]}
+  - {id: scene.bmu.gallery_lit, evidence: *transitions, location: loc.bmu.gallery,
+     requires: {op: carried_light, minimum_rounds: 0, active: true},
+     actions: [action.bmu.chart_gallery, action.bmu.search_gallery, action.bmu.deface, action.bmu.wedge]}
+  - {id: scene.bmu.study_lit, evidence: *transitions, location: loc.bmu.study,
+     requires: {op: carried_light, minimum_rounds: 0, active: true},
+     actions: [action.bmu.chart_study, action.bmu.search_box, action.bmu.disarm_needle, action.bmu.pick_lock, action.bmu.force_box]}
+  - {id: scene.bmu.papers, evidence: *traps, location: loc.bmu.study,
+     requires: {op: all, conditions: [{op: carried_light, minimum_rounds: 0, active: true}, {op: source_state, source: source.bmu.papers, state: available}]},
+     paragraphs: [{text_id: bmu.papers.found}], actions: [action.bmu.take_papers]}
+  - {id: scene.bmu.pens_guarded, evidence: *encounters, location: loc.bmu.pens,
+     requires: {op: encounter_status, encounter: encounter.bmu.pens, state: unresolved}, actions: [action.bmu.attack_pens]}
+  - {id: scene.bmu.pens_cleared, evidence: *transitions, location: loc.bmu.pens,
+     requires: {op: encounter_status, encounter: encounter.bmu.pens, state: combat}, actions: [action.bmu.chart_pens]}
+  - {id: scene.bmu.pens_cache, evidence: *traps, location: loc.bmu.pens,
+     requires: {op: all, conditions: [{op: cache_revealed, cache: cache.bmu.pens, value: true}, {op: carried_light, minimum_rounds: 0, active: true}]},
+     paragraphs: [{text_id: bmu.cache.found}]}
+  - {id: scene.bmu.chapel_occupied, evidence: *encounters, location: loc.bmu.chapel, speaker: actor.bmu.sefton,
+     requires: {op: encounter_status, encounter: encounter.bmu.loyalists, state: unresolved},
+     paragraphs: [{text_id: bmu.sefton.first}], actions: [action.bmu.let_leave, action.bmu.attack_loyalists]}
+  - {id: scene.bmu.chapel_resolved, evidence: *transitions, location: loc.bmu.chapel,
+     requires: {op: any, conditions: [{op: encounter_status, encounter: encounter.bmu.loyalists, state: combat}, {op: encounter_status, encounter: encounter.bmu.loyalists, state: departed}]},
+     actions: [action.bmu.chart_chapel]}
+documents:
+  - {id: document.bmu.recommendation, evidence: *transitions, location: loc.bmu.gate, text: {text_id: bmu.document.recommendation}}
+assets:
+  - {id: asset.bmu.undercastle_map, evidence: *graph, role: site_map, status: pending_visual_review, subjects: [site.bm.undercastle], visibility: exterior}

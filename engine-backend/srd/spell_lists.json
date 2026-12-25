@@ -1,0 +1,2753 @@
+{
+  "source": "Classes → class Spell Lists, rules/SRD_CC_v5.2.pdf; see NOTICE",
+  "spells": {
+    "mass_healing_word": {
+      "name": "Mass Healing Word",
+      "level": 3,
+      "school": "abjuration",
+      "classes": [
+        "bard",
+        "cleric"
+      ]
+    },
+    "revivify": {
+      "name": "Revivify",
+      "level": 3,
+      "school": "necromancy",
+      "classes": [
+        "cleric",
+        "druid",
+        "paladin",
+        "ranger"
+      ]
+    },
+    "fly": {
+      "name": "Fly",
+      "level": 3,
+      "school": "transmutation",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "acid_splash": {
+      "name": "Acid Splash",
+      "level": 0,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "chill_touch": {
+      "name": "Chill Touch",
+      "level": 0,
+      "school": "necromancy",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "dancing_lights": {
+      "name": "Dancing Lights",
+      "level": 0,
+      "school": "illusion",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "elementalism": {
+      "name": "Elementalism",
+      "level": 0,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "sorcerer",
+        "druid"
+      ]
+    },
+    "fire_bolt": {
+      "name": "Fire Bolt",
+      "level": 0,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "light": {
+      "name": "Light",
+      "level": 0,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "cleric",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "mage_hand": {
+      "name": "Mage Hand",
+      "level": 0,
+      "school": "conjuration",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "mending": {
+      "name": "Mending",
+      "level": 0,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "cleric",
+        "bard",
+        "sorcerer",
+        "druid"
+      ]
+    },
+    "message": {
+      "name": "Message",
+      "level": 0,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer",
+        "druid"
+      ]
+    },
+    "minor_illusion": {
+      "name": "Minor Illusion",
+      "level": 0,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "poison_spray": {
+      "name": "Poison Spray",
+      "level": 0,
+      "school": "necromancy",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "prestidigitation": {
+      "name": "Prestidigitation",
+      "level": 0,
+      "school": "transmutation",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "ray_of_frost": {
+      "name": "Ray of Frost",
+      "level": 0,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "shocking_grasp": {
+      "name": "Shocking Grasp",
+      "level": 0,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "true_strike": {
+      "name": "True Strike",
+      "level": 0,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "alarm": {
+      "name": "Alarm",
+      "level": 1,
+      "school": "abjuration",
+      "classes": [
+        "wizard",
+        "ranger"
+      ]
+    },
+    "burning_hands": {
+      "name": "Burning Hands",
+      "level": 1,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "charm_person": {
+      "name": "Charm Person",
+      "level": 1,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "druid",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "chromatic_orb": {
+      "name": "Chromatic Orb",
+      "level": 1,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "color_spray": {
+      "name": "Color Spray",
+      "level": 1,
+      "school": "illusion",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "comprehend_languages": {
+      "name": "Comprehend Languages",
+      "level": 1,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "detect_magic": {
+      "name": "Detect Magic",
+      "level": 1,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "paladin",
+        "ranger",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "disguise_self": {
+      "name": "Disguise Self",
+      "level": 1,
+      "school": "illusion",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "expeditious_retreat": {
+      "name": "Expeditious Retreat",
+      "level": 1,
+      "school": "transmutation",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "false_life": {
+      "name": "False Life",
+      "level": 1,
+      "school": "necromancy",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "feather_fall": {
+      "name": "Feather Fall",
+      "level": 1,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "find_familiar": {
+      "name": "Find Familiar",
+      "level": 1,
+      "school": "conjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "floating_disk": {
+      "name": "Floating Disk",
+      "level": 1,
+      "school": "conjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "fog_cloud": {
+      "name": "Fog Cloud",
+      "level": 1,
+      "school": "conjuration",
+      "classes": [
+        "wizard",
+        "sorcerer",
+        "druid",
+        "ranger"
+      ]
+    },
+    "grease": {
+      "name": "Grease",
+      "level": 1,
+      "school": "conjuration",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "hideous_laughter": {
+      "name": "Hideous Laughter",
+      "level": 1,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "ice_knife": {
+      "name": "Ice Knife",
+      "level": 1,
+      "school": "conjuration",
+      "classes": [
+        "wizard",
+        "sorcerer",
+        "druid"
+      ]
+    },
+    "identify": {
+      "name": "Identify",
+      "level": 1,
+      "school": "divination",
+      "classes": [
+        "wizard",
+        "bard"
+      ]
+    },
+    "illusory_script": {
+      "name": "Illusory Script",
+      "level": 1,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "jump": {
+      "name": "Jump",
+      "level": 1,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "sorcerer",
+        "druid",
+        "ranger"
+      ]
+    },
+    "longstrider": {
+      "name": "Longstrider",
+      "level": 1,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "bard",
+        "druid",
+        "ranger"
+      ]
+    },
+    "mage_armor": {
+      "name": "Mage Armor",
+      "level": 1,
+      "school": "abjuration",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "magic_missile": {
+      "name": "Magic Missile",
+      "level": 1,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "protection_from_evil_and_good": {
+      "name": "Protection from Evil and Good",
+      "level": 1,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "druid",
+        "paladin",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "ray_of_sickness": {
+      "name": "Ray of Sickness",
+      "level": 1,
+      "school": "necromancy",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "shield": {
+      "name": "Shield",
+      "level": 1,
+      "school": "abjuration",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "silent_image": {
+      "name": "Silent Image",
+      "level": 1,
+      "school": "illusion",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "sleep": {
+      "name": "Sleep",
+      "level": 1,
+      "school": "enchantment",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "thunderwave": {
+      "name": "Thunderwave",
+      "level": 1,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer",
+        "druid"
+      ]
+    },
+    "unseen_servant": {
+      "name": "Unseen Servant",
+      "level": 1,
+      "school": "conjuration",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "acid_arrow": {
+      "name": "Acid Arrow",
+      "level": 2,
+      "school": "evocation",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "alter_self": {
+      "name": "Alter Self",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "arcane_lock": {
+      "name": "Arcane Lock",
+      "level": 2,
+      "school": "abjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "arcanists_magic_aura": {
+      "name": "Arcanist’s Magic Aura",
+      "level": 2,
+      "school": "illusion",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "augury": {
+      "name": "Augury",
+      "level": 2,
+      "school": "divination",
+      "classes": [
+        "wizard",
+        "cleric",
+        "druid"
+      ]
+    },
+    "blindness_deafness": {
+      "name": "Blindness/Deafness",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "cleric",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "blur": {
+      "name": "Blur",
+      "level": 2,
+      "school": "illusion",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "continual_flame": {
+      "name": "Continual Flame",
+      "level": 2,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "cleric",
+        "druid"
+      ]
+    },
+    "darkness": {
+      "name": "Darkness",
+      "level": 2,
+      "school": "evocation",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "darkvision": {
+      "name": "Darkvision",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "sorcerer",
+        "druid",
+        "ranger"
+      ]
+    },
+    "detect_thoughts": {
+      "name": "Detect Thoughts",
+      "level": 2,
+      "school": "divination",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "dragons_breath": {
+      "name": "Dragon’s Breath",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "enhance_ability": {
+      "name": "Enhance Ability",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "cleric",
+        "bard",
+        "sorcerer",
+        "druid",
+        "ranger"
+      ]
+    },
+    "enlarge_reduce": {
+      "name": "Enlarge/Reduce",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer",
+        "druid"
+      ]
+    },
+    "flaming_sphere": {
+      "name": "Flaming Sphere",
+      "level": 2,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "sorcerer",
+        "druid"
+      ]
+    },
+    "gentle_repose": {
+      "name": "Gentle Repose",
+      "level": 2,
+      "school": "necromancy",
+      "classes": [
+        "wizard",
+        "cleric",
+        "paladin"
+      ]
+    },
+    "gust_of_wind": {
+      "name": "Gust of Wind",
+      "level": 2,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "sorcerer",
+        "druid",
+        "ranger"
+      ]
+    },
+    "hold_person": {
+      "name": "Hold Person",
+      "level": 2,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "invisibility": {
+      "name": "Invisibility",
+      "level": 2,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "knock": {
+      "name": "Knock",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "levitate": {
+      "name": "Levitate",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "locate_object": {
+      "name": "Locate Object",
+      "level": 2,
+      "school": "divination",
+      "classes": [
+        "wizard",
+        "cleric",
+        "bard",
+        "druid",
+        "paladin",
+        "ranger"
+      ]
+    },
+    "magic_mouth": {
+      "name": "Magic Mouth",
+      "level": 2,
+      "school": "illusion",
+      "classes": [
+        "wizard",
+        "bard"
+      ]
+    },
+    "magic_weapon": {
+      "name": "Magic Weapon",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "wizard",
+        "sorcerer",
+        "paladin",
+        "ranger"
+      ]
+    },
+    "mind_spike": {
+      "name": "Mind Spike",
+      "level": 2,
+      "school": "divination",
+      "classes": [
+        "warlock",
+        "wizard"
+      ]
+    },
+    "mirror_image": {
+      "name": "Mirror Image",
+      "level": 2,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "misty_step": {
+      "name": "Misty Step",
+      "level": 2,
+      "school": "conjuration",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "ray_of_enfeeblement": {
+      "name": "Ray of Enfeeblement",
+      "level": 2,
+      "school": "necromancy",
+      "classes": [
+        "warlock",
+        "wizard"
+      ]
+    },
+    "rope_trick": {
+      "name": "Rope Trick",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "scorching_ray": {
+      "name": "Scorching Ray",
+      "level": 2,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "see_invisibility": {
+      "name": "See Invisibility",
+      "level": 2,
+      "school": "divination",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "shatter": {
+      "name": "Shatter",
+      "level": 2,
+      "school": "evocation",
+      "classes": [
+        "wizard",
+        "bard",
+        "sorcerer"
+      ]
+    },
+    "spider_climb": {
+      "name": "Spider Climb",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "suggestion": {
+      "name": "Suggestion",
+      "level": 2,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "web": {
+      "name": "Web",
+      "level": 2,
+      "school": "conjuration",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ]
+    },
+    "guidance": {
+      "name": "Guidance",
+      "level": 0,
+      "school": "divination",
+      "classes": [
+        "cleric",
+        "druid"
+      ]
+    },
+    "resistance": {
+      "name": "Resistance",
+      "level": 0,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "druid"
+      ]
+    },
+    "sacred_flame": {
+      "name": "Sacred Flame",
+      "level": 0,
+      "school": "evocation",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "spare_the_dying": {
+      "name": "Spare the Dying",
+      "level": 0,
+      "school": "necromancy",
+      "classes": [
+        "cleric",
+        "druid"
+      ]
+    },
+    "thaumaturgy": {
+      "name": "Thaumaturgy",
+      "level": 0,
+      "school": "transmutation",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "bane": {
+      "name": "Bane",
+      "level": 1,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "cleric",
+        "warlock"
+      ]
+    },
+    "bless": {
+      "name": "Bless",
+      "level": 1,
+      "school": "enchantment",
+      "classes": [
+        "cleric",
+        "paladin"
+      ]
+    },
+    "command": {
+      "name": "Command",
+      "level": 1,
+      "school": "enchantment",
+      "classes": [
+        "cleric",
+        "bard",
+        "paladin"
+      ]
+    },
+    "create_or_destroy_water": {
+      "name": "Create or Destroy Water",
+      "level": 1,
+      "school": "transmutation",
+      "classes": [
+        "cleric",
+        "druid"
+      ]
+    },
+    "cure_wounds": {
+      "name": "Cure Wounds",
+      "level": 1,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "bard",
+        "druid",
+        "paladin",
+        "ranger"
+      ]
+    },
+    "detect_evil_and_good": {
+      "name": "Detect Evil and Good",
+      "level": 1,
+      "school": "divination",
+      "classes": [
+        "cleric",
+        "paladin"
+      ]
+    },
+    "detect_poison_and_disease": {
+      "name": "Detect Poison and Disease",
+      "level": 1,
+      "school": "divination",
+      "classes": [
+        "cleric",
+        "druid",
+        "paladin",
+        "ranger"
+      ]
+    },
+    "guiding_bolt": {
+      "name": "Guiding Bolt",
+      "level": 1,
+      "school": "evocation",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "healing_word": {
+      "name": "Healing Word",
+      "level": 1,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "bard",
+        "druid"
+      ]
+    },
+    "inflict_wounds": {
+      "name": "Inflict Wounds",
+      "level": 1,
+      "school": "necromancy",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "purify_food_and_drink": {
+      "name": "Purify Food and Drink",
+      "level": 1,
+      "school": "transmutation",
+      "classes": [
+        "cleric",
+        "druid",
+        "paladin"
+      ]
+    },
+    "sanctuary": {
+      "name": "Sanctuary",
+      "level": 1,
+      "school": "abjuration",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "shield_of_faith": {
+      "name": "Shield of Faith",
+      "level": 1,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "paladin"
+      ]
+    },
+    "aid": {
+      "name": "Aid",
+      "level": 2,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "bard",
+        "druid",
+        "paladin",
+        "ranger"
+      ]
+    },
+    "calm_emotions": {
+      "name": "Calm Emotions",
+      "level": 2,
+      "school": "enchantment",
+      "classes": [
+        "cleric",
+        "bard"
+      ]
+    },
+    "find_traps": {
+      "name": "Find Traps",
+      "level": 2,
+      "school": "divination",
+      "classes": [
+        "cleric",
+        "druid",
+        "ranger"
+      ]
+    },
+    "lesser_restoration": {
+      "name": "Lesser Restoration",
+      "level": 2,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "bard",
+        "druid",
+        "paladin",
+        "ranger"
+      ]
+    },
+    "prayer_of_healing": {
+      "name": "Prayer of Healing",
+      "level": 2,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "paladin"
+      ]
+    },
+    "protection_from_poison": {
+      "name": "Protection from Poison",
+      "level": 2,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "druid",
+        "paladin",
+        "ranger"
+      ]
+    },
+    "silence": {
+      "name": "Silence",
+      "level": 2,
+      "school": "illusion",
+      "classes": [
+        "cleric",
+        "bard",
+        "ranger"
+      ]
+    },
+    "spiritual_weapon": {
+      "name": "Spiritual Weapon",
+      "level": 2,
+      "school": "evocation",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "warding_bond": {
+      "name": "Warding Bond",
+      "level": 2,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "paladin"
+      ]
+    },
+    "zone_of_truth": {
+      "name": "Zone of Truth",
+      "level": 2,
+      "school": "enchantment",
+      "classes": [
+        "cleric",
+        "bard",
+        "paladin"
+      ]
+    },
+    "starry_wisp": {
+      "name": "Starry Wisp",
+      "level": 0,
+      "school": "evocation",
+      "classes": [
+        "bard",
+        "druid"
+      ]
+    },
+    "vicious_mockery": {
+      "name": "Vicious Mockery",
+      "level": 0,
+      "school": "enchantment",
+      "classes": [
+        "bard"
+      ]
+    },
+    "animal_friendship": {
+      "name": "Animal Friendship",
+      "level": 1,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "druid",
+        "ranger"
+      ]
+    },
+    "dissonant_whispers": {
+      "name": "Dissonant Whispers",
+      "level": 1,
+      "school": "enchantment",
+      "classes": [
+        "bard"
+      ]
+    },
+    "faerie_fire": {
+      "name": "Faerie Fire",
+      "level": 1,
+      "school": "evocation",
+      "classes": [
+        "bard",
+        "druid"
+      ]
+    },
+    "heroism": {
+      "name": "Heroism",
+      "level": 1,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "paladin"
+      ]
+    },
+    "speak_with_animals": {
+      "name": "Speak with Animals",
+      "level": 1,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "druid",
+        "ranger",
+        "warlock"
+      ]
+    },
+    "animal_messenger": {
+      "name": "Animal Messenger",
+      "level": 2,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "druid",
+        "ranger"
+      ]
+    },
+    "enthrall": {
+      "name": "Enthrall",
+      "level": 2,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "warlock"
+      ]
+    },
+    "heat_metal": {
+      "name": "Heat Metal",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "bard",
+        "druid"
+      ]
+    },
+    "locate_animals_or_plants": {
+      "name": "Locate Animals or Plants",
+      "level": 2,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "druid",
+        "ranger"
+      ]
+    },
+    "sorcerous_burst": {
+      "name": "Sorcerous Burst",
+      "level": 0,
+      "school": "evocation",
+      "classes": [
+        "sorcerer"
+      ]
+    },
+    "flame_blade": {
+      "name": "Flame Blade",
+      "level": 2,
+      "school": "evocation",
+      "classes": [
+        "sorcerer",
+        "druid"
+      ]
+    },
+    "druidcraft": {
+      "name": "Druidcraft",
+      "level": 0,
+      "school": "transmutation",
+      "classes": [
+        "druid"
+      ]
+    },
+    "produce_flame": {
+      "name": "Produce Flame",
+      "level": 0,
+      "school": "conjuration",
+      "classes": [
+        "druid"
+      ]
+    },
+    "shillelagh": {
+      "name": "Shillelagh",
+      "level": 0,
+      "school": "transmutation",
+      "classes": [
+        "druid"
+      ]
+    },
+    "entangle": {
+      "name": "Entangle",
+      "level": 1,
+      "school": "conjuration",
+      "classes": [
+        "druid",
+        "ranger"
+      ]
+    },
+    "goodberry": {
+      "name": "Goodberry",
+      "level": 1,
+      "school": "conjuration",
+      "classes": [
+        "druid",
+        "ranger"
+      ]
+    },
+    "barkskin": {
+      "name": "Barkskin",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "druid",
+        "ranger"
+      ]
+    },
+    "moonbeam": {
+      "name": "Moonbeam",
+      "level": 2,
+      "school": "evocation",
+      "classes": [
+        "druid"
+      ]
+    },
+    "pass_without_trace": {
+      "name": "Pass without Trace",
+      "level": 2,
+      "school": "abjuration",
+      "classes": [
+        "druid",
+        "ranger"
+      ]
+    },
+    "spike_growth": {
+      "name": "Spike Growth",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "druid",
+        "ranger"
+      ]
+    },
+    "divine_favor": {
+      "name": "Divine Favor",
+      "level": 1,
+      "school": "transmutation",
+      "classes": [
+        "paladin"
+      ]
+    },
+    "divine_smite": {
+      "name": "Divine Smite",
+      "level": 1,
+      "school": "evocation",
+      "classes": [
+        "paladin"
+      ]
+    },
+    "searing_smite": {
+      "name": "Searing Smite",
+      "level": 1,
+      "school": "evocation",
+      "classes": [
+        "paladin"
+      ]
+    },
+    "find_steed": {
+      "name": "Find Steed",
+      "level": 2,
+      "school": "conjuration",
+      "classes": [
+        "paladin"
+      ]
+    },
+    "shining_smite": {
+      "name": "Shining Smite",
+      "level": 2,
+      "school": "transmutation",
+      "classes": [
+        "paladin"
+      ]
+    },
+    "ensnaring_strike": {
+      "name": "Ensnaring Strike",
+      "level": 1,
+      "school": "conjuration",
+      "classes": [
+        "ranger"
+      ]
+    },
+    "fear": {
+      "name": "Fear",
+      "level": 3,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "hunters_mark": {
+      "name": "Hunter’s Mark",
+      "level": 1,
+      "school": "divination",
+      "classes": [
+        "ranger"
+      ]
+    },
+    "fireball": {
+      "name": "Fireball",
+      "level": 3,
+      "school": "evocation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "beacon_of_hope": {
+      "name": "Beacon of Hope",
+      "level": 3,
+      "school": "abjuration",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "bestow_curse": {
+      "name": "Bestow Curse",
+      "level": 3,
+      "school": "necromancy",
+      "classes": [
+        "bard",
+        "cleric",
+        "wizard"
+      ]
+    },
+    "call_lightning": {
+      "name": "Call Lightning",
+      "level": 3,
+      "school": "conjuration",
+      "classes": [
+        "druid"
+      ]
+    },
+    "counterspell": {
+      "name": "Counterspell",
+      "level": 3,
+      "school": "abjuration",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "daylight": {
+      "name": "Daylight",
+      "level": 3,
+      "school": "evocation",
+      "classes": [
+        "cleric",
+        "druid",
+        "paladin",
+        "ranger",
+        "sorcerer"
+      ]
+    },
+    "dispel_magic": {
+      "name": "Dispel Magic",
+      "level": 3,
+      "school": "abjuration",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "paladin",
+        "ranger",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "haste": {
+      "name": "Haste",
+      "level": 3,
+      "school": "transmutation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "hypnotic_pattern": {
+      "name": "Hypnotic Pattern",
+      "level": 3,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "lightning_bolt": {
+      "name": "Lightning Bolt",
+      "level": 3,
+      "school": "evocation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "protection_from_energy": {
+      "name": "Protection from Energy",
+      "level": 3,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "druid",
+        "ranger",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "sleet_storm": {
+      "name": "Sleet Storm",
+      "level": 3,
+      "school": "conjuration",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "slow": {
+      "name": "Slow",
+      "level": 3,
+      "school": "transmutation",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "spirit_guardians": {
+      "name": "Spirit Guardians",
+      "level": 3,
+      "school": "conjuration",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "stinking_cloud": {
+      "name": "Stinking Cloud",
+      "level": 3,
+      "school": "conjuration",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "vampiric_touch": {
+      "name": "Vampiric Touch",
+      "level": 3,
+      "school": "necromancy",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "conjure_animals": {
+      "name": "Conjure Animals",
+      "level": 3,
+      "school": "conjuration",
+      "classes": [
+        "druid",
+        "ranger"
+      ]
+    },
+    "wind_wall": {
+      "name": "Wind Wall",
+      "level": 3,
+      "school": "evocation",
+      "classes": [
+        "druid",
+        "ranger"
+      ]
+    },
+    "blink": {
+      "name": "Blink",
+      "level": 3,
+      "school": "transmutation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "plant_growth": {
+      "name": "Plant Growth",
+      "level": 3,
+      "school": "transmutation",
+      "classes": [
+        "bard",
+        "druid",
+        "ranger"
+      ]
+    },
+    "animate_dead": {
+      "name": "Animate Dead",
+      "level": 3,
+      "school": "necromancy",
+      "classes": [
+        "cleric",
+        "wizard"
+      ]
+    },
+    "magic_circle": {
+      "name": "Magic Circle",
+      "level": 3,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "paladin",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "gaseous_form": {
+      "name": "Gaseous Form",
+      "level": 3,
+      "school": "transmutation",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "remove_curse": {
+      "name": "Remove Curse",
+      "level": 3,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "paladin",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "water_breathing": {
+      "name": "Water Breathing",
+      "level": 3,
+      "school": "transmutation",
+      "classes": [
+        "druid",
+        "ranger",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "water_walk": {
+      "name": "Water Walk",
+      "level": 3,
+      "school": "transmutation",
+      "classes": [
+        "cleric",
+        "druid",
+        "ranger",
+        "sorcerer"
+      ]
+    },
+    "tiny_hut": {
+      "name": "Tiny Hut",
+      "level": 3,
+      "school": "evocation",
+      "classes": [
+        "bard",
+        "wizard"
+      ]
+    },
+    "speak_with_dead": {
+      "name": "Speak with Dead",
+      "level": 3,
+      "school": "necromancy",
+      "classes": [
+        "bard",
+        "cleric",
+        "wizard"
+      ]
+    },
+    "speak_with_plants": {
+      "name": "Speak with Plants",
+      "level": 3,
+      "school": "transmutation",
+      "classes": [
+        "bard",
+        "druid",
+        "ranger"
+      ]
+    },
+    "sending": {
+      "name": "Sending",
+      "level": 3,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "cleric",
+        "wizard"
+      ]
+    },
+    "tongues": {
+      "name": "Tongues",
+      "level": 3,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "cleric",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "clairvoyance": {
+      "name": "Clairvoyance",
+      "level": 3,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "cleric",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "major_image": {
+      "name": "Major Image",
+      "level": 3,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "meld_into_stone": {
+      "name": "Meld into Stone",
+      "level": 3,
+      "school": "transmutation",
+      "classes": [
+        "cleric",
+        "druid",
+        "ranger"
+      ]
+    },
+    "nondetection": {
+      "name": "Nondetection",
+      "level": 3,
+      "school": "abjuration",
+      "classes": [
+        "bard",
+        "ranger",
+        "wizard"
+      ]
+    },
+    "phantom_steed": {
+      "name": "Phantom Steed",
+      "level": 3,
+      "school": "illusion",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "create_food_and_water": {
+      "name": "Create Food and Water",
+      "level": 3,
+      "school": "conjuration",
+      "classes": [
+        "cleric",
+        "paladin"
+      ]
+    },
+    "glyph_of_warding": {
+      "name": "Glyph of Warding",
+      "level": 3,
+      "school": "abjuration",
+      "classes": [
+        "bard",
+        "cleric",
+        "wizard"
+      ]
+    },
+    "aura_of_life": {
+      "name": "Aura of Life",
+      "level": 4,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "paladin"
+      ]
+    },
+    "death_ward": {
+      "name": "Death Ward",
+      "level": 4,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "paladin"
+      ]
+    },
+    "blight": {
+      "name": "Blight",
+      "level": 4,
+      "school": "necromancy",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "ice_storm": {
+      "name": "Ice Storm",
+      "level": 4,
+      "school": "evocation",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "freedom_of_movement": {
+      "name": "Freedom of Movement",
+      "level": 4,
+      "school": "abjuration",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "ranger"
+      ]
+    },
+    "polymorph": {
+      "name": "Polymorph",
+      "level": 4,
+      "school": "transmutation",
+      "classes": [
+        "bard",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "arcane_eye": {
+      "name": "Arcane Eye",
+      "level": 4,
+      "school": "divination",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "charm_monster": {
+      "name": "Charm Monster",
+      "level": 4,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "druid",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "banishment": {
+      "name": "Banishment",
+      "level": 4,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "paladin",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "black_tentacles": {
+      "name": "Black Tentacles",
+      "level": 4,
+      "school": "conjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "confusion": {
+      "name": "Confusion",
+      "level": 4,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "dimension_door": {
+      "name": "Dimension Door",
+      "level": 4,
+      "school": "conjuration",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "fire_shield": {
+      "name": "Fire Shield",
+      "level": 4,
+      "school": "evocation",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "greater_invisibility": {
+      "name": "Greater Invisibility",
+      "level": 4,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "guardian_of_faith": {
+      "name": "Guardian of Faith",
+      "level": 4,
+      "school": "conjuration",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "phantasmal_killer": {
+      "name": "Phantasmal Killer",
+      "level": 4,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "wizard"
+      ]
+    },
+    "resilient_sphere": {
+      "name": "Resilient Sphere",
+      "level": 4,
+      "school": "abjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "stoneskin": {
+      "name": "Stoneskin",
+      "level": 4,
+      "school": "transmutation",
+      "classes": [
+        "druid",
+        "ranger",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "vitriolic_sphere": {
+      "name": "Vitriolic Sphere",
+      "level": 4,
+      "school": "evocation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "wall_of_fire": {
+      "name": "Wall of Fire",
+      "level": 4,
+      "school": "evocation",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "greater_restoration": {
+      "name": "Greater Restoration",
+      "level": 5,
+      "school": "abjuration",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "paladin",
+        "ranger"
+      ]
+    },
+    "mass_cure_wounds": {
+      "name": "Mass Cure Wounds",
+      "level": 5,
+      "school": "abjuration",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid"
+      ]
+    },
+    "wall_of_stone": {
+      "name": "Wall of Stone",
+      "level": 5,
+      "school": "evocation",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "cone_of_cold": {
+      "name": "Cone of Cold",
+      "level": 5,
+      "school": "evocation",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "tree_stride": {
+      "name": "Tree Stride",
+      "level": 5,
+      "school": "conjuration",
+      "classes": [
+        "druid",
+        "ranger"
+      ]
+    },
+    "insect_plague": {
+      "name": "Insect Plague",
+      "level": 5,
+      "school": "conjuration",
+      "classes": [
+        "cleric",
+        "druid",
+        "sorcerer"
+      ]
+    },
+    "legend_lore": {
+      "name": "Legend Lore",
+      "level": 5,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "cleric",
+        "wizard"
+      ]
+    },
+    "summon_dragon": {
+      "name": "Summon Dragon",
+      "level": 5,
+      "school": "conjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "cloudkill": {
+      "name": "Cloudkill",
+      "level": 5,
+      "school": "conjuration",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "contagion": {
+      "name": "Contagion",
+      "level": 5,
+      "school": "necromancy",
+      "classes": [
+        "cleric",
+        "druid"
+      ]
+    },
+    "dominate_person": {
+      "name": "Dominate Person",
+      "level": 5,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "flame_strike": {
+      "name": "Flame Strike",
+      "level": 5,
+      "school": "evocation",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "hold_monster": {
+      "name": "Hold Monster",
+      "level": 5,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "raise_dead": {
+      "name": "Raise Dead",
+      "level": 5,
+      "school": "necromancy",
+      "classes": [
+        "bard",
+        "cleric",
+        "paladin"
+      ]
+    },
+    "wall_of_force": {
+      "name": "Wall of Force",
+      "level": 5,
+      "school": "evocation",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "wall_of_ice": {
+      "name": "Wall of Ice",
+      "level": 6,
+      "school": "evocation",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "dispel_evil_and_good": {
+      "name": "Dispel Evil and Good",
+      "level": 5,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "paladin"
+      ]
+    },
+    "animate_objects": {
+      "name": "Animate Objects",
+      "level": 5,
+      "school": "transmutation",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "telekinesis": {
+      "name": "Telekinesis",
+      "level": 5,
+      "school": "transmutation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "blade_barrier": {
+      "name": "Blade Barrier",
+      "level": 6,
+      "school": "evocation",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "chain_lightning": {
+      "name": "Chain Lightning",
+      "level": 6,
+      "school": "evocation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "circle_of_death": {
+      "name": "Circle of Death",
+      "level": 6,
+      "school": "necromancy",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "disintegrate": {
+      "name": "Disintegrate",
+      "level": 6,
+      "school": "transmutation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "globe_of_invulnerability": {
+      "name": "Globe of Invulnerability",
+      "level": 6,
+      "school": "abjuration",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "harm": {
+      "name": "Harm",
+      "level": 6,
+      "school": "necromancy",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "heal": {
+      "name": "Heal",
+      "level": 6,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "druid"
+      ]
+    },
+    "heroes_feast": {
+      "name": "Heroes' Feast",
+      "level": 6,
+      "school": "conjuration",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid"
+      ]
+    },
+    "irresistible_dance": {
+      "name": "Irresistible Dance",
+      "level": 6,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "wizard"
+      ]
+    },
+    "sunbeam": {
+      "name": "Sunbeam",
+      "level": 6,
+      "school": "evocation",
+      "classes": [
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "true_seeing": {
+      "name": "True Seeing",
+      "level": 6,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "cleric",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "freezing_sphere": {
+      "name": "Freezing Sphere",
+      "level": 6,
+      "school": "evocation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "eyebite": {
+      "name": "Eyebite",
+      "level": 6,
+      "school": "necromancy",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "wall_of_thorns": {
+      "name": "Wall of Thorns",
+      "level": 6,
+      "school": "conjuration",
+      "classes": [
+        "druid"
+      ]
+    },
+    "eldritch_blast": {
+      "name": "Eldritch Blast",
+      "level": 0,
+      "school": "evocation",
+      "classes": [
+        "warlock"
+      ]
+    },
+    "hellish_rebuke": {
+      "name": "Hellish Rebuke",
+      "level": 1,
+      "school": "evocation",
+      "classes": [
+        "warlock"
+      ]
+    },
+    "hex": {
+      "name": "Hex",
+      "level": 1,
+      "school": "enchantment",
+      "classes": [
+        "warlock"
+      ]
+    },
+    "phantasmal_force": {
+      "name": "Phantasmal Force",
+      "level": 2,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "contact_other_plane": {
+      "name": "Contact Other Plane",
+      "level": 5,
+      "school": "divination",
+      "classes": [
+        "warlock",
+        "wizard"
+      ]
+    },
+    "geas": {
+      "name": "Geas",
+      "level": 5,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "paladin",
+        "wizard"
+      ]
+    },
+    "compulsion": {
+      "name": "Compulsion",
+      "level": 4,
+      "school": "enchantment",
+      "classes": [
+        "bard"
+      ]
+    },
+    "conjure_minor_elementals": {
+      "name": "Conjure Minor Elementals",
+      "level": 4,
+      "school": "conjuration",
+      "classes": [
+        "druid",
+        "wizard"
+      ]
+    },
+    "conjure_woodland_beings": {
+      "name": "Conjure Woodland Beings",
+      "level": 4,
+      "school": "conjuration",
+      "classes": [
+        "druid",
+        "ranger"
+      ]
+    },
+    "control_water": {
+      "name": "Control Water",
+      "level": 4,
+      "school": "transmutation",
+      "classes": [
+        "cleric",
+        "druid",
+        "wizard"
+      ]
+    },
+    "divination": {
+      "name": "Divination",
+      "level": 4,
+      "school": "divination",
+      "classes": [
+        "cleric",
+        "druid",
+        "wizard"
+      ]
+    },
+    "dominate_beast": {
+      "name": "Dominate Beast",
+      "level": 4,
+      "school": "enchantment",
+      "classes": [
+        "druid",
+        "ranger",
+        "sorcerer"
+      ]
+    },
+    "fabricate": {
+      "name": "Fabricate",
+      "level": 4,
+      "school": "transmutation",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "faithful_hound": {
+      "name": "Faithful Hound",
+      "level": 4,
+      "school": "conjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "giant_insect": {
+      "name": "Giant Insect",
+      "level": 4,
+      "school": "conjuration",
+      "classes": [
+        "druid"
+      ]
+    },
+    "hallucinatory_terrain": {
+      "name": "Hallucinatory Terrain",
+      "level": 4,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "druid",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "locate_creature": {
+      "name": "Locate Creature",
+      "level": 4,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "paladin",
+        "ranger",
+        "wizard"
+      ]
+    },
+    "private_sanctum": {
+      "name": "Private Sanctum",
+      "level": 4,
+      "school": "abjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "secret_chest": {
+      "name": "Secret Chest",
+      "level": 4,
+      "school": "conjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "stone_shape": {
+      "name": "Stone Shape",
+      "level": 4,
+      "school": "transmutation",
+      "classes": [
+        "cleric",
+        "druid",
+        "wizard"
+      ]
+    },
+    "antilife_shell": {
+      "name": "Antilife Shell",
+      "level": 5,
+      "school": "abjuration",
+      "classes": [
+        "druid"
+      ]
+    },
+    "arcane_hand": {
+      "name": "Arcane Hand",
+      "level": 5,
+      "school": "evocation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "awaken": {
+      "name": "Awaken",
+      "level": 5,
+      "school": "transmutation",
+      "classes": [
+        "bard",
+        "druid"
+      ]
+    },
+    "commune": {
+      "name": "Commune",
+      "level": 5,
+      "school": "divination",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "commune_with_nature": {
+      "name": "Commune with Nature",
+      "level": 5,
+      "school": "divination",
+      "classes": [
+        "druid",
+        "ranger"
+      ]
+    },
+    "conjure_elemental": {
+      "name": "Conjure Elemental",
+      "level": 5,
+      "school": "conjuration",
+      "classes": [
+        "druid",
+        "wizard"
+      ]
+    },
+    "creation": {
+      "name": "Creation",
+      "level": 5,
+      "school": "illusion",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "dream": {
+      "name": "Dream",
+      "level": 5,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "hallow": {
+      "name": "Hallow",
+      "level": 5,
+      "school": "abjuration",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "mislead": {
+      "name": "Mislead",
+      "level": 5,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "modify_memory": {
+      "name": "Modify Memory",
+      "level": 5,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "wizard"
+      ]
+    },
+    "passwall": {
+      "name": "Passwall",
+      "level": 5,
+      "school": "transmutation",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "planar_binding": {
+      "name": "Planar Binding",
+      "level": 5,
+      "school": "abjuration",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "reincarnate": {
+      "name": "Reincarnate",
+      "level": 5,
+      "school": "necromancy",
+      "classes": [
+        "druid"
+      ]
+    },
+    "scrying": {
+      "name": "Scrying",
+      "level": 5,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "seeming": {
+      "name": "Seeming",
+      "level": 5,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "telepathic_bond": {
+      "name": "Telepathic Bond",
+      "level": 5,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "wizard"
+      ]
+    },
+    "teleportation_circle": {
+      "name": "Teleportation Circle",
+      "level": 5,
+      "school": "conjuration",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "conjure_fey": {
+      "name": "Conjure Fey",
+      "level": 6,
+      "school": "conjuration",
+      "classes": [
+        "druid"
+      ]
+    },
+    "contingency": {
+      "name": "Contingency",
+      "level": 6,
+      "school": "abjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "create_undead": {
+      "name": "Create Undead",
+      "level": 6,
+      "school": "necromancy",
+      "classes": [
+        "cleric",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "find_the_path": {
+      "name": "Find the Path",
+      "level": 6,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid"
+      ]
+    },
+    "flesh_to_stone": {
+      "name": "Flesh to Stone",
+      "level": 6,
+      "school": "transmutation",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "forbiddance": {
+      "name": "Forbiddance",
+      "level": 6,
+      "school": "abjuration",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "guards_and_wards": {
+      "name": "Guards and Wards",
+      "level": 6,
+      "school": "abjuration",
+      "classes": [
+        "bard",
+        "wizard"
+      ]
+    },
+    "instant_summons": {
+      "name": "Instant Summons",
+      "level": 6,
+      "school": "conjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "mass_suggestion": {
+      "name": "Mass Suggestion",
+      "level": 6,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "transport_via_plants": {
+      "name": "Transport via Plants",
+      "level": 6,
+      "school": "conjuration",
+      "classes": [
+        "druid"
+      ]
+    },
+    "wind_walk": {
+      "name": "Wind Walk",
+      "level": 6,
+      "school": "transmutation",
+      "classes": [
+        "druid"
+      ]
+    },
+    "word_of_recall": {
+      "name": "Word of Recall",
+      "level": 6,
+      "school": "conjuration",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "move_earth": {
+      "name": "Move Earth",
+      "level": 6,
+      "school": "transmutation",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "planar_ally": {
+      "name": "Planar Ally",
+      "level": 6,
+      "school": "conjuration",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "programmed_illusion": {
+      "name": "Programmed Illusion",
+      "level": 6,
+      "school": "illusion",
+      "classes": [
+        "bard",
+        "wizard"
+      ]
+    },
+    "magic_jar": {
+      "name": "Magic Jar",
+      "level": 6,
+      "school": "necromancy",
+      "classes": [
+        "wizard"
+      ]
+    }
+  }
+}

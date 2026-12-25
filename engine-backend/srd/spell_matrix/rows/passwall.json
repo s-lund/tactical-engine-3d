@@ -1,0 +1,54 @@
+{
+ "id": "passwall",
+ "status": "implemented",
+ "owner": "TKT-90",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:passwall"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.passwall:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "passwall",
+  "asset": "assets/sprites/abilities/icons/passwall.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Non-concentration 1-hour (600-round) temporary passage persisted in equipment_state across WorldSnapshot reload (including while occupied); safely ejects occupants and restores original obstruction on expiry (A1)."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_passwall.py::test_surface_and_dimension_validation_and_live_traversable_opening",
+   "tests/test_c5_passwall.py::test_expiry_safely_ejects_occupants_restores_obstruction_and_preserves_save_while_occupied",
+   "tests/test_c5_passwall.py::test_cost_range_atomic_rejection_and_world_session_utility_actions",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l5-spells/passwall_prompt.png and passwall.png (in combat); passwall_exploration_prompt.png and passwall_exploration.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "persistent_world_change"
+  ],
+  "note": "Temporary passage mutates authored grid/scenery obstruction for 1 hour without structural instability and restores original obstruction on expiry (A1).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

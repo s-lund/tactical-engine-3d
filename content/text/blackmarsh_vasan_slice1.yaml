@@ -1,0 +1,510 @@
+schema_version: 1
+id: blackmarsh_vasan_slice1
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes concrete details in present tense. Never decides player feelings or promotes rumors
+    to facts. Dynamic statements have explicit backend selection contexts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One orienting detail, then the feature that matters.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmv.bjarni
+  role: character
+  characterization: Chief Bjarni rules the sleepy eighty-soul fishing hamlet of Ysby (2411). Weather-hardened and
+    pragmatic; remembers Ysby's past as a Vasa refugee waystation and keeps his harbor out of noble feuds.
+  voice:
+    register: Blunt, practical maritime chief.
+    cadence: Short sea-wise observations about tides, nets, and rival jarls.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmv.tavis
+  role: character
+  characterization: Tavis (Clr8) keeps Mannann's island shrine (1515), sailing a single-mast boat to rescue shipwrecked
+    sailors. Steady, merciful, and observant of Sheltered Bay currents.
+  voice:
+    register: Calm, attentive sea-priest.
+    cadence: Clear bearings, rescue tallies, and unhurried counsel.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmv.kostbera
+  role: character
+  characterization: Kostbera dwells alone in a driftwood hut (2707), reading driftwood-and-seaweed fires for food
+    and supplies. Speaks in stark ember-and-tide imagery without inventing false facts.
+  voice:
+    register: Spare, wind-weathered seeress.
+    cadence: Deliberate images of salt, kelp smoke, and omen cracks; states fair trades plainly.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmv.egil
+  role: character
+  characterization: Chief Egil Longhair (Ftr8) commands two Vasan longships (1406) waiting to raid at sunrise. Fierce
+    and opportunistic when well provisioned, calculating when stores burn or steel tests him.
+  voice:
+    register: Brash, salt-hardened raider captain.
+    cadence: Sharp commands and wagered challenges; weighs profit against lost stores.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmv1.title
+  kind: label
+  text: Vasan Coast — Raiders & Omens
+  context: Slice 1 arc title.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; CONTRACTS.md v1; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 8b425b8a7eed051dc7cc76f207aebe7b8fd3653d22eef906e9af90e31f16fa4d
+- id: bmv1.site.ysby
+  kind: label
+  text: Ysby Fishing Village
+  context: Site title for hex 2411.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2411 (RTF L388-391).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 574763995ea5160c322b64b726b3990f91f945d983cb4f10255d62f647dd5e22
+- id: bmv1.site.tavis_shrine
+  kind: label
+  text: Tavis's Shrine to Mannann
+  context: Site title for hex 1515.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 1515 (RTF L332-333).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 9b7a45e4016a0cabd8e1822c965e1ce36c7ba9c7f12496316e131232858f7d59
+- id: bmv1.site.kostbera_hut
+  kind: label
+  text: Kostbera's Seeress Hut
+  context: Site title for hex 2707.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2707 (RTF L412-413).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: b82db354dfffb73d27f84d284490c2814da1a95405da6373a9e46478b1cd1881
+- id: bmv1.site.crab_island
+  kind: label
+  text: Giant-Crab Hunting Island
+  context: Site title for hex 2706.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2706 (RTF L410-411).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: a7da8991df7602c1e015aa3e46d2ffc0d6d6ed7dee015008153d84093b9d0592
+- id: bmv1.site.supply_cove
+  kind: label
+  text: Vasan Supply Cove
+  context: Site title for hex 2015.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2015 (RTF L365-366).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: fad0331c444356c00e73a88bddc1127bbed6fa6fed7d58ea8c0fceddfd6d2955
+- id: bmv1.site.egil_anchorage
+  kind: label
+  text: Egil Longhair's Anchorage
+  context: Site title for hex 1406.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 1406 (RTF L324-325).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 77486cc9c42b992a15967f3660b149efbfa1acfd1495743bae66c9c11bbc0cee
+- id: bmv1.loc.ysby_harbor
+  kind: label
+  text: Ysby Timber Pier & Longhouse
+  context: Location label for hex 2411 landing.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: d2db470618018ac9c6e087e96c64224ea43fbd4e3872122f298b36f1875111ff
+- id: bmv1.loc.tavis_shrine
+  kind: label
+  text: Basalt Sea-Shrine
+  context: Location label for hex 1515 shrine.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 8c830bdf457fd21085ca12e49ee8510e90897c499b022b7173096f950563c5f8
+- id: bmv1.loc.kostbera_hut
+  kind: label
+  text: Driftwood Spit & Hearth
+  context: Location label for hex 2707 hut.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: e13d7e8f2d68960a3b33e0459587e9f278ebb680c290fa7b5d0010c0f1e5b732
+- id: bmv1.loc.crab_shoals
+  kind: label
+  text: Tidal Reef Shoals
+  context: Location label for hex 2706 hunting island.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 571ffef55875202089dc8db5e670457ed4a89938064e41df6a081f77da88755a
+- id: bmv1.loc.supply_cove
+  kind: label
+  text: Shingle Supply Cove
+  context: Location label for hex 2015 guarded cache.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 1d6c19c14617eac7789cb3bc4de241107b6ebb0e83e496a71aa9ddfe7d60b8ac
+- id: bmv1.loc.egil_anchorage
+  kind: label
+  text: Drift-Current Leeward Reefs
+  context: Location label for hex 1406 anchorage.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: bb48d626c27ac9066d981f836256adc992aff1c39ca67969958fb4ba8be26c36
+- id: bmv1.choice.read_omen
+  kind: label
+  text: Trade 2 rations (or 20 gp) for Kostbera's omen
+  context: Choice label at 2707 Driftwood Spit.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: f146fee81993e884a14c0c0e0ff0f20035fa69e8f9156caecfed4d3b20991442
+- id: bmv1.choice.tavis_restore
+  kind: label
+  text: Ask Tavis for Mannann's restoration (40 gp)
+  context: Choice label at 1515 Sea-Shrine.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 4250d66396c32f19ada97384f9d886aaa917d719bff0fd84f9489bd8f6b22921
+- id: bmv1.choice.sabotage_cove
+  kind: label
+  text: Sabotage return-voyage casks quietly (Stealth/Tools DC 14)
+  context: Noncombat sabotage choice at 2015 Supply Cove.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 235272aff46f1cc39e8e34334952e28866398a8830bd253dd2bc10acdc9ed4f6
+- id: bmv1.choice.bluff_guards
+  kind: label
+  text: Bluff the shore picket with false coastal alarm (DC 14)
+  context: Social parley choice at 2015 Supply Cove.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 772d288650aa051b566146e35a1884f60e89d8e508d7b1d2967ad6982a07ccc0
+- id: bmv1.choice.crab_sport
+  kind: label
+  text: Drive the crab pack seaward in Vasan hunting sport (Athletics DC 14)
+  context: Non-lethal sporting trial choice at 2706 Tidal Reef Shoals.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: f0addaf752148e30d4dbddda5e3d44ff20cf15038550355feb7b71a138ff3c89
+- id: bmv1.choice.egil_holmgang
+  kind: label
+  text: Challenge Egil Longhair to single-circle holmgang
+  context: Honor duel choice at 1406 Drift-Current Reefs.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 96eff5aa52fce9401e269d64c7c1d2d4cc7c7cf5adda85bc9ef4cd13a4830a8d
+- id: bmv1.choice.egil_truce
+  kind: label
+  text: Demand Egil's truce after spoiling his return stores
+  context: Truce choice at 1406 when 2015 is sabotaged and warning relayed.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: ca386787e079c83c7e03fffaecad2b6d55863d6e6bf20d010ecda52a09075aeb
+- id: bmv1.ysby.desc
+  kind: narration
+  speaker: narrator
+  text: Salt-bleached cod racks line Ysby's timber slipway where eighty fisherfolk mend nets beside moored skiffs.
+    Hearth smoke rises from Chief Bjarni's turf-roofed hall, offering dry bunks, rations, and open coastal charters.
+  context: Initial and revisit narration for 2411 Ysby harbor.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2411 (RTF L388-391).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 66978e729a745854896493ea2cfa2ff941428692d032b97bfac95aff14e4d662
+- id: bmv1.tavis.desc
+  kind: narration
+  speaker: narrator
+  text: Wave-washed basalt frames a modest shrine to Mannann above a single-mast rescue boat tied in the lee cove.
+    Whalebone lanterns burn steady beside drying woolen cloaks and wound-linens.
+  context: Narration for 1515 Tavis's shrine.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 1515 (RTF L332-333).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 8b6a5158a90c5b550938a1008ebd2694d5706907e3f7291f90dd6714016180b4
+- id: bmv1.kostbera.desc
+  kind: narration
+  speaker: narrator
+  text: A single driftwood hut crouches against salt grass on an empty gravel spit. Beside its blackened fire-ring
+    lie stacked oars, dried bladderwrack, and flat stones arranged for omen-fires.
+  context: Narration for 2707 Kostbera's hut.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2707 (RTF L412-413).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 60140a73ca24ac32f71bcd532bf869718b49dc721fa46a25710798ec408ccab9
+- id: bmv1.crab_shoals.guarded
+  kind: narration
+  speaker: narrator
+  text: Surf boils across jagged reef pools swarming with armored giant crabs the size of oak barrels. Longships
+    from all four Vasan settlements ride outside the breakers while crews watch for bold hunters.
+  context: Guarded narration for 2706 Giant-Crab Hunting Island.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2706 (RTF L410-411).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 43c9fa2a7ed3c87c5b35339c2cde1e0c89b2fe7a178e9fe427913a41ed34f592
+- id: bmv1.crab_shoals.cleared
+  kind: narration
+  speaker: narrator
+  text: The surf settles around shattered carapace plates and empty kelp pools while watching Vasan oarsmen hail
+    the shore. Half-buried longship ribs in the lee shingle still invite a sharp eye.
+  context: Cleared revisit narration for 2706.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: e05ba67dd46f1196ba683ad0adade986d81189b4e01f60cf1714c9a7456b6af4
+- id: bmv1.supply_cove.guarded
+  kind: narration
+  speaker: narrator
+  text: Tarred water-casks, spare ash oars, and salted pork barrels sit stacked behind driftwood screens in a quiet
+    shingle cove. Vasan spear-pickets patrol the gravel ridge beside a smoking driftwood kettle.
+  context: Guarded narration for 2015 supply cove.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2015 (RTF L365-366).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: fa09c69cac707a60fbe86329c39b178f2cd97b03291d1293e3c80438a45eff76
+- id: bmv1.supply_cove.cleared
+  kind: narration
+  speaker: narrator
+  text: Stove-in water-casks leak brine into dark shingle while ruined oars smolder beside cold cookstones. With
+    return provisions broken, Egil Longhair's fleet can no longer linger at full strength.
+  context: Cleared/sabotaged revisit narration for 2015.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: b902af97ebcdc8caa533f7696b8cf2da228c2e18ade0d50fed9e992280725956
+- id: bmv1.egil.guarded
+  kind: narration
+  speaker: narrator
+  text: Two dragon-prowed longships hold station in the drifting lee current while warriors sharpen axes beside
+    banked braziers. Boats pull between the gravel bar and anchored keels as raiders ready for sunrise.
+  context: Active fleet narration for 1406 before resolution.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 1406 (RTF L324-325).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 37acbb8c07a3ab78e82b777faaf5e8a248d0b20a61d5d5ecab825205a7e408c5
+- id: bmv1.egil.cleared
+  kind: narration
+  speaker: narrator
+  text: Oar-blades dip in ragged cadence as Egil Longhair's twin longships haul clear of the reef and make for open
+    grey water. Quiet gulls wheel back onto the gravel bar.
+  context: Cleared/truced revisit narration for 1406.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 8d69812df44715372e923f8aaec3dbd34ec98b430449b7b7d03bb7806bd2f9d9
+- id: bmv1.egil.raid_executed
+  kind: narration
+  speaker: narrator
+  text: Scorched net-sheds and splintered skiff planks smoke along the outer shoals where Egil struck at daybreak
+    before hauling out to sea. The coast stays battered, yet the road north toward Castle Taldane lies open.
+  context: Fail-forward narration when 1406 sunrise clock expires before interception.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 39d3e72a4996439d42d1f0fcc94657537976224597e584260e9b9604dc2bbfe1
+- id: bmv1.crab_shoals.warning
+  kind: message
+  text: Reef hazard — One Reef Crab Matriarch (AC 16, HP 78) and four Giant Crabs (AC 15, HP 13). Each crab can
+    grapple up to two targets with its claws (escape DC 11, or DC 14 for the Matriarch).
+  context: Pre-combat warning before 2706 Giant Crab encounter.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1; SRD 5.2 p. 347.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 663e3da313f35c38a90a0c3629b1e460582905ea4ebcd702727bf146eb4f6ba9
+- id: bmv1.supply_cove.warning
+  kind: message
+  text: Guarded picket — One Berserker (HP 67, Advantage on attacks and saves while Bloodied) and Warrior Infantry
+    (Pack Tactics). Quiet cask sabotage or bluffing can spare a full fight.
+  context: Pre-combat warning before 2015 Supply Cove picket.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1; SRD 5.2 pp. 260, 333-334.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 5cce46cb655cfb004201c5743cc12161d13c05d1e56311c79b3eec09ab034ea6
+- id: bmv1.egil.warning_unweakened
+  kind: message
+  text: Severe beachhead danger — Egil Longhair (HP 119, 3x Greataxe, Bloodied Frenzy, Parry +3) holds intact 2015
+    return stores. Frontal assault risks overwhelming defeat; sabotaging 2015, requesting holmgang, or withdrawing
+    remains open.
+  context: Pre-combat warning at 1406 when 2015 has not been sabotaged.
+  source: docs/adventures/blackmarsh/vasan/X2_BALANCE_REVIEW.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 11acef1c89e3eb836bf38044fe5fc33e3dfe9b81e7bb5312073353c947c0cd85
+- id: bmv1.egil.warning_sabotaged
+  kind: message
+  text: Sabotaged vanguard — Ruined 2015 stores and coastal warnings thinned Egil's landing guard and stripped his
+    opening frenzy. Formal holmgang (yield at 25% HP) or truce demands remain available.
+  context: Pre-combat disclosure at 1406 after 2015 sabotage.
+  source: docs/adventures/blackmarsh/vasan/X2_BALANCE_REVIEW.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: c516355933c5397ef6a10e3295775cf174ee440bf290670624c70afb9df93400
+- id: bmv1.bjarni.intro
+  kind: dialogue
+  speaker: actor.bmv.bjarni
+  delivery:
+    intention: Warn newcomers honestly of coastal danger while keeping Ysby neutral.
+    emotion: steady
+    intensity: restrained
+    direction: Hands busy coiling tarred net-rope; glances north toward Taldane without lowering his voice.
+    addressee: Party
+  text: King Ragnar's grip on Castle Taldane is weak, and every oathed blade on this coast says civil war is near.
+    Leave the noble quarrels for later—Egil Longhair's two longships are resting north at 1406, and Tavis at Mannann's
+    shrine has seen their oars.
+  context: Chief Bjarni's harbor briefing at 2411 introducing Rumor 8 and Tavis/Kostbera hooks.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh Rumor 8 (RTF L134), 2411 (L388-391).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 944689bcc12df5494a5450ed67a6376ff2d6e4db7213868b6d6902dbb7bed811
+- id: bmv1.tavis.briefing
+  kind: dialogue
+  speaker: actor.bmv.tavis
+  delivery:
+    intention: Share verified survivor sightings to prevent a dawn slaughter.
+    emotion: concerned
+    intensity: restrained
+    direction: Speaks beside dry sea-cloaks while pointing along a slate-chalk bay chart.
+    addressee: Party
+  text: Two fishers I pulled off the reef last night counted seventy-five oarsmen aboard each of Egil's hulls at
+    1406. They mean to strike at sunrise. Better yet—they stashed return-voyage water and salt pork under ten guards
+    in cove 2015.
+  context: Tavis's rescue briefing at 1515 activating clock.bm.1406.sunrise_raid.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 1515 (RTF L332-333), 1406 (L324-325), 2015
+    (L365-366).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 3c797b614df2adf36b03b10a45dfe816a4a9800cba59496fafe2ff85747cef59
+- id: bmv1.kostbera.omen_red_tide
+  kind: dialogue
+  speaker: actor.bmv.kostbera
+  delivery:
+    intention: Deliver the driftwood-and-seaweed omen of Egil's dawn fleet in return for provisions.
+    emotion: grave
+    intensity: moderate
+    direction: Tosses salted bladderwrack onto white driftwood ash and watches the wind bend the plume.
+    addressee: Party
+  text: Two red hulls drift before the dawn tide, hungry for shore-meat, yet their back-casks sit poorly watched
+    on grey shingle. Cut their water at 2015 before first light, and their oars will turn heavy.
+  context: Kostbera's first omen at 2707 uncovering 1406 dawn clock and 2015 weakness.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2707 (RTF L412-413).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 8aba67be6728c238b22ac20177e99fa19d7c938cdae16d4ed1d3310b780ad25d
+- id: bmv1.kostbera.omen_failing_heart
+  kind: dialogue
+  speaker: actor.bmv.kostbera
+  delivery:
+    intention: Warn of Daretop's aging chief and his son's shifting loyalty.
+    emotion: solemn
+    intensity: restrained
+    direction: Points a charred stick at an oak knot that splits clean down the grain.
+    addressee: Party
+  text: The oak heart at Daretop cracks before winter ends. Old Kalfvald still swears by Taldane's crown, but his
+    son Hamdir measures the barley-sacks for another master.
+  context: Kostbera's second omen at 2707 previewing 2704 succession clock.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2704 (RTF L406-409).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 55952b77ff8fcc2bb4b34df8b464b20a5f8fb57a06cfd09f5789895b09660074
+- id: bmv1.kostbera.omen_severed_seal
+  kind: dialogue
+  speaker: actor.bmv.kostbera
+  delivery:
+    intention: Connect Ragnar's stupor to the Castle Blackmarsh jeweler rumor.
+    emotion: dry
+    intensity: restrained
+    direction: Turns a ring-shaped pebble beside the salt ash without claiming certainty.
+    addressee: Party
+  text: A king who lost finger and gold beneath Blackmarsh stone drinks beside his dogs rather than face his hall.
+    Rumor lays that lost seal on a Castle Blackmarsh jeweler's velvet tray—go look before you judge his crown.
+  context: Kostbera's third omen at 2707 pointing to optional 0913 signet-ring lead.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2505 (RTF L398).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 821e8ec999efb770be2543d22a83a636f424a42e8bb63d145036352083fe8636
+- id: bmv1.egil.challenge
+  kind: dialogue
+  speaker: actor.bmv.egil
+  delivery:
+    intention: Test interlopers' resolve and bargain only if outmatched or starved of supplies.
+    emotion: defiant
+    intensity: strong
+    direction: Rests a scarred greataxe across one shoulder on the wet shingle before his longship prows.
+    addressee: Party
+  text: Seventy-five blades ride each keel behind me, stranger, and none came east for dry talk. Step into the ring
+    alone if you claim iron's law, or show me why my crews should row home before dawn!
+  context: Egil Longhair's gravel-bar confrontation at 1406.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 1406 (RTF L324-325).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: d797b504ba975c12e8e44ad6cbf6ff67d696eab2c553340ab9c86721f1bfe97a
+- id: bmv1.ending.fleet_broken
+  kind: ending
+  speaker: narrator
+  text: Egil Longhair's twin longships shear away from the Smoking Bay shoals with no sunrise plunder in their bilges.
+    Word of the broken raid spreads fast from Ysby to Castle Taldane, leaving every Vasan clan looking toward the
+    coming succession moot.
+  context: Slice 1 resolution ending after stopping or trucing Egil's fleet.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: c5eee270ad6ff79ef9d99900e616db67e12737a8c441c35b48996a64afd2d392
+- id: bmv1.ending.raid_weathered
+  kind: ending
+  speaker: narrator
+  text: Egil Longhair swept the outer steadings at daybreak before hauling out past Sheltered Bay, leaving charred
+    sheds yet unbroken harbors behind. With the dawn raid spent, the Vasan settlements turn grimly toward the looming
+    feud between Taldane and Gamla.
+  context: Slice 1 fail-forward ending when sunrise clock expires before interception.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: f69987b616acd680a8e135313c338f2d77515a2b59c14a9d0bc22ed88eab92fb

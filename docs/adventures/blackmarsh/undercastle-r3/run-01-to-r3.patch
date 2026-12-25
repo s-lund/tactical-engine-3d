@@ -1,0 +1,269 @@
+--- a/docs/adventures/blackmarsh/imports/undercastle-v3/run-01/candidate.yaml
++++ b/docs/adventures/blackmarsh/undercastle-r3/candidate.yaml
+@@ -1,13 +1,15 @@
+ # This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+ format: "adventure-candidate"
+-schema_version: 3
+-profile: "authored-district-v3"
++schema_version: 4
++profile: "authored-district-v4"
+ id: "blackmarsh_undercastle"
+ campaign: "blackmarsh"
+-package_version: 2
++package_version: 3
+ title:
+   text_id: "bmu.name.undercastle_site"
+ text_catalog: "blackmarsh_undercastle"
++text_supplements:
++  - "blackmarsh_undercastle-r3"
+ rules_pdf: "rules/SRD_CC_v5.2.pdf"
+ sources:
+   -
+@@ -22,6 +24,10 @@
+     id: "source.text"
+     path: "content/text/blackmarsh_undercastle.yaml"
+     sha256_lf: "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404"
++  -
++    id: "source.erratum"
++    path: "docs/adventures/blackmarsh/undercastle-r3/ERRATUM.md"
++    sha256_lf: "ff102538b95d05227e8e28853c1328051fc0641e8c0e9f1b8d0a588a0418e94b"
+ entry: "loc.bm.harbor"
+ party_size: 4
+ entry_level: 2
+@@ -1045,6 +1051,7 @@
+     name:
+       text_id: "bmu.name.statue"
+     location: "loc.bmu.gallery"
++    access: "route_ends"
+     trigger:
+       kind: "route"
+       route: "route.bmu.gallery_study"
+@@ -1058,7 +1065,7 @@
+       damage_type: "fire"
+     on_success: "half_damage"
+     reset: "rearm"
+-    adaptation: "The whole party crosses together within the 15-foot Cone on the gallery-study route in either direction. The statue resets for each crossing instead of each combat turn. Searches and disarming take one exploration minute; carried light is required throughout. Detect Magic and Arcana study are outside this slice."
++    adaptation: "The whole party crosses together within the 15-foot Cone on the gallery-study route in either direction. The statue resets for each crossing instead of each combat turn. Searches and disarming take one exploration minute; carried light is required throughout. Detect Magic and Arcana study are outside this slice. Revision 3 erratum: search and disarming are also offered at the study end of the route; the numbers, trigger and reset are unchanged."
+     discovery:
+       skill: "perception"
+       policy: "each_eligible_living_hero_best_total_repeatable"
+@@ -2433,6 +2440,142 @@
+             text:
+               text_id: "bmu.statue.wedged"
+   -
++    id: "action.bmu.search_passage_study"
++    evidence:
++      -
++        source: "source.erratum"
++        anchor: "Correction; Review against contract v2"
++        derivation: "authored"
++    location: "loc.bmu.study"
++    label:
++      text_id: "bmu.choice.search_passage_study"
++    mirror_of: "action.bmu.search_gallery"
++    requires:
++      op: "carried_light"
++      minimum_rounds: 10
++      active: true
++    duration_rounds: 10
++    resolution:
++      kind: "fixed"
++      result:
++        effects:
++          -
++            op: "search_trap"
++            trap: "trap.bmu.statue"
++        messages:
++          -
++            when:
++              op: "trap_found"
++              trap: "trap.bmu.statue"
++              tier: "glyph"
++              value: false
++            text:
++              text_id: "bmu.search.nothing"
++          -
++            when:
++              op: "trap_found"
++              trap: "trap.bmu.statue"
++              tier: "glyph"
++              value: true
++            text:
++              text_id: "bmu.search.glyph"
++          -
++            when:
++              op: "trap_found"
++              trap: "trap.bmu.statue"
++              tier: "plate"
++              value: true
++            text:
++              text_id: "bmu.search.plate"
++  -
++    id: "action.bmu.deface_study"
++    evidence:
++      -
++        source: "source.erratum"
++        anchor: "Correction; Review against contract v2"
++        derivation: "authored"
++    location: "loc.bmu.study"
++    label:
++      text_id: "bmu.choice.deface_study"
++    mirror_of: "action.bmu.deface"
++    requires:
++      op: "all"
++      conditions:
++        -
++          op: "carried_light"
++          minimum_rounds: 10
++          active: true
++        -
++          op: "trap_armed"
++          trap: "trap.bmu.statue"
++          value: true
++        -
++          op: "trap_found"
++          trap: "trap.bmu.statue"
++          tier: "glyph"
++          value: true
++    duration_rounds: 10
++    resolution:
++      kind: "fixed"
++      result:
++        effects:
++          -
++            op: "disarm_trap"
++            trap: "trap.bmu.statue"
++            method: "deface"
++        messages:
++          -
++            when:
++              op: "trap_status"
++              trap: "trap.bmu.statue"
++              state: "disarmed"
++            text:
++              text_id: "bmu.statue.defaced"
++  -
++    id: "action.bmu.wedge_study"
++    evidence:
++      -
++        source: "source.erratum"
++        anchor: "Correction; Review against contract v2"
++        derivation: "authored"
++    location: "loc.bmu.study"
++    label:
++      text_id: "bmu.choice.wedge_study"
++    mirror_of: "action.bmu.wedge"
++    requires:
++      op: "all"
++      conditions:
++        -
++          op: "carried_light"
++          minimum_rounds: 10
++          active: true
++        -
++          op: "trap_armed"
++          trap: "trap.bmu.statue"
++          value: true
++        -
++          op: "trap_found"
++          trap: "trap.bmu.statue"
++          tier: "plate"
++          value: true
++    duration_rounds: 10
++    resolution:
++      kind: "fixed"
++      result:
++        effects:
++          -
++            op: "disarm_trap"
++            trap: "trap.bmu.statue"
++            method: "wedge"
++        messages:
++          -
++            when:
++              op: "trap_status"
++              trap: "trap.bmu.statue"
++              state: "disarmed"
++            text:
++              text_id: "bmu.statue.wedged"
++  -
+     id: "action.bmu.search_box"
+     evidence:
+       -
+@@ -3343,4 +3486,76 @@
+     paragraphs: []
+     actions:
+       - "action.bmu.take_papers"
++  -
++    id: "scene.bmu.study_passage_search"
++    evidence:
++      -
++        source: "source.erratum"
++        anchor: "Correction; Review against contract v2"
++        derivation: "authored"
++    location: "loc.bmu.study"
++    mirror_of: "scene.bmu.gallery_search"
++    requires:
++      op: "carried_light"
++      minimum_rounds: 10
++      active: true
++    paragraphs: []
++    actions:
++      - "action.bmu.search_passage_study"
++  -
++    id: "scene.bmu.study_deface"
++    evidence:
++      -
++        source: "source.erratum"
++        anchor: "Correction; Review against contract v2"
++        derivation: "authored"
++    location: "loc.bmu.study"
++    mirror_of: "scene.bmu.gallery_deface"
++    requires:
++      op: "all"
++      conditions:
++        -
++          op: "carried_light"
++          minimum_rounds: 10
++          active: true
++        -
++          op: "trap_armed"
++          trap: "trap.bmu.statue"
++          value: true
++        -
++          op: "trap_found"
++          trap: "trap.bmu.statue"
++          tier: "glyph"
++          value: true
++    paragraphs: []
++    actions:
++      - "action.bmu.deface_study"
++  -
++    id: "scene.bmu.study_wedge"
++    evidence:
++      -
++        source: "source.erratum"
++        anchor: "Correction; Review against contract v2"
++        derivation: "authored"
++    location: "loc.bmu.study"
++    mirror_of: "scene.bmu.gallery_wedge"
++    requires:
++      op: "all"
++      conditions:
++        -
++          op: "carried_light"
++          minimum_rounds: 10
++          active: true
++        -
++          op: "trap_armed"
++          trap: "trap.bmu.statue"
++          value: true
++        -
++          op: "trap_found"
++          trap: "trap.bmu.statue"
++          tier: "plate"
++          value: true
++    paragraphs: []
++    actions:
++      - "action.bmu.wedge_study"
+ obstacles: []

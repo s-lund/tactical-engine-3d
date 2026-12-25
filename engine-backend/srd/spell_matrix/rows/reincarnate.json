@@ -1,0 +1,58 @@
+{
+ "id": "reincarnate",
+ "status": "implemented",
+ "owner": "TKT-92",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Reincarnate requires a 1-hour casting time outside combat.",
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Casting Time 1 hour per Spell Descriptions -> Reincarnate (p. 158), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.reincarnate:handle_world_action",
+    "attr:adventure.world_spells_l4_l6.reincarnate:resolve_district_reincarnate"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "reincarnate",
+  "asset": "assets/sprites/abilities/icons/reincarnate.png"
+ },
+ "persistence": {
+  "kind": "permanent_record",
+  "note": "Replaces only old species traits on Unit and CharacterRecord and persists across WorldSnapshot, SavedParty, and DistrictSession reload without duplicating heroes."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_reincarnate.py::test_reincarnate_metadata_matrix_and_combat_restriction",
+   "tests/test_c5_reincarnate.py::test_reincarnate_target_validation_remains_humanoid_10_days_and_consumed_oils",
+   "tests/test_c5_reincarnate.py::test_reincarnate_species_table_rerolls_and_all_nine_species_required_choices_fixed_seed",
+   "tests/test_c5_reincarnate.py::test_reincarnate_replaces_only_old_species_traits_and_preserves_identity_across_reload",
+   "tests/test_c5_reincarnate.py::test_playable_route_cast_cost_rejection_and_zero_spend_cancellation",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads",
+   "tests/test_spell_closeout_l5.py::test_restoration_paths_charge_their_materials_once"
+  ],
+  "reload": "tests/test_c5_reincarnate.py::test_reincarnate_replaces_only_old_species_traits_and_preserves_identity_across_reload",
+  "playwright": "docs/visual/l5-spells/reincarnate_prompt.png and reincarnate.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "persistent_world_change",
+   "possession_identity"
+  ],
+  "note": "Rebuilds a dead Humanoid (<= 10 days, 1,000 gp rare oils consumed, 1 hour) with a rolled 1d10 species (1 rerolls) and permanently replaces only old species traits while preserving identity, class progression, and party ownership across reload.",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "blackmarsh-undercastle-l2-v2-evaluator-erratum-1",
+  "frozen_at": "2026-10-01T19:35:34.885004+00:00",
+  "scope": "Evaluator erratum 1 to the BM21 revision-2 route drivers (user decision, 1 October 2026). Freezes the corrected drivers, the runner and the unchanged revision-2 raw output, freeze, drivers and sealed reviews it relies on.",
+  "files": [
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2-erratum/ERRATUM.md",
+      "sha256_lf": "bcd45fba2490c9f37644e05e455f081312c6251aaf4d6ef3d5240b2942aea14c"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2-erratum/harness.py",
+      "sha256_lf": "49bcf7a8ea24d066bc76ec4d6b7291ea31f648c4177a25dab390629ae91cbc77"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2-erratum/routes.py",
+      "sha256_lf": "e088e28ea3e3d223c949fefeb433b0f87a909e110f8b4eb03b4fa43811e20a3a"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2-erratum/run_erratum.py",
+      "sha256_lf": "0a7af1223217e5769be315e40aadf6be45fda5d2bdfe577151908c47677b9911"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/run-01/candidate.yaml",
+      "sha256_lf": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/procedure-freeze.json",
+      "sha256_lf": "e73cfffc7d351b9c3ed71e693367d4f55c3bc0fe47bf5e63b420e440884e9190"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/harness.py",
+      "sha256_lf": "06016ed40c234c56b82f4bc8f920c89cc18eecd1e52cda61baa1f421a62959df"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/routes.py",
+      "sha256_lf": "f08c06b718dfa1cb2fd5740b909aca61e76b8a3d52c86eb0e3da5a1ac0f7f4ea"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/fights.py",
+      "sha256_lf": "63e286d905e2798bfce469ba89649482d43aafb2deb2caf0b08fbcfa88ea448c"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/run-01/evaluation.json",
+      "sha256_lf": "9c6fbdf0e6188b5f828dedbe5f3522c9824e48901585590327387bcb937caa70"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/independent-review.md",
+      "sha256_lf": "43ee33b47c0b888507d92ddb0cedb8a127921a31b4f052b2be9e244b86e82c34"
+    }
+  ],
+  "change_policy": "Retain every output. Further corrections need a separately recorded erratum and the user's decision."
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "id": "blackmarsh-undercastle-procedure-v3",
+  "frozen_at": "2026-09-27T16:04:13.494307+00:00",
+  "generation_packet": [
+    "docs/adventures/blackmarsh/UNDERCASTLE.md",
+    "docs/adventures/blackmarsh/UNDERCASTLE_CONTRACTS_V2.md",
+    "content/text/blackmarsh_undercastle.yaml",
+    "docs/adventure-candidates/v3.schema.json",
+    "docs/adventure-candidates-v3.md",
+    "docs/adventure-candidates/authoring-guide-v2.md",
+    "docs/adventure-candidates/authoring-guide-v3.md",
+    "docs/adventure-candidates/authoring-guide-v4.md",
+    "docs/adventure-candidates/authoring-guide-v5.md",
+    "docs/adventures/blackmarsh/opening-extension-surface.json",
+    "docs/adventures/blackmarsh/IMPORT_PROCEDURE_UNDERCASTLE_V3.md"
+  ],
+  "content_freeze": "docs/adventures/blackmarsh/undercastle-v2-freeze.json",
+  "contract_freeze": "docs/adventures/blackmarsh/candidate-contract-v3-freeze.json",
+  "files": [
+    {
+      "path": "docs/adventures/blackmarsh/UNDERCASTLE.md",
+      "sha256_lf": "6f8edcb4d74b42f5671ab2e671f6fb7d3859f3a8d784fd3e02969e50637db241"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/UNDERCASTLE_CONTRACTS_V2.md",
+      "sha256_lf": "989b56f1101ba5ec1a11d673caa87ba8d21ad5e57e80a8df06affb0f4a31969d"
+    },
+    {
+      "path": "content/text/blackmarsh_undercastle.yaml",
+      "sha256_lf": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404"
+    },
+    {
+      "path": "docs/adventure-candidates/v3.schema.json",
+      "sha256_lf": "2a6d144264c6a25d5edf7c76d99e43f01c91bfdcf277212c5bcd7b93b17c3fc5"
+    },
+    {
+      "path": "docs/adventure-candidates-v3.md",
+      "sha256_lf": "0d614dc49c370dcc637514ef6060b68c94b5afbd6b09c001e6f1bfb6d81b21fb"
+    },
+    {
+      "path": "docs/adventure-candidates/authoring-guide-v2.md",
+      "sha256_lf": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b"
+    },
+    {
+      "path": "docs/adventure-candidates/authoring-guide-v3.md",
+      "sha256_lf": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06"
+    },
+    {
+      "path": "docs/adventure-candidates/authoring-guide-v4.md",
+      "sha256_lf": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da"
+    },
+    {
+      "path": "docs/adventure-candidates/authoring-guide-v5.md",
+      "sha256_lf": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/opening-extension-surface.json",
+      "sha256_lf": "b7f81b84e817760a457759a4e2ac6425262d7a05c4ae2071f9562a97785b28e3"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/IMPORT_PROCEDURE_UNDERCASTLE_V3.md",
+      "sha256_lf": "6fcf104900b6b31bfddbfc773d5d747f7de2392c4e40c1273101529b48f1b195"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/undercastle-v2-freeze.json",
+      "sha256_lf": "adba0fd54033ca6c81f7be5e77251bbe8512cfa34b6ba47e962415201d62130a"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/candidate-contract-v3-freeze.json",
+      "sha256_lf": "3ca2bf2b7598d1573144cb0910dd1f0a428bb5c872f235d9c7ed4b88e510e6e6"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/evaluate_raw.py",
+      "sha256_lf": "9e032760e31d5ee6bbd264cc4410fe358b663843e83f7b53639c86defd5ea911"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/inspect_semantics.py",
+      "sha256_lf": "10734f9ad4787859606169e483d651546e1f6f224df8ab8c4bf160dcbb275bad"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/map_evaluation.py",
+      "sha256_lf": "31d62ea9736e4744f529fe1637162ffd69bbd62f4be87bd8697719755d99e400"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/negative_probes.py",
+      "sha256_lf": "2c3a50627040eb7e34348409551ca54fb65296d48a6f1b3ded509e0c42f2bd93"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/preflight_negative.py",
+      "sha256_lf": "e6f0d756fd672ad3792055acc0d920481fd1a87ec5582dff8b6b1fc844c19ea0"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/record_support.py",
+      "sha256_lf": "bb062d8752a09bf42a7de2e9bb3ac75b53560ee1be2b38a3a3b30eabdf98b5e0"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/revised_combat.py",
+      "sha256_lf": "e892218ea4db964cd18e4192e9c21b4736ed4c7c7fa6efb06ce0ffad87bf4bf8"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/revised_devices.py",
+      "sha256_lf": "852a410d412b93641e21ad874e9d1284819bb6e351a446e1763c5db34127706d"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/revised_routes.py",
+      "sha256_lf": "fa07b12e2940783fb5a2267adc4d7b9f495e6196eccad3a8766015f091d70267"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/revision_checks.py",
+      "sha256_lf": "84c43a34dcc1dc40a6e46f5567e3acf2abca1acfbb8a9d18cf859bb9004ccbd5"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/route_harness.py",
+      "sha256_lf": "cb88c815707f775785ce2db003f2c3971be6fdf6fcb4315989bdcd7d57dc50a1"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/run_routes.py",
+      "sha256_lf": "fbe3126dda62d97428b85d34955cfb23fe1c67b6cb75e6af815d70b3a3546883"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/undercastle-v3/supplemental_routes.py",
+      "sha256_lf": "2f6a3ad7565d3f27cb414544fa55ad11f6fdfac9317b0f4621507e0175ff0912"
+    },
+    {
+      "path": "engine-backend/tests/test_undercastle_v3.py",
+      "sha256_lf": "3e2e669efd0b036f81c2dce4014fea5e97506bada92eb2687456c1494779e3d0"
+    },
+    {
+      "path": "engine-backend/tests/undercastle_v3_support.py",
+      "sha256_lf": "1ffe760f440e6a5e343f0965c1ccc38086014259626c8706284ba1df1e282b43"
+    }
+  ],
+  "change_policy": "Retain every output. Substantive changes require a separate versioned five-run set."
+}

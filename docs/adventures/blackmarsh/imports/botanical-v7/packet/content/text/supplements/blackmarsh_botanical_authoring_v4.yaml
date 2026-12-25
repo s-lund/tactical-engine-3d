@@ -1,0 +1,26 @@
+schema_version: 1
+id: blackmarsh_botanical
+source_locale: en
+speakers: []
+assets:
+  - id: bmb.name.cabinet
+    kind: label
+    text: Herbarium cabinet
+    context: >-
+      Noun name of container.bmb.herbarium_cabinet and its associated
+      object.bmb.herbarium_cabinet in loc.bmb.herbarium. Identifies the same
+      cabinet while locked, open, damaged, destroyed or with contents taken;
+      states no action, intactness, remaining contents or hidden equipment.
+      Actual sight and object presentation determine whether the name appears.
+    source: >-
+      BOTANICAL_CONTRACTS.md, Identity inventory and Reward contract and paper
+      invariants; BOTANICAL.md, Herbarium house; newly authored noun label in
+      BOTANICAL_AUTHORING_V4.md, Cabinet name and physical association, 4 October
+      2026. These detailed cabinet identities are reviewed authored additions
+      to Blackmarsh 0814, not original paragraph wording. Original Blackmarsh:
+      Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see
+      docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+    review:
+      status: approved
+      digest: 4499d329279ca4bc911b7c3885c8eb07c7140905170cd3b734cb9278809300ef
+      record: docs/writing/blackmarsh-botanical-authoring-v4.md

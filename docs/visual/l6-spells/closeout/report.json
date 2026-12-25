@@ -1,0 +1,660 @@
+{
+ "combat:blade_barrier": {
+  "spell": "blade_barrier",
+  "surface": "combat",
+  "prompts": [
+   "Blade Barrier"
+  ],
+  "icon": {
+   "file": "blade_barrier.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "blade_barrier",
+  "outcome": [
+   "Caster summons a whirling Blade Barrier (6d10 Force, Difficult Terrain, Three-Quarters Cover).",
+   "Blade Barrier slashes Scavenger dog (fails DEX save, 3 vs DC 14) for 30 Force damage."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:chain_lightning": {
+  "spell": "chain_lightning",
+  "surface": "combat",
+  "prompts": [],
+  "icon": {
+   "file": "chain_lightning.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster unleashes Chain Lightning (10d8 = 40 Lightning) hitting 3 target(s)!",
+   "Chain Lightning: Scavenger dog fails DEX save (5 vs DC 14) for 40 Lightning damage.",
+   "Chain Lightning: Scavenger dog fails DEX save (3 vs DC 14) for 40 Lightning damage.",
+   "Chain Lightning: Scavenger dog fails DEX save (3 vs DC 14) for 40 Lightning damage."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:circle_of_death": {
+  "spell": "circle_of_death",
+  "surface": "combat",
+  "prompts": [],
+  "icon": {
+   "file": "circle_of_death.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster unleashes Circle of Death (8d8 = 32 Necrotic).",
+   "Circle of Death: Caster fails CON save (3 vs DC 14) for 32 Necrotic damage.",
+   "Circle of Death: Ally fails CON save (6 vs DC 14) for 32 Necrotic damage.",
+   "Circle of Death: Scavenger dog fails CON save (1 vs DC 14) for 32 Necrotic damage.",
+   "Circle of Death: Scavenger dog fails CON save (1 vs DC 14) for 32 Necrotic damage.",
+   "Circle of Death: Scavenger dog fails CON save (1 vs DC 14) for 32 Necrotic damage."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:conjure_fey": {
+  "spell": "conjure_fey",
+  "surface": "combat",
+  "prompts": [
+   "Conjure Fey — Initial Attack"
+  ],
+  "icon": {
+   "file": "conjure_fey.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "conjure_fey",
+  "outcome": [
+   "Caster conjures a Fey spirit at (2, 2) (L6, Conc 10 min).",
+   "Caster's Fey spirit strikes at Scavenger dog: misses (7 vs AC 12)."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:disintegrate": {
+  "spell": "disintegrate",
+  "surface": "combat",
+  "prompts": [],
+  "icon": {
+   "file": "disintegrate.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Disintegrate strikes Scavenger dog (5 vs DC 14) for 70 Force damage!"
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:eyebite": {
+  "spell": "eyebite",
+  "surface": "combat",
+  "prompts": [
+   "Eyebite"
+  ],
+  "icon": {
+   "file": "eyebite.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "eyebite",
+  "outcome": [
+   "Eyebite (Asleep): Scavenger dog fails WIS save (1 vs DC 14) and falls Asleep (Unconscious; wakes on damage)!"
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:flesh_to_stone": {
+  "spell": "flesh_to_stone",
+  "surface": "combat",
+  "prompts": [],
+  "icon": {
+   "file": "flesh_to_stone.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "flesh_to_stone",
+  "outcome": [
+   "Scavenger dog fails Flesh to Stone (CON save 1 vs DC 14) and is Restrained as its body begins to harden."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:freezing_sphere": {
+  "spell": "freezing_sphere",
+  "surface": "combat",
+  "prompts": [
+   "Freezing Sphere"
+  ],
+  "icon": {
+   "file": "freezing_sphere.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster detonates Freezing Sphere (10d6 = 30 Cold).",
+   "Freezing Sphere: Caster fails CON save (3 vs DC 14) for 30 Cold damage.",
+   "Freezing Sphere: Ally fails CON save (6 vs DC 14) for 30 Cold damage.",
+   "Freezing Sphere: Scavenger dog fails CON save (1 vs DC 14) for 30 Cold damage.",
+   "Freezing Sphere: Scavenger dog fails CON save (1 vs DC 14) for 30 Cold damage.",
+   "Freezing Sphere: Scavenger dog fails CON save (1 vs DC 14) for 30 Cold damage."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:globe_of_invulnerability": {
+  "spell": "globe_of_invulnerability",
+  "surface": "combat",
+  "prompts": [],
+  "icon": {
+   "file": "globe_of_invulnerability.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "globe_of_invulnerability",
+  "outcome": [
+   "Caster raises an immobile Globe of Invulnerability (10-ft radius, blocks L<=5 spells from outside)."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:harm": {
+  "spell": "harm",
+  "surface": "combat",
+  "prompts": [],
+  "icon": {
+   "file": "harm.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Harm: Scavenger dog fails CON save (1 vs DC 14) for 42 Necrotic damage (Hit Point maximum reduced by 42 to 158)."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:heal": {
+  "spell": "heal",
+  "surface": "combat",
+  "prompts": [],
+  "icon": {
+   "file": "heal.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster casts Heal on Caster: restores 70 Hit Points (71/80)."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:irresistible_dance": {
+  "spell": "irresistible_dance",
+  "surface": "combat",
+  "prompts": [],
+  "icon": {
+   "file": "irresistible_dance.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "irresistible_dance",
+  "outcome": [
+   "Scavenger dog fails WIS save (1 vs DC 14) and breaks into an Irresistible Dance (Charmed, Speed 0, Disadvantage on DEX saves & attacks)!"
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:mass_suggestion": {
+  "spell": "mass_suggestion",
+  "surface": "combat",
+  "prompts": [
+   "Mass Suggestion — Choose Activity"
+  ],
+  "icon": {
+   "file": "mass_suggestion.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster casts Mass Suggestion (L6, DC 14, \"Lay Down Arms\"): Unaffected: Scavenger dog (does not understand)."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:move_earth": {
+  "spell": "move_earth",
+  "surface": "combat",
+  "prompts": [
+   "Move Earth"
+  ],
+  "icon": {
+   "file": "move_earth.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "move_earth",
+  "outcome": [
+   "Caster starts reshaping the ground at (3, 2). Raise takes 100 rounds."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:programmed_illusion": {
+  "spell": "programmed_illusion",
+  "surface": "combat",
+  "prompts": [],
+  "icon": {
+   "file": "programmed_illusion.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "A hidden sentinel awaits footsteps within 30 feet."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:sunbeam": {
+  "spell": "sunbeam",
+  "surface": "combat",
+  "prompts": [],
+  "icon": {
+   "file": "sunbeam.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "sunbeam",
+  "outcome": [
+   "Caster fires a brilliant Sunbeam (26 Radiant, sunlight)!",
+   "Sunbeam: Scavenger dog fails CON save (1 vs DC 14) for 26 Radiant damage and is Blinded!",
+   "Sunbeam: Scavenger dog fails CON save (1 vs DC 14) for 26 Radiant damage and is Blinded!"
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:transport_via_plants": {
+  "spell": "transport_via_plants",
+  "surface": "combat",
+  "prompts": [
+   "Transport via Plants"
+  ],
+  "icon": {
+   "file": "transport_via_plants.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster links Oak tree to Birch tree for 1 minute."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:true_seeing": {
+  "spell": "true_seeing",
+  "surface": "combat",
+  "prompts": [],
+  "icon": {
+   "file": "true_seeing.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster grants Caster True Seeing (120-ft Truesight, 1 hour)."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:wall_of_ice": {
+  "spell": "wall_of_ice",
+  "surface": "combat",
+  "prompts": [
+   "Wall of Ice",
+   "Wall of Ice"
+  ],
+  "icon": {
+   "file": "wall_of_ice.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "wall_of_ice",
+  "outcome": [
+   "Caster raises a Wall of Ice. Dome · 5 ft radius.",
+   "Scavenger dog takes 30 Cold damage (DEX 3 vs DC 14)."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:wall_of_thorns": {
+  "spell": "wall_of_thorns",
+  "surface": "combat",
+  "prompts": [
+   "Wall of Thorns"
+  ],
+  "icon": {
+   "file": "wall_of_thorns.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "wall_of_thorns",
+  "outcome": [
+   "Caster raises an opaque Wall of Thorns (8 tiles, 4x move cost, 7d8 Piercing/Slashing).",
+   "Wall of Thorns impales Scavenger dog (fails DEX save, 5 vs DC 14) for 28 Piercing damage!"
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "combat:word_of_recall": {
+  "spell": "word_of_recall",
+  "surface": "combat",
+  "prompts": [
+   "Word of Recall"
+  ],
+  "icon": {
+   "file": "word_of_recall.png",
+   "width": 256
+  },
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster designates a sanctuary at (2, 5)."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:contingency": {
+  "spell": "contingency",
+  "surface": "exploration",
+  "prompts": [
+   "Acquire Contingency Statuette (Caster, 15000 sp (1500 gp) focus)",
+   "Cast Contingency (Caster, 10 min, L6 + L1-5 slots)",
+   "Contingency Spell: False Life (L1 slot)",
+   "Set Contingency (False Life, L6 + L1, 10 min): When I take damage"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster casts Contingency (L6 + L1 False Life, 10 min, 1,500 gp statuette focus): False Life will trigger 'When I take damage' for up to 10 days."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:create_undead": {
+  "spell": "create_undead",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Create Undead: Animate 3 Ghoul(s) (Caster, 450 GP onyx focus)"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster casts Create Undead (1 min, 3 black onyx stone focus), raising 3 Ghoul(s) for 24 hours.",
+   "Keep your hands where I can see them. I've had enough trouble in this mill without hedge-magic over my head."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:find_the_path": {
+  "spell": "find_the_path",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Find the Path (Caster, 1 min, Conc)",
+   "Find the Path -> Mill Floor"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster casts Find the Path to Mill Floor: You have arrived at the destination. (0 steps (arrived))."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:forbiddance": {
+  "spell": "forbiddance",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Forbiddance (Caster, 10 min or Ritual)",
+   "Cast Forbiddance (Caster, Level 6 slot, 10 min)"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster casts Forbiddance at Mill Floor (day 1/30 (24h); blocks teleport/planar travel; 5d10 radiant)."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:guards_and_wards": {
+  "spell": "guards_and_wards",
+  "surface": "exploration",
+  "prompts": [
+   "Acquire Silver Rod Focus (Caster, 100 sp (10 gp), non-consumed)",
+   "Cast Guards and Wards (Caster, 1 hour)",
+   "Guards and Wards Extra Effect (Caster): Gust of Wind",
+   "Confirm Guards and Wards (Caster, 1 hour, L6+ slot, extra: Gust of Wind)"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster wards Mill Floor with Guards and Wards (1 hour, L6 slot, extra effect: Gust of Wind)."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:heal": {
+  "spell": "heal",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Heal on Ally (Caster, +70 HP & cure)"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster casts Heal (L6) on Ally, restoring 70 Hit Points (71/200).",
+   "Keep your hands where I can see them. I've had enough trouble in this mill without hedge-magic over my head."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:heroes_feast": {
+  "spell": "heroes_feast",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Heroes' Feast (Caster, 24 hr buffs, 10000 sp (1000 gp))"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster hosts a Heroes' Feast (L6, 1,000 gp bowl): Caster, Ally gain Poison Resistance, Immunity to Frightened and Poisoned, and +10 Hit Point maximum & current HP for 24 hours.",
+   "Keep your hands where I can see them. I've had enough trouble in this mill without hedge-magic over my head."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:instant_summons": {
+  "spell": "instant_summons",
+  "surface": "exploration",
+  "prompts": [
+   "Acquire 1,000 GP Sapphire (Caster, 10000 sp (1000 gp))",
+   "Cast Instant Summons (Caster, 1 min / Ritual)",
+   "Instant Summons -> Mark Ration (L6 slot)"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster casts Instant Summons (level 6 slot), inscribing 'Ration' onto sapphire 1."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:magic_jar": {
+  "spell": "magic_jar",
+  "surface": "exploration",
+  "prompts": [
+   "Magic Jar — buy a gem for Caster’s soul (5000 sp (500 gp))",
+   "Magic Jar (Caster, 1 minute, until dispelled)",
+   "Magic Jar — enter the gem (1 minute, level 6 slot). Your body falls catatonic"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster’s soul enters the gem. Their body falls catatonic.",
+   "Keep your hands where I can see them. I've had enough trouble in this mill without hedge-magic over my head."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:mass_suggestion": {
+  "spell": "mass_suggestion",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Mass Suggestion (Caster, L6+ slot, 24 hr)",
+   "Mass Suggestion (Caster): Assist Villagers"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster casts Mass Suggestion (L6, DC 14, \"Assist Villagers\"): 1/1 creature(s) Charmed."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:move_earth": {
+  "spell": "move_earth",
+  "surface": "exploration",
+  "prompts": [
+   "Move Earth — Raise, west plot (Caster)"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster shapes the west plot. Raise takes 10 minutes."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:planar_ally": {
+  "spell": "planar_ally",
+  "surface": "exploration",
+  "prompts": [
+   "Planar Ally · Caster petitions the Keeper of Roads for passage to Upper storey (10 minutes, level 6 slot)"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "The Keeper sends a Celestial. For 50 gp it will halve the journey to Upper storey.",
+   "Keep your hands where I can see them. I've had enough trouble in this mill without hedge-magic over my head."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:programmed_illusion": {
+  "spell": "programmed_illusion",
+  "surface": "exploration",
+  "prompts": [
+   "Programmed Illusion · Buy reusable jade dust for Caster (250 sp (25 gp))",
+   "Programmed Illusion · Caster sets a bell here on a handclap"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "The image remains hidden until its cue."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:transport_via_plants": {
+  "spell": "transport_via_plants",
+  "surface": "exploration",
+  "prompts": [
+   "Transport via Plants — Cemetery yew → Street oak (Caster)"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster opens a link to Hollowbeck Street for 1 minute."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:true_seeing": {
+  "spell": "true_seeing",
+  "surface": "exploration",
+  "prompts": [
+   "Cast True Seeing on Ally (Caster, 120-ft Truesight, 250 sp (25 gp))"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster grants Ally True Seeing (L6, 120-ft Truesight, 1 hour).",
+   "Keep your hands where I can see them. I've had enough trouble in this mill without hedge-magic over my head."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:wind_walk": {
+  "spell": "wind_walk",
+  "surface": "exploration",
+  "prompts": [
+   "Wind Walk (Caster, 1 minute, 8 hours)",
+   "Wind Walk — cast on Caster, Ally"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster, Ally become wisps of cloud for 8 hours.",
+   "Keep your hands where I can see them. I've had enough trouble in this mill without hedge-magic over my head."
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "exploration:word_of_recall": {
+  "spell": "word_of_recall",
+  "surface": "exploration",
+  "prompts": [
+   "Word of Recall — Designate this spot (Caster)"
+  ],
+  "before": 1,
+  "after": 0,
+  "outcome": [
+   "Caster designates Mill Floor as a sanctuary.",
+   "Keep your hands where I can see them. I've had enough trouble in this mill without hedge-magic over my head."
+  ],
+  "ok": true,
+  "errors": []
+ }
+}

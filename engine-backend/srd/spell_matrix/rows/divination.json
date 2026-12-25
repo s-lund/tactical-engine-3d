@@ -1,0 +1,54 @@
+{
+ "id": "divination",
+ "status": "implemented",
+ "owner": "TKT-69",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Cast Divination during exploration to consult authored omens (Action or 10-minute Ritual, 25 GP incense consumed).",
+   "srd": "Spell Descriptions -> Divination (p. 125), rules/SRD_CC_v5.2.pdf; adaptation A2 (docs/c5-l4-l6-spell-adaptations.md)"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.divination:handle_action",
+    "attr:adventure.world_spells_l4_l6.divination:handle_world_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "divination",
+  "asset": "assets/sprites/abilities/icons/divination.png"
+ },
+ "persistence": {
+  "kind": "permanent_record",
+  "note": "Per-caster cumulative 25% no-answer counter (last_rest_round-keyed) and authored divination findings persist in equipment_state across WorldSession snapshot reload and reset automatically on Long Rest."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_divination.py::test_divination_paid_and_ritual_routes_material_cost_and_authored_answers",
+   "tests/test_c5_divination.py::test_divination_seeded_repeated_uses_reload_persistence_and_long_rest_reset",
+   "tests/test_c5_divination.py::test_divination_class_access_rejection_and_cancel_before_spend",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l4.py::test_exploration_cast_costs_one_slot_and_reloads"
+  ],
+  "reload": "tests/test_c5_divination.py::test_divination_seeded_repeated_uses_reload_persistence_and_long_rest_reset",
+  "playwright": "docs/visual/l4-spells/divination_prompt.png and divination.png (2026-12-21, 1600x900): offered and cast in exploration from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "dm_oracle"
+  ],
+  "source": "docs/c5-l4-l6-spell-adaptations.md (A2, A4; user-approved 2026-12-20)",
+  "note": "Explicit backend-supported authored 7-day topic menu grounded in live WorldSession location/route/encounter state; 25 GP consumed incense enforced on exploration casts."
+ },
+ "known_deviations": []
+}

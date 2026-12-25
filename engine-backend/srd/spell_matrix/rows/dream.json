@@ -1,0 +1,54 @@
+{
+ "id": "dream",
+ "status": "implemented",
+ "owner": "TKT-86",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Dream requires a 1-minute casting time during exploration.",
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105); Casting Time 1 minute per Spell Descriptions -> Dream (p. 126), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.dream:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "dream",
+  "asset": "assets/sprites/abilities/icons/dream.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "8-hour (4,800-round) messenger trance and idempotent wake_applied Dream records persist in equipment_state across WorldSession snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_dream.py::test_dream_willing_messenger_trance_same_plane_and_sleep_transitions",
+   "tests/test_c5_dream.py::test_dream_peaceful_and_nightmare_outcomes_and_reload_idempotent_wake",
+   "tests/test_c5_dream.py::test_dream_class_access_cost_rejection_and_cancel",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_dream.py::test_dream_peaceful_and_nightmare_outcomes_and_reload_idempotent_wake",
+  "playwright": "docs/visual/l5-spells/dream_prompt.png and dream.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "open_ended_command",
+   "world_travel"
+  ],
+  "source": "docs/c5-l4-l6-spell-adaptations.md (A1, A2; user-approved 2026-12-20)",
+  "note": "Authored known-target registry on same plane + explicit peaceful/nightmare message preset menu (no free-form text parsing)."
+ },
+ "known_deviations": []
+}

@@ -1,0 +1,49 @@
+{
+  "quest_visibility": {
+    "quest.bmb.survey": {
+      "op": "quest_status",
+      "quest": "quest.bmb.survey",
+      "states": [
+        "offered",
+        "active",
+        "full",
+        "partial",
+        "abandoned"
+      ]
+    },
+    "quest.bmb.ledger": {
+      "op": "quest_status",
+      "quest": "quest.bmb.ledger",
+      "states": [
+        "active",
+        "delivered"
+      ]
+    },
+    "quest.bmb.samples": {
+      "op": "quest_status",
+      "quest": "quest.bmb.samples",
+      "states": [
+        "active",
+        "delivered"
+      ]
+    },
+    "quest.bmb.safety": {
+      "op": "quest_status",
+      "quest": "quest.bmb.safety",
+      "states": [
+        "active",
+        "reported"
+      ]
+    },
+    "quest.bmb.annex": {
+      "op": "quest_status",
+      "quest": "quest.bmb.annex",
+      "states": [
+        "offered",
+        "active",
+        "resolved",
+        "declined"
+      ]
+    }
+  }
+}

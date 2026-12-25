@@ -1,0 +1,3 @@
+# Initial evaluated outputs are immutable raw evidence; retain their bytes.
+run-*/candidate.yaml -text
+run-*/generation-report.md -text

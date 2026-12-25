@@ -1,0 +1,54 @@
+{
+  "candidate_sha256_bytes": null,
+  "suite": "fights",
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\undercastle-l2-v2\\fights.py",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=C:\\Users\\big10\\projects\\tactical-engine\\tmp\\bm21\\fights-00.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "......                                                                   [100%]\n6 passed in 75.10s (0:01:15)\n",
+  "stderr": "",
+  "cases": [
+    {
+      "name": "test_L2_22_L2_23_real_ring_fight_uses_exact_specters_and_drains_persist_until_a_long_rest",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_23_real_drain_survives_store_resume_and_a_true_restart",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_26_L2_32_real_castellan_defeat_uses_the_wight_and_is_conceded_exactly",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_32_accept_defeat_restores_earlier_drains_with_the_checkpoint",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_33_level_two_cannot_join_a_campaign_still_on_undercastle_two",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_33_resume_upgrades_to_three_then_joins_the_import_and_manual_saves_keep_all_pins",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "scope": "Real seeded fights driven by backend GameAction intents (first seed with the property, from a predeclared list), store resume, a true subprocess restart and the API join migration. No UI proof."
+}

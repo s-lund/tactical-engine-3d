@@ -1,0 +1,6 @@
+{
+  "candidate_sha256_bytes": "c0fae739576e55ec45663e51c1532e850140abe7078e3dc6b5e1d8901d1ca8d9",
+  "runtime_proven": false,
+  "probes": [],
+  "status": "skipped_baseline_invalid; rejection would not isolate each mutation"
+}

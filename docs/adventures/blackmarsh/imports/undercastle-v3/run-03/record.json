@@ -1,0 +1,18 @@
+{
+  "run": 3,
+  "status": "retained_accepted_primary_review_complete",
+  "base_commit": "f67fdb03d15ede1b46f2fb9df65458ddc2587ba3",
+  "prompt_sha256_lf": "ce8392239bb616a4bdf997ab263cee1c591931a4f14631a1012ea7993c8e45e1",
+  "packet_manifest_sha256_lf": "3b361afd6dea3fa4e7ad4b44a99c981574a46d2338bb74539aaebb4ed85353f8",
+  "procedure_freeze_sha256_lf": "797d0a47066551ad574368dc8dba4efb2ff6ae0926316d2a2ddff2679e6871d3",
+  "model": "Codex based on GPT-6; inherited parent, exact serving model ID unavailable",
+  "settings": "No model/reasoning overrides; exact effective settings unavailable",
+  "candidate_sha256_lf": "fb4e857e45784fc8153777f4737c581a08cba13e38010b26f7ef36e3c59b0502",
+  "candidate_sha256_bytes": "fb4e857e45784fc8153777f4737c581a08cba13e38010b26f7ef36e3c59b0502",
+  "generation_report_sha256_lf": "5f675d408535d0289688a8fc1eb3214a9da0a47d76e1280630c42fb38fc0610a",
+  "output_retained_at": "2026-09-27T16:12:08.245178+00:00",
+  "validator_exit_code": 0,
+  "agent_task": "/root/bm13_v3_run03",
+  "isolation": "Fresh context, eleven-file scope, shared filesystem; not OS isolation.",
+  "reporting_correction": "record_support.py retained a stale ten-file label. Corrected reporting metadata only; actual manifest and launches contain eleven files. Frozen helper unchanged."
+}

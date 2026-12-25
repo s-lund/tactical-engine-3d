@@ -1,0 +1,61 @@
+{
+  "candidate_sha256_bytes": "fb81d4b4021674b06a1304b82968b6c34aa24999dcb8294d7b179ed68c36e2ad",
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\undercastle-v2\\supplemental_routes.py",
+    "-q",
+    "--tb=short",
+    "--junitxml=C:\\Users\\big10\\projects\\tactical-engine\\tmp\\bm13-v2\\supplemental-routes-01.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "........                                                                 [100%]\n8 passed in 17.36s\n",
+  "stderr": "",
+  "cases": [
+    {
+      "name": "test_recommendation_state_and_reread_after_extra_text[full]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_recommendation_state_and_reread_after_extra_text[partial]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_statue_deface_and_warning_after_repeatable_search",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_needle_success_then_contents_once",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_uncharted_room_remains_chartable_after_settlement[partial]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_uncharted_room_remains_chartable_after_settlement[abandoned]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_full_reward_ledger_uses_candidate_variant_ids",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_departure_outcomes_after_extra_message",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "scope": "Test-only registered raw candidate; BM12 assertions via candidate label/location lookup. win() is synthetic settlement; three real seeded fights separately identified. No UI proof."
+}

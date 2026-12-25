@@ -1,0 +1,331 @@
+{
+  "date": "2026-09-26",
+  "runtime_revision": "122a7515ee4c12cb8ee1af108c29b9596c6d2a3a",
+  "scope": "Initial F6 documentation audit and subsequent QA harness correction; F5 gameplay and normal-UI journeys unchanged",
+  "command": "engine-backend/.venv/Scripts/python.exe scripts/verify.py --browser",
+  "result": "passed",
+  "backend_passed": 1140,
+  "backend_skipped": 3,
+  "decoded_images": 818,
+  "log_sha256": "0866131cf1a00f341e571367f73020b3ef14b74e560c3d96725a7e94667b489d",
+  "journey_ledger_sha256": "a2c94c66eb106fd73ee88462cf042e9559cbff9e692f1606f07c70b3eaf0a33f",
+  "browser_checks": [
+    {
+      "case": "f4-lighting",
+      "status": "pass",
+      "driver": "playwright_python",
+      "seed": 1618,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "steps": [
+        "Unpack actual starting pack",
+        "Equip flail and off-hand torch",
+        "Light torch in darkness",
+        "Enter authored Winch Head and rotate camera",
+        "Confirm formation and skip Alert swaps",
+        "Cancel torch targeting without spend",
+        "Extinguish: Action spent and distant enemy hidden",
+        "Relight: Bonus Action spent and enemy visible"
+      ],
+      "console_errors": [],
+      "report_sha256": "1705dac20aecc71ee389adf70ae98b1af0e94d65773653aa259acaf22065effa",
+      "screenshot_sha256": "32270f5cae52b9da8272b1510b98fd7cbb6be5e43ecabe4d9f86f76f18e31f5a",
+      "visual_inspection": "Opened by F6 operator; concrete observations in docs/f6-release-evidence.md"
+    },
+    {
+      "case": "smoke",
+      "status": "pass",
+      "driver": "playwright_python",
+      "seed": null,
+      "viewport": {
+        "width": 1400,
+        "height": 900
+      },
+      "steps": [
+        "Open Drowned Mill; expect Credits Continue",
+        "Dismiss credits through Continue",
+        "Travel to Mill Loft using the HUD"
+      ],
+      "console_errors": [],
+      "report_sha256": "a44a3214a589e1938057efc0dd09bbd7a6e3f54debf5260a0784eeb4a49bd8ec",
+      "screenshot_sha256": "b30af4b0b77878b6661a888b264882bf43749c118dea2898f3908a14e7824d66",
+      "visual_inspection": "Opened by F6 operator; concrete observations in docs/f6-release-evidence.md"
+    },
+    {
+      "case": "move-and-settle",
+      "status": "pass",
+      "driver": "playwright_python",
+      "seed": 1702,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "steps": [
+        "Ground tile click → normal move response → automatic settle_move; position, movement and deployment agree."
+      ],
+      "console_errors": [],
+      "report_sha256": "f8c292a96d4d8e3a7b1c7867d2cc2fcaab832852cdd8f1dbb0aeb0a0fad9d982",
+      "screenshot_sha256": "3e29a68ade0bda678327ba7507932df1a90be1bdff67917ef99bb60a5953400f",
+      "visual_inspection": "Opened by F6 operator; concrete observations in docs/f6-release-evidence.md"
+    },
+    {
+      "case": "initiative-ties",
+      "status": "pass",
+      "driver": "playwright_python",
+      "seed": 2,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "steps": [
+        "Confirm formation; reorder tied heroes; confirm; refresh preserves Initiative; end the active turn and settle enemy playback to the next player."
+      ],
+      "console_errors": [],
+      "report_sha256": "7d4d59f6216a28c1aa7deb5a7d4d72eef0c74a9ae38aefb76bdee544bf1b5013",
+      "screenshot_sha256": "8cd73dbec91948ba73c715411917b418857ab8a1b66820db6fe472db0a0a55f7",
+      "visual_inspection": "Opened by F6 operator; concrete observations in docs/f6-release-evidence.md"
+    },
+    {
+      "case": "reliability-supplies",
+      "status": "pass",
+      "driver": "playwright_python",
+      "seed": 1721,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "steps": [
+        "Confirm Initiative, cancel potion targeting without cost, consume the sole shared vial, verify the next hero cannot consume it."
+      ],
+      "console_errors": [],
+      "report_sha256": "82b4b9270b001a68744b9b0b8c15a4a5190bc5a7c7e6333d60de4bf743c10756",
+      "screenshot_sha256": "c07a0ff3fe13bd53a8109635684a707ddb80b87c86f70261669c12e8e65657d8",
+      "visual_inspection": "Opened by F6 operator; concrete observations in docs/f6-release-evidence.md"
+    },
+    {
+      "case": "f2-rewards",
+      "status": "pass",
+      "driver": "playwright_python",
+      "seed": 1616,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "steps": [
+        "Assign Ada then Shade without refilling",
+        "Enter dogs encounter and confirm formation",
+        "Skip Alert swaps",
+        "Cancel wand targeting without spend",
+        "Fast Hands spends two charges and Bonus Action only"
+      ],
+      "console_errors": [],
+      "report_sha256": "cb5a453423ca205fce8d48feaee381fdda772756f311effc92e944048145d080",
+      "screenshot_sha256": "11a1274e1e8445ee9528965562feed122d0d84fb8445e57679695bb9e6903502",
+      "visual_inspection": "Opened by F6 operator; concrete observations in docs/f6-release-evidence.md"
+    },
+    {
+      "case": "f3-spells",
+      "status": "pass",
+      "driver": "playwright_python",
+      "seed": 1617,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "steps": [
+        "Cancel Alter Self without spend",
+        "Upcast Command preview, then cancel",
+        "Select target and confirm Command: Grovel",
+        "Enemy obeys next turn",
+        "Cast Alter Self: Claws"
+      ],
+      "console_errors": [],
+      "report_sha256": "3d3085c99e260dd56bf1538e2269c9042b2c5ac4121cdc993119a7f1353ce02f",
+      "screenshot_sha256": "2457e3cb0d9ed367fe0b108fca53e6b61949b26a9183d764fe5cdf818fb3eb12",
+      "visual_inspection": "Opened by F6 operator; concrete observations in docs/f6-release-evidence.md"
+    },
+    {
+      "case": "reliability-capacity",
+      "status": "pass",
+      "driver": "playwright_python",
+      "seed": 1722,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "steps": [
+        "Overweight collect leaves loot; drop two items, collect original cache, retry remaining loot without duplication."
+      ],
+      "console_errors": [],
+      "report_sha256": "aff18bee1cee94a9795d8d07dff4086be6f93815aae8ae65d3575ffafb986001",
+      "screenshot_sha256": "3961e9558fa7f6c7388998c7270dbcea650498166e9f204513e1864fd4442d12",
+      "visual_inspection": "Opened by F6 operator; concrete observations in docs/f6-release-evidence.md"
+    }
+  ],
+  "manual_creator": {
+    "result": "passed",
+    "screenshot_sha256": "6810fe230649cf215cf81c5b1af8137d474b07fe8e0e25370407123fbe045766",
+    "viewport": {
+      "height": 1000,
+      "width": 1440
+    },
+    "console_errors": [],
+    "driver": "playwright_mcp"
+  },
+  "hosted_evidence": "Final F6 commit and exact hosted Verify run are reported in the task handoff; prior baseline CI is linked separately in the release record.",
+  "initial_hosted_failure": {
+    "commit": "d19da382f13b8e165cf1cff8ccb0c5d9778200d0",
+    "run_url": "https://github.com/s-lund/tactical-engine/actions/runs/36216383239",
+    "result": "failure",
+    "case": "f2-rewards",
+    "reason": "Target projection raced canvas/camera resize after closing abilities; no cast occurred",
+    "remaining_root_browser_cases": "passed",
+    "later_W7_C1_steps": "skipped"
+  },
+  "corrected_wand_check": {
+    "command": "engine-backend/.venv/Scripts/python.exe scripts/qa.py --case f2-rewards",
+    "result": "pass",
+    "target_projection": {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 761
+      },
+      "zoom": 22.830000000000002,
+      "rendered_zoom": 22.830000000000002
+    },
+    "actual": {
+      "charges": 2,
+      "bearer": "Shade",
+      "action": true,
+      "bonus": false
+    },
+    "console_errors": [],
+    "report_sha256": "155c514e7c1a82fea59c819c3d093bd91c14dea9957cdb90618741e3b2ba1acd",
+    "screenshot_sha256": "10567d7622640a304f71bc34f03ec3d922c1a781b354f85706fcf88a48630194",
+    "visual_inspection": "Opened after correction; Shade Action ready, Bonus spent, bearer Shade and 2/7 charges visible"
+  },
+  "corrected_root_verification": {
+    "command": "engine-backend/.venv/Scripts/python.exe scripts/verify.py",
+    "result": "passed",
+    "backend_passed": 1140,
+    "backend_skipped": 3,
+    "log_sha256": "6da7ae949b3af20e8590ecaa36b1bae205e23ca94e8b050e00b19ca0dca6a897"
+  },
+  "second_hosted_failure": {
+    "commit": "7eb11a0faf6093315f24c855102346db157a9da6",
+    "run_url": "https://github.com/s-lund/tactical-engine/actions/runs/36217219486",
+    "result": "failure",
+    "passed_steps": [
+      "Verify",
+      "W7 acceptance regressions",
+      "C1 class HUD regressions"
+    ],
+    "passed_W7_cache_cases": 8,
+    "failed_case": "drowned_mill-1-combat",
+    "reason": "W7 fixed 250ms delay did not synchronize target projection with panel/camera layout"
+  },
+  "final_shared_helper_validation": {
+    "root_command": "engine-backend/.venv/Scripts/python.exe scripts/verify.py",
+    "root_result": "passed",
+    "backend_passed": 1140,
+    "backend_skipped": 3,
+    "root_log_sha256": "d3c516e21f6941ad530b8f68f6f36e5d165157bbe2e2f26c4781e44925ac02c1",
+    "unit_command": "engine-backend/.venv/Scripts/python.exe -m unittest discover -s scripts -p test_qa_w7_journeys.py",
+    "unit_tests_passed": 4,
+    "wand_command": "engine-backend/.venv/Scripts/python.exe scripts/qa.py --case f2-rewards",
+    "wand_result": "pass",
+    "wand_projection": {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 761
+      },
+      "zoom": 22.830000000000002,
+      "rendered_zoom": 22.830000000000002
+    },
+    "wand_actual": {
+      "charges": 2,
+      "bearer": "Shade",
+      "action": true,
+      "bonus": false
+    },
+    "wand_report_sha256": "53a914b8a391622f499c0094be1291d828191ab6019871dde1064cdccf3b3eee",
+    "wand_screenshot_sha256": "11a1274e1e8445ee9528965562feed122d0d84fb8445e57679695bb9e6903502",
+    "w7_command": "engine-backend/.venv/Scripts/python.exe scripts/qa_w7_journeys.py --kind all",
+    "w7_cases": [
+      {
+        "case": "drowned_mill-1-cache",
+        "status": "passed"
+      },
+      {
+        "case": "drowned_mill-2-cache",
+        "status": "passed"
+      },
+      {
+        "case": "drowned_mill-3-cache",
+        "status": "passed"
+      },
+      {
+        "case": "drowned_mill-4-cache",
+        "status": "passed"
+      },
+      {
+        "case": "hollowbeck-1-cache",
+        "status": "passed"
+      },
+      {
+        "case": "hollowbeck-2-cache",
+        "status": "passed"
+      },
+      {
+        "case": "hollowbeck-3-cache",
+        "status": "passed"
+      },
+      {
+        "case": "hollowbeck-4-cache",
+        "status": "passed"
+      },
+      {
+        "case": "drowned_mill-1-combat",
+        "status": "passed"
+      },
+      {
+        "case": "drowned_mill-2-combat",
+        "status": "passed"
+      },
+      {
+        "case": "drowned_mill-3-combat",
+        "status": "passed"
+      },
+      {
+        "case": "drowned_mill-4-combat",
+        "status": "passed"
+      },
+      {
+        "case": "hollowbeck-1-combat",
+        "status": "passed"
+      },
+      {
+        "case": "hollowbeck-2-combat",
+        "status": "passed"
+      },
+      {
+        "case": "hollowbeck-3-combat",
+        "status": "passed"
+      },
+      {
+        "case": "hollowbeck-4-combat",
+        "status": "passed"
+      }
+    ],
+    "w7_report_sha256": "bdef86d9b0e5bd9ed91dabd2a7e81e08833cd0a68e3daca7af15e327b12282f3",
+    "w7_handoff_screenshot_sha256": "1c136cff104102021d691e5dce237f860d7c5d895babe57b69f765213b11e405",
+    "w7_loaded_screenshot_sha256": "388c0e4c562a80a2028b378897e71a7a57259955d58a88365ccb273266335d43",
+    "visual_inspection": "Final wand, W7 reward handoff and reloaded equipment PNGs opened and inspected; observations in release record"
+  }
+}

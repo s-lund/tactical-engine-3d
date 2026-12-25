@@ -1,0 +1,17 @@
+{
+  "run": 3,
+  "status": "retained_not_accepted_primary_review_complete",
+  "base_commit": "4e7d820aa8b5a27613a0f4f604fdc06a64b38119",
+  "prompt_sha256_lf": "a7625954a7a15580ad82c1dee21c62f51f882cb3221de989183f1fa9682ffe86",
+  "packet_manifest_sha256_lf": "508e4592d67cf43c117fe1580be3efe598e4af07a17c27d669abd2010f151b23",
+  "procedure_freeze_sha256_lf": "e2dd13e34393c07a8617d78d47074abb57af0bb776a8871e34a5568fa6a6c5c1",
+  "model": "Codex based on GPT-6; inherited parent, exact serving model ID unavailable",
+  "settings": "No model/reasoning overrides; exact effective settings unavailable",
+  "candidate_sha256_lf": "d654da72f5c3d9ff03421cd49af424010ad0f6cb6d89f566777f5d9879a270cc",
+  "candidate_sha256_bytes": "d654da72f5c3d9ff03421cd49af424010ad0f6cb6d89f566777f5d9879a270cc",
+  "generation_report_sha256_lf": "52e37ec9904d7e73bc35596952b8e2d365eab43dc89223d45dc07fd0ae307f2a",
+  "output_retained_at": "2026-09-27T14:46:41.434210+00:00",
+  "validator_exit_code": 0,
+  "agent_task": "/root/bm13_v2_run03",
+  "isolation": "Fresh context, ten-file scope, shared filesystem; not OS isolation."
+}

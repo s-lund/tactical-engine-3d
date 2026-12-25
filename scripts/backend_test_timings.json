@@ -1,0 +1,2468 @@
+{
+  "fallback_policy": {
+    "default_item_seconds": 0.25,
+    "default_subprocess_extra_seconds": 1.5,
+    "default_unmeasured_file_seconds": 1.0,
+    "min_weight_ms": 10,
+    "min_weight_seconds": 0.01,
+    "observed_median_file_seconds": 3.000439,
+    "observed_median_item_seconds": 0.250138,
+    "strategy": "observed_or_deterministic_fallback"
+  },
+  "files": {
+    "tests/test_advancement.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 11,
+      "total_seconds": 3.122692
+    },
+    "tests/test_advancement_readiness.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 0.244689
+    },
+    "tests/test_adventure_init_alias.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 0.001025
+    },
+    "tests/test_adventure_resources.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 19,
+      "total_seconds": 9.533803
+    },
+    "tests/test_ai_occupancy.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.079581
+    },
+    "tests/test_api_schema_parity.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 10,
+      "total_seconds": 25.702878
+    },
+    "tests/test_asset_validation.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 0.249961
+    },
+    "tests/test_authored_measured_api.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 49.761042
+    },
+    "tests/test_authored_measured_composed.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 31,
+      "total_seconds": 52.011777
+    },
+    "tests/test_authored_measured_frame.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 0.230602
+    },
+    "tests/test_barbarian.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 15,
+      "total_seconds": 0.788537
+    },
+    "tests/test_bm15_player_integration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 12,
+      "total_seconds": 92.455654
+    },
+    "tests/test_bm17_upgrade.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 34,
+      "total_seconds": 65.593856
+    },
+    "tests/test_bm18_exploration_healing.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 16,
+      "total_seconds": 30.283402
+    },
+    "tests/test_bm20_contract.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 40,
+      "total_seconds": 26.526773
+    },
+    "tests/test_bm20_creatures.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 17,
+      "total_seconds": 90.93588
+    },
+    "tests/test_bm20_persistence.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 80.118927
+    },
+    "tests/test_bm20_routes.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 24,
+      "total_seconds": 90.187755
+    },
+    "tests/test_bm22_presentation.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 11,
+      "total_seconds": 25.887245
+    },
+    "tests/test_bm22_preview_storage.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 20.48411
+    },
+    "tests/test_bm23_player_integration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 8.594149
+    },
+    "tests/test_bm26a_advancement.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 20,
+      "total_seconds": 48.253092
+    },
+    "tests/test_bm26a_persistence.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 53,
+      "total_seconds": 12.605138
+    },
+    "tests/test_bm26a_types.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 23,
+      "total_seconds": 0.026662
+    },
+    "tests/test_bm26b_cli.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.949804
+    },
+    "tests/test_bm26b_confirmed_level.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 2.921966
+    },
+    "tests/test_bm26b_contract.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 36,
+      "total_seconds": 0.309589
+    },
+    "tests/test_bm27_caster_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 50,
+      "total_seconds": 1.154033
+    },
+    "tests/test_bm27_cs_cantrips.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 33,
+      "total_seconds": 0.031503
+    },
+    "tests/test_bm27_cs_features.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 46,
+      "total_seconds": 0.096641
+    },
+    "tests/test_bm27_fighter.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 40,
+      "total_seconds": 0.047889
+    },
+    "tests/test_bm27_fighter_integration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 17,
+      "total_seconds": 3.085477
+    },
+    "tests/test_bm27_restoration_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 29,
+      "total_seconds": 124.810416
+    },
+    "tests/test_bm27_rogue.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 59,
+      "total_seconds": 0.06685
+    },
+    "tests/test_bm27_rogue_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 47,
+      "total_seconds": 0.874922
+    },
+    "tests/test_bm28_aid_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 29,
+      "total_seconds": 0.569421
+    },
+    "tests/test_bm28_aid_elapsed_scope.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 11,
+      "total_seconds": 0.231756
+    },
+    "tests/test_bm28_aid_runtime_api.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 17,
+      "total_seconds": 108.872698
+    },
+    "tests/test_bm28_aid_sources.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 103,
+      "total_seconds": 0.145227
+    },
+    "tests/test_bm28_draconic_spells.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 65,
+      "total_seconds": 0.093208
+    },
+    "tests/test_bm28_fear_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 50,
+      "total_seconds": 2.543925
+    },
+    "tests/test_bm28_fear_queue_integration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 0.113
+    },
+    "tests/test_bm28_fireball_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 46,
+      "total_seconds": 1.548506
+    },
+    "tests/test_bm28_flat_authored_fireball.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 17.630391
+    },
+    "tests/test_bm28_l2_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 41,
+      "total_seconds": 2.565008
+    },
+    "tests/test_bm28_life_spells.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 79,
+      "total_seconds": 0.105675
+    },
+    "tests/test_bm28_mass_word_consumer.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 12,
+      "total_seconds": 1.957678
+    },
+    "tests/test_bm28_measured_fireball.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 24,
+      "total_seconds": 46.237076
+    },
+    "tests/test_bm28_real_combat_fireball.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 13.641796
+    },
+    "tests/test_bm28_revivify_production_hooks.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 18,
+      "total_seconds": 28.35839
+    },
+    "tests/test_bm28_revivify_quiet_scene.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 31,
+      "total_seconds": 91.965568
+    },
+    "tests/test_bm28_revivify_quiet_support.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 10,
+      "total_seconds": 174.949821
+    },
+    "tests/test_bm28_rogue_spell_integration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 0.22954
+    },
+    "tests/test_bm28_selected_spells.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 33,
+      "total_seconds": 0.038475
+    },
+    "tests/test_bm28_shared_casting.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 30,
+      "total_seconds": 5.969579
+    },
+    "tests/test_bm28_spell_presentation.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.302609
+    },
+    "tests/test_bm28_spell_slot_turn.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 17,
+      "total_seconds": 10.451053
+    },
+    "tests/test_bm28_support_flight.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 54,
+      "total_seconds": 377.737431
+    },
+    "tests/test_bm28_support_flight_kernel_guards.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 11,
+      "total_seconds": 59.99036
+    },
+    "tests/test_bm28_support_flight_rollback.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 11.598601
+    },
+    "tests/test_bm28_support_frame_observation.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 35,
+      "total_seconds": 8.269381
+    },
+    "tests/test_bm29_authored_object_burning.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 45,
+      "total_seconds": 4.258368
+    },
+    "tests/test_bm29_authored_object_measured.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 33,
+      "total_seconds": 0.104099
+    },
+    "tests/test_bm29_detached_native_web_measured.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 3.602379
+    },
+    "tests/test_bm29_district_combat_projection.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 15.152233
+    },
+    "tests/test_bm29_document_study.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 23,
+      "total_seconds": 4.043779
+    },
+    "tests/test_bm29_document_study_integrated_api.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 15.419974
+    },
+    "tests/test_bm29_foreign_fog_readers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 17,
+      "total_seconds": 117.012947
+    },
+    "tests/test_bm29_ground_forecast_batch.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 37,
+      "total_seconds": 32.593937
+    },
+    "tests/test_bm29_measured_combat_object_join.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 3.399482
+    },
+    "tests/test_bm29_measured_declaration_integration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 29,
+      "total_seconds": 1.661667
+    },
+    "tests/test_bm29_measured_native_release_budget.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 10.059222
+    },
+    "tests/test_bm29_measured_object_round.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 25,
+      "total_seconds": 123.930014
+    },
+    "tests/test_bm29_measured_quiet_approach.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 60,
+      "total_seconds": 11.41159
+    },
+    "tests/test_bm29_measured_scene_declarations.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 105,
+      "total_seconds": 0.487495
+    },
+    "tests/test_bm29_measured_scene_runtime.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 108,
+      "total_seconds": 26.924141
+    },
+    "tests/test_bm29_monster_web.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 24,
+      "total_seconds": 1.645206
+    },
+    "tests/test_bm29_native_reaction_phase.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 31,
+      "total_seconds": 105.205201
+    },
+    "tests/test_bm29_native_scene_elapsed.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 123,
+      "total_seconds": 248.232622
+    },
+    "tests/test_bm29_native_web_integrated_api.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 12,
+      "total_seconds": 89.886447
+    },
+    "tests/test_bm29_native_web_measured.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 22,
+      "total_seconds": 1.586509
+    },
+    "tests/test_bm29_navigation_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 12,
+      "total_seconds": 7.068233
+    },
+    "tests/test_bm29_object_attack_integrated.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 1.214774
+    },
+    "tests/test_bm29_object_attack_round.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 29,
+      "total_seconds": 17.87132
+    },
+    "tests/test_bm29_object_round_integrated_api.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 18,
+      "total_seconds": 219.909351
+    },
+    "tests/test_bm29_quiet_flight_movement.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 161.223738
+    },
+    "tests/test_bm29_quiet_floor_visibility_batch.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 48.293104
+    },
+    "tests/test_bm29_quiet_fly_consumer.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 53.940919
+    },
+    "tests/test_bm29_quiet_mass_word.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 11.722
+    },
+    "tests/test_bm29_quiet_movement.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 32,
+      "total_seconds": 606.523777
+    },
+    "tests/test_bm29_quiet_scene_visibility_batch.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 118.355111
+    },
+    "tests/test_bm29_quiet_terminal_projection.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 26.962888
+    },
+    "tests/test_bm29_retained_web_approach.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 24.811458
+    },
+    "tests/test_bm29_runtime_lower_level_bodies.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 26,
+      "total_seconds": 2.103694
+    },
+    "tests/test_bm29_schema6.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 23,
+      "total_seconds": 5.285695
+    },
+    "tests/test_bm29_shared_hooks.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 13,
+      "total_seconds": 1.062041
+    },
+    "tests/test_bm29_solid_object_support.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 21,
+      "total_seconds": 8.744273
+    },
+    "tests/test_bm29_support_actions.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 25,
+      "total_seconds": 76.380743
+    },
+    "tests/test_bm29_support_egress.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 30,
+      "total_seconds": 22.974889
+    },
+    "tests/test_bm29_world_context.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 0.581975
+    },
+    "tests/test_bm29a_arena.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 27,
+      "total_seconds": 1.624436
+    },
+    "tests/test_bm29a_creature_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 32,
+      "total_seconds": 0.210103
+    },
+    "tests/test_bm29a_flight.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 64,
+      "total_seconds": 7.214634
+    },
+    "tests/test_bm29a_flight_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 26,
+      "total_seconds": 8.626007
+    },
+    "tests/test_bm29a_flight_sources.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 50,
+      "total_seconds": 3.556564
+    },
+    "tests/test_bm29a_floor_point_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 0.888259
+    },
+    "tests/test_bm29a_geometry.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 11,
+      "total_seconds": 0.054225
+    },
+    "tests/test_bm29a_height_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 10,
+      "total_seconds": 16.365083
+    },
+    "tests/test_bm29a_measured_playback.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 12.716275
+    },
+    "tests/test_bm29a_navigation.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 37,
+      "total_seconds": 3.873087
+    },
+    "tests/test_bm29a_registry.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 17,
+      "total_seconds": 0.020114
+    },
+    "tests/test_bm29a_runtime_body_admission.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 17.256469
+    },
+    "tests/test_bm29a_spell_volume_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 11,
+      "total_seconds": 19.994672
+    },
+    "tests/test_bm29a_vertical_contact_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 1.873742
+    },
+    "tests/test_bm29a_volume_ground_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 0.436391
+    },
+    "tests/test_bm29b_operations.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 35,
+      "total_seconds": 3.861014
+    },
+    "tests/test_bm29b_state.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 30,
+      "total_seconds": 0.027096
+    },
+    "tests/test_bm30a_v7_cli.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 2.105859
+    },
+    "tests/test_bm30a_v7_contract.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 300,
+      "total_seconds": 108.91075
+    },
+    "tests/test_bm30a_v7_integrated_api.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 28.82848
+    },
+    "tests/test_bm30a_v7_runtime_consumers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 31,
+      "total_seconds": 6.795356
+    },
+    "tests/test_bm31_battle_visibility_fog.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 26,
+      "total_seconds": 10.729518
+    },
+    "tests/test_bm31_environment_binding.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 0.672179
+    },
+    "tests/test_bm31_flight_known_discovery.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 0.900653
+    },
+    "tests/test_bm31_quiet_room_controls.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 10.502315
+    },
+    "tests/test_bm32_annex_opportunity_sight.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 4.794618
+    },
+    "tests/test_bm32_fear_flat_departure.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 3.438034
+    },
+    "tests/test_bm32_victory_landing.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 15.857953
+    },
+    "tests/test_bm33_botanical_registry.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 18.588674
+    },
+    "tests/test_bm33_wave_d2_admission.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 9.622285
+    },
+    "tests/test_borders_live_combat_traits.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.256531
+    },
+    "tests/test_borders_services_and_camp_rest.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 9.495019
+    },
+    "tests/test_borders_slice1.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 0.13768
+    },
+    "tests/test_borders_slice2.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.24577
+    },
+    "tests/test_borders_x2_balance.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 1.157271
+    },
+    "tests/test_botanical_polish.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 57.269242
+    },
+    "tests/test_c1_alert.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.211615
+    },
+    "tests/test_c1_barbarian.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 0.669523
+    },
+    "tests/test_c1_druid_and_wave_d2.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 12.776833
+    },
+    "tests/test_c1_grappler.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 1.01149
+    },
+    "tests/test_c1_magic_initiate.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 1.810879
+    },
+    "tests/test_c1_mastery.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 10,
+      "total_seconds": 1.771864
+    },
+    "tests/test_c1_rogue_bard_cleric.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 30,
+      "total_seconds": 11.40855
+    },
+    "tests/test_c1_skilled.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 0.410499
+    },
+    "tests/test_c1_sorcerer_paladin_ranger.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 22,
+      "total_seconds": 1.542532
+    },
+    "tests/test_c1_subclass_passives.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 2.117521
+    },
+    "tests/test_c1_subtle_and_spider_climb.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 3.548691
+    },
+    "tests/test_c1_wizard.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 0.851416
+    },
+    "tests/test_c2_access.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 0.043022
+    },
+    "tests/test_c2_chromatic.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 0.975198
+    },
+    "tests/test_c2_class_journeys.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 13,
+      "total_seconds": 4.71335
+    },
+    "tests/test_c2_dragon_breath.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 0.634218
+    },
+    "tests/test_c2_shield.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 13,
+      "total_seconds": 4.563477
+    },
+    "tests/test_c2_spells.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 18,
+      "total_seconds": 4.517603
+    },
+    "tests/test_c2_wave_a.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 18,
+      "total_seconds": 2.821127
+    },
+    "tests/test_c2_wave_b.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 12,
+      "total_seconds": 2.586964
+    },
+    "tests/test_c2_wave_c.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 12,
+      "total_seconds": 15.606311
+    },
+    "tests/test_c2_wave_d1.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 1.967688
+    },
+    "tests/test_c2_web.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 1.601606
+    },
+    "tests/test_c3_wild_shape.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 1.816444
+    },
+    "tests/test_c4_ten_class_acceptance.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 14,
+      "total_seconds": 8.558826
+    },
+    "tests/test_c5_l3_remaining.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 18,
+      "total_seconds": 1.544797
+    },
+    "tests/test_c5_l4_l6_spells.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 54,
+      "total_seconds": 4.595199
+    },
+    "tests/test_c5_l6_12_classes.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 22,
+      "total_seconds": 0.294115
+    },
+    "tests/test_c5_l6_l12_progression.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 23,
+      "total_seconds": 9.842631
+    },
+    "tests/test_c5_level_five.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 38,
+      "total_seconds": 5.580137
+    },
+    "tests/test_c5_monk_warlock.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 6.449123
+    },
+    "tests/test_c5_non_quartet_journeys.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 16,
+      "total_seconds": 63.373054
+    },
+    "tests/test_c5_scrolls_and_previews.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 0.29264
+    },
+    "tests/test_c5_species_traits.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 1.274332
+    },
+    "tests/test_campaign.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 39,
+      "total_seconds": 92.592375
+    },
+    "tests/test_campaign_adapter_contract.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 19,
+      "total_seconds": 157.646597
+    },
+    "tests/test_campaign_adapters_east.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 17.956818
+    },
+    "tests/test_campaign_adapters_west.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 67.802946
+    },
+    "tests/test_campaign_api.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 22,
+      "total_seconds": 124.102682
+    },
+    "tests/test_campaign_arc_atomicity.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 42,
+      "total_seconds": 244.500211
+    },
+    "tests/test_campaign_arc_migration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 118,
+      "total_seconds": 561.667951
+    },
+    "tests/test_campaign_atomic_store.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 56,
+      "total_seconds": 9.472072
+    },
+    "tests/test_campaign_borders_resume.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 70.786783
+    },
+    "tests/test_campaign_district_saves.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 6.444377
+    },
+    "tests/test_campaign_districts.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 38,
+      "total_seconds": 26.602372
+    },
+    "tests/test_campaign_fixture_isolation.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 3.654993
+    },
+    "tests/test_campaign_manual_saves.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 100.658418
+    },
+    "tests/test_campaign_program_identity.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 28,
+      "total_seconds": 14.841837
+    },
+    "tests/test_campaign_regional_arcs.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 72.721533
+    },
+    "tests/test_campaign_regional_combat_api.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 12,
+      "total_seconds": 117.129241
+    },
+    "tests/test_campaign_replay_compat.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 16,
+      "total_seconds": 116.697915
+    },
+    "tests/test_campaign_store.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 36,
+      "total_seconds": 2.634798
+    },
+    "tests/test_candidate.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 55,
+      "total_seconds": 0.893392
+    },
+    "tests/test_candidate_cli.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 10,
+      "total_seconds": 0.181914
+    },
+    "tests/test_candidate_v8.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 56,
+      "total_seconds": 23.20539
+    },
+    "tests/test_candidate_v8_light_boundaries.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 1.283549
+    },
+    "tests/test_candidate_v8_object_target_integration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 22.044556
+    },
+    "tests/test_candidate_v8_reward_integration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 2.032085
+    },
+    "tests/test_candidate_v8_runtime.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 19,
+      "total_seconds": 7.578515
+    },
+    "tests/test_champion.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.008739
+    },
+    "tests/test_character_creation_review.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 10,
+      "total_seconds": 0.072322
+    },
+    "tests/test_class_loadouts.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 0.212348
+    },
+    "tests/test_cleric_kit.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 21,
+      "total_seconds": 4.121725
+    },
+    "tests/test_combat_ability_parity.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 20,
+      "total_seconds": 6.563607
+    },
+    "tests/test_combat_actions.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 0.301013
+    },
+    "tests/test_combat_controls.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.47345
+    },
+    "tests/test_combat_damage_reactions.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 14,
+      "total_seconds": 9.628029
+    },
+    "tests/test_combat_dispatch.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 18,
+      "total_seconds": 8.111569
+    },
+    "tests/test_combat_log.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 15,
+      "total_seconds": 1.115436
+    },
+    "tests/test_combat_movement_parity.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 16,
+      "total_seconds": 42.551431
+    },
+    "tests/test_combat_targeting_visibility.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 10,
+      "total_seconds": 13.057182
+    },
+    "tests/test_combat_trace.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 19,
+      "total_seconds": 23.828462
+    },
+    "tests/test_combat_turn_parity.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 21.517011
+    },
+    "tests/test_cover.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.373127
+    },
+    "tests/test_creatures_borders.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.005879
+    },
+    "tests/test_creatures_legacy.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 0.007843
+    },
+    "tests/test_creatures_raven.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.006575
+    },
+    "tests/test_creatures_smoking_bay.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 0.003469
+    },
+    "tests/test_creatures_vasan.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 0.005041
+    },
+    "tests/test_dash.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 1.106044
+    },
+    "tests/test_decisions.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 0.236134
+    },
+    "tests/test_demo_setup.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 0.09571
+    },
+    "tests/test_deployment_scatter.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 0.006479
+    },
+    "tests/test_district.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 42,
+      "total_seconds": 36.986567
+    },
+    "tests/test_district_checks.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.09094
+    },
+    "tests/test_district_combat.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 16,
+      "total_seconds": 12.252945
+    },
+    "tests/test_district_combat_session.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 36.235722
+    },
+    "tests/test_district_feather_fall_and_summons.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 12,
+      "total_seconds": 123.928446
+    },
+    "tests/test_district_presentation.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 37,
+      "total_seconds": 32.029386
+    },
+    "tests/test_district_progression.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 13,
+      "total_seconds": 21.67129
+    },
+    "tests/test_district_services.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 16,
+      "total_seconds": 0.189334
+    },
+    "tests/test_district_w4_utility.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 38.203643
+    },
+    "tests/test_dodge.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 12,
+      "total_seconds": 2.296657
+    },
+    "tests/test_drowned_mill_arena.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 0.288157
+    },
+    "tests/test_drowned_mill_ir.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 0.324784
+    },
+    "tests/test_drowned_mill_site_map.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.922099
+    },
+    "tests/test_drowned_mill_world.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 24,
+      "total_seconds": 5.163686
+    },
+    "tests/test_dying.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 14,
+      "total_seconds": 0.117849
+    },
+    "tests/test_elf_mage_art.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 14,
+      "total_seconds": 0.714178
+    },
+    "tests/test_equipment_loop.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 13,
+      "total_seconds": 2.849265
+    },
+    "tests/test_exploration_prone.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 14,
+      "total_seconds": 12.674862
+    },
+    "tests/test_f2_rewards.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 19,
+      "total_seconds": 34.662589
+    },
+    "tests/test_f3_spells.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 49,
+      "total_seconds": 7.35568
+    },
+    "tests/test_f4_lighting.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 16,
+      "total_seconds": 8.670262
+    },
+    "tests/test_f5_journey_regressions.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 1.649902
+    },
+    "tests/test_focused_party_contract.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 0.082758
+    },
+    "tests/test_game_frame.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 14,
+      "total_seconds": 1.094662
+    },
+    "tests/test_game_range_and_spawn.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 0.2807
+    },
+    "tests/test_grapple.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 0.839437
+    },
+    "tests/test_grid_srd.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 0.113494
+    },
+    "tests/test_guidance.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 0.494282
+    },
+    "tests/test_hide.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 11,
+      "total_seconds": 1.330482
+    },
+    "tests/test_hollowbeck_ir.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 1.371307
+    },
+    "tests/test_hollowbeck_settlement.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 0.882668
+    },
+    "tests/test_hollowbeck_world.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 17,
+      "total_seconds": 4.770601
+    },
+    "tests/test_hud_presentation.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 1.220611
+    },
+    "tests/test_initiative.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 15,
+      "total_seconds": 2.307349
+    },
+    "tests/test_invariants.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 7.852738
+    },
+    "tests/test_k1_k3_primitives.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 0.008291
+    },
+    "tests/test_l1_kits.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 20,
+      "total_seconds": 2.054339
+    },
+    "tests/test_l2_features.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 3.928494
+    },
+    "tests/test_l2_kits.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 21,
+      "total_seconds": 2.29263
+    },
+    "tests/test_legacy_combat_rehearsal.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 0.056292
+    },
+    "tests/test_legacy_integrated_api_and_combat.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.288563
+    },
+    "tests/test_legacy_integration_contracts.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.247582
+    },
+    "tests/test_legacy_operations.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.16178
+    },
+    "tests/test_legacy_slice1_routes.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.020905
+    },
+    "tests/test_legacy_staged_assets.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.286574
+    },
+    "tests/test_legacy_x2_balance.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 1.174278
+    },
+    "tests/test_level_four.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 33,
+      "total_seconds": 0.406465
+    },
+    "tests/test_m1_m6_asset_wiring.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 0.088618
+    },
+    "tests/test_map_discovery.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 2.750661
+    },
+    "tests/test_mastery.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 2.467252
+    },
+    "tests/test_native_measured_api.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 30.946039
+    },
+    "tests/test_native_measured_composed.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 31,
+      "total_seconds": 69.196799
+    },
+    "tests/test_owned_light_portable_bulk.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 16.522505
+    },
+    "tests/test_p9_tactical_ux.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 1.903047
+    },
+    "tests/test_party_persistence.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 7.028218
+    },
+    "tests/test_party_roster.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 0.123839
+    },
+    "tests/test_path_bias.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.011839
+    },
+    "tests/test_pathfinding_and_elapsed_equivalence.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 13,
+      "total_seconds": 0.800246
+    },
+    "tests/test_pathfinding_range.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 0.013245
+    },
+    "tests/test_persistent_areas.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 2.506842
+    },
+    "tests/test_player_deployment.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 17,
+      "total_seconds": 29.248206
+    },
+    "tests/test_qa_and_verify_harness.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 16,
+      "total_seconds": 35.605453
+    },
+    "tests/test_qa_isolation.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 0.018477
+    },
+    "tests/test_qa_process_cleanup.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.11877
+    },
+    "tests/test_qa_reports.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 0.059229
+    },
+    "tests/test_ranged_combat.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 25,
+      "total_seconds": 2.02967
+    },
+    "tests/test_raven_integrated_api_and_combat.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 186.389729
+    },
+    "tests/test_raven_integration_contracts.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.391946
+    },
+    "tests/test_raven_live_combat_traits.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.720033
+    },
+    "tests/test_raven_operations.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 0.723875
+    },
+    "tests/test_raven_routes.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 0.180922
+    },
+    "tests/test_raven_x2_balance.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 2.361463
+    },
+    "tests/test_reliability_batch.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 228,
+      "total_seconds": 56.388851
+    },
+    "tests/test_savage_attacker.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 1,
+      "total_seconds": 0.134999
+    },
+    "tests/test_schema13_persistence.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 4.8397
+    },
+    "tests/test_semantic_comparison.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 14,
+      "total_seconds": 0.318989
+    },
+    "tests/test_session_runtime.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 7.312136
+    },
+    "tests/test_shared_consumables.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 12,
+      "total_seconds": 9.216788
+    },
+    "tests/test_short_rest.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 1.372274
+    },
+    "tests/test_site_map_travel.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 1.334378
+    },
+    "tests/test_skill_checks.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 0.462229
+    },
+    "tests/test_smoking_bay_campaign_integration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 7.929701
+    },
+    "tests/test_smoking_bay_x2_balance.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 2,
+      "total_seconds": 0.649438
+    },
+    "tests/test_sneak_attack.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 13,
+      "total_seconds": 1.243441
+    },
+    "tests/test_source_intake.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.180031
+    },
+    "tests/test_source_review.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.111732
+    },
+    "tests/test_spell_access.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 22,
+      "total_seconds": 0.531917
+    },
+    "tests/test_srd_combat.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 16,
+      "total_seconds": 0.266643
+    },
+    "tests/test_status_spells.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 139,
+      "total_seconds": 4.510564
+    },
+    "tests/test_storage_resilience.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 20,
+      "total_seconds": 0.338468
+    },
+    "tests/test_story_ingest.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.539092
+    },
+    "tests/test_suite_targeting.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 36,
+      "total_seconds": 8.778802
+    },
+    "tests/test_tactical_mind.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 14,
+      "total_seconds": 3.477226
+    },
+    "tests/test_terrain_routing.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.440051
+    },
+    "tests/test_text_assets.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 25,
+      "total_seconds": 9.628911
+    },
+    "tests/test_tooling_helpers.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 5,
+      "total_seconds": 0.125303
+    },
+    "tests/test_undercastle_api.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 28.702658
+    },
+    "tests/test_undercastle_combat.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 26,
+      "total_seconds": 70.618148
+    },
+    "tests/test_undercastle_devices.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 18,
+      "total_seconds": 30.953475
+    },
+    "tests/test_undercastle_persistence.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 22,
+      "total_seconds": 22.464709
+    },
+    "tests/test_undercastle_presentation.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 16,
+      "total_seconds": 11.032214
+    },
+    "tests/test_undercastle_routes.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 15,
+      "total_seconds": 20.182185
+    },
+    "tests/test_undercastle_v3.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 13,
+      "total_seconds": 14.001013
+    },
+    "tests/test_underwater_rules.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.014001
+    },
+    "tests/test_vasan_campaign_integration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 3,
+      "total_seconds": 58.971057
+    },
+    "tests/test_vasan_integration_contracts.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.193223
+    },
+    "tests/test_vasan_live_combat_traits.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 0.046307
+    },
+    "tests/test_vasan_operations.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 1.15153
+    },
+    "tests/test_vasan_routes.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.563801
+    },
+    "tests/test_vasan_x2_balance.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 4.505135
+    },
+    "tests/test_visibility.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 1.257464
+    },
+    "tests/test_visual_fixtures.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 10.62863
+    },
+    "tests/test_viz_and_lunar.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.004507
+    },
+    "tests/test_w1_ir_contract.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 41,
+      "total_seconds": 4.154987
+    },
+    "tests/test_w2_validation_and_registration.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 1.411151
+    },
+    "tests/test_w3_generic_runtime.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 0.859553
+    },
+    "tests/test_w4_batch_a.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 10,
+      "total_seconds": 3.046891
+    },
+    "tests/test_w4_batch_b.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 9,
+      "total_seconds": 3.796671
+    },
+    "tests/test_w4_batch_c.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 2.591796
+    },
+    "tests/test_w4_batch_d.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 2.492696
+    },
+    "tests/test_w4_batch_e.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 7,
+      "total_seconds": 4.688381
+    },
+    "tests/test_w4_primal_and_cantrips.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 6,
+      "total_seconds": 2.388158
+    },
+    "tests/test_w4_reactions_and_metadata.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 11,
+      "total_seconds": 2.498437
+    },
+    "tests/test_w4_utility_spells.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 10,
+      "total_seconds": 4.852237
+    },
+    "tests/test_w5_content_items.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 19,
+      "total_seconds": 3.70775
+    },
+    "tests/test_w7_equipment_routes.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 28,
+      "total_seconds": 19.176134
+    },
+    "tests/test_w7_remaining_rules.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 3.041944
+    },
+    "tests/test_world_all_down_recovery.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 4,
+      "total_seconds": 2.958934
+    },
+    "tests/test_world_projection_parity.py": {
+      "complete": true,
+      "samples": 1,
+      "source": "measured_report",
+      "test_count": 8,
+      "total_seconds": 4.928571
+    }
+  },
+  "format": "tactical-engine.test-timings",
+  "generated_at": "2026-12-19T07:16:43.905674+00:00",
+  "kind": "weights",
+  "provenance": {
+    "complete_file_count": 348,
+    "file_count": 348,
+    "git_revision": "bb25b6a3f6dc9ad6331e7071df7d3dfa34c71469",
+    "sources": [
+      {
+        "complete": true,
+        "file_count": 348,
+        "kind": "merged",
+        "run_id": "20261219T070544Z-p47648-2ae5bb44",
+        "source": "full-verify-final.json"
+      }
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,82 @@
+{
+  "format": "blackmarsh-botanical-v8-bounded-source-review",
+  "version": 1,
+  "date": "2026-10-31",
+  "reviewer": "/root/botanical_v8_evaluation",
+  "independent_of_generators": true,
+  "review_scope": "bounded_rejection_not_complete_fidelity_review",
+  "conclusion": "strict_all_five_gate_rejected",
+  "semantic_acceptance": false,
+  "concrete_finding": {
+    "run": "run-05",
+    "paths": [
+      "$.encounters[1].combatants[0].second_language",
+      "$.encounters[1].combatants[1].second_language",
+      "$.encounters[2].combatants[0].second_language",
+      "$.encounters[2].combatants[1].second_language",
+      "$.encounters[3].combatants[0].second_language",
+      "$.encounters[3].combatants[1].second_language"
+    ],
+    "actual": "Elvish",
+    "required_pattern": "^[a-z][a-z0-9_.-]*$",
+    "authority": "packet/docs/adventure-candidates/v8.schema.json#/$defs/Combatant/properties/second_language",
+    "error_type": "string_pattern_mismatch",
+    "actual_native_errors": 6,
+    "repair_performed": false
+  },
+  "literal_sources": [
+    {
+      "run": "run-01",
+      "ordered_triples": 41,
+      "exact": true
+    },
+    {
+      "run": "run-02",
+      "ordered_triples": 41,
+      "exact": true
+    },
+    {
+      "run": "run-03",
+      "ordered_triples": 41,
+      "exact": true
+    },
+    {
+      "run": "run-04",
+      "ordered_triples": 41,
+      "exact": true
+    },
+    {
+      "run": "run-05",
+      "ordered_triples": 41,
+      "exact": true
+    }
+  ],
+  "qualified_access": {
+    "actual_successful_fresh_agents": 5,
+    "observed_parent_spawn_fork_turns": "none",
+    "model_override_supplied": false,
+    "failed_extra_spawn_attempt": "One run-04 dispatch attempt failed at agent thread capacity before the successful run-04 dispatch.",
+    "technical_continuations": [
+      "run-01",
+      "run-02"
+    ],
+    "readable_generation_call_counts": [
+      48,
+      28,
+      39,
+      30,
+      35
+    ],
+    "observed_turn_context_model": "gpt-6.1-sol",
+    "observed_turn_context_effort": "high",
+    "automatic_context": "System/developer/tool/environment instructions and user-supplied AGENTS text were present; contexts were not empty.",
+    "worker_identity_reports": "Workers generally reported only their exposed Codex/GPT-6 identity; native turn metadata supplies the narrower observed setting above.",
+    "native_message_plaintext": "Parent dispatch and continuation message bodies are encrypted in the retained native record; prepared metadata and worker reports do not decrypt them.",
+    "full_source_exposure": "unestablished: reports describe direct/chunked/factored reads and truncation; requested/read paths do not certify complete successful semantic exposure",
+    "feedback_absence": "unestablished beyond readable observations; no hard capability isolation or complete implicit readset is certified",
+    "output_creation": "Readable final writer calls use exclusive create; workers report no output validation/repair. Preserved bytes and actual later evaluator results remain distinct."
+  },
+  "source_full_family_mapping": "not_completed_after_decisive_contract_rejection",
+  "later_gates": "G3-G5, runtime, visuals, persistence, earned progression and BM33 remain open.",
+  "author_and_self_reviewer": "/root/botanical_v8_evaluation; same-agent separate writing/review passes, no independent editorial model claimed"
+}

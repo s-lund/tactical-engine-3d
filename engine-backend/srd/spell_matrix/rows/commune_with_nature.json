@@ -1,0 +1,62 @@
+{
+ "id": "commune_with_nature",
+ "status": "implemented",
+ "owner": "TKT-83",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "ranger"
+    ],
+    "kind": "level_cap",
+    "reason": "Half casters gain 4th-level slots only at class level 13, above the supported cap of 12; the spell stays on the PDF list but is unreachable by slots.",
+    "srd": "Paladin/Ranger Features tables (Spell Slots per Spell Level), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Casting Time is 1 minute or Ritual (exploration cast only).",
+   "srd": "Longer Casting Times (p. 105) and Commune with Nature (pp. 116-117), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.commune_with_nature:cast_commune_with_nature_in_world"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "commune_with_nature",
+  "asset": "assets/sprites/abilities/icons/commune_with_nature.png"
+ },
+ "persistence": {
+  "kind": "instant",
+  "note": "Instantaneous exploration divination backed by authored territory facts; advances single backend clock (10 rounds paid / 110 rounds Ritual)."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_commune_with_nature.py::test_fact_choices_limit_and_environment_distinction",
+   "tests/test_c5_commune_with_nature.py::test_radius_filtering_ritual_timing_and_hidden_unrelated_locations",
+   "tests/test_c5_commune_with_nature.py::test_world_session_route_cost_rejection_and_cancellation",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads",
+  "playwright": "docs/visual/l5-spells/commune_with_nature_prompt.png and commune_with_nature.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "dm_oracle"
+  ],
+  "note": "Permitted SRD fact categories resolve against authored adventure/region territory data and radius limits without free-form text parsing (A2).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

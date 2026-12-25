@@ -1,0 +1,61 @@
+{
+  "id": "word_of_recall",
+  "status": "implemented",
+  "owner": "TKT-113",
+  "closeout": "TKT-116",
+  "grants": [],
+  "access": {
+    "selectable": true,
+    "restrictions": []
+  },
+  "contexts": {
+    "combat": {
+      "resolver": [
+        "registry:c5_l4_l6:word_of_recall"
+      ],
+      "status": "supported"
+    },
+    "exploration": {
+      "resolver": [
+        "attr:adventure.world_spells_l4_l6.word_of_recall:handle_action"
+      ],
+      "status": "supported"
+    }
+  },
+  "presentation": {
+    "icon": "word_of_recall",
+    "asset": "assets/sprites/abilities/icons/word_of_recall.png"
+  },
+  "persistence": {
+    "kind": "permanent_record",
+    "note": "Each caster keeps the last sanctuary until replaced. Loading restores party location and arrival spaces without replaying entry."
+  },
+  "evidence": {
+    "pytest": [
+      "tests/test_c5_word_of_recall.py::test_cleric_prepares_cancels_then_designates",
+      "tests/test_c5_word_of_recall.py::test_no_destination_spends_but_forgery_does_not",
+      "tests/test_c5_word_of_recall.py::test_tavern_route_restart_once",
+      "tests/test_c5_word_of_recall.py::test_nearest_free_and_limit",
+      "tests/test_c5_word_of_recall.py::test_recall_leaves_encounter_unresolved",
+      "tests/test_c5_word_of_recall.py::test_distant_ally_prevents_splitting_party",
+      "tests/test_c5_word_of_recall.py::test_local_choice_excludes_distant_and_unwilling",
+      "tests/test_c5_word_of_recall.py::test_recall_into_live_encounter_rolls_initiative",
+      "tests/test_c5_word_of_recall.py::test_ward_rejects_before_spend_and_expiry_allows_return",
+      "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+      "tests/test_spell_closeout_l6.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+      "tests/test_spell_closeout_l6.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+    ],
+    "reload": "tests/test_c5_word_of_recall.py::test_tavern_route_restart_once",
+    "playwright": "2026-12-21, 1280×720, default yaw, seed 113, prepare_recall_cleric. Inspected [level 6 icon and slot](../../../../docs/visual/word_of_recall/tray.png) and [designation at (6, 12)](../../../../docs/visual/word_of_recall/result.png). Action spent and no slots left. Inspected [return to (7, 7)](../../../../docs/visual/word_of_recall/return.png) with a saved anchor and checked all four yaws. TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ word_of_recall_prompt.png and word_of_recall.png (in combat); word_of_recall_exploration_prompt.png and word_of_recall_exploration.png (exploring); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+  },
+  "adaptation": {
+    "kind": "decided",
+    "topics": [
+      "world_travel",
+      "persistent_world_change"
+    ],
+    "note": "Authored locations, one sanctuary per caster. Active exploration companions are nearby and willing. Cross-location travel requires the entire party. Select adjacent willing allies individually on the grid (five maximum).",
+    "source": "docs/c5-l4-l6-spell-adaptations.md"
+  },
+  "known_deviations": []
+}

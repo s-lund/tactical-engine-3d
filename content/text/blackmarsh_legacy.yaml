@@ -1,0 +1,647 @@
+schema_version: 1
+id: blackmarsh_legacy
+source_locale: en
+speakers:
+- id: actor.bm.mara
+  role: character
+  characterization: Mara Venn arranges practical aid at the Temple of Thor. She wants accurate limits
+    and a useful account, not heroics. Knows the old clearance report, not the present lower complex.
+  voice:
+    register: Plain, attentive and businesslike.
+    cadence: Complete short sentences; gives amounts and conditions without salesmanship.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmu.ilvaren
+  role: character
+  characterization: Warden Ilvaren Sael, a Greywood elf, keeps the inner gate of Blackmarsh Castle. Responsible
+    for who goes below; values accurate records over bravado. Knows the castle's old plans and history,
+    not what lives on the uncharted level.
+  voice:
+    register: Formal, measured and courteous.
+    cadence: States the rule first, then the reason; few words, no flattery.
+    accents: {}
+    pronunciation: {}
+- id: actor.bml.maren
+  role: character
+  characterization: Elder Maren Vael leads the few aging warlocks surviving on the marsh island at 1214.
+    Witnessed Atacyl's madness a century ago and knows he was destroyed forty years back. Unsentimental,
+    wary of outsiders, willing to deal strictly to keep Sir Autse Darkheart off her shore.
+  voice:
+    register: Dry, weathered and unsentimental.
+    cadence: Measured observations with sharp practical conditions.
+    accents: {}
+    pronunciation: {}
+- id: actor.bml.darkheart
+  role: character
+  characterization: Sir Autse Darkheart, veteran commander transformed into a wraith forty years ago,
+    holds the ruined bluff conclave at 0918. Scorns tavern rumors that Atacyl survives; commands his garrison
+    by cold military oath alone.
+  voice:
+    register: Clipped, frigid and commanding.
+    cadence: Short military declarations; no pleading, no boasts.
+    accents: {}
+    pronunciation: {}
+- id: narrator
+  role: narrator
+  characterization: Observes concrete details in present tense. Never decides player feelings or promotes
+    rumors to facts. Dynamic statements have explicit backend selection contexts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One orienting detail, then the feature that matters.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bml.name.conclave_site
+  kind: label
+  text: Sir Autse Darkheart's Conclave
+  context: Site title for hex 0918 bluff ruins.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1; original adaptation of
+    Blackmarsh (0918, RTF L274-275), Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 1c479a557d49dbb85489ab2914927c49a1c905b0e5068edbf992b25f43132d30
+- id: bml.name.coven_site
+  kind: label
+  text: Atacyl's Surviving Coven
+  context: Site title for hex 1214 marsh island.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1; original adaptation of
+    Blackmarsh (1214, RTF L294-295), Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: ccc468299563097638d83f4fcb49d62f3ec1bc9c3e501c9402faa9a00b0d7755
+- id: bml.name.bluff_overlook
+  kind: label
+  text: Bluff Overlook
+  context: Exterior sunlit retreat and Short Rest boundary at 0918.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 087f857b43a4502945f0e401a99116fdc531e09f7724ec1b853471883f6ecf3d
+- id: bml.name.gatehouse
+  kind: label
+  text: Shattered Gatehouse
+  context: Outer courtyard watch location at 0918.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 72856fc49853b550686ba027e0e5f1396287ff4ee66670d78ff2e62b2086257f
+- id: bml.name.scriptorium
+  kind: label
+  text: Collapsed Scriptorium
+  context: Cloister and Wraith outpost at 0918.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 8dee8d73dddafee9c40289b51bcd5ace4253dd475348cb2bb4a8758f356d1fe0
+- id: bml.name.barracks
+  kind: label
+  text: Guard Barracks
+  context: Banner hall guarding the sanctum doors at 0918.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: dd4df2bc62fec41e24645a863ac43eb7402edca246a2a2bed4ce219adeca0096
+- id: bml.name.sanctum
+  kind: label
+  text: Darkheart's War-Sanctum
+  context: Domed inner war-hall at 0918.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 6211f9f1c7de029a7d405bfffd101502e62835059f5bfd2f2e50348511fe1acc
+- id: bml.name.coven_landing
+  kind: label
+  text: Reed Landing
+  context: Marsh-skiff jetty on island 1214.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 58f02c9df727c83829a4712777bfa7bf6bf632c4da5b80183aaf3066f1973e16
+- id: bml.name.coven_shrine
+  kind: label
+  text: Elders' Stone Sanctuary
+  context: Sheltered sanctuary of the surviving aging coven at 1214.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 75e86a148915105caaff6c305be47a95a0223a11e2f825b824d69cabb5343a8f
+- id: bml.mara.offer
+  kind: dialogue
+  speaker: actor.bm.mara
+  text: Trappers fled the southern lake bluff after pale figures in Bright Empire mail marched out of
+    the ruined conclave. Bring us a sound account of the ridge and what commands it for one hundred fifty
+    gold, or break its commander's hold for four hundred fifty.
+  context: Mara Venn offers the 0918 commission at Temple of Thor. States exact partial and full gold
+    rewards.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  delivery:
+    intention: Offer the 0918 commission with explicit partial and full terms.
+    emotion: focused
+    intensity: restrained
+    direction: Steady and businesslike; emphasize clear limits over heroics.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 553ecbe261dc4c10607e6b88cce5e5e0924b62957b75d16ace7a39b82de9456f
+- id: bml.mara.rumor_caution
+  kind: dialogue
+  speaker: actor.bm.mara
+  text: Sailors along the docks are repeating talk that Atacyl Oathbinder survived the lighthouse and
+    raises an army in Jorvik. Treat that as tavern noise until you hold proof. We need facts from the
+    bluff, not panic.
+  context: Mara frames Rumor 13 strictly as unverified dockside gossip, never as fact.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; Blackmarsh Rumor 13 (RTF L139).
+  delivery:
+    intention: Separate dockside rumor from confirmed fact.
+    emotion: skeptical
+    intensity: restrained
+    direction: Dry dismissal of panic; keep focus on evidence.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 69eb0350f473afc3cd7963a21a0c5a0061cc4ca537eafe2f92752fe55415664c
+- id: bml.mara.l5_warning
+  kind: dialogue
+  speaker: actor.bm.mara
+  text: Hear this before you cross the marsh ridge. Wraiths strip a living creature's Hit Point maximum
+    on a hit with no saving throw, and reaching maximum zero kills outright. Bring sunlight, wards, or
+    steel nerves, and withdraw to the sunlit bluff if the drain mounts.
+  context: Displayed when any living hero is below level 6 before accepting the 0918 commission.
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1; X2_BALANCE_REVIEW.md; SRD 5.2 pp. 17, 339-340.
+  delivery:
+    intention: Warn a fifth-level party of lethal Life Drain and safe withdrawal.
+    emotion: grave
+    intensity: moderate
+    direction: Plain warning, zero bravado; give exact mechanical danger.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: a5df566a8cc564f6b9ca3174072f26cf9a7014691f3009403abd3ed5727f797c
+- id: bml.mara.services
+  kind: dialogue
+  speaker: actor.bm.mara
+  text: The temple holds limited ward scrolls for casters whose craft matches them, and our priests perform
+    Greater Restoration for one hundred twenty gold per wounded soul. If you need a full night's rest
+    to mend drained vigor, return to town.
+  context: Explains Temple counter-undead scroll stock, paid Greater Restoration for no-Cleric parties,
+    and town Long Rest rule.
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1; X2_BALANCE_REVIEW.md.
+  delivery:
+    intention: State exact recovery options and prices without salesmanship.
+    emotion: practical
+    intensity: restrained
+    direction: Clear ledger tone; underline that no Cleric is needed for paid temple restoration.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: e442936b252c4ad4ae6fc6ceb9b4c14728b01f63f1e6a481de4fde2d8bb5c5f4
+- id: bml.mara.settle_partial
+  kind: dialogue
+  speaker: actor.bm.mara
+  text: That account gives the watch clear bounds on the bluff and names what holds the stone. Here is
+    one hundred fifty gold. Return if you gather the means to finish the sanctum, or leave the ridge to
+    stronger companies.
+  context: Partial reconnaissance settlement at Temple of Thor (150 gp + 1,500 party XP).
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1.
+  delivery:
+    intention: Close partial reconnaissance report honestly without shaming withdrawal.
+    emotion: approving
+    intensity: restrained
+    direction: Matter-of-fact respect for sound judgment.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 28a3a71cb970ed3a3a7ae5c8f62da1832f7de957efdc3db986ff6a0c838d6afe
+- id: bml.mara.settle_full
+  kind: dialogue
+  speaker: actor.bm.mara
+  text: Darkheart's hold on the bluff is broken, and the ridge is quiet again. Here are the four hundred
+    fifty gold pledged by the temple. See that Warden Ilvaren receives any sealed dispatches you pulled
+    from that hall.
+  context: Full purge settlement at Temple of Thor after clearing encounter.bml.darkheart (450 gp + 4,000
+    party XP).
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1.
+  delivery:
+    intention: Pay full purge commission and remind party of Ilvaren's document deliveries.
+    emotion: relieved
+    intensity: moderate
+    direction: Warm restraint; concise closure.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: f7e4036643a2003c1f2c05398c4d602ad6df9a6c99c734c01e652a6d2efb6e57
+- id: bml.ilvaren.briefing
+  kind: dialogue
+  speaker: actor.bmu.ilvaren
+  text: The southern bluff once housed a Bright Empire wizards' conclave. A century past, survivors of
+    Atacyl's fall also fled to an eastern marsh island. Bring me intact conclave ledgers for one hundred
+    twenty gold, and any command dispatches for one hundred eighty.
+  context: Warden Ilvaren Sael provides archive context on 0918 and 1214 and names exact document bounties.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  delivery:
+    intention: Establish archive context and document delivery rewards.
+    emotion: formal
+    intensity: restrained
+    direction: Measured elven cadence; facts first, prices second.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: c8ab290e7c8b0e3b2d21ec48d28ba39a88b857ca653783a715f9cfe9117e3bb5
+- id: bml.ilvaren.ledger_delivered
+  kind: dialogue
+  speaker: actor.bmu.ilvaren
+  text: Bright Empire vault schedules, dry and legible after a thousand winters. Here is one hundred twenty
+    gold. These indices will keep our clerks from walking blind into old stonework.
+  context: Upon delivering item.bml.conclave_ledger (120 gp + 1,200 party XP).
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1.
+  delivery:
+    intention: Acknowledge Bright Empire ledger delivery and pay reward.
+    emotion: satisfied
+    intensity: restrained
+    direction: Quiet approval; no excess praise.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 16be392917ad4e3337f5feab0e2fd201d4b243400fc1b97d9e7fffb2df5e117d
+- id: bml.ilvaren.orders_delivered
+  kind: dialogue
+  speaker: actor.bmu.ilvaren
+  text: Darkheart kept his own muster rolls for forty years and wrote plainly of Atacyl's destruction
+    at the lighthouse. That settles the Jorvik talk. Take one hundred eighty gold. Notice the ciphered
+    tally on the last leaf; it marks an unopened vault deeper beneath this castle, though that door stays
+    sealed for now.
+  context: Upon delivering item.bml.darkheart_orders (180 gp + 1,600 XP). Confirms Rumor 13 FALSE and
+    plants deferred Slice 2 hook without opening Slice 2 or confirming any helmet.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  delivery:
+    intention: Confirm Rumor 13 refutation, pay bounty, and note deferred Slice 2 undercastle hook.
+    emotion: serious
+    intensity: restrained
+    direction: Crisp and deliberate; let the sealed-vault note land cleanly.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 4829f6f6148bd0c120ff04673e61471f1982b3a8f6579dbb341dbfd122532a65
+- id: bml.bluff_overlook.description
+  kind: narration
+  text: Wind cuts across a bare limestone bluff above black lake water. Broken Bright Empire columns frame
+    a broad stair leading toward a shadowed gatehouse. Open daylight holds the ridge clear; a party can
+    catch its breath here, though shelter for a full night lies back in town.
+  context: Arrival and revisits at loc.bml.bluff_overlook (sunlit safe retreat and Short Rest boundary).
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: d9bbc823f2caabdd246a87d3a1d5585148aa6043a012ac2e9dc0c56b0929ae24
+- id: bml.gatehouse.guarded
+  kind: narration
+  text: Collapsed vaulting leaves pale strips of daylight across cracked flagstones. Beneath the iron
+    portcullis arch, a mail-clad wight stands amid four armed skeletons and two slack-jawed corpses, while
+    a pale shade drifts near a jammed bronze storm-grate overhead.
+  context: Gatehouse while encounter.bml.gatehouse is unresolved. Shows enemies and visible storm-grate
+    shutter.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 0cfc5ab8e1059f22b4c0eab9fd60be7f4b4ad4e8a24467fdb53ae4bd862b4990
+- id: bml.gatehouse.cleared
+  kind: narration
+  text: Scattered bones and corroded blades litter the flagstones beneath the cracked archway. Two dark
+    corridors branch inward from the courtyard, one toward a pillared scriptorium and the other toward
+    rusted barracks doors.
+  context: Gatehouse revisit after encounter.bml.gatehouse is resolved (shutter closed).
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: b7838bb3cd065a208a0cf23e588717ad3446d080dcd0a2ffaa24436cc47b894a
+- id: bml.gatehouse.sunlit
+  kind: narration
+  text: With the bronze storm-grate wrenched wide, broad daylight pours down across the shattered gatehouse
+    flagstones. Two inner passages lead on toward the collapsed scriptorium and the guard barracks.
+  context: Gatehouse revisit after both encounter.bml.gatehouse is resolved and shutter.bml.gatehouse
+    is open.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: ee82b439c3ff605c9611ce209542a3e17f4e9273f9f3b342a12e727c05cf8b46
+- id: bml.gatehouse.warning
+  kind: message
+  text: Outer Watch (Wight, Specter, four Skeletons, two Zombies). The Wight's Life Drain forces a DC
+    13 Constitution save and the Specter's Life Drain reduces Hit Point maximum on hit. Reaching maximum
+    0 kills outright. Sunlight imposes Disadvantage on the Wight and Specter. You may withdraw safely
+    to the Bluff Overlook.
+  context: Pre-combat confirmation warning before encounter.bml.gatehouse.
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1; SRD 5.2 pp. 17, 324, 338.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: c73d72fa983516365697fb4b204aa31ce2c31c4ea246d7d465180058f77e0380
+- id: bml.scriptorium.guarded
+  kind: narration
+  text: Stone lecterns and slate scroll racks line a shadowed colonnade. A tall, cowled wraith glides
+    between the arches with two lesser specters and two skeletal sentries. High on the east wall, rusted
+    counterweight chains lead up to a closed roof shutter.
+  context: Scriptorium while encounter.bml.scriptorium is unresolved.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 037cfa8179445eff698b571bec7654bccf1596aedc8ee91826ecb540ed068885
+- id: bml.scriptorium.cleared
+  kind: narration
+  text: Dust settles over the slate scroll racks and broken stone tables. A brass-bound Bright Empire
+    ledger rests on the intact north lectern, and faint draft air leaks around the roof shutter frame.
+  context: Scriptorium after encounter.bml.scriptorium is resolved (ledger uncollected, shutter closed).
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 882e60162bb8c05e478331d892a04e8670dc8330858808911d870b4a7be7834b
+- id: bml.scriptorium.sunlit
+  kind: narration
+  text: Dropped clear of its frame, the roof shutter lets bright shafts of sky spill down across the stone
+    lecterns and empty scroll racks. The shadowed chill has gone out of the colonnade.
+  context: Scriptorium after encounter resolved and shutter.bml.scriptorium opened.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 682928677785c7101744c1932ab73ee3ccfeb20e863773ab6e94233b2f738099
+- id: bml.scriptorium.warning
+  kind: message
+  text: Wraith Outpost (one CR 5 Wraith, two Specters, two Skeletons). Wraith Life Drain deals 4d8 + 3
+    Necrotic damage and reduces Hit Point maximum by the damage taken with no saving throw; maximum 0
+    kills instantly. Within 1 minute, a Wraith can spend its Action to raise a dead Humanoid within 10
+    feet as a Specter. Opening the skylight or casting Daylight imposes Disadvantage on their attacks.
+    You may withdraw to the Bluff Overlook.
+  context: Pre-combat confirmation warning before encounter.bml.scriptorium.
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1; X2_BALANCE_REVIEW.md; SRD 5.2 pp. 17, 122,
+    339-340.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 87d6432d32d8b3be170ab098be3cb6330ae1395682f7afd84b7ddb9166e73914
+- id: bml.barracks.guarded
+  kind: narration
+  text: Tattered wool banners hang over empty iron weapon racks before double bronze doors. Two wights
+    stand abreast in the center of the hall while a hooded wraith circles along the shadowed ceiling beams.
+  context: Barracks while encounter.bml.barracks is unresolved.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 965ec88b8926463515a741e3392bba0aee2b646e64634ff303029647a533438c
+- id: bml.barracks.cleared
+  kind: narration
+  text: Fallen banners lie torn across the stone floor. The double bronze doors to the inner war-sanctum
+    stand unguarded; cold air slips beneath the sill.
+  context: Barracks revisit after encounter.bml.barracks is resolved.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: fefad0ceb3010a77de8aa79f3390de7a8deeb5bd80adef9441bf073456110a1b
+- id: bml.barracks.warning
+  kind: message
+  text: Darkheart's Honor Guard (one CR 5 Wraith, two CR 3 Wights). Expect combined on-hit Wraith Life
+    Drain (no save) and Wight CON-save Life Drain. Bring sunlight or Aura of Life, or withdraw to the
+    Bluff Overlook to regroup.
+  context: Pre-combat confirmation warning before encounter.bml.barracks.
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1; X2_BALANCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 0eec0e13766f7c15e006349b278307472c98cfa8d1d151130ff68b9b5e24437c
+- id: bml.sanctum.guarded
+  kind: narration
+  text: Beneath a darkened stone dome, a carved map of the Smoking Bay spans a long war-table. Behind
+    it hovers an armored wraith gripping a pale greatsword, flanked by a wight officer and two specters.
+    Beside the doorway hangs the rusted chain-winch of a shuttered ceiling oculus.
+  context: Darkheart's War-Sanctum while encounter.bml.darkheart is unresolved.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 490bd4246750545feef927a47d8cf6e59aaba1f1fb4b746ce2f41cbd64ec6774
+- id: bml.sanctum.cleared
+  kind: narration
+  text: Silence fills the domed war-chamber. Across the carved stone map of the Smoking Bay lie Darkheart's
+    iron campaign seal, stacked leather dispatches, and a banded iron war-chest.
+  context: Sanctum revisit after encounter.bml.darkheart is resolved.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 874420b5ba1f331b1bbcc27914c157d272f64c1c9e18c60b9ec19413d24f3293
+- id: bml.darkheart.challenge
+  kind: dialogue
+  speaker: actor.bml.darkheart
+  text: Spare me your dockside tales. Atacyl burned in that lighthouse forty years ago. I hold this ridge
+    by my own steel and oath, and you cross my threshold as enemies.
+  context: Sir Autse Darkheart's pre-combat declaration before encounter.bml.darkheart. Explicitly reinforces
+    that Rumor 13 is false.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; Blackmarsh 0918 (RTF L274-275) & Rumor 13
+    (RTF L139).
+  delivery:
+    intention: Reject tavern rumors of Atacyl's survival and challenge intruders to battle.
+    emotion: cold
+    intensity: strong
+    direction: Clipped, echoing martial command; contempt without rage.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 3f1404a53bdd9a483424c34a85c34d7c7865eaffd6c600926341c78c9b3b1c88
+- id: bml.sanctum.warning
+  kind: message
+  text: Sir Autse Darkheart's Command (X1 CR 8 Wraith Martial Commander, one Wight, two Specters). Darkheart
+    combines Spectral Greatsword strikes with no-save Life Drain (max once per turn), Parry (+3 AC), Commander's
+    Order, and Create Specter. Unprepared assaults carry severe wipe risk; use Daylight, Sunbeam, Aura
+    of Life, the ceiling oculus shutter, or the Coven's Marsh-Ward Charm. You may withdraw safely to the
+    Bluff Overlook.
+  context: Pre-combat confirmation warning before encounter.bml.darkheart.
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1; X2_BALANCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 50e9cbdf717b1dda41299076e2e3e6e0daaca3a525c8af73ba337762372606e1
+- id: bml.coven_landing.description
+  kind: narration
+  text: Black marsh water laps against a listing timber jetty. Pale willow-and-bone chimes rattle lightly
+    along the reed path leading up to a low stone sanctuary tucked beneath stunted alders.
+  context: Arrival and revisits at loc.bml.coven_landing (hex 1214).
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: e480fae58b67bf5e320ec4a77c58459fb68bcd530920996da613891c16129af3
+- id: bml.coven_shrine.wary
+  kind: narration
+  text: Smoke from a peat brazier curls beneath a turf-roofed stone hall. Three gray-haired figures in
+    salt-stained wool robes watch the door with staffs in hand, neither striking nor stepping aside.
+  context: Elders' Stone Sanctuary on initial visit while quest.bml.coven is met/unavailable (non-hostile
+    default).
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; Blackmarsh 1214 (RTF L294-295).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 419e4b08823186cf3c5a9d60f77473fdffd46a6c2356678cc34c23fc7c51f460
+- id: bml.coven_shrine.allied
+  kind: narration
+  text: The peat brazier burns low in the stone hall. Elder Maren Vael sits beside waxed vellum ward-charts
+    while Corvin and Selene tend clay salve jars along the wall shelf.
+  context: Elders' Stone Sanctuary revisit while quest.bml.coven is allied.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 46bc7a0ba5104e6e54e598001dfccd85a6fb12d868333a8bb1ceff85c8da514e
+- id: bml.coven_shrine.cleared
+  kind: narration
+  text: Cold ash lies scattered around the overturned peat brazier. The stone sanctuary stands empty beside
+    the marsh reeds, its ward-charts torn and damp.
+  context: Elders' Stone Sanctuary revisit after hostile encounter.bml.coven_shrine is resolved.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 13c3e2977efb19e1fdec869901dabb8e70ed815ba56f6ca2ecd8bceab0575166
+- id: bml.maren.testimony
+  kind: dialogue
+  speaker: actor.bml.maren
+  text: A hundred years back, fools of our circle hauled Atacyl's corpse onto this mudbank and raised
+    him as a vampire. He woke mad, butchered half the coven before sunrise, and fled into the bogs. Adventurers
+    ended him at the lighthouse forty years ago. Anyone swearing he builds an army in Jorvik is selling
+    lies.
+  context: Elder Maren's eyewitness account of 1214 history and explicit refutation of Rumor 13.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; Blackmarsh 1214 (RTF L294-295) & Rumor 13
+    (RTF L139).
+  delivery:
+    intention: Tell the blunt historical truth and dispel false rumor of Atacyl's survival.
+    emotion: bitter
+    intensity: moderate
+    direction: Dry, unsentimental recollection; weary contempt for old folly.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 9119387b86118ecda71f3f2f4a4a8111e7e1c6bc295a4509d911646981da39a4
+- id: bml.maren.pact_offer
+  kind: dialogue
+  speaker: actor.bml.maren
+  text: Darkheart's shades creep farther across the lake every season, and we are too few and too old
+    to hold this bank forever. Break his command on the bluff, and I will tell you where the roof shutter
+    chains hang and bind a marsh-ward charm to shield your blood from his drain.
+  context: Elder Maren offers the non-hostile anti-Darkheart pact (fact.bml.coven_intel + fact.bml.coven_ward_boon
+    + 2,000 XP).
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  delivery:
+    intention: Propose a pragmatic truce and anti-Darkheart countermeasure trade.
+    emotion: guarded
+    intensity: restrained
+    direction: Practical bargain, zero warmth or pleading.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: d2a7b7e8e807b56e84c4f797e25a7a364145ec660e10e04a5a4a2e7884cb3051
+- id: bml.maren.pact_sealed
+  kind: dialogue
+  speaker: actor.bml.maren
+  text: Done. Pull the east-wall chains in the scriptorium and the door winch inside his dome to drop
+    sunlight onto his wraiths. Keep this marsh-ward charm for his sanctum; it holds back life-drain for
+    one engagement. If his shades still scar your vigor, bring sixty gold and we will mend what they took.
+  context: Spoken when quest.bml.coven becomes allied. Explains shutter intel, single-use Marsh-Ward Charm,
+    and 60 gp Coven restoration.
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1; X2_BALANCE_REVIEW.md.
+  delivery:
+    intention: Deliver exact tactical intel, ward charm, and restoration fee.
+    emotion: resolute
+    intensity: restrained
+    direction: Crisp instructions; matter-of-fact transaction.
+    addressee: The party.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: d2fa6a944be732c311713c7cd37c6e7538f7fb50fdc755caab845cebd3b79da6
+- id: bml.doc.conclave_ledger
+  kind: document
+  text: Bright Empire Conclave Ledger (Hex 0918). Slate-ink tallies of roof-shutter maintenance, optical
+    mirrors, and arcane storehouse receipts drafted eight centuries before the Shattering. Marginal clerk
+    notes trace stone shipments between the southern bluffs and Castle Blackmarsh's old guild halls.
+  context: Readable document text for item.bml.conclave_ledger found in the Collapsed Scriptorium.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: e5d8563b202510f2af18f04496b4da200d069541e2eb44773f0350ff787c9c29
+- id: bml.doc.darkheart_orders
+  kind: document
+  text: Sir Autse Darkheart's Campaign Orders & Seal. Forty years of stark garrison logs written in corroded
+    iron-gall ink. The earliest entry records Atacyl Oathbinder's destruction at the Lanis lighthouse
+    and orders the remnant guard to hold the bluff ridge indefinitely. A final ciphered inventory lists
+    sealed masonry vaults lying below the lower works of Castle Blackmarsh.
+  context: Readable document text for item.bml.darkheart_orders found in Darkheart's Sanctum. Explicitly
+    refutes Rumor 13 and plants the deferred Slice 2 hook without confirming any helmet.
+  source: docs/adventures/blackmarsh/legacy/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 9f9ba8f3ad64a694270edbb0f7f5337ef9d289f7ccd2967ea85ea602d083e6ef
+- id: bml.choice.open_shutter
+  kind: label
+  text: Wrench open the roof sun-shutter (1 minute; floods room with daylight)
+  context: Action button label for operate_sun_shutter across 0918 rooms.
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: ac8ba47130233b4f6f83f510a4aad790e9d41350d3054604084ed5542b573d7a
+- id: bml.choice.retreat_bluff
+  kind: label
+  text: Withdraw to Bluff Overlook (safe daylight boundary; Short Rest available)
+  context: Action button label for safe withdrawal from any 0918 interior room.
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: e1491a9b971b3011813702510365b2fbda18da88b4f312234302fb1badddc338
+- id: bml.choice.temple_restore
+  kind: label
+  text: Request Temple Greater Restoration (120 gp; restores reduced Hit Point maximum)
+  context: Service choice label at loc.bm.temple for no-Cleric and drained parties.
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 9b66768d190b96820f3170e007ba13fe1ee650de427e30416e53b740b520162e
+- id: bml.choice.coven_restore
+  kind: label
+  text: Request Coven Marsh Restoration (60 gp; restores reduced Hit Point maximum)
+  context: Service choice label at loc.bml.coven_shrine when allied.
+  source: docs/adventures/blackmarsh/legacy/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-legacy.md
+    digest: 3ba63d60a866c5701f6d66eec0c1f7f05269ce1acd213de490cc2efa1821f140

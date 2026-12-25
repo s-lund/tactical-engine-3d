@@ -1,0 +1,24 @@
+{
+  "quest_visibility": {
+    "quest.bmu2.chart": {"op": "quest_status", "quest": "quest.bmu2.chart", "states": ["offered", "active", "full", "partial", "abandoned"]},
+    "quest.bmu2.ledger": {"op": "quest_status", "quest": "quest.bmu2.ledger", "states": ["active", "delivered"]},
+    "quest.bmu2.notes": {"op": "quest_status", "quest": "quest.bmu2.notes", "states": ["active", "delivered"]}
+  },
+  "objectives": {
+    "quest.bmu2.chart": [
+      {"id": "descent", "text": {"text_id": "bmu2.name.descent"}, "done": {"op": "facts", "facts": ["observation.bmu2.descent"], "minimum": 1, "maximum": 1}},
+      {"id": "hall", "text": {"text_id": "bmu2.name.hall"}, "done": {"op": "facts", "facts": ["observation.bmu2.hall"], "minimum": 1, "maximum": 1}},
+      {"id": "archive", "text": {"text_id": "bmu2.name.archive"}, "done": {"op": "facts", "facts": ["observation.bmu2.archive"], "minimum": 1, "maximum": 1}},
+      {"id": "ring", "text": {"text_id": "bmu2.name.ring"}, "done": {"op": "facts", "facts": ["observation.bmu2.ring"], "minimum": 1, "maximum": 1}},
+      {"id": "cistern", "text": {"text_id": "bmu2.name.cistern"}, "done": {"op": "facts", "facts": ["observation.bmu2.cistern"], "minimum": 1, "maximum": 1}},
+      {"id": "castellan", "text": {"text_id": "bmu2.name.castellan"}, "done": {"op": "facts", "facts": ["observation.bmu2.castellan"], "minimum": 1, "maximum": 1}},
+      {"id": "workroom", "text": {"text_id": "bmu2.name.workroom"}, "done": {"op": "facts", "facts": ["observation.bmu2.workroom"], "minimum": 1, "maximum": 1}}
+    ],
+    "quest.bmu2.ledger": [
+      {"id": "delivered", "text": {"text_id": "bmu2.objective.ledger"}, "done": {"op": "quest_status", "quest": "quest.bmu2.ledger", "states": ["delivered"]}}
+    ],
+    "quest.bmu2.notes": [
+      {"id": "delivered", "text": {"text_id": "bmu2.objective.notes"}, "done": {"op": "quest_status", "quest": "quest.bmu2.notes", "states": ["delivered"]}}
+    ]
+  }
+}

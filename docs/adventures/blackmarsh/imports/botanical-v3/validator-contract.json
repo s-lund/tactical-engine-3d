@@ -1,0 +1,426 @@
+{
+  "format": "blackmarsh-botanical-validator-contract",
+  "version": 3,
+  "status": "Source-reviewed frozen preparation; generation held for whole exact packet Verify and withheld expectation review.",
+  "whole_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+  "whole_executable_tree": "c758cf383dfebe2dd3155eed06998d87ecc3d829",
+  "checkout_contract": "Full exact published source checkout plus only this new packet/evidence. The39 rows supplement the whole-tree pin; no copied miniature runtime.",
+  "path_root": "Actual scripts/adventure_candidates.py ROOT; all files rows resolve against that same whole checkout.",
+  "files": [
+    {
+      "path": "scripts/adventure_candidates_v6.py",
+      "sha256_lf": "cb9de7bf2d8dbdb9041712227626befdcfc3446888817bf32161b42e4688a576",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "23414d4cf13294a315c1299adc3eb0cd5f61cbd1",
+      "git_blob_raw_sha256": "cb9de7bf2d8dbdb9041712227626befdcfc3446888817bf32161b42e4688a576",
+      "git_blob_raw_bytes": 4282,
+      "preparation_checkout_raw_sha256": "8ec4d2446fc81f0454fddd4e9952c020729a0690d80aad1692f13029de521792",
+      "preparation_checkout_raw_bytes": 4365
+    },
+    {
+      "path": "scripts/adventure_candidates.py",
+      "sha256_lf": "3836369b6ff23fa67af88df3a756be1196434acb08881ea2a8e6c77199417a1c",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "3a2e20a79f1508f64d800652501835e083c6b070",
+      "git_blob_raw_sha256": "3836369b6ff23fa67af88df3a756be1196434acb08881ea2a8e6c77199417a1c",
+      "git_blob_raw_bytes": 4492,
+      "preparation_checkout_raw_sha256": "3836369b6ff23fa67af88df3a756be1196434acb08881ea2a8e6c77199417a1c",
+      "preparation_checkout_raw_bytes": 4492
+    },
+    {
+      "path": "engine-backend/adventure/candidate.py",
+      "sha256_lf": "0a669b95c0b5c43859a0b515cd88289a32e4b93d3818e97b1554f7ca26b88caa",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "b7a0b85b92d510ff930876b4d6a86a441dd2ca13",
+      "git_blob_raw_sha256": "0a669b95c0b5c43859a0b515cd88289a32e4b93d3818e97b1554f7ca26b88caa",
+      "git_blob_raw_bytes": 11057,
+      "preparation_checkout_raw_sha256": "0a669b95c0b5c43859a0b515cd88289a32e4b93d3818e97b1554f7ca26b88caa",
+      "preparation_checkout_raw_bytes": 11057
+    },
+    {
+      "path": "engine-backend/adventure/candidate_validation.py",
+      "sha256_lf": "0bb4d3725bb8b970336cb0a9350cc0bec939c61de613f26827aad771b80ab705",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "a4a9ede3141f9e7e0fe7fd98e96ce6737c7d8cf5",
+      "git_blob_raw_sha256": "0bb4d3725bb8b970336cb0a9350cc0bec939c61de613f26827aad771b80ab705",
+      "git_blob_raw_bytes": 28000,
+      "preparation_checkout_raw_sha256": "0bb4d3725bb8b970336cb0a9350cc0bec939c61de613f26827aad771b80ab705",
+      "preparation_checkout_raw_bytes": 28000
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v2.py",
+      "sha256_lf": "d4c80bfd47807ce499ccf5cef7502af8b66b4edaa81bc8b6f05c86439c186ec0",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "d3d5bd6390030d9593aab2befa55f2922e94c79c",
+      "git_blob_raw_sha256": "d4c80bfd47807ce499ccf5cef7502af8b66b4edaa81bc8b6f05c86439c186ec0",
+      "git_blob_raw_bytes": 16782,
+      "preparation_checkout_raw_sha256": "725b888a39132068cd7f5005e6e9189107de43e77641f4a45f3c8bbd164e42f3",
+      "preparation_checkout_raw_bytes": 17291
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v2_validation.py",
+      "sha256_lf": "6a842a429f1e79261254b3876d4fde46a5ea70ff9d64aa7a3b3ca27d679b3569",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "6781272cdc900e0208b0a72ccc2de88779552063",
+      "git_blob_raw_sha256": "6a842a429f1e79261254b3876d4fde46a5ea70ff9d64aa7a3b3ca27d679b3569",
+      "git_blob_raw_bytes": 45216,
+      "preparation_checkout_raw_sha256": "f9df56e4db8e78c340892ca02a2e0aefa769b2f5dcd1d397071c4d4d3d8d3555",
+      "preparation_checkout_raw_bytes": 46004
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v3.py",
+      "sha256_lf": "43142a609db40a8af8536ff5ff57883ec2ffa5c37abc1c26412a0575719c3376",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "570978b81493f981d43fa95189945c7dda8078ea",
+      "git_blob_raw_sha256": "43142a609db40a8af8536ff5ff57883ec2ffa5c37abc1c26412a0575719c3376",
+      "git_blob_raw_bytes": 2708,
+      "preparation_checkout_raw_sha256": "43142a609db40a8af8536ff5ff57883ec2ffa5c37abc1c26412a0575719c3376",
+      "preparation_checkout_raw_bytes": 2708
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v3_validation.py",
+      "sha256_lf": "0ec6a878729d53d4a2335623035127f8067d0ddb2db8326f02e22a017c2ea233",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "f246e4d46a24fe0fa0d62794b6cafedbf3b69464",
+      "git_blob_raw_sha256": "0ec6a878729d53d4a2335623035127f8067d0ddb2db8326f02e22a017c2ea233",
+      "git_blob_raw_bytes": 2931,
+      "preparation_checkout_raw_sha256": "0ec6a878729d53d4a2335623035127f8067d0ddb2db8326f02e22a017c2ea233",
+      "preparation_checkout_raw_bytes": 2931
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v4.py",
+      "sha256_lf": "f091d7f3fdec675b698a400a329892b83dce4d03a95f66f3b426eeb91310e5b4",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "5595f00ccf335a1a03880344dcb10fce5355f9d0",
+      "git_blob_raw_sha256": "f091d7f3fdec675b698a400a329892b83dce4d03a95f66f3b426eeb91310e5b4",
+      "git_blob_raw_bytes": 2153,
+      "preparation_checkout_raw_sha256": "f091d7f3fdec675b698a400a329892b83dce4d03a95f66f3b426eeb91310e5b4",
+      "preparation_checkout_raw_bytes": 2153
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v4_validation.py",
+      "sha256_lf": "cc765d431d0967dc97831f04da4eeffefd13288c08988c0d4673eb7f7ff1b87d",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "4ab67b3fbd59a60542a1207040b6483dc8b06045",
+      "git_blob_raw_sha256": "cc765d431d0967dc97831f04da4eeffefd13288c08988c0d4673eb7f7ff1b87d",
+      "git_blob_raw_bytes": 6414,
+      "preparation_checkout_raw_sha256": "9c6aa8c0cbbb97aaa4ea88dd19047216262b9bd977e09ea7875ead45426267ef",
+      "preparation_checkout_raw_bytes": 6536
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v5.py",
+      "sha256_lf": "3d786348613bfb751a41f70d590a99cd1633244a946ea66be87cc85bd9bca732",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "dde6ab4c45ee4f0e059817f1d74e344613da5d9e",
+      "git_blob_raw_sha256": "3d786348613bfb751a41f70d590a99cd1633244a946ea66be87cc85bd9bca732",
+      "git_blob_raw_bytes": 4347,
+      "preparation_checkout_raw_sha256": "3d786348613bfb751a41f70d590a99cd1633244a946ea66be87cc85bd9bca732",
+      "preparation_checkout_raw_bytes": 4347
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v5_validation.py",
+      "sha256_lf": "0a4b0fe460ac482f70847c1ed934a01f176b9e03aee91aa42cd93048f0f52906",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "5632a9be98502cf6f1ee1be89bfccaab2ce28ab8",
+      "git_blob_raw_sha256": "0a4b0fe460ac482f70847c1ed934a01f176b9e03aee91aa42cd93048f0f52906",
+      "git_blob_raw_bytes": 18754,
+      "preparation_checkout_raw_sha256": "0a4b0fe460ac482f70847c1ed934a01f176b9e03aee91aa42cd93048f0f52906",
+      "preparation_checkout_raw_bytes": 18754
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v6.py",
+      "sha256_lf": "610f0cf7fef6a2247d15069102641d0a979fd3ab22b58858a718e7f40cc62b1f",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "0e814ad6baf8131fa206fca258e3c6d7eab29abd",
+      "git_blob_raw_sha256": "610f0cf7fef6a2247d15069102641d0a979fd3ab22b58858a718e7f40cc62b1f",
+      "git_blob_raw_bytes": 9212,
+      "preparation_checkout_raw_sha256": "9b8d6b68c1d43599b5bcbcde651bd5c5cd06ef195cff571688500b4a4a19499d",
+      "preparation_checkout_raw_bytes": 9534
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v6_validation.py",
+      "sha256_lf": "8af1e86375fc0727210fb953226a2ab18a70ab0e9ecaecf1ca3639d200b87124",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "824745f77e7a192266372a027544b0b45e47d2a3",
+      "git_blob_raw_sha256": "8af1e86375fc0727210fb953226a2ab18a70ab0e9ecaecf1ca3639d200b87124",
+      "git_blob_raw_bytes": 24153,
+      "preparation_checkout_raw_sha256": "8b74e557b8b5b94715a539129a1e5735366f149a64bc5bd14cbf9bec810cc45d",
+      "preparation_checkout_raw_bytes": 24562
+    },
+    {
+      "path": "engine-backend/adventure/composition.py",
+      "sha256_lf": "e8406362d1686e0c74848e5c35be5be67657917482a82f98e01daa5455b8731a",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "0b4059f76606efac07a819adf402cc13baafa421",
+      "git_blob_raw_sha256": "e8406362d1686e0c74848e5c35be5be67657917482a82f98e01daa5455b8731a",
+      "git_blob_raw_bytes": 10313,
+      "preparation_checkout_raw_sha256": "7dfc0d03fc669fefab31ab77b12707b24842ec20affb8ca851c3cebb828e0463",
+      "preparation_checkout_raw_bytes": 10543
+    },
+    {
+      "path": "engine-backend/adventure/composition_current.py",
+      "sha256_lf": "404e9f86b2b056ff1b2638107f24aa534058df98442c55c1088cb5d65f53b0db",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "e8cae224d0409a8a99dff4b72cdd1566d901bc11",
+      "git_blob_raw_sha256": "404e9f86b2b056ff1b2638107f24aa534058df98442c55c1088cb5d65f53b0db",
+      "git_blob_raw_bytes": 5632,
+      "preparation_checkout_raw_sha256": "3899d5903fce29c72358c9380b7e3a39e8f000da584402068ff94392921495a7",
+      "preparation_checkout_raw_bytes": 5737
+    },
+    {
+      "path": "engine-backend/adventure/composition_v6.py",
+      "sha256_lf": "85c85bc58a38238a0f837b1e4376bd3755533ec9f16e0b38ecdb2e91182c3118",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "85913f74243a23b670a5755d4391fc5cd5e68f64",
+      "git_blob_raw_sha256": "85c85bc58a38238a0f837b1e4376bd3755533ec9f16e0b38ecdb2e91182c3118",
+      "git_blob_raw_bytes": 1883,
+      "preparation_checkout_raw_sha256": "f49576dfcab1f8e9143768700867e4e071aec6a8102320ae93211ed479ef3ebe",
+      "preparation_checkout_raw_bytes": 1927
+    },
+    {
+      "path": "engine-backend/adventure/district.py",
+      "sha256_lf": "6f25bf6c68f0894f3b5654921821a0e905ffb67d269ab1f0385aa599430f9abd",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "7ce50bb47cba37e2dc3524a0a05f4a913ac0c4ef",
+      "git_blob_raw_sha256": "6f25bf6c68f0894f3b5654921821a0e905ffb67d269ab1f0385aa599430f9abd",
+      "git_blob_raw_bytes": 57912,
+      "preparation_checkout_raw_sha256": "a628ac70809515f68d12beba4c7f8a3cc3b5fcd714d8399c8c41bed0f11ec120",
+      "preparation_checkout_raw_bytes": 58935
+    },
+    {
+      "path": "engine-backend/adventure/district_state.py",
+      "sha256_lf": "8af85c3aa2609dee19105ecc3e6cddf53f49b96369654a5b8f985916a17b4887",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "237d613600a03851a9bc388660bd44e985cac7e4",
+      "git_blob_raw_sha256": "8af85c3aa2609dee19105ecc3e6cddf53f49b96369654a5b8f985916a17b4887",
+      "git_blob_raw_bytes": 5885,
+      "preparation_checkout_raw_sha256": "01e0893c4d3c3594071e09c265ee89a2e2891fdccc453ea997bce34dd2f382c8",
+      "preparation_checkout_raw_bytes": 6094
+    },
+    {
+      "path": "engine-backend/adventure/district_record_base.py",
+      "sha256_lf": "adfc24349bdd6ae074ad08195b4884749f26bc8918926f360aa65ac1485bf2f3",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "94b17713671b8682b8a67366ede133e6410b1887",
+      "git_blob_raw_sha256": "adfc24349bdd6ae074ad08195b4884749f26bc8918926f360aa65ac1485bf2f3",
+      "git_blob_raw_bytes": 435,
+      "preparation_checkout_raw_sha256": "908c672fcc1a99349df5793960c752259f5df903d0a7bd553b4c24b8a7813327",
+      "preparation_checkout_raw_bytes": 452
+    },
+    {
+      "path": "engine-backend/adventure/botanical_state.py",
+      "sha256_lf": "322119b37a53e1bbffe730d7279515220d2566820baadb1195599055e427bcfd",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "beb5613be161262bf6c9597ea71495759819f205",
+      "git_blob_raw_sha256": "322119b37a53e1bbffe730d7279515220d2566820baadb1195599055e427bcfd",
+      "git_blob_raw_bytes": 3796,
+      "preparation_checkout_raw_sha256": "b647276aa4ef5b36f5fda91156f55b0c316cc8b61e5167da7dd87e5bda468446",
+      "preparation_checkout_raw_bytes": 3888
+    },
+    {
+      "path": "engine-backend/adventure/text_assets.py",
+      "sha256_lf": "ad9d55385ae4edd93e2032a51876b0aded5a3a8950ce4b6ae32d3d0b210d1463",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "3ff2506ccdd143c7d5f0a036ef0138bb948b163f",
+      "git_blob_raw_sha256": "ad9d55385ae4edd93e2032a51876b0aded5a3a8950ce4b6ae32d3d0b210d1463",
+      "git_blob_raw_bytes": 9273,
+      "preparation_checkout_raw_sha256": "ad9d55385ae4edd93e2032a51876b0aded5a3a8950ce4b6ae32d3d0b210d1463",
+      "preparation_checkout_raw_bytes": 9273
+    },
+    {
+      "path": "engine-backend/adventure/text_supplements.py",
+      "sha256_lf": "2980a4dac148ebc5b01044128f5ef04d27ec33734faa6b3c721ea8a2c220ef94",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "60c971c1e0a147a510b1b83d1ba635f129066d5c",
+      "git_blob_raw_sha256": "2980a4dac148ebc5b01044128f5ef04d27ec33734faa6b3c721ea8a2c220ef94",
+      "git_blob_raw_bytes": 2393,
+      "preparation_checkout_raw_sha256": "2980a4dac148ebc5b01044128f5ef04d27ec33734faa6b3c721ea8a2c220ef94",
+      "preparation_checkout_raw_bytes": 2393
+    },
+    {
+      "path": "engine-backend/adventure/progression.py",
+      "sha256_lf": "7e01ff97a51147c1c39023692309217e6c93682f505a99e6ab1be1b1b5a4f510",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "85f8d1d9139b8e04c55766214bc692f29f647776",
+      "git_blob_raw_sha256": "7e01ff97a51147c1c39023692309217e6c93682f505a99e6ab1be1b1b5a4f510",
+      "git_blob_raw_bytes": 6880,
+      "preparation_checkout_raw_sha256": "c4132d905c83bb1b4a9867bbb08163708ebc1c29691bb7ce9a78c0a0a85b4ef8",
+      "preparation_checkout_raw_bytes": 7072
+    },
+    {
+      "path": "engine-backend/models.py",
+      "sha256_lf": "ed329de8f27a2a099f4d4de5bb1056e35bef481538e0781f62428af8d6e07006",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "0e1ebdd3d77006229ad0a515d2a497e78c3953cc",
+      "git_blob_raw_sha256": "ed329de8f27a2a099f4d4de5bb1056e35bef481538e0781f62428af8d6e07006",
+      "git_blob_raw_bytes": 45399,
+      "preparation_checkout_raw_sha256": "c4cd79d038ecc07a891f033e1d42c6959e2c97c949fc51bc1f0cf714af11def8",
+      "preparation_checkout_raw_bytes": 46842
+    },
+    {
+      "path": "engine-backend/srd/spell_access.py",
+      "sha256_lf": "70cd5af3a8e110df5881f6af494a9fc0ed117e6b7fc747057657675795b544c0",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "3f5fdd7a3ac159eea17e0df34d6fc672571db1bd",
+      "git_blob_raw_sha256": "70cd5af3a8e110df5881f6af494a9fc0ed117e6b7fc747057657675795b544c0",
+      "git_blob_raw_bytes": 16589,
+      "preparation_checkout_raw_sha256": "294981332a519a40582e5b869f6413dc75c82ae56571959bb6a473c24510eee8",
+      "preparation_checkout_raw_bytes": 16859
+    },
+    {
+      "path": "engine-backend/srd/monsters.py",
+      "sha256_lf": "f0b73e01b8c836c5f4178218bfefc298f36c1c95244848172dae65535a53eef5",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "9e288769e057fa08f856d118ff2cc1f9b0455555",
+      "git_blob_raw_sha256": "f0b73e01b8c836c5f4178218bfefc298f36c1c95244848172dae65535a53eef5",
+      "git_blob_raw_bytes": 8873,
+      "preparation_checkout_raw_sha256": "f0b73e01b8c836c5f4178218bfefc298f36c1c95244848172dae65535a53eef5",
+      "preparation_checkout_raw_bytes": 8873
+    },
+    {
+      "path": "engine-backend/srd/monsters_v5.py",
+      "sha256_lf": "863af8276c684d5f9e91874ae3dc64fd1f0de967fa33827343a9c5cff3b5e3d3",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "8ae269bc5121fd7be8765089f7cdc491bb01a476",
+      "git_blob_raw_sha256": "863af8276c684d5f9e91874ae3dc64fd1f0de967fa33827343a9c5cff3b5e3d3",
+      "git_blob_raw_bytes": 5173,
+      "preparation_checkout_raw_sha256": "863af8276c684d5f9e91874ae3dc64fd1f0de967fa33827343a9c5cff3b5e3d3",
+      "preparation_checkout_raw_bytes": 5173
+    },
+    {
+      "path": "engine-backend/srd/monsters_v6.py",
+      "sha256_lf": "bd01586f90f09fa03327f4c983cb59dea3f982c51837e7555f17088f3adb1ca4",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "ac4fa24afb3aad3da2e76f17aae67712c7f8bf07",
+      "git_blob_raw_sha256": "bd01586f90f09fa03327f4c983cb59dea3f982c51837e7555f17088f3adb1ca4",
+      "git_blob_raw_bytes": 5224,
+      "preparation_checkout_raw_sha256": "bd01586f90f09fa03327f4c983cb59dea3f982c51837e7555f17088f3adb1ca4",
+      "preparation_checkout_raw_bytes": 5224
+    },
+    {
+      "path": "engine-backend/srd/character.py",
+      "sha256_lf": "21baf80c271f8e57f5e6c647c70ba397b5baef376454247a07b460ef96eafd0f",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "e5e4cd0d384b45cbc30562f86667e23acc079640",
+      "git_blob_raw_sha256": "21baf80c271f8e57f5e6c647c70ba397b5baef376454247a07b460ef96eafd0f",
+      "git_blob_raw_bytes": 34906,
+      "preparation_checkout_raw_sha256": "21baf80c271f8e57f5e6c647c70ba397b5baef376454247a07b460ef96eafd0f",
+      "preparation_checkout_raw_bytes": 34906
+    },
+    {
+      "path": "engine-backend/srd/c1_support.py",
+      "sha256_lf": "9142df9f80de1e0f48a03de4bf1a672d7260c36eb05e34fe64ab52c429f7e093",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "645d3b0e854fddbef9e6a65aaeebd002c5cd107c",
+      "git_blob_raw_sha256": "9142df9f80de1e0f48a03de4bf1a672d7260c36eb05e34fe64ab52c429f7e093",
+      "git_blob_raw_bytes": 1186,
+      "preparation_checkout_raw_sha256": "9142df9f80de1e0f48a03de4bf1a672d7260c36eb05e34fe64ab52c429f7e093",
+      "preparation_checkout_raw_bytes": 1186
+    },
+    {
+      "path": "engine-backend/deployment.py",
+      "sha256_lf": "c0573fbc614bde0a94c92da427270c9f395d81c44cfbc1392d57f2b01cee475b",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "c00eed82960c694ead60494c537cc7b0c6a0b813",
+      "git_blob_raw_sha256": "c0573fbc614bde0a94c92da427270c9f395d81c44cfbc1392d57f2b01cee475b",
+      "git_blob_raw_bytes": 10272,
+      "preparation_checkout_raw_sha256": "29ca0279d5360338292ba3e22e27282154d1443b50c941f43c7628dd34632b0e",
+      "preparation_checkout_raw_bytes": 10606
+    },
+    {
+      "path": "engine-backend/pyproject.toml",
+      "sha256_lf": "dbc817cd99e46633f0989cda53d18d4b72aae755b43d6a8d41196ecc46c47177",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "295aac6b8419de43e5af50436855ca1ce525dbca",
+      "git_blob_raw_sha256": "dbc817cd99e46633f0989cda53d18d4b72aae755b43d6a8d41196ecc46c47177",
+      "git_blob_raw_bytes": 547,
+      "preparation_checkout_raw_sha256": "dbc817cd99e46633f0989cda53d18d4b72aae755b43d6a8d41196ecc46c47177",
+      "preparation_checkout_raw_bytes": 547
+    },
+    {
+      "path": "engine-backend/uv.lock",
+      "sha256_lf": "4fdab4c15558f2a70f34e47fdac99aa03342d9695342f7398a6c98ec2494c4bd",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "8b34968ffa1c461cfd0f895c3efe4973ee651f0c",
+      "git_blob_raw_sha256": "4fdab4c15558f2a70f34e47fdac99aa03342d9695342f7398a6c98ec2494c4bd",
+      "git_blob_raw_bytes": 91059,
+      "preparation_checkout_raw_sha256": "4fdab4c15558f2a70f34e47fdac99aa03342d9695342f7398a6c98ec2494c4bd",
+      "preparation_checkout_raw_bytes": 91059
+    },
+    {
+      "path": "scripts/adventure_candidates_v7.py",
+      "sha256_lf": "17348ca7607040eb8072edbf3c477a9589059cbce4d46f51a5404b5a1ed334c4",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "52096de477b91f58ad163dfbaf36f5fcb8b8483d",
+      "git_blob_raw_sha256": "17348ca7607040eb8072edbf3c477a9589059cbce4d46f51a5404b5a1ed334c4",
+      "git_blob_raw_bytes": 4065,
+      "preparation_checkout_raw_sha256": "69ec70e93fada7b59db464eb7dba60daadf50bc87ca400cc863c00503cb7c4dc",
+      "preparation_checkout_raw_bytes": 4146
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v7.py",
+      "sha256_lf": "120a8aa6f706bf48ea327fa7e94a7615c637a338a47209baf9d7b8d0a0a2069f",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "fa26169bc4b55c6dc78931583d28927c21a06b58",
+      "git_blob_raw_sha256": "120a8aa6f706bf48ea327fa7e94a7615c637a338a47209baf9d7b8d0a0a2069f",
+      "git_blob_raw_bytes": 1831,
+      "preparation_checkout_raw_sha256": "4153b9f1d32bb47bdd46b4650cc5b8d995176c460348e9f0f75f9631d9bf64c7",
+      "preparation_checkout_raw_bytes": 1882
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v7_validation.py",
+      "sha256_lf": "cc164014d9e9b0a1565ec26feb8d9d92d2e7c068bd52bec212e32b1dcaf02441",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "adac5c3256c97cf1885b54857f0be6a36cc8c735",
+      "git_blob_raw_sha256": "cc164014d9e9b0a1565ec26feb8d9d92d2e7c068bd52bec212e32b1dcaf02441",
+      "git_blob_raw_bytes": 80565,
+      "preparation_checkout_raw_sha256": "43d98ecd7d355b27bc5b09c1017bd87aa4894210a71d839b4914192cede1f762",
+      "preparation_checkout_raw_bytes": 81933
+    },
+    {
+      "path": "engine-backend/adventure/district_v7_operations.py",
+      "sha256_lf": "5b567376d1a08ed44548ecb37013b2c9c7bf6d4ae283ca46dd68ce75c64f9484",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "b083fed343fd8a8814bbcd9d50ca8d5e9abf8da2",
+      "git_blob_raw_sha256": "5b567376d1a08ed44548ecb37013b2c9c7bf6d4ae283ca46dd68ce75c64f9484",
+      "git_blob_raw_bytes": 8480,
+      "preparation_checkout_raw_sha256": "5096e2f4bce46062e15f30c808864ae6ad505ecfe7d5543e06e6f9b79ce07943",
+      "preparation_checkout_raw_bytes": 8641
+    },
+    {
+      "path": "docs/adventure-candidates/v7.schema.json",
+      "sha256_lf": "81462a5540d74c9794eec50b3df6ae6ff9edf2a94fd475204dc8865cd388d68e",
+      "actual_executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+      "actual_git_blob_id": "6a580a9d77341ff79c13a288ebec09603ee9155e",
+      "git_blob_raw_sha256": "81462a5540d74c9794eec50b3df6ae6ff9edf2a94fd475204dc8865cd388d68e",
+      "git_blob_raw_bytes": 143646,
+      "preparation_checkout_raw_sha256": "48560384920ceb79a6cfc711d1afde694b0e242b05ef661658f119603477dbd0",
+      "preparation_checkout_raw_bytes": 149566
+    }
+  ],
+  "binary_rules_authority": {
+    "media_type": "application/pdf",
+    "path": "rules/SRD_CC_v5.2.pdf",
+    "actual_executable_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+    "git_blob_id": "6ee9d9754033433cb437233e232afb14213d997a",
+    "sha256_raw": "cf18e1f88a360646940b6fada63fd1bd04c1c02581ca668a9115c2f4577bf8aa",
+    "raw_bytes": 5953304,
+    "excluded_from_utf8_freeze_rows": true,
+    "generation_access": "Not supplied to the source-only import agent; reviewed mechanical adaptation is already in the approved G1 input."
+  },
+  "static_semantics": "Actual candidate7 strict model/semantic CLI, approved catalog and supplement, all original reference/ownership/geometry checks plus reviewed null milestones and EncounterCheck.",
+  "composition_semantics": "Actual composition_current Package/compose and genuine opening@1 -> undercastle@3 -> lowerworks@1 dependencies; native candidate7 admission preserves complete typed program.",
+  "runtime_admission": "Minimum actual DistrictV7Operations public consumers are integrated. Cabinet object Attack, final measured spell/Web/quiet/storage consumers, registry/art and earned journeys remain G3-G5; static/composition alone certify none.",
+  "source_packet_review": {
+    "reviewer": "/root/g2_v3_contract_review",
+    "coordinator": "/root",
+    "scope": "25 exact source copies/IDs/Git objects; original19 unchanged; 39 executable pins and whole tree; actual v7 CLI; catalog/supplement boundaries; parent Git bytes and publication argv.",
+    "findings": "Three publication-detail corrections applied in retained draft-v4: explicit parent Git-byte label, push without -u, ASCII contract wording.",
+    "evidence": "Independent ignored successor-packet-v3-pin-review.json issues=[]; coordinator retained draft-v1 through draft-v4.",
+    "executable_base": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+    "executable_verify_url": "https://github.com/s-lund/tactical-engine/actions/runs/37187129469",
+    "executable_verify_conclusion": "success",
+    "final_packet_whole_verify": "pending_exact_publication",
+    "generation": "not_started"
+  }
+}

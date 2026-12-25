@@ -1,0 +1,1237 @@
+schema_version: 1
+id: hollowbeck
+source_locale: en
+speakers:
+  - id: narrator
+    role: narrator
+    characterization: >-
+      An observant, restrained narrator. Present tense, concrete physical details.
+      Reports village and mine reactions without dictating the party's feelings.
+    voice:
+      register: Clear contemporary English with a spare low-fantasy vocabulary.
+      cadence: Measured sentences grounded in stone, timber, and light.
+      accents: {}
+      pronunciation:
+        Hollowbeck: HOL-oh-bek.
+        Vale: Vayl.
+  - id: actor.bettan
+    role: character
+    characterization: >-
+      Village speaker of Hollowbeck. Practical, weary, and businesslike; counts
+      missing neighbours and coin with the same unsentimental focus.
+    voice:
+      register: Plain, steady speech; no courtly ornament.
+      cadence: Crisp sentences that weigh cost and trust.
+      accents:
+        en: Subtle northern rural cadence, lightly implied.
+      pronunciation:
+        Bettan: BET-uhn.
+  - id: actor.ilve
+    role: character
+    characterization: >-
+      Quiet keeper of Hollowbeck's chapel. Observant, composed, and protective
+      of the small sanctuary and the dead in the churchyard.
+    voice:
+      register: Calm, plain speech with quiet formality.
+      cadence: Unhurried clauses; firm when setting a boundary.
+      accents: {}
+      pronunciation:
+        Ilve: IL-veh.
+  - id: actor.hallam
+    role: character
+    characterization: >-
+      Hollowbeck's smith, whose brother Tam is among the missing. Blunt, guarded,
+      and quick to shut the forge door on light fingers.
+    voice:
+      register: Terse, direct tradesman's speech.
+      cadence: Short, forceful lines without wasted words.
+      accents: {}
+      pronunciation:
+        Hallam: HAL-uhm.
+  - id: actor.kellow
+    role: character
+    characterization: >-
+      Keeper of The Kettle and Crow tavern in Hollowbeck. Cynical, tight-lipped,
+      and transactional; trades local gossip only for coin over the bar.
+    voice:
+      register: Plain, dry tavern speech; guarded and brief.
+      cadence: Short, flat sentences; says no more than he is paid for.
+      accents:
+        en: Subtle northern rural cadence, lightly implied.
+      pronunciation:
+        Kellow: KEL-oh.
+        Gorney: GOR-nee.
+  - id: actor.wat
+    role: character
+    characterization: >-
+      Hollowbeck's cemetery caretaker, sleeping drunk in the tavern common room
+      since seeing Merle Fenn digging among the graves eleven nights ago. Shaken,
+      stubborn, and eager to hand off the crypt key rather than return.
+    voice:
+      register: Rough, plain workingman's speech; drink-heavy but lucid on what he saw.
+      cadence: Uneven, blunt statements that stop short of returning to the cemetery.
+      accents:
+        en: Subtle northern rural cadence, lightly implied.
+      pronunciation:
+        Gorney: GOR-nee.
+        Merle Fenn: Murl Fen.
+  - id: actor.vale
+    role: character
+    characterization: >-
+      Dismissed chapel acolyte returned to the old Ridgewater mine after eight
+      years. Thin, forty, and entirely calm; treats the sealed shaft as his
+      inheritance and bargains without malice or remorse.
+    voice:
+      register: Cool, precise, educated speech; restrained and unhurried.
+      cadence: Even, declarative sentences without heat or boastfulness.
+      accents: {}
+      pronunciation:
+        Corrin Vale: KOR-in Vayl.
+assets:
+  - id: hb.reaction.bettan_disguise_spotted
+    kind: dialogue
+    text: >-
+      Hold on. That face doesn't match the voice behind it. If you want
+      Hollowbeck's coin, drop the mummery first.
+    speaker: actor.bettan
+    delivery:
+      intention: Confront a detected disguise in the tavern without ending the job outright.
+      emotion: suspicion
+      intensity: restrained
+      direction: Dry, steady look across the table; plain disapproval.
+      addressee: A disguised hero in the tavern.
+    context: >-
+      Fires when Bettan pierces Disguise Self or Alter Self at loc.tavern.
+      Resets when the disguise ends.
+    source: story/fixture-hollowbeck.md; actor.bettan; W4 reaction contract.
+    review: {status: approved, digest: 3484f278901e1acab81407ba3ac3014ca256f8912b8248d2e53a3171f242a6b0, record: docs/writing/w4-reactions-review.md}
+  - id: hb.reaction.bettan_disguise_holds
+    kind: message
+    text: >-
+      Bettan looks you over with tired eyes and accepts your outward face
+      without question.
+    speaker: narrator
+    delivery:
+      intention: Confirm a disguise passed Bettan's scrutiny.
+      emotion: neutral
+      intensity: restrained
+      direction: Brief, matter-of-fact narration.
+    context: >-
+      Fires when Bettan fails her recognition check against Disguise Self or
+      Alter Self at loc.tavern.
+    source: story/fixture-hollowbeck.md; actor.bettan; W4 reaction contract.
+    review: {status: approved, digest: d09e1241da2e7984c1a3d418ad647bdd08a508012c5545934b222c2bf5445d3f, record: docs/writing/w4-reactions-review.md}
+  - id: hb.reaction.ilve_casting
+    kind: dialogue
+    text: >-
+      Mind your spellcraft under this roof. The village has seen enough
+      unbidden rites in the dark already.
+    speaker: actor.ilve
+    delivery:
+      intention: Caution a visible caster inside the chapel.
+      emotion: disapproval
+      intensity: restrained
+      direction: Quiet, firm, unhurried.
+      addressee: A visible caster at the chapel.
+    context: >-
+      Fires on visible_casting at loc.chapel when Subtle Spell does not conceal
+      the casting. Resets on leaving loc.chapel.
+    source: story/fixture-hollowbeck.md; actor.ilve; W4 reaction contract.
+    review: {status: approved, digest: 00ec2bcb3522d78883b2c8226a84a08f6b46a65f514bb8a540856a0524edfce6, record: docs/writing/w4-reactions-review.md}
+  - id: hb.reaction.hallam_theft
+    kind: dialogue
+    text: >-
+      Keep your hands off my bench. Get out of my smithy until you've remembered
+      the difference between borrowing and stealing.
+    speaker: actor.hallam
+    delivery:
+      intention: Catch unauthorized theft and refuse further talk until a Long Rest.
+      emotion: anger
+      intensity: moderate
+      direction: Sharp, blunt dismissal over the forge fire.
+      addressee: The party caught taking gear at the smithy.
+    context: >-
+      Fires on theft at loc.smithy when Hallam notices unauthorized taking.
+      Refuses dialogue until a Long Rest resets tempers.
+    source: story/fixture-hollowbeck.md; actor.hallam; W4 reaction contract.
+    review: {status: approved, digest: b04b064562ca408f5c3644a52b3c9dc6c9bd7303aba0cfb5088796ee6c8b24fe, record: docs/writing/w4-reactions-review.md}
+  - id: hb.reaction.pen_guard_sound
+    kind: message
+    text: >-
+      The sound carries down the damp mine gallery. Iron clanks by the prisoner
+      pen as the guard steps up, weapon ready.
+    speaker: narrator
+    delivery:
+      intention: Report that a loud sound in M4 or M5 alerted the pen guard.
+      emotion: tension
+      intensity: restrained
+      direction: Crisp underground acoustics; ends cleanly on readiness.
+    context: >-
+      Fires on suspicious_sound at loc.m4 or loc.m5 while encounter.pen_guard is
+      unresolved. Raises flag.alarm_raised and alerts encounter.pen_guard.
+    source: story/fixture-hollowbeck.md; encounter.pen_guard; W4 reaction contract.
+    review: {status: approved, digest: 635e5deedcd4a79eaf15f266ac55386356ca0757a25d5e24ff668ca0432e7155, record: docs/writing/w4-reactions-review.md}
+  - id: hb.reaction.pen_guard_light
+    kind: message
+    text: >-
+      Light flashes off the wet timbers of the gallery. The guard beside the
+      prisoner pen spots your approach and shifts into a ready stance.
+    speaker: narrator
+    delivery:
+      intention: Report that bright or magical light revealed the party to the pen guard.
+      emotion: tension
+      intensity: restrained
+      direction: Grounded visual detail in the dark mine.
+    context: >-
+      Fires on lighting at loc.m5 while encounter.pen_guard is unresolved.
+    source: story/fixture-hollowbeck.md; encounter.pen_guard; W4 reaction contract.
+    review: {status: approved, digest: 804040a7ae7511c131129b8938ec1f9159afe0e962c93c43fafc6faf15278abb, record: docs/writing/w4-reactions-review.md}
+  - id: hb.reaction.pen_guard_disguise_spotted
+    kind: message
+    text: >-
+      The pen guard narrows his eyes at your face and lowers his lantern. You
+      are not one of Vale's crew; he grips his weapon and stands alert.
+    speaker: narrator
+    delivery:
+      intention: Report that the pen guard saw through the party's disguise.
+      emotion: tension
+      intensity: restrained
+      direction: Direct and concrete; no automatic combat override.
+    context: >-
+      Fires when encounter.pen_guard pierces Disguise Self or Alter Self at
+      loc.m5. Resets on leaving loc.m5.
+    source: story/fixture-hollowbeck.md; encounter.pen_guard; W4 reaction contract.
+    review: {status: approved, digest: bdff4d240552c372638bac5b0cac68123479d41e0a8faa54fc87f6c81b3533b1, record: docs/writing/w4-reactions-review.md}
+  - id: hb.reaction.pen_guard_disguise_holds
+    kind: message
+    text: >-
+      The pen guard glances over your altered face in the gloom and takes you
+      for one of Vale's hired hands, letting you close without raising a shout.
+    speaker: narrator
+    delivery:
+      intention: Report that a disguise fooled the pen guard at first glance.
+      emotion: neutral
+      intensity: restrained
+      direction: Quiet, matter-of-fact observation.
+    context: >-
+      Fires when encounter.pen_guard fails its recognition check at loc.m5.
+      Does not automatically clear the encounter or free prisoners.
+    source: story/fixture-hollowbeck.md; encounter.pen_guard; W4 reaction contract.
+    review: {status: approved, digest: cc9d563fae0a48c5bbd2aa5c7901721fe822117f260404b7db41e04d0efad959, record: docs/writing/w4-reactions-review.md}
+  - id: hb.reaction.vale_hostile
+    kind: message
+    text: >-
+      Corrin Vale steps clear of the stone door, one hand raised toward his
+      dead. Any chance of catching him off guard is gone.
+    speaker: narrator
+    delivery:
+      intention: Report Vale's alert readiness after hostile provocation in M7.
+      emotion: tension
+      intensity: restrained
+      direction: Cool, composed menace fitting Vale.
+    context: >-
+      Fires on hostile_act at loc.m7 while encounter.vale is unresolved.
+    source: story/fixture-hollowbeck.md; actor.vale; W4 reaction contract.
+    review: {status: approved, digest: d3b9784aa9f12a70cfaa354bf18163c6d8ccec8ff062103bd900d11ce7a7055d, record: docs/writing/w4-reactions-review.md}
+  - id: hb.adventure.title
+    kind: label
+    text: The Hollowbeck Digging
+    context: Adventure title displayed in scenario picker, HUD header, and save metadata.
+    source: story/fixture-hollowbeck.md; adventure.title.
+    review: {status: approved, digest: 07e5794274bc663a5588b5a2def199a551f3f9dc97c2cf096c2e1fb8790a6f2c, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.site.village.name
+    kind: label
+    text: Hollowbeck
+    context: Hub settlement site name on the overland map and travel HUD.
+    source: story/fixture-hollowbeck.md; site.village.name.
+    review: {status: approved, digest: d9742e57a83d05a3cd122e0b16004e1135c39c7464f0b09a4ecb36f97281f96e, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.site.cemetery.name
+    kind: label
+    text: Hollowbeck Cemetery
+    context: Cemetery site name on the overland map and travel HUD.
+    source: story/fixture-hollowbeck.md; site.cemetery.name.
+    review: {status: approved, digest: b7d158fad9288f880b802857d66efb459014f925e84e5d05157f03f9a42f7c40, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.site.mine.name
+    kind: label
+    text: The Old Ridgewater Mine
+    context: Dungeon site name revealed on the overland map once gate.mine_located is satisfied.
+    source: story/fixture-hollowbeck.md; site.mine.name.
+    review: {status: approved, digest: a76d86e0b106765149a22ac58a4ec3302fc897cc34df517864e93ec048898409, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.quest.missing.title
+    kind: label
+    text: The missing
+    context: Primary quest title in the quest journal and HUD tracker.
+    source: story/fixture-hollowbeck.md; quest.missing.title.
+    review: {status: approved, digest: 1511b1093defd909917607d99dbd58246bc4867684dbfe7a2afd7df7b255e897, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.quest.missing.hook
+    kind: narration
+    text: >-
+      Eleven people have gone missing from Hollowbeck in five weeks. The village
+      speaker is paying to find out where they went.
+    speaker: narrator
+    delivery:
+      intention: State the missing-villagers crisis and Bettan's commission plainly.
+      emotion: neutral
+      intensity: restrained
+      direction: Matter-of-fact framing; preserve exact eleven-people and five-week figures.
+    context: Quest hook displayed in the journal and opening brief before or after acceptance.
+    source: story/fixture-hollowbeck.md; quest.missing.hook.
+    review: {status: approved, digest: eb35ae9bfdfe71f3077322371db4c99f9fe03e871a652874ad8b70a9237fa236, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.quest.missing.obj.investigate
+    kind: label
+    text: Find out what happened to the missing
+    context: Required quest objective summary satisfied by gate.mine_located or flag.mine_known.
+    source: story/fixture-hollowbeck.md; quest.missing; obj.investigate.
+    review: {status: approved, digest: 97b86100487f9b46722e00366a1883b658752995b83c856ce6ae55954f467d67, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.quest.missing.obj.rescue
+    kind: label
+    text: Bring back whoever can be brought back
+    context: Required rescue objective summary tracking Tam, Sela, Ned, and The Hessian.
+    source: story/fixture-hollowbeck.md; quest.missing; obj.rescue.
+    review: {status: approved, digest: e613c2a695c3b19a714da55773d5477339ee4881a1bed52fe7ce7869086839a8, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.quest.missing.obj.stop_dig
+    kind: label
+    text: End the digging
+    context: Required quest objective summary satisfied by flag.vale_dead, flag.vale_fled, or flag.vale_bargain.
+    source: story/fixture-hollowbeck.md; quest.missing; obj.stop_dig.
+    review: {status: approved, digest: 9c2a8757c9cd92662a72cd2f86bd92839feb0bf27d3320033251e41fe804681f, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.clue.tailings
+    kind: message
+    text: Grey crushed rock through the grave spoil — Ridgewater mine tailings.
+    speaker: narrator
+    delivery:
+      intention: Report the physical evidence found in the cemetery grave spoil.
+      emotion: neutral
+      intensity: restrained
+      direction: Crisp observational note linking the spoil to Ridgewater.
+    context: Clue text granted when examining spoil at loc.desecrated_row; counts toward gate.mine_located.
+    source: story/fixture-hollowbeck.md; clue.tailings.
+    review: {status: approved, digest: d6ff543a41e99e055cdf1c6b61f2c960b805524dce268511a48bd4a4a222958e, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.clue.journal
+    kind: message
+    text: >-
+      Chapel journal naming a dismissed acolyte whose grandfather was shaft foreman
+      at Ridgewater, and a shaft sealed rather than worked out.
+    speaker: narrator
+    delivery:
+      intention: Report the chapel journal's connection between the dismissed acolyte and Ridgewater.
+      emotion: neutral
+      intensity: restrained
+      direction: Measured factual summary; does not name Corrin Vale directly.
+    context: Clue text granted when searching shelves in loc.crypt; counts toward gate.mine_located.
+    source: story/fixture-hollowbeck.md; clue.journal.
+    review: {status: approved, digest: 70e96b39af8f920369e99731be4ecfe8fd7886f66f069925483c83a8013c157a, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.clue.name
+    kind: message
+    text: The acolyte's name — Corrin Vale.
+    speaker: narrator
+    delivery:
+      intention: Record the dismissed acolyte's name once Sister Ilve reveals it.
+      emotion: neutral
+      intensity: restrained
+      direction: Brief, direct factual entry.
+    context: Clue text granted via dialogue with actor.ilve after clue.tailings or clue.journal; counts toward gate.mine_located.
+    source: story/fixture-hollowbeck.md; clue.name.
+    review: {status: approved, digest: 61e476670074632a37f8f79c6042bf383affd26ed84927bc92fba81e9c561b7e, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.clue.gorney_sighting
+    kind: message
+    text: >-
+      Diggers in the cemetery eleven nights ago, one of them Merle Fenn, buried
+      in spring.
+    speaker: narrator
+    delivery:
+      intention: Record Wat Gorney's eyewitness sighting of the dead digging in the cemetery.
+      emotion: tension
+      intensity: restrained
+      direction: Plain, stark summary; preserve eleven nights ago and Merle Fenn.
+    context: Clue text granted via dialogue with actor.wat alongside item.crypt_key.
+    source: story/fixture-hollowbeck.md; clue.gorney_sighting.
+    review: {status: approved, digest: 517fac12929ee164f6c58558fd25878cc2bac4a380d5d0d56f41a3f0f869f961, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.tavern.name
+    kind: label
+    text: The Kettle and Crow
+    context: Location name for Hollowbeck's tavern and quest hub.
+    source: story/fixture-hollowbeck.md; loc.tavern.name.
+    review: {status: approved, digest: fc60896400d9feda77cc9f91e8106455fc94b5240b02bacdf900830ef981ca57, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.tavern.description
+    kind: narration
+    text: Low room, peat smoke, six tables, one fire.
+    speaker: narrator
+    delivery:
+      intention: Establish the spare, dim tavern interior on entry and revisits.
+      emotion: neutral
+      intensity: restrained
+      direction: Compact, concrete sensory list.
+    context: Location description for loc.tavern, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.tavern.description_seed.
+    review: {status: approved, digest: b5c6d192839d79987ffa3d2abe187ebc8467d61013c8460d50f99e4bd1cabbc2, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.chapel.name
+    kind: label
+    text: Chapel
+    context: Location name for Hollowbeck's village chapel.
+    source: story/fixture-hollowbeck.md; loc.chapel.name.
+    review: {status: approved, digest: b391238f0340ba815b2ccf820e2915ab74258e4417b6e0653423c54fb2d8cfa3, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.chapel.description
+    kind: narration
+    text: Slate roof, plain interior, whitewash over older paint.
+    speaker: narrator
+    delivery:
+      intention: Describe the austere chapel interior on entry and revisits.
+      emotion: neutral
+      intensity: restrained
+      direction: Quiet, observational cadence.
+    context: Location description for loc.chapel, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.chapel.description_seed.
+    review: {status: approved, digest: 8fb65ff43899ed07ecd6785103e3ee3ebbf09981d524abd0d98f27878362f1bf, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.smithy.name
+    kind: label
+    text: Smithy
+    context: Location name for Hallam Vetch's smithy.
+    source: story/fixture-hollowbeck.md; loc.smithy.name.
+    review: {status: approved, digest: 800f326ee6f6e8e1ab0d494d0b92ea4a03100d2cbf70537e2dc23beee8b60e6c, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.smithy.description
+    kind: narration
+    text: Open forge shed, cold half the day, nobody buying.
+    speaker: narrator
+    delivery:
+      intention: Convey the idle, depressed village smithy on entry and revisits.
+      emotion: neutral
+      intensity: restrained
+      direction: Spare, unsentimental observation.
+    context: Location description for loc.smithy, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.smithy.description_seed.
+    review: {status: approved, digest: 347f636b19b0769d2709ad6f4efe9788104b4ef88f4f1ee5066c8281a2e91b6c, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.street.name
+    kind: label
+    text: Hollowbeck Street
+    context: Location name for the village's central street.
+    source: story/fixture-hollowbeck.md; loc.street.name.
+    review: {status: approved, digest: 420b3df8530c5b4903c327c1eeb9f09cb6c740fef00093f4a3a1ea2538f13dcf, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.street.description
+    kind: narration
+    text: One muddy street, eleven doors, most of them shut.
+    speaker: narrator
+    delivery:
+      intention: Show the quiet, closed-up village street on entry and revisits.
+      emotion: neutral
+      intensity: restrained
+      direction: Measured, grounded detail.
+    context: Location description for loc.street, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.street.description_seed.
+    review: {status: approved, digest: d851365df9f9d0d07dd1573b07105c6520aeacfc47496978a5c5c5749a861594, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.grounds.name
+    kind: label
+    text: Cemetery Grounds
+    context: Location name for the main Hollowbeck Cemetery grounds.
+    source: story/fixture-hollowbeck.md; loc.grounds.name.
+    review: {status: approved, digest: 0f074c44115bdb444c6832ca5f02590c2bdf841ebadab27fab2906ecf4eca4ba, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.grounds.description
+    kind: narration
+    text: Fieldstone wall, two hundred years of graves, a rise.
+    speaker: narrator
+    delivery:
+      intention: Establish the old churchyard on the rise on entry and revisits.
+      emotion: neutral
+      intensity: restrained
+      direction: Plain, weathered tone.
+    context: Location description for loc.grounds, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.grounds.description_seed.
+    review: {status: approved, digest: b455afe067b7de82fb9b3cb448006dde146b0e63369339e119e2585d7695f79b, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.desecrated_row.name
+    kind: label
+    text: Desecrated Row
+    context: Location name for the opened graves along the east cemetery wall.
+    source: story/fixture-hollowbeck.md; loc.desecrated_row.name.
+    review: {status: approved, digest: 502b6d93f3d5f470e86d3d3ef4d438e32f1f5dfa4c73c89735ea3b09240550d1, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.desecrated_row.description
+    kind: narration
+    text: Nine opened graves along the east wall, spoil heaped neatly beside each.
+    speaker: narrator
+    delivery:
+      intention: Present the methodical grave-robbing along the east wall.
+      emotion: tension
+      intensity: restrained
+      direction: Cool, precise detail emphasizing the neatness of the spoil.
+    context: Location description for loc.desecrated_row, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.desecrated_row.description_seed.
+    review: {status: approved, digest: 3123e8fc36636894a5e786a32cb85fccc6b46816bab4e8217dad6e61557e0940, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.shed.name
+    kind: label
+    text: Caretaker Shed
+    context: Location name for Wat Gorney's cemetery caretaker shed.
+    source: story/fixture-hollowbeck.md; loc.shed.name.
+    review: {status: approved, digest: d5ac04f03480e1e812894312e16623b248b06005f096d83f298a3aec4686673b, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.shed.description
+    kind: narration
+    text: Tools, a cot, a burial ledger.
+    speaker: narrator
+    delivery:
+      intention: Inventory the small caretaker shed plainly.
+      emotion: neutral
+      intensity: restrained
+      direction: Terse, concrete list.
+    context: Location description for loc.shed, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.shed.description_seed.
+    review: {status: approved, digest: d066ac615be4e0d7fef99f3b0271ddae6b3f9abd0a95958b4a3591231a9f5d09, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.crypt.name
+    kind: label
+    text: Crypt
+    context: Location name for the locked cemetery crypt.
+    source: story/fixture-hollowbeck.md; loc.crypt.name.
+    review: {status: approved, digest: f64a3e2abd2ae7e6f049c84c7fe1857d9cf808863798e5bcc6951f1580ad254d, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.crypt.description
+    kind: narration
+    text: One vaulted chamber, eleven stone shelves, eight of them empty.
+    speaker: narrator
+    delivery:
+      intention: Note the vaulted crypt and its mostly emptied shelves.
+      emotion: tension
+      intensity: restrained
+      direction: Exact, quiet count without melodrama.
+    context: Location description for loc.crypt, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.crypt.description_seed.
+    review: {status: approved, digest: 189640d8b4acf69882a066ceb909aaf7b3502899435c9efc09a244e0b882191c, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m1.name
+    kind: label
+    text: The Adit
+    context: Location name for the entrance tunnel of The Old Ridgewater Mine.
+    source: story/fixture-hollowbeck.md; loc.m1.name.
+    review: {status: approved, digest: aa69ca8661e2349c008347d48a74d0f367d0cea92575aad8b9f33c3abf7453fe, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m1.description
+    kind: narration
+    text: Timber-framed tunnel mouth, pried boards stacked outside.
+    speaker: narrator
+    delivery:
+      intention: Show the recently reopened mine entrance.
+      emotion: neutral
+      intensity: restrained
+      direction: Concrete physical detail.
+    context: Location description for loc.m1, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.m1.description_seed.
+    review: {status: approved, digest: f5d3afb25e4910d467c2adfdd6b6f85bac0bb0972dd270c67dfe800ccbcc2616, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m2.name
+    kind: label
+    text: The Sorting Floor
+    context: Location name for the collapsed mine sorting gallery.
+    source: story/fixture-hollowbeck.md; loc.m2.name.
+    review: {status: approved, digest: f5c15686935e7cbcb10863599f7bb703599afc7bacc17b5810273f57d57ccd9b, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m2.description
+    kind: narration
+    text: Wide low gallery, rotten timbers, roof down at the west end.
+    speaker: narrator
+    delivery:
+      intention: Describe the wide gallery and roof fall blocking progress.
+      emotion: neutral
+      intensity: restrained
+      direction: Steady, grounded description.
+    context: Location description for loc.m2, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.m2.description_seed.
+    review: {status: approved, digest: ac87e5ce2669cd8a72643b06ff54d13340b361a030f41f20df652b5640575026, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m3.name
+    kind: label
+    text: The Flooded Drift
+    context: Location name for the knee-deep flooded mine passage.
+    source: story/fixture-hollowbeck.md; loc.m3.name.
+    review: {status: approved, digest: 03ebc431220a6195a0960e783d8cc06d3d94859d64cce8dd30b5600923181c36, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m3.description
+    kind: narration
+    text: Standing water for forty feet, spoil heaps either side.
+    speaker: narrator
+    delivery:
+      intention: Convey the flooded forty-foot passage and flanking spoil.
+      emotion: neutral
+      intensity: restrained
+      direction: Direct, spatial phrasing.
+    context: Location description for loc.m3, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.m3.description_seed.
+    review: {status: approved, digest: d01e3a0ff8dd12d296657298f2d12cf61e6499af01a08736b538438d628061d8, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m4.name
+    kind: label
+    text: The Winch Head
+    context: Location name for the vertical shaft and winch platform.
+    source: story/fixture-hollowbeck.md; loc.m4.name.
+    review: {status: approved, digest: 9c56cf472ba0611a595dd4dd2b3d078863d60854b6584254f807cc477f8a92af, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m4.description
+    kind: narration
+    text: Rotted winch platform over a vertical shaft; adit to daylight.
+    speaker: narrator
+    delivery:
+      intention: Establish the precarious winch platform and vertical drop.
+      emotion: tension
+      intensity: restrained
+      direction: Crisp, architectural phrasing.
+    context: Location description for loc.m4, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.m4.description_seed.
+    review: {status: approved, digest: b612f6837db4fcf2574fe443550d1230168b89754afb2e1de1baf6971378907a, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m5.name
+    kind: label
+    text: The Pen
+    context: Location name for the old powder store holding the captive villagers.
+    source: story/fixture-hollowbeck.md; loc.m5.name.
+    review: {status: approved, digest: bdecc53a4234bfa94184675a17c8022a85960efc5e6bb37653422effa32d1f47, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m5.description
+    kind: narration
+    text: Old powder store, iron door, dry, four chained villagers.
+    speaker: narrator
+    delivery:
+      intention: Present the improvised prisoner pen with stark clarity.
+      emotion: tension
+      intensity: restrained
+      direction: Spare, unsentimental inventory.
+    context: Location description for loc.m5, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.m5.description_seed.
+    review: {status: approved, digest: 8f0227f92b21f57c117ae251eab1a2a079cfef46512c2f0b854bf6e20a4650cc, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m6.name
+    kind: label
+    text: The Dig Floor
+    context: Location name for the active excavation cavern in the mine.
+    source: story/fixture-hollowbeck.md; loc.m6.name.
+    review: {status: approved, digest: 01f59049ee78ba52a2363c90f54bfd57f3bf92f115eaa6d3dda80c30c1bf2cbe, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m6.description
+    kind: narration
+    text: Cavern cut into the west wall, spoil heaps, plank ramp, hanging lanterns.
+    speaker: narrator
+    delivery:
+      intention: Lay out the active dig floor's terrain and hanging light sources.
+      emotion: neutral
+      intensity: restrained
+      direction: Clear tactical/spatial list.
+    context: Location description for loc.m6, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.m6.description_seed.
+    review: {status: approved, digest: 779d12b98eccec164f33d69506b79b3b77250a8d5289866144320a04506957b4, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m7.name
+    kind: label
+    text: The Sealed Shaft
+    context: Location name for the final chamber containing the stone door and Corrin Vale.
+    source: story/fixture-hollowbeck.md; loc.m7.name.
+    review: {status: approved, digest: 7dc9c4fa31662c500bf83b2e92f9f750d2c477e4a76173d7c4304142fe70224b, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.location.m7.description
+    kind: narration
+    text: Round dry chamber, cold, a stone door with a fist-sized socket in it.
+    speaker: narrator
+    delivery:
+      intention: Frame the cold final chamber and the socketed stone door.
+      emotion: tension
+      intensity: restrained
+      direction: Still, restrained finish on the socket detail.
+    context: Location description for loc.m7, shown on arrival and revisits.
+    source: story/fixture-hollowbeck.md; loc.m7.description_seed.
+    review: {status: approved, digest: aa2df416917552f17d3d2d40fb3c1b047c17fe103400c2dc78c928fc670d50e7, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.item.crypt_key.name
+    kind: label
+    text: Crypt Key
+    context: Key item name granted by actor.wat to unlock loc.crypt.
+    source: story/fixture-hollowbeck.md; item.crypt_key.name.
+    review: {status: approved, digest: c36fe8aa4a432e630389e41e299ef777f351630565381a559108ab2f7b40e8f8, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.item.crowbar.name
+    kind: label
+    text: Crowbar
+    context: Tool item name yielded by actor.hallam and usable on obstacle.roof_gap.
+    source: story/fixture-hollowbeck.md; item.crowbar.name.
+    review: {status: approved, digest: 1380d5f4f73b4cd6ea3cf33e19a9714877f35835b6e339fe1047de29434cda46, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.item.lantern.name
+    kind: label
+    text: Lantern
+    context: Light-source tool item name yielded by actor.hallam.
+    source: story/fixture-hollowbeck.md; item.lantern.name.
+    review: {status: approved, digest: 0922c86a8247d8697cdb0d95531da319662a80a23688497d2af4676a0dbdbf97, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.item.burial_ledger.name
+    kind: label
+    text: Burial Ledger
+    context: Readable document item name found in loc.shed.
+    source: story/fixture-hollowbeck.md; item.burial_ledger.name.
+    review: {status: approved, digest: 0087bd2114ac3c444ade5f5819d8587d835503fd235686af37ebdc7043cf601f, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.item.burial_ledger.document
+    kind: document
+    text: >-
+      Merle Fenn is entered among the spring burials. His name, grave and burial
+      date are in the old hand. The recent pages record nights of digging in
+      another hand. The man Gorney saw walking was already buried here.
+    context: >-
+      Readable document text for item.burial_ledger in loc.shed; grants
+      know.merle_fenn when read.
+    source: story/fixture-hollowbeck.md; item.burial_ledger.document_text.
+    review: {status: approved, digest: 08a83246c39a56ef605b6175ec40d648408e201571c1db1de9359ccacdeccf1c, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.item.pen_key.name
+    kind: label
+    text: Pen Key
+    context: Key item name for the prisoner pen in loc.m5.
+    source: story/fixture-hollowbeck.md; item.pen_key.name.
+    review: {status: approved, digest: 0edd0041e892c8930e6d60c09b27ea0e39743248bb3ce3ddb29aee3306871687, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.item.holy_symbol.name
+    kind: label
+    text: Silver Holy Symbol
+    context: Treasure item name found in container.lead_box in loc.crypt.
+    source: story/fixture-hollowbeck.md; item.holy_symbol.name.
+    review: {status: approved, digest: 6b33e14ed681b7651a53a60a250a2554eebaada371b3d02718a701283d2fd765, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.item.sphere.name
+    kind: label
+    text: The Grey Sphere
+    context: Plot item name looted from encounter.vale; fits interactable.stone_door.
+    source: story/fixture-hollowbeck.md; item.sphere.name.
+    review: {status: approved, digest: 2576abd1416ade983339f0b8eac3bc9d233106ee0738f261ad2bd78ea1eff20d, record: docs/writing/hollowbeck-world-migration.md}
+  - id: hb.actor.bettan.name
+    kind: label
+    text: Bettan Rus
+    context: Display name for Hollowbeck's village speaker and primary quest giver at loc.tavern.
+    source: story/fixture-hollowbeck.md; actor.bettan.name.
+    review: {status: approved, digest: 351dcdca7addf2bfce9c07394b89edfad1b99a8b171458cafae0426e3b2d96f3, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.offer
+    kind: dialogue
+    text: >-
+      Eleven people gone in five weeks. Find out where they went. Bring back
+      whoever can be brought back.
+    speaker: actor.bettan
+    delivery:
+      intention: State the missing-villagers crisis and offer the commission plainly.
+      emotion: weariness
+      intensity: restrained
+      direction: Plain, direct, and unsentimental; no plea or embellishment.
+      addressee: The party at The Kettle and Crow.
+    context: >-
+      Root dialogue node (node.bettan_offer) for actor.bettan at loc.tavern, also
+      revisited after haggling or pressing on details. Preserve eleven-people and
+      five-week figures.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_offer.
+    review: {status: approved, digest: 27b04c8712d5ef8eb3f633908805eb43f498da0e6373e82fb2ec1c103bf5fa3f, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.opt.accept
+    kind: label
+    text: Accept the work
+    context: Dialogue choice on node.bettan_offer that accepts quest.missing, starts clock.dig, sets flag.quest_accepted, and leads to node.bettan_terms.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_offer; opt.accept.
+    review: {status: approved, digest: 948092baac5a5201f2049ef5a33f33f81775ffd433a33f436b087f24acd448c8, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.opt.haggle
+    kind: label
+    text: Ask for more coin
+    context: Dialogue choice on node.bettan_offer leading to node.bettan_refuses_more.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_offer; opt.haggle.
+    review: {status: approved, digest: 2aaa92ddf689587be87cca6816bfb7b021c74de6843af54410b1648192a87513, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.opt.press_on_details
+    kind: label
+    text: Press her on the missing
+    context: Dialogue choice on node.bettan_offer leading to node.bettan_admits.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_offer; opt.press_on_details.
+    review: {status: approved, digest: ca906ef892613d9cb069cb25c5177488128884d71984ea0295533d50bd8ba9b3, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.opt.decline
+    kind: label
+    text: Decline for now
+    context: Dialogue choice on node.bettan_offer that closes conversation without accepting quest.missing.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_offer; opt.decline.
+    review: {status: approved, digest: 099a7eb81e5ac297fe803c3de2da4b8fde2f9e9358453d5795694f8209ea5499, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.terms
+    kind: dialogue
+    text: >-
+      Fifty gold from the village chest now. Twenty-five more for each person
+      you return alive. There is no more. I will not go above that.
+    speaker: actor.bettan
+    delivery:
+      intention: Set the exact payment terms and close negotiation firmly.
+      emotion: resolve
+      intensity: restrained
+      direction: Crisp accounting; flat certainty on the final two sentences.
+      addressee: The party after accepting quest.missing.
+    context: >-
+      Follows opt.accept on node.bettan_offer. Preserve 50 gp upfront and 25 gp
+      per living villager returned.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_terms.
+    review: {status: approved, digest: 9a5527ae6d38963c6ffa37c9285c26b3254d19ab5ce26b556814856decfc87b3, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.opt.leave_terms
+    kind: label
+    text: Leave
+    context: Dialogue choice on node.bettan_terms that ends conversation after hearing payment terms.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_terms; opt.leave_terms.
+    review: {status: approved, digest: 83efc911e4e5e3b7c55ee0882d5adbe8e1f9b8207c2d65a0e65712efb6a088a7, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.refuses_more
+    kind: dialogue
+    text: I cannot pay more. There is no more in the chest.
+    speaker: actor.bettan
+    delivery:
+      intention: Refuse haggling with a plain statement of the village's limits.
+      emotion: weariness
+      intensity: restrained
+      direction: Blunt and final, without anger.
+      addressee: The party asking for higher pay.
+    context: Follows opt.haggle on node.bettan_offer; returns to offer via opt.back_to_offer.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_refuses_more.
+    review: {status: approved, digest: dd382281f64876645683b19b62ffcce0aa5ea45806c0ed4ea6356861f8a29100, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.opt.back_to_offer
+    kind: label
+    text: Hear the offer again
+    context: Dialogue choice on node.bettan_refuses_more returning to node.bettan_offer.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_refuses_more; opt.back_to_offer.
+    review: {status: approved, digest: 9f95caa8910f111615da4c13d00a40588dd0e35b6ac12d4b768aded36866c303, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.admits
+    kind: dialogue
+    text: >-
+      We already sent two men to look. They did not come back. They are numbers
+      ten and eleven.
+    speaker: actor.bettan
+    delivery:
+      intention: Reluctantly disclose the two earlier searchers who vanished.
+      emotion: grimness
+      intensity: restrained
+      direction: Quiet, steady admission; brief weight on the last sentence.
+      addressee: The party pressing for details on the missing.
+    context: >-
+      Follows opt.press_on_details on node.bettan_offer; grants know.two_searchers_lost
+      and returns to node.bettan_offer.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_admits.
+    review: {status: approved, digest: b4e8a5614480d8c27a55a2839a642a3114a57c604c7c13cc0bf8e612aa130e59, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.opt.after_admit
+    kind: label
+    text: Continue
+    context: Dialogue choice on node.bettan_admits returning to node.bettan_offer.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_admits; opt.after_admit.
+    review: {status: approved, digest: 613849641f5f9974772432d3e6cb0f7c14c878d1a77a8ea25fa7f068ee161941, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.settles_up
+    kind: dialogue
+    text: The village pays what it promised.
+    speaker: actor.bettan
+    delivery:
+      intention: Close the commission by settling the agreed village payout.
+      emotion: neutral
+      intensity: restrained
+      direction: Plain, businesslike finality.
+      addressee: The returning party at settlement.
+    context: Settlement node (node.bettan_settles_up) when Bettan pays out for quest.missing.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_settles_up.
+    review: {status: approved, digest: 02e860bae5f1f8fff277d66eac91cd26ead3d17bbe5574d3fda9420d38029d2f, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.opt.done
+    kind: label
+    text: Take the purse
+    context: Dialogue choice on node.bettan_settles_up that concludes payout conversation.
+    source: story/fixture-hollowbeck.md; actor.bettan; node.bettan_settles_up; opt.done.
+    review: {status: approved, digest: 0d09fc6534d19d96f755ddc73dd09edf08141eeb480448e6efa74fb4899c95af, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.bettan.knowledge.two_searchers_lost
+    kind: message
+    text: >-
+      The village already sent two men. They did not come back. They are numbers
+      ten and eleven.
+    speaker: narrator
+    delivery:
+      intention: Record Bettan's admission about the two lost searchers in the journal.
+      emotion: neutral
+      intensity: restrained
+      direction: Concise factual note matching Bettan's count.
+    context: Knowledge entry (know.two_searchers_lost) granted by node.bettan_admits.
+    source: story/fixture-hollowbeck.md; actor.bettan; know.two_searchers_lost.
+    review: {status: approved, digest: 29d3ffcd97c60e41968cec83d91eb9a741b717d3d3bb13238fe9d202a4e36dbe, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.actor.kellow.name
+    kind: label
+    text: Odd Kellow
+    context: Display name for the keeper of The Kettle and Crow tavern at loc.tavern.
+    source: story/fixture-hollowbeck.md; actor.kellow.name.
+    review: {status: approved, digest: 23e0d07ec0775948141066447e6e0dde3224393d3724363b7372cb900dd5b0f9, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.kellow.intro
+    kind: dialogue
+    text: Buy a drink if you want talk.
+    speaker: actor.kellow
+    delivery:
+      intention: Demand coin for tavern gossip before saying anything useful.
+      emotion: indifference
+      intensity: restrained
+      direction: Dry, curt, matter-of-fact across the bar.
+      addressee: The party approaching the tavern keeper.
+    context: Root dialogue node (node.kellow) for actor.kellow at loc.tavern.
+    source: story/fixture-hollowbeck.md; actor.kellow; node.kellow.
+    review: {status: approved, digest: c251ecf81222f1cd29f57c7f54b16da12938a62dc350031bee3d516721546cc9, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.kellow.opt.buy_drink
+    kind: label
+    text: Buy him a drink (1 gp)
+    context: Currency-gated dialogue choice (requires currency:1) on node.kellow leading to node.kellow_talks.
+    source: story/fixture-hollowbeck.md; actor.kellow; node.kellow; opt.buy_drink.
+    review: {status: approved, digest: 066844499cd884ee0ac9f8e55f898a1bd152ec530ad0ab14677256e1c7775b33, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.kellow.opt.leave_kellow
+    kind: label
+    text: Leave
+    context: Dialogue choice on node.kellow ending conversation without buying a drink.
+    source: story/fixture-hollowbeck.md; actor.kellow; node.kellow; opt.leave_kellow.
+    review: {status: approved, digest: fb7966165497a65f974a128536d174bf2ab7d15222176f04982da95dbd0b8b6b, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.kellow.talks
+    kind: dialogue
+    text: >-
+      Wat Gorney has been sleeping in the common room a fortnight. He will not
+      say why.
+    speaker: actor.kellow
+    delivery:
+      intention: Deliver the paid rumour pointing the party toward Wat Gorney.
+      emotion: neutral
+      intensity: restrained
+      direction: Low, offhand remark; no speculation beyond what he has seen.
+      addressee: The party after buying him a drink.
+    context: >-
+      Follows opt.buy_drink on node.kellow; grants know.gorney_hiding without
+      revealing what Wat saw in the cemetery.
+    source: story/fixture-hollowbeck.md; actor.kellow; node.kellow_talks.
+    review: {status: approved, digest: 83a22908bfe699b111265aef2dc9ef28de8448361e39b2a3b69bd2e0f12e201f, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.kellow.opt.leave_after
+    kind: label
+    text: Leave
+    context: Dialogue choice on node.kellow_talks ending conversation after hearing Kellow's rumour.
+    source: story/fixture-hollowbeck.md; actor.kellow; node.kellow_talks; opt.leave_after.
+    review: {status: approved, digest: 914c8c40d7859a64f917321f8e523d2f785a1d81abb53b74aee4f1ba75183e46, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.kellow.knowledge.gorney_hiding
+    kind: message
+    text: >-
+      Wat Gorney has been sleeping in the tavern common room for a fortnight and
+      will not say why.
+    speaker: narrator
+    delivery:
+      intention: Record Kellow's rumour about Wat Gorney's stay in the tavern.
+      emotion: neutral
+      intensity: restrained
+      direction: Plain journal entry; preserves fortnight duration.
+    context: Knowledge entry (know.gorney_hiding) granted by node.kellow_talks.
+    source: story/fixture-hollowbeck.md; actor.kellow; know.gorney_hiding.
+    review: {status: approved, digest: 84a706b17dfda840bac7ce154017ce9b4a1c260cf0caf056ed7b102950dfe6de, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.actor.ilve.name
+    kind: label
+    text: Sister Ilve
+    context: Display name for Hollowbeck's chapel keeper at loc.chapel.
+    source: story/fixture-hollowbeck.md; actor.ilve.name.
+    review: {status: approved, digest: 62ae54a765589d3a727b7bcf0062662fb202b47c7498dd0fcadb0cda87af5d8f, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.ilve.intro
+    kind: dialogue
+    text: I will treat wounds. I will not gossip about the chapel's old shame.
+    speaker: actor.ilve
+    delivery:
+      intention: Offer chapel care while refusing to speak of the dismissed acolyte without proof.
+      emotion: guardedness
+      intensity: restrained
+      direction: Calm, measured, and firm on the boundary.
+      addressee: The party visiting the chapel.
+    context: >-
+      Root dialogue node (node.ilve) for actor.ilve at loc.chapel. Opt.ask_name
+      unlocks only with clue.tailings or clue.journal.
+    source: story/fixture-hollowbeck.md; actor.ilve; node.ilve.
+    review: {status: approved, digest: f9985f53aa27b9a1a485d24c5e134977dff156e1d8563835584f4714803ed7ab, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.ilve.opt.ask_name
+    kind: label
+    text: Ask who was dismissed
+    context: Clue-gated choice (requires clue_any:clue.tailings,clue.journal) on node.ilve leading to node.ilve_name.
+    source: story/fixture-hollowbeck.md; actor.ilve; node.ilve; opt.ask_name.
+    review: {status: approved, digest: 440a80f744a67914d540337e3e211fb36d323b8d323b52ea5a5bc5d093d2f37d, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.ilve.opt.ask_wounds
+    kind: label
+    text: Ask about the missing
+    context: Dialogue choice on node.ilve leading to node.ilve_nights.
+    source: story/fixture-hollowbeck.md; actor.ilve; node.ilve; opt.ask_wounds.
+    review: {status: approved, digest: 7ce535c3b105fa0658aead7fa66356b13cdbe37de30426694cfe27c08855880e, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.ilve.opt.leave_ilve
+    kind: label
+    text: Leave
+    context: Dialogue choice on node.ilve ending conversation at the chapel.
+    source: story/fixture-hollowbeck.md; actor.ilve; node.ilve; opt.leave_ilve.
+    review: {status: approved, digest: d921f1d3809e853e3440d2b3a81945840129c6004ef6a4ba09ddbad9ce82abb6, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.ilve.name
+    kind: dialogue
+    text: The acolyte we dismissed was Corrin Vale.
+    speaker: actor.ilve
+    delivery:
+      intention: Reluctantly name the dismissed acolyte once presented with cemetery evidence.
+      emotion: sorrow
+      intensity: restrained
+      direction: Quiet, unadorned statement; heavy with old shame.
+      addressee: The party presenting cemetery evidence.
+    context: >-
+      Follows opt.ask_name on node.ilve (requires clue.tailings or clue.journal);
+      grants know.vale_name and flag.clue_name.
+    source: story/fixture-hollowbeck.md; actor.ilve; node.ilve_name.
+    review: {status: approved, digest: 7d36a494aecb17d9c3631ea8bd8ec070a4d4760590366d408738380faf0dfb2b, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.ilve.opt.leave_named
+    kind: label
+    text: Leave
+    context: Dialogue choice on node.ilve_name ending conversation after learning Corrin Vale's name.
+    source: story/fixture-hollowbeck.md; actor.ilve; node.ilve_name; opt.leave_named.
+    review: {status: approved, digest: 59ea7f88f65ca19623745d69989c3333d8803cc0d332b6b4f7dbfb8f32052a00, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.ilve.nights
+    kind: dialogue
+    text: The missing were taken at night.
+    speaker: actor.ilve
+    delivery:
+      intention: Share the one pattern Sister Ilve knows about the disappearances.
+      emotion: solemnity
+      intensity: restrained
+      direction: Quiet and direct.
+      addressee: The party asking about the missing villagers.
+    context: Follows opt.ask_wounds on node.ilve; returns to node.ilve via opt.back_ilve.
+    source: story/fixture-hollowbeck.md; actor.ilve; node.ilve_nights.
+    review: {status: approved, digest: 3792fb5ff869be90ba2fc904b0f44b7b137d9cd4085e29ffe2fca2945a410f9a, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.ilve.opt.back_ilve
+    kind: label
+    text: Back
+    context: Dialogue choice on node.ilve_nights returning to node.ilve.
+    source: story/fixture-hollowbeck.md; actor.ilve; node.ilve_nights; opt.back_ilve.
+    review: {status: approved, digest: cb7787d049366b239ccbd6613a0d43345aa5a3796532ba0ed325088f82f8ab06, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.ilve.knowledge.vale_name
+    kind: message
+    text: Eight years ago the chapel dismissed an acolyte named Corrin Vale.
+    speaker: narrator
+    delivery:
+      intention: Record Sister Ilve's disclosure naming Corrin Vale.
+      emotion: neutral
+      intensity: restrained
+      direction: Plain factual entry preserving the eight-year timeframe.
+    context: Knowledge entry (know.vale_name) granted by node.ilve_name; sets flag.clue_name.
+    source: story/fixture-hollowbeck.md; actor.ilve; know.vale_name.
+    review: {status: approved, digest: fb617f69a42d739b58dbcdb049097a039d05993cbe7dde18cdfa8176dd09a096, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.actor.hallam.name
+    kind: label
+    text: Hallam Vetch
+    context: Display name for Hollowbeck's smith at loc.smithy.
+    source: story/fixture-hollowbeck.md; actor.hallam.name.
+    review: {status: approved, digest: 789d3b90ac8dc46042d357df8418e198ef6fd5af415817e70d4f8b05ce5941b1, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.hallam.intro
+    kind: dialogue
+    text: Tam is one of the missing. Have you seen him?
+    speaker: actor.hallam
+    delivery:
+      intention: Ask directly after his missing brother Tam on every visit.
+      emotion: worry
+      intensity: restrained
+      direction: Blunt, urgent question from a tired tradesman; no pleading.
+      addressee: The party entering the smithy.
+    context: >-
+      Root dialogue node (node.hallam) for actor.hallam at loc.smithy, shown on
+      initial visit and revisits.
+    source: story/fixture-hollowbeck.md; actor.hallam; node.hallam.
+    review: {status: approved, digest: 463d2a3af2c3e479492fcc9fae9ce93eda49031aa9464947a515ab03b9c38b50, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.hallam.opt.take_tools
+    kind: label
+    text: Take the crowbar and lantern
+    context: Dialogue choice on node.hallam leading to node.hallam_tools.
+    source: story/fixture-hollowbeck.md; actor.hallam; node.hallam; opt.take_tools.
+    review: {status: approved, digest: 5fe150be430b4ebb5b61bf33fff5289a33899df0663aa445518edb8334177c79, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.hallam.opt.show_tailings
+    kind: label
+    text: Show him the grey rock from the graves
+    context: Clue-gated choice (requires clue:clue.tailings) on node.hallam leading to node.hallam_reads.
+    source: story/fixture-hollowbeck.md; actor.hallam; node.hallam; opt.show_tailings.
+    review: {status: approved, digest: 4b81d70f3904c94e26bc7adff3e45642d1dcf12d111ece0faa8fc364d46d0464, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.hallam.opt.leave_hallam
+    kind: label
+    text: Leave
+    context: Dialogue choice on node.hallam ending conversation at the smithy.
+    source: story/fixture-hollowbeck.md; actor.hallam; node.hallam; opt.leave_hallam.
+    review: {status: approved, digest: 62a5af5c144f5991b05a942fec216e1a2a83b1ad9c82db59a089a79171ecc342, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.hallam.tools
+    kind: dialogue
+    text: Take the crowbar and the lantern. I am not a fighter.
+    speaker: actor.hallam
+    delivery:
+      intention: Hand over practical gear and state plainly why he cannot go himself.
+      emotion: resignation
+      intensity: restrained
+      direction: Short, flat, practical offer over the forge bench.
+      addressee: The party taking Hallam's tools.
+    context: Follows opt.take_tools on node.hallam; returns to node.hallam via opt.back_hallam.
+    source: story/fixture-hollowbeck.md; actor.hallam; node.hallam_tools.
+    review: {status: approved, digest: 00df57c9a175639f2e2df730e7f3c467c0ce37bc5fc835553a0c9c8760d20b5c, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.hallam.opt.back_hallam
+    kind: label
+    text: Back
+    context: Dialogue choice on node.hallam_tools returning to node.hallam.
+    source: story/fixture-hollowbeck.md; actor.hallam; node.hallam_tools; opt.back_hallam.
+    review: {status: approved, digest: bffd284161375fb3d1ecf9c866201a59445719f8bba299a3a8bf990d7aec0fea, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.hallam.reads
+    kind: dialogue
+    text: >-
+      That grey rock is mine tailings from Ridgewater. The old adit east of
+      here.
+    speaker: actor.hallam
+    delivery:
+      intention: Identify the grave-spoil rock and point the party east to Ridgewater.
+      emotion: focus
+      intensity: restrained
+      direction: Certain, practical tradesman's identification.
+      addressee: The party showing him clue.tailings.
+    context: Follows opt.show_tailings on node.hallam (requires clue:clue.tailings).
+    source: story/fixture-hollowbeck.md; actor.hallam; node.hallam_reads.
+    review: {status: approved, digest: 2b06a42b802d6fccf71d1f2a44eb2b5251eac2d2c268c30f6a82d1016e98110a, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.hallam.opt.leave_read
+    kind: label
+    text: Leave
+    context: Dialogue choice on node.hallam_reads ending conversation after identifying the tailings.
+    source: story/fixture-hollowbeck.md; actor.hallam; node.hallam_reads; opt.leave_read.
+    review: {status: approved, digest: a77590be12d8afe3a1576ce34d5434c0b7b309e831137869de97700f0a9ca445, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.actor.wat.name
+    kind: label
+    text: Wat Gorney
+    context: Display name for Hollowbeck's cemetery caretaker staying at loc.tavern.
+    source: story/fixture-hollowbeck.md; actor.wat.name.
+    review: {status: approved, digest: a3abeb6bd4981ae9eeab3d7fe3c1ca0282b85e32bd6cbf6130ec05fb1069c3cc, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.wat.intro
+    kind: dialogue
+    text: >-
+      I saw them digging eleven nights ago. One of them was Merle Fenn, whom
+      I buried in the spring. I will not go back. Take the crypt key.
+    speaker: actor.wat
+    delivery:
+      intention: Recount the cemetery sighting, refuse to return, and offload the crypt key.
+      emotion: fear
+      intensity: moderate
+      direction: Shaken and stubborn; blunt stop before thrusting over the key.
+      addressee: The party questioning him in the tavern corner.
+    context: >-
+      Root dialogue node (node.wat) for actor.wat at loc.tavern; grants
+      know.gorney_sighting and item.crypt_key. Preserve eleven nights ago and Merle Fenn.
+    source: story/fixture-hollowbeck.md; actor.wat; node.wat.
+    review: {status: approved, digest: 9155aedb0d8edefe3a5d6140cab2c2ad69ccf51dbb785dae883aa9c6af418a36, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.wat.opt.take_key
+    kind: label
+    text: Take the crypt key
+    context: Dialogue choice on node.wat closing conversation after receiving the crypt key.
+    source: story/fixture-hollowbeck.md; actor.wat; node.wat; opt.take_key.
+    review: {status: approved, digest: e663b02a9a54149577d4c8081bafe6b73a9c755758469d4e7d227682f8345255, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.wat.opt.show_wat_rock
+    kind: label
+    text: Ask about the grey rock
+    context: Clue-gated choice (requires clue:clue.tailings) on node.wat leading to node.wat_rock.
+    source: story/fixture-hollowbeck.md; actor.wat; node.wat; opt.show_wat_rock.
+    review: {status: approved, digest: 755aaa78a38ac4bc0ac7bd7fdfe87042b3a3f3d6fec2be6782e4d6b6761561b3, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.wat.rock
+    kind: dialogue
+    text: That's the spoil from Ridgewater. East, up the spur.
+    speaker: actor.wat
+    delivery:
+      intention: Confirm the rock comes from the old Ridgewater mine and give directions.
+      emotion: unease
+      intensity: restrained
+      direction: Curt, reluctant nod toward the east road.
+      addressee: The party asking about clue.tailings.
+    context: Follows opt.show_wat_rock on node.wat (requires clue:clue.tailings).
+    source: story/fixture-hollowbeck.md; actor.wat; node.wat_rock.
+    review: {status: approved, digest: 9ba4f6aa2ca6030d3a2028a909b16fbf94957a3f8f37ddd27f488f46b229620b, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.wat.opt.leave_wat
+    kind: label
+    text: Leave
+    context: Dialogue choice on node.wat_rock ending conversation with Wat Gorney.
+    source: story/fixture-hollowbeck.md; actor.wat; node.wat_rock; opt.leave_wat.
+    review: {status: approved, digest: 07b2071f8e509cb7f577aaf5655b6da00b70cef6a5d6b01e32e9a9555a2c1e3d, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.wat.knowledge.gorney_sighting
+    kind: message
+    text: >-
+      He saw men digging in the cemetery eleven nights ago. One of them was Merle
+      Fenn, whom he buried in the spring.
+    speaker: narrator
+    delivery:
+      intention: Record Wat Gorney's eyewitness sighting of Merle Fenn in the cemetery.
+      emotion: tension
+      intensity: restrained
+      direction: Plain factual summary preserving eleven nights ago and spring burial.
+    context: >-
+      Knowledge entry (know.gorney_sighting) granted by node.wat; sets
+      flag.clue_gorney and reveals loc.desecrated_row on the map.
+    source: story/fixture-hollowbeck.md; actor.wat; know.gorney_sighting.
+    review: {status: approved, digest: b31a3c23f9323e58aee78cedbebb128eb47346c863f979f9055bb5d493736c8e, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.actor.tam.name
+    kind: label
+    text: Tam Vetch
+    context: Display name for Hallam Vetch's missing brother, captive in loc.m5 and tracked by obj.rescue.
+    source: story/fixture-hollowbeck.md; actor.tam.name.
+    review: {status: approved, digest: 8e7225a629975dbdf48cbb0a39d253cb82bea690444598c108e0db3b84462f0f, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.actor.sela.name
+    kind: label
+    text: Sela Corry
+    context: Display name for the fourteen-year-old villager captive in loc.m5 and tracked by obj.rescue.
+    source: story/fixture-hollowbeck.md; actor.sela.name.
+    review: {status: approved, digest: b48b09cbd3beb43e6777b56571bc9ec84790351f5c6ee1585c912bd9af43f280, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.actor.ned.name
+    kind: label
+    text: Ned
+    context: Display name for the drifter captive in loc.m5 and tracked by obj.rescue.
+    source: story/fixture-hollowbeck.md; actor.ned.name.
+    review: {status: approved, digest: 7c24a4fafaee75fad90ed203682850612a0973c5213885541be0c40411637cbf, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.actor.hessian.name
+    kind: label
+    text: The Hessian
+    context: Display name for the unnamed drifter captive in loc.m5 and tracked by obj.rescue.
+    source: story/fixture-hollowbeck.md; actor.hessian.name.
+    review: {status: approved, digest: ad167e9fda332ee56cefc764490709c71f50a6102de93e6755f20e4c9deb9a44, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.actor.vale.name
+    kind: label
+    text: Corrin Vale
+    context: Display name for the antagonist at loc.m7 (The Sealed Shaft).
+    source: story/fixture-hollowbeck.md; actor.vale.name.
+    review: {status: approved, digest: 321b4a547e57d83423591d9bef7b7f4654041a990a7a10660d9db55139fd87ed, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.vale.offer
+    kind: dialogue
+    text: >-
+      Take the living and leave. I will finish the door. I have no interest
+      in your village.
+    speaker: actor.vale
+    delivery:
+      intention: Offer a genuine bargain—release of the living captives in exchange for leaving him the door.
+      emotion: calm
+      intensity: restrained
+      direction: Cool, unhurried, and entirely matter-of-fact; no taunt.
+      addressee: The party confronting him in The Sealed Shaft.
+    context: >-
+      Root dialogue node (node.vale_offer) for actor.vale at loc.m7. Offer is
+      genuine; opt.accept_terms ends the encounter with outcome.bargain.
+    source: story/fixture-hollowbeck.md; actor.vale; node.vale_offer.
+    review: {status: approved, digest: 0b70c875884f34a7d36f887b2345b52383b757d299af973570039f2d7619f41a, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.vale.opt.accept_terms
+    kind: label
+    text: Accept his terms
+    context: Dialogue choice on node.vale_offer setting flag.vale_bargain and ending encounter.vale with outcome.bargain.
+    source: story/fixture-hollowbeck.md; actor.vale; node.vale_offer; opt.accept_terms.
+    review: {status: approved, digest: f7b1904ef4cb463003ad7a70175f59f365b7617398df94d856f4121467219d69, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.vale.opt.refuse
+    kind: label
+    text: Refuse
+    context: Dialogue choice on node.vale_offer that initiates combat with encounter.vale.
+    source: story/fixture-hollowbeck.md; actor.vale; node.vale_offer; opt.refuse.
+    review: {status: approved, digest: 3de3e36a9b221fc414b087d52c87368927284f48e929a66f31f78d38c8dc61af, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.vale.opt.ask_about_door
+    kind: label
+    text: Ask what is behind the door
+    context: Dialogue choice on node.vale_offer leading to node.vale_ignorant.
+    source: story/fixture-hollowbeck.md; actor.vale; node.vale_offer; opt.ask_about_door.
+    review: {status: approved, digest: f641d7563c87350854a1544d14a25f48422b9a23a959eb809fe56b719e4d17bc, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.vale.opt.name_the_dead
+    kind: label
+    text: Name Merle Fenn
+    context: "Knowledge-gated choice (requires_knowledge: know.merle_fenn) on node.vale_offer leading to node.vale_unmoved."
+    source: story/fixture-hollowbeck.md; actor.vale; node.vale_offer; opt.name_the_dead.
+    review: {status: approved, digest: 3df0f4e80a37f54b4b6601cfb4360f61f5e8ab6192a5b770cd4cb246c552e909, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.vale.ignorant
+    kind: dialogue
+    text: I do not know what is behind it. It is mine by inheritance.
+    speaker: actor.vale
+    delivery:
+      intention: Admit ignorance of what lies behind the door while asserting his claim to it.
+      emotion: calm
+      intensity: restrained
+      direction: Level, unbothered certainty; treats inheritance as a settled fact.
+      addressee: The party asking about the stone door.
+    context: Follows opt.ask_about_door on node.vale_offer; returns to node.vale_offer via opt.back_vale.
+    source: story/fixture-hollowbeck.md; actor.vale; node.vale_ignorant.
+    review: {status: approved, digest: 8bc1f4e11d726abaaf746bb9ab5287a71ca988e6db3c50c42e5c25ab5bed28cc, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.vale.opt.back_vale
+    kind: label
+    text: Back
+    context: Dialogue choice on node.vale_ignorant returning to node.vale_offer.
+    source: story/fixture-hollowbeck.md; actor.vale; node.vale_ignorant; opt.back_vale.
+    review: {status: approved, digest: 8760440703fd38080ff64ea95d0d74cbca479952b8a35221b46690c017acae34, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.vale.unmoved
+    kind: dialogue
+    text: Naming the dead does not move him. The offer stands.
+    speaker: actor.vale
+    delivery:
+      intention: Convey Vale's complete indifference to Merle Fenn's name while keeping the bargain open.
+      emotion: detachment
+      intensity: restrained
+      direction: Flat, still response beat; preserves authored third-person phrasing verbatim.
+      addressee: The party naming Merle Fenn.
+    context: >-
+      Follows knowledge-gated opt.name_the_dead (requires know.merle_fenn) on
+      node.vale_offer; returns to node.vale_offer via opt.back_unmoved.
+    source: story/fixture-hollowbeck.md; actor.vale; node.vale_unmoved.
+    review: {status: approved, digest: d1e6c34d26f59f75ca90f52876d5fa78ab658254bb94a0a5de312503fc20503a, record: docs/writing/hollowbeck-actors-migration.md}
+  - id: hb.vale.opt.back_unmoved
+    kind: label
+    text: Back
+    context: Dialogue choice on node.vale_unmoved returning to node.vale_offer.
+    source: story/fixture-hollowbeck.md; actor.vale; node.vale_unmoved; opt.back_unmoved.
+    review: {status: approved, digest: 0511a41b27c88c433445eada61c6f6b6490eb1f63a02cb5b29f397e6ada9e382, record: docs/writing/hollowbeck-actors-migration.md}

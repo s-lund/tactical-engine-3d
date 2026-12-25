@@ -1,0 +1,567 @@
+{
+  "format": "blackmarsh-botanical-v8-bounded-import-evaluation",
+  "schema_version": 1,
+  "date": "2026-10-31",
+  "evaluator": "/root/botanical_v8_evaluation",
+  "base_commit": "743b8e1fec1dbe14f4f5004d51d0ab4a25029428",
+  "procedure": "procedure-v8.json",
+  "candidate_schema_version": 8,
+  "guidance_revision": 8,
+  "source_count": 41,
+  "gate": "rejected",
+  "gate_reason": "All five must pass; unchanged run-05 fails six strict lowercase language-ID checks.",
+  "schema_exit": 0,
+  "static_exits": [
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "attempted_composition_exits": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "runs": [
+    {
+      "run": "run-01",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "bytes": 213792,
+          "sha256_raw": "b3198c2163c723d6582bdc67f397a81db9b9516cdb22d8186162b4819f3159d6"
+        },
+        "generation-report.md": {
+          "bytes": 8681,
+          "sha256_raw": "15b27cadf71fb08f4ed4ee32b5053aebd97308fc948a4c50621850674072e014"
+        }
+      },
+      "literal_provenance": {
+        "exact": true,
+        "rows": 41,
+        "includes_ids_paths_digests_order": true
+      },
+      "static_exit": 0,
+      "composition_exit": 0,
+      "composition_status": "passed_actual_full_candidate8",
+      "composition": [
+        {
+          "stage": "genuine_dependencies",
+          "packages": [
+            {
+              "id": "blackmarsh_opening",
+              "version": 1,
+              "fingerprint": "1020bfba221677ff1d5b917548e04fb9f6e5ff0de95958276a0a8cce2e12a9c8"
+            },
+            {
+              "id": "blackmarsh_undercastle",
+              "version": 3,
+              "fingerprint": "165e7fe53ffe9f8d2c44f7d3a34083dd8b790b4f3dfa5280a5ba3771a055b996"
+            },
+            {
+              "id": "blackmarsh_undercastle_l2",
+              "version": 1,
+              "fingerprint": "74b2f35853a4b9b4f92c2ae72e67baa4fd0a36f675472759f07f06f89f19ce75"
+            }
+          ]
+        },
+        {
+          "result": "genuine_full_candidate8_composition_pass",
+          "candidate_fingerprint": "235a73cc0d7b2056faaef24f4b09d26852d9f8f846f02f596837fe0d977426ba",
+          "candidate_id": "blackmarsh_botanical",
+          "candidate_version": 1,
+          "catalog_id": "blackmarsh_botanical",
+          "catalog_assets": 206,
+          "catalog_profiles": 8,
+          "program_type": "Program"
+        }
+      ],
+      "full_source_semantic_review": "not_completed_not_certified",
+      "accepted": false,
+      "rejection_paths": []
+    },
+    {
+      "run": "run-02",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "bytes": 210813,
+          "sha256_raw": "cd19535c6f60c21e59ef0f84824cd3f1a77e9681c572312e4c1207d1fd3466e1"
+        },
+        "generation-report.md": {
+          "bytes": 7966,
+          "sha256_raw": "410038ab87cc96ad798ed1f639a9837f3930250eb8bf62b28b9fab4907e8972c"
+        }
+      },
+      "literal_provenance": {
+        "exact": true,
+        "rows": 41,
+        "includes_ids_paths_digests_order": true
+      },
+      "static_exit": 0,
+      "composition_exit": 0,
+      "composition_status": "passed_actual_full_candidate8",
+      "composition": [
+        {
+          "stage": "genuine_dependencies",
+          "packages": [
+            {
+              "id": "blackmarsh_opening",
+              "version": 1,
+              "fingerprint": "1020bfba221677ff1d5b917548e04fb9f6e5ff0de95958276a0a8cce2e12a9c8"
+            },
+            {
+              "id": "blackmarsh_undercastle",
+              "version": 3,
+              "fingerprint": "165e7fe53ffe9f8d2c44f7d3a34083dd8b790b4f3dfa5280a5ba3771a055b996"
+            },
+            {
+              "id": "blackmarsh_undercastle_l2",
+              "version": 1,
+              "fingerprint": "74b2f35853a4b9b4f92c2ae72e67baa4fd0a36f675472759f07f06f89f19ce75"
+            }
+          ]
+        },
+        {
+          "result": "genuine_full_candidate8_composition_pass",
+          "candidate_fingerprint": "7596953c4e34b320cd34bc0d5cdd72939347783f7e7aaf1aa3c1366e63244566",
+          "candidate_id": "blackmarsh_botanical",
+          "candidate_version": 1,
+          "catalog_id": "blackmarsh_botanical",
+          "catalog_assets": 206,
+          "catalog_profiles": 8,
+          "program_type": "Program"
+        }
+      ],
+      "full_source_semantic_review": "not_completed_not_certified",
+      "accepted": false,
+      "rejection_paths": []
+    },
+    {
+      "run": "run-03",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "bytes": 205984,
+          "sha256_raw": "d60bd1fc7060eabc9a679486526b2cc273e90989b7679407e10b8089a88e87d2"
+        },
+        "generation-report.md": {
+          "bytes": 7414,
+          "sha256_raw": "90134989c4e4a581fa0b5fd139e3226c0e86f759fbda1f46b293d894af6d43b9"
+        }
+      },
+      "literal_provenance": {
+        "exact": true,
+        "rows": 41,
+        "includes_ids_paths_digests_order": true
+      },
+      "static_exit": 0,
+      "composition_exit": 0,
+      "composition_status": "passed_actual_full_candidate8",
+      "composition": [
+        {
+          "stage": "genuine_dependencies",
+          "packages": [
+            {
+              "id": "blackmarsh_opening",
+              "version": 1,
+              "fingerprint": "1020bfba221677ff1d5b917548e04fb9f6e5ff0de95958276a0a8cce2e12a9c8"
+            },
+            {
+              "id": "blackmarsh_undercastle",
+              "version": 3,
+              "fingerprint": "165e7fe53ffe9f8d2c44f7d3a34083dd8b790b4f3dfa5280a5ba3771a055b996"
+            },
+            {
+              "id": "blackmarsh_undercastle_l2",
+              "version": 1,
+              "fingerprint": "74b2f35853a4b9b4f92c2ae72e67baa4fd0a36f675472759f07f06f89f19ce75"
+            }
+          ]
+        },
+        {
+          "result": "genuine_full_candidate8_composition_pass",
+          "candidate_fingerprint": "d738995647cc781e798aa8bf41d22d6786f21d14ca0c632cce47b5722c90671e",
+          "candidate_id": "blackmarsh_botanical",
+          "candidate_version": 1,
+          "catalog_id": "blackmarsh_botanical",
+          "catalog_assets": 206,
+          "catalog_profiles": 8,
+          "program_type": "Program"
+        }
+      ],
+      "full_source_semantic_review": "not_completed_not_certified",
+      "accepted": false,
+      "rejection_paths": []
+    },
+    {
+      "run": "run-04",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "bytes": 211701,
+          "sha256_raw": "aa2b043ed4c4038f821c125519d0bfc40e8c3370b303771130281828d7a07f29"
+        },
+        "generation-report.md": {
+          "bytes": 8187,
+          "sha256_raw": "7792d36931508cc373a043b1bdd171cf290731419b36f6b67a67a81c235c1740"
+        }
+      },
+      "literal_provenance": {
+        "exact": true,
+        "rows": 41,
+        "includes_ids_paths_digests_order": true
+      },
+      "static_exit": 0,
+      "composition_exit": 0,
+      "composition_status": "passed_actual_full_candidate8",
+      "composition": [
+        {
+          "stage": "genuine_dependencies",
+          "packages": [
+            {
+              "id": "blackmarsh_opening",
+              "version": 1,
+              "fingerprint": "1020bfba221677ff1d5b917548e04fb9f6e5ff0de95958276a0a8cce2e12a9c8"
+            },
+            {
+              "id": "blackmarsh_undercastle",
+              "version": 3,
+              "fingerprint": "165e7fe53ffe9f8d2c44f7d3a34083dd8b790b4f3dfa5280a5ba3771a055b996"
+            },
+            {
+              "id": "blackmarsh_undercastle_l2",
+              "version": 1,
+              "fingerprint": "74b2f35853a4b9b4f92c2ae72e67baa4fd0a36f675472759f07f06f89f19ce75"
+            }
+          ]
+        },
+        {
+          "result": "genuine_full_candidate8_composition_pass",
+          "candidate_fingerprint": "49cce703c1ec9bb8e655de48bb370b6e738c6def5229da7ddbb6bd4963b84bfe",
+          "candidate_id": "blackmarsh_botanical",
+          "candidate_version": 1,
+          "catalog_id": "blackmarsh_botanical",
+          "catalog_assets": 206,
+          "catalog_profiles": 8,
+          "program_type": "Program"
+        }
+      ],
+      "full_source_semantic_review": "not_completed_not_certified",
+      "accepted": false,
+      "rejection_paths": []
+    },
+    {
+      "run": "run-05",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "bytes": 412443,
+          "sha256_raw": "aea81c0157efb9b5d09ccbacf830152aa7a7448c67451859ab33987105de0eda"
+        },
+        "generation-report.md": {
+          "bytes": 7553,
+          "sha256_raw": "612ddb3123da1123135191099c2fc8fab9f2f799d40416c944883e5bf523731c"
+        }
+      },
+      "literal_provenance": {
+        "exact": true,
+        "rows": 41,
+        "includes_ids_paths_digests_order": true
+      },
+      "static_exit": 1,
+      "composition_exit": null,
+      "composition_status": "not_attempted_static_rejection",
+      "composition": null,
+      "full_source_semantic_review": "not_completed_not_certified",
+      "accepted": false,
+      "rejection_paths": [
+        "$.encounters[1].combatants[0].second_language",
+        "$.encounters[1].combatants[1].second_language",
+        "$.encounters[2].combatants[0].second_language",
+        "$.encounters[2].combatants[1].second_language",
+        "$.encounters[3].combatants[0].second_language",
+        "$.encounters[3].combatants[1].second_language"
+      ]
+    }
+  ],
+  "actual_commands": [
+    {
+      "label": "schema",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "schema",
+        "--check"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 2.422000000020489,
+      "stdout": {
+        "bytes": 56,
+        "sha256_raw": "31b3a4872d4b0ca66409a8a644ec4d35fff728ff0c00cf928182a7affa112aff"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "static-run-01",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v8/trials/procedure-v8/run-01/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v8/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v8/validator-contract.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 3.7810000001918525,
+      "stdout": {
+        "bytes": 313,
+        "sha256_raw": "a2b08eabea1bdfb57c40d9f12e621c34748ebd98059751213a10fa15ab2e3857"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "static-run-02",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v8/trials/procedure-v8/run-02/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v8/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v8/validator-contract.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 3.75,
+      "stdout": {
+        "bytes": 313,
+        "sha256_raw": "a2b08eabea1bdfb57c40d9f12e621c34748ebd98059751213a10fa15ab2e3857"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "static-run-03",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v8/trials/procedure-v8/run-03/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v8/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v8/validator-contract.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 3.5469999997876585,
+      "stdout": {
+        "bytes": 313,
+        "sha256_raw": "a2b08eabea1bdfb57c40d9f12e621c34748ebd98059751213a10fa15ab2e3857"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "static-run-04",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v8/trials/procedure-v8/run-04/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v8/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v8/validator-contract.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 3.375,
+      "stdout": {
+        "bytes": 313,
+        "sha256_raw": "a2b08eabea1bdfb57c40d9f12e621c34748ebd98059751213a10fa15ab2e3857"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "static-run-05",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v8/trials/procedure-v8/run-05/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v8/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v8/validator-contract.json"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 2.797000000020489,
+      "stdout": {
+        "bytes": 0,
+        "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1624,
+        "sha256_raw": "3cba76d8900c41cd2b04bfeb9443f5963f1aa51542c0f4446d12d342c747b1a6"
+      }
+    },
+    {
+      "label": "compose-run-01",
+      "argv": [
+        "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\big10\\projects\\tactical-engine\\tmp\\blackmarsh-parallel\\botanical-v8-evaluation\\tmp\\v8-evaluation\\compose_actual_v1.py",
+        "docs/adventures/blackmarsh/imports/botanical-v8/trials/procedure-v8/run-01/candidate.yaml",
+        "C:\\Users\\big10\\projects\\tactical-engine\\tmp\\blackmarsh-parallel\\botanical-v8-evaluation\\tmp\\v8-evaluation\\compose-run-01.observations.private.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 8.593000000109896,
+      "stdout": {
+        "bytes": 765,
+        "sha256_raw": "c4393b0715d24e9bd32da2101ff18e1273aae4e3733adbe61ad06a7abbde1f5d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compose-run-02",
+      "argv": [
+        "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\big10\\projects\\tactical-engine\\tmp\\blackmarsh-parallel\\botanical-v8-evaluation\\tmp\\v8-evaluation\\compose_actual_v1.py",
+        "docs/adventures/blackmarsh/imports/botanical-v8/trials/procedure-v8/run-02/candidate.yaml",
+        "C:\\Users\\big10\\projects\\tactical-engine\\tmp\\blackmarsh-parallel\\botanical-v8-evaluation\\tmp\\v8-evaluation\\compose-run-02.observations.private.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 7.813000000081956,
+      "stdout": {
+        "bytes": 765,
+        "sha256_raw": "1994292dc7c2b2e37583e3e8cebcc1a6308a40d3a15080b4d53186eee0cd9e1d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compose-run-03",
+      "argv": [
+        "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\big10\\projects\\tactical-engine\\tmp\\blackmarsh-parallel\\botanical-v8-evaluation\\tmp\\v8-evaluation\\compose_actual_v1.py",
+        "docs/adventures/blackmarsh/imports/botanical-v8/trials/procedure-v8/run-03/candidate.yaml",
+        "C:\\Users\\big10\\projects\\tactical-engine\\tmp\\blackmarsh-parallel\\botanical-v8-evaluation\\tmp\\v8-evaluation\\compose-run-03.observations.private.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 7.813000000081956,
+      "stdout": {
+        "bytes": 765,
+        "sha256_raw": "941c5f239ec12afc1140fcc17a03d2c25a11647bf29120529e903575f24d9d87"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compose-run-04",
+      "argv": [
+        "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\big10\\projects\\tactical-engine\\tmp\\blackmarsh-parallel\\botanical-v8-evaluation\\tmp\\v8-evaluation\\compose_actual_v1.py",
+        "docs/adventures/blackmarsh/imports/botanical-v8/trials/procedure-v8/run-04/candidate.yaml",
+        "C:\\Users\\big10\\projects\\tactical-engine\\tmp\\blackmarsh-parallel\\botanical-v8-evaluation\\tmp\\v8-evaluation\\compose-run-04.observations.private.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 7.327999999979511,
+      "stdout": {
+        "bytes": 765,
+        "sha256_raw": "576ac3347ff80694b5c110e74eb0be7e4fd5dbd35ad1a7eb22fc4ea9d17e4b96"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "semantic_review": {
+    "status": "incomplete_not_certified",
+    "reason": "Root authorized terminating exhaustive all-family mapping after decisive actual strict contract rejection.",
+    "completed": [
+      "literal ordered 41-row InputSource identity/path/LF-digest comparison for each raw candidate",
+      "raw report review with self-report versus independently observed metadata distinguished",
+      "exact Candidate8 second_language schema and six native validation errors"
+    ],
+    "not_completed": [
+      "full independent Source/withheld-expectation family mapping",
+      "full control-flow/ordered-effect/actor/once-only fidelity review"
+    ]
+  },
+  "preservation": {
+    "all_five_raw_pairs_and_actual_generation_records_preserved_before_evaluation": true,
+    "originals_and_literal_evaluator_copies_unchanged": true,
+    "input_count": 598,
+    "changed_inputs": 0,
+    "validators_schema_sources_and_withheld_expectations_changed": false,
+    "repairs_or_retries": false
+  },
+  "runtime_admission": false,
+  "registration": false,
+  "gameplay_tests": false,
+  "browser": false,
+  "persistence": false,
+  "earned_player_acceptance": false,
+  "actions": {
+    "status": "waived_disabled_by_user",
+    "run_url": null
+  },
+  "new_pr": false
+}

@@ -1,0 +1,3320 @@
+{
+  "schema_version": 1,
+  "gear_followup": {"checkpoint":{"revision":60,"heroes":[{"name":"Ada","armor":"chain_mail","sets":[{"main_hand":"greatsword","off_hand":null},{"main_hand":null,"off_hand":null}],"active_set":0,"ac":17,"carried":[{"id":"chain_mail","name":"Chain Mail","qty":1},{"id":"greatsword","name":"Greatsword","qty":1},{"id":"flail","name":"Flail","qty":1},{"id":"javelin","name":"Javelin","qty":1},{"id":"dungeoneers_pack","name":"Dungeoneer's Pack","qty":1},{"id":"spear","name":"Spear","qty":1},{"id":"shortbow","name":"Shortbow","qty":1},{"id":"arrows","name":"Arrows","qty":1},{"id":"gaming_set","name":"Gaming Set","qty":1},{"id":"healers_kit","name":"Healer's Kit","qty":1},{"id":"quiver","name":"Quiver","qty":1},{"id":"travelers_clothes","name":"Traveler's Clothes","qty":1}]},{"name":"Ember","armor":null,"sets":[{"main_hand":"torch","off_hand":null},{"main_hand":null,"off_hand":null}],"active_set":0,"ac":12,"carried":[{"id":"spear","name":"Spear","qty":1},{"id":"dagger","name":"Dagger","qty":1},{"id":"arcane_focus","name":"Arcane Focus","qty":1},{"id":"dagger","name":"Dagger","qty":1},{"id":"dagger","name":"Dagger","qty":1},{"id":"thieves_tools","name":"Thieves' Tools","qty":1},{"id":"crowbar","name":"Crowbar","qty":1},{"id":"pouch","name":"Pouch","qty":1},{"id":"travelers_clothes","name":"Traveler's Clothes","qty":1},{"id":"torch","name":"Torch","qty":10},{"id":"oil","name":"Oil","qty":2},{"id":"tinderbox","name":"Tinderbox","qty":1},{"id":"dungeoneers_pack_remainder","name":"Dungeoneer's Pack (remaining contents)","qty":1}]},{"name":"Dawn","armor":"chain_shirt","sets":[{"main_hand":"mace","off_hand":"shield"},{"main_hand":null,"off_hand":null}],"active_set":0,"ac":17,"carried":[{"id":"chain_shirt","name":"Chain Shirt","qty":1},{"id":"shield","name":"Shield","qty":1},{"id":"mace","name":"Mace","qty":1},{"id":"holy_symbol","name":"Holy Symbol","qty":1},{"id":"priests_pack","name":"Priest's Pack","qty":1},{"id":"spear","name":"Spear","qty":1},{"id":"shortbow","name":"Shortbow","qty":1},{"id":"arrows","name":"Arrows","qty":1},{"id":"gaming_set","name":"Gaming Set","qty":1},{"id":"healers_kit","name":"Healer's Kit","qty":1},{"id":"quiver","name":"Quiver","qty":1},{"id":"travelers_clothes","name":"Traveler's Clothes","qty":1}]},{"name":"Shade","armor":"studded_leather","sets":[{"main_hand":"shortsword","off_hand":null},{"main_hand":"longbow","off_hand":null}],"active_set":1,"ac":15,"carried":[{"id":"leather","name":"Leather Armor","qty":1},{"id":"shortsword","name":"Shortsword","qty":1},{"id":"dagger","name":"Dagger","qty":1},{"id":"longbow","name":"Longbow","qty":1},{"id":"thieves_tools","name":"Thieves' Tools","qty":1},{"id":"burglars_pack","name":"Burglar's Pack","qty":1},{"id":"dagger","name":"Dagger","qty":1},{"id":"dagger","name":"Dagger","qty":1},{"id":"thieves_tools","name":"Thieves' Tools","qty":1},{"id":"crowbar","name":"Crowbar","qty":1},{"id":"pouch","name":"Pouch","qty":1},{"id":"travelers_clothes","name":"Traveler's Clothes","qty":1},{"id":"studded_leather","name":"Studded Leather Armor","qty":1}]}],"money":95,"xp":[350,350,350,350]},"reload_equal":true},
+  "notice": "This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "date": "2026-09-26",
+  "milestone": "BM08",
+  "base_commit": "d7e317eb17b7dcf677c2f3ac65d5f08c640bf313",
+  "verification": {
+    "command": "uv --cache-dir tmp/uv-cache run --project engine-backend --locked python scripts/verify.py",
+    "log": "tmp/bm08-verify-final.log",
+    "result": "passed",
+    "backend_passed": 1475,
+    "backend_skipped": 3,
+    "image_decodes": 842,
+    "final_ui_followup": "TypeScript and changed-file zero-warning lint passed after Load game/combat log fixes",
+    "hosted_ci": "Not run for unpublished BM08"
+  },
+  "provenance": {
+    "browser": "Official Playwright MCP",
+    "frontend": "http://127.0.0.1:3038",
+    "backend": "http://127.0.0.1:8038",
+    "data": "Disposable QA data; no gameplay state mutations outside ordinary UI",
+    "builds": "docs/focused-party-builds.json",
+    "entry_level": 1,
+    "raw_local_files": [
+      "tmp/bm08-browser-evidence.json",
+      "tmp/bm08-legacy-evidence.json"
+    ],
+    "raw_campaign_response_count": 239,
+    "raw_combat_action_count": 25,
+    "raw_legacy_response_count": 63,
+    "raw_legacy_combat_actions": 35
+  },
+  "created_heroes": [
+    {
+      "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+      "name": "Ada",
+      "class": "fighter",
+      "level": 1,
+      "hp": 12,
+      "skills": [
+        "athletics",
+        "intimidation",
+        "perception",
+        "survival"
+      ],
+      "spell_selection": {
+        "cantrips": [],
+        "prepared": [],
+        "spellbook": [],
+        "savant": [],
+        "land": [],
+        "warrior_cantrips": []
+      },
+      "mastery_weapons": [
+        "greatsword",
+        "javelin",
+        "shortbow"
+      ]
+    },
+    {
+      "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+      "name": "Ember",
+      "class": "sorcerer",
+      "level": 1,
+      "hp": 9,
+      "skills": [
+        "sleight_of_hand",
+        "stealth",
+        "arcana",
+        "persuasion",
+        "perception"
+      ],
+      "spell_selection": {
+        "cantrips": [
+          "fire_bolt",
+          "ray_of_frost",
+          "shocking_grasp",
+          "sorcerous_burst"
+        ],
+        "prepared": [
+          "magic_missile",
+          "shield"
+        ],
+        "spellbook": [],
+        "savant": [],
+        "land": [],
+        "warrior_cantrips": []
+      },
+      "mastery_weapons": []
+    },
+    {
+      "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+      "name": "Dawn",
+      "class": "cleric",
+      "level": 1,
+      "hp": 10,
+      "skills": [
+        "athletics",
+        "intimidation",
+        "insight",
+        "religion",
+        "perception"
+      ],
+      "spell_selection": {
+        "cantrips": [
+          "guidance",
+          "sacred_flame",
+          "spare_the_dying"
+        ],
+        "prepared": [
+          "bless",
+          "cure_wounds",
+          "healing_word",
+          "guiding_bolt"
+        ],
+        "spellbook": [],
+        "savant": [],
+        "land": [],
+        "warrior_cantrips": []
+      },
+      "mastery_weapons": []
+    },
+    {
+      "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+      "name": "Shade",
+      "class": "rogue",
+      "level": 1,
+      "hp": 10,
+      "skills": [
+        "sleight_of_hand",
+        "stealth",
+        "acrobatics",
+        "investigation",
+        "insight",
+        "deception",
+        "perception"
+      ],
+      "spell_selection": {
+        "cantrips": [],
+        "prepared": [],
+        "spellbook": [],
+        "savant": [],
+        "land": [],
+        "warrior_cantrips": []
+      },
+      "mastery_weapons": [
+        "shortsword",
+        "dagger"
+      ]
+    }
+  ],
+  "peaceful": {
+    "settlement": {
+      "surveyGp": 87,
+      "finalGp": 95,
+      "xp": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "quests": [
+        {
+          "id": "quest.bm.survey",
+          "status": "full"
+        },
+        {
+          "id": "quest.bm.supplies",
+          "status": "returned"
+        }
+      ],
+      "sources": []
+    },
+    "lit_store_restart": {
+      "beforeRevision": 33,
+      "afterRevision": 33,
+      "equality": {
+        "id": true,
+        "party_id": true,
+        "revision": true,
+        "view": true,
+        "party": true,
+        "sources": true,
+        "caches": true,
+        "rest": true,
+        "equipment": true,
+        "advancement": true
+      }
+    },
+    "after_earned_advancement": {
+      "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+      "revision": 47,
+      "location": "loc.bm.temple",
+      "mode": "explore",
+      "clock": 14683,
+      "gp": 95,
+      "quests": [
+        {
+          "id": "quest.bm.survey",
+          "status": "full",
+          "terminal": true,
+          "progress": [
+            {
+              "id": "exterior",
+              "text": {
+                "id": "bm.name.landing",
+                "text": "Lighthouse landing"
+              },
+              "done": true
+            },
+            {
+              "id": "beacon",
+              "text": {
+                "id": "bm.name.beacon",
+                "text": "Beacon room"
+              },
+              "done": true
+            },
+            {
+              "id": "lower",
+              "text": {
+                "id": "bm.name.lower",
+                "text": "Lower vestibule"
+              },
+              "done": true
+            }
+          ]
+        },
+        {
+          "id": "quest.bm.supplies",
+          "status": "returned",
+          "terminal": true,
+          "progress": [
+            {
+              "id": "delivered",
+              "text": {
+                "id": "bm.objective.supplies",
+                "text": "Bring the marked repair bundle to Mara at the temple."
+              },
+              "done": true
+            }
+          ]
+        }
+      ],
+      "heroes": [
+        {
+          "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+          "name": "Ada",
+          "class": "fighter",
+          "level": 2,
+          "xp": 350,
+          "hp": 20,
+          "hp_max": 20,
+          "conditions": [],
+          "slots_1": 0,
+          "slots_1_max": 0,
+          "feature_uses": {
+            "second_wind": 2,
+            "action_surge": 1
+          },
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [],
+            "prepared": [],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "chain_mail",
+            "shield": false,
+            "weapon": "greatsword",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "greatsword",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "chain_mail",
+              "name": "Chain Mail",
+              "qty": 1
+            },
+            {
+              "id": "greatsword",
+              "name": "Greatsword",
+              "qty": 1
+            },
+            {
+              "id": "flail",
+              "name": "Flail",
+              "qty": 1
+            },
+            {
+              "id": "javelin",
+              "name": "Javelin",
+              "qty": 1
+            },
+            {
+              "id": "dungeoneers_pack",
+              "name": "Dungeoneer's Pack",
+              "qty": 1
+            },
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "qty": 1
+            },
+            {
+              "id": "arrows",
+              "name": "Arrows",
+              "qty": 1
+            },
+            {
+              "id": "gaming_set",
+              "name": "Gaming Set",
+              "qty": 1
+            },
+            {
+              "id": "healers_kit",
+              "name": "Healer's Kit",
+              "qty": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            },
+            {
+              "id": "studded_leather",
+              "name": "Studded Leather Armor",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        },
+        {
+          "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+          "name": "Ember",
+          "class": "sorcerer",
+          "level": 2,
+          "xp": 350,
+          "hp": 16,
+          "hp_max": 16,
+          "conditions": [],
+          "slots_1": 3,
+          "slots_1_max": 3,
+          "feature_uses": {
+            "innate_sorcery": 2,
+            "sorcery_points": 2
+          },
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [
+              "fire_bolt",
+              "ray_of_frost",
+              "shocking_grasp",
+              "sorcerous_burst"
+            ],
+            "prepared": [
+              "magic_missile",
+              "shield",
+              "mage_armor",
+              "burning_hands"
+            ],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [
+            "empowered",
+            "quickened"
+          ],
+          "equipped": {
+            "armor": null,
+            "shield": false,
+            "weapon": "torch",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "torch",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "arcane_focus",
+              "name": "Arcane Focus",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "qty": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            },
+            {
+              "id": "torch",
+              "name": "Torch",
+              "qty": 10
+            },
+            {
+              "id": "oil",
+              "name": "Oil",
+              "qty": 2
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "qty": 1
+            },
+            {
+              "id": "dungeoneers_pack_remainder",
+              "name": "Dungeoneer's Pack (remaining contents)",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true,
+            "fuel": {
+              "torch": 589
+            }
+          }
+        },
+        {
+          "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+          "name": "Dawn",
+          "class": "cleric",
+          "level": 2,
+          "xp": 350,
+          "hp": 17,
+          "hp_max": 17,
+          "conditions": [],
+          "slots_1": 3,
+          "slots_1_max": 3,
+          "feature_uses": {
+            "channel_divinity": 2
+          },
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [
+              "guidance",
+              "sacred_flame",
+              "spare_the_dying"
+            ],
+            "prepared": [
+              "bless",
+              "cure_wounds",
+              "healing_word",
+              "guiding_bolt",
+              "shield_of_faith"
+            ],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "chain_shirt",
+            "shield": true,
+            "weapon": "mace",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "mace",
+                "off_hand": "shield"
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "chain_shirt",
+              "name": "Chain Shirt",
+              "qty": 1
+            },
+            {
+              "id": "shield",
+              "name": "Shield",
+              "qty": 1
+            },
+            {
+              "id": "mace",
+              "name": "Mace",
+              "qty": 1
+            },
+            {
+              "id": "holy_symbol",
+              "name": "Holy Symbol",
+              "qty": 1
+            },
+            {
+              "id": "priests_pack",
+              "name": "Priest's Pack",
+              "qty": 1
+            },
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "qty": 1
+            },
+            {
+              "id": "arrows",
+              "name": "Arrows",
+              "qty": 1
+            },
+            {
+              "id": "gaming_set",
+              "name": "Gaming Set",
+              "qty": 1
+            },
+            {
+              "id": "healers_kit",
+              "name": "Healer's Kit",
+              "qty": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        },
+        {
+          "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+          "name": "Shade",
+          "class": "rogue",
+          "level": 2,
+          "xp": 350,
+          "hp": 17,
+          "hp_max": 17,
+          "conditions": [],
+          "slots_1": 0,
+          "slots_1_max": 0,
+          "feature_uses": {},
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [],
+            "prepared": [],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "leather",
+            "shield": false,
+            "weapon": "shortsword",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "shortsword",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "leather",
+              "name": "Leather Armor",
+              "qty": 1
+            },
+            {
+              "id": "shortsword",
+              "name": "Shortsword",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "longbow",
+              "name": "Longbow",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "burglars_pack",
+              "name": "Burglar's Pack",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "qty": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        }
+      ],
+      "sources": [],
+      "caches": [],
+      "salvage": [],
+      "rest": {
+        "available": true,
+        "short_rest_heroes": [],
+        "long_rest_gp": 0,
+        "last_rest_round": null,
+        "wait_rounds": 0
+      }
+    },
+    "after_short_rest_and_revisit": {
+      "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+      "revision": 55,
+      "location": "loc.bm.store",
+      "mode": "explore",
+      "clock": 22523,
+      "gp": 95,
+      "quests": [
+        {
+          "id": "quest.bm.survey",
+          "status": "full",
+          "terminal": true,
+          "progress": [
+            {
+              "id": "exterior",
+              "text": {
+                "id": "bm.name.landing",
+                "text": "Lighthouse landing"
+              },
+              "done": true
+            },
+            {
+              "id": "beacon",
+              "text": {
+                "id": "bm.name.beacon",
+                "text": "Beacon room"
+              },
+              "done": true
+            },
+            {
+              "id": "lower",
+              "text": {
+                "id": "bm.name.lower",
+                "text": "Lower vestibule"
+              },
+              "done": true
+            }
+          ]
+        },
+        {
+          "id": "quest.bm.supplies",
+          "status": "returned",
+          "terminal": true,
+          "progress": [
+            {
+              "id": "delivered",
+              "text": {
+                "id": "bm.objective.supplies",
+                "text": "Bring the marked repair bundle to Mara at the temple."
+              },
+              "done": true
+            }
+          ]
+        }
+      ],
+      "heroes": [
+        {
+          "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+          "name": "Ada",
+          "class": "fighter",
+          "level": 2,
+          "xp": 350,
+          "hp": 20,
+          "hp_max": 20,
+          "conditions": [],
+          "slots_1": 0,
+          "slots_1_max": 0,
+          "feature_uses": {
+            "second_wind": 2,
+            "action_surge": 1
+          },
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [],
+            "prepared": [],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "chain_mail",
+            "shield": false,
+            "weapon": "greatsword",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "greatsword",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "chain_mail",
+              "name": "Chain Mail",
+              "qty": 1
+            },
+            {
+              "id": "greatsword",
+              "name": "Greatsword",
+              "qty": 1
+            },
+            {
+              "id": "flail",
+              "name": "Flail",
+              "qty": 1
+            },
+            {
+              "id": "javelin",
+              "name": "Javelin",
+              "qty": 1
+            },
+            {
+              "id": "dungeoneers_pack",
+              "name": "Dungeoneer's Pack",
+              "qty": 1
+            },
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "qty": 1
+            },
+            {
+              "id": "arrows",
+              "name": "Arrows",
+              "qty": 1
+            },
+            {
+              "id": "gaming_set",
+              "name": "Gaming Set",
+              "qty": 1
+            },
+            {
+              "id": "healers_kit",
+              "name": "Healer's Kit",
+              "qty": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            },
+            {
+              "id": "studded_leather",
+              "name": "Studded Leather Armor",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        },
+        {
+          "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+          "name": "Ember",
+          "class": "sorcerer",
+          "level": 2,
+          "xp": 350,
+          "hp": 16,
+          "hp_max": 16,
+          "conditions": [],
+          "slots_1": 3,
+          "slots_1_max": 3,
+          "feature_uses": {
+            "innate_sorcery": 2,
+            "sorcery_points": 2
+          },
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [
+              "fire_bolt",
+              "ray_of_frost",
+              "shocking_grasp",
+              "sorcerous_burst"
+            ],
+            "prepared": [
+              "magic_missile",
+              "shield",
+              "mage_armor",
+              "burning_hands"
+            ],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [
+            "empowered",
+            "quickened"
+          ],
+          "equipped": {
+            "armor": null,
+            "shield": false,
+            "weapon": "torch",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "torch",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "arcane_focus",
+              "name": "Arcane Focus",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "qty": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            },
+            {
+              "id": "torch",
+              "name": "Torch",
+              "qty": 10
+            },
+            {
+              "id": "oil",
+              "name": "Oil",
+              "qty": 2
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "qty": 1
+            },
+            {
+              "id": "dungeoneers_pack_remainder",
+              "name": "Dungeoneer's Pack (remaining contents)",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true,
+            "fuel": {
+              "torch": 589
+            }
+          }
+        },
+        {
+          "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+          "name": "Dawn",
+          "class": "cleric",
+          "level": 2,
+          "xp": 350,
+          "hp": 17,
+          "hp_max": 17,
+          "conditions": [],
+          "slots_1": 3,
+          "slots_1_max": 3,
+          "feature_uses": {
+            "channel_divinity": 2
+          },
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [
+              "guidance",
+              "sacred_flame",
+              "spare_the_dying"
+            ],
+            "prepared": [
+              "bless",
+              "cure_wounds",
+              "healing_word",
+              "guiding_bolt",
+              "shield_of_faith"
+            ],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "chain_shirt",
+            "shield": true,
+            "weapon": "mace",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "mace",
+                "off_hand": "shield"
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "chain_shirt",
+              "name": "Chain Shirt",
+              "qty": 1
+            },
+            {
+              "id": "shield",
+              "name": "Shield",
+              "qty": 1
+            },
+            {
+              "id": "mace",
+              "name": "Mace",
+              "qty": 1
+            },
+            {
+              "id": "holy_symbol",
+              "name": "Holy Symbol",
+              "qty": 1
+            },
+            {
+              "id": "priests_pack",
+              "name": "Priest's Pack",
+              "qty": 1
+            },
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "qty": 1
+            },
+            {
+              "id": "arrows",
+              "name": "Arrows",
+              "qty": 1
+            },
+            {
+              "id": "gaming_set",
+              "name": "Gaming Set",
+              "qty": 1
+            },
+            {
+              "id": "healers_kit",
+              "name": "Healer's Kit",
+              "qty": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        },
+        {
+          "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+          "name": "Shade",
+          "class": "rogue",
+          "level": 2,
+          "xp": 350,
+          "hp": 17,
+          "hp_max": 17,
+          "conditions": [],
+          "slots_1": 0,
+          "slots_1_max": 0,
+          "feature_uses": {},
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [],
+            "prepared": [],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "leather",
+            "shield": false,
+            "weapon": "shortsword",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "shortsword",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "leather",
+              "name": "Leather Armor",
+              "qty": 1
+            },
+            {
+              "id": "shortsword",
+              "name": "Shortsword",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "longbow",
+              "name": "Longbow",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "burglars_pack",
+              "name": "Burglar's Pack",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "qty": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        }
+      ],
+      "sources": [],
+      "caches": [
+        {
+          "id": "cache.bm.workbench",
+          "item": "studded_leather",
+          "name": "Studded Leather Armor",
+          "collected": true
+        }
+      ],
+      "salvage": [],
+      "rest": {
+        "available": false,
+        "short_rest_heroes": [],
+        "long_rest_gp": null,
+        "last_rest_round": null,
+        "wait_rounds": 0
+      }
+    }
+  },
+  "combat": {
+    "after_victory_and_pickup": {
+      "id": "7bb26898-73a4-4319-b71a-b7c2c560acbd",
+      "revision": 51,
+      "location": "loc.bm.landing",
+      "mode": "explore",
+      "clock": 7222,
+      "gp": 47,
+      "quests": [
+        {
+          "id": "quest.bm.survey",
+          "status": "active",
+          "terminal": false,
+          "progress": [
+            {
+              "id": "exterior",
+              "text": {
+                "id": "bm.name.landing",
+                "text": "Lighthouse landing"
+              },
+              "done": false
+            },
+            {
+              "id": "beacon",
+              "text": {
+                "id": "bm.name.beacon",
+                "text": "Beacon room"
+              },
+              "done": false
+            },
+            {
+              "id": "lower",
+              "text": {
+                "id": "bm.name.lower",
+                "text": "Lower vestibule"
+              },
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "quest.bm.supplies",
+          "status": "declined",
+          "terminal": true,
+          "progress": [
+            {
+              "id": "delivered",
+              "text": {
+                "id": "bm.objective.supplies",
+                "text": "Bring the marked repair bundle to Mara at the temple."
+              },
+              "done": false
+            }
+          ]
+        }
+      ],
+      "heroes": [
+        {
+          "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+          "name": "Ada",
+          "class": "fighter",
+          "level": 1,
+          "xp": 25,
+          "hp": 12,
+          "hp_max": 12,
+          "conditions": [],
+          "slots_1": 0,
+          "slots_1_max": 0,
+          "feature_uses": {
+            "second_wind": 2
+          },
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [],
+            "prepared": [],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "chain_mail",
+            "shield": false,
+            "weapon": "greatsword",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "greatsword",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "chain_mail",
+              "name": "Chain Mail",
+              "qty": 1
+            },
+            {
+              "id": "greatsword",
+              "name": "Greatsword",
+              "qty": 1
+            },
+            {
+              "id": "flail",
+              "name": "Flail",
+              "qty": 1
+            },
+            {
+              "id": "javelin",
+              "name": "Javelin",
+              "qty": 1
+            },
+            {
+              "id": "dungeoneers_pack",
+              "name": "Dungeoneer's Pack",
+              "qty": 1
+            },
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "qty": 1
+            },
+            {
+              "id": "arrows",
+              "name": "Arrows",
+              "qty": 1
+            },
+            {
+              "id": "gaming_set",
+              "name": "Gaming Set",
+              "qty": 1
+            },
+            {
+              "id": "healers_kit",
+              "name": "Healer's Kit",
+              "qty": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            },
+            {
+              "id": "shortsword",
+              "name": "Shortsword",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        },
+        {
+          "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+          "name": "Ember",
+          "class": "sorcerer",
+          "level": 1,
+          "xp": 25,
+          "hp": 9,
+          "hp_max": 9,
+          "conditions": [
+            "innate_sorcery"
+          ],
+          "slots_1": 1,
+          "slots_1_max": 2,
+          "feature_uses": {
+            "innate_sorcery": 1
+          },
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [
+              "fire_bolt",
+              "ray_of_frost",
+              "shocking_grasp",
+              "sorcerous_burst"
+            ],
+            "prepared": [
+              "magic_missile",
+              "shield"
+            ],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": null,
+            "shield": false,
+            "weapon": "spear",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "spear",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "arcane_focus",
+              "name": "Arcane Focus",
+              "qty": 1
+            },
+            {
+              "id": "dungeoneers_pack",
+              "name": "Dungeoneer's Pack",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "qty": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        },
+        {
+          "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+          "name": "Dawn",
+          "class": "cleric",
+          "level": 1,
+          "xp": 25,
+          "hp": 10,
+          "hp_max": 10,
+          "conditions": [],
+          "slots_1": 1,
+          "slots_1_max": 2,
+          "feature_uses": {},
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [
+              "guidance",
+              "sacred_flame",
+              "spare_the_dying"
+            ],
+            "prepared": [
+              "bless",
+              "cure_wounds",
+              "healing_word",
+              "guiding_bolt"
+            ],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "chain_shirt",
+            "shield": true,
+            "weapon": "mace",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "mace",
+                "off_hand": "shield"
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "chain_shirt",
+              "name": "Chain Shirt",
+              "qty": 1
+            },
+            {
+              "id": "shield",
+              "name": "Shield",
+              "qty": 1
+            },
+            {
+              "id": "mace",
+              "name": "Mace",
+              "qty": 1
+            },
+            {
+              "id": "holy_symbol",
+              "name": "Holy Symbol",
+              "qty": 1
+            },
+            {
+              "id": "priests_pack",
+              "name": "Priest's Pack",
+              "qty": 1
+            },
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "qty": 1
+            },
+            {
+              "id": "arrows",
+              "name": "Arrows",
+              "qty": 1
+            },
+            {
+              "id": "gaming_set",
+              "name": "Gaming Set",
+              "qty": 1
+            },
+            {
+              "id": "healers_kit",
+              "name": "Healer's Kit",
+              "qty": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        },
+        {
+          "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+          "name": "Shade",
+          "class": "rogue",
+          "level": 1,
+          "xp": 25,
+          "hp": 10,
+          "hp_max": 10,
+          "conditions": [],
+          "slots_1": 0,
+          "slots_1_max": 0,
+          "feature_uses": {},
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [],
+            "prepared": [],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "leather",
+            "shield": false,
+            "weapon": "shortsword",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "shortsword",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "leather",
+              "name": "Leather Armor",
+              "qty": 1
+            },
+            {
+              "id": "shortsword",
+              "name": "Shortsword",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "longbow",
+              "name": "Longbow",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "burglars_pack",
+              "name": "Burglar's Pack",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "qty": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        }
+      ],
+      "sources": [],
+      "caches": [],
+      "salvage": [
+        {
+          "encounter": "encounter.bm.scavengers",
+          "items": [
+            {
+              "id": "leather",
+              "name": "Leather Armor",
+              "qty": 2,
+              "weight": 10
+            },
+            {
+              "id": "shortsword",
+              "name": "Shortsword",
+              "qty": 1,
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "rest": {
+        "available": false,
+        "short_rest_heroes": [],
+        "long_rest_gp": null,
+        "last_rest_round": null,
+        "wait_rounds": 0
+      }
+    },
+    "restart": {
+      "id": true,
+      "party_id": true,
+      "revision": true,
+      "view": true,
+      "party": true,
+      "equipment": true,
+      "sources": true,
+      "caches": true,
+      "salvage": true,
+      "rest": true,
+      "advancement": true
+    },
+    "partial_report": {
+      "id": "7bb26898-73a4-4319-b71a-b7c2c560acbd",
+      "revision": 56,
+      "location": "loc.bm.temple",
+      "mode": "explore",
+      "clock": 14442,
+      "gp": 62,
+      "quests": [
+        {
+          "id": "quest.bm.survey",
+          "status": "partial",
+          "terminal": true,
+          "progress": [
+            {
+              "id": "exterior",
+              "text": {
+                "id": "bm.name.landing",
+                "text": "Lighthouse landing"
+              },
+              "done": true
+            },
+            {
+              "id": "beacon",
+              "text": {
+                "id": "bm.name.beacon",
+                "text": "Beacon room"
+              },
+              "done": false
+            },
+            {
+              "id": "lower",
+              "text": {
+                "id": "bm.name.lower",
+                "text": "Lower vestibule"
+              },
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "quest.bm.supplies",
+          "status": "declined",
+          "terminal": true,
+          "progress": [
+            {
+              "id": "delivered",
+              "text": {
+                "id": "bm.objective.supplies",
+                "text": "Bring the marked repair bundle to Mara at the temple."
+              },
+              "done": false
+            }
+          ]
+        }
+      ],
+      "heroes": [
+        {
+          "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+          "name": "Ada",
+          "class": "fighter",
+          "level": 1,
+          "xp": 125,
+          "hp": 12,
+          "hp_max": 12,
+          "conditions": [],
+          "slots_1": 0,
+          "slots_1_max": 0,
+          "feature_uses": {
+            "second_wind": 2
+          },
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [],
+            "prepared": [],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "chain_mail",
+            "shield": false,
+            "weapon": "greatsword",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "greatsword",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "chain_mail",
+              "name": "Chain Mail",
+              "qty": 1
+            },
+            {
+              "id": "greatsword",
+              "name": "Greatsword",
+              "qty": 1
+            },
+            {
+              "id": "flail",
+              "name": "Flail",
+              "qty": 1
+            },
+            {
+              "id": "javelin",
+              "name": "Javelin",
+              "qty": 1
+            },
+            {
+              "id": "dungeoneers_pack",
+              "name": "Dungeoneer's Pack",
+              "qty": 1
+            },
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "qty": 1
+            },
+            {
+              "id": "arrows",
+              "name": "Arrows",
+              "qty": 1
+            },
+            {
+              "id": "gaming_set",
+              "name": "Gaming Set",
+              "qty": 1
+            },
+            {
+              "id": "healers_kit",
+              "name": "Healer's Kit",
+              "qty": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            },
+            {
+              "id": "shortsword",
+              "name": "Shortsword",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        },
+        {
+          "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+          "name": "Ember",
+          "class": "sorcerer",
+          "level": 1,
+          "xp": 125,
+          "hp": 9,
+          "hp_max": 9,
+          "conditions": [],
+          "slots_1": 1,
+          "slots_1_max": 2,
+          "feature_uses": {
+            "innate_sorcery": 1
+          },
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [
+              "fire_bolt",
+              "ray_of_frost",
+              "shocking_grasp",
+              "sorcerous_burst"
+            ],
+            "prepared": [
+              "magic_missile",
+              "shield"
+            ],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": null,
+            "shield": false,
+            "weapon": "spear",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "spear",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "arcane_focus",
+              "name": "Arcane Focus",
+              "qty": 1
+            },
+            {
+              "id": "dungeoneers_pack",
+              "name": "Dungeoneer's Pack",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "qty": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        },
+        {
+          "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+          "name": "Dawn",
+          "class": "cleric",
+          "level": 1,
+          "xp": 125,
+          "hp": 10,
+          "hp_max": 10,
+          "conditions": [],
+          "slots_1": 1,
+          "slots_1_max": 2,
+          "feature_uses": {},
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [
+              "guidance",
+              "sacred_flame",
+              "spare_the_dying"
+            ],
+            "prepared": [
+              "bless",
+              "cure_wounds",
+              "healing_word",
+              "guiding_bolt"
+            ],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "chain_shirt",
+            "shield": true,
+            "weapon": "mace",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "mace",
+                "off_hand": "shield"
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "chain_shirt",
+              "name": "Chain Shirt",
+              "qty": 1
+            },
+            {
+              "id": "shield",
+              "name": "Shield",
+              "qty": 1
+            },
+            {
+              "id": "mace",
+              "name": "Mace",
+              "qty": 1
+            },
+            {
+              "id": "holy_symbol",
+              "name": "Holy Symbol",
+              "qty": 1
+            },
+            {
+              "id": "priests_pack",
+              "name": "Priest's Pack",
+              "qty": 1
+            },
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "qty": 1
+            },
+            {
+              "id": "arrows",
+              "name": "Arrows",
+              "qty": 1
+            },
+            {
+              "id": "gaming_set",
+              "name": "Gaming Set",
+              "qty": 1
+            },
+            {
+              "id": "healers_kit",
+              "name": "Healer's Kit",
+              "qty": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        },
+        {
+          "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+          "name": "Shade",
+          "class": "rogue",
+          "level": 1,
+          "xp": 125,
+          "hp": 10,
+          "hp_max": 10,
+          "conditions": [],
+          "slots_1": 0,
+          "slots_1_max": 0,
+          "feature_uses": {},
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [],
+            "prepared": [],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "leather",
+            "shield": false,
+            "weapon": "shortsword",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "shortsword",
+                "off_hand": null
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "leather",
+              "name": "Leather Armor",
+              "qty": 1
+            },
+            {
+              "id": "shortsword",
+              "name": "Shortsword",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "longbow",
+              "name": "Longbow",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "burglars_pack",
+              "name": "Burglar's Pack",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "qty": 1
+            },
+            {
+              "id": "thieves_tools",
+              "name": "Thieves' Tools",
+              "qty": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "qty": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        }
+      ],
+      "sources": [],
+      "caches": [],
+      "salvage": [],
+      "rest": {
+        "available": true,
+        "short_rest_heroes": [],
+        "long_rest_gp": 0,
+        "last_rest_round": null,
+        "wait_rounds": 0
+      }
+    },
+    "long_rest": {
+      "clock": 19242,
+      "heroes": [
+        {
+          "name": "Ada",
+          "slots": 0,
+          "features": {
+            "second_wind": 2
+          },
+          "conditions": []
+        },
+        {
+          "name": "Ember",
+          "slots": 2,
+          "features": {
+            "innate_sorcery": 2
+          },
+          "conditions": []
+        },
+        {
+          "name": "Dawn",
+          "slots": 2,
+          "features": {},
+          "conditions": []
+        },
+        {
+          "name": "Shade",
+          "slots": 0,
+          "features": {},
+          "conditions": []
+        }
+      ],
+      "choices": [
+        "Dawn"
+      ]
+    }
+  },
+  "withdrawal": {
+    "id": "09c6715f-3e2e-4d54-a7c3-f2bacfeb1434",
+    "revision": 10,
+    "location": "loc.bm.temple",
+    "mode": "explore",
+    "clock": 14430,
+    "gp": 47,
+    "quests": [
+      {
+        "id": "quest.bm.survey",
+        "status": "abandoned",
+        "terminal": true,
+        "progress": [
+          {
+            "id": "exterior",
+            "text": {
+              "id": "bm.name.landing",
+              "text": "Lighthouse landing"
+            },
+            "done": false
+          },
+          {
+            "id": "beacon",
+            "text": {
+              "id": "bm.name.beacon",
+              "text": "Beacon room"
+            },
+            "done": false
+          },
+          {
+            "id": "lower",
+            "text": {
+              "id": "bm.name.lower",
+              "text": "Lower vestibule"
+            },
+            "done": false
+          }
+        ]
+      },
+      {
+        "id": "quest.bm.supplies",
+        "status": "offered",
+        "terminal": false,
+        "progress": [
+          {
+            "id": "delivered",
+            "text": {
+              "id": "bm.objective.supplies",
+              "text": "Bring the marked repair bundle to Mara at the temple."
+            },
+            "done": false
+          }
+        ]
+      }
+    ],
+    "heroes": [
+      {
+        "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+        "name": "Ada",
+        "class": "fighter",
+        "level": 1,
+        "xp": 0,
+        "hp": 12,
+        "hp_max": 12,
+        "conditions": [],
+        "slots_1": 0,
+        "slots_1_max": 0,
+        "feature_uses": {
+          "second_wind": 2
+        },
+        "hit_dice_spent": 0,
+        "spell_selection": {
+          "cantrips": [],
+          "prepared": [],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "metamagic_choices": [],
+        "equipped": {
+          "armor": "chain_mail",
+          "shield": false,
+          "weapon": "greatsword",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "greatsword",
+              "off_hand": null
+            },
+            {
+              "main_hand": null,
+              "off_hand": null
+            }
+          ],
+          "active_set": 0
+        },
+        "carried": [
+          {
+            "id": "chain_mail",
+            "name": "Chain Mail",
+            "qty": 1
+          },
+          {
+            "id": "greatsword",
+            "name": "Greatsword",
+            "qty": 1
+          },
+          {
+            "id": "flail",
+            "name": "Flail",
+            "qty": 1
+          },
+          {
+            "id": "javelin",
+            "name": "Javelin",
+            "qty": 1
+          },
+          {
+            "id": "dungeoneers_pack",
+            "name": "Dungeoneer's Pack",
+            "qty": 1
+          },
+          {
+            "id": "spear",
+            "name": "Spear",
+            "qty": 1
+          },
+          {
+            "id": "shortbow",
+            "name": "Shortbow",
+            "qty": 1
+          },
+          {
+            "id": "arrows",
+            "name": "Arrows",
+            "qty": 1
+          },
+          {
+            "id": "gaming_set",
+            "name": "Gaming Set",
+            "qty": 1
+          },
+          {
+            "id": "healers_kit",
+            "name": "Healer's Kit",
+            "qty": 1
+          },
+          {
+            "id": "quiver",
+            "name": "Quiver",
+            "qty": 1
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1
+          }
+        ],
+        "light_state": {
+          "supplies_checked": true
+        }
+      },
+      {
+        "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+        "name": "Ember",
+        "class": "sorcerer",
+        "level": 1,
+        "xp": 0,
+        "hp": 9,
+        "hp_max": 9,
+        "conditions": [],
+        "slots_1": 2,
+        "slots_1_max": 2,
+        "feature_uses": {
+          "innate_sorcery": 2
+        },
+        "hit_dice_spent": 0,
+        "spell_selection": {
+          "cantrips": [
+            "fire_bolt",
+            "ray_of_frost",
+            "shocking_grasp",
+            "sorcerous_burst"
+          ],
+          "prepared": [
+            "magic_missile",
+            "shield"
+          ],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "metamagic_choices": [],
+        "equipped": {
+          "armor": null,
+          "shield": false,
+          "weapon": "spear",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "spear",
+              "off_hand": null
+            },
+            {
+              "main_hand": null,
+              "off_hand": null
+            }
+          ],
+          "active_set": 0
+        },
+        "carried": [
+          {
+            "id": "spear",
+            "name": "Spear",
+            "qty": 1
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1
+          },
+          {
+            "id": "arcane_focus",
+            "name": "Arcane Focus",
+            "qty": 1
+          },
+          {
+            "id": "dungeoneers_pack",
+            "name": "Dungeoneer's Pack",
+            "qty": 1
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1
+          },
+          {
+            "id": "thieves_tools",
+            "name": "Thieves' Tools",
+            "qty": 1
+          },
+          {
+            "id": "crowbar",
+            "name": "Crowbar",
+            "qty": 1
+          },
+          {
+            "id": "pouch",
+            "name": "Pouch",
+            "qty": 1
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1
+          }
+        ],
+        "light_state": {
+          "supplies_checked": true
+        }
+      },
+      {
+        "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+        "name": "Dawn",
+        "class": "cleric",
+        "level": 1,
+        "xp": 0,
+        "hp": 10,
+        "hp_max": 10,
+        "conditions": [],
+        "slots_1": 2,
+        "slots_1_max": 2,
+        "feature_uses": {},
+        "hit_dice_spent": 0,
+        "spell_selection": {
+          "cantrips": [
+            "guidance",
+            "sacred_flame",
+            "spare_the_dying"
+          ],
+          "prepared": [
+            "bless",
+            "cure_wounds",
+            "healing_word",
+            "guiding_bolt"
+          ],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "metamagic_choices": [],
+        "equipped": {
+          "armor": "chain_shirt",
+          "shield": true,
+          "weapon": "mace",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "mace",
+              "off_hand": "shield"
+            },
+            {
+              "main_hand": null,
+              "off_hand": null
+            }
+          ],
+          "active_set": 0
+        },
+        "carried": [
+          {
+            "id": "chain_shirt",
+            "name": "Chain Shirt",
+            "qty": 1
+          },
+          {
+            "id": "shield",
+            "name": "Shield",
+            "qty": 1
+          },
+          {
+            "id": "mace",
+            "name": "Mace",
+            "qty": 1
+          },
+          {
+            "id": "holy_symbol",
+            "name": "Holy Symbol",
+            "qty": 1
+          },
+          {
+            "id": "priests_pack",
+            "name": "Priest's Pack",
+            "qty": 1
+          },
+          {
+            "id": "spear",
+            "name": "Spear",
+            "qty": 1
+          },
+          {
+            "id": "shortbow",
+            "name": "Shortbow",
+            "qty": 1
+          },
+          {
+            "id": "arrows",
+            "name": "Arrows",
+            "qty": 1
+          },
+          {
+            "id": "gaming_set",
+            "name": "Gaming Set",
+            "qty": 1
+          },
+          {
+            "id": "healers_kit",
+            "name": "Healer's Kit",
+            "qty": 1
+          },
+          {
+            "id": "quiver",
+            "name": "Quiver",
+            "qty": 1
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1
+          }
+        ],
+        "light_state": {
+          "supplies_checked": true
+        }
+      },
+      {
+        "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+        "name": "Shade",
+        "class": "rogue",
+        "level": 1,
+        "xp": 0,
+        "hp": 10,
+        "hp_max": 10,
+        "conditions": [],
+        "slots_1": 0,
+        "slots_1_max": 0,
+        "feature_uses": {},
+        "hit_dice_spent": 0,
+        "spell_selection": {
+          "cantrips": [],
+          "prepared": [],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "metamagic_choices": [],
+        "equipped": {
+          "armor": "leather",
+          "shield": false,
+          "weapon": "shortsword",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "shortsword",
+              "off_hand": null
+            },
+            {
+              "main_hand": null,
+              "off_hand": null
+            }
+          ],
+          "active_set": 0
+        },
+        "carried": [
+          {
+            "id": "leather",
+            "name": "Leather Armor",
+            "qty": 1
+          },
+          {
+            "id": "shortsword",
+            "name": "Shortsword",
+            "qty": 1
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1
+          },
+          {
+            "id": "longbow",
+            "name": "Longbow",
+            "qty": 1
+          },
+          {
+            "id": "thieves_tools",
+            "name": "Thieves' Tools",
+            "qty": 1
+          },
+          {
+            "id": "burglars_pack",
+            "name": "Burglar's Pack",
+            "qty": 1
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1
+          },
+          {
+            "id": "thieves_tools",
+            "name": "Thieves' Tools",
+            "qty": 1
+          },
+          {
+            "id": "crowbar",
+            "name": "Crowbar",
+            "qty": 1
+          },
+          {
+            "id": "pouch",
+            "name": "Pouch",
+            "qty": 1
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1
+          }
+        ],
+        "light_state": {
+          "supplies_checked": true
+        }
+      }
+    ],
+    "sources": [],
+    "caches": [],
+    "salvage": [],
+    "rest": {
+      "available": true,
+      "short_rest_heroes": [],
+      "long_rest_gp": 0,
+      "last_rest_round": null,
+      "wait_rounds": 0
+    }
+  },
+  "interrupted_recovery": {
+    "partyEqual": true,
+    "clockEqual": true,
+    "revision": 16,
+    "mode": "explore"
+  },
+  "terminal_defeat": {
+    "scope": "Solo Dawn, not quartet",
+    "checkpoint": {
+      "id": "c8011f9a-11e6-4cae-9a5f-6ed6233e54b0",
+      "revision": 29,
+      "location": "loc.bm.landing",
+      "mode": "defeated",
+      "clock": 7228,
+      "gp": 7,
+      "quests": [
+        {
+          "id": "quest.bm.survey",
+          "status": "active",
+          "terminal": false,
+          "progress": [
+            {
+              "id": "exterior",
+              "text": {
+                "id": "bm.name.landing",
+                "text": "Lighthouse landing"
+              },
+              "done": false
+            },
+            {
+              "id": "beacon",
+              "text": {
+                "id": "bm.name.beacon",
+                "text": "Beacon room"
+              },
+              "done": false
+            },
+            {
+              "id": "lower",
+              "text": {
+                "id": "bm.name.lower",
+                "text": "Lower vestibule"
+              },
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "quest.bm.supplies",
+          "status": "offered",
+          "terminal": false,
+          "progress": [
+            {
+              "id": "delivered",
+              "text": {
+                "id": "bm.objective.supplies",
+                "text": "Bring the marked repair bundle to Mara at the temple."
+              },
+              "done": false
+            }
+          ]
+        }
+      ],
+      "heroes": [
+        {
+          "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+          "name": "Dawn",
+          "class": "cleric",
+          "level": 1,
+          "xp": 0,
+          "hp": 0,
+          "hp_max": 10,
+          "conditions": [
+            "downed",
+            "incapacitated",
+            "prone",
+            "unconscious"
+          ],
+          "slots_1": 2,
+          "slots_1_max": 2,
+          "feature_uses": {},
+          "hit_dice_spent": 0,
+          "spell_selection": {
+            "cantrips": [
+              "guidance",
+              "sacred_flame",
+              "spare_the_dying"
+            ],
+            "prepared": [
+              "bless",
+              "cure_wounds",
+              "healing_word",
+              "guiding_bolt"
+            ],
+            "spellbook": [],
+            "savant": [],
+            "land": [],
+            "warrior_cantrips": []
+          },
+          "metamagic_choices": [],
+          "equipped": {
+            "armor": "chain_shirt",
+            "shield": true,
+            "weapon": "mace",
+            "head": null,
+            "neck": null,
+            "cloak": null,
+            "hands": null,
+            "belt": null,
+            "boots": null,
+            "ring_left": null,
+            "ring_right": null,
+            "weapon_sets": [
+              {
+                "main_hand": "mace",
+                "off_hand": "shield"
+              },
+              {
+                "main_hand": null,
+                "off_hand": null
+              }
+            ],
+            "active_set": 0
+          },
+          "carried": [
+            {
+              "id": "chain_shirt",
+              "name": "Chain Shirt",
+              "qty": 1
+            },
+            {
+              "id": "shield",
+              "name": "Shield",
+              "qty": 1
+            },
+            {
+              "id": "mace",
+              "name": "Mace",
+              "qty": 1
+            },
+            {
+              "id": "holy_symbol",
+              "name": "Holy Symbol",
+              "qty": 1
+            },
+            {
+              "id": "priests_pack",
+              "name": "Priest's Pack",
+              "qty": 1
+            },
+            {
+              "id": "spear",
+              "name": "Spear",
+              "qty": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "qty": 1
+            },
+            {
+              "id": "arrows",
+              "name": "Arrows",
+              "qty": 1
+            },
+            {
+              "id": "gaming_set",
+              "name": "Gaming Set",
+              "qty": 1
+            },
+            {
+              "id": "healers_kit",
+              "name": "Healer's Kit",
+              "qty": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "qty": 1
+            },
+            {
+              "id": "travelers_clothes",
+              "name": "Traveler's Clothes",
+              "qty": 1
+            }
+          ],
+          "light_state": {
+            "supplies_checked": true
+          }
+        }
+      ],
+      "sources": [],
+      "caches": [],
+      "salvage": [],
+      "rest": {
+        "available": false,
+        "short_rest_heroes": [],
+        "long_rest_gp": null,
+        "last_rest_round": null,
+        "wait_rounds": 0
+      }
+    },
+    "recovery": {
+      "campaign_id": "c8011f9a-11e6-4cae-9a5f-6ed6233e54b0",
+      "before_revision": 7,
+      "defeated_revision": 29,
+      "after_revision": 30,
+      "party_equal": true,
+      "clock_equal": true,
+      "mode": "explore"
+    }
+  },
+  "initial_refusal": {
+    "id": "60ffe764-4560-411c-9373-a58af1faccfd",
+    "quests": [
+      {
+        "id": "quest.bm.survey",
+        "title": {
+          "id": "bm.quest.survey",
+          "text": "Survey the Lanis lighthouse"
+        },
+        "objective": {
+          "id": "bm.objective.survey",
+          "text": "Record the landing, beacon room and accessible lower passage; report to Mara."
+        },
+        "status": "refused",
+        "terminal": true,
+        "progress": [
+          {
+            "id": "exterior",
+            "text": {
+              "id": "bm.name.landing",
+              "text": "Lighthouse landing"
+            },
+            "done": false
+          },
+          {
+            "id": "beacon",
+            "text": {
+              "id": "bm.name.beacon",
+              "text": "Beacon room"
+            },
+            "done": false
+          },
+          {
+            "id": "lower",
+            "text": {
+              "id": "bm.name.lower",
+              "text": "Lower vestibule"
+            },
+            "done": false
+          }
+        ]
+      }
+    ],
+    "before_gp": 7,
+    "after_gp": 7,
+    "xp": [
+      0
+    ],
+    "exits": [
+      {
+        "id": "route.bm.harbor_temple",
+        "destination": "loc.bm.harbor",
+        "label": {
+          "id": "bm.name.harbor",
+          "text": "Castle Blackmarsh harbor"
+        },
+        "duration_rounds": 10
+      }
+    ]
+  },
+  "legacy_regression": {
+    "scope": "Affected picker, ownership switching, dialogue/travel, Mill first combat, save/load and visual paths; not a repeat of every F5 ending",
+    "mill": {
+      "save_id": "67c225e0-2997-425e-8d22-1e11648bc1f6",
+      "location": "loc.grain_store",
+      "mode": "explore",
+      "flags": [
+        "flag.dogs_cleared",
+        "flag.knows_kessel",
+        "flag.knows_sluice_trick",
+        "flag.wren_fed"
+      ],
+      "knowledge": [
+        "know.kessel",
+        "know.raiders",
+        "know.sluice"
+      ],
+      "slots": [
+        {
+          "name": "Ada",
+          "slots_1": 0,
+          "features": {
+            "second_wind": 2
+          },
+          "conditions": []
+        },
+        {
+          "name": "Dawn",
+          "slots_1": 0,
+          "features": {},
+          "conditions": []
+        },
+        {
+          "name": "Ember",
+          "slots_1": 0,
+          "features": {
+            "innate_sorcery": 1
+          },
+          "conditions": [
+            "innate_sorcery"
+          ]
+        },
+        {
+          "name": "Shade",
+          "slots_1": 0,
+          "features": {},
+          "conditions": []
+        }
+      ]
+    },
+    "hollowbeck": {
+      "save_id": "db5eea42-2473-43a9-8ddf-e961d25b5a2a",
+      "location": "loc.street",
+      "mode": "explore",
+      "flags": [
+        "flag.quest_accepted"
+      ]
+    }
+  },
+  "limitations": [
+    "Terminal defeat confirmed with solo Cleric; passive quartet stabilized and did not reach defeat.",
+    "Existing stable-all-down recovery still requires repeated End Turn; no fast-forward/abandon added.",
+    "One observed quartet victory establishes a playable route, not statistical balance or every roster.",
+    "Saved party conversion rejects fractional gp/shared legacy stock rather than discarding it.",
+    "This opening earns level two. Later campaign districts and levels beyond four remain planned.",
+    "Raw JSON and PNGs are local ignored artifacts; this tracked ledger retains selected outcomes."
+  ]
+}

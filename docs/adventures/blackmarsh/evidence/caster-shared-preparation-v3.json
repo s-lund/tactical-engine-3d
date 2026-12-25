@@ -1,0 +1,465 @@
+{
+  "version": 3,
+  "status": "unpublished shared preparation; worker six-file consumer commit required",
+  "base_sha": "712da4b9b721d9180b453c71dea2d1ac43913713",
+  "root_writer": "/root",
+  "consumer_reviewer": "/root/bm25q",
+  "copy_reviewer": "/root/bm25b",
+  "reviewed_raw_pins": {
+    "engine-backend/srd/abilities.py": "58bc14efcbfb1b6d802d8ae28200aa681ce4b694914c151cac125f5e22629643",
+    "engine-backend/srd/metamagic.py": "33dfd1415cfc4adf8cef0e418b6c20b67680a43606e73bcf8b549f12e6591ed9",
+    "engine-backend/game_c5_slots.py": "726040d9b1a088d43da0c09bb038a3dc7b4e628204b97b2f857a0dded3ea1c02",
+    "engine-backend/tests/test_bm28_shared_casting.py": "642f3e439d11484c0e12c2f734acffaac1cd17383e59235a827e5db09b40ad9c",
+    "engine-backend/game.py": "a1bdfb4c3f413ecf6c10470f2404d9d5b00d839c6b4dc9c601bd1de6277d6278",
+    "engine-backend/game_l2.py": "a1cc22c58ceb343cd4dd9816cb2b48fd357cd8c3e519064c6e456726fed84bb7",
+    "engine-backend/game_c5_casters.py": "68fded05befae90494b218f4b9544b75c7870dda0f367ddc8342caee1f892857",
+    "tmp/review-tests/test_bm28_l2_consumers.py": "01f23b4e770f4840f6f3dd7fba8fb4fc37204199d810de0cfe80f2003651560c",
+    "tmp/review-tests/test_bm27_caster_consumers.py": "409cea80b529001412b9c9d726fd6fa3af95fb0edd6703110e979820247145a3"
+  },
+  "source_files": [
+    {
+      "path": "assets/sprites/abilities/icons/source_renders/bm31a_l5/generation_manifest.json",
+      "raw_sha256": "eabd268594a94d35b8dfa5eb0c8519447313993a41fb1c632c667aac27d77a2b",
+      "sha256_lf": "eabd268594a94d35b8dfa5eb0c8519447313993a41fb1c632c667aac27d77a2b",
+      "bytes": 17591
+    },
+    {
+      "path": "assets/sprites/abilities/icons/source_renders/bm31a_l5/source_package_manifest.json",
+      "raw_sha256": "ec741ba48dca20dd62bec98681fbf94e664f5fd1cde1304e7c74277b9624f6c5",
+      "sha256_lf": "ec741ba48dca20dd62bec98681fbf94e664f5fd1cde1304e7c74277b9624f6c5",
+      "bytes": 6999
+    },
+    {
+      "path": "assets_index.json",
+      "raw_sha256": "3c2d78a7c52ae9ca8fef48f6ce32980a67e83094931dbd314a9c52452ba00003",
+      "sha256_lf": "3c2d78a7c52ae9ca8fef48f6ce32980a67e83094931dbd314a9c52452ba00003",
+      "bytes": 207936
+    },
+    {
+      "path": "engine-backend/combat.py",
+      "raw_sha256": "1f2a14e7bcc3140447411b78aaede3180928f14f812375c61cb60eeafc10e762",
+      "sha256_lf": "7da7b56b2016bbc8af26daac13a60f3b08e0c08a1bda884af783e742cdf3bd5e",
+      "bytes": 15051
+    },
+    {
+      "path": "engine-backend/game.py",
+      "raw_sha256": "a1bdfb4c3f413ecf6c10470f2404d9d5b00d839c6b4dc9c601bd1de6277d6278",
+      "sha256_lf": "a1bdfb4c3f413ecf6c10470f2404d9d5b00d839c6b4dc9c601bd1de6277d6278",
+      "bytes": 190738
+    },
+    {
+      "path": "engine-backend/game_c5_actions.py",
+      "raw_sha256": "dc98772e9eea88778049c0c060c35d4ff9a1420ed348aeb28899da1b75d76d12",
+      "sha256_lf": "f148ded37be5f5550e57d4d6b2cfd96e76f443e966cdbd0cb7aa6d39cdb22630",
+      "bytes": 10270
+    },
+    {
+      "path": "engine-backend/game_c5_casters.py",
+      "raw_sha256": "68fded05befae90494b218f4b9544b75c7870dda0f367ddc8342caee1f892857",
+      "sha256_lf": "68fded05befae90494b218f4b9544b75c7870dda0f367ddc8342caee1f892857",
+      "bytes": 3555
+    },
+    {
+      "path": "engine-backend/game_c5_slots.py",
+      "raw_sha256": "726040d9b1a088d43da0c09bb038a3dc7b4e628204b97b2f857a0dded3ea1c02",
+      "sha256_lf": "726040d9b1a088d43da0c09bb038a3dc7b4e628204b97b2f857a0dded3ea1c02",
+      "bytes": 3146
+    },
+    {
+      "path": "engine-backend/game_decisions.py",
+      "raw_sha256": "94e22e1db8e0ab1c7eb6426bb305415b8887242410dd10ff899191dc6852845d",
+      "sha256_lf": "8263fd66fe88e5900190730a14af8b2a644a005287b66afc97b92d72d4e99a2b",
+      "bytes": 18341
+    },
+    {
+      "path": "engine-backend/game_initiative.py",
+      "raw_sha256": "7028d65e93aae8ef4d7987890b1ac7932f0c967818f501131663f1c768a31753",
+      "sha256_lf": "1406b1454262b2c2f0526ddd56ebd9b223cbf3bf360a5470406b5252ae1c8eb5",
+      "bytes": 13661
+    },
+    {
+      "path": "engine-backend/game_l2.py",
+      "raw_sha256": "a1cc22c58ceb343cd4dd9816cb2b48fd357cd8c3e519064c6e456726fed84bb7",
+      "sha256_lf": "a1cc22c58ceb343cd4dd9816cb2b48fd357cd8c3e519064c6e456726fed84bb7",
+      "bytes": 47940
+    },
+    {
+      "path": "engine-backend/game_playback.py",
+      "raw_sha256": "20b739df1bd1a464fea4bb8581094652d96160803f9378a2e81a0f5d4a0593cf",
+      "sha256_lf": "f0e6eafec420558660b62db6ec42421681b423dc2e7e50aac3cfb00c56b41894",
+      "bytes": 8227
+    },
+    {
+      "path": "engine-backend/game_reactions.py",
+      "raw_sha256": "59d6e8606610931bece9f2c625444a785c1436fb6f371eeb56ad50685645abd5",
+      "sha256_lf": "eeae23d2bf4590c908406ee4062371776d071ff5270bad77712dd710f03e4156",
+      "bytes": 5867
+    },
+    {
+      "path": "engine-backend/game_status.py",
+      "raw_sha256": "6c8b640a857bfd6f696736d4820ee8a658762ec0afccf30124415729d6471001",
+      "sha256_lf": "da05707363508a0aaf5b8dcfb4aef2350a8c32057635862549373eeb5bdfa5c8",
+      "bytes": 39171
+    },
+    {
+      "path": "engine-backend/srd/abilities.py",
+      "raw_sha256": "58bc14efcbfb1b6d802d8ae28200aa681ce4b694914c151cac125f5e22629643",
+      "sha256_lf": "7b7577c901750869b34cbb32ef29a550fa2f9e8f614e55e26ab5167f39ac8d3c",
+      "bytes": 70686
+    },
+    {
+      "path": "engine-backend/srd/c1_catalog.py",
+      "raw_sha256": "777bacfe0734629fef8a0b4fdfdd0fa0c8b4fb333c36e47adb4b3189174750fc",
+      "sha256_lf": "e285cee13777e89dd52ae085e5f93b4cf7bf2e1095d1112558b5cf3509059b05",
+      "bytes": 3393
+    },
+    {
+      "path": "engine-backend/srd/c5_cantrips.py",
+      "raw_sha256": "2b90919cd1661cd83dadc3879a6984eb0e4b1339d24bd20c820ccda88faaba44",
+      "sha256_lf": "ad8473ae8a00a7d353dbb77206677daba36ed08772340d6f208650bdd2c68df4",
+      "bytes": 2283
+    },
+    {
+      "path": "engine-backend/srd/c5_cleric.py",
+      "raw_sha256": "1e627538391bfb423e5d4508f0992cec468aecd247c5cf0ae0a6018fc35b0006",
+      "sha256_lf": "46b5da1413f115fdb27c1403ec02a5b5cb3051ba480620f4fc6b918b65cd1267",
+      "bytes": 830
+    },
+    {
+      "path": "engine-backend/srd/c5_fighter.py",
+      "raw_sha256": "f88573e131ce24713edfaf6be5bf27748f79672bd35adb31a59a6ebbc04b7b11",
+      "sha256_lf": "9ff23e45bdae7cde6b5bf1092f8d93fbdfa609f88e87a2c8b252d07f4bb93573",
+      "bytes": 1999
+    },
+    {
+      "path": "engine-backend/srd/c5_life_spells.py",
+      "raw_sha256": "3207b6d5b773b52ca8625b926daea2e8a24efb5fe1f94dd08c1a7e1797e9d012",
+      "sha256_lf": "13050837175d4a27e797e761790d0fa76e6cb172dca01c34c1a64f3a171f91e9",
+      "bytes": 4442
+    },
+    {
+      "path": "engine-backend/srd/c5_selected_spells.py",
+      "raw_sha256": "c3c431836e8e13f3710b5d1ac4312872ced704181f4b897abcfffea3d07fda73",
+      "sha256_lf": "6c1a4b00897ff7bba8b78a2bd5ccfdd1b872b474b5fb282025517b51aa590b07",
+      "bytes": 1469
+    },
+    {
+      "path": "engine-backend/srd/c5_slots.py",
+      "raw_sha256": "e6205fce5a7efc71e05a0bcb244afd149bec02c2dec66620fb99f3f6a8b192f0",
+      "sha256_lf": "e6205fce5a7efc71e05a0bcb244afd149bec02c2dec66620fb99f3f6a8b192f0",
+      "bytes": 2058
+    },
+    {
+      "path": "engine-backend/srd/c5_sorcerer.py",
+      "raw_sha256": "4945c3cc88b01213b9a747fbfeab8c1b7d341101d4ff7eca6783c41e834befe7",
+      "sha256_lf": "12bd35ead00b8bb663ace4b2047fdff8798b6e9c9475a043884491a2f1f5b7da",
+      "bytes": 1937
+    },
+    {
+      "path": "engine-backend/srd/metamagic.py",
+      "raw_sha256": "33dfd1415cfc4adf8cef0e418b6c20b67680a43606e73bcf8b549f12e6591ed9",
+      "sha256_lf": "3225f08b21ef8585fbf2e137169e7faf084b4aa6dd2ea4bb4705eff82c58dc27",
+      "bytes": 9659
+    },
+    {
+      "path": "engine-backend/tactical_checks.py",
+      "raw_sha256": "568bd45227a89231d25144464ebdd8eb3a26512b3be17fdf333f21f505aaf994",
+      "sha256_lf": "19e1ffc048db886995de54536765e416419b1abd82751a7ceaadc9341f616688",
+      "bytes": 9311
+    },
+    {
+      "path": "engine-backend/tests/test_bm27_cs_cantrips.py",
+      "raw_sha256": "27c9cda16055b3ebec758f8d2d7aa960ac5cb9213d5ad60f79b24a6cb8e61f16",
+      "sha256_lf": "92b2a05f888d9665c1568d1202d153ec0f815c11329b515b6de2e3d14722ec68",
+      "bytes": 3288
+    },
+    {
+      "path": "engine-backend/tests/test_bm27_cs_features.py",
+      "raw_sha256": "9282bcdb681cdf3ab3b68ddb02bfb68b84395bcfc3154f80b4f52461a5394294",
+      "sha256_lf": "de34042075e15fffc23cdb987ee6f06de723c6ed9c31f31d33de7068a80ea45d",
+      "bytes": 6066
+    },
+    {
+      "path": "engine-backend/tests/test_bm27_fighter.py",
+      "raw_sha256": "f728834487737af66d21f616f3a906dd4c4603acf93f13c93c4244370484bbb2",
+      "sha256_lf": "4b4c5cdb0a82d5dbbb7f18452b199c2dac879baa0290264480370b346cb56208",
+      "bytes": 5742
+    },
+    {
+      "path": "engine-backend/tests/test_bm27_fighter_integration.py",
+      "raw_sha256": "6b7cd5fb4e08c6202e5f949a9df2a7dfc6f803717b599e82b307ce83a98c8329",
+      "sha256_lf": "ca2fe986e8e5f8b2d5e79fde026574c1afd20dc9db0d7992c8bec01ff295fdf4",
+      "bytes": 14033
+    },
+    {
+      "path": "engine-backend/tests/test_bm28_life_spells.py",
+      "raw_sha256": "7e35bfb8e7e63d72d7b7e16173799e6fab6e19623714daa9d284fd68d5869c18",
+      "sha256_lf": "1b17113da916a02c98fde391c24c7edfeba0ed908c0075a65d45b552905df539",
+      "bytes": 9583
+    },
+    {
+      "path": "engine-backend/tests/test_bm28_selected_spells.py",
+      "raw_sha256": "d8a4e55c350b3fd89a7c75e8875de7878d311d14a54a9da5fa43b7073050f986",
+      "sha256_lf": "0362a5f89a7488d6770ed4b7d2a6825d73b9b8798afd627f7d814b1e9921f4ce",
+      "bytes": 3470
+    },
+    {
+      "path": "engine-backend/tests/test_bm28_shared_casting.py",
+      "raw_sha256": "642f3e439d11484c0e12c2f734acffaac1cd17383e59235a827e5db09b40ad9c",
+      "sha256_lf": "642f3e439d11484c0e12c2f734acffaac1cd17383e59235a827e5db09b40ad9c",
+      "bytes": 12768
+    },
+    {
+      "path": "map-visualizer/app/page.tsx",
+      "raw_sha256": "ca95147cce2fe5185d641a21a60273194cf47e9b0b2c9d7b263e6346fb3ffa10",
+      "sha256_lf": "c1eb18362ec3a1bef7e0b0b4bdaa16d6e9fdfd82ab7d5a8c629894976cc2f539",
+      "bytes": 54429
+    },
+    {
+      "path": "map-visualizer/components/BattleHUD.tsx",
+      "raw_sha256": "159b789fea0812302652bbd9b3de447e3f2f84c486c94a1b3c49022bb6b599f7",
+      "sha256_lf": "d4dda5e02aea6717644b3d0ca8df39973181b9ae660b01520fced37c059c0c77",
+      "bytes": 20383
+    },
+    {
+      "path": "map-visualizer/lib/generated-assets.ts",
+      "raw_sha256": "d8bcb4bff01012d8fc26153b346594067f93ab76d442edbaf5b08d2b9ab4c549",
+      "sha256_lf": "d8bcb4bff01012d8fc26153b346594067f93ab76d442edbaf5b08d2b9ab4c549",
+      "bytes": 32454
+    },
+    {
+      "path": "map-visualizer/lib/types.ts",
+      "raw_sha256": "90c561759870eb1eb883dd73fbbe7f12b80ad62fcd4cec90eebf6c34428b0dd8",
+      "sha256_lf": "ea2430d5fee1fe1bdad002447bcf39929e431c3f81709532d14ccdd632c37654",
+      "bytes": 15163
+    },
+    {
+      "path": "map-visualizer/public/assets/assets_index.json",
+      "raw_sha256": "3c2d78a7c52ae9ca8fef48f6ce32980a67e83094931dbd314a9c52452ba00003",
+      "sha256_lf": "3c2d78a7c52ae9ca8fef48f6ce32980a67e83094931dbd314a9c52452ba00003",
+      "bytes": 207936
+    },
+    {
+      "path": "assets/sprites/abilities/icons/fear.png",
+      "raw_sha256": "19236816b79e1748e2d04d59a4068e8885ffdda1f971f24a958ecd11fd2bbef8",
+      "sha256_lf": "d3fa27a96dc412172028c2a2ddcc1f5d737335f58f170fce34fcc995c8a344a4",
+      "bytes": 80236
+    },
+    {
+      "path": "map-visualizer/public/assets/sprites/abilities/icons/fear.png",
+      "raw_sha256": "19236816b79e1748e2d04d59a4068e8885ffdda1f971f24a958ecd11fd2bbef8",
+      "sha256_lf": "d3fa27a96dc412172028c2a2ddcc1f5d737335f58f170fce34fcc995c8a344a4",
+      "bytes": 80236
+    },
+    {
+      "path": "assets/sprites/abilities/icons/fireball.png",
+      "raw_sha256": "0331b19bd19912e0c46367c4ed4cc4d77b0939f2e38bdaa39077c09c6e5339df",
+      "sha256_lf": "a1ab152defcbb63cea0ebca9d1d9fa09706ea5907a7196e413b5c67fc65df8cc",
+      "bytes": 84030
+    },
+    {
+      "path": "map-visualizer/public/assets/sprites/abilities/icons/fireball.png",
+      "raw_sha256": "0331b19bd19912e0c46367c4ed4cc4d77b0939f2e38bdaa39077c09c6e5339df",
+      "sha256_lf": "a1ab152defcbb63cea0ebca9d1d9fa09706ea5907a7196e413b5c67fc65df8cc",
+      "bytes": 84030
+    },
+    {
+      "path": "assets/sprites/abilities/icons/fly.png",
+      "raw_sha256": "d475bb80fcd13930c9acaadf5c37cd995870e82f5480d056fc8c2d9905df564f",
+      "sha256_lf": "c3cb2572818f9a0f2da73173f36b65bb025384000b2bb733d743ad4164ccd4ed",
+      "bytes": 53126
+    },
+    {
+      "path": "map-visualizer/public/assets/sprites/abilities/icons/fly.png",
+      "raw_sha256": "d475bb80fcd13930c9acaadf5c37cd995870e82f5480d056fc8c2d9905df564f",
+      "sha256_lf": "c3cb2572818f9a0f2da73173f36b65bb025384000b2bb733d743ad4164ccd4ed",
+      "bytes": 53126
+    },
+    {
+      "path": "assets/sprites/abilities/icons/mass_healing_word.png",
+      "raw_sha256": "4a1bfec818bba95da1115b667ec913199c56f1d684a8d071e3148e86748bfb78",
+      "sha256_lf": "4a628183d0dbf99f25baa388b20f70f13d5e0ecb072e6c767696264ecbc48c04",
+      "bytes": 69597
+    },
+    {
+      "path": "map-visualizer/public/assets/sprites/abilities/icons/mass_healing_word.png",
+      "raw_sha256": "4a1bfec818bba95da1115b667ec913199c56f1d684a8d071e3148e86748bfb78",
+      "sha256_lf": "4a628183d0dbf99f25baa388b20f70f13d5e0ecb072e6c767696264ecbc48c04",
+      "bytes": 69597
+    },
+    {
+      "path": "assets/sprites/abilities/icons/revivify.png",
+      "raw_sha256": "c46e3f53c2a3509af1be2b6055fc50c79b0d23da250c3ebc996dd23ae5a25c75",
+      "sha256_lf": "d73fdac756164375986cd8dda4c98f7873395e8c085915e77c58561a07b686a6",
+      "bytes": 62132
+    },
+    {
+      "path": "map-visualizer/public/assets/sprites/abilities/icons/revivify.png",
+      "raw_sha256": "c46e3f53c2a3509af1be2b6055fc50c79b0d23da250c3ebc996dd23ae5a25c75",
+      "sha256_lf": "d73fdac756164375986cd8dda4c98f7873395e8c085915e77c58561a07b686a6",
+      "bytes": 62132
+    },
+    {
+      "path": "assets/sprites/abilities/icons/sear_undead.png",
+      "raw_sha256": "3c01e21b4a8a7277be4e974ea5dcb8e2f1a9e9791ce6a080c0aa2594e4f01408",
+      "sha256_lf": "862d6ebd0b743f8cbb12075fd80ad4a531768bc4812ffbe011f15c62e661c69e",
+      "bytes": 74001
+    },
+    {
+      "path": "map-visualizer/public/assets/sprites/abilities/icons/sear_undead.png",
+      "raw_sha256": "3c01e21b4a8a7277be4e974ea5dcb8e2f1a9e9791ce6a080c0aa2594e4f01408",
+      "sha256_lf": "862d6ebd0b743f8cbb12075fd80ad4a531768bc4812ffbe011f15c62e661c69e",
+      "bytes": 74001
+    }
+  ],
+  "ui_evidence": [
+    {
+      "path": "tmp/visual-checks/caster-burst-extra-skip-evidence.json",
+      "raw_sha256": "eef87174e5244f3d68f1218189aeaaaa785c1ccf46d3d5d0991ee0748c2549ef",
+      "sha256_lf": "eef87174e5244f3d68f1218189aeaaaa785c1ccf46d3d5d0991ee0748c2549ef",
+      "bytes": 1702,
+      "asserted": {
+        "pending": null,
+        "armed": null,
+        "action": false,
+        "bonus": true,
+        "sp": 5,
+        "slots": [
+          4,
+          3,
+          2
+        ],
+        "targetHP": 191
+      },
+      "diagnostic": true
+    },
+    {
+      "path": "tmp/visual-checks/caster-sear-use-evidence.json",
+      "raw_sha256": "2dadf4ee5634272bb76920c58619106b92aa56dad82ad5696b9114953819e652",
+      "sha256_lf": "2dadf4ee5634272bb76920c58619106b92aa56dad82ad5696b9114953819e652",
+      "bytes": 1709,
+      "asserted": {
+        "pending": null,
+        "action": false,
+        "bonus": true,
+        "channelDivinity": 1
+      },
+      "diagnostic": true
+    },
+    {
+      "path": "tmp/visual-checks/caster-sear-skip-evidence.json",
+      "raw_sha256": "e1b24dd03415573e9abf4ca622209271e0d6ba30db9aafc12af1028313b24b31",
+      "sha256_lf": "e1b24dd03415573e9abf4ca622209271e0d6ba30db9aafc12af1028313b24b31",
+      "bytes": 949,
+      "asserted": {
+        "pending": null,
+        "action": false,
+        "bonus": true,
+        "channelDivinity": 1
+      },
+      "diagnostic": true
+    },
+    {
+      "path": "tmp/visual-checks/caster-paid3-heal-evidence.json",
+      "raw_sha256": "7c762031a25d7839b5b7c9a0f5f417ca82fa2e32c2ad0b91085bc5de9f904bfd",
+      "sha256_lf": "7c762031a25d7839b5b7c9a0f5f417ca82fa2e32c2ad0b91085bc5de9f904bfd",
+      "bytes": 1612,
+      "asserted": {
+        "pending": null,
+        "action": true,
+        "bonus": false,
+        "hp": 24,
+        "slots": [
+          4,
+          3,
+          1
+        ],
+        "leveledSpell": true
+      },
+      "diagnostic": true
+    },
+    {
+      "path": "tmp/visual-checks/caster-font3-create-evidence.json",
+      "raw_sha256": "e1a5d6f717071b2bdec71dd5c6197ca41b9a13b361dfc09dee7e6c1c0ed1ffba",
+      "sha256_lf": "e1a5d6f717071b2bdec71dd5c6197ca41b9a13b361dfc09dee7e6c1c0ed1ffba",
+      "bytes": 113,
+      "asserted": {
+        "action": true,
+        "bonus": false,
+        "slots": [
+          4,
+          3,
+          3
+        ],
+        "points": 0
+      },
+      "diagnostic": true
+    },
+    {
+      "path": "tmp/visual-checks/caster-font3-convert-evidence.json",
+      "raw_sha256": "33f25ae7dbd7e6284bf346c040ef116f1fcc94463f94c374855e0930b1b2e4b8",
+      "sha256_lf": "33f25ae7dbd7e6284bf346c040ef116f1fcc94463f94c374855e0930b1b2e4b8",
+      "bytes": 113,
+      "asserted": {
+        "action": true,
+        "bonus": false,
+        "slots": [
+          4,
+          3,
+          2
+        ],
+        "points": 3
+      },
+      "diagnostic": true
+    }
+  ],
+  "personally_read_latest_pngs": [
+    {
+      "path": "tmp/visual-checks/caster-revised-burst-details-1920.png",
+      "raw_sha256": "1d4ef297e3a6b4966734b9b91efcbb2638f74cb745fae9ecfa71e10886768bf7",
+      "sha256_lf": "787614255bbba46807cfa7decc0926c1a7d88fd6ca9ee7a35ed84c6862a52730",
+      "bytes": 114993
+    },
+    {
+      "path": "tmp/visual-checks/caster-sear-icon-choice-1280.png",
+      "raw_sha256": "4e1bb52d634b0aea8e76d79f5206aa0b83bed8d99acae23ce861ec6bae867129",
+      "sha256_lf": "f367b9a01ba9be8ff49e873716ba79c7d356213111ebb430765697560dc59f18",
+      "bytes": 110110
+    },
+    {
+      "path": "tmp/visual-checks/caster-sear-use-result-1280.png",
+      "raw_sha256": "e766f138109238b6a316327e66df689c4c516fcdf6a0479fe8041588f009c5ea",
+      "sha256_lf": "986c8f2922c726705e79e50035a0faa902eb240049b4b38e5d6d0325204d7ff3",
+      "bytes": 101713
+    },
+    {
+      "path": "tmp/visual-checks/caster-paid3-life-3440.png",
+      "raw_sha256": "c4457413b6eb91cb2b0c0741b8e3600c7d21a8aa9354a06a99ba1bff6f50361c",
+      "sha256_lf": "71e5c9d58135f825e3abd669a40c5133f93ba99861d5c33af7c65b4f60f4efa1",
+      "bytes": 163096
+    },
+    {
+      "path": "tmp/visual-checks/caster-paid3-heal-result-3440.png",
+      "raw_sha256": "e4580860c1d9f00786516dfde7ee10fad5b0ebf0e67a3fdf3010c424c98cc1da",
+      "sha256_lf": "aae657a49eace59215b43af7be7893737c28d2a8f678376a1dd84f8c51a6483f",
+      "bytes": 155806
+    },
+    {
+      "path": "tmp/visual-checks/caster-font3-create-1920.png",
+      "raw_sha256": "a70e277076a800f2d7492629ecf1e93bf425fc0dbc31e9841d8bc84f25c2fe4b",
+      "sha256_lf": "77cae12f9094f5aa8986510bfeb9a98bedf81733d361b43359722cf08bf8b97d",
+      "bytes": 104499
+    },
+    {
+      "path": "tmp/visual-checks/caster-font3-convert-1920.png",
+      "raw_sha256": "d288972122850bb2be5e7134def408fb38eedcf44362fadf2fd078f34c79796d",
+      "sha256_lf": "23e985c5bf10f74825ea969c641b74bc6b4547456503c5a1187e12eb9b79d896",
+      "bytes": 115196
+    }
+  ],
+  "focused_checks": {
+    "actual_cases": 134,
+    "seconds": 8.56
+  },
+  "remaining": "worker full verification/push/exact CI; root integration verification/CI; separate runtime/persistence/earned gates"
+}

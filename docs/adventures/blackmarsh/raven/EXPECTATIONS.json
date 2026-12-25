@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "adventure": "blackmarsh_raven_phase1",
+  "scope": "Slice 1 (1602 Wessex Keep, 1905 Rinisar Camp, 1701 Hydra Cave) + Slice 2 (1911 Bateaters, 2109 Tribute Place, 2207 Bloodcrushers, 2306 Taldane Outlook, 1807 Raven HQ)",
+  "strict_locks": {
+    "rumor_12_canonical_truth": true,
+    "rumor_13_stays_false": true,
+    "greywood_distinct_from_raven": true,
+    "scytheback_2105_intel_only_no_boss": true,
+    "kinkaris_resolved_dual_reputation_chaotic_cr": "6",
+    "hydra_cr": "8",
+    "hydra_xp": 3900,
+    "hydra_hp": 184,
+    "hydra_sever_threshold": 25,
+    "hydra_regrowth_suppressed_by": "fire",
+    "max_population_spawn_banned": true
+  },
+  "xp_budget": {
+    "slice1_scout_intel": 900,
+    "slice1_1905_combat_or_split": 3500,
+    "slice1_1905_sabotage_rout": 3200,
+    "slice1_1701_hydra_slay": 3900,
+    "slice1_1701_hydra_seal": 3400,
+    "slice1_dispatch_delivery": 1700,
+    "slice1_commission_partial": 3500,
+    "slice1_commission_full": 8000,
+    "slice1_full_total": 18000,
+    "slice2_1911_skirmish": 3000,
+    "slice2_1911_parley": 2800,
+    "slice2_2109_direct_or_split": 3900,
+    "slice2_2109_blackmail": 3500,
+    "slice2_2207_hostile": 6100,
+    "slice2_2207_alliance": 5500,
+    "slice2_1807_slave_uprising": 3500,
+    "slice2_1807_rival_split": 3000,
+    "slice2_1807_elana_three_lever": 5700,
+    "slice2_1807_elana_truce": 5200,
+    "slice2_1807_elana_two_lever": 6400,
+    "slice2_1807_elana_unweakened": 12600,
+    "slice2_scytheback_delivery": 1800,
+    "slice2_commission_partial": 1500,
+    "slice2_commission_full": 3000,
+    "slice2_canonical_full_total": 30000,
+    "combined_full_route_total": 48000,
+    "combined_noncombat_route_total": 45500
+  },
+  "expectations": [
+    {
+      "id": "exp.bmr.01_optional_l6_entry_and_wessex_fire_warning",
+      "description": "Entry at 1602 Wessex Keep requires zero completion of Borders or Legacy, stocks exact SRD 5.2 non-spell Fire gear (Alchemist's Fire, Oil bundles, Torches), and warns heroes about Hydra Multiple Heads Fire suppression."
+    },
+    {
+      "id": "exp.bmr.02_hook_triggered_hydra_drive_clock",
+      "description": "clock.bmr.hydra_drive stays dormant before accepting quest.bmr.hydra_crisis and starts ticking strictly when committed game rounds advance in field play (4-day / 57,600-round deadline)."
+    },
+    {
+      "id": "exp.bmr.03_1701_safe_retreat_and_no_interior_rest",
+      "description": "loc.bmr.hydra_approach permits Short Rest and guaranteed 1-round retreat from loc.bmr.hydra_cave; interior Hydra cave and alerted camps strictly refuse rests."
+    },
+    {
+      "id": "exp.bmr.04_1905_sabotage_split_and_mutually_exclusive_xp",
+      "description": "At 1905 Rinisar's Camp, sabotaging drake-musk and herding horns splits the garrison (rinisar_camp_split) or forces a noncombat rout (3,200 XP) while locking out duplicate combat XP."
+    },
+    {
+      "id": "exp.bmr.05_hydra_exact_srd_lethality_and_non_spell_mitigation",
+      "description": "1701 Hydra retains unmodified SRD 5.2 CR 8 stats (184 HP, 5 starting heads, 25+ sever threshold, 2-for-1 regrowth +20 HP suppressed only by Fire), and non-Fire-caster parties defeat or seal it fairly using Wessex Fire gear."
+    },
+    {
+      "id": "exp.bmr.06_slice1_partial_to_full_upgrade_and_handoff",
+      "description": "Settling Partial then Full upgrades quest.bmr.hydra_crisis cleanly by delta (no duplicate payout) and feeds exact state into Slice 2 via from_slice1_snapshot()."
+    },
+    {
+      "id": "exp.bmr.07_2109_kinkaris_dual_reputation_and_2207_alliance",
+      "description": "Kinkaris presents Lawful Raven collector credentials at 2109 while operating a Chaotic tribute-skimming ledger; exposing k1/double ledger enables blackmail/split routes or unlocks King Suduk & G'mung's anti-Raven alliance at 2207."
+    },
+    {
+      "id": "exp.bmr.08_1807_three_lever_model_bans_whole_army_spawns",
+      "description": "1911 (105), 2207 (243), and 1807 (158 Elves + 200 Slaves) resolve through bounded tactical fights (<= 7 foes), slave revolt tiers (0..3), tribute disruption, and rival-commander split leading to raven_hq_three_lever or elana_forced_truce."
+    },
+    {
+      "id": "exp.bmr.09_scytheback_intel_only_and_rumor_boundaries",
+      "description": "Delivering item.bmr.rinisar_dispatch verifies rumor.bm.12=true; delivering item.bmr.scytheback_cipher sets fact.bmr.scytheback_whisper without launching a 2105 dragon fight; rumor.bm.13 stays false and Greywood Court stays distinct."
+    },
+    {
+      "id": "exp.bmr.10_schema13_roundtrip_and_atomic_refusals",
+      "description": "Schema-13 save payload export/import preserves mid-arc Raven + K1/K3 state faithfully, migrates pre-Raven Schema-12 saves cleanly, and all invalid purchases, rests, locks, and duplicate payouts fail atomically."
+    }
+  ]
+}

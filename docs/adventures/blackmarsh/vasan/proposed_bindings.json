@@ -1,0 +1,83 @@
+{
+  "quest_visibility": {
+    "quest.bmv.coastal_raiders": {
+      "op": "quest_status",
+      "quest": "quest.bmv.coastal_raiders",
+      "states": ["offered", "active", "broken", "raid_weathered"]
+    },
+    "quest.bmv.crab_hunt": {
+      "op": "quest_status",
+      "quest": "quest.bmv.crab_hunt",
+      "states": ["active", "completed"]
+    },
+    "quest.bmv.signet_ring": {
+      "op": "quest_status",
+      "quest": "quest.bmv.signet_ring",
+      "states": ["rumored", "located_0913", "recovered", "delivered", "skipped"]
+    },
+    "quest.bmv.vasan_succession": {
+      "op": "quest_status",
+      "quest": "quest.bmv.vasan_succession",
+      "states": ["active", "ragnar_retained", "yngvar_ascendant", "daretop_accord", "contested_standoff"]
+    }
+  },
+  "objectives": {
+    "quest.bmv.coastal_raiders": [
+      {
+        "id": "tavis_briefing",
+        "text": {"text_id": "bmv1.site.tavis_shrine"},
+        "done": {"op": "facts", "facts": ["fact.bmv.egil_fleet_sighted"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "supply_cove",
+        "text": {"text_id": "bmv1.site.supply_cove"},
+        "done": {"op": "facts", "facts": ["fact.bmv.supply_cove_resolved"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "egil_fleet",
+        "text": {"text_id": "bmv1.site.egil_anchorage"},
+        "done": {"op": "quest_status", "quest": "quest.bmv.coastal_raiders", "states": ["broken", "raid_weathered"]}
+      }
+    ],
+    "quest.bmv.crab_hunt": [
+      {
+        "id": "crab_shoals",
+        "text": {"text_id": "bmv1.site.crab_island"},
+        "done": {"op": "quest_status", "quest": "quest.bmv.crab_hunt", "states": ["completed"]}
+      }
+    ],
+    "quest.bmv.signet_ring": [
+      {
+        "id": "signet_recovered",
+        "text": {"text_id": "bmv2.choice.redeem_signet"},
+        "done": {"op": "facts", "facts": ["fact.bmv.signet_recovered"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "signet_delivered",
+        "text": {"text_id": "bmv2.choice.deliver_signet"},
+        "done": {"op": "quest_status", "quest": "quest.bmv.signet_ring", "states": ["delivered"]}
+      }
+    ],
+    "quest.bmv.vasan_succession": [
+      {
+        "id": "daretop_crisis",
+        "text": {"text_id": "bmv2.site.daretop"},
+        "done": {"op": "facts", "facts": ["fact.bmv.daretop_settled"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "gamla_reckoning",
+        "text": {"text_id": "bmv2.site.gamla"},
+        "done": {"op": "facts", "facts": ["fact.bmv.gamla_reckoned"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "thingstead_settlement",
+        "text": {"text_id": "bmv2.site.moot"},
+        "done": {
+          "op": "quest_status",
+          "quest": "quest.bmv.vasan_succession",
+          "states": ["ragnar_retained", "yngvar_ascendant", "daretop_accord", "contested_standoff"]
+        }
+      }
+    ]
+  }
+}

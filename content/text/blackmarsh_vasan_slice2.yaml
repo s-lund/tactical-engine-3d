@@ -1,0 +1,481 @@
+schema_version: 1
+id: blackmarsh_vasan_slice2
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes concrete details in present tense. Never decides player feelings or promotes rumors
+    to facts. Dynamic statements have explicit backend selection contexts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One orienting detail, then the feature that matters.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmv.ragnar
+  role: character
+  characterization: King Ragnar the Ringless (Ftr9) rules Castle Taldane (2505) with two hundred men. Ashamed after
+    losing his royal signet ring and finger raiding Castle Blackmarsh; alternates between drunken bitterness and
+    fierce royal iron once rallied.
+  voice:
+    register: Bitter exile king; clipped steel when sober.
+    cadence: Snarled self-contempt while in his stupor; crisp martial commands once restored.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmv.yngvar
+  role: character
+  characterization: Chief Yngvar (Ftr12) leads prosperous swamp-guarded Gamla (2509). Blunt, formidable warlord
+    who scorns Ragnar's stupor and weighs open rebellion against lawful challenge.
+  voice:
+    register: Commanding, unsentimental warlord.
+    cadence: Direct challenges grounded in clan law, steel, and harvest tallies.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmv.kalfvald
+  role: character
+  characterization: Chief Kalfvald (Ftr8) holds Daretop (2704), feeding Castle Taldane. Aging past his prime yet
+    fiercely loyal to King Ragnar; keeps his oath despite failing breath.
+  voice:
+    register: Gravel-voiced, stubborn loyal veteran.
+    cadence: Measured oaths and quiet pride in Daretop's harvests.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmv.hamdir
+  role: character
+  characterization: Hamdir (Ftr7) is Kalfvald's ambitious son at Daretop (2704). Rejects his father's blind loyalty
+    to Ragnar and seeks Daretop's own advantage in the coming succession.
+  voice:
+    register: Sharp, restless pragmatic heir.
+    cadence: Rapid bargaining over grain wagons, levies, and future peace.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmv2.title
+  kind: label
+  text: Vasan Succession — Throne of Castle Taldane
+  context: Slice 2 arc title.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 61ff6d587898ede3c7ca9435aa1ab6b63c5469f319b351acc97f21a7f2aa4fc6
+- id: bmv2.site.taldane
+  kind: label
+  text: Castle Taldane
+  context: Canonical site title for hex 2505 (PDF alias Castle Taldene).
+  source: docs/adventures/blackmarsh/SOURCE_REVIEW.md L72; Blackmarsh 2505 (RTF L394-399).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 5c5146b9f4c21c587d60cbe4268732336c99c52b56ab24d40b66574274fa8c56
+- id: bmv2.site.gamla
+  kind: label
+  text: Gamla
+  context: Canonical site title for hex 2509 (PDF alias 2508).
+  source: docs/adventures/blackmarsh/SOURCE_REVIEW.md L66; Blackmarsh 2509 (RTF L400-403).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: c55dd28eae2eaa2c20472a19d1ead49abb85400714c3ebc824b6ebf687ceb1c5
+- id: bmv2.site.daretop
+  kind: label
+  text: Daretop
+  context: Canonical site title for hex 2704.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2704 (RTF L406-409).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 4db878c04c8dc23f80072c8e1aafc6aa2858892280cbc7d5f7eb94b13d26b41a
+- id: bmv2.site.moot
+  kind: label
+  text: Thingstead Council Rock
+  context: Site title for Vasan succession council landmark.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 902838975f2471452cbd8f280af1a959f4cc2ee77ed163ec8d33fba1bff1ee49
+- id: bmv2.loc.taldane_hall
+  kind: label
+  text: Castle Taldane Mead-Hall
+  context: Location label for hex 2505 hall.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 4060f3c598ae17a52253f7d7967550d1f9f35c28266623c51606eb079b0cc3ba
+- id: bmv2.loc.gamla_thingstead
+  kind: label
+  text: Gamla Thingstead & Dyke
+  context: Location label for hex 2509 palisade and hall.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 1ccf6dc083a2718eef5815d8f754fff6548e3c0f3761c9f07982a9976d914039
+- id: bmv2.loc.daretop_hall
+  kind: label
+  text: Daretop Granary Hall
+  context: Location label for hex 2704 farmstead hall.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 779ec4281d5bbd11dc6a85c5d03c86b729b12a9d270f2fa83f031a31dc64a78b
+- id: bmv2.loc.thingstead_council
+  kind: label
+  text: Coastal Thingstead Moot
+  context: Location label for Vasan succession council.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 31c7a697763e386d6d99815728b5170a4afb8eaf3191c4d50b814022a6fa0835
+- id: bmv2.choice.inquire_signet
+  kind: label
+  text: Trace Ragnar's lost signet ring at Castle Blackmarsh (0913 hook)
+  context: Choice label invoking additive 0913 jeweler inquiry.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1; GRILL_DECISIONS.md Q2.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 086acc4bb85033361409d7bb046afb89aeb5d1252d69cbdb0521b30c4b716ebe
+- id: bmv2.choice.redeem_signet
+  kind: label
+  text: Redeem Ragnar's royal signet ring from the jeweler (250 gp, or 125 gp Persuasion DC 15)
+  context: Choice label purchasing or bargaining for the signet ring.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1; GRILL_DECISIONS.md Q2.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: b5a3f52250057651ddf27fafadcd849ce749462b55af5d3910811227da4aa985
+- id: bmv2.choice.deliver_signet
+  kind: label
+  text: Present the recovered royal signet ring to King Ragnar
+  context: Choice label at 2505 Mead-Hall.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: a8d4f1228a334be0061503ff90aae65b4912aaf42c7d71699a57571536486998
+- id: bmv2.choice.stabilize_kalfvald
+  kind: label
+  text: Tend Chief Kalfvald's heart and secure Taldane's grain oath
+  context: Choice label at 2704 Daretop Hall.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: a8e5f802c812e1df6baf30e98a423ea4e051013c9f994190fd31b939e74df2fd
+- id: bmv2.choice.back_hamdir
+  kind: label
+  text: Back Hamdir's break with Taldane grain levies
+  context: Choice label at 2704 Daretop Hall.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 67f63378bc5efa4ae12a7b50f5d997b83d9559078c2c84a919567aa37cf8d6bb
+- id: bmv2.choice.duel_hamdir
+  kind: label
+  text: Challenge Hamdir in the Daretop yard
+  context: Choice label at 2704 Daretop Hall.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 48337e018b0f37ad0fa8e5437c69ad207f9c30f8fbc0a11a8a48d77b58772231
+- id: bmv2.choice.yngvar_holmgang
+  kind: label
+  text: Challenge Chief Yngvar (Ftr12) to formal Thingstead holmgang
+  context: Choice label at 2509 Gamla Thingstead.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: f0b8e9de0a3ac62c6c92f3eba277d097f20040b93ad945f1740f8f064bc0d3dc
+- id: bmv2.choice.yngvar_parley
+  kind: label
+  text: Press Daretop leverage and negotiate with Chief Yngvar
+  context: Diplomatic choice label at 2509 Gamla Thingstead.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 77ff5e1d92d543bee5a86d8bd8a89e6c8e0289c6aebb3217e992c254716e3851
+- id: bmv2.choice.settle_ragnar
+  kind: label
+  text: Commit the Thingstead settlement for King Ragnar
+  context: Final succession choice retaining Ragnar.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 8ea4656455ef259fbe60190f6601fd4fccee96de4731d9c7afbbd265554c5335
+- id: bmv2.choice.settle_yngvar
+  kind: label
+  text: Commit the Thingstead settlement for Chief Yngvar
+  context: Final succession choice elevating Yngvar.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: c278e4945300625821cc9f60207042afc5b3d76aa9cb9f20c094f5ea6f049f43
+- id: bmv2.choice.settle_accord
+  kind: label
+  text: Ratify the Daretop-Ysby Thingstead Accord sparing both rulers
+  context: Final succession choice brokering a shared compact.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: ce01c7cf0494d5feb43710b58daf0ec3ee0d96fd806e593ab0cbc96f0217b630
+- id: bmv2.choice.settle_contested
+  kind: label
+  text: Leave the Vasan succession contested on the sound
+  context: Final choice leaving succession open without forced winner.
+  source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 60e4749319b34acc5c5999e0dc7d6f98dda82b06de88f04b1729e62d23acbb21
+- id: bmv2.taldane.drunk
+  kind: narration
+  speaker: narrator
+  text: Rain beads along Castle Taldane's slate ramparts while two hundred Vasan spears lean idle by the outer gate.
+    Inside the smoky mead-hall, King Ragnar slumps over scarred hounds beside overturned ale-pitchers.
+  context: Narration for 2505 Castle Taldane while Ragnar remains in stupor.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2505 (RTF L394-399).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: cc8d3bdffe112f6cd066f785dda08b84fc143847917755f60961720c69fff024
+- id: bmv2.taldane.sober
+  kind: narration
+  speaker: narrator
+  text: Fresh pine resin crackles in Castle Taldane's hearth while huscarls stand straight along the timber benches.
+    King Ragnar sits upright beneath his grandfather's banner, gold glinting once more upon his belt and left hand.
+  context: Narration for 2505 Castle Taldane after signet recovery or rallying.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: ecbb3aad6f03eadcb6827857785bf7315d5b6643884c8494b896277cde6b6d40
+- id: bmv2.gamla.guarded
+  kind: narration
+  speaker: narrator
+  text: Raised causeways cross the western marsh into Gamla's prosperous barley fields and ring-ditch palisade.
+    Beneath carved ash pillars in the Thingstead, Chief Yngvar drills armored huscarls within earshot of four hundred
+    villagers.
+  context: Narration for 2509 Gamla before resolution.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2509 (RTF L400-403).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: c2e0f532bd0bb4cb34166786d7af82797869507b963e81b678873ee2b7308542
+- id: bmv2.gamla.resolved
+  kind: narration
+  speaker: narrator
+  text: Gamla's war-horns hang silent along the Thingstead beams while farmers haul grain carts back through the
+    marsh gate. Chief Yngvar's huscarls stand at ease beneath settled banners.
+  context: Narration for 2509 Gamla after Thingstead reckoning.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 2e84c9188919f954198eb9f01d028dae3ed42399ba0bb39e2bb989977a89a63f
+- id: bmv2.daretop.initial
+  kind: narration
+  speaker: narrator
+  text: Broad timber granaries overlook Daretop's landing where loaded barges wait for Castle Taldane. Inside the
+    hall, aging Chief Kalfvald catches his breath against a spear-shaft while his son Hamdir tallies grain weights
+    by the door.
+  context: Narration for 2704 Daretop while crisis stays unresolved.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2704 (RTF L406-409).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 20305dd0d2fe60e69daae8a87a45fcd3adacd2e431c8955962ec01f8cb12e18f
+- id: bmv2.daretop.resolved
+  kind: narration
+  speaker: narrator
+  text: Sealed tally-boards hang beside Daretop's granary doors while four hundred farmers return to threshing and
+    boat-mending. The settlement's grain barges carry a clear pledge across the sound.
+  context: Revisit narration for 2704 Daretop after crisis resolution.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 35a5b46701c8f1612c239e630c9f8d73dde16b28002c4422f24cf1ba08f25b97
+- id: bmv2.moot.desc
+  kind: narration
+  speaker: narrator
+  text: Salt-bleached standing stones ring a flat granite headland between Taldane, Gamla, and Daretop. Longship
+    prows rest on the shingle below, awaiting the word that settles or leaves open the Vasan throne.
+  context: Narration for Thingstead Council Rock.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 790b0f114e00fb39230990fdf846e91754a07ac28779d65bf2d1ce06d0d89e97
+- id: bmv2.daretop.warning
+  kind: message
+  text: Daretop yard clash — Hamdir (CR 5, HP 90, Parry +3, Shield Bash DC 15) and two Berserkers (Bloodied Frenzy).
+    Non-lethal holmgang yield at 25% HP and diplomatic settlement remain available.
+  context: Pre-combat disclosure at 2704 Daretop.
+  source: docs/adventures/blackmarsh/vasan/X2_BALANCE_REVIEW.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 1c5ca46bcf1d01aff6e3b2eaed81d697f3829055d7e7feaee7f9c4e9bbedcdb7
+- id: bmv2.taldane.warning
+  kind: message
+  text: Castle Taldane challenge — King Ragnar the Ringless (Ftr9, CR 7, HP 136, AC 18, 3x Greatsword, Parry +3,
+    Indomitable) plus huscarls. Formal holmgang (yield at 25% HP) prevents a 200-man garrison battle.
+  context: Pre-combat disclosure at 2505 Castle Taldane.
+  source: docs/adventures/blackmarsh/vasan/X2_BALANCE_REVIEW.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: bd10445ad2eb34a2bacaabb6472749ba2e4faa5ba366d39043d0c5ce5882f948
+- id: bmv2.gamla.warning
+  kind: message
+  text: Severe high-tier danger — Chief Yngvar (Ftr12, CR 9, HP 170, AC 18, 3x Greataxe +9, Parry +4, Indomitable)
+    causes heavy casualties in an unprepared hall brawl. Formal holmgang (yield <=42 HP), Daretop leverage, and
+    withdrawal stay open.
+  context: Pre-combat disclosure at 2509 Gamla Thingstead.
+  source: docs/adventures/blackmarsh/vasan/X2_BALANCE_REVIEW.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 91bcde70120316bb1ebda535669abfb064c2ebd6d11e9e56767def162d797174
+- id: bmv2.ragnar.drunk
+  kind: dialogue
+  speaker: actor.bmv.ragnar
+  delivery:
+    intention: Vent humiliation over his severed signet finger and dismiss newcomers unless shown real leverage.
+    emotion: bitter
+    intensity: moderate
+    direction: Strikes an empty cup against the trestle while hounds growl beside his boots.
+    addressee: Party
+  text: Look at this left hand and spare me talk of reconquering Vasa. Blackmarsh took the royal ring off my bone,
+    and Yngvar crows from Gamla's mud while my own hall smells of wet hounds.
+  context: Ragnar's opening dialogue at 2505 while stupor remains active.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2505 (RTF L394-399).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 702167fbbcc078701ce6cd40401ee641e5c97aaf398be093a408e28aa32229bf
+- id: bmv2.ragnar.rallied
+  kind: dialogue
+  speaker: actor.bmv.ragnar
+  delivery:
+    intention: Reclaim royal command once his signet ring is restored.
+    emotion: resolute
+    intensity: strong
+    direction: Holds the signet aloft in the hearthlight before clasping his sword-belt.
+    addressee: Party
+  text: You brought back the iron and gold my grandfather carried out of Vasa. Let Yngvar bring his axes to the
+    Thingstead now—Taldane remembers who wears the king's seal.
+  context: Ragnar's dialogue at 2505 upon signet restoration.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; GRILL_DECISIONS.md Q2.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: eda92a2d0f1fa4cc12f6fb2099e85665191669d6dcdd2ffe806928eef6c40c11
+- id: bmv2.yngvar.intro
+  kind: dialogue
+  speaker: actor.bmv.yngvar
+  delivery:
+    intention: Indict Ragnar's failure to rule and invite either decisive backing or an honor test.
+    emotion: stern
+    intensity: moderate
+    direction: Plants his skeggox axe beside the Thingstead post and measures the party eye to eye.
+    addressee: Party
+  text: Gamla feeds four hundred souls behind dry dykes while Ragnar beats hounds in his cups. Should I challenge
+    him alone at the stones, or raise every free spear from Daretop to throw him down?
+  context: Chief Yngvar's Thingstead parley at 2509.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2509 (RTF L400-403).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: a7e17c4b349c77b03eb01d1be6174adf29118179e0ca08ccf3a1703b67311dc9
+- id: bmv2.kalfvald.oath
+  kind: dialogue
+  speaker: actor.bmv.kalfvald
+  delivery:
+    intention: Affirm loyalty to Ragnar despite failing health and strained relations with Hamdir.
+    emotion: steadfast
+    intensity: moderate
+    direction: Leans heavily on his spear yet lifts his chin toward the Taldane banners.
+    addressee: Party
+  text: My father swore oar-and-grain to Castle Taldane before Hamdir was born, and while my ribs hold breath Daretop's
+    wagons roll for King Ragnar.
+  context: Chief Kalfvald's oath at 2704.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2704 (RTF L406-409).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 2317c8ac1b2eb8ead9afbce32beb8f737815de6265f7b9e6eecc7e1d0d36a71f
+- id: bmv2.hamdir.defiance
+  kind: dialogue
+  speaker: actor.bmv.hamdir
+  delivery:
+    intention: Argue for cutting Daretop loose from Taldane's impending civil war.
+    emotion: impatient
+    intensity: moderate
+    direction: Steps away from his father's hearth-seat and taps the grain tally against his palm.
+    addressee: Party
+  text: My father's heart weakens by the week, and Ragnar will drag Daretop's harvests into a ruinous war. Either
+    strike a clean compact here or watch our barges steer away from Taldane.
+  context: Hamdir's counter-argument at 2704.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2704 (RTF L406-409).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 683b85d040ce88d13ef0fa0683d4b9e9c7f106676a8d027799c085cd0dfe247a
+- id: bmv2.ending.ragnar_retained
+  kind: ending
+  speaker: narrator
+  text: King Ragnar holds Castle Taldane's high seat as longships lower sails in the sound. Whether steadied by
+    recovered royal iron or Daretop's grain wagons, his rule endures across the eastern coast while Gamla's challenge
+    fades.
+  context: Ending when Vasan succession resolves in favor of King Ragnar.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 94d67203ca48b4a10943a14fda16f9502f620c07bc372173230c0eed495b49c0
+- id: bmv2.ending.yngvar_ascendant
+  kind: ending
+  speaker: narrator
+  text: Chief Yngvar claims Castle Taldane's crown beneath Gamla's raised shields after breaking Ragnar's grip on
+    the coast. Grain barges and huscarls answer a harsher hand as the eastern clans close ranks.
+  context: Ending when Vasan succession elevates Chief Yngvar.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: b877a22211c2963ce137d317c08ec019e92c401195e482628a9eeabd3fbdee50
+- id: bmv2.ending.daretop_accord
+  kind: ending
+  speaker: narrator
+  text: At the Thingstead stones, Daretop's grain tallies and Ysby's sea-witnesses bind Taldane and Gamla into a
+    shared coastal compact. Both rival chiefs keep their halls and spears without bleeding four settlements in civil
+    war.
+  context: Ending when party brokers the Daretop-Ysby Thingstead Accord.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 76347c53d5cbdf4ecb7ae8220c86e9feb885c899b155be394eeebe182342a276
+- id: bmv2.ending.contested_standoff
+  kind: ending
+  speaker: narrator
+  text: No banner bows at the Thingstead stones. Ragnar holds Taldane's slate keep while Yngvar fortifies Gamla
+    behind its western swamp, leaving the Vasan succession contested across Blackmarsh's eastern shore.
+  context: Ending when party leaves succession unresolved.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: f47f463fbc0b3af28a6ea8ecf39f24b17e2e767e8c03d7e513ba7ee16e45954f

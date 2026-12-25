@@ -1,0 +1,56 @@
+{
+ "id": "programmed_illusion",
+ "status": "implemented",
+ "owner": "TKT-109",
+ "closeout": "TKT-116",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:programmed_illusion"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.programmed_illusion:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "programmed_illusion",
+  "asset": "assets/sprites/abilities/icons/programmed_illusion.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Each location retains the script, activation round and observers in the caster record."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_programmed_illusion.py::test_journey",
+   "tests/test_c5_programmed_illusion.py::test_battle",
+   "tests/test_c5_programmed_illusion.py::test_combat_dispel_control_stops_future_activations",
+   "tests/test_c5_programmed_illusion.py::test_combat_study_is_offered_per_observer_only_while_playing",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l6.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_programmed_illusion.py::test_journey",
+  "playwright": "docs/visual/l6-spells/programmed_illusion.png and, for combat, docs/visual/l6-spells/programmed_illusion_combat.png, programmed_illusion_study.png and programmed_illusion_dispelled.png TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ programmed_illusion.png (in combat); programmed_illusion_exploration_prompt.png and programmed_illusion_exploration.png (exploring); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "precedent",
+  "topics": [
+   "open_ended_command",
+   "illusion_appearance"
+  ],
+  "source": "docs/c2-combat-spells.md -> Accepted adaptations (user-approved 15 September 2026): illusions and suggestions use explicit backend-supported choices; free-form interpretation remains W4",
+  "note": "Scripted illusion uses an explicit trigger/script menu; free-form triggers stay out of scope."
+ },
+ "known_deviations": []
+}

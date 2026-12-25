@@ -1,0 +1,707 @@
+{
+ "animate_objects": {
+  "spell": "animate_objects",
+  "surface": "combat",
+  "prompts": [
+   "Animate Objects"
+  ],
+  "icon": "animate_objects",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "animate_objects",
+  "outcome": [
+   "Caster animates 2 Medium Construct(s) via Animate Objects!"
+  ],
+  "errors": []
+ },
+ "antilife_shell": {
+  "spell": "antilife_shell",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "antilife_shell",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "antilife_shell",
+  "outcome": [
+   "Caster raises an Antilife Shell (10-ft Emanation, Concentration 1 hour)."
+  ],
+  "errors": []
+ },
+ "arcane_hand": {
+  "spell": "arcane_hand",
+  "surface": "combat",
+  "prompts": [
+   "Arcane Hand: choose a creature",
+   "Arcane Hand: choose mode"
+  ],
+  "icon": "arcane_hand",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "arcane_hand",
+  "outcome": [
+   "Caster casts Arcane Hand (AC 20, 56 HP, Concentration 1 min).",
+   "Caster's Clenched Fist misses Scavenger dog (d20=1+6 vs AC 12)."
+  ],
+  "errors": []
+ },
+ "awaken": {
+  "spell": "awaken",
+  "surface": "exploration",
+  "prompts": [
+   "Acquire Awaken Agate (1,000 GP, Caster)",
+   "Prepare Awaken (Caster, 8 hours, 1,000 GP agate)",
+   "Confirm Awaken: Shrub (Common, 8h, Caster)"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster completes the 8-hour Awaken ritual (consumed 1,000 GP agate): Awakened Shrub gains Intelligence 10, speaks Common, and is Charmed for 30 days."
+  ],
+  "errors": []
+ },
+ "cloudkill": {
+  "spell": "cloudkill",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "cloudkill",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster conjures Cloudkill (20-ft Heavily Obscured Sphere; drifts 10 ft away each turn).",
+   "Cloudkill: Caster fails CON save (3 vs DC 14) for 20 Poison damage.",
+   "Cloudkill: Ally fails CON save (6 vs DC 14) for 20 Poison damage.",
+   "Cloudkill: Scavenger dog fails CON save (1 vs DC 14) for 20 Poison damage.",
+   "Cloudkill: Scavenger dog fails CON save (1 vs DC 14) for 20 Poison damage.",
+   "Cloudkill: Scavenger dog fails CON save (1 vs DC 14) for 20 Poison damage."
+  ],
+  "errors": []
+ },
+ "commune": {
+  "spell": "commune",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Commune (Caster, L5+ slot, 1 min)",
+   "Confirm Commune (Caster, paid)"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster casts Commune (L5 slot, 1 min): a divine proxy answers (up to 3 yes/no questions within 1 minute)."
+  ],
+  "errors": []
+ },
+ "commune_with_nature": {
+  "spell": "commune_with_nature",
+  "surface": "exploration",
+  "prompts": [
+   "Caster: Commune with Nature (outdoor)",
+   "Caster: Choose Locations of settlements (0/3)",
+   "Caster: Cast Commune with Nature (L5+ slot, 1 min, 1 facts)"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster communes with nature (15840 ft): Locations of settlements: Hollowbeck hamlet lies downstream along the mill road."
+  ],
+  "errors": []
+ },
+ "cone_of_cold": {
+  "spell": "cone_of_cold",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "cone_of_cold",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster unleashes Cone of Cold (8d8 = 32 Cold).",
+   "Cone of Cold: Scavenger dog fails CON save (1 vs DC 14) for 32 Cold damage.",
+   "Cone of Cold: Scavenger dog fails CON save (1 vs DC 14) for 32 Cold damage."
+  ],
+  "errors": []
+ },
+ "conjure_elemental": {
+  "spell": "conjure_elemental",
+  "surface": "combat",
+  "prompts": [
+   "Conjure Elemental"
+  ],
+  "icon": "conjure_elemental",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "conjure_elemental",
+  "outcome": [
+   "Caster conjures an Air Elemental Spirit (Lightning) at (4, 2)."
+  ],
+  "errors": []
+ },
+ "contact_other_plane": {
+  "spell": "contact_other_plane",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Contact Other Plane (Caster, L5 slot, 1 min)",
+   "Confirm Contact Other Plane (Caster: INT save DC 15, or 6d6 Psychic and Incapacitated until a Long Rest)"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster casts Contact Other Plane (L5 slot, 1 minute) and holds firm (INT 26 vs DC 15). The entity will answer up to 5 questions."
+  ],
+  "errors": []
+ },
+ "contagion": {
+  "spell": "contagion",
+  "surface": "combat",
+  "prompts": [
+   "Contagion"
+  ],
+  "icon": "contagion",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Contagion: Scavenger dog fails CON save (1 vs DC 14), takes 44 Necrotic damage, and is Poisoned (Disadvantage on STR saves)!"
+  ],
+  "errors": []
+ },
+ "creation": {
+  "spell": "creation",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Creation (Caster, 1 minute)",
+   "Create Hemp Rope (50 ft) (5-ft Cube, Caster)"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster creates Hemp Rope (50 ft) (5-ft Cube, 14400 rounds; cannot serve as a spell Material component)."
+  ],
+  "errors": []
+ },
+ "dispel_evil_and_good": {
+  "spell": "dispel_evil_and_good",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "dispel_evil_and_good",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "dispel_evil_and_good",
+  "outcome": [
+   "Caster surrounds themselves with Dispel Evil and Good (Disadvantage on attacks from Celestials, Elementals, Fey, Fiends, and Undead)."
+  ],
+  "errors": []
+ },
+ "dominate_person": {
+  "spell": "dominate_person",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "dominate_person",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "dominate_person",
+  "outcome": [
+   "Scavenger dog fails WIS save (1 vs DC 14) and is Dominated by Caster!"
+  ],
+  "errors": []
+ },
+ "dream": {
+  "spell": "dream",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Dream (Caster, L5+ slot, 1 min)",
+   "Dream Target: Wren Halloway",
+   "Send Dream (Peaceful) via Caster to Wren Halloway: \"Danger nears your sanctuary; prepare defenses before dawn.\""
+  ],
+  "after": null,
+  "outcome": [
+   "Wren Halloway",
+   "Talk to Wren Halloway",
+   "Dream delivered peacefully to Wren Halloway: \"Danger nears your sanctuary; prepare defenses before dawn.\" (recalled upon waking)."
+  ],
+  "errors": []
+ },
+ "flame_strike": {
+  "spell": "flame_strike",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "flame_strike",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster calls down Flame Strike (5d6=15 Fire + 5d6=15 Radiant).",
+   "Flame Strike: Scavenger dog fails DEX save (3 vs DC 14) for 30 Fire+Radiant damage.",
+   "Flame Strike: Scavenger dog fails DEX save (3 vs DC 14) for 30 Fire+Radiant damage."
+  ],
+  "errors": []
+ },
+ "geas": {
+  "spell": "geas",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Geas on Wren Halloway (Caster, 1 min, L5 slot, 30 days)",
+   "Geas on Wren Halloway: “Tell no one that we were here.”"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster casts Geas (L5, 1 minute) on Wren Halloway: “Tell no one that we were here.” Wren Halloway fails the save (WIS 1 vs DC 14) and is Charmed for 30 days. Defying the command costs 5d10 Psychic damage, once each day."
+  ],
+  "errors": []
+ },
+ "greater_restoration": {
+  "spell": "greater_restoration",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "greater_restoration",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster casts Greater Restoration and reduces Caster's Exhaustion by 1 level."
+  ],
+  "errors": []
+ },
+ "greater_restoration_exploration": {
+  "spell": "greater_restoration",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Greater Restoration on Ally (Caster, 1000 sp (100 gp))"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster casts Greater Restoration (L5) on Ally, removing 1 level of Exhaustion."
+  ],
+  "errors": []
+ },
+ "hallow": {
+  "spell": "hallow",
+  "surface": "exploration",
+  "prompts": [
+   "Caster: Hallow (24h, L5 slot, 10000 sp (1000 gp))"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster completes Hallow at Mill Floor (24 hours, 1000 gp incense, L5 slot): wards fiend, undead; extra effect: courage."
+  ],
+  "errors": []
+ },
+ "hold_monster": {
+  "spell": "hold_monster",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "hold_monster",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "hold_monster",
+  "outcome": [
+   "Scavenger dog fails WIS save (1 vs DC 14) and is Paralyzed by Hold Monster!"
+  ],
+  "errors": []
+ },
+ "insect_plague": {
+  "spell": "insect_plague",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "insect_plague",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster conjures an Insect Plague (20-ft Sphere, Difficult Terrain, Lightly Obscured).",
+   "Insect Plague: Caster fails CON save (3 vs DC 14) for 20 Piercing damage.",
+   "Insect Plague: Ally fails CON save (6 vs DC 14) for 20 Piercing damage.",
+   "Insect Plague: Scavenger dog fails CON save (1 vs DC 14) for 20 Piercing damage.",
+   "Insect Plague: Scavenger dog fails CON save (1 vs DC 14) for 20 Piercing damage.",
+   "Insect Plague: Scavenger dog fails CON save (1 vs DC 14) for 20 Piercing damage."
+  ],
+  "errors": []
+ },
+ "legend_lore": {
+  "spell": "legend_lore",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Legend Lore (Caster, 10 min, 2500 sp (250 gp))"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster invokes Legend Lore (L5, 10 min, 250 gp incense): visions unveil ancient lore — Site: Mill Floor | Leads toward Grain Store | Leads toward Mill Loft."
+  ],
+  "errors": []
+ },
+ "mass_cure_wounds": {
+  "spell": "mass_cure_wounds",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "mass_cure_wounds",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Mass Cure Wounds restores 22 Hit Points to Caster (23/66).",
+   "Mass Cure Wounds restores 22 Hit Points to Ally (23/67)."
+  ],
+  "errors": []
+ },
+ "mass_cure_wounds_exploration": {
+  "spell": "mass_cure_wounds",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Mass Cure Wounds (Caster, 5d8+mod to up to 6 allies)"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster casts Mass Cure Wounds (L5): Ally +22."
+  ],
+  "errors": []
+ },
+ "mislead": {
+  "spell": "mislead",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "mislead",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "mislead",
+  "outcome": [
+   "Caster casts Mislead: becomes Invisible and leaves an intangible, invulnerable illusory double at (2, 5)."
+  ],
+  "errors": []
+ },
+ "mislead_exploration": {
+  "spell": "mislead",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Mislead (Caster, Level 5 slot, Conc 1 hr)"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster casts Mislead and becomes Invisible. An illusory double appears."
+  ],
+  "errors": []
+ },
+ "modify_memory": {
+  "spell": "modify_memory",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "modify_memory",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "modify_memory",
+  "outcome": [
+   "Scavenger dog fails WIS save (1 vs DC 14) and is Charmed and Incapacitated by Modify Memory (speak to alter memory before Concentration ends)."
+  ],
+  "errors": []
+ },
+ "modify_memory_exploration": {
+  "spell": "modify_memory",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Modify Memory (Caster)",
+   "Modify Memory (Caster): Eliminate memory of the party's intrusion"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster alters Local Witness's memory of 'Witnessed the party arriving at this location.' (Eliminate memory of the party's intrusion)."
+  ],
+  "errors": []
+ },
+ "passwall": {
+  "spell": "passwall",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "passwall",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster opens a Passwall (5x8x5 ft, 1 hr) through stone at (1, 4) with no structural instability."
+  ],
+  "errors": []
+ },
+ "passwall_exploration": {
+  "spell": "passwall",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Passwall on a stone wall in Mill Floor (Caster, Level 5 slot, 1 hr)"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster opens a temporary Passwall (5x8x20 ft, 1 hr) through a stone wall in Mill Floor."
+  ],
+  "errors": []
+ },
+ "planar_binding": {
+  "spell": "planar_binding",
+  "surface": "exploration",
+  "prompts": [
+   "Begin Planar Binding: Caster's Otherworldly Steed (L5, 1h, Caster)",
+   "Complete Planar Binding (Caster)"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster binds Caster's Otherworldly Steed (celestial) for 1 day(s) via Planar Binding (L5 slot, CHA save 2 vs DC 14; service: accompany)."
+  ],
+  "errors": []
+ },
+ "raise_dead": {
+  "spell": "raise_dead",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Raise Dead on Ally (Caster, 1 hr, 5000 sp (500 gp))"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster completes Raise Dead (L5, 1 hour, 500 gp diamond): Ally returns to life with 1 Hit Point and a -4 penalty to D20 Tests (reduces by 1 per Long Rest)."
+  ],
+  "errors": []
+ },
+ "reincarnate": {
+  "spell": "reincarnate",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Reincarnate on Ally (Caster, 1 hr, L5 slot, 10000 sp (1000 gp))",
+   "Begin Reincarnate on Ally (L5 slot, 10000 sp (1000 gp), 1 hr)",
+   "Choose Gnome Lineage: Forest Gnome",
+   "Choose Gnome Spellcasting Ability: Intelligence"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster completes Reincarnate (L5, 1 hour, 10000 sp (1000 gp) rare oils) on Ally — 1d10 [5]: Gnome (Forest Gnome). Ally returns to life in a new Gnome body (replacing Human traits; 67/67 HP)."
+  ],
+  "errors": []
+ },
+ "scrying": {
+  "spell": "scrying",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Scrying (Caster, 10 min)",
+   "Scry Location (Caster): Mill Floor"
+  ],
+  "after": null,
+  "outcome": [
+   "Mill Floor",
+   "Mill Floor",
+   "Caster places a fixed Scrying sensor at Mill Floor (Concentration 10 min)."
+  ],
+  "errors": []
+ },
+ "seeming": {
+  "spell": "seeming",
+  "surface": "combat",
+  "prompts": [
+   "Seeming"
+  ],
+  "icon": "seeming",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster casts Seeming (8 hours), disguising 2 creature(s)."
+  ],
+  "errors": []
+ },
+ "seeming_exploration": {
+  "spell": "seeming",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Seeming: Town Guard Uniform (Caster, Level 5 slot, 8 hr)"
+  ],
+  "after": null,
+  "outcome": [
+   "Cast Seeming: Town Guard Uniform (Caster, Level 5 slot, 8 hr)",
+   "Caster casts Seeming (Town Guard Uniform, 8 hours) on 2 party member(s)."
+  ],
+  "errors": []
+ },
+ "summon_dragon": {
+  "spell": "summon_dragon",
+  "surface": "combat",
+  "prompts": [
+   "Summon Dragon"
+  ],
+  "icon": "summon_dragon",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "summon_dragon",
+  "outcome": [
+   "Caster summons a Large Draconic Spirit (AC 19, 50 HP, Acid Shared Resistance & Breath)."
+  ],
+  "errors": []
+ },
+ "telekinesis": {
+  "spell": "telekinesis",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "telekinesis",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "telekinesis",
+  "outcome": [
+   "Telekinesis grips Scavenger dog (2 vs DC 14): Restrained!"
+  ],
+  "errors": []
+ },
+ "telepathic_bond": {
+  "spell": "telepathic_bond",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "telepathic_bond",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "",
+  "outcome": [
+   "Caster forges a 1-hour Telepathic Bond among Caster, Ally."
+  ],
+  "errors": []
+ },
+ "telepathic_bond_exploration": {
+  "spell": "telepathic_bond",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Telepathic Bond (Caster, Action or Ritual)",
+   "Cast Telepathic Bond (Caster, Level 5+ slot, 1h)"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster casts Telepathic Bond (Level 5+ slot, 1 hour) linking 2 allies."
+  ],
+  "errors": []
+ },
+ "teleportation_circle": {
+  "spell": "teleportation_circle",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Teleportation Circle (Caster, 1 min, L5 slot, 500 sp (50 gp))",
+   "Teleportation Circle -> Sluice Gate Weir Circle [SLC-5-WTR-8] (1 min, L5 slot, 500 sp (50 gp))"
+  ],
+  "after": null,
+  "outcome": [
+   "Step through Teleportation Circle to Sluice Gate Weir Circle (1-round portal)",
+   "Caster inscribes Teleportation Circle (L5, 1 min, 500 sp (50 gp)) linking to Sluice Gate Weir Circle [SLC-5-WTR-8]: a shimmering portal opens for 1 round (permanence day 1/365)."
+  ],
+  "errors": []
+ },
+ "tree_stride": {
+  "spell": "tree_stride",
+  "surface": "combat",
+  "prompts": [],
+  "icon": "tree_stride",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "tree_stride",
+  "outcome": [
+   "Caster casts Tree Stride (1 min): once per turn, spend 10 ft of movement to step between living trees."
+  ],
+  "errors": []
+ },
+ "tree_stride_exploration": {
+  "spell": "tree_stride",
+  "surface": "exploration",
+  "prompts": [
+   "Cast Tree Stride (Caster, step through living trees, Conc 1 min)"
+  ],
+  "after": null,
+  "outcome": [
+   "Caster attunes to the woodland with Tree Stride (L5, 1 min). Senses living trees linking toward: Grain Store, Mill Loft."
+  ],
+  "errors": []
+ },
+ "wall_of_force": {
+  "spell": "wall_of_force",
+  "surface": "combat",
+  "prompts": [
+   "Wall of Force"
+  ],
+  "icon": "wall_of_force",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "wall_of_force",
+  "outcome": [
+   "Caster erects an invisible, impervious Wall of Force (8 tiles)."
+  ],
+  "errors": []
+ },
+ "wall_of_stone": {
+  "spell": "wall_of_stone",
+  "surface": "combat",
+  "prompts": [
+   "Wall of Stone"
+  ],
+  "icon": "wall_of_stone",
+  "icon_loaded": [
+   256
+  ],
+  "before": 1,
+  "after": 0,
+  "conc": "wall_of_stone",
+  "outcome": [
+   "Caster raises a solid opaque Wall of Stone (8 tiles, AC 15, 180 HP/panel)."
+  ],
+  "errors": []
+ }
+}

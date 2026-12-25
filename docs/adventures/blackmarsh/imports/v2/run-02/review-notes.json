@@ -1,0 +1,13 @@
+{
+  "primary_manual_review": "pass",
+  "method": "Primary read all 23 actions, 22 scenes, routes, locations, quests, rewards, encounter, assets and remaining entity tables against frozen source/oracle; no gameplay execution.",
+  "distinct_observations": [
+    "$.scenes[1] lists report/delivery actions in an always-present temple scene; their action guards remain authoritative and mutually exclusive. This retains supplies delivery after any survey settlement.",
+    "$.actions[15..18] encode full/partial/abandoned terminal results and physical delivery; source consumption, supplies terminal transition and payout share the same result.",
+    "$.scenes[19..21] provide three explicit fact-guarded free rereads. Objective labels stay in quest fields.",
+    "$.scenes[17..18] require actual available-source/cache-revealed state and carried light before showing presence prose; they do not repeat discovery.",
+    "The callback's required label reuses the agreement label, but trigger= combat_resolved and absence from every player scene prevent a post-combat agreement choice.",
+    "Duplicate shared action/narration references across composed scenes require BM05b presentation deduplication, without changing authoritative action guards."
+  ],
+  "runtime_proven": false
+}

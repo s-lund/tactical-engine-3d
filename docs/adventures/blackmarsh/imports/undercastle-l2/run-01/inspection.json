@@ -1,0 +1,1429 @@
+{
+  "declared_ids": {
+    "blackmarsh_undercastle_l2": [
+      "$"
+    ],
+    "src.bmu2.manuscript": [
+      "$.sources[0]"
+    ],
+    "src.bmu2.contracts": [
+      "$.sources[1]"
+    ],
+    "src.bmu2.catalog": [
+      "$.sources[2]"
+    ],
+    "loc.bmu.gate": [
+      "$.extends[0].locations[0]"
+    ],
+    "loc.bmu.chapel": [
+      "$.extends[0].locations[1]"
+    ],
+    "actor.bmu.ilvaren": [
+      "$.extends[0].actors[0]"
+    ],
+    "quest.bmu.chart": [
+      "$.extends[0].quests[0]"
+    ],
+    "fact.bmu2.admitted": [
+      "$.campaign_facts[0]"
+    ],
+    "asset.bmu2.lower_map": [
+      "$.assets[0]"
+    ],
+    "site.bmu2.lower": [
+      "$.sites[0]"
+    ],
+    "loc.bmu2.descent": [
+      "$.locations[0]"
+    ],
+    "loc.bmu2.hall": [
+      "$.locations[1]"
+    ],
+    "loc.bmu2.archive": [
+      "$.locations[2]"
+    ],
+    "loc.bmu2.ring": [
+      "$.locations[3]"
+    ],
+    "loc.bmu2.cistern": [
+      "$.locations[4]"
+    ],
+    "loc.bmu2.castellan": [
+      "$.locations[5]"
+    ],
+    "loc.bmu2.workroom": [
+      "$.locations[6]"
+    ],
+    "description.bmu2.chapel_unsealed": [
+      "$.imported_descriptions[0]"
+    ],
+    "route.bmu2.chapel_descent": [
+      "$.routes[0]"
+    ],
+    "route.bmu2.descent_hall": [
+      "$.routes[1]"
+    ],
+    "route.bmu2.hall_archive": [
+      "$.routes[2]"
+    ],
+    "route.bmu2.hall_ring": [
+      "$.routes[3]"
+    ],
+    "route.bmu2.hall_cistern": [
+      "$.routes[4]"
+    ],
+    "route.bmu2.cistern_castellan": [
+      "$.routes[5]"
+    ],
+    "route.bmu2.castellan_workroom": [
+      "$.routes[6]"
+    ],
+    "actor.bmu2.thale": [
+      "$.actors[0]"
+    ],
+    "actor.bmu2.skeleton_1": [
+      "$.actors[1]"
+    ],
+    "actor.bmu2.skeleton_2": [
+      "$.actors[2]"
+    ],
+    "actor.bmu2.skeleton_3": [
+      "$.actors[3]"
+    ],
+    "actor.bmu2.skeleton_4": [
+      "$.actors[4]"
+    ],
+    "actor.bmu2.skeleton_5": [
+      "$.actors[5]"
+    ],
+    "actor.bmu2.skeleton_6": [
+      "$.actors[6]"
+    ],
+    "actor.bmu2.zombie_1": [
+      "$.actors[7]"
+    ],
+    "actor.bmu2.zombie_2": [
+      "$.actors[8]"
+    ],
+    "actor.bmu2.zombie_3": [
+      "$.actors[9]"
+    ],
+    "actor.bmu2.zombie_4": [
+      "$.actors[10]"
+    ],
+    "actor.bmu2.zombie_5": [
+      "$.actors[11]"
+    ],
+    "actor.bmu2.zombie_6": [
+      "$.actors[12]"
+    ],
+    "actor.bmu2.zombie_7": [
+      "$.actors[13]"
+    ],
+    "actor.bmu2.zombie_8": [
+      "$.actors[14]"
+    ],
+    "actor.bmu2.zombie_9": [
+      "$.actors[15]"
+    ],
+    "actor.bmu2.zombie_10": [
+      "$.actors[16]"
+    ],
+    "actor.bmu2.ghoul_1": [
+      "$.actors[17]"
+    ],
+    "actor.bmu2.ghoul_2": [
+      "$.actors[18]"
+    ],
+    "actor.bmu2.ghoul_3": [
+      "$.actors[19]"
+    ],
+    "actor.bmu2.ghoul_4": [
+      "$.actors[20]"
+    ],
+    "actor.bmu2.ghoul_5": [
+      "$.actors[21]"
+    ],
+    "actor.bmu2.specter_1": [
+      "$.actors[22]"
+    ],
+    "actor.bmu2.specter_2": [
+      "$.actors[23]"
+    ],
+    "actor.bmu2.specter_3": [
+      "$.actors[24]"
+    ],
+    "observation.bmu2.descent": [
+      "$.facts[0]"
+    ],
+    "observation.bmu2.hall": [
+      "$.facts[1]"
+    ],
+    "observation.bmu2.archive": [
+      "$.facts[2]"
+    ],
+    "observation.bmu2.ring": [
+      "$.facts[3]"
+    ],
+    "observation.bmu2.cistern": [
+      "$.facts[4]"
+    ],
+    "observation.bmu2.castellan": [
+      "$.facts[5]"
+    ],
+    "observation.bmu2.workroom": [
+      "$.facts[6]"
+    ],
+    "flag.bmu2.thale_challenged": [
+      "$.flags[0]"
+    ],
+    "item.bmu2.ledger": [
+      "$.items[0]"
+    ],
+    "item.bmu2.notes": [
+      "$.items[1]"
+    ],
+    "source.bmu2.ledger": [
+      "$.item_sources[0]"
+    ],
+    "source.bmu2.notes": [
+      "$.item_sources[1]"
+    ],
+    "quest.bmu2.chart": [
+      "$.quests[0]"
+    ],
+    "quest.bmu2.ledger": [
+      "$.quests[1]"
+    ],
+    "quest.bmu2.notes": [
+      "$.quests[2]"
+    ],
+    "reward.bmu2.hall": [
+      "$.rewards[0]"
+    ],
+    "combat": [
+      "$.rewards[0].variants[0]",
+      "$.rewards[1].variants[0]",
+      "$.rewards[2].variants[0]",
+      "$.rewards[3].variants[0]"
+    ],
+    "reward.bmu2.cistern": [
+      "$.rewards[1]"
+    ],
+    "reward.bmu2.ring": [
+      "$.rewards[2]"
+    ],
+    "reward.bmu2.castellan": [
+      "$.rewards[3]"
+    ],
+    "reward.bmu2.chart": [
+      "$.rewards[4]"
+    ],
+    "full": [
+      "$.rewards[4].variants[0]"
+    ],
+    "partial": [
+      "$.rewards[4].variants[1]"
+    ],
+    "reward.bmu2.ledger": [
+      "$.rewards[5]"
+    ],
+    "delivered": [
+      "$.rewards[5].variants[0]",
+      "$.rewards[6].variants[0]"
+    ],
+    "reward.bmu2.notes": [
+      "$.rewards[6]"
+    ],
+    "encounter.bmu2.hall": [
+      "$.encounters[0]"
+    ],
+    "encounter.bmu2.cistern": [
+      "$.encounters[1]"
+    ],
+    "encounter.bmu2.ring": [
+      "$.encounters[2]"
+    ],
+    "encounter.bmu2.castellan": [
+      "$.encounters[3]"
+    ],
+    "trap.bmu2.darts": [
+      "$.traps[0]"
+    ],
+    "holes": [
+      "$.traps[0].discovery.tiers[0]"
+    ],
+    "plate": [
+      "$.traps[0].discovery.tiers[1]"
+    ],
+    "wedge": [
+      "$.traps[0].disarm[0]"
+    ],
+    "plug": [
+      "$.traps[0].disarm[1]"
+    ],
+    "container.bmu2.coffer": [
+      "$.containers[0]"
+    ],
+    "container.bmu2.chest": [
+      "$.containers[1]"
+    ],
+    "action.bmu2.ask_seal": [
+      "$.actions[0]"
+    ],
+    "action.bmu2.accept": [
+      "$.actions[1]"
+    ],
+    "action.bmu2.leave_offered": [
+      "$.actions[2]"
+    ],
+    "action.bmu2.report_full": [
+      "$.actions[3]"
+    ],
+    "action.bmu2.report_partial": [
+      "$.actions[4]"
+    ],
+    "action.bmu2.abandon": [
+      "$.actions[5]"
+    ],
+    "action.bmu2.leave_active": [
+      "$.actions[6]"
+    ],
+    "action.bmu2.ask_lower": [
+      "$.actions[7]"
+    ],
+    "action.bmu2.deliver_ledger": [
+      "$.actions[8]"
+    ],
+    "action.bmu2.deliver_notes": [
+      "$.actions[9]"
+    ],
+    "action.bmu2.chart_descent": [
+      "$.actions[10]"
+    ],
+    "action.bmu2.chart_hall": [
+      "$.actions[11]"
+    ],
+    "action.bmu2.chart_archive": [
+      "$.actions[12]"
+    ],
+    "action.bmu2.chart_ring": [
+      "$.actions[13]"
+    ],
+    "action.bmu2.chart_cistern": [
+      "$.actions[14]"
+    ],
+    "action.bmu2.chart_castellan": [
+      "$.actions[15]"
+    ],
+    "action.bmu2.chart_workroom": [
+      "$.actions[16]"
+    ],
+    "action.bmu2.attack_hall": [
+      "$.actions[17]"
+    ],
+    "action.bmu2.hall_resolved": [
+      "$.actions[18]"
+    ],
+    "action.bmu2.withdraw_hall": [
+      "$.actions[19]"
+    ],
+    "action.bmu2.attack_cistern": [
+      "$.actions[20]"
+    ],
+    "action.bmu2.cistern_resolved": [
+      "$.actions[21]"
+    ],
+    "action.bmu2.withdraw_cistern": [
+      "$.actions[22]"
+    ],
+    "action.bmu2.attack_ring": [
+      "$.actions[23]"
+    ],
+    "action.bmu2.ring_resolved": [
+      "$.actions[24]"
+    ],
+    "action.bmu2.withdraw_ring": [
+      "$.actions[25]"
+    ],
+    "action.bmu2.attack_castellan": [
+      "$.actions[26]"
+    ],
+    "action.bmu2.castellan_resolved": [
+      "$.actions[27]"
+    ],
+    "action.bmu2.withdraw_castellan": [
+      "$.actions[28]"
+    ],
+    "action.bmu2.search_darts_hall": [
+      "$.actions[29]"
+    ],
+    "action.bmu2.wedge_darts_hall": [
+      "$.actions[30]"
+    ],
+    "action.bmu2.plug_darts_hall": [
+      "$.actions[31]"
+    ],
+    "action.bmu2.search_darts_archive": [
+      "$.actions[32]"
+    ],
+    "action.bmu2.wedge_darts_archive": [
+      "$.actions[33]"
+    ],
+    "action.bmu2.plug_darts_archive": [
+      "$.actions[34]"
+    ],
+    "action.bmu2.pick_coffer": [
+      "$.actions[35]"
+    ],
+    "action.bmu2.force_coffer": [
+      "$.actions[36]"
+    ],
+    "action.bmu2.pick_chest": [
+      "$.actions[37]"
+    ],
+    "action.bmu2.force_chest": [
+      "$.actions[38]"
+    ],
+    "action.bmu2.take_ledger_first": [
+      "$.actions[39]"
+    ],
+    "action.bmu2.take_ledger_again": [
+      "$.actions[40]"
+    ],
+    "action.bmu2.take_notes_first": [
+      "$.actions[41]"
+    ],
+    "action.bmu2.take_notes_again": [
+      "$.actions[42]"
+    ],
+    "scene.bmu2.gate_offer": [
+      "$.scenes[0]"
+    ],
+    "scene.bmu2.gate_offered": [
+      "$.scenes[1]"
+    ],
+    "scene.bmu2.gate_active": [
+      "$.scenes[2]"
+    ],
+    "scene.bmu2.gate_settled": [
+      "$.scenes[3]"
+    ],
+    "scene.bmu2.gate_deliveries": [
+      "$.scenes[4]"
+    ],
+    "scene.bmu2.descent": [
+      "$.scenes[5]"
+    ],
+    "scene.bmu2.hall_guarded": [
+      "$.scenes[6]"
+    ],
+    "scene.bmu2.hall_cleared": [
+      "$.scenes[7]"
+    ],
+    "scene.bmu2.archive": [
+      "$.scenes[8]"
+    ],
+    "scene.bmu2.archive_ledger": [
+      "$.scenes[9]"
+    ],
+    "scene.bmu2.coffer_contents": [
+      "$.scenes[10]"
+    ],
+    "scene.bmu2.ring": [
+      "$.scenes[11]"
+    ],
+    "scene.bmu2.ring_notes": [
+      "$.scenes[12]"
+    ],
+    "scene.bmu2.cistern_guarded": [
+      "$.scenes[13]"
+    ],
+    "scene.bmu2.cistern_cleared": [
+      "$.scenes[14]"
+    ],
+    "scene.bmu2.castellan_guarded": [
+      "$.scenes[15]"
+    ],
+    "scene.bmu2.castellan_cleared": [
+      "$.scenes[16]"
+    ],
+    "scene.bmu2.workroom": [
+      "$.scenes[17]"
+    ],
+    "scene.bmu2.chest_contents": [
+      "$.scenes[18]"
+    ]
+  },
+  "text_references": {
+    "bmu2.name.lower_site": [
+      "$.title",
+      "$.sites[0].name"
+    ],
+    "bmu.name.gate": [
+      "$.extends[0].locations[0].name"
+    ],
+    "bmu.name.chapel": [
+      "$.extends[0].locations[1].name",
+      "$.routes[0].return_label"
+    ],
+    "bmu2.name.descent": [
+      "$.locations[0].name",
+      "$.routes[0].outbound_label",
+      "$.routes[1].return_label"
+    ],
+    "bmu2.descent.description": [
+      "$.locations[0].description.fallback"
+    ],
+    "bmu2.name.hall": [
+      "$.locations[1].name",
+      "$.routes[1].outbound_label",
+      "$.routes[2].return_label",
+      "$.routes[3].return_label",
+      "$.routes[4].return_label"
+    ],
+    "bmu2.hall.cleared": [
+      "$.locations[1].description.fallback"
+    ],
+    "bmu2.hall.guarded": [
+      "$.locations[1].description.variants[0].text"
+    ],
+    "bmu2.name.archive": [
+      "$.locations[2].name",
+      "$.routes[2].outbound_label"
+    ],
+    "bmu2.archive.dark": [
+      "$.locations[2].description.fallback"
+    ],
+    "bmu2.archive.lit": [
+      "$.locations[2].description.variants[0].text"
+    ],
+    "bmu2.name.ring": [
+      "$.locations[3].name",
+      "$.routes[3].outbound_label"
+    ],
+    "bmu2.ring.dark": [
+      "$.locations[3].description.fallback"
+    ],
+    "bmu2.ring.bound": [
+      "$.locations[3].description.variants[0].text"
+    ],
+    "bmu2.ring.cleared": [
+      "$.locations[3].description.variants[1].text"
+    ],
+    "bmu2.name.cistern": [
+      "$.locations[4].name",
+      "$.routes[4].outbound_label",
+      "$.routes[5].return_label"
+    ],
+    "bmu2.cistern.cleared": [
+      "$.locations[4].description.fallback"
+    ],
+    "bmu2.cistern.guarded": [
+      "$.locations[4].description.variants[0].text"
+    ],
+    "bmu2.name.castellan": [
+      "$.locations[5].name",
+      "$.routes[5].outbound_label",
+      "$.routes[6].return_label"
+    ],
+    "bmu2.castellan.cleared": [
+      "$.locations[5].description.fallback"
+    ],
+    "bmu2.castellan.guarded": [
+      "$.locations[5].description.variants[0].text"
+    ],
+    "bmu2.name.workroom": [
+      "$.locations[6].name",
+      "$.routes[6].outbound_label"
+    ],
+    "bmu2.workroom.dark": [
+      "$.locations[6].description.fallback"
+    ],
+    "bmu2.workroom.lit": [
+      "$.locations[6].description.variants[0].text"
+    ],
+    "bmu2.chapel.unsealed": [
+      "$.imported_descriptions[0].variants[0].text"
+    ],
+    "bmu2.name.thale": [
+      "$.actors[0].name"
+    ],
+    "bmu2.observation.descent": [
+      "$.facts[0].text",
+      "$.actions[10].resolution.result.messages[0].text"
+    ],
+    "bmu2.observation.hall": [
+      "$.facts[1].text",
+      "$.actions[11].resolution.result.messages[0].text"
+    ],
+    "bmu2.observation.archive": [
+      "$.facts[2].text",
+      "$.actions[12].resolution.result.messages[0].text"
+    ],
+    "bmu2.observation.ring": [
+      "$.facts[3].text",
+      "$.actions[13].resolution.result.messages[0].text"
+    ],
+    "bmu2.observation.cistern": [
+      "$.facts[4].text",
+      "$.actions[14].resolution.result.messages[0].text"
+    ],
+    "bmu2.observation.castellan": [
+      "$.facts[5].text",
+      "$.actions[15].resolution.result.messages[0].text"
+    ],
+    "bmu2.observation.workroom": [
+      "$.facts[6].text",
+      "$.actions[16].resolution.result.messages[0].text"
+    ],
+    "bmu2.name.ledger": [
+      "$.items[0].name"
+    ],
+    "bmu2.name.notes": [
+      "$.items[1].name"
+    ],
+    "bmu2.quest.chart": [
+      "$.quests[0].title"
+    ],
+    "bmu2.objective.chart": [
+      "$.quests[0].objective"
+    ],
+    "bmu2.quest.ledger": [
+      "$.quests[1].title"
+    ],
+    "bmu2.objective.ledger": [
+      "$.quests[1].objective"
+    ],
+    "bmu2.quest.notes": [
+      "$.quests[2].title"
+    ],
+    "bmu2.objective.notes": [
+      "$.quests[2].objective"
+    ],
+    "bmu2.name.darts": [
+      "$.traps[0].name"
+    ],
+    "bmu2.darts.empty": [
+      "$.traps[0].exhausted_message"
+    ],
+    "bmu2.darts.fire": [
+      "$.traps[0].trigger_message"
+    ],
+    "bmu2.warning.darts_cross": [
+      "$.traps[0].warning.text"
+    ],
+    "bmu2.name.coffer": [
+      "$.containers[0].name"
+    ],
+    "bmu2.warning.force_coffer": [
+      "$.containers[0].force.noise.warning"
+    ],
+    "bmu2.name.chest": [
+      "$.containers[1].name"
+    ],
+    "bmu2.choice.ask_seal": [
+      "$.actions[0].label"
+    ],
+    "bmu2.ilvaren.offer": [
+      "$.actions[0].resolution.result.messages[0].text"
+    ],
+    "bmu2.choice.accept_commission": [
+      "$.actions[1].label"
+    ],
+    "bmu2.ilvaren.warning_novice": [
+      "$.actions[1].resolution.result.messages[0].text"
+    ],
+    "bmu2.ilvaren.accepted": [
+      "$.actions[1].resolution.result.messages[1].text"
+    ],
+    "bmu2.choice.leave": [
+      "$.actions[2].label",
+      "$.actions[6].label"
+    ],
+    "bmu2.choice.report_full": [
+      "$.actions[3].label"
+    ],
+    "bmu2.ilvaren.full": [
+      "$.actions[3].resolution.result.messages[0].text"
+    ],
+    "bmu2.ilvaren.rubble": [
+      "$.actions[3].resolution.result.messages[1].text",
+      "$.actions[4].resolution.result.messages[1].text"
+    ],
+    "bmu2.ending.full": [
+      "$.actions[3].resolution.result.messages[2].text"
+    ],
+    "bmu2.choice.report_partial": [
+      "$.actions[4].label"
+    ],
+    "bmu2.ilvaren.partial": [
+      "$.actions[4].resolution.result.messages[0].text"
+    ],
+    "bmu2.ending.partial": [
+      "$.actions[4].resolution.result.messages[2].text"
+    ],
+    "bmu2.warning.partial": [
+      "$.actions[4].confirmation"
+    ],
+    "bmu2.choice.abandon": [
+      "$.actions[5].label"
+    ],
+    "bmu2.ilvaren.abandoned": [
+      "$.actions[5].resolution.result.messages[0].text"
+    ],
+    "bmu2.ending.abandoned": [
+      "$.actions[5].resolution.result.messages[1].text"
+    ],
+    "bmu2.warning.abandon": [
+      "$.actions[5].confirmation"
+    ],
+    "bmu2.choice.ask_lower": [
+      "$.actions[7].label"
+    ],
+    "bmu2.ilvaren.repeat": [
+      "$.actions[7].resolution.result.messages[0].text"
+    ],
+    "bmu2.choice.deliver_ledger": [
+      "$.actions[8].label"
+    ],
+    "bmu2.ilvaren.ledger": [
+      "$.actions[8].resolution.result.messages[0].text"
+    ],
+    "bmu2.choice.deliver_notes": [
+      "$.actions[9].label"
+    ],
+    "bmu2.ilvaren.notes": [
+      "$.actions[9].resolution.result.messages[0].text"
+    ],
+    "bmu2.choice.chart": [
+      "$.actions[10].label",
+      "$.actions[11].label",
+      "$.actions[12].label",
+      "$.actions[13].label",
+      "$.actions[14].label",
+      "$.actions[15].label",
+      "$.actions[16].label"
+    ],
+    "bmu2.choice.attack_hall": [
+      "$.actions[17].label",
+      "$.actions[18].label"
+    ],
+    "bmu2.warning.attack_hall": [
+      "$.actions[17].confirmation"
+    ],
+    "bmu2.choice.withdraw": [
+      "$.actions[19].label",
+      "$.actions[22].label",
+      "$.actions[25].label",
+      "$.actions[28].label"
+    ],
+    "bmu2.choice.attack_cistern": [
+      "$.actions[20].label",
+      "$.actions[21].label"
+    ],
+    "bmu2.warning.attack_cistern": [
+      "$.actions[20].confirmation"
+    ],
+    "bmu2.choice.attack_ring": [
+      "$.actions[23].label",
+      "$.actions[24].label"
+    ],
+    "bmu2.warning.attack_ring": [
+      "$.actions[23].confirmation"
+    ],
+    "bmu2.choice.attack_castellan": [
+      "$.actions[26].label",
+      "$.actions[27].label"
+    ],
+    "bmu2.warning.attack_castellan": [
+      "$.actions[26].confirmation"
+    ],
+    "bmu2.choice.search_passage_hall": [
+      "$.actions[29].label"
+    ],
+    "bmu2.search.nothing": [
+      "$.actions[29].resolution.result.messages[0].text",
+      "$.actions[32].resolution.result.messages[0].text"
+    ],
+    "bmu2.search.found": [
+      "$.actions[29].resolution.result.messages[1].text",
+      "$.actions[32].resolution.result.messages[1].text"
+    ],
+    "bmu2.choice.wedge_darts_hall": [
+      "$.actions[30].label"
+    ],
+    "bmu2.darts.wedged": [
+      "$.actions[30].resolution.result.messages[0].text",
+      "$.actions[33].resolution.result.messages[0].text"
+    ],
+    "bmu2.choice.plug_darts_hall": [
+      "$.actions[31].label"
+    ],
+    "bmu2.darts.plugged": [
+      "$.actions[31].resolution.result.messages[0].text",
+      "$.actions[34].resolution.result.messages[0].text"
+    ],
+    "bmu2.choice.search_passage_archive": [
+      "$.actions[32].label"
+    ],
+    "bmu2.choice.wedge_darts_archive": [
+      "$.actions[33].label"
+    ],
+    "bmu2.choice.plug_darts_archive": [
+      "$.actions[34].label"
+    ],
+    "bmu2.choice.pick_coffer": [
+      "$.actions[35].label"
+    ],
+    "bmu2.coffer.picked": [
+      "$.actions[35].resolution.result.messages[0].text"
+    ],
+    "bmu2.coffer.contents": [
+      "$.actions[35].resolution.result.messages[1].text",
+      "$.actions[36].resolution.result.messages[1].text",
+      "$.scenes[10].paragraphs[0]"
+    ],
+    "bmu2.coffer.pick_failed": [
+      "$.actions[35].resolution.result.messages[2].text"
+    ],
+    "bmu2.choice.force_coffer": [
+      "$.actions[36].label"
+    ],
+    "bmu2.coffer.forced": [
+      "$.actions[36].resolution.result.messages[0].text"
+    ],
+    "bmu2.choice.pick_chest": [
+      "$.actions[37].label"
+    ],
+    "bmu2.chest.picked": [
+      "$.actions[37].resolution.result.messages[0].text"
+    ],
+    "bmu2.chest.contents": [
+      "$.actions[37].resolution.result.messages[1].text",
+      "$.actions[38].resolution.result.messages[1].text",
+      "$.scenes[18].paragraphs[0]"
+    ],
+    "bmu2.chest.pick_failed": [
+      "$.actions[37].resolution.result.messages[2].text"
+    ],
+    "bmu2.choice.force_chest": [
+      "$.actions[38].label"
+    ],
+    "bmu2.chest.forced": [
+      "$.actions[38].resolution.result.messages[0].text"
+    ],
+    "bmu2.choice.take_ledger": [
+      "$.actions[39].label",
+      "$.actions[40].label"
+    ],
+    "bmu2.choice.take_notes": [
+      "$.actions[41].label",
+      "$.actions[42].label"
+    ],
+    "bmu2.ledger.found": [
+      "$.scenes[9].paragraphs[0]"
+    ],
+    "bmu2.notes.found": [
+      "$.scenes[12].paragraphs[0]"
+    ],
+    "bmu2.thale.challenge": [
+      "$.scenes[15].greeting.text"
+    ]
+  },
+  "tables": {
+    "sources": [
+      {
+        "path": "$.sources[0]",
+        "id": "src.bmu2.manuscript"
+      },
+      {
+        "path": "$.sources[1]",
+        "id": "src.bmu2.contracts"
+      },
+      {
+        "path": "$.sources[2]",
+        "id": "src.bmu2.catalog"
+      }
+    ],
+    "extends": [
+      {
+        "path": "$.extends[0]",
+        "id": null
+      }
+    ],
+    "campaign_facts": [
+      {
+        "path": "$.campaign_facts[0]",
+        "id": "fact.bmu2.admitted"
+      }
+    ],
+    "assets": [
+      {
+        "path": "$.assets[0]",
+        "id": "asset.bmu2.lower_map"
+      }
+    ],
+    "sites": [
+      {
+        "path": "$.sites[0]",
+        "id": "site.bmu2.lower"
+      }
+    ],
+    "locations": [
+      {
+        "path": "$.locations[0]",
+        "id": "loc.bmu2.descent"
+      },
+      {
+        "path": "$.locations[1]",
+        "id": "loc.bmu2.hall"
+      },
+      {
+        "path": "$.locations[2]",
+        "id": "loc.bmu2.archive"
+      },
+      {
+        "path": "$.locations[3]",
+        "id": "loc.bmu2.ring"
+      },
+      {
+        "path": "$.locations[4]",
+        "id": "loc.bmu2.cistern"
+      },
+      {
+        "path": "$.locations[5]",
+        "id": "loc.bmu2.castellan"
+      },
+      {
+        "path": "$.locations[6]",
+        "id": "loc.bmu2.workroom"
+      }
+    ],
+    "imported_descriptions": [
+      {
+        "path": "$.imported_descriptions[0]",
+        "id": "description.bmu2.chapel_unsealed"
+      }
+    ],
+    "routes": [
+      {
+        "path": "$.routes[0]",
+        "id": "route.bmu2.chapel_descent"
+      },
+      {
+        "path": "$.routes[1]",
+        "id": "route.bmu2.descent_hall"
+      },
+      {
+        "path": "$.routes[2]",
+        "id": "route.bmu2.hall_archive"
+      },
+      {
+        "path": "$.routes[3]",
+        "id": "route.bmu2.hall_ring"
+      },
+      {
+        "path": "$.routes[4]",
+        "id": "route.bmu2.hall_cistern"
+      },
+      {
+        "path": "$.routes[5]",
+        "id": "route.bmu2.cistern_castellan"
+      },
+      {
+        "path": "$.routes[6]",
+        "id": "route.bmu2.castellan_workroom"
+      }
+    ],
+    "actors": [
+      {
+        "path": "$.actors[0]",
+        "id": "actor.bmu2.thale"
+      },
+      {
+        "path": "$.actors[1]",
+        "id": "actor.bmu2.skeleton_1"
+      },
+      {
+        "path": "$.actors[2]",
+        "id": "actor.bmu2.skeleton_2"
+      },
+      {
+        "path": "$.actors[3]",
+        "id": "actor.bmu2.skeleton_3"
+      },
+      {
+        "path": "$.actors[4]",
+        "id": "actor.bmu2.skeleton_4"
+      },
+      {
+        "path": "$.actors[5]",
+        "id": "actor.bmu2.skeleton_5"
+      },
+      {
+        "path": "$.actors[6]",
+        "id": "actor.bmu2.skeleton_6"
+      },
+      {
+        "path": "$.actors[7]",
+        "id": "actor.bmu2.zombie_1"
+      },
+      {
+        "path": "$.actors[8]",
+        "id": "actor.bmu2.zombie_2"
+      },
+      {
+        "path": "$.actors[9]",
+        "id": "actor.bmu2.zombie_3"
+      },
+      {
+        "path": "$.actors[10]",
+        "id": "actor.bmu2.zombie_4"
+      },
+      {
+        "path": "$.actors[11]",
+        "id": "actor.bmu2.zombie_5"
+      },
+      {
+        "path": "$.actors[12]",
+        "id": "actor.bmu2.zombie_6"
+      },
+      {
+        "path": "$.actors[13]",
+        "id": "actor.bmu2.zombie_7"
+      },
+      {
+        "path": "$.actors[14]",
+        "id": "actor.bmu2.zombie_8"
+      },
+      {
+        "path": "$.actors[15]",
+        "id": "actor.bmu2.zombie_9"
+      },
+      {
+        "path": "$.actors[16]",
+        "id": "actor.bmu2.zombie_10"
+      },
+      {
+        "path": "$.actors[17]",
+        "id": "actor.bmu2.ghoul_1"
+      },
+      {
+        "path": "$.actors[18]",
+        "id": "actor.bmu2.ghoul_2"
+      },
+      {
+        "path": "$.actors[19]",
+        "id": "actor.bmu2.ghoul_3"
+      },
+      {
+        "path": "$.actors[20]",
+        "id": "actor.bmu2.ghoul_4"
+      },
+      {
+        "path": "$.actors[21]",
+        "id": "actor.bmu2.ghoul_5"
+      },
+      {
+        "path": "$.actors[22]",
+        "id": "actor.bmu2.specter_1"
+      },
+      {
+        "path": "$.actors[23]",
+        "id": "actor.bmu2.specter_2"
+      },
+      {
+        "path": "$.actors[24]",
+        "id": "actor.bmu2.specter_3"
+      }
+    ],
+    "facts": [
+      {
+        "path": "$.facts[0]",
+        "id": "observation.bmu2.descent"
+      },
+      {
+        "path": "$.facts[1]",
+        "id": "observation.bmu2.hall"
+      },
+      {
+        "path": "$.facts[2]",
+        "id": "observation.bmu2.archive"
+      },
+      {
+        "path": "$.facts[3]",
+        "id": "observation.bmu2.ring"
+      },
+      {
+        "path": "$.facts[4]",
+        "id": "observation.bmu2.cistern"
+      },
+      {
+        "path": "$.facts[5]",
+        "id": "observation.bmu2.castellan"
+      },
+      {
+        "path": "$.facts[6]",
+        "id": "observation.bmu2.workroom"
+      }
+    ],
+    "flags": [
+      {
+        "path": "$.flags[0]",
+        "id": "flag.bmu2.thale_challenged"
+      }
+    ],
+    "items": [
+      {
+        "path": "$.items[0]",
+        "id": "item.bmu2.ledger"
+      },
+      {
+        "path": "$.items[1]",
+        "id": "item.bmu2.notes"
+      }
+    ],
+    "item_sources": [
+      {
+        "path": "$.item_sources[0]",
+        "id": "source.bmu2.ledger"
+      },
+      {
+        "path": "$.item_sources[1]",
+        "id": "source.bmu2.notes"
+      }
+    ],
+    "quests": [
+      {
+        "path": "$.quests[0]",
+        "id": "quest.bmu2.chart"
+      },
+      {
+        "path": "$.quests[1]",
+        "id": "quest.bmu2.ledger"
+      },
+      {
+        "path": "$.quests[2]",
+        "id": "quest.bmu2.notes"
+      }
+    ],
+    "rewards": [
+      {
+        "path": "$.rewards[0]",
+        "id": "reward.bmu2.hall"
+      },
+      {
+        "path": "$.rewards[1]",
+        "id": "reward.bmu2.cistern"
+      },
+      {
+        "path": "$.rewards[2]",
+        "id": "reward.bmu2.ring"
+      },
+      {
+        "path": "$.rewards[3]",
+        "id": "reward.bmu2.castellan"
+      },
+      {
+        "path": "$.rewards[4]",
+        "id": "reward.bmu2.chart"
+      },
+      {
+        "path": "$.rewards[5]",
+        "id": "reward.bmu2.ledger"
+      },
+      {
+        "path": "$.rewards[6]",
+        "id": "reward.bmu2.notes"
+      }
+    ],
+    "encounters": [
+      {
+        "path": "$.encounters[0]",
+        "id": "encounter.bmu2.hall"
+      },
+      {
+        "path": "$.encounters[1]",
+        "id": "encounter.bmu2.cistern"
+      },
+      {
+        "path": "$.encounters[2]",
+        "id": "encounter.bmu2.ring"
+      },
+      {
+        "path": "$.encounters[3]",
+        "id": "encounter.bmu2.castellan"
+      }
+    ],
+    "traps": [
+      {
+        "path": "$.traps[0]",
+        "id": "trap.bmu2.darts"
+      }
+    ],
+    "containers": [
+      {
+        "path": "$.containers[0]",
+        "id": "container.bmu2.coffer"
+      },
+      {
+        "path": "$.containers[1]",
+        "id": "container.bmu2.chest"
+      }
+    ],
+    "actions": [
+      {
+        "path": "$.actions[0]",
+        "id": "action.bmu2.ask_seal"
+      },
+      {
+        "path": "$.actions[1]",
+        "id": "action.bmu2.accept"
+      },
+      {
+        "path": "$.actions[2]",
+        "id": "action.bmu2.leave_offered"
+      },
+      {
+        "path": "$.actions[3]",
+        "id": "action.bmu2.report_full"
+      },
+      {
+        "path": "$.actions[4]",
+        "id": "action.bmu2.report_partial"
+      },
+      {
+        "path": "$.actions[5]",
+        "id": "action.bmu2.abandon"
+      },
+      {
+        "path": "$.actions[6]",
+        "id": "action.bmu2.leave_active"
+      },
+      {
+        "path": "$.actions[7]",
+        "id": "action.bmu2.ask_lower"
+      },
+      {
+        "path": "$.actions[8]",
+        "id": "action.bmu2.deliver_ledger"
+      },
+      {
+        "path": "$.actions[9]",
+        "id": "action.bmu2.deliver_notes"
+      },
+      {
+        "path": "$.actions[10]",
+        "id": "action.bmu2.chart_descent"
+      },
+      {
+        "path": "$.actions[11]",
+        "id": "action.bmu2.chart_hall"
+      },
+      {
+        "path": "$.actions[12]",
+        "id": "action.bmu2.chart_archive"
+      },
+      {
+        "path": "$.actions[13]",
+        "id": "action.bmu2.chart_ring"
+      },
+      {
+        "path": "$.actions[14]",
+        "id": "action.bmu2.chart_cistern"
+      },
+      {
+        "path": "$.actions[15]",
+        "id": "action.bmu2.chart_castellan"
+      },
+      {
+        "path": "$.actions[16]",
+        "id": "action.bmu2.chart_workroom"
+      },
+      {
+        "path": "$.actions[17]",
+        "id": "action.bmu2.attack_hall"
+      },
+      {
+        "path": "$.actions[18]",
+        "id": "action.bmu2.hall_resolved"
+      },
+      {
+        "path": "$.actions[19]",
+        "id": "action.bmu2.withdraw_hall"
+      },
+      {
+        "path": "$.actions[20]",
+        "id": "action.bmu2.attack_cistern"
+      },
+      {
+        "path": "$.actions[21]",
+        "id": "action.bmu2.cistern_resolved"
+      },
+      {
+        "path": "$.actions[22]",
+        "id": "action.bmu2.withdraw_cistern"
+      },
+      {
+        "path": "$.actions[23]",
+        "id": "action.bmu2.attack_ring"
+      },
+      {
+        "path": "$.actions[24]",
+        "id": "action.bmu2.ring_resolved"
+      },
+      {
+        "path": "$.actions[25]",
+        "id": "action.bmu2.withdraw_ring"
+      },
+      {
+        "path": "$.actions[26]",
+        "id": "action.bmu2.attack_castellan"
+      },
+      {
+        "path": "$.actions[27]",
+        "id": "action.bmu2.castellan_resolved"
+      },
+      {
+        "path": "$.actions[28]",
+        "id": "action.bmu2.withdraw_castellan"
+      },
+      {
+        "path": "$.actions[29]",
+        "id": "action.bmu2.search_darts_hall"
+      },
+      {
+        "path": "$.actions[30]",
+        "id": "action.bmu2.wedge_darts_hall"
+      },
+      {
+        "path": "$.actions[31]",
+        "id": "action.bmu2.plug_darts_hall"
+      },
+      {
+        "path": "$.actions[32]",
+        "id": "action.bmu2.search_darts_archive"
+      },
+      {
+        "path": "$.actions[33]",
+        "id": "action.bmu2.wedge_darts_archive"
+      },
+      {
+        "path": "$.actions[34]",
+        "id": "action.bmu2.plug_darts_archive"
+      },
+      {
+        "path": "$.actions[35]",
+        "id": "action.bmu2.pick_coffer"
+      },
+      {
+        "path": "$.actions[36]",
+        "id": "action.bmu2.force_coffer"
+      },
+      {
+        "path": "$.actions[37]",
+        "id": "action.bmu2.pick_chest"
+      },
+      {
+        "path": "$.actions[38]",
+        "id": "action.bmu2.force_chest"
+      },
+      {
+        "path": "$.actions[39]",
+        "id": "action.bmu2.take_ledger_first"
+      },
+      {
+        "path": "$.actions[40]",
+        "id": "action.bmu2.take_ledger_again"
+      },
+      {
+        "path": "$.actions[41]",
+        "id": "action.bmu2.take_notes_first"
+      },
+      {
+        "path": "$.actions[42]",
+        "id": "action.bmu2.take_notes_again"
+      }
+    ],
+    "scenes": [
+      {
+        "path": "$.scenes[0]",
+        "id": "scene.bmu2.gate_offer"
+      },
+      {
+        "path": "$.scenes[1]",
+        "id": "scene.bmu2.gate_offered"
+      },
+      {
+        "path": "$.scenes[2]",
+        "id": "scene.bmu2.gate_active"
+      },
+      {
+        "path": "$.scenes[3]",
+        "id": "scene.bmu2.gate_settled"
+      },
+      {
+        "path": "$.scenes[4]",
+        "id": "scene.bmu2.gate_deliveries"
+      },
+      {
+        "path": "$.scenes[5]",
+        "id": "scene.bmu2.descent"
+      },
+      {
+        "path": "$.scenes[6]",
+        "id": "scene.bmu2.hall_guarded"
+      },
+      {
+        "path": "$.scenes[7]",
+        "id": "scene.bmu2.hall_cleared"
+      },
+      {
+        "path": "$.scenes[8]",
+        "id": "scene.bmu2.archive"
+      },
+      {
+        "path": "$.scenes[9]",
+        "id": "scene.bmu2.archive_ledger"
+      },
+      {
+        "path": "$.scenes[10]",
+        "id": "scene.bmu2.coffer_contents"
+      },
+      {
+        "path": "$.scenes[11]",
+        "id": "scene.bmu2.ring"
+      },
+      {
+        "path": "$.scenes[12]",
+        "id": "scene.bmu2.ring_notes"
+      },
+      {
+        "path": "$.scenes[13]",
+        "id": "scene.bmu2.cistern_guarded"
+      },
+      {
+        "path": "$.scenes[14]",
+        "id": "scene.bmu2.cistern_cleared"
+      },
+      {
+        "path": "$.scenes[15]",
+        "id": "scene.bmu2.castellan_guarded"
+      },
+      {
+        "path": "$.scenes[16]",
+        "id": "scene.bmu2.castellan_cleared"
+      },
+      {
+        "path": "$.scenes[17]",
+        "id": "scene.bmu2.workroom"
+      },
+      {
+        "path": "$.scenes[18]",
+        "id": "scene.bmu2.chest_contents"
+      }
+    ]
+  },
+  "unused_reviewed_text": []
+}

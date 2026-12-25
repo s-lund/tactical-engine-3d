@@ -1,0 +1,3346 @@
+# This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+format: "adventure-candidate"
+schema_version: 3
+profile: "authored-district-v3"
+id: "blackmarsh_undercastle"
+campaign: "blackmarsh"
+package_version: 2
+title:
+  text_id: "bmu.name.undercastle_site"
+text_catalog: "blackmarsh_undercastle"
+rules_pdf: "rules/SRD_CC_v5.2.pdf"
+sources:
+  -
+    id: "source.manuscript"
+    path: "docs/adventures/blackmarsh/UNDERCASTLE.md"
+    sha256_lf: "6f8edcb4d74b42f5671ab2e671f6fb7d3859f3a8d784fd3e02969e50637db241"
+  -
+    id: "source.contracts"
+    path: "docs/adventures/blackmarsh/UNDERCASTLE_CONTRACTS_V2.md"
+    sha256_lf: "989b56f1101ba5ec1a11d673caa87ba8d21ad5e57e80a8df06affb0f4a31969d"
+  -
+    id: "source.text"
+    path: "content/text/blackmarsh_undercastle.yaml"
+    sha256_lf: "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404"
+entry: "loc.bm.harbor"
+party_size: 4
+entry_level: 2
+reward_review: "Source contracts, Reward and progression review: encounter XP 300 + 400 + 500, full chart 1200 and papers 300 = 2700 party XP, split among four heroes. Peaceful loyalist departure uses the same event as combat. Full chart plus papers pays 85 gp; optional box collection adds 40 gp. Partial chart pays 20 gp and 400 party XP; abandonment pays nothing. No trap XP. Intended entry is level 2, but recommendation admits level-1 parties with advice only. Arena darkness is adapted as if lit by carried light. Dax quality is the source-declared nonmagical nonstacking +1 on weapon attacks and checks using tools; no armor or gear bonus. Torch packs adapt gp-only currency. This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."
+extends:
+  -
+    package: "blackmarsh_opening"
+    package_version: 1
+    sites:
+      - "site.bm.castle"
+    locations:
+      -
+        id: "loc.bm.harbor"
+        site: "site.bm.castle"
+        name:
+          text_id: "bm.name.harbor"
+      -
+        id: "loc.bm.temple"
+        site: "site.bm.castle"
+        name:
+          text_id: "bm.name.temple"
+    actors:
+      -
+        id: "actor.bm.mara"
+        location: "loc.bm.temple"
+    quests:
+      -
+        id: "quest.bm.survey"
+        states:
+          - "full"
+          - "partial"
+          - "refused"
+          - "abandoned"
+    campaign_facts: []
+accept_defeat:
+  label:
+    text_id: "bmu.choice.accept_defeat"
+  confirmation:
+    text_id: "bmu.warning.accept_defeat"
+  scope: "campaign"
+sites:
+  -
+    id: "site.bm.undercastle"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Location graph"
+        derivation: "authored"
+    name:
+      text_id: "bmu.name.undercastle_site"
+    source_key: "blackmarsh.town.01"
+    map_asset: "asset.bmu.undercastle_map"
+assets:
+  -
+    id: "asset.bmu.undercastle_map"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph: public undercastle map shows entrance stair only"
+        derivation: "authored"
+    role: "site_map"
+    status: "pending_visual_review"
+    subjects:
+      - "site.bm.undercastle"
+    visibility: "revealed_interior"
+locations:
+  -
+    id: "loc.bmu.gate"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph; Scene and text selection"
+        derivation: "authored"
+    site: "site.bm.castle"
+    name:
+      text_id: "bmu.name.gate"
+    description:
+      fallback:
+        text_id: "bmu.gate.description"
+      variants: []
+    lighting: "bright"
+    map_layer: "exterior"
+    initially_known: true
+    map_reveal: "on_visit"
+    kindling_fire: false
+  -
+    id: "loc.bmu.dax"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph; Scene and text selection"
+        derivation: "authored"
+    site: "site.bm.castle"
+    name:
+      text_id: "bmu.name.dax"
+    description:
+      fallback:
+        text_id: "bmu.dax.description"
+      variants: []
+    lighting: "bright"
+    map_layer: "exterior"
+    initially_known: true
+    map_reveal: "on_visit"
+    kindling_fire: false
+  -
+    id: "loc.bmu.stair"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph; Scene and text selection"
+        derivation: "authored"
+    site: "site.bm.undercastle"
+    name:
+      text_id: "bmu.name.stair"
+    description:
+      fallback:
+        text_id: "bmu.stair.description"
+      variants: []
+    lighting: "dim"
+    map_layer: "interior"
+    initially_known: false
+    map_reveal: "on_visit"
+    kindling_fire: false
+    rest:
+      profile: "existing_srd52_hub_rest"
+      short_rest: true
+      long_rest_gp: null
+  -
+    id: "loc.bmu.ossuary"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph; Scene and text selection"
+        derivation: "authored"
+    site: "site.bm.undercastle"
+    name:
+      text_id: "bmu.name.ossuary"
+    description:
+      fallback:
+        text_id: "bmu.ossuary.guarded"
+      variants:
+        -
+          when:
+            op: "any"
+            conditions:
+              -
+                op: "encounter_status"
+                encounter: "encounter.bmu.ossuary"
+                state: "combat"
+              -
+                op: "encounter_status"
+                encounter: "encounter.bmu.ossuary"
+                state: "departed"
+              -
+                op: "encounter_status"
+                encounter: "encounter.bmu.ossuary"
+                state: "peaceful"
+          text:
+            text_id: "bmu.ossuary.cleared"
+    lighting: "dark"
+    map_layer: "interior"
+    initially_known: false
+    map_reveal: "on_visit"
+    kindling_fire: false
+  -
+    id: "loc.bmu.gallery"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph; Scene and text selection"
+        derivation: "authored"
+    site: "site.bm.undercastle"
+    name:
+      text_id: "bmu.name.gallery"
+    description:
+      fallback:
+        text_id: "bmu.gallery.dark"
+      variants:
+        -
+          when:
+            op: "carried_light"
+            minimum_rounds: 0
+            active: true
+          text:
+            text_id: "bmu.gallery.lit"
+    lighting: "dark"
+    map_layer: "interior"
+    initially_known: false
+    map_reveal: "on_visit"
+    kindling_fire: false
+  -
+    id: "loc.bmu.study"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph; Scene and text selection"
+        derivation: "authored"
+    site: "site.bm.undercastle"
+    name:
+      text_id: "bmu.name.study"
+    description:
+      fallback:
+        text_id: "bmu.study.dark"
+      variants:
+        -
+          when:
+            op: "carried_light"
+            minimum_rounds: 0
+            active: true
+          text:
+            text_id: "bmu.study.lit"
+    lighting: "dark"
+    map_layer: "interior"
+    initially_known: false
+    map_reveal: "on_visit"
+    kindling_fire: false
+  -
+    id: "loc.bmu.pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph; Scene and text selection"
+        derivation: "authored"
+    site: "site.bm.undercastle"
+    name:
+      text_id: "bmu.name.pens"
+    description:
+      fallback:
+        text_id: "bmu.pens.guarded"
+      variants:
+        -
+          when:
+            op: "any"
+            conditions:
+              -
+                op: "encounter_status"
+                encounter: "encounter.bmu.pens"
+                state: "combat"
+              -
+                op: "encounter_status"
+                encounter: "encounter.bmu.pens"
+                state: "departed"
+              -
+                op: "encounter_status"
+                encounter: "encounter.bmu.pens"
+                state: "peaceful"
+          text:
+            text_id: "bmu.pens.cleared"
+    lighting: "dark"
+    map_layer: "interior"
+    initially_known: false
+    map_reveal: "on_visit"
+    kindling_fire: false
+  -
+    id: "loc.bmu.chapel"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph; Scene and text selection"
+        derivation: "authored"
+    site: "site.bm.undercastle"
+    name:
+      text_id: "bmu.name.chapel"
+    description:
+      fallback:
+        text_id: "bmu.chapel.occupied"
+      variants:
+        -
+          when:
+            op: "encounter_status"
+            encounter: "encounter.bmu.loyalists"
+            state: "departed"
+          text:
+            text_id: "bmu.chapel.after_departed"
+        -
+          when:
+            op: "encounter_status"
+            encounter: "encounter.bmu.loyalists"
+            state: "combat"
+          text:
+            text_id: "bmu.chapel.after_combat"
+    lighting: "dim"
+    map_layer: "interior"
+    initially_known: false
+    map_reveal: "on_visit"
+    kindling_fire: false
+routes:
+  -
+    id: "route.bmu.harbor_gate"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph"
+        derivation: "authored"
+    start: "loc.bm.harbor"
+    end: "loc.bmu.gate"
+    outbound_label:
+      text_id: "bmu.name.gate"
+    return_label:
+      text_id: "bm.name.harbor"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "always"
+    bidirectional: true
+  -
+    id: "route.bmu.harbor_dax"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph"
+        derivation: "authored"
+    start: "loc.bm.harbor"
+    end: "loc.bmu.dax"
+    outbound_label:
+      text_id: "bmu.name.dax"
+    return_label:
+      text_id: "bm.name.harbor"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "always"
+    bidirectional: true
+  -
+    id: "route.bmu.gate_stair"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph"
+        derivation: "authored"
+    start: "loc.bmu.gate"
+    end: "loc.bmu.stair"
+    outbound_label:
+      text_id: "bmu.choice.descend"
+    return_label:
+      text_id: "bmu.name.gate"
+    kind: "passage"
+    duration_rounds: 10
+    requires:
+      op: "campaign_fact"
+      fact: "fact.bmu.admitted"
+      value: true
+    bidirectional: true
+  -
+    id: "route.bmu.stair_ossuary"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph"
+        derivation: "authored"
+    start: "loc.bmu.stair"
+    end: "loc.bmu.ossuary"
+    outbound_label:
+      text_id: "bmu.name.ossuary"
+    return_label:
+      text_id: "bmu.name.stair"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "always"
+    bidirectional: true
+  -
+    id: "route.bmu.ossuary_gallery"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph"
+        derivation: "authored"
+    start: "loc.bmu.ossuary"
+    end: "loc.bmu.gallery"
+    outbound_label:
+      text_id: "bmu.name.gallery"
+    return_label:
+      text_id: "bmu.name.ossuary"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "any"
+      conditions:
+        -
+          op: "encounter_status"
+          encounter: "encounter.bmu.ossuary"
+          state: "combat"
+        -
+          op: "encounter_status"
+          encounter: "encounter.bmu.ossuary"
+          state: "departed"
+        -
+          op: "encounter_status"
+          encounter: "encounter.bmu.ossuary"
+          state: "peaceful"
+    bidirectional: true
+  -
+    id: "route.bmu.ossuary_pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph"
+        derivation: "authored"
+    start: "loc.bmu.ossuary"
+    end: "loc.bmu.pens"
+    outbound_label:
+      text_id: "bmu.name.pens"
+    return_label:
+      text_id: "bmu.name.ossuary"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "any"
+      conditions:
+        -
+          op: "encounter_status"
+          encounter: "encounter.bmu.ossuary"
+          state: "combat"
+        -
+          op: "encounter_status"
+          encounter: "encounter.bmu.ossuary"
+          state: "departed"
+        -
+          op: "encounter_status"
+          encounter: "encounter.bmu.ossuary"
+          state: "peaceful"
+    bidirectional: true
+  -
+    id: "route.bmu.ossuary_chapel"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph"
+        derivation: "authored"
+    start: "loc.bmu.ossuary"
+    end: "loc.bmu.chapel"
+    outbound_label:
+      text_id: "bmu.name.chapel"
+    return_label:
+      text_id: "bmu.name.ossuary"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "any"
+      conditions:
+        -
+          op: "encounter_status"
+          encounter: "encounter.bmu.ossuary"
+          state: "combat"
+        -
+          op: "encounter_status"
+          encounter: "encounter.bmu.ossuary"
+          state: "departed"
+        -
+          op: "encounter_status"
+          encounter: "encounter.bmu.ossuary"
+          state: "peaceful"
+    bidirectional: true
+  -
+    id: "route.bmu.gallery_study"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Location graph"
+        derivation: "authored"
+    start: "loc.bmu.gallery"
+    end: "loc.bmu.study"
+    outbound_label:
+      text_id: "bmu.name.study"
+    return_label:
+      text_id: "bmu.name.gallery"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "always"
+    bidirectional: true
+actors:
+  -
+    id: "actor.bmu.ilvaren"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    name:
+      text_id: "bmu.name.ilvaren"
+  -
+    id: "actor.bmu.wenna"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.dax"
+    name:
+      text_id: "bmu.name.wenna"
+  -
+    id: "actor.bmu.sefton"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.chapel"
+    name:
+      text_id: "bmu.name.sefton"
+  -
+    id: "actor.bmu.loyalist_1"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.chapel"
+    name:
+      text_id: "bmu.name.loyalist"
+  -
+    id: "actor.bmu.loyalist_2"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.chapel"
+    name:
+      text_id: "bmu.name.loyalist"
+  -
+    id: "actor.bmu.skeleton_1"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+  -
+    id: "actor.bmu.skeleton_2"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+  -
+    id: "actor.bmu.skeleton_3"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+  -
+    id: "actor.bmu.skeleton_4"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+  -
+    id: "actor.bmu.zombie_1"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+  -
+    id: "actor.bmu.zombie_2"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+  -
+    id: "actor.bmu.ghoul_1"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.pens"
+  -
+    id: "actor.bmu.ghoul_2"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Encounters and exact rules"
+        derivation: "authored"
+    location: "loc.bmu.pens"
+quests:
+  -
+    id: "quest.bmu.chart"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Quest and fact transitions"
+        derivation: "authored"
+    title:
+      text_id: "bmu.quest.chart"
+    objective:
+      text_id: "bmu.objective.chart"
+    giver: "actor.bmu.ilvaren"
+    states:
+      - "unavailable"
+      - "offered"
+      - "active"
+      - "full"
+      - "partial"
+      - "abandoned"
+    initial: "unavailable"
+    terminal:
+      - "full"
+      - "partial"
+      - "abandoned"
+    required_success:
+      - "full"
+  -
+    id: "quest.bmu.papers"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Quest and fact transitions"
+        derivation: "authored"
+    title:
+      text_id: "bmu.quest.papers"
+    objective:
+      text_id: "bmu.objective.papers"
+    giver: "actor.bmu.ilvaren"
+    states:
+      - "unavailable"
+      - "active"
+      - "delivered"
+    initial: "unavailable"
+    terminal:
+      - "delivered"
+    required_success:
+      - "delivered"
+campaign_facts:
+  -
+    id: "fact.bm.temple_recommendation"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Quest and fact transitions"
+        derivation: "authored"
+    type: "boolean"
+  -
+    id: "fact.bmu.admitted"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Identity and ownership; Quest and fact transitions"
+        derivation: "authored"
+    type: "boolean"
+flags:
+  -
+    id: "flag.bmu.potions_greeting"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Revision 2 clarifications: first conversation with Mara after admission"
+        derivation: "authored"
+    initial: false
+facts:
+  -
+    id: "observation.bmu.stair"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Quest and fact transitions: observations and room chart rules"
+        derivation: "authored"
+    text:
+      text_id: "bmu.observation.stair"
+  -
+    id: "observation.bmu.ossuary"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Quest and fact transitions: observations and room chart rules"
+        derivation: "authored"
+    text:
+      text_id: "bmu.observation.ossuary"
+  -
+    id: "observation.bmu.gallery"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Quest and fact transitions: observations and room chart rules"
+        derivation: "authored"
+    text:
+      text_id: "bmu.observation.gallery"
+  -
+    id: "observation.bmu.study"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Quest and fact transitions: observations and room chart rules"
+        derivation: "authored"
+    text:
+      text_id: "bmu.observation.study"
+  -
+    id: "observation.bmu.pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Quest and fact transitions: observations and room chart rules"
+        derivation: "authored"
+    text:
+      text_id: "bmu.observation.pens"
+  -
+    id: "observation.bmu.chapel"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Quest and fact transitions: observations and room chart rules"
+        derivation: "authored"
+    text:
+      text_id: "bmu.observation.chapel"
+items:
+  -
+    id: "item.bmu.papers"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Traps and the strongbox: item.bmu.papers"
+        derivation: "authored"
+    name:
+      text_id: "bmu.name.papers"
+    weight_lb: 2
+    kind: "quest_bundle"
+    sale_value_gp: 0
+item_sources:
+  -
+    id: "source.bmu.papers"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Revision 2 clarifications: papers visible on lit desk; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    item: "item.bmu.papers"
+    initially_revealed: true
+    visible_when:
+      op: "carried_light"
+      minimum_rounds: 0
+      active: true
+    quantity: 1
+    transferable: true
+    leave_policy: "return_to_source"
+documents:
+  -
+    id: "document.bmu.recommendation"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Revision 2 clarifications: acquired recommendation available anywhere"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    text:
+      text_id: "bmu.document.recommendation"
+    available_when:
+      op: "campaign_fact"
+      fact: "fact.bm.temple_recommendation"
+      value: true
+    portable: true
+rewards:
+  -
+    id: "reward.bmu.chart"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Quest and fact transitions; Reward and progression review"
+        derivation: "authored"
+    quest: "quest.bmu.chart"
+    policy: "once_per_campaign_instance"
+    variants:
+      -
+        id: "full"
+        gp: 60
+        party_xp: 1200
+        quest_status: "full"
+      -
+        id: "partial"
+        gp: 20
+        party_xp: 400
+        quest_status: "partial"
+  -
+    id: "reward.bmu.papers"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Quest and fact transitions; Reward and progression review"
+        derivation: "authored"
+    quest: "quest.bmu.papers"
+    policy: "once_per_campaign_instance"
+    variants:
+      -
+        id: "delivered"
+        gp: 25
+        party_xp: 300
+        quest_status: "delivered"
+    consumes_source: "source.bmu.papers"
+  -
+    id: "reward.bmu.ossuary"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Encounters and exact rules; Reward and progression review"
+        derivation: "authored"
+    policy: "once_per_campaign_instance"
+    variants:
+      -
+        id: "resolved"
+        gp: 0
+        party_xp: 300
+  -
+    id: "reward.bmu.pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Encounters and exact rules; Reward and progression review"
+        derivation: "authored"
+    policy: "once_per_campaign_instance"
+    variants:
+      -
+        id: "resolved"
+        gp: 0
+        party_xp: 400
+  -
+    id: "reward.bmu.loyalists"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Encounters and exact rules; Reward and progression review"
+        derivation: "authored"
+    policy: "once_per_campaign_instance"
+    variants:
+      -
+        id: "resolved"
+        gp: 0
+        party_xp: 500
+encounters:
+  -
+    id: "encounter.bmu.ossuary"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Encounters and exact rules; Recovery and acceptance"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+    width: 15
+    height: 15
+    deployment: "attacking"
+    approach: "S"
+    combatants:
+      -
+        actor: "actor.bmu.skeleton_1"
+        creature:
+          kind: "srd"
+          srd_ref: "Skeleton"
+        x: 4
+        y: 3
+        facing: "S"
+        recoverable_gear:
+          - "shortbow"
+          - "shortsword"
+      -
+        actor: "actor.bmu.skeleton_2"
+        creature:
+          kind: "srd"
+          srd_ref: "Skeleton"
+        x: 6
+        y: 3
+        facing: "S"
+        recoverable_gear:
+          - "shortbow"
+          - "shortsword"
+      -
+        actor: "actor.bmu.skeleton_3"
+        creature:
+          kind: "srd"
+          srd_ref: "Skeleton"
+        x: 8
+        y: 3
+        facing: "S"
+        recoverable_gear:
+          - "shortbow"
+          - "shortsword"
+      -
+        actor: "actor.bmu.skeleton_4"
+        creature:
+          kind: "srd"
+          srd_ref: "Skeleton"
+        x: 10
+        y: 3
+        facing: "S"
+        recoverable_gear:
+          - "shortbow"
+          - "shortsword"
+      -
+        actor: "actor.bmu.zombie_1"
+        creature:
+          kind: "srd"
+          srd_ref: "Zombie"
+        x: 5
+        y: 6
+        facing: "S"
+        recoverable_gear: []
+      -
+        actor: "actor.bmu.zombie_2"
+        creature:
+          kind: "srd"
+          srd_ref: "Zombie"
+        x: 9
+        y: 6
+        facing: "S"
+        recoverable_gear: []
+    trigger: "explicit_confirmed_action"
+    salvage: "dead_actors_declared_gear_only"
+    reward_event: "reward.bmu.ossuary"
+    reward_variant: "resolved"
+    recovery: "explicit_precombat_campaign_and_party_checkpoint"
+    noise_locations: []
+  -
+    id: "encounter.bmu.pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Encounters and exact rules; Recovery and acceptance"
+        derivation: "authored"
+    location: "loc.bmu.pens"
+    width: 15
+    height: 15
+    deployment: "attacking"
+    approach: "S"
+    combatants:
+      -
+        actor: "actor.bmu.ghoul_1"
+        creature:
+          kind: "srd"
+          srd_ref: "Ghoul"
+        x: 5
+        y: 4
+        facing: "S"
+        recoverable_gear: []
+      -
+        actor: "actor.bmu.ghoul_2"
+        creature:
+          kind: "srd"
+          srd_ref: "Ghoul"
+        x: 9
+        y: 4
+        facing: "S"
+        recoverable_gear: []
+    trigger: "explicit_confirmed_action"
+    salvage: "dead_actors_declared_gear_only"
+    reward_event: "reward.bmu.pens"
+    reward_variant: "resolved"
+    recovery: "explicit_precombat_campaign_and_party_checkpoint"
+    noise_locations:
+      - "loc.bmu.study"
+  -
+    id: "encounter.bmu.loyalists"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Encounters and exact rules; Recovery and acceptance"
+        derivation: "authored"
+    location: "loc.bmu.chapel"
+    width: 15
+    height: 15
+    deployment: "attacking"
+    approach: "S"
+    combatants:
+      -
+        actor: "actor.bmu.sefton"
+        creature:
+          kind: "srd"
+          srd_ref: "Cultist Fanatic"
+        x: 7
+        y: 2
+        facing: "S"
+        recoverable_gear:
+          - "leather"
+          - "holy_symbol"
+      -
+        actor: "actor.bmu.loyalist_1"
+        creature:
+          kind: "srd"
+          srd_ref: "Cultist"
+        x: 5
+        y: 4
+        facing: "S"
+        recoverable_gear:
+          - "leather"
+          - "sickle"
+      -
+        actor: "actor.bmu.loyalist_2"
+        creature:
+          kind: "srd"
+          srd_ref: "Cultist"
+        x: 9
+        y: 4
+        facing: "S"
+        recoverable_gear:
+          - "leather"
+          - "sickle"
+    trigger: "explicit_confirmed_action"
+    salvage: "dead_actors_declared_gear_only"
+    reward_event: "reward.bmu.loyalists"
+    reward_variant: "resolved"
+    recovery: "explicit_precombat_campaign_and_party_checkpoint"
+    noise_locations: []
+traps:
+  -
+    id: "trap.bmu.statue"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Traps and the strongbox: trap.bmu.statue; Revision 2 clarifications"
+        derivation: "authored"
+    srd_trap: "Fire-Casting Statue"
+    name:
+      text_id: "bmu.name.statue"
+    location: "loc.bmu.gallery"
+    trigger:
+      kind: "route"
+      route: "route.bmu.gallery_study"
+    targets: "all_living_heroes"
+    save:
+      ability: "dexterity"
+      dc: 15
+    damage:
+      dice: 2
+      die: 10
+      damage_type: "fire"
+    on_success: "half_damage"
+    reset: "rearm"
+    adaptation: "The whole party crosses together within the 15-foot Cone on the gallery-study route in either direction. The statue resets for each crossing instead of each combat turn. Searches and disarming take one exploration minute; carried light is required throughout. Detect Magic and Arcana study are outside this slice."
+    discovery:
+      skill: "perception"
+      policy: "each_eligible_living_hero_best_total_repeatable"
+      requires_light: true
+      tiers:
+        -
+          id: "glyph"
+          minimum_total: 10
+        -
+          id: "plate"
+          minimum_total: 15
+    disarm:
+      -
+        id: "deface"
+        method: "carried_item_class"
+        requires_tier: "glyph"
+        classes:
+          - "slashing_weapon"
+          - "piercing_weapon"
+          - "thieves_tools"
+      -
+        id: "wedge"
+        method: "consume_item"
+        requires_tier: "plate"
+        item: "iron_spikes"
+        quantity: 1
+    trigger_message:
+      text_id: "bmu.statue.fires"
+    warning:
+      tier: "plate"
+      text:
+        text_id: "bmu.warning.statue_cross"
+  -
+    id: "trap.bmu.needle"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Traps and the strongbox: container.bmu.strongbox and trap.bmu.needle; Revision 2 clarifications"
+        derivation: "authored"
+    srd_trap: "Poisoned Needle"
+    location: "loc.bmu.study"
+    trigger:
+      kind: "lock"
+      container: "container.bmu.strongbox"
+    targets: "triggering_hero"
+    save:
+      ability: "constitution"
+      dc: 11
+    damage:
+      dice: 1
+      die: 10
+      damage_type: "poison"
+    on_success: "half_damage"
+    reset: "inert_after_trigger"
+    condition:
+      condition: "poisoned"
+      duration_rounds: 600
+    adaptation: "Exploration lock interaction targets the selected hero: armed picking triggers the needle before the lock check regardless of success, and failed disarming triggers it on that hero. Search, disarm and pick each take one minute with carried light throughout. After one trigger the needle is inert; ten-minute no-roll forcing bypasses it."
+    discovery:
+      skill: "perception"
+      policy: "each_eligible_living_hero_best_total_repeatable"
+      requires_light: true
+      tiers:
+        -
+          id: "needle"
+          minimum_total: 15
+    disarm:
+      -
+        id: "disarm"
+        method: "tool_check"
+        requires_tier: "needle"
+        tool: "thieves_tools"
+        ability: "dexterity"
+        skill: "sleight_of_hand"
+        dc: 15
+        failure: "trigger_on_hero"
+    trigger_message:
+      text_id: "bmu.box.needle_triggered"
+containers:
+  -
+    id: "container.bmu.strongbox"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Traps and the strongbox; Revision 2 clarifications: separate opening and optional contents"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    name:
+      text_id: "bmu.name.strongbox"
+    lock:
+      tool: "thieves_tools"
+      ability: "dexterity"
+      skill: "sleight_of_hand"
+      dc: 15
+    requires_light: true
+    trap: "trap.bmu.needle"
+    force:
+      method: "no_roll"
+      adaptation: "Ten minutes of forcing abstracts Breaking Objects for a Small resilient iron box (AC 19, 10 HP); no weapon attacks are simulated and the needle is bypassed."
+      noise:
+        encounter: "encounter.bmu.pens"
+        warning:
+          text_id: "bmu.warning.force_box"
+    contents:
+      gp: 40
+      items:
+        - "potion_of_healing"
+    contents_policy: "take_action"
+caches:
+  -
+    id: "cache.bmu.pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Traps and the strongbox: cache.bmu.pens; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.pens"
+    perception_dc: 12
+    policy: "first_lit_inspection_each_living_member_no_retry"
+    gear_pool:
+      - "chain_shirt"
+      - "shield"
+      - "healers_kit"
+    selection: "one_missing_usable_or_none_frozen_on_discovery"
+    reward_note: "First lit chart after resolution inspects once, including after partial report or abandonment; at most one useful missing item, no retry and no XP."
+services:
+  -
+    id: "service.bmu.potions"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Services: Temple potions"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    item: "potion_of_healing"
+    price_gp: 40
+    stock_policy: "unlimited"
+shops:
+  -
+    id: "shop.bmu.dax"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Services: Dax Brothers; Revision 2 clarifications: stock-only resale"
+        derivation: "authored"
+    location: "loc.bmu.dax"
+    keeper: "actor.bmu.wenna"
+    markup_percent: 120
+    rounding: "ceil_whole_gp"
+    stock:
+      -
+        item: "dagger"
+      -
+        item: "mace"
+      -
+        item: "spear"
+      -
+        item: "shortsword"
+      -
+        item: "scimitar"
+      -
+        item: "longsword"
+      -
+        item: "greatsword"
+      -
+        item: "shortbow"
+      -
+        item: "longbow"
+      -
+        item: "leather"
+      -
+        item: "studded_leather"
+      -
+        item: "chain_shirt"
+      -
+        item: "chain_mail"
+      -
+        item: "shield"
+      -
+        item: "thieves_tools"
+      -
+        item: "healers_kit"
+      -
+        item: "iron_spikes_10"
+        name:
+          text_id: "bmu.name.iron_spikes"
+      -
+        item: "torches_5"
+        name:
+          text_id: "bmu.name.torch_pack"
+    stock_policy: "unlimited"
+    quality: "dax"
+    buys: "srd_half_cost_floor_whole_gp"
+    buys_scope: "stock"
+actions:
+  -
+    id: "action.bmu.request_recommendation"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bmu.choice.request_recommendation"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bm.survey"
+          states:
+            - "full"
+            - "partial"
+        -
+          op: "campaign_fact"
+          fact: "fact.bm.temple_recommendation"
+          value: false
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "set_campaign_fact"
+            fact: "fact.bm.temple_recommendation"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.mara.recommendation"
+    speaker: "actor.bm.mara"
+  -
+    id: "action.bmu.ask_further_work"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bmu.choice.ask_further_work"
+    requires:
+      op: "quest_status"
+      quest: "quest.bm.survey"
+      states:
+        - "refused"
+        - "abandoned"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.mara.no_recommendation"
+    speaker: "actor.bm.mara"
+  -
+    id: "action.bmu.buy_potion"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bmu.choice.buy_potion"
+    requires:
+      op: "campaign_fact"
+      fact: "fact.bmu.admitted"
+      value: true
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "use_service"
+            service: "service.bmu.potions"
+        messages: []
+    speaker: "actor.bm.mara"
+  -
+    id: "action.bmu.read_recommendation_temple"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bmu.choice.read_recommendation"
+    requires:
+      op: "campaign_fact"
+      fact: "fact.bm.temple_recommendation"
+      value: true
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages: []
+    navigation:
+      kind: "document"
+      document: "document.bmu.recommendation"
+  -
+    id: "action.bmu.read_recommendation_gate"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    label:
+      text_id: "bmu.choice.read_recommendation"
+    requires:
+      op: "campaign_fact"
+      fact: "fact.bm.temple_recommendation"
+      value: true
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages: []
+    navigation:
+      kind: "document"
+      document: "document.bmu.recommendation"
+  -
+    id: "action.bmu.ask_quality"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.dax"
+    label:
+      text_id: "bmu.choice.ask_quality"
+    requires:
+      op: "always"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.wenna.quality"
+    speaker: "actor.bmu.wenna"
+  -
+    id: "action.bmu.ask_buyback"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.dax"
+    label:
+      text_id: "bmu.choice.ask_buyback"
+    requires:
+      op: "always"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.wenna.buyback"
+    speaker: "actor.bmu.wenna"
+  -
+    id: "action.bmu.leave_dax"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.dax"
+    label:
+      text_id: "bmu.choice.leave"
+    requires:
+      op: "always"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages: []
+    navigation:
+      kind: "dismiss"
+  -
+    id: "action.bmu.leave_gate"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    label:
+      text_id: "bmu.choice.leave"
+    requires:
+      op: "always"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages: []
+    navigation:
+      kind: "dismiss"
+  -
+    id: "action.bmu.accept_commission"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    label:
+      text_id: "bmu.choice.accept_commission"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "campaign_fact"
+          fact: "fact.bm.temple_recommendation"
+          value: true
+        -
+          op: "quest_status"
+          quest: "quest.bmu.chart"
+          states:
+            - "offered"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "transition_quest"
+            quest: "quest.bmu.chart"
+            from_states:
+              - "offered"
+            to_state: "active"
+          -
+            op: "transition_quest"
+            quest: "quest.bmu.papers"
+            from_states:
+              - "unavailable"
+            to_state: "active"
+          -
+            op: "set_campaign_fact"
+            fact: "fact.bmu.admitted"
+        messages:
+          -
+            when:
+              op: "party_level_below"
+              level: 2
+            text:
+              text_id: "bmu.ilvaren.warning_novice"
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.ilvaren.accepted"
+    speaker: "actor.bmu.ilvaren"
+  -
+    id: "action.bmu.report_full"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    label:
+      text_id: "bmu.choice.report_full"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bmu.chart"
+          states:
+            - "active"
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.stair"
+            - "observation.bmu.ossuary"
+            - "observation.bmu.gallery"
+            - "observation.bmu.study"
+            - "observation.bmu.pens"
+            - "observation.bmu.chapel"
+          minimum: 6
+          maximum: 6
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "transition_quest"
+            quest: "quest.bmu.chart"
+            from_states:
+              - "active"
+            to_state: "full"
+          -
+            op: "claim_reward"
+            event: "reward.bmu.chart"
+            variant: "full"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.ilvaren.full"
+          -
+            when:
+              op: "facts"
+              facts:
+                - "observation.bmu.chapel"
+              minimum: 1
+              maximum: 1
+            text:
+              text_id: "bmu.ilvaren.breach"
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.ending.full"
+    speaker: "actor.bmu.ilvaren"
+  -
+    id: "action.bmu.report_partial"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    label:
+      text_id: "bmu.choice.report_partial"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bmu.chart"
+          states:
+            - "active"
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.stair"
+            - "observation.bmu.ossuary"
+            - "observation.bmu.gallery"
+            - "observation.bmu.study"
+            - "observation.bmu.pens"
+            - "observation.bmu.chapel"
+          minimum: 1
+          maximum: 5
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "transition_quest"
+            quest: "quest.bmu.chart"
+            from_states:
+              - "active"
+            to_state: "partial"
+          -
+            op: "claim_reward"
+            event: "reward.bmu.chart"
+            variant: "partial"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.ilvaren.partial"
+          -
+            when:
+              op: "facts"
+              facts:
+                - "observation.bmu.chapel"
+              minimum: 1
+              maximum: 1
+            text:
+              text_id: "bmu.ilvaren.breach"
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.ending.partial"
+    speaker: "actor.bmu.ilvaren"
+    confirmation:
+      text_id: "bmu.warning.partial"
+  -
+    id: "action.bmu.report_abandoned"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    label:
+      text_id: "bmu.choice.abandon"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bmu.chart"
+          states:
+            - "active"
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.stair"
+            - "observation.bmu.ossuary"
+            - "observation.bmu.gallery"
+            - "observation.bmu.study"
+            - "observation.bmu.pens"
+            - "observation.bmu.chapel"
+          minimum: 0
+          maximum: 0
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "transition_quest"
+            quest: "quest.bmu.chart"
+            from_states:
+              - "active"
+            to_state: "abandoned"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.ilvaren.abandoned"
+          -
+            when:
+              op: "facts"
+              facts:
+                - "observation.bmu.chapel"
+              minimum: 1
+              maximum: 1
+            text:
+              text_id: "bmu.ilvaren.breach"
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.ending.abandoned"
+    speaker: "actor.bmu.ilvaren"
+    confirmation:
+      text_id: "bmu.warning.abandon"
+  -
+    id: "action.bmu.deliver_papers"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    label:
+      text_id: "bmu.choice.deliver_papers"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bmu.papers"
+          states:
+            - "active"
+        -
+          op: "source_state"
+          source: "source.bmu.papers"
+          state: "carried"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "consume_source"
+            source: "source.bmu.papers"
+          -
+            op: "transition_quest"
+            quest: "quest.bmu.papers"
+            from_states:
+              - "active"
+            to_state: "delivered"
+          -
+            op: "claim_reward"
+            event: "reward.bmu.papers"
+            variant: "delivered"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.ilvaren.papers"
+    speaker: "actor.bmu.ilvaren"
+  -
+    id: "action.bmu.chart_stair"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.stair"
+    label:
+      text_id: "bmu.choice.chart"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.stair"
+          minimum: 0
+          maximum: 0
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "learn"
+            fact: "observation.bmu.stair"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.observation.stair"
+    once: true
+  -
+    id: "action.bmu.chart_ossuary"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+    label:
+      text_id: "bmu.choice.chart"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.ossuary"
+          minimum: 0
+          maximum: 0
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "any"
+          conditions:
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.ossuary"
+              state: "combat"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.ossuary"
+              state: "departed"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.ossuary"
+              state: "peaceful"
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "learn"
+            fact: "observation.bmu.ossuary"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.observation.ossuary"
+    once: true
+  -
+    id: "action.bmu.chart_gallery"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.gallery"
+    label:
+      text_id: "bmu.choice.chart"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.gallery"
+          minimum: 0
+          maximum: 0
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "learn"
+            fact: "observation.bmu.gallery"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.observation.gallery"
+    once: true
+  -
+    id: "action.bmu.chart_study"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    label:
+      text_id: "bmu.choice.chart"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.study"
+          minimum: 0
+          maximum: 0
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "learn"
+            fact: "observation.bmu.study"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.observation.study"
+    once: true
+  -
+    id: "action.bmu.chart_pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.pens"
+    label:
+      text_id: "bmu.choice.chart"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.pens"
+          minimum: 0
+          maximum: 0
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "any"
+          conditions:
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.pens"
+              state: "combat"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.pens"
+              state: "departed"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.pens"
+              state: "peaceful"
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "learn"
+            fact: "observation.bmu.pens"
+          -
+            op: "inspect_cache"
+            cache: "cache.bmu.pens"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.observation.pens"
+          -
+            when:
+              op: "cache_revealed"
+              cache: "cache.bmu.pens"
+              value: true
+            text:
+              text_id: "bmu.cache.found"
+    once: true
+  -
+    id: "action.bmu.chart_chapel"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.chapel"
+    label:
+      text_id: "bmu.choice.chart"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.chapel"
+          minimum: 0
+          maximum: 0
+        -
+          op: "any"
+          conditions:
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.loyalists"
+              state: "combat"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.loyalists"
+              state: "departed"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.loyalists"
+              state: "peaceful"
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "learn"
+            fact: "observation.bmu.chapel"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.observation.chapel"
+    once: true
+  -
+    id: "action.bmu.attack_ossuary"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+    label:
+      text_id: "bmu.choice.attack_ossuary"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.ossuary"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "start_encounter"
+            encounter: "encounter.bmu.ossuary"
+        messages: []
+    confirmation:
+      text_id: "bmu.warning.attack_ossuary"
+  -
+    id: "action.bmu.withdraw_ossuary"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+    label:
+      text_id: "bmu.choice.withdraw"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.ossuary"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages: []
+    navigation:
+      kind: "dismiss"
+  -
+    id: "action.bmu.resolve_ossuary"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+    label:
+      text_id: "bmu.choice.attack_ossuary"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.ossuary"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "resolve_encounter"
+            encounter: "encounter.bmu.ossuary"
+            method: "combat"
+        messages: []
+    trigger: "combat_resolved"
+    encounter: "encounter.bmu.ossuary"
+  -
+    id: "action.bmu.attack_pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.pens"
+    label:
+      text_id: "bmu.choice.attack_pens"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.pens"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "start_encounter"
+            encounter: "encounter.bmu.pens"
+        messages: []
+    confirmation:
+      text_id: "bmu.warning.attack_pens"
+  -
+    id: "action.bmu.withdraw_pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.pens"
+    label:
+      text_id: "bmu.choice.withdraw"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.pens"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages: []
+    navigation:
+      kind: "dismiss"
+  -
+    id: "action.bmu.resolve_pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.pens"
+    label:
+      text_id: "bmu.choice.attack_pens"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.pens"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "resolve_encounter"
+            encounter: "encounter.bmu.pens"
+            method: "combat"
+        messages: []
+    trigger: "combat_resolved"
+    encounter: "encounter.bmu.pens"
+  -
+    id: "action.bmu.attack_loyalists"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.chapel"
+    label:
+      text_id: "bmu.choice.attack_loyalists"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.loyalists"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "start_encounter"
+            encounter: "encounter.bmu.loyalists"
+        messages: []
+    confirmation:
+      text_id: "bmu.warning.attack_loyalists"
+  -
+    id: "action.bmu.withdraw_loyalists"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.chapel"
+    label:
+      text_id: "bmu.choice.withdraw"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.loyalists"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages: []
+    navigation:
+      kind: "dismiss"
+  -
+    id: "action.bmu.let_leave"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.chapel"
+    label:
+      text_id: "bmu.choice.let_leave"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.loyalists"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "resolve_encounter"
+            encounter: "encounter.bmu.loyalists"
+            method: "departed"
+        messages:
+          -
+            when:
+              op: "always"
+            text:
+              text_id: "bmu.sefton.departing"
+    speaker: "actor.bmu.sefton"
+  -
+    id: "action.bmu.resolve_loyalists"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.chapel"
+    label:
+      text_id: "bmu.choice.attack_loyalists"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.loyalists"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "resolve_encounter"
+            encounter: "encounter.bmu.loyalists"
+            method: "combat"
+        messages: []
+    trigger: "combat_resolved"
+    encounter: "encounter.bmu.loyalists"
+  -
+    id: "action.bmu.search_gallery"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.gallery"
+    label:
+      text_id: "bmu.choice.search_gallery"
+    requires:
+      op: "carried_light"
+      minimum_rounds: 10
+      active: true
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "search_trap"
+            trap: "trap.bmu.statue"
+        messages:
+          -
+            when:
+              op: "trap_found"
+              trap: "trap.bmu.statue"
+              tier: "glyph"
+              value: false
+            text:
+              text_id: "bmu.search.nothing"
+          -
+            when:
+              op: "trap_found"
+              trap: "trap.bmu.statue"
+              tier: "glyph"
+              value: true
+            text:
+              text_id: "bmu.search.glyph"
+          -
+            when:
+              op: "trap_found"
+              trap: "trap.bmu.statue"
+              tier: "plate"
+              value: true
+            text:
+              text_id: "bmu.search.plate"
+  -
+    id: "action.bmu.deface"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.gallery"
+    label:
+      text_id: "bmu.choice.deface"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "trap_armed"
+          trap: "trap.bmu.statue"
+          value: true
+        -
+          op: "trap_found"
+          trap: "trap.bmu.statue"
+          tier: "glyph"
+          value: true
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "disarm_trap"
+            trap: "trap.bmu.statue"
+            method: "deface"
+        messages:
+          -
+            when:
+              op: "trap_status"
+              trap: "trap.bmu.statue"
+              state: "disarmed"
+            text:
+              text_id: "bmu.statue.defaced"
+  -
+    id: "action.bmu.wedge"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.gallery"
+    label:
+      text_id: "bmu.choice.wedge"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "trap_armed"
+          trap: "trap.bmu.statue"
+          value: true
+        -
+          op: "trap_found"
+          trap: "trap.bmu.statue"
+          tier: "plate"
+          value: true
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "disarm_trap"
+            trap: "trap.bmu.statue"
+            method: "wedge"
+        messages:
+          -
+            when:
+              op: "trap_status"
+              trap: "trap.bmu.statue"
+              state: "disarmed"
+            text:
+              text_id: "bmu.statue.wedged"
+  -
+    id: "action.bmu.search_box"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    label:
+      text_id: "bmu.choice.search_box"
+    requires:
+      op: "carried_light"
+      minimum_rounds: 10
+      active: true
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "search_trap"
+            trap: "trap.bmu.needle"
+        messages:
+          -
+            when:
+              op: "trap_found"
+              trap: "trap.bmu.needle"
+              tier: "needle"
+              value: false
+            text:
+              text_id: "bmu.box.search_nothing"
+          -
+            when:
+              op: "trap_found"
+              trap: "trap.bmu.needle"
+              tier: "needle"
+              value: true
+            text:
+              text_id: "bmu.box.needle_found"
+  -
+    id: "action.bmu.disarm_needle"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    label:
+      text_id: "bmu.choice.disarm_needle"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "trap_armed"
+          trap: "trap.bmu.needle"
+          value: true
+        -
+          op: "trap_found"
+          trap: "trap.bmu.needle"
+          tier: "needle"
+          value: true
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "disarm_trap"
+            trap: "trap.bmu.needle"
+            method: "disarm"
+        messages:
+          -
+            when:
+              op: "trap_status"
+              trap: "trap.bmu.needle"
+              state: "disarmed"
+            text:
+              text_id: "bmu.box.needle_disarmed"
+  -
+    id: "action.bmu.pick_lock"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    label:
+      text_id: "bmu.choice.pick_lock"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "container_open"
+          container: "container.bmu.strongbox"
+          value: false
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "pick_lock"
+            container: "container.bmu.strongbox"
+        messages:
+          -
+            when:
+              op: "container_open"
+              container: "container.bmu.strongbox"
+              value: false
+            text:
+              text_id: "bmu.box.pick_failed"
+          -
+            when:
+              op: "container_open"
+              container: "container.bmu.strongbox"
+              value: true
+            text:
+              text_id: "bmu.box.picked"
+          -
+            when:
+              op: "container_open"
+              container: "container.bmu.strongbox"
+              value: true
+            text:
+              text_id: "bmu.box.contents"
+  -
+    id: "action.bmu.force_box"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    label:
+      text_id: "bmu.choice.force_box"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          minimum_rounds: 100
+          active: true
+        -
+          op: "container_open"
+          container: "container.bmu.strongbox"
+          value: false
+    duration_rounds: 100
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "force_container"
+            container: "container.bmu.strongbox"
+        messages:
+          -
+            when:
+              op: "container_open"
+              container: "container.bmu.strongbox"
+              value: true
+            text:
+              text_id: "bmu.box.forced"
+          -
+            when:
+              op: "container_open"
+              container: "container.bmu.strongbox"
+              value: true
+            text:
+              text_id: "bmu.box.contents"
+  -
+    id: "action.bmu.take_papers"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Quest and fact transitions; Traps and the strongbox"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    label:
+      text_id: "bmu.choice.take_papers"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "all"
+          conditions:
+            -
+              op: "carried_light"
+              minimum_rounds: 0
+              active: true
+            -
+              op: "source_state"
+              source: "source.bmu.papers"
+              state: "available"
+        -
+          op: "quest_status"
+          quest: "quest.bmu.papers"
+          states:
+            - "active"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "take_source"
+            source: "source.bmu.papers"
+        messages: []
+scenes:
+  -
+    id: "scene.bmu.temple_recommendation"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bm.survey"
+          states:
+            - "full"
+            - "partial"
+        -
+          op: "campaign_fact"
+          fact: "fact.bm.temple_recommendation"
+          value: false
+    paragraphs: []
+    actions:
+      - "action.bmu.request_recommendation"
+    speaker: "actor.bm.mara"
+  -
+    id: "scene.bmu.temple_no_recommendation"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    requires:
+      op: "quest_status"
+      quest: "quest.bm.survey"
+      states:
+        - "refused"
+        - "abandoned"
+    paragraphs: []
+    actions:
+      - "action.bmu.ask_further_work"
+    speaker: "actor.bm.mara"
+  -
+    id: "scene.bmu.temple_potions"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    requires:
+      op: "campaign_fact"
+      fact: "fact.bmu.admitted"
+      value: true
+    paragraphs: []
+    actions:
+      - "action.bmu.buy_potion"
+    speaker: "actor.bm.mara"
+    greeting:
+      seen_flag: "flag.bmu.potions_greeting"
+      text:
+        text_id: "bmu.mara.potions"
+  -
+    id: "scene.bmu.read_recommendation_temple"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    requires:
+      op: "campaign_fact"
+      fact: "fact.bm.temple_recommendation"
+      value: true
+    paragraphs: []
+    actions:
+      - "action.bmu.read_recommendation_temple"
+  -
+    id: "scene.bmu.read_recommendation_gate"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    requires:
+      op: "campaign_fact"
+      fact: "fact.bm.temple_recommendation"
+      value: true
+    paragraphs: []
+    actions:
+      - "action.bmu.read_recommendation_gate"
+  -
+    id: "scene.bmu.dax"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.dax"
+    requires:
+      op: "always"
+    paragraphs:
+      -
+        text_id: "bmu.wenna.welcome"
+    actions:
+      - "action.bmu.ask_quality"
+      - "action.bmu.ask_buyback"
+      - "action.bmu.leave_dax"
+    speaker: "actor.bmu.wenna"
+  -
+    id: "scene.bmu.gate_no_letter"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    requires:
+      op: "campaign_fact"
+      fact: "fact.bm.temple_recommendation"
+      value: false
+    paragraphs:
+      -
+        text_id: "bmu.ilvaren.no_letter"
+    actions:
+      - "action.bmu.leave_gate"
+    speaker: "actor.bmu.ilvaren"
+  -
+    id: "scene.bmu.gate_first_offer"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "campaign_fact"
+          fact: "fact.bm.temple_recommendation"
+          value: true
+        -
+          op: "quest_status"
+          quest: "quest.bmu.chart"
+          states:
+            - "unavailable"
+    paragraphs:
+      -
+        text_id: "bmu.ilvaren.offer"
+    actions:
+      - "action.bmu.leave_gate"
+    speaker: "actor.bmu.ilvaren"
+    on_talk:
+      -
+        op: "transition_quest"
+        quest: "quest.bmu.chart"
+        from_states:
+          - "unavailable"
+        to_state: "offered"
+  -
+    id: "scene.bmu.gate_offered"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "campaign_fact"
+          fact: "fact.bm.temple_recommendation"
+          value: true
+        -
+          op: "quest_status"
+          quest: "quest.bmu.chart"
+          states:
+            - "offered"
+    paragraphs:
+      -
+        text_id: "bmu.ilvaren.offer"
+    actions:
+      - "action.bmu.accept_commission"
+      - "action.bmu.leave_gate"
+    speaker: "actor.bmu.ilvaren"
+  -
+    id: "scene.bmu.gate_active"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    requires:
+      op: "quest_status"
+      quest: "quest.bmu.chart"
+      states:
+        - "active"
+    paragraphs: []
+    actions:
+      - "action.bmu.report_full"
+      - "action.bmu.report_partial"
+      - "action.bmu.report_abandoned"
+      - "action.bmu.leave_gate"
+    speaker: "actor.bmu.ilvaren"
+  -
+    id: "scene.bmu.gate_settled"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    requires:
+      op: "quest_status"
+      quest: "quest.bmu.chart"
+      states:
+        - "full"
+        - "partial"
+        - "abandoned"
+    paragraphs:
+      -
+        text_id: "bmu.ilvaren.repeat"
+    actions:
+      - "action.bmu.leave_gate"
+    speaker: "actor.bmu.ilvaren"
+  -
+    id: "scene.bmu.gate_papers"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.gate"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bmu.papers"
+          states:
+            - "active"
+        -
+          op: "source_state"
+          source: "source.bmu.papers"
+          state: "carried"
+    paragraphs: []
+    actions:
+      - "action.bmu.deliver_papers"
+    speaker: "actor.bmu.ilvaren"
+  -
+    id: "scene.bmu.chart_stair"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.stair"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.stair"
+          minimum: 0
+          maximum: 0
+    paragraphs: []
+    actions:
+      - "action.bmu.chart_stair"
+  -
+    id: "scene.bmu.chart_ossuary"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.ossuary"
+          minimum: 0
+          maximum: 0
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "any"
+          conditions:
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.ossuary"
+              state: "combat"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.ossuary"
+              state: "departed"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.ossuary"
+              state: "peaceful"
+    paragraphs: []
+    actions:
+      - "action.bmu.chart_ossuary"
+  -
+    id: "scene.bmu.chart_gallery"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.gallery"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.gallery"
+          minimum: 0
+          maximum: 0
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+    paragraphs: []
+    actions:
+      - "action.bmu.chart_gallery"
+  -
+    id: "scene.bmu.chart_study"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.study"
+          minimum: 0
+          maximum: 0
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+    paragraphs: []
+    actions:
+      - "action.bmu.chart_study"
+  -
+    id: "scene.bmu.chart_pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.pens"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.pens"
+          minimum: 0
+          maximum: 0
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "any"
+          conditions:
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.pens"
+              state: "combat"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.pens"
+              state: "departed"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.pens"
+              state: "peaceful"
+    paragraphs: []
+    actions:
+      - "action.bmu.chart_pens"
+  -
+    id: "scene.bmu.chart_chapel"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.chapel"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "facts"
+          facts:
+            - "observation.bmu.chapel"
+          minimum: 0
+          maximum: 0
+        -
+          op: "any"
+          conditions:
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.loyalists"
+              state: "combat"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.loyalists"
+              state: "departed"
+            -
+              op: "encounter_status"
+              encounter: "encounter.bmu.loyalists"
+              state: "peaceful"
+    paragraphs: []
+    actions:
+      - "action.bmu.chart_chapel"
+  -
+    id: "scene.bmu.encounter_ossuary"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.ossuary"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.ossuary"
+      state: "unresolved"
+    paragraphs: []
+    actions:
+      - "action.bmu.attack_ossuary"
+      - "action.bmu.withdraw_ossuary"
+  -
+    id: "scene.bmu.encounter_pens"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.pens"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.pens"
+      state: "unresolved"
+    paragraphs: []
+    actions:
+      - "action.bmu.attack_pens"
+      - "action.bmu.withdraw_pens"
+  -
+    id: "scene.bmu.encounter_loyalists"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.chapel"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bmu.loyalists"
+      state: "unresolved"
+    paragraphs:
+      -
+        text_id: "bmu.sefton.first"
+    actions:
+      - "action.bmu.let_leave"
+      - "action.bmu.attack_loyalists"
+      - "action.bmu.withdraw_loyalists"
+    speaker: "actor.bmu.sefton"
+  -
+    id: "scene.bmu.gallery_search"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.gallery"
+    requires:
+      op: "carried_light"
+      minimum_rounds: 10
+      active: true
+    paragraphs: []
+    actions:
+      - "action.bmu.search_gallery"
+  -
+    id: "scene.bmu.gallery_deface"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.gallery"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "trap_armed"
+          trap: "trap.bmu.statue"
+          value: true
+        -
+          op: "trap_found"
+          trap: "trap.bmu.statue"
+          tier: "glyph"
+          value: true
+    paragraphs: []
+    actions:
+      - "action.bmu.deface"
+  -
+    id: "scene.bmu.gallery_wedge"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.gallery"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "trap_armed"
+          trap: "trap.bmu.statue"
+          value: true
+        -
+          op: "trap_found"
+          trap: "trap.bmu.statue"
+          tier: "plate"
+          value: true
+    paragraphs: []
+    actions:
+      - "action.bmu.wedge"
+  -
+    id: "scene.bmu.study_search"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    requires:
+      op: "carried_light"
+      minimum_rounds: 10
+      active: true
+    paragraphs: []
+    actions:
+      - "action.bmu.search_box"
+  -
+    id: "scene.bmu.study_disarm"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "trap_armed"
+          trap: "trap.bmu.needle"
+          value: true
+        -
+          op: "trap_found"
+          trap: "trap.bmu.needle"
+          tier: "needle"
+          value: true
+    paragraphs: []
+    actions:
+      - "action.bmu.disarm_needle"
+  -
+    id: "scene.bmu.study_pick_lock"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          minimum_rounds: 10
+          active: true
+        -
+          op: "container_open"
+          container: "container.bmu.strongbox"
+          value: false
+    paragraphs: []
+    actions:
+      - "action.bmu.pick_lock"
+  -
+    id: "scene.bmu.study_force_box"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          minimum_rounds: 100
+          active: true
+        -
+          op: "container_open"
+          container: "container.bmu.strongbox"
+          value: false
+    paragraphs: []
+    actions:
+      - "action.bmu.force_box"
+  -
+    id: "scene.bmu.study_papers_visible"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          minimum_rounds: 0
+          active: true
+        -
+          op: "source_state"
+          source: "source.bmu.papers"
+          state: "available"
+    paragraphs:
+      -
+        text_id: "bmu.papers.found"
+    actions: []
+  -
+    id: "scene.bmu.study_take_papers"
+    evidence:
+      -
+        source: "source.contracts"
+        anchor: "Scene and text selection; Revision 2 clarifications"
+        derivation: "authored"
+    location: "loc.bmu.study"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "all"
+          conditions:
+            -
+              op: "carried_light"
+              minimum_rounds: 0
+              active: true
+            -
+              op: "source_state"
+              source: "source.bmu.papers"
+              state: "available"
+        -
+          op: "quest_status"
+          quest: "quest.bmu.papers"
+          states:
+            - "active"
+    paragraphs: []
+    actions:
+      - "action.bmu.take_papers"
+obstacles: []

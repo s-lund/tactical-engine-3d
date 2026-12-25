@@ -1,0 +1,19 @@
+{
+  "run": 2,
+  "status": "individual_authoring_review_pass_batch_failed",
+  "base_commit": "dd15c96cf10db775b79b7a8c5057ee85dcf085c7",
+  "prompt_sha256_lf": "7517a94719d2eab7bc1b0ffd34d0f28c29f3d7629176b3eb0c54778b2f3c4a8d",
+  "packet_manifest_sha256_lf": "7154e666cc9fdcaf7e51a70049d01fc88b7f640e63e9c7153d785ee189a2a9e3",
+  "model": "inherited parent; exact model ID not exposed by spawn response",
+  "settings": "inherited parent reasoning; no overrides; exact effective value unavailable",
+  "isolation": "collaboration.spawn_agent fork_turns=none; no parent history; six-file packet read scope; separate output directory; shared filesystem, not OS isolation",
+  "candidate_sha256_lf": "3b0c2d793e390902b9066516f199ef8eef53f77dd5ebd382c80aef2b61fcb7a1",
+  "agent_task": "/root/bm04_run02",
+  "launch_recorded_at": "2026-09-26T11:12:13.656613+00:00",
+  "authorization": "User authorized sub-agent delegation; demanding BM04 generation retains parent settings. Requested optional Luna ultra is unsupported, so no downgrade substituted.",
+  "candidate_sha256_bytes": "3b0c2d793e390902b9066516f199ef8eef53f77dd5ebd382c80aef2b61fcb7a1",
+  "generation_report_sha256_lf": "305b74148e63fc7f8f75a40b1d60f469aeb7929bc765640801a481f03e9232cf",
+  "output_retained_at": "2026-09-26T11:16:41.509679+00:00",
+  "validator_exit_code": 0,
+  "evaluation": "evaluation.json"
+}

@@ -1,0 +1,303 @@
+{
+  "format_version": 1,
+  "evaluated_utc_date": "2026-11-11",
+  "evaluator": "/root/botanical_v9_evaluation",
+  "release_commit": "4561cf42afce821ff67b7f5afa2f2f26b5f37232",
+  "status": "all_five_gate_rejected",
+  "schema_exit": 0,
+  "dependencies": [
+    {
+      "id": "blackmarsh_opening",
+      "version": 1
+    },
+    {
+      "id": "blackmarsh_undercastle",
+      "version": 3
+    },
+    {
+      "id": "blackmarsh_undercastle_l2",
+      "version": 1
+    }
+  ],
+  "candidates": [
+    {
+      "run": "run-01",
+      "static_cli_exit": 0,
+      "full_composition_exit": 0,
+      "source_triples_equal": true,
+      "semantic_acceptance": "incomplete_not_certified",
+      "herbarium_selector": {
+        "run": "run-01",
+        "dark_base": "bmb.herbarium.dark",
+        "lit_base": "bmb.herbarium.lit",
+        "required_lit_base_present": true,
+        "warning_present": true
+      }
+    },
+    {
+      "run": "run-02",
+      "static_cli_exit": 0,
+      "full_composition_exit": 0,
+      "source_triples_equal": true,
+      "semantic_acceptance": "incomplete_not_certified",
+      "herbarium_selector": {
+        "run": "run-02",
+        "dark_base": "bmb.herbarium.dark",
+        "lit_base": "bmb.herbarium.lit",
+        "required_lit_base_present": true,
+        "warning_present": true
+      }
+    },
+    {
+      "run": "run-03",
+      "static_cli_exit": 0,
+      "full_composition_exit": 0,
+      "source_triples_equal": true,
+      "semantic_acceptance": "incomplete_not_certified",
+      "herbarium_selector": {
+        "run": "run-03",
+        "dark_base": "bmb.herbarium.dark",
+        "lit_base": "bmb.herbarium.lit",
+        "required_lit_base_present": true,
+        "warning_present": true
+      }
+    },
+    {
+      "run": "run-04",
+      "static_cli_exit": 0,
+      "full_composition_exit": 0,
+      "source_triples_equal": true,
+      "semantic_acceptance": "rejected_herbarium_base",
+      "herbarium_selector": {
+        "run": "run-04",
+        "dark_base": "bmb.herbarium.dark",
+        "lit_base": "bmb.herbarium.guarded",
+        "required_lit_base_present": false,
+        "warning_present": true
+      }
+    },
+    {
+      "run": "run-05",
+      "static_cli_exit": 0,
+      "full_composition_exit": 0,
+      "source_triples_equal": true,
+      "semantic_acceptance": "incomplete_not_certified",
+      "herbarium_selector": {
+        "run": "run-05",
+        "dark_base": "bmb.herbarium.dark",
+        "lit_base": "bmb.herbarium.lit",
+        "required_lit_base_present": true,
+        "warning_present": true
+      }
+    }
+  ],
+  "observations": [
+    {
+      "label": "schema",
+      "started_utc": "2026-11-10T16:43:47.257562+00:00",
+      "duration_seconds": 2.3119999999180436,
+      "exit_code": 0,
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "schema",
+        "--check",
+        "--directory",
+        "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates"
+      ]
+    },
+    {
+      "label": "static-run-01",
+      "started_utc": "2026-11-10T16:43:49.568901+00:00",
+      "duration_seconds": 3.422000000020489,
+      "exit_code": 0,
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v9/trials/procedure-v9/run-01/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v9/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v9/validator-contract.json"
+      ]
+    },
+    {
+      "label": "static-run-02",
+      "started_utc": "2026-11-10T16:43:52.991716+00:00",
+      "duration_seconds": 3.4370000001508743,
+      "exit_code": 0,
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v9/trials/procedure-v9/run-02/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v9/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v9/validator-contract.json"
+      ]
+    },
+    {
+      "label": "static-run-03",
+      "started_utc": "2026-11-10T16:43:56.421666+00:00",
+      "duration_seconds": 3.5,
+      "exit_code": 0,
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v9/trials/procedure-v9/run-03/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v9/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v9/validator-contract.json"
+      ]
+    },
+    {
+      "label": "static-run-04",
+      "started_utc": "2026-11-10T16:43:59.924071+00:00",
+      "duration_seconds": 3.375,
+      "exit_code": 0,
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v9/trials/procedure-v9/run-04/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v9/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v9/validator-contract.json"
+      ]
+    },
+    {
+      "label": "static-run-05",
+      "started_utc": "2026-11-10T16:44:03.296386+00:00",
+      "duration_seconds": 3.5,
+      "exit_code": 0,
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v9/trials/procedure-v9/run-05/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v9/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v9/validator-contract.json"
+      ]
+    },
+    {
+      "label": "compose-run-01",
+      "started_utc": "2026-11-10T16:44:06.799712+00:00",
+      "duration_seconds": 10.172000000020489,
+      "exit_code": 0,
+      "method": "Full Candidate8 model_validate, packet load_supplemented, Package.of, compose with actual accepted dependencies"
+    },
+    {
+      "label": "compose-run-02",
+      "started_utc": "2026-11-10T16:44:16.965543+00:00",
+      "duration_seconds": 6.9219999997876585,
+      "exit_code": 0,
+      "method": "Full Candidate8 model_validate, packet load_supplemented, Package.of, compose with actual accepted dependencies"
+    },
+    {
+      "label": "compose-run-03",
+      "started_utc": "2026-11-10T16:44:23.889344+00:00",
+      "duration_seconds": 7.7030000002123415,
+      "exit_code": 0,
+      "method": "Full Candidate8 model_validate, packet load_supplemented, Package.of, compose with actual accepted dependencies"
+    },
+    {
+      "label": "compose-run-04",
+      "started_utc": "2026-11-10T16:44:31.591066+00:00",
+      "duration_seconds": 7.312999999849126,
+      "exit_code": 0,
+      "method": "Full Candidate8 model_validate, packet load_supplemented, Package.of, compose with actual accepted dependencies"
+    },
+    {
+      "label": "compose-run-05",
+      "started_utc": "2026-11-10T16:44:38.901644+00:00",
+      "duration_seconds": 7.25,
+      "exit_code": 0,
+      "method": "Full Candidate8 model_validate, packet load_supplemented, Package.of, compose with actual accepted dependencies"
+    }
+  ],
+  "decisive_finding": {
+    "run": "run-04",
+    "path": "$.locations[2].description.variants[2]",
+    "required_base": "bmb.herbarium.lit",
+    "actual_lit_unresolved_base": "bmb.herbarium.guarded",
+    "separately_bound_required_base": false,
+    "source_manuscript": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL.md",
+    "source_manuscript_lines": [
+      157,
+      166
+    ],
+    "source_catalog": "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text/blackmarsh_botanical.yaml",
+    "source_catalog_context_lines": [
+      662,
+      698
+    ],
+    "selector": "engine-backend/adventure/district.py",
+    "selector_lines": [
+      1035,
+      1039
+    ],
+    "condition": "Lit Herbarium, unresolved encounter, eligible visual witness and visible living spider",
+    "observed": "Warning wins the first matching description slot. No eligible separate paragraph binds the required base.",
+    "scope": "Diagnostic native selector and actual predicates against full composed inputs. Complete botanical runtime session admission was unavailable on the frozen release."
+  },
+  "preservation": {
+    "initial_pairs": 5,
+    "native_generation_streams": 5,
+    "parent_dispatch": true,
+    "source_rows_per_candidate": 42,
+    "public_inventory_entries": 46,
+    "historical_executable_entries": 34,
+    "coordinator_dependency_entries": 16,
+    "unchanged_pinned_inputs": 619,
+    "lf_only_materializations": 67
+  },
+  "semantic_scope": "Bounded public source counterexample. Full Source and withheld-expectation family mapping remains incomplete for every run.",
+  "limitations": [
+    "Runtime registration and actual gameplay acceptance remain open",
+    "Visual, persistence and earned-player gates remain open",
+    "Readable native access and generation-isolation audit remains incomplete"
+  ],
+  "actions": "waived/disabled",
+  "ci_url": null
+}

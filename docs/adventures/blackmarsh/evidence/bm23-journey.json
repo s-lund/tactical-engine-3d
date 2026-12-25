@@ -1,0 +1,3160 @@
+{
+  "schema": 1,
+  "provenance": "Actual ordinary Playwright UI actions and read-only campaign projections; not a seeded victory or replay of BM15 temporary data.",
+  "baseline": "d8c9f22",
+  "source": "tmp/bm08-accepted-data",
+  "user_authorized": "Replay the earned BM08 quartet",
+  "primary": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+  "ui_combat_driver_responses": 398,
+  "combat_milestones": [
+    {
+      "event": "combat-ui-milestone",
+      "action": {
+        "revision": 77,
+        "action": {
+          "type": "arm",
+          "unit_id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+          "action_id": "longbow"
+        }
+      },
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 78,
+        "location": "loc.bmu.ossuary",
+        "mode": "combat",
+        "elapsed_rounds": 29803,
+        "gp": 95,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 2,
+            "xp": 350,
+            "hp": 20,
+            "max": 20,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 1,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 2,
+            "xp": 350,
+            "hp": 16,
+            "max": 16,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              3,
+              0
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 2,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 2,
+            "xp": 350,
+            "hp": 17,
+            "max": 17,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              3,
+              0
+            ],
+            "uses": {
+              "channel_divinity": 2,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 2,
+            "xp": 350,
+            "hp": 17,
+            "max": 17,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "potion_healing": 0
+            },
+            "potions": 0
+          }
+        ],
+        "round": 1,
+        "log": [
+          "Round 1: Shade takes a turn."
+        ]
+      }
+    },
+    {
+      "event": "combat-ui-milestone",
+      "action": {
+        "revision": 190,
+        "action": {
+          "type": "arm",
+          "unit_id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+          "action_id": "longbow"
+        }
+      },
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 191,
+        "location": "loc.bmu.pens",
+        "mode": "combat",
+        "elapsed_rounds": 34817,
+        "gp": 95,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 2,
+            "xp": 425,
+            "hp": 20,
+            "max": 20,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 1,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 2,
+            "xp": 425,
+            "hp": 16,
+            "max": 16,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              3,
+              0
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 2,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 2,
+            "xp": 425,
+            "hp": 17,
+            "max": 17,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              3,
+              0
+            ],
+            "uses": {
+              "channel_divinity": 2,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 2,
+            "xp": 425,
+            "hp": 17,
+            "max": 17,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "potion_healing": 0
+            },
+            "potions": 0
+          }
+        ],
+        "round": 1,
+        "log": [
+          "Round 1: Shade takes a turn."
+        ]
+      }
+    },
+    {
+      "event": "combat-ui-milestone",
+      "action": {
+        "revision": 294,
+        "action": {
+          "type": "arm",
+          "unit_id": "1514f107-a730-4d26-8874-886f8746ce0a",
+          "action_id": "greatsword"
+        }
+      },
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 295,
+        "location": "loc.bmu2.hall",
+        "mode": "combat",
+        "elapsed_rounds": 49127,
+        "gp": 100,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1025,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 1,
+              "potion_healing": 2
+            },
+            "potions": 2
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1025,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 3,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1025,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 1,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1025,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "potion_healing": 0
+            },
+            "potions": 0
+          }
+        ],
+        "round": 1,
+        "log": [
+          "Round 1: Dawn takes a turn.",
+          "Dawn turns 5 Undead.",
+          "Round 1: Ada takes a turn."
+        ]
+      }
+    },
+    {
+      "event": "combat-ui-milestone",
+      "action": {
+        "revision": 534,
+        "action": {
+          "type": "cast",
+          "unit_id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+          "ability_id": "innate_sorcery"
+        }
+      },
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 535,
+        "location": "loc.bmu2.ring",
+        "mode": "combat",
+        "elapsed_rounds": 63537,
+        "gp": 142,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1150,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 1,
+              "potion_healing": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1150,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 3,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1150,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 1,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1150,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "potion_healing": 1
+            },
+            "potions": 1
+          }
+        ],
+        "round": 1,
+        "log": [
+          "Dawn turns 1 Undead.",
+          "Round 1: Ember takes a turn.",
+          "Ember casts Innate Sorcery on Ember"
+        ]
+      }
+    },
+    {
+      "event": "combat-ui-milestone",
+      "action": {
+        "revision": 646,
+        "action": {
+          "type": "arm",
+          "unit_id": "1514f107-a730-4d26-8874-886f8746ce0a",
+          "action_id": "greatsword"
+        }
+      },
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 647,
+        "location": "loc.bmu2.cistern",
+        "mode": "combat",
+        "elapsed_rounds": 77927,
+        "gp": 141,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1300,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 1,
+              "potion_healing": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1300,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 3,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1300,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 1,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1300,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "potion_healing": 1
+            },
+            "potions": 1
+          }
+        ],
+        "round": 1,
+        "log": [
+          "Round 1: Dawn takes a turn.",
+          "Dawn turns 2 Undead.",
+          "Round 1: Ada takes a turn."
+        ]
+      }
+    },
+    {
+      "event": "combat-ui-milestone",
+      "action": {
+        "revision": 784,
+        "action": {
+          "type": "arm",
+          "unit_id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+          "action_id": "longbow"
+        }
+      },
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 785,
+        "location": "loc.bmu2.castellan",
+        "mode": "combat",
+        "elapsed_rounds": 92337,
+        "gp": 140,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1475,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 1,
+              "potion_healing": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1475,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              3,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 3,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1475,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 1,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1475,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "potion_healing": 1
+            },
+            "potions": 1
+          }
+        ],
+        "round": 1,
+        "log": [
+          "Zombie attacks Dawn with Slam — miss\nd20 5 +3 (STR +1, PB +2) = 8 vs AC 17",
+          "Dawn turns 2 Undead.",
+          "Round 1: Shade takes a turn."
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "event": "restart-drained",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 611,
+        "location": "loc.bmu2.ring",
+        "mode": "explore",
+        "elapsed_rounds": 63541,
+        "gp": 142,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1300,
+            "hp": 10,
+            "max": 10,
+            "drain": 18,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 0
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1300,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 3
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1300,
+            "hp": 17,
+            "max": 17,
+            "drain": 7,
+            "dead": false,
+            "slots": [
+              2,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1300,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 1
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "rest-clears-drain",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 622,
+        "location": "loc.bm.inn",
+        "mode": "explore",
+        "elapsed_rounds": 77847,
+        "gp": 141,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1300,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1300,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 3
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1300,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 2
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1300,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 1
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "cistern-turn-undead",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 645,
+        "location": "loc.bmu2.cistern",
+        "mode": "combat",
+        "elapsed_rounds": 77927,
+        "gp": 141,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1300,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 1,
+              "potion_healing": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1300,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 3,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1300,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 1,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1300,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "potion_healing": 1
+            },
+            "potions": 1
+          }
+        ],
+        "round": 1,
+        "log": [
+          "Round 1: Dawn takes a turn.",
+          "Dawn turns 2 Undead."
+        ]
+      }
+    },
+    {
+      "event": "cistern-won",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 729,
+        "location": "loc.bmu2.cistern",
+        "mode": "explore",
+        "elapsed_rounds": 77931,
+        "gp": 141,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1475,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 1,
+              "action_surge": 0
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1475,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              1,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 3
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1475,
+            "hp": 16,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              1,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 1
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1475,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 1
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "castellan-turn-undead",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 783,
+        "location": "loc.bmu2.castellan",
+        "mode": "combat",
+        "elapsed_rounds": 92337,
+        "gp": 140,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1475,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 1,
+              "potion_healing": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1475,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              3,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 3,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1475,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 1,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1475,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "potion_healing": 1
+            },
+            "potions": 1
+          }
+        ],
+        "round": 1,
+        "log": [
+          "Zombie attacks Dawn with Slam — miss\nd20 2 +3 (STR +1, PB +2) = 5 vs AC 17",
+          "Zombie attacks Dawn with Slam — miss\nd20 5 +3 (STR +1, PB +2) = 8 vs AC 17",
+          "Dawn turns 2 Undead."
+        ]
+      }
+    },
+    {
+      "event": "shade-revives-dawn",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 863,
+        "location": "loc.bmu2.castellan",
+        "mode": "combat",
+        "elapsed_rounds": 92339,
+        "gp": 140,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1475,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 0,
+              "potion_healing": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1475,
+            "hp": 14,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              1,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 3,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1475,
+            "hp": 5,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              3,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 0,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1475,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "potion_healing": 0
+            },
+            "potions": 0
+          }
+        ],
+        "round": 3,
+        "log": [
+          "Round 3: Shade takes a turn.",
+          "Shade casts Potion of Healing on Dawn",
+          "Potion of Healing 2d4+2 = 2+1+2 = 5 HP"
+        ]
+      }
+    },
+    {
+      "event": "ember-wight-drain-retreat",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 937,
+        "location": "loc.bmu2.castellan",
+        "mode": "combat",
+        "elapsed_rounds": 92341,
+        "gp": 140,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1475,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 0,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1475,
+            "hp": 7,
+            "max": 9,
+            "drain": 17,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 1,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1475,
+            "hp": 23,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 0,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1475,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "potion_healing": 0
+            },
+            "potions": 0
+          }
+        ],
+        "round": 5,
+        "log": [
+          "Sneak Attack did not apply (not flanking/behind)",
+          "Zombie is down",
+          "Round 5: Ember takes a turn."
+        ]
+      }
+    },
+    {
+      "event": "castellan-won",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 1016,
+        "location": "loc.bmu2.castellan",
+        "mode": "explore",
+        "elapsed_rounds": 92346,
+        "gp": 140,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1800,
+            "hp": 0,
+            "max": 19,
+            "drain": 9,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1800,
+            "hp": 7,
+            "max": 9,
+            "drain": 17,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 1
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1800,
+            "hp": 23,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1800,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "workroom-potion-revives-ada",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 1022,
+        "location": "loc.bmu2.workroom",
+        "mode": "explore",
+        "elapsed_rounds": 92387,
+        "gp": 300,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1800,
+            "hp": 9,
+            "max": 19,
+            "drain": 9,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1800,
+            "hp": 7,
+            "max": 9,
+            "drain": 17,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1800,
+            "hp": 23,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1800,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "all-reports",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 1034,
+        "location": "loc.bmu.gate",
+        "mode": "explore",
+        "elapsed_rounds": 92467,
+        "gp": 500,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 2775,
+            "hp": 9,
+            "max": 19,
+            "drain": 9,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 2775,
+            "hp": 7,
+            "max": 9,
+            "drain": 17,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 2775,
+            "hp": 23,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 2775,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "ada-level4",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 1035,
+        "location": "loc.bmu.gate",
+        "mode": "explore",
+        "elapsed_rounds": 92467,
+        "gp": 500,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 4,
+            "xp": 2775,
+            "hp": 17,
+            "max": 27,
+            "drain": 9,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 3,
+              "action_surge": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 2775,
+            "hp": 7,
+            "max": 9,
+            "drain": 17,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 2775,
+            "hp": 23,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 2775,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "ember-level4",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 1036,
+        "location": "loc.bmu.gate",
+        "mode": "explore",
+        "elapsed_rounds": 92467,
+        "gp": 500,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 4,
+            "xp": 2775,
+            "hp": 17,
+            "max": 27,
+            "drain": 9,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 3,
+              "action_surge": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 4,
+            "xp": 2775,
+            "hp": 15,
+            "max": 17,
+            "drain": 17,
+            "dead": false,
+            "slots": [
+              0,
+              3
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 2
+            },
+            "potions": 1
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 2775,
+            "hp": 23,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 2775,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "dawn-level4",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 1037,
+        "location": "loc.bmu.gate",
+        "mode": "explore",
+        "elapsed_rounds": 92467,
+        "gp": 500,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 4,
+            "xp": 2775,
+            "hp": 17,
+            "max": 27,
+            "drain": 9,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 3,
+              "action_surge": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 4,
+            "xp": 2775,
+            "hp": 15,
+            "max": 17,
+            "drain": 17,
+            "dead": false,
+            "slots": [
+              0,
+              3
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 2
+            },
+            "potions": 1
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 4,
+            "xp": 2775,
+            "hp": 30,
+            "max": 31,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              3
+            ],
+            "uses": {
+              "channel_divinity": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 2775,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "quartet-level4",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 1038,
+        "location": "loc.bmu.gate",
+        "mode": "explore",
+        "elapsed_rounds": 92467,
+        "gp": 500,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 4,
+            "xp": 2775,
+            "hp": 17,
+            "max": 27,
+            "drain": 9,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 3,
+              "action_surge": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 4,
+            "xp": 2775,
+            "hp": 15,
+            "max": 17,
+            "drain": 17,
+            "dead": false,
+            "slots": [
+              0,
+              3
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 2
+            },
+            "potions": 1
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 4,
+            "xp": 2775,
+            "hp": 30,
+            "max": 31,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              3
+            ],
+            "uses": {
+              "channel_divinity": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 4,
+            "xp": 2775,
+            "hp": 31,
+            "max": 31,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "level4-rested",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 1044,
+        "location": "loc.bmu.gate",
+        "mode": "explore",
+        "elapsed_rounds": 106666,
+        "gp": 499,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 4,
+            "xp": 2775,
+            "hp": 36,
+            "max": 36,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 3,
+              "action_surge": 1
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 4,
+            "xp": 2775,
+            "hp": 34,
+            "max": 34,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              3
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "potions": 1
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 4,
+            "xp": 2775,
+            "hp": 31,
+            "max": 31,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              3
+            ],
+            "uses": {
+              "channel_divinity": 2
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 4,
+            "xp": 2775,
+            "hp": 31,
+            "max": 31,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "earned-level4-save",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 1044,
+        "location": "loc.bmu.gate",
+        "mode": "explore",
+        "elapsed_rounds": 106666,
+        "gp": 499,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 4,
+            "xp": 2775,
+            "hp": 36,
+            "max": 36,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 3,
+              "action_surge": 1
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 4,
+            "xp": 2775,
+            "hp": 34,
+            "max": 34,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              3
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "potions": 1
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 4,
+            "xp": 2775,
+            "hp": 31,
+            "max": 31,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              3
+            ],
+            "uses": {
+              "channel_divinity": 2
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 4,
+            "xp": 2775,
+            "hp": 31,
+            "max": 31,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "cross-district-manual-load",
+      "state": {
+        "id": "96473b8c-5dee-4bf1-aa26-6589f3ce62d5",
+        "revision": 611,
+        "location": "loc.bmu2.ring",
+        "mode": "explore",
+        "elapsed_rounds": 63541,
+        "gp": 142,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1300,
+            "hp": 10,
+            "max": 10,
+            "drain": 18,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 0
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1300,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 3
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1300,
+            "hp": 17,
+            "max": 17,
+            "drain": 7,
+            "dead": false,
+            "slots": [
+              2,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1300,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 1
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "defeat-terminal",
+      "state": {
+        "id": "5758b622-3fa4-4bf9-a5b7-adad0f2e5e67",
+        "revision": 587,
+        "location": "loc.bmu2.ring",
+        "mode": "defeated",
+        "elapsed_rounds": 63547,
+        "gp": 142,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1150,
+            "hp": 0,
+            "max": 2,
+            "drain": 26,
+            "dead": true,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1150,
+            "hp": 0,
+            "max": 1,
+            "drain": 25,
+            "dead": true,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 3
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1150,
+            "hp": 0,
+            "max": 0,
+            "drain": 24,
+            "dead": true,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 2
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1150,
+            "hp": 0,
+            "max": 3,
+            "drain": 21,
+            "dead": true,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 1
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "terminal-defeat-recovered",
+      "state": {
+        "id": "5758b622-3fa4-4bf9-a5b7-adad0f2e5e67",
+        "revision": 588,
+        "location": "loc.bmu2.ring",
+        "mode": "explore",
+        "elapsed_rounds": 63537,
+        "gp": 142,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1150,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 1
+            },
+            "potions": 1
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1150,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 3
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1150,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 2
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1150,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 1
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "hall-all-down-concession",
+      "state": {
+        "id": "136eab49-5156-4b25-92df-71c8ded3bbf9",
+        "revision": 330,
+        "location": "loc.bmu2.hall",
+        "mode": "combat",
+        "elapsed_rounds": 34943,
+        "gp": 180,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1025,
+            "hp": 0,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 0,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1025,
+            "hp": 0,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              2,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 3,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1025,
+            "hp": 0,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              3,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 2,
+              "potion_healing": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1025,
+            "hp": 0,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "potion_healing": 0
+            },
+            "potions": 0
+          }
+        ],
+        "round": 5,
+        "log": [
+          "Round 4: Zombie takes a turn.",
+          "Shade: death save 15: 1 successes, 0 failures.",
+          "Round 5: Shade takes a turn."
+        ]
+      }
+    },
+    {
+      "event": "accept-defeat-recovered",
+      "state": {
+        "id": "136eab49-5156-4b25-92df-71c8ded3bbf9",
+        "revision": 331,
+        "location": "loc.bmu2.hall",
+        "mode": "explore",
+        "elapsed_rounds": 34939,
+        "gp": 180,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 3,
+            "xp": 1025,
+            "hp": 28,
+            "max": 28,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 2,
+              "action_surge": 0
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 3,
+            "xp": 1025,
+            "hp": 26,
+            "max": 26,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              2,
+              2
+            ],
+            "uses": {
+              "innate_sorcery": 1,
+              "sorcery_points": 3
+            },
+            "potions": 0
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 3,
+            "xp": 1025,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              3,
+              2
+            ],
+            "uses": {
+              "channel_divinity": 2
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 3,
+            "xp": 1025,
+            "hp": 24,
+            "max": 24,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "legacy-return-earned-level4",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 1044,
+        "location": "loc.bmu.gate",
+        "mode": "explore",
+        "elapsed_rounds": 106666,
+        "gp": 499,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 4,
+            "xp": 2775,
+            "hp": 36,
+            "max": 36,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 3,
+              "action_surge": 1
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 4,
+            "xp": 2775,
+            "hp": 34,
+            "max": 34,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              3
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "potions": 1
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 4,
+            "xp": 2775,
+            "hp": 31,
+            "max": 31,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              3
+            ],
+            "uses": {
+              "channel_divinity": 2
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 4,
+            "xp": 2775,
+            "hp": 31,
+            "max": 31,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    },
+    {
+      "event": "friendly-tool-refusal",
+      "state": {
+        "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+        "revision": 1049,
+        "location": "loc.bmu.study",
+        "mode": "explore",
+        "elapsed_rounds": 106707,
+        "gp": 499,
+        "party": [
+          {
+            "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+            "name": "Ada",
+            "level": 4,
+            "xp": 2775,
+            "hp": 36,
+            "max": 36,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {
+              "second_wind": 3,
+              "action_surge": 1
+            },
+            "potions": 0
+          },
+          {
+            "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+            "name": "Ember",
+            "level": 4,
+            "xp": 2775,
+            "hp": 34,
+            "max": 34,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              3
+            ],
+            "uses": {
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "potions": 1
+          },
+          {
+            "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+            "name": "Dawn",
+            "level": 4,
+            "xp": 2775,
+            "hp": 31,
+            "max": 31,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              4,
+              3
+            ],
+            "uses": {
+              "channel_divinity": 2
+            },
+            "potions": 0
+          },
+          {
+            "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+            "name": "Shade",
+            "level": 4,
+            "xp": 2775,
+            "hp": 31,
+            "max": 31,
+            "drain": 0,
+            "dead": false,
+            "slots": [
+              0,
+              0
+            ],
+            "uses": {},
+            "potions": 0
+          }
+        ],
+        "round": null,
+        "log": []
+      }
+    }
+  ],
+  "first_restart_checkpoint": {
+    "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+    "revision": 482,
+    "location": "loc.bmu2.hall",
+    "mode": "explore",
+    "elapsed_rounds": 49896,
+    "gp": 190,
+    "party": [
+      {
+        "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+        "name": "Ada",
+        "level": 3,
+        "xp": 1150,
+        "hp": 28,
+        "max": 28,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          0,
+          0
+        ],
+        "uses": {
+          "second_wind": 2,
+          "action_surge": 1
+        },
+        "potions": 1
+      },
+      {
+        "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+        "name": "Ember",
+        "level": 3,
+        "xp": 1150,
+        "hp": 26,
+        "max": 26,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          0,
+          2
+        ],
+        "uses": {
+          "innate_sorcery": 1,
+          "sorcery_points": 3
+        },
+        "potions": 0
+      },
+      {
+        "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+        "name": "Dawn",
+        "level": 3,
+        "xp": 1150,
+        "hp": 23,
+        "max": 24,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          0,
+          2
+        ],
+        "uses": {
+          "channel_divinity": 2
+        },
+        "potions": 0
+      },
+      {
+        "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+        "name": "Shade",
+        "level": 3,
+        "xp": 1150,
+        "hp": 24,
+        "max": 24,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          0,
+          0
+        ],
+        "uses": {},
+        "potions": 1
+      }
+    ],
+    "round": null,
+    "log": []
+  },
+  "restart_before_drain": {
+    "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+    "revision": 611,
+    "location": "loc.bmu2.ring",
+    "mode": "explore",
+    "elapsed_rounds": 63541,
+    "gp": 142,
+    "party": [
+      {
+        "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+        "name": "Ada",
+        "level": 3,
+        "xp": 1300,
+        "hp": 10,
+        "max": 10,
+        "drain": 18,
+        "dead": false,
+        "slots": [
+          0,
+          0
+        ],
+        "uses": {
+          "second_wind": 2,
+          "action_surge": 0
+        },
+        "potions": 1
+      },
+      {
+        "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+        "name": "Ember",
+        "level": 3,
+        "xp": 1300,
+        "hp": 26,
+        "max": 26,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          0,
+          2
+        ],
+        "uses": {
+          "innate_sorcery": 1,
+          "sorcery_points": 3
+        },
+        "potions": 0
+      },
+      {
+        "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+        "name": "Dawn",
+        "level": 3,
+        "xp": 1300,
+        "hp": 17,
+        "max": 17,
+        "drain": 7,
+        "dead": false,
+        "slots": [
+          2,
+          2
+        ],
+        "uses": {
+          "channel_divinity": 0
+        },
+        "potions": 0
+      },
+      {
+        "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+        "name": "Shade",
+        "level": 3,
+        "xp": 1300,
+        "hp": 24,
+        "max": 24,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          0,
+          0
+        ],
+        "uses": {},
+        "potions": 1
+      }
+    ],
+    "round": null,
+    "log": []
+  },
+  "earned_level4": {
+    "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+    "revision": 1044,
+    "location": "loc.bmu.gate",
+    "mode": "explore",
+    "elapsed_rounds": 106666,
+    "gp": 499,
+    "party": [
+      {
+        "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+        "name": "Ada",
+        "level": 4,
+        "xp": 2775,
+        "hp": 36,
+        "max": 36,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          0,
+          0
+        ],
+        "uses": {
+          "second_wind": 3,
+          "action_surge": 1
+        },
+        "potions": 0
+      },
+      {
+        "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+        "name": "Ember",
+        "level": 4,
+        "xp": 2775,
+        "hp": 34,
+        "max": 34,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          4,
+          3
+        ],
+        "uses": {
+          "innate_sorcery": 2,
+          "sorcery_points": 4
+        },
+        "potions": 1
+      },
+      {
+        "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+        "name": "Dawn",
+        "level": 4,
+        "xp": 2775,
+        "hp": 31,
+        "max": 31,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          4,
+          3
+        ],
+        "uses": {
+          "channel_divinity": 2
+        },
+        "potions": 0
+      },
+      {
+        "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+        "name": "Shade",
+        "level": 4,
+        "xp": 2775,
+        "hp": 31,
+        "max": 31,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          0,
+          0
+        ],
+        "uses": {},
+        "potions": 0
+      }
+    ],
+    "round": null,
+    "log": []
+  },
+  "final_after_tool_refusal": {
+    "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+    "revision": 1053,
+    "location": "loc.bmu.gate",
+    "mode": "explore",
+    "elapsed_rounds": 106747,
+    "gp": 499,
+    "party": [
+      {
+        "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+        "name": "Ada",
+        "level": 4,
+        "xp": 2775,
+        "hp": 36,
+        "max": 36,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          0,
+          0
+        ],
+        "uses": {
+          "second_wind": 3,
+          "action_surge": 1
+        },
+        "potions": 0
+      },
+      {
+        "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+        "name": "Ember",
+        "level": 4,
+        "xp": 2775,
+        "hp": 34,
+        "max": 34,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          4,
+          3
+        ],
+        "uses": {
+          "innate_sorcery": 2,
+          "sorcery_points": 4
+        },
+        "potions": 1
+      },
+      {
+        "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+        "name": "Dawn",
+        "level": 4,
+        "xp": 2775,
+        "hp": 31,
+        "max": 31,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          4,
+          3
+        ],
+        "uses": {
+          "channel_divinity": 2
+        },
+        "potions": 0
+      },
+      {
+        "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+        "name": "Shade",
+        "level": 4,
+        "xp": 2775,
+        "hp": 31,
+        "max": 31,
+        "drain": 0,
+        "dead": false,
+        "slots": [
+          0,
+          0
+        ],
+        "uses": {},
+        "potions": 0
+      }
+    ],
+    "round": null,
+    "log": []
+  },
+  "level4_builds": [
+    {
+      "name": "Ada",
+      "feat": "ability_score_improvement",
+      "scores": {
+        "str": 19,
+        "dex": 14,
+        "con": 14,
+        "int": 8,
+        "wis": 10,
+        "cha": 12
+      },
+      "style": "defense",
+      "mastery": [
+        "greatsword",
+        "javelin",
+        "shortbow",
+        "flail"
+      ],
+      "metamagic": [],
+      "spells": {
+        "cantrips": [],
+        "prepared": [],
+        "spellbook": [],
+        "savant": [],
+        "land": [],
+        "warrior_cantrips": []
+      }
+    },
+    {
+      "name": "Ember",
+      "feat": "ability_score_improvement",
+      "scores": {
+        "str": 10,
+        "dex": 14,
+        "con": 16,
+        "int": 8,
+        "wis": 12,
+        "cha": 17
+      },
+      "style": "",
+      "mastery": [],
+      "metamagic": [
+        "empowered",
+        "quickened"
+      ],
+      "spells": {
+        "cantrips": [
+          "fire_bolt",
+          "ray_of_frost",
+          "shocking_grasp",
+          "sorcerous_burst",
+          "acid_splash"
+        ],
+        "prepared": [
+          "magic_missile",
+          "shield",
+          "mage_armor",
+          "burning_hands",
+          "charm_person",
+          "color_spray",
+          "mirror_image"
+        ],
+        "spellbook": [],
+        "savant": [],
+        "land": [],
+        "warrior_cantrips": []
+      }
+    },
+    {
+      "name": "Dawn",
+      "feat": "ability_score_improvement",
+      "scores": {
+        "str": 13,
+        "dex": 14,
+        "con": 15,
+        "int": 10,
+        "wis": 17,
+        "cha": 8
+      },
+      "style": "",
+      "mastery": [],
+      "metamagic": [],
+      "spells": {
+        "cantrips": [
+          "guidance",
+          "sacred_flame",
+          "spare_the_dying",
+          "thaumaturgy"
+        ],
+        "prepared": [
+          "healing_word",
+          "guiding_bolt",
+          "shield_of_faith",
+          "protection_from_evil_and_good",
+          "blindness_deafness",
+          "hold_person",
+          "spiritual_weapon"
+        ],
+        "spellbook": [],
+        "savant": [],
+        "land": [],
+        "warrior_cantrips": []
+      }
+    },
+    {
+      "name": "Shade",
+      "feat": "ability_score_improvement",
+      "scores": {
+        "str": 12,
+        "dex": 19,
+        "con": 14,
+        "int": 14,
+        "wis": 10,
+        "cha": 8
+      },
+      "style": "",
+      "mastery": [
+        "shortsword",
+        "dagger"
+      ],
+      "metamagic": [],
+      "spells": {
+        "cantrips": [],
+        "prepared": [],
+        "spellbook": [],
+        "savant": [],
+        "land": [],
+        "warrior_cantrips": []
+      }
+    }
+  ],
+  "restart_comparisons": [
+    "view",
+    "party",
+    "equipment",
+    "sources",
+    "caches",
+    "salvage",
+    "services",
+    "rest",
+    "advancement",
+    "maps",
+    "scene"
+  ],
+  "hosted_verify": "Publication authorized after local acceptance; exact pushed commit and hosted Verify result recorded separately in the publication handoff."
+}

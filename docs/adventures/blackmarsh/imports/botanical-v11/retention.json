@@ -1,0 +1,160 @@
+{
+  "format_version": 1,
+  "trials": [
+    {
+      "run": "run-01",
+      "directory": "trials/local-r2/run-01",
+      "artifacts": {
+        "candidate.yaml": {
+          "sha256": "913046dae6988480cffe36d1eceb7c2dc59707385c1ab13dc1d78a051c4e85d0",
+          "bytes": 238829
+        },
+        "generation-report.md": {
+          "sha256": "2a78e3876f7818fe97c90406a9f002ff54fa2945ff8ba488ef59093958ca905f",
+          "bytes": 12104
+        }
+      },
+      "static_exit": 0,
+      "composition": {
+        "status": "pass",
+        "scenes": 143,
+        "locations": 31,
+        "assets": 206
+      },
+      "public_preflight": {
+        "nonempty_quest_success": true,
+        "repair_scout_both_banks_both_modes": true,
+        "repaired_far_bank_narration": true,
+        "annex_report_variant": true,
+        "outdoor_annex_art": true,
+        "apron_art_one_room_binding": true,
+        "ordered_source_triples": true
+      },
+      "selected_source_comparisons_passed": 114
+    },
+    {
+      "run": "run-02",
+      "directory": "trials/local-r2/run-02",
+      "artifacts": {
+        "candidate.yaml": {
+          "sha256": "7a501eddf58636c197010b8bb3469023849d0f7afb70563724829f820d941d8f",
+          "bytes": 225973
+        },
+        "generation-report.md": {
+          "sha256": "6cbccd2b0235e1a1882fe9cbccf3136457573433900c49470dfe2cab5882d610",
+          "bytes": 14175
+        }
+      },
+      "static_exit": 0,
+      "composition": {
+        "status": "pass",
+        "scenes": 130,
+        "locations": 31,
+        "assets": 206
+      },
+      "public_preflight": {
+        "nonempty_quest_success": true,
+        "repair_scout_both_banks_both_modes": true,
+        "repaired_far_bank_narration": true,
+        "annex_report_variant": true,
+        "outdoor_annex_art": true,
+        "apron_art_one_room_binding": true,
+        "ordered_source_triples": true
+      },
+      "selected_source_comparisons_passed": 114
+    },
+    {
+      "run": "run-03",
+      "directory": "trials/local-r2/run-03",
+      "artifacts": {
+        "candidate.yaml": {
+          "sha256": "5a3ba8065927f972617e738ff3a34bfe12d3a39934b25969c57ad982cff725da",
+          "bytes": 206106
+        },
+        "generation-report.md": {
+          "sha256": "b6f38d71f22cab2427e181bb83c11f701ba31dab41c695f72df1789e44ae94ab",
+          "bytes": 12320
+        }
+      },
+      "static_exit": 0,
+      "composition": {
+        "status": "pass",
+        "scenes": 118,
+        "locations": 31,
+        "assets": 206
+      },
+      "public_preflight": {
+        "nonempty_quest_success": true,
+        "repair_scout_both_banks_both_modes": true,
+        "repaired_far_bank_narration": true,
+        "annex_report_variant": true,
+        "outdoor_annex_art": true,
+        "apron_art_one_room_binding": true,
+        "ordered_source_triples": true
+      },
+      "selected_source_comparisons_passed": 114
+    },
+    {
+      "run": "run-04",
+      "directory": "trials/local-r2/run-04",
+      "artifacts": {
+        "candidate.yaml": {
+          "sha256": "f5cd684c6186bf81b212ce7e684a69c0f9f79b9e862b3373a0f3015d14f3f3aa",
+          "bytes": 224543
+        },
+        "generation-report.md": {
+          "sha256": "c5bb199dcce3356f754b882279e5797f17c29121a0d04a9b47494fcb2efdec38",
+          "bytes": 10190
+        }
+      },
+      "static_exit": 0,
+      "composition": {
+        "status": "pass",
+        "scenes": 140,
+        "locations": 31,
+        "assets": 206
+      },
+      "public_preflight": {
+        "nonempty_quest_success": true,
+        "repair_scout_both_banks_both_modes": true,
+        "repaired_far_bank_narration": true,
+        "annex_report_variant": true,
+        "outdoor_annex_art": true,
+        "apron_art_one_room_binding": true,
+        "ordered_source_triples": true
+      },
+      "selected_source_comparisons_passed": 114
+    },
+    {
+      "run": "run-05",
+      "directory": "trials/local-r2/run-05",
+      "artifacts": {
+        "candidate.yaml": {
+          "sha256": "65758b4b14e41ab59e1858aa3ea6f87dfeefb88a26def41191b613b9ec007fd9",
+          "bytes": 225619
+        },
+        "generation-report.md": {
+          "sha256": "0f2433b38c6e254fa7b6393f53f8bd87d8089004c5973d1bdb0168fb28404b1f",
+          "bytes": 12163
+        }
+      },
+      "static_exit": 0,
+      "composition": {
+        "status": "pass",
+        "scenes": 142,
+        "locations": 31,
+        "assets": 206
+      },
+      "public_preflight": {
+        "nonempty_quest_success": true,
+        "repair_scout_both_banks_both_modes": true,
+        "repaired_far_bank_narration": true,
+        "annex_report_variant": true,
+        "outdoor_annex_art": true,
+        "apron_art_one_room_binding": true,
+        "ordered_source_triples": true
+      },
+      "selected_source_comparisons_passed": 114
+    }
+  ]
+}

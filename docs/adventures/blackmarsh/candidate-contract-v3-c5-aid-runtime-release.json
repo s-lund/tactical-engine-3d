@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "candidate-contract-v3-c5-aid-runtime-release",
+  "freeze": "docs/adventures/blackmarsh/candidate-contract-v3-freeze.json",
+  "supersedes": "docs/adventures/blackmarsh/candidate-contract-v3-bm29e-candidate8-release.json",
+  "baseline_commit": "971cf056e0d960151e2f4314cf3355a9228aa4be",
+  "approved": "User authorized implementation/reviewed integration and waived Actions. Root implemented the current Aid joins; botanical_v4_readiness independently read the complete actual clock/source/storage joins and found no material ordinary ground/party defect on4October2026.",
+  "reason": "Retain all15 original historical released hashes exactly. Record the new use of three already-released paths for actual shared quiet/final-partial Aid clocks and semantic source admission. The historical freeze and previous release remain unchanged. Native corpse, solid support, Source quiet, full verification, visual and earned-player acceptance are separate pending gates.",
+  "released": [
+    {
+      "path": "engine-backend/campaign_packages.py",
+      "sha256_lf": "5c6a7c46319d322883f3f5bbbf87655e557408ba6c866f192cecba631b2edfa1"
+    },
+    {
+      "path": "engine-backend/campaign_player.py",
+      "sha256_lf": "0e2cd2238dc33e6da2aca143882c2f3af4476d7a21df78c0eb589f1f5495ec31"
+    },
+    {
+      "path": "engine-backend/campaign_api.py",
+      "sha256_lf": "90670ae4fa2633e8dcdf7b26264a668ae6a29a79db670e4589b91dacf69805da"
+    },
+    {
+      "path": "engine-backend/adventure/campaign.py",
+      "sha256_lf": "0631064b75c5f82116e34676cf7e4f73128304768044e62313754626f8566b75"
+    },
+    {
+      "path": "engine-backend/adventure/campaign_state.py",
+      "sha256_lf": "9bdd08981e41643c0455d75793e52a388ed159f3cc0a623bf7ce97bc9b7e850a"
+    },
+    {
+      "path": "engine-backend/adventure/composition_current.py",
+      "sha256_lf": "7d99cc7cf214ada27ee83a3a1e92178f691c73f14c01d074fae7c233a36abfee"
+    },
+    {
+      "path": "engine-backend/adventure/district.py",
+      "sha256_lf": "a03ec5695179d266a70d35916a3f49030ed7e6651702e20efc4076f44e46fb12"
+    },
+    {
+      "path": "engine-backend/adventure/district_devices.py",
+      "sha256_lf": "636d9ca82522758c9ca04fcecf8bbd2d5f390f9b6eb8a213e71e5a064d32ae5d"
+    },
+    {
+      "path": "engine-backend/campaign_api_models.py",
+      "sha256_lf": "fe5d79375f82ccc637f67f374221b0d9f29b12cf0a2dab8bb3082801fb99e5f8"
+    },
+    {
+      "path": "engine-backend/adventure/district_state.py",
+      "sha256_lf": "a8dd284c17a6393f24e71ef9373f981b8e6f85cd25e8c4250649f31c12be6dd1"
+    },
+    {
+      "path": "engine-backend/gear.py",
+      "sha256_lf": "2e94b9a19efc0dff45845e6f570bab1ba756872c4ca57f2fe0ee1086b9842180"
+    },
+    {
+      "path": "engine-backend/srd/prices.py",
+      "sha256_lf": "fcc6314d781b1cbcd621daea9aec73d71d13aca63444ca7acdf564608a2a0c65"
+    },
+    {
+      "path": "engine-backend/adventure/district_services.py",
+      "sha256_lf": "6441658cdf7917402339da333e0e9b3597d369e86f43b9b41b222aac9b3eae6e"
+    },
+    {
+      "path": "engine-backend/srd/checks.py",
+      "sha256_lf": "22c482d2a1ebfca430c55699c5ba21d89881dcbbc42a737660845f6d2b774c6e"
+    },
+    {
+      "path": "engine-backend/adventure/loader.py",
+      "sha256_lf": "8e4ce7a21a7b713255bc46b3342442e5cce04b61fd573f60f4bd4a7a49e5d3f9"
+    }
+  ],
+  "reviewed_runtime_overlays": [
+    {
+      "path": "engine-backend/adventure/campaign_state.py",
+      "historical_frozen_sha256_lf": "9bdd08981e41643c0455d75793e52a388ed159f3cc0a623bf7ce97bc9b7e850a",
+      "baseline_sha256_lf": "eca1167248fbe69ba3faccc125602750b08f0c9a2bfc0f9d8d611b0d02e35d9c",
+      "reviewed_sha256_lf": "80246e83bcb9281aab58d66a1a7e12bdc3e390b49818c3120f4e863cab54e9c8"
+    },
+    {
+      "path": "engine-backend/adventure/district_services.py",
+      "historical_frozen_sha256_lf": "6441658cdf7917402339da333e0e9b3597d369e86f43b9b41b222aac9b3eae6e",
+      "baseline_sha256_lf": "d919e9847f4b5f7620ec5ef9ce263bbd97828b2250174edd7219f4e63494942f",
+      "reviewed_sha256_lf": "4c81641e94ac62b1595a45f620c9cbd309ef705fdd0952b0b92d1e378f207351"
+    },
+    {
+      "path": "engine-backend/adventure/district.py",
+      "historical_frozen_sha256_lf": "a03ec5695179d266a70d35916a3f49030ed7e6651702e20efc4076f44e46fb12",
+      "baseline_sha256_lf": "200090fce316d48227e0198caead5c34df798fb364dab594ab653cac021dfef6",
+      "reviewed_sha256_lf": "4a2d680816f82adfdd7eb3c819605484c35d7a1e17cf438b6de744fb68c2e4b8"
+    }
+  ],
+  "evidence": "docs/adventures/blackmarsh/BM28_AID_RUNTIME_INTEGRATION.md"
+}

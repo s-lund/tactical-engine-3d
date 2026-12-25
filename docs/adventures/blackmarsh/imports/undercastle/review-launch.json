@@ -1,0 +1,35 @@
+{
+  "task_name": "bm13_independent_review",
+  "agent_task": "/root/bm13_independent_review",
+  "fork_turns": "none",
+  "model_override": null,
+  "reasoning_override": null,
+  "model": "Codex, based on GPT-6; exact serving ID and effective settings unavailable",
+  "primary_evaluation_complete_before_launch": true,
+  "scope_summary_not_verbatim_prompt": "Read the nine frozen packet files, withheld undercastle oracle, and all five raw candidate.yaml/generation-report.md pairs. Independently review graph, guards, effects, messages, ownership, reward, inventory, fixed values and all 27 cases with exact indexed paths. Distinguish schema/presentation gaps, authoring errors and legitimate ID variation. Write only independent-review.md. Do not run validation/tests, inspect implementation/fixture, primary evaluation, results, test harness or prior candidates, modify raw/frozen files, delegate, commit or push. Packet links are provenance only.",
+  "isolation": "Fresh context with explicit read scope on shared filesystem; not OS isolation or different-model diversity",
+  "report": "independent-review.md",
+  "report_sha256_lf": "afd60c339dc9a3aa75a8dea14e747b86ff7584fb649cf29e6f42b61362ff69fc",
+  "primary_evaluations": [
+    {
+      "path": "run-01/evaluation.json",
+      "sha256_lf": "1becfeade6c15640efc0e6c987c069f056a5d633dab1a2fae9ea8fca7c1a9ce1"
+    },
+    {
+      "path": "run-02/evaluation.json",
+      "sha256_lf": "bae01aaf8f322cbe4696ac1e21c2a834c5fd5513a89d939f09796ee915564fe4"
+    },
+    {
+      "path": "run-03/evaluation.json",
+      "sha256_lf": "45ae4ef225da3d303b1b45653d878096c8299acddb6ccda1ac1b9e73e071cbeb"
+    },
+    {
+      "path": "run-04/evaluation.json",
+      "sha256_lf": "67317c2f555bde643b2f0d34f900d8b41c18074b68310ce79be3d5260715b54b"
+    },
+    {
+      "path": "run-05/evaluation.json",
+      "sha256_lf": "dcc7f521b726e8e6dfe5fa18554eb933ff87b6329922dd25c30c0f73c40f0fb7"
+    }
+  ]
+}

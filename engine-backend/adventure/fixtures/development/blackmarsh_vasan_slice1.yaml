@@ -1,0 +1,201 @@
+# HAND-AUTHORED DEVELOPMENT FIXTURE for Blackmarsh — Vasan Coast: Raiders & Omens (Slice 1).
+# Standalone parallel-phase fixture; NEVER registered in campaign_packages.py until sequential
+# integration. Zero edits to shared campaign/visualizer/Borders/Legacy files.
+#
+# Blackmarsh text/cartography: Robert S. Conley, copyright 2011, Bat in the Attic Games; CC BY 4.0.
+# This work includes material from the System Reference Document 5.2 ("SRD 5.2") by Wizards of the
+# Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative
+# Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+format: adventure-development-slice
+schema_version: 1
+id: blackmarsh_vasan_slice1
+campaign: blackmarsh
+package_version: 1
+namespace: bmv
+title:
+  text_id: bmv1.title
+text_catalog: blackmarsh_vasan_slice1
+rules_pdf: rules/SRD_CC_v5.2.pdf
+entry: loc.bmv.ysby_harbor
+party_size: 4
+entry_level: 6
+target_exit_level: 8
+strict_locks:
+  rumor_08_canonical_true: true
+  no_ship_to_ship_naval_combat: true
+  no_giant_army_spawns: true
+  trigger_on_hook_clocks_only: true
+  no_downscaling_high_tier_leaders: true
+reward_review: >-
+  Slice 1 (2411 Ysby, 1515 Tavis, 2707 Kostbera, 2706 Giant-Crab Island, 2015 Supply Cove,
+  1406 Egil Longhair's Fleet). Full route budgets 80,000 party XP (20,000/hero, L6 14,000 ->
+  L8 34,000) and 1,200 gp with strict parity across combat, stealth sabotage, bluff, sport,
+  holmgang yield, and sabotaged truce. Regional crab-wreck cache (Perception DC 14) yields at
+  most one usable upgrade from [chain_mail, longsword, longbow, shield]. Tavis (Clr8, 1515)
+  guarantees non-Cleric restoration/scroll access.
+sites:
+- id: site.bmv.ysby
+  name:
+    text_id: bmv1.site.ysby
+  source_key: blackmarsh.hex.2411
+  hex: "2411"
+  fortified_rest: true
+- id: site.bmv.tavis_shrine
+  name:
+    text_id: bmv1.site.tavis_shrine
+  source_key: blackmarsh.hex.1515
+  hex: "1515"
+  fortified_rest: true
+- id: site.bmv.kostbera_hut
+  name:
+    text_id: bmv1.site.kostbera_hut
+  source_key: blackmarsh.hex.2707
+  hex: "2707"
+  fortified_rest: false
+- id: site.bmv.crab_island
+  name:
+    text_id: bmv1.site.crab_island
+  source_key: blackmarsh.hex.2706
+  hex: "2706"
+  fortified_rest: false
+- id: site.bmv.supply_cove
+  name:
+    text_id: bmv1.site.supply_cove
+  source_key: blackmarsh.hex.2015
+  hex: "2015"
+  fortified_rest: false
+- id: site.bmv.egil_anchorage
+  name:
+    text_id: bmv1.site.egil_anchorage
+  source_key: blackmarsh.hex.1406
+  hex: "1406"
+  fortified_rest: false
+locations:
+- id: loc.bmv.ysby_harbor
+  site: site.bmv.ysby
+  name:
+    text_id: bmv1.loc.ysby_harbor
+  description:
+    text_id: bmv1.ysby.desc
+  fortified: true
+- id: loc.bmv.tavis_shrine
+  site: site.bmv.tavis_shrine
+  name:
+    text_id: bmv1.loc.tavis_shrine
+  description:
+    text_id: bmv1.tavis.desc
+  fortified: true
+- id: loc.bmv.kostbera_hut
+  site: site.bmv.kostbera_hut
+  name:
+    text_id: bmv1.loc.kostbera_hut
+  description:
+    text_id: bmv1.kostbera.desc
+  fortified: false
+- id: loc.bmv.crab_shoals
+  site: site.bmv.crab_island
+  name:
+    text_id: bmv1.loc.crab_shoals
+  description:
+    text_id: bmv1.crab_shoals.guarded
+  cleared_description:
+    text_id: bmv1.crab_shoals.cleared
+  fortified: false
+- id: loc.bmv.supply_cove
+  site: site.bmv.supply_cove
+  name:
+    text_id: bmv1.loc.supply_cove
+  description:
+    text_id: bmv1.supply_cove.guarded
+  cleared_description:
+    text_id: bmv1.supply_cove.cleared
+  fortified: false
+- id: loc.bmv.egil_anchorage
+  site: site.bmv.egil_anchorage
+  name:
+    text_id: bmv1.loc.egil_anchorage
+  description:
+    text_id: bmv1.egil.guarded
+  cleared_description:
+    text_id: bmv1.egil.cleared
+  raid_executed_description:
+    text_id: bmv1.egil.raid_executed
+  fortified: false
+caches:
+- id: cache.bmv.crab_wreck
+  location: loc.bmv.crab_shoals
+  perception_dc: 14
+  gear_pool: [chain_mail, longsword, longbow, shield]
+  gold_gp: 85
+encounters:
+- id: encounter.bmv.crab_shoals
+  location: loc.bmv.crab_shoals
+  reward_event: reward.bmv.crab_shoals
+  xp_award: 14000
+  warning_text_id: bmv1.crab_shoals.warning
+  combatants:
+  - actor: actor.bmv.crab_matriarch
+    creature_id: reef_crab_matriarch
+    recoverable_gear: []
+  - actor: actor.bmv.giant_crab_1
+    creature_id: giant_crab
+    recoverable_gear: []
+  - actor: actor.bmv.giant_crab_2
+    creature_id: giant_crab
+    recoverable_gear: []
+  - actor: actor.bmv.giant_crab_3
+    creature_id: giant_crab
+    recoverable_gear: []
+  - actor: actor.bmv.giant_crab_4
+    creature_id: giant_crab
+    recoverable_gear: []
+- id: encounter.bmv.supply_guards
+  location: loc.bmv.supply_cove
+  reward_event: reward.bmv.supply_cove
+  xp_award: 16000
+  warning_text_id: bmv1.supply_cove.warning
+  combatants:
+  - actor: actor.bmv.cove_berserker
+    creature_id: berserker
+    recoverable_gear: [greataxe]
+  - actor: actor.bmv.cove_guard_1
+    creature_id: warrior_infantry
+    recoverable_gear: [chain_shirt, spear]
+  - actor: actor.bmv.cove_guard_2
+    creature_id: warrior_infantry
+    recoverable_gear: [chain_shirt, spear]
+  - actor: actor.bmv.cove_guard_3
+    creature_id: warrior_infantry
+    recoverable_gear: [chain_shirt, spear]
+  - actor: actor.bmv.cove_guard_4
+    creature_id: warrior_infantry
+    recoverable_gear: [chain_shirt, spear]
+- id: encounter.bmv.egil_vanguard
+  location: loc.bmv.egil_anchorage
+  reward_event: reward.bmv.egil_fleet_stage2
+  xp_award: 12000
+  warning_text_id: bmv1.egil.warning_sabotaged
+  combatants:
+  - actor: actor.bmv.egil_berserker_1
+    creature_id: berserker
+    recoverable_gear: [greataxe]
+  - actor: actor.bmv.egil_infantry_1
+    creature_id: warrior_infantry
+    recoverable_gear: [chain_shirt, spear]
+- id: encounter.bmv.egil_command
+  location: loc.bmv.egil_anchorage
+  reward_event: reward.bmv.egil_command
+  xp_award: 16000
+  warning_text_id: bmv1.egil.warning_unweakened
+  combatants:
+  - actor: actor.bmv.egil
+    creature_id: egil_longhair
+    recoverable_gear: [chain_mail, greataxe, handaxe]
+  - actor: actor.bmv.egil_huscarl_1
+    creature_id: vasan_huscarl
+    recoverable_gear: [chain_mail, longsword, shield, javelin]
+endings:
+  fleet_broken:
+    text_id: bmv1.ending.fleet_broken
+  raid_weathered:
+    text_id: bmv1.ending.raid_weathered

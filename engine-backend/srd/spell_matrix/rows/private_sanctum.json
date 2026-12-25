@@ -1,0 +1,54 @@
+{
+ "id": "private_sanctum",
+ "status": "implemented",
+ "owner": "TKT-76",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Casting time is 10 minutes; cast outside combat.",
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Casting Time 10 minutes per Spell Descriptions -> Private Sanctum (p. 156), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.private_sanctum:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "private_sanctum",
+  "asset": "assets/sprites/abilities/icons/private_sanctum.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Persisted in equipment_state['private_sanctums'] with selected protections, cube side, 24-hour world-clock expiry (14400 rounds), and 365-day consecutive permanence streak across WorldSnapshot reloads."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_private_sanctum.py::test_private_sanctum_metadata_registration_and_matrix_structure",
+   "tests/test_c5_private_sanctum.py::test_selected_protections_block_only_chosen_paths",
+   "tests/test_c5_private_sanctum.py::test_area_size_upcasting_expiry_and_365_day_permanence",
+   "tests/test_c5_private_sanctum.py::test_private_sanctum_world_action_cancel_rejection_and_reload",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l4.py::test_exploration_cast_costs_one_slot_and_reloads"
+  ],
+  "reload": "tests/test_c5_private_sanctum.py::test_private_sanctum_world_action_cancel_rejection_and_reload",
+  "playwright": "docs/visual/l4-spells/private_sanctum_prompt.png and private_sanctum.png (2026-12-21, 1600x900): offered and cast in exploration from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "persistent_world_change"
+  ],
+  "note": "Scoped to authored adventure locations/arenas on the single backend world clock with selectable protection toggles, upcast cube sizing, 24h expiry, and 365-day permanence (A1, A4).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

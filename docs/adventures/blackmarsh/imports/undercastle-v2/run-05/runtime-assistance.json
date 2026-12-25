@@ -1,0 +1,7 @@
+{
+  "kind": "operational runtime assistance only",
+  "worker_report": "Python unavailable; uv cache and managed-Python discovery inaccessible.",
+  "primary_response": "Supplied bundled Python executable path from workspace dependency metadata; use isolated -I serialization.",
+  "content_feedback": false,
+  "candidate_or_validator_feedback": false
+}

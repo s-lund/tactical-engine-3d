@@ -1,0 +1,50 @@
+{
+ "id": "conjure_minor_elementals",
+ "status": "implemented",
+ "owner": "TKT-66",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:conjure_minor_elementals"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat-only 15-ft attack-damage and enemy-Difficult-Terrain Emanation with no exploration consumer."
+  }
+ },
+ "presentation": {
+  "icon": "conjure_minor_elementals",
+  "asset": "assets/sprites/abilities/icons/conjure_minor_elementals.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Concentration-bound AreaEffect on the caster during combat; clears when Concentration ends or combat finishes."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_conjure_minor_elementals.py::test_cast_spends_action_and_slot_and_creates_15ft_emanation",
+   "tests/test_c5_conjure_minor_elementals.py::test_hits_inside_emanation_scale_with_rank_and_element_while_outside_adds_nothing",
+   "tests/test_c5_conjure_minor_elementals.py::test_enemy_difficult_terrain_moves_with_caster_and_clears_on_concentration_end",
+   "tests/test_c5_conjure_minor_elementals.py::test_cast_cost_rejection_and_interactive_damage_choice",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l4.py::test_higher_slot_is_carried_by_the_emanation"
+  ],
+  "reload": "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l4-spells/conjure_minor_elementals_prompt.png and conjure_minor_elementals.png (2026-12-21, 1600x900): offered and cast in combat from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

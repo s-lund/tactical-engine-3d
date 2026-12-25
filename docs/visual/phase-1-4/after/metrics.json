@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-12-06T17:27:27.549Z",
+  "perf": [
+    {
+      "fixture": "F1",
+      "frames": 60,
+      "avgMs": 246.27,
+      "p95Ms": 266.9,
+      "fps": 4.1
+    },
+    {
+      "fixture": "F2",
+      "frames": 60,
+      "avgMs": 252.94,
+      "p95Ms": 266.9,
+      "fps": 4
+    },
+    {
+      "fixture": "F6",
+      "frames": 60,
+      "avgMs": 486.98,
+      "p95Ms": 567,
+      "fps": 2.1
+    }
+  ]
+}

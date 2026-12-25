@@ -1,0 +1,284 @@
+# HAND-AUTHORED DEVELOPMENT FIXTURE for Blackmarsh — Atacyl's Legacy (Slice 1: 0918 + 1214).
+# Standalone parallel-phase fixture; NEVER registered in campaign_packages.py until the
+# sequential Integration Handoff Gate after Botanical polish and Borders merge.
+#
+# Blackmarsh text/cartography: Robert S. Conley, copyright 2011, Bat in the Attic Games; CC BY 4.0.
+# This work includes material from the System Reference Document 5.2 ("SRD 5.2") by Wizards of the
+# Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative
+# Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+format: adventure-development-slice
+schema_version: 1
+id: blackmarsh_legacy_slice1
+campaign: blackmarsh
+package_version: 1
+namespace: bml
+title:
+  text_id: bml.name.conclave_site
+text_catalog: blackmarsh_legacy
+rules_pdf: rules/SRD_CC_v5.2.pdf
+entry: loc.bm.temple
+party_size: 4
+entry_level: 5
+recommended_confrontation_levels: [6, 7]
+strict_locks:
+  rumor_13_stays_false: true
+  atacyl_destroyed_40_years_ago: true
+  slice_2_undercastle_deferred: true
+  no_long_rest_inside_ruins: true
+reward_review: >-
+  Slice 1 (0918 Darkheart's Conclave + 1214 Surviving Coven). Full route party XP = 20,500
+  (Gatehouse 1,200 + Scriptorium 2,300 + Barracks 3,200 + Darkheart Sanctum 5,000 + Coven
+  mutually-exclusive parley/hostile 2,000 + Full Commission 4,000 + Ledger 1,200 + Orders 1,600),
+  fitting the Q4 15,000-22,000 XP window (5,125 XP per hero). Partial L5 recon pays 150 gp +
+  1,500 XP without forcing Darkheart combat. Temple Greater Restoration (120 gp), allied Coven
+  Marsh Restoration (60 gp), 0918 sun-shutters, and Wizard-legal Sunbeam scroll guarantee fair
+  no-Cleric / no-Paladin counter-play verified across 21,600 seeded trials in X2_BALANCE_REVIEW.md.
+sites:
+- id: site.bml.conclave
+  name:
+    text_id: bml.name.conclave_site
+  source_key: blackmarsh.hex.0918
+  map_asset: assets/scenes/blackmarsh_legacy/conclave_map-v1.png
+- id: site.bml.coven_island
+  name:
+    text_id: bml.name.coven_site
+  source_key: blackmarsh.hex.1214
+  map_asset: assets/scenes/blackmarsh_legacy/coven_island_shrine-v1.png
+locations:
+- id: loc.bml.bluff_overlook
+  site: site.bml.conclave
+  name:
+    text_id: bml.name.bluff_overlook
+  light: bright_exterior
+  rest_policy: short_rest_only
+  safe_retreat_boundary: true
+  description:
+    text_id: bml.bluff_overlook.description
+  scene_asset: assets/scenes/blackmarsh_legacy/bluff_overlook-v1.png
+- id: loc.bml.gatehouse
+  site: site.bml.conclave
+  name:
+    text_id: bml.name.gatehouse
+  light: dim
+  rest_policy: none
+  sun_shutter:
+    id: shutter.bml.gatehouse
+    dc: 13
+    intel_dc: 13
+    label:
+      text_id: bml.choice.open_shutter
+  descriptions:
+    guarded:
+      text_id: bml.gatehouse.guarded
+    cleared:
+      text_id: bml.gatehouse.cleared
+    sunlit:
+      text_id: bml.gatehouse.sunlit
+  scene_asset: assets/scenes/blackmarsh_legacy/conclave_gatehouse-v1.png
+- id: loc.bml.scriptorium
+  site: site.bml.conclave
+  name:
+    text_id: bml.name.scriptorium
+  light: dark
+  rest_policy: none
+  sun_shutter:
+    id: shutter.bml.scriptorium
+    dc: 14
+    intel_dc: 12
+    label:
+      text_id: bml.choice.open_shutter
+  descriptions:
+    guarded:
+      text_id: bml.scriptorium.guarded
+    cleared:
+      text_id: bml.scriptorium.cleared
+    sunlit:
+      text_id: bml.scriptorium.sunlit
+  scene_asset: assets/scenes/blackmarsh_legacy/ruined_scriptorium-v1.png
+- id: loc.bml.barracks
+  site: site.bml.conclave
+  name:
+    text_id: bml.name.barracks
+  light: dark
+  rest_policy: none
+  descriptions:
+    guarded:
+      text_id: bml.barracks.guarded
+    cleared:
+      text_id: bml.barracks.cleared
+  scene_asset: assets/scenes/blackmarsh_legacy/ruined_scriptorium-v1.png
+- id: loc.bml.sanctum
+  site: site.bml.conclave
+  name:
+    text_id: bml.name.sanctum
+  light: dark
+  rest_policy: none
+  sun_shutter:
+    id: shutter.bml.sanctum
+    dc: 15
+    intel_dc: 12
+    label:
+      text_id: bml.choice.open_shutter
+  descriptions:
+    guarded:
+      text_id: bml.sanctum.guarded
+    cleared:
+      text_id: bml.sanctum.cleared
+  scene_asset: assets/scenes/blackmarsh_legacy/darkheart_sanctum-v1.png
+- id: loc.bml.coven_landing
+  site: site.bml.coven_island
+  name:
+    text_id: bml.name.coven_landing
+  light: bright_exterior
+  rest_policy: none
+  description:
+    text_id: bml.coven_landing.description
+  scene_asset: assets/scenes/blackmarsh_legacy/coven_island_shrine-v1.png
+- id: loc.bml.coven_shrine
+  site: site.bml.coven_island
+  name:
+    text_id: bml.name.coven_shrine
+  light: dim
+  rest_policy: short_rest_if_allied
+  descriptions:
+    wary:
+      text_id: bml.coven_shrine.wary
+    allied:
+      text_id: bml.coven_shrine.allied
+    cleared:
+      text_id: bml.coven_shrine.cleared
+  scene_asset: assets/scenes/blackmarsh_legacy/coven_island_shrine-v1.png
+encounters:
+- id: encounter.bml.gatehouse
+  location: loc.bml.gatehouse
+  srd_xp: 1200
+  warning:
+    text_id: bml.gatehouse.warning
+  retreat_label:
+    text_id: bml.choice.retreat_bluff
+  actors:
+  - id: actor.bml.wight_1
+    creature_id: wight
+    position: [7, 3]
+  - id: actor.bml.specter_1
+    creature_id: specter
+    position: [9, 4]
+  - id: actor.bml.skeleton_1
+    creature_id: skeleton
+    position: [4, 5]
+  - id: actor.bml.skeleton_2
+    creature_id: skeleton
+    position: [6, 5]
+  - id: actor.bml.skeleton_3
+    creature_id: skeleton
+    position: [8, 5]
+  - id: actor.bml.skeleton_4
+    creature_id: skeleton
+    position: [10, 5]
+  - id: actor.bml.zombie_1
+    creature_id: zombie
+    position: [5, 7]
+  - id: actor.bml.zombie_2
+    creature_id: zombie
+    position: [9, 7]
+- id: encounter.bml.scriptorium
+  location: loc.bml.scriptorium
+  srd_xp: 2300
+  warning:
+    text_id: bml.scriptorium.warning
+  retreat_label:
+    text_id: bml.choice.retreat_bluff
+  actors:
+  - id: actor.bml.wraith_1
+    creature_id: wraith
+    position: [7, 3]
+  - id: actor.bml.specter_2
+    creature_id: specter
+    position: [5, 5]
+  - id: actor.bml.specter_3
+    creature_id: specter
+    position: [9, 5]
+  - id: actor.bml.skeleton_5
+    creature_id: skeleton
+    position: [4, 7]
+  - id: actor.bml.skeleton_6
+    creature_id: skeleton
+    position: [10, 7]
+- id: encounter.bml.barracks
+  location: loc.bml.barracks
+  srd_xp: 3200
+  warning:
+    text_id: bml.barracks.warning
+  retreat_label:
+    text_id: bml.choice.retreat_bluff
+  actors:
+  - id: actor.bml.wraith_2
+    creature_id: wraith
+    position: [7, 3]
+  - id: actor.bml.wight_2
+    creature_id: wight
+    position: [5, 5]
+  - id: actor.bml.wight_3
+    creature_id: wight
+    position: [9, 5]
+- id: encounter.bml.darkheart
+  location: loc.bml.sanctum
+  srd_xp: 5000
+  pre_combat_dialogue:
+    text_id: bml.darkheart.challenge
+  warning:
+    text_id: bml.sanctum.warning
+  retreat_label:
+    text_id: bml.choice.retreat_bluff
+  actors:
+  - id: actor.bml.darkheart
+    creature_id: darkheart_wraith
+    position: [7, 3]
+  - id: actor.bml.wight_4
+    creature_id: wight
+    position: [5, 5]
+  - id: actor.bml.specter_4
+    creature_id: specter
+    position: [9, 5]
+  - id: actor.bml.specter_5
+    creature_id: specter
+    position: [7, 6]
+- id: encounter.bml.coven_shrine
+  location: loc.bml.coven_shrine
+  optional_hostile_branch: true
+  srd_xp: 2000
+  actors:
+  - id: actor.bml.maren
+    creature_id: coven_warlock
+    position: [7, 3]
+  - id: actor.bml.corvin
+    creature_id: cultist_fanatic
+    position: [5, 5]
+  - id: actor.bml.selene
+    creature_id: cultist_fanatic
+    position: [9, 5]
+documents:
+- id: item.bml.conclave_ledger
+  location: loc.bml.scriptorium
+  text:
+    text_id: bml.doc.conclave_ledger
+  delivery_dialogue:
+    text_id: bml.ilvaren.ledger_delivered
+- id: item.bml.darkheart_orders
+  location: loc.bml.sanctum
+  text:
+    text_id: bml.doc.darkheart_orders
+  delivery_dialogue:
+    text_id: bml.ilvaren.orders_delivered
+services:
+- id: service.bml.temple_restore
+  location: loc.bm.temple
+  cost_gp: 120
+  label:
+    text_id: bml.choice.temple_restore
+- id: service.bml.coven_restore
+  location: loc.bml.coven_shrine
+  requires_coven_allied: true
+  cost_gp: 60
+  label:
+    text_id: bml.choice.coven_restore

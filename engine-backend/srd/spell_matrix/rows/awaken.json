@@ -1,0 +1,56 @@
+{
+ "id": "awaken",
+ "status": "implemented",
+ "owner": "TKT-81",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "8-hour casting time cannot be completed during tactical combat.",
+   "srd": "Spellcasting -> Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105; Spell Descriptions -> Awaken, p. 111"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.awaken:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "awaken",
+  "asset": "assets/sprites/abilities/icons/awaken.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Permanent awakened creature traits (INT 10, language, Plant profile) and 30-day Charmed clock persist in caster.spell_modifiers across WorldSnapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_awaken.py::test_auto_discovery_spec_and_matrix_structure",
+   "tests/test_c5_awaken.py::test_beast_plant_and_natural_plant_paths_plus_int_size_and_agate_limits",
+   "tests/test_c5_awaken.py::test_permanent_traits_language_reload_and_charm_expiry_without_undoing_awakening",
+   "tests/test_c5_awaken.py::test_damage_by_party_ends_charm_early_without_undoing_awakening",
+   "tests/test_c5_awaken.py::test_world_utility_actions_and_slot_rejection",
+   "tests/test_c5_awaken.py::test_world_do_action_acquire_agate_open_cancel_location_id_and_elapse",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_awaken.py::test_permanent_traits_language_reload_and_charm_expiry_without_undoing_awakening",
+  "playwright": "docs/visual/l5-spells/awaken_prompt.png and awaken.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "persistent_world_change"
+  ],
+  "note": "Permanent awakened creature traits and 30-day Charmed attitude persist on the single world clock across saves and reloads (A1 + A4).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

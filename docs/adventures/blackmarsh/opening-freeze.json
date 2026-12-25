@@ -1,0 +1,28 @@
+{
+  "format": "reviewed-adaptation-freeze-v1",
+  "version": 1,
+  "date": "2026-09-26",
+  "hash_convention": "SHA-256 of UTF-8 decoded text with universal newlines normalized to LF; no other normalization.",
+  "generation_inputs": [
+    {
+      "path": "docs/adventures/blackmarsh/OPENING.md",
+      "sha256_lf": "a2cb9c5a6a4aa0e3f3228504aeb93472fa67c2764349b1dfa1e75e75da5e2988"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/CONTRACTS.md",
+      "sha256_lf": "a16e90465206764ba90fc349a9606a21e83adabe640b2c3f4651606b12a1bad1"
+    },
+    {
+      "path": "content/text/blackmarsh_opening.yaml",
+      "sha256_lf": "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53"
+    }
+  ],
+  "withheld_oracle": {
+    "path": "docs/adventures/blackmarsh/import-expectations.json",
+    "sha256_lf": "fb0878a0c32037d5f1a31a78c23a4b00655b36adcaca2dc8a49c06759ab69e76"
+  },
+  "generation_policy": "Generate from these three inputs and the fixed candidate schema/procedure only; no prior candidates, golden or oracle. Record schema/procedure hashes separately once BM05 supplies them. Relative evidence links inside input are provenance, not authorization to load a candidate or oracle.",
+  "claims": "BM03 reviewed adaptation only. No candidate IR, five-run import, runtime, visual or playthrough acceptance.",
+  "author": "Codex primary agent (GPT-6)",
+  "reviewer": "Same agent; separate editorial/continuity pass, not independent model review."
+}

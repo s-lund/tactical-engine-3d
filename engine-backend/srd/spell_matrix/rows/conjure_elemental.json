@@ -1,0 +1,51 @@
+{
+ "id": "conjure_elemental",
+ "status": "implemented",
+ "owner": "TKT-84",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:conjure_elemental"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat-scoped Concentration elemental spirit hazard and restraint. Confirmed at the level 5 closeout (TKT-115)."
+  }
+ },
+ "presentation": {
+  "icon": "conjure_elemental",
+  "asset": "assets/sprites/abilities/icons/conjure_elemental.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Concentration up to 10 minutes (100 rounds); Large intangible spirit holding at most one Restrained creature; cleaned up on Concentration loss."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_conjure_elemental.py::test_conjure_elemental_metadata_elements_and_matrix_structure",
+   "tests/test_c5_conjure_elemental.py::test_entry_and_turn_start_triggers_save_outcomes_and_upcasting",
+   "tests/test_c5_conjure_elemental.py::test_one_restrained_at_a_time_repeat_damage_release_and_cleanup",
+   "tests/test_c5_conjure_elemental.py::test_conjure_elemental_atomic_rejections_and_optional_skip",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l5.py::test_conjure_elemental_asks_for_its_element",
+   "tests/test_spell_closeout_l5.py::test_cancelling_the_element_prompt_spends_nothing"
+  ],
+  "reload": "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l5-spells/conjure_elemental_prompt.png and conjure_elemental.png (in combat) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

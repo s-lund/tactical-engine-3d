@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\big10\\projects\\tactical-engine\\scripts\\adventure_candidates_v5.py",
+    "validate",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\undercastle-l2\\run-01\\candidate.yaml",
+    "--input-freeze",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\undercastle-l2-freeze.json",
+    "--contract-freeze",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\candidate-contract-v5-freeze.json"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile\n"
+}

@@ -1,0 +1,31 @@
+{
+  "run": 1,
+  "recorded_at": "2026-10-01T19:37:29.064739+00:00",
+  "reviewer": "Claude Opus 5.5 primary agent; same-agent record, not an independent model.",
+  "candidate": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/run-01/candidate.yaml",
+  "candidate_sha256_lf": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f",
+  "verdict": "accepted_with_evaluator_erratum",
+  "gate": {
+    "cli_validation_and_composition": "pass (revision-2 validation.json)",
+    "routes": {
+      "passed": 45,
+      "failed": 0,
+      "drivers": "evaluator erratum 1"
+    },
+    "fights": {
+      "passed": 6,
+      "failed": 0,
+      "drivers": "frozen revision 2"
+    },
+    "negative_probes": {
+      "status": "pass",
+      "isolated": 20
+    },
+    "primary_review": "content accepted (sealed revision-2 evaluation.json, unchanged)",
+    "independent_review": "source fidelity pass (revision-2 independent-review.md, unchanged)",
+    "reconciliation": "revision-2 RECONCILIATION.md"
+  },
+  "sealed_primary_evaluation_sha256_lf": "9c6fbdf0e6188b5f828dedbe5f3522c9824e48901585590327387bcb937caa70",
+  "note": "The sealed revision-2 primary evaluation keeps its not_accepted verdict under the frozen drivers; this record adds the outcome under the user-approved evaluator erratum. runtime_proven stays false for every oracle case.",
+  "runtime_proven": false
+}

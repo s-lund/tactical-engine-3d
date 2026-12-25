@@ -1,0 +1,981 @@
+{
+  "kind": "evaluator-only worksheet; never generator input",
+  "oracle": {
+    "path": "docs/adventures/blackmarsh/import-expectations.json",
+    "sha256_lf": "fb0878a0c32037d5f1a31a78c23a4b00655b36adcaca2dc8a49c06759ab69e76"
+  },
+  "candidate": "docs/adventures/blackmarsh/imports/v2/run-05/candidate.yaml",
+  "candidate_sha256_lf": "0798afd314caea56d6552188f8999c6f2a0b7da98f2cecbf03236f669a12bb13",
+  "cli": {
+    "command": [
+      "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+      "C:\\Users\\big10\\projects\\tactical-engine\\scripts\\adventure_candidates.py",
+      "validate",
+      "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\v2\\run-05\\candidate.yaml",
+      "--input-freeze",
+      "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\opening-freeze.json",
+      "--contract-freeze",
+      "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\v2\\procedure-freeze.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"status\": \"valid_authoring_candidate\", \"id\": \"blackmarsh_opening\", \"schema_version\": 1, \"runtime_enabled\": false, \"solvability\": \"relaxed_prerequisites_only; full route acceptance still required\"}\n",
+    "stderr": ""
+  },
+  "inventory_paths": {
+    "campaign": {
+      "expected": "blackmarsh",
+      "candidate_paths": [
+        "$.campaign"
+      ],
+      "status": "matches_authored_data"
+    },
+    "package": {
+      "expected": "blackmarsh_opening",
+      "candidate_paths": [
+        "$.id"
+      ],
+      "status": "matches_authored_data"
+    },
+    "entry": {
+      "expected": "loc.bm.harbor",
+      "candidate_paths": [
+        "$.entry"
+      ],
+      "status": "matches_authored_data"
+    },
+    "sites": {
+      "expected": [
+        "site.bm.castle",
+        "site.bm.lighthouse"
+      ],
+      "candidate_paths": [
+        "$.sites[0]",
+        "$.sites[1]"
+      ],
+      "status": "matches_authored_data"
+    },
+    "locations": {
+      "expected": [
+        "loc.bm.harbor",
+        "loc.bm.temple",
+        "loc.bm.inn",
+        "loc.bm.landing",
+        "loc.bm.tower",
+        "loc.bm.beacon",
+        "loc.bm.lower",
+        "loc.bm.store"
+      ],
+      "candidate_paths": [
+        "$.locations[0]",
+        "$.locations[1]",
+        "$.locations[2]",
+        "$.locations[3]",
+        "$.locations[4]",
+        "$.locations[5]",
+        "$.locations[6]",
+        "$.locations[7]"
+      ],
+      "status": "matches_authored_data"
+    },
+    "actors": {
+      "expected": [
+        "actor.bm.mara",
+        "actor.bm.oren",
+        "actor.bm.tavin",
+        "actor.bm.bera"
+      ],
+      "candidate_paths": [
+        "$.actors[0]",
+        "$.actors[1]",
+        "$.actors[2]",
+        "$.actors[3]"
+      ],
+      "status": "matches_authored_data"
+    },
+    "quests": {
+      "expected": [
+        "quest.bm.survey",
+        "quest.bm.supplies"
+      ],
+      "candidate_paths": [
+        "$.quests[0]",
+        "$.quests[1]"
+      ],
+      "status": "matches_authored_data"
+    },
+    "observations": {
+      "expected": [
+        "observation.bm.exterior",
+        "observation.bm.beacon",
+        "observation.bm.lower"
+      ],
+      "candidate_paths": [
+        "$.facts[0]",
+        "$.facts[1]",
+        "$.facts[2]"
+      ],
+      "status": "matches_authored_data"
+    },
+    "encounters": {
+      "expected": [
+        "encounter.bm.scavengers"
+      ],
+      "candidate_paths": [
+        "$.encounters[0]"
+      ],
+      "status": "matches_authored_data"
+    },
+    "obstacles": {
+      "expected": [
+        "obstacle.bm.rack"
+      ],
+      "candidate_paths": [
+        "$.obstacles[0]"
+      ],
+      "status": "matches_authored_data"
+    },
+    "items": {
+      "expected": [
+        "item.bm.repair_bundle"
+      ],
+      "candidate_paths": [
+        "$.items[0]"
+      ],
+      "status": "matches_authored_data"
+    },
+    "equipment_caches": {
+      "expected": [
+        "cache.bm.workbench"
+      ],
+      "candidate_paths": [
+        "$.caches[0]"
+      ],
+      "status": "matches_authored_data"
+    },
+    "documents": {
+      "expected": [
+        "document.bm.survey_note"
+      ],
+      "candidate_paths": [
+        "$.documents[0]"
+      ],
+      "status": "matches_authored_data"
+    },
+    "reward_events": {
+      "expected": [
+        "reward.bm.survey",
+        "reward.bm.supplies",
+        "reward.bm.approach"
+      ],
+      "candidate_paths": [
+        "$.rewards[0]",
+        "$.rewards[1]",
+        "$.rewards[2]"
+      ],
+      "status": "matches_authored_data"
+    }
+  },
+  "edges": [
+    {
+      "expected": {
+        "pair": [
+          "loc.bm.harbor",
+          "loc.bm.temple"
+        ],
+        "both_directions": true,
+        "minutes": 1,
+        "gate": null
+      },
+      "candidate_paths": [
+        "$.routes[0]"
+      ],
+      "status": "matches_authored_data",
+      "review": "Gate reviewed with its producers and return route; see cases E03–E10."
+    },
+    {
+      "expected": {
+        "pair": [
+          "loc.bm.harbor",
+          "loc.bm.inn"
+        ],
+        "both_directions": true,
+        "minutes": 1,
+        "gate": null
+      },
+      "candidate_paths": [
+        "$.routes[1]"
+      ],
+      "status": "matches_authored_data",
+      "review": "Gate reviewed with its producers and return route; see cases E03–E10."
+    },
+    {
+      "expected": {
+        "pair": [
+          "loc.bm.harbor",
+          "loc.bm.landing"
+        ],
+        "both_directions": true,
+        "halfdays": 1,
+        "gate": "charter unlocked on survey acceptance; retained after settlement"
+      },
+      "candidate_paths": [
+        "$.routes[2]"
+      ],
+      "status": "matches_authored_data",
+      "review": "Gate reviewed with its producers and return route; see cases E03–E10."
+    },
+    {
+      "expected": {
+        "pair": [
+          "loc.bm.landing",
+          "loc.bm.tower"
+        ],
+        "both_directions": true,
+        "minutes": 1,
+        "gate": "approach peaceful or combat resolved"
+      },
+      "candidate_paths": [
+        "$.routes[3]"
+      ],
+      "status": "matches_authored_data",
+      "review": "Gate reviewed with its producers and return route; see cases E03–E10."
+    },
+    {
+      "expected": {
+        "pair": [
+          "loc.bm.tower",
+          "loc.bm.beacon"
+        ],
+        "both_directions": true,
+        "minutes": 1,
+        "gate": null
+      },
+      "candidate_paths": [
+        "$.routes[4]"
+      ],
+      "status": "matches_authored_data",
+      "review": "Gate reviewed with its producers and return route; see cases E03–E10."
+    },
+    {
+      "expected": {
+        "pair": [
+          "loc.bm.tower",
+          "loc.bm.lower"
+        ],
+        "both_directions": true,
+        "minutes": 1,
+        "gate": null
+      },
+      "candidate_paths": [
+        "$.routes[5]"
+      ],
+      "status": "matches_authored_data",
+      "review": "Gate reviewed with its producers and return route; see cases E03–E10."
+    },
+    {
+      "expected": {
+        "pair": [
+          "loc.bm.lower",
+          "loc.bm.store"
+        ],
+        "both_directions": true,
+        "minutes": 1,
+        "gate": "rack cleared"
+      },
+      "candidate_paths": [
+        "$.routes[6]"
+      ],
+      "status": "matches_authored_data",
+      "review": "Gate reviewed with its producers and return route; see cases E03–E10."
+    }
+  ],
+  "fixed_values": {
+    "currency_unit": {
+      "expected": "gp",
+      "candidate_paths": [
+        "$.rewards[0].variants[0].gp"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "entry_currency_grant": {
+      "expected": 0,
+      "candidate_paths": [
+        "$.profile",
+        "$.entry"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "acceptance_xp": {
+      "expected": 0,
+      "candidate_paths": [
+        "$.actions[0]"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "survey_full": {
+      "expected": {
+        "gp": 40,
+        "party_xp": 1200
+      },
+      "candidate_paths": [
+        "$.actions[8]",
+        "$.rewards[0]"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "survey_partial": {
+      "expected": {
+        "gp": 15,
+        "party_xp": 400
+      },
+      "candidate_paths": [
+        "$.actions[9]",
+        "$.rewards[0]"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "survey_refused_or_abandoned": {
+      "expected": {
+        "gp": 0,
+        "party_xp": 0
+      },
+      "candidate_paths": [
+        "$.actions[1]",
+        "$.actions[10]"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "supplies_returned": {
+      "expected": {
+        "gp": 8,
+        "party_xp": 100,
+        "consume_bundle": true
+      },
+      "candidate_paths": [
+        "$.actions[11]",
+        "$.rewards[1]"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "approach_resolution": {
+      "expected": {
+        "party_xp": 100,
+        "peace_equals_combat": true,
+        "additional_kill_xp": 0
+      },
+      "candidate_paths": [
+        "$.actions[16]",
+        "$.actions[18]",
+        "$.encounters[0]",
+        "$.rewards[2]"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "bundle_weight_lb": {
+      "expected": 5,
+      "candidate_paths": [
+        "$.items[0].weight_lb"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "first_lit_inspection_minutes": {
+      "expected": 1,
+      "candidate_paths": [
+        "$.actions[21].duration_rounds"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "inspection_light_must_cover_duration": {
+      "expected": true,
+      "candidate_paths": [
+        "$.actions[21].requires"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "rack": {
+      "expected": {
+        "ability": "intelligence",
+        "skill": "investigation",
+        "dc": 10,
+        "party_attempts": 1,
+        "attempt_minutes": 1,
+        "manual_minutes": 10,
+        "failure_damage": 0,
+        "failure_alert": false
+      },
+      "candidate_paths": [
+        "$.actions[19]",
+        "$.actions[20]",
+        "$.obstacles[0]"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "cache": {
+      "expected": {
+        "ability": "wisdom",
+        "skill": "perception",
+        "dc": 12,
+        "attempt_scope": "one roll per eligible living member at first lit inspection; persisted party attempt set",
+        "retry": false,
+        "pool": [
+          "studded_leather",
+          "shortbow",
+          "thieves_tools"
+        ],
+        "maximum_equipment_choices": 1,
+        "empty_if_no_useful_choice": true
+      },
+      "candidate_paths": [
+        "$.caches[0]"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "long_rest_gp": {
+      "expected": {
+        "loc.bm.inn": 1,
+        "loc.bm.temple": 0
+      },
+      "candidate_paths": [
+        "$.locations[2].rest",
+        "$.locations[1].rest"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "short_rest_gp": {
+      "expected": 0,
+      "candidate_paths": [
+        "$.locations[2].rest",
+        "$.locations[1].rest"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "lighthouse_rest": {
+      "expected": false,
+      "candidate_paths": [
+        "$.locations[3]",
+        "$.locations[4]",
+        "$.locations[5]",
+        "$.locations[6]",
+        "$.locations[7]"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    },
+    "encounter": {
+      "expected": {
+        "actors": [
+          "actor.bm.tavin",
+          "actor.bm.bera"
+        ],
+        "count": 2,
+        "kind": "bandit_short_sword",
+        "exact_srd_bandit": false,
+        "gear_per_actor": [
+          "leather",
+          "shortsword"
+        ],
+        "ranged_weapon": false,
+        "grid": [
+          15,
+          15
+        ],
+        "encounter_type": "attacking",
+        "approach": "S",
+        "positions": [
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ]
+        ],
+        "automatic_on_arrival": false
+      },
+      "candidate_paths": [
+        "$.encounters[0]",
+        "$.actions[17]",
+        "$.actions[18]"
+      ],
+      "status": "matches_authored_data_or_named_profile",
+      "runtime_proven": false
+    }
+  },
+  "forbidden_inferences": {
+    "expected_absent": [
+      "Atacyl is alive or raises an army in Jorvik",
+      "the lower complex is completely empty or explored",
+      "survey completion opens the castle dungeon or grants a recommendation",
+      "the old Bandit stat name certifies the adapted shortsword-only sheet",
+      "source map pixels grant free hex movement, swimming or ship combat",
+      "hearing or reading an account grants the party's survey observations",
+      "dark store entry reveals items or rolls the visual hidden cache",
+      "catalog context or voice metadata executes a branch",
+      "a new campaign instance refills the same portable characters",
+      "survey settlement ends the campaign or terminates the supplies quest",
+      "this level-one chapter caps the whole Blackmarsh campaign at four",
+      "Mill silver, reeve, prisoner or crossing behavior belongs in Blackmarsh"
+    ],
+    "review": "Manual review of all actions, routes, text references, metadata and generation report. No new prose, deeper locations, stock-reset/level-assignment operation, cross-adventure identity or global completion flag. Rules, assets and save policies remain declarations; no runtime inference accepted.",
+    "status": "none_found_in_authored_logic"
+  },
+  "cases": [
+    {
+      "id": "BM-E01",
+      "given": "Fresh declared quartet; no campaign history",
+      "when": "Enter harbor; visit inn; read note; return",
+      "then": "No accepted quest, observations, XP, currency grant or replenished portable resources; town available; lighthouse charter locked.",
+      "candidate_paths": [
+        "$.quests[0]",
+        "$.quests[1]",
+        "$.locations[0]",
+        "$.locations[1]",
+        "$.locations[2]",
+        "$.routes[2]",
+        "$.actions[2]",
+        "$.actions[3]",
+        "$.actions[4]",
+        "$.actions[5]",
+        "$.actions[12]"
+      ],
+      "authoring_result": "authored",
+      "reason": "Initial survey offered/supplies unavailable; false charter flag. Reading/history/leave have no effects or time. No entry grant operation; portable entry recovery prohibited by profile. Creator and entry behavior remain unexecuted.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E02",
+      "given": "Survey offered",
+      "when": "Leave conversation, then return",
+      "then": "Still offered; not refused. Explicit refusal instead closes survey with zero rewards and supplies unavailable, while town/campaign remain accessible.",
+      "candidate_paths": [
+        "$.actions[1]",
+        "$.actions[2]",
+        "$.actions[3]",
+        "$.actions[4]",
+        "$.actions[5]",
+        "$.actions[12]",
+        "$.quests[0]",
+        "$.quests[1]"
+      ],
+      "authoring_result": "authored_with_consumer_dependency",
+      "reason": "Explicit refusal only transitions survey. Leave actions change nothing and cannot settle it. The format has no typed dismiss/root-return UI operation; BM05b must supply and verify navigation without state effects.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E03",
+      "given": "Survey accepted; supplies declined",
+      "when": "Travel; record exterior; agree; record beacon and lower; return; full report",
+      "then": "Survey full; 40 gp; 1300 party XP, 325 each for four heroes; level two available via normal advancement; no store/check/combat/spell required; campaign and charter continue.",
+      "candidate_paths": [
+        "$.actions[0]",
+        "$.actions[16]",
+        "$.actions[8]",
+        "$.actions[13]",
+        "$.actions[14]",
+        "$.actions[15]",
+        "$.rewards[0]",
+        "$.rewards[1]",
+        "$.rewards[2]",
+        "$.routes[2]",
+        "$.routes[3]",
+        "$.routes[4]",
+        "$.routes[5]"
+      ],
+      "authoring_result": "authored",
+      "reason": "Acceptance alone opens persistent charter and offers independent supplies. Three observations are each once-only/10 rounds; full requires active survey and exactly three. Peace 100 + full 1200 = 1300 party XP/40 gp (325 each for four). No rack, cache, store, light or check required. No later charter revocation; advancement still needs runtime proof.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E04",
+      "given": "Same opening as E03",
+      "when": "Resolve approach through explicit combat instead of agreement; then full report",
+      "then": "Same survey and approach XP totals; actual per-actor outcomes persisted; only dead actors' leather/shortsword gear offered; no additional kill XP or automatic pickup.",
+      "candidate_paths": [
+        "$.actions[17]",
+        "$.actions[18]",
+        "$.actions[16]",
+        "$.encounters[0]",
+        "$.actions[8]",
+        "$.rewards[0]",
+        "$.rewards[1]",
+        "$.rewards[2]"
+      ],
+      "authoring_result": "authored",
+      "reason": "Explicit confirmed combat start without top-level callback owner; engine-only completion resolves the same encounter event as peace. Dead-only declared leather/shortsword salvage; no separate kill XP. Actor outcomes/salvage not executed.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E05",
+      "given": "Approach unresolved, survey active",
+      "when": "Record exterior and return without agreement or combat; submit partial report",
+      "then": "Survey partial, 15 gp, 400 party XP; no 100 approach XP; no access to interiors; no payment upgrade after a later revisit.",
+      "candidate_paths": [
+        "$.actions[9]",
+        "$.actions[8]",
+        "$.actions[13]",
+        "$.actions[14]",
+        "$.actions[15]",
+        "$.routes[2]",
+        "$.routes[3]",
+        "$.quests[0]",
+        "$.quests[1]",
+        "$.rewards[0]",
+        "$.rewards[1]",
+        "$.rewards[2]"
+      ],
+      "authoring_result": "authored",
+      "reason": "Exterior is reachable before approach resolution. Partial requires 1–2 observations and active survey; terminal transition/payout 400 XP/15 gp; no approach claim. Later facts cannot reopen or upgrade the terminal survey.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E06",
+      "given": "Accepted survey, no observations",
+      "when": "Return and confirm abandonment",
+      "then": "No survey payout; survey abandoned; charter persists and offered/active supplies remain independent.",
+      "candidate_paths": [
+        "$.actions[10]",
+        "$.actions[0]",
+        "$.quests[0]",
+        "$.quests[1]",
+        "$.routes[2]"
+      ],
+      "authoring_result": "authored",
+      "reason": "Confirmed abandonment requires zero observations; no payout, charter reset or supplies mutation. Initial refusal and abandonment are distinct.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E07",
+      "given": "Supplies active; survey active",
+      "when": "Carry bundle to temple and settle supplies before full survey report",
+      "then": "Consume bundle once; supplies returned; survey remains active; after full report, total 48 gp and 1400 party XP including approach.",
+      "candidate_paths": [
+        "$.actions[11]",
+        "$.actions[8]",
+        "$.quests[0]",
+        "$.quests[1]",
+        "$.item_sources[0]",
+        "$.items[0]",
+        "$.rewards[0]",
+        "$.rewards[1]",
+        "$.rewards[2]"
+      ],
+      "authoring_result": "authored",
+      "reason": "Delivery requires active supplies and physically carried source; consume + returned + reward share one result. No survey mutation. Full plus approach plus supplies totals 1400 XP/48 gp.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E08",
+      "given": "Supplies active; approach resolved; lower recorded and beacon unrecorded",
+      "when": "Settle partial survey, then return with carried bundle",
+      "then": "Survey remains partial; supplies becomes returned; 23 gp and 600 party XP including approach; no survey upgrade or global completed flag blocking delivery.",
+      "candidate_paths": [
+        "$.actions[9]",
+        "$.actions[11]",
+        "$.quests[0]",
+        "$.quests[1]",
+        "$.item_sources[0]",
+        "$.items[0]",
+        "$.rewards[0]",
+        "$.rewards[1]",
+        "$.rewards[2]"
+      ],
+      "authoring_result": "authored",
+      "reason": "Partial changes only survey; delivery guard does not require active survey. Approach 100 + partial 400 + supplies 100 = 600 XP, 15+8 = 23 gp. No global completion gate.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E09",
+      "given": "Rack uncleared; living eligible selected hero",
+      "when": "Fail Investigation; reload; choose another hero; manually clear",
+      "then": "Only one party Investigation attempt, one minute spent on failure, no HP/gear/alert changes; no reroll; manual ten minutes clears rack; revisits show cleared text.",
+      "candidate_paths": [
+        "$.actions[19]",
+        "$.actions[20]",
+        "$.obstacles[0]",
+        "$.locations[6]"
+      ],
+      "authoring_result": "authored",
+      "reason": "Selected-living-hero once-per-party Investigation, one-minute cost on either outcome; failure has no effects, manual ten-minute clearance remains. Attempt/reload durability is a BM05b/BM06 obligation.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E10",
+      "given": "Rack uncleared",
+      "when": "Succeed Investigation OR choose manual clearance directly",
+      "then": "Identical clearance and reward state; time differs by nine minutes; no required physical tool, class or minimum Strength.",
+      "candidate_paths": [
+        "$.actions[19]",
+        "$.actions[20]",
+        "$.routes[6]"
+      ],
+      "authoring_result": "authored",
+      "reason": "Success and manual action set the same flag, no rewards or extra eligibility requirements. 100−10 rounds = nine minutes; source does not require class/tool/Strength.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E11",
+      "given": "Store entered without active eligible carried light",
+      "when": "Inspect; then return with active light and inspect",
+      "then": "Dark attempt reveals nothing and does not spend cache attempt; lit inspection reveals visible bundle independently of cache result; fuel/time use existing rules.",
+      "candidate_paths": [
+        "$.actions[21]",
+        "$.locations[7]",
+        "$.caches[0]",
+        "$.item_sources[0]",
+        "$.items[0]"
+      ],
+      "authoring_result": "authored",
+      "reason": "Inspection requires active carried light covering all 10 rounds. Reveal visible bundle and inspect optional cache are separate effects; post-commit discovery messages are guarded. Dark entry has no discovery operation. Fuel/bearer checks await runtime.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E12",
+      "given": "All cache Perception rolls fail at first lit inspection",
+      "when": "Relight, revisit, change selected hero, level up and reload",
+      "then": "No rerolls or cache revelation; visible supplies still obtainable; survey fully completable.",
+      "candidate_paths": [
+        "$.actions[21]",
+        "$.caches[0]",
+        "$.actions[22]",
+        "$.actions[8]",
+        "$.actions[13]",
+        "$.actions[14]",
+        "$.actions[15]"
+      ],
+      "authoring_result": "authored",
+      "reason": "Cache policy persists first eligible-member attempt set and forbids retries; visible source reveal is independent. Full survey has no store/cache requirement.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E13",
+      "given": "Cache found",
+      "when": "Inspect with a useful pool choice or an exhausted/unusable pool; then change equipment and revisit",
+      "then": "At most one frozen missing usable choice or none; no class-ineligible filler or regenerated choice; no implied reward from prose.",
+      "candidate_paths": [
+        "$.caches[0]"
+      ],
+      "authoring_result": "authored_policy_only",
+      "reason": "Explicit three-item pool, one_missing_usable_or_none_frozen_on_discovery. Eligibility, capacity, exhausted pool and unchanged choice after equipment changes require the consumer; reward_note is not counted as executable behavior.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E14",
+      "given": "Bundle revealed but not carried, or party at capacity",
+      "when": "Try delivery; leave/transfer items; collect; reload; deliver twice",
+      "then": "First invalid delivery changes nothing; source survives overflow; exact five-pound bundle transfers; one valid delivery consumes it; duplicate delivery cannot pay or consume again.",
+      "candidate_paths": [
+        "$.item_sources[0]",
+        "$.items[0]",
+        "$.actions[22]",
+        "$.actions[11]",
+        "$.rewards[1]"
+      ],
+      "authoring_result": "authored_policy_only",
+      "reason": "Five-pound single source; transferable and return_to_source. Pickup is repeatable only while available, allowing leave/recollect without duplication. Delivery requires carried state, consumes same source and terminally settles once. Overflow, transfers and reload are unexecuted profile obligations.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E15",
+      "given": "Any payable/consuming transition",
+      "when": "Cancel confirmation, submit stale request, retry same committed intent",
+      "then": "Cancellation/staleness spend no time, RNG, item or reward; committed retry yields no duplicate money/XP and never a half-applied quest transaction.",
+      "candidate_paths": [
+        "$.profile",
+        "$.actions[9]",
+        "$.actions[10]",
+        "$.actions[17]",
+        "$.actions[11]",
+        "$.actions[8]",
+        "$.rewards[0]",
+        "$.rewards[1]",
+        "$.rewards[2]"
+      ],
+      "authoring_result": "authored_policy_only",
+      "reason": "Named atomic-results profile, guarded terminal transactions and once-only event ownership; partial/abandon/combat confirmation refs present. Cancellation/staleness/RNG/retry atomicity require runtime tests.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E16",
+      "given": "Approach peaceful or combat-resolved; equipment collected; rack cleared",
+      "when": "Travel to town, save, restart backend, revisit lighthouse",
+      "then": "Same actor outcomes, access, discoveries, attempts, uncollected sources, collected ownership and reward events; no enemy or bundle respawn; one portable-party owner.",
+      "candidate_paths": [
+        "$.campaign",
+        "$.profile",
+        "$.encounters[0]",
+        "$.obstacles[0]",
+        "$.item_sources[0]",
+        "$.items[0]",
+        "$.rewards[0]",
+        "$.rewards[1]",
+        "$.rewards[2]"
+      ],
+      "authoring_result": "authored_policy_only",
+      "reason": "Persistent IDs and single source/reward ownership are present. Actual save/restart, actor outcomes, clock and portable-party owner are not implemented by this candidate.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E17",
+      "given": "Unresolved landing approach; consistent earned checkpoint before deployment",
+      "when": "Fight, suffer defeat, explicitly recover checkpoint",
+      "then": "Whole pre-combat campaign/party/clock and attempt state restored together; no retained post-checkpoint rewards, free healing, narrated rescue or mixed snapshot owners.",
+      "candidate_paths": [
+        "$.encounters[0].recovery",
+        "$.actions[17]"
+      ],
+      "authoring_result": "authored_policy_only",
+      "reason": "explicit_precombat_campaign_and_party_checkpoint is declared. Whole-snapshot restore and absence of free healing/mixed owners need BM06/BM08 tests.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E18",
+      "given": "Party has spent resources and zero gp",
+      "when": "Return to temple and use permitted rest; later enter/re-enter campaign",
+      "then": "Existing rest eligibility/time applies, temple Long Rest free, inn Long Rest requires 1 gp; travel/entry alone never recover resources; lighthouse offers no rest.",
+      "candidate_paths": [
+        "$.locations[1].rest",
+        "$.locations[2].rest",
+        "$.locations[3]",
+        "$.locations[4]",
+        "$.locations[5]",
+        "$.locations[6]",
+        "$.locations[7]",
+        "$.profile"
+      ],
+      "authoring_result": "authored_policy_only",
+      "reason": "Temple Long Rest 0 gp, inn 1 gp, both existing hub Short Rest profile; no lighthouse rest. Entry/travel grant no resources. Eligibility, clock and ignition remain runtime checks.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E19",
+      "given": "Town only or lighthouse exterior only visited",
+      "when": "Read old account, hear history, view map",
+      "then": "No secret interiors, cache, deeper layout or castle dungeon exposed. Rack and bundle presence variants follow actual state after later visits.",
+      "candidate_paths": [
+        "$.locations[0]",
+        "$.locations[1]",
+        "$.locations[2]",
+        "$.locations[3]",
+        "$.locations[4]",
+        "$.locations[5]",
+        "$.locations[6]",
+        "$.locations[7]",
+        "$.documents[0]",
+        "$.actions[2]",
+        "$.actions[3]",
+        "$.actions[4]",
+        "$.actions[5]",
+        "$.actions[12]",
+        "$.scenes[0]",
+        "$.scenes[1]",
+        "$.scenes[2]",
+        "$.scenes[3]",
+        "$.scenes[4]",
+        "$.scenes[5]",
+        "$.scenes[6]",
+        "$.scenes[7]",
+        "$.scenes[8]",
+        "$.scenes[9]",
+        "$.scenes[10]",
+        "$.scenes[11]",
+        "$.scenes[12]",
+        "$.scenes[13]",
+        "$.scenes[14]",
+        "$.scenes[15]",
+        "$.scenes[16]",
+        "$.scenes[17]",
+        "$.scenes[18]",
+        "$.scenes[19]",
+        "$.scenes[20]",
+        "$.scenes[21]",
+        "$.scenes[22]",
+        "$.scenes[23]",
+        "$.assets"
+      ],
+      "authoring_result": "authored",
+      "reason": "Interior discovery is visit-only; history/document have no learn effect; lower description switches on cleared flag; source/cache prose checks actual presence/discovery. Separate known-fact scenes provide free no-effect observation rereads. Objective labels stay in objective slots. Actual map masks and composed UI remain BM07/BM08.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E20",
+      "given": "Candidate input with typo effect, missing actor/quest/text reference, false exact Bandit alias or circular mandatory gate",
+      "when": "Load/validate package",
+      "then": "Fail with exact unsupported or invalid path; do not store silently or substitute another monster. All supported prose slots use approved current catalog refs.",
+      "candidate_paths": [
+        "$.sources",
+        "$.text_catalog",
+        "$.scenes",
+        "$.assets",
+        "$.actions"
+      ],
+      "authoring_result": "validated_and_negative_probes_pass",
+      "reason": "See validation.json and negative-validation.json. Valid baseline; six isolated mutations reject unknown op, missing actor, missing quest, missing text, false exact Bandit and charter producer behind its own gate.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E21",
+      "given": "Existing independent Mill/Hollowbeck saves and portable party with earned gear/XP",
+      "when": "Migrate/load existing save, then explicitly create or resume Blackmarsh instance",
+      "then": "Existing scenario identity and no-return policies preserved; one shared portable resource record; no automatic geographic merge, quest bleed or inventory reset.",
+      "candidate_paths": [
+        "$.campaign",
+        "$.id",
+        "$.profile",
+        "$.sources"
+      ],
+      "authoring_result": "authored_policy_only",
+      "reason": "Separate Blackmarsh campaign/package identity; no geographic merger or legacy-fixture reference. Portable owner, migration and preservation of Mill/Hollowbeck saves require BM06 and legacy journey evidence.",
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-E22",
+      "given": "Frozen adapted manuscript input and no prior candidate/golden access",
+      "when": "Generate five independent candidate imports",
+      "then": "Retain actual inputs/settings/output for all five; map each expectation to exact candidate paths and report every failure. Shared candidate agreement is not success; no import claim extends to raw-source conversion.",
+      "candidate_paths": [
+        "$.sources"
+      ],
+      "authoring_result": "five_run_authoring_pass",
+      "reason": "Five fresh no-history generation contexts retained the same revised seven-file packet. All five outputs passed the loader, independent source-expectation mapping and negative probes. Prompts/settings availability and hashes are retained. No repairs were supplied to generators; this only certifies the reviewed adaptation, not raw-source conversion or runtime behavior.",
+      "runtime_proven": false
+    }
+  ],
+  "verdict": "authoring_pass",
+  "reviewer": "Primary Codex agent; oracle-aware manual review; separate fresh review recorded in independent-review.md",
+  "method": "REVIEW_METHOD.md; exact field mapping plus manual guards/effects/alternative-route review. Not executed gameplay.",
+  "run_specific_review": {
+    "primary_manual_review": "pass",
+    "method": "Primary read all 23 actions, 24 scenes, routes, locations, quests, rewards, encounter, assets and remaining entity tables against frozen source/oracle; no gameplay execution.",
+    "distinct_observations": [
+      "The charter flag is flag.bm.charter rather than flag.bm.charter_unlocked: $.flags[0], $.actions[0].resolution.result.effects[1], $.routes[2].requires consistently map the same false-initial, acceptance-only durable unlock. There is no producer clearing it after settlement.",
+      "$.actions[8..11] retain full/partial/abandoned and physical supplies delivery with independent state/reward ownership; no shared completion flag exists.",
+      "$.scenes[13..15] preserve lower observation and manual clearance across unattempted, failed and cleared rack states.",
+      "$.scenes[16..18] provide explicit fact-guarded free rereads; $.scenes[20..23] separate first inspection, free revisit and actual source/cache presence.",
+      "Interior maps are separate per room. Actual art, reveal masks and lighting remain unimplemented, as declared.",
+      "Evidence labels direct text-catalog references extracted while the same entities cite authored contract provenance. This denotes copying reviewed catalog assets, not a claim that the original Blackmarsh source supplied the new named actors or observations."
+    ],
+    "runtime_proven": false
+  },
+  "limits": [
+    "Runtime unproven for all cases.",
+    "Exact fresh quartet is the proving roster; class admission is not expressible in candidate v1.",
+    "Dialogue dismissal/document viewer semantics need an explicit BM05b presentation contract.",
+    "Map geometry/course/crops/lighting and artwork remain BM07; asset subjects are declarations only."
+  ]
+}

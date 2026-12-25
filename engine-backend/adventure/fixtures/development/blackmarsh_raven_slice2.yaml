@@ -1,0 +1,267 @@
+schema_version: 1
+id: blackmarsh_raven_slice2
+package_version: 1
+campaign: blackmarsh
+extends: blackmarsh_raven_slice1
+title:
+  text_id: bmr.quest.raven_resistance.title
+text_catalog: blackmarsh_raven
+entry: loc.bmr.wessex_keep
+party_size: 4
+level_band: [8, 10]
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.1911 (RTF L361-362)
+  - blackmarsh.hex.2109 (RTF L371-373, Grill Q2 dual-reputation resolution)
+  - blackmarsh.hex.2207 (RTF L380-381)
+  - blackmarsh.hex.2306 (RTF L382-383)
+  - blackmarsh.hex.1807 (RTF L351-354)
+  - blackmarsh.hex.2105 (RTF L367-370, background intelligence only)
+strict_locks:
+  rumor_12_canonical_truth: true
+  rumor_13_stays_false: true
+  greywood_distinct_from_raven: true
+  scytheback_2105_intel_only_no_boss: true
+  kinkaris_resolved_dual_reputation_chaotic_cr: "6"
+  max_population_spawn_banned: true
+reward_review:
+  standard: docs/equipment-rewards.md
+  currency_total_gp: 850
+  xp_canonical_3lever_party: 30000
+  noncombat_xp_parity: 28300
+  humanoid_recoverable_gear: exact_srd_gear_on_slay_only
+  required_documents_not_hidden: [item.bmr.kinkaris_double_ledger, item.bmr.scytheback_cipher]
+  optional_perception_caches: [cache.bmr.tribute_strongbox, cache.bmr.elana_armory_coffer]
+  capacity_weight_enforced: true
+
+sites:
+  - id: site.bmr.bateaters
+    name: {text_id: bmr.name.site_bateaters}
+  - id: site.bmr.tribute
+    name: {text_id: bmr.name.site_tribute}
+  - id: site.bmr.bloodcrushers
+    name: {text_id: bmr.name.site_bloodcrushers}
+  - id: site.bmr.taldane
+    name: {text_id: bmr.name.site_taldane}
+  - id: site.bmr.raven_hq
+    name: {text_id: bmr.name.site_raven_hq}
+
+locations:
+  - id: loc.bmr.bateater_hollow
+    site: site.bmr.bateaters
+    map_layer: exterior
+    initially_known: true
+    name: {text_id: bmr.name.bateater_hollow}
+    description:
+      fallback: {text_id: bmr.bateater_hollow.guarded}
+      variants:
+        - when: fact.bmr.bateaters_halted == true
+          text: {text_id: bmr.bateater_hollow.allied}
+  - id: loc.bmr.tribute_gate
+    site: site.bmr.tribute
+    map_layer: exterior
+    initially_known: true
+    name: {text_id: bmr.name.tribute_gate}
+    description:
+      fallback: {text_id: bmr.tribute_gate.guarded}
+      variants:
+        - when: fact.bmr.kinkaris_neutralized == true
+          text: {text_id: bmr.tribute_gate.cleared}
+  - id: loc.bmr.tribute_hall
+    site: site.bmr.tribute
+    map_layer: interior
+    initially_known: false
+    name: {text_id: bmr.name.tribute_hall}
+    description:
+      fallback: {text_id: bmr.tribute_hall.guarded}
+      variants:
+        - when: fact.bmr.kinkaris_neutralized == true
+          text: {text_id: bmr.tribute_hall.cleared}
+  - id: loc.bmr.bloodcrusher_ledge
+    site: site.bmr.bloodcrushers
+    map_layer: exterior
+    initially_known: true
+    name: {text_id: bmr.name.bloodcrusher_ledge}
+    description:
+      fallback: {text_id: bmr.bloodcrusher_ledge.guarded}
+      variants:
+        - when: fact.bmr.suduk_allied == true
+          text: {text_id: bmr.bloodcrusher_ledge.allied}
+        - when: encounter.bmr.bloodcrushers == combat
+          text: {text_id: bmr.bloodcrusher_ledge.cleared}
+  - id: loc.bmr.taldane_ridge
+    site: site.bmr.taldane
+    map_layer: exterior
+    initially_known: false
+    name: {text_id: bmr.name.taldane_ridge}
+    description: {text_id: bmr.taldane_ridge.description}
+  - id: loc.bmr.raven_ravines
+    site: site.bmr.raven_hq
+    map_layer: exterior
+    initially_known: true
+    name: {text_id: bmr.name.raven_ravines}
+    description:
+      fallback: {text_id: bmr.raven_ravines.guarded}
+      variants:
+        - when: quest.bmr.raven_resistance in [full_combat, full_truce]
+          text: {text_id: bmr.raven_ravines.cleared}
+        - when: fact.bmr.raven_council_split == true
+          text: {text_id: bmr.raven_ravines.split}
+  - id: loc.bmr.raven_stockade
+    site: site.bmr.raven_hq
+    map_layer: interior
+    initially_known: false
+    name: {text_id: bmr.name.raven_stockade}
+    description:
+      fallback: {text_id: bmr.raven_stockade.guarded}
+      variants:
+        - when: fact.bmr.slave_uprising_ready == true
+          text: {text_id: bmr.raven_stockade.uprising}
+  - id: loc.bmr.elana_sanctum
+    site: site.bmr.raven_hq
+    map_layer: interior
+    initially_known: false
+    name: {text_id: bmr.name.elana_sanctum}
+    description:
+      fallback: {text_id: bmr.elana_sanctum.guarded}
+      variants:
+        - when: quest.bmr.raven_resistance in [full_combat, full_truce]
+          text: {text_id: bmr.elana_sanctum.cleared}
+
+actors:
+  - id: actor.bmr.bateater_elder
+    location: loc.bmr.bateater_hollow
+    stat_block: orc_raider
+    hostile: false
+  - id: actor.bmr.kinkaris
+    location: loc.bmr.tribute_hall
+    stat_block: kinkaris
+    hostile: false
+  - id: actor.bmr.suduk
+    location: loc.bmr.bloodcrusher_ledge
+    stat_block: king_suduk
+    hostile: false
+  - id: actor.bmr.gmung
+    location: loc.bmr.bloodcrusher_ledge
+    stat_block: shaman_gmung
+    hostile: false
+  - id: actor.bmr.tarn
+    location: loc.bmr.raven_stockade
+    stat_block: orc_raider
+    hostile: false
+  - id: actor.bmr.elana
+    location: loc.bmr.elana_sanctum
+    stat_block: autarch_elana
+    hostile: true
+
+three_lever_model:
+  levers: [tribute_chain_disrupted, slave_uprising_ready, raven_council_split]
+  slave_revolt_steps: [smuggle_iron, cut_overseer_chains, rig_watch_bell]
+  slave_revolt_xp_tier3: 3500
+  rival_split_xp: 3000
+
+encounters:
+  - id: encounter.bmr.bateaters
+    location: loc.bmr.bateater_hollow
+    variants:
+      skirmish:
+        xp: 3000
+        members: [orc_bruiser, orc_guard_veteran, orc_berserker, orc_berserker, orc_raider, orc_raider, orc_raider]
+      parley:
+        xp: 2800
+        noncombat: true
+  - id: encounter.bmr.tribute_place
+    location: loc.bmr.tribute_hall
+    variants:
+      direct:
+        key: tribute_place_direct
+        xp: 3900
+        members: [kinkaris, orc_guard_veteran, orc_guard_veteran, orc_raider, orc_raider]
+      leveraged:
+        key: tribute_place_leveraged
+        xp: 3100
+        split_bonus_xp: 800
+        members: [kinkaris, orc_guard_veteran, orc_raider]
+      blackmail_rout:
+        xp: 3500
+        noncombat: true
+  - id: encounter.bmr.bloodcrushers
+    location: loc.bmr.bloodcrusher_ledge
+    variants:
+      hostile:
+        key: bloodcrusher_hostile
+        xp: 6100
+        members: [king_suduk, shaman_gmung, orc_berserker, orc_berserker]
+      alliance:
+        xp: 5500
+        noncombat: true
+  - id: encounter.bmr.elana_sanctum
+    location: loc.bmr.elana_sanctum
+    variants:
+      unweakened:
+        key: raven_hq_unweakened
+        xp: 12600
+        members: [autarch_elana, raven_shadow_infiltrator, raven_arcanist, raven_elven_blade, raven_elven_blade]
+      two_lever:
+        key: raven_hq_two_lever
+        xp: 6400
+        members: [autarch_elana, raven_elven_blade, raven_elven_blade]
+      three_lever:
+        key: raven_hq_three_lever
+        xp: 5700
+        members: [autarch_elana, raven_elven_blade]
+      forced_truce:
+        xp: 5200
+        noncombat: true
+
+items:
+  - id: item.bmr.kinkaris_double_ledger
+    name: {text_id: bmr.name.item.kinkaris_double_ledger}
+    document_text: {text_id: bmr.doc.kinkaris_double_ledger}
+    weight_lb: 2.0
+    location: loc.bmr.tribute_hall
+    hidden: false
+  - id: item.bmr.scytheback_cipher
+    name: {text_id: bmr.name.item.scytheback_cipher}
+    document_text: {text_id: bmr.doc.scytheback_cipher}
+    weight_lb: 1.0
+    location: loc.bmr.elana_sanctum
+    hidden: false
+
+caches:
+  - id: cache.bmr.tribute_strongbox
+    name: {text_id: bmr.name.cache.tribute_box}
+    location: loc.bmr.tribute_hall
+    perception_dc: 15
+    gp: 240
+    items: [half_plate, potion_of_greater_healing, scroll_fireball]
+  - id: cache.bmr.elana_armory_coffer
+    name: {text_id: bmr.name.cache.elana_coffer}
+    location: loc.bmr.elana_sanctum
+    perception_dc: 15
+    gp: 320
+    items: [plate, potion_of_superior_healing, scroll_wall_of_fire]
+
+quests:
+  - id: quest.bmr.raven_resistance
+    title: {text_id: bmr.quest.raven_resistance.title}
+    summary: {text_id: bmr.quest.raven_resistance.summary}
+    xp_partial: 1500
+    gp_partial: 250
+    xp_full: 3000
+    gp_full: 650
+  - id: quest.bmr.scytheback_intel
+    title: {text_id: bmr.quest.scytheback_intel.title}
+    summary: {text_id: bmr.quest.scytheback_intel.summary}
+    xp_delivery: 1800
+    gp_delivery: 200
+
+large_force_abstractions:
+  - {id: force.bmr.bateaters_1911, headcount: 105}
+  - {id: force.bmr.bloodcrushers_2207, headcount: 243}
+  - {id: force.bmr.raven_1807, headcount: 158}
+  - {id: force.bmr.slaves_1807, headcount: 200}
+
+k1_hooks:
+  factions: [faction.bm.raven, faction.bm.ostrobards]
+  witness_reports: [report.bmr.raven_hq_broken]

@@ -1,0 +1,1625 @@
+format: adventure-candidate
+schema_version: 5
+profile: authored-district-v5
+id: blackmarsh_undercastle_l2
+campaign: blackmarsh
+package_version: 1
+title: {text_id: bmu2.name.lower_site}
+text_catalog: blackmarsh_undercastle_l2
+rules_pdf: rules/SRD_CC_v5.2.pdf
+sources:
+- id: src.bmu2.manuscript
+  path: docs/adventures/blackmarsh/UNDERCASTLE_L2.md
+  sha256_lf: dcbe730f8db38fe702c2890939d470668416dc76fc0877062bddb07be3956640
+- id: src.bmu2.contracts
+  path: docs/adventures/blackmarsh/UNDERCASTLE_L2_CONTRACTS.md
+  sha256_lf: 60a33563813fb1320105bae40efdd37d6819849a1b9ea201f7a73621e2400857
+- id: src.bmu2.catalog
+  path: content/text/blackmarsh_undercastle_l2.yaml
+  sha256_lf: f2292306c70bc3ba17670f89f86e6f42297bf8403963a53bab8e43c8a822cc8d
+entry: loc.bmu.gate
+party_size: 4
+entry_level: 3
+reward_review: >-
+  Source: UNDERCASTLE_L2_CONTRACTS.md, Encounters and Reward and progression
+  review. Encounter XP follows SRD 5.2 Monsters, Experience Points, one event per
+  encounter claimed once on combat resolution: hall 500 (6 Skeletons, 4 Zombies),
+  cistern 700 (3 Ghouls, 2 Zombies), binding room 600 (3 Specters), castellan 1,300
+  (Wight, 2 Ghouls, 4 Zombies). No peaceful or departed resolution; leaving the
+  specters bound earns nothing. Chart commission (authored): full report 120 gp and
+  2,700 party XP; partial report 40 gp and 800 party XP; abandon with zero
+  observations pays nothing. Writings (authored): ledger 40 gp and 600 party XP;
+  binding notes 40 gp and 600 party XP, each independent of the chart and of the
+  other. Containers (authored): coffer 90 gp and one Potion of Healing; chest
+  160 gp and two Potions of Healing. The Poisoned Darts give no XP. Full route
+  7,000 party XP, 1,750 each for a party of four (1,025 to 2,775, level 4) and
+  450 gp; full chart with the binding room left alone 5,800; partial with descent
+  and hall only 1,300; abandoned 0. Combat 3,100 (44%), chart and writings 3,900
+  (56%). Encounter difficulty for a level-3 party of four (Low 600, Moderate 900,
+  High 1,600): hall below Low, cistern Low, binding room Low with Hit Point maximum
+  loss until a Long Rest, castellan between Moderate and High. Recoverable gear
+  for optional sales only: skeleton shortbow and shortsword, wight studded leather;
+  prices remain the engine's SRD table.
+extends:
+- package: blackmarsh_undercastle
+  package_version: 3
+  sites: [site.bm.undercastle]
+  locations:
+  - {id: loc.bmu.gate, site: site.bm.castle, name: {text_id: bmu.name.gate}}
+  - {id: loc.bmu.chapel, site: site.bm.undercastle, name: {text_id: bmu.name.chapel}}
+  actors:
+  - {id: actor.bmu.ilvaren, location: loc.bmu.gate}
+  quests:
+  - {id: quest.bmu.chart, states: [full, partial]}
+  facts: [observation.bmu.chapel]
+campaign_facts:
+- id: fact.bmu2.admitted
+  type: boolean
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Identity and ownership: Facts (campaign-owned, typed, never set by prose): fact.bmu2.admitted", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§1 The warden's second commission: accepting sets fact.bmu2.admitted", derivation: extracted}
+assets:
+- id: asset.bmu2.lower_map
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Location graph: Map disclosure (public lower-works map shows the broken stair only; rooms appear when entered)", derivation: adapted}
+  role: site_map
+  status: pending_visual_review
+  subjects: [site.bmu2.lower]
+  visibility: revealed_interior
+sites:
+- id: site.bmu2.lower
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Identity and ownership: Site site.bmu2.lower (The lower works, establishment blackmarsh.town.01, within locale 0913), below site.bm.undercastle", derivation: extracted}
+  name: {text_id: bmu2.name.lower_site}
+  source_key: blackmarsh.town.01
+  map_asset: asset.bmu2.lower_map
+locations:
+- id: loc.bmu2.descent
+  evidence:
+  - {source: src.bmu2.manuscript, anchor: "§2 The broken stair", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu.chapel to loc.bmu2.descent, dim (sentries' hooded lamp); Rest: no rest", derivation: extracted}
+  site: site.bmu2.lower
+  name: {text_id: bmu2.name.descent}
+  description:
+    fallback: {text_id: bmu2.descent.description}
+  lighting: dim
+  map_layer: interior
+  initially_known: false
+  rest: null
+- id: loc.bmu2.hall
+  evidence:
+  - {source: src.bmu2.manuscript, anchor: "§3 The hall of oaths", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu2.hall dark; Rest: Short Rest only while encounter.bmu2.hall is resolved, no Long Rest", derivation: extracted}
+  site: site.bmu2.lower
+  name: {text_id: bmu2.name.hall}
+  description:
+    fallback: {text_id: bmu2.hall.guarded}
+    variants:
+    - when: {op: encounter_status, encounter: encounter.bmu2.hall, state: combat}
+      text: {text_id: bmu2.hall.cleared}
+  lighting: dark
+  map_layer: interior
+  initially_known: false
+  rest:
+    profile: existing_srd52_hub_rest
+    short_rest: true
+    long_rest_gp: null
+    requires: {op: encounter_status, encounter: encounter.bmu2.hall, state: combat}
+- id: loc.bmu2.archive
+  evidence:
+  - {source: src.bmu2.manuscript, anchor: "§4 The archive and the dart passage", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu2.archive dark; Scene and text selection: Archive", derivation: extracted}
+  site: site.bmu2.lower
+  name: {text_id: bmu2.name.archive}
+  description:
+    fallback: {text_id: bmu2.archive.dark}
+    variants:
+    - when: {op: carried_light, active: true, minimum_rounds: 0}
+      text: {text_id: bmu2.archive.lit}
+  lighting: dark
+  map_layer: interior
+  initially_known: false
+  rest: null
+- id: loc.bmu2.ring
+  evidence:
+  - {source: src.bmu2.manuscript, anchor: "§5 The binding room", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Binding room (bmu2.ring.dark, bmu2.ring.bound or bmu2.ring.cleared)", derivation: extracted}
+  site: site.bmu2.lower
+  name: {text_id: bmu2.name.ring}
+  description:
+    fallback: {text_id: bmu2.ring.dark}
+    variants:
+    - when:
+        op: all
+        conditions:
+        - {op: carried_light, active: true, minimum_rounds: 0}
+        - {op: encounter_status, encounter: encounter.bmu2.ring, state: combat}
+      text: {text_id: bmu2.ring.cleared}
+    - when: {op: carried_light, active: true, minimum_rounds: 0}
+      text: {text_id: bmu2.ring.bound}
+  lighting: dark
+  map_layer: interior
+  initially_known: false
+  rest: null
+- id: loc.bmu2.cistern
+  evidence:
+  - {source: src.bmu2.manuscript, anchor: "§6 The cistern", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu2.cistern dark; encounter rooms show guarded or cleared whatever the light", derivation: extracted}
+  site: site.bmu2.lower
+  name: {text_id: bmu2.name.cistern}
+  description:
+    fallback: {text_id: bmu2.cistern.guarded}
+    variants:
+    - when: {op: encounter_status, encounter: encounter.bmu2.cistern, state: combat}
+      text: {text_id: bmu2.cistern.cleared}
+  lighting: dark
+  map_layer: interior
+  initially_known: false
+  rest: null
+- id: loc.bmu2.castellan
+  evidence:
+  - {source: src.bmu2.manuscript, anchor: "§7 The castellan's hall", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu2.castellan dark; encounter rooms show guarded or cleared whatever the light", derivation: extracted}
+  site: site.bmu2.lower
+  name: {text_id: bmu2.name.castellan}
+  description:
+    fallback: {text_id: bmu2.castellan.guarded}
+    variants:
+    - when: {op: encounter_status, encounter: encounter.bmu2.castellan, state: combat}
+      text: {text_id: bmu2.castellan.cleared}
+  lighting: dark
+  map_layer: interior
+  initially_known: false
+  rest: null
+- id: loc.bmu2.workroom
+  evidence:
+  - {source: src.bmu2.manuscript, anchor: "§8 The workroom", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu2.workroom dark; the blocked stair cannot be entered", derivation: extracted}
+  site: site.bmu2.lower
+  name: {text_id: bmu2.name.workroom}
+  description:
+    fallback: {text_id: bmu2.workroom.dark}
+    variants:
+    - when: {op: carried_light, active: true, minimum_rounds: 0}
+      text: {text_id: bmu2.workroom.lit}
+  lighting: dark
+  map_layer: interior
+  initially_known: false
+  rest: null
+routes:
+- id: route.bmu2.chapel_descent
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Cross-package extensions: Route endpoint loc.bmu.chapel, route route.bmu2.chapel_descent to loc.bmu2.descent, requirement fact.bmu2.admitted", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Location graph: every edge bidirectional, one minute each way", derivation: extracted}
+  start: loc.bmu.chapel
+  end: loc.bmu2.descent
+  outbound_label: {text_id: bmu2.name.descent}
+  return_label: {text_id: bmu.name.chapel}
+  kind: passage
+  duration_rounds: 10
+  requires: {op: campaign_fact, fact: fact.bmu2.admitted, value: true}
+- id: route.bmu2.descent_hall
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu2.descent to loc.bmu2.hall, requirement none", derivation: extracted}
+  start: loc.bmu2.descent
+  end: loc.bmu2.hall
+  outbound_label: {text_id: bmu2.name.hall}
+  return_label: {text_id: bmu2.name.descent}
+  kind: local
+  duration_rounds: 10
+  requires: {op: always}
+- id: route.bmu2.hall_archive
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu2.hall to loc.bmu2.archive, hall encounter resolved; crossing fires the darts while armed", derivation: extracted}
+  start: loc.bmu2.hall
+  end: loc.bmu2.archive
+  outbound_label: {text_id: bmu2.name.archive}
+  return_label: {text_id: bmu2.name.hall}
+  kind: local
+  duration_rounds: 10
+  requires: {op: encounter_status, encounter: encounter.bmu2.hall, state: combat}
+- id: route.bmu2.hall_ring
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu2.hall to loc.bmu2.ring, hall encounter resolved", derivation: extracted}
+  start: loc.bmu2.hall
+  end: loc.bmu2.ring
+  outbound_label: {text_id: bmu2.name.ring}
+  return_label: {text_id: bmu2.name.hall}
+  kind: local
+  duration_rounds: 10
+  requires: {op: encounter_status, encounter: encounter.bmu2.hall, state: combat}
+- id: route.bmu2.hall_cistern
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu2.hall to loc.bmu2.cistern, hall encounter resolved", derivation: extracted}
+  start: loc.bmu2.hall
+  end: loc.bmu2.cistern
+  outbound_label: {text_id: bmu2.name.cistern}
+  return_label: {text_id: bmu2.name.hall}
+  kind: local
+  duration_rounds: 10
+  requires: {op: encounter_status, encounter: encounter.bmu2.hall, state: combat}
+- id: route.bmu2.cistern_castellan
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu2.cistern to loc.bmu2.castellan, cistern encounter resolved", derivation: extracted}
+  start: loc.bmu2.cistern
+  end: loc.bmu2.castellan
+  outbound_label: {text_id: bmu2.name.castellan}
+  return_label: {text_id: bmu2.name.cistern}
+  kind: local
+  duration_rounds: 10
+  requires: {op: encounter_status, encounter: encounter.bmu2.cistern, state: combat}
+- id: route.bmu2.castellan_workroom
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Location graph: loc.bmu2.castellan to loc.bmu2.workroom, castellan encounter resolved", derivation: extracted}
+  start: loc.bmu2.castellan
+  end: loc.bmu2.workroom
+  outbound_label: {text_id: bmu2.name.workroom}
+  return_label: {text_id: bmu2.name.castellan}
+  kind: local
+  duration_rounds: 10
+  requires: {op: encounter_status, encounter: encounter.bmu2.castellan, state: combat}
+actors:
+- id: actor.bmu2.thale
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Identity and ownership: actor.bmu2.thale (Castellan Voryn Thale, Wight, speaking)", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§7 The castellan's hall", derivation: extracted}
+  location: loc.bmu2.castellan
+  name: {text_id: bmu2.name.thale}
+- id: actor.bmu2.skeleton_1
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, hall skeletons _1 to _6", derivation: extracted}]
+  location: loc.bmu2.hall
+- id: actor.bmu2.skeleton_2
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, hall skeletons _1 to _6", derivation: extracted}]
+  location: loc.bmu2.hall
+- id: actor.bmu2.skeleton_3
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, hall skeletons _1 to _6", derivation: extracted}]
+  location: loc.bmu2.hall
+- id: actor.bmu2.skeleton_4
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, hall skeletons _1 to _6", derivation: extracted}]
+  location: loc.bmu2.hall
+- id: actor.bmu2.skeleton_5
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, hall skeletons _1 to _6", derivation: extracted}]
+  location: loc.bmu2.hall
+- id: actor.bmu2.skeleton_6
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, hall skeletons _1 to _6", derivation: extracted}]
+  location: loc.bmu2.hall
+- id: actor.bmu2.zombie_1
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, hall zombies _1 to _4", derivation: extracted}]
+  location: loc.bmu2.hall
+- id: actor.bmu2.zombie_2
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, hall zombies _1 to _4", derivation: extracted}]
+  location: loc.bmu2.hall
+- id: actor.bmu2.zombie_3
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, hall zombies _1 to _4", derivation: extracted}]
+  location: loc.bmu2.hall
+- id: actor.bmu2.zombie_4
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, hall zombies _1 to _4", derivation: extracted}]
+  location: loc.bmu2.hall
+- id: actor.bmu2.zombie_5
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, cistern zombies _5 to _6", derivation: extracted}]
+  location: loc.bmu2.cistern
+- id: actor.bmu2.zombie_6
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, cistern zombies _5 to _6", derivation: extracted}]
+  location: loc.bmu2.cistern
+- id: actor.bmu2.zombie_7
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, castellan zombies _7 to _10", derivation: extracted}]
+  location: loc.bmu2.castellan
+- id: actor.bmu2.zombie_8
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, castellan zombies _7 to _10", derivation: extracted}]
+  location: loc.bmu2.castellan
+- id: actor.bmu2.zombie_9
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, castellan zombies _7 to _10", derivation: extracted}]
+  location: loc.bmu2.castellan
+- id: actor.bmu2.zombie_10
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, castellan zombies _7 to _10", derivation: extracted}]
+  location: loc.bmu2.castellan
+- id: actor.bmu2.ghoul_1
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, cistern ghouls _1 to _3", derivation: extracted}]
+  location: loc.bmu2.cistern
+- id: actor.bmu2.ghoul_2
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, cistern ghouls _1 to _3", derivation: extracted}]
+  location: loc.bmu2.cistern
+- id: actor.bmu2.ghoul_3
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, cistern ghouls _1 to _3", derivation: extracted}]
+  location: loc.bmu2.cistern
+- id: actor.bmu2.ghoul_4
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, castellan ghouls _4 to _5", derivation: extracted}]
+  location: loc.bmu2.castellan
+- id: actor.bmu2.ghoul_5
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, castellan ghouls _4 to _5", derivation: extracted}]
+  location: loc.bmu2.castellan
+- id: actor.bmu2.specter_1
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, ring specters _1 to _3", derivation: extracted}]
+  location: loc.bmu2.ring
+- id: actor.bmu2.specter_2
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, ring specters _1 to _3", derivation: extracted}]
+  location: loc.bmu2.ring
+- id: actor.bmu2.specter_3
+  evidence: [{source: src.bmu2.contracts, anchor: "Encounters: actor assignment, ring specters _1 to _3", derivation: extracted}]
+  location: loc.bmu2.ring
+quests:
+- id: quest.bmu2.chart
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: chart status unavailable, offered, active, full, partial, abandoned", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§1 The warden's second commission; §9 Report, rest and return", derivation: extracted}
+  title: {text_id: bmu2.quest.chart}
+  objective: {text_id: bmu2.objective.chart}
+  giver: actor.bmu.ilvaren
+  states: [unavailable, offered, active, full, partial, abandoned]
+  initial: unavailable
+  terminal: [full, partial, abandoned]
+  required_success: [full, partial]
+- id: quest.bmu2.ledger
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: ledger status unavailable, active, delivered; active on the first pickup of its item", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Documents for the warden: item.bmu2.ledger starts the ledger request", derivation: extracted}
+  title: {text_id: bmu2.quest.ledger}
+  objective: {text_id: bmu2.objective.ledger}
+  giver: actor.bmu.ilvaren
+  states: [unavailable, active, delivered]
+  initial: unavailable
+  terminal: [delivered]
+  required_success: [delivered]
+- id: quest.bmu2.notes
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: notes status unavailable, active, delivered; active on the first pickup of its item", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Documents for the warden: item.bmu2.notes starts the notes request", derivation: extracted}
+  title: {text_id: bmu2.quest.notes}
+  objective: {text_id: bmu2.objective.notes}
+  giver: actor.bmu.ilvaren
+  states: [unavailable, active, delivered]
+  initial: unavailable
+  terminal: [delivered]
+  required_success: [delivered]
+facts:
+- id: observation.bmu2.descent
+  evidence: [{source: src.bmu2.contracts, anchor: "Quest and fact transitions: Observations; room chart rules (the descent needs no light)", derivation: extracted}]
+  text: {text_id: bmu2.observation.descent}
+- id: observation.bmu2.hall
+  evidence: [{source: src.bmu2.contracts, anchor: "Quest and fact transitions: Observations; room chart rules (hall requires its encounter resolved and light)", derivation: extracted}]
+  text: {text_id: bmu2.observation.hall}
+- id: observation.bmu2.archive
+  evidence: [{source: src.bmu2.contracts, anchor: "Quest and fact transitions: Observations; charting the archive does not require disarming the darts", derivation: extracted}]
+  text: {text_id: bmu2.observation.archive}
+- id: observation.bmu2.ring
+  evidence: [{source: src.bmu2.contracts, anchor: "Quest and fact transitions: Observations; the binding room does not require its encounter resolved", derivation: extracted}]
+  text: {text_id: bmu2.observation.ring}
+- id: observation.bmu2.cistern
+  evidence: [{source: src.bmu2.contracts, anchor: "Quest and fact transitions: Observations; cistern requires its encounter resolved and light", derivation: extracted}]
+  text: {text_id: bmu2.observation.cistern}
+- id: observation.bmu2.castellan
+  evidence: [{source: src.bmu2.contracts, anchor: "Quest and fact transitions: Observations; castellan's hall requires its encounter resolved and light", derivation: extracted}]
+  text: {text_id: bmu2.observation.castellan}
+- id: observation.bmu2.workroom
+  evidence: [{source: src.bmu2.contracts, anchor: "Quest and fact transitions: Observations; workroom requires the castellan encounter resolved and light", derivation: extracted}]
+  text: {text_id: bmu2.observation.workroom}
+flags:
+- id: flag.bmu2.thale_challenge_seen
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Castellan's hall, bmu2.thale.challenge on the first arrival only (greeting)", derivation: adapted}
+  initial: false
+items:
+- id: item.bmu2.ledger
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Documents for the warden: item.bmu2.ledger Ciphered ledger, 2 lb, quest-only, unreadable, not for sale", derivation: extracted}
+  name: {text_id: bmu2.name.ledger}
+  weight_lb: 2
+  kind: quest_bundle
+  sale_value_gp: 0
+- id: item.bmu2.notes
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Documents for the warden: item.bmu2.notes Binding notes, 1 lb, quest-only, unreadable, not for sale", derivation: extracted}
+  name: {text_id: bmu2.name.notes}
+  weight_lb: 1
+  kind: quest_bundle
+  sale_value_gp: 0
+item_sources:
+- id: source.bmu2.ledger
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Documents for the warden: ledger on the archive reading stand, visible from the first lit visit; darkness hides the source listing", derivation: extracted}
+  location: loc.bmu2.archive
+  item: item.bmu2.ledger
+  initially_revealed: true
+  visible_when: {op: carried_light, active: true, minimum_rounds: 0}
+- id: source.bmu2.notes
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Documents for the warden: notes inside the ring, visible from the first lit visit; darkness hides the source listing", derivation: extracted}
+  location: loc.bmu2.ring
+  item: item.bmu2.notes
+  initially_revealed: true
+  visible_when: {op: carried_light, active: true, minimum_rounds: 0}
+rewards:
+- id: reward.bmu2.chart
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: full report 120 gp and reward.bmu2.chart with 2,700 party XP; partial report 40 gp, same event with 800 party XP", derivation: extracted}
+  quest: quest.bmu2.chart
+  variants:
+  - {id: full, gp: 120, party_xp: 2700, quest_status: full}
+  - {id: partial, gp: 40, party_xp: 800, quest_status: partial}
+- id: reward.bmu2.ledger
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: deliver ledger, remove that item, 40 gp, reward.bmu2.ledger with 600 party XP", derivation: extracted}
+  quest: quest.bmu2.ledger
+  consumes_source: source.bmu2.ledger
+  variants:
+  - {id: delivered, gp: 40, party_xp: 600, quest_status: delivered}
+- id: reward.bmu2.notes
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: deliver notes, remove that item, 40 gp, reward.bmu2.notes with 600 party XP", derivation: extracted}
+  quest: quest.bmu2.notes
+  consumes_source: source.bmu2.notes
+  variants:
+  - {id: delivered, gp: 40, party_xp: 600, quest_status: delivered}
+- id: reward.bmu2.hall
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters: encounter.bmu2.hall SRD XP 6x50 + 4x50 = 500; reward.bmu2.hall claimed once on resolution", derivation: extracted}
+  variants:
+  - {id: defeated, gp: 0, party_xp: 500}
+- id: reward.bmu2.cistern
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters: encounter.bmu2.cistern SRD XP 3x200 + 2x50 = 700; reward.bmu2.cistern claimed once on resolution", derivation: extracted}
+  variants:
+  - {id: defeated, gp: 0, party_xp: 700}
+- id: reward.bmu2.ring
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters: encounter.bmu2.ring SRD XP 3x200 = 600; reward.bmu2.ring claimed once on resolution", derivation: extracted}
+  variants:
+  - {id: defeated, gp: 0, party_xp: 600}
+- id: reward.bmu2.castellan
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters: encounter.bmu2.castellan SRD XP 700 + 2x200 + 4x50 = 1,300; reward.bmu2.castellan claimed once on resolution", derivation: extracted}
+  variants:
+  - {id: defeated, gp: 0, party_xp: 1300}
+encounters:
+- id: encounter.bmu2.hall
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: encounter.bmu2.hall positions, all facing south; 15x15, attacking, approach S", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§3 The hall of oaths: six skeletons and four zombies; withdraw or attack (confirmed)", derivation: extracted}
+  location: loc.bmu2.hall
+  width: 15
+  height: 15
+  deployment: attacking
+  approach: S
+  combatants:
+  - {actor: actor.bmu2.skeleton_1, creature: {kind: srd, srd_ref: Skeleton}, x: 3, y: 3, facing: S, recoverable_gear: [shortbow, shortsword]}
+  - {actor: actor.bmu2.skeleton_2, creature: {kind: srd, srd_ref: Skeleton}, x: 5, y: 3, facing: S, recoverable_gear: [shortbow, shortsword]}
+  - {actor: actor.bmu2.skeleton_3, creature: {kind: srd, srd_ref: Skeleton}, x: 7, y: 3, facing: S, recoverable_gear: [shortbow, shortsword]}
+  - {actor: actor.bmu2.skeleton_4, creature: {kind: srd, srd_ref: Skeleton}, x: 9, y: 3, facing: S, recoverable_gear: [shortbow, shortsword]}
+  - {actor: actor.bmu2.skeleton_5, creature: {kind: srd, srd_ref: Skeleton}, x: 11, y: 3, facing: S, recoverable_gear: [shortbow, shortsword]}
+  - {actor: actor.bmu2.skeleton_6, creature: {kind: srd, srd_ref: Skeleton}, x: 7, y: 1, facing: S, recoverable_gear: [shortbow, shortsword]}
+  - {actor: actor.bmu2.zombie_1, creature: {kind: srd, srd_ref: Zombie}, x: 4, y: 6, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.zombie_2, creature: {kind: srd, srd_ref: Zombie}, x: 6, y: 6, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.zombie_3, creature: {kind: srd, srd_ref: Zombie}, x: 8, y: 6, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.zombie_4, creature: {kind: srd, srd_ref: Zombie}, x: 10, y: 6, facing: S, recoverable_gear: []}
+  trigger: explicit_confirmed_action
+  salvage: dead_actors_declared_gear_only
+  reward_event: reward.bmu2.hall
+  reward_variant: defeated
+  recovery: explicit_precombat_campaign_and_party_checkpoint
+  noise_locations: []
+- id: encounter.bmu2.cistern
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: encounter.bmu2.cistern positions, all facing south; 15x15, attacking, approach S", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Containers: forcing the coffer starts encounter.bmu2.cistern in the archive (noise_locations includes loc.bmu2.archive)", derivation: extracted}
+  location: loc.bmu2.cistern
+  width: 15
+  height: 15
+  deployment: attacking
+  approach: S
+  combatants:
+  - {actor: actor.bmu2.ghoul_1, creature: {kind: srd, srd_ref: Ghoul}, x: 4, y: 4, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.ghoul_2, creature: {kind: srd, srd_ref: Ghoul}, x: 7, y: 3, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.ghoul_3, creature: {kind: srd, srd_ref: Ghoul}, x: 10, y: 4, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.zombie_5, creature: {kind: srd, srd_ref: Zombie}, x: 5, y: 6, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.zombie_6, creature: {kind: srd, srd_ref: Zombie}, x: 9, y: 6, facing: S, recoverable_gear: []}
+  trigger: explicit_confirmed_action
+  salvage: dead_actors_declared_gear_only
+  reward_event: reward.bmu2.cistern
+  reward_variant: defeated
+  recovery: explicit_precombat_campaign_and_party_checkpoint
+  noise_locations: [loc.bmu2.archive]
+- id: encounter.bmu2.ring
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: encounter.bmu2.ring positions, all facing south; attack offered only with active carried light", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§5 The binding room: stepping into the ring breaks it and starts the fight (confirmed)", derivation: extracted}
+  location: loc.bmu2.ring
+  width: 15
+  height: 15
+  deployment: attacking
+  approach: S
+  combatants:
+  - {actor: actor.bmu2.specter_1, creature: {kind: srd, srd_ref: Specter}, x: 6, y: 5, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.specter_2, creature: {kind: srd, srd_ref: Specter}, x: 8, y: 5, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.specter_3, creature: {kind: srd, srd_ref: Specter}, x: 7, y: 3, facing: S, recoverable_gear: []}
+  trigger: explicit_confirmed_action
+  salvage: dead_actors_declared_gear_only
+  reward_event: reward.bmu2.ring
+  reward_variant: defeated
+  recovery: explicit_precombat_campaign_and_party_checkpoint
+  noise_locations: []
+- id: encounter.bmu2.castellan
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: encounter.bmu2.castellan positions, all facing south; Wight at (7,2)", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§7 The castellan's hall: withdraw or attack (confirmed); he does not pursue", derivation: extracted}
+  location: loc.bmu2.castellan
+  width: 15
+  height: 15
+  deployment: attacking
+  approach: S
+  combatants:
+  - {actor: actor.bmu2.thale, creature: {kind: srd, srd_ref: Wight}, x: 7, y: 2, facing: S, recoverable_gear: [studded_leather]}
+  - {actor: actor.bmu2.ghoul_4, creature: {kind: srd, srd_ref: Ghoul}, x: 5, y: 4, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.ghoul_5, creature: {kind: srd, srd_ref: Ghoul}, x: 9, y: 4, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.zombie_7, creature: {kind: srd, srd_ref: Zombie}, x: 4, y: 6, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.zombie_8, creature: {kind: srd, srd_ref: Zombie}, x: 6, y: 6, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.zombie_9, creature: {kind: srd, srd_ref: Zombie}, x: 8, y: 6, facing: S, recoverable_gear: []}
+  - {actor: actor.bmu2.zombie_10, creature: {kind: srd, srd_ref: Zombie}, x: 10, y: 6, facing: S, recoverable_gear: []}
+  trigger: explicit_confirmed_action
+  salvage: dead_actors_declared_gear_only
+  reward_event: reward.bmu2.castellan
+  reward_variant: defeated
+  recovery: explicit_precombat_campaign_and_party_checkpoint
+  noise_locations: []
+traps:
+- id: trap.bmu2.darts
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "The dart passage: trap.bmu2.darts, SRD 5.2 Gameplay Toolbox, Traps, Poisoned Darts; access route_ends", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§4 The archive and the dart passage", derivation: extracted}
+  srd_trap: Poisoned Darts
+  name: {text_id: bmu2.name.darts}
+  location: loc.bmu2.hall
+  access: route_ends
+  trigger: {kind: route, route: route.bmu2.hall_archive}
+  targets: all_living_heroes
+  save: {ability: dexterity, dc: 13}
+  damage:
+    dice: 1
+    die: 6
+    damage_type: poison
+    count: {dice: 1, die: 3}
+  on_success: no_damage
+  condition: null
+  reset: rearm_until
+  max_triggers: 3
+  exhausted_message: {text_id: bmu2.darts.empty}
+  discovery:
+    skill: perception
+    policy: each_eligible_living_hero_best_total_repeatable
+    requires_light: true
+    tiers:
+    - {id: darts_holes, minimum_total: 15}
+    - {id: darts_plate, minimum_total: 15}
+  disarm:
+  - {id: wedge_plate, method: consume_item, requires_tier: darts_plate, item: iron_spikes, quantity: 1}
+  - {id: plug_holes, method: no_item, requires_tier: darts_holes}
+  warning:
+    tier: darts_plate
+    text: {text_id: bmu2.warning.darts_cross}
+  trigger_message: {text_id: bmu2.darts.fire}
+  adaptation: >-
+    SRD 5.2 Gameplay Toolbox, Traps, Poisoned Darts (deadly, levels 1-4) on the
+    hall-archive passage. Exploration adaptation: the whole party crosses the
+    passage together, in the darts' path, as one activation; each crossing in
+    either direction while armed fires the trap. Every living hero makes the DC 13
+    Dexterity save; the number of darts (1d3) and each dart's 1d6 Poison damage
+    are rolled once per firing and applied to every hero who fails; a success takes
+    no damage and there is no condition. The trap resets after each firing until
+    it has fired three times (persistent firing count), then it is inert. The
+    SRD's two DC 15 Search actions (walls, then floor) are merged into one
+    repeatable one-minute search that needs light, in which every eligible living
+    hero rolls Wisdom (Perception) and a best total of 15 or more finds both the
+    dart holes and the plate; the best discovery is kept. Wedging the found plate
+    uses one spike from a carried Iron Spikes bundle (one minute, no roll).
+    Plugging the found holes with cloth and grit needs no roll and no item and
+    takes an authored ten minutes (the SRD gives no time). Search and both disarms
+    are offered at both ends of the route because the archive is a dead end. The
+    crossing warning and confirmation apply only while the plate is found and the
+    trap is armed. No XP.
+containers:
+- id: container.bmu2.coffer
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Containers: container.bmu2.coffer, archive, iron, SRD Lock DC 15, no trap, needs light; 90 gp and one potion_of_healing", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§4 Coffer", derivation: extracted}
+  location: loc.bmu2.archive
+  name: {text_id: bmu2.name.coffer}
+  lock: {tool: thieves_tools, ability: dexterity, skill: sleight_of_hand, dc: 15}
+  requires_light: true
+  trap: null
+  force:
+    method: no_roll
+    adaptation: >-
+      Exploration abstraction of SRD 5.2 Rules Glossary, Breaking Objects, as on
+      level one: ten minutes, no roll, any living party. The noise is previewed
+      with bmu2.warning.force_coffer only while encounter.bmu2.cistern is
+      unresolved; on commit that encounter starts in the archive with the same
+      actors and deployment, after a precombat checkpoint taken before the
+      forcing commit.
+    noise:
+      encounter: encounter.bmu2.cistern
+      warning: {text_id: bmu2.warning.force_coffer}
+  contents:
+    gp: 90
+    items: [potion_of_healing]
+  contents_policy: take_action
+- id: container.bmu2.chest
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Containers: container.bmu2.chest, workroom, iron-bound, SRD Lock, no trap, needs light, no noise; 160 gp and two potion_of_healing", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§8 Chest", derivation: extracted}
+  location: loc.bmu2.workroom
+  name: {text_id: bmu2.name.chest}
+  lock: {tool: thieves_tools, ability: dexterity, skill: sleight_of_hand, dc: 15}
+  requires_light: true
+  trap: null
+  force:
+    method: no_roll
+    adaptation: >-
+      Exploration abstraction of SRD 5.2 Rules Glossary, Breaking Objects, as on
+      level one: ten minutes, no roll, any living party. No noise consequence;
+      nothing unresolved can hear it.
+    noise: null
+  contents:
+    gp: 160
+    items: [potion_of_healing, potion_of_healing]
+  contents_policy: take_action
+imported_descriptions:
+- id: description.bmu2.chapel_unsealed
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Cross-package extensions: imported description variant for loc.bmu.chapel, bmu2.chapel.unsealed while fact.bmu2.admitted holds", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§1: after admission the chapel shows its broken seal and the elven sentries", derivation: extracted}
+  location: loc.bmu.chapel
+  variants:
+  - when: {op: campaign_fact, fact: fact.bmu2.admitted, value: true}
+    text: {text_id: bmu2.chapel.unsealed}
+actions:
+# Castle gate (imported location), Warden Ilvaren Sael (imported actor)
+- id: action.bmu2.ask_seal
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: ask about the seal (chart offered; dialogue bmu2.ilvaren.offer)", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Gate, offer condition met, chart unavailable", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  label: {text_id: bmu2.choice.ask_seal}
+  requires:
+    op: all
+    conditions:
+    - {op: quest_status, quest: quest.bmu.chart, states: [full, partial]}
+    - {op: facts, facts: [observation.bmu.chapel], minimum: 1, maximum: 1}
+    - {op: quest_status, quest: quest.bmu2.chart, states: [unavailable]}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: transition_quest, quest: quest.bmu2.chart, from_states: [unavailable], to_state: offered}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.ilvaren.offer}
+- id: action.bmu2.accept_commission
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: accept commission (chart active; set fact.bmu2.admitted)", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Accept shows bmu2.ilvaren.warning_novice first when any living hero is below level 3, then bmu2.ilvaren.accepted", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  label: {text_id: bmu2.choice.accept_commission}
+  requires: {op: quest_status, quest: quest.bmu2.chart, states: [offered]}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: transition_quest, quest: quest.bmu2.chart, from_states: [offered], to_state: active}
+      - {op: set_campaign_fact, fact: fact.bmu2.admitted}
+      messages:
+      - when: {op: party_level_below, level: 3}
+        text: {text_id: bmu2.ilvaren.warning_novice}
+      - when: {op: always}
+        text: {text_id: bmu2.ilvaren.accepted}
+- id: action.bmu2.leave_offered
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Gate, chart offered, accept / leave; Leave never refuses", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  label: {text_id: bmu2.choice.leave}
+  requires: {op: quest_status, quest: quest.bmu2.chart, states: [offered]}
+  duration_rounds: 0
+  navigation: {kind: dismiss}
+  resolution:
+    kind: fixed
+    result: {}
+- id: action.bmu2.report_full
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: full report (seven observations; full; 120 gp; reward.bmu2.chart 2,700 party XP)", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Settlement, bmu2.ilvaren.full then bmu2.ilvaren.rubble if the workroom was charted, then bmu2.ending.*", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  label: {text_id: bmu2.choice.report_full}
+  requires:
+    op: all
+    conditions:
+    - {op: quest_status, quest: quest.bmu2.chart, states: [active]}
+    - {op: facts, facts: [observation.bmu2.descent, observation.bmu2.hall, observation.bmu2.archive, observation.bmu2.ring, observation.bmu2.cistern, observation.bmu2.castellan, observation.bmu2.workroom], minimum: 7, maximum: 7}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: transition_quest, quest: quest.bmu2.chart, from_states: [active], to_state: full}
+      - {op: claim_reward, event: reward.bmu2.chart, variant: full}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.ilvaren.full}
+      - when: {op: facts, facts: [observation.bmu2.workroom], minimum: 1, maximum: 1}
+        text: {text_id: bmu2.ilvaren.rubble}
+      - when: {op: always}
+        text: {text_id: bmu2.ending.full}
+- id: action.bmu2.report_partial
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: partial report (one to six observations; confirm; partial; 40 gp; same event with 800 party XP)", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§9: with one to six, a partial report, 40 gp, confirmed as final; rubble line when the workroom was charted", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  label: {text_id: bmu2.choice.report_partial}
+  confirmation: {text_id: bmu2.warning.partial}
+  requires:
+    op: all
+    conditions:
+    - {op: quest_status, quest: quest.bmu2.chart, states: [active]}
+    - {op: facts, facts: [observation.bmu2.descent, observation.bmu2.hall, observation.bmu2.archive, observation.bmu2.ring, observation.bmu2.cistern, observation.bmu2.castellan, observation.bmu2.workroom], minimum: 1, maximum: 6}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: transition_quest, quest: quest.bmu2.chart, from_states: [active], to_state: partial}
+      - {op: claim_reward, event: reward.bmu2.chart, variant: partial}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.ilvaren.partial}
+      - when: {op: facts, facts: [observation.bmu2.workroom], minimum: 1, maximum: 1}
+        text: {text_id: bmu2.ilvaren.rubble}
+      - when: {op: always}
+        text: {text_id: bmu2.ending.partial}
+- id: action.bmu2.abandon
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: abandon (zero observations; confirm; abandoned; nothing paid)", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  label: {text_id: bmu2.choice.abandon}
+  confirmation: {text_id: bmu2.warning.abandon}
+  requires:
+    op: all
+    conditions:
+    - {op: quest_status, quest: quest.bmu2.chart, states: [active]}
+    - {op: facts, facts: [observation.bmu2.descent, observation.bmu2.hall, observation.bmu2.archive, observation.bmu2.ring, observation.bmu2.cistern, observation.bmu2.castellan, observation.bmu2.workroom], minimum: 0, maximum: 0}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: transition_quest, quest: quest.bmu2.chart, from_states: [active], to_state: abandoned}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.ilvaren.abandoned}
+      - when: {op: always}
+        text: {text_id: bmu2.ending.abandoned}
+- id: action.bmu2.leave_active
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Gate, chart active, report options, deliveries, leave", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  label: {text_id: bmu2.choice.leave}
+  requires: {op: quest_status, quest: quest.bmu2.chart, states: [active]}
+  duration_rounds: 0
+  navigation: {kind: dismiss}
+  resolution:
+    kind: fixed
+    result: {}
+- id: action.bmu2.ask_lower
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Gate, chart settled, bmu2.ilvaren.repeat via bmu2.choice.ask_lower", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  label: {text_id: bmu2.choice.ask_lower}
+  requires: {op: quest_status, quest: quest.bmu2.chart, states: [full, partial, abandoned]}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects: []
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.ilvaren.repeat}
+- id: action.bmu2.deliver_ledger
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: deliver ledger (ledger active; actually carried; remove item; delivered; 40 gp; reward.bmu2.ledger 600 party XP)", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§9: delivery independent of the chart and the other writing, before or after the report", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  label: {text_id: bmu2.choice.deliver_ledger}
+  requires:
+    op: all
+    conditions:
+    - {op: quest_status, quest: quest.bmu2.ledger, states: [active]}
+    - {op: source_state, source: source.bmu2.ledger, state: carried}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: consume_source, source: source.bmu2.ledger}
+      - {op: transition_quest, quest: quest.bmu2.ledger, from_states: [active], to_state: delivered}
+      - {op: claim_reward, event: reward.bmu2.ledger, variant: delivered}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.ilvaren.ledger}
+- id: action.bmu2.deliver_notes
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: deliver notes (notes active; actually carried; remove item; delivered; 40 gp; reward.bmu2.notes 600 party XP)", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§9: delivery independent of the chart and the other writing, before or after the report", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  label: {text_id: bmu2.choice.deliver_notes}
+  requires:
+    op: all
+    conditions:
+    - {op: quest_status, quest: quest.bmu2.notes, states: [active]}
+    - {op: source_state, source: source.bmu2.notes, state: carried}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: consume_source, source: source.bmu2.notes}
+      - {op: transition_quest, quest: quest.bmu2.notes, from_states: [active], to_state: delivered}
+      - {op: claim_reward, event: reward.bmu2.notes, variant: delivered}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.ilvaren.notes}
+# Broken stair
+- id: action.bmu2.chart_descent
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: chart room (1 minute first time); the descent needs no light", derivation: extracted}
+  location: loc.bmu2.descent
+  label: {text_id: bmu2.choice.chart}
+  once: true
+  requires: {op: facts, facts: [observation.bmu2.descent], minimum: 0, maximum: 0}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: learn, fact: observation.bmu2.descent}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.observation.descent}
+# Hall of oaths
+- id: action.bmu2.attack_hall
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: no encounter starts on arrival; each needs a confirmed attack", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§3: the party may withdraw or attack (confirmed)", derivation: extracted}
+  location: loc.bmu2.hall
+  label: {text_id: bmu2.choice.attack_hall}
+  confirmation: {text_id: bmu2.warning.attack_hall}
+  requires: {op: encounter_status, encounter: encounter.bmu2.hall, state: unresolved}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: start_encounter, encounter: encounter.bmu2.hall}
+- id: action.bmu2.withdraw_hall
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: pre-combat withdrawal is always available; Scene: Hall attack/withdraw", derivation: adapted}
+  location: loc.bmu2.hall
+  label: {text_id: bmu2.choice.withdraw}
+  requires: {op: encounter_status, encounter: encounter.bmu2.hall, state: unresolved}
+  duration_rounds: 0
+  navigation: {kind: dismiss}
+  resolution:
+    kind: fixed
+    result: {}
+- id: action.bmu2.hall_resolved
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: reward.bmu2.hall claimed once on resolution; no peaceful or departed resolution", derivation: extracted}
+  location: loc.bmu2.hall
+  label: {text_id: bmu2.choice.attack_hall}
+  trigger: combat_resolved
+  encounter: encounter.bmu2.hall
+  requires: {op: always}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: resolve_encounter, encounter: encounter.bmu2.hall, method: combat}
+- id: action.bmu2.chart_hall
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: room chart rules, the hall requires its encounter resolved and carried light", derivation: extracted}
+  location: loc.bmu2.hall
+  label: {text_id: bmu2.choice.chart}
+  once: true
+  requires:
+    op: all
+    conditions:
+    - {op: encounter_status, encounter: encounter.bmu2.hall, state: combat}
+    - {op: carried_light, active: true, minimum_rounds: 10}
+    - {op: facts, facts: [observation.bmu2.hall], minimum: 0, maximum: 0}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: learn, fact: observation.bmu2.hall}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.observation.hall}
+- id: action.bmu2.search_darts_hall
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "The dart passage: Search, 1 minute, needs light, repeatable; route_ends access at the hall", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§4: Search the passage (1 minute, repeatable, needs light, from either end)", derivation: extracted}
+  location: loc.bmu2.hall
+  label: {text_id: bmu2.choice.search_passage_hall}
+  requires:
+    op: all
+    conditions:
+    - {op: encounter_status, encounter: encounter.bmu2.hall, state: combat}
+    - {op: carried_light, active: true, minimum_rounds: 10}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: search_trap, trap: trap.bmu2.darts}
+      messages:
+      - when: {op: trap_found, trap: trap.bmu2.darts, tier: darts_plate, value: false}
+        text: {text_id: bmu2.search.nothing}
+      - when: {op: trap_found, trap: trap.bmu2.darts, tier: darts_plate, value: true}
+        text: {text_id: bmu2.search.found}
+- id: action.bmu2.wedge_darts_hall
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "The dart passage: Wedge the plate, 1 minute, plate found, light, one spike from a carried Iron Spikes bundle", derivation: extracted}
+  location: loc.bmu2.hall
+  label: {text_id: bmu2.choice.wedge_darts_hall}
+  requires:
+    op: all
+    conditions:
+    - {op: encounter_status, encounter: encounter.bmu2.hall, state: combat}
+    - {op: carried_light, active: true, minimum_rounds: 10}
+    - {op: trap_found, trap: trap.bmu2.darts, tier: darts_plate, value: true}
+    - {op: trap_armed, trap: trap.bmu2.darts, value: true}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: disarm_trap, trap: trap.bmu2.darts, method: wedge_plate}
+      messages:
+      - when: {op: trap_status, trap: trap.bmu2.darts, state: disarmed}
+        text: {text_id: bmu2.darts.wedged}
+- id: action.bmu2.plug_darts_hall
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "The dart passage: Plug the holes, 10 minutes (authored), holes found, light, no roll and no item", derivation: extracted}
+  location: loc.bmu2.hall
+  label: {text_id: bmu2.choice.plug_darts_hall}
+  requires:
+    op: all
+    conditions:
+    - {op: encounter_status, encounter: encounter.bmu2.hall, state: combat}
+    - {op: carried_light, active: true, minimum_rounds: 100}
+    - {op: trap_found, trap: trap.bmu2.darts, tier: darts_holes, value: true}
+    - {op: trap_armed, trap: trap.bmu2.darts, value: true}
+  duration_rounds: 100
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: disarm_trap, trap: trap.bmu2.darts, method: plug_holes}
+      messages:
+      - when: {op: trap_status, trap: trap.bmu2.darts, state: disarmed}
+        text: {text_id: bmu2.darts.plugged}
+# Archive
+- id: action.bmu2.chart_archive
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: room chart rules, archive needs carried light; charting it does not require disarming the darts", derivation: extracted}
+  location: loc.bmu2.archive
+  label: {text_id: bmu2.choice.chart}
+  once: true
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 10}
+    - {op: facts, facts: [observation.bmu2.archive], minimum: 0, maximum: 0}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: learn, fact: observation.bmu2.archive}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.observation.archive}
+- id: action.bmu2.search_darts_archive
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "The dart passage: access route_ends, search offered at the archive; both-side review", derivation: extracted}
+  location: loc.bmu2.archive
+  label: {text_id: bmu2.choice.search_passage_archive}
+  requires: {op: carried_light, active: true, minimum_rounds: 10}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: search_trap, trap: trap.bmu2.darts}
+      messages:
+      - when: {op: trap_found, trap: trap.bmu2.darts, tier: darts_plate, value: false}
+        text: {text_id: bmu2.search.nothing}
+      - when: {op: trap_found, trap: trap.bmu2.darts, tier: darts_plate, value: true}
+        text: {text_id: bmu2.search.found}
+- id: action.bmu2.wedge_darts_archive
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "The dart passage: access route_ends, wedge offered at the archive", derivation: extracted}
+  location: loc.bmu2.archive
+  label: {text_id: bmu2.choice.wedge_darts_archive}
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 10}
+    - {op: trap_found, trap: trap.bmu2.darts, tier: darts_plate, value: true}
+    - {op: trap_armed, trap: trap.bmu2.darts, value: true}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: disarm_trap, trap: trap.bmu2.darts, method: wedge_plate}
+      messages:
+      - when: {op: trap_status, trap: trap.bmu2.darts, state: disarmed}
+        text: {text_id: bmu2.darts.wedged}
+- id: action.bmu2.plug_darts_archive
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "The dart passage: access route_ends, plug offered at the archive", derivation: extracted}
+  location: loc.bmu2.archive
+  label: {text_id: bmu2.choice.plug_darts_archive}
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 100}
+    - {op: trap_found, trap: trap.bmu2.darts, tier: darts_holes, value: true}
+    - {op: trap_armed, trap: trap.bmu2.darts, value: true}
+  duration_rounds: 100
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: disarm_trap, trap: trap.bmu2.darts, method: plug_holes}
+      messages:
+      - when: {op: trap_status, trap: trap.bmu2.darts, state: disarmed}
+        text: {text_id: bmu2.darts.plugged}
+- id: action.bmu2.take_ledger
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: take ledger (admitted; light; ledger on the stand; capacity; ledger active if unavailable)", derivation: extracted}
+  - {source: src.bmu2.contracts, anchor: "Documents for the warden: activating a delivery request on pickup", derivation: extracted}
+  location: loc.bmu2.archive
+  label: {text_id: bmu2.choice.take_ledger}
+  requires:
+    op: all
+    conditions:
+    - {op: campaign_fact, fact: fact.bmu2.admitted, value: true}
+    - {op: carried_light, active: true, minimum_rounds: 0}
+    - {op: source_state, source: source.bmu2.ledger, state: available}
+    - {op: quest_status, quest: quest.bmu2.ledger, states: [unavailable]}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: take_source, source: source.bmu2.ledger}
+      - {op: transition_quest, quest: quest.bmu2.ledger, from_states: [unavailable], to_state: active}
+- id: action.bmu2.retake_ledger
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Documents for the warden: source ownership, overflow and transfer follow level one's papers", derivation: adapted}
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: take ledger (item to that hero)", derivation: extracted}
+  location: loc.bmu2.archive
+  label: {text_id: bmu2.choice.take_ledger}
+  requires:
+    op: all
+    conditions:
+    - {op: campaign_fact, fact: fact.bmu2.admitted, value: true}
+    - {op: carried_light, active: true, minimum_rounds: 0}
+    - {op: source_state, source: source.bmu2.ledger, state: available}
+    - {op: quest_status, quest: quest.bmu2.ledger, states: [active]}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: take_source, source: source.bmu2.ledger}
+- id: action.bmu2.pick_coffer
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Containers: coffer pick lock, 1 minute, repeatable, one selected hero carrying Thieves' Tools; needs light", derivation: extracted}
+  location: loc.bmu2.archive
+  label: {text_id: bmu2.choice.pick_coffer}
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 10}
+    - {op: container_open, container: container.bmu2.coffer, value: false}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: pick_lock, container: container.bmu2.coffer}
+      messages:
+      - when: {op: container_open, container: container.bmu2.coffer, value: true}
+        text: {text_id: bmu2.coffer.picked}
+      - when: {op: container_open, container: container.bmu2.coffer, value: false}
+        text: {text_id: bmu2.coffer.pick_failed}
+- id: action.bmu2.force_coffer
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Containers: coffer force open, 10 minutes, no roll, any living party; noise previewed while encounter.bmu2.cistern is unresolved", derivation: extracted}
+  location: loc.bmu2.archive
+  label: {text_id: bmu2.choice.force_coffer}
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 100}
+    - {op: container_open, container: container.bmu2.coffer, value: false}
+  duration_rounds: 100
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: force_container, container: container.bmu2.coffer}
+      messages:
+      - when: {op: container_open, container: container.bmu2.coffer, value: true}
+        text: {text_id: bmu2.coffer.forced}
+# Binding room
+- id: action.bmu2.chart_ring
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: the binding room does not require its encounter resolved; needs carried light", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§5: the room can be charted from the threshold with light, without fighting", derivation: extracted}
+  location: loc.bmu2.ring
+  label: {text_id: bmu2.choice.chart}
+  once: true
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 10}
+    - {op: facts, facts: [observation.bmu2.ring], minimum: 0, maximum: 0}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: learn, fact: observation.bmu2.ring}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.observation.ring}
+- id: action.bmu2.attack_ring
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: the binding room's attack is offered only with active carried light", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§5: stepping into the ring breaks it and starts the fight (confirmed); not offered in the dark", derivation: extracted}
+  location: loc.bmu2.ring
+  label: {text_id: bmu2.choice.attack_ring}
+  confirmation: {text_id: bmu2.warning.attack_ring}
+  requires:
+    op: all
+    conditions:
+    - {op: encounter_status, encounter: encounter.bmu2.ring, state: unresolved}
+    - {op: carried_light, active: true, minimum_rounds: 0}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: start_encounter, encounter: encounter.bmu2.ring}
+- id: action.bmu2.withdraw_ring
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: pre-combat withdrawal is always available", derivation: adapted}
+  - {source: src.bmu2.catalog, anchor: "bmu2.ring.bound context: offers chart, attack (confirmed) and leave", derivation: adapted}
+  location: loc.bmu2.ring
+  label: {text_id: bmu2.choice.withdraw}
+  requires: {op: encounter_status, encounter: encounter.bmu2.ring, state: unresolved}
+  duration_rounds: 0
+  navigation: {kind: dismiss}
+  resolution:
+    kind: fixed
+    result: {}
+- id: action.bmu2.ring_resolved
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: reward.bmu2.ring claimed once on resolution", derivation: extracted}
+  location: loc.bmu2.ring
+  label: {text_id: bmu2.choice.attack_ring}
+  trigger: combat_resolved
+  encounter: encounter.bmu2.ring
+  requires: {op: always}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: resolve_encounter, encounter: encounter.bmu2.ring, method: combat}
+- id: action.bmu2.take_notes
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: take notes (admitted; light; encounter.bmu2.ring resolved; notes in the ring; capacity; notes active if unavailable)", derivation: extracted}
+  location: loc.bmu2.ring
+  label: {text_id: bmu2.choice.take_notes}
+  requires:
+    op: all
+    conditions:
+    - {op: campaign_fact, fact: fact.bmu2.admitted, value: true}
+    - {op: carried_light, active: true, minimum_rounds: 0}
+    - {op: encounter_status, encounter: encounter.bmu2.ring, state: combat}
+    - {op: source_state, source: source.bmu2.notes, state: available}
+    - {op: quest_status, quest: quest.bmu2.notes, states: [unavailable]}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: take_source, source: source.bmu2.notes}
+      - {op: transition_quest, quest: quest.bmu2.notes, from_states: [unavailable], to_state: active}
+- id: action.bmu2.retake_notes
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Documents for the warden: source ownership, overflow and transfer follow level one's papers", derivation: adapted}
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: take notes (item to that hero)", derivation: extracted}
+  location: loc.bmu2.ring
+  label: {text_id: bmu2.choice.take_notes}
+  requires:
+    op: all
+    conditions:
+    - {op: campaign_fact, fact: fact.bmu2.admitted, value: true}
+    - {op: carried_light, active: true, minimum_rounds: 0}
+    - {op: encounter_status, encounter: encounter.bmu2.ring, state: combat}
+    - {op: source_state, source: source.bmu2.notes, state: available}
+    - {op: quest_status, quest: quest.bmu2.notes, states: [active]}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: take_source, source: source.bmu2.notes}
+# Cistern
+- id: action.bmu2.attack_cistern
+  evidence:
+  - {source: src.bmu2.manuscript, anchor: "§6: the fight starts only when the party attacks (confirmed)", derivation: extracted}
+  location: loc.bmu2.cistern
+  label: {text_id: bmu2.choice.attack_cistern}
+  confirmation: {text_id: bmu2.warning.attack_cistern}
+  requires: {op: encounter_status, encounter: encounter.bmu2.cistern, state: unresolved}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: start_encounter, encounter: encounter.bmu2.cistern}
+- id: action.bmu2.withdraw_cistern
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: pre-combat withdrawal is always available; undead do not pursue", derivation: adapted}
+  location: loc.bmu2.cistern
+  label: {text_id: bmu2.choice.withdraw}
+  requires: {op: encounter_status, encounter: encounter.bmu2.cistern, state: unresolved}
+  duration_rounds: 0
+  navigation: {kind: dismiss}
+  resolution:
+    kind: fixed
+    result: {}
+- id: action.bmu2.cistern_resolved
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: reward.bmu2.cistern claimed once on resolution", derivation: extracted}
+  location: loc.bmu2.cistern
+  label: {text_id: bmu2.choice.attack_cistern}
+  trigger: combat_resolved
+  encounter: encounter.bmu2.cistern
+  requires: {op: always}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: resolve_encounter, encounter: encounter.bmu2.cistern, method: combat}
+- id: action.bmu2.chart_cistern
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: room chart rules, the cistern requires its encounter resolved and carried light", derivation: extracted}
+  location: loc.bmu2.cistern
+  label: {text_id: bmu2.choice.chart}
+  once: true
+  requires:
+    op: all
+    conditions:
+    - {op: encounter_status, encounter: encounter.bmu2.cistern, state: combat}
+    - {op: carried_light, active: true, minimum_rounds: 10}
+    - {op: facts, facts: [observation.bmu2.cistern], minimum: 0, maximum: 0}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: learn, fact: observation.bmu2.cistern}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.observation.cistern}
+# Castellan's hall
+- id: action.bmu2.attack_castellan
+  evidence:
+  - {source: src.bmu2.manuscript, anchor: "§7: the party may withdraw or attack (confirmed); he does not pursue", derivation: extracted}
+  location: loc.bmu2.castellan
+  label: {text_id: bmu2.choice.attack_castellan}
+  confirmation: {text_id: bmu2.warning.attack_castellan}
+  requires: {op: encounter_status, encounter: encounter.bmu2.castellan, state: unresolved}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: start_encounter, encounter: encounter.bmu2.castellan}
+- id: action.bmu2.withdraw_castellan
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Castellan's hall attack/withdraw", derivation: adapted}
+  location: loc.bmu2.castellan
+  label: {text_id: bmu2.choice.withdraw}
+  requires: {op: encounter_status, encounter: encounter.bmu2.castellan, state: unresolved}
+  duration_rounds: 0
+  navigation: {kind: dismiss}
+  resolution:
+    kind: fixed
+    result: {}
+- id: action.bmu2.castellan_resolved
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Encounters and exact rules: reward.bmu2.castellan claimed once on resolution", derivation: extracted}
+  location: loc.bmu2.castellan
+  label: {text_id: bmu2.choice.attack_castellan}
+  trigger: combat_resolved
+  encounter: encounter.bmu2.castellan
+  requires: {op: always}
+  duration_rounds: 0
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: resolve_encounter, encounter: encounter.bmu2.castellan, method: combat}
+- id: action.bmu2.chart_castellan
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: room chart rules, the castellan's hall requires its encounter resolved and carried light", derivation: extracted}
+  location: loc.bmu2.castellan
+  label: {text_id: bmu2.choice.chart}
+  once: true
+  requires:
+    op: all
+    conditions:
+    - {op: encounter_status, encounter: encounter.bmu2.castellan, state: combat}
+    - {op: carried_light, active: true, minimum_rounds: 10}
+    - {op: facts, facts: [observation.bmu2.castellan], minimum: 0, maximum: 0}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: learn, fact: observation.bmu2.castellan}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.observation.castellan}
+# Workroom
+- id: action.bmu2.chart_workroom
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Quest and fact transitions: room chart rules, the workroom requires the castellan encounter resolved and carried light", derivation: extracted}
+  location: loc.bmu2.workroom
+  label: {text_id: bmu2.choice.chart}
+  once: true
+  requires:
+    op: all
+    conditions:
+    - {op: encounter_status, encounter: encounter.bmu2.castellan, state: combat}
+    - {op: carried_light, active: true, minimum_rounds: 10}
+    - {op: facts, facts: [observation.bmu2.workroom], minimum: 0, maximum: 0}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: learn, fact: observation.bmu2.workroom}
+      messages:
+      - when: {op: always}
+        text: {text_id: bmu2.observation.workroom}
+- id: action.bmu2.pick_chest
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Containers: chest pick lock as the coffer (1 minute, repeatable, Thieves' Tools); needs light", derivation: extracted}
+  location: loc.bmu2.workroom
+  label: {text_id: bmu2.choice.pick_chest}
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 10}
+    - {op: container_open, container: container.bmu2.chest, value: false}
+  duration_rounds: 10
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: pick_lock, container: container.bmu2.chest}
+      messages:
+      - when: {op: container_open, container: container.bmu2.chest, value: true}
+        text: {text_id: bmu2.chest.picked}
+      - when: {op: container_open, container: container.bmu2.chest, value: false}
+        text: {text_id: bmu2.chest.pick_failed}
+- id: action.bmu2.force_chest
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Containers: chest force open, 10 minutes, no roll, no noise consequence", derivation: extracted}
+  location: loc.bmu2.workroom
+  label: {text_id: bmu2.choice.force_chest}
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 100}
+    - {op: container_open, container: container.bmu2.chest, value: false}
+  duration_rounds: 100
+  resolution:
+    kind: fixed
+    result:
+      effects:
+      - {op: force_container, container: container.bmu2.chest}
+      messages:
+      - when: {op: container_open, container: container.bmu2.chest, value: true}
+        text: {text_id: bmu2.chest.forced}
+scenes:
+# Castle gate (imported location), speaker the imported warden
+- id: scene.bmu2.gate_offer
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Gate, offer condition met, chart unavailable, bmu2.choice.ask_seal appended to the gate's choices", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  requires:
+    op: all
+    conditions:
+    - {op: quest_status, quest: quest.bmu.chart, states: [full, partial]}
+    - {op: facts, facts: [observation.bmu.chapel], minimum: 1, maximum: 1}
+    - {op: quest_status, quest: quest.bmu2.chart, states: [unavailable]}
+  actions: [action.bmu2.ask_seal]
+- id: scene.bmu2.gate_offered
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Gate, chart offered, bmu2.choice.accept_commission / leave", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  requires: {op: quest_status, quest: quest.bmu2.chart, states: [offered]}
+  actions: [action.bmu2.accept_commission, action.bmu2.leave_offered]
+- id: scene.bmu2.gate_active
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Gate, chart active, report options (mutually exclusive by observation count), leave", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  requires: {op: quest_status, quest: quest.bmu2.chart, states: [active]}
+  actions: [action.bmu2.report_full, action.bmu2.report_partial, action.bmu2.abandon, action.bmu2.leave_active]
+- id: scene.bmu2.gate_settled
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Gate, chart settled, bmu2.ilvaren.repeat via bmu2.choice.ask_lower", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  requires: {op: quest_status, quest: quest.bmu2.chart, states: [full, partial, abandoned]}
+  actions: [action.bmu2.ask_lower]
+- id: scene.bmu2.gate_deliveries
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: deliver ledger/notes when carried, while still active, in any chart state", derivation: extracted}
+  location: loc.bmu.gate
+  speaker: actor.bmu.ilvaren
+  requires:
+    op: any
+    conditions:
+    - {op: quest_status, quest: quest.bmu2.ledger, states: [active]}
+    - {op: quest_status, quest: quest.bmu2.notes, states: [active]}
+  actions: [action.bmu2.deliver_ledger, action.bmu2.deliver_notes]
+# Lower works rooms
+- id: scene.bmu2.descent
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Descent, bmu2.descent.description; chart", derivation: extracted}
+  location: loc.bmu2.descent
+  requires: {op: always}
+  actions: [action.bmu2.chart_descent]
+- id: scene.bmu2.hall_guarded
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Hall, bmu2.hall.guarded (attack/withdraw)", derivation: extracted}
+  location: loc.bmu2.hall
+  requires: {op: encounter_status, encounter: encounter.bmu2.hall, state: unresolved}
+  actions: [action.bmu2.attack_hall, action.bmu2.withdraw_hall]
+- id: scene.bmu2.hall_cleared
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Hall, bmu2.hall.cleared; Short Rest and chart after resolution; Hall, dart actions with the hall-side labels per trap state", derivation: extracted}
+  location: loc.bmu2.hall
+  requires: {op: encounter_status, encounter: encounter.bmu2.hall, state: combat}
+  actions: [action.bmu2.chart_hall, action.bmu2.search_darts_hall, action.bmu2.wedge_darts_hall, action.bmu2.plug_darts_hall]
+- id: scene.bmu2.archive
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Archive, coffer, dart and chart actions per state", derivation: extracted}
+  location: loc.bmu2.archive
+  requires: {op: always}
+  actions: [action.bmu2.chart_archive, action.bmu2.search_darts_archive, action.bmu2.wedge_darts_archive, action.bmu2.plug_darts_archive, action.bmu2.pick_coffer, action.bmu2.force_coffer]
+- id: scene.bmu2.archive_ledger
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Archive, bmu2.ledger.found while uncollected", derivation: extracted}
+  - {source: src.bmu2.catalog, anchor: "bmu2.ledger.found context: archive with light while the ledger is on the stand", derivation: extracted}
+  location: loc.bmu2.archive
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 0}
+    - {op: source_state, source: source.bmu2.ledger, state: available}
+  paragraphs:
+  - {text_id: bmu2.ledger.found}
+  actions: [action.bmu2.take_ledger, action.bmu2.retake_ledger]
+- id: scene.bmu2.archive_coffer_contents
+  evidence:
+  - {source: src.bmu2.catalog, anchor: "bmu2.coffer.contents context: coffer open with light, contents not yet collected", derivation: extracted}
+  location: loc.bmu2.archive
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 0}
+    - {op: container_open, container: container.bmu2.coffer, value: true}
+    - {op: container_taken, container: container.bmu2.coffer, value: false}
+  paragraphs:
+  - {text_id: bmu2.coffer.contents}
+- id: scene.bmu2.ring
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Binding room, attack (lit only), chart", derivation: extracted}
+  location: loc.bmu2.ring
+  requires: {op: always}
+  actions: [action.bmu2.chart_ring, action.bmu2.attack_ring, action.bmu2.withdraw_ring]
+- id: scene.bmu2.ring_notes
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Binding room, bmu2.notes.found while uncollected (lit); take notes", derivation: extracted}
+  location: loc.bmu2.ring
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 0}
+    - {op: source_state, source: source.bmu2.notes, state: available}
+  paragraphs:
+  - {text_id: bmu2.notes.found}
+  actions: [action.bmu2.take_notes, action.bmu2.retake_notes]
+- id: scene.bmu2.cistern_guarded
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Cistern, bmu2.cistern.guarded", derivation: extracted}
+  location: loc.bmu2.cistern
+  requires: {op: encounter_status, encounter: encounter.bmu2.cistern, state: unresolved}
+  actions: [action.bmu2.attack_cistern, action.bmu2.withdraw_cistern]
+- id: scene.bmu2.cistern_cleared
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Cistern, bmu2.cistern.cleared", derivation: extracted}
+  location: loc.bmu2.cistern
+  requires: {op: encounter_status, encounter: encounter.bmu2.cistern, state: combat}
+  actions: [action.bmu2.chart_cistern]
+- id: scene.bmu2.castellan_guarded
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Castellan's hall, bmu2.castellan.guarded + bmu2.thale.challenge on the first arrival only (greeting); attack/withdraw", derivation: extracted}
+  - {source: src.bmu2.manuscript, anchor: "§7: on the party's first arrival, and only then, the castellan speaks", derivation: extracted}
+  location: loc.bmu2.castellan
+  speaker: actor.bmu2.thale
+  requires: {op: encounter_status, encounter: encounter.bmu2.castellan, state: unresolved}
+  greeting:
+    seen_flag: flag.bmu2.thale_challenge_seen
+    text: {text_id: bmu2.thale.challenge}
+  actions: [action.bmu2.attack_castellan, action.bmu2.withdraw_castellan]
+- id: scene.bmu2.castellan_cleared
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Castellan's hall, then bmu2.castellan.cleared", derivation: extracted}
+  location: loc.bmu2.castellan
+  requires: {op: encounter_status, encounter: encounter.bmu2.castellan, state: combat}
+  actions: [action.bmu2.chart_castellan]
+- id: scene.bmu2.workroom
+  evidence:
+  - {source: src.bmu2.contracts, anchor: "Scene and text selection: Workroom, chest and chart actions", derivation: extracted}
+  location: loc.bmu2.workroom
+  requires: {op: always}
+  actions: [action.bmu2.chart_workroom, action.bmu2.pick_chest, action.bmu2.force_chest]
+- id: scene.bmu2.workroom_chest_contents
+  evidence:
+  - {source: src.bmu2.catalog, anchor: "bmu2.chest.contents context: chest open with light, contents not yet collected", derivation: extracted}
+  location: loc.bmu2.workroom
+  requires:
+    op: all
+    conditions:
+    - {op: carried_light, active: true, minimum_rounds: 0}
+    - {op: container_open, container: container.bmu2.chest, value: true}
+    - {op: container_taken, container: container.bmu2.chest, value: false}
+  paragraphs:
+  - {text_id: bmu2.chest.contents}

@@ -1,0 +1,67 @@
+{
+ "id": "geas",
+ "status": "implemented",
+ "owner": "TKT-115",
+ "closeout": "TKT-115",
+ "grants": [
+  "warlock/fiend_patron@9"
+ ],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "paladin"
+    ],
+    "kind": "level_cap",
+    "reason": "Half casters gain 4th-level slots only at class level 13, above the supported cap of 12; the spell stays on the PDF list but is unreachable by slots.",
+    "srd": "Paladin/Ranger Features tables (Spell Slots per Spell Level), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "1-minute casting time (Longer Casting Times, p. 105): cast before the fight; a Geas on a waiting creature carries into its combat.",
+   "srd": "Spell Descriptions -> Geas, rules/SRD_CC_v5.2.pdf, p. 135"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.geas:handle_action",
+    "attr:adventure.world_spells_l4_l6.geas:tick_effects"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "geas",
+  "asset": "assets/sprites/abilities/icons/geas.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "30-day Charmed condition with its command and last penalty day in creature_spell_effects (waiting creatures) or equipment_state (other people); carried into and out of combat."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads",
+   "tests/test_spell_closeout_l5.py::test_geas_on_a_waiting_enemy_is_carried_into_its_fight",
+   "tests/test_spell_closeout_l5.py::test_geas_can_be_resisted_and_still_costs_the_slot",
+   "tests/test_spell_closeout_l5.py::test_defying_a_geas_costs_5d10_psychic_once_a_day",
+   "tests/test_spell_closeout_l5.py::test_geas_ignores_harm_the_command_does_not_forbid",
+   "tests/test_spell_closeout_l5.py::test_an_enemy_attack_triggers_the_geas_penalty"
+  ],
+  "reload": "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads",
+  "playwright": "docs/visual/l5-spells/geas_prompt.png and geas.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "precedent",
+  "topics": [
+   "open_ended_command"
+  ],
+  "source": "docs/c2-combat-spells.md -> Accepted adaptations (user-approved 15 September 2026): illusions and suggestions use explicit backend-supported choices; free-form interpretation remains W4",
+  "note": "The command comes from an explicit menu of three non-suicidal commands (TKT-115)."
+ },
+ "known_deviations": []
+}

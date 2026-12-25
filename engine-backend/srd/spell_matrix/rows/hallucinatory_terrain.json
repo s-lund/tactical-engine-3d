@@ -1,0 +1,53 @@
+{
+ "id": "hallucinatory_terrain",
+ "status": "implemented",
+ "owner": "TKT-74",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Casting Time is 10 minutes (exploration cast only); pre-cast illusions project into combat for study/discernment without changing collision.",
+   "srd": "Longer Casting Times (p. 105) and Hallucinatory Terrain (p. 139), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.hallucinatory_terrain:cast_hallucinatory_terrain_in_world"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "hallucinatory_terrain",
+  "asset": "assets/sprites/abilities/icons/hallucinatory_terrain.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Non-concentration 24-hour (14400-round) perceived terrain overlay persisted across save/reload on the single backend clock; never alters collision or objects."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_hallucinatory_terrain.py::test_natural_terrain_perception_and_unchanged_collision_and_movement",
+   "tests/test_c5_hallucinatory_terrain.py::test_physical_interaction_study_discernment_and_observer_specific_presentation",
+   "tests/test_c5_hallucinatory_terrain.py::test_combat_restriction_cost_rejection_reload_and_expiry_after_reentry",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l4.py::test_exploration_cast_costs_one_slot_and_reloads"
+  ],
+  "reload": "tests/test_spell_closeout_l4.py::test_exploration_cast_costs_one_slot_and_reloads",
+  "playwright": "docs/visual/l4-spells/hallucinatory_terrain_prompt.png and hallucinatory_terrain.png (2026-12-21, 1600x900): offered and cast in exploration from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "precedent",
+  "topics": [
+   "illusion_appearance"
+  ],
+  "source": "docs/c2-combat-spells.md -> Accepted adaptations (user-approved 15 September 2026): illusions and suggestions use explicit backend-supported choices; free-form interpretation remains W4",
+  "note": "Changes perceived terrain only; collision and pathing stay unchanged like the existing image illusions."
+ },
+ "known_deviations": []
+}

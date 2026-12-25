@@ -1,0 +1,208 @@
+{
+  "format": "district-presentation",
+  "version": 1,
+  "package_id": "blackmarsh_raven_slice1",
+  "assets": [
+    {
+      "request": "asset.bmr.region_map",
+      "url": "/assets/scenes/blackmarsh_raven/raven_region_map-v1.png"
+    },
+    {
+      "request": "asset.bmr.background.wessex_keep",
+      "url": "/assets/scenes/blackmarsh_raven/wessex_keep-v1.png"
+    },
+    {
+      "request": "asset.bmr.background.rinisar_ridge",
+      "url": "/assets/scenes/blackmarsh_raven/rinisar_ridge-v1.png"
+    },
+    {
+      "request": "asset.bmr.background.rinisar_camp",
+      "url": "/assets/scenes/blackmarsh_raven/rinisar_camp-v1.png",
+      "variants": [
+        {
+          "description_text_id": "bmr.rinisar_camp.split",
+          "url": "/assets/scenes/blackmarsh_raven/rinisar_camp_split-v1.png"
+        },
+        {
+          "description_text_id": "bmr.rinisar_camp.cleared",
+          "url": "/assets/scenes/blackmarsh_raven/rinisar_camp_cleared-v1.png"
+        }
+      ]
+    },
+    {
+      "request": "asset.bmr.background.hydra_approach",
+      "url": "/assets/scenes/blackmarsh_raven/hydra_approach-v1.png"
+    },
+    {
+      "request": "asset.bmr.background.hydra_cave",
+      "url": "/assets/scenes/blackmarsh_raven/hydra_cave-v1.png",
+      "variants": [
+        {
+          "description_text_id": "bmr.hydra_cave.cleared",
+          "url": "/assets/scenes/blackmarsh_raven/hydra_cave_cleared-v1.png"
+        },
+        {
+          "description_text_id": "bmr.hydra_cave.sealed",
+          "url": "/assets/scenes/blackmarsh_raven/hydra_cave_sealed-v1.png"
+        }
+      ]
+    },
+    {
+      "request": "asset.bmr.background.bateater_hollow",
+      "url": "/assets/scenes/blackmarsh_raven/bateater_hollow-v1.png"
+    },
+    {
+      "request": "asset.bmr.background.tribute_gate",
+      "url": "/assets/scenes/blackmarsh_raven/tribute_gate-v1.png"
+    },
+    {
+      "request": "asset.bmr.background.tribute_hall",
+      "url": "/assets/scenes/blackmarsh_raven/tribute_hall-v1.png"
+    },
+    {
+      "request": "asset.bmr.background.bloodcrusher_ledge",
+      "url": "/assets/scenes/blackmarsh_raven/bloodcrusher_ledge-v1.png"
+    },
+    {
+      "request": "asset.bmr.background.raven_ravines",
+      "url": "/assets/scenes/blackmarsh_raven/raven_ravines-v1.png"
+    },
+    {
+      "request": "asset.bmr.site_map.raven_hq",
+      "url": "/assets/scenes/blackmarsh_raven/raven_hq_map-v1.png"
+    },
+    {
+      "request": "asset.bmr.background.raven_stockade",
+      "url": "/assets/scenes/blackmarsh_raven/raven_stockade-v1.png"
+    },
+    {
+      "request": "asset.bmr.background.elana_sanctum",
+      "url": "/assets/scenes/blackmarsh_raven/elana_sanctum-v1.png"
+    },
+    {
+      "request": "asset.bmr.portrait.bedewald",
+      "url": "/assets/sprites/portraits/bedewald_atheling/bedewald_atheling_portrait.png"
+    },
+    {
+      "request": "asset.bmr.portrait.rinisar",
+      "url": "/assets/sprites/portraits/rinisar_anothil/rinisar_anothil_portrait.png"
+    },
+    {
+      "request": "asset.bmr.portrait.hydra",
+      "url": "/assets/sprites/portraits/hydra/hydra_portrait.png"
+    },
+    {
+      "request": "asset.bmr.portrait.kinkaris",
+      "url": "/assets/sprites/portraits/kinkaris/kinkaris_portrait.png"
+    },
+    {
+      "request": "asset.bmr.portrait.suduk",
+      "url": "/assets/sprites/portraits/king_suduk/king_suduk_portrait.png"
+    },
+    {
+      "request": "asset.bmr.portrait.elana",
+      "url": "/assets/sprites/portraits/autarch_elana/autarch_elana_portrait.png"
+    }
+  ],
+  "maps": [
+    {
+      "id": "map.bmr.slice1_coast",
+      "title_text_id": "bmr.name.arc",
+      "site": null,
+      "background": "asset.bmr.region_map",
+      "marker_size": 9.0,
+      "aspect_ratio": 1.5,
+      "nodes": [
+        {
+          "location": "loc.bmr.wessex_keep",
+          "x": 20.0,
+          "y": 76.0,
+          "image": "asset.bmr.background.wessex_keep"
+        },
+        {
+          "location": "loc.bmr.hydra_approach",
+          "x": 34.0,
+          "y": 24.0,
+          "image": "asset.bmr.background.hydra_approach"
+        },
+        {
+          "location": "loc.bmr.rinisar_ridge",
+          "x": 58.0,
+          "y": 46.0,
+          "image": "asset.bmr.background.rinisar_ridge"
+        },
+        {
+          "location": "loc.bmr.rinisar_camp",
+          "x": 64.0,
+          "y": 42.0,
+          "image": "asset.bmr.background.rinisar_camp"
+        }
+      ],
+      "edges": [
+        {"route": "leg.bmr.1602_to_1701"},
+        {"route": "leg.bmr.1602_to_1905"},
+        {"route": "leg.bmr.1905_ridge_to_camp"},
+        {"route": "leg.bmr.1905_to_1701"}
+      ]
+    },
+    {
+      "id": "map.bmr.slice2_tribute_hq",
+      "title_text_id": "bmr.name.site_raven_hq",
+      "site": "site.bmr.raven_hq",
+      "background": "asset.bmr.site_map.raven_hq",
+      "marker_size": 9.0,
+      "aspect_ratio": 1.5,
+      "entrance": "loc.bmr.raven_stockade",
+      "nodes": [
+        {
+          "location": "loc.bmr.raven_ravines",
+          "x": 28.0,
+          "y": 64.0,
+          "image": "asset.bmr.background.raven_ravines"
+        },
+        {
+          "location": "loc.bmr.raven_stockade",
+          "x": 54.0,
+          "y": 54.0,
+          "image": "asset.bmr.background.raven_stockade"
+        },
+        {
+          "location": "loc.bmr.elana_sanctum",
+          "x": 76.0,
+          "y": 28.0,
+          "image": "asset.bmr.background.elana_sanctum"
+        }
+      ],
+      "edges": [
+        {"route": "leg.bmr.1807_ravines_to_stockade"},
+        {"route": "leg.bmr.1807_ravines_to_sanctum"}
+      ]
+    }
+  ],
+  "supplemental_assets": [
+    {
+      "id": "asset.bmr.portrait.gmung",
+      "role": "portrait",
+      "subjects": ["actor.bmr.gmung"],
+      "visibility": "dialogue"
+    },
+    {
+      "id": "asset.bmr.portrait.tarn",
+      "role": "portrait",
+      "subjects": ["actor.bmr.tarn"],
+      "visibility": "dialogue"
+    },
+    {
+      "id": "asset.bmr.portrait.bateater_elder",
+      "role": "portrait",
+      "subjects": ["actor.bmr.bateater_elder"],
+      "visibility": "dialogue"
+    }
+  ],
+  "arrival_greetings": [
+    "scene.bmr.bedewald_offer",
+    "scene.bmr.kinkaris_gate",
+    "scene.bmr.suduk_audience"
+  ],
+  "coalesce_dismiss": true
+}

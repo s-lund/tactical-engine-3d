@@ -1,0 +1,20 @@
+{
+  "run": 5,
+  "status": "authoring_pass",
+  "base_commit": "dd15c96cf10db775b79b7a8c5057ee85dcf085c7",
+  "prompt_sha256_lf": "96895fe01b5e4b3f2df5d6850a13f32775509a274be2acf61cabaf6d75ff75e0",
+  "packet_manifest_sha256_lf": "20bf7d4b342e1d9abab3cf71022776a7d5d3fde7cbc3f556af89b7dea3a1a99d",
+  "procedure_freeze_sha256_lf": "69381f59e01eda35af53a59f6e601bc8caf68371c59fa197b70edf9e2e7ead96",
+  "model": "inherited parent; exact model ID not exposed by spawn response",
+  "settings": "inherited parent reasoning; no overrides; exact effective value unavailable",
+  "isolation": "collaboration.spawn_agent fork_turns=none; no parent history; seven-file packet read scope; separate output directory; shared filesystem, not OS isolation",
+  "candidate_sha256_lf": "0798afd314caea56d6552188f8999c6f2a0b7da98f2cecbf03236f669a12bb13",
+  "agent_task": "/root/bm04_v2_run05",
+  "authorization": "User explicitly authorized fresh five-run retry. Strong generation inherits parent settings; Luna ultra is unavailable.",
+  "launch_recorded_at": "2026-09-26T11:45:32.460581+00:00",
+  "candidate_sha256_bytes": "0798afd314caea56d6552188f8999c6f2a0b7da98f2cecbf03236f669a12bb13",
+  "generation_report_sha256_lf": "80b9c55f715363ec6dac9c004d9d5aa7181d774b40a19fbafa3d644693cbfbc1",
+  "output_retained_at": "2026-09-26T11:51:22.197940+00:00",
+  "validator_exit_code": 0,
+  "evaluation": "evaluation.json"
+}

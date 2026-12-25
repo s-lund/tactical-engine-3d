@@ -1,0 +1,57 @@
+{
+ "id": "move_earth",
+ "status": "implemented",
+ "owner": "TKT-107",
+ "closeout": "TKT-116",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:move_earth"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.move_earth:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "move_earth",
+  "asset": "assets/sprites/abilities/icons/move_earth.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Each change requires 100 rounds of Concentration on the shared clock. Completed terrain persists after Concentration ends. Unfinished work is discarded."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_move_earth_terrain.py::test_mixed_terrain_moves_plants_and_changes_movement_without_hurting_creatures",
+   "tests/test_move_earth_terrain.py::test_collapsing_occluding_structure_restores_los_and_refreshes_visibility",
+   "tests/test_move_earth_world.py::test_earth_world_persists_work_and_steps_without_refreshing_concentration",
+   "tests/test_c5_move_earth.py::test_move_earth_next_area_and_interruption",
+   "tests/test_c5_move_earth.py::test_move_earth_preview_cancel_and_stone_rejection",
+   "tests/test_move_earth_selection.py::test_sorcerer_selects_move_earth_at_level_eleven_and_commits",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l6.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_move_earth_world.py::test_earth_world_persists_work_and_steps_without_refreshing_concentration",
+  "playwright": "2026-12-21, 1280×720, default yaw, sandbox seed 107, prepare_earth_sorcerer fixture. Inspected [Move Earth icon and one available slot](../../../../docs/visual/move_earth/move_earth_tray.png) and [cast outcome](../../../../docs/visual/move_earth/move_earth_result.png). Terra spent her action and only level 6 slot, chose Raise at (6, 6), began 1,200-round Concentration, and logged reshaping started with 0 console/page/HTTP errors. TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ move_earth_prompt.png and move_earth.png (in combat); move_earth_exploration_prompt.png and move_earth_exploration.png (exploring); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "persistent_world_change"
+  ],
+  "note": "Raise, lower, trench, wall, pillar and level apply to authored earthen terrain. Stone stays intact. Only unstable structures that lose support can collapse.",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

@@ -1,0 +1,49 @@
+{
+  "candidate_sha256_bytes": "ac824bb68728fdd8c39a1ab29717fbd47e3ac20f713a25aa4bdc7f401c226eb0",
+  "probes": [
+    {
+      "mutation": "unknown_operation",
+      "expected": "Unknown effect discriminator grant_currncy",
+      "rejected": true,
+      "error": "1 validation error for Candidate\nactions.0.resolution.fixed.result.effects.1\n  Input tag 'grant_currncy' found using 'op' does not match any of the expected tags: 'set_flag', 'learn', 'transition_quest', 'claim_reward', 'reveal_source', 'take_source', 'consume_source', 'inspect_cache', 'start_encounter', 'resolve_encounter', 'set_campaign_fact', 'search_trap', 'disarm_trap', 'pick_lock', 'force_container', 'take_container', 'use_service' [type=union_tag_invalid, input_value={'op': 'grant_currncy', 'gp': 50}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/union_tag_invalid",
+      "isolated_rejection": true
+    },
+    {
+      "mutation": "cross_package_write",
+      "expected": "Imported opening quest is read-only",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.actions[0].resolution.result.effects[1]: cross-package write: quest quest.bm.survey belongs to blackmarsh_opening",
+      "isolated_rejection": true
+    },
+    {
+      "mutation": "unknown_extension_target",
+      "expected": "Composition must reject undeclared opening site",
+      "rejected": true,
+      "error": "Package composition failed:\npackages[1]<blackmarsh_undercastle>.extends<blackmarsh_opening>.sites: unknown extension target site.bm.nonexistent",
+      "isolated_rejection": true
+    },
+    {
+      "mutation": "wrong_srd_trap_value",
+      "expected": "Save DC disagrees with exact reviewed SRD trap",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[0].save: Fire-Casting Statue save must be ('dexterity', 15)",
+      "isolated_rejection": true
+    },
+    {
+      "mutation": "unpriced_shop_item",
+      "expected": "Holy Symbol has no single supported SRD price",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.shops[0].stock[18].item: no SRD price for 'holy_symbol'",
+      "isolated_rejection": true
+    },
+    {
+      "mutation": "creature_without_exact_stat_block",
+      "expected": "Specter has no implemented exact SRD block",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.encounters[0].combatants[0].creature.srd_ref: no exact SRD 5.2 stat block implemented for 'Specter'; declare a reviewed variant instead",
+      "isolated_rejection": true
+    }
+  ],
+  "baseline_error": null,
+  "status": "pass"
+}

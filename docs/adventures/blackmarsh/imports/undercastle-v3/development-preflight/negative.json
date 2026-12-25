@@ -1,0 +1,80 @@
+{
+  "scope": "Development fixture only, before freeze; not import acceptance",
+  "probes": [
+    {
+      "name": "unknown_operation",
+      "rejected": true,
+      "error": "1 validation error for Candidate\nactions.0.resolution.fixed.result.effects.1\n  Input tag 'grant_currncy' found using 'op' does not match any of the expected tags: 'set_flag', 'learn', 'transition_quest', 'claim_reward', 'reveal_source', 'take_source', 'consume_source', 'inspect_cache', 'start_encounter', 'resolve_encounter', 'set_campaign_fact', 'search_trap', 'disarm_trap', 'pick_lock', 'force_container', 'take_container', 'use_service' [type=union_tag_invalid, input_value={'op': 'grant_currncy', 'gp': 50}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/union_tag_invalid"
+    },
+    {
+      "name": "cross_package_write",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.actions[0].resolution.result.effects[1]: cross-package write: quest quest.bm.survey belongs to blackmarsh_opening"
+    },
+    {
+      "name": "unknown_extension_target",
+      "rejected": true,
+      "error": "Package composition failed:\npackages[1]<blackmarsh_undercastle>.extends<blackmarsh_opening>.sites: unknown extension target site.bm.nonexistent"
+    },
+    {
+      "name": "wrong_srd_trap_value",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[0].save: Fire-Casting Statue save must be ('dexterity', 15)"
+    },
+    {
+      "name": "unpriced_shop_item",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.shops[0].stock[18].item: no SRD price for 'holy_symbol'"
+    },
+    {
+      "name": "creature_without_exact_stat_block",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.encounters[0].combatants[0].creature.srd_ref: no exact SRD 5.2 stat block implemented for 'Specter'; declare a reviewed variant instead"
+    },
+    {
+      "name": "unknown_trap_status_reference",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.actions[0].resolution.result.messages[1].when.trap: unknown trap trap.missing"
+    },
+    {
+      "name": "nonfree_navigation",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.actions[3].navigation: requires a free repeatable presentation action"
+    },
+    {
+      "name": "unknown_greeting_flag",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.scenes[2].greeting: requires an own initially false flag"
+    },
+    {
+      "name": "trap_0_missing_adaptation",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[0].adaptation: declare the exploration adaptation of this SRD trap"
+    },
+    {
+      "name": "trap_0_null_adaptation",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[0].adaptation: declare the exploration adaptation of this SRD trap"
+    },
+    {
+      "name": "trap_0_empty_adaptation",
+      "rejected": true,
+      "error": "1 validation error for Candidate\ntraps.0.adaptation\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short"
+    },
+    {
+      "name": "trap_1_missing_adaptation",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[1].adaptation: declare the exploration adaptation of this SRD trap"
+    },
+    {
+      "name": "trap_1_null_adaptation",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[1].adaptation: declare the exploration adaptation of this SRD trap"
+    },
+    {
+      "name": "trap_1_empty_adaptation",
+      "rejected": true,
+      "error": "1 validation error for Candidate\ntraps.1.adaptation\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short"
+    }
+  ]
+}

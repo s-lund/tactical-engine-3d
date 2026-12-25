@@ -1,0 +1,48 @@
+{
+ "id": "antilife_shell",
+ "status": "implemented",
+ "owner": "TKT-79",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:antilife_shell"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat barrier aura (10-ft Emanation preventing non-Construct/non-Undead crossing or non-Reach melee attacks). Confirmed at the level 5 closeout (TKT-115)."
+  }
+ },
+ "presentation": {
+  "icon": "antilife_shell",
+  "asset": "assets/sprites/abilities/icons/antilife_shell.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Concentration up to 1 hour (600 rounds); ends immediately if caster moves to force an affected creature through the barrier or loses Concentration."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_antilife_shell.py::test_antilife_shell_barrier_crossing_and_attack_rules_by_creature_type",
+   "tests/test_c5_antilife_shell.py::test_antilife_shell_moves_with_caster_and_ends_when_forcing_crossing",
+   "tests/test_c5_antilife_shell.py::test_antilife_shell_druid_access_cost_and_atomic_rejection",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload"
+  ],
+  "reload": "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l5-spells/antilife_shell_prompt.png and antilife_shell.png (in combat) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

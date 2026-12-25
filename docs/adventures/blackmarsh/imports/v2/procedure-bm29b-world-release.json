@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "procedure-bm29b-world-release",
+  "freeze": "docs/adventures/blackmarsh/imports/v2/procedure-freeze.json",
+  "baseline_commit": "0a1b764f1ce1f68ceeadc9a66dbfea6fb016030e",
+  "approved": "User execution authorization through BM33 includes reviewed G1 Rope costs, shared engine primitives and explicit frozen-path releases; preserve all historical freezes and evaluated outputs.",
+  "reason": "Rope5lb/1gp from the named SRD5.2 Equipment95/Rope99 requires the two engine equipment paths. This record releases only present historical paths with their exact original frozen hashes; all other paths, original freeze bytes and evaluated candidates stay unchanged. The v3 world release already records the same two reviewed current paths.",
+  "released": [
+    {
+      "path": "engine-backend/gear.py",
+      "sha256_lf": "2e94b9a19efc0dff45845e6f570bab1ba756872c4ca57f2fe0ee1086b9842180"
+    }
+  ]
+}

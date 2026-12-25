@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "package_id": "blackmarsh_borders_slice2",
+  "source_contracts": "docs/adventures/blackmarsh/borders/SLICE2_CONTRACTS.md",
+  "expectations": [
+    {
+      "id": "exp.bmb2.optional_or_slice1_handoff",
+      "category": "entry",
+      "description": "Slice 2 can start standalone for an L6 party or import an existing Slice 1 K1/K3 snapshot cleanly."
+    },
+    {
+      "id": "exp.bmb2.sigrun_clock_dormant_until_hook",
+      "category": "k3_clocks",
+      "description": "clock.bm.0107.sigrun_march stays dormant until Sinerian's dispatch is accepted or 0107 is scouted."
+    },
+    {
+      "id": "exp.bmb2.ochre_jelly_split_on_slashing_or_lightning",
+      "category": "srd_combat",
+      "description": "Hitting a Large Ochre Jelly at 0309 with Slashing or Lightning while it has 10+ HP splits it into two Medium jellies with halved HP; Bludgeoning avoids splitting."
+    },
+    {
+      "id": "exp.bmb2.black_pudding_corrosion_and_mending",
+      "category": "srd_combat",
+      "description": "Black Pudding at 0309 applies Corrosive Form (-1 weapon, destroyed at -5) and Dissolving Pseudopod (-1 armor, destroyed at AC 10); Mending repairs non-destroyed gear and refuses destroyed gear."
+    },
+    {
+      "id": "exp.bmb2.keep_plaque_and_sinerian_bounty",
+      "category": "rewards",
+      "description": "Inspecting the Bright Empire plaque verifies containment facts and turning in the recovered ledger to Sinerian settles the 0309 bounty once-only."
+    },
+    {
+      "id": "exp.bmb2.sigrun_three_stage_never_115_units",
+      "category": "k3_large_force",
+      "description": "0107 resolves Sigrun's 115 brigands strictly via the 3 bounded skirmish stages (max 5 tactical enemies per fight) with Rangers pinning the main body off-grid."
+    },
+    {
+      "id": "exp.bmb2.sigrun_sabotage_and_parley_alternatives",
+      "category": "alternatives",
+      "description": "Stage 2 supports stealth/oil baggage sabotage without combat and Stage 3 supports Sigrun surrender/parley after captains fall or Sigrun is bloodied, awarding full objective credit."
+    },
+    {
+      "id": "exp.bmb2.sigrun_clock_expiry_fail_forward",
+      "category": "fail_forward",
+      "description": "If clock.bm.0107.sigrun_march expires after 3 committed days, the column strikes Blackoak's outer gate and resolves via the fail-forward palisade defense."
+    },
+    {
+      "id": "exp.bmb2.jorvik_evidence_refutes_maracan_propaganda",
+      "category": "k1_epistemic",
+      "description": "Presenting verified K1 facts (0407 multiracial Rangers, 0912 signal chain, 1113 lawful Causari, 1316 propaganda) to Grand Kingdom envoy Master Corin refutes Maracan without violence."
+    },
+    {
+      "id": "exp.bmb2.jorvik_trade_accord_and_manor_confrontation",
+      "category": "alternatives",
+      "description": "Jorvik also supports a pragmatic Cold-Peace Trade Accord or Manor Court Confrontation as mutually exclusive resolutions; Jorvik Market stays non-blocking across all standing tiers."
+    },
+    {
+      "id": "exp.bmb2.full_slice2_32000xp_budget",
+      "category": "rewards",
+      "description": "Full Slice 2 route awards exactly 32,000 party XP and 700 gp once-only (52,000 XP / 1,100 gp combined with Slice 1); duplicate claims fail loudly."
+    },
+    {
+      "id": "exp.bmb2.schema13_snapshot_roundtrip",
+      "category": "persistence",
+      "description": "Slice 2 session JSON snapshot preserves K1 factions, K3 clocks/large-force stages, corroded gear ledger, and claimed rewards across reload."
+    }
+  ]
+}

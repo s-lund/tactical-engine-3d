@@ -1,0 +1,1054 @@
+schema_version: 1
+id: blackmarsh_opening
+source_locale: en
+speakers:
+- id: actor.bm.mara
+  role: character
+  characterization: Mara Venn arranges practical aid at the Temple of Thor. She wants accurate limits
+    and a useful account, not heroics. Knows the old clearance report, not the present lower complex.
+  voice:
+    register: Plain, attentive and businesslike.
+    cadence: Complete short sentences; gives amounts and conditions without salesmanship.
+    accents: {}
+    pronunciation: {}
+- id: actor.bm.oren
+  role: character
+  characterization: Oren Pell is the Scholar’s Inn steward. Protects books and guests; offers a recent
+    account without pretending it settles old history.
+  voice:
+    register: Conversational, gently dry.
+    cadence: A practical instruction followed by a brief observation.
+    accents: {}
+    pronunciation: {}
+- id: actor.bm.tavin
+  role: character
+  characterization: Tavin is a scavenger guarding his and Bera’s own scrap. Suspicious of strangers who
+    might confiscate it; willing to let surveyors pass. No knowledge of Atacyl’s fate or secret faction
+    plot.
+  voice:
+    register: Direct, unpolished, without written dialect.
+    cadence: Short objections; relaxes after an agreement.
+    accents: {}
+    pronunciation: {}
+- id: narrator
+  role: narrator
+  characterization: Observes concrete details in present tense. Never decides player feelings or promotes
+    rumors to facts. Dynamic statements have explicit backend selection contexts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One orienting detail, then the feature that matters.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bm.harbor.description
+  kind: narration
+  text: Ropes knock against the mooring posts. Above the quay, the town wall runs between roofs and chimney
+    pots. A broad lane leads toward the Temple of Thor; the Scholar’s Inn stands farther along the street.
+  context: Harbor arrival and revisits. No assumption that a commission was accepted or a boat booked.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: a1cb4a104dfa529b85012be0242549e018bc0a13f6f3afbab84d2049323118d1
+- id: bm.temple.description
+  kind: narration
+  text: Benches line the temple hall. Beside a table of folded petitions, Mara Venn keeps a space clear
+    for visitors. A side room holds plain sleeping pallets for travelers who need somewhere to rest.
+  context: Temple arrival/revisit; Mara remains available regardless of survey or supplies status.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 629f10ec9385b0ceb1b55c3db674c5feb2333670ec531389049b35156ee7330e
+- id: bm.mara.offer
+  kind: dialogue
+  text: 'We need an account of the old lighthouse: the landing, the beacon room, and how far the lower
+    passage is open. Forty gold for all three; fifteen for what you can safely inspect. Passage there
+    and back is arranged if you take the work.'
+  context: Survey offered. Explains guaranteed partial alternative and charter before commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 7961c38fb936f1ba01180697da84ee0e812a2ef0f21b55d49854de874883e9a8
+  speaker: actor.bm.mara
+  delivery:
+    intention: Survey offered.
+    emotion: neutral
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.mara.history
+  kind: dialogue
+  text: The old account says adventurers cleared it after Atacyl was destroyed, more than forty years
+    ago. That tells us why people stopped watching it. It does not tell us what is there now.
+  context: Available in temple conversation. Reported history only; never confirms survival or a present
+    army.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: f838efb1c9436264a5ef0141347e259204ead577bc8f9b4e67e988c46aa065d5
+  speaker: actor.bm.mara
+  delivery:
+    intention: Available in temple conversation.
+    emotion: neutral
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.mara.accepted
+  kind: dialogue
+  text: Ask for the lighthouse passage at the harbor. Record what you can see, including anything that
+    stops you going farther. You are surveying the place; you need not make it safe.
+  context: Immediately after acceptance; no payment, XP, equipment or recovery granted.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: edc6fdc6a7dfc2a02cef2034731e3456467250bef4269cb1c7bab611e1d64ff9
+  speaker: actor.bm.mara
+  delivery:
+    intention: Immediately after acceptance; no payment, XP, equipment or recovery granted.
+    emotion: neutral
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.mara.supplies
+  kind: dialogue
+  text: There is a separate errand, if you want it. A visitor left a bundle of repair cloth and brass
+    fittings in the lower store, tied with a blue cord and our mark. Bring it back for eight gold. Leave
+    other people’s belongings alone.
+  context: Supplies offered after survey acceptance. Original recent visitor; item is separate from hidden
+    equipment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 72dfa0d6c4a62dce6f71517fbf89dc2852c65129cab1868abc9496484b8f5623
+  speaker: actor.bm.mara
+  delivery:
+    intention: Supplies offered after survey acceptance.
+    emotion: neutral
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.mara.full
+  kind: dialogue
+  text: The landing can be used, the beacon cannot, and the lower passage needs more work than a survey
+    party can do. That is an account we can act on. Here is the forty gold we agreed.
+  context: Only after atomic full settlement with all three observations. Does not settle supplies.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 238ea03b8ff523d4eed459459e72a7333e5d1eb43941b162ce1d811bbfcaf3c5
+  speaker: actor.bm.mara
+  delivery:
+    intention: Only after atomic full settlement with all three observations.
+    emotion: neutral
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.mara.partial
+  kind: dialogue
+  text: I will record what you inspected and leave the rest marked unknown. Here is the fifteen gold we
+    agreed. That closes this survey commission.
+  context: Only after atomic partial settlement with exactly one or two observations.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: cb4ed78a2b58f60066a41962f35e4495696f83a96c604f7e6adf4b5fac45dec1
+  speaker: actor.bm.mara
+  delivery:
+    intention: Only after atomic partial settlement with exactly one or two observations.
+    emotion: neutral
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.mara.abandoned
+  kind: dialogue
+  text: Then I will put the survey aside. There is no payment without an observation, but you can still
+    use the passage we arranged.
+  context: Only after accepted survey abandoned with no observations; supplies status stays independent.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 799524d687145ac914a3e85e7db0e77936332f8b29f0546c3562a2cd1954b740
+  speaker: actor.bm.mara
+  delivery:
+    intention: Only after accepted survey abandoned with no observations; supplies status stays independent.
+    emotion: neutral
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.mara.returned
+  kind: dialogue
+  text: The blue cord is still on it. Good. Those fittings will be useful. Here is your eight gold.
+  context: Only after actual bundle delivery and atomic supplies settlement; do not repeat after payment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 1087271448a2c97a96ff159a408d875607c1bf1550dc086a3b1a3e3d489ef8fa
+  speaker: actor.bm.mara
+  delivery:
+    intention: Only after actual bundle delivery and atomic supplies settlement; do not repeat after payment.
+    emotion: neutral
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.mara.repeat
+  kind: dialogue
+  text: Your survey account is filed. If you go back, take care around the lower passage.
+  context: Survey full or partial only; supplies options may still appear. Not used after refusal/abandonment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 47ef28431da7453798f63a10e93936a6e1f133ef46aa393f06138ebbdf6639d5
+  speaker: actor.bm.mara
+  delivery:
+    intention: Survey full or partial only; supplies options may still appear.
+    emotion: neutral
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.inn.description
+  kind: narration
+  text: Books fill the shelves beside the common-room hearth. Several tables carry more paper than crockery.
+    Oren Pell clears a place at the end of the counter and sets a dry board there for anything brought
+    in from the quay.
+  context: Static inn arrival/revisit. Hearth is an authored ignition source, not free supplies.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: ea146856039e9910e8eb46565a1f91f68ef91548e2edcd1eb376fa532856272f
+- id: bm.oren.welcome
+  kind: dialogue
+  text: A gold for the party’s lodging. If it is the lighthouse you are asking about, there is a recent
+    visitor’s note on the reading table. Keep it here; I have only the one copy.
+  context: Inn conversation. Reading free in this chapter; rest action separately previews duration and
+    eligibility.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: f7422b3b62fa61c61fca58dec731d5ee3ff3e4404f44b22e19022ac5682d4d39
+  speaker: actor.bm.oren
+  delivery:
+    intention: Inn conversation.
+    emotion: neutral
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.document.survey_note
+  kind: document
+  text: Lanis visit. The outer landing holds. I left the temple bundle in the small store below the tower.
+    Loose timber fell across the doorway while I was carrying the last load out. Beyond the lower stair,
+    a larger fall of stone stopped me. I did not go farther.
+  context: 'Readable at inn; original recent note. Background knowledge only: no observations, cache revelation,
+    item grant or claim the complex is empty.'
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 36e047e749fb363600782e54f8eb65fe8aaa5ca1f30f5d2a54a130984c11a89a
+- id: bm.landing.description
+  kind: narration
+  text: The landing stones run up to a worn path beneath the tower. Above, empty windows break the curve
+    of the wall. A small boat lies pulled clear of the water beside the path.
+  context: Landing static description; scavenger boat remains after resolution. Actor presence selected
+    separately.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: ff6a8cde97a90c17c0a63ef3e5f42daf14fc83431603a5c0844247f8e3343d1b
+- id: bm.tavin.first
+  kind: dialogue
+  text: That scrap is ours. Bera and I brought it down ourselves. If you have come to look at the tower,
+    look. Just leave our pile where it is.
+  context: Approach unresolved, Tavin and Bera alive; no automatic hostility or granted access until agreement.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: fdcde8800f3b06ca4e30769140bb855ac99ca15367a34ad7f5f6f64686ddcc17
+  speaker: actor.bm.tavin
+  delivery:
+    intention: Approach unresolved, Tavin and Bera alive; no automatic hostility or granted access until
+      agreement.
+    emotion: caution
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.tavin.agreement
+  kind: dialogue
+  text: All right. We will keep out of your way. The stair is inside. Mind the loose timber below; neither
+    of us is shifting it for you.
+  context: First peaceful resolution only. Does not clear rack or reveal/store contents.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 7ee8bf4123f50904083977401ef5988a4528b28ac66e5287c91601fe4aaf413e
+  speaker: actor.bm.tavin
+  delivery:
+    intention: First peaceful resolution only.
+    emotion: caution
+    intensity: restrained
+    direction: Plain speech; keep the information and terms clear.
+    addressee: The party.
+- id: bm.landing.peaceful
+  kind: narration
+  text: Tavin and Bera sort their scrap beside the boat. They leave the path to the tower clear.
+  context: Approach peaceful only; both live and retain equipment. Safe on repeated visits.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 6d4b34856e05a65b8ca0efb5737f4d41afa4dbdeef41ea93d5fad21f81fdbac0
+- id: bm.landing.combat_resolved
+  kind: narration
+  text: The path from the landing to the tower is open.
+  context: Approach resolved by combat. Actual per-actor outcomes and optional salvage displayed separately;
+    never assert both dead.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 678bf62d0d4c97763e2b6511e3467b2e2fa6f5a73869e63c29dcb8de4c639b57
+- id: bm.warning.attack
+  kind: message
+  text: Attack Tavin and Bera? This starts combat with both scavengers. You can still agree to leave their
+    scrap alone or return to town before fighting.
+  context: Pre-combat confirmation only while unresolved; no promise of combat escape.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 51c2657cfb02cdcd8b9dbe67e7dedfa5d4ef415a2c9a80d1177ddce681186b9b
+- id: bm.tower.description
+  kind: narration
+  text: A stone stair follows the inner wall to the beacon room. Opposite it, steps descend beneath a
+    low arch. The floor between them is clear enough to cross; grit gathers at the edges of old tool marks.
+  context: Tower arrival/revisit after access opens. No hidden items or current NPC presence implied.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: b5f542e9f57859653004383c936ddc5dcbcf9e9cc278d162ad16fef7033eb77b
+- id: bm.beacon.description
+  kind: narration
+  text: The beacon mounting stands empty beneath the open windows. One shutter hangs crooked on its hinge.
+    From the stair head, the party can inspect the mounting and the damage without stepping onto the broken
+    boards at the wall.
+  context: Beacon arrival/revisit. No repair action, lens treasure, fall mechanic or mandatory check.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: bf20661001ba5fb7618a7b51084a64df2591e025a6d858d08693094c5e36a4d6
+- id: bm.lower.description
+  kind: narration
+  text: An opening in the outer wall lets a little light reach the stair foot. Ahead, fallen masonry fills
+    the passage. Beside it, a timber rack has tipped across a narrower doorway, its crosspiece resting
+    within reach.
+  context: Lower arrival while rack uncleared. Must switch to lower.cleared after clearance.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 2f36a701b39c6a622b9b08b91ad7fd15389f60ab04dc7fdf71a71dad0ae95956
+- id: bm.lower.cleared
+  kind: narration
+  text: A little light reaches the stair foot through the outer wall. Fallen masonry still fills the passage
+    ahead. Beside it, the narrow doorway is clear; the loose timber has been stacked against the wall.
+  context: Lower arrival after rack clearance only. Deeper continuation remains blocked.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 24d0d00832feeaeb54e6438285e5d640b0328e2c7c8e237d587fa599fc90535d
+- id: bm.observation.exterior
+  kind: message
+  text: 'Landing recorded: the outer stones remain usable. The tower shows no working beacon.'
+  context: Granted by first explicit exterior inspection at landing; reread without new reward.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: a16f02b296d5ab6091f38c613115001c5ce95d8ae7c03ad48644daf159054a03
+- id: bm.observation.beacon
+  kind: message
+  text: 'Beacon room recorded: the mounting is empty and the shutters are damaged. It cannot presently
+    guide ships.'
+  context: Granted by explicit beacon inspection; no restoration or whole-site safety claim.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: feecf5d762c26507b781a714b7ad952f282bd97a3a0aee653b0ed77dfa4219eb
+- id: bm.observation.lower
+  kind: message
+  text: 'Lower passage recorded: the accessible vestibule ends at fallen masonry. The rooms beyond it
+    have not been surveyed.'
+  context: Granted by explicit lower inspection. Does not require entering store, finding supplies or
+    clearing rack.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: a0c86227a76ae3d18074917eac21134a3b65745b14bfe548a781ddfbc12edb67
+- id: bm.obstacle.description
+  kind: message
+  text: A release catch may free the fallen rack quickly. Inspect it with Intelligence (Investigation),
+    DC 10, taking one minute. If that fails, you can still clear the loose pieces by hand in ten minutes.
+    Neither approach causes damage or alerts the scavengers.
+  context: Rack uncleared before attempt; preview exact costs and consequences, no tool requirement.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 01e9ef491bd5b2a32f457f29b4351705c6e196ea147c2796799dc2a9bbeb4a0d
+- id: bm.obstacle.success
+  kind: message
+  text: The catch lifts free. The rack folds down, and the loose pieces can be set beside the doorway.
+    One minute passes.
+  context: Successful first Investigation attempt; rack cleared and time spent atomically.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 5e7d06d180da6077a19070c15b20dcd0994cd1f49865deb65ca3a049e7b0bb34
+- id: bm.obstacle.failure
+  kind: message
+  text: The catch will not shift. One minute passes. You can still clear the loose pieces by hand in ten
+    minutes.
+  context: Failed persisted Investigation attempt; no reroll, damage, noise or resource consumption.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 910371c4c00ababe135992756354f57ca60a66b6b9f5f41711db81b9c225d948
+- id: bm.obstacle.manual
+  kind: message
+  text: The loose pieces are stacked against the wall. The store doorway is clear. Ten minutes pass.
+  context: Committed manual clearance only; not reused on later entry.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 8d80af789a5c9459836e92c4dd4ef54e8fa208f31fd81e5a9d764aade08397b7
+- id: bm.store.dark
+  kind: narration
+  text: The doorway opens into darkness. Without an active carried light, the party cannot inspect the
+    room or identify what has been left here.
+  context: Store has no active carried illumination. Do not disclose bundle, bench cache or contents.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: b44a35d380fa64c4a494469200f59eed5b1f4335d52637647bdb67e8d4ab2732
+- id: bm.store.lit
+  kind: narration
+  text: The room is small enough for the carried light to reach the far wall. An empty workbench stands
+    beside shallow shelves. Dust lies thick along the back of the bench.
+  context: Store with eligible active carried light. Bundle and hidden-cache visibility appended independently;
+    remains true after removal.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: dde5f79d6e548678fe0c2a57bbcad0a61f45b1f213a52ab2027e44faf7822571
+- id: bm.supplies.found
+  kind: message
+  text: A bundle tied with blue cord bears the temple mark. It contains repair cloth and brass fittings.
+    The bundle weighs five pounds.
+  context: Visible source revealed by lit store inspection. Does not mean pickup, delivery or hidden-cache
+    success.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 4b4a6e2886c81b00942b262d283bca27b96202bc6d24643ea250c703e2731f40
+- id: bm.cache.found
+  kind: message
+  text: A shallow compartment beneath the workbench is now visible.
+  context: Only after successful persisted Perception discovery. Existing loot view lists selected contents,
+    or none; do not promise useful equipment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 703ff3e579bafac1ca2a2522c55b70be3f5b25da89c7c94bd16541122bee041e
+- id: bm.ending.full
+  kind: ending
+  text: Mara files the three observations together. The landing and beacon have an account; the passage
+    beyond the fallen masonry remains marked unknown. The survey commission is closed. The lighthouse
+    passage remains available, and any separate supplies request keeps its own terms.
+  context: Full survey only, after payout. No completed-supplies claim, recommendation or campaign ending.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 3dbb5f11c90c21a6017236a09de6bb03cf0dce420b1b2629c3b818e1186898f2
+- id: bm.ending.partial
+  kind: ending
+  text: Mara files the observations the party brought back. The missing parts remain open questions, but
+    this survey commission is closed at the agreed partial payment. The charter remains available for
+    return visits. Any separate supplies request is unchanged.
+  context: Partial survey only after finality confirmation and payout. Further exploration cannot upgrade
+    settlement.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 7ebbc0a8d2e8ea041645561e5c68ab62f7d03556f44719ae938231339f025d88
+- id: bm.ending.refused
+  kind: ending
+  text: Mara folds the survey petition and sets it aside. No commission is accepted and no payment is
+    due. The harbor, temple and inn remain open to the party; passage to the lighthouse has not been arranged.
+  context: Initial explicit refusal only. Campaign remains active but no charter. Not temporary leave-dialogue.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: b8356bd47b4f11fe0747a5c3e03de5e93daf29994e5f026d586c0a3d7b7ac68f
+- id: bm.ending.abandoned
+  kind: ending
+  text: The commission is closed without a survey account or payment. The passage already arranged at
+    the harbor remains available. Any separate supplies request keeps its own terms, and the temple still
+    offers a place to rest.
+  context: Accepted survey abandoned with zero observations. Does not revoke supplies or charter.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: a32bd320d9b2c217e421e58cbaddc80753343b7964eb21239e7f46ed43ec101e
+- id: bm.warning.partial
+  kind: message
+  text: Submit the partial report for 15 gp? This closes the survey commission. Further observations will
+    not increase its payment. The separate supplies request is unchanged.
+  context: Confirmation while active with one or two observations.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: ea1e9ea1eb136a6152edb888f39afc0d8afe1647a181e17e5c536d08cd817c8a
+- id: bm.warning.abandon
+  kind: message
+  text: Close the survey without payment? No observations have been recorded. The charter and any separate
+    supplies request remain available.
+  context: Confirmation while active with no observations.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 1bde1d21962384ee9b20b5da27e5f3935bcd48a6a83fba93268bff2502065461
+- id: bm.title
+  kind: label
+  text: The Lanis survey
+  context: Stable display text for title; backend eligibility, costs and transitions are defined in CONTRACTS.md.
+    An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: cdcade751b6ce5ab1c7a3270c37b53a0ac35ae14ed5df3b822e38a0ace594665
+- id: bm.quest.survey
+  kind: label
+  text: Survey the Lanis lighthouse
+  context: Stable display text for quest.survey; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: f7d1644e9d75f8c3ae613c1b7925633939968ddf39232c6f52c7cd3718e5f6fb
+- id: bm.quest.supplies
+  kind: label
+  text: Return the temple supplies
+  context: Stable display text for quest.supplies; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 08c44628ca9fa2cee826b8d2e63a44d176c56013dc0006726294909eafca2d5d
+- id: bm.objective.survey
+  kind: label
+  text: Record the landing, beacon room and accessible lower passage; report to Mara.
+  context: Stable display text for objective.survey; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: f4900d60cf258af0f252b8fca0514fcb49c5737ae22d5215b5364229c52fbb4c
+- id: bm.objective.supplies
+  kind: label
+  text: Bring the marked repair bundle to Mara at the temple.
+  context: Stable display text for objective.supplies; backend eligibility, costs and transitions are
+    defined in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 1527b85c8dd089efb09f19525fb8731e6f855af079dc2c3ba7b24b0eb711abb6
+- id: bm.name.harbor
+  kind: label
+  text: Castle Blackmarsh harbor
+  context: Stable display text for name.harbor; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: d22bc30cbc3283265bca0cb618def2b1d91cc8f1c380ecb61fd4d390e6efc527
+- id: bm.name.temple
+  kind: label
+  text: Temple of Thor
+  context: Stable display text for name.temple; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 432cb22637c7446c181b8ed7c0c4f63159d944d70ecb20bcf624bdeaf116bde1
+- id: bm.name.inn
+  kind: label
+  text: Scholar’s Inn
+  context: Stable display text for name.inn; backend eligibility, costs and transitions are defined in
+    CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 835f20f675779ae270240cb86c783506f33657865371105e3b13e2bc0d73f0f2
+- id: bm.name.landing
+  kind: label
+  text: Lighthouse landing
+  context: Stable display text for name.landing; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: e3d3381d3331dbbed24494466413d8cab650d242575e1ef45b2c78998b1d86c9
+- id: bm.name.tower
+  kind: label
+  text: Tower stair
+  context: Stable display text for name.tower; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: ad387dc4248bced25599b0f9781d083812d3e745297157d6017f76ded53da0b2
+- id: bm.name.beacon
+  kind: label
+  text: Beacon room
+  context: Stable display text for name.beacon; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 552e8fc06d18253e7381e8de8bea0a152a2fadff9d13fc7a1fd8784cd2464859
+- id: bm.name.lower
+  kind: label
+  text: Lower vestibule
+  context: Stable display text for name.lower; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 345fdd2cafd5a5cdf69fb9ac4ebee3f1ab4fdaa138ec6b07a5e997deff952b6d
+- id: bm.name.store
+  kind: label
+  text: Lower store
+  context: Stable display text for name.store; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: cf25b180eac87435f82b6c8d1fb71e39f23f9da2443fb1be21541a75032c1951
+- id: bm.name.mara
+  kind: label
+  text: Mara Venn
+  context: Stable display text for name.mara; backend eligibility, costs and transitions are defined in
+    CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 69b400b7587edbe475c36d032339cf2d375e7e35a42613fdfcc4ed42320be693
+- id: bm.name.oren
+  kind: label
+  text: Oren Pell
+  context: Stable display text for name.oren; backend eligibility, costs and transitions are defined in
+    CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: aeb87d93a9830f8ed08b9f8c0ffb2f6b3df4303c61a6049223ac5ba2e2a43676
+- id: bm.name.tavin
+  kind: label
+  text: Tavin
+  context: Stable display text for name.tavin; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: c018ae0454e6e5ea40b3a28a83d549d4389b7a8853f012b39c2837e0a83b50ed
+- id: bm.name.bera
+  kind: label
+  text: Bera
+  context: Stable display text for name.bera; backend eligibility, costs and transitions are defined in
+    CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 74f76483744117deda667c6bd5d192de4b8f648b1924e6564902a9de3f1fc150
+- id: bm.name.castle_site
+  kind: label
+  text: Castle Blackmarsh
+  context: Stable display text for name.castle_site; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 2498585d72594c50714244f611abc1abbe8c321ed1510f15054100dcfc8eae1d
+- id: bm.name.lighthouse_site
+  kind: label
+  text: Lanis lighthouse
+  context: Stable display text for name.lighthouse_site; backend eligibility, costs and transitions are
+    defined in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 53639909ad0d83e55eb1683ff9d335aacfede42faed960900d577cc452f6d50b
+- id: bm.name.bundle
+  kind: label
+  text: Temple repair bundle
+  context: Stable display text for name.bundle; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 13b39460aa4be5c313112647824e2bf99041ebb3a09495487753ba54100acc27
+- id: bm.choice.accept
+  kind: label
+  text: Accept the survey commission
+  context: Stable display text for choice.accept; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 669806cc4f56e0e7af9f30a5971fc451208217566352ca3ea253a086e8920ca5
+- id: bm.choice.refuse
+  kind: label
+  text: Decline the survey commission
+  context: Stable display text for choice.refuse; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: d720cdc39e88a6d87950109f629e4cdf7c3944dc4f054621c34b22cfb1476e25
+- id: bm.choice.leave
+  kind: label
+  text: Leave the conversation
+  context: Stable display text for choice.leave; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 6c991f98bd3fe54503470a489b1bb9e0694cd320b2d1178abaa544ec57631f62
+- id: bm.choice.history
+  kind: label
+  text: Ask about the old clearance
+  context: Stable display text for choice.history; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: c84d0f54a7a94b2ebd5d4fb52dcdb5694a966559a9da256fc1b31e5bcabf76c6
+- id: bm.choice.supplies_accept
+  kind: label
+  text: Accept the separate supplies request
+  context: Stable display text for choice.supplies_accept; backend eligibility, costs and transitions
+    are defined in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: be02ffdb45f00391e5679f4985f1760604a66310ab161c4d13a276f7cd58341c
+- id: bm.choice.supplies_decline
+  kind: label
+  text: Decline the supplies request
+  context: Stable display text for choice.supplies_decline; backend eligibility, costs and transitions
+    are defined in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 38f218791efcb37dc04fc92cd04d18243353824477b6d8ea8820b151ec25e46e
+- id: bm.choice.agree
+  kind: label
+  text: Agree to leave their scrap alone
+  context: Stable display text for choice.agree; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: c0225a72cad16a5585e010cc048e74acb39792f418727a770cd4c8091e78cf7e
+- id: bm.choice.attack
+  kind: label
+  text: Attack the scavengers…
+  context: Stable display text for choice.attack; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 405911a3666edf9e35cd90a39191f45c144955c6f3ee1dfdec15a725872a166b
+- id: bm.choice.full
+  kind: label
+  text: Submit the full report — 40 gp
+  context: Stable display text for choice.full; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 8cf7ea9768f457537513712a0778bb8b69bb3eaaf49d03fba1f275fef746c22f
+- id: bm.choice.partial
+  kind: label
+  text: Submit a partial report — 15 gp…
+  context: Stable display text for choice.partial; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: c927d23fe87db5af007125081f0972e84aed2ba4c9319850a898cafad9912cc5
+- id: bm.choice.abandon
+  kind: label
+  text: Close the survey without payment…
+  context: Stable display text for choice.abandon; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 768c5d9de5fe20de01bf660641dfb9b46d04b428f2b25828c1f7da5410743a6d
+- id: bm.choice.deliver
+  kind: label
+  text: Deliver the repair bundle — 8 gp
+  context: Stable display text for choice.deliver; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 1f8e25fd2a8d76c94a5b30ff97883262205086743ea329f1e8f4c286db24cb16
+- id: bm.choice.read
+  kind: label
+  text: Read the visitor’s note
+  context: Stable display text for choice.read; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 9ab686287e8058d0ad74f962577e12e1638f020dda7a41d3492c63ac16154f22
+- id: bm.choice.exterior
+  kind: label
+  text: Record the landing
+  context: Stable display text for choice.exterior; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 88fa43a94e6825a73d1383a4dbc25ff20d196f1a83f91fcbc5f009210066713b
+- id: bm.choice.beacon
+  kind: label
+  text: Record the beacon room
+  context: Stable display text for choice.beacon; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 2ecc7119370562b50ccb373aa76d629c43e2f083f80b20f64e1994dfa9b71e08
+- id: bm.choice.lower
+  kind: label
+  text: Record the lower passage
+  context: Stable display text for choice.lower; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: db45e174b1f357fc6c1c7b855214ae11257996ec0938d1949e70789c4de9db6e
+- id: bm.choice.investigate
+  kind: label
+  text: Inspect the rack catch — Investigation DC 10, 1 minute
+  context: Stable display text for choice.investigate; backend eligibility, costs and transitions are
+    defined in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 02de5d9f728eefc5fe141cbd92f34ab711b7c74b281f20c0dbb4a65fea306fd0
+- id: bm.choice.clear
+  kind: label
+  text: Clear the rack by hand — 10 minutes
+  context: Stable display text for choice.clear; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: bd6ab2c9f058a2129cbd78e2d04bba9c883f3e7d2aa6dea33ee5fdfd9e6bf877
+- id: bm.choice.inspect_store
+  kind: label
+  text: Inspect the store with carried light — 1 minute
+  context: Stable display text for choice.inspect_store; backend eligibility, costs and transitions are
+    defined in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: e0854138abbb07373e518b1644678c5f726ce5213e4f34f4acb21c7262567475
+- id: bm.choice.pickup
+  kind: label
+  text: Collect the temple repair bundle — 5 lb
+  context: Stable display text for choice.pickup; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 9d5105d66894d58d82b090a0507bb88bda63ba92ef6ee9e8e22b34a0cb116d42
+- id: bm.choice.outbound
+  kind: label
+  text: Travel to the lighthouse — half a day, free
+  context: Stable display text for choice.outbound; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: 46f9c173e206c607b39f6598a364832e3774a778e2b37ac2e9b1a55126b045ef
+- id: bm.choice.return
+  kind: label
+  text: Return to Castle Blackmarsh — half a day, free
+  context: Stable display text for choice.return; backend eligibility, costs and transitions are defined
+    in CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/OPENING.md v1; CONTRACTS.md v1; original adaptation of supplied Blackmarsh,
+    Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-opening.md
+    digest: acf926b9adbff0b71aa0d88af79d43e754922d6c64f07266f52cb985ca46b306

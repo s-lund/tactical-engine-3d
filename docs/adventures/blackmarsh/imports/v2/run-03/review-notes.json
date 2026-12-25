@@ -1,0 +1,13 @@
+{
+  "primary_manual_review": "pass",
+  "method": "Primary read all 23 actions, 27 scenes, routes, locations, quests, rewards, encounter, assets and remaining entity tables against frozen source/oracle; no gameplay execution.",
+  "distinct_observations": [
+    "$.actions[0] also requires supplies unavailable when accepting survey. This is redundant with the intrinsic transition and reachable initial state, not an extra story gate.",
+    "$.actions[8..11] retain all survey terminal branches and independent supplies delivery with exact source/reward ownership.",
+    "$.scenes[17..22] provide free known-fact rereads both locally and at the temple; these scenes have no actions/effects and cannot manufacture observations.",
+    "$.actions[19] once=false is safe because the selected-living-hero once-per-party policy and attempt guard govern retries independently.",
+    "$.scenes[25..26] require light plus available-source/revealed-cache state, and $.locations[6] switches narration after rack clearance.",
+    "$.sites[0..1].evidence[0].anchor preserves the section, source lines and locale references with correct UTF-8 punctuation. A locale-default evaluator read initially displayed the dashes incorrectly; the raw candidate needed no correction."
+  ],
+  "runtime_proven": false
+}

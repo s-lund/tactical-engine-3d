@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "blackmarsh-candidate-contract-v4",
+  "frozen_at": "2026-09-29T04:31:00.771980+00:00",
+  "scope": "BM17 candidate v4: route-end trap access, mirrored trap actions/scenes and reviewed text supplements. v1/v2/v3 files unchanged; the runtime consumers are covered by the recorded BM17 release of the v3 freeze.",
+  "files": [
+    {
+      "path": "docs/adventure-candidates/v4.schema.json",
+      "sha256_lf": "bce9661e26eb8bdb8e15e307eb462b2fa747b5d4b721e748d7a25cf98d8bcc0c"
+    },
+    {
+      "path": "docs/adventure-candidates-v4.md",
+      "sha256_lf": "44d9ae341a1f8612630005ec8264e60bc28e72cbdb57212e0807bf82ea4ab5f4"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v4.py",
+      "sha256_lf": "f091d7f3fdec675b698a400a329892b83dce4d03a95f66f3b426eeb91310e5b4"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v4_validation.py",
+      "sha256_lf": "cc765d431d0967dc97831f04da4eeffefd13288c08988c0d4673eb7f7ff1b87d"
+    },
+    {
+      "path": "engine-backend/adventure/text_supplements.py",
+      "sha256_lf": "2980a4dac148ebc5b01044128f5ef04d27ec33734faa6b3c721ea8a2c220ef94"
+    },
+    {
+      "path": "scripts/adventure_candidates_v4.py",
+      "sha256_lf": "f4c35461ca697bc97ec6e198a2429dea09b2c43138e81c420fab185f698df5b8"
+    }
+  ]
+}

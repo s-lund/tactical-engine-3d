@@ -1,0 +1,445 @@
+{
+  "format": "blackmarsh-botanical-source-only-procedure",
+  "version": 3,
+  "status": "Source-reviewed frozen preparation; generation held for whole exact packet Verify and withheld expectation review.",
+  "owner": {
+    "preparer": "/root",
+    "independent_source_review": "/root/g2_v3_contract_review; coordinator /root separately reviewed promotion/corrections.",
+    "evaluator": "/root"
+  },
+  "scope": "Five independent imports of the reviewed authored 0814 adaptation; not arbitrary-source extraction or runtime acceptance.",
+  "executable_commit": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+  "inputs": "docs/adventures/blackmarsh/imports/botanical-v3/generation-inputs.json",
+  "contract": "docs/adventures/blackmarsh/imports/botanical-v3/validator-contract.json",
+  "packet_text_root": "docs/adventures/blackmarsh/imports/botanical-v3/packet/content/text",
+  "prerequisites": [
+    "Coordinator reviews all exact25 source copies, identities, raw/LF metadata, catalog/supplement approval and actual39-row plus whole executable tree pin.",
+    "The executable base and final source packet each pass whole Verify for their exact published commits.",
+    "Independent source expectations remain evaluator-only; no oracle content/hash, earlier output or evaluation feedback enters any generator context.",
+    "Use a fresh full exact executable checkout plus packet/evidence only; compare every inherited tracked executable path against the pinned base.",
+    "Preserve genuine accepted opening@1→undercastle@3→lowerworks@1 artifact/catalog/binding pins privately before evaluation; generators never read those artifacts.",
+    "Root explicitly releases five newly spawned fork_turns:none contexts. Every prior evaluator/generator context is ineligible."
+  ],
+  "generator_visibility": {
+    "authoritative_read_paths": [
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventures/blackmarsh/BOTANICAL.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventures/blackmarsh/BOTANICAL_CONTRACTS.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/content/text/blackmarsh_botanical.yaml",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/writing/blackmarsh-botanical.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v2.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v3.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v4.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v5.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v6.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates-v6-bm26b.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-candidate-v6-bm26b.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v6.schema.json",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v6-hero-operation-intent.schema.json",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v6-operation-settlement.schema.json",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/.agents/skills/story-to-game/parser.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/.agents/skills/story-to-game/settings.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/rules/README.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/NOTICE",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/content/text/supplements/blackmarsh_botanical_authoring_v3.yaml",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/writing/blackmarsh-botanical-authoring-v3.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates-v7-bm30a.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-candidate-v7-bm30a.md",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v7.schema.json"
+    ],
+    "allowed_control_metadata": "Verbatim task prompt, exact25 source rows(id/path/sha256_lf), own trial output paths and genuinely observed model/settings only.",
+    "forbidden": [
+      "Any evaluation authority or its hash",
+      "Other repository paths or link targets",
+      "Validator/runtime source",
+      "Tests or hand-authored candidate examples",
+      "Earlier native/generated candidate or import output",
+      "Other trial outputs",
+      "Sibling/coordinator history or feedback"
+    ],
+    "enforcement": "Fresh fork_turns:none plus explicit prompt/read/write allowlists and an actual file/tool-access transcript reviewed by the coordinator. Agents share tools/filesystem; this is a procedural visibility boundary, not claimed filesystem/capability isolation.",
+    "violation_policy": "Retain the trial and access transcript as a rejected/contaminated run. It cannot count as an independent source-only pass."
+  },
+  "trials": {
+    "count": 5,
+    "ids": [
+      "run-01",
+      "run-02",
+      "run-03",
+      "run-04",
+      "run-05"
+    ],
+    "fresh_context": "Each trial uses a newly spawned source-only agent with fork_turns:none; no reuse/follow-up generation in an existing evaluator or generator context.",
+    "scheduling": "Coordinator schedules five fresh agents within actual available collaboration slots; they need not run simultaneously.",
+    "output_directory_pattern": "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-NN",
+    "raw_outputs": [
+      "candidate.yaml",
+      "generation-report.md"
+    ],
+    "coordinator_preservation": "Before parsing, CLI, composition or source evaluation, capture actual generated file bytes unchanged, SHA256 raw and byte length; preserve complete tool/access transcript, prompt UTF-8 bytes/hash, source rows/packet hashes, publication commit and observed model/settings. Do not trim fences, convert newlines, repair YAML or rename edited output as raw.",
+    "metadata_required": [
+      "trial_id",
+      "agent_id",
+      "fork_turns",
+      "actual_model_or_unavailable",
+      "actual_reasoning/settings_or_unavailable",
+      "verbatim_prompt_sha256_raw",
+      "source_rows",
+      "source_packet_publication_sha",
+      "whole_executable_commit",
+      "actual_tool/file_access_transcript",
+      "generation_start_and_end_utc",
+      "raw_candidate_sha256",
+      "raw_candidate_bytes",
+      "raw_report_sha256",
+      "raw_report_bytes",
+      "preservation_completed_before_validation_utc",
+      "initial_source_only_generation_transcript",
+      "preservation_acknowledgment_and_utc",
+      "generation_context_closed_utc",
+      "post_preservation_publication_transcript",
+      "worker_clean_start_commit_and_branch",
+      "publication_raw_and_git_blob_hash_equality",
+      "root_verification_command_exit_code",
+      "exact_pushed_head_sha",
+      "verify_run_url_attempt_status_conclusion"
+    ],
+    "no_feedback": "Neither static errors nor evaluation findings return to a trial agent for correction. Finish and retain all five initial outputs. Every run starts with the same unchanged task/input version."
+  },
+  "generator_prompt": "Import the reviewed authored Blackmarsh botanical 0814 adaptation into exactly one adventure-candidate YAML document, schema_version: 7 and profile: authored-district-v7, using only the exact 25 source_rows attached to this task. Read the complete schema and all approved source files. Historical 19 sources retain authority; independently reviewed botanical_additive_authoring_mapping and additive text supplement specify precise new slot/ownership bindings, while candidate_v7_contract/guide/schema supply the successor representation. Retain original approved IDs, wording, profiles, mechanics and evidence anchors. This is import of reviewed source, with no new prose, clue, reward, branch or invented rule.\n\nUse exact source_rows id/path/sha256_lf values for all 25 sources. Every evidence.source identifies a stable declared source ID and exact anchor. text_catalog is blackmarsh_botanical and text_supplements includes blackmarsh_botanical_authoring_v3; preserve both catalogs and fingerprints. Where source authorities cannot be represented or conflict, retain the issue in generation-report.md without silently dropping it or inventing an alternative.\n\nRead only the 25 exact supplied paths. Direct reads and local reasoning are allowed. Write only your own assigned candidate.yaml and generation-report.md. Do not scan/search/glob the repository, follow links outside the allowlist, read validators/runtime/tests/examples, any previous candidate/import/trial, an oracle/hash, coordinator answers or sibling history. Do not run schema/validator/composition/tests/services/network/model calls. No feedback correction or second generation is permitted.\n\nWrite the complete initial candidate YAML without code fences and preserve its exact bytes. Write a separate initial report recording actual source/tool access, genuinely exposed model/settings (otherwise unavailable), ambiguities and unrepresentable requirements. Send only both exact paths to Root, then wait without touching either file. Root preserves raw bytes/hashes/lengths and complete initial JSONL/prompt/settings evidence BEFORE parsing or any check, and acknowledges preservation without evaluation feedback. That acknowledgment permanently closes generation.\n\nOnly after preservation acknowledgment may the same responsible worker perform a separately labelled PUBLICATION turn in its supplied clean full worktree/branch. Root verification, own unchanged raw-file/diff reads and exact-head Verify inspection are permitted in publication; generation cannot reopen. Commit/push ONLY the two unchanged raw files with git -c core.autocrlf=false. Compare raw and binary staged/published Git blobs to acknowledgment before and after every operation. Record publication evidence separately, never append it to the raw report. If a raw-output check fails, retain/report it without repair. Infrastructure reruns may retry the same unchanged SHA with every attempt retained. Publish only after required full verification, wait whole Verify for the exact SHA, and return branch/fullSHA/runURL/status/checks/byte equality. Green publication alone certifies no static/source/composition/runtime/player gate.\n",
+  "generator_prompt_sha256_utf8": "e911aefcc7baba1ff593ce31cefa5732990aa4f0b49c42bf8cfcb85cd36aaa1c",
+  "source_rows_for_prompt": [
+    {
+      "id": "botanical_manuscript",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventures/blackmarsh/BOTANICAL.md",
+      "sha256_lf": "c258110caa464fbbb58d954c1c201b19d8c1f16582e4fdcc65fd183d2e30c8a0"
+    },
+    {
+      "id": "botanical_contracts",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventures/blackmarsh/BOTANICAL_CONTRACTS.md",
+      "sha256_lf": "3809b028e2cf43a65d17a0827d33c59c4caf7d5334b2a89974699c4a225a3c4e"
+    },
+    {
+      "id": "botanical_text_catalog",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/content/text/blackmarsh_botanical.yaml",
+      "sha256_lf": "615f67bfe9c1f9ae255a26d7de52423d191aa7674b74b7ae08eeed1a51968c57"
+    },
+    {
+      "id": "botanical_writing_brief",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/writing/blackmarsh-botanical.md",
+      "sha256_lf": "e20209b54655014b25b688102765968ebc31b7ba6c0b425ff7f662f8f38ead09"
+    },
+    {
+      "id": "candidate_base_contract",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates.md",
+      "sha256_lf": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009"
+    },
+    {
+      "id": "candidate_v2_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v2.md",
+      "sha256_lf": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b"
+    },
+    {
+      "id": "candidate_v3_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v3.md",
+      "sha256_lf": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06"
+    },
+    {
+      "id": "candidate_v4_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v4.md",
+      "sha256_lf": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da"
+    },
+    {
+      "id": "candidate_v5_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v5.md",
+      "sha256_lf": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052"
+    },
+    {
+      "id": "candidate_semantic_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v6.md",
+      "sha256_lf": "aba074aabc0116480de417f55ea76648259c7a33ee728e75b2d06d672b41735b"
+    },
+    {
+      "id": "candidate_v6_contract",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates-v6-bm26b.md",
+      "sha256_lf": "8b18cd203a1c75a6e6d773800bcd92ee80926082b864352897fb085fd613dd7e"
+    },
+    {
+      "id": "candidate_v6_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-candidate-v6-bm26b.md",
+      "sha256_lf": "24a23dbbae65eb0b75ba9a130248f06be5c914b776e2d00ef68ac67bde48ec2d"
+    },
+    {
+      "id": "candidate_v6_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v6.schema.json",
+      "sha256_lf": "7a1934c5dd1f4527f40499cc8c3858b4eb4cec574fba9dafdeb619aecb5efb74"
+    },
+    {
+      "id": "hero_operation_intent_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v6-hero-operation-intent.schema.json",
+      "sha256_lf": "f5de965b5d74af149d3f96058707ca52c450ac4641db6ffd2f5dad5f26c5fbf5"
+    },
+    {
+      "id": "operation_settlement_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v6-operation-settlement.schema.json",
+      "sha256_lf": "d8eef556baaa7fb05fc1464d376d28513718afcf8f62d39e7fa52ee6554a1c0a"
+    },
+    {
+      "id": "canonical_parser_procedure",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/.agents/skills/story-to-game/parser.md",
+      "sha256_lf": "f13f66c3a8137e143d6d3994d96ce8ce01ed38362af7b2f6ab36427e1c97df1b"
+    },
+    {
+      "id": "canonical_setting_procedure",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/.agents/skills/story-to-game/settings.md",
+      "sha256_lf": "3ff544e0b05f44f658dfff3c03898bb9822bbfe54cf01df11cc089f26baf06bc"
+    },
+    {
+      "id": "rules_readme",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/rules/README.md",
+      "sha256_lf": "d9b16be4447dd0aa53e5a7e56b2a9b591c2b07868ac209bf2aa615c1af03d14d"
+    },
+    {
+      "id": "license_notice",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/NOTICE",
+      "sha256_lf": "cb3e26eba778b487b92d213a18c1474d98b72ad678c088d6633955a17621a4bf"
+    },
+    {
+      "id": "botanical_additive_authoring_mapping",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md",
+      "sha256_lf": "0f72443b21b2d4595af293649b347682e42af7a7f605fd2f4319a2ad32e344fc"
+    },
+    {
+      "id": "botanical_additive_text_supplement",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/content/text/supplements/blackmarsh_botanical_authoring_v3.yaml",
+      "sha256_lf": "c18c7a42de3e712c4275ce1f1f40388dc836ecf6507e11cd5b60ac6a9bcf1258"
+    },
+    {
+      "id": "botanical_additive_writing_record",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/writing/blackmarsh-botanical-authoring-v3.md",
+      "sha256_lf": "6adf6ba159dd5c1c1623de6a8caf282ce86ca80dc594ec8ba538f7f268ad1e23"
+    },
+    {
+      "id": "candidate_v7_contract",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates-v7-bm30a.md",
+      "sha256_lf": "adab8efffc68839676bbd8c8ee5e0d911d173905b093d808eee6e7bdfabf6df5"
+    },
+    {
+      "id": "candidate_v7_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-candidate-v7-bm30a.md",
+      "sha256_lf": "542da9d4155e60d47b6bf444871a31acbcfaf14706a6d80cfdfeb623cbef3fca"
+    },
+    {
+      "id": "candidate_v7_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v7.schema.json",
+      "sha256_lf": "81462a5540d74c9794eec50b3df6ae6ff9edf2a94fd475204dc8865cd388d68e"
+    }
+  ],
+  "validation": {
+    "static_cli_argv": [
+      "uv",
+      "run",
+      "--project",
+      "engine-backend",
+      "--locked",
+      "--group",
+      "qa",
+      "python",
+      "scripts/adventure_candidates_v7.py",
+      "static-validate",
+      "OWN_RAW_CANDIDATE",
+      "--text-root",
+      "docs/adventures/blackmarsh/imports/botanical-v3/packet/content/text",
+      "--input-freeze",
+      "docs/adventures/blackmarsh/imports/botanical-v3/generation-inputs.json",
+      "--contract-freeze",
+      "docs/adventures/blackmarsh/imports/botanical-v3/validator-contract.json"
+    ],
+    "composition": "Root uses actual native Package/compose with all three genuine accepted dependencies; no fixture stand-in or adapter.",
+    "source_evaluation": "Root independently maps every unchanged result against source authority and withheld expectations after all raw files are preserved.",
+    "raw_retention": "Every initial output remains immutable. One failure leaves procedure3 unready and requires another reviewed version and five newly spawned contexts."
+  },
+  "acceptance_and_revision": {
+    "passing_set": "All five independently generated original outputs must pass access review, static CLI validation, actual dependency composition and independent source evaluation. One failure means this evaluated import procedure is not ready.",
+    "retain_failures": "Retain all five raw outputs, access/metadata and exact failures. A shared defect is a failure, not agreement-based correctness.",
+    "procedure_change": "Publish new versioned packet/manifest/procedure paths and a new complete five-trial set. Preserve this freeze, initial output bytes and prior evaluation unchanged. Do not overwrite historical pins or count repaired copies as independent runs.",
+    "downstream": "Reviewed import success is BM30a authoring/source evidence. BM30b real consumers/runtime checks, G3 integration, G4 player/visual readiness and G5 earned journeys remain separate."
+  },
+  "preparation_checks_actually_performed": [
+    "25 source rows independently compared with exact published Git objects and raw/LF metadata; original19 unchanged.",
+    "39 supplementary executable pins plus whole-tree revision independently checked; actual v7 CLI and source/text boundaries read.",
+    "Publication parent Git-byte label, no-upstream push argv and ASCII wording corrected in separately retained draft-v4.",
+    "Exact executable base whole Verify37187129469 passed all four jobs; coordinator independently checked exact head."
+  ],
+  "not_performed": [
+    "Whole exact packet Verify",
+    "Final withheld expectation successor review",
+    "Five fresh raw generations",
+    "Static/composition/source evaluation",
+    "G3-G5/BM33 acceptance"
+  ],
+  "publication_lifecycle": {
+    "parent_procedure": {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v1/procedure-v2.json",
+      "version": 2,
+      "sha256_raw": "18c9b8bdfc9b04ce4aed30a1227dffe297f4b040c2c459356302771cbe152cb7",
+      "hash_input": "Immutable published Git blob bytes at the executable base; not CRLF working-copy bytes.",
+      "immutable": true
+    },
+    "change_scope": "New reviewed 25-source candidate7 packet and 39-row whole-tree executable pin. The original 19-source and 34-executable freezes and every prior raw output remain unchanged. Five new contexts, initial preservation before checks, no feedback/repair and separate publication turns remain mandatory.",
+    "worker_checkout": "Coordinator supplies a separate full clean worktree and codex/ branch for EACH fresh fork_turns:none generator, starting at an exact green published source-packet/preparation revision. Record its actual starting commit, branch and path; no shared checkout or tracked write ownership.",
+    "phases": [
+      {
+        "id": "source_only_generation",
+        "read_scope": "Exactly the 25 approved source paths and supplied task metadata.",
+        "write_scope": "Only this run candidate.yaml and generation-report.md.",
+        "prohibited": "No repository searches, validators/tests, previous or sibling outputs, evaluation authority/feedback, verification, Git/network publication, rewrite or retry."
+      },
+      {
+        "id": "preservation_wait",
+        "entry": "Send only the two output paths; generation ends and no new read/write/check is authorized.",
+        "coordinator_action": "Read bytes without parsing; preserve exact raw bytes, raw SHA256, lengths and complete initial source/file-access transcript BEFORE any parsing or checks.",
+        "acknowledgment": "PRESERVED run-NN; candidate.yaml sha256_raw=<actual digest> bytes=<actual length>; generation-report.md sha256_raw=<actual digest> bytes=<actual length>; generation closed; publication phase only.",
+        "acknowledgment_limit": "Only preservation facts; no validation results, source expectations, evaluator hashes, corrections or other trial information."
+      },
+      {
+        "id": "generation_closed",
+        "entry": "Coordinator acknowledgment received and timestamped.",
+        "invariant": "Initial source-only context is permanently closed for generation. No further candidate/report authoring, source gathering, interpretation, feedback or repair; continuing responsible-worker turns are publication only."
+      },
+      {
+        "id": "publication_checks",
+        "read_scope": "Own two raw files and their Git diff; approved deterministic root verifier output and exact-head hosted CI/publication output.",
+        "allowed_tools": "Run the fixed root verifier and dependency setup when absent, compare own raw/Git bytes, inspect own Git status/diff, stage/commit/push only the two preserved raw paths and read exact-commit Verify.",
+        "write_scope": "Only the two already-preserved unchanged raw paths may be committed. Tool-managed ignored dependency/cache/evidence files may arise from verifier execution; no tracked edit or extra tracked artifact is allowed.",
+        "verifier_internal_reads": "The fixed deterministic verifier may internally read its normal repository dependencies/fixtures. They do not become model generation inputs. The worker may not directly open, search or extract tests, old imports, other candidates or private evaluation material.",
+        "initial_transcript_boundary": "All tools before preservation acknowledgment form the initial source-only read/write transcript. All verifier/Git/network tools after acknowledgment form a distinct publication transcript.",
+        "no_isolation_claim": "Separate clean checkouts and procedural phase/read/write allowlists do not claim OS/filesystem/capability isolation."
+      }
+    ],
+    "tracked_output_paths_pattern": [
+      "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-NN/candidate.yaml",
+      "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-NN/generation-report.md"
+    ],
+    "checks_and_commands": {
+      "substitution": "NN is exactly 01..05 and the coordinator supplies the actual assigned checkout/branch. ACTUAL_SHA and ACTUAL_RUN_ID come from the worker push and returned GitHub run, never guessed.",
+      "dependency_setup_if_missing": [
+        [
+          "uv",
+          "sync",
+          "--project",
+          "engine-backend",
+          "--locked",
+          "--group",
+          "qa"
+        ],
+        [
+          "npm",
+          "ci",
+          "--prefix",
+          "map-visualizer"
+        ]
+      ],
+      "root_verification_argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "--locked",
+        "--group",
+        "qa",
+        "python",
+        "scripts/verify.py"
+      ],
+      "root_verification_scope": "Actual scripts/verify.py supports optional --browser; this source-only publication uses the default root verifier without operating shared live services/maps. Hosted Verify retains its existing browser/UI workflow. No verifier source or check is weakened.",
+      "stage_argv": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "add",
+        "--",
+        "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-NN/candidate.yaml",
+        "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-NN/generation-report.md"
+      ],
+      "diff_checks_argv": [
+        [
+          "git",
+          "-c",
+          "core.autocrlf=false",
+          "diff",
+          "--cached",
+          "--name-status"
+        ],
+        [
+          "git",
+          "-c",
+          "core.autocrlf=false",
+          "diff",
+          "--cached",
+          "--check"
+        ]
+      ],
+      "commit_argv": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "commit",
+        "-m",
+        "BM30a preserve botanical raw import run-NN under procedure v3"
+      ],
+      "push_argv": [
+        "git",
+        "push",
+        "origin",
+        "COORDINATOR_ASSIGNED_BRANCH"
+      ],
+      "verify_lookup_argv": [
+        "gh",
+        "run",
+        "list",
+        "--repo",
+        "s-lund/tactical-engine",
+        "--workflow",
+        "Verify",
+        "--branch",
+        "COORDINATOR_ASSIGNED_BRANCH",
+        "--commit",
+        "ACTUAL_SHA",
+        "--json",
+        "databaseId,headSha,status,conclusion,url"
+      ],
+      "verify_inspection_argv": [
+        "gh",
+        "run",
+        "view",
+        "ACTUAL_RUN_ID",
+        "--repo",
+        "s-lund/tactical-engine",
+        "--json",
+        "headSha,status,conclusion,url,jobs"
+      ],
+      "raw_git_byte_check": "Compare binary stdout of git show :<own_path> before commit and git show <ACTUAL_SHA>:<own_path> after commit with the preserved raw bytes or SHA256 raw and byte lengths from the acknowledgment. Do not use PowerShell text pipelines/redirection for binary byte checks.",
+      "before_after_invariant": "Compare both own raw byte hashes/lengths to the acknowledgment before and after every command. Fail on any changed raw bytes, extra staged/tracked path or mismatched published blob. Never normalize or restore edited output and relabel it as untouched."
+    },
+    "failure_policy": {
+      "raw_output_verification_or_ci_failure": "Retain both exact initial raw files, failure output and publication transcript; report actual failed status to root. No repairs/rewrites/regeneration, softened check or source feedback is allowed. The failed trial cannot count as a green publication or accepted import.",
+      "infrastructure_failure": "May rerun the exact same unchanged pushed commit under existing rerun authorization; retain all attempts and inspect actual headSha/result. Do not change the generated files.",
+      "coordinator_action": "Independent source/static/composition evaluation and any new version/five-trial decision remain coordinator-owned and withheld from the generation/publication worker."
+    },
+    "worker_handoff": "Return branch/full SHA, exact Verify run URL/attempt/status/conclusion, unchanged two-file raw/Git equality, root verification result and publication transcript separately from the initial generation transcript. Do not modify the initial generation report to add these facts.",
+    "source_acceptance": "Unchanged v1 five-trial and independent evaluation rules apply. Root/local/hosted publication checks are not botanical source acceptance, candidate composition, runtime admission or G2 release."
+  },
+  "source_packet_review": {
+    "reviewer": "/root/g2_v3_contract_review",
+    "coordinator": "/root",
+    "scope": "25 exact source copies/IDs/Git objects; original19 unchanged; 39 executable pins and whole tree; actual v7 CLI; catalog/supplement boundaries; parent Git bytes and publication argv.",
+    "findings": "Three publication-detail corrections applied in retained draft-v4: explicit parent Git-byte label, push without -u, ASCII contract wording.",
+    "evidence": "Independent ignored successor-packet-v3-pin-review.json issues=[]; coordinator retained draft-v1 through draft-v4.",
+    "executable_base": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+    "executable_verify_url": "https://github.com/s-lund/tactical-engine/actions/runs/37187129469",
+    "executable_verify_conclusion": "success",
+    "final_packet_whole_verify": "pending_exact_publication",
+    "generation": "not_started"
+  }
+}

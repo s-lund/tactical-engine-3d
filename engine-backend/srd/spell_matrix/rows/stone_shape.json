@@ -1,0 +1,59 @@
+{
+ "id": "stone_shape",
+ "status": "implemented",
+ "owner": "TKT-78",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:stone_shape"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.stone_shape:handle_action",
+    "attr:adventure.world_spells_l4_l6.stone_shape:cast_stone_shape_in_world"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "stone_shape",
+  "asset": "assets/sprites/abilities/icons/stone_shape.png"
+ },
+ "persistence": {
+  "kind": "permanent_record",
+  "note": "Instantaneous permanent route opening/sealing and object reshaping persisted across revisit and reload with updated grid pathfinding (A1)."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_stone_shape.py::test_metadata_auto_discovery_and_matrix_structure",
+   "tests/test_c5_stone_shape.py::test_validation_accepts_stone_within_limits_and_rejects_invalid_material_size_and_mechanisms",
+   "tests/test_c5_stone_shape.py::test_combat_targeting_only_accepts_genuine_stone_and_rejects_grass_wood_huge_boulder_creatures",
+   "tests/test_c5_stone_shape.py::test_open_passage_seal_door_and_object_reshape_persist_across_reload_with_pathfinding",
+   "tests/test_c5_stone_shape.py::test_world_session_utility_actions_snapshot_reload_and_combat_restore",
+   "tests/test_c5_stone_shape.py::test_cost_touch_range_atomic_rejection_and_interactive_cancellation",
+   "tests/test_c5_stone_shape.py::test_stone_shape_cast_action_and_decide_flow",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l4.py::test_exploration_cast_costs_one_slot_and_reloads"
+  ],
+  "reload": "tests/test_c5_stone_shape.py::test_world_session_utility_actions_snapshot_reload_and_combat_restore",
+  "playwright": "docs/visual/l4-spells/stone_shape_prompt.png and stone_shape.png (2026-12-21, 1600x900): offered and cast in exploration from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "persistent_world_change"
+  ],
+  "note": "Scoped to authored stone passages, doors, and Medium-or-smaller stone objects; permanent changes persist across revisit and reload and update grid walls/pathfinding (A1).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

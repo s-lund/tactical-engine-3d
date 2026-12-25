@@ -1,0 +1,1752 @@
+text_catalog: hollowbeck
+adventure:
+  reward_review: "Clue and rescue XP precede combat XP and outcome-dependent village payment. Crypt grave goods include one party-fitted equipment choice, with a disclosed trap; Vale retains the authored wand/potion rewards. Actual enemy gear is optional grouped salvage. Regional cache pools exclude exotic equipment, existing quest alternatives remain available, and no random micro-loot is added."
+  id: adv.hollowbeck
+  title:
+    text_id: hb.adventure.title
+  tone:
+  - gritty
+  - low_fantasy
+  - mundane
+  - folk_horror
+  ruleset: srd_5_2
+  party_size: 4
+  level_start: 1
+  level_end: 3
+  level_band:
+  - 1
+  - 3
+  entry_site: site.village
+  entry_location: loc.tavern
+  structure: hub_and_spokes
+  wandering_encounters: false
+sites:
+- id: site.village
+  name:
+    text_id: hb.site.village.name
+  kind: settlement
+  is_hub: true
+  revisitable: true
+  locations:
+  - loc.tavern
+  - loc.chapel
+  - loc.smithy
+  - loc.street
+  services:
+  - svc.healing
+  - svc.smith
+  - svc.rest
+  map_scale: settlement
+- id: site.cemetery
+  name:
+    text_id: hb.site.cemetery.name
+  kind: site
+  revisitable: true
+  locations:
+  - loc.grounds
+  - loc.desecrated_row
+  - loc.shed
+  - loc.crypt
+  map_scale: site
+- id: site.mine
+  name:
+    text_id: hb.site.mine.name
+  kind: dungeon
+  revisitable: true
+  locked: true
+  unlocked_by: gate.mine_located
+  locations:
+  - loc.m1
+  - loc.m2
+  - loc.m3
+  - loc.m4
+  - loc.m5
+  - loc.m6
+  - loc.m7
+  map_scale: interior
+travel:
+  map: map.overland
+  edges:
+  - from: site.village
+    to: site.cemetery
+    cost_halfdays: 0
+    description: A quarter mile north on the rise.
+    hazard: none
+  - from: site.village
+    to: site.mine
+    cost_halfdays: 1
+    description: Two hours east on a spur track through birch scrub.
+    hazard: none
+    requires_gate: gate.mine_located
+  - from: site.cemetery
+    to: site.mine
+    cost_halfdays: 1
+    requires_gate: gate.mine_located
+clock:
+  id: clock.dig
+  unit: halfday
+  total: 12
+  starts_at: quest_accepted
+  thresholds:
+  - at: 6
+    day: 4
+    effect: 'set_flag: flag.prisoners_starving'
+    narrative: The prisoners stop being fed.
+  - at: 12
+    day: 6
+    effect: 'set_flag: flag.too_late'
+    terminal: true
+    outcome: outcome.failure
+  visible_to_player: partial
+quests:
+- id: quest.missing
+  title:
+    text_id: hb.quest.missing.title
+  hook:
+    text_id: hb.quest.missing.hook
+  giver: actor.bettan
+  acquisition: dialogue
+  acquisition_node: node.bettan_offer
+  refusable: true
+  objectives:
+  - id: obj.investigate
+    summary:
+      text_id: hb.quest.missing.obj.investigate
+    satisfied_by:
+    - gate.mine_located
+    - flag.mine_known
+    satisfaction_mode: any
+  - id: obj.rescue
+    summary:
+      text_id: hb.quest.missing.obj.rescue
+    type: rescue
+    tracked_entities:
+    - actor.tam
+    - actor.sela
+    - actor.ned
+    - actor.hessian
+    satisfied_by:
+    - flag.prisoner_returned
+    partial_credit: true
+  - id: obj.stop_dig
+    summary:
+      text_id: hb.quest.missing.obj.stop_dig
+    satisfied_by:
+    - flag.vale_dead
+    - flag.vale_fled
+    - flag.vale_bargain
+    satisfaction_mode: any
+  completion:
+    all_of:
+    - obj.investigate
+    - obj.rescue
+    - obj.stop_dig
+    on_complete:
+    - set_flag: flag.quest_complete
+  failure:
+    any_of:
+    - flag.too_late
+    - flag.party_wiped
+clues:
+- id: clue.tailings
+  found_at: loc.desecrated_row
+  method: examine_spoil
+  text:
+    text_id: hb.clue.tailings
+- id: clue.journal
+  found_at: loc.crypt
+  method: search_shelves
+  text:
+    text_id: hb.clue.journal
+- id: clue.name
+  source: actor.ilve
+  method: dialogue
+  requires_any:
+  - clue.tailings
+  - clue.journal
+  text:
+    text_id: hb.clue.name
+- id: clue.gorney_sighting
+  source: actor.wat
+  method: dialogue
+  text:
+    text_id: hb.clue.gorney_sighting
+  grants_item: item.crypt_key
+gates:
+- id: gate.mine_located
+  type: clue_aggregation
+  requires_any_n: 2
+  from:
+  - clue.tailings
+  - clue.journal
+  - clue.name
+  on_satisfied:
+  - reveal_site: site.mine
+  - set_flag: flag.mine_known
+actors:
+- id: actor.bettan
+  name:
+    text_id: hb.actor.bettan.name
+  role: quest_giver
+  location: loc.tavern
+  disposition: businesslike
+  combatant: false
+  dialogue:
+    root: node.bettan_offer
+    nodes:
+    - id: node.bettan_offer
+      speaker: actor.bettan
+      intent: offers_work
+      options:
+      - id: opt.accept
+        label:
+          text_id: hb.bettan.opt.accept
+        leads_to: node.bettan_terms
+        accepts_quest: quest.missing
+        starts_clock: clock.dig
+        sets_flag: flag.quest_accepted
+      - id: opt.haggle
+        label:
+          text_id: hb.bettan.opt.haggle
+        leads_to: node.bettan_refuses_more
+      - id: opt.press_on_details
+        label:
+          text_id: hb.bettan.opt.press_on_details
+        leads_to: node.bettan_admits
+      - id: opt.decline
+        label:
+          text_id: hb.bettan.opt.decline
+        leads_to: null
+      line:
+        text_id: hb.bettan.offer
+    - id: node.bettan_terms
+      speaker: actor.bettan
+      intent: states_terms
+      options:
+      - id: opt.leave_terms
+        label:
+          text_id: hb.bettan.opt.leave_terms
+        leads_to: null
+      line:
+        text_id: hb.bettan.terms
+    - id: node.bettan_refuses_more
+      speaker: actor.bettan
+      intent: refuses
+      options:
+      - id: opt.back_to_offer
+        label:
+          text_id: hb.bettan.opt.back_to_offer
+        leads_to: node.bettan_offer
+      line:
+        text_id: hb.bettan.refuses_more
+    - id: node.bettan_admits
+      speaker: actor.bettan
+      intent: reluctant_admission
+      grants_knowledge:
+      - know.two_searchers_lost
+      options:
+      - id: opt.after_admit
+        label:
+          text_id: hb.bettan.opt.after_admit
+        leads_to: node.bettan_offer
+      line:
+        text_id: hb.bettan.admits
+    - id: node.bettan_settles_up
+      speaker: actor.bettan
+      intent: pays_out
+      options:
+      - id: opt.done
+        label:
+          text_id: hb.bettan.opt.done
+        leads_to: null
+      line:
+        text_id: hb.bettan.settles_up
+  knowledge:
+  - id: know.two_searchers_lost
+    text:
+      text_id: hb.bettan.knowledge.two_searchers_lost
+- id: actor.kellow
+  name:
+    text_id: hb.actor.kellow.name
+  role: rumour_source
+  location: loc.tavern
+  combatant: false
+  dialogue:
+    root: node.kellow
+    nodes:
+    - id: node.kellow
+      speaker: actor.kellow
+      intent: sells_gossip
+      options:
+      - id: opt.buy_drink
+        label:
+          text_id: hb.kellow.opt.buy_drink
+        leads_to: node.kellow_talks
+        requires: currency:1
+      - id: opt.leave_kellow
+        label:
+          text_id: hb.kellow.opt.leave_kellow
+        leads_to: null
+      line:
+        text_id: hb.kellow.intro
+    - id: node.kellow_talks
+      speaker: actor.kellow
+      intent: shares_rumour
+      grants_knowledge:
+      - know.gorney_hiding
+      options:
+      - id: opt.leave_after
+        label:
+          text_id: hb.kellow.opt.leave_after
+        leads_to: null
+      line:
+        text_id: hb.kellow.talks
+  knowledge:
+  - id: know.gorney_hiding
+    text:
+      text_id: hb.kellow.knowledge.gorney_hiding
+- id: actor.ilve
+  name:
+    text_id: hb.actor.ilve.name
+  role: rumour_source_and_service
+  location: loc.chapel
+  combatant: false
+  dialogue:
+    root: node.ilve
+    nodes:
+    - id: node.ilve
+      speaker: actor.ilve
+      intent: withholds_name
+      options:
+      - id: opt.ask_name
+        label:
+          text_id: hb.ilve.opt.ask_name
+        leads_to: node.ilve_name
+        requires: clue_any:clue.tailings,clue.journal
+      - id: opt.ask_wounds
+        label:
+          text_id: hb.ilve.opt.ask_wounds
+        leads_to: node.ilve_nights
+      - id: opt.leave_ilve
+        label:
+          text_id: hb.ilve.opt.leave_ilve
+        leads_to: null
+      line:
+        text_id: hb.ilve.intro
+    - id: node.ilve_name
+      speaker: actor.ilve
+      intent: gives_name
+      grants_knowledge:
+      - know.vale_name
+      options:
+      - id: opt.leave_named
+        label:
+          text_id: hb.ilve.opt.leave_named
+        leads_to: null
+      line:
+        text_id: hb.ilve.name
+    - id: node.ilve_nights
+      speaker: actor.ilve
+      intent: night_takings
+      options:
+      - id: opt.back_ilve
+        label:
+          text_id: hb.ilve.opt.back_ilve
+        leads_to: node.ilve
+      line:
+        text_id: hb.ilve.nights
+  knowledge:
+  - id: know.vale_name
+    text:
+      text_id: hb.ilve.knowledge.vale_name
+    grants_flag: flag.clue_name
+- id: actor.hallam
+  name:
+    text_id: hb.actor.hallam.name
+  role: service_and_interpreter
+  location: loc.smithy
+  combatant: false
+  yields:
+  - item.crowbar
+  - item.lantern
+  dialogue:
+    root: node.hallam
+    nodes:
+    - id: node.hallam
+      speaker: actor.hallam
+      intent: asks_after_brother
+      options:
+      - id: opt.take_tools
+        label:
+          text_id: hb.hallam.opt.take_tools
+        leads_to: node.hallam_tools
+      - id: opt.show_tailings
+        label:
+          text_id: hb.hallam.opt.show_tailings
+        leads_to: node.hallam_reads
+        requires: clue:clue.tailings
+      - id: opt.leave_hallam
+        label:
+          text_id: hb.hallam.opt.leave_hallam
+        leads_to: null
+      line:
+        text_id: hb.hallam.intro
+    - id: node.hallam_tools
+      speaker: actor.hallam
+      intent: gives_tools
+      options:
+      - id: opt.back_hallam
+        label:
+          text_id: hb.hallam.opt.back_hallam
+        leads_to: node.hallam
+      line:
+        text_id: hb.hallam.tools
+    - id: node.hallam_reads
+      speaker: actor.hallam
+      intent: interprets_tailings
+      options:
+      - id: opt.leave_read
+        label:
+          text_id: hb.hallam.opt.leave_read
+        leads_to: null
+      line:
+        text_id: hb.hallam.reads
+- id: actor.wat
+  name:
+    text_id: hb.actor.wat.name
+  role: rumour_source
+  location: loc.tavern
+  condition:
+  - drunk
+  combatant: false
+  yields:
+  - item.crypt_key
+  dialogue:
+    root: node.wat
+    nodes:
+    - id: node.wat
+      speaker: actor.wat
+      intent: will_not_return
+      grants_knowledge:
+      - know.gorney_sighting
+      options:
+      - id: opt.take_key
+        label:
+          text_id: hb.wat.opt.take_key
+        leads_to: null
+      - id: opt.show_wat_rock
+        label:
+          text_id: hb.wat.opt.show_wat_rock
+        leads_to: node.wat_rock
+        requires: clue:clue.tailings
+      line:
+        text_id: hb.wat.intro
+    - id: node.wat_rock
+      speaker: actor.wat
+      intent: interprets_tailings
+      options:
+      - id: opt.leave_wat
+        label:
+          text_id: hb.wat.opt.leave_wat
+        leads_to: null
+      line:
+        text_id: hb.wat.rock
+  knowledge:
+  - id: know.gorney_sighting
+    text:
+      text_id: hb.wat.knowledge.gorney_sighting
+    grants_flag: flag.clue_gorney
+    map_reveals:
+    - location: loc.desecrated_row
+      detail: known
+      label: Reported cemetery digging
+- id: actor.tam
+  name:
+    text_id: hb.actor.tam.name
+  role: rescuable
+  location: loc.m5
+  combatant: false
+  escortable: true
+- id: actor.sela
+  name:
+    text_id: hb.actor.sela.name
+  role: rescuable
+  location: loc.m5
+  combatant: false
+  escortable: true
+- id: actor.ned
+  name:
+    text_id: hb.actor.ned.name
+  role: rescuable
+  location: loc.m5
+  combatant: false
+  escortable: true
+- id: actor.hessian
+  name:
+    text_id: hb.actor.hessian.name
+  role: rescuable
+  location: loc.m5
+  combatant: false
+  escortable: true
+- id: actor.vale
+  name:
+    text_id: hb.actor.vale.name
+  role: antagonist
+  location: loc.m7
+  srd_ref: Cultist Fanatic
+  combatant: true
+  negotiable: true
+  dialogue:
+    root: node.vale_offer
+    nodes:
+    - id: node.vale_offer
+      speaker: actor.vale
+      intent: offers_terms
+      options:
+      - id: opt.accept_terms
+        label:
+          text_id: hb.vale.opt.accept_terms
+        sets_flag: flag.vale_bargain
+        ends_encounter: true
+        outcome: outcome.bargain
+        leads_to: null
+      - id: opt.refuse
+        label:
+          text_id: hb.vale.opt.refuse
+        leads_to: combat
+      - id: opt.ask_about_door
+        label:
+          text_id: hb.vale.opt.ask_about_door
+        leads_to: node.vale_ignorant
+      - id: opt.name_the_dead
+        label:
+          text_id: hb.vale.opt.name_the_dead
+        requires_knowledge: know.merle_fenn
+        leads_to: node.vale_unmoved
+      line:
+        text_id: hb.vale.offer
+    - id: node.vale_ignorant
+      speaker: actor.vale
+      intent: he_does_not_know
+      options:
+      - id: opt.back_vale
+        label:
+          text_id: hb.vale.opt.back_vale
+        leads_to: node.vale_offer
+      line:
+        text_id: hb.vale.ignorant
+    - id: node.vale_unmoved
+      speaker: actor.vale
+      intent: he_is_unmoved
+      options:
+      - id: opt.back_unmoved
+        label:
+          text_id: hb.vale.opt.back_unmoved
+        leads_to: node.vale_offer
+      line:
+        text_id: hb.vale.unmoved
+locations:
+- id: loc.tavern
+  kindling_fire: true
+  rest_allowed: true
+  rest_cost_gp: 1
+  rest_hours: 12
+  site: site.village
+  name:
+    text_id: hb.location.tavern.name
+  description_seed:
+    text_id: hb.location.tavern.description
+  contains:
+  - actor.bettan
+  - actor.kellow
+  - actor.wat
+  exits:
+  - to: loc.street
+  is_quest_hub: true
+- id: loc.chapel
+  site: site.village
+  name:
+    text_id: hb.location.chapel.name
+  description_seed:
+    text_id: hb.location.chapel.description
+  contains:
+  - actor.ilve
+  exits:
+  - to: loc.street
+- id: loc.smithy
+  site: site.village
+  name:
+    text_id: hb.location.smithy.name
+  description_seed:
+    text_id: hb.location.smithy.description
+  contains:
+  - actor.hallam
+  exits:
+  - to: loc.street
+- id: loc.street
+  site: site.village
+  name:
+    text_id: hb.location.street.name
+  description_seed:
+    text_id: hb.location.street.description
+  exits:
+  - to: loc.tavern
+  - to: loc.chapel
+  - to: loc.smithy
+  - to: loc.grounds
+    via: travel
+  - to: loc.m1
+    via: travel
+    blocked_by: gate.mine_located
+- id: loc.grounds
+  site: site.cemetery
+  name:
+    text_id: hb.location.grounds.name
+  description_seed:
+    text_id: hb.location.grounds.description
+  exits:
+  - to: loc.desecrated_row
+  - to: loc.shed
+  - to: loc.crypt
+    blocked_by: item.crypt_key
+  - to: loc.street
+    via: travel
+  - to: loc.m1
+    via: travel
+    blocked_by: gate.mine_located
+- id: loc.desecrated_row
+  site: site.cemetery
+  name:
+    text_id: hb.location.desecrated_row.name
+  description_seed:
+    text_id: hb.location.desecrated_row.description
+  contains:
+  - encounter.row_skeletons
+  - clue.tailings
+  arena_playable: true
+  exits:
+  - to: loc.grounds
+- id: loc.shed
+  site: site.cemetery
+  name:
+    text_id: hb.location.shed.name
+  description_seed:
+    text_id: hb.location.shed.description
+  contains:
+  - item.burial_ledger
+  exits:
+  - to: loc.grounds
+- id: loc.crypt
+  site: site.cemetery
+  name:
+    text_id: hb.location.crypt.name
+  locked: true
+  unlocked_by: item.crypt_key
+  optional: true
+  description_seed:
+    text_id: hb.location.crypt.description
+  contains:
+  - encounter.ghoul
+  - clue.journal
+  - container.lead_box
+  arena_playable: true
+  exits:
+  - to: loc.grounds
+- id: loc.m1
+  site: site.mine
+  name:
+    text_id: hb.location.m1.name
+  description_seed:
+    text_id: hb.location.m1.description
+  contains:
+  - encounter.adit
+  arena_playable: true
+  exits:
+  - to: loc.street
+    via: travel
+  - to: loc.m2
+- id: loc.m2
+  site: site.mine
+  name:
+    text_id: hb.location.m2.name
+  description_seed:
+    text_id: hb.location.m2.description
+  contains:
+  - obstacle.roof_gap
+  exits:
+  - to: loc.m1
+  - to: loc.m3
+    blocked_by: obstacle.roof_gap
+- id: loc.m3
+  site: site.mine
+  name:
+    text_id: hb.location.m3.name
+  water_depth: knee
+  description_seed:
+    text_id: hb.location.m3.description
+  contains:
+  - encounter.rats
+  arena_playable: true
+  exits:
+  - to: loc.m2
+  - to: loc.m4
+    via: ladder
+  - to: loc.m5
+- id: loc.m4
+  site: site.mine
+  name:
+    text_id: hb.location.m4.name
+  description_seed:
+    text_id: hb.location.m4.description
+  contains:
+  - encounter.specter
+  - interactable.winch
+  arena_playable: true
+  exits:
+  - to: loc.m3
+    via: ladder
+  - to: loc.m7
+    via: shaft
+    blocked_by: encounter.specter
+- id: loc.m5
+  site: site.mine
+  name:
+    text_id: hb.location.m5.name
+  description_seed:
+    text_id: hb.location.m5.description
+  contains:
+  - encounter.pen_guard
+  - actor.tam
+  - actor.sela
+  - actor.ned
+  - actor.hessian
+  arena_playable: true
+  exits:
+  - to: loc.m3
+  - to: loc.m6
+- id: loc.m6
+  site: site.mine
+  name:
+    text_id: hb.location.m6.name
+  description_seed:
+    text_id: hb.location.m6.description
+  contains:
+  - encounter.dig_floor
+  arena_playable: true
+  exits:
+  - to: loc.m5
+  - to: loc.m7
+- id: loc.m7
+  site: site.mine
+  name:
+    text_id: hb.location.m7.name
+  description_seed:
+    text_id: hb.location.m7.description
+  contains:
+  - encounter.vale
+  - interactable.stone_door
+  arena_playable: true
+  exits:
+  - to: loc.m6
+  - to: loc.m4
+    via: shaft
+    blocked_by: encounter.specter
+encounters:
+- id: encounter.row_skeletons
+  location: loc.desecrated_row
+  shape: melee_ambush_static
+  combatants:
+  - srd_ref: Skeleton
+    count: 3
+    placement:
+    - grave_2
+    - grave_5
+    - grave_7
+  terrain:
+    surface: open_ground
+    hazards:
+    - open_graves_as_difficult_terrain
+    cover:
+    - headstones_half_cover
+    approx_grid: 12x12
+    lighting: daylight
+  xp_base: 150
+  victory_condition: all_hostiles_down
+  on_victory:
+    set_flag: flag.row_cleared
+- id: encounter.ghoul
+  location: loc.crypt
+  optional: true
+  shape: solo_lurker
+  combatants:
+  - srd_ref: Ghoul
+    count: 1
+    placement:
+    - rear_shelf
+  terrain:
+    surface: stone
+    cover:
+    - stone_shelves_half_cover
+    approx_grid: 8x8
+    lighting: dark
+  xp_base: 200
+  victory_condition: all_hostiles_down
+- id: encounter.adit
+  location: loc.m1
+  shape: mixed_melee_plus_runner
+  combatants:
+  - srd_ref: Zombie
+    count: 2
+    placement:
+    - tunnel_dark
+  - srd_ref: Cultist
+    count: 1
+    placement:
+    - crate
+  terrain:
+    surface: gravel
+    cover:
+    - crates_half_cover
+    approx_grid: 10x10
+    lighting: lantern_pool_in_darkness
+  xp_base: 125
+  victory_condition: all_hostiles_down
+- id: encounter.rats
+  location: loc.m3
+  shape: swarm_in_difficult_terrain
+  combatants:
+  - srd_ref: Swarm of Rats
+    count: 2
+    placement:
+    - spoil_north
+    - spoil_south
+  terrain:
+    water_depth: knee
+    difficult_terrain:
+    - water
+    cover: none
+    approx_grid: 10x14
+    lighting: dark
+  xp_base: 100
+  victory_condition: all_hostiles_down
+- id: encounter.specter
+  location: loc.m4
+  optional: true
+  shape: incorporeal_vertical
+  combatants:
+  - srd_ref: Specter
+    count: 1
+    placement:
+    - shaft_midair
+  terrain:
+    vertical: true
+    elevation:
+    - platform
+    - shaft_void
+    cover: none
+    approx_grid: 8x8
+    lighting: dark
+  xp_base: 200
+  victory_condition: all_hostiles_down
+  on_victory:
+    set_flag: flag.winch_flank
+- id: encounter.pen_guard
+  location: loc.m5
+  shape: single_negotiable
+  combatants:
+  - srd_ref: Cultist
+    count: 1
+    placement:
+    - door
+  resolutions:
+  - id: res.bribe
+    method: dialogue
+    cost_currency: 30
+    sets_flag: flag.guard_bought
+  - id: res.kill
+    method: combat
+  terrain:
+    surface: stone
+    cover:
+    - iron_door
+    bystanders:
+    - actor.tam
+    - actor.sela
+    - actor.ned
+    - actor.hessian
+    approx_grid: 8x8
+  xp_base: 25
+  victory_condition: all_hostiles_down
+- id: encounter.dig_floor
+  interactions:
+  - id: workbench_tripwire
+    label: Disarm the abandoned workbench tripwire
+    kind: trap
+    x: 2
+    y: 7
+    dc: 12
+    items: [rations]
+    failure_damage: 2
+    success_text: The tripwire is secured; a wrapped ration can be recovered from the workbench.
+    failure_text: The wire snaps against your hand for 2 piercing damage; the ration falls into the spoil.
+  - id: spoil_hop
+    label: Hop across the shallow spoil channel
+    kind: jump
+    x: 3
+    y: 7
+    jump_feet: 5
+    destination: [4, 7]
+    success_text: You cross the shallow spoil channel.
+  location: loc.m6
+  shape: melee_with_bystanders
+  combatants:
+  - srd_ref: Skeleton
+    count: 3
+    placement:
+    - spoil_a
+    - spoil_b
+    - ramp
+  - srd_ref: Cultist
+    count: 1
+    placement:
+    - ramp_top
+  terrain:
+    surface: spoil_and_plank
+    elevation:
+    - ramp
+    - spoil_heaps
+    cover:
+    - spoil_heaps_half_cover
+    lighting: hanging_lanterns
+    lighting_destructible: true
+    approx_grid: 16x14
+    bystanders:
+    - actor.tam
+    - actor.sela
+    - actor.ned
+    - actor.hessian
+  xp_base: 175
+  victory_condition: all_hostiles_down
+  on_victory:
+  - set_flag: flag.dig_floor_cleared
+  - grant_knowledge: know.merle_fenn
+- id: encounter.vale
+  location: loc.m7
+  shape: boss_with_screen
+  combatants:
+  - ref: actor.vale
+    srd_ref: Cultist Fanatic
+    placement:
+    - at_the_door
+  - srd_ref: Zombie
+    count: 2
+    placement:
+    - forward
+  - srd_ref: Skeleton
+    count: 2
+    placement:
+    - flanks
+  terrain:
+    surface: dry_stone
+    cover: none
+    approx_grid: 12x12
+    lighting: none_but_carried
+  xp_base: 650
+  resolutions:
+  - id: res.fight
+    method: combat
+    sets_flag: flag.vale_dead
+  - id: res.bargain
+    method: dialogue
+    node: node.vale_offer
+    sets_flag: flag.vale_bargain
+    outcome: outcome.bargain
+  loot:
+  - item.sphere
+  - item.wand
+  - item.potion_healing
+  - item.vale_purse
+  victory_condition: all_hostiles_down
+  on_victory:
+    set_flag: flag.vale_dead
+obstacles:
+- id: obstacle.roof_gap
+  location: loc.m2
+  blocks_exit: loc.m3
+  solutions:
+  - id: sol.shore
+    method: labour
+    outcome: open_permanently
+    cost:
+      clock_halfdays: 1
+  - id: sol.crowbar
+    method: item
+    requires_item: item.crowbar
+    outcome: open_permanently
+containers:
+- id: container.lead_box
+  location: loc.crypt
+  gear_pool: [studded_leather, longbow, shortbow, greatsword, handaxe, thieves_tools]
+  reward_note: "Equipment preserved with the grave goods"
+  trap_damage: 3
+  trap_dc: 15
+  trap_warning: "A spring blade deals 3 damage to the handler if opened or disarming fails."
+  locked: false
+  contents:
+  - item.grave_goods_40gp
+  - item.holy_symbol
+  - item.potion_healing
+  solutions:
+  - method: open
+items:
+- id: item.crypt_key
+  map_reveals:
+  - location: loc.crypt
+    detail: known
+    label: Crypt entrance
+  name:
+    text_id: hb.item.crypt_key.name
+  type: key
+- id: item.crowbar
+  name:
+    text_id: hb.item.crowbar.name
+  type: tool
+  used_by:
+  - obstacle.roof_gap
+- id: item.lantern
+  name:
+    text_id: hb.item.lantern.name
+  type: tool
+- id: item.burial_ledger
+  name:
+    text_id: hb.item.burial_ledger.name
+  type: readable
+  grants_knowledge: [know.merle_fenn]
+  document_page: burial_ledger
+  document_text:
+    text_id: hb.item.burial_ledger.document
+- id: item.pen_key
+  name:
+    text_id: hb.item.pen_key.name
+  type: key
+- id: item.grave_goods_40gp
+  type: currency
+  value_gp: 40
+- id: item.holy_symbol
+  name:
+    text_id: hb.item.holy_symbol.name
+  type: treasure
+  value_gp: 25
+- id: item.potion_healing
+  srd_ref: Potion of Healing
+  type: consumable
+- id: item.wand
+  srd_ref: Wand of Magic Missiles
+  type: magic_item
+- id: item.vale_purse
+  type: currency
+  value_gp: 35
+- id: item.sphere
+  name:
+    text_id: hb.item.sphere.name
+  type: plot_item
+  mechanical_effect: null
+interactables:
+- id: interactable.winch
+  location: loc.m4
+  on_use:
+  - set_flag: flag.winch_flank
+- id: interactable.stone_door
+  location: loc.m7
+  socket_fits: item.sphere
+  on_use: NOT_IMPLEMENTED
+  note: The door does not open in this adventure.
+services:
+- id: svc.healing
+  provider: actor.ilve
+  cost: free
+  effect: restore_hp
+- id: svc.smith
+  provider: actor.hallam
+  cost: standard
+  effect: buy_repair
+- id: svc.rest
+  provider: loc.tavern
+  cost_gp: 1
+  effect: long_rest
+  clock_cost_halfdays: 1
+flags:
+- flag.mine_known
+- flag.row_cleared
+- flag.alarm_raised
+- flag.guard_bought
+- flag.prisoners_starving
+- flag.dig_floor_cleared
+- flag.vale_dead
+- flag.vale_fled
+- flag.vale_bargain
+- flag.tam_alive_freed
+- flag.tam_dead
+- flag.too_late
+- flag.party_wiped
+- flag.quest_complete
+- flag.quest_accepted
+- flag.clue_name
+- flag.clue_gorney
+- flag.clue_tailings
+- flag.clue_journal
+- flag.prisoner_returned
+- flag.winch_flank
+- flag.tools_taken
+- flag.kellow_paid
+- flag.sela_alive_freed
+- flag.ned_alive_freed
+- flag.hessian_alive_freed
+- flag.villager_killed
+outcomes:
+- id: outcome.full
+  requires:
+  - flag.vale_dead
+- id: outcome.bargain
+  requires:
+  - flag.vale_bargain
+- id: outcome.walkaway
+  requires:
+  - flag.prisoner_returned
+- id: outcome.failure
+  requires:
+  - flag.too_late
+  terminal: true
+asset_manifest:
+  style:
+    palette:
+    - wet_slate
+    - peat_brown
+    - bone_grey
+    - tallow_yellow
+    - birch_white
+    lighting: overcast_exterior, lantern_interior, no_ambient_underground
+    register: mundane
+    period_cues:
+    - pre_industrial
+    - fieldstone
+    - timber
+    - iron
+    - hand_tools
+    forbidden:
+    - glowing_runes
+    - ornate_armour
+    - heroic_scale
+    - arcane_geometry
+    - skull_motif_decoration
+  site_map:
+  - id: asset.map.overland
+    derived_from: adv.hollowbeck
+    kind: site_map
+    generated_from: travel
+    nodes: 3
+    requirements:
+    - vertical_relationship_visible
+    - water_extent_shown
+    - node_locked_state_visible: site.mine
+  environments:
+  - id: asset.env.tavern
+    derived_from: loc.tavern
+    kind: interior_dry
+    motifs:
+    - low_room,_peat_smoke,_six_tables,_one_fire
+    arena_playable: false
+    navigable: true
+    reuse_key: village_interior
+  - id: asset.env.chapel
+    derived_from: loc.chapel
+    kind: interior_dry
+    motifs:
+    - slate_roof,_plain_interior,_whitewash_over_older
+    arena_playable: false
+    navigable: true
+    reuse_key: village_interior
+  - id: asset.env.smithy
+    derived_from: loc.smithy
+    kind: interior_dry
+    motifs:
+    - open_forge_shed,_cold_half_the_day,_nobody_buyin
+    arena_playable: false
+    navigable: true
+  - id: asset.env.street
+    derived_from: loc.street
+    kind: interior_dry
+    motifs:
+    - one_muddy_street,_eleven_doors,_most_of_them_shu
+    arena_playable: false
+    navigable: true
+  - id: asset.env.grounds
+    derived_from: loc.grounds
+    kind: interior_dry
+    motifs:
+    - fieldstone_wall,_two_hundred_years_of_graves,_a_
+    arena_playable: false
+    navigable: true
+  - id: asset.env.desecrated_row
+    derived_from: loc.desecrated_row
+    kind: interior_dry
+    motifs:
+    - nine_opened_graves_along_the_east_wall,_spoil_he
+    arena_playable: true
+    navigable: true
+    arena_spec:
+      water_depth: none
+      elevation_features: []
+      cover_features:
+      - barricade_headstones_half_cover
+      approx_grid: 10x10
+  - id: asset.env.shed
+    derived_from: loc.shed
+    kind: interior_dry
+    motifs:
+    - tools,_a_cot,_a_burial_ledger
+    arena_playable: false
+    navigable: true
+  - id: asset.env.crypt
+    derived_from: loc.crypt
+    kind: interior_dry
+    motifs:
+    - one_vaulted_chamber,_eleven_stone_shelves,_eight
+    arena_playable: true
+    navigable: true
+    arena_spec:
+      water_depth: none
+      elevation_features: []
+      cover_features:
+      - barricade_stone_shelves_half_cover
+      approx_grid: 10x10
+  - id: asset.env.m1
+    derived_from: loc.m1
+    kind: interior_dry
+    motifs:
+    - timber-framed_tunnel_mouth,_pried_boards_stacked
+    arena_playable: true
+    navigable: true
+    reuse_key: mine_dry
+    arena_spec:
+      water_depth: none
+      elevation_features: []
+      cover_features:
+      - barricade_crates_half_cover
+      approx_grid: 10x10
+  - id: asset.env.m2
+    derived_from: loc.m2
+    kind: interior_mechanism
+    motifs:
+    - wide_low_gallery,_rotten_timbers,_roof_down_at_t
+    arena_playable: false
+    navigable: true
+    reuse_key: mine_dry
+  - id: asset.env.m3
+    derived_from: loc.m3
+    kind: interior_deep_water
+    motifs:
+    - standing_water_for_forty_feet,_spoil_heaps_eithe
+    arena_playable: true
+    navigable: true
+    reuse_key: mine_wet
+    arena_spec:
+      water_depth: knee
+      elevation_features: []
+      cover_features: []
+      approx_grid: 10x10
+  - id: asset.env.m4
+    derived_from: loc.m4
+    kind: interior_dry
+    motifs:
+    - rotted_winch_platform_over_a_vertical_shaft;_adi
+    arena_playable: true
+    navigable: true
+    reuse_key: mine_dry
+    arena_spec:
+      water_depth: none
+      elevation_features:
+      - platform
+      - shaft_void
+      cover_features: []
+      approx_grid: 10x10
+  - id: asset.env.m5
+    derived_from: loc.m5
+    kind: interior_dry
+    motifs:
+    - old_powder_store,_iron_door,_dry,_four_chained_v
+    arena_playable: true
+    navigable: true
+    reuse_key: mine_dry
+    arena_spec:
+      water_depth: none
+      elevation_features: []
+      cover_features:
+      - barricade_iron_door
+      approx_grid: 10x10
+  - id: asset.env.m6
+    derived_from: loc.m6
+    kind: interior_dry
+    motifs:
+    - cavern_cut_into_the_west_wall,_spoil_heaps,_plan
+    arena_playable: true
+    navigable: true
+    reuse_key: mine_dry
+    arena_spec:
+      water_depth: none
+      elevation_features:
+      - ramp
+      - spoil_heaps
+      cover_features:
+      - barricade_spoil_heaps_half_cover
+      approx_grid: 10x10
+  - id: asset.env.m7
+    derived_from: loc.m7
+    kind: interior_dry
+    motifs:
+    - round_dry_chamber,_cold,_a_stone_door_with_a_fis
+    arena_playable: true
+    navigable: true
+    reuse_key: mine_dry
+    arena_spec:
+      water_depth: none
+      elevation_features: []
+      cover_features: []
+      approx_grid: 10x10
+  characters:
+  - id: asset.char.bettan
+    derived_from: actor.bettan
+    kind: npc
+    outputs:
+    - portrait
+    - world_model
+    combat_capable: false
+    traits: []
+    pose_states:
+    - wedged_hiding
+    - seated_talking
+    note: Non-combatant. Does not need an attack animation set.
+  - id: asset.char.kellow
+    derived_from: actor.kellow
+    kind: npc
+    outputs:
+    - portrait
+    - world_model
+    combat_capable: false
+    traits: []
+    pose_states:
+    - wedged_hiding
+    - seated_talking
+    note: Non-combatant. Does not need an attack animation set.
+  - id: asset.char.ilve
+    derived_from: actor.ilve
+    kind: npc
+    outputs:
+    - portrait
+    - world_model
+    combat_capable: false
+    traits: []
+    pose_states:
+    - wedged_hiding
+    - seated_talking
+    note: Non-combatant. Does not need an attack animation set.
+  - id: asset.char.hallam
+    derived_from: actor.hallam
+    kind: npc
+    outputs:
+    - portrait
+    - world_model
+    combat_capable: false
+    traits: []
+    pose_states:
+    - wedged_hiding
+    - seated_talking
+    note: Non-combatant. Does not need an attack animation set.
+  - id: asset.char.wat
+    derived_from: actor.wat
+    kind: npc
+    outputs:
+    - portrait
+    - world_model
+    combat_capable: false
+    traits:
+    - drunk
+    pose_states:
+    - wedged_hiding
+    - seated_talking
+    note: Non-combatant. Does not need an attack animation set.
+  - id: asset.char.tam
+    derived_from: actor.tam
+    kind: npc
+    outputs:
+    - portrait
+    - world_model
+    combat_capable: false
+    traits: []
+    pose_states:
+    - wedged_hiding
+    - seated_talking
+    note: Non-combatant. Does not need an attack animation set.
+  - id: asset.char.sela
+    derived_from: actor.sela
+    kind: npc
+    outputs:
+    - portrait
+    - world_model
+    combat_capable: false
+    traits: []
+    pose_states:
+    - wedged_hiding
+    - seated_talking
+    note: Non-combatant. Does not need an attack animation set.
+  - id: asset.char.ned
+    derived_from: actor.ned
+    kind: npc
+    outputs:
+    - portrait
+    - world_model
+    combat_capable: false
+    traits: []
+    pose_states:
+    - wedged_hiding
+    - seated_talking
+    note: Non-combatant. Does not need an attack animation set.
+  - id: asset.char.hessian
+    derived_from: actor.hessian
+    kind: npc
+    outputs:
+    - portrait
+    - world_model
+    combat_capable: false
+    traits: []
+    pose_states:
+    - wedged_hiding
+    - seated_talking
+    note: Non-combatant. Does not need an attack animation set.
+  - id: asset.char.vale
+    derived_from: actor.vale
+    kind: npc
+    outputs:
+    - portrait
+    - world_model
+    combat_capable: true
+    traits: []
+    pose_states:
+    - wedged_hiding
+    - seated_talking
+    note: Non-combatant. Does not need an attack animation set.
+  - id: asset.creature.skeleton
+    derived_from: srd:Skeleton
+    kind: combatant
+    outputs:
+    - world_model
+    - combat_rig
+    srd_ref: Skeleton
+    animation_set:
+    - idle
+    - move
+    - melee_attack
+    - hurt
+    - die
+    note: Burial clothes, not armoured warriors.
+  - id: asset.creature.ghoul
+    derived_from: srd:Ghoul
+    kind: combatant
+    outputs:
+    - world_model
+    - combat_rig
+    srd_ref: Ghoul
+    animation_set:
+    - idle
+    - move
+    - melee_attack
+    - hurt
+    - die
+    note: Burial clothes, not armoured warriors.
+  - id: asset.creature.zombie
+    derived_from: srd:Zombie
+    kind: combatant
+    outputs:
+    - world_model
+    - combat_rig
+    srd_ref: Zombie
+    animation_set:
+    - idle
+    - move
+    - melee_attack
+    - hurt
+    - die
+    note: Burial clothes, not armoured warriors.
+  - id: asset.creature.cultist
+    derived_from: srd:Cultist
+    kind: combatant
+    outputs:
+    - world_model
+    - combat_rig
+    srd_ref: Cultist
+    animation_set:
+    - idle
+    - move
+    - melee_attack
+    - hurt
+    - die
+    note: Burial clothes, not armoured warriors.
+  - id: asset.creature.swarm_of_rats
+    derived_from: srd:Swarm of Rats
+    kind: combatant
+    outputs:
+    - world_model
+    - combat_rig
+    srd_ref: Swarm of Rats
+    animation_set:
+    - idle
+    - move
+    - melee_attack
+    - hurt
+    - die
+    note: Burial clothes, not armoured warriors.
+  - id: asset.creature.specter
+    derived_from: srd:Specter
+    kind: combatant
+    outputs:
+    - world_model
+    - combat_rig
+    srd_ref: Specter
+    animation_set:
+    - idle
+    - move
+    - melee_attack
+    - hurt
+    - die
+    note: Burial clothes, not armoured warriors.
+  - id: asset.creature.cultist_fanatic
+    derived_from: srd:Cultist Fanatic
+    kind: combatant
+    outputs:
+    - world_model
+    - combat_rig
+    srd_ref: Cultist Fanatic
+    animation_set:
+    - idle
+    - move
+    - melee_attack
+    - hurt
+    - die
+    note: Burial clothes, not armoured warriors.
+  props:
+  - id: asset.prop.lead_box
+    derived_from: container.lead_box
+    kind: interactable
+    outputs:
+    - world_model
+    state_variants:
+    - locked
+    - open
+  - id: asset.prop.crypt_key
+    derived_from: item.crypt_key
+    kind: carryable
+    outputs:
+    - world_model
+    - inventory_icon
+  - id: asset.prop.crowbar
+    derived_from: item.crowbar
+    kind: carryable
+    outputs:
+    - world_model
+    - inventory_icon
+  - id: asset.prop.lantern
+    derived_from: item.lantern
+    kind: carryable
+    outputs:
+    - world_model
+    - inventory_icon
+  - id: asset.prop.burial_ledger
+    derived_from: item.burial_ledger
+    kind: carryable
+    outputs:
+    - world_model
+    - inventory_icon
+  - id: asset.prop.pen_key
+    derived_from: item.pen_key
+    kind: carryable
+    outputs:
+    - world_model
+    - inventory_icon
+  - id: asset.prop.grave_goods_40gp
+    derived_from: item.grave_goods_40gp
+    kind: currency
+    outputs:
+    - world_model
+    - inventory_icon
+    reuse_key: currency_silver
+  - id: asset.prop.holy_symbol
+    derived_from: item.holy_symbol
+    kind: carryable
+    outputs:
+    - world_model
+    - inventory_icon
+  - id: asset.prop.potion_healing
+    derived_from: item.potion_healing
+    kind: carryable
+    outputs:
+    - world_model
+    - inventory_icon
+  - id: asset.prop.wand
+    derived_from: item.wand
+    kind: carryable
+    outputs:
+    - world_model
+    - inventory_icon
+  - id: asset.prop.vale_purse
+    derived_from: item.vale_purse
+    kind: currency
+    outputs:
+    - world_model
+    - inventory_icon
+    reuse_key: currency_silver
+  - id: asset.prop.sphere
+    derived_from: item.sphere
+    kind: carryable
+    outputs:
+    - world_model
+    - inventory_icon
+
+reactions:
+- id: reaction.hb.bettan_disguise
+  trigger: disguise
+  locations:
+  - loc.tavern
+  witnesses:
+  - actor_id: actor.bettan
+    requires_sight: true
+    investigation_bonus: 1
+    insight_bonus: 2
+  check:
+    mode: witness_investigation_vs_spell_dc
+    alter_self_mode: witness_insight_vs_deception
+  on_detected:
+    alert_level: wary
+    message_ref: hb.reaction.bettan_disguise_spotted
+  on_undetected:
+    message_ref: hb.reaction.bettan_disguise_holds
+  persistence: until_reset
+  reset: disguise_ended
+- id: reaction.hb.ilve_casting
+  trigger: visible_casting
+  locations:
+  - loc.chapel
+  witnesses:
+  - actor_id: actor.ilve
+    requires_sight: true
+  check:
+    mode: automatic
+  on_detected:
+    alert_level: wary
+    message_ref: hb.reaction.ilve_casting
+  persistence: per_visit
+  reset: leave_location
+  subtle_spell_suppresses: true
+- id: reaction.hb.hallam_theft
+  trigger: theft
+  locations:
+  - loc.smithy
+  sub_triggers:
+  - item.crowbar
+  - item.lantern
+  witnesses:
+  - actor_id: actor.hallam
+    requires_sight: true
+    perception_bonus: 2
+  check:
+    mode: witness_perception_vs_stealth
+    dc: 13
+  on_detected:
+    alert_level: alerted
+    refuse_dialogue: true
+    message_ref: hb.reaction.hallam_theft
+  persistence: until_reset
+  reset: long_rest
+- id: reaction.hb.pen_guard_sound
+  trigger: suspicious_sound
+  locations:
+  - loc.m4
+  - loc.m5
+  sub_triggers:
+  - knock
+  - thaumaturgy
+  - force
+  - minor_illusion
+  witnesses:
+  - encounter_id: encounter.pen_guard
+    locations:
+    - loc.m4
+    - loc.m5
+    requires_sight: false
+    requires_hearing: true
+  check:
+    mode: automatic
+  on_detected:
+    alert_level: alerted
+    alert_encounter: encounter.pen_guard
+    effects:
+    - set_flag: flag.alarm_raised
+    message_ref: hb.reaction.pen_guard_sound
+  persistence: once
+  reset: none
+- id: reaction.hb.pen_guard_light
+  trigger: lighting
+  locations:
+  - loc.m5
+  witnesses:
+  - encounter_id: encounter.pen_guard
+    locations:
+    - loc.m5
+    requires_sight: true
+    perception_bonus: 1
+  check:
+    mode: automatic
+  on_detected:
+    alert_level: alerted
+    alert_encounter: encounter.pen_guard
+    message_ref: hb.reaction.pen_guard_light
+  persistence: once
+  reset: none
+- id: reaction.hb.pen_guard_disguise
+  trigger: disguise
+  locations:
+  - loc.m5
+  witnesses:
+  - encounter_id: encounter.pen_guard
+    locations:
+    - loc.m5
+    requires_sight: true
+    investigation_bonus: 0
+    insight_bonus: 1
+  check:
+    mode: witness_investigation_vs_spell_dc
+    alter_self_mode: witness_insight_vs_deception
+  on_detected:
+    alert_level: alerted
+    alert_encounter: encounter.pen_guard
+    message_ref: hb.reaction.pen_guard_disguise_spotted
+  on_undetected:
+    message_ref: hb.reaction.pen_guard_disguise_holds
+  persistence: per_visit
+  reset: leave_location
+- id: reaction.hb.vale_hostile
+  trigger: hostile_act
+  locations:
+  - loc.m7
+  witnesses:
+  - encounter_id: encounter.vale
+    locations:
+    - loc.m7
+    requires_sight: true
+  check:
+    mode: automatic
+  on_detected:
+    alert_level: hostile
+    alert_encounter: encounter.vale
+    message_ref: hb.reaction.vale_hostile
+  persistence: once
+  reset: none

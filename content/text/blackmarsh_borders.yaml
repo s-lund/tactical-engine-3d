@@ -1,0 +1,528 @@
+schema_version: 1
+id: blackmarsh_borders
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes concrete details in present tense. Never decides player feelings or promotes
+    rumors to facts. Dynamic statements have explicit backend selection contexts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One orienting detail, then the feature that matters.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb1.sinerian
+  role: character
+  characterization: High Captain Sinerian has led the Blackmarsh Rangers from Blackoak Castle for over
+    a century. Multiracial frontier commander; values reliable scouts, clear boundaries, and fire-prep
+    against monsters. Distinct from Castle Blackmarsh's Greywood political stewards.
+  voice:
+    register: Calm, exact, seasoned commander.
+    cadence: Measured directives with clear conditions; wastes no praise.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb1.doran
+  role: character
+  characterization: Quartermaster Doran runs the Blackoak Ranger stores and supply ledgers. Counts rations,
+    oil, and torches plainly; honors Ranger standing discounts without favoritism.
+  voice:
+    register: Blunt, practical quartermaster.
+    cadence: Short inventory statements and direct prices.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb1.halvor
+  role: character
+  characterization: Watch-Captain Halvor leads the hundred fishermen guarding Fishing Island's south
+    headland watchtower in exchange for the island charter from Castle Blackmarsh.
+  voice:
+    register: Plainspoken, sea-weathered watchman.
+    cadence: Direct observations of tide, sails, and beacon wood.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb1.causari
+  role: character
+  characterization: Sir Causari commands Inuacus Keep's fifty soldiers guarding the farms against Black
+    Marshes monsters and Jorvik. Advocates lawful return of human rule in Castle Blackmarsh; strictly
+    loyal to his border oath and angered by false coup gossip (Rumor 10).
+  voice:
+    register: Formal, stiffly candid soldier.
+    cadence: Clear statements of oath and grievance; rejects slander sharply.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmb1.title
+  kind: label
+  text: Blackmarsh Borders — Northern Watch & Trolls
+  context: Slice 1 arc title.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; SLICE1_CONTRACTS.md v1; Robert S.
+    Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: afc28d5ad59ffd4d022727c49255c1f70b827264cd2e7b18f3100190d56fedf1
+- id: bmb1.name.fishing_dock
+  kind: label
+  text: Fishing Island Landing
+  context: Location label for 0912 landing.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0912 (RTF L218-219).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: b68afd2f77af9970510073b19d06afc4920295eef80a263fb6dcdb80cc2ccf0e
+- id: bmb1.name.signal_tower
+  kind: label
+  text: South Headland Signal Tower
+  context: Location label for 0912 20-foot wooden signal tower.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0912 (RTF L218-219).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 0cec257ee4855fff17be028de019d8b4b61ead84416d4769126d7120aa2141b5
+- id: bmb1.name.inuacus_gate
+  kind: label
+  text: Inuacus Keep Gatehouse
+  context: Location label for 1113 outer ward.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 1113 (RTF L288-290).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: f5cbc163dc64a1aaf0c3d2e38d5bc70131504487bdb66365c641786eac8009ce
+- id: bmb1.name.inuacus_hall
+  kind: label
+  text: Sir Causari's Audience Hall
+  context: Location label for 1113 keep hall.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 1113 (RTF L288-290).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 0ee6893eebb3b96c1b54c58f6d4d00b9f8536b3a069362745dd85f595306bc97
+- id: bmb1.name.blackoak_gate
+  kind: label
+  text: Blackoak Castle Courtyard
+  context: Location label for 0407 Ranger headquarters ward.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 633e32953a31ed710a9045cb0f8a5ee79655b01d03ec15d346b12411496feac4
+- id: bmb1.name.blackoak_hall
+  kind: label
+  text: High Captain's Hall
+  context: Location label for 0407 command hall.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 74c7d24893884a8827218a705576affd43ff137d86f31e2ff0107ac788d8d5bf
+- id: bmb1.name.blackoak_stores
+  kind: label
+  text: Ranger Stores & Shrine of Silvanus
+  context: Location label for 0407 workshops, stores, and Silvanus clerics.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L176).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 77aedce9565936a6b2c6a1c36681c15e45f596e563147b36fad5b36df8ae3e56
+- id: bmb1.name.caravan_ridge
+  kind: label
+  text: Smoke-Watched Ridge
+  context: Location label for 0702 two-mile scouting ridge.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0702 (RTF L204-205).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: ec4fad901678815247f74878101b9c7739129e84d8cf0d523db8773baf5b582c
+- id: bmb1.name.caravan_wagons
+  kind: label
+  text: Smashed Muncaester Wagons
+  context: Location label for 0702 main caravan ambush site.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0702 (RTF L204-205).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: f777735f07478738d2e2b5e3a733a92b7497ab600366d7e7f7f64f91a7040505
+- id: bmb1.name.caravan_hollow
+  kind: label
+  text: Carrion Hollow
+  context: Location label for 0702 outer troll den and prowler trail.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0702 (RTF L204-205).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 6d01c652298a254660e4f82eafa76a6dd18d3e2b9d8ba089cbee36030099e358
+- id: bmb1.fishing_dock.description
+  kind: narration
+  text: Salt-bleached drying racks line the shingle cove where skiffs ride the bay chop. Smoke curls
+    from low turf cottages housing the island's hundred fishermen, and a rutted path climbs south toward
+    the headland watchtower.
+  context: Fishing Island landing arrival and revisits.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0912 (RTF L218-219).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 05767a4a0c5a0341b3fd15ed4701f07a69480f013d91be38b32b55a522368237
+- id: bmb1.signal_tower.description
+  kind: narration
+  text: A twenty-foot timber watchtower stands braced against the headland wind, clear across the strait
+    from the mainland relay hills. Tarred pine logs sit stacked in the iron fire-basket, dry and waiting
+    for a spark.
+  context: South Headland Signal Tower before beacon ignition.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0912 (RTF L218-219).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: b6bd164d02706b4deba325a647024af30dd0345ffcd71b200cd57a58babc976a
+- id: bmb1.signal_tower.relayed
+  kind: narration
+  text: Pitch-black smoke still lifts from the iron basket atop the twenty-foot timber tower. Far across
+    the bay, answering plumes along the mainland hills confirm the warning reached Castle Blackmarsh and
+    the eastern coast.
+  context: South Headland Signal Tower after signal.bm.0912.south_tower relays.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0912 (RTF L218-219).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: afb30318890119095560cb2a9918ea2636b58a17889bd9f61bf1cf11582d42e9
+- id: bmb1.inuacus_gate.description
+  kind: narration
+  text: Timber palisades and a stout stone gatehouse overlook the eastern farm tracks toward the Black
+    Marshes. Soldiers in Castle Blackmarsh tabards check wagon axles beside a posted patrol muster board.
+  context: Inuacus Keep gatehouse arrival and revisits.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 1113 (RTF L288-290).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 14e92c19ad89681d80a0e86c347e009b51f90ad89c358b0a312038358d8fe808
+- id: bmb1.inuacus_hall.description
+  kind: narration
+  text: Slate flags and racked polearms line a spare garrison hall heated by a peat hearth. Maps of the
+    marsh road and the Jorvik border lie weighted down on Sir Causari's table with iron shot.
+  context: Inuacus Keep audience hall arrival and revisits.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 1113 (RTF L288-290).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: ac46dcea92f3dfa7c60b0d89781514ca7e73bdc8abce32b127fb68112f6849e4
+- id: bmb1.blackoak_gate.description
+  kind: narration
+  text: Weathered oak beams reinforce the stone curtain wall of Blackoak Castle. Elves, humans, dwarves,
+    and halflings drill together in the mud yard between the High Captain's hall and the quartermaster's
+    sheds.
+  context: Blackoak Castle courtyard arrival and revisits.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 3e7e62567d14cb58461f43d59287687fdfcace7248f1069093d4b274f43f4b4c
+- id: bmb1.blackoak_hall.description
+  kind: narration
+  text: Carved oak trusses span the Ranger command hall, hung with worn regional maps and circle tallies.
+    High Captain Sinerian works beside a broad table marked with patrol pins along the northern roads.
+  context: Blackoak Castle command hall arrival and revisits.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 268d2d8f8591737c34337cd6f0c7c5fc328e7ba9c68f99dc59dcbbd4f71b3480
+- id: bmb1.blackoak_stores.description
+  kind: narration
+  text: Crates of salted rations, lamp oil, and fletched shafts crowd Quartermaster Doran's counter. Through
+    an open arch beside the stores, clerics of Silvanus tend a quiet oak-leaf shrine with clean cots for
+    weary patrols.
+  context: Blackoak Ranger stores and Silvanus shrine arrival and revisits.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L176).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 24965853837bb930a75b39a05f95d972ec600d46efd5679838c197bb1ee14337
+- id: bmb1.caravan_ridge.description
+  kind: narration
+  text: From a stony pine ridge two miles south of the Rednut trail, a thick ribbon of greasy cooking smoke
+    rises above the brush. Broken wagon hoops glint along the road bend below; the ridge offers clear
+    sightlines and dry ground to scout or make camp.
+  context: 0702 Smoke-Watched Ridge arrival and revisits before caravan clearance.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0702 (RTF L204-205).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 8dedd92695db59b873a23977708407f9f61034812de9a51c48a93dc027a0b337
+- id: bmb1.caravan_wagons.description
+  kind: narration
+  text: Four overturned merchant wagons bearing Muncaester wheel-marks choke the muddy road bend beside a
+    smoking firepit. Two hunched, moss-skinned trolls tear at the wreckage while heavy tracks lead north
+    into a brush-choked hollow.
+  context: 0702 wagons before encounter.bmb1.troll_wagon_pack is resolved.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0702 (RTF L204-205).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 1a9398acb9b22cbee8403789c1bc4ce1c177432e46eced5a345a92b4c24abdf1
+- id: bmb1.caravan_wagons.cleared
+  kind: narration
+  text: Charred ash cools around the overturned Muncaester wagons. Scattered bolts of wool and splintered
+    crates litter the mud, leaving the trail north toward the hollow open for inspection.
+  context: 0702 wagons revisit after encounter.bmb1.troll_wagon_pack is cleared.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0702 (RTF L204-205).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: bcc19f983858248cbb4a6de65f5b2f33459b0e62197c8a04fe23f6b4f0fe214d
+- id: bmb1.caravan_hollow.description
+  kind: narration
+  text: A sunken bramble gully reeks of scorched bone and wet hide. Two loping trolls prowl the lip of
+    the hollow while heavier breathing echoes from the carrion pit deeper inside.
+  context: 0702 hollow while trolls remain present.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0702 (RTF L204-205).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 9f0f506801531b36cca3128d2763f8a735ec2ab3f536da13bd26048ef71c339d
+- id: bmb1.caravan_hollow.cleared
+  kind: narration
+  text: The bramble hollow stands empty save for blackened bone heaps and trodden mud. No troll tracks
+    circle back across the north rim.
+  context: 0702 hollow revisit after trolls are slain or driven off.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0702 (RTF L204-205).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 1466d6be04d433b6012d31eb0417d03636e3f6edc442b3e3b021bbd00628a851
+- id: bmb1.halvor.intro
+  kind: dialogue
+  text: Castle Blackmarsh gave us this island on one bargain — keep watch on the Grey Sea and fire the
+    south tower if Vasan sails show. We fish, we watch, and we do not miss a tide.
+  context: Watch-Captain Halvor initial greeting at 0912.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0912 (RTF L218-219).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 3f48dc5f310201ff218398171987f2f2200aa69a2ddbd63e1e49639239f490be
+  speaker: actor.bmb1.halvor
+  delivery:
+    intention: State the island watch compact plainly.
+    emotion: steady
+    intensity: restrained
+    direction: Gruff and practical, glancing seaward.
+    addressee: The party.
+- id: bmb1.halvor.offer
+  kind: dialogue
+  text: Two lean cutters stood off the outer shoal at dawn — too low in the water for merchants. Climb
+    to the south tower, light the pyre if their shore skiff pushes in, and hold the headland until the
+    mainland hills answer. One hundred twenty gold if you secure the watch; sixty if you only relay the
+    fire.
+  context: Watch-Captain Halvor offering quest.bmb1.signal_watch.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; SLICE1_CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 1f5f37ec840cdf9bc284788c6403b976494396c5f3dcbe77923e43afcc6e24af
+  speaker: actor.bmb1.halvor
+  delivery:
+    intention: Commission coastal watch defense and relay verification.
+    emotion: alert
+    intensity: moderate
+    direction: Crisp urgency without panic; clear payment terms.
+    addressee: The party.
+- id: bmb1.halvor.settled_full
+  kind: dialogue
+  text: The mainland hills answered within minutes, and the shore skiff won't be back after that greeting.
+    Take your hundred and twenty gold — word goes to Castle Blackmarsh and Inuacus that the watch holds.
+  context: Full settlement of quest.bmb1.signal_watch after relay and shore scout resolution.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; SLICE1_CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 5dc142a2bcbf0e4201561682c0a78763c68d50060a55ad5cc4c29870c6b7199d
+  speaker: actor.bmb1.halvor
+  delivery:
+    intention: Confirm full watch defense and pay agreed reward.
+    emotion: relieved
+    intensity: restrained
+    direction: Warm respect, counting out coin briskly.
+    addressee: The party.
+- id: bmb1.causari.intro
+  kind: dialogue
+  text: Fifty men hold this keep against every beast crawling north from the Black Marshes and every schemer
+    out of Jorvik. State your business plainly — I have patrols to post before dusk.
+  context: Sir Causari initial greeting at 1113 Inuacus Keep.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 1113 (RTF L288-290).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 75b938157a12c884f8d2a04dea2e7a0d8036f4a883e5cfe111e398638a4ad1e6
+  speaker: actor.bmb1.causari
+  delivery:
+    intention: Establish duty and border vigilance.
+    emotion: stern
+    intensity: restrained
+    direction: Clipped military formality.
+    addressee: The party.
+- id: bmb1.causari.rumor10
+  kind: dialogue
+  text: Overthrow the elves by arms? That lie smells of Jorvik's docks. I say openly in council that Castle
+    Blackmarsh belongs under human rule again, by lawful charter — not by sword or treason. Read my muster
+    rolls at the gate; every spear here faces south toward the marshes and east toward Maracan.
+  context: Sir Causari directly addressing Rumor 10 (False) at 1113.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 1113 (RTF L288-290, L136).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 9f7ca73584915626a4216a145b1c050e1abbe4d5b1a8a0463f67fff59f56dbe9
+  speaker: actor.bmb1.causari
+  delivery:
+    intention: Refute Rumor 10 and distinguish lawful politics from rebellion.
+    emotion: indignant
+    intensity: moderate
+    direction: Controlled anger; taps the patrol map on the table.
+    addressee: The party.
+- id: bmb1.sinerian.intro
+  kind: dialogue
+  text: Blackoak stands open to any folk willing to defend these roads — elves, humans, dwarves, or halflings
+    alike. If you heard we are recruiting capable hands, the rumor is true. We hold the frontier, not Castle
+    Blackmarsh's politics.
+  context: High Captain Sinerian initial greeting at 0407; confirms Rumor 9 (True).
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L170-179, L135).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 98c680b5d77d217ed1f8714ac91d5a84392dd9556cf1e94ba932c3e502786329
+  speaker: actor.bmb1.sinerian
+  delivery:
+    intention: Welcome capable travelers and distinguish Rangers from Castle Blackmarsh politics.
+    emotion: composed
+    intensity: restrained
+    direction: Measured authority; century-long poise.
+    addressee: The party.
+- id: bmb1.sinerian.offer
+  kind: dialogue
+  text: Two days northeast on the Muncaester road, scouts spotted cooking smoke rising two miles off — and
+    a merchant train from Duke Caedwine's port is three days overdue. Six trolls rarely leave a trail that
+    clean by accident. Clear the road and bring back the caravan ledger for one hundred eighty gold, or
+    recover the ledger alone for seventy-five.
+  context: High Captain Sinerian offering quest.bmb1.caravan_smoke.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; SLICE1_CONTRACTS.md v1; Blackmarsh
+    0702 (RTF L204-205).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 6dd6d5ab2121f8551c679de0c59348e3a50fceb96a395569e7b7f5ee6245e455
+  speaker: actor.bmb1.sinerian
+  delivery:
+    intention: Commission northern road caravan investigation with clear full/partial terms.
+    emotion: focused
+    intensity: restrained
+    direction: Exact distances, numbers, and payout terms.
+    addressee: The party.
+- id: bmb1.sinerian.troll_warning
+  kind: dialogue
+  text: Do not rush six trolls in one clump. Use that two-mile smoke to pick off the feeders at the wagons
+    first, and carry oil, torches, or acid — steel alone will not keep a troll down once its flesh knits.
+  context: Tactical warning from Sinerian grounded in SRD 5.2 Troll Regeneration (p. 330).
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; rules/SRD_CC_v5.2.pdf p. 330.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 139dd6b0df4a08be6fe0670f081ec6c5d0a8f70a2f2fd27e06175734c1f4c4e9
+  speaker: actor.bmb1.sinerian
+  delivery:
+    intention: Give honest tactical warning on staged engagement and Fire/Acid suppression.
+    emotion: serious
+    intensity: restrained
+    direction: Practical frontier briefing, no theatrics.
+    addressee: The party.
+- id: bmb1.sinerian.ranger_intel
+  kind: dialogue
+  text: You have earned the circles' trust. Take our scout markers along the pine ridge — you will overlook
+    the wagons downwind with clean time to ready fire before the feeding pair scents you.
+  context: Unlocked only at cordial or allied standing with faction.bm.rangers.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; SLICE1_CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: cceb04a73f708194552286ec7b354995af80e1b6ee4247269edc475840630fb4
+  speaker: actor.bmb1.sinerian
+  delivery:
+    intention: Grant earned K1 Ranger scouting advantage.
+    emotion: approving
+    intensity: restrained
+    direction: Quiet nod, sliding a marked trail tally across the map.
+    addressee: The party.
+- id: bmb1.sinerian.settled_full
+  kind: dialogue
+  text: Six trolls accounted for and Muncaester's seal returned — Duke Caedwine's factors will have their
+    answer, and the northern road breathes again. Here is the hundred and eighty gold, and Blackoak's thanks.
+  context: Full settlement of quest.bmb1.caravan_smoke after clearing all six trolls and returning ledger.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; SLICE1_CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 4cf2d7db76dede524d7fec0bb0cf78744015c7db6635e1c7aacc845cd5aefb58
+  speaker: actor.bmb1.sinerian
+  delivery:
+    intention: Settle full caravan commission and acknowledge Ranger standing gain.
+    emotion: satisfied
+    intensity: restrained
+    direction: Firm gratitude, settling the ledger neatly.
+    addressee: The party.
+- id: bmb1.doran.welcome
+  kind: dialogue
+  text: Rations, clean skins, lamp oil, and pitch torches — priced fair, and trimmed further for friends
+    of the Rangers. Silvanus's clerics keep the quiet cots through the arch if your bones need mending.
+  context: Quartermaster Doran greeting at 0407 stores.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L176).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 34220812b746feca9611de084e6cb54769e27db9e709abe205c5b90375a0a7ba
+  speaker: actor.bmb1.doran
+  delivery:
+    intention: Introduce supply restocking and Silvanus shrine rest.
+    emotion: matter-of-fact
+    intensity: restrained
+    direction: Crisp quartermaster inventory tone.
+    addressee: The party.
+- id: bmb1.document.inuacus_muster
+  kind: document
+  text: 'Inuacus Keep Garrison Tally: Fifty spear and crossbow billets assigned in rotating ten-man watches
+    along the Black Marshes causeway and the Jorvik road. Provisions stand at fourteen days dry stores;
+    no siege timber, no hired mercenaries, and no march orders west toward Castle Blackmarsh.'
+  context: Readable muster document at Inuacus Keep gatehouse supporting Rumor 10 refutation.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 1113 (RTF L288-290).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: d498f797d4179fc01599d4373506b2f886950d3b4e4bdc1116ddc57cac47df2e
+- id: bmb1.document.muncaester_ledger
+  kind: document
+  text: 'Caravan Manifest — House Caedwine, Port of Muncaester: Four wagons carrying salted Rednut beef,
+    cured furs, and sealed herbal jars bound south for Castle Blackmarsh. Wax seal intact inside the oiled
+    leather case.'
+  context: Readable recovered quest item from 0702 smashed wagons.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0702 (RTF L204-205) &
+    1305 (L302-307).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 87093ba28db040a043f2fb5a7cca236830974465b6ac7353cb8ed8d58ac90583
+- id: bmb1.cache.strongbox_found
+  kind: message
+  text: Wedged beneath a shattered axle lies an ironbound merchant strongbox missed by the trolls.
+  context: Displayed only after persisted DC 14 Perception succeeds at caravan_wagons.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; SLICE1_CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: cfeb4f0f3c94b39a36d25e61d29b83fcb70b8a7d6d8b67ba69394276f2a58270
+- id: bmb1.ending.slice1_complete
+  kind: ending
+  text: Across the northern border, the Muncaester road stands accounted for, Fishing Island's headland
+    fire answers cleanly across the bay, and the truth of Inuacus Keep's garrison is recorded apart from
+    Jorvik's whispers. Blackmarsh's wider frontier — and the threats still gathering to the west and east
+    — remains open to your next expedition.
+  context: Slice 1 summary vignette once core northern watch arcs settle; never claims the whole campaign
+    has ended.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; SLICE1_CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 30c6fd974c3420b4da5f106d7b4a746b6fd45e78399a9911fec36fee1be04160

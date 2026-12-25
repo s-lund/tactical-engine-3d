@@ -1,0 +1,5 @@
+{
+  "task_name": "bm04_v2_run04",
+  "fork_turns": "none",
+  "message": "Perform BM04 independent generator run 04. Read and obey only C:/Users/big10/projects/tactical-engine/docs/adventures/blackmarsh/imports/v2/run-04/prompt.md, then the manifest and seven frozen packet files it permits. This is a fresh source-only generation context, not engine implementation. Do not read any parent history, oracle, implementation/tests, other runs, or campaign plan. Write scope only imports/v2/run-04 directory. No agent/model spawning. Generate complete candidate.yaml plus generation-report.md without repository validation or evaluator feedback. Inherit parent model/reasoning settings (no override requested); record actual exposed identity or unavailable, never guess. I will independently evaluate and retain hashes after you finish."
+}

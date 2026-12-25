@@ -1,0 +1,98 @@
+{
+ "id": "magic_jar",
+ "status": "implemented",
+ "owner": "TKT-105",
+ "closeout": "TKT-116",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Magic Jar takes 1 minute to cast and can only be cast during exploration.",
+   "srd": "Spell Descriptions → Magic Jar, rules/SRD_CC_v5.2.pdf p. 146"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.magic_jar:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "dominate_person",
+  "asset": "assets/sprites/abilities/icons/dominate_person.png"
+ },
+ "persistence": {
+  "kind": "permanent_record",
+  "note": "The caster's one Unit is the soul. Unit.spell_modifiers['magic_jar'] stores the other body, the container and both places, shared by exploration, combat and WorldSnapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_magic_jar.py::test_wizard_selects_the_spell_and_combat_casting_is_restricted",
+   "tests/test_c5_magic_jar.py::test_gem_slot_and_cancel",
+   "tests/test_c5_magic_jar.py::test_no_slot_rejects",
+   "tests/test_c5_magic_jar.py::test_the_soul_only_projects_and_the_party_still_acts",
+   "tests/test_c5_magic_jar.py::test_legal_targets_wards_and_resistance",
+   "tests/test_c5_magic_jar.py::test_a_successful_save_blocks_retries_for_24_hours",
+   "tests/test_c5_magic_jar.py::test_host_statistics_replace_the_body_and_the_rest_is_retained",
+   "tests/test_c5_magic_jar.py::test_borrowed_bodies_keep_their_gear_and_hit_dice",
+   "tests/test_c5_magic_jar.py::test_reload_in_each_phase_and_wounds_follow_the_host",
+   "tests/test_c5_magic_jar.py::test_conditions_stay_with_their_body_and_catch_up",
+   "tests/test_c5_magic_jar.py::test_host_death",
+   "tests/test_c5_magic_jar.py::test_direct_hit_point_loss_also_kills_the_host",
+   "tests/test_c5_magic_jar.py::test_breaking_and_distance",
+   "tests/test_c5_magic_jar.py::test_a_distant_body_blocks_return_but_not_the_soul",
+   "tests/test_c5_magic_jar.py::test_exploration_dispel_needs_a_check_below_level_six",
+   "tests/test_c5_magic_jar.py::test_a_soul_in_a_fight_can_only_project",
+   "tests/test_c5_magic_jar.py::test_possess_fight_and_return_in_combat",
+   "tests/test_c5_magic_jar.py::test_an_unseen_humanoid_cannot_be_possessed",
+   "tests/test_c5_magic_jar.py::test_a_resisted_host_is_no_longer_a_target",
+   "tests/test_c5_magic_jar.py::test_combat_range_is_measured_from_the_container",
+   "tests/test_c5_magic_jar.py::test_host_death_in_combat",
+   "tests/test_c5_magic_jar.py::test_the_empty_body_can_die_and_strands_the_soul",
+   "tests/test_c5_magic_jar.py::test_the_body_dies_around_the_container",
+   "tests/test_c5_magic_jar.py::test_combat_dispel_uses_the_check",
+   "tests/test_c5_magic_jar.py::test_reload_between_fight_and_exploration_keeps_one_of_everybody",
+   "tests/test_c5_magic_jar.py::test_a_host_taken_before_the_fight_joins_it_when_freed",
+   "tests/test_c5_magic_jar.py::test_a_possessed_or_dead_person_cannot_talk",
+   "tests/test_c5_magic_jar.py::test_possessing_the_only_guard_empties_its_post",
+   "tests/test_c5_magic_jar.py::test_status_text_names_the_host",
+   "tests/test_c5_magic_jar.py::test_the_empty_body_is_not_a_fifth_hero_and_cannot_be_deployed",
+   "tests/test_c5_magic_jar.py::test_a_saved_party_keeps_the_casters_own_body",
+   "tests/test_c5_magic_jar.py::test_combat_leaves_the_casters_record_alone",
+   "tests/test_c5_magic_jar.py::test_things_set_down_stay_behind_in_the_next_adventure",
+   "tests/test_c5_magic_jar.py::test_dispel_reaches_the_host_when_the_container_is_elsewhere",
+   "tests/test_c5_magic_jar.py::test_a_host_taken_before_the_fight_is_bound_by_100_feet",
+   "tests/test_c5_magic_jar.py::test_the_party_takes_the_container_when_the_soul_returns_to_it",
+   "tests/test_c5_magic_jar.py::test_relentless_endurance_keeps_the_host_up_once",
+   "tests/test_c5_magic_jar.py::test_a_dead_caster_is_never_left_at_one_hit_point",
+   "tests/test_c5_magic_jar.py::test_nothing_heals_a_soul_without_a_body_in_combat",
+   "tests/test_c5_magic_jar.py::test_nothing_heals_a_soul_without_a_body_while_exploring",
+   "tests/test_c5_magic_jar.py::test_a_present_body_still_heals",
+   "tests/test_c5_magic_jar.py::test_the_casters_concentration_follows_the_host",
+   "tests/test_c5_magic_jar.py::test_a_companions_blessing_stays_with_the_body_it_was_cast_on",
+   "tests/test_c5_magic_jar.py::test_a_blessing_that_ended_does_not_come_home",
+   "tests/test_c5_magic_jar.py::test_aid_stays_with_its_body_and_runs_out",
+   "tests/test_c5_magic_jar.py::test_a_host_freed_in_another_fight_replaces_nobody",
+   "tests/test_c5_magic_jar.py::test_a_body_that_drops_when_aid_ends_dies_like_any_other",
+   "tests/test_c5_magic_jar.py::test_concentration_on_a_freed_host_ends_outside_a_fight",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l6.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_magic_jar.py::test_reload_in_each_phase_and_wounds_follow_the_host",
+  "playwright": "Playwright live check (2026-12-22, 1280x720 and 1920x1080, 0 console errors), PNGs inspected: [cast or cancel after buying the gem](../../../../docs/visual/magic_jar/choose.png), [possessed host with its Hit Points and the follow-up choices](../../../../docs/visual/magic_jar/possessed.png), [icon and blocked spells in the Spells tray](../../../../docs/visual/magic_jar/combat_spells.png), [only the Humanoid is a target](../../../../docs/visual/magic_jar/target.png), [a resisted attempt](../../../../docs/visual/magic_jar/resisted.png), [controlling a host possessed before the fight, with four portraits for four heroes](../../../../docs/visual/magic_jar/controlled.png) and [the freed host back in the fight](../../../../docs/visual/magic_jar/returned.png). The icon is the existing dominate_person art. TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ magic_jar_prompt.png and magic_jar.png (exploring); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "possession_identity"
+  ],
+  "note": "Hosts are enemy Humanoids with combat statistics. The same location counts as within 100 feet, and the party carries the body and container unless it sets one down. An empty body lies on the battle grid and dies at 0 Hit Points. Host Hit Point Dice can't be spent. Relentless Endurance and similar traits of the caster work in a host. A soul with no body beside it can't be healed.",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

@@ -1,0 +1,4749 @@
+{
+  "initial_rng_sha256": "96c8d562ea78b98e726fef8a4faf5c0bc5d29ab3f1ff6c7a4fc73991b32ebc8a",
+  "initial_state": {
+    "active_side": "player",
+    "active_unit_id": "sorcerer",
+    "combat_over": false,
+    "deployment_pending": false,
+    "discovered_tile_count": 0,
+    "initiative_order": [],
+    "initiative_ties": [],
+    "pending_decision": null,
+    "playback": null,
+    "playback_epoch": null,
+    "queue_length": 0,
+    "round_number": 0,
+    "selected_unit_id": "sorcerer",
+    "targeting": {
+      "area_aim_count": 0,
+      "attackable_units": [],
+      "combat_actions": [
+        {
+          "enabled": true,
+          "id": "spear",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "dash",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "dodge",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "disengage",
+          "reason": null
+        },
+        {
+          "enabled": false,
+          "id": "hide",
+          "reason": "An enemy can see you."
+        },
+        {
+          "enabled": true,
+          "id": "search",
+          "reason": null
+        },
+        {
+          "enabled": false,
+          "id": "light",
+          "reason": "No objects to light in this fight."
+        },
+        {
+          "enabled": false,
+          "id": "prestidigitation",
+          "reason": "Twinned Spell requires upcasting that adds a creature."
+        },
+        {
+          "enabled": false,
+          "id": "shocking_grasp",
+          "reason": "Twinned Spell requires upcasting that adds a creature."
+        },
+        {
+          "enabled": false,
+          "id": "sorcerous_burst",
+          "reason": "Twinned Spell requires upcasting that adds a creature."
+        },
+        {
+          "enabled": false,
+          "id": "burning_hands",
+          "reason": "Twinned Spell requires upcasting that adds a creature."
+        },
+        {
+          "enabled": false,
+          "id": "detect_magic",
+          "reason": "No magic auras to sense in this fight."
+        },
+        {
+          "enabled": false,
+          "id": "alter_self",
+          "reason": "Twinned Spell requires upcasting that adds a creature."
+        },
+        {
+          "enabled": false,
+          "id": "chromatic_orb",
+          "reason": "Twinned Spell requires upcasting that adds a creature."
+        },
+        {
+          "enabled": true,
+          "id": "command",
+          "reason": null
+        },
+        {
+          "enabled": false,
+          "id": "dragons_breath",
+          "reason": "Twinned Spell requires upcasting that adds a creature."
+        },
+        {
+          "enabled": false,
+          "id": "fear",
+          "reason": "Twinned Spell requires upcasting that adds a creature."
+        },
+        {
+          "enabled": true,
+          "id": "fly",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "innate_sorcery",
+          "reason": null
+        },
+        {
+          "enabled": false,
+          "id": "font_convert_slot",
+          "reason": "Already at your Sorcery Point maximum."
+        },
+        {
+          "enabled": true,
+          "id": "font_create_slot",
+          "reason": null
+        },
+        {
+          "enabled": false,
+          "id": "font_convert_slot_2",
+          "reason": "Already at your Sorcery Point maximum."
+        },
+        {
+          "enabled": true,
+          "id": "font_create_slot_2",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "metamagic_twinned",
+          "reason": null
+        },
+        {
+          "enabled": false,
+          "id": "font_convert_slot_3",
+          "reason": "Already at your Sorcery Point maximum."
+        },
+        {
+          "enabled": true,
+          "id": "font_create_slot_3",
+          "reason": null
+        }
+      ],
+      "reachable_tiles": []
+    },
+    "units": [
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "player",
+        "dead": false,
+        "extra_action": false,
+        "facing": "N",
+        "feature_uses": {
+          "channel_divinity": 2,
+          "heroic_inspiration": 1
+        },
+        "flight_altitude_feet": 0,
+        "hp": 33,
+        "hp_max": 33,
+        "id": "cleric",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          12,
+          12,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {
+          "1": 4,
+          "2": 3,
+          "3": 2
+        },
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "ai",
+        "dead": false,
+        "extra_action": false,
+        "facing": "S",
+        "feature_uses": {},
+        "flight_altitude_feet": 0,
+        "hp": 26,
+        "hp_max": 26,
+        "id": "enemy",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          5,
+          7,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "ai",
+        "dead": false,
+        "extra_action": false,
+        "facing": "S",
+        "feature_uses": {},
+        "flight_altitude_feet": 0,
+        "hp": 26,
+        "hp_max": 26,
+        "id": "enemy.other",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          10,
+          7,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "player",
+        "dead": false,
+        "extra_action": false,
+        "facing": "N",
+        "feature_uses": {
+          "action_surge": 1,
+          "heroic_inspiration": 1,
+          "second_wind": 3,
+          "w7_stealth_disadv": 1
+        },
+        "flight_altitude_feet": 0,
+        "hp": 39,
+        "hp_max": 39,
+        "id": "fighter",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          11,
+          11,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "player",
+        "dead": false,
+        "extra_action": false,
+        "facing": "N",
+        "feature_uses": {
+          "heroic_inspiration": 1
+        },
+        "flight_altitude_feet": 0,
+        "hp": 33,
+        "hp_max": 33,
+        "id": "rogue",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          13,
+          12,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "player",
+        "dead": false,
+        "extra_action": false,
+        "facing": "N",
+        "feature_uses": {
+          "heroic_inspiration": 1,
+          "innate_sorcery": 2,
+          "sorcery_points": 5
+        },
+        "flight_altitude_feet": 0,
+        "hp": 37,
+        "hp_max": 37,
+        "id": "sorcerer",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          11,
+          12,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {
+          "1": 4,
+          "2": 3,
+          "3": 2
+        },
+        "status_sources": [],
+        "temp_hp": 0
+      }
+    ],
+    "visible_tile_count": null
+  },
+  "mechanics": [
+    "flight",
+    "concentration",
+    "area_targets",
+    "limited_resources"
+  ],
+  "mode": "measured",
+  "scenario_id": "measured_flight_and_area_volume",
+  "schema_version": 1,
+  "seed": 707,
+  "steps": [
+    {
+      "action": {
+        "ability_id": "fly",
+        "condition": null,
+        "confirm": true,
+        "effect_color": null,
+        "skill": null,
+        "slot_level": null,
+        "target": null,
+        "target_height_feet": null,
+        "target_id": null,
+        "target_ids": [
+          "sorcerer",
+          "cleric"
+        ],
+        "type": "cast",
+        "unit_id": "sorcerer"
+      },
+      "error": null,
+      "index": 0,
+      "log_delta": [
+        {
+          "actor": "sorcerer",
+          "attack_name": null,
+          "damage": null,
+          "kind": "buff",
+          "target": null,
+          "text": "sorcerer casts Fly on sorcerer, cleric."
+        }
+      ],
+      "rng_sha256": "96c8d562ea78b98e726fef8a4faf5c0bc5d29ab3f1ff6c7a4fc73991b32ebc8a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "sorcerer",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 0,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "ability_id": "fly",
+          "attack_name": "Fly",
+          "attacker_id": "sorcerer",
+          "damage": 0,
+          "damage_type": "",
+          "defender_id": "sorcerer",
+          "defender_origin_height_feet": 0,
+          "id": 1,
+          "kind": "combat",
+          "outcome": "hit",
+          "target_ids": [
+            "sorcerer",
+            "cleric"
+          ]
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "sorcerer",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": false,
+              "id": "spear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dash",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dodge",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "disengage",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "search",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "prestidigitation",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "shocking_grasp",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "sorcerous_burst",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "burning_hands",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "detect_magic",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "alter_self",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "chromatic_orb",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "command",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dragons_breath",
+              "reason": "You already used a spell slot to cast a spell this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fly",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "innate_sorcery",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "metamagic_twinned",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_3",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "font_create_slot_3",
+              "reason": "Need 5 Sorcery Points."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              12,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 2
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy.other",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              10,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 3,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 39,
+            "hp_max": 39,
+            "id": "fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              11,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "rogue",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              13,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "fly",
+            "concentration_rounds_left": 100,
+            "concentration_target_ids": [
+              "sorcerer",
+              "cleric"
+            ],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "flight_altitude_feet": 0,
+            "hp": 37,
+            "hp_max": 37,
+            "id": "sorcerer",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": null
+      }
+    },
+    {
+      "action": {
+        "type": "settle_combat"
+      },
+      "error": null,
+      "index": 1,
+      "log_delta": [],
+      "rng_sha256": "96c8d562ea78b98e726fef8a4faf5c0bc5d29ab3f1ff6c7a4fc73991b32ebc8a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "sorcerer",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 0,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "sorcerer",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": false,
+              "id": "spear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dash",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dodge",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "disengage",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "search",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "prestidigitation",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "shocking_grasp",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "sorcerous_burst",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "burning_hands",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "detect_magic",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "alter_self",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "chromatic_orb",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "command",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dragons_breath",
+              "reason": "You already used a spell slot to cast a spell this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fly",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "innate_sorcery",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "metamagic_twinned",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_3",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "font_create_slot_3",
+              "reason": "Need 5 Sorcery Points."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              5,
+              12
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              6,
+              14
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              7,
+              14
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              12,
+              9
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              12,
+              11
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              13,
+              8
+            ],
+            [
+              13,
+              9
+            ],
+            [
+              13,
+              10
+            ],
+            [
+              13,
+              11
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              14,
+              8
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              14,
+              11
+            ],
+            [
+              14,
+              12
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              14,
+              14
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              12,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 2
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy.other",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              10,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 3,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 39,
+            "hp_max": 39,
+            "id": "fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              11,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "rogue",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              13,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "fly",
+            "concentration_rounds_left": 100,
+            "concentration_target_ids": [
+              "sorcerer",
+              "cleric"
+            ],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "flight_altitude_feet": 0,
+            "hp": 37,
+            "hp_max": 37,
+            "id": "sorcerer",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": null
+      }
+    },
+    {
+      "action": {
+        "target": {
+          "height_feet": 15,
+          "x": 11,
+          "y": 12
+        },
+        "type": "flight_move",
+        "unit_id": "sorcerer"
+      },
+      "error": null,
+      "index": 2,
+      "log_delta": [],
+      "rng_sha256": "96c8d562ea78b98e726fef8a4faf5c0bc5d29ab3f1ff6c7a4fc73991b32ebc8a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "sorcerer",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 0,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "altitudes_feet": [
+            0.0,
+            5.0,
+            10.0,
+            15.0
+          ],
+          "cancellable": true,
+          "id": 2,
+          "kind": "move",
+          "path": [
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "unit_id": "sorcerer"
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "sorcerer",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": false,
+              "id": "spear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dash",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dodge",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "disengage",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "search",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "prestidigitation",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "shocking_grasp",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "sorcerous_burst",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "burning_hands",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "detect_magic",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "alter_self",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "chromatic_orb",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "command",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dragons_breath",
+              "reason": "You already used a spell slot to cast a spell this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fly",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "innate_sorcery",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "metamagic_twinned",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_3",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "font_create_slot_3",
+              "reason": "Need 5 Sorcery Points."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              12,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 2
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy.other",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              10,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 3,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 39,
+            "hp_max": 39,
+            "id": "fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              11,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "rogue",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              13,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "fly",
+            "concentration_rounds_left": 100,
+            "concentration_target_ids": [
+              "sorcerer",
+              "cleric"
+            ],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "flight_altitude_feet": 0,
+            "hp": 37,
+            "hp_max": 37,
+            "id": "sorcerer",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": null
+      }
+    },
+    {
+      "action": {
+        "type": "settle_move"
+      },
+      "error": null,
+      "index": 3,
+      "log_delta": [],
+      "rng_sha256": "96c8d562ea78b98e726fef8a4faf5c0bc5d29ab3f1ff6c7a4fc73991b32ebc8a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "sorcerer",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 0,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "sorcerer",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": false,
+              "id": "spear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dash",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dodge",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "disengage",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "search",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "prestidigitation",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "shocking_grasp",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "sorcerous_burst",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "burning_hands",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "detect_magic",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "alter_self",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "chromatic_orb",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "command",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dragons_breath",
+              "reason": "You already used a spell slot to cast a spell this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fly",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "innate_sorcery",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "metamagic_twinned",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_3",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "font_create_slot_3",
+              "reason": "Need 5 Sorcery Points."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              12,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 2
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy.other",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              10,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 3,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 39,
+            "hp_max": 39,
+            "id": "fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              11,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "rogue",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              13,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "fly",
+            "concentration_rounds_left": 100,
+            "concentration_target_ids": [
+              "sorcerer",
+              "cleric"
+            ],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "flight_altitude_feet": 15,
+            "hp": 37,
+            "hp_max": 37,
+            "id": "sorcerer",
+            "movement_max": 6.0,
+            "movement_mode": "flight",
+            "movement_remaining": 9.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": null
+      }
+    },
+    {
+      "action": {
+        "type": "select",
+        "unit_id": "cleric"
+      },
+      "error": null,
+      "index": 4,
+      "log_delta": [
+        {
+          "actor": "cleric",
+          "attack_name": null,
+          "damage": null,
+          "kind": "end_turn",
+          "target": null,
+          "text": "Round 0: cleric takes a turn."
+        }
+      ],
+      "rng_sha256": "96c8d562ea78b98e726fef8a4faf5c0bc5d29ab3f1ff6c7a4fc73991b32ebc8a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "cleric",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 0,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "cleric",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "mace",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "sacred_flame",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "guidance",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "thaumaturgy",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "bless",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "cure_wounds",
+              "reason": "No injured ally in reach."
+            },
+            {
+              "enabled": true,
+              "id": "guiding_bolt",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "shield_of_faith",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "aid",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "lesser_restoration",
+              "reason": "Nothing to cure."
+            },
+            {
+              "enabled": false,
+              "id": "mass_healing_word",
+              "reason": "No creature you can see within range can regain Hit Points."
+            },
+            {
+              "enabled": false,
+              "id": "revivify",
+              "reason": "No eligible recently dead body is within touch reach."
+            },
+            {
+              "enabled": false,
+              "id": "divine_spark_heal",
+              "reason": "No injured ally in reach."
+            },
+            {
+              "enabled": true,
+              "id": "divine_spark_harm",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "turn_undead",
+              "reason": "No Undead in range."
+            },
+            {
+              "enabled": true,
+              "id": "divine_spark_necrotic",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "preserve_life",
+              "reason": "No creature below half maximum HP within 30 feet can regain HP."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              6,
+              12
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              7,
+              14
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              12,
+              9
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              12,
+              11
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              13,
+              8
+            ],
+            [
+              13,
+              9
+            ],
+            [
+              13,
+              10
+            ],
+            [
+              13,
+              11
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              14,
+              8
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              14,
+              11
+            ],
+            [
+              14,
+              12
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              14,
+              14
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              12,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 2
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy.other",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              10,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 3,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 39,
+            "hp_max": 39,
+            "id": "fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              11,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "rogue",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              13,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "fly",
+            "concentration_rounds_left": 100,
+            "concentration_target_ids": [
+              "sorcerer",
+              "cleric"
+            ],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "flight_altitude_feet": 15,
+            "hp": 37,
+            "hp_max": 37,
+            "id": "sorcerer",
+            "movement_max": 6.0,
+            "movement_mode": "flight",
+            "movement_remaining": 9.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": null
+      }
+    },
+    {
+      "action": {
+        "target": {
+          "height_feet": 15,
+          "x": 12,
+          "y": 12
+        },
+        "type": "flight_move",
+        "unit_id": "cleric"
+      },
+      "error": null,
+      "index": 5,
+      "log_delta": [],
+      "rng_sha256": "96c8d562ea78b98e726fef8a4faf5c0bc5d29ab3f1ff6c7a4fc73991b32ebc8a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "cleric",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 0,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "altitudes_feet": [
+            0.0,
+            5.0,
+            10.0,
+            15.0
+          ],
+          "cancellable": true,
+          "id": 3,
+          "kind": "move",
+          "path": [
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              12
+            ]
+          ],
+          "unit_id": "cleric"
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "cleric",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "mace",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "sacred_flame",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "guidance",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "thaumaturgy",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "bless",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "cure_wounds",
+              "reason": "No injured ally in reach."
+            },
+            {
+              "enabled": true,
+              "id": "guiding_bolt",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "shield_of_faith",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "aid",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "lesser_restoration",
+              "reason": "Nothing to cure."
+            },
+            {
+              "enabled": false,
+              "id": "mass_healing_word",
+              "reason": "No creature you can see within range can regain Hit Points."
+            },
+            {
+              "enabled": false,
+              "id": "revivify",
+              "reason": "No eligible recently dead body is within touch reach."
+            },
+            {
+              "enabled": false,
+              "id": "divine_spark_heal",
+              "reason": "No injured ally in reach."
+            },
+            {
+              "enabled": true,
+              "id": "divine_spark_harm",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "turn_undead",
+              "reason": "No Undead in range."
+            },
+            {
+              "enabled": true,
+              "id": "divine_spark_necrotic",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "preserve_life",
+              "reason": "No creature below half maximum HP within 30 feet can regain HP."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              12,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 2
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy.other",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              10,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 3,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 39,
+            "hp_max": 39,
+            "id": "fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              11,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "rogue",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              13,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "fly",
+            "concentration_rounds_left": 100,
+            "concentration_target_ids": [
+              "sorcerer",
+              "cleric"
+            ],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "flight_altitude_feet": 15,
+            "hp": 37,
+            "hp_max": 37,
+            "id": "sorcerer",
+            "movement_max": 6.0,
+            "movement_mode": "flight",
+            "movement_remaining": 9.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": null
+      }
+    },
+    {
+      "action": {
+        "type": "settle_move"
+      },
+      "error": null,
+      "index": 6,
+      "log_delta": [],
+      "rng_sha256": "96c8d562ea78b98e726fef8a4faf5c0bc5d29ab3f1ff6c7a4fc73991b32ebc8a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "cleric",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 0,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "cleric",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "mace",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "sacred_flame",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "guidance",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "thaumaturgy",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "bless",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "cure_wounds",
+              "reason": "No injured ally in reach."
+            },
+            {
+              "enabled": true,
+              "id": "guiding_bolt",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "shield_of_faith",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "aid",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "lesser_restoration",
+              "reason": "Nothing to cure."
+            },
+            {
+              "enabled": false,
+              "id": "mass_healing_word",
+              "reason": "No creature you can see within range can regain Hit Points."
+            },
+            {
+              "enabled": false,
+              "id": "revivify",
+              "reason": "No eligible recently dead body is within touch reach."
+            },
+            {
+              "enabled": false,
+              "id": "divine_spark_heal",
+              "reason": "No injured ally in reach."
+            },
+            {
+              "enabled": true,
+              "id": "divine_spark_harm",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "turn_undead",
+              "reason": "No Undead in range."
+            },
+            {
+              "enabled": true,
+              "id": "divine_spark_necrotic",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "preserve_life",
+              "reason": "No creature below half maximum HP within 30 feet can regain HP."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 15,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "cleric",
+            "movement_max": 6.0,
+            "movement_mode": "flight",
+            "movement_remaining": 9.0,
+            "pact_slots": 0,
+            "position": [
+              12,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 2
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy.other",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              10,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 3,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 39,
+            "hp_max": 39,
+            "id": "fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              11,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "rogue",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              13,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "fly",
+            "concentration_rounds_left": 100,
+            "concentration_target_ids": [
+              "sorcerer",
+              "cleric"
+            ],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "flight_altitude_feet": 15,
+            "hp": 37,
+            "hp_max": 37,
+            "id": "sorcerer",
+            "movement_max": 6.0,
+            "movement_mode": "flight",
+            "movement_remaining": 9.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": null
+      }
+    },
+    {
+      "action": {
+        "type": "select",
+        "unit_id": "sorcerer"
+      },
+      "error": null,
+      "index": 7,
+      "log_delta": [
+        {
+          "actor": "sorcerer",
+          "attack_name": null,
+          "damage": null,
+          "kind": "end_turn",
+          "target": null,
+          "text": "Round 0: sorcerer takes a turn."
+        }
+      ],
+      "rng_sha256": "96c8d562ea78b98e726fef8a4faf5c0bc5d29ab3f1ff6c7a4fc73991b32ebc8a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "sorcerer",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 0,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "sorcerer",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "spear",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": true,
+              "id": "prestidigitation",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "shocking_grasp",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "sorcerous_burst",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "burning_hands",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "detect_magic",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "alter_self",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "chromatic_orb",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "command",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dragons_breath",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "fear",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "fly",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "innate_sorcery",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "metamagic_twinned",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_3",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "font_create_slot_3",
+              "reason": "Need 5 Sorcery Points."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 15,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "cleric",
+            "movement_max": 6.0,
+            "movement_mode": "flight",
+            "movement_remaining": 9.0,
+            "pact_slots": 0,
+            "position": [
+              12,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 2
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy.other",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              10,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 3,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 39,
+            "hp_max": 39,
+            "id": "fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              11,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "rogue",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              13,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "fly",
+            "concentration_rounds_left": 99,
+            "concentration_target_ids": [
+              "sorcerer",
+              "cleric"
+            ],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "flight_altitude_feet": 15,
+            "hp": 37,
+            "hp_max": 37,
+            "id": "sorcerer",
+            "movement_max": 6.0,
+            "movement_mode": "flight",
+            "movement_remaining": 12.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": null
+      }
+    },
+    {
+      "action": {
+        "ability_id": "burning_hands",
+        "condition": null,
+        "confirm": true,
+        "effect_color": null,
+        "skill": null,
+        "slot_level": null,
+        "target": {
+          "x": 14,
+          "y": 12
+        },
+        "target_height_feet": null,
+        "target_id": null,
+        "target_ids": null,
+        "type": "cast",
+        "unit_id": "sorcerer"
+      },
+      "error": null,
+      "index": 8,
+      "log_delta": [
+        {
+          "actor": "cleric",
+          "attack_name": null,
+          "damage": null,
+          "kind": "save",
+          "target": null,
+          "text": "cleric: DEX save 10 vs 13 \u2014 failure."
+        },
+        {
+          "actor": "sorcerer",
+          "attack_name": "Burning Hands",
+          "damage": 12,
+          "kind": "damage",
+          "target": "cleric",
+          "text": "Burning Hands deals 12 fire damage to cleric."
+        }
+      ],
+      "rng_sha256": "719e087282f688f00d807e2d69b9a7fd9e6c5e79985ec3efa740359c9fe550a0",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "sorcerer",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 0,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "ability_id": "burning_hands",
+          "attack_name": "Burning Hands",
+          "attacker_id": "sorcerer",
+          "damage": 0,
+          "damage_type": "fire",
+          "defender_id": "cleric",
+          "defender_origin_height_feet": 15,
+          "id": 4,
+          "kind": "combat",
+          "outcome": "hit",
+          "target_ids": [
+            "cleric"
+          ]
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "sorcerer",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": false,
+              "id": "spear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dash",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dodge",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "disengage",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "search",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "prestidigitation",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "shocking_grasp",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "sorcerous_burst",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "burning_hands",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "detect_magic",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "alter_self",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "chromatic_orb",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "command",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dragons_breath",
+              "reason": "You already used a spell slot to cast a spell this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fly",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "innate_sorcery",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "metamagic_twinned",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_3",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "font_create_slot_3",
+              "reason": "Need 5 Sorcery Points."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 15,
+            "hp": 21,
+            "hp_max": 33,
+            "id": "cleric",
+            "movement_max": 6.0,
+            "movement_mode": "flight",
+            "movement_remaining": 9.0,
+            "pact_slots": 0,
+            "position": [
+              12,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 2
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy.other",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              10,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 3,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 39,
+            "hp_max": 39,
+            "id": "fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              11,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "rogue",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              13,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "fly",
+            "concentration_rounds_left": 99,
+            "concentration_target_ids": [
+              "sorcerer",
+              "cleric"
+            ],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "flight_altitude_feet": 15,
+            "hp": 37,
+            "hp_max": 37,
+            "id": "sorcerer",
+            "movement_max": 6.0,
+            "movement_mode": "flight",
+            "movement_remaining": 12.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": null
+      }
+    },
+    {
+      "action": {
+        "type": "settle_combat"
+      },
+      "error": null,
+      "index": 9,
+      "log_delta": [],
+      "rng_sha256": "719e087282f688f00d807e2d69b9a7fd9e6c5e79985ec3efa740359c9fe550a0",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "sorcerer",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 0,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "sorcerer",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": false,
+              "id": "spear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dash",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dodge",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "disengage",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "search",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "prestidigitation",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "shocking_grasp",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "sorcerous_burst",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "burning_hands",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "detect_magic",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "alter_self",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "chromatic_orb",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "command",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dragons_breath",
+              "reason": "You already used a spell slot to cast a spell this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fear",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fly",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "innate_sorcery",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_create_slot_2",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "metamagic_twinned",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "font_convert_slot_3",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "font_create_slot_3",
+              "reason": "Need 5 Sorcery Points."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 15,
+            "hp": 21,
+            "hp_max": 33,
+            "id": "cleric",
+            "movement_max": 6.0,
+            "movement_mode": "flight",
+            "movement_remaining": 9.0,
+            "pact_slots": 0,
+            "position": [
+              12,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 2
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 26,
+            "hp_max": 26,
+            "id": "enemy.other",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              10,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 3,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 39,
+            "hp_max": 39,
+            "id": "fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              11,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 33,
+            "hp_max": 33,
+            "id": "rogue",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              13,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "fly",
+            "concentration_rounds_left": 99,
+            "concentration_target_ids": [
+              "sorcerer",
+              "cleric"
+            ],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "innate_sorcery": 2,
+              "sorcery_points": 4
+            },
+            "flight_altitude_feet": 15,
+            "hp": 37,
+            "hp_max": 37,
+            "id": "sorcerer",
+            "movement_max": 6.0,
+            "movement_mode": "flight",
+            "movement_remaining": 12.0,
+            "pact_slots": 0,
+            "position": [
+              11,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": null
+      }
+    }
+  ]
+}

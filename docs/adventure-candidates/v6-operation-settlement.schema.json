@@ -1,0 +1,33 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "completed": {
+      "title": "Completed",
+      "type": "boolean"
+    },
+    "succeeded": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Succeeded"
+    },
+    "transaction_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Transaction Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "transaction_id",
+    "completed",
+    "succeeded"
+  ],
+  "title": "OperationSettlement",
+  "type": "object"
+}

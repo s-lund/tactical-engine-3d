@@ -1,0 +1,148 @@
+{
+  "format": "blackmarsh-botanical-generation-inputs",
+  "version": 3,
+  "scope": "Fresh import of reviewed authored0814 plus independently reviewed additive mapping and candidate7 authority.",
+  "status": "Source-reviewed frozen preparation; generation held for whole exact packet Verify and withheld expectation review.",
+  "source_count": 25,
+  "hash_convention": "SHA256 of UTF-8 bytes after Python universal-newline decoding and UTF-8 re-encoding; raw pins separately in packet/frozen-source-metadata.json.",
+  "path_root": "Executable repository ROOT in scripts/adventure_candidates.py; paths below are repository-relative POSIX.",
+  "generation_inputs": [
+    {
+      "id": "botanical_manuscript",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventures/blackmarsh/BOTANICAL.md",
+      "sha256_lf": "c258110caa464fbbb58d954c1c201b19d8c1f16582e4fdcc65fd183d2e30c8a0"
+    },
+    {
+      "id": "botanical_contracts",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventures/blackmarsh/BOTANICAL_CONTRACTS.md",
+      "sha256_lf": "3809b028e2cf43a65d17a0827d33c59c4caf7d5334b2a89974699c4a225a3c4e"
+    },
+    {
+      "id": "botanical_text_catalog",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/content/text/blackmarsh_botanical.yaml",
+      "sha256_lf": "615f67bfe9c1f9ae255a26d7de52423d191aa7674b74b7ae08eeed1a51968c57"
+    },
+    {
+      "id": "botanical_writing_brief",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/writing/blackmarsh-botanical.md",
+      "sha256_lf": "e20209b54655014b25b688102765968ebc31b7ba6c0b425ff7f662f8f38ead09"
+    },
+    {
+      "id": "candidate_base_contract",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates.md",
+      "sha256_lf": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009"
+    },
+    {
+      "id": "candidate_v2_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v2.md",
+      "sha256_lf": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b"
+    },
+    {
+      "id": "candidate_v3_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v3.md",
+      "sha256_lf": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06"
+    },
+    {
+      "id": "candidate_v4_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v4.md",
+      "sha256_lf": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da"
+    },
+    {
+      "id": "candidate_v5_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v5.md",
+      "sha256_lf": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052"
+    },
+    {
+      "id": "candidate_semantic_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-v6.md",
+      "sha256_lf": "aba074aabc0116480de417f55ea76648259c7a33ee728e75b2d06d672b41735b"
+    },
+    {
+      "id": "candidate_v6_contract",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates-v6-bm26b.md",
+      "sha256_lf": "8b18cd203a1c75a6e6d773800bcd92ee80926082b864352897fb085fd613dd7e"
+    },
+    {
+      "id": "candidate_v6_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-candidate-v6-bm26b.md",
+      "sha256_lf": "24a23dbbae65eb0b75ba9a130248f06be5c914b776e2d00ef68ac67bde48ec2d"
+    },
+    {
+      "id": "candidate_v6_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v6.schema.json",
+      "sha256_lf": "7a1934c5dd1f4527f40499cc8c3858b4eb4cec574fba9dafdeb619aecb5efb74"
+    },
+    {
+      "id": "hero_operation_intent_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v6-hero-operation-intent.schema.json",
+      "sha256_lf": "f5de965b5d74af149d3f96058707ca52c450ac4641db6ffd2f5dad5f26c5fbf5"
+    },
+    {
+      "id": "operation_settlement_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v6-operation-settlement.schema.json",
+      "sha256_lf": "d8eef556baaa7fb05fc1464d376d28513718afcf8f62d39e7fa52ee6554a1c0a"
+    },
+    {
+      "id": "canonical_parser_procedure",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/.agents/skills/story-to-game/parser.md",
+      "sha256_lf": "f13f66c3a8137e143d6d3994d96ce8ce01ed38362af7b2f6ab36427e1c97df1b"
+    },
+    {
+      "id": "canonical_setting_procedure",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/.agents/skills/story-to-game/settings.md",
+      "sha256_lf": "3ff544e0b05f44f658dfff3c03898bb9822bbfe54cf01df11cc089f26baf06bc"
+    },
+    {
+      "id": "rules_readme",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/rules/README.md",
+      "sha256_lf": "d9b16be4447dd0aa53e5a7e56b2a9b591c2b07868ac209bf2aa615c1af03d14d"
+    },
+    {
+      "id": "license_notice",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/NOTICE",
+      "sha256_lf": "cb3e26eba778b487b92d213a18c1474d98b72ad678c088d6633955a17621a4bf"
+    },
+    {
+      "id": "botanical_additive_authoring_mapping",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md",
+      "sha256_lf": "0f72443b21b2d4595af293649b347682e42af7a7f605fd2f4319a2ad32e344fc"
+    },
+    {
+      "id": "botanical_additive_text_supplement",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/content/text/supplements/blackmarsh_botanical_authoring_v3.yaml",
+      "sha256_lf": "c18c7a42de3e712c4275ce1f1f40388dc836ecf6507e11cd5b60ac6a9bcf1258"
+    },
+    {
+      "id": "botanical_additive_writing_record",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/writing/blackmarsh-botanical-authoring-v3.md",
+      "sha256_lf": "6adf6ba159dd5c1c1623de6a8caf282ce86ca80dc594ec8ba538f7f268ad1e23"
+    },
+    {
+      "id": "candidate_v7_contract",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates-v7-bm30a.md",
+      "sha256_lf": "adab8efffc68839676bbd8c8ee5e0d911d173905b093d808eee6e7bdfabf6df5"
+    },
+    {
+      "id": "candidate_v7_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/authoring-guide-candidate-v7-bm30a.md",
+      "sha256_lf": "542da9d4155e60d47b6bf444871a31acbcfaf14706a6d80cfdfeb623cbef3fca"
+    },
+    {
+      "id": "candidate_v7_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/docs/adventure-candidates/v7.schema.json",
+      "sha256_lf": "81462a5540d74c9794eec50b3df6ae6ff9edf2a94fd475204dc8865cd388d68e"
+    }
+  ],
+  "source_packet_review": {
+    "reviewer": "/root/g2_v3_contract_review",
+    "coordinator": "/root",
+    "scope": "25 exact source copies/IDs/Git objects; original19 unchanged; 39 executable pins and whole tree; actual v7 CLI; catalog/supplement boundaries; parent Git bytes and publication argv.",
+    "findings": "Three publication-detail corrections applied in retained draft-v4: explicit parent Git-byte label, push without -u, ASCII contract wording.",
+    "evidence": "Independent ignored successor-packet-v3-pin-review.json issues=[]; coordinator retained draft-v1 through draft-v4.",
+    "executable_base": "f37a4f786d1e7819fdc07f07b7c07533b281a45e",
+    "executable_verify_url": "https://github.com/s-lund/tactical-engine/actions/runs/37187129469",
+    "executable_verify_conclusion": "success",
+    "final_packet_whole_verify": "pending_exact_publication",
+    "generation": "not_started"
+  }
+}

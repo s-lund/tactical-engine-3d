@@ -1,0 +1,192 @@
+{
+  "$defs": {
+    "Cell": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Cell",
+      "type": "object"
+    },
+    "HeldWeapon": {
+      "additionalProperties": false,
+      "properties": {
+        "attack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attack Id"
+        },
+        "kind": {
+          "const": "held_weapon",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "attack_id"
+      ],
+      "title": "HeldWeapon",
+      "type": "object"
+    },
+    "ObjectSpell": {
+      "additionalProperties": false,
+      "properties": {
+        "ability_id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Ability Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "spell",
+          "title": "Kind",
+          "type": "string"
+        },
+        "slot_level": {
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "title": "Slot Level",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "ability_id",
+        "slot_level"
+      ],
+      "title": "ObjectSpell",
+      "type": "object"
+    },
+    "UnarmedStrike": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "unarmed",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "UnarmedStrike",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Server intent arguments; never stored as author-declared game state.",
+  "properties": {
+    "attack": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "held_weapon": "#/$defs/HeldWeapon",
+              "spell": "#/$defs/ObjectSpell",
+              "unarmed": "#/$defs/UnarmedStrike"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/HeldWeapon"
+            },
+            {
+              "$ref": "#/$defs/UnarmedStrike"
+            },
+            {
+              "$ref": "#/$defs/ObjectSpell"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Attack"
+    },
+    "hero_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hero Id"
+    },
+    "object_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Object Id"
+    },
+    "path": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Cell"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Path"
+    },
+    "transaction_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transaction Id"
+    }
+  },
+  "title": "HeroOperationIntent",
+  "type": "object"
+}

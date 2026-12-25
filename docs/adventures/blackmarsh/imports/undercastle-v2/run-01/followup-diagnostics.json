@@ -1,0 +1,38 @@
+{
+  "candidate_sha256_bytes": "fb81d4b4021674b06a1304b82968b6c34aa24999dcb8294d7b179ed68c36e2ad",
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\undercastle-v2\\followup_diagnostics.py",
+    "-q",
+    "--tb=short",
+    "--junitxml=C:\\Users\\big10\\projects\\tactical-engine\\tmp\\bm13-v2\\diagnostic-01.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "....                                                                     [100%]\n4 passed in 6.97s\n",
+  "stderr": "",
+  "cases": [
+    {
+      "name": "test_dark_disarm_is_atomic_without_error_word_assumption[deface]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_dark_disarm_is_atomic_without_error_word_assumption[wedge]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_dark_disarm_is_atomic_without_error_word_assumption[disarm_needle]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_abandon_pays_zero_without_assuming_ledger_shape",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "scope": "Post-freeze diagnostics only; original failures remain. No candidate edits."
+}

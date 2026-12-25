@@ -1,0 +1,293 @@
+{
+  "candidate_sha256_lf": "b2bb2593083ea6f8d27929e5e96c10d9b783097fdf09e6e677a4e1e19b2172c0",
+  "scope": "Driver IDs only; untouched raw IR executes. No navigation or missing behavior injected.",
+  "actions": [
+    {
+      "driver_id": "action.bmu.request_recommendation",
+      "candidate_id": "action.bmu.request_recommendation",
+      "candidate_path": "$.actions[0]",
+      "location": "loc.bm.temple",
+      "reviewed_label": "bmu.choice.request_recommendation"
+    },
+    {
+      "driver_id": "action.bmu.ask_further_work",
+      "candidate_id": "action.bmu.ask_further_work",
+      "candidate_path": "$.actions[1]",
+      "location": "loc.bm.temple",
+      "reviewed_label": "bmu.choice.ask_further_work"
+    },
+    {
+      "driver_id": "action.bmu.buy_potion",
+      "candidate_id": "action.bmu.buy_potion",
+      "candidate_path": "$.actions[2]",
+      "location": "loc.bm.temple",
+      "reviewed_label": "bmu.choice.buy_potion"
+    },
+    {
+      "driver_id": "action.bmu.read_recommendation",
+      "candidate_id": "action.bmu.read_recommendation_gate",
+      "candidate_path": "$.actions[3]",
+      "location": "loc.bmu.gate",
+      "reviewed_label": "bmu.choice.read_recommendation"
+    },
+    {
+      "driver_id": "action.bmu.accept_commission",
+      "candidate_id": "action.bmu.accept_commission",
+      "candidate_path": "$.actions[10]",
+      "location": "loc.bmu.gate",
+      "reviewed_label": "bmu.choice.accept_commission"
+    },
+    {
+      "driver_id": "action.bmu.report_full",
+      "candidate_id": "action.bmu.report_full",
+      "candidate_path": "$.actions[11]",
+      "location": "loc.bmu.gate",
+      "reviewed_label": "bmu.choice.report_full"
+    },
+    {
+      "driver_id": "action.bmu.report_partial",
+      "candidate_id": "action.bmu.report_partial",
+      "candidate_path": "$.actions[12]",
+      "location": "loc.bmu.gate",
+      "reviewed_label": "bmu.choice.report_partial"
+    },
+    {
+      "driver_id": "action.bmu.abandon",
+      "candidate_id": "action.bmu.abandon",
+      "candidate_path": "$.actions[13]",
+      "location": "loc.bmu.gate",
+      "reviewed_label": "bmu.choice.abandon"
+    },
+    {
+      "driver_id": "action.bmu.deliver_papers",
+      "candidate_id": "action.bmu.deliver_papers",
+      "candidate_path": "$.actions[14]",
+      "location": "loc.bmu.gate",
+      "reviewed_label": "bmu.choice.deliver_papers"
+    },
+    {
+      "driver_id": "action.bmu.leave_gate",
+      "candidate_id": "action.bmu.leave_gate",
+      "candidate_path": "$.actions[5]",
+      "location": "loc.bmu.gate",
+      "reviewed_label": "bmu.choice.leave"
+    },
+    {
+      "driver_id": "action.bmu.ask_quality",
+      "candidate_id": "action.bmu.ask_quality",
+      "candidate_path": "$.actions[8]",
+      "location": "loc.bmu.dax",
+      "reviewed_label": "bmu.choice.ask_quality"
+    },
+    {
+      "driver_id": "action.bmu.ask_buyback",
+      "candidate_id": "action.bmu.ask_buyback",
+      "candidate_path": "$.actions[9]",
+      "location": "loc.bmu.dax",
+      "reviewed_label": "bmu.choice.ask_buyback"
+    },
+    {
+      "driver_id": "action.bmu.leave_dax",
+      "candidate_id": "action.bmu.leave_dax",
+      "candidate_path": "$.actions[6]",
+      "location": "loc.bmu.dax",
+      "reviewed_label": "bmu.choice.leave"
+    },
+    {
+      "driver_id": "action.bmu.chart_stair",
+      "candidate_id": "action.bmu.chart_stair",
+      "candidate_path": "$.actions[15]",
+      "location": "loc.bmu.stair",
+      "reviewed_label": "bmu.choice.chart"
+    },
+    {
+      "driver_id": "action.bmu.chart_ossuary",
+      "candidate_id": "action.bmu.chart_ossuary",
+      "candidate_path": "$.actions[16]",
+      "location": "loc.bmu.ossuary",
+      "reviewed_label": "bmu.choice.chart"
+    },
+    {
+      "driver_id": "action.bmu.chart_gallery",
+      "candidate_id": "action.bmu.chart_gallery",
+      "candidate_path": "$.actions[17]",
+      "location": "loc.bmu.gallery",
+      "reviewed_label": "bmu.choice.chart"
+    },
+    {
+      "driver_id": "action.bmu.chart_study",
+      "candidate_id": "action.bmu.chart_study",
+      "candidate_path": "$.actions[18]",
+      "location": "loc.bmu.study",
+      "reviewed_label": "bmu.choice.chart"
+    },
+    {
+      "driver_id": "action.bmu.search_gallery",
+      "candidate_id": "action.bmu.search_gallery",
+      "candidate_path": "$.actions[31]",
+      "location": "loc.bmu.gallery",
+      "reviewed_label": "bmu.choice.search_gallery"
+    },
+    {
+      "driver_id": "action.bmu.deface",
+      "candidate_id": "action.bmu.deface",
+      "candidate_path": "$.actions[32]",
+      "location": "loc.bmu.gallery",
+      "reviewed_label": "bmu.choice.deface"
+    },
+    {
+      "driver_id": "action.bmu.wedge",
+      "candidate_id": "action.bmu.wedge",
+      "candidate_path": "$.actions[33]",
+      "location": "loc.bmu.gallery",
+      "reviewed_label": "bmu.choice.wedge"
+    },
+    {
+      "driver_id": "action.bmu.search_box",
+      "candidate_id": "action.bmu.search_box",
+      "candidate_path": "$.actions[34]",
+      "location": "loc.bmu.study",
+      "reviewed_label": "bmu.choice.search_box"
+    },
+    {
+      "driver_id": "action.bmu.disarm_needle",
+      "candidate_id": "action.bmu.disarm_needle",
+      "candidate_path": "$.actions[35]",
+      "location": "loc.bmu.study",
+      "reviewed_label": "bmu.choice.disarm_needle"
+    },
+    {
+      "driver_id": "action.bmu.pick_lock",
+      "candidate_id": "action.bmu.pick_lock",
+      "candidate_path": "$.actions[36]",
+      "location": "loc.bmu.study",
+      "reviewed_label": "bmu.choice.pick_lock"
+    },
+    {
+      "driver_id": "action.bmu.force_box",
+      "candidate_id": "action.bmu.force_box",
+      "candidate_path": "$.actions[37]",
+      "location": "loc.bmu.study",
+      "reviewed_label": "bmu.choice.force_box"
+    },
+    {
+      "driver_id": "action.bmu.take_papers",
+      "candidate_id": "action.bmu.take_papers",
+      "candidate_path": "$.actions[38]",
+      "location": "loc.bmu.study",
+      "reviewed_label": "bmu.choice.take_papers"
+    },
+    {
+      "driver_id": "action.bmu.chart_pens",
+      "candidate_id": "action.bmu.chart_pens",
+      "candidate_path": "$.actions[19]",
+      "location": "loc.bmu.pens",
+      "reviewed_label": "bmu.choice.chart"
+    },
+    {
+      "driver_id": "action.bmu.chart_chapel",
+      "candidate_id": "action.bmu.chart_chapel",
+      "candidate_path": "$.actions[20]",
+      "location": "loc.bmu.chapel",
+      "reviewed_label": "bmu.choice.chart"
+    },
+    {
+      "driver_id": "action.bmu.attack_ossuary",
+      "candidate_id": "action.bmu.attack_ossuary",
+      "candidate_path": "$.actions[21]",
+      "location": "loc.bmu.ossuary",
+      "reviewed_label": "bmu.choice.attack_ossuary"
+    },
+    {
+      "driver_id": "action.bmu.attack_pens",
+      "candidate_id": "action.bmu.attack_pens",
+      "candidate_path": "$.actions[24]",
+      "location": "loc.bmu.pens",
+      "reviewed_label": "bmu.choice.attack_pens"
+    },
+    {
+      "driver_id": "action.bmu.let_leave",
+      "candidate_id": "action.bmu.let_leave",
+      "candidate_path": "$.actions[30]",
+      "location": "loc.bmu.chapel",
+      "reviewed_label": "bmu.choice.let_leave"
+    },
+    {
+      "driver_id": "action.bmu.attack_loyalists",
+      "candidate_id": "action.bmu.attack_loyalists",
+      "candidate_path": "$.actions[27]",
+      "location": "loc.bmu.chapel",
+      "reviewed_label": "bmu.choice.attack_loyalists"
+    }
+  ],
+  "routes": [
+    {
+      "candidate_path": "$.routes[0]",
+      "id": "route.bmu.harbor_gate",
+      "start": "loc.bm.harbor",
+      "end": "loc.bmu.gate"
+    },
+    {
+      "candidate_path": "$.routes[1]",
+      "id": "route.bmu.harbor_dax",
+      "start": "loc.bm.harbor",
+      "end": "loc.bmu.dax"
+    },
+    {
+      "candidate_path": "$.routes[2]",
+      "id": "route.bmu.gate_stair",
+      "start": "loc.bmu.gate",
+      "end": "loc.bmu.stair"
+    },
+    {
+      "candidate_path": "$.routes[3]",
+      "id": "route.bmu.stair_ossuary",
+      "start": "loc.bmu.stair",
+      "end": "loc.bmu.ossuary"
+    },
+    {
+      "candidate_path": "$.routes[4]",
+      "id": "route.bmu.ossuary_gallery",
+      "start": "loc.bmu.ossuary",
+      "end": "loc.bmu.gallery"
+    },
+    {
+      "candidate_path": "$.routes[5]",
+      "id": "route.bmu.ossuary_pens",
+      "start": "loc.bmu.ossuary",
+      "end": "loc.bmu.pens"
+    },
+    {
+      "candidate_path": "$.routes[6]",
+      "id": "route.bmu.ossuary_chapel",
+      "start": "loc.bmu.ossuary",
+      "end": "loc.bmu.chapel"
+    },
+    {
+      "candidate_path": "$.routes[7]",
+      "id": "route.bmu.gallery_study",
+      "start": "loc.bmu.gallery",
+      "end": "loc.bmu.study"
+    }
+  ],
+  "encounter_variants": [
+    {
+      "candidate_path": "$.encounters[0]",
+      "id": "encounter.bmu.ossuary",
+      "reward_event": "reward.bmu.ossuary",
+      "reward_variant": "resolved"
+    },
+    {
+      "candidate_path": "$.encounters[1]",
+      "id": "encounter.bmu.pens",
+      "reward_event": "reward.bmu.pens",
+      "reward_variant": "resolved"
+    },
+    {
+      "candidate_path": "$.encounters[2]",
+      "id": "encounter.bmu.loyalists",
+      "reward_event": "reward.bmu.loyalists",
+      "reward_variant": "resolved"
+    }
+  ]
+}

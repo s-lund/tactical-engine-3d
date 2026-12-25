@@ -1,0 +1,196 @@
+schema_version: 1
+profile: borders-slice2-dev-v1
+id: blackmarsh_borders_slice2
+campaign: blackmarsh
+package_version: 1
+optional_entry: true
+entry_level_band: [6, 7]
+text_catalog: blackmarsh_borders_slice2
+title: {text_id: bmb2.title}
+
+sites:
+  - id: site.bmb2.hub
+    source_key: blackmarsh.hex.0407
+    hex: "0407"
+    fortified_rest: true
+  - id: site.bmb2.ooze_keep
+    source_key: blackmarsh.hex.0309
+    hex: "0309"
+    fortified_rest: false
+  - id: site.bmb2.sigrun_march
+    source_key: blackmarsh.hex.0107
+    hex: "0107"
+    fortified_rest: false
+  - id: site.bmb2.jorvik
+    source_key: blackmarsh.hex.1316
+    hex: "1316"
+    fortified_rest: true
+
+locations:
+  - id: loc.bmb1.blackoak_gate
+    site: site.bmb2.hub
+    name: {text_id: bmb2.title}
+    description: {text_id: bmb2.title}
+    fortified: true
+    local_exits: [loc.bmb1.blackoak_hall]
+  - id: loc.bmb1.blackoak_hall
+    site: site.bmb2.hub
+    name: {text_id: bmb2.title}
+    description: {text_id: bmb2.title}
+    fortified: true
+    local_exits: [loc.bmb1.blackoak_gate]
+  - id: loc.bm.harbor
+    site: site.bmb2.hub
+    name: {text_id: bmb2.title}
+    description: {text_id: bmb2.title}
+    fortified: true
+    local_exits: []
+  - id: loc.bmb2.keep_portico
+    site: site.bmb2.ooze_keep
+    name: {text_id: bmb2.name.keep_portico}
+    description: {text_id: bmb2.keep_portico.description}
+    fortified: false
+    local_exits: [loc.bmb2.keep_alembic_wing]
+  - id: loc.bmb2.keep_alembic_wing
+    site: site.bmb2.ooze_keep
+    name: {text_id: bmb2.name.keep_alembic_wing}
+    description: {text_id: bmb2.keep_alembic_wing.description}
+    cleared_description: {text_id: bmb2.keep_alembic_wing.cleared}
+    fortified: false
+    local_exits: [loc.bmb2.keep_portico, loc.bmb2.keep_great_hall]
+  - id: loc.bmb2.keep_great_hall
+    site: site.bmb2.ooze_keep
+    name: {text_id: bmb2.name.keep_great_hall}
+    description: {text_id: bmb2.keep_great_hall.description}
+    cleared_description: {text_id: bmb2.keep_great_hall.cleared}
+    fortified: false
+    local_exits: [loc.bmb2.keep_alembic_wing]
+  - id: loc.bmb2.march_ridge
+    site: site.bmb2.sigrun_march
+    name: {text_id: bmb2.name.march_ridge}
+    description: {text_id: bmb2.march_ridge.description}
+    fortified: false
+    local_exits: [loc.bmb2.march_baggage]
+  - id: loc.bmb2.march_baggage
+    site: site.bmb2.sigrun_march
+    name: {text_id: bmb2.name.march_baggage}
+    description: {text_id: bmb2.march_baggage.description}
+    cleared_description: {text_id: bmb2.march_baggage.sabotaged}
+    fortified: false
+    local_exits: [loc.bmb2.march_ridge, loc.bmb2.march_command]
+  - id: loc.bmb2.march_command
+    site: site.bmb2.sigrun_march
+    name: {text_id: bmb2.name.march_command}
+    description: {text_id: bmb2.march_command.description}
+    fortified: false
+    local_exits: [loc.bmb2.march_baggage]
+  - id: loc.bmb2.jorvik_gate
+    site: site.bmb2.jorvik
+    name: {text_id: bmb2.name.jorvik_gate}
+    description: {text_id: bmb2.jorvik_gate.description}
+    fortified: true
+    local_exits: [loc.bmb2.jorvik_market]
+  - id: loc.bmb2.jorvik_market
+    site: site.bmb2.jorvik
+    name: {text_id: bmb2.name.jorvik_market}
+    description: {text_id: bmb2.jorvik_market.description}
+    fortified: true
+    local_exits: [loc.bmb2.jorvik_gate, loc.bmb2.jorvik_manor]
+  - id: loc.bmb2.jorvik_manor
+    site: site.bmb2.jorvik
+    name: {text_id: bmb2.name.jorvik_manor}
+    description: {text_id: bmb2.jorvik_manor.description}
+    fortified: true
+    local_exits: [loc.bmb2.jorvik_market]
+
+travel_legs:
+  - leg.bm.0913_to_0407
+  - leg.bm.0407_to_0309
+  - leg.bm.0407_to_0107
+  - leg.bm.0913_to_1316
+  - leg.bm.1113_to_1316
+
+encounters:
+  - id: encounter.bmb2.ochre_jellies
+    location: loc.bmb2.keep_alembic_wing
+    reward_event: reward.bmb2.ochre_jellies
+    xp_combat: 2400
+    combatants:
+      - {actor: actor.bmb2.ochre_jelly_1, srd_ref: Ochre Jelly, recoverable_gear: []}
+      - {actor: actor.bmb2.ochre_jelly_2, srd_ref: Ochre Jelly, recoverable_gear: []}
+  - id: encounter.bmb2.black_pudding
+    location: loc.bmb2.keep_great_hall
+    reward_event: reward.bmb2.black_pudding
+    xp_combat: 3600
+    combatants:
+      - {actor: actor.bmb2.black_pudding_1, srd_ref: Black Pudding, recoverable_gear: []}
+  - id: encounter.bm.0107.vanguard
+    location: loc.bmb2.march_ridge
+    reward_event: reward.bmb2.sigrun_stage1
+    xp_combat: 3000
+    combatants:
+      - {actor: actor.bmb2.vanguard_captain, srd_ref: Bandit Captain, recoverable_gear: [studded_leather, scimitar, pistol_or_dagger]}
+      - {actor: actor.bmb2.vanguard_scout_1, srd_ref: Scout, recoverable_gear: [leather, longbow, shortsword]}
+      - {actor: actor.bmb2.vanguard_scout_2, srd_ref: Scout, recoverable_gear: [leather, longbow, shortsword]}
+      - {actor: actor.bmb2.vanguard_bandit_1, srd_ref: Bandit, recoverable_gear: [leather, scimitar, light_crossbow]}
+      - {actor: actor.bmb2.vanguard_bandit_2, srd_ref: Bandit, recoverable_gear: [leather, scimitar, light_crossbow]}
+  - id: encounter.bm.0107.supply_train
+    location: loc.bmb2.march_baggage
+    reward_event: reward.bmb2.sigrun_stage2
+    xp_combat: 3500
+    xp_deterred: 3500
+    combatants:
+      - {actor: actor.bmb2.supply_lt_vet, srd_ref: Warrior Veteran, recoverable_gear: [splint, greatsword, heavy_crossbow]}
+      - {actor: actor.bmb2.supply_lt_cap, srd_ref: Bandit Captain, recoverable_gear: [studded_leather, scimitar]}
+      - {actor: actor.bmb2.supply_tough_1, srd_ref: Tough, recoverable_gear: [leather, mace, heavy_crossbow]}
+      - {actor: actor.bmb2.supply_tough_2, srd_ref: Tough, recoverable_gear: [leather, mace, heavy_crossbow]}
+  - id: encounter.bm.0107.sigrun_command
+    location: loc.bmb2.march_command
+    reward_event: reward.bmb2.sigrun_stage3
+    xp_combat: 5000
+    xp_driven_off: 5000
+    combatants:
+      - {actor: actor.bmb2.sigrun, srd_ref: Gladiator, recoverable_gear: [studded_leather, spear, shield]}
+      - {actor: actor.bmb2.sigrun_cap_1, srd_ref: Warrior Veteran, recoverable_gear: [splint, greatsword]}
+      - {actor: actor.bmb2.sigrun_cap_2, srd_ref: Warrior Veteran, recoverable_gear: [splint, greatsword]}
+  - id: encounter.bmb2.maracan_court
+    location: loc.bmb2.jorvik_manor
+    reward_event: reward.bmb2.jorvik_outcome
+    xp_combat: 6500
+    combatants:
+      - {actor: actor.bmb2.maracan, srd_ref: Gladiator, recoverable_gear: [studded_leather, spear, shield]}
+      - {actor: actor.bmb2.maracan_champion, srd_ref: Knight, recoverable_gear: [plate, greatsword, heavy_crossbow]}
+      - {actor: actor.bmb2.maracan_guard_1, srd_ref: Guard, recoverable_gear: [chain_shirt, spear, shield]}
+      - {actor: actor.bmb2.maracan_guard_2, srd_ref: Guard, recoverable_gear: [chain_shirt, spear, shield]}
+
+jorvik_market:
+  faction_id: faction.bm.jorvik
+  location: loc.bmb2.jorvik_market
+  offers:
+    - {id: offer.jorvik.rations_3d, item: trail_rations_3d, rations_days: 3, water_days: 3, base_gp: 10}
+    - {id: offer.jorvik.oil_flask, item: oil_flask, rations_days: 0, water_days: 0, base_gp: 2}
+    - {id: offer.jorvik.mending_scroll, item: scroll_mending, rations_days: 0, water_days: 0, base_gp: 30}
+    - {id: offer.jorvik.acid_vial, item: acid_vial, rations_days: 0, water_days: 0, base_gp: 25}
+
+rewards:
+  reward.bmb2.keep_plaque:
+    inspected: {xp: 1000, gp: 0}
+  reward.bmb2.ooze_bounty:
+    settled: {xp: 2000, gp: 150, rangers_delta: 20}
+  reward.bmb2.sigrun_bounty:
+    resolved: {xp: 3500, gp: 250, rangers_delta: 30}
+    palisade_defense: {xp: 5000, gp: 150, rangers_delta: 15}
+  reward.bmb2.jorvik_intel:
+    verified: {xp: 1500, gp: 0}
+  reward.bmb2.jorvik_outcome:
+    evidence: {xp: 6500, gp: 150, grand_kingdom_delta: 25, rangers_delta: 15, greywood_delta: 10, jorvik_delta: -15}
+    accord: {xp: 5000, gp: 150, jorvik_delta: 25, grand_kingdom_delta: 10, greywood_delta: -10, rangers_delta: 0}
+    confrontation: {xp: 6500, gp: 150, jorvik_delta: -30, grand_kingdom_delta: 15, greywood_delta: 10, rangers_delta: 10}
+
+reward_review:
+  intended_party: "1-4 legal SRD 5.2 heroes at earned Level 6 continuing from Slice 1 (or standalone L6 test)"
+  total_full_route_xp: 32000
+  total_full_route_gp: 700
+  combined_arc_xp: 52000
+  combined_arc_gp: 1100
+  large_force_cap: "Every 0107 stage caps tactical enemies at <= 5 while Rangers pin the 115-brigand main body off-grid."

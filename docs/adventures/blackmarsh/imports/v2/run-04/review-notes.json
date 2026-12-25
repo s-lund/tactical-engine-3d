@@ -1,0 +1,13 @@
+{
+  "primary_manual_review": "pass",
+  "method": "Primary read all 23 actions, 26 scenes, routes, locations, quests, rewards, encounter, assets and remaining entity tables against frozen source/oracle; no gameplay execution.",
+  "distinct_observations": [
+    "Local route IDs are shorter (route.bm.temple/inn/tower/beacon/lower/store); mapping by endpoints preserves all seven exact connections, timings and gates.",
+    "$.quests[0].required_success lists only full. This field feeds the conservative prerequisite validator, not runtime ending classification. The partial terminal transition, 15-gp/400-XP reward and exterior-only return remain explicitly reachable and were reviewed independently.",
+    "$.scenes[0..2] are explicit free known-fact rereads; $.scenes[17..18] retain the lower observation before and after rack clearance.",
+    "$.scenes[19..20] distinguish unattempted rack from failed attempt; failed state offers manual clearance without another Investigation.",
+    "$.scenes[22..23] separate first lit inspection and free revisit, while source/cache presence scenes require actual discovery state.",
+    "The command-length error reported by the generator occurred before its shell process could write; final authored data was transported through a patch. No validator/evaluator repair was involved."
+  ],
+  "runtime_proven": false
+}

@@ -1,0 +1,47 @@
+{
+ "id": "wall_of_force",
+ "status": "implemented",
+ "owner": "TKT-115",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:wall_of_force",
+    "registry:l4_l6_area"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat-only in the shipped contract: srd.c5_l4_l6_spells.L4_L6_EXPLORATION_SPELLS lists the 12 exploration consumers and no out-of-combat effect is modelled for this spell. Confirmed at the level 5 closeout (TKT-115)."
+  }
+ },
+ "presentation": {
+  "icon": "wall_of_force",
+  "asset": "assets/sprites/abilities/icons/wall_of_force.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Selection and spent slots survive the end of the fight and a snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l4_l6_spells.py::test_l5_wall_of_force_and_disintegrate_destroys_it",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload"
+  ],
+  "reload": "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l5-spells/wall_of_force_prompt.png and wall_of_force.png (in combat) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "blackmarsh-candidate-contract-v3-bm15-player-release",
+  "freeze": "docs/adventures/blackmarsh/candidate-contract-v3-freeze.json",
+  "baseline_commit": "7c46eb77e3632c0933a91e6417ce69a8e5cfceb4",
+  "approved": "User-approved recorded player-layer release, 28 September 2026 (BM15).",
+  "reason": "BM15 registers the unchanged BM13 revision-3 run-01 undercastle for players, projects the composed BM14 presentation and adds the approved one-room precombat withdrawal. These files are the player layer, not candidate schema, validation, composition or district rules; every other v3 file stays byte-identical and the freeze itself is unchanged historical BM13 evidence.",
+  "released": [
+    {
+      "path": "engine-backend/campaign_packages.py",
+      "sha256_lf": "5c6a7c46319d322883f3f5bbbf87655e557408ba6c866f192cecba631b2edfa1"
+    },
+    {
+      "path": "engine-backend/campaign_player.py",
+      "sha256_lf": "0e2cd2238dc33e6da2aca143882c2f3af4476d7a21df78c0eb589f1f5495ec31"
+    }
+  ]
+}

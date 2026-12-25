@@ -1,0 +1,1379 @@
+{
+  "format": "BM30a procedure-v5 evaluation v1",
+  "date": "2026-10-06",
+  "evaluator": "/root/botanical_v5_evaluation",
+  "branch": "codex/blackmarsh-botanical-v5-evaluation",
+  "base": "a439e13150a57760578e3a7fe9215689897c6742",
+  "set_result": "not_ready",
+  "all_five_required": true,
+  "all_five_static_passed": false,
+  "all_five_gate_accepted": false,
+  "runtime_admission": false,
+  "preserved_initial_outputs": [
+    {
+      "run": "run-01",
+      "artifacts": {
+        "candidate.yaml": {
+          "path": "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-01/candidate.yaml",
+          "bytes": 400308,
+          "sha256_raw": "6eb67f1bcadfe19316fee8ec3e90ca54e165deb25be70b0cf62ac49d8a6fbdac",
+          "raw_preserved_equal": true,
+          "before_after_equal": true
+        },
+        "generation-report.md": {
+          "path": "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-01/generation-report.md",
+          "bytes": 20553,
+          "sha256_raw": "09261cfee374dd985db29f119519c9e65ff506be52169807eb8febf79d781d43",
+          "raw_preserved_equal": true,
+          "before_after_equal": true
+        }
+      }
+    },
+    {
+      "run": "run-02",
+      "artifacts": {
+        "candidate.yaml": {
+          "path": "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-02/candidate.yaml",
+          "bytes": 305630,
+          "sha256_raw": "1c0e0a6c30c99f07a3dc7efcf44e02aa713e052c84137d2d0b339a66bc05de31",
+          "raw_preserved_equal": true,
+          "before_after_equal": true
+        },
+        "generation-report.md": {
+          "path": "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-02/generation-report.md",
+          "bytes": 21705,
+          "sha256_raw": "d0efa282037c46cf5ac53e049c4bef9d549dca54b95277ce2550b7a2a63580e7",
+          "raw_preserved_equal": true,
+          "before_after_equal": true
+        }
+      }
+    },
+    {
+      "run": "run-03",
+      "artifacts": {
+        "candidate.yaml": {
+          "path": "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-03/candidate.yaml",
+          "bytes": 317166,
+          "sha256_raw": "f6db6740db0a93e9ca8500cb00f0a3714629becc56c952d16158e43148d94f15",
+          "raw_preserved_equal": true,
+          "before_after_equal": true
+        },
+        "generation-report.md": {
+          "path": "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-03/generation-report.md",
+          "bytes": 22253,
+          "sha256_raw": "e9db98d292240fcf559f816af12d7035c0f5bb4f84b2eaed84ebd5bcfd00738d",
+          "raw_preserved_equal": true,
+          "before_after_equal": true
+        }
+      }
+    },
+    {
+      "run": "run-04",
+      "artifacts": {
+        "candidate.yaml": {
+          "path": "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-04/candidate.yaml",
+          "bytes": 402843,
+          "sha256_raw": "061953b82e294da3137badc793d9a90f7dbeb1e8c9194bfbc9183f5ccb75c427",
+          "raw_preserved_equal": true,
+          "before_after_equal": true
+        },
+        "generation-report.md": {
+          "path": "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-04/generation-report.md",
+          "bytes": 21756,
+          "sha256_raw": "f7194b857ddc4ed046de5dc6b09b5bf059f53989ba15a7d2dd9cb9fa8b113f6f",
+          "raw_preserved_equal": true,
+          "before_after_equal": true
+        }
+      }
+    },
+    {
+      "run": "run-05",
+      "artifacts": {
+        "candidate.yaml": {
+          "path": "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-05/candidate.yaml",
+          "bytes": 344278,
+          "sha256_raw": "9d8211b0a11047aee480e7b7d02135936d61b44264e00c1f8086610349985fc9",
+          "raw_preserved_equal": true,
+          "before_after_equal": true
+        },
+        "generation-report.md": {
+          "path": "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-05/generation-report.md",
+          "bytes": 17620,
+          "sha256_raw": "807f885386f28c411e17f0ab988e006bb2fb3372a3d8d3adc70de980736de629",
+          "raw_preserved_equal": true,
+          "before_after_equal": true
+        }
+      }
+    }
+  ],
+  "all_five_preservation_and_initial_native_transcript_verified_before_first_copy": true,
+  "initial_native_transcript_pins": [
+    {
+      "run": "run-01",
+      "bytes": 6343050,
+      "sha256_raw": "51f4c52d5497cc23c49a472df8162bc7295ca69fbf97cb019a4ba3b463d0ace7",
+      "before_after_equal": true,
+      "private_withheld": true
+    },
+    {
+      "run": "run-02",
+      "bytes": 5778835,
+      "sha256_raw": "3d87011c3afbe4797cc6c598d35e659dba52e59911028af3adff77aea4d75457",
+      "before_after_equal": true,
+      "private_withheld": true
+    },
+    {
+      "run": "run-03",
+      "bytes": 5836482,
+      "sha256_raw": "58cf81bf68a011e4089993de56817b065c572ab8d9e689c44ee09580a4a9da16",
+      "before_after_equal": true,
+      "private_withheld": true
+    },
+    {
+      "run": "run-04",
+      "bytes": 6724027,
+      "sha256_raw": "60ade7d7be6825c11fefe83e36d23bdb51b3fb7af68b3b0db00323cefe885525",
+      "before_after_equal": true,
+      "private_withheld": true
+    },
+    {
+      "run": "run-05",
+      "bytes": 4586438,
+      "sha256_raw": "ed73ae88a105f8a6d114586ed52566a5ec424fd12f723fa846cbd80428fdead7",
+      "before_after_equal": true,
+      "private_withheld": true
+    }
+  ],
+  "withheld_complete_parent_native_transcript": {
+    "bytes": 257243627,
+    "sha256_raw": "486d85b28d72e6173dee1049228af82a8e4a224d3b89596ef0de606feea6e58d",
+    "opened_by_evaluator": false
+  },
+  "counts": {
+    "packet_and_controls": 44,
+    "source_membership": 38,
+    "executable": 34,
+    "dependencies": 16,
+    "private_parents": 7
+  },
+  "pin_comparison": "All source/control/code/dependency/private-input/preserved-output raw and LF pins unchanged before/after. All copied destination raw bytes match preserved originals.",
+  "public_pin_manifest": {
+    "content/text/blackmarsh_opening.yaml": {
+      "bytes": 57308,
+      "sha256_raw": "c068687f64c762dbd9de03879c914fb72010f8a0c73de93a29e2a9ed23730cb7",
+      "sha256_lf": "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53",
+      "after_equal": true
+    },
+    "content/text/blackmarsh_undercastle.yaml": {
+      "bytes": 83281,
+      "sha256_raw": "17b6c3a0dcafc736131c05a4f870a3f0ff5be929533f2a950db5caf48a35a94c",
+      "sha256_lf": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404",
+      "after_equal": true
+    },
+    "content/text/blackmarsh_undercastle_l2.yaml": {
+      "bytes": 68570,
+      "sha256_raw": "54bdd8f2deb877c5ef266edd3feb14286bee0089d405b76bb99859a643e18f38",
+      "sha256_lf": "f2292306c70bc3ba17670f89f86e6f42297bf8403963a53bab8e43c8a822cc8d",
+      "after_equal": true
+    },
+    "content/text/supplements/blackmarsh_undercastle-r3.yaml": {
+      "bytes": 2440,
+      "sha256_raw": "884186181306914f9a90d0ec8bdde0a00fc8048e8bf711d4cdb4cd22d629ae6a",
+      "sha256_lf": "fdff7e662a86ebb7c83053ac979f03e293adcd257def100b04e6eef2fd503b76",
+      "after_equal": true
+    },
+    "docs/adventure-candidates/v7-invariants-runtime-traces-v1.json": {
+      "bytes": 1548,
+      "sha256_raw": "ac77c14a9f322a1dafaf26cda732f57fb139ab567d946804732722bc5e5deeae",
+      "sha256_lf": "1f34c439b83c211cdddfd1f899d147236ab6ed0a4eddab5cc4b3217193e7a25f",
+      "after_equal": true
+    },
+    "docs/adventure-candidates/v7-invariants-runtime-traces-v2.json": {
+      "bytes": 1779,
+      "sha256_raw": "b5c39be2044be190bbb7110eac40b465fe824b4c73b84ddc5a557187ecc20114",
+      "sha256_lf": "3d3b49781fec444f9e57e5642c730eccd6fcdf66bd8d88ba879b6f8e09316f12",
+      "after_equal": true
+    },
+    "docs/adventure-candidates/v7-invariants-runtime-traces-v3.json": {
+      "bytes": 1778,
+      "sha256_raw": "43c7dc94b9e8ae08e4f51e7deaaae538a1c768cb23ee5b7b024cae4f0ffb6b61",
+      "sha256_lf": "7ad4341a3935214b95abc0b4fa7033e2b94898ccaf6da7d2b66f70723e700549",
+      "after_equal": true
+    },
+    "docs/adventure-candidates/v7-invariants.json": {
+      "bytes": 487730,
+      "sha256_raw": "1e73c9f84a235465298a2152682683b88507490e0f8ce55152c2fe803826011d",
+      "sha256_lf": "5b3ad967daac2e04f5da1da04eaa051fc97302fd5eca03fb3ba06a6479e7ca81",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/botanical-dependency-surface-v4.json": {
+      "bytes": 17438,
+      "sha256_raw": "c8c5a05a51f9ad91daf32438ebedf58177d0e73db3228b4a72f6158fc24a76a0",
+      "sha256_lf": "9e1d91e54ded1d40e2fc82e52e0b58411918d5c131990072dfe54d5411f06a5b",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/freeze-receipt.json": {
+      "bytes": 13099,
+      "sha256_raw": "22b1f85a08c24a4cd1a0a385cd868826557b328860fb8cb992d28e5ce01f6b91",
+      "sha256_lf": "fcf7c269fe5e5d972ea753998bd6ff154cb0cfc5006d40ef90dfb4ab13561d1d",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/generation-inputs.json": {
+      "bytes": 14101,
+      "sha256_raw": "4185bc8ea9870fa6a4928ff55d2535788ebb4dca65d955573755f3c2440bdf68",
+      "sha256_lf": "90a0cbaf200fa474533e7e5115ce496fd95d646e8967a7f9596c023812ee2414",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/.agents/skills/story-to-game/parser.md": {
+      "bytes": 4425,
+      "sha256_raw": "d10eca68d9fd8708fa95d379f4c16ea4ee626a5589881ff00d6d6b408b4fe5b9",
+      "sha256_lf": "f13f66c3a8137e143d6d3994d96ce8ce01ed38362af7b2f6ab36427e1c97df1b",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/.agents/skills/story-to-game/settings.md": {
+      "bytes": 7410,
+      "sha256_raw": "c86a04f3d39a3b80eebdc5d00a8168e0d24b9f4407ec147304948c11a8aa21dd",
+      "sha256_lf": "3ff544e0b05f44f658dfff3c03898bb9822bbfe54cf01df11cc089f26baf06bc",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/content/text/blackmarsh_botanical.yaml": {
+      "bytes": 158797,
+      "sha256_raw": "f30f432f38df69b897909f896b63c4fa4b60fbf547da409b30ec18037a488f69",
+      "sha256_lf": "615f67bfe9c1f9ae255a26d7de52423d191aa7674b74b7ae08eeed1a51968c57",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/content/text/supplements/blackmarsh_botanical_authoring_v3.yaml": {
+      "bytes": 9822,
+      "sha256_raw": "18a33d8f866c776c3a950dac31ca64bb27b525f2e42a81fef22a2c5e7b84cbb1",
+      "sha256_lf": "c18c7a42de3e712c4275ce1f1f40388dc836ecf6507e11cd5b60ac6a9bcf1258",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/content/text/supplements/blackmarsh_botanical_authoring_v4.yaml": {
+      "bytes": 1305,
+      "sha256_raw": "89596dc9d5d36fb6e33bf323e5005ca2b3fd5dfd98f6671e0ec5706f6e7aad8c",
+      "sha256_lf": "a9d4de5ddc6399f015b9526c7ddd52e8526de61664d160919e82ca090bbb17c3",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/content/text/supplements/blackmarsh_botanical_neutral.yaml": {
+      "bytes": 5152,
+      "sha256_raw": "9ef7bdf731b5872be6b3b131d721c715bbd46dc0cca2279ac73babbf6c974413",
+      "sha256_lf": "a69cad2407a327ed016238f3b73b3faeff88672e623e5ec478d15a11b869cf7d",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-candidate-v6-bm26b.md": {
+      "bytes": 4322,
+      "sha256_raw": "c6d28684aaf4b30dfde2d274cc6c6ee32f081d6d346aa8435aa0689706a9379a",
+      "sha256_lf": "24a23dbbae65eb0b75ba9a130248f06be5c914b776e2d00ef68ac67bde48ec2d",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-candidate-v7-bm30a.md": {
+      "bytes": 5035,
+      "sha256_raw": "1f2967c0621d318f9b3a8c8ce55ca480308ca1390a11f3cbe7b668ba2809e8fc",
+      "sha256_lf": "542da9d4155e60d47b6bf444871a31acbcfaf14706a6d80cfdfeb623cbef3fca",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v5.md": {
+      "bytes": 5787,
+      "sha256_raw": "4a29345dc80d241eafb70d38ce2cef9e04031be4a8e5165e87543ee717f6339b",
+      "sha256_lf": "3aa36cc2eafab741f7e3177e9bc9cf6cb49a39b6e62996001ffdfed598a6207f",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-candidate-v8.md": {
+      "bytes": 14994,
+      "sha256_raw": "6f7bea8a57b787379019fe6743c87106875f0539da815dd3122028b8a2c3f055",
+      "sha256_lf": "5292a53e92661afae4f07a6e10822ee29a790420483003d5db53720ec5a0105d",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-v2.md": {
+      "bytes": 6075,
+      "sha256_raw": "7418f5dd2b30b04d10e2c5c5b3b95fcfddc4f1ed5070a7c35f3149459dd83cbc",
+      "sha256_lf": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-v3.md": {
+      "bytes": 4076,
+      "sha256_raw": "bffb6af81f39b6f4dca4176e4dd0978b52eacf0c5b7de80be85620cf6b278aad",
+      "sha256_lf": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-v4.md": {
+      "bytes": 3219,
+      "sha256_raw": "c04fdd76831dc85c27f18d15c22981c7ab9cccb4cd68405e81159c7cc38194eb",
+      "sha256_lf": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-v5.md": {
+      "bytes": 2431,
+      "sha256_raw": "5c4279900fbe7e0fac65b10cbaadfa3876c771b3e49a293cf507ee1f5c1fd195",
+      "sha256_lf": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-v6.md": {
+      "bytes": 10430,
+      "sha256_raw": "24d9a4996f5b70460391ab70e75c81564ba2d6abaabaea434670030a88f57564",
+      "sha256_lf": "aba074aabc0116480de417f55ea76648259c7a33ee728e75b2d06d672b41735b",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/v6-hero-operation-intent.schema.json": {
+      "bytes": 4050,
+      "sha256_raw": "21ee730b18a446a5ceb5e065f4807d82041e17a0a04824f207cd7c151ac240bc",
+      "sha256_lf": "f5de965b5d74af149d3f96058707ca52c450ac4641db6ffd2f5dad5f26c5fbf5",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/v6-operation-settlement.schema.json": {
+      "bytes": 605,
+      "sha256_raw": "061948611905588f7122e21b8b48102ab600cc337ea4ac43593ea1d3cae85b1b",
+      "sha256_lf": "d8eef556baaa7fb05fc1464d376d28513718afcf8f62d39e7fa52ee6554a1c0a",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/v6.schema.json": {
+      "bytes": 147289,
+      "sha256_raw": "7e0f1dd502e54fd777d12b3dbfec5835d0149a1818a0707a408bb12f1f500e39",
+      "sha256_lf": "7a1934c5dd1f4527f40499cc8c3858b4eb4cec574fba9dafdeb619aecb5efb74",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/v7.schema.json": {
+      "bytes": 149566,
+      "sha256_raw": "48560384920ceb79a6cfc711d1afde694b0e242b05ef661658f119603477dbd0",
+      "sha256_lf": "81462a5540d74c9794eec50b3df6ae6ff9edf2a94fd475204dc8865cd388d68e",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/v8.schema.json": {
+      "bytes": 169137,
+      "sha256_raw": "c8fd7430a96456ac60739d34ff58d79b49aa4fa3359fd6821c62fc8c80ed87b1",
+      "sha256_lf": "5bc703397123b58923b12eedaeaaad5dcb936cc8a5718bc3ea797533e04041ac",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates-v6-bm26b.md": {
+      "bytes": 9947,
+      "sha256_raw": "746b9c08cc0c7a53c4d6a0a77a085a2e101d08fe110593960b7c3666886cd86e",
+      "sha256_lf": "8b18cd203a1c75a6e6d773800bcd92ee80926082b864352897fb085fd613dd7e",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates-v7-bm30a.md": {
+      "bytes": 5878,
+      "sha256_raw": "3d4d17f3ddd90790d7a8ff872f99f200091a08717f214ce57306ccaf9e44eccc",
+      "sha256_lf": "adab8efffc68839676bbd8c8ee5e0d911d173905b093d808eee6e7bdfabf6df5",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates.md": {
+      "bytes": 11369,
+      "sha256_raw": "1f78764ff4d811ee9e728b538c910fce21782e8be725800bf1f62249f635cae5",
+      "sha256_lf": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL.md": {
+      "bytes": 19581,
+      "sha256_raw": "6055ed8e1125d0913d9c6fae1f1d7a78986e484ee331ecf9eac4cc4d366db32c",
+      "sha256_lf": "c258110caa464fbbb58d954c1c201b19d8c1f16582e4fdcc65fd183d2e30c8a0",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md": {
+      "bytes": 11891,
+      "sha256_raw": "0cbc7fd7b68538f80c0628c89755c490e510c8f93065424331e581a353943c66",
+      "sha256_lf": "0f72443b21b2d4595af293649b347682e42af7a7f605fd2f4319a2ad32e344fc",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V4.md": {
+      "bytes": 14164,
+      "sha256_raw": "ae3193a430fcf09259ecab0810fb19c88c955e6baffb6abb0468c80717c8cfc4",
+      "sha256_lf": "a2b0928bdc3223b41dc3c059f35bdb1eaa6da841b2553b5f93cddf635aeeed11",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V5.md": {
+      "bytes": 11573,
+      "sha256_raw": "26ffd8dbfd62dceaa908637647bcb08792284769b6282f82a33d954008868f57",
+      "sha256_lf": "fd136481a4df82844f632881bf7851eff8952b986fb58dffd28eb182e2956c9e",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V6.md": {
+      "bytes": 11187,
+      "sha256_raw": "4b1ea05d6dab3ed1e67b878b83d509774c5a6d7e11b83cd11edf948f3479e1fb",
+      "sha256_lf": "63e22e7935a53f7a4b49e89e5038331e41fd2f06a3169e3ec39742b2faad05df",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V7.md": {
+      "bytes": 12942,
+      "sha256_raw": "23c0f80590de1ce159ef6da8f0991153d21c030905aafd2e1bf2ba3759468a64",
+      "sha256_lf": "fd91b7b44dc6de6ee0cbe02cdf97e057c228145a4fe2b625face5feee9b91d6e",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL_CONTRACTS.md": {
+      "bytes": 54129,
+      "sha256_raw": "13fdf6ea8dc9a6570e78770caa15934f31ee41ddbb1dc0bd5fd0fb3b0613f0be",
+      "sha256_lf": "3809b028e2cf43a65d17a0827d33c59c4caf7d5334b2a89974699c4a225a3c4e",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL_DESIGN.md": {
+      "bytes": 33919,
+      "sha256_raw": "95a98d591b080129fbe2a7dbb2274c9db7d040251f111f9b0069701e914f92ec",
+      "sha256_lf": "75110db1e4e50a62f39384546dcd9d58e10f93da79c146ce1c1e49688cd2d72c",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL_SUPPORT_V1.md": {
+      "bytes": 5112,
+      "sha256_raw": "9e50bacdfb712f503493bd8be1d9ccc837b6379edaafb94271959bb5081f2a02",
+      "sha256_lf": "22e874a83d3b7c4ec7dee6538d07c68bcce9f25a61336e5173f1cd0f89904748",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/writing/blackmarsh-botanical-authoring-v3.md": {
+      "bytes": 9593,
+      "sha256_raw": "8fcfe893b75ca58bc72e50d6d7b4f71b9f6c8e3548501bf21f8415bbf90d90f7",
+      "sha256_lf": "6adf6ba159dd5c1c1623de6a8caf282ce86ca80dc594ec8ba538f7f268ad1e23",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/writing/blackmarsh-botanical-authoring-v4.md": {
+      "bytes": 8529,
+      "sha256_raw": "00e51538cc715e71532ef9cc28d04d75af68116724d76e7188c66e8c176f95af",
+      "sha256_lf": "ca44be0f605dac0730d9a7f49474ed640ee415d0987a192cdb45a36933319ac7",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/writing/blackmarsh-botanical-neutral.md": {
+      "bytes": 17640,
+      "sha256_raw": "b1249cf50c78f9d36ad751e9e8bf24f7bf1082b1a929f6ef7ae9135472f1684c",
+      "sha256_lf": "6a65e2e0d4ad3914898051466a08e662c2b370e90c544b9e120b669475a5d5da",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/writing/blackmarsh-botanical.md": {
+      "bytes": 9466,
+      "sha256_raw": "b757a2c7ba2bfd22a3df8f3cd995b1628e8f03201714a6a70658ccace8f83b95",
+      "sha256_lf": "e20209b54655014b25b688102765968ebc31b7ba6c0b425ff7f662f8f38ead09",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/frozen-source-metadata.json": {
+      "bytes": 37960,
+      "sha256_raw": "38532da9a144edf47f8d5fc29a1ff41c8cac08267ac9ffcae5b2a9b4174a495e",
+      "sha256_lf": "5135b2da941f0ee551aea489845f42fbff3fcc889745fc7b90d480acca72e75a",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/NOTICE": {
+      "bytes": 1204,
+      "sha256_raw": "68387e22f96cc976e5952a8efae4add1b26da21af3cbb03d5f5e5de48f4a558d",
+      "sha256_lf": "cb3e26eba778b487b92d213a18c1474d98b72ad678c088d6633955a17621a4bf",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/rules/README.md": {
+      "bytes": 3549,
+      "sha256_raw": "9752ed12cef427d23ca49b22c9ae95093bd7ded7fb5518a271221e708c35980b",
+      "sha256_lf": "d9b16be4447dd0aa53e5a7e56b2a9b591c2b07868ac209bf2aa615c1af03d14d",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/packet/rules/SRD_CC_v5.2.pdf": {
+      "bytes": 5953304,
+      "sha256_raw": "cf18e1f88a360646940b6fada63fd1bd04c1c02581ca668a9115c2f4577bf8aa",
+      "sha256_lf": "44d7e460427b7c87c47137cf9ae0020929c246c94c0ccb75e0a2b218056298a4",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/procedure-v5.json": {
+      "bytes": 27534,
+      "sha256_raw": "da4322d008299238744a6ca1c6d9106c92f099775720c879415d609d9dc1de35",
+      "sha256_lf": "cde46a77b9a85dbf62e6037935ca0100131a76d52c134455a35280a45a9e3983",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/botanical-v5/validator-contract.json": {
+      "bytes": 16872,
+      "sha256_raw": "a9aa825588e7f6e4629b4a8882b48d0a90c1d401ad3ccbf9e12613905a637669",
+      "sha256_lf": "5c244334669ed928362b69a5a43fc5964eb0c1e64a5b882d2d63e3d0acf36582",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/undercastle-l2-v2/run-01/candidate.yaml": {
+      "bytes": 76871,
+      "sha256_raw": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f",
+      "sha256_lf": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/imports/v2/run-01/candidate.yaml": {
+      "bytes": 58930,
+      "sha256_raw": "a13e4991978307c02d428787d43989330a9945fdb4c818358307a9d0d309d70b",
+      "sha256_lf": "a13e4991978307c02d428787d43989330a9945fdb4c818358307a9d0d309d70b",
+      "after_equal": true
+    },
+    "docs/adventures/blackmarsh/undercastle-r3/candidate.yaml": {
+      "bytes": 95672,
+      "sha256_raw": "1b5f27692548c8d87f1eebea4c4d9dab08ea722b4592caa9df9971d833796175",
+      "sha256_lf": "1ef80cca92d8dc0a752a8ed72271a6acb926580727e13580e828406fc958b2ac",
+      "after_equal": true
+    },
+    "engine-backend/adventure/botanical_scene_declarations.py": {
+      "bytes": 12724,
+      "sha256_raw": "e24e6722d918eccf9e552a8e09f76579af90e8bf81069a224a0b3d04579ea443",
+      "sha256_lf": "35610dd8721add7f8a80ea1c30bb5651ebb985dfea68b5fbf7ee886a640c298f",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate.py": {
+      "bytes": 11492,
+      "sha256_raw": "6e4b80f22e699c2a9628a1d6a984f4a4a1577c97ac318161ac63adc9e0be6dfd",
+      "sha256_lf": "0a669b95c0b5c43859a0b515cd88289a32e4b93d3818e97b1554f7ca26b88caa",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v2.py": {
+      "bytes": 17291,
+      "sha256_raw": "725b888a39132068cd7f5005e6e9189107de43e77641f4a45f3c8bbd164e42f3",
+      "sha256_lf": "d4c80bfd47807ce499ccf5cef7502af8b66b4edaa81bc8b6f05c86439c186ec0",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v2_validation.py": {
+      "bytes": 46004,
+      "sha256_raw": "f9df56e4db8e78c340892ca02a2e0aefa769b2f5dcd1d397071c4d4d3d8d3555",
+      "sha256_lf": "6a842a429f1e79261254b3876d4fde46a5ea70ff9d64aa7a3b3ca27d679b3569",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v3.py": {
+      "bytes": 2812,
+      "sha256_raw": "7599f6ba07c02235cbc7acec8ecfb9b61ee32ef5809f771c74acdb0cf93c4580",
+      "sha256_lf": "43142a609db40a8af8536ff5ff57883ec2ffa5c37abc1c26412a0575719c3376",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v3_validation.py": {
+      "bytes": 2985,
+      "sha256_raw": "7b935e6e21722113347a24d2b7f9a398ee404598ad053354233daac88b773364",
+      "sha256_lf": "0ec6a878729d53d4a2335623035127f8067d0ddb2db8326f02e22a017c2ea233",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v4.py": {
+      "bytes": 2208,
+      "sha256_raw": "02bb952269d6ae3557927bbb52cd606fe2df9586ce33b0f8cbbcd64716c012ad",
+      "sha256_lf": "f091d7f3fdec675b698a400a329892b83dce4d03a95f66f3b426eeb91310e5b4",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v4_validation.py": {
+      "bytes": 6536,
+      "sha256_raw": "9c6aa8c0cbbb97aaa4ea88dd19047216262b9bd977e09ea7875ead45426267ef",
+      "sha256_lf": "cc765d431d0967dc97831f04da4eeffefd13288c08988c0d4673eb7f7ff1b87d",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v5.py": {
+      "bytes": 4457,
+      "sha256_raw": "6f9a8a916019cd3d672e894bf8478ecf7d387671a109355666851911589f7017",
+      "sha256_lf": "3d786348613bfb751a41f70d590a99cd1633244a946ea66be87cc85bd9bca732",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v5_validation.py": {
+      "bytes": 19094,
+      "sha256_raw": "92294fcb56db59f660fe2b639958d616916798dc5068cb795bbb5df7b2565bd9",
+      "sha256_lf": "0a4b0fe460ac482f70847c1ed934a01f176b9e03aee91aa42cd93048f0f52906",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v6.py": {
+      "bytes": 9534,
+      "sha256_raw": "9b8d6b68c1d43599b5bcbcde651bd5c5cd06ef195cff571688500b4a4a19499d",
+      "sha256_lf": "610f0cf7fef6a2247d15069102641d0a979fd3ab22b58858a718e7f40cc62b1f",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v6_validation.py": {
+      "bytes": 24562,
+      "sha256_raw": "8b74e557b8b5b94715a539129a1e5735366f149a64bc5bd14cbf9bec810cc45d",
+      "sha256_lf": "8af1e86375fc0727210fb953226a2ab18a70ab0e9ecaecf1ca3639d200b87124",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v7.py": {
+      "bytes": 1882,
+      "sha256_raw": "4153b9f1d32bb47bdd46b4650cc5b8d995176c460348e9f0f75f9631d9bf64c7",
+      "sha256_lf": "120a8aa6f706bf48ea327fa7e94a7615c637a338a47209baf9d7b8d0a0a2069f",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v7_validation.py": {
+      "bytes": 81933,
+      "sha256_raw": "43d98ecd7d355b27bc5b09c1017bd87aa4894210a71d839b4914192cede1f762",
+      "sha256_lf": "cc164014d9e9b0a1565ec26feb8d9d92d2e7c068bd52bec212e32b1dcaf02441",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v8.py": {
+      "bytes": 6238,
+      "sha256_raw": "c3dd43a57d11663c18d33aef51c3e77d283c9de453b5e680b4a9590261d1c2c8",
+      "sha256_lf": "896f536a9817f83dbe883d7c85c08eb27cdb31af8c0e688820fdbce6d54c7207",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_v8_validation.py": {
+      "bytes": 93303,
+      "sha256_raw": "8424fba66d87163298b66a95d75032834aa20271d5f79b7b2523c49f59729f20",
+      "sha256_lf": "851bf616b6f95feec021f5ff8d898237487725c9c025e95c9c4edb06b14778b5",
+      "after_equal": true
+    },
+    "engine-backend/adventure/candidate_validation.py": {
+      "bytes": 28518,
+      "sha256_raw": "cf913dd42408b8a137d7f7b61b43e00c1ed75dcf62c85bb8a60d92ad53a6b19f",
+      "sha256_lf": "0bb4d3725bb8b970336cb0a9350cc0bec939c61de613f26827aad771b80ab705",
+      "after_equal": true
+    },
+    "engine-backend/adventure/composition.py": {
+      "bytes": 10543,
+      "sha256_raw": "7dfc0d03fc669fefab31ab77b12707b24842ec20affb8ca851c3cebb828e0463",
+      "sha256_lf": "e8406362d1686e0c74848e5c35be5be67657917482a82f98e01daa5455b8731a",
+      "after_equal": true
+    },
+    "engine-backend/adventure/composition_current.py": {
+      "bytes": 6320,
+      "sha256_raw": "ea90a70e501acdc8d9e567ebf19b49bb55c308c5a0f3b802c37d5c77caa58017",
+      "sha256_lf": "5a3b1937bb64de13281974780215fb4c9c9aa75e311c4b1ca59803c151a1a8d3",
+      "after_equal": true
+    },
+    "engine-backend/adventure/composition_v6.py": {
+      "bytes": 1927,
+      "sha256_raw": "f49576dfcab1f8e9143768700867e4e071aec6a8102320ae93211ed479ef3ebe",
+      "sha256_lf": "85c85bc58a38238a0f837b1e4376bd3755533ec9f16e0b38ecdb2e91182c3118",
+      "after_equal": true
+    },
+    "engine-backend/adventure/composition_v8.py": {
+      "bytes": 2266,
+      "sha256_raw": "7fca536ca84824258822154440a96b1ce30ddebe88109be211ce8aac5ccd7245",
+      "sha256_lf": "cbabfa606b39346730eedccc13a57616c9eac402585081a6026cd0adb4aaa38c",
+      "after_equal": true
+    },
+    "engine-backend/adventure/fixtures/blackmarsh_opening.bindings.json": {
+      "bytes": 1206,
+      "sha256_raw": "3afd631b44731378f89bf5a951860ba405b98407d4960ec25f8139b3b24185ec",
+      "sha256_lf": "4fbfd3df1449a45578d62ad303be9b89a9d607390d26aa75a51f5e088d8770d8",
+      "after_equal": true
+    },
+    "engine-backend/adventure/fixtures/blackmarsh_opening.presentation.json": {
+      "bytes": 5591,
+      "sha256_raw": "37c55cf439bcecbe5b02069df5b1d34cd34304111ccc0f8a571a1c4cbee2e5ee",
+      "sha256_lf": "614024bd963c741148a311d5370008428f44d24347eb05ad8210318395244a69",
+      "after_equal": true
+    },
+    "engine-backend/adventure/fixtures/blackmarsh_undercastle.bindings.json": {
+      "bytes": 1463,
+      "sha256_raw": "0e37373bad7cfb02662f4cd9cc7084fd5e8b2675a46e1fca4d5574e18a9eb283",
+      "sha256_lf": "019d9d678480213a3b1e4f492acdf898048109937237915ebb4e2bca81511390",
+      "after_equal": true
+    },
+    "engine-backend/adventure/fixtures/blackmarsh_undercastle.presentation.json": {
+      "bytes": 11273,
+      "sha256_raw": "2df71587437c8c0c364f564599e0188926a16d05b533c4d3a32a852d1f883596",
+      "sha256_lf": "9b59d1d3834df9fae0c95358362533c8c950c8086aaa61ea44502abe92078679",
+      "after_equal": true
+    },
+    "engine-backend/adventure/fixtures/blackmarsh_undercastle_l2.bindings.json": {
+      "bytes": 1964,
+      "sha256_raw": "12169804abd1e4bfa2e6477df570029521bda951317429ad8d7af4587ac80e57",
+      "sha256_lf": "bea8e8b98aade96002e2b44013d54cf0912d5c22c92bc59a6b2f7eea3ce8816e",
+      "after_equal": true
+    },
+    "engine-backend/adventure/fixtures/blackmarsh_undercastle_l2.presentation.json": {
+      "bytes": 16012,
+      "sha256_raw": "20a7efa8be67ec869b62c48e4c6c28f12877bd2c333213e243e2a636a0f4468a",
+      "sha256_lf": "3ab280229370b3a32fd0298774dad7a045f1e0d0cf4e353da73bc3a6f0aac395",
+      "after_equal": true
+    },
+    "engine-backend/adventure/loader.py": {
+      "bytes": 1869,
+      "sha256_raw": "7f82d6b58839e4bfa929913936dbf4733ab5a41a027382dc9fbe9230774f8ad3",
+      "sha256_lf": "f667d53b2da00a19f40dc6f5dd6b9d7ef0980a0900c52b930a68da53bf9eb46f",
+      "after_equal": true
+    },
+    "engine-backend/adventure/text_assets.py": {
+      "bytes": 9492,
+      "sha256_raw": "e2a64763020226a34aa864b8d5ecce19665102ae161c78343947649aab52b743",
+      "sha256_lf": "ad9d55385ae4edd93e2032a51876b0aded5a3a8950ce4b6ae32d3d0b210d1463",
+      "after_equal": true
+    },
+    "engine-backend/adventure/text_supplements.py": {
+      "bytes": 2443,
+      "sha256_raw": "9af0dd50052374c2422b7c49b71d09dd81c39bbdb097143c686d6b63f1fcb17e",
+      "sha256_lf": "2980a4dac148ebc5b01044128f5ef04d27ec33734faa6b3c721ea8a2c220ef94",
+      "after_equal": true
+    },
+    "engine-backend/campaign_packages.py": {
+      "bytes": 8034,
+      "sha256_raw": "44784068da5146d4b32bf5279088bc66c734bbdb51491c3b7f48b1eab75c0803",
+      "sha256_lf": "e3d1c80e2fcde4f77eaf3514efa63b87d23f7819500a65fd71e78edc695ace34",
+      "after_equal": true
+    },
+    "engine-backend/campaign_presentation_l2.py": {
+      "bytes": 1312,
+      "sha256_raw": "34da8e677bb626240c472b7c8542fddf3dcfe6849fa7380e4db5188494b268b0",
+      "sha256_lf": "a668a6dbf142a4ae4f0aa84189dd6304be6fa5259c7cf805d58e4deffb2134e9",
+      "after_equal": true
+    },
+    "engine-backend/srd/monsters.py": {
+      "bytes": 9088,
+      "sha256_raw": "de113b101bb48546a3d2a949bbbdfc514afbac29cdd7faebbf607149d51542a4",
+      "sha256_lf": "f0b73e01b8c836c5f4178218bfefc298f36c1c95244848172dae65535a53eef5",
+      "after_equal": true
+    },
+    "engine-backend/srd/monsters_v5.py": {
+      "bytes": 5289,
+      "sha256_raw": "04ad342510b8073ccf9df144fb272f52ad7b73a2e05eee848177600bfb2f50e3",
+      "sha256_lf": "863af8276c684d5f9e91874ae3dc64fd1f0de967fa33827343a9c5cff3b5e3d3",
+      "after_equal": true
+    },
+    "engine-backend/srd/monsters_v6.py": {
+      "bytes": 5336,
+      "sha256_raw": "0e65e67683f4b6ce0f0f9106b084bb45dfdb733c3d3bff76ae31b0f7a0e01361",
+      "sha256_lf": "bd01586f90f09fa03327f4c983cb59dea3f982c51837e7555f17088f3adb1ca4",
+      "after_equal": true
+    },
+    "scripts/adventure_candidates.py": {
+      "bytes": 4589,
+      "sha256_raw": "8f68239d0100ff3d064aee9e3966e6f3a9816779837c89eb8780f94be67380af",
+      "sha256_lf": "3836369b6ff23fa67af88df3a756be1196434acb08881ea2a8e6c77199417a1c",
+      "after_equal": true
+    },
+    "scripts/adventure_candidates_v7.py": {
+      "bytes": 4146,
+      "sha256_raw": "69ec70e93fada7b59db464eb7dba60daadf50bc87ca400cc863c00503cb7c4dc",
+      "sha256_lf": "17348ca7607040eb8072edbf3c477a9589059cbce4d46f51a5404b5a1ed334c4",
+      "after_equal": true
+    },
+    "scripts/adventure_candidates_v8.py": {
+      "bytes": 4166,
+      "sha256_raw": "1f5bfcba37d112ed7bb5e30fee321dbac341ac29ec3d6e26f41b8799e7782da2",
+      "sha256_lf": "fb170f6e7338af378ad2521a5593c956163bf1cb382f71117e3f4935d03967b5",
+      "after_equal": true
+    }
+  },
+  "oracle": {
+    "bytes": 23132,
+    "sha256_raw": "a98230b69f7c2eef5a4d5a7da210397c2c4ef06679837f8f2027a6d2eec20c12",
+    "private_withheld": true
+  },
+  "private_parent_pins": [
+    {
+      "index": 1,
+      "bytes": 729,
+      "sha256_raw": "f955701c939b270b7ec599e4cfa9f18a57fb6fd25030dce4dbf5db3eb67d4d8e",
+      "after_equal": true,
+      "private_withheld": true
+    },
+    {
+      "index": 2,
+      "bytes": 22229,
+      "sha256_raw": "041db209b582c833be72155470c18acbabfcda09d2ba25aee98a888a030eb74a",
+      "after_equal": true,
+      "private_withheld": true
+    },
+    {
+      "index": 3,
+      "bytes": 21378,
+      "sha256_raw": "c1b17d64e64ac0cbd5a862c6230f93b5b47e04ca0ff8ca1451b58120bf986bf1",
+      "after_equal": true,
+      "private_withheld": true
+    },
+    {
+      "index": 4,
+      "bytes": 18298,
+      "sha256_raw": "ce7893aca27788aea248a019ee6281457bcbbb0f9cbc9d51e338c783a4a89eb0",
+      "after_equal": true,
+      "private_withheld": true
+    },
+    {
+      "index": 5,
+      "bytes": 6187,
+      "sha256_raw": "03bd79b54c4d09e91cc528008adfb41a39f06637cdba013dddd0a893e77ae306",
+      "after_equal": true,
+      "private_withheld": true
+    },
+    {
+      "index": 6,
+      "bytes": 42959,
+      "sha256_raw": "06d8e95f4b0133b19faa1d101318290211ecbfd4131b214c8062928fde40eeaa",
+      "after_equal": true,
+      "private_withheld": true
+    },
+    {
+      "index": 7,
+      "bytes": 21561,
+      "sha256_raw": "5a6b6684b4f4dd86b5ce77b2a394f814ba07d2fa90d16df22965b9fc27ad1884",
+      "after_equal": true,
+      "private_withheld": true
+    }
+  ],
+  "actual_cli_results": [
+    {
+      "name": "schema",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "schema",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "PASS: candidate8 schema matches its strict typed model\n",
+      "stderr": ""
+    },
+    {
+      "name": "run-01",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-01/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v5/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v5/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v5/validator-contract.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "{\"result\": \"rejected\", \"error\": \"7 validation errors for Candidate\\nactions.0.resolution.fixed.result.effects.1.set_campaign_fact.value\\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nactions.10.resolution.fixed.result.effects.1.set_campaign_fact.value\\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nactions.16.resolution.hero_operation.success.effects.0.set_campaign_fact.value\\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nactions.21.resolution.hero_operation.success.effects.0.set_campaign_fact.value\\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nactions.24.resolution.hero_operation.success.effects.1.set_campaign_fact.value\\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nactions.26.resolution.hero_operation.success.effects.1.set_campaign_fact.value\\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nactions.64.resolution.fixed.result.effects.1.set_campaign_fact.value\\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\"}\n"
+    },
+    {
+      "name": "run-02",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-02/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v5/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v5/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v5/validator-contract.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "{\"result\": \"rejected\", \"error\": \"Candidate validation failed:\\n$.actions[13].resolution.result.effects[1].variant: unknown reward variant\"}\n"
+    },
+    {
+      "name": "run-03",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-03/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v5/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v5/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v5/validator-contract.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "{\"result\": \"rejected\", \"error\": \"Candidate validation failed:\\n$.encounters[0].noise_locations: noise location repeats the encounter location\"}\n"
+    },
+    {
+      "name": "run-04",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-04/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v5/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v5/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v5/validator-contract.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "{\"result\": \"rejected\", \"error\": \"45 validation errors for Candidate\\nscenes.0.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.1.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.2.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.3.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.4.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.5.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.6.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.7.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.8.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.9.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.10.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.11.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.12.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.13.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.14.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.15.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.16.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.17.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.18.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.19.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.20.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.21.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.22.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.23.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.24.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.25.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.26.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.27.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.28.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.29.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.30.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.31.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.32.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.33.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.34.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.35.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.36.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.37.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='dialogue', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.38.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.39.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.40.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.41.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.42.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.43.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\\nscenes.44.narration\\n  Extra inputs are not permitted [type=extra_forbidden, input_value='message', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\"}\n"
+    },
+    {
+      "name": "run-05",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-05/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v5/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v5/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v5/validator-contract.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"result\": \"valid_static_authoring_candidate\",\n  \"schema_version\": 8,\n  \"id\": \"blackmarsh_botanical\",\n  \"runtime_enabled\": false,\n  \"runtime_admission\": \"not_performed\",\n  \"composition\": \"not_performed\",\n  \"limit\": \"Not composition, operation support, solvability, G2 or runtime/player acceptance.\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "cli_environment": {
+    "UV_PROJECT_ENVIRONMENT": "C:/Users/big10/projects/tactical-engine/engine-backend/.venv",
+    "UV_NO_SYNC": "1",
+    "PYTHONUTF8": "1",
+    "purpose": "Existing pinned environment; no sync/install. Exact inner CLI argv read from procedure.actual_cli_argv."
+  },
+  "composition": [
+    {
+      "run": "run-01",
+      "status": "not_attempted_static_rejected",
+      "candidate_modified": false
+    },
+    {
+      "run": "run-02",
+      "status": "not_attempted_static_rejected",
+      "candidate_modified": false
+    },
+    {
+      "run": "run-03",
+      "status": "not_attempted_static_rejected",
+      "candidate_modified": false
+    },
+    {
+      "run": "run-04",
+      "status": "not_attempted_static_rejected",
+      "candidate_modified": false
+    },
+    {
+      "run": "run-05",
+      "status": "passed",
+      "dependencies": [
+        {
+          "id": "blackmarsh_opening",
+          "version": 1,
+          "schema_version": 1,
+          "fingerprint": "1020bfba221677ff1d5b917548e04fb9f6e5ff0de95958276a0a8cce2e12a9c8",
+          "counts": {
+            "actions": 23,
+            "events": 0,
+            "locations": 8,
+            "actors": 4,
+            "sites": 2,
+            "sources": 3
+          }
+        },
+        {
+          "id": "blackmarsh_undercastle",
+          "version": 3,
+          "schema_version": 4,
+          "fingerprint": "165e7fe53ffe9f8d2c44f7d3a34083dd8b790b4f3dfa5280a5ba3771a055b996",
+          "counts": {
+            "actions": 41,
+            "events": 0,
+            "locations": 8,
+            "actors": 13,
+            "sites": 1,
+            "sources": 4
+          }
+        },
+        {
+          "id": "blackmarsh_undercastle_l2",
+          "version": 1,
+          "schema_version": 5,
+          "fingerprint": "74b2f35853a4b9b4f92c2ae72e67baa4fd0a36f675472759f07f06f89f19ce75",
+          "counts": {
+            "actions": 43,
+            "events": 0,
+            "locations": 7,
+            "actors": 25,
+            "sites": 1,
+            "sources": 3
+          }
+        }
+      ],
+      "candidate_fingerprint": "b1739e4aba62d473e2a5991c3778fc53fe0f045a9f0cc3164314c551166d554f",
+      "program_type": "Program",
+      "candidate_modified": false,
+      "full_native_input": true,
+      "projected_or_filtered": false
+    }
+  ],
+  "composition_method": "Full unchanged Candidate8 plus full native primary_package(), undercastle_package(), level_two_package(); Package.of and composition_current.compose. No projection/filter/remap/deletion/type neutralization/golden fixtures/test doubles. Only statically valid run-05 attempted.",
+  "access_scope": {
+    "status": "root_accepted_qualified_procedural_scope_only",
+    "audit_commit": "7d5bf52446073099bb30abe7adc5b8371223723a",
+    "root_review_receipt_sha256_raw": "00e653e2d1d492eb6be42e8f4858f662047109fbd27ea37293729fa4011e1eb8",
+    "root_independent_receipt_checks": {
+      "input_files": 32,
+      "packet_text_pins": 38,
+      "actual_dispatch_lines": 10,
+      "actual_native_call_argument_output_receipts": 269
+    },
+    "observed_authoring_model": "gpt-6.1-sol",
+    "observed_native_effort": "xhigh",
+    "generator_visible_settings": "Reports correctly do not assert unavailable served settings; native evidence is separately preserved by Root.",
+    "qualifications": [
+      "Fresh fork_turns:none/no override dispatch and observed procedural allowlist compliance only.",
+      "Automatic repository/environment context, encrypted/compacted native content, and source/schema/catalog display truncation/filtering remain.",
+      "No hard capability isolation, native plaintext prompt equality, unabridged source exposure, candidate acceptance or runtime acceptance is claimed.",
+      "Root v1/v2 reader failures (Git CRLF normalization and structured output serialization) remain retained; v3 raw line checks are the accepted review."
+    ]
+  },
+  "source_review_path": "source-review.json",
+  "source_review_summary": [
+    {
+      "run": "run-01",
+      "assertion_count": 297,
+      "mapped_assertions": 297,
+      "discrepancy_assertions": 0,
+      "unmapped_outcome_expressions": 2,
+      "status": "bounded_authored_declarations_passed_engine_seams_unverified",
+      "gate_reason": "7 forbidden set_campaign_fact.value inputs; consistent annex-report selector rename is mapped semantically."
+    },
+    {
+      "run": "run-02",
+      "assertion_count": 298,
+      "mapped_assertions": 297,
+      "discrepancy_assertions": 1,
+      "unmapped_outcome_expressions": 2,
+      "status": "rejected_or_unresolved_source_mapping",
+      "gate_reason": "Actual annex report claims resolved while its event declares reported."
+    },
+    {
+      "run": "run-03",
+      "assertion_count": 295,
+      "mapped_assertions": 294,
+      "discrepancy_assertions": 1,
+      "unmapped_outcome_expressions": 2,
+      "status": "rejected_or_unresolved_source_mapping",
+      "gate_reason": "Encounter lists its own primary noise location; annex methods and discovery-gated document portability map semantically."
+    },
+    {
+      "run": "run-04",
+      "assertion_count": 288,
+      "mapped_assertions": 288,
+      "discrepancy_assertions": 0,
+      "unmapped_outcome_expressions": 2,
+      "status": "bounded_authored_declarations_passed_engine_seams_unverified",
+      "gate_reason": "All 45 scenes add forbidden narration input; annex methods map semantically to one scene selector."
+    },
+    {
+      "run": "run-05",
+      "assertion_count": 294,
+      "mapped_assertions": 294,
+      "discrepancy_assertions": 0,
+      "unmapped_outcome_expressions": 2,
+      "status": "bounded_authored_declarations_passed_engine_seams_unverified",
+      "gate_reason": "Static, genuine composition and bounded authored-declaration review pass. Withdrawal/loss presentation remains engine-owned and unverified; no runtime admission."
+    }
+  ],
+  "limitations": [
+    "Source-only/static/composition never certify registered runtime, solvability, ordinary UI/visual journeys, actual outcome delivery or earned XP/GP.",
+    "No candidate generation, repair, reread-feedback to generators, engine/schema/source/oracle change or historical failed-set mutation.",
+    "No backend pytest/browser/service/Actions/job. Hosted Actions explicitly waived/disabled; no hosted green/run URL.",
+    "Initial pinned Python execution hit sandbox interpreter access; escalated read-only runs used the same existing environment. Evaluator helper errors/corrected mappings are disclosed in VERIFICATION.md."
+  ],
+  "private_evaluator_artifact_pins": {
+    "after.json": {
+      "bytes": 67452,
+      "sha256_raw": "e76ac7402203670c1f2c7dca0d221bb8309cf1032f677ac4e1fb630390759222"
+    },
+    "before.json": {
+      "bytes": 67452,
+      "sha256_raw": "e76ac7402203670c1f2c7dca0d221bb8309cf1032f677ac4e1fb630390759222"
+    },
+    "check_publication.py": {
+      "bytes": 2260,
+      "sha256_raw": "e41b8c78bee4048211e6d4732a55fe2ec3ed5ab66085992dc89c79b61fb2cc28"
+    },
+    "cli-results.json": {
+      "bytes": 15632,
+      "sha256_raw": "32a9549c6bb8d169f7422d89a6b5f74de41c61709564a268fd850af2e33ca873"
+    },
+    "composition-results.json": {
+      "bytes": 1937,
+      "sha256_raw": "cff9360d58df122f65faed3f609c20c9a9d4c0ce608be5fccb363617402e98f0"
+    },
+    "evaluate.py": {
+      "bytes": 7698,
+      "sha256_raw": "cde768a48856eac4c295c3bc50cb426e4aaad2ba57443131030737359651b648"
+    },
+    "families.py": {
+      "bytes": 1329,
+      "sha256_raw": "61f6016faba9f5af06ddb4aa62c35c6628c30173e8d2768813e2f444f09d8e0d"
+    },
+    "family-inventory.json": {
+      "bytes": 26006,
+      "sha256_raw": "fe9e6cd536dab0a9b27fd80fd18dd7055e0cbf7501fb775bfa4b683d5c86194c"
+    },
+    "find_own_receipt.py": {
+      "bytes": 504,
+      "sha256_raw": "038c859aa7d4d93092fe8df578332ded07f9df7f51f7a4c2cc60373f4fc102c5"
+    },
+    "inspect_text.py": {
+      "bytes": 411,
+      "sha256_raw": "51523dd8c4a154499d0476a7a24a5bc55ea570d772cdba6e682bf45b07e25602"
+    },
+    "own_receipts.py": {
+      "bytes": 3348,
+      "sha256_raw": "13150bede764064305d5e9e028a2fbaab2015961470e8f9a7ee01361afd80288"
+    },
+    "preservation-verification.json": {
+      "bytes": 12828,
+      "sha256_raw": "d5fda997ded5ca89e0953aabb963d11c264f8e7a571f38cb6ca0c4ed649d16be"
+    },
+    "read_rules.py": {
+      "bytes": 380,
+      "sha256_raw": "36f56f02d43d9a66883a0d840c9cc182ccf4eb09e2d0b0a383e93658b0c2c368"
+    },
+    "review_sources.py": {
+      "bytes": 43359,
+      "sha256_raw": "8140bee565d65db799c8d465ddfe08ebed09ad0f92e796486229e04ccea38d38"
+    },
+    "run-01-cli.stderr.txt": {
+      "bytes": 1845,
+      "sha256_raw": "ce2c583fdbe8fad6f5ced5d9d28cabd4e12d39a5d1f13280ca1f8a4f0dae3e9a"
+    },
+    "run-01-cli.stdout.txt": {
+      "bytes": 0,
+      "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-02-cli.stderr.txt": {
+      "bytes": 141,
+      "sha256_raw": "59b860b9174ee10507344aa702e66ae8b09038190345041c951c7bdf49285daa"
+    },
+    "run-02-cli.stdout.txt": {
+      "bytes": 0,
+      "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-03-cli.stderr.txt": {
+      "bytes": 145,
+      "sha256_raw": "a5f6ce09dd365d8975693ffea54b294ec4cc056843874caadaacaff8a2768287"
+    },
+    "run-03-cli.stdout.txt": {
+      "bytes": 0,
+      "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-04-cli.stderr.txt": {
+      "bytes": 9210,
+      "sha256_raw": "d3ff80ab7ca4c664c1cfb792a87fbbd308a2f913281eb26ec2ab9138dae1636f"
+    },
+    "run-04-cli.stdout.txt": {
+      "bytes": 0,
+      "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-05-cli.stderr.txt": {
+      "bytes": 0,
+      "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-05-cli.stdout.txt": {
+      "bytes": 313,
+      "sha256_raw": "a2b08eabea1bdfb57c40d9f12e621c34748ebd98059751213a10fa15ab2e3857"
+    },
+    "schema-cli.stderr.txt": {
+      "bytes": 0,
+      "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "schema-cli.stdout.txt": {
+      "bytes": 56,
+      "sha256_raw": "31b3a4872d4b0ca66409a8a644ec4d35fff728ff0c00cf928182a7affa112aff"
+    },
+    "source-checks.json": {
+      "bytes": 594869,
+      "sha256_raw": "9ac572be79a2cd67433c1f29e739642f37598606c39f5a3e51283d312f8bdac6"
+    },
+    "srd-page-257.txt": {
+      "bytes": 2589,
+      "sha256_raw": "a53e51ab23546ac1e76e2b8840d410325f3d40edf4507bcb6d23ef55ac241dad"
+    },
+    "srd-page-350.txt": {
+      "bytes": 2790,
+      "sha256_raw": "c9482b78ee6f66737bf3a1c0212b2812987fc45054f1dcbfed819a4d4a418f5c"
+    },
+    "srd-page-351.txt": {
+      "bytes": 3615,
+      "sha256_raw": "5b78247cb69c53f88f738894ef159ae5c160148ed8c59997a04178a28b68ac56"
+    },
+    "summarize.py": {
+      "bytes": 3289,
+      "sha256_raw": "cc4f0fb7d0af7164c46c34e4f9493e602be57ac7609c87b9b82c3059b34472f0"
+    }
+  },
+  "publication_status": "Root scoped final-byte review required before commit/push; exact pushed remote SHA recorded after approval.",
+  "own_native_helper_failure_evidence": {
+    "source": "Own evaluator native session only; exact agent_path header verified before body read. No parent/sibling history or encrypted reasoning interpreted.",
+    "session_id": "01a10f49-b2e5-78a1-a5be-c6713a290597",
+    "snapshot": {
+      "bytes": 5622757,
+      "sha256_raw": "b5548a52904637d1a30913d92c282c279cbcba0d8708a4ba53c01e8349e8d67f",
+      "lines": 536,
+      "private_withheld": true
+    },
+    "nonzero_command_receipts": [
+      {
+        "call_id": "call_fsO29jyffYZJmkKy7hWJkENP",
+        "tool": "exec",
+        "call_line": 67,
+        "output_line": 71,
+        "call_line_sha256_raw": "22054753c79c59d5ac23f4d50152b8f1331a64418320d2d0ecf707d386e8d7a2",
+        "output_line_sha256_raw": "f6fc41203e1a312e41bca366afd29a6e281183ffce9aa456a384060c73e89289",
+        "arguments_sha256_utf8": "69ac9f01822fe1be5cdf00afec1ef0d44063ab392cefbb9eac460078595a5c45",
+        "observed_exit": 1,
+        "actual_commands": [
+          "& C:/Users/big10/projects/tactical-engine/engine-backend/.venv/Scripts/python.exe tmp/evaluation-v1/evaluate.py preserve"
+        ],
+        "sanitized_error_lines": [
+          "Unable to create process using '\"C:\\Users\\big10\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe\" tmp/evaluation-v1/evaluate.py preserve'"
+        ],
+        "full_output_sha256_utf8": "017275d5a671ef82960114f58533189b8e446331ecdb9aa0ebda5f26b3191170",
+        "command_exit_association": "Exact commands in the same native call plus each observed nested process exit; a batch may contain more than one command. No one-to-one association is invented where native serialization does not preserve it."
+      },
+      {
+        "call_id": "call_XyGrfWrK1aHADWdiCvXSfg4h",
+        "tool": "exec",
+        "call_line": 169,
+        "output_line": 174,
+        "call_line_sha256_raw": "cc017d524fd77d386cef34625c9d321ba8580c63c218501a30ca29da99b5ddef",
+        "output_line_sha256_raw": "854a0db48119f6e9732d75f2927c995f63cf9ee607e82fe12028cd6c8a96e6d3",
+        "arguments_sha256_utf8": "0d59489196a16e3960a0f3f6f8c3229030e911ab02a20c92426ba51ff946f735",
+        "observed_exit": 1,
+        "actual_commands": [
+          "$env:UV_PROJECT_ENVIRONMENT='C:/Users/big10/projects/tactical-engine/engine-backend/.venv'; $env:UV_NO_SYNC='1'; uv run --project engine-backend python tmp/evaluation-v1/summarize.py 5 descriptions scenes:0:8",
+          "Get-Content C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/botanical-v5-access-audit/docs/adventures/blackmarsh/imports/botanical-v5/ACCESS_AUDIT.md; Get-Content C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/botanical-v5-access-audit/learnings/2026-10-06-blackmarsh-botanical-v5-access-audit.md; $a=Get-Content C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/botanical-v5-access-audit/docs/adventures/blackmarsh/imports/botanical-v5/access-audit.json -Raw|ConvertFrom-Json; $a.psobject.Properties.Name; $a|Select-Object status,overall,limitations,findings,verdict,trial_results|ConvertTo-Json -Depth 10"
+        ],
+        "sanitized_error_lines": [
+          "Traceback (most recent call last):",
+          "KeyError: 'description_seed'"
+        ],
+        "full_output_sha256_utf8": "1f85c3c50c4c7245f0dc7a6e22ed3ef84b019b81ccf8623d8b6a5c53ce18ec67",
+        "command_exit_association": "Exact commands in the same native call plus each observed nested process exit; a batch may contain more than one command. No one-to-one association is invented where native serialization does not preserve it."
+      },
+      {
+        "call_id": "call_cXCMkKV7lqEqwggXSpRb0WrM",
+        "tool": "exec",
+        "call_line": 207,
+        "output_line": 212,
+        "call_line_sha256_raw": "50bd2f13c5fcc1067fb601dce7f05a44eabd10a567b4cb647abc8d0ba9ea4c67",
+        "output_line_sha256_raw": "21cfdad297db8d044fa30ea1902d07f0ba74df8d492f973f023accd56005841f",
+        "arguments_sha256_utf8": "d91c169a4a46089f5f8991e94f74bf0b50a328b61cb9fd722fe668ef01b8c47d",
+        "observed_exit": 1,
+        "actual_commands": [
+          "$env:UV_PROJECT_ENVIRONMENT='C:/Users/big10/projects/tactical-engine/engine-backend/.venv'; $env:UV_NO_SYNC='1'; uv run --project engine-backend python tmp/evaluation-v1/read_rules.py",
+          "Get-Content docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL.md | Select-Object -Skip 112 -First 130; Get-Content docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL.md | Select-Object -Skip 242 -First 110; Get-Content docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-candidate-v8.md | Select-Object -Skip 118 -First 94"
+        ],
+        "sanitized_error_lines": [
+          "Traceback (most recent call last):",
+          "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2212' in position 1408: character maps to <undefined>"
+        ],
+        "full_output_sha256_utf8": "fc1db2eb31ab9c18d9568e5e99c70f88133a8a945eef33d60ee845c75ccc7042",
+        "command_exit_association": "Exact commands in the same native call plus each observed nested process exit; a batch may contain more than one command. No one-to-one association is invented where native serialization does not preserve it."
+      },
+      {
+        "call_id": "call_CiLJC3TIl7a96l8V8uAnY0hp",
+        "tool": "exec",
+        "call_line": 227,
+        "output_line": 231,
+        "call_line_sha256_raw": "3184594460546864e23dc83adadbb31c1264b567a3cdf7da8d41471f52e4d46a",
+        "output_line_sha256_raw": "641fdf6b56ed474d3fa7a37b8d9b75f406cd209f2db8638a64eaa492f6dd6406",
+        "arguments_sha256_utf8": "f35d5c803745e43899e884aaf4e8b40118060b8a011cb79e55e2d86793867ced",
+        "observed_exit": 1,
+        "actual_commands": [
+          "$env:UV_PROJECT_ENVIRONMENT='C:/Users/big10/projects/tactical-engine/engine-backend/.venv'; $env:UV_NO_SYNC='1'; $env:PYTHONUTF8='1'; uv run --project engine-backend python tmp/evaluation-v1/review_sources.py"
+        ],
+        "sanitized_error_lines": [
+          "Traceback (most recent call last):",
+          "KeyError: 'bmb.choice.cistern.attack'"
+        ],
+        "full_output_sha256_utf8": "5feec4a684caf3c9d0ee64f2451c04c26a913d2cf2017d7a87c5339967c5bc30",
+        "command_exit_association": "Exact commands in the same native call plus each observed nested process exit; a batch may contain more than one command. No one-to-one association is invented where native serialization does not preserve it."
+      },
+      {
+        "call_id": "call_Dh287bsFY1MaLngx23fmOjTB",
+        "tool": "exec",
+        "call_line": 235,
+        "output_line": 239,
+        "call_line_sha256_raw": "a94426b0f2885b1fb520026bbdb248cae99dc750346d59cc2db504781a5a1f48",
+        "output_line_sha256_raw": "793b40b7e4643ccde9478a21474f96ac6832924b86c7167b0be58a9368a94c7b",
+        "arguments_sha256_utf8": "4f9506af0b8baf675fe57428766416dc9b4368d587042c3bded77c8b636220de",
+        "observed_exit": 1,
+        "actual_commands": [
+          "$env:UV_PROJECT_ENVIRONMENT='C:/Users/big10/projects/tactical-engine/engine-backend/.venv'; $env:UV_NO_SYNC='1'; $env:PYTHONUTF8='1'; uv run --project engine-backend python tmp/evaluation-v1/review_sources.py"
+        ],
+        "sanitized_error_lines": [
+          "Traceback (most recent call last):",
+          "AttributeError: 'TextCatalog' object has no attribute 'speaker_profiles'"
+        ],
+        "full_output_sha256_utf8": "ea9450e0305486bdcc020db8ed946994404553ee94fde33bf025701a13dcc65a",
+        "command_exit_association": "Exact commands in the same native call plus each observed nested process exit; a batch may contain more than one command. No one-to-one association is invented where native serialization does not preserve it."
+      },
+      {
+        "call_id": "call_mdN56pyqsskHdGkJhO5QPaP5",
+        "tool": "exec",
+        "call_line": 245,
+        "output_line": 250,
+        "call_line_sha256_raw": "73df4b63b2f6e5a5b50a83144a203c14c658f94cebfa325f5bbf7e8e5810008b",
+        "output_line_sha256_raw": "51a50fa6f3c3f7b499c71735933a5baeccc0ddacdb3c0b094ddebacee5b9f27e",
+        "arguments_sha256_utf8": "156fed67baafd57b434b5c6d3ef26a14613684db1568c178f18af222b19cf6a4",
+        "observed_exit": 1,
+        "actual_commands": [
+          "rg -n '^class TextCatalog|profiles:' engine-backend/adventure/text_assets.py; Get-Content engine-backend/adventure/text_assets.py | Select-Object -Skip 186 -First 70; Get-Content docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-02/candidate.yaml | Select-Object -First 40; rg -n 'bmb.ending.withdrawal|bmb.ending.loss|bmb.herbarium.guarded|bmb.herbarium.gallery|bmb.east.annex_disclosed' docs/adventures/blackmarsh/imports/botanical-v5/trials/procedure-v5/run-*/candidate.yaml",
+          "$env:UV_PROJECT_ENVIRONMENT='C:/Users/big10/projects/tactical-engine/engine-backend/.venv'; $env:UV_NO_SYNC='1'; $env:PYTHONUTF8='1'; uv run --project engine-backend python tmp/evaluation-v1/review_sources.py"
+        ],
+        "sanitized_error_lines": [
+          "Traceback (most recent call last):",
+          "AttributeError: 'TextCatalog' object has no attribute 'profiles'"
+        ],
+        "full_output_sha256_utf8": "765696cf2100a3ba0776721965ace8f3dbc53c811b1f943aaca76457b7e3ae46",
+        "command_exit_association": "Exact commands in the same native call plus each observed nested process exit; a batch may contain more than one command. No one-to-one association is invented where native serialization does not preserve it."
+      },
+      {
+        "call_id": "call_pJcHkLI1OvP3m2zdw4yZPQwR",
+        "tool": "exec",
+        "call_line": 317,
+        "output_line": 320,
+        "call_line_sha256_raw": "f66adbfa7b7bda734bb6eda2cef82f844da0f3b35dabb1425ebf82d247418475",
+        "output_line_sha256_raw": "fe62317458d92c04d34c1d3aeb36fe7b99188aaf7da2a30016ad94bf83700d7f",
+        "arguments_sha256_utf8": "15a5e5b439436d93b214cd89eecd3c5f6bb19e1bd622e524101ccb92bc64a6b4",
+        "observed_exit": 1,
+        "actual_commands": [
+          "rg -n \"actor_visible|speaker|scene.*requires|scene_available\" engine-backend/adventure*.py engine-backend/candidate*.py engine-backend/district*.py"
+        ],
+        "sanitized_error_lines": [
+          "rg: engine-backend/adventure*.py: Die Syntax für den Dateinamen, Verzeichnisnamen oder die Datenträgerbezeichnung ist falsch. (os error 123)",
+          "rg: engine-backend/candidate*.py: Die Syntax für den Dateinamen, Verzeichnisnamen oder die Datenträgerbezeichnung ist falsch. (os error 123)",
+          "rg: engine-backend/district*.py: Die Syntax für den Dateinamen, Verzeichnisnamen oder die Datenträgerbezeichnung ist falsch. (os error 123)"
+        ],
+        "full_output_sha256_utf8": "4b431866c6130f9a3d9e19f8865b6895370083e2de54124d506718ff04b56a4d",
+        "command_exit_association": "Exact commands in the same native call plus each observed nested process exit; a batch may contain more than one command. No one-to-one association is invented where native serialization does not preserve it."
+      },
+      {
+        "call_id": "call_QowrQ02vsCPfv0GfRkiKRrGe",
+        "tool": "exec",
+        "call_line": 381,
+        "output_line": 384,
+        "call_line_sha256_raw": "1f7e999bec17eb6735e0555d83a9e3a0369d49c2115ad6dc12b365ad9bc22333",
+        "output_line_sha256_raw": "2c7b8023cc8d10f49c0fa6eee06136d5f171dbc781b91f3fb35fb489dcd50bad",
+        "arguments_sha256_utf8": "c58b6a2be720510fa2a38a8334a5c97d653d691388af67cdde8de964afa00229",
+        "observed_exit": 1,
+        "actual_commands": [
+          "$env:UV_PROJECT_ENVIRONMENT='C:/Users/big10/projects/tactical-engine/engine-backend/.venv'; $env:UV_NO_SYNC='1'; $env:PYTHONUTF8='1'; uv run --project engine-backend python tmp/evaluation-v1/summarize.py actions:0:70"
+        ],
+        "sanitized_error_lines": [
+          "Traceback (most recent call last):",
+          "ValueError: invalid literal for int() with base 10: 'actions:0:70'"
+        ],
+        "full_output_sha256_utf8": "62cc754b255eec9cc39982c50c1898435ebe0ecbbfbe3737753208ce6d9e68dd",
+        "command_exit_association": "Exact commands in the same native call plus each observed nested process exit; a batch may contain more than one command. No one-to-one association is invented where native serialization does not preserve it."
+      },
+      {
+        "call_id": "call_mWpDGQ9QQrlMP3In0KTLYW6i",
+        "tool": "exec",
+        "call_line": 452,
+        "output_line": 455,
+        "call_line_sha256_raw": "6b543c73ab7c01b3763d5a1ca03ff03e77205e0fb4cc1004516376e9bc6dbddd",
+        "output_line_sha256_raw": "8a4bdf228971323c89e6a6761008af07d415f6cc8f9b29e2f9e57a6cddb9523d",
+        "arguments_sha256_utf8": "bfaa13b6e891f8e4027b7aa998385bf035026d577a5fc4bec0cc447c67d83d2d",
+        "observed_exit": 1,
+        "actual_commands": [
+          "rg -n \"withdraw|loss|ending|outcome|defeat|route.*message|message.*route\" docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V*.md docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-procedure-v5-bm30a.md engine-backend/adventure/district.py engine-backend/adventure/district_presentation.py engine-backend/adventure/candidate_v8.py"
+        ],
+        "sanitized_error_lines": [
+          "rg: docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V*.md: Die Syntax für den Dateinamen, Verzeichnisnamen oder die Datenträgerbezeichnung ist falsch. (os error 123)",
+          "rg: docs/adventures/blackmarsh/imports/botanical-v5/packet/docs/adventure-candidates/authoring-guide-procedure-v5-bm30a.md: Das System kann die angegebene Datei nicht finden. (os error 2)"
+        ],
+        "full_output_sha256_utf8": "94118b74c56f6c2c21ef63fcff94980dd70d456c91400dc1cccb39d4b4ef98de",
+        "command_exit_association": "Exact commands in the same native call plus each observed nested process exit; a batch may contain more than one command. No one-to-one association is invented where native serialization does not preserve it."
+      }
+    ]
+  }
+}

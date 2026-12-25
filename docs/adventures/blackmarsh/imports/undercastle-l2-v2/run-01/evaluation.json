@@ -1,0 +1,82 @@
+{
+  "run": 1,
+  "reviewer": "Claude Opus 5.5 primary agent (same model as the generator; separate context). Not an independent model.",
+  "reviewed_at": "2026-10-01T19:17:47.557829+00:00",
+  "candidate_sha256_lf": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f",
+  "generation_report_sha256_lf": "be7dc35a4da74b0e702a289fefddb2aa40836b30235711553df886e990a94097",
+  "mapping_sha256_lf": "8e8901f1ccf2c965836b168e2fbe75b2fc20b98d5cad9425d99556b54411166a",
+  "verdict": "not_accepted",
+  "verdict_reason": "The frozen gate requires every route check to pass; 6 of 45 fail. All 6 failures are evaluator assumptions, not candidate defects (below). The authored content is accepted on review.",
+  "gate": {
+    "cli_validation_and_composition": {
+      "exit_code": 0,
+      "result": "pass"
+    },
+    "routes": {
+      "passed": 39,
+      "failed": 6,
+      "failed_checks": [
+        "test_L2_13_search_from_the_hall_finds_both_and_warns_before_crossing",
+        "test_L2_14_search_and_wedge_from_the_archive_after_an_unsearched_crossing",
+        "test_L2_14_search_and_wedge_from_the_hall_make_the_crossing_safe",
+        "test_L2_15_without_spikes_only_the_ten_minute_plug_disarms",
+        "test_L2_15_plug_from_the_archive_after_a_crossing",
+        "test_L2_20_the_dark_binding_room_offers_nothing_and_rechecks_light"
+      ]
+    },
+    "fights": {
+      "passed": 6,
+      "failed": 0
+    },
+    "negative_probes": {
+      "status": "pass",
+      "isolated": 20,
+      "of": 20
+    },
+    "primary_semantic_review": "accepted: no source violation found"
+  },
+  "route_failures": {
+    "tier_ids": {
+      "checks": [
+        "test_L2_13_search_from_the_hall_finds_both_and_warns_before_crossing",
+        "test_L2_14_search_and_wedge_from_the_archive_after_an_unsearched_crossing",
+        "test_L2_14_search_and_wedge_from_the_hall_make_the_crossing_safe",
+        "test_L2_15_without_spikes_only_the_ten_minute_plug_disarms",
+        "test_L2_15_plug_from_the_archive_after_a_crossing"
+      ],
+      "cause": "The frozen drivers hard-code the BM20 fixture's discovery tier IDs `holes`/`plate` (harness.search_until default, routes.py L2-13 assertions, L2-15 archive call). The candidate names them `darts_holes`/`darts_plate` ($.traps[0].discovery.tiers), which the contract allows: it describes what the search finds, not tier IDs, and the oracle's `finds: [holes, plate]` names concepts. The searches did succeed; the drivers looked for the wrong IDs.",
+      "classification": "evaluator assumption"
+    },
+    "dark_binding_room": {
+      "checks": [
+        "test_L2_20_the_dark_binding_room_offers_nothing_and_rechecks_light"
+      ],
+      "cause": "The frozen check requires no actions at all in the dark binding room. The candidate offers Withdraw there ($.actions withdraw_ring requires only the unresolved encounter). Oracle BM-L2-20 forbids only attack, chart and take; the contract says pre-combat withdrawal is always available. Attack, chart and take are absent in the dark, and the dark attack is still refused (the same check's later assertions were not reached).",
+      "classification": "evaluator assumption, stricter than the oracle"
+    },
+    "diagnostic": "diagnostic-drivers/ (not frozen, not gate evidence): the same routes.py and harness.py with only these assumptions corrected (tiers resolved from each disarm method's required tier; the dark-room check asserts no attack/chart/take). Raw run-01: 45/45; BM20 fixture: 45/45."
+  },
+  "mapping": {
+    "inventory_missing": [],
+    "fixed_value_mismatches": [],
+    "edges": "7/7 single routes, 10 rounds, contract gates",
+    "cases_linked": 33
+  },
+  "review_notes": [
+    "Identity, three sources with exact LF digests, extends @3 (undercastle site, gate with transitive site.bm.castle, chapel, Ilvaren, chart full/partial, observation.bmu.chapel): match the contracts and the @3 surface.",
+    "All seven rooms interior with initially_known false; descent dim, the others dark.",
+    "Offer, acceptance, novice warning (party_level_below 3, ordered before accepted, no refusal), chapel imported description and admitted-gated route: as the contracts require.",
+    "Descriptions: guarded/cleared by encounter state in any light; archive and workroom lit/dark; ring dark, bound or cleared (cleared only when lit and resolved).",
+    "Encounters, positions, facing, grid, deployment, exact srd_refs, gear, single reward variant `defeated` with the SRD XP, cistern noise_locations [archive]: exact.",
+    "Darts: registry values, route_ends, direct actions at both ends, own adaptation; wedge needs the plate tier, plug the holes tier, both also need the trap armed; search repeatable in every state; hall-side actions need the hall resolved (implied by the route).",
+    "Timed lit actions require carried light lasting their duration (chart/search/wedge/pick 10 rounds; plug/force 100). Stricter than 'needs light' in the contracts: a hero whose torch has under 100 rounds of fuel cannot plug or force until relit. The generator reports it took this from guide 6, which states it only for dark reveals and cache inspection. Minor; recorded for reconciliation.",
+    "Containers: SRD lock DC 15, light, take_action, no-roll force; coffer noise starts the cistern; chest silent; result messages give only picked/failed/forced, and the contents line is a scene paragraph only (no duplicate).",
+    "Documents: first pickup transitions the request unavailable -> active atomically with take_source; retake requires active; notes need the ring resolved; deliveries consume, transition and claim.",
+    "Reports full 7/7, partial 1-6 (confirmed), abandon 0 (confirmed, no reward event); rubble only with the workroom charted; ask_lower after settlement; deliveries in their own scene.",
+    "Rest: hall Short Rest only, requiring the hall resolved. Castellan greeting on a dedicated initially false flag (first conversation).",
+    "Withdraw in all four rooms while unresolved, including the dark binding room; gate Leave split by chart state; all dismiss navigation.",
+    "No invented prose, prices or statistics; every catalog asset used; no accept_defeat (relies on @3's campaign scope). Forbidden inferences: none found."
+  ],
+  "reported_unrepresentable": "generation-report.md lists 19 items; all are engine, presentation, binding or earlier-package properties (site hierarchy, map disclosure, arena composition, non-pursuit, creature adaptations, drain, concession scope, checkpoint order, atomicity, greeting timing, noise fight callback location, one-click withdrawal, journal visibility, light eligibility and Dax quality, XP split and prices, level-one rests, level-one wording, possible gate Leave label collision, art).",
+  "runtime_proven": false
+}

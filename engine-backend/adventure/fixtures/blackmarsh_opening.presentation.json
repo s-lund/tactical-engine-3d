@@ -1,0 +1,244 @@
+{
+  "format": "district-presentation",
+  "version": 1,
+  "package_id": "blackmarsh_opening",
+  "assets": [
+    {
+      "request": "asset.bm.region_map",
+      "url": "/assets/blackmarsh/region.png"
+    },
+    {
+      "request": "asset.bm.castle_map",
+      "url": "/assets/blackmarsh/castle.png"
+    },
+    {
+      "request": "asset.bm.lighthouse_exterior",
+      "url": "/assets/blackmarsh/lighthouse.png"
+    },
+    {
+      "request": "asset.bm.tower_map",
+      "url": "/assets/blackmarsh/tower.png"
+    },
+    {
+      "request": "asset.bm.beacon_map",
+      "url": "/assets/blackmarsh/beacon.png"
+    },
+    {
+      "request": "asset.bm.lower_map",
+      "url": "/assets/blackmarsh/lower.png"
+    },
+    {
+      "request": "asset.bm.store_map",
+      "url": "/assets/blackmarsh/store.png"
+    },
+    {
+      "request": "asset.bm.harbor_background",
+      "url": "/assets/blackmarsh/harbor.png"
+    },
+    {
+      "request": "asset.bm.temple_background",
+      "url": "/assets/blackmarsh/temple.png"
+    },
+    {
+      "request": "asset.bm.inn_background",
+      "url": "/assets/blackmarsh/inn.png"
+    },
+    {
+      "request": "asset.bm.landing_background",
+      "url": "/assets/blackmarsh/lighthouse.png"
+    },
+    {
+      "request": "asset.bm.tower_background",
+      "url": "/assets/blackmarsh/tower.png"
+    },
+    {
+      "request": "asset.bm.beacon_background",
+      "url": "/assets/blackmarsh/beacon.png"
+    },
+    {
+      "request": "asset.bm.lower_background",
+      "url": "/assets/blackmarsh/lower.png"
+    },
+    {
+      "request": "asset.bm.store_background",
+      "url": "/assets/blackmarsh/store.png"
+    },
+    {
+      "request": "asset.bm.mara_portrait",
+      "url": "/assets/blackmarsh/mara.png"
+    },
+    {
+      "request": "asset.bm.oren_portrait",
+      "url": "/assets/blackmarsh/oren.png"
+    },
+    {
+      "request": "asset.bm.tavin_portrait",
+      "url": "/assets/blackmarsh/tavin.png"
+    },
+    {
+      "request": "asset.bm.bera_portrait",
+      "url": "/assets/blackmarsh/bera.png"
+    }
+  ],
+  "maps": [
+    {
+      "id": "region",
+      "title_text_id": "bm.title",
+      "background": "asset.bm.region_map",
+      "aspect_ratio": 1.294,
+      "marker_size": 2.5,
+      "nodes": [
+        {
+          "location": "loc.bm.harbor",
+          "x": 33.8,
+          "y": 62.8
+        },
+        {
+          "location": "loc.bm.landing",
+          "x": 25.8,
+          "y": 55.5
+        }
+      ],
+      "edges": [
+        {
+          "route": "route.bm.charter",
+          "via": [
+            [
+              34.8,
+              59
+            ],
+            [
+              30,
+              57
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "castle",
+      "site": "site.bm.castle",
+      "title_text_id": "bm.name.castle_site",
+      "background": "asset.bm.castle_map",
+      "aspect_ratio": 0.647,
+      "marker_size": 6,
+      "nodes": [
+        {
+          "location": "loc.bm.harbor",
+          "x": 80,
+          "y": 48
+        },
+        {
+          "location": "loc.bm.temple",
+          "x": 25.5,
+          "y": 52.5
+        },
+        {
+          "location": "loc.bm.inn",
+          "x": 51,
+          "y": 53.5
+        }
+      ],
+      "edges": [
+        {
+          "route": "route.bm.harbor_temple",
+          "via": [
+            [
+              66,
+              48
+            ],
+            [
+              59,
+              48
+            ],
+            [
+              56,
+              45
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              30,
+              48
+            ]
+          ]
+        },
+        {
+          "route": "route.bm.harbor_inn",
+          "via": [
+            [
+              67,
+              48
+            ],
+            [
+              65,
+              53.5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "site": "site.bm.lighthouse",
+      "title_text_id": "bm.name.lighthouse_site",
+      "background": "asset.bm.lighthouse_exterior",
+      "aspect_ratio": 1.5,
+      "marker_size": 10,
+      "nodes": [
+        {
+          "location": "loc.bm.landing",
+          "x": 23,
+          "y": 73
+        },
+        {
+          "location": "loc.bm.tower",
+          "x": 62,
+          "y": 42,
+          "image": "asset.bm.tower_map"
+        },
+        {
+          "location": "loc.bm.beacon",
+          "level": "Upper floor",
+          "x": 62,
+          "y": 14,
+          "image": "asset.bm.beacon_map"
+        },
+        {
+          "location": "loc.bm.lower",
+          "level": "Lower floor",
+          "x": 80,
+          "y": 63,
+          "image": "asset.bm.lower_map"
+        },
+        {
+          "location": "loc.bm.store",
+          "level": "Lower floor",
+          "x": 80,
+          "y": 85,
+          "image": "asset.bm.store_map"
+        }
+      ],
+      "edges": [
+        {
+          "route": "route.bm.landing_tower",
+          "via": []
+        },
+        {
+          "route": "route.bm.tower_beacon",
+          "via": []
+        },
+        {
+          "route": "route.bm.tower_lower",
+          "via": []
+        },
+        {
+          "route": "route.bm.lower_store",
+          "via": []
+        }
+      ]
+    }
+  ]
+}

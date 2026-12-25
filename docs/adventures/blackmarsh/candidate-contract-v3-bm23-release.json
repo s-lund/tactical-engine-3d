@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "blackmarsh-candidate-contract-v3-bm23-release",
+  "freeze": "docs/adventures/blackmarsh/candidate-contract-v3-freeze.json",
+  "supersedes": "docs/adventures/blackmarsh/candidate-contract-v3-bm22-release.json",
+  "baseline_commit": "d8c9f22",
+  "approved": "User requested BM23 next on 2 October 2026, authorizing player registration and journey verification; no additional frozen path is released.",
+  "reason": "BM23 uses the previously released campaign_packages.py registry path to register the unchanged accepted BM21 level-two import and select its BM22 companion for the exact composed pins. All historical hashes and predecessor releases remain unchanged; no candidate, manuscript, catalog, schema or new mechanical path is released.",
+  "released": [
+    {
+      "path": "engine-backend/campaign_packages.py",
+      "sha256_lf": "5c6a7c46319d322883f3f5bbbf87655e557408ba6c866f192cecba631b2edfa1"
+    },
+    {
+      "path": "engine-backend/campaign_player.py",
+      "sha256_lf": "0e2cd2238dc33e6da2aca143882c2f3af4476d7a21df78c0eb589f1f5495ec31"
+    },
+    {
+      "path": "engine-backend/campaign_api.py",
+      "sha256_lf": "90670ae4fa2633e8dcdf7b26264a668ae6a29a79db670e4589b91dacf69805da"
+    },
+    {
+      "path": "engine-backend/adventure/campaign.py",
+      "sha256_lf": "0631064b75c5f82116e34676cf7e4f73128304768044e62313754626f8566b75"
+    },
+    {
+      "path": "engine-backend/adventure/campaign_state.py",
+      "sha256_lf": "9bdd08981e41643c0455d75793e52a388ed159f3cc0a623bf7ce97bc9b7e850a"
+    },
+    {
+      "path": "engine-backend/adventure/composition_current.py",
+      "sha256_lf": "7d99cc7cf214ada27ee83a3a1e92178f691c73f14c01d074fae7c233a36abfee"
+    },
+    {
+      "path": "engine-backend/adventure/district.py",
+      "sha256_lf": "a03ec5695179d266a70d35916a3f49030ed7e6651702e20efc4076f44e46fb12"
+    },
+    {
+      "path": "engine-backend/adventure/district_devices.py",
+      "sha256_lf": "636d9ca82522758c9ca04fcecf8bbd2d5f390f9b6eb8a213e71e5a064d32ae5d"
+    },
+    {
+      "path": "engine-backend/campaign_api_models.py",
+      "sha256_lf": "fe5d79375f82ccc637f67f374221b0d9f29b12cf0a2dab8bb3082801fb99e5f8"
+    }
+  ]
+}

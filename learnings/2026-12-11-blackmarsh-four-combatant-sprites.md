@@ -1,0 +1,10 @@
+# Learnings — Completing Blackmarsh L5+ Combatant Sprites & Live Check B/C (11 December 2026)
+
+1. **`7_SE` reference contamination:** Passing `1_SW` alongside `0_S` when generating a `7_SE` turnaround frame biases the generator toward front-left facing. Omitting `1_SW` and passing only `0_S` + `6_E` (or `5_NE`/`6_E`/`7_SE` masters) consistently locked `7_SE` to bottom-right facing on both `wraith` and `coven_warlock`.
+2. **`check_sheet.py` horizontal center-x drift on angled combat lunges:** Outstretched claws on `wraith_attack_{3_NW,5_NE}` shifted horizontal bbox center (`74.5` / `179.5`) outside the mage-cell threshold. Regenerating with compact tucked elbows kept the attack silhouette unmistakable while passing `check_sheet.py` cleanly.
+3. **Opaque dark tar interior on `black_pudding`:** Pre-existing `black_pudding_attack_2_W.png` had an enclosed black arch that failed `check_sheet.py` (`foot x 117.8`) and risked edge-flood erosion. Replacing it with a solid domed wave with cool slate-silver specular rims preserved 100% solid interior opacity under `BG_LUMA` keying.
+4. **Live isolated Playwright QA on non-default ports:**
+   - `StartupCredits.tsx` renders its enabled `Continue` button **before** `<canvas>` mounts; automated Playwright helpers must wait for & click `Continue` before `wait_for_selector("canvas")`.
+   - `engine-backend/main.py` pins `CORSMiddleware` to `localhost:3000` / `127.0.0.1:3000`. Running isolated QA on non-default ports (e.g., `:8099` / `:3099`) without modifying production `main.py` works cleanly via a scratch ASGI wrapper (`qa_app.py`) that appends `TACTICAL_QA_ORIGIN` to `CORSMiddleware` strictly during the QA process.
+   - Always invoke `map-visualizer/node_modules/next/dist/bin/next` via `node.exe` and `engine-backend/.venv/Scripts/uvicorn.exe` directly in background PowerShell harnesses on Windows when `.bin/next.cmd` is absent from PATH.
+5. **Visual PNG inspection caught a 1-HP unit test typo:** Reading the live Check C HUD screenshot (`Inspecting Elder Maren Vael — HP 65 / 65`) immediately caught a `66` vs `65` `hp_max` assertion mismatch in a newly added spawn-kind test before final verification.

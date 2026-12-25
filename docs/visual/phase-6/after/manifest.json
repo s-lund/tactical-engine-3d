@@ -1,0 +1,55 @@
+{
+  "capturedAt": "2026-12-07T09:09:47.031Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "lookPreset": "default",
+  "fixtures": [
+    {
+      "id": "F1",
+      "file": "F1.png",
+      "sha256": "8bc72141ca7f7cbc9568fac02c3b8deeb37822fb78d8bd7bc9ef97a90f2a1838"
+    },
+    {
+      "id": "F2",
+      "file": "F2.png",
+      "sha256": "82b8923b2b5ad60ba433c30abc7258820b260e05f3342ce6339010072778acbc"
+    },
+    {
+      "id": "F3",
+      "file": "F3.png",
+      "sha256": "b2e88840b44f30b5663a7dbc3fe28a34b4a2b20e1c4ceb9a82acf5481e47d846"
+    },
+    {
+      "id": "F4",
+      "file": "F4.png",
+      "sha256": "7588e714ee1186244e5aa53bf2a22def258cda82358cb6e6accbdab23e76e76e"
+    },
+    {
+      "id": "F5",
+      "file": "F5.png",
+      "sha256": "128abd8c162c96b853ef7155e7787596bbedff8082ce452a4b86132720f23f43"
+    },
+    {
+      "id": "F6",
+      "file": "F6.png",
+      "sha256": "021587f70cd2fc7685cd0fb226e5f00d82f1906fc9acc26a2b76a4837e1605cc"
+    },
+    {
+      "id": "F7",
+      "file": "F7.png",
+      "sha256": "f681fc4c2d3f725d472a46364229485542f45341fbe8f53fca4a58b228ceea24"
+    },
+    {
+      "id": "F8",
+      "file": "F8.png",
+      "sha256": "0dfc570353b97fb7d493699b0429b8dab3dfa4ffc38c518a89684c9e29e2e441"
+    },
+    {
+      "id": "F9",
+      "file": "F9.png",
+      "sha256": "62c9c88f62c4535963c9083c7b97a8995ada654f6b1118fe17428b9ab3fd117d"
+    }
+  ]
+}

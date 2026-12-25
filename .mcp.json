@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "tactical_skills": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        "mcp-skills",
+        "python",
+        "mcp-skills/server.py"
+      ]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--headless",
+        "--isolated",
+        "--viewport-size=1400x900"
+      ]
+    }
+  }
+}

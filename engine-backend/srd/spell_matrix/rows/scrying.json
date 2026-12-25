@@ -1,0 +1,55 @@
+{
+ "id": "scrying",
+ "status": "implemented",
+ "owner": "TKT-93",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "10-minute casting time cannot be completed during tactical combat.",
+   "srd": "Spellcasting -> Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105; Spell Descriptions -> Scrying, p. 160"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.scrying:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "scrying",
+  "asset": "assets/sprites/abilities/icons/scrying.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Active Scrying sensor (10-min Concentration), 24h retry locks, and 1,000+ GP focus persist in session.equipment_state['scrying'] across WorldSnapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_scrying.py::test_auto_discovery_spec_modifiers_combat_fail_closed_and_matrix",
+   "tests/test_c5_scrying.py::test_same_plane_focus_knowledge_connection_modifiers_and_24h_retry_lock",
+   "tests/test_c5_scrying.py::test_mobile_creature_sensor_fixed_location_sensor_wards_disclosure_and_concentration",
+   "tests/test_c5_scrying.py::test_world_session_utility_actions_ir_actors_cancel_and_reload",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_scrying.py::test_world_session_utility_actions_ir_actors_cancel_and_reload",
+  "playwright": "docs/visual/l5-spells/scrying_prompt.png and scrying.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "world_travel",
+   "dm_oracle"
+  ],
+  "note": "Scrying targets authored ir.actors or visited locations with limited disclosure (never leaking concealed IDs), respecting wards and 1,000+ GP non-consumed focus (A1 + A2 + A4).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

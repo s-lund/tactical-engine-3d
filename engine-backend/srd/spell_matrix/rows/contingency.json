@@ -1,0 +1,56 @@
+{
+ "id": "contingency",
+ "status": "implemented",
+ "owner": "TKT-98",
+ "closeout": "TKT-116",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Contingency has a 10-minute casting time and cannot be cast during combat; armed contingencies trigger automatically in combat.",
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Casting Time 10 minutes per Spell Descriptions -> Contingency (p. 119), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.contingency:handle_action",
+    "attr:adventure.world_spells_l4_l6.contingency:cast_contingency_in_world",
+    "attr:game_spells_l4_l6.contingency:evaluate_combat_contingency"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "contingency",
+  "asset": "assets/sprites/abilities/icons/contingency.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Persists the single active L1-L5 self-cast Contingency, 10-day (144,000-round) expiry clock, and 1,500+ GP personal statuette focus across WorldSnapshot save/reload and exploration<->combat transitions, firing only on the caster and at most once."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_contingency.py::test_contingency_metadata_access_matrix_and_combat_restriction",
+   "tests/test_c5_contingency.py::test_eligible_spells_dual_slot_commit_deferred_trigger_and_self_only_scope",
+   "tests/test_c5_contingency.py::test_trigger_replay_after_restart_competing_casts_component_loss_and_10_day_expiry",
+   "tests/test_c5_contingency.py::test_playable_route_world_to_combat_carryover_cost_rejection_and_cancel",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l6.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_contingency.py::test_trigger_replay_after_restart_competing_casts_component_loss_and_10_day_expiry",
+  "playwright": "Playwright live check (2026-12-21, 1366x768, 0 errors): 256x256 icon and combat-restricted disabled reason verified in Spells tray (docs/visual/l6-spells/l6_hud_explore_a.png); exploration flow covered by pytest. TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ contingency_prompt.png and contingency.png (exploring); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "open_ended_command"
+  ],
+  "note": "Uses an explicit backend-supported trigger menu (CONTINGENCY_TRIGGERS) with a non-consumed 1,500+ GP personal statuette focus (A2, A4), carried between exploration and combat on the single 10-day campaign world clock.",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

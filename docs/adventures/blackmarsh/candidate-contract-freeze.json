@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "blackmarsh-candidate-contract-v1",
+  "date": "2026-09-26",
+  "scope": "Authoring candidate schema, semantic validation and BM04 procedure; no gameplay consumer",
+  "hash_policy": "sha256 of UTF-8 text after universal-newline normalization to LF",
+  "generation_packet": [
+    "docs/adventure-candidates/v1.schema.json",
+    "docs/adventure-candidates.md",
+    "docs/adventures/blackmarsh/IMPORT_PROCEDURE.md"
+  ],
+  "content_freeze": "docs/adventures/blackmarsh/opening-freeze.json",
+  "change_policy": "Review/version contract changes; retain failed trials and restart the independent five-run set if its contract changes",
+  "files": [
+    {
+      "path": "docs/adventure-candidates/v1.schema.json",
+      "sha256_lf": "082688c4fd87b45efd342f5272fbf07b7bde881d7ef070a312551884ad5bef14"
+    },
+    {
+      "path": "docs/adventure-candidates.md",
+      "sha256_lf": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/IMPORT_PROCEDURE.md",
+      "sha256_lf": "d54086218e374d6b84e72c9a1680b4aca29e813332314c935ad7a577558bd7ea"
+    },
+    {
+      "path": "engine-backend/adventure/candidate.py",
+      "sha256_lf": "0a669b95c0b5c43859a0b515cd88289a32e4b93d3818e97b1554f7ca26b88caa"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_validation.py",
+      "sha256_lf": "0bb4d3725bb8b970336cb0a9350cc0bec939c61de613f26827aad771b80ab705"
+    },
+    {
+      "path": "engine-backend/adventure/loader.py",
+      "sha256_lf": "8e4ce7a21a7b713255bc46b3342442e5cce04b61fd573f60f4bd4a7a49e5d3f9"
+    },
+    {
+      "path": "engine-backend/adventure/text_assets.py",
+      "sha256_lf": "ad9d55385ae4edd93e2032a51876b0aded5a3a8950ce4b6ae32d3d0b210d1463"
+    },
+    {
+      "path": "engine-backend/adventure/srd_ref.py",
+      "sha256_lf": "df1772b063ef071c0e16f58d5f2225050e26170a4cdf9c2888cb0fb5765c9276"
+    },
+    {
+      "path": "engine-backend/deployment.py",
+      "sha256_lf": "c0573fbc614bde0a94c92da427270c9f395d81c44cfbc1392d57f2b01cee475b"
+    },
+    {
+      "path": "engine-backend/gear.py",
+      "sha256_lf": "2e94b9a19efc0dff45845e6f570bab1ba756872c4ca57f2fe0ee1086b9842180"
+    },
+    {
+      "path": "engine-backend/srd/checks.py",
+      "sha256_lf": "22c482d2a1ebfca430c55699c5ba21d89881dcbbc42a737660845f6d2b774c6e"
+    },
+    {
+      "path": "engine-backend/srd/sheets.py",
+      "sha256_lf": "e82b4eb8a867ab134753b7b8a5ad2fffd2779e7f55f54cfd29bab6974a8b4326"
+    },
+    {
+      "path": "engine-backend/srd/equipment.py",
+      "sha256_lf": "274f352bb9807a01f8433a91ae6a65c2154899806e473300be3e100ece731883"
+    },
+    {
+      "path": "engine-backend/pyproject.toml",
+      "sha256_lf": "dbc817cd99e46633f0989cda53d18d4b72aae755b43d6a8d41196ecc46c47177"
+    },
+    {
+      "path": "engine-backend/uv.lock",
+      "sha256_lf": "4fdab4c15558f2a70f34e47fdac99aa03342d9695342f7398a6c98ec2494c4bd"
+    },
+    {
+      "path": "scripts/adventure_candidates.py",
+      "sha256_lf": "3836369b6ff23fa67af88df3a756be1196434acb08881ea2a8e6c77199417a1c"
+    }
+  ]
+}

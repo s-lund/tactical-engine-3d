@@ -1,0 +1,14 @@
+{
+  "primary_manual_review": "pass",
+  "method": "Primary read all 23 actions, 23 scenes, routes, locations, quests, rewards, encounter, assets and remaining entity tables against frozen source/oracle; no gameplay execution.",
+  "distinct_observations": [
+    "Routes are ordered differently: charter is $.routes[6], guarded permanently by the acceptance-only flag. All seven pairs/times/gates match.",
+    "$.actions[6..9] preserve mutually exclusive survey reports and independent carried-source supplies delivery; neither settlement removes charter or edits the other quest.",
+    "$.scenes[16..18] provide fact-guarded free rereads at their observation locations. No objective label is in a paragraph slot.",
+    "$.actions[19] has once=false, but the check policy and attempt guard independently guarantee one party attempt; this is valid under the named profile.",
+    "$.actions[13] has once=false; exploration-only start and unresolved-encounter preconditions prevent restarting live/resolved combat, with whole-checkpoint recovery remaining a consumer obligation.",
+    "$.scenes[13..14] reference some of the same action IDs; BM05b must compose scenes without duplicate selectable actions. This changes no authored cost or effect.",
+    "$.sites[0].evidence[1].anchor identifies the section, locale 0913 and lines 220–232. UTF-8 inspection confirms the original punctuation is correct; an initial locale-default evaluator read, not the candidate, garbled its display."
+  ],
+  "runtime_proven": false
+}

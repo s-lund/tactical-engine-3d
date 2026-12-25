@@ -1,0 +1,86 @@
+import assert from "node:assert/strict";
+import {
+  documentPageUrl,
+  itemIconUrl,
+  knownAbilityIcon,
+  npcPortraitUrl,
+  portraitForKind,
+  sheetForKind,
+  sheetForProjectile,
+} from "./assets";
+
+for (const id of [
+  "transport_via_plants",
+  "wall_of_ice",
+  "word_of_recall",
+  "magic_weapon",
+  "ray_of_enfeeblement",
+  "mind_spike",
+  "starry_wisp",
+  "blur",
+  "barkskin",
+  "hold_person",
+  "turn_undead",
+  "wild_shape",
+  "scorching_ray",
+  "spiritual_weapon",
+  "lesser_restoration",
+  "spider_climb",
+  "metamagic_empowered",
+  "metamagic_seeking",
+  "metamagic_subtle",
+  "shield",
+  "alchemists_fire",
+  "oil_flask",
+  "grapple",
+  "stabilize",
+  "lands_aid",
+  "wild_companion",
+  "find_familiar",
+  "goodberry",
+  "feather_fall",
+  "unseen_servant",
+  "help",
+]) {
+  const url = knownAbilityIcon(id);
+  assert.ok(url && url.includes(`${id}.png`), `expected bound ability icon for ${id}, got ${url}`);
+}
+
+for (const [asset, needle] of [
+  ["fireball", "fireball_spritesheet_1024x256.png"],
+  ["lightning_bolt", "lightning_bolt_spritesheet_1024x256.png"],
+  ["arrow", "arrow_spritesheet_2048x256.png"],
+  ["crossbow_bolt", "crossbow_bolt_spritesheet_2048x256.png"],
+]) {
+  assert.ok(
+    sheetForProjectile(asset).includes(needle),
+    `expected projectile ${asset} to resolve to ${needle}`,
+  );
+}
+
+for (const kind of [
+  "giant_sea_serpent",
+  "crystalline_skeleton",
+  "azure_king",
+  "sapphire_enchantress",
+  "otherworldly_steed",
+  "draconic_spirit",
+  "dwarf_paladin",
+  "monk",
+  "bard",
+  "sorcerer",
+  "woodland_druid",
+] as const) {
+  assert.ok(sheetForKind(kind, "idle").includes(`${kind}_spritesheet_2048x256.png`));
+  assert.ok(sheetForKind(kind, "attack").includes(`${kind}_attack_spritesheet_2048x256.png`));
+  assert.ok(sheetForKind(kind, "defend").includes(`${kind}_defend_spritesheet_2048x256.png`));
+  assert.ok(sheetForKind(kind, "hit").includes(`${kind}_hit_spritesheet_2048x256.png`));
+  assert.ok(portraitForKind(kind)?.includes(`${kind}_portrait.png`));
+}
+assert.ok(portraitForKind("river_bandit")?.includes("river_bandit_portrait.png"));
+assert.ok(npcPortraitUrl("Archon Devers")?.includes("archon_devers_portrait.png"));
+assert.ok(itemIconUrl("item.silver_sixty")?.includes("silver_sixty.png"));
+assert.ok(documentPageUrl("burial_ledger")?.includes("burial_ledger_page.png"));
+
+assert.equal(knownAbilityIcon(""), null);
+assert.equal(knownAbilityIcon("nonexistent_status_tag"), null);

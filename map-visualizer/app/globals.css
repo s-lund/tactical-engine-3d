@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+:root {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-ui: var(--font-ui);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+/* Campaign exploration is a desktop play surface; only individual panes scroll. */
+.campaign-shell { height: 100dvh; display: flex; flex-direction: column; gap: 12px; padding: 16px; overflow: hidden; }
+.campaign-header, .campaign-notice { flex-shrink: 0; }
+.campaign-play-area { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(220px, 15vw, 280px) minmax(0, 1fr); gap: 16px; }
+.campaign-party { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.campaign-scene { min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 440px); gap: 16px; }
+.campaign-scene-card { min-height: 0; display: flex; flex-direction: column; }
+.campaign-scene-art { min-height: 160px; flex: 1; }
+.campaign-scene-copy { flex-shrink: 0; max-height: 44%; overflow-y: auto; padding-top: 16px; }
+.campaign-scene-sidebar { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.campaign-scene-controls { min-height: 0; max-height: 56%; flex-shrink: 0; overflow-y: auto; }
+.campaign-map-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.campaign-map-panel .site-map-bounded { min-height: 240px; flex-shrink: 0; }
+.site-map-bounded { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.site-map-fit { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; background: #0d0c09; }
+.site-map-expanded[open] { display: flex; flex-direction: column; }
+.campaign-dialog { position: fixed; inset: 0; margin: auto; width: min(1000px, 94vw); max-height: 90dvh; }
+.campaign-dialog[open] { display: flex; flex-direction: column; }
+@media (max-width: 1023px) {
+  .campaign-shell { overflow-y: auto; padding: 12px; }
+  .campaign-play-area, .campaign-scene { display: flex; flex-direction: column; }
+  .campaign-play-area { flex: none; }
+  .campaign-party { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .campaign-scene-art { aspect-ratio: 3 / 2; flex: none; }
+  .campaign-scene-copy { max-height: none; }
+  .campaign-scene-controls { max-height: 65dvh; }
+  .campaign-map-panel { height: 70dvh; flex: none; }
+}
+@media (max-width: 540px) {
+  .campaign-party { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =========================================================================
+   Phase 6 — Painted-CRPG Combat UI Chrome ("Drowned Borderland")
+   Pre-baked tileable panel grain + environment-matched surfaces matching the
+   3:4 painted portraits: Smoked Vellum & Leather (outdoor) and Borderland
+   Stone (indoor). Zero flat black slabs, zero blue links, max 2px radius,
+   >= 4.5:1 body text contrast.
+   Wrapped in @layer components so Tailwind position utilities (absolute /
+   fixed) always take precedence over .crpg-panel's default relative anchor.
+   ========================================================================= */
+
+@layer components {
+.combat-ui-root {
+  font-family: var(--font-ui), "Alegreya Sans", Georgia, serif;
+  color: var(--crpg-text-primary, #F0E4CA);
+  --crpg-panel-rgb: 42, 31, 22;
+  --crpg-panel-deep-rgb: 28, 20, 14;
+  --crpg-border: #765C3D;
+  --crpg-border-strong: #9E7C50;
+  --crpg-accent: #C9A24A;
+  --crpg-threat: #B8492F;
+  --crpg-movement: #A9C2CC;
+  --crpg-heal: #8DB07A;
+  --crpg-text-primary: #F0E4CA;
+  --crpg-text-secondary: #C5B291;
+  --crpg-text-disabled: #6B6151;
+  --crpg-panel-opacity: 0.93;
+  --crpg-grain-opacity: 0.19;
+  --crpg-scrim-opacity: 0.68;
+  --crpg-inner-highlight: rgba(230, 190, 120, 0.30);
+  --crpg-rivet: rgba(214, 174, 96, 0.58);
+  --crpg-pattern-layer:
+    repeating-linear-gradient(
+      45deg,
+      rgba(244, 214, 164, 0.038) 0px,
+      rgba(244, 214, 164, 0.038) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(18, 12, 7, 0.12) 0px,
+      rgba(18, 12, 7, 0.12) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    radial-gradient(ellipse at 50% 15%, rgba(164, 122, 68, 0.20), transparent 72%);
+}
+
+/* Indoor — Borderland Stone (Chiseled weathered basalt slate & pewter trim) */
+.combat-ui-root[data-ui-theme="borderland-stone"] {
+  --crpg-panel-rgb: 27, 30, 29;
+  --crpg-panel-deep-rgb: 18, 20, 20;
+  --crpg-border: #535850;
+  --crpg-border-strong: #737A70;
+  --crpg-inner-highlight: rgba(182, 202, 208, 0.22);
+  --crpg-rivet: rgba(154, 168, 164, 0.42);
+  --crpg-text-primary: #E6DFCB;
+  --crpg-text-secondary: #AEB3A5;
+  --crpg-pattern-layer:
+    repeating-linear-gradient(
+      0deg,
+      rgba(210, 220, 214, 0.034) 0px,
+      rgba(210, 220, 214, 0.034) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(12, 14, 14, 0.14) 0px,
+      rgba(12, 14, 14, 0.14) 1px,
+      transparent 1px,
+      transparent 38px
+    ),
+    radial-gradient(ellipse at 50% 0%, rgba(122, 142, 140, 0.14), transparent 72%);
+}
+
+/* Outdoor — Smoked Vellum & Leather (Warm dark-umber parchment & embossed brass) */
+.combat-ui-root[data-ui-theme="smoked-vellum"] {
+  --crpg-panel-rgb: 42, 31, 22;
+  --crpg-panel-deep-rgb: 28, 20, 14;
+  --crpg-border: #765C3D;
+  --crpg-border-strong: #9E7C50;
+  --crpg-inner-highlight: rgba(230, 190, 120, 0.30);
+  --crpg-rivet: rgba(214, 174, 96, 0.58);
+  --crpg-text-primary: #F0E4CA;
+  --crpg-text-secondary: #C5B291;
+  --crpg-pattern-layer:
+    repeating-linear-gradient(
+      45deg,
+      rgba(244, 214, 164, 0.038) 0px,
+      rgba(244, 214, 164, 0.038) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(18, 12, 7, 0.12) 0px,
+      rgba(18, 12, 7, 0.12) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    radial-gradient(ellipse at 50% 15%, rgba(164, 122, 68, 0.20), transparent 72%);
+}
+
+.crpg-display {
+  font-family: var(--font-display), "Alegreya SC", Georgia, serif;
+}
+
+.crpg-panel {
+  position: relative;
+  border-radius: 2px;
+  border: 1px solid var(--crpg-border);
+  background-color: rgba(var(--crpg-panel-rgb), var(--crpg-panel-opacity));
+  background-image:
+    radial-gradient(circle at 5px 5px, var(--crpg-rivet) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at calc(100% - 5px) 5px, var(--crpg-rivet) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at 5px calc(100% - 5px), var(--crpg-rivet) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), var(--crpg-rivet) 0 1.2px, transparent 1.6px),
+    var(--crpg-pattern-layer),
+    linear-gradient(
+      180deg,
+      rgba(var(--crpg-panel-rgb), var(--crpg-panel-opacity)) 0%,
+      rgba(var(--crpg-panel-deep-rgb), calc(var(--crpg-panel-opacity) + 0.04)) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 var(--crpg-inner-highlight),
+    inset 0 0 0 1px rgba(10, 8, 6, 0.65),
+    0 6px 20px rgba(8, 6, 5, 0.52);
+  color: var(--crpg-text-primary);
+}
+
+.crpg-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--crpg-grain-opacity);
+  background-image: url("/textures/ui/panel_grain.png");
+  background-size: 128px 128px;
+  background-repeat: repeat;
+}
+
+.crpg-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.crpg-inset {
+  border-radius: 2px;
+  border: 1px solid rgba(90, 74, 56, 0.48);
+  background: rgba(var(--crpg-panel-deep-rgb), 0.72);
+  box-shadow: inset 0 1px 3px rgba(6, 5, 4, 0.65);
+}
+
+.crpg-btn {
+  border-radius: 2px;
+  border: 1px solid var(--crpg-border);
+  background: linear-gradient(
+    180deg,
+    rgba(var(--crpg-panel-rgb), 0.94) 0%,
+    rgba(var(--crpg-panel-deep-rgb), 0.96) 100%
+  );
+  color: var(--crpg-text-primary);
+  box-shadow: inset 0 1px 0 var(--crpg-inner-highlight);
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.crpg-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--crpg-accent);
+  color: #F4E9CE;
+}
+
+.crpg-btn:focus-visible {
+  outline: 2px solid var(--crpg-accent);
+  outline-offset: 1px;
+}
+
+.crpg-btn-gold {
+  border-radius: 2px;
+  border: 1px solid #C9A24A;
+  background: linear-gradient(180deg, #4B381B 0%, #2D2110 100%);
+  color: #F4E6C6;
+  box-shadow:
+    inset 0 1px 0 rgba(244, 214, 148, 0.34),
+    0 2px 8px rgba(8, 6, 4, 0.45);
+  transition: border-color 120ms ease, filter 120ms ease;
+}
+
+.crpg-btn-gold:hover:not(:disabled) {
+  border-color: #E2BF6B;
+  filter: brightness(1.12);
+}
+
+.crpg-btn-gold:focus-visible {
+  outline: 2px solid #E2BF6B;
+  outline-offset: 1px;
+}
+
+.crpg-btn-rust {
+  border-radius: 2px;
+  border: 1px solid #C9A24A;
+  background: linear-gradient(180deg, #6A281A 0%, #41170E 100%);
+  color: #F6E8CC;
+  box-shadow:
+    inset 0 1px 0 rgba(238, 174, 130, 0.32),
+    0 2px 10px rgba(8, 5, 4, 0.55);
+  transition: border-color 120ms ease, filter 120ms ease;
+}
+
+.crpg-btn-rust:hover:not(:disabled) {
+  border-color: #E4C06D;
+  filter: brightness(1.14);
+}
+
+.crpg-btn-rust:focus-visible {
+  outline: 2px solid #E4C06D;
+  outline-offset: 1px;
+}
+
+.crpg-hairline-top {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--crpg-border-strong) 18%, var(--crpg-accent) 50%, var(--crpg-border-strong) 82%, transparent);
+}
+
+.crpg-scrim-top {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 12, 10, var(--crpg-scrim-opacity)) 0%,
+    rgba(14, 12, 10, calc(var(--crpg-scrim-opacity) * 0.42)) 48%,
+    rgba(14, 12, 10, 0) 100%
+  );
+}
+
+.crpg-scrim-bottom {
+  background: linear-gradient(
+    0deg,
+    rgba(14, 12, 10, calc(var(--crpg-scrim-opacity) * 1.05)) 0%,
+    rgba(14, 12, 10, calc(var(--crpg-scrim-opacity) * 0.45)) 52%,
+    rgba(14, 12, 10, 0) 100%
+  );
+}
+
+/* Subtle dark-iron scrollbars inside HUD drawers */
+.crpg-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.crpg-scroll::-webkit-scrollbar-track {
+  background: rgba(14, 11, 9, 0.55);
+}
+.crpg-scroll::-webkit-scrollbar-thumb {
+  background: #4E4032;
+  border-radius: 1px;
+}
+.crpg-scroll::-webkit-scrollbar-thumb:hover {
+  background: #7A634A;
+}
+}

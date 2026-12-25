@@ -1,0 +1,80 @@
+# Additive message assets for the unchanged blackmarsh_botanical catalog.
+# Drafts require the separate review recorded in docs/writing/ before approval.
+# Load through engine-backend/adventure/text_supplements.py; no base replacement.
+schema_version: 1
+id: blackmarsh_botanical
+source_locale: en
+speakers: []
+assets:
+- id: bmb.observation.herbarium
+  kind: message
+  text: The herbarium house is marked on the plan.
+  context: Neutral narrator result after the first actual observation.bmb.herbarium chart at loc.bmb.herbarium, costing 10 real rounds with eligible visual witness, sufficient owned light throughout and the guarded scene resolved. Works after any survey settlement; records only this dwelling, not shutter success, source collection or another objective. Repeated charting is refused without time or reward.
+  source: Reviewed BOTANICAL.md bm25d-text-v2, Herbarium house and Four dwellings; BOTANICAL_CONTRACTS.md bm25c-g1-v1, Existing actions expressed exactly; additive source-to-slot mapping docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md. Authored addition to supplied Blackmarsh 0814, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: e8832b4fd2b0d885eaee0f66dd821edf04e15128e2a49983553d9abb2487fbb9
+    record: docs/writing/blackmarsh-botanical-authoring-v3.md
+- id: bmb.observation.glasshouse
+  kind: message
+  text: The glasshouse residence and plot are marked on the plan.
+  context: Neutral narrator result after the first actual observation.bmb.glasshouse chart at loc.bmb.glasshouse, costing 10 real rounds with eligible visual witness and the guarded scene resolved. Includes the actual residence remains and plot. Works after any survey settlement; does not claim completed detour, living guardian count or another objective. Repeated charting is refused without time or reward.
+  source: Reviewed BOTANICAL.md bm25d-text-v2, Glasshouse residence and outdoor plot; BOTANICAL_CONTRACTS.md bm25c-g1-v1, Existing actions expressed exactly; additive source-to-slot mapping docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md. Authored addition to supplied Blackmarsh 0814, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 1ab195d99ccf2836f7226c3febc4b6ce034ae66d2d47f3b042d28d3018606a67
+    record: docs/writing/blackmarsh-botanical-authoring-v3.md
+- id: bmb.observation.cistern
+  kind: message
+  text: The cistern dwelling is marked on the plan.
+  context: Neutral narrator result after the first actual observation.bmb.cistern chart at loc.bmb.cistern, costing 10 real rounds with eligible visual witness and sufficient owned light throughout. Works after any survey settlement and independently of sample documentation or pickup; does not assert recorded samples, learned method or another objective. Repeated charting is refused without time or reward.
+  source: Reviewed BOTANICAL.md bm25d-text-v2, Cistern research dwelling; BOTANICAL_CONTRACTS.md bm25c-g1-v1, Existing actions expressed exactly; additive source-to-slot mapping docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md. Authored addition to supplied Blackmarsh 0814, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: e198abbb06b22f70f1c8a76aa428d5cb53094b253b1282c098ae28e34ade6dd1
+    record: docs/writing/blackmarsh-botanical-authoring-v3.md
+- id: bmb.observation.court
+  kind: message
+  text: The cottage and root court are marked on the plan.
+  context: Neutral narrator result after the first actual observation.bmb.court chart at loc.bmb.court, costing 10 real rounds with eligible visual witness and the guarded scene resolved. Includes the cottage remains and court. Works after any survey settlement; does not assert released frame, completed isolation, safety report or another objective. Repeated charting is refused without time or reward.
+  source: Reviewed BOTANICAL.md bm25d-text-v2, Cottage remains and root court; BOTANICAL_CONTRACTS.md bm25c-g1-v1, Existing actions expressed exactly; additive source-to-slot mapping docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md. Authored addition to supplied Blackmarsh 0814, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 63ba44e9cb6906bb4500e8b432ba795dd9f7dbb12acef3588b61e38c8f80bc1a
+    record: docs/writing/blackmarsh-botanical-authoring-v3.md
+- id: bmb.confirmation.herbarium.attack
+  kind: message
+  text: Attacking starts a fight with the herbarium spiders.
+  context: Neutral narrator confirmation for bmb.choice.herbarium.attack at loc.bmb.herbarium while encounter.bmb.herbarium is unresolved; its two unique members are actor.bmb.spider_1 and actor.bmb.spider_2. The confirmed ordinary attack choice takes zero exploration rounds and starts this encounter once through its sole declared start, followed by normal deployment and Initiative. No shutter check, cabinet strike, reward or duplicate start is performed by this text; resolved scenes offer no new fight.
+  source: Reviewed BOTANICAL.md bm25d-text-v2, Herbarium house; existing bmb.choice.herbarium.attack in blackmarsh_botanical.yaml; BOTANICAL_CONTRACTS.md bm25c-g1-v1, Identity inventory and Existing actions expressed exactly; additive source-to-slot mapping docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md. Authored addition to supplied Blackmarsh 0814, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: cd0d70a79233198d53afc45c4e9f6a27f670d14de08fe3986bb2efac35a88f75
+    record: docs/writing/blackmarsh-botanical-authoring-v3.md
+- id: bmb.confirmation.glasshouse.attack
+  kind: message
+  text: Attacking starts a fight with the glasshouse guardians.
+  context: Neutral narrator confirmation for bmb.choice.glasshouse.attack at loc.bmb.glasshouse while encounter.bmb.glasshouse is unresolved; its two unique members are actor.bmb.glass_tree_1 and actor.bmb.glass_tree_2. The confirmed ordinary attack choice takes zero exploration rounds and starts this encounter once through its sole declared start, followed by normal deployment and Initiative. The wording adds no boundary agreement, reward, actor revival or option; resolved scenes offer no new fight.
+  source: Reviewed BOTANICAL.md bm25d-text-v2, Glasshouse residence and outdoor plot; existing bmb.choice.glasshouse.attack in blackmarsh_botanical.yaml; BOTANICAL_CONTRACTS.md bm25c-g1-v1, Identity inventory and Existing actions expressed exactly; additive source-to-slot mapping docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md. Authored addition to supplied Blackmarsh 0814, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 90a8faf7b64b4debdd042da040d324db1f2b61a9f125659ff1f344a0f84fa2ec
+    record: docs/writing/blackmarsh-botanical-authoring-v3.md
+- id: bmb.confirmation.court.attack
+  kind: message
+  text: Attacking starts a fight with the court guardians.
+  context: Neutral narrator confirmation for bmb.choice.court.attack at loc.bmb.court while encounter.bmb.court is unresolved; its two unique members are actor.bmb.court_tree_1 and actor.bmb.court_tree_2. The confirmed ordinary attack choice takes zero exploration rounds and starts this encounter once through its sole declared start, followed by normal deployment and Initiative. The wording adds no method or sample knowledge, control operation, reward, actor revival or option; resolved scenes offer no new fight.
+  source: Reviewed BOTANICAL.md bm25d-text-v2, Cottage remains and root court; existing bmb.choice.court.attack in blackmarsh_botanical.yaml; BOTANICAL_CONTRACTS.md bm25c-g1-v1, Identity inventory and Existing actions expressed exactly; additive source-to-slot mapping docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md. Authored addition to supplied Blackmarsh 0814, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 24d80ffe3b43c3dcaed6f3b6257a424b3cc948eebf56986a405741a54e48055e
+    record: docs/writing/blackmarsh-botanical-authoring-v3.md
+- id: bmb.confirmation.annex.attack
+  kind: message
+  text: Attacking starts a fight with the reserve guardians.
+  context: Neutral narrator confirmation for bmb.choice.annex.attack at loc.bmb.annex after the actual reserve disclosure and admission, while encounter.bmb.annex is unresolved; its two unique members are actor.bmb.annex_tree_1 and actor.bmb.annex_tree_2. The confirmed ordinary attack choice takes zero exploration rounds and starts this distinct encounter once through its sole declared start, followed by normal deployment and Initiative. No early disclosure, core actor replay, outlet work, reward or option is added; resolved scenes offer no new fight.
+  source: Reviewed BOTANICAL.md bm25d-text-v2, One-time reserve intervention; existing bmb.choice.annex.attack in blackmarsh_botanical.yaml; BOTANICAL_CONTRACTS.md bm25c-g1-v1, Identity inventory and Existing actions expressed exactly; additive source-to-slot mapping docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md. Authored addition to supplied Blackmarsh 0814, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5432ee849f8baabf91e27f84bed44738d8a1aa3f35bde800934d491a0ce4281a
+    record: docs/writing/blackmarsh-botanical-authoring-v3.md

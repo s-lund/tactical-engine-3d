@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "adventure": "blackmarsh_vasan",
+  "scope": "Vasan Succession & Coastal Conflict (Slice 1: 2411/1515/2707/2706/2015/1406 + Slice 2: 2505/2509/2704)",
+  "strict_locks": {
+    "canonical_taldane_name": "Castle Taldane",
+    "canonical_gamla_source_key": "blackmarsh.hex.2509",
+    "rumor_08_canonical_truth": "true",
+    "no_forced_succession_winner": true,
+    "no_ship_to_ship_naval_combat": true,
+    "no_giant_army_spawns": true,
+    "yngvar_cr": "9",
+    "ragnar_cr": "7",
+    "egil_cr": "6",
+    "giant_crab_hd": "3d8"
+  },
+  "xp_budget": {
+    "slice1_ysby_briefing": 6000,
+    "slice1_tavis_briefing": 8000,
+    "slice1_kostbera_omens": 8000,
+    "slice1_crab_shoals": 14000,
+    "slice1_supply_cove": 16000,
+    "slice1_egil_vanguard": 12000,
+    "slice1_egil_command": 16000,
+    "slice1_total": 80000,
+    "slice2_signet_inquiry": 14000,
+    "slice2_taldane_audience": 16000,
+    "slice2_daretop_crisis": 26000,
+    "slice2_gamla_reckoning": 32000,
+    "slice2_succession_settlement": 32000,
+    "slice2_total": 120000,
+    "combined_l6_to_l10_total": 200000
+  },
+  "expectations": [
+    {
+      "id": "exp.bmv.01_trigger_on_hook_clocks_remain_dormant_until_discovered",
+      "description": "Both clock.bm.1406.sunrise_raid and clock.bm.2704.daretop_succession stay dormant across arbitrary travel/rest rounds until triggered by an authored discovery hook (Tavis/Kostbera/2015 or Daretop visit)."
+    },
+    {
+      "id": "exp.bmv.02_2015_sabotage_weakens_1406_and_extends_sunrise_clock",
+      "description": "Breaking or sabotaging 2015 Vasan Supply Guards via combat, stealth sabotage, or bluff shares once-only reward.bmv.supply_cove (16,000 XP), advances force.bm.1406.egil_fleet stage 1, strips Egil's opening frenzy, and extends clock.bm.1406.sunrise_raid."
+    },
+    {
+      "id": "exp.bmv.03_1406_fail_forward_and_noncombat_parity",
+      "description": "1406 resolves via bounded vanguard + Egil command (combat, non-lethal holmgang yield at <=25% HP, or sabotaged truce) for 80,000 total Slice 1 party XP, while clock expiry triggers fail-forward sunrise_raid_executed without blocking Slice 2."
+    },
+    {
+      "id": "exp.bmv.04_tavis_and_kostbera_provide_no_cleric_and_supply_counterplay",
+      "description": "Kostbera trades 2 rations or 20 gp for concrete omens; Tavis provides paid restoration (40 gp) and class-validated scrolls; 2706 Giant-Crab Shoals supports both combat and non-lethal Athletics sport plus once-only crab_wreck cache."
+    },
+    {
+      "id": "exp.bmv.05_optional_0913_signet_ring_sobers_and_rallies_ragnar",
+      "description": "Inquiring and redeeming Ragnar's lost signet ring via the additive 0913 jeweler hook awards item.bmv.ragnar_signet_ring, and delivering it at Castle Taldane sets ragnar_sober=True and clears ragnar_drunken_stupor while keeping all succession routes playable without it."
+    },
+    {
+      "id": "exp.bmv.06_daretop_kalfvald_and_hamdir_shift_power_balance",
+      "description": "Stabilizing aging Chief Kalfvald pledges Daretop grain to Taldane, whereas unattended Daretop clock expiry kills Kalfvald or backing Hamdir flips Daretop grain away from Ragnar; duel_hamdir supports holmgang yield."
+    },
+    {
+      "id": "exp.bmv.07_four_durable_succession_outcomes_without_forced_winner",
+      "description": "Slice 2 Thingstead settlement deterministically commits ragnar_retained, yngvar_ascendant, daretop_accord, or contested_standoff while enforcing consistency with persistent NPC alive/dead and grain states, totaling 200,000 combined L6->L10 party XP."
+    },
+    {
+      "id": "exp.bmv.08_schema13_k1_k3_round_trip_and_atomic_refusals",
+      "description": "Both Slice 1 and Slice 2 export/import lossless Schema-13 K1/K3 payloads and Slice 1->Slice 2 snapshots without double-paying rewards, mutating state on invalid choices/insufficient gold, or leaking Rumor 08 truth violations."
+    }
+  ]
+}

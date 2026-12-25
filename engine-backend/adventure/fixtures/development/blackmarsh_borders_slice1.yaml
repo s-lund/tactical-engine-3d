@@ -1,0 +1,183 @@
+schema_version: 1
+profile: borders-slice1-dev-v1
+id: blackmarsh_borders_slice1
+campaign: blackmarsh
+package_version: 1
+optional_entry: true
+entry_level_band: [5, 7]
+text_catalog: blackmarsh_borders
+title: {text_id: bmb1.title}
+
+sites:
+  - id: site.bmb1.fishing_island
+    source_key: blackmarsh.hex.0912
+    hex: "0912"
+    fortified_rest: true
+  - id: site.bmb1.inuacus
+    source_key: blackmarsh.hex.1113
+    hex: "1113"
+    fortified_rest: true
+  - id: site.bmb1.blackoak
+    source_key: blackmarsh.hex.0407
+    hex: "0407"
+    fortified_rest: true
+  - id: site.bmb1.caravan
+    source_key: blackmarsh.hex.0702
+    hex: "0702"
+    fortified_rest: false
+
+locations:
+  - id: loc.bm.harbor
+    site: site.bmb1.fishing_island
+    name: {text_id: bmb1.title}
+    description: {text_id: bmb1.fishing_dock.description}
+    fortified: true
+    local_exits: []
+  - id: loc.bmb1.fishing_dock
+    site: site.bmb1.fishing_island
+    name: {text_id: bmb1.name.fishing_dock}
+    description: {text_id: bmb1.fishing_dock.description}
+    fortified: true
+    local_exits: [loc.bmb1.signal_tower]
+  - id: loc.bmb1.signal_tower
+    site: site.bmb1.fishing_island
+    name: {text_id: bmb1.name.signal_tower}
+    description: {text_id: bmb1.signal_tower.description}
+    relayed_description: {text_id: bmb1.signal_tower.relayed}
+    fortified: false
+    local_exits: [loc.bmb1.fishing_dock]
+  - id: loc.bmb1.inuacus_gate
+    site: site.bmb1.inuacus
+    name: {text_id: bmb1.name.inuacus_gate}
+    description: {text_id: bmb1.inuacus_gate.description}
+    fortified: true
+    local_exits: [loc.bmb1.inuacus_hall]
+  - id: loc.bmb1.inuacus_hall
+    site: site.bmb1.inuacus
+    name: {text_id: bmb1.name.inuacus_hall}
+    description: {text_id: bmb1.inuacus_hall.description}
+    fortified: true
+    local_exits: [loc.bmb1.inuacus_gate]
+  - id: loc.bmb1.blackoak_gate
+    site: site.bmb1.blackoak
+    name: {text_id: bmb1.name.blackoak_gate}
+    description: {text_id: bmb1.blackoak_gate.description}
+    fortified: true
+    local_exits: [loc.bmb1.blackoak_hall, loc.bmb1.blackoak_stores]
+  - id: loc.bmb1.blackoak_hall
+    site: site.bmb1.blackoak
+    name: {text_id: bmb1.name.blackoak_hall}
+    description: {text_id: bmb1.blackoak_hall.description}
+    fortified: true
+    local_exits: [loc.bmb1.blackoak_gate]
+  - id: loc.bmb1.blackoak_stores
+    site: site.bmb1.blackoak
+    name: {text_id: bmb1.name.blackoak_stores}
+    description: {text_id: bmb1.blackoak_stores.description}
+    fortified: true
+    local_exits: [loc.bmb1.blackoak_gate]
+  - id: loc.bmb1.caravan_ridge
+    site: site.bmb1.caravan
+    name: {text_id: bmb1.name.caravan_ridge}
+    description: {text_id: bmb1.caravan_ridge.description}
+    fortified: false
+    local_exits: [loc.bmb1.caravan_wagons]
+  - id: loc.bmb1.caravan_wagons
+    site: site.bmb1.caravan
+    name: {text_id: bmb1.name.caravan_wagons}
+    description: {text_id: bmb1.caravan_wagons.description}
+    cleared_description: {text_id: bmb1.caravan_wagons.cleared}
+    fortified: false
+    local_exits: [loc.bmb1.caravan_ridge, loc.bmb1.caravan_hollow]
+  - id: loc.bmb1.caravan_hollow
+    site: site.bmb1.caravan
+    name: {text_id: bmb1.name.caravan_hollow}
+    description: {text_id: bmb1.caravan_hollow.description}
+    cleared_description: {text_id: bmb1.caravan_hollow.cleared}
+    fortified: false
+    local_exits: [loc.bmb1.caravan_wagons]
+
+travel_legs:
+  - leg.bm.0913_to_0912
+  - leg.bm.0913_to_1113
+  - leg.bm.0913_to_0407
+  - leg.bm.0407_to_0702
+
+encounters:
+  - id: encounter.bmb1.troll_wagon_pack
+    location: loc.bmb1.caravan_wagons
+    reward_event: reward.bmb1.troll_wagon_pack
+    xp_combat: 3600
+    combatants:
+      - {actor: actor.bmb1.troll_wagon_1, srd_ref: Troll, recoverable_gear: []}
+      - {actor: actor.bmb1.troll_wagon_2, srd_ref: Troll, recoverable_gear: []}
+  - id: encounter.bmb1.troll_prowlers
+    location: loc.bmb1.caravan_hollow
+    reward_event: reward.bmb1.troll_prowlers
+    xp_combat: 3600
+    combatants:
+      - {actor: actor.bmb1.troll_prowler_1, srd_ref: Troll, recoverable_gear: []}
+      - {actor: actor.bmb1.troll_prowler_2, srd_ref: Troll, recoverable_gear: []}
+  - id: encounter.bmb1.troll_carrion_pair
+    location: loc.bmb1.caravan_hollow
+    reward_event: reward.bmb1.troll_carrion_pair
+    xp_combat: 3600
+    xp_driven_off: 2400
+    combatants:
+      - {actor: actor.bmb1.troll_carrion_1, srd_ref: Troll, recoverable_gear: []}
+      - {actor: actor.bmb1.troll_carrion_2, srd_ref: Troll, recoverable_gear: []}
+  - id: encounter.bmb1.shore_scouts
+    location: loc.bmb1.signal_tower
+    reward_event: reward.bmb1.shore_scouts
+    xp_combat: 950
+    xp_deterred: 950
+    combatants:
+      - {actor: actor.bmb1.raider_vet, srd_ref: Warrior Veteran, recoverable_gear: [splint, greatsword, heavy_crossbow]}
+      - {actor: actor.bmb1.raider_scout_1, srd_ref: Scout, recoverable_gear: [leather, longbow, shortsword]}
+      - {actor: actor.bmb1.raider_scout_2, srd_ref: Scout, recoverable_gear: [leather, longbow, shortsword]}
+      - {actor: actor.bmb1.raider_bandit_1, srd_ref: Bandit, recoverable_gear: [leather, scimitar, light_crossbow]}
+      - {actor: actor.bmb1.raider_bandit_2, srd_ref: Bandit, recoverable_gear: [leather, scimitar, light_crossbow]}
+
+caches:
+  - id: cache.bmb1.caravan_strongbox
+    location: loc.bmb1.caravan_wagons
+    perception_dc: 14
+    found_message: {text_id: bmb1.cache.strongbox_found}
+    gear_pool: [breastplate, longbow, alchemists_fire, oil_flask]
+
+documents:
+  - id: doc.bmb1.inuacus_muster
+    location: loc.bmb1.inuacus_gate
+    text: {text_id: bmb1.document.inuacus_muster}
+  - id: doc.bmb1.muncaester_ledger
+    location: loc.bmb1.caravan_wagons
+    text: {text_id: bmb1.document.muncaester_ledger}
+
+doran_store:
+  faction_id: faction.bm.rangers
+  location: loc.bmb1.blackoak_stores
+  offers:
+    - {id: offer.rations_3d, item: trail_rations_3d, rations_days: 3, water_days: 3, base_gp: 10}
+    - {id: offer.oil_flask, item: oil_flask, rations_days: 0, water_days: 0, base_gp: 2}
+    - {id: offer.alchemists_fire, item: alchemists_fire, rations_days: 0, water_days: 0, base_gp: 50}
+    - {id: offer.torch_bundle, item: torch_bundle, rations_days: 0, water_days: 0, base_gp: 1}
+
+rewards:
+  reward.bmb1.caravan_settlement:
+    full: {xp: 3200, gp: 180, rangers_delta: 25}
+    driven_off: {xp: 2400, gp: 130, rangers_delta: 15}
+    partial: {xp: 1400, gp: 75, rangers_delta: 10}
+  reward.bmb1.signal_settlement:
+    secured: {xp: 2250, gp: 120, greywood_delta: 15, inuacus_delta: 10}
+    relayed_only: {xp: 1200, gp: 60, greywood_delta: 10, inuacus_delta: 5}
+  reward.bmb1.causari_inquiry:
+    truthful: {xp: 2800, gp: 100, inuacus_delta: 20, greywood_delta: 15, rangers_delta: 10}
+    slanted: {xp: 2000, gp: 80, inuacus_delta: -25, greywood_delta: 5, rangers_delta: -10}
+    omitted: {xp: 1200, gp: 40, inuacus_delta: 5, greywood_delta: 0, rangers_delta: 0}
+
+reward_review:
+  intended_party: "1-4 legal SRD 5.2 heroes at earned Level 5 (tested across quartet and non-Wizard builds)"
+  total_full_route_xp: 20000
+  total_full_route_gp: 400
+  essential_key_guarantee: "item.bmb1.muncaester_ledger sits on reliable non-hidden path after caravan_wagons."
+  enemy_gear_rule: "Only slain humanoid foes yield exact SRD 5.2 gear; deterred foes keep gear; Trolls yield none."

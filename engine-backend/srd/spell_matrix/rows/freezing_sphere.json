@@ -1,0 +1,50 @@
+{
+ "id": "freezing_sphere",
+ "status": "implemented",
+ "owner": "TKT-116",
+ "closeout": "TKT-116",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:freezing_sphere",
+    "registry:l4_l6_area"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat-only in the shipped contract: srd.c5_l4_l6_spells.L4_L6_EXPLORATION_SPELLS lists the 12 exploration consumers and no out-of-combat effect is modelled for this spell. Confirmed at the level 6 closeout (TKT-116)."
+  }
+ },
+ "presentation": {
+  "icon": "freezing_sphere",
+  "asset": "assets/sprites/abilities/icons/freezing_sphere.png"
+ },
+ "persistence": {
+  "kind": "instant",
+  "note": "Selection and spent slots survive the end of the fight and a snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l4_l6_spells.py::test_l6_freezing_sphere_cold_damage_and_water_freeze_restrain",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l6.py::test_a_held_globe_can_be_thrown_on_a_later_turn",
+   "tests/test_spell_closeout_l6.py::test_a_held_globe_explodes_after_one_minute",
+   "tests/test_spell_closeout_l6.py::test_a_held_globe_is_left_behind_once_the_party_moves_on"
+  ],
+  "reload": "tests/test_spell_closeout_l6.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ freezing_sphere_prompt.png and freezing_sphere.png (in combat); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

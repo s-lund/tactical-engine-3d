@@ -1,0 +1,55 @@
+{
+ "id": "flesh_to_stone",
+ "status": "implemented",
+ "owner": "TKT-101",
+ "closeout": "TKT-116",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "attr:game_spells_l4_l6.flesh_to_stone:resolve_flesh_to_stone",
+    "attr:game_spells_l4_l6.flesh_to_stone:on_turn_start",
+    "attr:game_spells_l4_l6.flesh_to_stone:on_turn_end",
+    "attr:game_spells_l4_l6.flesh_to_stone:on_end_concentration"
+   ]
+  },
+  "exploration": {
+   "status": "restricted",
+   "reason": "Combat-targeted transmutation spell; permanent Petrified persists across WorldSnapshot reload and is cleared by Greater Restoration.",
+   "srd": "Spell Descriptions -> Flesh to Stone, rules/SRD_CC_v5.2.pdf, p. 133"
+  }
+ },
+ "presentation": {
+  "icon": "flesh_to_stone",
+  "asset": "assets/sprites/abilities/icons/flesh_to_stone.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Full-duration permanent Petrified persists in unit.status_sources (flesh_to_stone_permanent) across WorldSnapshot save/reload until cleared by Greater Restoration."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_flesh_to_stone.py::test_auto_discovery_spec_and_matrix_structure",
+   "tests/test_c5_flesh_to_stone.py::test_initial_save_success_speed_zero_and_construct_auto_success",
+   "tests/test_c5_flesh_to_stone.py::test_three_non_consecutive_successes_end_spell_and_early_concentration_break",
+   "tests/test_c5_flesh_to_stone.py::test_three_failures_petrify_and_full_duration_persists_until_greater_restoration",
+   "tests/test_c5_flesh_to_stone.py::test_slot_cost_range_rejection_and_combat_registry_parity",
+   "tests/test_c5_flesh_to_stone.py::test_sight_and_concealment_gating_rejects_blinded_and_unrevealed_concealed_targets",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload"
+  ],
+  "reload": "tests/test_c5_flesh_to_stone.py::test_three_failures_petrify_and_full_duration_persists_until_greater_restoration",
+  "playwright": "Playwright live check (2026-12-21, 1366x768, 0 errors): 256x256 icon verified in Spells tray (docs/visual/l6-spells/l6_hud_combat.png) and live CastAction outcome inspected (docs/visual/l6-spells/flesh_to_stone_outcome.png: C badge, spell icons on caster and target, 10-round Concentration card, CON save log). TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ flesh_to_stone_prompt.png and flesh_to_stone.png (in combat); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

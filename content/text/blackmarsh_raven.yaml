@@ -1,0 +1,1486 @@
+schema_version: 1
+id: blackmarsh_raven
+source_locale: en
+speakers:
+- id: actor.bmr.bedewald
+  role: character
+  characterization: Bedewald the Atheling rules Wessex Keep (1602) beside his fifteen-year-old
+    son Eadric. Terse, practical border lord focused on coastal defense and fire gear
+    preparation; distinguishes Raven raiders cleanly from Greywood elves.
+  voice:
+    register: Plain, steady, and salt-weathered.
+    cadence: Short military clauses; states costs, headcounts, and plain warnings
+      first.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmr.rinisar
+  role: character
+  characterization: Rinisar Anothil commands the fifteen-elf hunting camp at 1905
+    driving the coastal hydra south. Supremacist Raven officer who views human frontier
+    homesteads as brush fit to burn.
+  voice:
+    register: Cold, clipped, and disdainful.
+    cadence: Dismissive injunctions paired with sharp hunting terms.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmr.kinkaris
+  role: character
+  characterization: Kinkaris rules the Tribute Place at 2109. Uses a Lawful Raven
+    Tribute Collector commission at the gate while skimming Chaotic extortion wealth
+    inside. Cowardly once exposed.
+  voice:
+    register: Stolen legal pomposity shifting to coarse extortion.
+    cadence: Boasting decrees at the threshold; clipped, self-serving bargains when
+      cornered.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmr.bateater_elder
+  role: character
+  characterization: Elder Grak speaks for the 105 Bateater orcs at 1911. Weary of
+    bleeding clan herds and spearheads to feed Raven ravines without protection.
+  voice:
+    register: Gravelled, cautious, and mercenary.
+    cadence: Measures every promise against livestock, iron, and risk.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmr.suduk
+  role: character
+  characterization: King Suduk (Ftr 8) rules the 243 Bloodcrusher orcs at 2207. Fierce
+    tribal sovereign who despises Kinkaris and resents annual Raven tribute.
+  voice:
+    register: Heavy, proud, and direct.
+    cadence: Blunt war-council declarations that demand hard proof on the stone.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmr.gmung
+  role: character
+  characterization: Shaman G'mung (Mu6) counsels King Suduk at 2207. Calculating spellcaster
+    who reads Raven weaknesses and keeps tribal blood priced high.
+  voice:
+    register: Quiet, iron-cold, and methodical.
+    cadence: Two-part verdicts pairing risk with leverage.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmr.tarn
+  role: character
+  characterization: Tarn speaks for the two hundred mostly-orc captives inside the
+    1807 Raven stockades. Pragmatic smith attuned to shift bells and gate locks.
+  voice:
+    register: Low, rapid, and concrete.
+    cadence: Counts locks, hammers, bells, and guard gaps without wasted adjectives.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmr.elana
+  role: character
+  characterization: Autarch Elana (Ftr4/Mu8) nominally heads 158 supremacist elves
+    at 1807 while managing fractious captains. Detached diplomat hiding the Scytheback
+    correspondence.
+  voice:
+    register: Measured, aristocratic, and exhausted.
+    cadence: Precise clauses weighing survival against doomed pride.
+    accents: {}
+    pronunciation: {}
+- id: narrator
+  role: narrator
+  characterization: Observes ground, light, smoke, and cover in plain present tense.
+    Never assigns inner feelings to the party or presents unverified rumors as fact.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: Grounding physical landmark first, then the immediate tactical stake
+      or clue.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmr.name.arc
+  kind: label
+  text: Raven Pressure & Resistance
+  context: Regional campaign title for Blackmarsh 1602-1905-1701-1911-2109-2207-1807.
+  source: docs/adventures/blackmarsh/raven/MANUSCRIPT.md v1; original adaptation of
+    Blackmarsh (CC BY 4.0).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: b71e21f4644e6c9754e8a3e1e3c9a1bd33d865921cd1c6ba4870db42d64b24f0
+- id: bmr.name.site_wessex
+  kind: label
+  text: Wessex Keep
+  context: Coastal Ostrobard garrison hub at hex 1602.
+  source: Blackmarsh_Ver_11.rtf.txt L340-342.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: eca35454ea44663ed96cd8026aafd1804a09a9d54fa1c1f6c1eb6e8aa275cd11
+- id: bmr.name.site_rinisar
+  kind: label
+  text: Rinisar's Camp
+  context: Raven forward hunting camp at hex 1905.
+  source: Blackmarsh_Ver_11.rtf.txt L359-360.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 477b7fd0449314ef67bc9eb059c80cecd66635bd48475eef92ec3e95273a4847
+- id: bmr.name.site_hydra
+  kind: label
+  text: Hydra Tide-Cave
+  context: Coastal monster lair at hex 1701.
+  source: Blackmarsh_Ver_11.rtf.txt L345-346.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: f9eed82bd4c617d8eb6a03d184f753f12dd441317e57ad5a2dc0acc42ecb3daf
+- id: bmr.name.site_bateaters
+  kind: label
+  text: Bateater Caves
+  context: Tributary orc caves at hex 1911.
+  source: Blackmarsh_Ver_11.rtf.txt L361-362.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 2ea2737906c9d385d01e87bc403e9a29f8ddf7238199b29533921cf2a3bec01b
+- id: bmr.name.site_tribute
+  kind: label
+  text: The Tribute Place
+  context: Cairn outpost held by Kinkaris at hex 2109.
+  source: Blackmarsh_Ver_11.rtf.txt L371-373.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: b19bac917bfc7a0f59ff8bd2e6e2a269b26fedc9ee553d10b3ff594bc21dc3a2
+- id: bmr.name.site_bloodcrushers
+  kind: label
+  text: Bloodcrusher Caves
+  context: King Suduk's hill fortress at hex 2207.
+  source: Blackmarsh_Ver_11.rtf.txt L380-381.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: e7ffe0af1647d7ec7d17d8a6bae0f00237390364edba83ba8519b3b8a6890026
+- id: bmr.name.site_taldane
+  kind: label
+  text: Eastern Granite Spur
+  context: Adjacent hill overlook at hex 2306.
+  source: Blackmarsh_Ver_11.rtf.txt L382-383.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: c8b3f9bfdd4250674ccc851d63c2fb2e856772338ba0cb9fe4b80a5c3133c0b6
+- id: bmr.name.site_raven_hq
+  kind: label
+  text: Brotherhood of the Raven
+  context: Ravine headquarters of 158 supremacist elves and 200 captives at hex 1807.
+  source: Blackmarsh_Ver_11.rtf.txt L351-354.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 3b81b947460d9af4eb762fb35dc633e7a68bdf9e092454a023178423cd5ab2cb
+- id: bmr.name.harbor_origin
+  kind: label
+  text: Castle Blackmarsh Harbor
+  context: Regional charter departure dock at hex 0913.
+  source: Blackmarsh_Ver_11.rtf.txt L0913; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: d85896e11ea55f300eee1b9d4a8227582a616e49529d0fea8ba8629568c3dc88
+- id: bmr.name.wessex_keep
+  kind: label
+  text: Wessex Keep Yard
+  context: Safe courtyard, quartermaster counter, and longship dock at 1602.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 78d110dda0a0d025d7d49c6f7afc62d2325c8c31d036461ccb747ab6aba25e63
+- id: bmr.name.rinisar_ridge
+  kind: label
+  text: Pine Ridge Overlook
+  context: Safe exterior reconnaissance ridge above 1905 camp.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 277f3a665ff18dee8b9ec846e4966c16b2188d368b28dc446d9b6dbe77b2cf5f
+- id: bmr.name.rinisar_camp
+  kind: label
+  text: Rinisar's Hunting Camp
+  context: Clearing holding braziers, musk-pots, and command tent at 1905.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 1fe87163628b758a9bb480cee1cd0e61286c4426b70b24660e3ecd84c6263557
+- id: bmr.name.hydra_approach
+  kind: label
+  text: Stony Shelf Above 1701
+  context: Exterior rocky bluff mouth and safe withdrawal ledge at 1701.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: e1c81d9e5ed93982f0ecaab4586b64d96762a09abd00cc69eb1c84a13611e98a
+- id: bmr.name.hydra_cave
+  kind: label
+  text: Hydra Tide-Cave
+  context: Subterranean sea-pool lair at 1701.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: f239f9df5eb4660a016f45c5d47bf1ec17e79656b41e44963022f1826d613dad
+- id: bmr.name.bateater_hollow
+  kind: label
+  text: Bateater Cave Mouth
+  context: Outer cleft leading to 105 Bateater orcs at 1911.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 22966fd8a8867ec7565f660606269db89529ed1ace5237b28042819f7392f321
+- id: bmr.name.tribute_gate
+  kind: label
+  text: Tribute Cairn Gate
+  context: Exterior gatehouse of heaped stones at 2109.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: b0efbc616663542cf29b3aeba1607baa5592ae961f5967ede5fb3f226b8fd78c
+- id: bmr.name.tribute_hall
+  kind: label
+  text: Tribute Counting-House
+  context: Interior stone hall and vault desk at 2109.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: b983bbd7a0905ad7390c45afa50839e91dd73166d878fc3cebf220a66f203aa4
+- id: bmr.name.bloodcrusher_ledge
+  kind: label
+  text: Bloodcrusher War-Ledge
+  context: Outer council steps before King Suduk's caves at 2207.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 9aa7b1a24923b15b52bde5da0331a64c9a0f1d79c14f42f1fe7896c7561cf772
+- id: bmr.name.taldane_ridge
+  kind: label
+  text: Encircled Granite Spur
+  context: High rock spur overlooking the 2306 Taldane skirmish.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 61fc8f9e31da21403a61061afaf201bf6bb2e7a7aced2ad520ca9b90a6f1d85c
+- id: bmr.name.raven_ravines
+  kind: label
+  text: Raven Ravine Blinds
+  context: Exterior forest gorge outside 1807 headquarters.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 6cf29bab8ec42344c1d0ef1aa5f162ed4430b96533e76707b6139396255bd495
+- id: bmr.name.raven_stockade
+  kind: label
+  text: Timber Slave-Stockade
+  context: Captive compound inside 1807 holding 200 mostly-orc prisoners.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 74e3a02456495a67123bd5e0d811d45819e1a617908c92b7141f23c70e616a76
+- id: bmr.name.elana_sanctum
+  kind: label
+  text: Autarch's Ravine Hall
+  context: Inner command hall of Autarch Elana at 1807.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: c0e331a8aad51bc42f284fb9a378a6bfbb16f67c204b5967e73393f3bc7f1a53
+- id: bmr.quest.hydra_crisis.title
+  kind: label
+  text: The Hydra Crisis
+  context: Slice 1 quest title at Wessex Keep.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: f84e0e64a6c2010949825498d31cf1c797317a34f8425cffe8f8a60607a0915e
+- id: bmr.quest.hydra_crisis.summary
+  kind: label
+  text: Break Rinisar's 1905 hunting camp and stop the 1701 coastal hydra.
+  context: Quest journal objective summary for Slice 1.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 869b770b7773424752d7129d92789853dc0a3754d7d6e546eca4d04fe948045d
+- id: bmr.quest.rinisar_dispatch.title
+  kind: label
+  text: Rinisar's Drive Dispatch
+  context: Slice 1 evidence delivery quest title.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 8769f67800610f733300737205b60588e17b0f0519e770b60882c5e8bc445521
+- id: bmr.quest.rinisar_dispatch.summary
+  kind: label
+  text: Return Rinisar's captured hydra-drive orders to Bedewald at 1602.
+  context: Quest journal objective summary for dispatch delivery.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: d51b96be5836a3a33edc2ad010640c84d9c07550e742b616efdfb473680d3adc
+- id: bmr.quest.raven_resistance.title
+  kind: label
+  text: Break the Raven Yoke
+  context: Slice 2 regional resistance quest title.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 665f8802e39ae47e5ba87caeae60d46ccf26b8e8946d812c711b83ee2bdb7c73
+- id: bmr.quest.raven_resistance.summary
+  kind: label
+  text: Sever orc tribute, raise the 1807 captives, and break Autarch Elana's hold.
+  context: Quest journal objective summary for Slice 2.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 171b8b5a998b95081a8fffeadc62a108963e5c0b15ff46e262c85c634be465e4
+- id: bmr.quest.scytheback_intel.title
+  kind: label
+  text: The Scytheback Cipher
+  context: Slice 2 intelligence delivery quest title.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 4b72a60c81f2dd4825f1f5f7787b6d1c3169e073bfe2849337c21163243792fe
+- id: bmr.quest.scytheback_intel.summary
+  kind: label
+  text: Carry the Brotherhood's 2105 alliance cipher safely to Ostrobard command.
+  context: Quest journal objective summary for Scytheback intelligence.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 699952d178114104ea0f00c53621f0ccf7e16396e9b2b342be20ce67d09476ba
+- id: bmr.harbor_origin.description
+  kind: narration
+  speaker: narrator
+  text: Cold chop hammers Castle Blackmarsh's outer jetty beside stacked herring barrels.
+    Wessex Keep's two-oared charter skiff waits clear of the Greywood court pier,
+    pitching east toward Ostrobard shingle and scrub-pine headlands.
+  context: Entry dock before sailing to 1602 Wessex Keep.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: bee7bd0d2db3a12de83c10dc3d07b26a2a04d06d052d061c697ca53e80c6388e
+- id: bmr.wessex_keep.description
+  kind: narration
+  speaker: narrator
+  text: Peat-smoke and tar drift across the timber palisade above Wessex Keep's twin
+    longships. Fifty Ostrobard spears guard the gate beside stacked pitch barrels,
+    oil crates, and Bedewald the Atheling's weathered chart table.
+  context: Active entry hub at 1602 before Slice 1 settles.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L340-342.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 42dc1b130b2f087210729fd71224e748fd044b668535cfaedae70973f43b86f7
+- id: bmr.wessex_keep.cleared
+  kind: narration
+  speaker: narrator
+  text: Sentries still sweep the chalk dunes above Wessex Keep, yet farmers unload
+    salted mutton along the longship quay without watching the north headland. Eadric
+    checks the eastern dispatch chest beside Bedewald's fire-iron map.
+  context: Wessex Keep description after Hydra Crisis settles full.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: ac3a4463643ce2f99f10635a2216678cfd53f54b8ca6e2a5b132499b1efd8449
+- id: bmr.rinisar_ridge.description
+  kind: narration
+  speaker: narrator
+  text: Wind-bent pines screen a shelf overlooking Rinisar's ravine camp fifty paces
+    below. Copper herding horns gleam near oiled firewood stacks, while elven pickets
+    pace the narrow goat-path toward the sea-caves.
+  context: Safe exterior reconnaissance ridge above 1905.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: bae213df5b047e312f1caa9ea76a14ad7387cdcf4645ac0781f0c8e1ffe93c12
+- id: bmr.rinisar_camp.guarded
+  kind: narration
+  speaker: narrator
+  text: Black-pennant tents ring three smoldering pitch braziers and uncapped pots
+    of sharp drake-musk. Fifteen Raven elves oil longbows near a trestle table piled
+    with brass horns and parchment route orders.
+  context: 1905 Rinisar's camp while active and unsplit.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L359-360.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 423fa51841d01470352560cebf8d6a0026a558ce90c080cceabb0b5beda5f8a1
+- id: bmr.rinisar_camp.split
+  kind: narration
+  speaker: narrator
+  text: Thick smoke pours from kicked-over braziers while half the Raven pickets crash
+    blindly down the false ravine trail. Near the command tent, Rinisar Anothil shouts
+    sharp elvish orders to his remaining guard.
+  context: 1905 camp after lure sabotage splits the garrison.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: df70c5debdd55a1719651dd297686f44665982087defa62d06333953faf3b13c
+- id: bmr.rinisar_camp.cleared
+  kind: narration
+  speaker: narrator
+  text: Crushed bronze horns and spilled pitch lie cold inside the trampled pine needle
+    ring. Only scattered bowstrings, kicked tent pegs, and tracks pulling northeast
+    toward the deep ravines remain across the clearing.
+  context: 1905 camp after defeat or sabotage rout.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 333271a49c4691969b40a5b4cfa2c1871487aaaac8ccc1a36071bece42a1443a
+- id: bmr.hydra_approach.description
+  kind: narration
+  speaker: narrator
+  text: Salt spray crusts a jagged shelf above the dark basalt tide-arch. Yard-wide
+    webbed claw-grooves score wet gravel beside charred driftwood, and a low path
+    behind tilted boulders offers clear retreat toward the pines.
+  context: Exterior scouting shelf and safe 1-round retreat boundary at 1701.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 44ccdcbf40759dc1ed914e759fc938c211d91f55dd9195237ca0ae411b7eeccc
+- id: bmr.hydra_cave.guarded
+  kind: narration
+  speaker: narrator
+  text: Sea-swell echoes under a cracked basalt dome waist-deep in black tidal pools.
+    Heavy scales grate across submerged shingle as multiple long-necked heads weave
+    through damp kelp shadows, tasting the air with split tongues.
+  context: 1701 interior Hydra lair before resolution.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L345-346.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: e31bb2719c4336d056f3b6db0d51be731f7252a54a4fd1d050c552ffb6bcf250
+- id: bmr.hydra_cave.cleared
+  kind: narration
+  speaker: narrator
+  text: Blackwater laps quietly around severed necks and oil-scoured basalt ledges.
+    Torn Ostrobard packs wedged above the high-tide mark gleam coldly beside splintered
+    oak oars carried in on earlier floods.
+  context: 1701 interior lair after Hydra is slain.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: e91ecf65b173c1ccb2de138420b88332ff435a2fb327eb00a44b2d526cc41e8f
+- id: bmr.hydra_cave.sealed
+  kind: narration
+  speaker: narrator
+  text: Fallen basalt slabs choke the northern sea-arch behind scorched timber wedges
+    and blackened oil pools. Beyond the wedged rubble, surf booms hollowly against
+    stone that no multi-necked beast can slip through.
+  context: 1701 interior mouth after Fire-assisted chimney seal.
+  source: MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 55b1c0c8e44c12a7d541583f097b7996d351bfce1b7ce414141bc4f37a23d34b
+- id: bmr.bateater_hollow.guarded
+  kind: narration
+  speaker: narrator
+  text: Smoked hide curtains hang across wide chalk fissures smelling of woodash and
+    dried mutton. Six armed clan outriders watch the path from stone parapets while
+    dozens of Bateater voices rumble deep inside the caverns.
+  context: 1911 Bateater exterior cave mouth while tribute remains contested.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L361-362.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 75c0e0971b8321836ede5f38238c1d200be03682844897650990b1f594cd04cf
+- id: bmr.bateater_hollow.allied
+  kind: narration
+  speaker: narrator
+  text: Heavy oak wagons stand unhitched inside the Bateater cleft with iron hoops
+    stacked neatly off the axles. Armed lookouts lean on unstrung bows and wave travelers
+    clear down the northern track.
+  context: 1911 Bateater mouth after tribute is halted.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 379333183ca1ed2cae35677f3b2e2b83a2f194fe436dbd111adca8c85195530e
+- id: bmr.tribute_gate.guarded
+  kind: narration
+  speaker: narrator
+  text: Rough fieldstone walls pile like an overgrown burial cairn above rutted wagon
+    mud. Iron-collared Orc guards pace the spiked timber gate beneath a black-winged
+    collector banner nailed clumsily over older tribal skulls.
+  context: 2109 Tribute Place outer gate while Kinkaris commands it.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L371-373.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: fdec58b2ad1d1e17499c7c71b5496266f7fd4f56ace50108a07a807648d4366c
+- id: bmr.tribute_gate.cleared
+  kind: narration
+  speaker: narrator
+  text: The spiked gate hangs crookedly open beside empty grain-weighing scales and
+    broken Raven toll-posts. Wheel ruts show where requisition wagons turned abruptly
+    south before reaching the cairn mound.
+  context: 2109 gate after Kinkaris's control breaks.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 387c7fc315bf997625092c3db3b9d4d59859b023ae0f410da7f9f4b104884785
+- id: bmr.tribute_hall.guarded
+  kind: narration
+  speaker: narrator
+  text: Tallow lamps smoke beside stacked ingots, salt barrels, and chained iron coffers
+    inside the cairn hall. Behind an oak desk scarred by daggers, Kinkaris weighs
+    gold coins beside two locked leather ledger books.
+  context: 2109 interior counting-house while Kinkaris remains.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 563c6f877b94bd8c5af44e29f60c6ef33979e08283732cfc8b5b8dd3c2a888ef
+- id: bmr.tribute_hall.cleared
+  kind: narration
+  speaker: narrator
+  text: Torn toll-slips litter flagstones beside overturned coin trays and cracked
+    wax seals bearing the black Raven wing. An iron strongbox sits tilted near the
+    rear hearthstone with its outer latch sprung.
+  context: 2109 interior hall after resolution.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: ed0ed4d59773795689381f916fdd513fa5c75e99d79a6ccbbe6909b796ae83dc
+- id: bmr.bloodcrusher_ledge.guarded
+  kind: narration
+  speaker: narrator
+  text: Carved shale steps rise past painted shield-poles to the broad war-ledge outside
+    Bloodcrusher caves. Torchlight glints on greataxes as King Suduk and shaman G'mung
+    watch through tight ranks of scarred berserkers.
+  context: 2207 Bloodcrusher war-ledge before alliance or battle.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L380-381.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: c8256df32308a4626abcf3b1a801ac5d56a26a2b274ee6799932a942fb6f6908
+- id: bmr.bloodcrusher_ledge.allied
+  kind: narration
+  speaker: narrator
+  text: Bone horns sound across the lower ridge as Bloodcrusher warbands muster away
+    from Raven trails. King Suduk's shield-bearers stand easy by the cave lintel,
+    pointing straight west toward the ravine passes.
+  context: 2207 ledge after sealing Suduk's anti-Raven alliance.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 1f8cdcda090c264a67a4df4e6040c0ca04c17cc1d74f34c9ae6ef7c43353d55b
+- id: bmr.bloodcrusher_ledge.cleared
+  kind: narration
+  speaker: narrator
+  text: Split shield-poles smolder on the shale steps while surviving Bloodcrusher
+    elders drag wounded champions inside the deep tunnels. No tribute carts or Raven
+    banners cross the ridge pass.
+  context: 2207 ledge after hostile throne battle.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 5b53ff6cb0de4b4cc78bb30e529e960e5eacb40bdc750fdb5c24d7a4ee3357b2
+- id: bmr.taldane_ridge.description
+  kind: narration
+  speaker: narrator
+  text: From a wind-scoured granite spur east of Bloodcrusher lands, tall shields
+    glint where fifteen Taldane berserkers hold a rocky crown against thirty circling
+    Bloodcrusher scouts. Neither side breaks line across the scree.
+  context: Optional regional observation node at hex 2306.
+  source: Blackmarsh_Ver_11.rtf.txt L382-383; MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 87b22e60b2f00e07fef5444bbd015de5222170b36eab4ef48af17dd1f4fe44c9
+- id: bmr.raven_ravines.guarded
+  kind: narration
+  speaker: narrator
+  text: Steep mossy gullies twist beneath black spruce boughs where Raven patrols
+    change watch by silver whistle. Concealed bow-slits command both narrow paths
+    leading deeper toward the captive stockade and Autarch's hall.
+  context: 1807 Raven ravine perimeter before splitting commanders.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L351-354.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: fb2ed02abb2b72b76d62b758d2681175f12e58cb85415510e6de2fe79371f52a
+- id: bmr.raven_ravines.split
+  kind: narration
+  speaker: narrator
+  text: Angry elvish shouting rings down the east gully as Shadow-Wing scouts haul
+    supplies away from Ash-Spear pickets. Unwatched rope-bridges sag across the timber
+    trench behind the distracted patrols.
+  context: 1807 ravines after sparking the rival commander split.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: b5ca70282309539e2bec5b52e8b938a6830fc6f08cd73fb261eece07c2bfaeab
+- id: bmr.raven_ravines.cleared
+  kind: narration
+  speaker: narrator
+  text: Black-winged banners lie rolled beside empty watch-fires in the quiet spruce
+    trench. No whistle answers down the winding passes leading toward the western
+    hills.
+  context: 1807 ravines after HQ is cleared or evacuated.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: cbaeaa7dc59e3885eccb1960557d6d99d797c88ddcabb91667f88e89111facbe
+- id: bmr.raven_stockade.guarded
+  kind: narration
+  speaker: narrator
+  text: Sharpened spruce trunks enclose mud yards packed with charcoal kilns, smithing
+    anvils, and barred dormitories holding two hundred mostly-orc captives. Heavy
+    chains secure the water gate beside a low brass watch-bell.
+  context: 1807 captive compound before Tier 3 uprising completes.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L351-354.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 707a66496e6a17d721981282e6ecca97d12689cb0e2b0c1010cf028e09fc6a84
+- id: bmr.raven_stockade.uprising
+  kind: narration
+  speaker: narrator
+  text: Broken gate-chains clatter underfoot as freed smiths haul sledgehammers and
+    kiln brands across the outer yard, forcing Raven outer patrols off the inner sanctum
+    rim under clouds of furnace smoke.
+  context: 1807 stockade once Slave Revolt reaches Tier 3.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 0783f63413c481af38e1188059b3f8180221ca8ce0abd4477ecd10fdb9beb36c
+- id: bmr.elana_sanctum.guarded
+  kind: narration
+  speaker: narrator
+  text: Carved oak roots brace a cold slate hall hung with ancient supremacist banners
+    and parchment hill-maps. At a silver-inlaid lectern near stacked dispatch chests,
+    Autarch Elana watches the threshold hand near steel and spell-focus.
+  context: 1807 Autarch's inner hall before climax resolution.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L351-354.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 45e3454e87b367a7eb6b44b4b9222ed1a96ffe080830fd0a3625f280d86d7df5
+- id: bmr.elana_sanctum.cleared
+  kind: narration
+  speaker: narrator
+  text: Slate benches sit empty beneath torn Raven banners while cold draft blows
+    through the rear postern into open pine hills. Beside the map table, an unlocked
+    brass cipher tube catches pale daylight.
+  context: 1807 Autarch's hall after Elana's defeat or truce withdrawal.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: e4b35f48dc41bb16a4fc38692c2c7c26e725d4a0e1c195846f68d6cb416e7d20
+- id: bmr.bedewald.offer
+  kind: dialogue
+  speaker: actor.bmr.bedewald
+  delivery:
+    intention: Recruit capable mercenaries to break 1905 camp and stop the 1701 hydra.
+    emotion: resolute
+    intensity: moderate
+    direction: Direct eye contact over coastal map, hand resting cleanly on map weights.
+    addressee: party
+  text: Raven elves under black wings pitched camp at 1905 and mean to drive the 1701
+    tide-hydra across our steadings. Break their camp, stop the beast, and keep fifty
+    Ostrobard spears free for the coast.
+  context: Bedewald offering the Slice 1 Hydra Crisis commission at 1602.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 23b49a691cc23b50d64b77f5e50673fa9e1faa216e08837ba905dfced89c667b
+- id: bmr.bedewald.fire_warning
+  kind: dialogue
+  speaker: actor.bmr.bedewald
+  delivery:
+    intention: Warn mercenaries without fire spells about Hydra regrowth and point
+      them to Wessex supplies.
+    emotion: grave
+    intensity: moderate
+    direction: Point plainly toward stacked pitch crates and alchemical bottles beside
+      the store counter.
+    addressee: party
+  text: Do not march into 1701 with cold iron alone. Hack off a neck and two grow
+    back unless fire sears the stump—take oil flasks, torches, or Wessex alchemist's
+    fire from the quartermaster table.
+  context: Pre-combat SRD Hydra Fire-suppression warning from Bedewald.
+  source: MANUSCRIPT.md v1; X2_BALANCE_REVIEW.md Finding
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 6fa237cee183bafeae7eda1402912bd4b12e53fb3665feadee982fed0e31f074
+- id: bmr.bedewald.greywood_distinction
+  kind: dialogue
+  speaker: actor.bmr.bedewald
+  delivery:
+    intention: Prevent any political blame falling onto Greywood Court or Rangers.
+    emotion: firm
+    intensity: restrained
+    direction: Measured tone, tapping the eastern hill ink-mark separately from western
+      woods.
+    addressee: party
+  text: Never mistake these raiders for Ilvaren's folk in Greywood Court or Sinerian's
+    Rangers. Brotherhood of the Raven hates humans, orcs, and Castle Blackmarsh alike.
+  context: Explicit Greywood vs. Raven distinction line at 1602.
+  source: MANUSCRIPT.md v1; GRILL_DECISIONS.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: bccf01af210ee7f2a01c15e4b8007ef2fa9b7007c12535bf20107c33f29c185b
+- id: bmr.bedewald.dispatch_received
+  kind: dialogue
+  speaker: actor.bmr.bedewald
+  delivery:
+    intention: Verify captured 1905 orders and honor delivery payment.
+    emotion: relieved
+    intensity: moderate
+    direction: Examine Raven wing wax stamp and nod once toward fifteen-year-old Eadric.
+    addressee: party
+  text: Rinisar's seal settles every tavern whisper about those black wings. Eadric
+    will copy these fire-horn routes for the patrols before dawn.
+  context: Bedewald acknowledging delivery of item.bmr.rinisar_dispatch.
+  source: MANUSCRIPT.md v1; rumor.bm.12.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 3ce39c4081570171994be19718ec2c21b88c1b625d5abf117b3da862de90db61
+- id: bmr.bedewald.slice1_partial
+  kind: dialogue
+  speaker: actor.bmr.bedewald
+  delivery:
+    intention: Pay partial bounty honestly while keeping full upgrade open.
+    emotion: practical
+    intensity: restrained
+    direction: Count out silvered pouches onto the ledger and leave space below the
+      mark.
+    addressee: party
+  text: Half the threat is blunted and I will pay half the purse now. Clear the rest
+    of the headland before harvest and the full bounty stays waiting.
+  context: Bedewald settling Slice 1 partial while leaving full upgrade open.
+  source: MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 44785cd1338c4d5a3553bb7d2acdfa5e67c0767c833640f0a432018867d49dfc
+- id: bmr.bedewald.slice1_full
+  kind: dialogue
+  speaker: actor.bmr.bedewald
+  delivery:
+    intention: Close Slice 1 full bounty and gesture toward eastern Raven tribute
+      pressure.
+    emotion: grateful
+    intensity: moderate
+    direction: Unlatch the dispatch box and slide the hill map forward.
+    addressee: party
+  text: Our pastures breathe easy and Wessex Keep's hearth is yours free of charge.
+    Yet Rinisar took orders from 1807—their tribute web still feeds the Brotherhood
+    deeper east.
+  context: Bedewald settling Slice 1 full and introducing Slice 2.
+  source: MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 61b8611a72357b181dbbc63abed18f84dbf0959eb16de2084ac92c931f455445
+- id: bmr.bedewald.slice2_offer
+  kind: dialogue
+  speaker: actor.bmr.bedewald
+  delivery:
+    intention: Brief heroes on 1911/2109/2207 tribute and 1807 captive revolt opportunity.
+    emotion: sober
+    intensity: moderate
+    direction: Trace lines from Bateater and Bloodcrusher caves to Kinkaris's cairn.
+    addressee: party
+  text: Two hundred captives labor inside 1807 while orc tribes bleed tribute under
+    Kinkaris at 2109. Sever their supply line, free the stockades, and break Autarch
+    Elana's hold before she rallies east.
+  context: Bedewald offering Slice 2 resistance contract at 1602.
+  source: MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: e2c93b2a7aa5824d520af7e26e59820769b6a3356290c0e5e14bde1bc8131180
+- id: bmr.bedewald.scytheback_received
+  kind: dialogue
+  speaker: actor.bmr.bedewald
+  delivery:
+    intention: Receive Scytheback cipher as strategic warning without committing guards
+      to 2105.
+    emotion: wary
+    intensity: strong
+    direction: Fold the red-wax parchment inside an iron cylinder at once.
+    addressee: party
+  text: So the red dragon at 2105 merely sharpened elves as disposable shields. Nobody
+    at Wessex Keep rides blind into Scytheback's hills—this cipher goes straight to
+    Castle Blackmarsh by cutter.
+  context: Bedewald receiving item.bmr.scytheback_cipher (2105 background intel only).
+  source: MANUSCRIPT.md v1; GRILL_DECISIONS.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: e76e9c069d92c888d3ba93d12b184d9876d72ed39d1a8d877d1e8243f5f9518a
+- id: bmr.bedewald.slice2_settled
+  kind: dialogue
+  speaker: actor.bmr.bedewald
+  delivery:
+    intention: Settle regional resistance contract cleanly after HQ falls or evacuates.
+    emotion: satisfied
+    intensity: moderate
+    direction: Stand square beside the harbor parapet with Eadric tallying supply
+      crates.
+    addressee: party
+  text: Tribute carts sit burnt, freed smiths walk clear of the ravines, and the Brotherhood's
+    western ring is broken. Take Wessex Keep's gold with our full gratitude.
+  context: Bedewald settling Slice 2 Raven Resistance.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 1a46b8df45ddf8f60ff63b7825ee838e3425079bebb8b993f2cfee7499ff147a
+- id: bmr.rinisar.taunt
+  kind: dialogue
+  speaker: actor.bmr.rinisar
+  delivery:
+    intention: Rally 1905 pickets against approaching mercenaries.
+    emotion: contemptuous
+    intensity: strong
+    direction: Draw sword beside the brazier line and gesture toward the brass horn
+      rack.
+    addressee: party
+  text: Bedewald sends mud-booted hirelings to tread ancient forest trails? Sound
+    the brass horns—smoke and salt teeth will sweep Ostrobard timber back into the
+    sea.
+  context: Rinisar Anothil confronting heroes at 1905.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 81c16ebc499a3851e85913ef26c2ce90cb2c8ce7d6287e9006e62a53ab9cf4ab
+- id: bmr.rinisar.routed
+  kind: dialogue
+  speaker: actor.bmr.rinisar
+  delivery:
+    intention: Order emergency withdrawal toward 1807 after sabotage ruins camp discipline.
+    emotion: furious
+    intensity: strong
+    direction: Kick past soaked musk jars while barking retreating signals.
+    addressee: Raven pickets
+  text: Who flooded the musk-pots and cut the east horn lines? Pull back to 1807 trails
+    now—we yield no more elves to this broken ridge.
+  context: Rinisar retreating after stealth sabotage breaks 1905 camp.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: ac78b17b5533bebfffc2201dc2c75a11ae64de08a293dbc243de59a6d2b2d67b
+- id: bmr.kinkaris.gate_lawful
+  kind: dialogue
+  speaker: actor.bmr.kinkaris
+  delivery:
+    intention: Project strict Lawful authority over the 2109 cairn road.
+    emotion: pompous
+    intensity: moderate
+    direction: Flourish waxed collector parchment behind armored Orc sentries.
+    addressee: party
+  text: Halt beneath the Raven seal. By lawful collector commission of 1807, no wagon
+    crosses the Tribute Place without weight-tallies, coin stamp, and proper escort
+    tribute paid in full.
+  context: Kinkaris's public L371 Lawful collector facade at 2109 gate.
+  source: GRILL_DECISIONS.md Q2; Blackmarsh_Ver_11.rtf.txt L371.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 40d07bfa982c3a05c3315b70273d8b6b9fba69d5b98f8c9b6a436ab47f36c079
+- id: bmr.kinkaris.exposed_chaotic
+  kind: dialogue
+  speaker: actor.bmr.kinkaris
+  delivery:
+    intention: Silence intruders threatening to expose tribute skimming to Suduk or
+      Elana.
+    emotion: enraged
+    intensity: strong
+    direction: Drop the legal scroll, bare heavy cleaver, and bark directly at guards.
+    addressee: party
+  text: Put that red ledger shut! Every iron bar Suduk's boys haul owes me a cut for
+    keeping elvish steel off their backs—cross me here and my guards spill your guts
+    on the cairn.
+  context: Kinkaris's true L372 Chaotic conduct breaking through when confronted with
+    double-ledger.
+  source: GRILL_DECISIONS.md Q2; Blackmarsh_Ver_11.rtf.txt L372.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: f9aea4ad51e08bf0df1d55048f63b7a2436bca8ed658099fff9c8569a9a569aa
+- id: bmr.kinkaris.coward_flee
+  kind: dialogue
+  speaker: actor.bmr.kinkaris
+  delivery:
+    intention: Buy escape north by surrendering pass seal and ledger keys.
+    emotion: panicked
+    intensity: moderate
+    direction: Shove the iron gate-key across the oak table while edging toward rear
+      steps.
+    addressee: party
+  text: Keep your quiet ink—take the pass seal, dump the double-book, and take the
+    yard chest key. Tell Suduk and Elana both that Kinkaris vanished north before
+    winter.
+  context: Kinkaris capitulating under noncombat blackmail at 2109.
+  source: MANUSCRIPT.md v1; GRILL_DECISIONS.md Q2.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: f3f5f954935d8223272e3e957dc7cad664f8c7a635ed736a6605291cb2931caa
+- id: bmr.bateater_elder.parley
+  kind: dialogue
+  speaker: actor.bmr.bateater_elder
+  delivery:
+    intention: State simple proof needed before 1911 Bateaters halt Raven tribute.
+    emotion: wary
+    intensity: restrained
+    direction: Tap a notched ox-goad on limestone ledges above crowded cave mouths.
+    addressee: party
+  text: Hundred and five mouths eat thin porridge while Kinkaris weighs our salt beef
+    for sharp-eared masters at 1807. Show us Raven horns broken or the cairn road
+    cut, and no Bateater cart rolls.
+  context: Elder Grak explaining Bateater stance at 1911.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L361-362.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: c9eeb3f889d44829f9d738a198eee987a0fe21009a2591575ff5a1fa8fe45e3d
+- id: bmr.bateater_elder.halted
+  kind: dialogue
+  speaker: actor.bmr.bateater_elder
+  delivery:
+    intention: Confirm tribute suspension once proof is accepted.
+    emotion: firm
+    intensity: restrained
+    direction: Spit beside an empty salt barrel and wave down tunnel scouts.
+    addressee: Bateater scouts
+  text: Good. Tell our scouts to bar the east tunnel and unyoke every salt sled. Bateaters
+    owe nothing more to wings that cannot hold their own passes.
+  context: Grak confirming 1911 tribute refusal.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: e5b22ccc99902c265d444502a32e033e7742189dee09128b6aaae0aa2083123a
+- id: bmr.suduk.audience
+  kind: dialogue
+  speaker: actor.bmr.suduk
+  delivery:
+    intention: Demand concrete proof of Kinkaris's downfall or treachery before any
+      treaty.
+    emotion: defiant
+    intensity: strong
+    direction: Plant heavy greataxe upright beside shale braziers.
+    addressee: party
+  text: Two hundred forty-three Bloodcrushers sharpen iron while Kinkaris struts on
+    his stone heap taking Raven cuts. Lay hard proof at my boots—skimmed tallies or
+    Kinkaris's head—or draw weapons right here.
+  context: King Suduk greeting party at 2207 War-Ledge.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L380-381.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: fd76fe684bebbf2aedab6f61701234b7bcb43cfd87bbea8b156ed3f7e74a3fb4
+- id: bmr.suduk.pact
+  kind: dialogue
+  speaker: actor.bmr.suduk
+  delivery:
+    intention: Seal Bloodcrusher tribute revolt and pin Raven flank scouts.
+    emotion: triumphant
+    intensity: strong
+    direction: Crush stamped Raven receipt under iron-shod boot and raise war-horn.
+    addressee: party
+  text: Ha! That lying dog skimmed Bloodcrusher ore for three winters. From this hour
+    no wagon passes 2109, and our warbands will keep Raven pickets chasing shadows
+    along every ridge!
+  context: King Suduk sealing the anti-Raven alliance at 2207.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: e7474b00657067844eaa4f993b07f765061b486abb985dd6fd8010e435df2cf9
+- id: bmr.gmung.omens
+  kind: dialogue
+  speaker: actor.bmr.gmung
+  delivery:
+    intention: Advise outsiders to attack 1807's internal cracks rather than its total
+      muster.
+    emotion: calculating
+    intensity: restrained
+    direction: Roll charred willow twigs cleanly between stained fingers.
+    addressee: party
+  text: Steel alone cannot untangle 1807 ravines, strangers. Strike Kinkaris's tallies,
+    break the captive locks inside Elana's stockade, and watch her arrogant captains
+    tear each other apart.
+  context: Shaman G'mung advising leverage before hitting 1807 HQ.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 72cc68525035d4aecf2d5d87ba79f6880261eeb1c57cfc59ca5709a356931884
+- id: bmr.tarn.stockade
+  kind: dialogue
+  speaker: actor.bmr.tarn
+  delivery:
+    intention: Give precise operational steps for raising the 200 stockade prisoners.
+    emotion: urgent
+    intensity: restrained
+    direction: Whisper through plank gaps while gripping a cooled smithing tong.
+    addressee: party
+  text: Two hundred of us hammer pickets by day and count padlock pins by night. Bring
+    pry-iron, snap the overseer chain at change of shift, and rig that brass watch-bell
+    to ring false.
+  context: Captive Tarn whispering Slave Revolt steps inside 1807 stockade.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L351-354.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 7ec028c8684f9a4652525057a70a6ab856437e1ee5068bcf033872829c42c3c3
+- id: bmr.tarn.uprising
+  kind: dialogue
+  speaker: actor.bmr.tarn
+  delivery:
+    intention: Launch coordinated breakout pinning outer Raven elves away from Sanctum.
+    emotion: fierce
+    intensity: strong
+    direction: Swing unlocked water-gate wide as foundry hammers ring on iron shields.
+    addressee: party
+  text: Bell's loose, gates unpinned—every foundry smith has heavy tongs and sledges
+    in hand! Take the Autarch's hall before her line patrols fight clear of our yard!
+  context: Tarn launching Tier 3 slave uprising at 1807.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: b64e83da04cf8e02614d5d7e8eef9e8620a232c5f501b6b408a8e7bdff2fe45d
+- id: bmr.elana.greeting
+  kind: dialogue
+  speaker: actor.bmr.elana
+  delivery:
+    intention: Confront unweakened or defiant intruders in Autarch's slate hall.
+    emotion: cold
+    intensity: moderate
+    direction: Stand still beside carved oak roots as silver runes wake along blade
+      edge.
+    addressee: party
+  text: Two thousand years of Raven lineage do not bargain with tribute breakers and
+    hired blades. Draw steel cleanly, or witness how cleanly ancient magic clears
+    these halls.
+  context: Autarch Elana greeting hostile party inside 1807 sanctum.
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L351-354.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: b152325f61485f8c5f7ff94a0f303cb0f130c5f1ccb57194917e3ed0201d3e56
+- id: bmr.elana.coerced_truce
+  kind: dialogue
+  speaker: actor.bmr.elana
+  delivery:
+    intention: Yield ravaged compound under armistice to salvage surviving faction
+      troops.
+    emotion: weary
+    intensity: restrained
+    direction: Unseal red-waxed cylinder calmly and set it beside the postern latch.
+    addressee: party
+  text: Supply wagons burnt, slaves tearing down our yards, and Shadow-Wing blaming
+    Ash-Spear. Take your two hundred prisoners and our red mountain cipher—we strike
+    camp east before sunrise.
+  context: Autarch Elana yielding to coerced evacuation truce after >=2 levers pulled.
+  source: MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 323a3488b9ba2e17dcbf30a36580354852a996f0c00f186973273a300803aedd
+- id: bmr.doc.rinisar_dispatch
+  kind: document
+  text: Bearing the black Raven wing-stamp of 1807, Rinisar's sealed dispatch lists
+    patrol intervals along the pine ridge, drake-musk mixtures meant to bait the 1701
+    hydra inland, and orders to drive the beast across Wessex Keep farms while avoiding
+    Greywood borders. Margin notes warn recruits to expect no aid from Castle Blackmarsh
+    Elves.
+  context: Recoverable dispatch document at 1905 proving rumor.bm.12 true.
+  source: MANUSCRIPT.md v1; CONTRACTS.md v1; Blackmarsh_Ver_11.rtf.txt L138, L359-360.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: bfa942c849d1392e993119e97fdbdf3a60bc4ea30f7752f16b7403bd337c3dc6
+- id: bmr.doc.kinkaris_double_ledger
+  kind: document
+  text: Bound inside mismatched calfskin, two parallel tallies compare stamped Raven
+    tribute receipts against Kinkaris's private coffers. A third of every Bloodcrusher
+    iron bar and Bateater salt-beef barrel vanishes into hidden mule-packs marked
+    with his personal axe-notch before any wagon rolls toward 1807.
+  context: Confidential evidence recovered at 2109 exposing Kinkaris's skimming.
+  source: MANUSCRIPT.md v1; GRILL_DECISIONS.md Q2.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: ad598875454aaa2416be2288a6e340b59d7503f372f14fec0ef3a9e1cd05f091
+- id: bmr.doc.scytheback_cipher
+  kind: document
+  text: Decoded parchment sealed in red wax warns Autarch Elana that Scytheback at
+    2105 expects the Brotherhood to absorb every western human strike along Blackmarsh
+    ridges without red dragon flight support until coastal patrols lie exhausted.
+    Scytheback names the Raven enclave useful vanguard pawns rather than equal allies.
+  context: Intelligence document recovered at 1807 Sanctum (regional dragon backdrop
+    only).
+  source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L367-370.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: fa3aabb3d37547057ef10bdd320ff574de7a15d299df4422ca31e0199a0c7288
+- id: bmr.act.offer_commission
+  kind: label
+  text: Speak with Bedewald
+  context: Action label to receive commission offer at 1602.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 971dd6dded037f023f2c02d1b316ebc5a5f6b759111a3dbd322b552692d9bc6a
+- id: bmr.act.accept_commission
+  kind: label
+  text: Accept coastal defense charter
+  context: Action label to accept Slice 1 or Slice 2 commission.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: c4d7f4a7e9e870eadf468a32770a2c04dec036d46b206b6ebee8080411976380
+- id: bmr.act.observe_site
+  kind: label
+  text: Scout terrain and tracks
+  context: Reconnaissance action at 1905 Ridge, 1701 Shelf, or 2306 Spur.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 5df6743a1de92d18947f74bf58d210e348a7108bff1d98fbb3b9f9a6a9e15334
+- id: bmr.act.sabotage_lures
+  kind: label
+  text: Sabotage horns and musk-pots
+  context: Stealth/Skill action at 1905 Rinisar's Camp.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 38b878e55753f9736b3a652297617461f656aba99674e133a0bfecf01c0e018c
+- id: bmr.act.fight_hydra
+  kind: label
+  text: Confront the 1701 Hydra
+  context: Engage unmodified SRD Hydra in 1701 Tide-Cave.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 3df36223a40a946063deefbb6c17301781d346629585247a92e20bef01f6b7b8
+- id: bmr.act.seal_hydra_cave
+  kind: label
+  text: Scorch and seal sea-chimney
+  context: Fire-assisted tactical cave-seal alternative at 1701.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: dd665833b6964ec467beb1f0153d1a9cdfc4d06861c3a53e2da4ab477dacda88
+- id: bmr.act.retreat_shelf
+  kind: label
+  text: Withdraw to Stony Shelf
+  context: Guaranteed 1-round retreat from 1701 Hydra Cave.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 4048749ad63718204fc6befceec1c6d5b76948dd124646e1da01ac40c439add4
+- id: bmr.act.parley_bateaters
+  kind: label
+  text: Parley with Elder Grak
+  context: Diplomatic action halting 1911 Bateater tribute.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: de70ad5c2af698e9e6e870e9c6518b41b97bb2cf67c89d91fa0369c99eb067ea
+- id: bmr.act.expose_kinkaris
+  kind: label
+  text: Confront Kinkaris with ledger
+  context: Noncombat blackmail or guard-split confrontation at 2109.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: ffbc057f81515260b5328b7178382e75128b42296687c07f08d5401000ed6a57
+- id: bmr.act.suduk_alliance
+  kind: label
+  text: Forge Bloodcrusher tribute pact
+  context: Diplomatic alliance with King Suduk & G'mung at 2207.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: ce87592b7f838102c57cbbbdf42b021f96b9774941412c3c3d40874b4d55a807
+- id: bmr.act.advance_uprising
+  kind: label
+  text: Aid Tarn's stockade cell
+  context: Advance Slave Revolt Meter inside 1807 Stockade.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: ec7463e2c6593c70b0f2297246d04d6de5590d77d4a98285d76009a3bc15478b
+- id: bmr.act.split_commanders
+  kind: label
+  text: Provoke rival commanders
+  context: Split Shadow-Wing vs. Ash-Spear at 1807 Ravines.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 75fb316dcd8dd5edfb24d07133cec725159794c80e0272f85db8c920fff10473
+- id: bmr.act.coerce_elana_truce
+  kind: label
+  text: Force Autarch withdrawal truce
+  context: Noncombat HQ resolution when >=2 levers are active.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: ed7a33c5c4161d3c7fba6fb6cdea17312aef0f6b5ad9873e00f7280e7211c6cc
+- id: bmr.act.settle_commission
+  kind: label
+  text: Settle contract with Bedewald
+  context: Claim partial or full settlement at 1602.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: afe6d07b724cd47c4522a962a72eab2211a54380943035811b48ef797b66ec79
+- id: bmr.msg.clock_escalated
+  kind: message
+  text: Four days slipped past without breaking 1905—signal smoke rises above the
+    coastal shelf as Rinisar drives the hydra closer to open pastures.
+  context: Notification if hook-triggered 4-day drive clock completes before resolution.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: c3a8f4b1f61c0c6eea11d3d29426ffddf4dd99bb82f2b4bdd538f5924fd35528
+- id: bmr.msg.fire_suppression_note
+  kind: message
+  text: Flame bites the severed neck stump, keeping twin heads from sprouting back
+    out of dark blood.
+  context: Combat presentation confirmation when Fire damage suppresses Hydra regrowth.
+  source: rules/SRD_CC_v5.2.pdf p. 297.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: b11644a0bd5af5883df0165cc03800088e34bf0b7bc46c4b0fc9945fca25cde9
+- id: bmr.ending.slice1_complete
+  kind: ending
+  text: Wessex bells ring steady over quiet salt marshes. With Rinisar's camp broken
+    and the 1701 tide-hydra neutralized, Bedewald's farms stand clear of flame and
+    teeth, while captured dispatches trace Raven tribute chains deeper into the eastern
+    hills.
+  context: Slice 1 Full settlement ending banner.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: baa53bb6bb7dc8b00c9ada18850edb6569b27c00f7ee8c5f52df8668c1430a64
+- id: bmr.ending.slice2_victory
+  kind: ending
+  text: Two hundred former captives stream west along quiet spruce trails as Bloodcrusher
+    horns sound the halt of tribute. Autarch Elana's broken sanctum lies empty, while
+    Raven–Scytheback ciphers ride straight toward Castle Blackmarsh on swift Ostrobard
+    oars.
+  context: Slice 2 combat sanctum victory ending banner.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: de789c9633a8dbd7d7a0d77e4a82f59a03aaa5f49b80f14f20ba805618b6d818
+- id: bmr.ending.slice2_truce
+  kind: ending
+  text: Under smoking stockade torches and shattered tribute tallies, Autarch Elana
+    yields the ravine pass rather than feed three rival wings into slaughter. Freed
+    workers file safely toward Wessex Keep while the red dragon cipher warns the entire
+    coast.
+  context: Slice 2 coerced evacuation truce ending banner.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 2433d24521705d64265a390aa1143b6a40a89273ca195fb7a282d641181522a4
+- id: bmr.ending.slice1_partial
+  kind: ending
+  text: One edge of the coastal threat stands blunted and Bedewald pays half the purse
+    into Wessex coin-bags, yet Raven scouts or coastal jaws still watch the ridge
+    whenever tide falls low.
+  context: Slice 1 partial report settlement banner.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 973ef27cda623f6f70c027f6cb84aa7a51508efb9890d4683b542f15818bd88b
+- id: bmr.ending.ordered_retreat
+  kind: ending
+  text: Disciplined footwork carries the battered company back behind the Stony Shelf
+    boulders before black-water jaws close the exit. Wessex Keep's hearth remains
+    open to re-equip torches, oil, and steel before any second descent.
+  context: Tactical withdrawal ending / notice from 1701 Hydra Cave.
+  source: MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: bdf970efc64ab9d2ec84fa12f1a736e45c6128e7892d87deb7e5f0649d632e15
+- id: bmr.name.shop_wessex
+  kind: label
+  text: Wessex Keep Quartermaster
+  context: Shop name for 1602 coastal garrison supply table.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 5c9c78ca18d30fd5197091f643ab8bbc5019cbcbf59de9851b616bcb2fd85f77
+- id: bmr.wessex_keep.shop_brief
+  kind: narration
+  speaker: narrator
+  text: Oil flasks, pitch torches, flasks of alchemist's fire, and healing draughts
+    sit tallied along the harbor bench beside Wessex supply scales.
+  context: Wessex quartermaster supply counter flavor text at 1602.
+  source: MANUSCRIPT.md v1; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: d2ae09a08ed87b5e83e38ec9dfe43660387cd5006404b245ac74f05861bf7386
+- id: bmr.name.item.rinisar_dispatch
+  kind: label
+  text: Rinisar's Hydra-Drive Dispatch
+  context: Recoverable dispatch document item name at 1905.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 0d5b9705fad019fa5be1a6304813af2fe66caa5ad70403da828bb6a934dacd13
+- id: bmr.name.item.kinkaris_double_ledger
+  kind: label
+  text: Kinkaris's Dual Tribute Ledger
+  context: Confidential extortion evidence book at 2109.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 59a6b142be226ae86c6e26bbc779683f1ebbbfb8d64ce0829da457cf031520a8
+- id: bmr.name.item.scytheback_cipher
+  kind: label
+  text: Raven-Scytheback Alliance Cipher
+  context: Red dragon background intelligence parchment at 1807.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 88fbf7e39a903f1cdf06b67e17fd5294b7ac0d2aecca32ce0ae0c929cb6459de
+- id: bmr.name.cache.hydra_bank
+  kind: label
+  text: Drowned Patrol Pack
+  context: Optional Perception cache name inside 1701 Hydra Cave.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: cf9ec32b01753921a288868e3d189668ffd211c2474bc6f68c2eeac71d77e185
+- id: bmr.name.cache.rinisar_chest
+  kind: label
+  text: Rinisar's Field Coffer
+  context: Optional Perception cache name inside 1905 Camp.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 568ddc8295f263905f706e7f582406f16bdd7dcecd5f9d2a8e839f9a5b8863b3
+- id: bmr.name.cache.tribute_box
+  kind: label
+  text: Skimmed Tribute Strongbox
+  context: Optional Perception cache name inside 2109 Counting-House.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 5ddff837d3552d3b66f83fe11fb22bd02bae613d20cdcf2e180508f0d00f5003
+- id: bmr.name.cache.elana_coffer
+  kind: label
+  text: Autarch's Armory Coffer
+  context: Optional Perception cache name inside 1807 Sanctum.
+  source: CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 75dbb6a25aa047ce59779b4f9469925714b14501e0b94559d5238509d16b8417
+- id: bmr.msg.rumor12_verified
+  kind: message
+  text: Intercepted 1905 orders verify the black-wing tavern warning; Brotherhood
+    ravens truly march against Ostrobard steadings.
+  context: Confirmation message when rumor.bm.12 transitions to verified_true.
+  source: Blackmarsh_Ver_11.rtf.txt L138; CONTRACTS.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 3a9135d035399956f4ced1564888519eacad162d6ac822ffabe057073ceb8952
+- id: bmr.msg.hydra_observed
+  kind: message
+  text: Yard-wide claw grooves and scorched driftwood along the Stony Shelf show a
+    five-headed tide-hydra beneath the dark basalt arch.
+  context: Reconnaissance observation confirmation at 1701 Stony Shelf.
+  source: MANUSCRIPT.md v1; rules/SRD_CC_v5.2.pdf p. 297.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: c0f2996719d687d18c4c0e2517735d6b5b4dcd39f16782882008c120ed5f5eaa
+- id: bmr.msg.taldane_observed
+  kind: message
+  text: Fifteen Taldane berserkers hold the eastern granite crest against thirty circling
+    Bloodcrusher scouts without seeking battle with travelers.
+  context: Optional 2306 eastern hills reconnaissance message.
+  source: Blackmarsh_Ver_11.rtf.txt L382-383; MANUSCRIPT.md v1.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-raven.md
+    digest: 06b34aa2b8e12e2645ac71d6d4b6d98788bce155cad7a0b5cc57dcb100bc78f9

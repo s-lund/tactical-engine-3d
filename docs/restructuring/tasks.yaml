@@ -1,0 +1,592 @@
+# Read PLAN.md first. Only the coordinator edits this file.
+# Paths in writes are relative to the repository. New files are proposals.
+# Run each named test group with --backend-paths from the root, plus new tests.
+# A protected path requires an applicable recorded release or an additive alternative.
+version: 1
+baseline: 19d20985bc20fab1172a63313df64621e35ce6df
+worker_limit: 3
+states: [pending, claimed, review, blocked, done]
+gates:
+  campaign_safety:
+    needs: [T5, H1, P3, P4, P5]
+    checks: [inventory, benchmark, release]
+    passed: true
+    reason: >-
+      Independent GO sign-off on clean master commit a56d53ea8c052617450fa1b7baaf30f89890b7ff
+      (engine_fingerprint f80176b09c170ba16856d4c210c6796301678ef6b61b5524a07177922a4e4f89)
+      following Waves 0-4 + Recheck-4 repairs (2d14f64c) and M1-M6 art integration (a56d53ea):
+      197/197 independent isolated-root probes across all four Recheck-3/4 defect classes plus
+      0 breaches on tmp/q4/minimal.py; full scripts/verify.py PASS (exit 0,
+      run_id=20261218T135218Z-p17832-3daa29bb, 6,107/6,107 backend tests: 6,104 passed, 3 exact
+      historical Windows skips, 0 missing/weakened vs BASE 5,807 and z5 6,094); 17/17 freezes
+      (127 files); 22/22 immutable baseline SQLite fixture SHA-256 hashes; 8/8 --scope browser
+      (23 PNGs visually inspected, 0 errors); 3/3 isolated regional browser journeys (8 PNGs
+      visually inspected, 0 errors). Wave 5 (H2, A1, C1) unlocked.
+    revision: "a56d53ea8c052617450fa1b7baaf30f89890b7ff (engine_fingerprint f80176b09c170ba16856d4c210c6796301678ef6b61b5524a07177922a4e4f89)"
+    evidence: docs/restructuring/campaign-safety-checkpoint.md
+# The lead adds owner, base, evidence and result to each claimed record.
+# Evidence is a handoff or a repository-relative report. No private save data.
+test_groups:
+  routing: [tests/test_suite_targeting.py, tests/test_qa_and_verify_harness.py]
+  store: [tests/test_campaign_store.py, tests/test_campaign.py, tests/test_campaign_district_saves.py]
+  sessions: [tests/test_session_runtime.py, tests/test_campaign_api.py]
+  saves: [tests/test_campaign_manual_saves.py, tests/test_bm17_upgrade.py]
+  regions: [tests/test_campaign_regional_arcs.py, tests/test_smoking_bay_campaign_integration.py, tests/test_vasan_campaign_integration.py]
+  west: [tests/test_legacy_integrated_api_and_combat.py, tests/test_raven_integrated_api_and_combat.py, tests/test_raven_routes.py]
+  east: [tests/test_vasan_routes.py, tests/test_vasan_integration_contracts.py, tests/test_viz_and_lunar.py, tests/test_underwater_rules.py]
+  integrity: [tests/test_bm29_native_scene_elapsed.py, tests/test_bm28_revivify_production_hooks.py, tests/test_bm28_revivify_quiet_scene.py, tests/test_pathfinding_and_elapsed_equivalence.py]
+  actions: [tests/test_combat_actions.py, tests/test_decisions.py, tests/test_initiative.py, tests/test_player_deployment.py]
+  movement: [tests/test_visibility.py, tests/test_pathfinding_range.py, tests/test_bm29a_measured_playback.py, tests/test_bm29_quiet_movement.py, tests/test_bm31_flight_known_discovery.py]
+  turns: [tests/test_bm29_native_reaction_phase.py, tests/test_status_spells.py, tests/test_borders_live_combat_traits.py, tests/test_raven_live_combat_traits.py, tests/test_vasan_live_combat_traits.py]
+  abilities: [tests/test_bm28_spell_slot_turn.py, tests/test_bm28_aid_elapsed_scope.py, tests/test_c5_l4_l6_spells.py, tests/test_bm29a_spell_volume_consumers.py]
+  worlds: [tests/test_drowned_mill_world.py, tests/test_hollowbeck_world.py, tests/test_world_all_down_recovery.py, tests/test_w3_generic_runtime.py]
+# checks refer to test_groups above or these additional verification steps.
+checks:
+  inventory: Compare collection by node ID and skip state before and after. Record any differences.
+  catalog: Run scripts/verify.py --scope catalogs,contracts,freezes with locked uv.
+  benchmark: Repeat the named workload using the measurement protocol in PLAN.md.
+  frontend: Run scripts/verify.py --scope frontend with locked uv.
+  visual: Run relevant normal journeys and review every screenshot under the visualizer lock.
+  release: Apply the full integrated closeout in PLAN.md, including browser QA and migration rehearsal.
+
+tasks:
+  - id: BASE
+    wave: 0
+    state: done
+    owner: coordinator
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: docs/restructuring/baseline.md
+    result: "PASS: 5,807 collected (327 files, 13.83s); qa-fixtures.md regenerated (+dragon_turtle, +water_elemental); --without-backend PASS (22s, 17/17 freezes); 8-file -j4 benchmark PASS (105 passed, 211.2s); full verify.py PASS (5,804 passed, 3 skipped, 0 failed in 36m59s / 2,200.4s backend)."
+    role: coordinator
+    needs: []
+    writes: [docs/qa-fixtures.md, docs/restructuring/baseline.md]
+    checks: [inventory, catalog, benchmark]
+    deliver: >-
+      Recheck the merge, identify the integrated revision and inspect active freezes and releases.
+      Reproduce catalog drift. If still present, regenerate the fixture catalog only via
+      scripts/qa_fixtures.py --write under locked uv and review the resulting aliases.
+    accept: >-
+      Record revision, clean comparison tree, environment, case inventory and existing failures.
+      Start a timed full baseline on that revision. Track its result independently of worker runs.
+      No source baseline may include unresolved conflict entries.
+
+  - id: T1
+    wave: 1
+    state: done
+    owner: t1-timings
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: tmp/timings/t1-sample.json
+    result: "PASS (coordinator reviewed): opt-in --timings/--timings-out/--timings-dir/--timings-run-id in scripts/verify.py + schema v1 recorder/merger/crash-journal/fallback-weights in scripts/test_timings.py; 42/42 routing tests PASS with timings (29.8s, 13 in test_qa_and_verify_harness.py, 29 in test_suite_targeting.py); single vs 4-worker 48/48 node-ID parity verified; overhead +0.6% (-j1) / ~0.4s constant (-j4); check_invariants PASS."
+    role: test measurement
+    needs: [BASE]
+    writes: [scripts/verify.py, scripts/test_timings.py, engine-backend/tests/test_qa_and_verify_harness.py]
+    checks: [routing, inventory, benchmark]
+    deliver: >-
+      Add opt-in duration reporting for local workers and CI. Record test node ID, file, shard,
+      setup, call, teardown, status, worker wall time and collection overhead. Use per-run output
+      under ignored tmp and merge once. Keep useful slow-test detail even on failed workers.
+    accept: >-
+      Single and multiple workers produce the same selected IDs and pass or fail decisions.
+      Missing or partial reports are visible. Document a versioned timing format and deterministic
+      fallback for unmeasured files. Hand the format and one sample to T3 and T5.
+
+  - id: T2
+    wave: 1
+    state: done
+    owner: t2-selection
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: engine-backend/tests/test_suite_targeting.py
+    result: "PASS (coordinator reviewed): CWD-independent backend-root path resolution, Windows separator normalization, mixed-diff test inclusion for Smoking Bay (44 files, includes test_smoking_bay_campaign_integration.py) and Vasan (75 files, includes test_vasan_campaign_integration.py), regional ops/balance/game_smoking_bay/AST test-helper consumer routing (0 missed consumers on coordinator audit), added/deleted path handling, unchanged 327 baseline markers; 29/29 test_suite_targeting.py and 42/42 routing PASS."
+    role: test selection
+    needs: [BASE]
+    writes: [engine-backend/tests/suite_registry.py, engine-backend/tests/test_suite_targeting.py]
+    checks: [routing, inventory]
+    deliver: >-
+      Resolve test paths against the backend root during mixed diffs. Include changed tests even
+      when a different domain is inferred. Route regional operations, balance files, game_smoking_bay.py
+      and shared helpers to their actual consumers. Keep the full fallback for unknown runtime paths.
+    accept: >-
+      Test with repository and backend working directories, added and deleted paths, Windows
+      separators, helper-only edits and mixed diffs. Assert the resulting file lists for Smoking Bay
+      and Vasan include the changed integration test. Confirm full default selection is unchanged.
+
+  - id: S1
+    wave: 1
+    state: done
+    owner: s1-saves
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: docs/restructuring/save-compatibility.md
+    result: "PASS (coordinator independently executed & verified): 10 synthetic baseline SQLite fixture bundles (22 VACUUMed artifacts, engine_fingerprint 871ce1e5..., manifest.json SHA-256 verified) captured before runtime edits; test_campaign_replay_compat.py PASS (12 passed, 3 strict xfail reproducing P2/P4/P5 defects in 153.64s); check_invariants.py PASS."
+    role: save compatibility and fault reproduction
+    needs: [BASE]
+    writes: [engine-backend/tests/test_campaign_replay_compat.py, engine-backend/tests/fixtures/restructuring/, docs/restructuring/save-compatibility.md]
+    checks: [saves, store, regions]
+    deliver: >-
+      Before runtime edits, capture synthetic versioned saves from a clean process for exploration,
+      deployment, pending choice, movement and existing regional sidecars. Store the source fingerprint,
+      package pins, expected states and original bytes or reproducible immutable artifacts.
+      Reproduce the three failures from the review on temporary data and hand input sequences to P2, P4 and P5.
+    accept: >-
+      Replay same-version events in a fresh process. Prove supported older exploration saves branch,
+      mismatched event saves are preserved and refused, and originals remain byte-identical.
+      Record the owner and transaction contract, including the behavior for absent or corrupt legacy rows.
+      Preserve failing reproducers as evidence until each fix adds its own passing test.
+
+  - id: T3
+    wave: 2
+    state: done
+    owner: t3-tiers
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: docs/test-targeting.md
+    result: "PASS (coordinator reviewed): --tier quick/affected/integration/full wired & documented; 4/4 dry-runs PASS; 45/45 routing tests PASS (29.95s); 3-repeat --tier quick 117/117 across all 7 domains in 10.9s/11.4s/13.7s (median 11.4s, within 5-15s budget); exact 1:1 collection parity (5,906 total, 0 missing from 5,807 BASE)."
+    role: verification tiers
+    needs: [T1, T2]
+    writes: [scripts/verify.py, engine-backend/tests/suite_registry.py, engine-backend/tests/conftest.py, engine-backend/tests/test_suite_targeting.py, docs/test-targeting.md]
+    checks: [routing, inventory, benchmark]
+    deliver: >-
+      Implement and document quick, affected, integration and full selection. Use a stable quick
+      manifest and preselect files before pytest collection. Keep domain and layer filters, fast,
+      explicit test paths, changed-file explanations and default full verification compatible.
+    accept: >-
+      Provide tested commands and dry runs for all four tiers. Prove the quick set covers each
+      intended domain and excludes long journeys. Affected selection includes all T2 examples.
+      Full collection is identical apart from documented new tests. Show timings and explain misses.
+
+  - id: T4
+    wave: 2
+    state: done
+    owner: t4-fixtures
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: engine-backend/tests/test_campaign_fixture_isolation.py
+    result: "PASS (coordinator reviewed + loopback verified): immutable per-worker OpeningStorageSeed in campaign_test_data.py; test_campaign_store.py 36/36 down from 23.28s to 5.54s median (4.20x faster) + reversed-order 36/36 PASS + 8/8 isolation tests PASS; combined Wave 2 loopback run 232/232 (229 passed, 3 xfailed) across store/sessions/saves/replay."
+    role: isolated fixtures
+    needs: [T1, S1]
+    writes: [engine-backend/tests/test_campaign_store.py, engine-backend/tests/test_campaign_api.py, engine-backend/tests/campaign_test_data.py, engine-backend/tests/test_campaign_fixture_isolation.py]
+    checks: [store, sessions, saves, benchmark]
+    deliver: >-
+      Build the storage seed once per worker, deep-copy the state and make fresh identities and RNG
+      per case. Keep fresh SQLite directories and failure injection. Pass the last response through
+      travel and execute helpers where safe. Preserve signatures used by other test files.
+    accept: >-
+      Demonstrate no state leakage under reversed execution and parallel runs. Compare all 36 original
+      store cases and API request counts before and after. Keep deliberate refresh, retry, independent
+      tab and restart reads. Do not share a mutable session or cache all five imported adventures as one.
+
+  - id: P1
+    wave: 2
+    state: done
+    owner: p1-store
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: engine-backend/tests/test_campaign_atomic_store.py
+    result: "PASS (coordinator reviewed + loopback verified): typed RegionalSnapshot for all 5 arcs in campaign_regions.py + atomic BEGIN IMMEDIATE campaign+region operations & v1 read-only / lazy v1->v2 upgrade in campaign_store.py; 55/55 atomic store tests PASS (10.95s); combined Wave 2 loopback run 232/232 PASS (229 passed, 3 xfailed) + 17/17 freezes + contracts/catalogs PASS."
+    role: storage contract
+    needs: [S1]
+    writes: [engine-backend/adventure/campaign_store.py, engine-backend/adventure/campaign_regions.py, engine-backend/tests/test_campaign_atomic_store.py]
+    checks: [store, saves]
+    deliver: >-
+      Add a typed regional snapshot and a storage operation that validates campaign and regional data
+      together, checks the expected owner revision and writes both using one SQLite transaction.
+      Support creation, ordinary non-regional updates, migrations and old records without a regional row.
+    accept: >-
+      Direct store tests fail between writes and before commit. A fresh connection sees the entire
+      old or new version. Two concurrent writers have one winner. A regular campaign write preserves
+      regional progress. No default activation of the new writer until P2 and P3 integrate it.
+
+  - id: T5
+    wave: 3
+    state: done
+    owner: t5-scheduling
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: scripts/backend_test_timings.json
+    result: "PASS (coordinator reviewed + serialized 8-file loopback benchmark): observed-runtime LPT scheduling wired in local workers and CI shards via scripts/backend_test_timings.json + export-weights; BackendFileFilter eliminates Windows explicit-arg collection scaling (5,932/5,932 1:1 parity); .github/workflows/verify.yml emits shard timings while preserving all 4 jobs; 49/49 routing, 119/119 quick (11.0s), live 8-file -j4 benchmark 105/105 PASS with optimal 4-worker file split (max/min 1.66x vs 5.46x BASE, idle 24.3% vs 31.6% BASE; store 36 tests 2.24s)."
+    role: scheduling and CI
+    needs: [T3, T4]
+    writes: [scripts/verify.py, scripts/test_timings.py, scripts/backend_test_timings.json, engine-backend/tests/suite_registry.py, engine-backend/tests/test_suite_targeting.py, engine-backend/tests/test_qa_and_verify_harness.py, .github/workflows/verify.yml, docs/test-targeting.md]
+    checks: [routing, inventory, benchmark]
+    deliver: >-
+      Use observed file runtimes for deterministic worker and CI assignment. Keep tests sharing a
+      file together. Supply every CI shard the same versioned timing input and fallback weights
+      independent of worker-local caches. Report the slowest files and idle time.
+    accept: >-
+      Verify disjoint and complete assignment with missing, stale and malformed data, new files,
+      parametrization and shuffled collection. Compare worker makespan on the eight-file baseline
+      and a full run. Preserve required static, browser and aggregate jobs and failure propagation.
+
+  - id: P2
+    wave: 3
+    state: done
+    owner: p2-transactions
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: engine-backend/tests/test_campaign_arc_atomicity.py
+    result: "PASS (coordinator reviewed + loopback verified): retired all 4 post-transaction ArcStore.put calls in campaign_arcs.py; stage-before-commit _transaction_with_region + pre-commit view validation + single-transaction put_with_region; exported P3 branch & P4 staged arc combat APIs; 22/22 test_campaign_arc_atomicity.py PASS (incl. 3 HTTP projection/write_region/commit fault tests, 247.4s) + 105/105 8-file benchmark PASS + 207 non-HTTP tests PASS + 17/17 freezes."
+    role: campaign transaction integration
+    needs: [P1, T4]
+    writes: [engine-backend/adventure/campaign.py, engine-backend/adventure/campaign_store.py, engine-backend/adventure/campaign_regions.py, engine-backend/campaign_arcs.py, engine-backend/campaign_player.py, engine-backend/tests/test_campaign_arc_atomicity.py]
+    checks: [store, sessions, regions, saves]
+    deliver: >-
+      Stage arc changes with the campaign Work and RNG. Project the candidate snapshot before writing.
+      Replace the post-transaction ArcStore.put calls for ordinary intents, settlement, concession
+      and retreat. Resolve reads from the same authoritative revision. Export an atomic branch creation
+      interface to P3 and an arena staging interface to P4.
+    accept: >-
+      Repeat the failing harbor trip through HTTP. Inject projection, SQL and commit failures.
+      Compare live and restarted location, revision, elapsed time, RNG, resources, flags and rewards.
+      Exercise victory, defeat, retreat and duplicate retries. Hold the combined cutover until P3–P5.
+
+  - id: H1
+    wave: 3
+    state: done
+    owner: h1-benchmark
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: docs/restructuring/benchmark.md
+    result: "PASS (coordinator serialized idle-host loopback run): harbor-temple helper_reads 22.015s (24 HTTP, 80 pins 1/1, 16.207s pin) vs direct_posts 18.728s (8 HTTP, 80 pins 1/1, 15.580s pin, -3.287s / 1.176x, equal final state & RNG); regional borders_slice1 10.589s (40 pins 1/1, 7.796s pin); measured herbarium_quiet 46.442s (90 pins 3/2 = 15.773s + 194 direct graph walks = 2.537s); instrumentation overhead measured across all workloads."
+    role: runtime measurement
+    needs: [S1, T1]
+    writes: [scripts/benchmark_campaign.py, docs/restructuring/benchmark.md]
+    checks: [benchmark]
+    deliver: >-
+      Reproduce eight alternating harbor and temple moves using the existing tab protocol in a disposable
+      campaign. Compare helper reads and direct POSTs. Count program checks, unique digests, graph
+      traversal time, projection time and total time separately. Add a regional move and a measured-scene case.
+    accept: >-
+      Capture a cold sample and repeat medians with environment, seed and revision. Instrument without
+      skipping validation. Verify equal final states and record the cost of the instrumentation itself.
+      Hand a repeatable command and input set to H2.
+
+  - id: P3
+    wave: 4
+    state: done
+    owner: p3-saves
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: docs/restructuring/save-compatibility.md
+    result: "PASS (coordinator reviewed + full verify.py verified): retired ArcStore.copy in campaign_manual_saves.py; format-v2 atomic ManualSave with embedded regional_snapshot + canonical digest; fail-closed idempotent legacy sidecar migration & verified reverse v1 exporter; coordinator fixed measured-scene tuple JSON validation (_validate_manual_save_json) caught during full verification; 58/58 test_campaign_arc_migration.py, 15/15 test_campaign_replay_compat.py (all 3 promoted P2/P4/P5 regressions PASS, 0 xfails), 7/7 test_campaign_manual_saves.py, 34/34 test_bm17_upgrade.py, 9/9 test_bm20_persistence.py PASS."
+    role: migration and manual saves
+    needs: [P2]
+    writes: [engine-backend/campaign_manual_saves.py, engine-backend/adventure/campaign_store.py, engine-backend/adventure/campaign_regions.py, engine-backend/tests/test_campaign_replay_compat.py, engine-backend/tests/test_campaign_arc_migration.py, docs/restructuring/save-compatibility.md]
+    checks: [store, saves, regions, sessions]
+    deliver: >-
+      Read legacy sidecars without deleting them. Import once under the validated owner and preserve
+      old branches. Publish a named save with regional data and a versioned integrity check in one write.
+      Validate the complete branch and outgoing view before creating the new owner. Keep older replay gates.
+    accept: >-
+      Test legacy and new versions, unknown schemas, missing expected rows, corrupt inputs, interruption
+      and retries in separate processes. Prove failures leave no half-created selectable branch, no
+      changes to originals and no silent reset. Rehearse rollback and document recovery after new writes.
+
+  - id: P4
+    wave: 4
+    state: done
+    owner: p4-combat-api
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: engine-backend/tests/test_campaign_regional_combat_api.py
+    result: "PASS (coordinator reviewed + combined Wave 4 loopback verified): unified revision-aware regional combat session operation in campaign_combat.py wired into campaign_api.py + hardened session_runtime.py (_animation_game isolation, bool playback_id guard, _arc_combat restore, obsolete tab rejoin); 12/12 test_campaign_regional_combat_api.py (7 unit + 5 HTTP), 9/9 test_session_runtime.py, and promoted test_p4_reproducer PASS."
+    role: regional combat consistency
+    needs: [P2]
+    writes: [engine-backend/campaign_api.py, engine-backend/session_runtime.py, engine-backend/campaign_combat.py, engine-backend/tests/test_campaign_regional_combat_api.py]
+    checks: [sessions, regions, saves, actions]
+    deliver: >-
+      Route regional combat through one revision-aware session operation. Check both the body revision
+      and durable owner before touching the arena. Preserve tab request identity, playback ID and epoch.
+      Stage the live arena so rejected actions and failed projections cannot leak mutations.
+    accept: >-
+      Current tab headers plus campaign revision 4 against 5 produce HTTP 409 with deployment still pending.
+      Test stale second tab, delayed acknowledgments, changed retry body, exact replay, rejection after
+      mutation and a successful settlement that advances progress once. Preserve current recovery rules.
+
+  - id: P5
+    wave: 4
+    state: done
+    owner: p5-borders
+    base: 19d20985bc20fab1172a63313df64621e35ce6df
+    evidence: engine-backend/tests/test_campaign_borders_resume.py
+    result: "PASS (coordinator reviewed + combined Wave 4 loopback verified): resolve_borders_slice_entry + lossless Slice 1->2 carry-over in borders_operations.py + unified allowlisted Borders entry & safe launcher options in campaign_arcs.py; 8/8 test_campaign_borders_resume.py (incl. HTTP test), 6/6 test_campaign_regional_arcs.py, and promoted test_p5_reproducer PASS."
+    role: Borders progression
+    needs: [P2]
+    writes: [engine-backend/campaign_arcs.py, engine-backend/adventure/borders_operations.py, engine-backend/tests/test_campaign_borders_resume.py]
+    checks: [regions, saves]
+    deliver: >-
+      Preserve the most advanced Borders snapshot on re-entry. Prefer the current progressed state when
+      an earlier entry is requested. Keep explicit first entry to either supported slice and make repeat
+      advancement idempotent. Return safe options for the launcher.
+    accept: >-
+      Accept the Sigrun dispatch, request Slice 1, reopen Slice 2, restart and load a named branch.
+      Check the accepted flag, stage, clock, inventory, faction knowledge and one-time rewards.
+      No menu or direct intent can silently replace a progressed snapshot with a fresh session.
+
+  - id: H2
+    wave: 5
+    gate: campaign_safety
+    state: done
+    evidence: docs/restructuring/benchmark.md
+    result: "PASS (TKT-2 + TKT-3, aligned SUB-2): extracted adventure/program_identity.py (ProgramStorageGuard + mutable_graph_digest) wired into game_botanical_scene_elapsed.py, adventure/district_quiet_cast.py, game_c5_revivify_inventory_delta.py; harbor-temple 2.91x-3.52x, regional 3.17x, measured 1.49x faster with identical state/RNG digests."
+    role: runtime performance
+    needs: [H1, P3, P4, P5, T5]
+    writes: [engine-backend/game_botanical_scene_elapsed.py, engine-backend/game_c5_revivify_inventory_delta.py, engine-backend/adventure/district_quiet_cast.py, engine-backend/adventure/program_identity.py, engine-backend/tests/test_campaign_program_identity.py, docs/restructuring/benchmark.md]
+    checks: [integrity, regions, sessions, benchmark]
+    deliver: >-
+      Reprofile after cutover. Separate immutable program definition checks from mutable work checks.
+      Prove nested immutability or reliable invalidation before reusing a digest. Start by reducing
+      repeated validation of unchanged definitions within one request. Preserve callback and alias checks.
+    accept: >-
+      Compare independent post-cutover runs with H1 for digest count, hash time and total time.
+      Verify identical outputs, final-state digests and RNG digests. Explicitly cover all H1
+      measured-scene call patterns (86 Program calls, 4 mutable dictionary factory inputs to
+      _program_pin, and 194 direct _replay_fingerprint calls): reject mutable dictionary factory
+      mutations, deliberate in-place nested mutations, replaced children, alias changes, callback
+      mutations, changed definitions, stale receipts and invalid replay owners. Never assume every
+      _program_pin argument is an immutable Program and never cache solely by object identity or
+      revision. If the proof fails, retain validation and report the remaining bottleneck.
+
+  - id: A1
+    wave: 5
+    gate: campaign_safety
+    state: done
+    evidence: engine-backend/tests/test_campaign_adapter_contract.py
+    result: "PASS (TKT-4 + TKT-5, aligned SUB-3): typed RegionalArcAdapter contract in campaign_arc_contract.py & Borders pilot in campaign_arcs_borders.py."
+    role: regional contract and Borders pilot
+    needs: [P3, P4, P5, T5]
+    writes: [engine-backend/campaign_arcs.py, engine-backend/campaign_arc_contract.py, engine-backend/campaign_arcs_borders.py, engine-backend/campaign_api_models.py, engine-backend/tests/test_campaign_adapter_contract.py]
+    checks: [regions, sessions, saves]
+    deliver: >-
+      Define typed entry, resume, command, projection, combat setup and outcome operations on a staged
+      arc snapshot. Pass explicit shared resources. Keep storage and reward application under the common
+      coordinator. Move Borders first and publish adapter signatures, error cases and a reusable test matrix.
+    accept: >-
+      Borders passes the common matrix, P5 transitions, deterministic replay and old REST fixtures.
+      Unknown commands and invalid typed parameters leave state unchanged. Remaining arcs still use their
+      old paths until their adapters pass. Give A2 and A3 a stable interface requiring no registry edits.
+
+  - id: C1
+    wave: 5
+    gate: campaign_safety
+    state: done
+    evidence: docs/restructuring/combat-boundaries.md
+    result: "PASS (TKT-10, aligned SUB-4): GameSession MRO audit + deterministic combat_trace.py harness + 8 golden fixtures in tests/fixtures/combat_traces/."
+    role: combat characterization
+    needs: [P3, P4, P5, T5]
+    writes: [engine-backend/tests/combat_trace.py, engine-backend/tests/test_combat_trace.py, engine-backend/tests/fixtures/combat_traces/, docs/restructuring/combat-boundaries.md]
+    checks: [actions, movement, turns, abilities, integrity]
+    deliver: >-
+      Trace the actual GameSession method resolution order and all apply, targeting, queue, damage and
+      ability overrides. Record seeded public-action sequences for sandbox, district, regional and
+      measured play. Include deployment, interruption and resumption, reactions, death, concentration,
+      flight, discovery, area targets and limited resources.
+    accept: >-
+      Two runs reproduce the same actions, states, RNG, costs and event order. Normalize only explained
+      transient identities and verify their relationships. A deliberate event reorder or double spend
+      must fail comparison. Publish the exact comparison command for C2–C5.
+
+  - id: A2
+    wave: 6
+    state: done
+    evidence: engine-backend/tests/test_campaign_adapters_west.py
+    result: "PASS (TKT-6, aligned SUB-3): Legacy and Raven adapters implemented behind RegionalArcAdapter."
+    role: Legacy and Raven adapters
+    needs: [A1]
+    writes: [engine-backend/campaign_arcs_legacy.py, engine-backend/campaign_arcs_raven.py, engine-backend/tests/test_campaign_adapters_west.py]
+    checks: [west, regions]
+    deliver: >-
+      Implement Legacy and Raven behind the A1 interface. Exercise adapters directly against cloned
+      inputs and compare to their current public behavior. Return staged outcomes to the coordinator.
+    accept: >-
+      Compare progression, shared consumables, knowledge, light and ward flags, retreat, tactical
+      settlement and one-time rewards. Hand A4 registration entries and the exact old blocks to retire.
+
+  - id: A3
+    wave: 6
+    state: done
+    evidence: engine-backend/tests/test_campaign_adapters_east.py
+    result: "PASS (TKT-7, aligned SUB-3): Vasan and Smoking Bay adapters implemented behind RegionalArcAdapter."
+    role: Vasan and Smoking Bay adapters
+    needs: [A1]
+    writes: [engine-backend/campaign_arcs_vasan.py, engine-backend/campaign_arcs_smoking_bay.py, engine-backend/tests/test_campaign_adapters_east.py]
+    checks: [east, regions]
+    deliver: >-
+      Adapt the existing modules to A1. Keep transitional callers working until A4.
+      Move entry and outcome decisions to typed adapters without adding independent state owners.
+    accept: >-
+      Compare both slices, faction and travel updates, party gold and experience, Viz and lunar
+      progress, underwater encounter data, withdrawal and victory. Supply registration entries
+      and retirement instructions. The legacy and new paths must never both commit.
+
+  - id: C2
+    wave: 6
+    state: done
+    evidence: engine-backend/tests/test_combat_dispatch.py
+    result: "PASS (TKT-12 + TKT-13, aligned SUB-4): game_action_dispatch.py + INTERCEPTOR_HOOKS; all 5 outer apply overrides retired."
+    role: combat action dispatch
+    needs: [C1, H2]
+    writes: [engine-backend/game.py, engine-backend/game_action_dispatch.py, engine-backend/game_authored_object_attack.py, engine-backend/game_botanical_scene_runtime.py, engine-backend/game_botanical_support_actions.py, engine-backend/game_botanical_support_flight.py, engine-backend/game_monster_web.py, engine-backend/tests/test_combat_dispatch.py]
+    checks: [actions, movement, integrity, regions]
+    deliver: >-
+      Keep the public apply entry point. Express ordering of validation, mode-specific interception,
+      mutation and playback explicitly. Replace the six inherited apply implementations incrementally.
+      Make each branch return handled or delegate exactly once. Retain the existing playback queue.
+    accept: >-
+      Run C1 traces after each extraction and test rejected commands for zero state changes.
+      Cover alternate session subclasses and authored objects. Retire superseded overrides, document
+      remaining ones and verify no duplicate handlers or circular runtime dependencies.
+
+  - id: A4
+    wave: 7
+    state: done
+    evidence: engine-backend/tests/test_campaign_adapter_contract.py
+    result: "PASS (TKT-8 + TKT-9, aligned SUB-3): all 5 adapters registered in campaign_arcs.py (-1,685 lines vs BASE) + additive ArcOptionView.launch_intent."
+    role: arc integration
+    needs: [A2, A3, H2]
+    writes: [engine-backend/campaign_arcs.py, engine-backend/campaign_arc_contract.py, engine-backend/campaign_packages.py, engine-backend/campaign_api_models.py, engine-backend/campaign_player.py, engine-backend/tests/test_campaign_adapter_contract.py]
+    checks: [regions, west, east, sessions, saves, store]
+    deliver: >-
+      Register all five adapters in one place. Replace duplicated entry, projection and settlement
+      branches. Supply the launch intent from the backend additively and preserve supported request shapes.
+      Keep old imports working for existing consumers. Remove only superseded logic.
+    accept: >-
+      Exercise every registered option, round-trip saves from each arc and switch arcs without losing
+      progress. Verify no independent writes, double rewards or hidden state disclosure. Reject duplicate
+      registrations. Re-run the P2–P5 tests and capture the integrated schema for V1.
+
+  - id: C3
+    wave: 7
+    state: done
+    evidence: engine-backend/tests/test_combat_movement_parity.py
+    result: "PASS (TKT-14 + TKT-15, aligned SUB-4): extracted game_targeting.py, game_visibility.py, and game_movement.py."
+    role: movement and targeting
+    needs: [C2]
+    writes: [engine-backend/game.py, engine-backend/game_movement.py, engine-backend/game_targeting.py, engine-backend/game_visibility.py, engine-backend/game_botanical_quiet_movement.py, engine-backend/game_botanical_support_actions.py, engine-backend/game_botanical_support_flight.py, engine-backend/game_authored_object_attack.py, engine-backend/tests/test_combat_movement_parity.py]
+    checks: [actions, movement, integrity]
+    deliver: >-
+      Separate legal target projection and movement planning from mutation. Use shared backend
+      predicates for preview and execution. Preserve grid, deployment, terrain and ray checks,
+      plus existing measured, quiet and object-specific policies and callbacks.
+    accept: >-
+      Compare C1 lists, paths, costs, selected unit, interrupted routes, queue IDs and cancellation.
+      Check unseen occupants, multiple footprints, discovery, flight and deployment swaps.
+      Show which duplicated implementations were removed.
+
+  - id: W1
+    wave: 7
+    state: done
+    evidence: engine-backend/tests/test_world_projection_parity.py
+    result: "PASS (TKT-11, aligned SUB-4): extracted adventure/world_projection.py with re-entrant _projection_guard (world.py -898 lines vs BASE)."
+    role: standalone exploration
+    needs: [C1, H2]
+    writes: [engine-backend/adventure/world.py, engine-backend/adventure/world_projection.py, engine-backend/tests/test_world_projection_parity.py]
+    checks: [worlds, sessions]
+    deliver: >-
+      Extract WorldSession view construction behind its existing public API. Separate presentation
+      from world mutations without folding standalone saves into campaign storage. Characterize any
+      existing read effects first. Keep adventure rules, identity and resource ownership unchanged.
+    accept: >-
+      Compare Mill and Hollowbeck views before and after combat, defeat recovery, rest and save reload.
+      Verify repeated reads cannot spend resources or affect RNG. Exercise the normal legacy routes.
+
+  - id: V1
+    wave: 8
+    state: done
+    evidence: engine-backend/tests/test_api_schema_parity.py
+    result: "PASS (TKT-20 + TKT-21): deterministic scripts/export_api_types.py -> map-visualizer/lib/generated-api.ts + drift check in scripts/verify.py + migrated lib/{types,campaign,api}.ts + lib/api-contract.test.ts."
+    role: API and client types
+    needs: [A4, W1, C3]
+    lock: visualizer
+    writes: [scripts/export_api_types.py, scripts/verify.py, engine-backend/tests/test_api_schema_parity.py, map-visualizer/lib/generated-api.ts, map-visualizer/lib/campaign.ts, map-visualizer/lib/types.ts, map-visualizer/lib/api.ts, map-visualizer/lib/api-contract.test.ts]
+    checks: [frontend, sessions, regions, routing]
+    deliver: >-
+      Establish deterministic one-way generation from the Pydantic and FastAPI schema. Pilot regional
+      actions and views, then migrate campaign and tactical wire types by family. Keep UI-only types
+      and compatibility exports. Put regeneration in an explicit command and drift detection in verification.
+    accept: >-
+      Repeated generation is byte-stable. Test request and response examples, discriminated unions,
+      required versus nullable fields, revisions, errors and playback envelopes. A schema change breaks
+      the drift check. Backend startup and tests require no frontend imports or running client.
+
+  - id: C4
+    wave: 8
+    state: done
+    evidence: engine-backend/tests/test_combat_turn_parity.py
+    result: "PASS (TKT-16 + TKT-17, aligned SUB-4): extracted game_damage.py, game_reactions.py, game_turn_effects.py, game_initiative.py with explicit encounter contexts."
+    role: damage and turn lifecycle
+    needs: [C3]
+    writes: [engine-backend/game.py, engine-backend/game_damage.py, engine-backend/game_turn_effects.py, engine-backend/game_initiative.py, engine-backend/game_reactions.py, engine-backend/game_smoking_bay.py, engine-backend/game_authored_object_attack.py, engine-backend/game_monster_web.py, engine-backend/tests/test_combat_turn_parity.py]
+    checks: [actions, turns, integrity, regions]
+    deliver: >-
+      Isolate damage resolution and ordered turn hooks. Make area, creature, concentration, reaction
+      and death callbacks explicit. Route specialized underwater effects through encounter context
+      while keeping initiative, state ownership and the wire schema stable.
+    accept: >-
+      C1 traces show unchanged roll order, HP, durations, reactions, logs, death and aftermath.
+      Include interrupted decisions and multiple damage components. Prove no effect ticks twice.
+
+  - id: V2
+    wave: 9
+    state: done
+    evidence: map-visualizer/lib/regional-launch.test.ts
+    result: "PASS (TKT-22): split RegionalArcPanels.tsx (2,104 -> 22 lines) into components/regions/, consumed backend launch_intent, verified live in Playwright across all 5 arcs & Borders resume regression."
+    role: regional visualizer
+    needs: [V1]
+    lock: visualizer
+    writes: [map-visualizer/components/RegionalArcPanels.tsx, map-visualizer/components/CampaignHUD.tsx, map-visualizer/components/regions/, map-visualizer/lib/regional-launch.test.ts]
+    checks: [frontend, visual]
+    deliver: >-
+      Split the five regional workspaces into separate components with shared presentation controls.
+      Consume backend-provided launch intents and keep the current layout, localization and interaction
+      behavior. Remove duplicated method selection from the launcher.
+    accept: >-
+      Verify hub, direct entry, resume, disabled actions, return, combat banner and post-combat views
+      for all five arcs. Inspect before and after screenshots, including a narrow viewport and the
+      Borders progression regression. Preserve rendering and portrait contracts.
+
+  - id: C5
+    wave: 9
+    state: done
+    evidence: engine-backend/tests/test_combat_ability_parity.py
+    result: "PASS (TKT-18 + TKT-19, aligned SUB-4): extracted game_ability_dispatch.py, migrated 116 explicit catalog-backed C5 IDs, published 51-method GameSession.__mro__ residual override inventory."
+    role: ability execution
+    needs: [C4]
+    writes: [engine-backend/game.py, engine-backend/game_ability_dispatch.py, engine-backend/game_c5_aid.py, engine-backend/game_c5_l3.py, engine-backend/game_c5_l3_remaining.py, engine-backend/game_c5_l4_l6.py, engine-backend/game_status.py, engine-backend/tests/test_combat_ability_parity.py]
+    checks: [abilities, actions, turns, catalog]
+    deliver: >-
+      Separate shared casting preconditions, resource accounting and ordered resolver lookup.
+      Use the existing ability catalog. Pilot a targeted spell, an area spell and an interruptible
+      ability, then migrate the remaining dispatch branches in reviewed batches.
+    accept: >-
+      Compare C1 traces, preview legality, spent slots, action budgets, reactions, failure and cancellation.
+      Assert every previously supported ID still reaches its intended resolver and disabled entries
+      remain disabled. Keep catalog and wire data stable. Hand the lead a residual override inventory.
+
+  - id: V3
+    wave: 10
+    state: done
+    evidence: map-visualizer/lib/arena-selection.test.ts
+    result: "PASS (TKT-23 + TKT-24): extracted lib/arena-selection.ts + app/hooks/, wired app/page.tsx (1,607 -> 1,293 lines), fixed StartupCredits reload-restore Timing A/B race, verified 8/8 browser QA + live quiet/object Playwright."
+    role: application orchestration
+    needs: [V2, C5]
+    lock: visualizer
+    writes: [map-visualizer/app/page.tsx, map-visualizer/app/hooks/, map-visualizer/lib/campaign.ts, map-visualizer/lib/arena-selection.ts, map-visualizer/lib/arena-selection.test.ts]
+    checks: [frontend, visual, sessions]
+    deliver: >-
+      Extract menu and session restoration, campaign response handling, playback acknowledgments
+      and input orchestration one at a time. Derive the displayed arena from a single selector for
+      initial load, campaign update, refresh and resume. Preserve the existing transport queue.
+    accept: >-
+      Exercise sandbox, legacy adventures, regional combat, quiet movement, quiet casting, object
+      rounds, tab refresh, menu return and recovery. No duplicate mutations, lost decisions or stale
+      playback. Verify yaw, selection and overlays with the normal visual checks.
+
+  - id: FINAL
+    wave: 11
+    state: done
+    evidence: docs/restructuring/results.md
+    result: "PASS (TKT-25): full scripts/verify.py --workers 16 (6,283 passed, 3 exact historical Windows skips, 0 failed across 348 files, 17/17 freezes, 18/18 frontend suites, 1,439.0s), --tier quick (7.4s), --scope browser (8/8 PASS, 23/23 PNGs read), 8/8 C1 traces, 22/22 fixtures + disposable migration/fault/rollback drills PASS."
+    role: coordinator
+    needs: [V3]
+    lock: visualizer
+    writes: [PLAN.md, docs/restructuring/results.md, docs/test-targeting.md, docs/session-protocol.md]
+    checks: [release, inventory, benchmark]
+    deliver: >-
+      Reconcile branch evidence on the integrated revision. Run full verification, isolated browser
+      checks and normal journeys, repeat migration and failure drills, and compare timings and test IDs.
+      Record evidence, residual coupling, remaining test costs and any unverified paths.
+    accept: >-
+      No lost coverage or unresolved safety regressions. Document remaining budget misses, schema
+      compatibility and rollback procedure. Update shipped items only. Verify hosted CI for the exact
+      commit if a push was authorized.

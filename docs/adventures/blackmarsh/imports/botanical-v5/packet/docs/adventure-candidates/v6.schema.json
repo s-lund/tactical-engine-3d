@@ -1,0 +1,5834 @@
+{
+  "$defs": {
+    "AcceptDefeat": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmation": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "label": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "scope": {
+          "enum": [
+            "package",
+            "campaign"
+          ],
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "confirmation",
+        "scope"
+      ],
+      "title": "AcceptDefeat",
+      "type": "object"
+    },
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "duration_rounds": {
+          "minimum": 0,
+          "title": "Duration Rounds",
+          "type": "integer"
+        },
+        "encounter": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Encounter"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "mirror_of": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mirror Of"
+        },
+        "navigation": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "dismiss": "#/$defs/Dismiss",
+                  "document": "#/$defs/OpenDocument",
+                  "return_root": "#/$defs/ReturnRoot"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Dismiss"
+                },
+                {
+                  "$ref": "#/$defs/ReturnRoot"
+                },
+                {
+                  "$ref": "#/$defs/OpenDocument"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Navigation"
+        },
+        "once": {
+          "default": false,
+          "title": "Once",
+          "type": "boolean"
+        },
+        "requires": {
+          "discriminator": {
+            "mapping": {
+              "all": "#/$defs/All",
+              "always": "#/$defs/Always",
+              "any": "#/$defs/AnyOf",
+              "attempted": "#/$defs/Attempted",
+              "cache_revealed": "#/$defs/CacheStatus",
+              "campaign_fact": "#/$defs/CampaignFact",
+              "carried_light": "#/$defs/Light",
+              "confirmed_party_level": "#/$defs/ConfirmedPartyLevel",
+              "container_open": "#/$defs/ContainerOpen",
+              "container_taken": "#/$defs/ContainerTaken",
+              "encounter_status": "#/$defs/EncounterStatus",
+              "facts": "#/$defs/Facts",
+              "flag": "#/$defs/Flag",
+              "party_level_below": "#/$defs/PartyLevelBelow",
+              "quest_status": "#/$defs/QuestStatus",
+              "source_state": "#/$defs/SourceState",
+              "span_phase": "#/$defs/SpanPhase",
+              "trap_armed": "#/$defs/TrapArmed",
+              "trap_found": "#/$defs/TrapFound"
+            },
+            "propertyName": "op"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Always"
+            },
+            {
+              "$ref": "#/$defs/Flag"
+            },
+            {
+              "$ref": "#/$defs/QuestStatus"
+            },
+            {
+              "$ref": "#/$defs/Facts"
+            },
+            {
+              "$ref": "#/$defs/SourceState"
+            },
+            {
+              "$ref": "#/$defs/EncounterStatus"
+            },
+            {
+              "$ref": "#/$defs/Light"
+            },
+            {
+              "$ref": "#/$defs/Attempted"
+            },
+            {
+              "$ref": "#/$defs/CacheStatus"
+            },
+            {
+              "$ref": "#/$defs/CampaignFact"
+            },
+            {
+              "$ref": "#/$defs/PartyLevelBelow"
+            },
+            {
+              "$ref": "#/$defs/TrapArmed"
+            },
+            {
+              "$ref": "#/$defs/TrapFound"
+            },
+            {
+              "$ref": "#/$defs/ContainerOpen"
+            },
+            {
+              "$ref": "#/$defs/ContainerTaken"
+            },
+            {
+              "$ref": "#/$defs/ConfirmedPartyLevel"
+            },
+            {
+              "$ref": "#/$defs/SpanPhase"
+            },
+            {
+              "$ref": "#/$defs/All"
+            },
+            {
+              "$ref": "#/$defs/AnyOf"
+            }
+          ],
+          "title": "Requires"
+        },
+        "resolution": {
+          "discriminator": {
+            "mapping": {
+              "fixed": "#/$defs/Fixed",
+              "hero_operation": "#/$defs/HeroOperation",
+              "skill_check": "#/$defs/SkillCheck"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Fixed"
+            },
+            {
+              "$ref": "#/$defs/SkillCheck"
+            },
+            {
+              "$ref": "#/$defs/HeroOperation"
+            }
+          ],
+          "title": "Resolution"
+        },
+        "speaker": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker"
+        },
+        "trigger": {
+          "default": "player",
+          "enum": [
+            "player",
+            "combat_resolved"
+          ],
+          "title": "Trigger",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "label",
+        "requires",
+        "duration_rounds",
+        "resolution"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "Actor": {
+      "additionalProperties": false,
+      "description": "v2: a non-speaking combatant may omit `name`; its arena name is then the\ncreature name of its exact SRD stat block (for example \"Skeleton\").",
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "All": {
+      "additionalProperties": false,
+      "properties": {
+        "conditions": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all": "#/$defs/All",
+                "always": "#/$defs/Always",
+                "any": "#/$defs/AnyOf",
+                "attempted": "#/$defs/Attempted",
+                "cache_revealed": "#/$defs/CacheStatus",
+                "campaign_fact": "#/$defs/CampaignFact",
+                "carried_light": "#/$defs/Light",
+                "confirmed_party_level": "#/$defs/ConfirmedPartyLevel",
+                "container_open": "#/$defs/ContainerOpen",
+                "container_taken": "#/$defs/ContainerTaken",
+                "encounter_status": "#/$defs/EncounterStatus",
+                "facts": "#/$defs/Facts",
+                "flag": "#/$defs/Flag",
+                "party_level_below": "#/$defs/PartyLevelBelow",
+                "quest_status": "#/$defs/QuestStatus",
+                "source_state": "#/$defs/SourceState",
+                "span_phase": "#/$defs/SpanPhase",
+                "trap_armed": "#/$defs/TrapArmed",
+                "trap_found": "#/$defs/TrapFound"
+              },
+              "propertyName": "op"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Always"
+              },
+              {
+                "$ref": "#/$defs/Flag"
+              },
+              {
+                "$ref": "#/$defs/QuestStatus"
+              },
+              {
+                "$ref": "#/$defs/Facts"
+              },
+              {
+                "$ref": "#/$defs/SourceState"
+              },
+              {
+                "$ref": "#/$defs/EncounterStatus"
+              },
+              {
+                "$ref": "#/$defs/Light"
+              },
+              {
+                "$ref": "#/$defs/Attempted"
+              },
+              {
+                "$ref": "#/$defs/CacheStatus"
+              },
+              {
+                "$ref": "#/$defs/CampaignFact"
+              },
+              {
+                "$ref": "#/$defs/PartyLevelBelow"
+              },
+              {
+                "$ref": "#/$defs/TrapArmed"
+              },
+              {
+                "$ref": "#/$defs/TrapFound"
+              },
+              {
+                "$ref": "#/$defs/ContainerOpen"
+              },
+              {
+                "$ref": "#/$defs/ContainerTaken"
+              },
+              {
+                "$ref": "#/$defs/ConfirmedPartyLevel"
+              },
+              {
+                "$ref": "#/$defs/SpanPhase"
+              },
+              {
+                "$ref": "#/$defs/All"
+              },
+              {
+                "$ref": "#/$defs/AnyOf"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "op": {
+          "const": "all",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "conditions"
+      ],
+      "title": "All",
+      "type": "object"
+    },
+    "Always": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "always",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "Always",
+      "type": "object"
+    },
+    "AnyOf": {
+      "additionalProperties": false,
+      "properties": {
+        "conditions": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all": "#/$defs/All",
+                "always": "#/$defs/Always",
+                "any": "#/$defs/AnyOf",
+                "attempted": "#/$defs/Attempted",
+                "cache_revealed": "#/$defs/CacheStatus",
+                "campaign_fact": "#/$defs/CampaignFact",
+                "carried_light": "#/$defs/Light",
+                "confirmed_party_level": "#/$defs/ConfirmedPartyLevel",
+                "container_open": "#/$defs/ContainerOpen",
+                "container_taken": "#/$defs/ContainerTaken",
+                "encounter_status": "#/$defs/EncounterStatus",
+                "facts": "#/$defs/Facts",
+                "flag": "#/$defs/Flag",
+                "party_level_below": "#/$defs/PartyLevelBelow",
+                "quest_status": "#/$defs/QuestStatus",
+                "source_state": "#/$defs/SourceState",
+                "span_phase": "#/$defs/SpanPhase",
+                "trap_armed": "#/$defs/TrapArmed",
+                "trap_found": "#/$defs/TrapFound"
+              },
+              "propertyName": "op"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Always"
+              },
+              {
+                "$ref": "#/$defs/Flag"
+              },
+              {
+                "$ref": "#/$defs/QuestStatus"
+              },
+              {
+                "$ref": "#/$defs/Facts"
+              },
+              {
+                "$ref": "#/$defs/SourceState"
+              },
+              {
+                "$ref": "#/$defs/EncounterStatus"
+              },
+              {
+                "$ref": "#/$defs/Light"
+              },
+              {
+                "$ref": "#/$defs/Attempted"
+              },
+              {
+                "$ref": "#/$defs/CacheStatus"
+              },
+              {
+                "$ref": "#/$defs/CampaignFact"
+              },
+              {
+                "$ref": "#/$defs/PartyLevelBelow"
+              },
+              {
+                "$ref": "#/$defs/TrapArmed"
+              },
+              {
+                "$ref": "#/$defs/TrapFound"
+              },
+              {
+                "$ref": "#/$defs/ContainerOpen"
+              },
+              {
+                "$ref": "#/$defs/ContainerTaken"
+              },
+              {
+                "$ref": "#/$defs/ConfirmedPartyLevel"
+              },
+              {
+                "$ref": "#/$defs/SpanPhase"
+              },
+              {
+                "$ref": "#/$defs/All"
+              },
+              {
+                "$ref": "#/$defs/AnyOf"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "op": {
+          "const": "any",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "conditions"
+      ],
+      "title": "AnyOf",
+      "type": "object"
+    },
+    "ApproachRetainedWeb": {
+      "additionalProperties": false,
+      "properties": {
+        "encounter": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Encounter",
+          "type": "string"
+        },
+        "hero": {
+          "const": "selected_living_hero",
+          "title": "Hero",
+          "type": "string"
+        },
+        "op": {
+          "const": "approach_retained_web",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hero",
+        "op",
+        "encounter"
+      ],
+      "title": "ApproachRetainedWeb",
+      "type": "object"
+    },
+    "ArenaGeometry": {
+      "additionalProperties": false,
+      "description": "Bounded stand surfaces, not general volumetric flight or ceiling traversal.",
+      "properties": {
+        "blocked_cells": {
+          "items": {
+            "$ref": "#/$defs/Cell"
+          },
+          "title": "Blocked Cells",
+          "type": "array"
+        },
+        "ceiling_feet": {
+          "anyOf": [
+            {
+              "const": 20,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ceiling Feet"
+        },
+        "climb_links": {
+          "items": {
+            "$ref": "#/$defs/ClimbLink"
+          },
+          "title": "Climb Links",
+          "type": "array"
+        },
+        "profile": {
+          "const": "uniform-stand-surfaces-v1",
+          "title": "Profile",
+          "type": "string"
+        },
+        "surfaces": {
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "minItems": 1,
+          "title": "Surfaces",
+          "type": "array"
+        }
+      },
+      "required": [
+        "profile",
+        "surfaces",
+        "blocked_cells",
+        "ceiling_feet",
+        "climb_links"
+      ],
+      "title": "ArenaGeometry",
+      "type": "object"
+    },
+    "AssetRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "region_map",
+            "town_map",
+            "site_map",
+            "portrait",
+            "background"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "status": {
+          "const": "pending_visual_review",
+          "title": "Status",
+          "type": "string"
+        },
+        "subjects": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Subjects",
+          "type": "array"
+        },
+        "visibility": {
+          "enum": [
+            "exterior",
+            "revealed_interior",
+            "dialogue"
+          ],
+          "title": "Visibility",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "role",
+        "status",
+        "subjects",
+        "visibility"
+      ],
+      "title": "AssetRequest",
+      "type": "object"
+    },
+    "AttackCount": {
+      "additionalProperties": false,
+      "description": "A number of separate attacks rolled once per firing (for example 1d3 darts).",
+      "properties": {
+        "dice": {
+          "exclusiveMinimum": 0,
+          "title": "Dice",
+          "type": "integer"
+        },
+        "die": {
+          "enum": [
+            3,
+            4,
+            6
+          ],
+          "title": "Die",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dice",
+        "die"
+      ],
+      "title": "AttackCount",
+      "type": "object"
+    },
+    "AttemptRepair": {
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "const": "selected_living_hero",
+          "title": "Hero",
+          "type": "string"
+        },
+        "op": {
+          "const": "attempt_repair",
+          "title": "Op",
+          "type": "string"
+        },
+        "span": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Span",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hero",
+        "op",
+        "span"
+      ],
+      "title": "AttemptRepair",
+      "type": "object"
+    },
+    "Attempted": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Attempt",
+          "type": "string"
+        },
+        "op": {
+          "const": "attempted",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "op",
+        "attempt",
+        "value"
+      ],
+      "title": "Attempted",
+      "type": "object"
+    },
+    "AuthoredObject": {
+      "additionalProperties": false,
+      "properties": {
+        "armor_class": {
+          "const": 15,
+          "title": "Armor Class",
+          "type": "integer"
+        },
+        "container": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Container",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "hp_max": {
+          "const": 10,
+          "title": "Hp Max",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "immunities": {
+          "items": {
+            "enum": [
+              "poison",
+              "psychic"
+            ],
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Immunities",
+          "type": "array"
+        },
+        "key_item": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Key Item",
+          "type": "string"
+        },
+        "key_source": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Key Source",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "material": {
+          "const": "wood",
+          "title": "Material",
+          "type": "string"
+        },
+        "noise_encounter": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Noise Encounter",
+          "type": "string"
+        },
+        "unlock_rounds": {
+          "const": 10,
+          "title": "Unlock Rounds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "container",
+        "key_item",
+        "key_source",
+        "noise_encounter",
+        "material",
+        "armor_class",
+        "hp_max",
+        "immunities",
+        "unlock_rounds"
+      ],
+      "title": "AuthoredObject",
+      "type": "object"
+    },
+    "AuthoredSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "detour_locations": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Detour Locations",
+          "type": "array"
+        },
+        "detour_rounds": {
+          "const": 100,
+          "title": "Detour Rounds",
+          "type": "integer"
+        },
+        "drop_feet": {
+          "const": 2,
+          "title": "Drop Feet",
+          "type": "integer"
+        },
+        "endpoints": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Endpoints",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "gap_feet": {
+          "const": 5,
+          "title": "Gap Feet",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "initial_phase": {
+          "const": "prepared",
+          "title": "Initial Phase",
+          "type": "string"
+        },
+        "preparation_rounds": {
+          "const": 100,
+          "title": "Preparation Rounds",
+          "type": "integer"
+        },
+        "repair_ability": {
+          "const": "dexterity",
+          "title": "Repair Ability",
+          "type": "string"
+        },
+        "repair_dc": {
+          "const": 10,
+          "title": "Repair Dc",
+          "type": "integer"
+        },
+        "repair_rounds": {
+          "const": 100,
+          "title": "Repair Rounds",
+          "type": "integer"
+        },
+        "repair_skill": {
+          "const": "sleight_of_hand",
+          "title": "Repair Skill",
+          "type": "string"
+        },
+        "rope_item": {
+          "const": "rope",
+          "title": "Rope Item",
+          "type": "string"
+        },
+        "runup_feet": {
+          "const": 10,
+          "title": "Runup Feet",
+          "type": "integer"
+        },
+        "scout_rounds": {
+          "const": 20,
+          "title": "Scout Rounds",
+          "type": "integer"
+        },
+        "spikes_consumed": {
+          "const": 2,
+          "title": "Spikes Consumed",
+          "type": "integer"
+        },
+        "spikes_item": {
+          "const": "iron_spikes",
+          "title": "Spikes Item",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "endpoints",
+        "detour_locations",
+        "gap_feet",
+        "runup_feet",
+        "drop_feet",
+        "scout_rounds",
+        "repair_rounds",
+        "preparation_rounds",
+        "detour_rounds",
+        "repair_dc",
+        "repair_ability",
+        "repair_skill",
+        "rope_item",
+        "spikes_item",
+        "spikes_consumed",
+        "initial_phase"
+      ],
+      "title": "AuthoredSpan",
+      "type": "object"
+    },
+    "Cache": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "gear_pool": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Gear Pool",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "perception_dc": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Perception Dc",
+          "type": "integer"
+        },
+        "policy": {
+          "const": "first_lit_inspection_each_living_member_no_retry",
+          "title": "Policy",
+          "type": "string"
+        },
+        "reward_note": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reward Note",
+          "type": "string"
+        },
+        "selection": {
+          "const": "one_missing_usable_or_none_frozen_on_discovery",
+          "title": "Selection",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "perception_dc",
+        "policy",
+        "gear_pool",
+        "selection",
+        "reward_note"
+      ],
+      "title": "Cache",
+      "type": "object"
+    },
+    "CacheStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "cache": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Cache",
+          "type": "string"
+        },
+        "op": {
+          "const": "cache_revealed",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "op",
+        "cache",
+        "value"
+      ],
+      "title": "CacheStatus",
+      "type": "object"
+    },
+    "CampaignFact": {
+      "additionalProperties": false,
+      "description": "Read a campaign-owned boolean fact (never set by prose).",
+      "properties": {
+        "fact": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Fact",
+          "type": "string"
+        },
+        "op": {
+          "const": "campaign_fact",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "op",
+        "fact",
+        "value"
+      ],
+      "title": "CampaignFact",
+      "type": "object"
+    },
+    "CampaignFactDefinition": {
+      "additionalProperties": false,
+      "description": "Campaign-owned boolean fact. The declaring package is its only writer.",
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "boolean",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "type"
+      ],
+      "title": "CampaignFactDefinition",
+      "type": "object"
+    },
+    "Cell": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Cell",
+      "type": "object"
+    },
+    "ClimbLink": {
+      "additionalProperties": false,
+      "properties": {
+        "bidirectional": {
+          "const": true,
+          "title": "Bidirectional",
+          "type": "boolean"
+        },
+        "climb_cost_feet": {
+          "enum": [
+            15,
+            20
+          ],
+          "title": "Climb Cost Feet",
+          "type": "integer"
+        },
+        "end": {
+          "$ref": "#/$defs/Cell"
+        },
+        "footprint": {
+          "enum": [
+            1,
+            2
+          ],
+          "title": "Footprint",
+          "type": "integer"
+        },
+        "horizontal_feet": {
+          "enum": [
+            5,
+            10
+          ],
+          "title": "Horizontal Feet",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "normal_cost_feet": {
+          "enum": [
+            25,
+            30
+          ],
+          "title": "Normal Cost Feet",
+          "type": "integer"
+        },
+        "start": {
+          "$ref": "#/$defs/Cell"
+        },
+        "swept_columns": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Swept Columns",
+          "type": "array"
+        },
+        "vertical_feet": {
+          "const": 10,
+          "title": "Vertical Feet",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "footprint",
+        "start",
+        "end",
+        "swept_columns",
+        "vertical_feet",
+        "horizontal_feet",
+        "normal_cost_feet",
+        "climb_cost_feet",
+        "bidirectional"
+      ],
+      "title": "ClimbLink",
+      "type": "object"
+    },
+    "Combatant": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Actor",
+          "type": "string"
+        },
+        "creature": {
+          "discriminator": {
+            "mapping": {
+              "srd": "#/$defs/ExactCreature",
+              "variant": "#/$defs/VariantCreature"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ExactCreature"
+            },
+            {
+              "$ref": "#/$defs/VariantCreature"
+            }
+          ],
+          "title": "Creature"
+        },
+        "facing": {
+          "enum": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "title": "Facing",
+          "type": "string"
+        },
+        "recoverable_gear": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "title": "Recoverable Gear",
+          "type": "array"
+        },
+        "second_language": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Second Language"
+        },
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "actor",
+        "creature",
+        "x",
+        "y",
+        "facing",
+        "recoverable_gear"
+      ],
+      "title": "Combatant",
+      "type": "object"
+    },
+    "ConditionOnFailure": {
+      "additionalProperties": false,
+      "description": "An existing timed condition applied on a failed save (rounds; 600 = 1 hour).",
+      "properties": {
+        "condition": {
+          "const": "poisoned",
+          "title": "Condition",
+          "type": "string"
+        },
+        "duration_rounds": {
+          "exclusiveMinimum": 0,
+          "title": "Duration Rounds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "condition",
+        "duration_rounds"
+      ],
+      "title": "ConditionOnFailure",
+      "type": "object"
+    },
+    "ConfirmedPartyLevel": {
+      "additionalProperties": false,
+      "description": "Actual supported Units, records and committed choices; never XP alone.",
+      "properties": {
+        "level": {
+          "const": 5,
+          "title": "Level",
+          "type": "integer"
+        },
+        "op": {
+          "const": "confirmed_party_level",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "level"
+      ],
+      "title": "ConfirmedPartyLevel",
+      "type": "object"
+    },
+    "ConsumeItemDisarm": {
+      "additionalProperties": false,
+      "description": "No roll: consume `quantity` of a carried item (for example one iron spike).",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "item": {
+          "const": "iron_spikes",
+          "title": "Item",
+          "type": "string"
+        },
+        "method": {
+          "const": "consume_item",
+          "title": "Method",
+          "type": "string"
+        },
+        "quantity": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "requires_tier": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Requires Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "requires_tier",
+        "item",
+        "quantity"
+      ],
+      "title": "ConsumeItemDisarm",
+      "type": "object"
+    },
+    "ConsumeSource": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "consume_source",
+          "title": "Op",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "source"
+      ],
+      "title": "ConsumeSource",
+      "type": "object"
+    },
+    "Container": {
+      "additionalProperties": false,
+      "description": "`granted_on_open`: gp to the party and items to the opener (or the first\neligible hero with room) in the same commit that opens it; opening is\nrefused when nobody can carry the items. `take_action` leaves them inside\nuntil a take_container effect collects them.",
+      "properties": {
+        "contents": {
+          "$ref": "#/$defs/Contents"
+        },
+        "contents_policy": {
+          "enum": [
+            "granted_on_open",
+            "take_action"
+          ],
+          "title": "Contents Policy",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "force": {
+          "$ref": "#/$defs/Force"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "lock": {
+          "$ref": "#/$defs/Lock"
+        },
+        "name": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "requires_light": {
+          "title": "Requires Light",
+          "type": "boolean"
+        },
+        "trap": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trap"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "name",
+        "lock",
+        "requires_light",
+        "force",
+        "contents",
+        "contents_policy"
+      ],
+      "title": "Container",
+      "type": "object"
+    },
+    "ContainerOpen": {
+      "additionalProperties": false,
+      "properties": {
+        "container": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Container",
+          "type": "string"
+        },
+        "op": {
+          "const": "container_open",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "op",
+        "container",
+        "value"
+      ],
+      "title": "ContainerOpen",
+      "type": "object"
+    },
+    "ContainerTaken": {
+      "additionalProperties": false,
+      "properties": {
+        "container": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Container",
+          "type": "string"
+        },
+        "op": {
+          "const": "container_taken",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "op",
+        "container",
+        "value"
+      ],
+      "title": "ContainerTaken",
+      "type": "object"
+    },
+    "Contents": {
+      "additionalProperties": false,
+      "properties": {
+        "gp": {
+          "minimum": 0,
+          "title": "Gp",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "const": "potion_of_healing",
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "gp"
+      ],
+      "title": "Contents",
+      "type": "object"
+    },
+    "DamageAuthoredObject": {
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "const": "selected_living_hero",
+          "title": "Hero",
+          "type": "string"
+        },
+        "object": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Object",
+          "type": "string"
+        },
+        "op": {
+          "const": "damage_authored_object",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hero",
+        "op",
+        "object"
+      ],
+      "title": "DamageAuthoredObject",
+      "type": "object"
+    },
+    "DamageRoll": {
+      "additionalProperties": false,
+      "description": "With `count`, each counted attack deals `dice`d`die`; both rolls are made\nonce per firing and apply to every target that fails its save.",
+      "properties": {
+        "count": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AttackCount"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "damage_type": {
+          "enum": [
+            "acid",
+            "bludgeoning",
+            "cold",
+            "fire",
+            "force",
+            "lightning",
+            "necrotic",
+            "piercing",
+            "poison",
+            "psychic",
+            "radiant",
+            "slashing",
+            "thunder"
+          ],
+          "title": "Damage Type",
+          "type": "string"
+        },
+        "dice": {
+          "exclusiveMinimum": 0,
+          "title": "Dice",
+          "type": "integer"
+        },
+        "die": {
+          "enum": [
+            4,
+            6,
+            8,
+            10,
+            12
+          ],
+          "title": "Die",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dice",
+        "die",
+        "damage_type"
+      ],
+      "title": "DamageRoll",
+      "type": "object"
+    },
+    "DisarmTrap": {
+      "additionalProperties": false,
+      "description": "Use one of the trap's declared disarm methods (prerequisites are intrinsic).",
+      "properties": {
+        "method": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Method",
+          "type": "string"
+        },
+        "op": {
+          "const": "disarm_trap",
+          "title": "Op",
+          "type": "string"
+        },
+        "trap": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Trap",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "trap",
+        "method"
+      ],
+      "title": "DisarmTrap",
+      "type": "object"
+    },
+    "Discovery": {
+      "additionalProperties": false,
+      "description": "Wisdom (Perception) by every eligible living hero; best total kept.",
+      "properties": {
+        "policy": {
+          "const": "each_eligible_living_hero_best_total_repeatable",
+          "title": "Policy",
+          "type": "string"
+        },
+        "requires_light": {
+          "title": "Requires Light",
+          "type": "boolean"
+        },
+        "skill": {
+          "const": "perception",
+          "title": "Skill",
+          "type": "string"
+        },
+        "tiers": {
+          "items": {
+            "$ref": "#/$defs/DiscoveryTier"
+          },
+          "minItems": 1,
+          "title": "Tiers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "skill",
+        "policy",
+        "requires_light",
+        "tiers"
+      ],
+      "title": "Discovery",
+      "type": "object"
+    },
+    "DiscoveryTier": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "minimum_total": {
+          "maximum": 40,
+          "minimum": 1,
+          "title": "Minimum Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "minimum_total"
+      ],
+      "title": "DiscoveryTier",
+      "type": "object"
+    },
+    "Dismiss": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "dismiss",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Dismiss",
+      "type": "object"
+    },
+    "Display": {
+      "additionalProperties": false,
+      "properties": {
+        "fallback": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/$defs/DisplayVariant"
+          },
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fallback"
+      ],
+      "title": "Display",
+      "type": "object"
+    },
+    "DisplayVariant": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "when": {
+          "discriminator": {
+            "mapping": {
+              "all": "#/$defs/All",
+              "always": "#/$defs/Always",
+              "any": "#/$defs/AnyOf",
+              "attempted": "#/$defs/Attempted",
+              "cache_revealed": "#/$defs/CacheStatus",
+              "campaign_fact": "#/$defs/CampaignFact",
+              "carried_light": "#/$defs/Light",
+              "confirmed_party_level": "#/$defs/ConfirmedPartyLevel",
+              "container_open": "#/$defs/ContainerOpen",
+              "container_taken": "#/$defs/ContainerTaken",
+              "encounter_status": "#/$defs/EncounterStatus",
+              "facts": "#/$defs/Facts",
+              "flag": "#/$defs/Flag",
+              "party_level_below": "#/$defs/PartyLevelBelow",
+              "quest_status": "#/$defs/QuestStatus",
+              "source_state": "#/$defs/SourceState",
+              "span_phase": "#/$defs/SpanPhase",
+              "trap_armed": "#/$defs/TrapArmed",
+              "trap_found": "#/$defs/TrapFound"
+            },
+            "propertyName": "op"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Always"
+            },
+            {
+              "$ref": "#/$defs/Flag"
+            },
+            {
+              "$ref": "#/$defs/QuestStatus"
+            },
+            {
+              "$ref": "#/$defs/Facts"
+            },
+            {
+              "$ref": "#/$defs/SourceState"
+            },
+            {
+              "$ref": "#/$defs/EncounterStatus"
+            },
+            {
+              "$ref": "#/$defs/Light"
+            },
+            {
+              "$ref": "#/$defs/Attempted"
+            },
+            {
+              "$ref": "#/$defs/CacheStatus"
+            },
+            {
+              "$ref": "#/$defs/CampaignFact"
+            },
+            {
+              "$ref": "#/$defs/PartyLevelBelow"
+            },
+            {
+              "$ref": "#/$defs/TrapArmed"
+            },
+            {
+              "$ref": "#/$defs/TrapFound"
+            },
+            {
+              "$ref": "#/$defs/ContainerOpen"
+            },
+            {
+              "$ref": "#/$defs/ContainerTaken"
+            },
+            {
+              "$ref": "#/$defs/ConfirmedPartyLevel"
+            },
+            {
+              "$ref": "#/$defs/SpanPhase"
+            },
+            {
+              "$ref": "#/$defs/All"
+            },
+            {
+              "$ref": "#/$defs/AnyOf"
+            }
+          ],
+          "title": "When"
+        }
+      },
+      "required": [
+        "when",
+        "text"
+      ],
+      "title": "DisplayVariant",
+      "type": "object"
+    },
+    "Document": {
+      "additionalProperties": false,
+      "properties": {
+        "available_when": {
+          "discriminator": {
+            "mapping": {
+              "all": "#/$defs/All",
+              "always": "#/$defs/Always",
+              "any": "#/$defs/AnyOf",
+              "attempted": "#/$defs/Attempted",
+              "cache_revealed": "#/$defs/CacheStatus",
+              "campaign_fact": "#/$defs/CampaignFact",
+              "carried_light": "#/$defs/Light",
+              "confirmed_party_level": "#/$defs/ConfirmedPartyLevel",
+              "container_open": "#/$defs/ContainerOpen",
+              "container_taken": "#/$defs/ContainerTaken",
+              "encounter_status": "#/$defs/EncounterStatus",
+              "facts": "#/$defs/Facts",
+              "flag": "#/$defs/Flag",
+              "party_level_below": "#/$defs/PartyLevelBelow",
+              "quest_status": "#/$defs/QuestStatus",
+              "source_state": "#/$defs/SourceState",
+              "span_phase": "#/$defs/SpanPhase",
+              "trap_armed": "#/$defs/TrapArmed",
+              "trap_found": "#/$defs/TrapFound"
+            },
+            "propertyName": "op"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Always"
+            },
+            {
+              "$ref": "#/$defs/Flag"
+            },
+            {
+              "$ref": "#/$defs/QuestStatus"
+            },
+            {
+              "$ref": "#/$defs/Facts"
+            },
+            {
+              "$ref": "#/$defs/SourceState"
+            },
+            {
+              "$ref": "#/$defs/EncounterStatus"
+            },
+            {
+              "$ref": "#/$defs/Light"
+            },
+            {
+              "$ref": "#/$defs/Attempted"
+            },
+            {
+              "$ref": "#/$defs/CacheStatus"
+            },
+            {
+              "$ref": "#/$defs/CampaignFact"
+            },
+            {
+              "$ref": "#/$defs/PartyLevelBelow"
+            },
+            {
+              "$ref": "#/$defs/TrapArmed"
+            },
+            {
+              "$ref": "#/$defs/TrapFound"
+            },
+            {
+              "$ref": "#/$defs/ContainerOpen"
+            },
+            {
+              "$ref": "#/$defs/ContainerTaken"
+            },
+            {
+              "$ref": "#/$defs/ConfirmedPartyLevel"
+            },
+            {
+              "$ref": "#/$defs/SpanPhase"
+            },
+            {
+              "$ref": "#/$defs/All"
+            },
+            {
+              "$ref": "#/$defs/AnyOf"
+            }
+          ],
+          "title": "Available When"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "portable": {
+          "title": "Portable",
+          "type": "boolean"
+        },
+        "text": {
+          "$ref": "#/$defs/TextRef"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "text",
+        "available_when",
+        "portable"
+      ],
+      "title": "Document",
+      "type": "object"
+    },
+    "Encounter": {
+      "additionalProperties": false,
+      "properties": {
+        "approach": {
+          "enum": [
+            "N",
+            "S",
+            "E",
+            "W"
+          ],
+          "title": "Approach",
+          "type": "string"
+        },
+        "combatants": {
+          "items": {
+            "$ref": "#/$defs/Combatant"
+          },
+          "minItems": 1,
+          "title": "Combatants",
+          "type": "array"
+        },
+        "deployment": {
+          "const": "attacking",
+          "title": "Deployment",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "geometry": {
+          "$ref": "#/$defs/ArenaGeometry"
+        },
+        "height": {
+          "maximum": 100,
+          "minimum": 3,
+          "title": "Height",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "noise_locations": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "title": "Noise Locations",
+          "type": "array"
+        },
+        "recovery": {
+          "const": "explicit_precombat_campaign_and_party_checkpoint",
+          "title": "Recovery",
+          "type": "string"
+        },
+        "reward_event": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Reward Event",
+          "type": "string"
+        },
+        "reward_variant": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Reward Variant",
+          "type": "string"
+        },
+        "salvage": {
+          "const": "dead_actors_declared_gear_only",
+          "title": "Salvage",
+          "type": "string"
+        },
+        "trigger": {
+          "const": "explicit_confirmed_action",
+          "title": "Trigger",
+          "type": "string"
+        },
+        "width": {
+          "maximum": 100,
+          "minimum": 3,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "width",
+        "height",
+        "deployment",
+        "approach",
+        "combatants",
+        "trigger",
+        "salvage",
+        "reward_event",
+        "reward_variant",
+        "recovery",
+        "geometry"
+      ],
+      "title": "Encounter",
+      "type": "object"
+    },
+    "EncounterStatus": {
+      "additionalProperties": false,
+      "description": "v2 adds `departed`: the actors neutralized the encounter by leaving.",
+      "properties": {
+        "encounter": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Encounter",
+          "type": "string"
+        },
+        "op": {
+          "const": "encounter_status",
+          "title": "Op",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "unresolved",
+            "peaceful",
+            "combat",
+            "departed"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "encounter",
+        "state"
+      ],
+      "title": "EncounterStatus",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Anchor",
+          "type": "string"
+        },
+        "derivation": {
+          "enum": [
+            "extracted",
+            "authored",
+            "adapted"
+          ],
+          "title": "Derivation",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "anchor",
+        "derivation"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ExactCreature": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "srd",
+          "title": "Kind",
+          "type": "string"
+        },
+        "srd_ref": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Srd Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "srd_ref"
+      ],
+      "title": "ExactCreature",
+      "type": "object"
+    },
+    "Extension": {
+      "additionalProperties": false,
+      "description": "v5 adds `facts`: read-only imported facts of the dependency package.",
+      "properties": {
+        "actors": {
+          "items": {
+            "$ref": "#/$defs/ImportedActor"
+          },
+          "title": "Actors",
+          "type": "array"
+        },
+        "campaign_facts": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "title": "Campaign Facts",
+          "type": "array"
+        },
+        "facts": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/$defs/ImportedLocation"
+          },
+          "title": "Locations",
+          "type": "array"
+        },
+        "package": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Package",
+          "type": "string"
+        },
+        "package_version": {
+          "exclusiveMinimum": 0,
+          "title": "Package Version",
+          "type": "integer"
+        },
+        "quests": {
+          "items": {
+            "$ref": "#/$defs/ImportedQuest"
+          },
+          "title": "Quests",
+          "type": "array"
+        },
+        "sites": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "title": "Sites",
+          "type": "array"
+        }
+      },
+      "required": [
+        "package",
+        "package_version"
+      ],
+      "title": "Extension",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "$ref": "#/$defs/TextRef"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "text"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "Facts": {
+      "additionalProperties": false,
+      "properties": {
+        "facts": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Facts",
+          "type": "array"
+        },
+        "maximum": {
+          "minimum": 0,
+          "title": "Maximum",
+          "type": "integer"
+        },
+        "minimum": {
+          "minimum": 0,
+          "title": "Minimum",
+          "type": "integer"
+        },
+        "op": {
+          "const": "facts",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "facts",
+        "minimum",
+        "maximum"
+      ],
+      "title": "Facts",
+      "type": "object"
+    },
+    "Fixed": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "fixed",
+          "title": "Kind",
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/Result"
+        }
+      },
+      "required": [
+        "kind",
+        "result"
+      ],
+      "title": "Fixed",
+      "type": "object"
+    },
+    "Flag": {
+      "additionalProperties": false,
+      "properties": {
+        "flag": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Flag",
+          "type": "string"
+        },
+        "op": {
+          "const": "flag",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "op",
+        "flag",
+        "value"
+      ],
+      "title": "Flag",
+      "type": "object"
+    },
+    "FlagDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "initial": {
+          "default": false,
+          "title": "Initial",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "evidence"
+      ],
+      "title": "FlagDefinition",
+      "type": "object"
+    },
+    "Force": {
+      "additionalProperties": false,
+      "properties": {
+        "adaptation": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Adaptation",
+          "type": "string"
+        },
+        "method": {
+          "const": "no_roll",
+          "title": "Method",
+          "type": "string"
+        },
+        "noise": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Noise"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "method",
+        "adaptation"
+      ],
+      "title": "Force",
+      "type": "object"
+    },
+    "ForceContainer": {
+      "additionalProperties": false,
+      "description": "Open without a roll; its declared noise may start an encounter here.",
+      "properties": {
+        "container": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Container",
+          "type": "string"
+        },
+        "op": {
+          "const": "force_container",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "container"
+      ],
+      "title": "ForceContainer",
+      "type": "object"
+    },
+    "FreeRetainedWeb": {
+      "additionalProperties": false,
+      "properties": {
+        "encounter": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Encounter",
+          "type": "string"
+        },
+        "hero": {
+          "const": "selected_living_hero",
+          "title": "Hero",
+          "type": "string"
+        },
+        "op": {
+          "const": "free_retained_web",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hero",
+        "op",
+        "encounter"
+      ],
+      "title": "FreeRetainedWeb",
+      "type": "object"
+    },
+    "Greeting": {
+      "additionalProperties": false,
+      "description": "Emit reviewed dialogue once on entering an eligible speaker scene.\n\nThis dedicated flag records presentation, not a quest prerequisite producer.\nThe flag is set after selecting the greeting on the pre-talk snapshot.",
+      "properties": {
+        "seen_flag": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Seen Flag",
+          "type": "string"
+        },
+        "text": {
+          "$ref": "#/$defs/TextRef"
+        }
+      },
+      "required": [
+        "seen_flag",
+        "text"
+      ],
+      "title": "Greeting",
+      "type": "object"
+    },
+    "HeroOperation": {
+      "additionalProperties": false,
+      "description": "The bound handler publishes one outcome only after the actual operation settles.",
+      "properties": {
+        "failure": {
+          "$ref": "#/$defs/Result"
+        },
+        "kind": {
+          "const": "hero_operation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation": {
+          "discriminator": {
+            "mapping": {
+              "approach_retained_web": "#/$defs/ApproachRetainedWeb",
+              "attempt_repair": "#/$defs/AttemptRepair",
+              "damage_authored_object": "#/$defs/DamageAuthoredObject",
+              "free_retained_web": "#/$defs/FreeRetainedWeb",
+              "prepare_repair_retry": "#/$defs/PrepareRepairRetry",
+              "purchase_personal_supply": "#/$defs/PurchasePersonalSupply",
+              "scout_span": "#/$defs/ScoutSpan",
+              "survey_detour": "#/$defs/SurveyDetour",
+              "unlock_container": "#/$defs/UnlockContainer"
+            },
+            "propertyName": "op"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/PurchasePersonalSupply"
+            },
+            {
+              "$ref": "#/$defs/ScoutSpan"
+            },
+            {
+              "$ref": "#/$defs/AttemptRepair"
+            },
+            {
+              "$ref": "#/$defs/PrepareRepairRetry"
+            },
+            {
+              "$ref": "#/$defs/SurveyDetour"
+            },
+            {
+              "$ref": "#/$defs/UnlockContainer"
+            },
+            {
+              "$ref": "#/$defs/DamageAuthoredObject"
+            },
+            {
+              "$ref": "#/$defs/FreeRetainedWeb"
+            },
+            {
+              "$ref": "#/$defs/ApproachRetainedWeb"
+            }
+          ],
+          "title": "Operation"
+        },
+        "success": {
+          "$ref": "#/$defs/Result"
+        }
+      },
+      "required": [
+        "kind",
+        "operation",
+        "success",
+        "failure"
+      ],
+      "title": "HeroOperation",
+      "type": "object"
+    },
+    "ImportedActor": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "location"
+      ],
+      "title": "ImportedActor",
+      "type": "object"
+    },
+    "ImportedDescription": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/$defs/DisplayVariant"
+          },
+          "minItems": 1,
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "variants"
+      ],
+      "title": "ImportedDescription",
+      "type": "object"
+    },
+    "ImportedLocation": {
+      "additionalProperties": false,
+      "description": "`name` is the owner's reviewed label, reusable only as a route exit label.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "site": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Site",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "site",
+        "name"
+      ],
+      "title": "ImportedLocation",
+      "type": "object"
+    },
+    "ImportedQuest": {
+      "additionalProperties": false,
+      "description": "Read-only quest dependency; `states` are the statuses this package reads.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "states": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "States",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "states"
+      ],
+      "title": "ImportedQuest",
+      "type": "object"
+    },
+    "InputSource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256_lf": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256 Lf",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "path",
+        "sha256_lf"
+      ],
+      "title": "InputSource",
+      "type": "object"
+    },
+    "InspectCache": {
+      "additionalProperties": false,
+      "properties": {
+        "cache": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Cache",
+          "type": "string"
+        },
+        "op": {
+          "const": "inspect_cache",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "cache"
+      ],
+      "title": "InspectCache",
+      "type": "object"
+    },
+    "Item": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "quest_bundle",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "sale_value_gp": {
+          "const": 0,
+          "default": 0,
+          "title": "Sale Value Gp",
+          "type": "integer"
+        },
+        "weight_lb": {
+          "minimum": 0,
+          "title": "Weight Lb",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "name",
+        "weight_lb",
+        "kind"
+      ],
+      "title": "Item",
+      "type": "object"
+    },
+    "ItemClassDisarm": {
+      "additionalProperties": false,
+      "description": "No roll: any eligible living hero carries an item of one of these classes.",
+      "properties": {
+        "classes": {
+          "items": {
+            "enum": [
+              "slashing_weapon",
+              "piercing_weapon",
+              "thieves_tools"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Classes",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "method": {
+          "const": "carried_item_class",
+          "title": "Method",
+          "type": "string"
+        },
+        "requires_tier": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Requires Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "requires_tier",
+        "classes"
+      ],
+      "title": "ItemClassDisarm",
+      "type": "object"
+    },
+    "ItemSource": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "initially_revealed": {
+          "default": false,
+          "title": "Initially Revealed",
+          "type": "boolean"
+        },
+        "item": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Item",
+          "type": "string"
+        },
+        "leave_policy": {
+          "const": "return_to_source",
+          "default": "return_to_source",
+          "title": "Leave Policy",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "quantity": {
+          "const": 1,
+          "default": 1,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "transferable": {
+          "const": true,
+          "default": true,
+          "title": "Transferable",
+          "type": "boolean"
+        },
+        "visible_when": {
+          "discriminator": {
+            "mapping": {
+              "all": "#/$defs/All",
+              "always": "#/$defs/Always",
+              "any": "#/$defs/AnyOf",
+              "attempted": "#/$defs/Attempted",
+              "cache_revealed": "#/$defs/CacheStatus",
+              "campaign_fact": "#/$defs/CampaignFact",
+              "carried_light": "#/$defs/Light",
+              "confirmed_party_level": "#/$defs/ConfirmedPartyLevel",
+              "container_open": "#/$defs/ContainerOpen",
+              "container_taken": "#/$defs/ContainerTaken",
+              "encounter_status": "#/$defs/EncounterStatus",
+              "facts": "#/$defs/Facts",
+              "flag": "#/$defs/Flag",
+              "party_level_below": "#/$defs/PartyLevelBelow",
+              "quest_status": "#/$defs/QuestStatus",
+              "source_state": "#/$defs/SourceState",
+              "span_phase": "#/$defs/SpanPhase",
+              "trap_armed": "#/$defs/TrapArmed",
+              "trap_found": "#/$defs/TrapFound"
+            },
+            "propertyName": "op"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Always"
+            },
+            {
+              "$ref": "#/$defs/Flag"
+            },
+            {
+              "$ref": "#/$defs/QuestStatus"
+            },
+            {
+              "$ref": "#/$defs/Facts"
+            },
+            {
+              "$ref": "#/$defs/SourceState"
+            },
+            {
+              "$ref": "#/$defs/EncounterStatus"
+            },
+            {
+              "$ref": "#/$defs/Light"
+            },
+            {
+              "$ref": "#/$defs/Attempted"
+            },
+            {
+              "$ref": "#/$defs/CacheStatus"
+            },
+            {
+              "$ref": "#/$defs/CampaignFact"
+            },
+            {
+              "$ref": "#/$defs/PartyLevelBelow"
+            },
+            {
+              "$ref": "#/$defs/TrapArmed"
+            },
+            {
+              "$ref": "#/$defs/TrapFound"
+            },
+            {
+              "$ref": "#/$defs/ContainerOpen"
+            },
+            {
+              "$ref": "#/$defs/ContainerTaken"
+            },
+            {
+              "$ref": "#/$defs/ConfirmedPartyLevel"
+            },
+            {
+              "$ref": "#/$defs/SpanPhase"
+            },
+            {
+              "$ref": "#/$defs/All"
+            },
+            {
+              "$ref": "#/$defs/AnyOf"
+            }
+          ],
+          "title": "Visible When"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "item",
+        "visible_when"
+      ],
+      "title": "ItemSource",
+      "type": "object"
+    },
+    "Learn": {
+      "additionalProperties": false,
+      "properties": {
+        "fact": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Fact",
+          "type": "string"
+        },
+        "op": {
+          "const": "learn",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "fact"
+      ],
+      "title": "Learn",
+      "type": "object"
+    },
+    "Light": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "default": true,
+          "title": "Active",
+          "type": "boolean"
+        },
+        "minimum_rounds": {
+          "minimum": 0,
+          "title": "Minimum Rounds",
+          "type": "integer"
+        },
+        "op": {
+          "const": "carried_light",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "minimum_rounds"
+      ],
+      "title": "Light",
+      "type": "object"
+    },
+    "Location": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/Display"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "initially_known": {
+          "default": false,
+          "title": "Initially Known",
+          "type": "boolean"
+        },
+        "kindling_fire": {
+          "default": false,
+          "title": "Kindling Fire",
+          "type": "boolean"
+        },
+        "lighting": {
+          "enum": [
+            "bright",
+            "dim",
+            "dark"
+          ],
+          "title": "Lighting",
+          "type": "string"
+        },
+        "map_layer": {
+          "enum": [
+            "exterior",
+            "interior"
+          ],
+          "title": "Map Layer",
+          "type": "string"
+        },
+        "map_reveal": {
+          "const": "on_visit",
+          "default": "on_visit",
+          "title": "Map Reveal",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "rest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "site": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Site",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "site",
+        "name",
+        "description",
+        "lighting",
+        "map_layer"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "Lock": {
+      "additionalProperties": false,
+      "description": "Equipment → Lock: Thieves' Tools, DC 15 Dexterity (Sleight of Hand).",
+      "properties": {
+        "ability": {
+          "const": "dexterity",
+          "title": "Ability",
+          "type": "string"
+        },
+        "dc": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Dc",
+          "type": "integer"
+        },
+        "skill": {
+          "const": "sleight_of_hand",
+          "title": "Skill",
+          "type": "string"
+        },
+        "tool": {
+          "const": "thieves_tools",
+          "title": "Tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool",
+        "ability",
+        "skill",
+        "dc"
+      ],
+      "title": "Lock",
+      "type": "object"
+    },
+    "LockTrigger": {
+      "additionalProperties": false,
+      "description": "Opening this container's lock improperly (picking) or failing to disarm.",
+      "properties": {
+        "container": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Container",
+          "type": "string"
+        },
+        "kind": {
+          "const": "lock",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "container"
+      ],
+      "title": "LockTrigger",
+      "type": "object"
+    },
+    "Message": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "all": "#/$defs/All",
+                  "always": "#/$defs/Always",
+                  "any": "#/$defs/AnyOf",
+                  "attempted": "#/$defs/Attempted",
+                  "cache_revealed": "#/$defs/CacheStatus",
+                  "campaign_fact": "#/$defs/CampaignFact",
+                  "carried_light": "#/$defs/Light",
+                  "confirmed_party_level": "#/$defs/ConfirmedPartyLevel",
+                  "container_open": "#/$defs/ContainerOpen",
+                  "container_taken": "#/$defs/ContainerTaken",
+                  "encounter_status": "#/$defs/EncounterStatus",
+                  "facts": "#/$defs/Facts",
+                  "flag": "#/$defs/Flag",
+                  "party_level_below": "#/$defs/PartyLevelBelow",
+                  "quest_status": "#/$defs/QuestStatus",
+                  "source_state": "#/$defs/SourceState",
+                  "span_phase": "#/$defs/SpanPhase",
+                  "trap_armed": "#/$defs/TrapArmed",
+                  "trap_found": "#/$defs/TrapFound"
+                },
+                "propertyName": "op"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Always"
+                },
+                {
+                  "$ref": "#/$defs/Flag"
+                },
+                {
+                  "$ref": "#/$defs/QuestStatus"
+                },
+                {
+                  "$ref": "#/$defs/Facts"
+                },
+                {
+                  "$ref": "#/$defs/SourceState"
+                },
+                {
+                  "$ref": "#/$defs/EncounterStatus"
+                },
+                {
+                  "$ref": "#/$defs/Light"
+                },
+                {
+                  "$ref": "#/$defs/Attempted"
+                },
+                {
+                  "$ref": "#/$defs/CacheStatus"
+                },
+                {
+                  "$ref": "#/$defs/CampaignFact"
+                },
+                {
+                  "$ref": "#/$defs/PartyLevelBelow"
+                },
+                {
+                  "$ref": "#/$defs/TrapArmed"
+                },
+                {
+                  "$ref": "#/$defs/TrapFound"
+                },
+                {
+                  "$ref": "#/$defs/ContainerOpen"
+                },
+                {
+                  "$ref": "#/$defs/ContainerTaken"
+                },
+                {
+                  "$ref": "#/$defs/ConfirmedPartyLevel"
+                },
+                {
+                  "$ref": "#/$defs/SpanPhase"
+                },
+                {
+                  "$ref": "#/$defs/All"
+                },
+                {
+                  "$ref": "#/$defs/AnyOf"
+                }
+              ]
+            },
+            {
+              "$ref": "#/$defs/TrapStatus"
+            }
+          ],
+          "title": "When"
+        }
+      },
+      "required": [
+        "when",
+        "text"
+      ],
+      "title": "Message",
+      "type": "object"
+    },
+    "NoItemDisarm": {
+      "additionalProperties": false,
+      "description": "No roll and no item (for example plugging the holes with wax or cloth).",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "method": {
+          "const": "no_item",
+          "title": "Method",
+          "type": "string"
+        },
+        "requires_tier": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Requires Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "requires_tier"
+      ],
+      "title": "NoItemDisarm",
+      "type": "object"
+    },
+    "Noise": {
+      "additionalProperties": false,
+      "description": "Forcing makes noise: if `encounter` is unresolved it starts here, after a\nwhole precombat checkpoint taken before the forcing commit. The engine\nrequires confirming `warning` only while that encounter is unresolved.",
+      "properties": {
+        "encounter": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Encounter",
+          "type": "string"
+        },
+        "warning": {
+          "$ref": "#/$defs/TextRef"
+        }
+      },
+      "required": [
+        "encounter",
+        "warning"
+      ],
+      "title": "Noise",
+      "type": "object"
+    },
+    "Obstacle": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Actions",
+          "type": "array"
+        },
+        "cleared_flag": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Cleared Flag",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "cleared_flag",
+        "actions"
+      ],
+      "title": "Obstacle",
+      "type": "object"
+    },
+    "OpenDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Document",
+          "type": "string"
+        },
+        "kind": {
+          "const": "document",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "document"
+      ],
+      "title": "OpenDocument",
+      "type": "object"
+    },
+    "PartyLevelBelow": {
+      "additionalProperties": false,
+      "description": "True when any living hero's class level is below `level` (read-only).",
+      "properties": {
+        "level": {
+          "maximum": 20,
+          "minimum": 2,
+          "title": "Level",
+          "type": "integer"
+        },
+        "op": {
+          "const": "party_level_below",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "level"
+      ],
+      "title": "PartyLevelBelow",
+      "type": "object"
+    },
+    "PersonalSupply": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "item": {
+          "const": "rope",
+          "title": "Item",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "price_gp": {
+          "const": 1,
+          "title": "Price Gp",
+          "type": "integer"
+        },
+        "quantity": {
+          "const": 1,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "weight_lb": {
+          "const": 5,
+          "title": "Weight Lb",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "item",
+        "price_gp",
+        "quantity",
+        "weight_lb"
+      ],
+      "title": "PersonalSupply",
+      "type": "object"
+    },
+    "PickLock": {
+      "additionalProperties": false,
+      "description": "Selected hero with the lock's tool makes its check; an armed lock trap\ntriggers on the picker first. Repeatable.",
+      "properties": {
+        "container": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Container",
+          "type": "string"
+        },
+        "op": {
+          "const": "pick_lock",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "container"
+      ],
+      "title": "PickLock",
+      "type": "object"
+    },
+    "PrepareRepairRetry": {
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "const": "selected_living_hero",
+          "title": "Hero",
+          "type": "string"
+        },
+        "op": {
+          "const": "prepare_repair_retry",
+          "title": "Op",
+          "type": "string"
+        },
+        "span": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Span",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hero",
+        "op",
+        "span"
+      ],
+      "title": "PrepareRepairRetry",
+      "type": "object"
+    },
+    "PurchasePersonalSupply": {
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "const": "selected_living_hero",
+          "title": "Hero",
+          "type": "string"
+        },
+        "op": {
+          "const": "purchase_personal_supply",
+          "title": "Op",
+          "type": "string"
+        },
+        "supply": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Supply",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hero",
+        "op",
+        "supply"
+      ],
+      "title": "PurchasePersonalSupply",
+      "type": "object"
+    },
+    "Quest": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "giver": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Giver",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "initial": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Initial",
+          "type": "string"
+        },
+        "objective": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "required_success": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Required Success",
+          "type": "array"
+        },
+        "states": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "States",
+          "type": "array"
+        },
+        "terminal": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Terminal",
+          "type": "array"
+        },
+        "title": {
+          "$ref": "#/$defs/TextRef"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "title",
+        "objective",
+        "giver",
+        "states",
+        "initial",
+        "terminal",
+        "required_success"
+      ],
+      "title": "Quest",
+      "type": "object"
+    },
+    "QuestStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "quest_status",
+          "title": "Op",
+          "type": "string"
+        },
+        "quest": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Quest",
+          "type": "string"
+        },
+        "states": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "States",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "quest",
+        "states"
+      ],
+      "title": "QuestStatus",
+      "type": "object"
+    },
+    "ResolveEncounter": {
+      "additionalProperties": false,
+      "properties": {
+        "encounter": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Encounter",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "peaceful",
+            "combat",
+            "departed"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "op": {
+          "const": "resolve_encounter",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "encounter",
+        "method"
+      ],
+      "title": "ResolveEncounter",
+      "type": "object"
+    },
+    "Rest": {
+      "additionalProperties": false,
+      "properties": {
+        "long_rest_gp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Long Rest Gp"
+        },
+        "profile": {
+          "const": "existing_srd52_hub_rest",
+          "title": "Profile",
+          "type": "string"
+        },
+        "requires": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "all": "#/$defs/All",
+                  "always": "#/$defs/Always",
+                  "any": "#/$defs/AnyOf",
+                  "attempted": "#/$defs/Attempted",
+                  "cache_revealed": "#/$defs/CacheStatus",
+                  "campaign_fact": "#/$defs/CampaignFact",
+                  "carried_light": "#/$defs/Light",
+                  "confirmed_party_level": "#/$defs/ConfirmedPartyLevel",
+                  "container_open": "#/$defs/ContainerOpen",
+                  "container_taken": "#/$defs/ContainerTaken",
+                  "encounter_status": "#/$defs/EncounterStatus",
+                  "facts": "#/$defs/Facts",
+                  "flag": "#/$defs/Flag",
+                  "party_level_below": "#/$defs/PartyLevelBelow",
+                  "quest_status": "#/$defs/QuestStatus",
+                  "source_state": "#/$defs/SourceState",
+                  "span_phase": "#/$defs/SpanPhase",
+                  "trap_armed": "#/$defs/TrapArmed",
+                  "trap_found": "#/$defs/TrapFound"
+                },
+                "propertyName": "op"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Always"
+                },
+                {
+                  "$ref": "#/$defs/Flag"
+                },
+                {
+                  "$ref": "#/$defs/QuestStatus"
+                },
+                {
+                  "$ref": "#/$defs/Facts"
+                },
+                {
+                  "$ref": "#/$defs/SourceState"
+                },
+                {
+                  "$ref": "#/$defs/EncounterStatus"
+                },
+                {
+                  "$ref": "#/$defs/Light"
+                },
+                {
+                  "$ref": "#/$defs/Attempted"
+                },
+                {
+                  "$ref": "#/$defs/CacheStatus"
+                },
+                {
+                  "$ref": "#/$defs/CampaignFact"
+                },
+                {
+                  "$ref": "#/$defs/PartyLevelBelow"
+                },
+                {
+                  "$ref": "#/$defs/TrapArmed"
+                },
+                {
+                  "$ref": "#/$defs/TrapFound"
+                },
+                {
+                  "$ref": "#/$defs/ContainerOpen"
+                },
+                {
+                  "$ref": "#/$defs/ContainerTaken"
+                },
+                {
+                  "$ref": "#/$defs/ConfirmedPartyLevel"
+                },
+                {
+                  "$ref": "#/$defs/SpanPhase"
+                },
+                {
+                  "$ref": "#/$defs/All"
+                },
+                {
+                  "$ref": "#/$defs/AnyOf"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requires"
+        },
+        "short_rest": {
+          "title": "Short Rest",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "profile",
+        "short_rest",
+        "long_rest_gp"
+      ],
+      "title": "Rest",
+      "type": "object"
+    },
+    "Result": {
+      "additionalProperties": false,
+      "properties": {
+        "effects": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "claim_reward": "#/$defs/Reward",
+                "consume_source": "#/$defs/ConsumeSource",
+                "disarm_trap": "#/$defs/DisarmTrap",
+                "force_container": "#/$defs/ForceContainer",
+                "inspect_cache": "#/$defs/InspectCache",
+                "learn": "#/$defs/Learn",
+                "pick_lock": "#/$defs/PickLock",
+                "resolve_encounter": "#/$defs/ResolveEncounter",
+                "reveal_source": "#/$defs/RevealSource",
+                "search_trap": "#/$defs/SearchTrap",
+                "set_campaign_fact": "#/$defs/SetCampaignFact",
+                "set_flag": "#/$defs/SetFlag",
+                "start_encounter": "#/$defs/StartEncounter",
+                "take_container": "#/$defs/TakeContainer",
+                "take_source": "#/$defs/TakeSource",
+                "transition_quest": "#/$defs/Transition",
+                "use_service": "#/$defs/UseService"
+              },
+              "propertyName": "op"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/SetFlag"
+              },
+              {
+                "$ref": "#/$defs/Learn"
+              },
+              {
+                "$ref": "#/$defs/Transition"
+              },
+              {
+                "$ref": "#/$defs/Reward"
+              },
+              {
+                "$ref": "#/$defs/RevealSource"
+              },
+              {
+                "$ref": "#/$defs/TakeSource"
+              },
+              {
+                "$ref": "#/$defs/ConsumeSource"
+              },
+              {
+                "$ref": "#/$defs/InspectCache"
+              },
+              {
+                "$ref": "#/$defs/StartEncounter"
+              },
+              {
+                "$ref": "#/$defs/ResolveEncounter"
+              },
+              {
+                "$ref": "#/$defs/SetCampaignFact"
+              },
+              {
+                "$ref": "#/$defs/SearchTrap"
+              },
+              {
+                "$ref": "#/$defs/DisarmTrap"
+              },
+              {
+                "$ref": "#/$defs/PickLock"
+              },
+              {
+                "$ref": "#/$defs/ForceContainer"
+              },
+              {
+                "$ref": "#/$defs/TakeContainer"
+              },
+              {
+                "$ref": "#/$defs/UseService"
+              }
+            ]
+          },
+          "title": "Effects",
+          "type": "array"
+        },
+        "messages": {
+          "items": {
+            "$ref": "#/$defs/Message"
+          },
+          "title": "Messages",
+          "type": "array"
+        }
+      },
+      "title": "Result",
+      "type": "object"
+    },
+    "ReturnRoot": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "return_root",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "ReturnRoot",
+      "type": "object"
+    },
+    "RevealSource": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "reveal_source",
+          "title": "Op",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "source"
+      ],
+      "title": "RevealSource",
+      "type": "object"
+    },
+    "Reward": {
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Event",
+          "type": "string"
+        },
+        "op": {
+          "const": "claim_reward",
+          "title": "Op",
+          "type": "string"
+        },
+        "variant": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Variant",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "event",
+        "variant"
+      ],
+      "title": "Reward",
+      "type": "object"
+    },
+    "RewardEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "consumes_source": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consumes Source"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "policy": {
+          "const": "once_per_campaign_instance",
+          "default": "once_per_campaign_instance",
+          "title": "Policy",
+          "type": "string"
+        },
+        "quest": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quest"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/$defs/RewardVariant"
+          },
+          "minItems": 1,
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "variants"
+      ],
+      "title": "RewardEvent",
+      "type": "object"
+    },
+    "RewardVariant": {
+      "additionalProperties": false,
+      "properties": {
+        "gp": {
+          "minimum": 0,
+          "title": "Gp",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "party_xp": {
+          "minimum": 0,
+          "title": "Party Xp",
+          "type": "integer"
+        },
+        "quest_status": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quest Status"
+        }
+      },
+      "required": [
+        "id",
+        "gp",
+        "party_xp"
+      ],
+      "title": "RewardVariant",
+      "type": "object"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "properties": {
+        "bidirectional": {
+          "const": true,
+          "default": true,
+          "title": "Bidirectional",
+          "type": "boolean"
+        },
+        "duration_rounds": {
+          "exclusiveMinimum": 0,
+          "title": "Duration Rounds",
+          "type": "integer"
+        },
+        "end": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "End",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "local",
+            "passage",
+            "charter"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "outbound_label": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "requires": {
+          "discriminator": {
+            "mapping": {
+              "all": "#/$defs/All",
+              "always": "#/$defs/Always",
+              "any": "#/$defs/AnyOf",
+              "attempted": "#/$defs/Attempted",
+              "cache_revealed": "#/$defs/CacheStatus",
+              "campaign_fact": "#/$defs/CampaignFact",
+              "carried_light": "#/$defs/Light",
+              "confirmed_party_level": "#/$defs/ConfirmedPartyLevel",
+              "container_open": "#/$defs/ContainerOpen",
+              "container_taken": "#/$defs/ContainerTaken",
+              "encounter_status": "#/$defs/EncounterStatus",
+              "facts": "#/$defs/Facts",
+              "flag": "#/$defs/Flag",
+              "party_level_below": "#/$defs/PartyLevelBelow",
+              "quest_status": "#/$defs/QuestStatus",
+              "source_state": "#/$defs/SourceState",
+              "span_phase": "#/$defs/SpanPhase",
+              "trap_armed": "#/$defs/TrapArmed",
+              "trap_found": "#/$defs/TrapFound"
+            },
+            "propertyName": "op"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Always"
+            },
+            {
+              "$ref": "#/$defs/Flag"
+            },
+            {
+              "$ref": "#/$defs/QuestStatus"
+            },
+            {
+              "$ref": "#/$defs/Facts"
+            },
+            {
+              "$ref": "#/$defs/SourceState"
+            },
+            {
+              "$ref": "#/$defs/EncounterStatus"
+            },
+            {
+              "$ref": "#/$defs/Light"
+            },
+            {
+              "$ref": "#/$defs/Attempted"
+            },
+            {
+              "$ref": "#/$defs/CacheStatus"
+            },
+            {
+              "$ref": "#/$defs/CampaignFact"
+            },
+            {
+              "$ref": "#/$defs/PartyLevelBelow"
+            },
+            {
+              "$ref": "#/$defs/TrapArmed"
+            },
+            {
+              "$ref": "#/$defs/TrapFound"
+            },
+            {
+              "$ref": "#/$defs/ContainerOpen"
+            },
+            {
+              "$ref": "#/$defs/ContainerTaken"
+            },
+            {
+              "$ref": "#/$defs/ConfirmedPartyLevel"
+            },
+            {
+              "$ref": "#/$defs/SpanPhase"
+            },
+            {
+              "$ref": "#/$defs/All"
+            },
+            {
+              "$ref": "#/$defs/AnyOf"
+            }
+          ],
+          "title": "Requires"
+        },
+        "return_label": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "start": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "start",
+        "end",
+        "outbound_label",
+        "return_label",
+        "kind",
+        "duration_rounds",
+        "requires"
+      ],
+      "title": "Route",
+      "type": "object"
+    },
+    "RouteTrigger": {
+      "additionalProperties": false,
+      "description": "Crossing this route in either direction while armed.",
+      "properties": {
+        "kind": {
+          "const": "route",
+          "title": "Kind",
+          "type": "string"
+        },
+        "route": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Route",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "route"
+      ],
+      "title": "RouteTrigger",
+      "type": "object"
+    },
+    "SavingThrow": {
+      "additionalProperties": false,
+      "properties": {
+        "ability": {
+          "enum": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ],
+          "title": "Ability",
+          "type": "string"
+        },
+        "dc": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Dc",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ability",
+        "dc"
+      ],
+      "title": "SavingThrow",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "greeting": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Greeting"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "mirror_of": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mirror Of"
+        },
+        "on_talk": {
+          "items": {
+            "$ref": "#/$defs/Transition"
+          },
+          "title": "On Talk",
+          "type": "array"
+        },
+        "paragraphs": {
+          "items": {
+            "$ref": "#/$defs/TextRef"
+          },
+          "title": "Paragraphs",
+          "type": "array"
+        },
+        "requires": {
+          "discriminator": {
+            "mapping": {
+              "all": "#/$defs/All",
+              "always": "#/$defs/Always",
+              "any": "#/$defs/AnyOf",
+              "attempted": "#/$defs/Attempted",
+              "cache_revealed": "#/$defs/CacheStatus",
+              "campaign_fact": "#/$defs/CampaignFact",
+              "carried_light": "#/$defs/Light",
+              "confirmed_party_level": "#/$defs/ConfirmedPartyLevel",
+              "container_open": "#/$defs/ContainerOpen",
+              "container_taken": "#/$defs/ContainerTaken",
+              "encounter_status": "#/$defs/EncounterStatus",
+              "facts": "#/$defs/Facts",
+              "flag": "#/$defs/Flag",
+              "party_level_below": "#/$defs/PartyLevelBelow",
+              "quest_status": "#/$defs/QuestStatus",
+              "source_state": "#/$defs/SourceState",
+              "span_phase": "#/$defs/SpanPhase",
+              "trap_armed": "#/$defs/TrapArmed",
+              "trap_found": "#/$defs/TrapFound"
+            },
+            "propertyName": "op"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Always"
+            },
+            {
+              "$ref": "#/$defs/Flag"
+            },
+            {
+              "$ref": "#/$defs/QuestStatus"
+            },
+            {
+              "$ref": "#/$defs/Facts"
+            },
+            {
+              "$ref": "#/$defs/SourceState"
+            },
+            {
+              "$ref": "#/$defs/EncounterStatus"
+            },
+            {
+              "$ref": "#/$defs/Light"
+            },
+            {
+              "$ref": "#/$defs/Attempted"
+            },
+            {
+              "$ref": "#/$defs/CacheStatus"
+            },
+            {
+              "$ref": "#/$defs/CampaignFact"
+            },
+            {
+              "$ref": "#/$defs/PartyLevelBelow"
+            },
+            {
+              "$ref": "#/$defs/TrapArmed"
+            },
+            {
+              "$ref": "#/$defs/TrapFound"
+            },
+            {
+              "$ref": "#/$defs/ContainerOpen"
+            },
+            {
+              "$ref": "#/$defs/ContainerTaken"
+            },
+            {
+              "$ref": "#/$defs/ConfirmedPartyLevel"
+            },
+            {
+              "$ref": "#/$defs/SpanPhase"
+            },
+            {
+              "$ref": "#/$defs/All"
+            },
+            {
+              "$ref": "#/$defs/AnyOf"
+            }
+          ],
+          "title": "Requires"
+        },
+        "speaker": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "requires"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "ScoutSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "hero": {
+          "const": "selected_living_hero",
+          "title": "Hero",
+          "type": "string"
+        },
+        "jump_mode": {
+          "enum": [
+            "running",
+            "standing"
+          ],
+          "title": "Jump Mode",
+          "type": "string"
+        },
+        "op": {
+          "const": "scout_span",
+          "title": "Op",
+          "type": "string"
+        },
+        "span": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Span",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hero",
+        "op",
+        "span",
+        "jump_mode"
+      ],
+      "title": "ScoutSpan",
+      "type": "object"
+    },
+    "SearchTrap": {
+      "additionalProperties": false,
+      "description": "Every eligible living hero searches; the best total is kept (repeatable).",
+      "properties": {
+        "op": {
+          "const": "search_trap",
+          "title": "Op",
+          "type": "string"
+        },
+        "trap": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Trap",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "trap"
+      ],
+      "title": "SearchTrap",
+      "type": "object"
+    },
+    "Service": {
+      "additionalProperties": false,
+      "description": "Gold for one item, gated by the action that uses it (at this location).",
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "item": {
+          "const": "potion_of_healing",
+          "title": "Item",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "price_gp": {
+          "exclusiveMinimum": 0,
+          "title": "Price Gp",
+          "type": "integer"
+        },
+        "stock_policy": {
+          "const": "unlimited",
+          "title": "Stock Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "item",
+        "price_gp",
+        "stock_policy"
+      ],
+      "title": "Service",
+      "type": "object"
+    },
+    "SetCampaignFact": {
+      "additionalProperties": false,
+      "description": "Set a campaign fact declared by this package. Facts are never unset.",
+      "properties": {
+        "fact": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Fact",
+          "type": "string"
+        },
+        "op": {
+          "const": "set_campaign_fact",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "fact"
+      ],
+      "title": "SetCampaignFact",
+      "type": "object"
+    },
+    "SetFlag": {
+      "additionalProperties": false,
+      "properties": {
+        "flag": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Flag",
+          "type": "string"
+        },
+        "op": {
+          "const": "set_flag",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "op",
+        "flag",
+        "value"
+      ],
+      "title": "SetFlag",
+      "type": "object"
+    },
+    "Shop": {
+      "additionalProperties": false,
+      "properties": {
+        "buys": {
+          "anyOf": [
+            {
+              "const": "srd_half_cost_floor_whole_gp",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Buys"
+        },
+        "buys_scope": {
+          "enum": [
+            "stock",
+            "priced_equipment"
+          ],
+          "title": "Buys Scope",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "keeper": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Keeper",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "markup_percent": {
+          "maximum": 300,
+          "minimum": 100,
+          "title": "Markup Percent",
+          "type": "integer"
+        },
+        "quality": {
+          "anyOf": [
+            {
+              "const": "dax",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quality"
+        },
+        "rounding": {
+          "const": "ceil_whole_gp",
+          "title": "Rounding",
+          "type": "string"
+        },
+        "stock": {
+          "items": {
+            "$ref": "#/$defs/ShopStock"
+          },
+          "minItems": 1,
+          "title": "Stock",
+          "type": "array"
+        },
+        "stock_policy": {
+          "const": "unlimited",
+          "title": "Stock Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "location",
+        "keeper",
+        "markup_percent",
+        "rounding",
+        "stock",
+        "stock_policy",
+        "buys_scope"
+      ],
+      "title": "Shop",
+      "type": "object"
+    },
+    "ShopStock": {
+      "additionalProperties": false,
+      "description": "An engine item kind, or a declared bundle (`iron_spikes_10`, `torches_5`)\nwith its reviewed name. Prices come from the SRD table, never the package.",
+      "properties": {
+        "item": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Item",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "title": "ShopStock",
+      "type": "object"
+    },
+    "Site": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "map_asset": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Map Asset",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "source_key": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "name",
+        "source_key",
+        "map_asset"
+      ],
+      "title": "Site",
+      "type": "object"
+    },
+    "SkillCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "ability": {
+          "enum": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ],
+          "title": "Ability",
+          "type": "string"
+        },
+        "attempt": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Attempt",
+          "type": "string"
+        },
+        "dc": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Dc",
+          "type": "integer"
+        },
+        "failure": {
+          "$ref": "#/$defs/Result"
+        },
+        "kind": {
+          "const": "skill_check",
+          "title": "Kind",
+          "type": "string"
+        },
+        "policy": {
+          "const": "selected_living_hero_once_per_party",
+          "title": "Policy",
+          "type": "string"
+        },
+        "skill": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Skill",
+          "type": "string"
+        },
+        "success": {
+          "$ref": "#/$defs/Result"
+        }
+      },
+      "required": [
+        "kind",
+        "attempt",
+        "ability",
+        "skill",
+        "dc",
+        "policy",
+        "success",
+        "failure"
+      ],
+      "title": "SkillCheck",
+      "type": "object"
+    },
+    "SourceState": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "source_state",
+          "title": "Op",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Source",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "hidden",
+            "available",
+            "carried",
+            "consumed"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "source",
+        "state"
+      ],
+      "title": "SourceState",
+      "type": "object"
+    },
+    "SpanPhase": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "span_phase",
+          "title": "Op",
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "prepared",
+            "needs_preparation",
+            "repaired"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "span": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Span",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "span",
+        "phase"
+      ],
+      "title": "SpanPhase",
+      "type": "object"
+    },
+    "StartEncounter": {
+      "additionalProperties": false,
+      "properties": {
+        "encounter": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Encounter",
+          "type": "string"
+        },
+        "op": {
+          "const": "start_encounter",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "encounter"
+      ],
+      "title": "StartEncounter",
+      "type": "object"
+    },
+    "Surface": {
+      "additionalProperties": false,
+      "properties": {
+        "height_feet": {
+          "enum": [
+            0,
+            10
+          ],
+          "title": "Height Feet",
+          "type": "integer"
+        },
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "height_feet"
+      ],
+      "title": "Surface",
+      "type": "object"
+    },
+    "SurveyDetour": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "survey_detour",
+          "title": "Op",
+          "type": "string"
+        },
+        "span": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Span",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "span"
+      ],
+      "title": "SurveyDetour",
+      "type": "object"
+    },
+    "TakeContainer": {
+      "additionalProperties": false,
+      "description": "Take all contents at once: gp to the party, items to the selected hero.",
+      "properties": {
+        "container": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Container",
+          "type": "string"
+        },
+        "op": {
+          "const": "take_container",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "container"
+      ],
+      "title": "TakeContainer",
+      "type": "object"
+    },
+    "TakeSource": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "take_source",
+          "title": "Op",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "source"
+      ],
+      "title": "TakeSource",
+      "type": "object"
+    },
+    "TextRef": {
+      "additionalProperties": false,
+      "properties": {
+        "text_id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Text Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text_id"
+      ],
+      "title": "TextRef",
+      "type": "object"
+    },
+    "ToolCheckDisarm": {
+      "additionalProperties": false,
+      "description": "Selected hero carrying the tool makes the check; failure triggers the trap on them.",
+      "properties": {
+        "ability": {
+          "const": "dexterity",
+          "title": "Ability",
+          "type": "string"
+        },
+        "dc": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Dc",
+          "type": "integer"
+        },
+        "failure": {
+          "const": "trigger_on_hero",
+          "title": "Failure",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "method": {
+          "const": "tool_check",
+          "title": "Method",
+          "type": "string"
+        },
+        "requires_tier": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Requires Tier",
+          "type": "string"
+        },
+        "skill": {
+          "const": "sleight_of_hand",
+          "title": "Skill",
+          "type": "string"
+        },
+        "tool": {
+          "const": "thieves_tools",
+          "title": "Tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "requires_tier",
+        "tool",
+        "ability",
+        "skill",
+        "dc",
+        "failure"
+      ],
+      "title": "ToolCheckDisarm",
+      "type": "object"
+    },
+    "Transition": {
+      "additionalProperties": false,
+      "properties": {
+        "from_states": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "From States",
+          "type": "array"
+        },
+        "op": {
+          "const": "transition_quest",
+          "title": "Op",
+          "type": "string"
+        },
+        "quest": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Quest",
+          "type": "string"
+        },
+        "to_state": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "To State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "quest",
+        "from_states",
+        "to_state"
+      ],
+      "title": "Transition",
+      "type": "object"
+    },
+    "Trap": {
+      "additionalProperties": false,
+      "description": "`rearm_until`: the trap rearms after each firing until it has fired\n`max_triggers` times, then it is inert (persistent firing count).\n`exhausted_message` follows `trigger_message` on that last firing only.",
+      "properties": {
+        "access": {
+          "default": "own_location",
+          "enum": [
+            "own_location",
+            "route_ends"
+          ],
+          "title": "Access",
+          "type": "string"
+        },
+        "adaptation": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adaptation"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConditionOnFailure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "damage": {
+          "$ref": "#/$defs/DamageRoll"
+        },
+        "disarm": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "carried_item_class": "#/$defs/ItemClassDisarm",
+                "consume_item": "#/$defs/ConsumeItemDisarm",
+                "no_item": "#/$defs/NoItemDisarm",
+                "tool_check": "#/$defs/ToolCheckDisarm"
+              },
+              "propertyName": "method"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ItemClassDisarm"
+              },
+              {
+                "$ref": "#/$defs/ConsumeItemDisarm"
+              },
+              {
+                "$ref": "#/$defs/ToolCheckDisarm"
+              },
+              {
+                "$ref": "#/$defs/NoItemDisarm"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Disarm",
+          "type": "array"
+        },
+        "discovery": {
+          "$ref": "#/$defs/Discovery"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "exhausted_message": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "location": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Location",
+          "type": "string"
+        },
+        "max_triggers": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Triggers"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "on_success": {
+          "enum": [
+            "half_damage",
+            "no_damage"
+          ],
+          "title": "On Success",
+          "type": "string"
+        },
+        "reset": {
+          "enum": [
+            "rearm",
+            "inert_after_trigger",
+            "rearm_until"
+          ],
+          "title": "Reset",
+          "type": "string"
+        },
+        "save": {
+          "$ref": "#/$defs/SavingThrow"
+        },
+        "srd_trap": {
+          "enum": [
+            "Fire-Casting Statue",
+            "Poisoned Needle",
+            "Poisoned Darts"
+          ],
+          "title": "Srd Trap",
+          "type": "string"
+        },
+        "targets": {
+          "enum": [
+            "all_living_heroes",
+            "triggering_hero"
+          ],
+          "title": "Targets",
+          "type": "string"
+        },
+        "trigger": {
+          "discriminator": {
+            "mapping": {
+              "lock": "#/$defs/LockTrigger",
+              "route": "#/$defs/RouteTrigger"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RouteTrigger"
+            },
+            {
+              "$ref": "#/$defs/LockTrigger"
+            }
+          ],
+          "title": "Trigger"
+        },
+        "trigger_message": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TrapWarning"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "evidence",
+        "srd_trap",
+        "location",
+        "trigger",
+        "targets",
+        "save",
+        "damage",
+        "on_success",
+        "reset",
+        "discovery",
+        "disarm",
+        "trigger_message"
+      ],
+      "title": "Trap",
+      "type": "object"
+    },
+    "TrapArmed": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "trap_armed",
+          "title": "Op",
+          "type": "string"
+        },
+        "trap": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Trap",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "op",
+        "trap",
+        "value"
+      ],
+      "title": "TrapArmed",
+      "type": "object"
+    },
+    "TrapFound": {
+      "additionalProperties": false,
+      "description": "A discovery tier of this trap has been found by any earlier search.",
+      "properties": {
+        "op": {
+          "const": "trap_found",
+          "title": "Op",
+          "type": "string"
+        },
+        "tier": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Tier",
+          "type": "string"
+        },
+        "trap": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Trap",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "op",
+        "trap",
+        "tier",
+        "value"
+      ],
+      "title": "TrapFound",
+      "type": "object"
+    },
+    "TrapStatus": {
+      "additionalProperties": false,
+      "description": "Result-message predicate only; inert does not mean successfully disarmed.",
+      "properties": {
+        "op": {
+          "const": "trap_status",
+          "title": "Op",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "armed",
+            "disarmed",
+            "inert"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "trap": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Trap",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "trap",
+        "state"
+      ],
+      "title": "TrapStatus",
+      "type": "object"
+    },
+    "TrapWarning": {
+      "additionalProperties": false,
+      "description": "Confirmation text shown before a triggering crossing, once `tier` is found.",
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/TextRef"
+        },
+        "tier": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tier",
+        "text"
+      ],
+      "title": "TrapWarning",
+      "type": "object"
+    },
+    "UnlockContainer": {
+      "additionalProperties": false,
+      "properties": {
+        "container": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Container",
+          "type": "string"
+        },
+        "hero": {
+          "const": "selected_living_hero",
+          "title": "Hero",
+          "type": "string"
+        },
+        "key_source": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Key Source",
+          "type": "string"
+        },
+        "op": {
+          "const": "unlock_container",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hero",
+        "op",
+        "container",
+        "key_source"
+      ],
+      "title": "UnlockContainer",
+      "type": "object"
+    },
+    "UseService": {
+      "additionalProperties": false,
+      "description": "Pay a service's price for one item delivered to the selected hero.",
+      "properties": {
+        "op": {
+          "const": "use_service",
+          "title": "Op",
+          "type": "string"
+        },
+        "service": {
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "title": "Service",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "service"
+      ],
+      "title": "UseService",
+      "type": "object"
+    },
+    "VariantCreature": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "variant",
+          "title": "Kind",
+          "type": "string"
+        },
+        "variant": {
+          "const": "bandit_shortsword_v1",
+          "title": "Variant",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "variant"
+      ],
+      "title": "VariantCreature",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "accept_defeat": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AcceptDefeat"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "minItems": 1,
+      "title": "Actions",
+      "type": "array"
+    },
+    "actors": {
+      "items": {
+        "$ref": "#/$defs/Actor"
+      },
+      "title": "Actors",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/AssetRequest"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "authored_objects": {
+      "items": {
+        "$ref": "#/$defs/AuthoredObject"
+      },
+      "title": "Authored Objects",
+      "type": "array"
+    },
+    "authored_spans": {
+      "items": {
+        "$ref": "#/$defs/AuthoredSpan"
+      },
+      "title": "Authored Spans",
+      "type": "array"
+    },
+    "caches": {
+      "items": {
+        "$ref": "#/$defs/Cache"
+      },
+      "title": "Caches",
+      "type": "array"
+    },
+    "campaign": {
+      "pattern": "^[a-z][a-z0-9_.-]*$",
+      "title": "Campaign",
+      "type": "string"
+    },
+    "campaign_facts": {
+      "items": {
+        "$ref": "#/$defs/CampaignFactDefinition"
+      },
+      "title": "Campaign Facts",
+      "type": "array"
+    },
+    "containers": {
+      "items": {
+        "$ref": "#/$defs/Container"
+      },
+      "title": "Containers",
+      "type": "array"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/Document"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "encounters": {
+      "items": {
+        "$ref": "#/$defs/Encounter"
+      },
+      "title": "Encounters",
+      "type": "array"
+    },
+    "entry": {
+      "pattern": "^[a-z][a-z0-9_.-]*$",
+      "title": "Entry",
+      "type": "string"
+    },
+    "entry_level": {
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Entry Level",
+      "type": "integer"
+    },
+    "extends": {
+      "items": {
+        "$ref": "#/$defs/Extension"
+      },
+      "title": "Extends",
+      "type": "array"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/Fact"
+      },
+      "title": "Facts",
+      "type": "array"
+    },
+    "flags": {
+      "items": {
+        "$ref": "#/$defs/FlagDefinition"
+      },
+      "title": "Flags",
+      "type": "array"
+    },
+    "format": {
+      "const": "adventure-candidate",
+      "title": "Format",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-z][a-z0-9_.-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "imported_descriptions": {
+      "items": {
+        "$ref": "#/$defs/ImportedDescription"
+      },
+      "title": "Imported Descriptions",
+      "type": "array"
+    },
+    "item_sources": {
+      "items": {
+        "$ref": "#/$defs/ItemSource"
+      },
+      "title": "Item Sources",
+      "type": "array"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/Item"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "locations": {
+      "items": {
+        "$ref": "#/$defs/Location"
+      },
+      "minItems": 1,
+      "title": "Locations",
+      "type": "array"
+    },
+    "obstacles": {
+      "items": {
+        "$ref": "#/$defs/Obstacle"
+      },
+      "title": "Obstacles",
+      "type": "array"
+    },
+    "package_version": {
+      "exclusiveMinimum": 0,
+      "title": "Package Version",
+      "type": "integer"
+    },
+    "party_size": {
+      "maximum": 4,
+      "minimum": 1,
+      "title": "Party Size",
+      "type": "integer"
+    },
+    "personal_supplies": {
+      "items": {
+        "$ref": "#/$defs/PersonalSupply"
+      },
+      "title": "Personal Supplies",
+      "type": "array"
+    },
+    "profile": {
+      "const": "authored-district-v6",
+      "title": "Profile",
+      "type": "string"
+    },
+    "quests": {
+      "items": {
+        "$ref": "#/$defs/Quest"
+      },
+      "title": "Quests",
+      "type": "array"
+    },
+    "reward_review": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Reward Review",
+      "type": "string"
+    },
+    "rewards": {
+      "items": {
+        "$ref": "#/$defs/RewardEvent"
+      },
+      "title": "Rewards",
+      "type": "array"
+    },
+    "routes": {
+      "items": {
+        "$ref": "#/$defs/Route"
+      },
+      "title": "Routes",
+      "type": "array"
+    },
+    "rules_pdf": {
+      "const": "rules/SRD_CC_v5.2.pdf",
+      "title": "Rules Pdf",
+      "type": "string"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "title": "Scenes",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 6,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "services": {
+      "items": {
+        "$ref": "#/$defs/Service"
+      },
+      "title": "Services",
+      "type": "array"
+    },
+    "shops": {
+      "items": {
+        "$ref": "#/$defs/Shop"
+      },
+      "title": "Shops",
+      "type": "array"
+    },
+    "sites": {
+      "items": {
+        "$ref": "#/$defs/Site"
+      },
+      "title": "Sites",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/InputSource"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "text_catalog": {
+      "pattern": "^[a-z][a-z0-9_-]*$",
+      "title": "Text Catalog",
+      "type": "string"
+    },
+    "text_supplements": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_-]*$",
+        "type": "string"
+      },
+      "title": "Text Supplements",
+      "type": "array"
+    },
+    "title": {
+      "$ref": "#/$defs/TextRef"
+    },
+    "traps": {
+      "items": {
+        "$ref": "#/$defs/Trap"
+      },
+      "title": "Traps",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "schema_version",
+    "profile",
+    "id",
+    "campaign",
+    "package_version",
+    "title",
+    "text_catalog",
+    "rules_pdf",
+    "sources",
+    "entry",
+    "party_size",
+    "entry_level",
+    "reward_review",
+    "locations",
+    "routes",
+    "actors",
+    "actions"
+  ],
+  "title": "Candidate",
+  "type": "object"
+}

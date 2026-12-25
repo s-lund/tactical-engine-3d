@@ -1,0 +1,3217 @@
+{
+  "initial_rng_sha256": "e419e69078219c097ab2a1f43e40d59660d4493cc150dec1d59b1cfc3f665d2a",
+  "initial_state": {
+    "active_side": "player",
+    "active_unit_id": null,
+    "combat_over": false,
+    "deployment_pending": true,
+    "discovered_tile_count": 196,
+    "initiative_order": [],
+    "initiative_ties": [],
+    "pending_decision": null,
+    "playback": null,
+    "playback_epoch": null,
+    "queue_length": 0,
+    "round_number": 0,
+    "selected_unit_id": "hero_fighter",
+    "targeting": {
+      "area_aim_count": 0,
+      "attackable_units": [],
+      "combat_actions": [],
+      "reachable_tiles": []
+    },
+    "units": [
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "ai",
+        "dead": false,
+        "extra_action": false,
+        "facing": "W",
+        "feature_uses": {},
+        "flight_altitude_feet": 0,
+        "hp": 4,
+        "hp_max": 10,
+        "id": "goblin_1",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          5,
+          6,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "player",
+        "dead": false,
+        "extra_action": false,
+        "facing": "E",
+        "feature_uses": {
+          "channel_divinity": 2,
+          "heroic_inspiration": 1
+        },
+        "flight_altitude_feet": 0,
+        "hp": 15,
+        "hp_max": 15,
+        "id": "hero_cleric",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          2,
+          7,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {
+          "1": 3
+        },
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "player",
+        "dead": false,
+        "extra_action": false,
+        "facing": "E",
+        "feature_uses": {
+          "action_surge": 1,
+          "heroic_inspiration": 1,
+          "second_wind": 2,
+          "w7_stealth_disadv": 1
+        },
+        "flight_altitude_feet": 0,
+        "hp": 12,
+        "hp_max": 18,
+        "id": "hero_fighter",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          2,
+          6,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      }
+    ],
+    "visible_tile_count": 196
+  },
+  "mechanics": [
+    "deployment",
+    "limited_resources",
+    "death"
+  ],
+  "mode": "sandbox",
+  "scenario_id": "sandbox_deployment_and_combat",
+  "schema_version": 1,
+  "seed": 101,
+  "steps": [
+    {
+      "action": {
+        "target": {
+          "x": 4,
+          "y": 6
+        },
+        "type": "move",
+        "unit_id": "hero_fighter"
+      },
+      "error": "Confirm formation before taking combat actions.",
+      "index": 0,
+      "log_delta": [],
+      "rng_sha256": "e419e69078219c097ab2a1f43e40d59660d4493cc150dec1d59b1cfc3f665d2a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": null,
+        "combat_over": false,
+        "deployment_pending": true,
+        "discovered_tile_count": 196,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "hero_fighter",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 4,
+            "hp_max": 10,
+            "id": "goblin_1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 15,
+            "hp_max": 15,
+            "id": "hero_cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 12,
+            "hp_max": 18,
+            "id": "hero_fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "target": {
+          "x": 1,
+          "y": 5
+        },
+        "type": "deploy",
+        "unit_id": "hero_fighter"
+      },
+      "error": null,
+      "index": 1,
+      "log_delta": [],
+      "rng_sha256": "e419e69078219c097ab2a1f43e40d59660d4493cc150dec1d59b1cfc3f665d2a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": null,
+        "combat_over": false,
+        "deployment_pending": true,
+        "discovered_tile_count": 196,
+        "initiative_order": [],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "hero_fighter",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 4,
+            "hp_max": 10,
+            "id": "goblin_1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 15,
+            "hp_max": 15,
+            "id": "hero_cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 12,
+            "hp_max": 18,
+            "id": "hero_fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              1,
+              5,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "type": "confirm_deployment"
+      },
+      "error": null,
+      "index": 2,
+      "log_delta": [
+        {
+          "actor": "Alden",
+          "attack_name": null,
+          "damage": null,
+          "kind": "end_turn",
+          "target": null,
+          "text": "Round 0: Alden takes a turn."
+        }
+      ],
+      "rng_sha256": "c0369f39de8981b2766ea0747b77b9399893c5f76d67d21281050bd34f2b851f",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_fighter",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "goblin_1",
+          "hero_fighter",
+          "hero_cleric"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "hero_fighter",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "greatsword",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "second_wind",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "action_surge",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "tactical_mind",
+              "reason": "Offered automatically after a failed ability check while Second Wind remains."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 4,
+            "hp_max": 10,
+            "id": "goblin_1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 15,
+            "hp_max": 15,
+            "id": "hero_cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 12,
+            "hp_max": 18,
+            "id": "hero_fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              1,
+              5,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "type": "select",
+        "unit_id": "hero_fighter"
+      },
+      "error": null,
+      "index": 3,
+      "log_delta": [],
+      "rng_sha256": "c0369f39de8981b2766ea0747b77b9399893c5f76d67d21281050bd34f2b851f",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_fighter",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "goblin_1",
+          "hero_fighter",
+          "hero_cleric"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "hero_fighter",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "greatsword",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "second_wind",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "action_surge",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "tactical_mind",
+              "reason": "Offered automatically after a failed ability check while Second Wind remains."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 4,
+            "hp_max": 10,
+            "id": "goblin_1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 15,
+            "hp_max": 15,
+            "id": "hero_cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 12,
+            "hp_max": 18,
+            "id": "hero_fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              1,
+              5,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "ability_id": "second_wind",
+        "condition": null,
+        "confirm": true,
+        "effect_color": null,
+        "skill": null,
+        "slot_level": null,
+        "target": null,
+        "target_height_feet": null,
+        "target_id": null,
+        "target_ids": null,
+        "type": "cast",
+        "unit_id": "hero_fighter"
+      },
+      "error": null,
+      "index": 4,
+      "log_delta": [
+        {
+          "actor": "Alden",
+          "attack_name": "Second Wind",
+          "damage": null,
+          "kind": "spell",
+          "target": "Alden",
+          "text": "Alden casts Second Wind on Alden"
+        },
+        {
+          "actor": "Alden",
+          "attack_name": "Second Wind",
+          "damage": null,
+          "kind": "heal",
+          "target": "Alden",
+          "text": "Second Wind 1d10+2 = 2+2 = 4 HP"
+        }
+      ],
+      "rng_sha256": "9feab927230d8816de80eb9b44074d9cbf7115e6ce7b2d2daa984ce72bc26f05",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_fighter",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "goblin_1",
+          "hero_fighter",
+          "hero_cleric"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "ability_id": "second_wind",
+          "attack_name": "Second Wind",
+          "attacker_id": "hero_fighter",
+          "damage": 0,
+          "damage_type": "",
+          "defender_id": "hero_fighter",
+          "defender_origin_height_feet": null,
+          "id": 1,
+          "kind": "combat",
+          "outcome": "hit",
+          "target_ids": [
+            "hero_fighter"
+          ]
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "hero_fighter",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "greatsword",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "second_wind",
+              "reason": "You already used your Bonus Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "action_surge",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "tactical_mind",
+              "reason": "Offered automatically after a failed ability check while Second Wind remains."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 4,
+            "hp_max": 10,
+            "id": "goblin_1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 15,
+            "hp_max": 15,
+            "id": "hero_cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 1,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 16,
+            "hp_max": 18,
+            "id": "hero_fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              1,
+              5,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "type": "settle_combat"
+      },
+      "error": null,
+      "index": 5,
+      "log_delta": [],
+      "rng_sha256": "9feab927230d8816de80eb9b44074d9cbf7115e6ce7b2d2daa984ce72bc26f05",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_fighter",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "goblin_1",
+          "hero_fighter",
+          "hero_cleric"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "hero_fighter",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "greatsword",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "second_wind",
+              "reason": "You already used your Bonus Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "action_surge",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "tactical_mind",
+              "reason": "Offered automatically after a failed ability check while Second Wind remains."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 4,
+            "hp_max": 10,
+            "id": "goblin_1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 15,
+            "hp_max": 15,
+            "id": "hero_cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 1,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 16,
+            "hp_max": 18,
+            "id": "hero_fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              1,
+              5,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "target": {
+          "x": 4,
+          "y": 6
+        },
+        "type": "move",
+        "unit_id": "hero_fighter"
+      },
+      "error": null,
+      "index": 6,
+      "log_delta": [],
+      "rng_sha256": "9feab927230d8816de80eb9b44074d9cbf7115e6ce7b2d2daa984ce72bc26f05",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_fighter",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "goblin_1",
+          "hero_fighter",
+          "hero_cleric"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "altitudes_feet": [],
+          "cancellable": true,
+          "id": 2,
+          "kind": "move",
+          "path": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "unit_id": "hero_fighter"
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "hero_fighter",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "greatsword",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "second_wind",
+              "reason": "You already used your Bonus Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "action_surge",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "tactical_mind",
+              "reason": "Offered automatically after a failed ability check while Second Wind remains."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 4,
+            "hp_max": 10,
+            "id": "goblin_1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 15,
+            "hp_max": 15,
+            "id": "hero_cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 1,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 16,
+            "hp_max": 18,
+            "id": "hero_fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              1,
+              5,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "type": "settle_move"
+      },
+      "error": null,
+      "index": 7,
+      "log_delta": [],
+      "rng_sha256": "9feab927230d8816de80eb9b44074d9cbf7115e6ce7b2d2daa984ce72bc26f05",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_fighter",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "goblin_1",
+          "hero_fighter",
+          "hero_cleric"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "hero_fighter",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [
+            {
+              "hit_chance": 55,
+              "target_ac": 15,
+              "unit_id": "goblin_1"
+            }
+          ],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "greatsword",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "second_wind",
+              "reason": "You already used your Bonus Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "action_surge",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "tactical_mind",
+              "reason": "Offered automatically after a failed ability check while Second Wind remains."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 4,
+            "hp_max": 10,
+            "id": "goblin_1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 15,
+            "hp_max": 15,
+            "id": "hero_cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "SE",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 1,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 16,
+            "hp_max": 18,
+            "id": "hero_fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 2.5858,
+            "pact_slots": 0,
+            "position": [
+              4,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "attack_id": null,
+        "target_id": "goblin_1",
+        "type": "attack",
+        "unit_id": "hero_fighter"
+      },
+      "error": null,
+      "index": 8,
+      "log_delta": [
+        {
+          "actor": "Alden",
+          "attack_name": "Greatsword",
+          "damage": null,
+          "kind": "attack",
+          "target": "Goblin Scout",
+          "text": "Alden attacks Goblin Scout with Greatsword \u2014 hit\nd20 15 +5 (STR +3, PB +2) = 20 vs AC 15"
+        },
+        {
+          "actor": "Alden",
+          "attack_name": "Greatsword",
+          "damage": 11,
+          "kind": "damage",
+          "target": "Goblin Scout",
+          "text": "Greatsword 2d6+3 = 5+3+3 = 11 slashing"
+        },
+        {
+          "actor": "Goblin Scout",
+          "attack_name": null,
+          "damage": null,
+          "kind": "downed",
+          "target": "Goblin Scout",
+          "text": "Goblin Scout is down"
+        }
+      ],
+      "rng_sha256": "2b1f30553aac1c7a1f29d9892db48325637fdd0d4f18b63db06c95f6a944e67a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_fighter",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "goblin_1",
+          "hero_fighter",
+          "hero_cleric"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "ability_id": "",
+          "attack_name": "Greatsword",
+          "attacker_id": "hero_fighter",
+          "damage": 11,
+          "damage_type": "slashing",
+          "defender_id": "goblin_1",
+          "defender_origin_height_feet": null,
+          "id": 3,
+          "kind": "combat",
+          "outcome": "hit",
+          "target_ids": []
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "hero_fighter",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": false,
+              "id": "greatsword",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dash",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dodge",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "disengage",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "search",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "second_wind",
+              "reason": "You already used your Bonus Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "action_surge",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "tactical_mind",
+              "reason": "Offered automatically after a failed ability check while Second Wind remains."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 15,
+            "hp_max": 15,
+            "id": "hero_cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 1,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 16,
+            "hp_max": 18,
+            "id": "hero_fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 2.5858,
+            "pact_slots": 0,
+            "position": [
+              4,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "type": "settle_combat"
+      },
+      "error": null,
+      "index": 9,
+      "log_delta": [],
+      "rng_sha256": "2b1f30553aac1c7a1f29d9892db48325637fdd0d4f18b63db06c95f6a944e67a",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_fighter",
+        "combat_over": true,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "goblin_1",
+          "hero_fighter",
+          "hero_cleric"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 0,
+        "selected_unit_id": "hero_fighter",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": false,
+              "id": "greatsword",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dash",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dodge",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "disengage",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "search",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "second_wind",
+              "reason": "You already used your Bonus Action this turn."
+            },
+            {
+              "enabled": true,
+              "id": "action_surge",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "tactical_mind",
+              "reason": "Offered automatically after a failed ability check while Second Wind remains."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              6,
+              0
+            ],
+            "reaction_available": false,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "channel_divinity": 2,
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 15,
+            "hp_max": 15,
+            "id": "hero_cleric",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 3
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "action_surge": 1,
+              "heroic_inspiration": 1,
+              "second_wind": 1,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 16,
+            "hp_max": 18,
+            "id": "hero_fighter",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 2.5858,
+            "pact_slots": 0,
+            "position": [
+              4,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    }
+  ]
+}

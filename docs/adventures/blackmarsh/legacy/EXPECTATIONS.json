@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "adventure": "blackmarsh_legacy_slice1",
+  "scope": "0918 Darkheart's Conclave + 1214 Atacyl's Surviving Coven (Slice 1)",
+  "strict_locks": {
+    "rumor_13_stays_false": true,
+    "atacyl_alive_or_returned_forbidden": true,
+    "darkheart_cr": "8",
+    "darkheart_xp": 3900,
+    "darkheart_max_drain_per_turn": 1,
+    "slice_2_undercastle_deferred": true
+  },
+  "xp_budget": {
+    "gatehouse": 1200,
+    "scriptorium": 2300,
+    "barracks": 3200,
+    "darkheart_sanctum": 5000,
+    "coven_resolution_mutually_exclusive": 2000,
+    "commission_full": 4000,
+    "commission_partial": 1500,
+    "ledger_delivery": 1200,
+    "orders_delivery": 1600,
+    "full_route_total": 20500
+  },
+  "expectations": [
+    {
+      "id": "exp.bml.01_offer_and_l5_warning",
+      "description": "Mara Venn offers 0918 commission and warns L5 parties of no-save Life Drain and death at HP max 0 before commitment."
+    },
+    {
+      "id": "exp.bml.02_bluff_safe_retreat_and_short_rest",
+      "description": "0918 Bluff Overlook permits Short Rest and free withdrawal from every interior encounter; Long Rest is refused inside 0918."
+    },
+    {
+      "id": "exp.bml.03_l5_partial_recon_settlement",
+      "description": "An L5 party can scout Bluff Overlook + Gatehouse (or 1214 Coven parley), avoid Darkheart, and settle Partial Recon for 150 gp + 1,500 XP once."
+    },
+    {
+      "id": "exp.bml.04_coven_parley_alliance_and_rumor13_refutation",
+      "description": "1214 Elder Maren is non-hostile by default; parleying sets quest.bml.coven=allied, grants fact.bml.coven_intel + fact.bml.coven_ward_boon + 2,000 XP, refutes Rumor 13, and locks out hostile Coven kill XP."
+    },
+    {
+      "id": "exp.bml.05_coven_hostile_conflict_parity",
+      "description": "Attacking 1214 resolves 2,000 SRD XP (1 Coven Warlock + 2 Cultist Fanatics), grants the ward chest, and permanently closes Coven parley and Marsh Restoration."
+    },
+    {
+      "id": "exp.bml.06_sun_shutters_lower_dc_with_coven_intel",
+      "description": "Operating sun-shutters opens natural daylight in Gatehouse (DC 13), Scriptorium (DC 14), and Sanctum (DC 15, lowered to DC 12 with fact.bml.coven_intel), triggering Sunlight Sensitivity."
+    },
+    {
+      "id": "exp.bml.07_no_cleric_scroll_and_temple_recovery",
+      "description": "A no-Cleric party can purchase Temple Greater Restoration (120 gp) or Coven Marsh Restoration (60 gp when allied) to clear hp_max_reduction, and can buy Wizard-legal Sunbeam scroll without bypassing SRD 5.2 scroll class lists."
+    },
+    {
+      "id": "exp.bml.08_darkheart_defeat_and_slice2_hook",
+      "description": "Defeating Darkheart's Sanctum (5,000 XP), claiming Darkheart's Campaign Orders, and settling Full Purge yields 20,500 cumulative party XP, sets fact.bml.rumor13_refuted=True and fact.bml.slice2_vault_hook=True, and never opens Slice 2 or confirms the rumored helmet."
+    },
+    {
+      "id": "exp.bml.09_no_duplicate_payouts_or_entry_refill",
+      "description": "Repeating settlement, parley, document delivery, cache pickup, or retreat never duplicates XP/gold/items or silently restores hp_max_reduction."
+    },
+    {
+      "id": "exp.bml.10_k1_k3_handoff_descriptors",
+      "description": "Legacy operations emit pure K1 faction/rumor descriptors and K3 route descriptors without importing shared Borders modules."
+    }
+  ]
+}

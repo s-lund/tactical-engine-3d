@@ -1,0 +1,154 @@
+# HAND-AUTHORED DEVELOPMENT FIXTURE for Blackmarsh — Vasan Succession Crisis (Slice 2).
+# Standalone parallel-phase fixture; NEVER registered in campaign_packages.py until sequential
+# integration. Zero edits to shared campaign/visualizer/Borders/Legacy/0913 files.
+#
+# Canonical names per SOURCE_REVIEW.md: Castle Taldane (2505, alias Castle Taldene) & Gamla
+# (blackmarsh.hex.2509, PDF alias 2508).
+#
+# Blackmarsh text/cartography: Robert S. Conley, copyright 2011, Bat in the Attic Games; CC BY 4.0.
+# This work includes material from the System Reference Document 5.2 ("SRD 5.2") by Wizards of the
+# Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative
+# Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+format: adventure-development-slice
+schema_version: 1
+id: blackmarsh_vasan_slice2
+campaign: blackmarsh
+package_version: 1
+namespace: bmv
+title:
+  text_id: bmv2.title
+text_catalog: blackmarsh_vasan_slice2
+rules_pdf: rules/SRD_CC_v5.2.pdf
+entry: loc.bmv.taldane_hall
+party_size: 4
+entry_level: 8
+target_exit_level: 10
+strict_locks:
+  canonical_taldane_name: Castle Taldane
+  canonical_gamla_hex: blackmarsh.hex.2509
+  no_forced_succession_winner: true
+  no_downscaling_ragnar_or_yngvar: true
+  no_0913_file_edits_in_phase1: true
+reward_review: >-
+  Slice 2 (2505 Castle Taldane, 2509 Gamla, 2704 Daretop, plus additive 0913 jeweler signet
+  descriptor and Thingstead settlement). Full route budgets 120,000 party XP (30,000/hero,
+  L8 34,000 -> L10 64,000; 200,000 combined L6->L10) and 2,200 gp across optional signet inquiry,
+  Taldane audience, Daretop grain settlement, Gamla reckoning, and final moot outcome.
+  Regional taldane_armory cache (Perception DC 15) uses [greatsword, chain_mail, healers_kit, javelin].
+sites:
+- id: site.bmv.taldane
+  name:
+    text_id: bmv2.site.taldane
+  source_key: blackmarsh.hex.2505
+  hex: "2505"
+  provenance_aliases: ["Castle Taldene"]
+  fortified_rest: true
+- id: site.bmv.gamla
+  name:
+    text_id: bmv2.site.gamla
+  source_key: blackmarsh.hex.2509
+  hex: "2509"
+  provenance_aliases: ["2508"]
+  fortified_rest: true
+- id: site.bmv.daretop
+  name:
+    text_id: bmv2.site.daretop
+  source_key: blackmarsh.hex.2704
+  hex: "2704"
+  fortified_rest: true
+- id: site.bmv.moot
+  name:
+    text_id: bmv2.site.moot
+  source_key: blackmarsh.vasan.thingstead
+  hex: "2505"
+  fortified_rest: false
+locations:
+- id: loc.bmv.taldane_hall
+  site: site.bmv.taldane
+  name:
+    text_id: bmv2.loc.taldane_hall
+  description:
+    text_id: bmv2.taldane.drunk
+  sober_description:
+    text_id: bmv2.taldane.sober
+  fortified: true
+- id: loc.bmv.gamla_thingstead
+  site: site.bmv.gamla
+  name:
+    text_id: bmv2.loc.gamla_thingstead
+  description:
+    text_id: bmv2.gamla.guarded
+  cleared_description:
+    text_id: bmv2.gamla.resolved
+  fortified: true
+- id: loc.bmv.daretop_hall
+  site: site.bmv.daretop
+  name:
+    text_id: bmv2.loc.daretop_hall
+  description:
+    text_id: bmv2.daretop.initial
+  cleared_description:
+    text_id: bmv2.daretop.resolved
+  fortified: true
+- id: loc.bmv.thingstead_council
+  site: site.bmv.moot
+  name:
+    text_id: bmv2.loc.thingstead_council
+  description:
+    text_id: bmv2.moot.desc
+  fortified: false
+caches:
+- id: cache.bmv.taldane_armory
+  location: loc.bmv.taldane_hall
+  perception_dc: 15
+  gear_pool: [greatsword, chain_mail, healers_kit, javelin]
+  gold_gp: 150
+encounters:
+- id: encounter.bmv.daretop_hamdir
+  location: loc.bmv.daretop_hall
+  reward_event: reward.bmv.daretop_grain_crisis
+  xp_award: 26000
+  warning_text_id: bmv2.daretop.warning
+  combatants:
+  - actor: actor.bmv.hamdir
+    creature_id: hamdir
+    recoverable_gear: [greatsword, javelin, shield, spear]
+  - actor: actor.bmv.daretop_berserker_1
+    creature_id: berserker
+    recoverable_gear: [greataxe]
+  - actor: actor.bmv.daretop_berserker_2
+    creature_id: berserker
+    recoverable_gear: [greataxe]
+- id: encounter.bmv.taldane_ragnar
+  location: loc.bmv.taldane_hall
+  reward_event: reward.bmv.taldane_audience
+  xp_award: 16000
+  warning_text_id: bmv2.taldane.warning
+  combatants:
+  - actor: actor.bmv.ragnar
+    creature_id: king_ragnar
+    recoverable_gear: [greatsword, javelin]
+  - actor: actor.bmv.taldane_huscarl_1
+    creature_id: vasan_huscarl
+    recoverable_gear: [chain_mail, longsword, shield, javelin]
+- id: encounter.bmv.gamla_yngvar
+  location: loc.bmv.gamla_thingstead
+  reward_event: reward.bmv.gamla_reckoning
+  xp_award: 32000
+  warning_text_id: bmv2.gamla.warning
+  combatants:
+  - actor: actor.bmv.yngvar
+    creature_id: chief_yngvar
+    recoverable_gear: [greataxe, handaxe, shield]
+  - actor: actor.bmv.gamla_huscarl_1
+    creature_id: vasan_huscarl
+    recoverable_gear: [chain_mail, longsword, shield, javelin]
+endings:
+  ragnar_retained:
+    text_id: bmv2.ending.ragnar_retained
+  yngvar_ascendant:
+    text_id: bmv2.ending.yngvar_ascendant
+  daretop_accord:
+    text_id: bmv2.ending.daretop_accord
+  contested_standoff:
+    text_id: bmv2.ending.contested_standoff

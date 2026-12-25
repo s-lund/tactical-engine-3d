@@ -1,0 +1,174 @@
+schema_version: 1
+id: blackmarsh_smoking_bay_slice2
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes Smoking Bay islands, lunar tides, submerged stonework, and abyssal hazards in clear present tense.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: Precise sensory grounding followed by explicit mechanical or diplomatic choices.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmsb.azure_king
+  role: character
+  characterization: The Azure King (Ftr12), sovereign of 300 mermen dwelling in the seamount grottos at hex 2416.
+  voice:
+    register: Regal, martial sea-lord.
+    cadence: Direct decrees, honoring oaths and testing outsiders' worth before treaty.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmsb.sapphire
+  role: character
+  characterization: The Sapphire Enchantress (Mu12), advisor to the Azure King and current lover of the Wizard of the Isle
+    (1309).
+  voice:
+    register: Measured, arcane court advisor.
+    cadence: Exact lore on Viz, lunar cycles, and the dangers of The Mountain That Fell.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmsb2.title
+  kind: label
+  text: Smoking Bay — Azure Court & Abyssal Viz
+  context: Slice 2 arc title.
+  source: docs/adventures/blackmarsh/smoking_bay/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: ec4c602b74dfc7a9a623e66c95f6e08cde93689904def94c6d4b38ceb73009ba
+- id: bmsb2.site.mermaid_isle
+  kind: label
+  text: Moonlit Mermaid Isle
+  context: Site title for hex 2114.
+  source: Blackmarsh 2114 (RTF L374).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: f8e4c1fe476c3047772a6a5d13e420da7a6e9c45075f89c83dbcbe57fd791ade
+- id: bmsb2.site.viz_pillars
+  kind: label
+  text: Six Submerged Viz Pillars
+  context: Site title for hex 2410.
+  source: Blackmarsh 2410 (RTF L386).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: b29ee372ac8ab76ed9f5ddf719d57d575a39fa1483eb98768aeed5a1504de848
+- id: bmsb2.site.azure_grottos
+  kind: label
+  text: Azure King's Seamount Grottos
+  context: Site title for hex 2416.
+  source: Blackmarsh 2416 (RTF L392).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 4f2762a5f55c6e9cde43b2a4b0faca02b253eda4cac34e18d4f455f72d2e698b
+- id: bmsb2.site.crystalline
+  kind: label
+  text: Foaming Trench & Crystalline Skeleton
+  context: Site title for hex 2714.
+  source: Blackmarsh 2714 (RTF L414).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: f84a498b32a0addd0bf90b08545052e7eb2e5229f9bd252a863b57b98c2e1a22
+- id: bmsb2.site.dragon_turtle
+  kind: label
+  text: Sheltered Bay — Sleeping Dragon Turtle
+  context: Site title for hex 1914.
+  source: Blackmarsh 1914 (RTF L363).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 882bcdc01157471ff8a637b8543d6475c5817f6035670cb9fca50a2234968211
+- id: bmsb2.loc.mermaid_isle_2114
+  kind: narration
+  speaker: narrator
+  text: Clear freshwater streams wind through this sunlit island into a mirror-still central basin. Five mermaids gather iridescent
+    seashells along the shallows; on the night of the full moon, the pool turns shells into glowing Viz destined for the Azure
+    King's hall.
+  context: Exploration scene for 2114 Mermaids & Moonlit Viz.
+  source: Blackmarsh 2114 (RTF L374).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 7cafabd73c8d18c668110eaa06a8a147685e59f0696b739b1c0e1b8a4b1ac6ae
+- id: bmsb2.loc.viz_pillars_2410
+  kind: narration
+  speaker: narrator
+  text: Six twenty-foot pillars of carved black stone stand submerged across a shallow limestone bank. Recessed sockets on
+    each crown are shaped to hold physical Viz; inserting two, four, or all six awakens layered Bright Empire harmonics across
+    Smoking Bay.
+  context: Exploration scene for 2410 Six Submerged Viz Pillars (labeled adaptation per SOURCE_REVIEW L78).
+  source: Blackmarsh 2410 (RTF L386); SOURCE_REVIEW.md L78.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 90737487a965afb64eb9da72aaa90ae359c1d9a2cca085c2d4a35cfb136a9443
+- id: bmsb2.loc.azure_grottos_2416
+  kind: narration
+  speaker: narrator
+  text: A steep seamount rises to fifteen feet beneath the waves, its terraced grottos descending eighty feet into cold blue
+    twilight. Three hundred mermen tend coral gardens around the throne chamber where the Azure King holds court beside the
+    Sapphire Enchantress.
+  context: Exploration scene for 2416 Azure King's Grottos.
+  source: Blackmarsh 2416 (RTF L392).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: a03051b6b674dcb3f417c070df0156a56a7ccbfc89d13aa35e190876786f446d
+- id: bmsb2.loc.crystalline_2714
+  kind: narration
+  speaker: narrator
+  text: Strange iridescent bubbles boil across calm water over a hundred-foot abyssal trench. Below, gigantic translucent
+    ribs and vertebrae of living crystal draw slowly together across the mud, growing more complete with every passing lunar
+    surge.
+  context: Exploration scene for 2714 Rebuilding Crystalline Skeleton (labeled adaptation per SOURCE_REVIEW L78).
+  source: Blackmarsh 2714 (RTF L414); SOURCE_REVIEW.md L78.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 72015fb7169f914406824df2f04b879681825ef82d86b1ac403b0dd9a80c500b
+- id: bmsb2.loc.dragon_turtle_1914
+  kind: narration
+  speaker: narrator
+  text: Warm vapor curls above Sheltered Bay where a gargantuan moss-and-barnacle shell rises slowly with each deep breath.
+    A sleeping CR 17 Dragon Turtle has drifted into the cove; quiet survey, barnacle-Viz harvesting, Draconic tribute, or
+    withdrawal are far safer than waking its scalding steam breath.
+  context: Exploration scene for 1914 Sleeping Dragon Turtle.
+  source: Blackmarsh 1914 (RTF L363); SRD 5.2 Dragon Turtle p. 278.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: e9e331eb793dc30dc09f7e388da3b5491f9ec1e050fcdabd33661d885957e53d
+- id: bmsb2.dlg.azure_king_audience
+  kind: dialogue
+  speaker: actor.bmsb.azure_king
+  delivery:
+    intention: judge
+    emotion: regal
+    direction: Formal sovereign greeting in the 80-ft coral grotto.
+  text: Surface folk rarely dive eighty feet in good faith. Stand before my coral seat and let Neptar's witness and the full-moon
+    tribute weigh whether you leave with our treaty or test steel in the deep arena.
+  context: Azure King greeting the party at 2416.
+  source: Blackmarsh 2416 (RTF L392).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 77cd088cde383ebcdbe43e869fad0d544dec7c97520b62cf1289530dd3ce8eb2
+- id: bmsb2.dlg.sapphire_counsel
+  kind: dialogue
+  speaker: actor.bmsb.sapphire
+  delivery:
+    intention: warn
+    emotion: calm
+    direction: Precise arcane counsel regarding Viz and The Mountain That Fell.
+  text: The pillars at 2410 and the crystal bones in the eastern trench both answer the Mountain's ancient wake. Take what
+    Viz the bay grants fairly, and leave the Wizard of the Isle undisturbed unless you are ready for his judgment.
+  context: Sapphire Enchantress sharing Wizard of the Isle (1309) and Viz counsel at 2416.
+  source: Blackmarsh 2416 & 1309 (RTF L312-316, L392).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-smoking-bay.md
+    digest: 306277122744dc01a3c7267033c6162cb0167431301c19527f916dd2792fc8a9

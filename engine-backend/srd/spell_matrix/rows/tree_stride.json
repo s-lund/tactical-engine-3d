@@ -1,0 +1,61 @@
+{
+ "id": "tree_stride",
+ "status": "implemented",
+ "owner": "TKT-115",
+ "closeout": "TKT-115",
+ "grants": [
+  "druid/circle_of_the_land:temperate@9"
+ ],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "ranger"
+    ],
+    "kind": "level_cap",
+    "reason": "Half casters gain 4th-level slots only at class level 13, above the supported cap of 12; the spell stays on the PDF list but is unreachable by slots.",
+    "srd": "Paladin/Ranger Features tables (Spell Slots per Spell Level), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:tree_stride"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.w5_l4_l6_world:W5L4L6SpellsWorld._w5_resolve_tree_stride"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "tree_stride",
+  "asset": "assets/sprites/abilities/icons/tree_stride.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Selection and spent slots survive the end of the fight and a snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l4_l6_spells.py::test_l5_tree_stride_and_step_between_trees",
+   "tests/test_c5_l4_l6_spells.py::test_w5_all_12_exploration_spells_and_duration_expiry",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l5-spells/tree_stride_prompt.png and tree_stride.png (in combat); tree_stride_exploration_prompt.png and tree_stride_exploration.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

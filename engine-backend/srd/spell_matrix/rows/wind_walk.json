@@ -1,0 +1,60 @@
+{
+ "id": "wind_walk",
+ "status": "implemented",
+ "owner": "TKT-112",
+ "closeout": "TKT-116",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Wind Walk takes 1 minute to cast and can only be cast during exploration.",
+   "srd": "Spell Descriptions → Wind Walk, rules/SRD_CC_v5.2.pdf p. 174"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.wind_walk:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "gaseous_form",
+  "asset": "assets/sprites/abilities/icons/gaseous_form.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Each traveler keeps form, pending change, height and absolute expiry round in Unit.spell_modifiers['wind_walk'], shared by exploration, combat and WorldSnapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_wind_walk.py::test_druid_selects_the_spell_and_combat_casting_is_restricted",
+   "tests/test_c5_wind_walk.py::test_cast_chooses_willing_companions_and_cancel_is_free",
+   "tests/test_c5_wind_walk.py::test_mixed_forms_change_on_the_minute",
+   "tests/test_c5_wind_walk.py::test_reload_keeps_form_height_and_time",
+   "tests/test_c5_wind_walk.py::test_expiry_aloft_lands_safely_or_falls_the_rest",
+   "tests/test_c5_wind_walk.py::test_combat_cloud_limits_and_height",
+   "tests/test_c5_wind_walk.py::test_only_an_all_cloud_party_travels_fast",
+   "tests/test_c5_wind_walk.py::test_a_real_fight_gives_clouds_their_speed_and_shows_time_left",
+   "tests/test_c5_wind_walk.py::test_clouds_make_no_opportunity_attacks",
+   "tests/test_c5_wind_walk.py::test_free_abilities_are_blocked_in_cloud_form",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l6.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_wind_walk.py::test_reload_keeps_form_height_and_time",
+  "playwright": "Playwright live check (2026-12-22, 1280x720, 0 console errors), PNGs inspected: [willing companions chosen before casting](../../../../docs/visual/wind_walk/choose.png), [aloft at 300 feet with the fall stated](../../../../docs/visual/wind_walk/aloft.png), [mixed forms after the Rogue reverts](../../../../docs/visual/wind_walk/mixed.png), [icon and combat restriction in the Spells tray](../../../../docs/visual/wind_walk/combat_spells.png), [cloud controls](../../../../docs/visual/wind_walk/combat_abilities.png) and [hovering at 60 feet](../../../../docs/visual/wind_walk/hover.png). The icon is the existing gaseous_form art. TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ wind_walk_prompt.png and wind_walk.png (exploring); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "world_travel"
+  ],
+  "note": "Clouds follow authored routes at ten times walking speed when the whole party is in cloud form. Heights are chosen from a fixed list and capped at 20 feet under a roof.",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

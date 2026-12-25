@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\big10\\projects\\tactical-engine\\scripts\\adventure_candidates_v2.py",
+    "validate",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\undercastle\\run-04\\candidate.yaml",
+    "--input-freeze",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\undercastle-freeze.json",
+    "--contract-freeze",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\candidate-contract-v2-freeze.json"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "$.scenes[7]: a scene needs paragraphs or choices\n"
+}

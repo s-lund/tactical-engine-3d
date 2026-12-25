@@ -1,0 +1,22 @@
+0a1,6
+> """BM21 evaluator erratum 1 of the frozen revision-2 harness.py (user decision, 1 October 2026).
+> 
+> Two changes only, both marked ERRATUM: BASE names the unchanged revision-2 evidence
+> directory, and trap discovery tiers are resolved from the candidate's own disarm
+> methods instead of the BM20 fixture's literal IDs. See ERRATUM.md.
+> """
+23c29
+< BASE = Path(__file__).resolve().parent
+---
+> BASE = Path(__file__).resolve().parent.parent / 'undercastle-l2-v2'  # ERRATUM: the unchanged revision-2 raw output
+196a203,210
+> def tier_id(s, concept):
+>     """ERRATUM: the candidate's own discovery tier for the contract's 'plate' (the
+>     tier the item disarm requires) or 'holes' (the tier the no-item disarm requires)."""
+>     trap = next(t for t in s.program.traps if t.id == DARTS)
+>     method = 'consume_item' if concept == 'plate' else 'no_item'
+>     return next(m.requires_tier for m in trap.disarm if m.method == method)
+> 
+> 
+197a212
+>     tier = tier_id(s, tier)

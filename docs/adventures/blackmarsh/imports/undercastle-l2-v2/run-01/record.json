@@ -1,0 +1,18 @@
+{
+  "run": 1,
+  "status": "retained_gate_failed_on_evaluator_assumptions_primary_review_complete",
+  "base_commit": "a46dae425ed169cbc8a4b26687ae2585c1b38171",
+  "prompt_sha256_lf": "506ad34394c50372a42dca171804726ea5d735f10c7bc521ed5646ebbcc2f186",
+  "packet_manifest_sha256_lf": "85f0db4015bf79b876313f19e111d9c55a81578bde6dc67628f9b7be544cdac4",
+  "procedure_freeze_sha256_lf": "e73cfffc7d351b9c3ed71e693367d4f55c3bc0fe47bf5e63b420e440884e9190",
+  "model": "Claude Opus 5.5 (claude-opus-5-5), inherited from the primary session; no model override",
+  "settings": "No model or reasoning override; exact effective settings unavailable",
+  "isolation": "Agent tool, fresh context (no parent history), sixteen-file packet scope, own output directory; shared filesystem, not OS isolation",
+  "candidate_sha256_lf": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f",
+  "candidate_sha256_bytes": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f",
+  "generation_report_sha256_lf": "be7dc35a4da74b0e702a289fefddb2aa40836b30235711553df886e990a94097",
+  "output_retained_at": "2026-10-01T19:10:15.658228+00:00",
+  "validator_exit_code": 0,
+  "agent_task": "Agent tool, general-purpose, fresh context, background",
+  "generator_reported_model": "Claude Opus 5.5 (stated in the generation report); sampling settings not exposed"
+}

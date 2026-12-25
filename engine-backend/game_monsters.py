@@ -1,0 +1,1267 @@
+"""Exact SRD 5.2 stat-block behavior for v2 district creatures (BM12).
+
+Monsters → Skeleton, Zombie, Ghoul, Cultist, Cultist Fanatic; Spells → Command,
+Hold Person, Spiritual Weapon; rules/SRD_CC_v5.2.pdf; see NOTICE. Only units
+whose `stat_block` is set (srd/monsters.py) use this mixin, so legacy sandbox and
+fixture fights keep their existing sheets and outcomes.
+
+Which listed action a creature takes is an engine AI policy, not a rule (the
+SRD leaves tactics to the GM); it is deterministic and documented in
+docs/adventures/blackmarsh/BM12_CONSUMERS.md:
+- Skeleton: Shortsword if it can reach melee this turn, otherwise Shortbow.
+- Zombie / Cultist: their single melee attack.
+- Ghoul: Claw against a target the paralysis can affect and that is not already
+  Paralyzed; otherwise Multiattack (two Bites).
+- Cultist Fanatic: while not concentrating, Hold Person (Action) on a Humanoid
+  hero in range that is not Paralyzed; otherwise Spiritual Weapon (Bonus Action)
+  and then Pact Blade in reach, or Command (Grovel) on a hero in range, or move
+  and attack. While Spiritual Weapon is active it attacks with the Bonus Action.
+  Light and Thaumaturgy are listed at will but have no simulated arena effect.
+BM20 (candidate v5; Monsters → Specter, Wight; player-chosen policy, 1 October 2026):
+- Specter: moves through creatures (Incorporeal Movement) to the nearest hero
+  and uses Life Drain; the target's Hit Point maximum drops by the damage taken.
+- Wight: if it can be within 5 ft of a hero this turn, it moves in and uses
+  Necrotic Sword then Life Drain (DC 13 Constitution) on that hero (Multiattack,
+  one attack replaced); otherwise two Necrotic Bow attacks.
+"""
+from __future__ import annotations
+
+from dataclasses import replace
+
+from combat import chebyshev_distance
+from srd.abilities import get_ability, legal_targets
+from srd.dice import Dice
+from srd.drain import reduce_hp_max
+from srd.monsters import attack_profile
+from srd.creatures_legacy import (
+    block_for_any as block_for,
+    check_commanders_order,
+    check_create_specter,
+    resolve_parry,
+)
+from srd.saves import resolve_save
+
+
+class MonsterMixin:
+    # ------------------------------------------------------------ profiles
+    def _block_attack(self, unit):
+        block = block_for(unit)
+        if block is None:
+            return None, None
+        return block, next((a for a in block.attacks if a.name == unit.attack_name), None)
+
+    def _use_block_attack(self, unit, attack_id):
+        block = block_for(unit)
+        attack = next(a for a in block.attacks if a.id == attack_id)
+        for key, value in attack_profile(attack).items():
+            setattr(unit, key, value)
+
+    def _restore_block_profile(self, unit):
+        block = block_for(unit)
+        if block is not None:
+            for key, value in attack_profile(block.attacks[0]).items():
+                setattr(unit, key, value)
+
+    # ------------------------------------------------------------ on hit
+    def _block_rider(self, attacker, dice, critical):
+        """Extra damage listed with the attack (e.g. Bite's 1d6 Necrotic)."""
+        _, attack = self._block_attack(attacker)
+        if attack is None or attack.rider is None:
+            return 0, ''
+        rider = attack.rider
+        amount = rider.flat
+        if rider.dice:
+            amount += dice.roll(rider.dice * (2 if critical else 1), rider.die)
+        return amount, rider.damage_type
+
+    def _block_on_hit(self, attacker, defender, dice):
+        """Ghoul Claw: DC 10 Constitution save or Paralyzed until the end of the
+        target's next turn, unless the target is an Undead or an elf."""
+        from srd.wild_shape import active_form
+        form = active_form(attacker)
+        if (form is not None and form.id == "wolf" and attacker.attack_name == "Bite"
+                and defender.size in {"tiny", "small", "medium"} and defender.hp > 0
+                and "prone" not in defender.conditions and "prone" not in defender.condition_immunities):
+            defender.conditions.append("prone")
+            self._push_log("buff", actor=defender.name,
+                           text=f"{defender.name} falls Prone from the bite.")
+        _, attack = self._block_attack(attacker)
+        effect = attack.on_hit if attack else None
+        if effect is None or defender.dead or defender.hp <= 0:
+            return
+        if (defender.creature_type in effect.exempt_creature_types
+                or defender.species_id in effect.exempt_species
+                or effect.condition in defender.condition_immunities):
+            self._push_log('save', actor=defender.name,
+                           text=f'The {attack.name} cannot leave {defender.name} {effect.condition.title()}.')
+            return
+        score = getattr(defender, {'CON': 'constitution'}[effect.ability])
+        save = resolve_save(dice, score=score, dc=effect.dc, ability=effect.ability,
+                            target=defender, condition=effect.condition, botanical_context=self.botanical_context)
+        self._push_log('save', actor=defender.name,
+                       text=(f'{defender.name} succeeds on a Constitution save against the {attack.name}.'
+                             if save.success else
+                             f'{defender.name} fails a Constitution save against the {attack.name} and is '
+                             f'{effect.condition.title()} until the end of their next turn.'),
+                       save_ability=effect.ability, save_dc=effect.dc, save_success=save.success)
+        if save.success:
+            return
+        # Ends at the end of the target's NEXT turn (not the current one).
+        ends = 2 if self._is_own_turn(defender) else 1
+        self._add_status(attacker, defender, 'block_' + attack.id, [effect.condition, 'incapacitated'],
+                         rounds=10**6, target_turn_ends=ends)
+
+    def _block_drain(self, attacker, defender, taken):
+        """Specter Life Drain: on a hit, the target's Hit Point maximum decreases
+        by the damage taken (srd/drain.py states the player-chosen amount)."""
+        block, attack = self._block_attack(attacker)
+        if attack is None or attack.id not in getattr(block, 'drain_attacks', ()) or taken <= 0:
+            return
+        self._drain_log(attacker, defender, self._native_reduce_hp_max(defender, taken), attack.name)
+
+    def _drain_log(self, attacker, defender, applied, name):
+        if not applied:
+            return
+        dead = ' and dies' if defender.dead and defender.hp_max <= 0 else ''
+        self._push_log('damage', actor=attacker.name, target=defender.name,
+                       text=f"{name}: {defender.name}'s Hit Point maximum drops by {applied} to "
+                            f"{defender.hp_max} until a Long Rest{dead}.")
+
+    def _resolve_block_event(self, pending):
+        """One planned Multiattack event naming its stat-block action (BM20)."""
+        web_block = getattr(self, '_intercept_monster_web_block_event', None)
+        if web_block is not None:
+            handled, result = web_block(pending)
+            if handled:
+                return result
+        attacker = self.units.get(pending.attacker_id)
+        block = block_for(attacker) if attacker is not None else None
+        drain = getattr(block, 'save_drain', None)
+        if drain is not None and pending.block_attack == drain.id:
+            return self._resolve_save_drain(attacker, self.units.get(pending.defender_id), drain,
+                                            multiattack=pending.multiattack)
+        self._use_block_attack(attacker, pending.block_attack)
+        return self._try_resolve_combat(pending.attacker_id, pending.defender_id,
+                                        opportunity=pending.opportunity, multiattack=pending.multiattack)
+
+    def _resolve_save_drain(self, attacker, defender, drain, *, multiattack):
+        """Wight Life Drain: DC 13 Constitution save by one creature within 5 ft;
+        failure takes 1d8 + 2 Necrotic and its maximum drops by the damage taken."""
+        from combat import can_attack_target, facing_toward
+        from game_playback import PendingCombat
+        if (attacker is None or defender is None or attacker.hp <= 0 or defender.dead or defender.hp <= 0
+                or set(attacker.conditions) & {'incapacitated', 'paralyzed', 'unconscious'}):
+            return None
+        block = block_for(attacker)
+        reach = next(a.id for a in block.attacks if a.kind == 'melee' and a.reach_feet >= drain.reach_feet)
+        self._use_block_attack(attacker, reach)  # A 5-foot reach profile for the range check
+        if not can_attack_target(self.grid, attacker, defender, self._occupied(except_unit_id=attacker.id),
+                                 self.units.values(), botanical_context=getattr(self, 'botanical_context', None)):
+            return None
+        if not multiattack:
+            if not attacker.action_available:
+                return None
+            self._consume_action(attacker, magic=False)
+        dice = Dice(self.rng)
+        save = resolve_save(dice, score=defender.constitution, dc=drain.dc, ability=drain.ability,
+                            target=defender, botanical_context=self.botanical_context)
+        taken = 0
+        if not save.success:
+            amount = dice.roll(drain.dice, drain.die) + drain.modifier
+            taken = self._hurt(defender, amount, dice, damage_type=drain.damage_type, source=attacker)
+        self._push_log('save', actor=defender.name,
+                       text=(f'{defender.name} succeeds on a Constitution save against {drain.name}.'
+                             if save.success else
+                             f'{defender.name} fails a Constitution save against {drain.name} and takes '
+                             f'{taken} {drain.damage_type.title()} damage.'),
+                       save_ability=drain.ability, save_dc=drain.dc, save_success=save.success)
+        if taken:
+            self._drain_log(attacker, defender, self._native_reduce_hp_max(defender, taken), drain.name)
+        origin = (attacker.position.x, attacker.position.y)
+        target = (defender.position.x, defender.position.y)
+        attacker.facing, defender.facing = facing_toward(origin, target), facing_toward(target, origin)
+        from models import CombatTargetResult
+        outcome = 'miss' if save.success else 'hit'
+        return PendingCombat(id=self._next_playback_id(), attacker_id=attacker.id, defender_id=defender.id,
+                             attacker_facing=attacker.facing, defender_facing=defender.facing,
+                             outcome=outcome, damage=taken, damage_type=drain.damage_type, resolved=True,
+                             delivery='melee', attack_name=drain.name, save_ability=drain.ability,
+                             save_dc=drain.dc, save_success=save.success, multiattack=multiattack,
+                             target_results=[CombatTargetResult(unit_id=defender.id, damage=taken,
+                                 damage_type=drain.damage_type, outcome=outcome,
+                                 save_success=save.success, downed=defender.hp <= 0)])
+
+    def _undead_fortitude(self, unit, amount, components, critical, hp_before, dice):
+        """Zombie: damage to 0 HP allows a DC 5 + damage Constitution save, unless
+        the damage is Radiant or from a Critical Hit; success leaves 1 HP."""
+        block = block_for(unit)
+        if (block is None or 'undead_fortitude' not in block.traits or hp_before <= 0
+                or unit.hp > 0 or amount <= 0 or critical
+                or any(kind == 'radiant' and value > 0 for value, kind in components)):
+            return
+        save = resolve_save(dice, score=unit.constitution, dc=5 + amount, ability='CON', target=unit, botanical_context=self.botanical_context)
+        self._push_log('save', actor=unit.name,
+                       text=(f'{unit.name} succeeds on an Undead Fortitude save and drops to 1 Hit Point instead.'
+                             if save.success else f'{unit.name} fails its Undead Fortitude save.'),
+                       save_ability='CON', save_dc=5 + amount, save_success=save.success)
+        if save.success:
+            unit.hp = 1
+
+    # ------------------------------------------------------------ planning
+    def _block_parry_reaction(self, attacker, defender, result):
+        """Darkheart (X1 CR 8) / Borders Humanoid Parry Reaction (+2/+3 AC vs melee hit)."""
+        if not defender.stat_block or result.outcome != 'hit' or result.critical or attacker.attack_kind != 'melee':
+            return result
+        if (defender.hp <= 0 or defender.dead or not defender.reaction_available
+                or set(defender.conditions) & {'incapacitated', 'paralyzed', 'stunned', 'unconscious'}):
+            return result
+        block = block_for(defender)
+        from srd.creatures_borders import BordersBlock, resolve_parry_reaction
+        from srd.creatures_raven import RavenBlock, resolve_parry as resolve_raven_parry
+        from srd.creatures_vasan import VasanBlock, resolve_vasan_parry
+        if isinstance(block, VasanBlock):
+            # X1 Vasan Parry (+2/+3/+4 AC vs one melee hit; never a Critical Hit), creatures_vasan.py.
+            triggered, boosted_ac, _ = resolve_vasan_parry(
+                block,
+                attack_total=result.d20_total,
+                base_ac=result.target_ac,
+                is_melee_attack=True,
+                is_critical=bool(result.critical),
+                reaction_available=defender.reaction_available,
+                holding_weapon=not defender.dropped_weapon,
+            )
+            if not triggered:
+                return result
+            defender.reaction_available = False
+            self._push_log(
+                'buff',
+                actor=defender.name,
+                target=attacker.name,
+                attack_name='Parry',
+                text=f"{defender.name} uses Parry (+{boosted_ac - result.target_ac} AC to {boosted_ac}), turning {attacker.name}'s strike into a miss.",
+            )
+            return replace(result, outcome='miss', damage=0, damage_faces=(), target_ac=boosted_ac)
+        if isinstance(block, BordersBlock) and block.parry_ac_bonus > 0:
+            parry_b = resolve_parry_reaction(
+                defender_ac=result.target_ac,
+                attack_total=result.d20_total,
+                block=block,
+                holding_weapon=not defender.dropped_weapon,
+                has_reaction=defender.reaction_available,
+            )
+            if not parry_b.used or not parry_b.caused_miss:
+                return result
+            defender.reaction_available = False
+            bonus = parry_b.effective_ac - result.target_ac
+            self._push_log(
+                'buff',
+                actor=defender.name,
+                target=attacker.name,
+                attack_name='Parry',
+                text=f"{defender.name} uses Parry (+{bonus} AC to {parry_b.effective_ac}), turning {attacker.name}'s strike into a miss.",
+            )
+            return replace(result, outcome='miss', damage=0, damage_faces=(), target_ac=parry_b.effective_ac)
+        if isinstance(block, RavenBlock) and block.parry is not None:
+            triggered, boosted_ac, turned_miss = resolve_raven_parry(
+                block,
+                attack_total=result.d20_total,
+                base_ac=result.target_ac,
+                is_melee_attack=True,
+                is_critical=bool(result.critical),
+                reaction_available=defender.reaction_available,
+                holding_weapon=not defender.dropped_weapon,
+            )
+            if not triggered or not turned_miss:
+                return result
+            defender.reaction_available = False
+            bonus = boosted_ac - result.target_ac
+            self._push_log(
+                'buff',
+                actor=defender.name,
+                target=attacker.name,
+                attack_name='Parry',
+                text=f"{defender.name} uses Parry (+{bonus} AC to {boosted_ac}), turning {attacker.name}'s strike into a miss.",
+            )
+            return replace(result, outcome='miss', damage=0, damage_faces=(), target_ac=boosted_ac)
+        parry = resolve_parry(
+            block,
+            attack_total=result.d20_total,
+            base_ac=result.target_ac,
+            is_melee_attack=True,
+            is_critical=bool(result.critical),
+            reaction_available=defender.reaction_available,
+            holding_weapon=not defender.dropped_weapon,
+        )
+        if not parry.triggered:
+            return result
+        defender.reaction_available = False
+        bonus = parry.effective_ac - result.target_ac
+        self._push_log(
+            'buff',
+            actor=defender.name,
+            target=attacker.name,
+            attack_name='Parry',
+            text=f'{defender.name} uses Parry (+{bonus} AC to {parry.effective_ac}), turning {attacker.name}\'s strike into a miss.',
+        )
+        return replace(result, outcome='miss', damage=0, damage_faces=(), target_ac=parry.effective_ac)
+
+    # ------------------------------------------------------------ Borders SRD 5.2 live traits
+    def _find_adjacent_spawn_tile(self, anchor, *, footprint: int = 1) -> tuple[int, int] | None:
+        """Find nearest walkable unoccupied tile adjacent to `anchor` for Troll Limb / Ooze Split."""
+        occupied = self._occupied()
+        anchor_cells = set(anchor.occupied_cells())
+        candidates: list[tuple[int, int, int]] = []
+        seen: set[tuple[int, int]] = set()
+        for ax, ay in sorted(anchor_cells):
+            for radius in (1, 2):
+                for dx in range(-radius, radius + 1):
+                    for dy in range(-radius, radius + 1):
+                        if dx == 0 and dy == 0:
+                            continue
+                        tx, ty = ax + dx, ay + dy
+                        if (tx, ty) in seen:
+                            continue
+                        seen.add((tx, ty))
+                        cells = [(tx + fx, ty + fy) for fy in range(footprint) for fx in range(footprint)]
+                        if all(self.grid.is_walkable(cx, cy, occupied) for cx, cy in cells):
+                            dist = min(chebyshev_distance((cx, cy), (tx, ty)) for cx, cy in anchor_cells)
+                            candidates.append((dist, ty, tx))
+        if not candidates:
+            return None
+        candidates.sort()
+        _, best_y, best_x = candidates[0]
+        return best_x, best_y
+
+    def _insert_spawn_in_initiative(self, parent, child_id: str) -> None:
+        """Insert a spawned Troll Limb or split Ooze onto the parent's Initiative count."""
+        if not self.initiative_order or child_id in self.initiative_order:
+            return
+        if parent.id in self.initiative_order:
+            idx = self.initiative_order.index(parent.id) + 1
+            self.initiative_order.insert(idx, child_id)
+            if self.initiative_index >= idx:
+                self.initiative_index += 1
+        else:
+            self.initiative_order.append(child_id)
+        self.initiative_counts[child_id] = self.initiative_counts.get(parent.id, 10)
+        self.initiative_rolls[child_id] = list(self.initiative_rolls.get(parent.id, [10]))
+
+    def _borders_start_turn(self, unit) -> None:
+        """SRD 5.2 Troll & Troll Limb Regeneration (p. 330, rules/SRD_CC_v5.2.pdf)."""
+        if not unit.stat_block or unit.dead or unit.surrendered or unit.bystander:
+            return
+        block = block_for(unit)
+        from srd.creatures_borders import (
+            BordersBlock,
+            get_troll_tracker,
+            resolve_troll_regeneration_tick,
+            save_troll_tracker,
+        )
+        if not isinstance(block, BordersBlock) or block.regeneration is None:
+            return
+        was_zero = unit.hp <= 0
+        tracker = get_troll_tracker(unit)
+        outcome = resolve_troll_regeneration_tick(unit, block, tracker)
+        save_troll_tracker(unit, tracker)
+        if outcome.died:
+            unit.dead = True
+            self._observe_native_death(unit, was_dead=False)
+            self._push_log(
+                'downed',
+                actor=unit.name,
+                text=f"{unit.name}'s Regeneration is suppressed by Acid or Fire — it dies at 0 Hit Points.",
+            )
+            return
+        if outcome.healed > 0:
+            if was_zero and unit.hp > 0:
+                from srd.dying import recover_consciousness
+                recover_consciousness(unit)
+                unit.dropped_weapon = False
+                unit.dropped_weapon_at = None
+            regrow_note = " and regrows its severed limbs" if outcome.limbs_regrown else ""
+            self._push_log(
+                'heal',
+                actor=unit.name,
+                text=f"{unit.name} regenerates {outcome.healed} Hit Points ({unit.hp}/{unit.hp_max}){regrow_note}.",
+            )
+        elif outcome.was_suppressed:
+            self._push_log(
+                'buff',
+                actor=unit.name,
+                text=f"{unit.name}'s Regeneration is suppressed this turn (Acid/Fire).",
+            )
+
+    def _borders_end_any_turn(self) -> None:
+        """SRD 5.2 Troll Loathsome Limbs (4/Day) at the end of ANY turn (p. 330, rules/SRD_CC_v5.2.pdf)."""
+        from models import Unit, Vec3
+        from srd.creatures_borders import (
+            BORDERS_STANDIN_KINDS,
+            TROLL_LIMB,
+            BordersBlock,
+            apply_borders_block,
+            get_troll_tracker,
+            resolve_troll_loathsome_limbs,
+            save_troll_tracker,
+        )
+        for troll in sorted(list(self.units.values()), key=lambda u: u.id):
+            if not troll.stat_block or troll.dead or troll.hp <= 0 or troll.surrendered:
+                continue
+            block = block_for(troll)
+            if not isinstance(block, BordersBlock) or block.loathsome_limbs_per_day <= 0:
+                continue
+            tracker = get_troll_tracker(troll)
+            if tracker.turn_slashing_damage <= 0:
+                continue
+            outcome = resolve_troll_loathsome_limbs(troll, block, tracker)
+            save_troll_tracker(troll, tracker)
+            if not outcome.severed:
+                continue
+            spawn_xy = self._find_adjacent_spawn_tile(troll, footprint=1)
+            if spawn_xy is None:
+                self._push_log(
+                    'buff',
+                    actor=troll.name,
+                    text=f"{troll.name} loses a limb (Exhaustion {outcome.exhaustion_levels}, {outcome.uses_remaining}/4 left), though no adjacent space is clear.",
+                )
+                continue
+            seq = tracker.limbs_severed_today
+            limb_id = f"{troll.id}_limb_{seq}"
+            while limb_id in self.units:
+                limb_id += "x"
+            limb = Unit(
+                id=limb_id,
+                name="Troll Limb",
+                kind=BORDERS_STANDIN_KINDS["Troll Limb"],
+                controller=troll.controller,
+                position=Vec3(x=spawn_xy[0], y=spawn_xy[1], z=troll.position.z),
+                facing=troll.facing,
+            )
+            apply_borders_block(limb, TROLL_LIMB)
+            self.units[limb_id] = limb
+            self._insert_spawn_in_initiative(troll, limb_id)
+            self._push_log(
+                'spell',
+                actor=troll.name,
+                target=limb.name,
+                attack_name='Loathsome Limbs',
+                text=f"{troll.name}'s Loathsome Limbs severs a crawling Troll Limb ({limb.hp} HP)! Exhaustion {outcome.exhaustion_levels} ({outcome.uses_remaining}/4 uses left).",
+            )
+
+    def _borders_after_hurt(self, unit, *, raw_components, post_trait, hp_before: int, was_dead: bool) -> None:
+        """Apply Borders Troll damage tracking & Ooze Split reaction inside live `_hurt`."""
+        if not unit.stat_block or was_dead:
+            return
+        block = block_for(unit)
+        from srd.creatures_borders import (
+            BordersBlock,
+            apply_borders_block,
+            get_troll_tracker,
+            record_troll_damage,
+            resolve_ooze_split,
+            save_troll_tracker,
+        )
+        if not isinstance(block, BordersBlock):
+            return
+
+        # Troll / Troll Limb Regeneration suppression (Acid/Fire) & Loathsome Limbs Slashing tally.
+        if block.regeneration is not None or block.loathsome_limbs_per_day > 0:
+            tracker = get_troll_tracker(unit)
+            changed = False
+            for val, kind in post_trait:
+                if val > 0 and kind:
+                    record_troll_damage(tracker, block, damage_type=kind, amount=val)
+                    changed = True
+            if changed:
+                save_troll_tracker(unit, tracker)
+            # SRD 5.2 p. 330: Troll dies ONLY if it starts its turn with 0 HP and doesn't regenerate.
+            if block.regeneration is not None and unit.hp <= 0:
+                unit.dead = False
+
+        # Ochre Jelly (p. 309) / Black Pudding (pp. 262-263) Reaction Split.
+        if block.split is not None and not unit.dead and unit.hp >= block.split.min_hp:
+            trigger_dtype = next(
+                (
+                    kind.strip().lower()
+                    for val, kind in raw_components
+                    if val > 0 and kind and kind.strip().lower() in block.split.trigger_damage_types
+                ),
+                None,
+            )
+            was_bloodied = 0 < hp_before <= (unit.hp_max // 2)
+            became_bloodied = (not was_bloodied) and (0 < unit.hp <= (unit.hp_max // 2))
+            incap = {'incapacitated', 'paralyzed', 'stunned', 'unconscious'}
+            has_reaction = bool(unit.reaction_available) and not bool(set(unit.conditions) & incap)
+            split_out = resolve_ooze_split(
+                unit,
+                block,
+                trigger_damage_type=trigger_dtype,
+                became_bloodied=became_bloodied,
+                has_reaction=has_reaction,
+            )
+            if split_out.split and len(split_out.children) == 2:
+                from models import Unit, Vec3
+                child0, child1 = split_out.children[0], split_out.children[1]
+                unit.reaction_available = False
+                unit.size = child0.size
+                unit.footprint_w = unit.footprint_h = child0.footprint_squares
+                unit.hp = child0.hp
+                unit.hp_max = child0.hp_max
+                spawn_xy = self._find_adjacent_spawn_tile(unit, footprint=child1.footprint_squares)
+                if spawn_xy is None:
+                    spawn_xy = (int(unit.position.x), int(unit.position.y))
+                seq = 1
+                while f"{unit.id}_split_{seq}" in self.units:
+                    seq += 1
+                child_id = f"{unit.id}_split_{seq}"
+                sibling = Unit(
+                    id=child_id,
+                    name=f"{unit.name} (Split)",
+                    kind=unit.kind,
+                    controller=unit.controller,
+                    position=Vec3(x=spawn_xy[0], y=spawn_xy[1], z=unit.position.z),
+                    facing=unit.facing,
+                )
+                apply_borders_block(sibling, block)
+                sibling.size = child1.size
+                sibling.footprint_w = sibling.footprint_h = child1.footprint_squares
+                sibling.hp = child1.hp
+                sibling.hp_max = child1.hp_max
+                sibling.reaction_available = False
+                self.units[child_id] = sibling
+                self._insert_spawn_in_initiative(unit, child_id)
+                self._push_log(
+                    'spell',
+                    actor=unit.name,
+                    attack_name='Split',
+                    text=f"{unit.name} splits ({split_out.reason}) into two {child0.size.title()} oozes ({child0.hp} HP each) on the same Initiative!",
+                )
+
+    def _borders_corrosive_on_hit(self, attacker, defender, dice, taken: int) -> None:
+        """SRD 5.2 Black Pudding Corrosive Form & Dissolving Pseudopod (pp. 262-263, rules/SRD_CC_v5.2.pdf)."""
+        from srd.creatures_borders import (
+            BordersBlock,
+            CorrodedArmorState,
+            CorrodedWeaponState,
+            get_corroded_armor,
+            get_corroded_weapon,
+            is_unit_weapon_magical,
+            resolve_corrosive_ammunition,
+            resolve_corrosive_form_hit,
+            resolve_dissolving_pseudopod_hit,
+            save_corroded_armor,
+            save_corroded_weapon,
+        )
+        # 1. Defender is Black Pudding -> Corrosive Form affects melee/ranged attacker.
+        def_block = block_for(defender) if defender.stat_block else None
+        if isinstance(def_block, BordersBlock) and def_block.corrosive_form:
+            if attacker.attack_kind == 'melee':
+                acid_roll = dice.roll(1, 8)
+                weapon_name = attacker.attack_name or 'Weapon'
+                existing = get_corroded_weapon(attacker)
+                if existing is not None and existing.item_id == weapon_name:
+                    w_state = existing
+                else:
+                    w_state = CorrodedWeaponState(
+                        item_id=weapon_name,
+                        is_magical=is_unit_weapon_magical(attacker),
+                    )
+                outcome = resolve_corrosive_form_hit(
+                    w_state,
+                    acid_roll_d8=acid_roll,
+                    dealt_damage=(taken > 0),
+                )
+                if outcome.weapon_penalty_applied:
+                    save_corroded_weapon(attacker, w_state)
+                recoil = self._hurt(attacker, outcome.acid_recoil_damage, dice, damage_type='acid', source=defender)
+                self._push_log(
+                    'damage',
+                    actor=defender.name,
+                    target=attacker.name,
+                    damage=recoil,
+                    attack_name='Corrosive Form',
+                    text=f"{defender.name}'s Corrosive Form splashes {attacker.name} for {recoil} Acid damage.",
+                )
+                if outcome.weapon_penalty_applied:
+                    if outcome.weapon_destroyed:
+                        # Fallback to Unarmed Strike so hero is never softlocked when nonmagical blade dissolves.
+                        attacker.attack_name = 'Unarmed Strike'
+                        attacker.damage_dice = 0
+                        attacker.damage_die = 4
+                        attacker.damage_modifier = max(1, 1 + ((attacker.strength - 10) // 2))
+                        attacker.damage_type = 'bludgeoning'
+                        attacker.weapon_properties = []
+                        self._push_log(
+                            'damage',
+                            actor=defender.name,
+                            target=attacker.name,
+                            attack_name='Corrosive Form',
+                            text=f"{attacker.name}'s {w_state.item_id} corrodes to -5 and dissolves completely!",
+                        )
+                    else:
+                        self._push_log(
+                            'damage',
+                            actor=defender.name,
+                            target=attacker.name,
+                            attack_name='Corrosive Form',
+                            text=f"{attacker.name}'s {w_state.item_id} corrodes ({outcome.new_attack_penalty} to attacks; Mending can repair it).",
+                        )
+            elif attacker.attack_kind == 'ranged_weapon':
+                if resolve_corrosive_ammunition(
+                    is_magical=is_unit_weapon_magical(attacker),
+                    dealt_damage=(taken > 0),
+                ):
+                    self._push_log(
+                        'damage',
+                        actor=defender.name,
+                        target=attacker.name,
+                        attack_name='Corrosive Form',
+                        text=f"{attacker.name}'s nonmagical ammunition dissolves inside {defender.name}.",
+                    )
+
+        # 2. Attacker is Black Pudding -> Dissolving Pseudopod corrodes worn nonmagical armor.
+        atk_block = block_for(attacker) if attacker.stat_block else None
+        if isinstance(atk_block, BordersBlock) and atk_block.dissolving_armor_on_hit and not defender.dead:
+            wearing_armor = (
+                getattr(defender, 'armor_category', 'none') in {'light', 'medium', 'heavy'}
+                or defender.armor_class > 10
+            )
+            if wearing_armor and getattr(defender, 'armor_category', 'none') != 'none':
+                existing_armor = get_corroded_armor(defender)
+                if existing_armor is not None:
+                    a_state = existing_armor
+                else:
+                    a_state = CorrodedArmorState(
+                        item_id=f"{defender.armor_category}_armor",
+                        base_ac=max(10, defender.armor_class),
+                        is_magical=bool(defender.spell_modifiers.get('armor_magical')),
+                    )
+                armor_out = resolve_dissolving_pseudopod_hit(a_state)
+                if armor_out.armor_penalty_applied:
+                    save_corroded_armor(defender, a_state)
+                    if armor_out.armor_destroyed:
+                        self._push_log(
+                            'damage',
+                            actor=attacker.name,
+                            target=defender.name,
+                            attack_name='Dissolving Pseudopod',
+                            text=f"{attacker.name}'s acid dissolves {defender.name}'s armor completely (reduced to AC {armor_out.effective_ac})!",
+                        )
+                    else:
+                        self._push_log(
+                            'damage',
+                            actor=attacker.name,
+                            target=defender.name,
+                            attack_name='Dissolving Pseudopod',
+                            text=f"{attacker.name}'s acid corrodes {defender.name}'s armor ({a_state.ac_penalty} AC, base {armor_out.effective_ac}; Mending can repair it).",
+                        )
+
+    # ------------------------------------------------------------ Vasan SRD 5.2 live traits
+
+    def _vasan_on_hit(self, attacker, defender) -> None:
+        """Animals -> Giant Crab, Claw (p. 347, rules/SRD_CC_v5.2.pdf): on a hit, a Medium or
+        smaller target has the Grappled condition (escape DC 11) from one of two claws.
+        The X1 Reef Crab Matriarch (creatures_vasan.py) reuses the same chassis."""
+        if not attacker.stat_block or defender.dead or defender.hp <= 0:
+            return
+        block = block_for(attacker)
+        spec = getattr(block, 'claw_grapple', None)
+        if spec is None or attacker.attack_kind != 'melee':
+            return
+        from srd.creatures_vasan import resolve_giant_crab_claw_grapple
+        from srd.grapple import apply_grapple, held_by
+        held = [u.id for u in held_by(attacker, self.units.values())]
+        outcome = resolve_giant_crab_claw_grapple(
+            block, target_size=defender.size, currently_grappled_ids=held, target_id=defender.id)
+        if not outcome.grappled or outcome.reason == 'already_grappled':
+            return
+        try:
+            apply_grapple(attacker, defender, self.units.values(), dc=spec.escape_dc,
+                          free_hands=spec.max_grapples)
+        except ValueError:
+            return
+        self._push_log('buff', actor=attacker.name, target=defender.name, attack_name='Claw',
+                       text=f"{attacker.name}'s claw clamps {defender.name}: Grappled (escape DC {spec.escape_dc}).")
+
+    def _vasan_holmgang_yield(self) -> bool:
+        """Honor holmgang (GRILL_DECISIONS.md Q3): the duel leader yields at <= 25% HP and
+        the hearth-guard stands down with them (creatures_vasan.check_holmgang_yield)."""
+        leader = self.units.get(getattr(self, 'holmgang_leader_id', None) or '')
+        if leader is None or leader.surrendered or leader.hp <= 0:
+            return False
+        from srd.creatures_vasan import check_holmgang_yield
+        outcome = check_holmgang_yield(block_for(leader), hp=leader.hp, hp_max=leader.hp_max, mode='holmgang')
+        if not outcome.yielded:
+            return False
+        for unit in self._living('ai'):
+            unit.surrendered = True
+        self.combat_surrendered = True
+        self._push_log('check', actor=leader.name,
+                       text=f"{leader.name} lowers their weapon and yields the holmgang at {leader.hp} HP; "
+                            f"the hearth-guard stands down.")
+        return True
+
+    # ------------------------------------------------------------ Raven SRD 5.2 live traits & Fire gear
+
+    def _raven_start_turn(self, unit) -> None:
+        """Start-of-turn Hydra Reactive Heads / Burning hazard ticks (SRD 5.2 pp. 178, 297)."""
+        if unit.dead or unit.surrendered or unit.bystander:
+            return
+        from srd.creatures_raven import (
+            RavenBlock,
+            get_hydra_state,
+            resolve_hydra_start_of_turn,
+            save_hydra_state,
+        )
+
+        block = block_for(unit) if unit.stat_block else None
+        if isinstance(block, RavenBlock) and block.multiple_heads is not None and block.id == "hydra":
+            state = get_hydra_state(unit)
+            if "burning" in unit.conditions and not state.burning:
+                state.burning = True
+            burn_dmg, new_hp = resolve_hydra_start_of_turn(
+                state,
+                hp=unit.hp,
+                dice=Dice(self.rng),
+                spec=block.multiple_heads,
+            )
+            if state.oil_coated_rounds <= 0 and "oil_coated" in unit.conditions:
+                unit.conditions = [c for c in unit.conditions if c != "oil_coated"]
+            save_hydra_state(unit, state)
+            if burn_dmg > 0:
+                unit.hp = new_hp
+                self._push_log(
+                    "damage",
+                    actor="Burning",
+                    target=unit.name,
+                    damage=burn_dmg,
+                    text=f"{unit.name} is Burning and takes {burn_dmg} Fire damage (regrowth suppressed).",
+                )
+                if unit.hp <= 0:
+                    unit.hp = 0
+                    unit.dead = True
+                    self._observe_native_death(unit, was_dead=False)
+            return
+        if "burning" in unit.conditions and unit.hp > 0:
+            dice = Dice(self.rng)
+            dmg = self._hurt(unit, dice.roll(1, 4), dice, damage_type="fire")
+            self._push_log(
+                "damage",
+                actor="Burning",
+                target=unit.name,
+                damage=dmg,
+                text=f"{unit.name} is Burning and takes {dmg} Fire damage.",
+            )
+
+    def _raven_end_any_turn(self, *, ending_unit_id: str | None = None, ending_side: str | None = None) -> None:
+        """Reset Hydra per-turn 25-dmg window at every turn end; regrow heads on Hydra's own turn end."""
+        from srd.creatures_raven import (
+            RavenBlock,
+            get_hydra_state,
+            reset_hydra_turn_damage_window,
+            resolve_hydra_end_of_turn,
+            save_hydra_state,
+        )
+
+        for hydra in sorted(list(self.units.values()), key=lambda u: u.id):
+            if not hydra.stat_block or hydra.dead or hydra.surrendered:
+                continue
+            block = block_for(hydra)
+            if not isinstance(block, RavenBlock) or block.multiple_heads is None:
+                continue
+            state = get_hydra_state(hydra)
+            is_hydra_turn_end = (
+                (ending_unit_id is not None and hydra.id == ending_unit_id)
+                or (ending_side is not None and hydra.controller == ending_side)
+            )
+            if is_hydra_turn_end and hydra.hp > 0 and state.living_heads > 0:
+                outcome, new_hp = resolve_hydra_end_of_turn(
+                    state,
+                    hp=hydra.hp,
+                    hp_max=hydra.hp_max,
+                    spec=block.multiple_heads,
+                )
+                hydra.hp = new_hp
+                save_hydra_state(hydra, state)
+                if outcome.regrew_heads > 0:
+                    self._push_log(
+                        "heal",
+                        actor=hydra.name,
+                        text=f"{hydra.name} regrows {outcome.regrew_heads} heads ({outcome.living_heads} living) and regains {outcome.hp_regained} Hit Points!",
+                    )
+                elif outcome.regrowth_suppressed_by_fire:
+                    self._push_log(
+                        "buff",
+                        actor=hydra.name,
+                        text=f"Fire damage suppresses {hydra.name}'s head regrowth this turn ({outcome.living_heads} living).",
+                    )
+            else:
+                reset_hydra_turn_damage_window(state)
+                save_hydra_state(hydra, state)
+
+    def _raven_after_hurt(
+        self,
+        unit,
+        *,
+        post_trait,
+        hp_before: int,
+        was_dead: bool,
+        hp_damage_taken: int,
+    ) -> None:
+        """Apply SRD 5.2 Hydra Multiple Heads damage threshold, Fire suppression & Oil ignition."""
+        if not unit.stat_block or was_dead:
+            return
+        from srd.creatures_raven import (
+            RavenBlock,
+            apply_hydra_damage_event,
+            get_hydra_state,
+            save_hydra_state,
+        )
+
+        block = block_for(unit)
+        if not isinstance(block, RavenBlock) or block.multiple_heads is None:
+            return
+        state = get_hydra_state(unit)
+        curr_hp = min(unit.hp_max, unit.hp + max(0, hp_damage_taken))
+        if hp_before <= 0:
+            curr_hp = 0
+        total_oil_bonus = 0
+        for val, kind in post_trait:
+            if val <= 0 and not kind:
+                continue
+            outcome, next_hp = apply_hydra_damage_event(
+                state,
+                hp=curr_hp,
+                damage_amount=val,
+                damage_type=kind or "",
+                spec=block.multiple_heads,
+            )
+            curr_hp = next_hp
+            total_oil_bonus += outcome.oil_bonus_fire_dealt
+            if outcome.head_severed:
+                self._push_log(
+                    "damage",
+                    actor="Multiple Heads",
+                    target=unit.name,
+                    text=f"A head is severed from {unit.name}! ({outcome.living_heads} heads remaining).",
+                )
+        if total_oil_bonus > 0:
+            unit.hp = max(0, unit.hp - total_oil_bonus)
+            self._push_log(
+                "damage",
+                actor="Oil",
+                target=unit.name,
+                damage=total_oil_bonus,
+                text=f"Oil ignites on {unit.name} for {total_oil_bonus} extra Fire damage!",
+            )
+        if state.oil_coated_rounds <= 0 and "oil_coated" in unit.conditions:
+            unit.conditions = [c for c in unit.conditions if c != "oil_coated"]
+        if state.living_heads <= 0 or unit.hp <= 0:
+            unit.hp = 0
+            if not unit.dead:
+                unit.dead = True
+                if "downed" not in unit.conditions:
+                    unit.conditions.append("downed")
+                self._push_log(
+                    "downed",
+                    actor=unit.name,
+                    text=f"{unit.name} has zero living heads remaining and dies!",
+                )
+        save_hydra_state(unit, state)
+
+    def _resolve_fire_gear_throw(self, caster, ability, target):
+        """Resolve Alchemist's Fire (p. 94) or Flask of Oil (pp. 98-99) throw vs DEX save."""
+        from models import CombatTargetResult, ImpactSpec, ProjectileSpec, Vec2
+        from combat import facing_toward, overshoot_tile
+        from srd.creatures_raven import (
+            RavenBlock,
+            fire_gear_throw_dc,
+            get_hydra_state,
+            save_hydra_state,
+        )
+
+        dice = Dice(self.rng)
+        dc = fire_gear_throw_dc(caster.dexterity, caster.proficiency_bonus)
+        self._spend_cast(caster, ability)
+        self._disarm()
+        self.show_deployment_zone = False
+        origin = Vec2(x=caster.position.x, y=caster.position.y)
+        dest = Vec2(x=target.position.x, y=target.position.y)
+        saved = self._status_save(target, "DEX", dc)
+        dmg = 0
+        if not saved and ability.id == "alchemists_fire":
+            roll = dice.roll(1, 4)
+            dmg = self._hurt(target, roll, dice, damage_type="fire", source=caster)
+            if target.hp > 0 and not target.dead:
+                if "burning" not in target.conditions:
+                    target.conditions.append("burning")
+                block = block_for(target) if target.stat_block else None
+                if isinstance(block, RavenBlock) and block.multiple_heads is not None:
+                    h_state = get_hydra_state(target)
+                    h_state.burning = True
+                    save_hydra_state(target, h_state)
+            self._push_log(
+                "damage",
+                actor=caster.name,
+                target=target.name,
+                damage=dmg,
+                attack_name=ability.label,
+                hit=True,
+                text=f"{caster.name}'s Alchemist's Fire shatters on {target.name} for {dmg} Fire damage — {target.name} is Burning!",
+            )
+            outcome = "hit"
+        elif not saved and ability.id == "oil_flask":
+            block = block_for(target) if target.stat_block else None
+            if isinstance(block, RavenBlock) and block.multiple_heads is not None:
+                h_state = get_hydra_state(target)
+                h_state.oil_coated_rounds = max(h_state.oil_coated_rounds, 10)
+                save_hydra_state(target, h_state)
+                if "oil_coated" not in target.conditions:
+                    target.conditions.append("oil_coated")
+            else:
+                self._set_timed(target, "oil_coated", 10, source=caster.id)
+            self._push_log(
+                "buff",
+                actor=caster.name,
+                target=target.name,
+                attack_name=ability.label,
+                hit=True,
+                text=f"{caster.name} splashes Oil across {target.name} (+5 Fire damage on next Fire hit).",
+            )
+            outcome = "hit"
+        else:
+            self._push_log(
+                "attack",
+                actor=caster.name,
+                target=target.name,
+                attack_name=ability.label,
+                hit=False,
+                text=f"{target.name} evades {caster.name}'s {ability.label}.",
+            )
+            outcome = "miss"
+        facing = facing_toward((origin.x, origin.y), (dest.x, dest.y))
+        miss_x, miss_y = overshoot_tile((origin.x, origin.y), (dest.x, dest.y))
+        proj = ProjectileSpec(
+            style="orb",
+            asset="fire_bolt",
+            origin=origin,
+            target=dest,
+            miss_end=Vec2(x=miss_x, y=miss_y),
+            facing=facing,
+        )
+        self._queue_ability_playback(
+            caster,
+            target,
+            ability=ability,
+            outcome=outcome,
+            damage=dmg,
+            damage_type="fire" if ability.id == "alchemists_fire" else "",
+            projectile=proj,
+            impact=None,
+            save_ability="DEX",
+            save_dc=dc,
+            save_success=saved,
+            target_results=[
+                CombatTargetResult(
+                    unit_id=target.id,
+                    damage=dmg,
+                    damage_type="fire" if ability.id == "alchemists_fire" else "",
+                    outcome=outcome,  # type: ignore[arg-type]
+                    save_success=saved,
+                    downed=target.hp <= 0,
+                )
+            ],
+        )
+        return self.to_state()
+
+    def _resolve_extinguish_burning(self, caster, ability):
+        """Spend an Action to end Burning hazard (SRD 5.2 p. 178)."""
+        from models import ImpactSpec, Vec2
+        from srd.creatures_raven import RavenBlock, get_hydra_state, save_hydra_state
+
+        self._spend_cast(caster, ability)
+        self._disarm()
+        self.show_deployment_zone = False
+        caster.conditions = [c for c in caster.conditions if c != "burning"]
+        block = block_for(caster) if caster.stat_block else None
+        if isinstance(block, RavenBlock) and block.multiple_heads is not None:
+            h_state = get_hydra_state(caster)
+            h_state.burning = False
+            save_hydra_state(caster, h_state)
+        self._push_log(
+            "buff",
+            actor=caster.name,
+            text=f"{caster.name} spends an Action to extinguish the flames.",
+        )
+        origin = Vec2(x=caster.position.x, y=caster.position.y)
+        self._queue_ability_playback(
+            caster,
+            caster,
+            ability=ability,
+            outcome="hit",
+            impact=ImpactSpec(style="buff", asset=ability.id, origin=origin, target=origin),
+            target_ids=[caster.id],
+        )
+        return self.to_state()
+
+    def _block_create_specter(self, hunter, corpse) -> bool:
+        """SRD 5.2 Monsters -> Wraith Create Specter (p. 340, rules/SRD_CC_v5.2.pdf)."""
+        from models import Unit, Vec3
+        from srd.monsters_v5 import SPECTER, apply_v5_block
+
+        block = block_for(hunter)
+        controlled = int(hunter.feature_uses.get('controlled_specters', 0))
+        now = getattr(self, 'round_number', 0)
+        death_round = getattr(corpse, 'death_round', None)
+        stamp = getattr(self, '_native_corpse_stamps', {}).get(corpse.id)
+        if stamp is not None:
+            death_round = stamp.death_round
+        if death_round is None:
+            return False
+        rounds_since = max(0, now - death_round)
+        chk = check_create_specter(
+            block,
+            wraith_pos=(int(hunter.position.x), int(hunter.position.y)),
+            corpse_pos=(int(corpse.position.x), int(corpse.position.y)),
+            corpse_dead=bool(corpse.dead),
+            corpse_creature_type=corpse.creature_type,
+            rounds_since_death=rounds_since,
+            controlled_specters=controlled,
+            action_available=bool(hunter.action_available),
+            corpse_already_raised=('raised_as_specter' in corpse.conditions),
+        )
+        if not chk.allowed:
+            return False
+
+        # Find an unoccupied tile at or adjacent to the corpse for the newly raised Specter.
+        occupied = self._occupied()
+        spawn_xy = None
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+            tx, ty = int(corpse.position.x) + dx, int(corpse.position.y) + dy
+            if self.grid.is_walkable(tx, ty, occupied):
+                spawn_xy = (tx, ty)
+                break
+        if spawn_xy is None:
+            return False
+
+        self._consume_action(hunter, magic=False)
+        corpse.conditions.append('raised_as_specter')
+        hunter.feature_uses['controlled_specters'] = controlled + 1
+        sid = f'specter_{hunter.id}_{controlled + 1}'
+        while sid in self.units:
+            sid += 'x'
+        specter = Unit(
+            id=sid,
+            name='Specter',
+            kind='specter',
+            controller=hunter.controller,
+            position=Vec3(x=spawn_xy[0], y=spawn_xy[1], z=0),
+            facing=hunter.facing,
+        )
+        self.units[sid] = apply_v5_block(specter, SPECTER)
+        if sid not in self.initiative_order:
+            self.initiative_order.append(sid)
+            self.initiative_counts[sid] = max(1, self.initiative_counts.get(hunter.id, 10) - 1)
+        self._push_log(
+            'spell',
+            actor=hunter.name,
+            target=corpse.name,
+            attack_name='Create Specter',
+            text=f'{hunter.name} tears a Specter from {corpse.name}\'s remains ({controlled + 1}/7 controlled).',
+        )
+        return True
+
+    def _block_commanders_order(self, hunter, heroes) -> bool:
+        """Darkheart X1 Commander's Order Bonus Action: rally undead ally within 30 ft."""
+        if not hunter.bonus_available or not heroes:
+            return False
+        block = block_for(hunter)
+        if getattr(block, 'commander_order', None) is None:
+            return False
+        incap = {'incapacitated', 'paralyzed', 'stunned', 'unconscious'}
+        allies = sorted(
+            (u for u in self.units.values()
+             if u.id != hunter.id and u.controller == hunter.controller and u.hp > 0 and not u.dead),
+            key=lambda u: u.id,
+        )
+        for ally in allies:
+            chk = check_commanders_order(
+                block,
+                commander_pos=(int(hunter.position.x), int(hunter.position.y)),
+                ally_pos=(int(ally.position.x), int(ally.position.y)),
+                ally_creature_type=ally.creature_type,
+                ally_alive=(ally.hp > 0 and not ally.dead),
+                ally_incapacitated=bool(set(ally.conditions) & incap),
+                ally_reaction_available=bool(ally.reaction_available),
+                bonus_available=bool(hunter.bonus_available),
+                effect='reaction_weapon_attack',
+            )
+            if not chk.allowed:
+                continue
+            target = next(
+                (h for h in sorted(heroes, key=lambda u: (chebyshev_distance(
+                    (ally.position.x, ally.position.y), (u.position.x, u.position.y)), u.id))
+                 if chebyshev_distance((ally.position.x, ally.position.y), (h.position.x, h.position.y)) <= 1),
+                None,
+            )
+            if target is None:
+                continue
+            hunter.bonus_available = False
+            ally.reaction_available = False
+            self._push_log(
+                'buff',
+                actor=hunter.name,
+                target=ally.name,
+                attack_name="Commander's Order",
+                text=f'{hunter.name} barks an order, driving {ally.name} to strike {target.name} as a Reaction.',
+            )
+            self._try_resolve_combat(ally.id, target.id, opportunity=True)
+            return True
+        return False
+
+    def _block_turn_plan(self, hunter, heroes, prey):
+        """Choose this turn's listed action for a stat-block creature.
+
+        Returns the number of attacks to make with the chosen weapon profile
+        (0: the action was spent on a spell or nothing else to do).
+        """
+        block = block_for(hunter)
+        if block.spellcasting and self._block_spells(hunter, block, heroes):
+            return 0
+        if block.id == 'skeleton':
+            melee = self._reaches_melee(hunter, prey)
+            self._use_block_attack(hunter, 'shortsword' if melee else 'shortbow')
+            return 1
+        if block.id == 'wight':
+            if self._reaches_melee(hunter, prey, melee='necrotic_sword'):
+                self._use_block_attack(hunter, 'necrotic_sword')
+                return ['necrotic_sword', block.save_drain.id]
+            self._use_block_attack(hunter, 'necrotic_bow')
+            return ['necrotic_bow', 'necrotic_bow']
+        if block.id == 'wraith':
+            for u in sorted(self.units.values(), key=lambda x: x.id):
+                if u.dead and u.creature_type == 'humanoid' and self._block_create_specter(hunter, u):
+                    return 0
+            self._use_block_attack(hunter, 'life_drain')
+            return 1
+        if block.id == 'darkheart_wraith':
+            self._block_commanders_order(hunter, heroes)
+            if prey.creature_type != 'undead' and 'life_drain' in getattr(block, 'drain_attacks', ()):
+                self._use_block_attack(hunter, 'spectral_greatsword')
+                return ['spectral_greatsword', 'life_drain']
+            self._use_block_attack(hunter, 'spectral_greatsword')
+            return ['spectral_greatsword', 'spectral_greatsword']
+        if block.id in {'coven_warlock', 'mage'}:
+            self._use_block_attack(hunter, block.attacks[0].id)
+            return len(block.multiattack) or 1
+        from srd.creatures_borders import BordersBlock
+        from srd.creatures_raven import RavenBlock, get_hydra_state, hydra_multiattack_count
+        from srd.creatures_vasan import VasanBlock
+        if isinstance(block, RavenBlock) and block.warchief_roar is not None and hunter.bonus_available and hunter.feature_uses.get('warchief_roar', 0) > 0:
+            hunter.bonus_available = False
+            hunter.feature_uses['warchief_roar'] = 0
+            rallied = 0
+            for ally in self.units.values():
+                if ally.controller == hunter.controller and ally.hp > 0 and not ally.dead:
+                    if chebyshev_distance((hunter.position.x, hunter.position.y), (ally.position.x, ally.position.y)) <= 6:
+                        ally.temp_hp = max(ally.temp_hp, 6)
+                        rallied += 1
+            self._push_log(
+                'buff',
+                actor=hunter.name,
+                text=f"{hunter.name} bellows Warchief's Roar, rallying {rallied} Bloodcrusher warrior(s) (+6 Temp HP)!",
+            )
+        if isinstance(block, RavenBlock) and block.multiple_heads is not None:
+            self._use_block_attack(hunter, block.attacks[0].id)
+            return max(1, hydra_multiattack_count(get_hydra_state(hunter)))
+        if isinstance(block, (BordersBlock, RavenBlock, VasanBlock)):
+            melee_atk = next((a for a in block.attacks if a.kind == 'melee'), block.attacks[0])
+            ranged_atk = next((a for a in block.attacks if a.kind != 'melee'), None)
+            if isinstance(block, BordersBlock) and block.bonus_charge and hunter.bonus_available and not self._reaches_melee(hunter, prey, melee=melee_atk.id):
+                # SRD 5.2 Troll Bonus Action Charge (p. 330): +half speed straight toward a visible enemy.
+                hunter.bonus_available = False
+                hunter.movement_remaining += max(1, (hunter.movement_max // 2))
+                self._push_log('buff', actor=hunter.name, text=f"{hunter.name} uses Charge (Bonus Action) to surge forward.")
+            if ranged_atk is not None and not self._reaches_melee(hunter, prey, melee=melee_atk.id):
+                self._use_block_attack(hunter, ranged_atk.id)
+                return len(block.multiattack) or 1
+            self._use_block_attack(hunter, melee_atk.id)
+            return len(block.multiattack) or 1
+        if block.id == 'ghoul':
+            claw = next(a for a in block.attacks if a.id == 'claw').on_hit
+            if (prey.creature_type not in claw.exempt_creature_types
+                    and prey.species_id not in claw.exempt_species
+                    and claw.condition not in prey.condition_immunities
+                    and claw.condition not in prey.conditions):
+                self._use_block_attack(hunter, 'claw')
+                return 1
+            self._use_block_attack(hunter, 'bite')
+            return len(block.multiattack)
+        return 1
+
+    def _reaches_melee(self, hunter, prey, melee='shortsword'):
+        from ai import chase_unit, is_adjacent
+        from combat import can_attack_target
+        melee_block = self._occupied(except_unit_id=hunter.id)
+        if can_attack_target(self.grid, hunter, prey, melee_block, self.units.values(), botanical_context=getattr(self, 'botanical_context', None)):
+            return True
+        if is_adjacent(self.grid, (hunter.position.x, hunter.position.y),
+                       (prey.position.x, prey.position.y), melee_block):
+            return True
+        if any(chebyshev_distance((hunter.position.x, hunter.position.y), (u.position.x, u.position.y)) <= 1
+               for u in self._living('player')):
+            return True  # A bow within 5 ft of a foe has Disadvantage; close in instead.
+        self._use_block_attack(hunter, melee)
+        blocked, no_stand, difficult = self._move_layers(hunter)
+        walked = chase_unit(self.grid, hunter, prey, blocked, difficult=difficult, no_stand=no_stand)
+        if walked is None:
+            return False
+        return is_adjacent(self.grid, walked.path[-1], (prey.position.x, prey.position.y), melee_block)
+
+    def _block_ability(self, hunter, spell):
+        """The existing spell definition, paid from the stat block's per-day uses."""
+        return replace(get_ability(spell), paid_slot_level=0, resource=f'block:{spell}', resource_cost=1)
+
+    def _block_targets(self, hunter, ability, heroes):
+        legal = {u.id for u in legal_targets(hunter, ability, self.units.values(), botanical_context=self.botanical_context)}
+        in_range = [u for u in heroes if u.id in legal and u.controller == 'player'
+                    and chebyshev_distance((hunter.position.x, hunter.position.y),
+                                           (u.position.x, u.position.y)) * 5 <= ability.range_feet]
+        return sorted(in_range, key=lambda u: (chebyshev_distance(
+            (hunter.position.x, hunter.position.y), (u.position.x, u.position.y)), u.id))
+
+    def _block_spells(self, hunter, block, heroes):
+        """Resolve the Fanatic's spells through the existing resolvers. Returns
+        True when its Action was spent on a spell."""
+        uses = hunter.feature_uses
+        if hunter.concentrating_ability == 'spiritual_weapon' and hunter.bonus_available:
+            ability = get_ability('spiritual_weapon')
+            targets = [u for u in heroes if chebyshev_distance(
+                (hunter.spiritual_weapon_x or hunter.position.x, hunter.spiritual_weapon_y or hunter.position.y),
+                (u.position.x, u.position.y)) <= 5]
+            if targets:
+                self._resolve_spiritual_weapon(hunter, ability, sorted(targets, key=lambda u: u.id)[0])
+        if not hunter.concentrating_ability and uses.get('block:hold_person', 0) > 0 and hunter.action_available:
+            from srd.w4_wards import effective_creature_type
+            ability = self._block_ability(hunter, 'hold_person')
+            targets = [u for u in self._block_targets(hunter, ability, heroes)
+                       if effective_creature_type(u) == 'humanoid' and 'paralyzed' not in u.conditions]
+            if targets:
+                self._resolve_hold_people(hunter, ability, [targets[0]])
+                return True
+        if (not hunter.concentrating_ability and uses.get('block:spiritual_weapon', 0) > 0
+                and hunter.bonus_available):
+            ability = self._block_ability(hunter, 'spiritual_weapon')
+            targets = self._block_targets(hunter, ability, heroes)
+            if targets:
+                self._resolve_spiritual_weapon(hunter, ability, targets[0])
+        nearest = min(heroes, key=lambda u: (chebyshev_distance(
+            (hunter.position.x, hunter.position.y), (u.position.x, u.position.y)), u.id), default=None)
+        adjacent = nearest is not None and chebyshev_distance(
+            (hunter.position.x, hunter.position.y), (nearest.position.x, nearest.position.y)) <= 1
+        if not adjacent and uses.get('block:command', 0) > 0 and hunter.action_available:
+            ability = self._block_ability(hunter, 'command')
+            targets = [u for u in self._block_targets(hunter, ability, heroes) if 'prone' not in u.conditions]
+            if targets:
+                self._resolve_focused_spell(hunter, ability, [targets[0]], word='grovel')
+                return True
+        return False

@@ -1,0 +1,31 @@
+{
+  "task_name": "bm13_v3_independent_review",
+  "fork_turns": "none",
+  "message": "Perform the explicitly authorized fresh, independent source-fidelity review of the five BM13 revision-3 raw imports. Work in C:/Users/big10/projects/tactical-engine. Read ONLY these inputs: docs/adventures/blackmarsh/imports/undercastle-v3/packet/manifest.json and the eleven files beneath that packet directory; docs/adventures/blackmarsh/undercastle-expectations-v2.json; and run-01 through run-05 candidate.yaml and generation-report.md under docs/adventures/blackmarsh/imports/undercastle-v3/. Do not follow original provenance links outside the packet. Do not read implementation, tests, development fixtures, previous trials, primary evaluations, validation outputs, route results, or sibling review files. No repo reconnaissance. No validation or test invocation. You may use a read-only helper to index these exact allowed files. Bundled Python, if needed: C:/Users/big10/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe. That path is runtime assistance only.\n\nCompare all five raw candidates against the sources, format, schema, and all oracle inventory, eight edges, fixed values, revision_2 fields and 27 cases. Inspect full guards/effects/scenes; an ID/string match is not proof. Distinguish source violations, schema omissions, evaluator/format ambiguity and pending presentation/engine guarantees. Report actual indexed paths and evidence, and every material unsupported or invented behavior. Assess which source contract requirements the raw representation actually expresses without assuming runtime. Do not repair any candidate. Do not read other findings before recording yours. Write only docs/adventures/blackmarsh/imports/undercastle-v3/independent-review.md. Record actual model identity/settings as known (do not invent exact identifiers or independence across model families), reviewed input scope and limitations. Summarize per-run source fidelity and the all-five bounded authoring/backend gate, without claiming execution or player-journey proof. Include NOTICE attribution if discussing SRD-derived values. This review is independent in fresh context, not a separate model-family claim.",
+  "created_at": "2026-09-27T16:27:41.647303+00:00",
+  "primary_evaluations": [
+    {
+      "path": "run-01/evaluation.json",
+      "sha256_lf": "269dad8d7f30391a71485116dc8982dbbf0b8f3522a68f1a963e2781d60dc229"
+    },
+    {
+      "path": "run-02/evaluation.json",
+      "sha256_lf": "4915eb2a1d962bfe532109bc5c9f3fa5779860d11fa765b076a3ede00de41476"
+    },
+    {
+      "path": "run-03/evaluation.json",
+      "sha256_lf": "228e74a88a1ce505a498e1b64c8f6349658b5d714c8f8b44099d535944281c1f"
+    },
+    {
+      "path": "run-04/evaluation.json",
+      "sha256_lf": "46889a4bf82c09a7110cfc6b4a31119c20ff22dde443938f9027afe8c08aaa43"
+    },
+    {
+      "path": "run-05/evaluation.json",
+      "sha256_lf": "227b9dc1f3d4037bd791f8d0f2cf1aed87a34cc749855c45bbcf6593c2830a51"
+    }
+  ],
+  "report_sha256_lf": "9e8e59517f66dfe70b297372a9ec12cbfdb533a466e1139c0b3908760e815517",
+  "completed_at": "2026-09-27T16:40:36.893556+00:00",
+  "agent_task": "/root/bm13_v3_independent_review"
+}

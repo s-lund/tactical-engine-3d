@@ -1,0 +1,729 @@
+text_catalog: drowned_mill
+adventure:
+  reward_review: "Compact adventure: utility tools and story keys preserve quiet alternatives; one optional concealed equipment cache rewards exploration. Actual enemy gear is optional grouped salvage. Cache selection favors unmet party equipment needs within local equipment; keys and ledger remain on reliable routes. No random micro-loot."
+  id: adv.drowned_mill
+  title: {text_id: mill.adventure.title}
+  tone: [gritty, low_fantasy, mundane]
+  level_band: [1, 3]
+  entry_location: loc.mill_floor
+  wandering_encounters: false
+
+quests:
+  - id: quest.restore_mill
+    title: {text_id: mill.quest.restore_mill.title}
+    hook: {text_id: mill.quest.restore_mill.hook}
+    giver: null                      # off-screen; quest is pre-accepted at start
+    objectives:
+      - id: obj.discover_fate
+        summary: {text_id: mill.quest.restore_mill.obj.discover_fate}
+        satisfied_by: [flag.knows_kessel]
+        optional: false
+      - id: obj.neutralise_kessel
+        summary: {text_id: mill.quest.restore_mill.obj.neutralise_kessel}
+        satisfied_by: [flag.kessel_dead, flag.kessel_departed]
+        satisfaction_mode: any
+        optional: false
+      - id: obj.restart_wheel
+        summary: {text_id: mill.quest.restore_mill.obj.restart_wheel}
+        satisfied_by: [flag.wheel_running]
+        optional: false
+    completion:
+      all_of: [obj.discover_fate, obj.neutralise_kessel, obj.restart_wheel]
+      on_complete:
+        - grant_currency: 80
+        - set_flag: flag.quest_complete
+    failure:
+      all_of: [flag.party_wiped]
+
+locations:
+  - id: loc.mill_floor
+    name: {text_id: mill.location.mill_floor.name}
+    rest_allowed: true
+    water_depth: none
+    description_seed: {text_id: mill.floor.description}
+    exits:
+      - to: loc.grain_store
+        via: stair_down
+        blocked_by: null
+      - to: loc.loft
+        via: ladder
+        blocked_by: null
+    contains: [actor.wren]
+
+  - id: loc.loft
+    name: {text_id: mill.location.loft.name}
+    water_depth: none
+    description_seed: {text_id: mill.location.loft.description}
+    exits:
+      - to: loc.mill_floor
+        via: ladder
+        blocked_by: null
+    contains: []
+
+  - id: loc.grain_store
+    name: {text_id: mill.location.grain_store.name}
+    water_depth: ankle
+    description_seed: {text_id: mill.location.grain_store.description}
+    exits:
+      - to: loc.mill_floor
+        via: stair_up
+        blocked_by: null
+      - to: loc.sluice_gate
+        via: low_arch
+        blocked_by: null
+    contains: [encounter.dogs, item.pry_bar]
+
+  - id: loc.sluice_gate
+    name: {text_id: mill.location.sluice_gate.name}
+    water_depth: ankle
+    description_seed: {text_id: mill.location.sluice_gate.description}
+    exits:
+      - to: loc.grain_store
+        via: passage_east
+        blocked_by: null
+      - to: loc.undercroft
+        via: passage_west
+        blocked_by: obstacle.sluice
+      - to: loc.millers_room
+        via: steps_up
+        blocked_by: null
+    contains: [obstacle.sluice]
+
+  - id: loc.millers_room
+    name: {text_id: mill.location.millers_room.name}
+    water_depth: none
+    description_seed: {text_id: mill.location.millers_room.description}
+    exits:
+      - to: loc.sluice_gate
+        via: steps_down
+        blocked_by: null
+    contains: [container.strongbox, actor.dead_miller, container.emergency_cache]
+
+  - id: loc.undercroft
+    name: {text_id: mill.location.undercroft.name}
+    water_depth: knee            # -> waist when flag.sluice_open
+    water_depth_when:
+      flag.sluice_open: waist
+    description_seed: {text_id: mill.location.undercroft.description}
+    exits:
+      - to: loc.sluice_gate
+        via: passage_east
+        blocked_by: null
+      - to: loc.wheel_pit
+        via: passage_west
+        blocked_by: null
+    contains: [encounter.bandits]
+
+  - id: loc.wheel_pit
+    name: {text_id: mill.location.wheel_pit.name}
+    water_depth: chest
+    description_seed: {text_id: mill.location.wheel_pit.description}
+    exits:
+      - to: loc.undercroft
+        via: passage_east
+        blocked_by: null
+    contains: [encounter.kessel, interactable.drive_shaft]
+
+actors:
+  - id: actor.wren
+    name: {text_id: mill.actor.wren.name}
+    role: informant
+    disposition: friendly_wary
+    hostile: false
+    combatant: false
+    condition: [broken_ankle, starving]
+    persists_after_first_meeting: true
+    knowledge:
+      - id: know.raiders
+        text: {text_id: mill.wren.knowledge.raiders}
+        grants_flag: null
+      - id: know.kessel
+        text: {text_id: mill.wren.knowledge.kessel}
+        grants_flag: flag.knows_kessel
+      - id: know.sluice
+        text: {text_id: mill.wren.knowledge.sluice}
+        grants_flag: flag.knows_sluice_trick
+    dialogue:
+      root: node.wren_intro
+      nodes:
+        - id: node.wren_intro
+          speaker: actor.wren
+          intent: frightened_plea
+          line: {text_id: mill.wren.intro}
+          options:
+            - id: opt.offer_food
+              requires: item_of_type.food
+              leads_to: node.wren_trades
+              consumes: item_of_type.food
+              sets_flag: flag.wren_fed
+            - id: opt.promise_escort
+              requires: null
+              leads_to: node.wren_trades
+              sets_flag: flag.promised_wren
+            - id: opt.threaten
+              requires: null
+              leads_to: node.wren_shuts_down
+            - id: opt.leave
+              requires: null
+              leads_to: null
+        - id: node.wren_trades
+          speaker: actor.wren
+          intent: shares_knowledge
+          line: {text_id: mill.wren.trades}
+          grants_knowledge: [know.raiders, know.kessel, know.sluice]
+        - id: node.wren_shuts_down
+          speaker: actor.wren
+          intent: refuses
+          line: {text_id: mill.wren.refuses}
+          grants_knowledge: []
+          reopenable_via: [opt.offer_food]
+
+  - id: actor.dead_miller
+    name: {text_id: mill.actor.dead_miller.name}
+    role: corpse
+    hostile: false
+    combatant: false
+    searchable: true
+    yields: [item.strongbox_key]
+    search_note: >-
+      Not obvious. Only found if the corpse is actively searched.
+
+encounters:
+  - id: encounter.dogs
+    location: loc.grain_store
+    shape: melee_swarm
+    combatants:
+      - stat_ref: creature.scavenger_dog
+        count: 3
+        placement: sacking_heap
+    stats:
+      creature.scavenger_dog:
+        armour: 12
+        hitpoints: 7
+        attack_bonus: 3
+        damage: 1d6
+        speed: fast
+        morale: none         # starving, will not flee
+    terrain:
+      water_depth: ankle
+      cover: none
+      elevation: [sacking_heap]
+    behaviour: aggressive_immediate
+    leash: room               # will not pursue beyond this location
+    victory_condition: all_hostiles_down
+    on_victory:
+      - set_flag: flag.dogs_cleared
+
+  - id: encounter.bandits
+    interactions:
+      - id: bandit_pouch
+        label: Lift the bandit's loose ration pouch
+        kind: pocket
+        x: 6
+        y: 0
+        target_unit_id: bandit-1
+        dc: 15
+        items: [rations]
+        success_text: The loose ration pouch is recovered; the bandit's armor and crossbow remain equipped.
+        failure_text: The bandit notices and secures the pouch; no further attempt this encounter.
+      - id: ledge_toolbox
+        label: Open the abandoned ledge toolbox
+        kind: lock
+        x: 10
+        y: 8
+        dc: 12
+        items: [rope]
+        success_text: The toolbox opens, revealing a coil of rope.
+        failure_text: The corroded lock jams; no further attempt this encounter.
+    location: loc.undercroft
+    shape: ranged_entrenched
+    combatants:
+      - stat_ref: creature.river_bandit
+        count: 2
+        placement: [ledge_north, ledge_south]
+    stats:
+      creature.river_bandit:
+        armour: 13
+        hitpoints: 11
+        attack_bonus: 3
+        damage: 1d8
+        ranged: true
+        morale: breaks_at_half
+    terrain:
+      water_depth: knee
+      water_depth_when:
+        flag.sluice_open: waist
+      difficult_terrain: [water]
+      noise_penalty: true
+      cover:
+        - at: ledge_north
+          type: half
+          source: grain_sacks
+        - at: ledge_south
+          type: half
+          source: grain_sacks
+      elevation:
+        - id: ledge_north
+          height: 3
+        - id: ledge_south
+          height: 3
+    behaviour: hold_position_and_shoot
+    surrender:
+      trigger: one_combatant_down
+      grants_knowledge: [know.kessel_in_pit, know.crossings_stopped]
+    victory_condition: all_hostiles_down_or_surrendered
+    on_victory:
+      - set_flag: flag.undercroft_cleared
+
+  - id: encounter.kessel
+    location: loc.wheel_pit
+    shape: solo_boss
+    combatants:
+      - stat_ref: creature.kessel
+        count: 1
+        placement: pit_centre
+    stats:
+      creature.kessel:
+        armour: 14
+        hitpoints: 38
+        attack_bonus: 5
+        damage: 1d10
+        abilities:
+          - id: ability.undertow
+            uses: 1
+            trigger: manual
+            requires_target_in: water
+            effect:
+              - pull_adjacent
+              - apply_condition: restrained
+              - apply_condition: drowning
+            escape: contested_check
+    terrain:
+      water_depth: chest
+      difficult_terrain: [water]
+      cover: none
+    behaviour: stays_in_water
+    victory_condition:
+      any_of:
+        - all_hostiles_down
+        - flag.kessel_departed
+    resolutions:
+      - id: res.kill
+        method: combat
+        sets_flag: flag.kessel_dead
+      - id: res.ledger
+        method: dialogue
+        requires_item: item.ledger
+        action: recite_the_eleven_crossings
+        sets_flag: flag.kessel_departed
+        note: >-
+          Non-combat resolution. Must be reachable without any fighting in
+          this room.
+    loot: [item.foremans_seal]
+
+obstacles:
+  - id: obstacle.sluice
+    location: loc.sluice_gate
+    blocks_exit: loc.undercroft
+    solutions:
+      - id: sol.chain
+        method: mechanism
+        requires_flag: flag.knows_sluice_trick
+        alternative: examine_mechanism_success
+        outcome: open
+        cost: none
+      - id: sol.lever
+        method: item
+        requires_item: item.pry_bar
+        outcome: open
+        cost: none
+      - id: sol.force
+        method: attribute_check
+        check: strength
+        difficulty: hard
+        outcome: open
+        failure_effect:
+          apply_condition: injured_shoulder
+    on_open:
+      - set_flag: flag.sluice_open
+      - modify_location: loc.undercroft
+        water_depth: waist
+
+containers:
+  - id: container.strongbox
+    location: loc.millers_room
+    locked: true
+    hidden_under: loose_board
+    noise_encounters: [encounter.kessel]
+    noise_warning: "Chopping alerts Kessel: he attacks when you enter the wheel pit."
+    solutions:
+      - method: key
+        requires_item: item.strongbox_key
+      - method: force
+      - method: pick
+        difficulty: medium
+    contents: [item.silver_sixty, item.ledger, item.wheel_key]
+  - id: container.emergency_cache
+    location: loc.millers_room
+    hidden_under: floorboards
+    perception_dc: 10
+    retry_flag: flag.knows_kessel
+    gear_pool: [studded_leather, longbow, shortbow, greatsword, handaxe, thieves_tools]
+    reward_note: "The miller's emergency equipment"
+    solutions:
+      - method: open
+    contents: []
+
+items:
+  - id: item.pry_bar
+    name: {text_id: mill.item.pry_bar.name}
+    type: tool
+    used_by: [obstacle.sluice, container.strongbox]
+  - id: item.strongbox_key
+    name: {text_id: mill.item.strongbox_key.name}
+    type: key
+    found_on: actor.dead_miller
+  - id: item.silver_sixty
+    name: {text_id: mill.item.silver_sixty.name}
+    type: currency
+    value: 60
+  - id: item.ledger
+    name: {text_id: mill.item.ledger.name}
+    type: quest_item
+    enables: [res.ledger]
+    lore_hook: eleven_barge_crossings
+    document_page: mill_ledger
+    document_text: {text_id: mill.item.ledger.document}
+  - id: item.wheel_key
+    name: {text_id: mill.item.wheel_key.name}
+    type: quest_item
+    enables: [interactable.drive_shaft]
+  - id: item.foremans_seal
+    name: {text_id: mill.item.foremans_seal.name}
+    type: treasure
+
+interactables:
+  - id: interactable.drive_shaft
+    location: loc.wheel_pit
+    requires_item: item.wheel_key
+    requires_flag_any: [flag.kessel_dead, flag.kessel_departed]
+    on_use:
+      - set_flag: flag.wheel_running
+
+flags:
+  - flag.knows_kessel
+  - flag.knows_sluice_trick
+  - flag.promised_wren
+  - flag.wren_fed
+  - flag.dogs_cleared
+  - flag.sluice_open
+  - flag.undercroft_cleared
+  - flag.kessel_dead
+  - flag.kessel_departed
+  - flag.wheel_running
+  - flag.quest_complete
+  - flag.party_wiped
+
+completion_vignettes:
+  - requires_flags: [flag.kessel_departed]
+    text: {text_id: mill.ending.kessel_departed}
+  - requires_flags: [flag.kessel_dead]
+    text: {text_id: mill.ending.kessel_dead}
+  - requires_flags: [flag.promised_wren]
+    text: {text_id: mill.ending.wren_promised}
+  - requires_flags: [flag.wren_fed]
+    excludes_flags: [flag.promised_wren]
+    text: {text_id: mill.ending.wren_fed}
+  - excludes_flags: [flag.promised_wren, flag.wren_fed]
+    text: {text_id: mill.ending.wren_unhelped}
+  - text: {text_id: mill.ending.reeve_commission}
+
+asset_manifest:
+  # DERIVED FROM THE IR. Never hand-written. Every entry traces to a node above
+  # via derived_from. Every renderable node above appears here exactly once.
+
+  style:
+    palette: [wet_stone_grey, rot_black, rust_brown, tallow_yellow]
+    lighting: low, single_source, damp
+    register: mundane          # no glow, no arcane geometry, no ornament
+    period_cues: [pre_industrial, timber_and_iron, water_powered]
+    forbidden: [glowing_runes, crystal, ornate_armour, heroic_scale]
+
+  site_map:
+    - id: asset.map.mill
+      derived_from: adventure.drowned_mill
+      kind: site_map
+      generated_from: location_graph
+      nodes: 6
+      requirements:
+        - vertical_relationship_visible    # dry floor above, flooded below
+        - water_extent_shown
+        - blocked_exit_marked: obstacle.sluice
+      note: >-
+        Generated from the exits graph, not authored. If the graph is wrong the
+        map will be wrong, which is a useful early signal.
+
+  environments:
+    - id: asset.env.mill_floor
+      derived_from: loc.mill_floor
+      kind: interior_dry
+      motifs: [millstone, gear_housing, cut_sacks, stair_descending_into_water]
+      arena_playable: false
+      navigable: true
+      reuse_key: mill_interior_dry
+
+    - id: asset.env.loft
+      derived_from: loc.loft
+      kind: interior_dry_empty
+      motifs: [bare_rafters, dust]
+      arena_playable: false
+      navigable: true
+      reuse_key: mill_interior_dry
+      note: Deliberately bare. Do not furnish.
+
+    - id: asset.env.grain_store
+      derived_from: loc.grain_store
+      kind: interior_shallow_water
+      motifs: [rotten_grain_slurry, sacking_heap]
+      arena_playable: true
+      arena_spec:
+        water_depth: ankle
+        elevation_features: [sacking_heap]
+        cover_features: []
+        approx_grid: 8x8
+      reuse_key: mill_interior_wet
+
+    - id: asset.env.sluice_gate
+      derived_from: loc.sluice_gate
+      kind: interior_mechanism
+      motifs: [banded_oak_gate, counterweight_chain, overhead_walkway]
+      arena_playable: false
+      navigable: true
+      interactive_focus: obstacle.sluice
+      state_variants:
+        - state: closed
+          default: true
+        - state: open
+          triggered_by: flag.sluice_open
+
+    - id: asset.env.millers_room
+      derived_from: loc.millers_room
+      kind: interior_dry_small
+      motifs: [cot, corpse, loose_floorboard, plain_table]
+      arena_playable: false
+      navigable: true
+      reuse_key: mill_interior_dry
+
+    - id: asset.env.undercroft
+      derived_from: loc.undercroft
+      kind: interior_deep_water
+      motifs: [twin_stone_ledges, grain_sack_barricade]
+      arena_playable: true
+      arena_spec:
+        water_depth: knee
+        water_depth_variant:
+          flag.sluice_open: waist
+        elevation_features: [ledge_north, ledge_south]
+        cover_features: [barricade_north, barricade_south]
+        approx_grid: 12x10
+        sightlines: ledges_overlook_water
+      state_variants:
+        - state: water_low
+          default: true
+        - state: water_high
+          triggered_by: flag.sluice_open
+
+    - id: asset.env.wheel_pit
+      derived_from: loc.wheel_pit
+      kind: interior_deep_water
+      motifs: [great_undershot_wheel, silt, black_water_moving_wrong]
+      arena_playable: true
+      arena_spec:
+        water_depth: chest
+        elevation_features: [pit_rim]
+        cover_features: []
+        approx_grid: 10x10
+      state_variants:
+        - state: wheel_jammed
+          default: true
+        - state: wheel_turning
+          triggered_by: flag.wheel_running
+
+  characters:
+    - id: asset.char.wren
+      derived_from: actor.wren
+      kind: npc
+      outputs: [portrait, world_model]
+      combat_capable: false
+      traits: [injured_leg, malnourished, river_scavenger_clothing]
+      pose_states: [wedged_hiding, seated_talking]
+      note: >-
+        Non-combatant. Does not need an attack animation set. If the pipeline
+        produces one, the manifest is not being read.
+
+    - id: asset.char.miller_corpse
+      derived_from: actor.dead_miller
+      kind: set_dressing_body
+      outputs: [world_model]
+      searchable_affordance: true
+
+    - id: asset.creature.scavenger_dog
+      derived_from: creature.scavenger_dog
+      kind: combatant
+      outputs: [world_model, combat_rig]
+      scale: small_quadruped
+      animation_set: [idle, move, melee_attack, hurt, die]
+      variants: 3
+      variant_note: Silhouette-distinct enough to track three on a grid.
+      reuse_key: beast_small_quadruped
+
+    - id: asset.creature.river_bandit
+      derived_from: creature.river_bandit
+      kind: combatant
+      outputs: [world_model, combat_rig]
+      scale: medium_humanoid
+      animation_set: [idle, move, ranged_attack, reload, hurt, surrender, die]
+      variants: 2
+      equipment_visible: [crossbow, river_leathers]
+      reuse_key: humanoid_bandit
+      note: >-
+        Needs a surrender pose. The encounter resolves without both dying.
+
+    - id: asset.creature.kessel
+      derived_from: creature.kessel
+      kind: boss
+      outputs: [world_model, combat_rig, portrait]
+      scale: medium_humanoid
+      animation_set:
+        [idle_submerged, move_wading, melee_attack, ability_undertow,
+         hurt, die, walk_away]
+      ability_visual:
+        ref: ability.undertow
+        requirement: >-
+          The pull and the hold-under must be legible from the grid. If a
+          player cannot see why their character is drowning, the ability is
+          not rendered.
+      note: >-
+        Needs a walk_away animation for the non-combat resolution. Bosses that
+        can only die are a design smell.
+
+  props:
+    - id: asset.prop.pry_bar
+      derived_from: item.pry_bar
+      kind: carryable
+      outputs: [world_model, inventory_icon]
+    - id: asset.prop.strongbox
+      derived_from: container.strongbox
+      kind: interactable
+      outputs: [world_model]
+      state_variants: [locked, open]
+    - id: asset.prop.ledger
+      derived_from: item.ledger
+      kind: carryable_readable
+      outputs: [world_model, inventory_icon, document_page]
+      note: The document page is displayed. Its text is generated, not authored.
+    - id: asset.prop.wheel_key
+      derived_from: item.wheel_key
+      kind: carryable
+      outputs: [world_model, inventory_icon]
+    - id: asset.prop.strongbox_key
+      derived_from: item.strongbox_key
+      kind: carryable
+      outputs: [inventory_icon]
+      world_model: false
+      note: Never seen in world. Icon only. Do not over-produce.
+    - id: asset.prop.foremans_seal
+      derived_from: item.foremans_seal
+      kind: carryable
+      outputs: [inventory_icon]
+    - id: asset.prop.silver
+      derived_from: item.silver_sixty
+      kind: currency
+      outputs: [inventory_icon]
+      reuse_key: currency_silver
+      note: Global reuse. Never generated per-adventure.
+
+reactions:
+  - id: reaction.mill.wren_disguise
+    trigger: disguise
+    locations: [loc.mill_floor]
+    witnesses:
+      - actor_id: actor.wren
+        requires_sight: true
+        investigation_bonus: 1
+        insight_bonus: 2
+    check:
+      mode: witness_investigation_vs_spell_dc
+      alter_self_mode: witness_insight_vs_deception
+    on_detected:
+      alert_level: wary
+      message_ref: mill.reaction.wren_disguise_spotted
+    on_undetected:
+      message_ref: mill.reaction.wren_disguise_holds
+    persistence: until_reset
+    reset: disguise_ended
+  - id: reaction.mill.wren_visible_casting
+    trigger: visible_casting
+    locations: [loc.mill_floor]
+    witnesses:
+      - actor_id: actor.wren
+        requires_sight: true
+    check:
+      mode: automatic
+    on_detected:
+      alert_level: wary
+      message_ref: mill.reaction.wren_casting
+    persistence: per_visit
+    reset: leave_location
+    subtle_spell_suppresses: true
+  - id: reaction.mill.wren_hostile
+    trigger: hostile_act
+    locations: [loc.mill_floor]
+    sub_triggers: [opt.threaten]
+    witnesses:
+      - actor_id: actor.wren
+        requires_sight: true
+    check:
+      mode: automatic
+    on_detected:
+      alert_level: alerted
+      message_ref: mill.reaction.wren_hostile
+    persistence: until_reset
+    reset: flag_set
+    reset_flag: flag.wren_fed
+  - id: reaction.mill.kessel_noise
+    trigger: suspicious_sound
+    locations: [loc.sluice_gate, loc.millers_room]
+    sub_triggers: [knock, thaumaturgy, force, minor_illusion]
+    witnesses:
+      - encounter_id: encounter.kessel
+        locations: [loc.sluice_gate, loc.millers_room]
+        requires_sight: false
+        requires_hearing: true
+    check:
+      mode: automatic
+    on_detected:
+      alert_level: alerted
+      alert_encounter: encounter.kessel
+      message_ref: mill.reaction.kessel_noise
+    persistence: once
+    reset: none
+  - id: reaction.mill.bandits_lighting
+    trigger: lighting
+    locations: [loc.sluice_gate]
+    requires:
+      op: flag
+      flag: flag.sluice_open
+    witnesses:
+      - encounter_id: encounter.bandits
+        locations: [loc.sluice_gate]
+        requires_sight: true
+        perception_bonus: 1
+    check:
+      mode: automatic
+    on_detected:
+      alert_level: alerted
+      alert_encounter: encounter.bandits
+      message_ref: mill.reaction.bandits_light
+    persistence: once
+    reset: none

@@ -1,0 +1,531 @@
+schema_version: 1
+id: blackmarsh_borders_slice2
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes concrete details in present tense. Never decides player feelings or promotes rumors
+    to facts. Dynamic statements have explicit backend selection contexts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One orienting detail, then the feature that matters.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb1.sinerian
+  role: character
+  characterization: High Captain Sinerian has led the Blackmarsh Rangers from Blackoak Castle for over a century.
+    Multiracial frontier commander; values reliable scouts, clear boundaries, and fire-prep against monsters.
+    Distinct from Castle Blackmarsh's Greywood political stewards.
+  voice:
+    register: Calm, exact, seasoned commander.
+    cadence: Measured directives with clear conditions; wastes no praise.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb2.sigrun
+  role: character
+  characterization: Sigrun the Boneless leads 115 brigands, two captains, and three lieutenants on a vengeance
+    march against Blackoak Castle. Cold, battle-hardened warleader who respects decisive leverage.
+  voice:
+    register: Harsh, clipped veteran commander.
+    cadence: Short sentences; no bluster once outmaneuvered.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb2.maracan
+  role: character
+  characterization: Lord Maracan rules fortified Jorvik (pop. 481). Cunning veteran fighter who poses as a
+    regional expert to Grand Kingdom scouts while stoking resentment against the elves and Rangers.
+  voice:
+    register: Polished, politic manor lord.
+    cadence: Smooth courtly phrasing hiding sharp political bait.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb2.corin
+  role: character
+  characterization: Master Corin is a Grand Kingdom surveyor posted to Jorvik Market to compile border tallies.
+    Distrusts tavern gossip; records only signed documents and corroborated witness testimony.
+  voice:
+    register: Dry, methodical crown clerk.
+    cadence: Precise questions and ink-ledger summaries.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb2.greta
+  role: character
+  characterization: Bailiff Greta manages weights, tolls, and open stalls in Jorvik Market. Practical trader
+    who serves paying travelers regardless of manor politics.
+  voice:
+    register: Brisk, practical market bailiff.
+    cadence: Plain prices and ledger tallies.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmb2.title
+  kind: label
+  text: Blackmarsh Borders — Bright Ruins, Brigand March & Jorvik Court
+  context: Slice 2 arc title.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: e55f77175721b8f59393dd524ea6828f04a25404b98d036e794a1fa8758a8cd1
+- id: bmb2.name.keep_portico
+  kind: label
+  text: Bright Empire Keep Portico
+  context: Location label for 0309 portico.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0309 (RTF L166-167).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: a4329d23a272ff1a5328027aa0e162db987e96fa69d598e3a8bee93b6b40b177
+- id: bmb2.name.keep_alembic_wing
+  kind: label
+  text: Shattered Alembic Wing
+  context: Location label for 0309 Ochre Jelly chamber.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0309 (RTF L166-167).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 182e8a5c53f36160d2ab84b794886daea6b021c22ca39fc784bd601f0e700763
+- id: bmb2.name.keep_great_hall
+  kind: label
+  text: Ruined Great Hall
+  context: Location label for 0309 Black Pudding great hall.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0309 (RTF L166-167).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 5a2c9e39328b71d58082c52f11be7acfe6cc81327a7894db1dbc97d254009087
+- id: bmb2.name.march_ridge
+  kind: label
+  text: Western Pine Ridge
+  context: Location label for 0107 Stage 1 vanguard.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 9e22342c6357849591a166e0c46c5ff740a2fcfb35f72fa1fa2a2ce2944684ac
+- id: bmb2.name.march_baggage
+  kind: label
+  text: Brigand Baggage Hollow
+  context: Location label for 0107 Stage 2 supply train.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: faefcea9daad36fd10dcba9fb5f2db52929e54674d44e83bf3bf2f17d176152c
+- id: bmb2.name.march_command
+  kind: label
+  text: Sigrun's Command Rise
+  context: Location label for 0107 Stage 3 command tent.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: d66feabbb44f54a7ccad991703556bc0f39d845fc18f1a33d37c27e93a6bbd4f
+- id: bmb2.name.jorvik_gate
+  kind: label
+  text: Jorvik Palisade Gate
+  context: Location label for 1316 gate.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 0fb40e1149f5339a3aac7a8c91aefe5eb57a4658a53be417028a621a2b341193
+- id: bmb2.name.jorvik_market
+  kind: label
+  text: Jorvik Market Square
+  context: Location label for 1316 market.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 209a2c06dc3b9c7be1683a3ae758b49dc1bb62947693c86dcf6f3e25bd628279
+- id: bmb2.name.jorvik_manor
+  kind: label
+  text: Lord Maracan's Manor Hall
+  context: Location label for 1316 manor.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 5e6ebeb7ea1837ba895805fc0d15170ccf6be5f512239e5bb801dfb8177c31ea
+- id: bmb2.keep_portico.description
+  kind: narration
+  text: Pale arches from the Bright Empire lean beneath marsh pines, their mortar eaten hollow by a thousand
+    winters. Sharp vinegar vapor drifts through the fallen doors across acid-pitted stone.
+  context: Narration on entering 0309 Ruined Wizard's Keep portico.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0309 (RTF L166-167).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: c1cad599b66af712da228bd9d602d9d4488ac90e302d7837ae27839906ac152c
+  speaker: narrator
+- id: bmb2.keep_plaque.document
+  kind: document
+  text: 'Bright Empire containment notice, chiselled beside the threshold: ''Do not cleave or shock the ochre
+    cultures—Slashing iron and Lightning divide each specimen in two. Keep a Mending cantrip ready for etched
+    blades before corrosion takes the edge.'''
+  context: Document text revealed when inspecting the 0309 doorway plinth.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. SRD 5.2 Ochre Jelly p. 309, Black Pudding pp. 262-263, Mending p. 146.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 1a42db653539e2464e5fcb5a024aee1a70f021565038ca79b3178f7e43f2378e
+- id: bmb2.keep_alembic_wing.description
+  kind: narration
+  text: Shattered glass alembics crunch beside sunken stone troughs. Two massive sheets of mustard-amber jelly
+    heave across the masonry, leaving wet, smoking trails along the mortar.
+  context: Narration for 0309 Alembic Wing while Ochre Jellies remain active.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0309 (RTF L166-167).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: a20ccf1537294c620f218fe105b9bce2e53b6c270abc7d71a1e3cc12db03fe72
+  speaker: narrator
+- id: bmb2.keep_alembic_wing.cleared
+  kind: narration
+  text: Only dried ochre smears and cracked glass remain around the empty alchemy troughs. An intact iron box
+    holds stoppered acid flasks and a dry parchment scroll.
+  context: Narration for 0309 Alembic Wing after Ochre Jellies are cleared.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0309 (RTF L166-167).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: c8c5cdfce0e99221289243a0fa4e747e3231a2fbe2639c17380d1156bf699700
+  speaker: narrator
+- id: bmb2.keep_great_hall.description
+  kind: narration
+  text: Toppled marble columns divide the ruined great hall beneath broken lancet windows. A colossal mound
+    of glossy black slime ripples across the central dais, hissing wherever its mass touches fallen iron.
+  context: Narration for 0309 Old Great Hall while the Black Pudding remains active.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0309 (RTF L166-167).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: b3dfc44ca96d0b1212efdce60fd86b7f594f52f4aee785e409c576dda4870ea0
+  speaker: narrator
+- id: bmb2.keep_great_hall.cleared
+  kind: narration
+  text: The dais stands empty above deeply etched flagstones. Beneath an overturned stone slab lies a lead-cased
+    Bright Empire containment ledger and a pouch of old imperial coin.
+  context: Narration for 0309 Old Great Hall after the Black Pudding is destroyed.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0309 (RTF L166-167).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 09581f754a1a699435c8432180c708801e5e331e05b2bcd92c149709e21676cf
+  speaker: narrator
+- id: bmb2.sinerian.ooze_bounty
+  kind: dialogue
+  speaker: actor.bmb1.sinerian
+  text: With the Bright Empire hall scoured, nothing acidic will spill down toward Strangeholms or our southern
+    patrols. Take one hundred fifty gold and our thanks; the Rangers will log the ruin cleared.
+  delivery:
+    intention: Settle the 0309 bounty cleanly and acknowledge Ranger trust.
+    emotion: grateful
+    intensity: restrained
+    direction: Calm, crisp approval.
+    addressee: party
+  context: High Captain Sinerian settling the 0309 containment ledger return at Blackoak Castle.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0309 (RTF L166-167), 0407 (L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 241957175369df7b9755d54e3c7cfd7d9d1771353a87860ff7829ea1264ddc9e
+- id: bmb2.sinerian.sigrun_dispatch
+  kind: dialogue
+  speaker: actor.bmb1.sinerian
+  text: Our western riders counted one hundred fifteen brigands marching east under Sigrun the Boneless, backed
+    by two captains and three lieutenants. You have three days before their wagons reach Blackoak's ditch.
+    Break their vanguard, ruin their baggage, and strike Sigrun's command tent while my garrison pins their
+    main line on the timber ridge.
+  delivery:
+    intention: Activate the 3-day march clock and explain the 3-stage bounded plan.
+    emotion: urgent
+    intensity: moderate
+    direction: Focused tactical briefing; clear numbers, no panic.
+    addressee: party
+  context: High Captain Sinerian briefing the party and activating clock.bm.0107.sigrun_march.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153), 0407 (L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 93de2ce5460d5c728e8fb7c6ff339a1574de3fb704d93488bddc3c68c57c7957
+- id: bmb2.march_ridge.description
+  kind: narration
+  text: Deep wagon ruts churn the muddy pine track leading east toward Blackoak. Ahead along the crest, armed
+    outriders hold the tree line while pale smoke climbs from a wider camp beyond the dip.
+  context: Narration on arriving at 0107 Stage 1 Western Pine Ridge.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 56c8c0feb4851739e0d2add80ae725c8edeee547ea2b168dbfc2542a070ec784
+  speaker: narrator
+- id: bmb2.march_baggage.description
+  kind: narration
+  text: Six canvas-hooded supply wagons huddle in a sheltered hollow behind picket ropes. Three brigand lieutenants
+    divide rations and black pitch barrels beneath guarded lanterns.
+  context: Narration on reaching 0107 Stage 2 Baggage Hollow.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: e45db3c0dc3e6711a42eced200cef262ed18f9e7cfcd4b9bb4c0c6c954aa6273
+  speaker: narrator
+- id: bmb2.march_baggage.sabotaged
+  kind: narration
+  text: Oily black smoke rolls out of the hollowed camp as burning supply wagons scatter the mule teams. Shouting
+    riders peel off the east slope to save their stores instead of forming ranks.
+  context: Narration when Stage 2 baggage train is sabotaged via stealth/fire or cleared in battle.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: ca931b045fbf1d1efafbf0a0746eda3591882925bb3ecab8fb75004fcb346d74
+  speaker: narrator
+- id: bmb2.march_command.description
+  kind: narration
+  text: Horn calls echo along the eastern timberline where Blackoak's elves, humans, dwarves, and halflings
+    hold the bulk of Sigrun's column off the ridge. Beside a grey command pavilion, Sigrun the Boneless stands
+    flanked by two scarred captains.
+  context: Narration on reaching 0107 Stage 3 Command Rise.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153), 0407 (L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 335672274412be33d9cebbe5b9e30561affa88f339c9e188e17a540c0351d07c
+  speaker: narrator
+- id: bmb2.sigrun.challenge
+  kind: dialogue
+  speaker: actor.bmb2.sigrun
+  text: Sinerian sends hired blades to finish an old debt? Good. My captains and I will carve through you and
+    burn Blackoak's oak palisade before dusk.
+  delivery:
+    intention: Establish personal defiance before Stage 3 combat.
+    emotion: defiant
+    intensity: strong
+    direction: Cold, rasping steel.
+    addressee: party
+  context: Sigrun the Boneless challenging the party at the command pavilion.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 170bd16ce45198e79f97d40cb7a3c93f221cec7a82059471f8f8f4fe9f52ea2f
+- id: bmb2.sigrun.parley_surrender
+  kind: dialogue
+  speaker: actor.bmb2.sigrun
+  text: Hold your iron. My wagons are ash, my captains are down, and Sinerian's horns own the ridge. Call off
+    the slaughter—I yield my blade to Blackoak's judgment.
+  delivery:
+    intention: Offer clean surrender to spare the remaining rout.
+    emotion: resigned
+    intensity: moderate
+    direction: Hard-eyed pragmatism, zero pleading.
+    addressee: party
+  context: Sigrun offering surrender once both captains fall or Sigrun drops below half HP.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: c52b691f0f6011f9956456cf1f1fddf3610baa6c5370f5b2f06ca3edbfdf63b1
+- id: bmb2.sinerian.sigrun_bounty
+  kind: dialogue
+  speaker: actor.bmb1.sinerian
+  text: Without Sigrun's officers or supply train, the hundred remaining brigands scattered west before nightfall.
+    Two hundred fifty gold from Blackoak's chest is yours, and every Ranger post from here to the highlands
+    counts you an ally.
+  delivery:
+    intention: Close the march arc and mark allied Ranger standing.
+    emotion: steady
+    intensity: moderate
+    direction: Earned respect, formal cadence.
+    addressee: party
+  context: High Captain Sinerian settling the resolved 0107 march bounty.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153), 0407 (L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 682dbf622447d10c9f09a3d146c64de45125ea716635b5180299cdf60cea35b7
+- id: bmb2.palisade_defense.outcome
+  kind: ending
+  text: Sigrun's column reached Blackoak's outer ditch before you broke their command. Side by side with the
+    Ranger wall-guard, you shattered the assault at the gatehouse timber and drove the warband back into the
+    pines.
+  context: Fail-forward outcome when clock.bm.0107.sigrun_march expires and Blackoak's outer palisade is defended.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 0107 (RTF L152-153), 0407 (L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: b7cb2a8a3cb5d268585ae6b6cd4f3487d9fda7cb220a49f59f90d14b36194544
+- id: bmb2.jorvik_gate.description
+  kind: narration
+  text: A stout timber palisade crowns earth-and-stone embankments above the coastal track. Guards in dark
+    crimson-trimmed cloaks wave cart traffic through toward Jorvik's market roofs.
+  context: Narration on arriving at 1316 Jorvik Palisade Gate.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: e1581be4068b6ef67b82d93df0e227ee130a9bb6c80e55c677d735c0bb2c1b24
+  speaker: narrator
+- id: bmb2.jorvik_market.description
+  kind: narration
+  text: Damp cobblestones bustle beneath iron lanterns as wool carts, salt-fish barrels, and Grand Kingdom
+    pack-mules crowd the square. Near the weigh-house, Lord Maracan's criers loudly warn visiting scouts that
+    Greywood's elves pull every string at Blackoak.
+  context: Narration on entering 1316 Jorvik Market Square.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 34915b99fea48a79619221b509337b6bef51e3827893188a205c8dc12eaa510a
+  speaker: narrator
+- id: bmb2.jorvik_manor.description
+  kind: narration
+  text: Timber beams blackened by decades of hearthsmoke rise above Lord Maracan's hall. Silver tribute ledgers
+    for Castle Blackmarsh rest beside fresh road maps drawn for Grand Kingdom envoys.
+  context: Narration on entering 1316 Lord Maracan's Manor Hall.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 3cf53a0c52b860beed5d5918f746d3e2514ae144dcdbf0122cfb232064677dc7
+  speaker: narrator
+- id: bmb2.greta.market_pitch
+  kind: dialogue
+  speaker: actor.bmb2.greta
+  text: Dry rations, lamp oil, rope, and iron spikes—all weighed straight on the town beam. Whatever the manor
+    argues with Castle Blackmarsh, my scales take clean coin from any traveler.
+  delivery:
+    intention: Show Jorvik Market stays open regardless of faction friction.
+    emotion: matter-of-fact
+    intensity: restrained
+    direction: Brisk merchant cadence.
+    addressee: party
+  context: Bailiff Greta welcoming customers in Jorvik Market (non-blocking K1 trade).
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 2e2b8fef047e20daf57ca26956f8549b3ac9c8592de9feb64fd8bcdf06c09fec
+- id: bmb2.maracan.pitch
+  kind: dialogue
+  speaker: actor.bmb2.maracan
+  text: Jorvik paid heavy tribute to Castle Blackmarsh after old follies, yet we alone give the Grand Kingdom's
+    scouts honest maps. The elves hold the castle, and their Ranger lackeys police the woods. Speak sensibly
+    with Master Corin—or better yet, sign a quiet road accord with me.
+  delivery:
+    intention: Conflate Greywood Elves and Blackmarsh Rangers while offering a cold-peace deal.
+    emotion: calculating
+    intensity: restrained
+    direction: Smooth, measured charm with an edge underneath.
+    addressee: party
+  context: Lord Maracan making his political pitch in Jorvik Manor Hall.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 64784e1b2a0e541d4ca7b1fb40f3f0393019e376940890d76f031b75c60c0ba2
+- id: bmb2.corin.inquiry
+  kind: dialogue
+  speaker: actor.bmb2.corin
+  text: Lord Maracan claims Blackoak answers only to Greywood's court and that Inuacus Keep sits on the brink
+    of rebellion. The Crown pays me for signed facts, not tavern gossip. What verified evidence do you bring?
+  delivery:
+    intention: Prompt the party for documented K1 facts rather than rumor.
+    emotion: skeptical
+    intensity: restrained
+    direction: Dry, ledger-focused questioning.
+    addressee: party
+  context: Grand Kingdom Envoy Master Corin asking for verified K1 evidence in Jorvik Market.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323), 1113 (L288-290), 0407 (L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 3626fa3692a9cdd8bd11d8acb7887930b5267a058f1ddcfd4088e280a8e467b5
+- id: bmb2.corin.verdict
+  kind: dialogue
+  speaker: actor.bmb2.corin
+  text: Fifty elves, sixty humans, forty dwarves, and twenty halflings on Blackoak's roll; a verified signal
+    relay on Fishing Island; and Sir Causari's lawful border charter at Inuacus. Maracan's brief is worthless.
+    Take one hundred fifty gold from the Crown survey chest—the Grand Kingdom will record the borders truthfully.
+  delivery:
+    intention: Formally refute Maracan's propaganda using verified K1 facts.
+    emotion: satisfied
+    intensity: moderate
+    direction: Crisp official closure.
+    addressee: party
+  context: Master Corin accepting the verified evidence counter-briefing and closing 1316 peacefully.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323), 0407 (L170-179), 0912 (L218-219), 1113 (L288-290).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 35098b4f9e4c8bfc8d4513c7d0fba1761939cb59f5d85f7136aef3624909c7f7
+- id: bmb2.jorvik.ending_evidence
+  kind: ending
+  text: Master Corin seals your documented border report for the Grand Kingdom couriers. Lord Maracan's smear
+    stalls in the market square, leaving Jorvik's stalls open while Blackoak, Inuacus, and Castle Blackmarsh
+    keep their distinct oaths intact.
+  context: Ending summary for the evidence-backed counter-briefing resolution at 1316.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: bcd1b032259ff95d9c78b0c9e1ef1f3123f6dd17ae8bcf497cd6ccabbaed83b7
+- id: bmb2.jorvik.ending_accord
+  kind: ending
+  text: Lord Maracan stamps a cold-peace road compact guaranteeing clear coastal passage and fair weigh-house
+    rates. Jorvik's traders breathe easier, though Castle Blackmarsh's stewards note the manor's growing leverage.
+  context: Ending summary for the pragmatic Cold-Peace Trade Accord at 1316.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 3e1d0d32786dc9e55c2bc50c1f9669c2ba3c2cbf5952571a5910fbb7e81ca0fc
+- id: bmb2.jorvik.ending_confrontation
+  kind: ending
+  text: With Maracan's champion disarmed on the manor floorboards and his forged road-briefs laid open before
+    Master Corin, Jorvik's elders hastily swear peace to keep the market open.
+  context: Ending summary for the Manor Court Confrontation resolution at 1316.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; SLICE2_CONTRACTS.md v1; Robert S. Conley
+    (2011), CC BY 4.0. Blackmarsh 1316 (RTF L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 15e47c3aeb8d64fc200e064d3bdb6848b3eb1448c7d49d8db15c10049f169497

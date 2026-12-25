@@ -1,0 +1,147 @@
+{
+  "candidate_sha256_bytes": "d9e9144c0a7ee32a72e8abd8fd591f540df14556dce0d3fef4f8a3cbeee0c6e0",
+  "baseline_error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+  "probes": [
+    {
+      "mutation": "unknown_operation",
+      "expected": "Unknown effect discriminator",
+      "rejected": true,
+      "error": "1 validation error for Candidate\nactions.0.resolution.fixed.result.effects.1\n  Input tag 'grant_currncy' found using 'op' does not match any of the expected tags: 'set_flag', 'learn', 'transition_quest', 'claim_reward', 'reveal_source', 'take_source', 'consume_source', 'inspect_cache', 'start_encounter', 'resolve_encounter', 'set_campaign_fact', 'search_trap', 'disarm_trap', 'pick_lock', 'force_container', 'take_container', 'use_service' [type=union_tag_invalid, input_value={'op': 'grant_currncy', 'gp': 50}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "imported_quest_write",
+      "expected": "Level one's quest is read-only",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.actions[0].resolution.result.effects[1]: cross-package write: quest quest.bmu.chart belongs to blackmarsh_undercastle\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "imported_fact_write",
+      "expected": "Level one's observation is read-only",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.actions[0].resolution.result.effects[1].fact: unknown facts ID 'observation.bmu.chapel'\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "unknown_extension_site",
+      "expected": "Composition proves every imported site",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "unknown_imported_fact",
+      "expected": "Composition proves every imported fact",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "darts_save_dc",
+      "expected": "Poisoned Darts: DC 13 Dexterity",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[0].save: Poisoned Darts save must be ('dexterity', 13)",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "darts_half_damage",
+      "expected": "No damage on a success",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[0].on_success: Poisoned Darts deals no damage on a success",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "darts_four_firings",
+      "expected": "Fires at most three times",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[0].reset: Poisoned Darts rearms until it has fired 3 times",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "darts_search_threshold",
+      "expected": "Both searches are DC 15",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[0].discovery.tiers: Poisoned Darts thresholds must be [15, 15]",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "darts_adaptation_missing",
+      "expected": "A nonempty adaptation is required",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[0].adaptation: declare the exploration adaptation of this SRD trap",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "darts_adaptation_null",
+      "expected": "A nonempty adaptation is required",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.traps[0].adaptation: declare the exploration adaptation of this SRD trap",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "darts_adaptation_empty",
+      "expected": "A nonempty adaptation is required",
+      "rejected": true,
+      "error": "1 validation error for Candidate\ntraps.0.adaptation\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "unknown_creature",
+      "expected": "Only implemented exact stat blocks",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile\n$.encounters[2].combatants[0].creature.srd_ref: unresolved exact SRD reference 'Wraith'\n$.encounters[2].combatants[0].creature.srd_ref: no exact SRD 5.2 stat block implemented for 'Wraith'; declare a reviewed variant instead",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "specter_gear",
+      "expected": "The Specter carries nothing",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "wight_extra_gear",
+      "expected": "Wight gear is studded leather only",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "description_reads_owner_state",
+      "expected": "Imported descriptions read only own state",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "rest_reads_light",
+      "expected": "Rest conditions read only own state",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "nonfree_navigation",
+      "expected": "Navigation takes no time",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "unknown_greeting_flag",
+      "expected": "A greeting owns a declared, initially false flag",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+      "isolated_rejection": false
+    },
+    {
+      "mutation": "second_campaign_concession",
+      "expected": "Only one package in a campaign has a campaign-scope concession",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile",
+      "isolated_rejection": false
+    }
+  ],
+  "status": "baseline_invalid_not_isolated"
+}

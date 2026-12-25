@@ -1,0 +1,64 @@
+{
+ "id": "conjure_woodland_beings",
+ "status": "implemented",
+ "owner": "TKT-67",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "ranger"
+    ],
+    "kind": "level_cap",
+    "reason": "Half casters gain 4th-level slots only at class level 13, above the supported cap of 12; the spell stays on the PDF list but is unreachable by slots.",
+    "srd": "Paladin/Ranger Features tables (Spell Slots per Spell Level), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:conjure_woodland_beings"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat-only concentration emanation (10-ft radius, Bonus Action Disengage)."
+  }
+ },
+ "presentation": {
+  "icon": "conjure_woodland_beings",
+  "asset": "assets/sprites/abilities/icons/conjure_woodland_beings.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Combat concentration emanation (10-ft radius, Bonus Action Disengage); clears when concentration or combat ends."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_conjure_woodland_beings.py::test_spell_spec_catalog_and_resolver_exports",
+   "tests/test_c5_conjure_woodland_beings.py::test_moving_emanation_onto_seen_enemy_deals_5d8_force_fail_and_half_on_save",
+   "tests/test_c5_conjure_woodland_beings.py::test_unseen_invisible_creature_is_not_triggered_by_emanation",
+   "tests/test_c5_conjure_woodland_beings.py::test_optional_save_prompt_allows_sparing_creature_without_damage",
+   "tests/test_c5_conjure_woodland_beings.py::test_entering_emanation_and_ending_turn_inside_deduplicate_once_per_turn",
+   "tests/test_c5_conjure_woodland_beings.py::test_overlapping_caster_moves_cannot_double_hit_same_turn",
+   "tests/test_c5_conjure_woodland_beings.py::test_upcasting_scales_by_1d8_per_slot_level_above_4",
+   "tests/test_c5_conjure_woodland_beings.py::test_bonus_action_disengage_available_during_spell_and_disappears_on_end",
+   "tests/test_c5_conjure_woodland_beings.py::test_cast_spends_action_and_l4_slot_and_rejects_without_slot",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l4.py::test_higher_slot_is_carried_by_the_emanation"
+  ],
+  "reload": "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l4-spells/conjure_woodland_beings_prompt.png and conjure_woodland_beings.png (2026-12-21, 1600x900): offered and cast in combat from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

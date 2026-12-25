@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\big10\\projects\\tactical-engine\\scripts\\adventure_candidates_v5.py",
+    "validate",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\undercastle-l2-v2\\run-01\\candidate.yaml",
+    "--input-freeze",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\undercastle-l2-freeze.json",
+    "--contract-freeze",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\candidate-contract-v5-freeze.json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"result\": \"valid_authoring_candidate\",\n  \"schema_version\": 5,\n  \"id\": \"blackmarsh_undercastle_l2\",\n  \"composed_with\": [\n    \"blackmarsh_opening@1\",\n    \"blackmarsh_undercastle@3\"\n  ],\n  \"runtime_enabled\": false,\n  \"limit\": \"Not a solvability, balance, persistence or player-journey proof.\"\n}\n",
+  "stderr": ""
+}

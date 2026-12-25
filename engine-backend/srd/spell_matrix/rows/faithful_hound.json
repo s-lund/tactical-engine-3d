@@ -1,0 +1,54 @@
+{
+ "id": "faithful_hound",
+ "status": "implemented",
+ "owner": "TKT-72",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:faithful_hound"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.faithful_hound:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "faithful_hound",
+  "asset": "assets/sprites/abilities/icons/faithful_hound.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "8-hour (4800-round) watchdog stored in caster.spell_modifiers['faithful_hound'] against the single world elapsed_rounds clock; survives WorldSnapshot reload and carries remaining rounds into combat."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_faithful_hound.py::test_auto_discovery_spec_and_matrix_structure",
+   "tests/test_c5_faithful_hound.py::test_valid_placement_visibility_non_concentration_and_atomic_rejections",
+   "tests/test_c5_faithful_hound.py::test_password_suppression_size_filter_and_truesight_barking",
+   "tests/test_c5_faithful_hound.py::test_start_of_turn_bite_dex_save_4d8_force_no_half_and_5ft_range",
+   "tests/test_c5_faithful_hound.py::test_magic_action_reposition_300ft_separation_and_duration_expiry",
+   "tests/test_c5_faithful_hound.py::test_exploration_single_clock_save_reload_combat_carryover_and_expiry",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l4.py::test_exploration_cast_costs_one_slot_and_reloads"
+  ],
+  "reload": "tests/test_c5_faithful_hound.py::test_exploration_single_clock_save_reload_combat_carryover_and_expiry",
+  "playwright": "docs/visual/l4-spells/faithful_hound_prompt.png and faithful_hound.png (2026-12-21, 1600x900): offered and cast in exploration from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

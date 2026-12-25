@@ -1,0 +1,61 @@
+{
+ "id": "raise_dead",
+ "status": "implemented",
+ "owner": "TKT-115",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "paladin"
+    ],
+    "kind": "level_cap",
+    "reason": "Half casters gain 4th-level slots only at class level 13, above the supported cap of 12; the spell stays on the PDF list but is unreachable by slots.",
+    "srd": "Paladin/Ranger Features tables (Spell Slots per Spell Level), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Raise Dead requires a 1-hour casting time outside combat.",
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Casting Time 1 hour per Spell Descriptions -> Raise Dead (p. 157), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.w5_l4_l6_world:W5L4L6SpellsWorld._w5_resolve_raise_dead"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "raise_dead",
+  "asset": "assets/sprites/abilities/icons/raise_dead.png"
+ },
+ "persistence": {
+  "kind": "permanent_record",
+  "note": "Selection, spent slots and the outcome survive a snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l4_l6_spells.py::test_l5_legend_lore_and_raise_dead_and_l6_heroes_feast_disabled_in_combat",
+   "tests/test_c5_l4_l6_spells.py::test_w5_all_12_exploration_spells_and_duration_expiry",
+   "tests/test_combat_ability_parity.py::test_c5b_exploration_only_c5_spells_fail_closed_with_exact_reasons",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads",
+   "tests/test_spell_closeout_l5.py::test_restoration_paths_charge_their_materials_once",
+   "tests/test_spell_closeout_l5.py::test_long_casts_move_the_world_clock"
+  ],
+  "reload": "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads",
+  "playwright": "docs/visual/l5-spells/raise_dead_prompt.png and raise_dead.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

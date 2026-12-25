@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-09-27T13:26:18.935450+00:00",
+  "base_commit": "99cd3ba0ec18e8545a11dc53a0b59eb385e55b33",
+  "command": "uv run --project engine-backend --locked python scripts/verify.py",
+  "exit_code": 0,
+  "log": "root-verify.log",
+  "log_sha256_lf": "bbceccc4a84d44fc7c5f93c24f1cd79d88fd52aa9b51fef33ba196fa1ba3e97a",
+  "backend_passed": 1611,
+  "backend_skipped": 3,
+  "images_decoded": 842,
+  "browser_scope": "No browser run requested by this command; no runtime/UI files changed. Hosted Verify has its own browser jobs. No BM14/BM15 visual or journey acceptance.",
+  "bm12_followup": {
+    "commit": "113353c6ce615a3dd2ee799d6b3dd38fb7dd2896",
+    "conclusion": "success",
+    "run_url": "https://github.com/s-lund/tactical-engine/actions/runs/36317085161"
+  }
+}

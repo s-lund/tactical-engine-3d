@@ -1,0 +1,271 @@
+{
+  "candidate_sha256_bytes": "d654da72f5c3d9ff03421cd49af424010ad0f6cb6d89f566777f5d9879a270cc",
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\undercastle-v2\\route_harness.py",
+    "-q",
+    "--tb=short",
+    "--junitxml=C:\\Users\\big10\\projects\\tactical-engine\\tmp\\bm13-v2\\routes-03.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "..................................................                       [100%]\n50 passed in 141.45s (0:02:21)\n",
+  "stderr": "",
+  "cases": [
+    {
+      "name": "test_revised_route_for_raw_import[test_filed_survey_earns_the_recommendation_and_the_offer[full]]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_filed_survey_earns_the_recommendation_and_the_offer[partial]]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_refused_or_abandoned_survey_gets_no_letter[refused]]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_refused_or_abandoned_survey_gets_no_letter[abandoned]]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_level_one_acceptance_warns_first_and_admits]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_level_two_acceptance_has_no_warning]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_temple_potions_need_admission_gold_and_room]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_full_chart_with_papers_pays_once_and_reaches_every_room]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_partial_report_needs_confirmation_and_papers_can_follow]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_abandon_only_without_observations_and_pays_nothing]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_dark_rooms_need_light_and_fights_need_confirmation]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_letting_the_loyalists_leave_resolves_and_departs_with_their_gear]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_loyalist_fight_leaves_declared_salvage]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_stair_allows_a_short_rest_but_no_long_rest]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_revisits_never_respawn_or_refill]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_unfound_statue_fires_on_every_crossing_without_a_warning]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_search_keeps_the_best_discovery_and_gates_warning_and_disarms]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_wedge_uses_exactly_one_spike]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_deface_needs_a_sharp_tool]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_picking_an_armed_lock_triggers_the_needle_first_then_it_is_inert]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_found_needle_can_be_disarmed_and_contents_are_granted_once]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_disarm_failure_triggers_the_needle_on_that_hero]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_lock_and_disarm_need_thieves_tools_and_a_selected_hero]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_dax_thieves_tools_add_one_to_the_check]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_forcing_previews_noise_and_starts_the_pens_fight_in_the_study]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_forcing_after_the_pens_are_clear_is_quiet]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_box_needs_light]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_shop_offers_the_contract_price_table_and_quality]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_buying_a_dax_weapon_pays_and_adds_one_to_its_attacks]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_bundles_and_weights]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_selling_pays_half_rounded_down_with_exclusions]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_shop_refusals_change_nothing]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_transfer_keeps_dax_quality]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_real_seeded_pens_fight_uses_the_exact_ghoul]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_real_seeded_chapel_fight_uses_fanatic_spells_and_riders]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_lost_fight_is_conceded_with_accept_defeat]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_revised_route_for_raw_import[test_opening_fights_offer_campaign_accept_defeat]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_api_and_migration_for_raw_import[test_new_expedition_pins_the_registered_district_and_admits]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_api_and_migration_for_raw_import[test_shop_intents_through_rest]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_api_and_migration_for_raw_import[test_accept_defeat_is_refused_outside_a_lost_fight]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_api_and_migration_for_raw_import[test_stair_projection_offers_no_long_rest]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_api_and_migration_for_raw_import[test_legacy_autosave_resumes_and_joins_through_the_api]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_api_and_migration_for_raw_import[test_interrupted_legacy_combat_recovers_before_joining]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_api_and_migration_for_raw_import[test_legacy_exploration_manual_save_loads_as_a_joined_branch]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_api_and_migration_for_raw_import[test_legacy_combat_manual_save_is_refused_with_a_clear_message]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_api_and_migration_for_raw_import[test_manual_save_of_a_joined_expedition_round_trips_both_pins]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_papers_are_independent_of_chart_order[before_full]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_papers_are_independent_of_chart_order[after_partial]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_papers_are_independent_of_chart_order[after_abandon]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_action_mapping_is_explicit",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "passed": 50,
+  "failed": 0,
+  "skipped": 0,
+  "scope": "Test-only registered raw candidate; BM12 assertions via candidate label/location lookup. win() is synthetic settlement; three real seeded fights separately identified. No UI proof."
+}

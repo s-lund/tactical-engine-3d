@@ -1,0 +1,61 @@
+{
+ "id": "aura_of_life",
+ "status": "implemented",
+ "owner": "TKT-114",
+ "closeout": "TKT-114",
+ "grants": [
+  "cleric/life_domain@7"
+ ],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "paladin"
+    ],
+    "kind": "level_cap",
+    "reason": "Half casters gain 4th-level slots only at class level 13, above the supported cap of 12; the spell stays on the PDF list but is unreachable by slots.",
+    "srd": "Paladin/Ranger Features tables (Spell Slots per Spell Level), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:aura_of_life"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.w5_l4_l6_world:W5L4L6SpellsWorld._w5_resolve_aura_of_life"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "aura_of_life",
+  "asset": "assets/sprites/abilities/icons/aura_of_life.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Selection and spent slots survive the end of the fight and a snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l4_l6_spells.py::test_l4_aura_of_life_resistance_hp_max_shield_and_zero_hp_revive",
+   "tests/test_c5_l4_l6_spells.py::test_w5_all_12_exploration_spells_and_duration_expiry",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l4.py::test_exploration_cast_costs_one_slot_and_reloads"
+  ],
+  "reload": "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l4-spells/aura_of_life_prompt.png and aura_of_life.png (2026-12-21, 1600x900): offered and cast in combat from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

@@ -1,0 +1,545 @@
+"""Strict player API for district campaigns; never exposes persistence records."""
+from typing import Annotated, Any, Literal
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
+from models import (CharacterRecord, Unit, EquippedGear, GameAction, GameState,
+                    LevelUpAction, SpellChoicesAction, LevelUpView, SpellChoiceView)
+from adventure.district_state import View
+from adventure.district_presentation import MapView, SceneView
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+
+class Execute(Strict):
+    type: Literal['execute']
+    action: str
+    hero: str | None = None
+    confirmed: bool = False
+
+
+class Travel(Strict):
+    type: Literal['travel']
+    route: str
+    confirmed: bool = False  # Required when the exit shows a trap warning.
+
+
+class Talk(Strict):
+    type: Literal['talk']
+    actor: str
+
+
+class Simple(Strict):
+    type: Literal['close_document', 'finish_rest', 'cancel', 'recover']
+
+
+class TransferSource(Strict):
+    type: Literal['transfer_source']
+    source: str
+    hero: str
+
+
+class LeaveSource(Strict):
+    type: Literal['leave_source']
+    source: str
+
+
+class CollectCache(Strict):
+    type: Literal['collect_cache']
+    cache: str
+    hero: str | None = None
+
+
+class CollectContainer(Strict):
+    type: Literal['collect_container']
+    container: str
+    hero: str
+
+
+class ReadDocument(Strict):
+    type: Literal['read_document']
+    document: str
+
+
+class StudyDocument(Strict):
+    type: Literal['study_document']
+    document: str
+    hero: str
+
+
+class Light(Strict):
+    type: Literal['light']
+    operation: Literal['ignite', 'snuff', 'hood', 'unpack']
+    hero: str
+    item: str
+
+
+class Rest(Strict):
+    type: Literal['rest']
+    kind: Literal['short', 'long']
+
+
+class Salvage(Strict):
+    type: Literal['collect_salvage']
+    encounter: str
+    item: str
+    hero: str | None = None
+
+
+class HitDie(Strict):
+    type: Literal['hit_die']
+    hero: str
+
+
+class Arcane(Strict):
+    type: Literal['arcane_rest']
+    hero: str
+    first: Annotated[int, Field(strict=True, ge=0, le=4)]
+    second: Annotated[int, Field(strict=True, ge=0, le=3)]
+    third: Annotated[int, Field(strict=True, ge=0, le=3)] = 0
+    fourth: Annotated[int, Field(strict=True, ge=0, le=3)] = 0
+    fifth: Annotated[int, Field(strict=True, ge=0, le=2)] = 0
+
+
+class SorcerousRestoration(Strict):
+    """Sorcerous Restoration p66, rules/SRD_CC_v5.2.pdf; see NOTICE."""
+    type: Literal['sorcerous_restoration']
+    hero: str
+    amount: Annotated[int, Field(strict=True, ge=1, le=6)]
+
+
+class Heal(Strict):
+    """BM18 / TKT-62 exploration healing (Spells; Equipment; Using a Higher-Level Spell Slot, rules/SRD_CC_v5.2.pdf)."""
+    type: Literal['heal']
+    hero: str
+    ability: Literal['healing_word', 'cure_wounds', 'potion_healing']
+    target: str
+    slot_level: Literal[1, 2, 3, 4, 5, 6] | None = None
+
+    @field_validator('slot_level', mode='before')
+    @classmethod
+    def _exact_slot_level(cls, value):
+        if value is not None and type(value) is not int:
+            raise ValueError('Choose a represented spell slot level from 1 to 6.')
+        return value
+
+
+class UtilitySpell(Strict):
+    """W4 exploration utility and ritual spells for district campaigns (SRD 5.2)."""
+    type: Literal['utility_spell']
+    hero: str
+    spell: str
+    mode: str = 'slot'
+    target: str | None = None
+    confirmed: bool = False
+
+
+class Equip(Strict):
+    type: Literal['equip']
+    hero: str
+    slot: str
+    item: str | None
+    preset: Literal[0, 1] = 0
+
+
+class Transfer(Strict):
+    type: Literal['transfer_gear']
+    sender: str
+    recipient: str
+    item: str
+    quality: Literal['dax'] | None = None
+
+
+class Buy(Strict):
+    type: Literal['buy']
+    shop: str
+    offer: str
+    hero: str
+
+
+class TempleSupply(Strict):
+    """Temple of Thor clerical spell-component supply (Revivify p159, SRD_CC_v5.2.pdf)."""
+    type: Literal['temple_supply']
+    item: Literal['diamond_300gp']
+    hero: str
+
+
+class Sell(Strict):
+    type: Literal['sell']
+    shop: str
+    hero: str
+    item: str
+    quality: Literal['dax'] | None = None
+
+
+class Concede(Strict):
+    type: Literal['accept_defeat']
+    confirmed: bool = False
+
+
+class Switch(Strict):
+    type: Literal['switch_weapons']
+    hero: str
+    preset: Literal[0, 1]
+
+
+class Check(Strict):
+    type: Literal['decide_check']
+    decision: str
+    option: Literal['use', 'skip']
+
+
+class Level(Strict):
+    type: Literal['level_up']
+    action: LevelUpAction
+
+
+class Spells(Strict):
+    type: Literal['spell_choices']
+    action: SpellChoicesAction
+
+
+from game_c5_revivify import RevivalIntent
+
+from adventure.candidate_v6 import HeroOperationIntent
+from adventure.district_object_round import PendingObjectRoundView
+from game_botanical_quiet_movement import QuietMoveBegin, QuietMoveContinue, QuietMovementView
+from adventure.district_quiet_cast import (QuietCastBegin, QuietCastContinue,
+    QuietCastFinish, QuietCastCancel, PendingQuietCastView)
+
+class ObjectRoundBegin(Strict):
+    type: Literal['object_round_begin']
+    action: str
+    operation: HeroOperationIntent
+    confirmed: bool = False
+
+class ObjectRoundContinue(Strict):
+    type: Literal['object_round_continue']
+    transaction_id: str
+    round_revision: Annotated[int,Field(strict=True,ge=0)]
+    action: GameAction
+    playback_id: int | None = None
+    playback_epoch: str | None = None
+
+class ObjectRoundFinish(Strict):
+    type: Literal['object_round_finish']
+    transaction_id: str
+    round_revision: Annotated[int,Field(strict=True,ge=0)]
+
+class RegionalArcIntent(Strict):
+    """Backend-authoritative Borders (S1+S2), Atacyl's Legacy (S1), Raven (S1+S2), Vasan (S1+S2) and Smoking Bay (S1+S2) intent."""
+    type: Literal['regional_arc']
+    arc: Literal['hub', 'borders', 'legacy', 'raven', 'vasan', 'smoking_bay']
+    method: str = Field(min_length=1)
+    params: dict[str, Any] = Field(default_factory=dict)
+
+
+from campaign_arcs import ArcOptionView, RegionalArcsView
+
+
+Intent = Annotated[RegionalArcIntent | QuietCastBegin | QuietCastContinue | QuietCastFinish | QuietCastCancel | QuietMoveBegin | QuietMoveContinue | RevivalIntent | ObjectRoundBegin | ObjectRoundContinue | ObjectRoundFinish | Execute | Travel | Talk | Simple | TransferSource | LeaveSource | CollectCache |
+                   Light | Rest | Salvage | HitDie | Arcane | SorcerousRestoration | Heal | UtilitySpell | Equip | Transfer | Switch | Check | Level | Spells |
+                   Buy | TempleSupply | Sell | Concede | CollectContainer | ReadDocument | StudyDocument,
+                   Field(discriminator='type')]
+
+
+class IntentRequest(Strict):
+    revision: Annotated[int, Field(strict=True, ge=0)]
+    intent: Intent
+
+
+class CombatRequest(Strict):
+    revision: Annotated[int, Field(strict=True, ge=0)]
+    action: GameAction
+    playback_id: int | None = None
+    playback_epoch: str | None = None
+
+
+class CreateRequest(Strict):
+    scenario_id: Literal['blackmarsh_opening'] = 'blackmarsh_opening'
+    party_id: str
+    party_revision: Annotated[int, Field(strict=True, ge=0)]
+
+
+ResumePath = Literal['default', 'precombat', 'live_checkpoint']
+"""Which restore path a resume request selects (docs/live-combat-checkpoints.md)."""
+
+
+class ResumeRequest(Strict):
+    """Resume an expedition, optionally choosing an explicit combat recovery path.
+
+    Legacy bodies keep their meaning: `{}` is the default resume (interrupted
+    district combat still requires an explicit choice) and
+    `{"recover_interrupted": true}` selects the precombat checkpoint.
+    `recovery="live_checkpoint"` restores the opt-in live combat checkpoint and
+    must echo the listed `revision` and `checkpoint_id`; `revision` lets an
+    explicit precombat request reject a stale listing before any mutation.
+    """
+    recover_interrupted: bool = False
+    recovery: Literal['precombat', 'live_checkpoint'] | None = None
+    revision: Annotated[int, Field(strict=True, ge=0)] | None = None
+    checkpoint_id: str | None = Field(
+        default=None,
+        pattern=r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+    )
+
+    @model_validator(mode='after')
+    def consistent_recovery(self):
+        if self.recovery == 'live_checkpoint':
+            if self.recover_interrupted:
+                raise ValueError('contradictory_resume_recovery')
+            if self.revision is None or self.checkpoint_id is None:
+                raise ValueError('live_checkpoint_resume_requires_revision_and_checkpoint_id')
+        elif self.checkpoint_id is not None:
+            raise ValueError('checkpoint_id_requires_live_checkpoint_recovery')
+        if self.revision is not None and self.resume_path() == 'default':
+            raise ValueError('revision_requires_explicit_recovery')
+        return self
+
+    def resume_path(self) -> ResumePath:
+        if self.recovery == 'live_checkpoint':
+            return 'live_checkpoint'
+        if self.recovery == 'precombat' or self.recover_interrupted:
+            return 'precombat'
+        return 'default'
+
+
+LiveCheckpointStatus = Literal[
+    'available', 'disabled', 'stale', 'incompatible_build', 'incompatible_packages',
+    'owner_mismatch', 'damaged',
+]
+"""Read-only classification of a stored live checkpoint (never mutates storage)."""
+
+
+class RecoveryOption(Strict):
+    """One explicit restore choice the backend offers for a campaign.
+
+    `precombat` rewinds to the durable before-combat checkpoint (combat progress
+    is lost, `rewinds_combat=True`). `live_checkpoint` restarts the saved fight at
+    its committed `revision`. Unavailable live data is listed with a reason while
+    the precombat option stays available. Nothing is preselected.
+    """
+    kind: Literal['precombat', 'live_checkpoint']
+    available: bool
+    revision: int
+    checkpoint_id: str | None = None
+    owner: Literal['district', 'regional'] | None = None
+    encounter_id: str | None = None
+    rewinds_combat: bool
+    status: LiveCheckpointStatus | None = None
+    reason: str | None = None
+
+
+class LiveCombatAutosaveRequest(Strict):
+    """Opt-in per-campaign preference; campaigns without a stored value are off."""
+    enabled: StrictBool
+
+
+class Choice(Strict):
+    id: str
+    name: str
+
+
+class Carried(Choice):
+    qty: int
+    weight: float
+    quality: str | None = None
+
+
+class Equipment(Strict):
+    id: str
+    name: str
+    weight: float
+    capacity: float
+    equipped: EquippedGear
+    carried: list[Carried]
+    options: dict[str, list[Choice]]
+    can_manage: bool
+    can_switch: bool
+    switch_reason: str | None = None
+    switch_note: str = 'Switching the complete weapon set in combat spends the Action.'
+
+
+class Resource(Strict):
+    label: str
+    value: str
+
+
+class PartyHero(Strict):
+    record: CharacterRecord
+    unit: Unit
+    resources: list[Resource]
+
+
+class Source(Strict):
+    id: str
+    name: str
+    weight: float
+    status: Literal['available', 'carried']
+    carrier: str | None = None
+
+
+class Cache(Strict):
+    id: str
+    item: str
+    name: str
+    collected: bool
+    can_collect: bool = True
+    reason: str | None = None
+
+
+class SalvageView(Strict):
+    encounter: str
+    items: list[Carried]
+
+
+class Service(Strict):
+    id: str
+    label: str
+    intent: Intent
+    enabled: bool = True
+    reason: str | None = None
+    icon: str | None = None  # Ability icon key (exploration heals & utility spells).
+    category: str | None = None  # Optional UI grouping ('light' | 'utility:*').
+    confirmation: str | None = None  # Required player confirmation (e.g., loud Knock).
+
+
+class RestView(Strict):
+    available: bool
+    short_rest_heroes: list[str]
+    long_rest_gp: int | None
+    last_rest_round: int | None
+    wait_rounds: int
+
+
+class CampaignView(Strict):
+    id: str
+    party_id: str
+    party_name: str
+    scenario_id: str = 'blackmarsh_opening'
+    revision: int
+    state_revision: int
+    session_instance: str | None
+    view: View
+    maps: list[MapView]
+    scene: SceneView
+    party: list[PartyHero]
+    eligible_heroes: list[Choice]
+    equipment: list[Equipment]
+    sources: list[Source]
+    caches: list[Cache]
+    salvage: list[SalvageView]
+    services: list[Service]
+    rest: RestView
+    advancement: list[LevelUpView]
+    spell_choices: list[SpellChoiceView]
+    combat: GameState | None
+    object_round: PendingObjectRoundView | None = None
+    quiet_cast: PendingQuietCastView | None = None
+    quiet_movement: QuietMovementView | None = None
+    regional_arcs: RegionalArcsView | None = None
+    room_map_available: bool = False
+    can_recover: bool
+    notice: str | None = None
+
+
+class CampaignSummary(Strict):
+    id: str
+    party_id: str | None = None
+    party_name: str = ''
+    hero_names: list[str] = Field(default_factory=list)
+    revision: int | None = None
+    mode: str | None = None
+    interrupted_combat: bool = False
+    unavailable_reason: str | None = None
+    live_combat_autosave: bool = False
+    recovery_options: list[RecoveryOption] = Field(default_factory=list)
+
+
+# ---------------------------------------------------------------------------
+# Typed Regional Arc-Adapter Contract Models (R6 A1a; additive, REST-compatible)
+# ---------------------------------------------------------------------------
+
+from campaign_arc_contract import (  # noqa: E402
+    ActiveArc,
+    ArcAdapterDescriptor,
+    ArcAdapterError,
+    ArcCombatMode,
+    ArcCombatResultInput,
+    ArcCombatSetup,
+    ArcCombatSetupOutcome,
+    ArcCombatSetupRequest,
+    ArcCombatantSpec,
+    ArcCommandOutcome,
+    ArcCommandRequest,
+    ArcCorruptStateError,
+    ArcEntryOutcome,
+    ArcEntryRequest,
+    ArcEntryTransition,
+    ArcHeroDelta,
+    ArcHeroSnapshot,
+    ArcInvalidParamsError,
+    ArcLaunchIntentSpec,
+    ArcName,
+    ArcProjectedAction,
+    ArcProjectedOption,
+    ArcProjectionOutcome,
+    ArcProjectionRequest,
+    ArcResourceDelta,
+    ArcRestRecoveryKind,
+    ArcResumeOutcome,
+    ArcResumeRequest,
+    ArcSettlementKind,
+    ArcSettlementOutcome,
+    ArcSharedResources,
+    ArcSlice,
+    ArcSliceSnapshot,
+    ArcStateConflictError,
+    ArcTarget,
+    ArcTransitionRejectedError,
+    ArcUnderwaterConfig,
+    ArcUnknownCommandError,
+    RegionalArcAdapter,
+    RegionalArcRegistry,
+    ValidatedArcCommand,
+)
+
+ArcId = ArcName
+ActiveArcId = ActiveArc
+ArcTargetId = ArcTarget
+ArcSliceId = ArcSlice
+
+
+class ArcLaunchIntent(Strict):
+    """Backend-provided launch intent compatible with `RegionalArcIntent`."""
+
+    type: Literal['regional_arc'] = 'regional_arc'
+    arc: ArcTargetId
+    method: str = Field(min_length=1)
+    params: dict[str, Any] = Field(default_factory=dict)
+
+
+class ArcEntryCommand(Strict):
+    """Typed entry or Slice 2 advancement request parameters for regional arcs."""
+
+    arc: ArcId
+    slice: ArcSliceId | None = None
+    advance_slice2: Annotated[bool, Field(strict=True)] = False
+
+
+class ArcStartCombatParams(Strict):
+    """Typed tactical combat launch parameters validated by regional adapters."""
+
+    encounter_id: str = Field(min_length=1)
+    mode: ArcCombatMode = 'combat'
+
+
+class ArcAdapterErrorDetail(Strict):
+    """Structured error contract aligned with `campaign_api.failure` HTTP semantics."""
+
+    code: str = Field(min_length=1)
+    message: str
+    http_status: Literal[400, 404, 409, 422]
+    arc: ArcTargetId | None = None
+    method: str | None = None
+

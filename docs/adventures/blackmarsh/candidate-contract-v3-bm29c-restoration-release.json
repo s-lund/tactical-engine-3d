@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "blackmarsh-candidate-contract-v3-bm29c-restoration-release",
+  "freeze": "docs/adventures/blackmarsh/candidate-contract-v3-freeze.json",
+  "supersedes": "docs/adventures/blackmarsh/candidate-contract-v3-bm29b-world-release.json",
+  "baseline_commit": "83444205859edd5ed6418a91b98c943eaf7875f1",
+  "approved": "The user explicitly authorized implementation, isolated worktrees, commits, pushes and reviewed integration through BM33 on 3 October 2026, including the plan's botanical runtime and persistence work.",
+  "reason": "Separately reviewed Sorcerous Restoration backend consumers add only the existing completed-Short-Rest owner check and approved recovery-helper delegation in district_services.py. Release that one additional historical path for the user-authorized Restoration implementation; keep every previous released path and original frozen SHA unchanged. Original freeze and all prior release bytes are preserved. This release does not accept frontend controls, icon binding, rendered journeys or genuine earned-player progression.",
+  "released": [
+    {
+      "path": "engine-backend/campaign_packages.py",
+      "sha256_lf": "5c6a7c46319d322883f3f5bbbf87655e557408ba6c866f192cecba631b2edfa1"
+    },
+    {
+      "path": "engine-backend/campaign_player.py",
+      "sha256_lf": "0e2cd2238dc33e6da2aca143882c2f3af4476d7a21df78c0eb589f1f5495ec31"
+    },
+    {
+      "path": "engine-backend/campaign_api.py",
+      "sha256_lf": "90670ae4fa2633e8dcdf7b26264a668ae6a29a79db670e4589b91dacf69805da"
+    },
+    {
+      "path": "engine-backend/adventure/campaign.py",
+      "sha256_lf": "0631064b75c5f82116e34676cf7e4f73128304768044e62313754626f8566b75"
+    },
+    {
+      "path": "engine-backend/adventure/campaign_state.py",
+      "sha256_lf": "9bdd08981e41643c0455d75793e52a388ed159f3cc0a623bf7ce97bc9b7e850a"
+    },
+    {
+      "path": "engine-backend/adventure/composition_current.py",
+      "sha256_lf": "7d99cc7cf214ada27ee83a3a1e92178f691c73f14c01d074fae7c233a36abfee"
+    },
+    {
+      "path": "engine-backend/adventure/district.py",
+      "sha256_lf": "a03ec5695179d266a70d35916a3f49030ed7e6651702e20efc4076f44e46fb12"
+    },
+    {
+      "path": "engine-backend/adventure/district_devices.py",
+      "sha256_lf": "636d9ca82522758c9ca04fcecf8bbd2d5f390f9b6eb8a213e71e5a064d32ae5d"
+    },
+    {
+      "path": "engine-backend/campaign_api_models.py",
+      "sha256_lf": "fe5d79375f82ccc637f67f374221b0d9f29b12cf0a2dab8bb3082801fb99e5f8"
+    },
+    {
+      "path": "engine-backend/adventure/district_state.py",
+      "sha256_lf": "a8dd284c17a6393f24e71ef9373f981b8e6f85cd25e8c4250649f31c12be6dd1"
+    },
+    {
+      "path": "engine-backend/gear.py",
+      "sha256_lf": "2e94b9a19efc0dff45845e6f570bab1ba756872c4ca57f2fe0ee1086b9842180"
+    },
+    {
+      "path": "engine-backend/srd/prices.py",
+      "sha256_lf": "fcc6314d781b1cbcd621daea9aec73d71d13aca63444ca7acdf564608a2a0c65"
+    },
+    {
+      "path": "engine-backend/adventure/district_services.py",
+      "sha256_lf": "6441658cdf7917402339da333e0e9b3597d369e86f43b9b41b222aac9b3eae6e"
+    }
+  ]
+}

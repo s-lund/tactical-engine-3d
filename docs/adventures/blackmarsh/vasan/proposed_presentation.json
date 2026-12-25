@@ -1,0 +1,124 @@
+{
+  "format": "district-presentation",
+  "version": 1,
+  "package_id": "blackmarsh_vasan_slice1",
+  "assets": [
+    {
+      "request": "asset.bmv.background.ysby_harbor",
+      "url": "/assets/scenes/blackmarsh_vasan/ysby_harbor-v1.png"
+    },
+    {
+      "request": "asset.bmv.background.tavis_shrine",
+      "url": "/assets/scenes/blackmarsh_vasan/tavis_shrine-v1.png"
+    },
+    {
+      "request": "asset.bmv.background.kostbera_hut",
+      "url": "/assets/scenes/blackmarsh_vasan/kostbera_hut-v1.png"
+    },
+    {
+      "request": "asset.bmv.background.crab_shoals",
+      "url": "/assets/scenes/blackmarsh_vasan/crab_shoals-v1.png"
+    },
+    {
+      "request": "asset.bmv.background.supply_cove",
+      "url": "/assets/scenes/blackmarsh_vasan/supply_cove-v1.png"
+    },
+    {
+      "request": "asset.bmv.background.egil_anchorage",
+      "url": "/assets/scenes/blackmarsh_vasan/egil_anchorage-v1.png"
+    },
+    {
+      "request": "asset.bmv.background.taldane_hall",
+      "url": "/assets/scenes/blackmarsh_vasan/taldane_hall-v1.png"
+    },
+    {
+      "request": "asset.bmv.background.gamla_thingstead",
+      "url": "/assets/scenes/blackmarsh_vasan/gamla_thingstead-v1.png"
+    },
+    {
+      "request": "asset.bmv.background.daretop_hall",
+      "url": "/assets/scenes/blackmarsh_vasan/daretop_hall-v1.png"
+    },
+    {
+      "request": "asset.bmv.site_map.vasan_coast",
+      "url": "/assets/scenes/blackmarsh_vasan/vasan_coast_map-v1.png"
+    }
+  ],
+  "maps": [
+    {
+      "id": "map.bmv.vasan_coast",
+      "title_text_id": "bmv1.title",
+      "site": "site.bmv.ysby",
+      "background": "asset.bmv.site_map.vasan_coast",
+      "marker_size": 8.5,
+      "aspect_ratio": 1.5,
+      "entrance": "loc.bmv.ysby_harbor",
+      "nodes": [
+        {
+          "location": "loc.bmv.ysby_harbor",
+          "x": 38.0,
+          "y": 54.0,
+          "image": "asset.bmv.background.ysby_harbor"
+        },
+        {
+          "location": "loc.bmv.tavis_shrine",
+          "x": 18.0,
+          "y": 66.0,
+          "image": "asset.bmv.background.tavis_shrine"
+        },
+        {
+          "location": "loc.bmv.kostbera_hut",
+          "x": 82.0,
+          "y": 62.0,
+          "image": "asset.bmv.background.kostbera_hut"
+        },
+        {
+          "location": "loc.bmv.crab_shoals",
+          "x": 78.0,
+          "y": 46.0,
+          "image": "asset.bmv.background.crab_shoals"
+        },
+        {
+          "location": "loc.bmv.supply_cove",
+          "x": 28.0,
+          "y": 40.0,
+          "image": "asset.bmv.background.supply_cove"
+        },
+        {
+          "location": "loc.bmv.egil_anchorage",
+          "x": 22.0,
+          "y": 20.0,
+          "image": "asset.bmv.background.egil_anchorage"
+        },
+        {
+          "location": "loc.bmv.taldane_hall",
+          "x": 58.0,
+          "y": 24.0,
+          "image": "asset.bmv.background.taldane_hall"
+        },
+        {
+          "location": "loc.bmv.gamla_thingstead",
+          "x": 52.0,
+          "y": 42.0,
+          "image": "asset.bmv.background.gamla_thingstead"
+        },
+        {
+          "location": "loc.bmv.daretop_hall",
+          "x": 74.0,
+          "y": 28.0,
+          "image": "asset.bmv.background.daretop_hall"
+        }
+      ],
+      "edges": [
+        {"route": "leg.bmv.2411_to_1515"},
+        {"route": "leg.bmv.2411_to_2707"},
+        {"route": "leg.bmv.2411_to_2706"},
+        {"route": "leg.bmv.1515_to_2015"},
+        {"route": "leg.bmv.2015_to_1406"},
+        {"route": "leg.bmv.2411_to_2509"},
+        {"route": "leg.bmv.2509_to_2505"},
+        {"route": "leg.bmv.2505_to_2704"}
+      ]
+    }
+  ]
+}

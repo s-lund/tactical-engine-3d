@@ -1,0 +1,54 @@
+{
+ "id": "creation",
+ "status": "implemented",
+ "owner": "TKT-85",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "1-minute casting time cannot be completed during tactical combat.",
+   "srd": "Spellcasting -> Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105; Spell Descriptions -> Creation, p. 121"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.creation:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "creation",
+  "asset": "assets/sprites/abilities/icons/creation.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Created nonliving objects and their material-dependent expires_round timestamps persist in holder.spell_modifiers['created_objects'] across transfers and WorldSnapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_creation.py::test_auto_discovery_spec_materials_table_and_matrix_structure",
+   "tests/test_c5_creation.py::test_size_upcasting_familiarity_and_mixed_material_shortest_duration",
+   "tests/test_c5_creation.py::test_spell_component_failure_and_expiry_after_transfer_and_reload",
+   "tests/test_c5_creation.py::test_world_utility_actions_and_atomic_slot_rejection",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_creation.py::test_spell_component_failure_and_expiry_after_transfer_and_reload",
+  "playwright": "docs/visual/l5-spells/creation_prompt.png and creation.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "free_form_object"
+  ],
+  "note": "Creates nonliving objects from a bounded backend catalog with exact SRD material lifetimes, transfer tracking, and spell-component failure (A3).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

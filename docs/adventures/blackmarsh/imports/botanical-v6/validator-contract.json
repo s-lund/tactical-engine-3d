@@ -1,0 +1,366 @@
+{
+  "actual_cli_argv": {
+    "schema": [
+      "uv",
+      "run",
+      "--project",
+      "engine-backend",
+      "python",
+      "scripts/adventure_candidates_v8.py",
+      "schema",
+      "--check"
+    ],
+    "static": [
+      "uv",
+      "run",
+      "--project",
+      "engine-backend",
+      "python",
+      "scripts/adventure_candidates_v8.py",
+      "static-validate",
+      "docs/adventures/blackmarsh/imports/botanical-v6/trials/procedure-v6/run-NN/candidate.yaml",
+      "--text-root",
+      "docs/adventures/blackmarsh/imports/botanical-v6/packet/content/text",
+      "--input-freeze",
+      "docs/adventures/blackmarsh/imports/botanical-v6/generation-inputs.json",
+      "--contract-freeze",
+      "docs/adventures/blackmarsh/imports/botanical-v6/validator-contract.json"
+    ]
+  },
+  "actual_cli_limits": "Actual v8 CLI performs strict typed shape/schema/static authoring and text source checks only; output runtime_admission=not_performed/composition=not_performed. No validator projection/error filtering/event neutralization.",
+  "binary_reference_check_is_separate": true,
+  "coordinator_dependencies": [
+    {
+      "bytes": 17007,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "ef20075722ff825950495f2edfbff3e1b7229c12",
+      "path": "docs/adventures/blackmarsh/botanical-dependency-surface-v4.json",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "9e1d91e54ded1d40e2fc82e52e0b58411918d5c131990072dfe54d5411f06a5b",
+      "sha256_raw": "9e1d91e54ded1d40e2fc82e52e0b58411918d5c131990072dfe54d5411f06a5b"
+    },
+    {
+      "bytes": 58930,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "b57a22823b3983c08310c615b372eb14d1e12d82",
+      "path": "docs/adventures/blackmarsh/imports/v2/run-01/candidate.yaml",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "a13e4991978307c02d428787d43989330a9945fdb4c818358307a9d0d309d70b",
+      "sha256_raw": "a13e4991978307c02d428787d43989330a9945fdb4c818358307a9d0d309d70b"
+    },
+    {
+      "bytes": 92111,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "a37d1c6129628081e3f5e93461438a7e246b7e06",
+      "path": "docs/adventures/blackmarsh/undercastle-r3/candidate.yaml",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "1ef80cca92d8dc0a752a8ed72271a6acb926580727e13580e828406fc958b2ac",
+      "sha256_raw": "1ef80cca92d8dc0a752a8ed72271a6acb926580727e13580e828406fc958b2ac"
+    },
+    {
+      "bytes": 76871,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "769eaafce9b0398def07ac949695048d00906f4f",
+      "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/run-01/candidate.yaml",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f",
+      "sha256_raw": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f"
+    },
+    {
+      "bytes": 56254,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "86fb6b8972c05a5a11ff733c2607be12095e25f0",
+      "path": "content/text/blackmarsh_opening.yaml",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53",
+      "sha256_raw": "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53"
+    },
+    {
+      "bytes": 81766,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "db94a102f00580b5410a574e6a774348ca013de6",
+      "path": "content/text/blackmarsh_undercastle.yaml",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404",
+      "sha256_raw": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404"
+    },
+    {
+      "bytes": 67312,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "8f0bb298bbd64a63d526c0476efdd707a7e7b875",
+      "path": "content/text/blackmarsh_undercastle_l2.yaml",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "f2292306c70bc3ba17670f89f86e6f42297bf8403963a53bab8e43c8a822cc8d",
+      "sha256_raw": "f2292306c70bc3ba17670f89f86e6f42297bf8403963a53bab8e43c8a822cc8d"
+    },
+    {
+      "bytes": 2398,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "698579d499f30a24e1b7892cc8671f5333b2ffc0",
+      "path": "content/text/supplements/blackmarsh_undercastle-r3.yaml",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "fdff7e662a86ebb7c83053ac979f03e293adcd257def100b04e6eef2fd503b76",
+      "sha256_raw": "fdff7e662a86ebb7c83053ac979f03e293adcd257def100b04e6eef2fd503b76"
+    },
+    {
+      "bytes": 1184,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "32ad4a534f05679486b9d62dfd55c8d63eb5d5c9",
+      "path": "engine-backend/adventure/fixtures/blackmarsh_opening.bindings.json",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "4fbfd3df1449a45578d62ad303be9b89a9d607390d26aa75a51f5e088d8770d8",
+      "sha256_raw": "4fbfd3df1449a45578d62ad303be9b89a9d607390d26aa75a51f5e088d8770d8"
+    },
+    {
+      "bytes": 1444,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "bde51f2b15b3cf1ec1838455befa69229be3f8c0",
+      "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle.bindings.json",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "019d9d678480213a3b1e4f492acdf898048109937237915ebb4e2bca81511390",
+      "sha256_raw": "019d9d678480213a3b1e4f492acdf898048109937237915ebb4e2bca81511390"
+    },
+    {
+      "bytes": 1940,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "b27aef4283fa155983a8db14c7444fbd93944ecb",
+      "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle_l2.bindings.json",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "bea8e8b98aade96002e2b44013d54cf0912d5c22c92bc59a6b2f7eea3ce8816e",
+      "sha256_raw": "bea8e8b98aade96002e2b44013d54cf0912d5c22c92bc59a6b2f7eea3ce8816e"
+    },
+    {
+      "bytes": 5347,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "a71864edbae6d21e022ceb7fb9fe8178da6289ae",
+      "path": "engine-backend/adventure/fixtures/blackmarsh_opening.presentation.json",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "614024bd963c741148a311d5370008428f44d24347eb05ad8210318395244a69",
+      "sha256_raw": "614024bd963c741148a311d5370008428f44d24347eb05ad8210318395244a69"
+    },
+    {
+      "bytes": 10781,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "264f7d65d63acdf45ee6bf0b240aa69c74e3fdeb",
+      "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle.presentation.json",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "9b59d1d3834df9fae0c95358362533c8c950c8086aaa61ea44502abe92078679",
+      "sha256_raw": "9b59d1d3834df9fae0c95358362533c8c950c8086aaa61ea44502abe92078679"
+    },
+    {
+      "bytes": 15330,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "9a00da53ddb7c1ad7de1d565a921d57f0b80ecf3",
+      "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle_l2.presentation.json",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "3ab280229370b3a32fd0298774dad7a045f1e0d0cf4e353da73bc3a6f0aac395",
+      "sha256_raw": "3ab280229370b3a32fd0298774dad7a045f1e0d0cf4e353da73bc3a6f0aac395"
+    },
+    {
+      "bytes": 7871,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "c82c57062efd00114bdb10ce6b70d0a62662d256",
+      "path": "engine-backend/campaign_packages.py",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "e3d1c80e2fcde4f77eaf3514efa63b87d23f7819500a65fd71e78edc695ace34",
+      "sha256_raw": "e3d1c80e2fcde4f77eaf3514efa63b87d23f7819500a65fd71e78edc695ace34"
+    },
+    {
+      "bytes": 1284,
+      "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+      "git_blob": "6fe4686f6fce152753fa6b046f21524f86868b85",
+      "path": "engine-backend/campaign_presentation_l2.py",
+      "purpose": "Coordinator-only genuine accepted dependency/registry",
+      "sha256_lf": "a668a6dbf142a4ae4f0aa84189dd6304be6fa5259c7cf805d58e4deffb2134e9",
+      "sha256_raw": "a668a6dbf142a4ae4f0aa84189dd6304be6fa5259c7cf805d58e4deffb2134e9"
+    }
+  ],
+  "executable_commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+  "executable_tree": "a8383a4760f4091300ea657dff1158caf82cc0d7",
+  "files": [
+    {
+      "path": "scripts/adventure_candidates.py",
+      "sha256_lf": "3836369b6ff23fa67af88df3a756be1196434acb08881ea2a8e6c77199417a1c"
+    },
+    {
+      "path": "scripts/adventure_candidates_v7.py",
+      "sha256_lf": "17348ca7607040eb8072edbf3c477a9589059cbce4d46f51a5404b5a1ed334c4"
+    },
+    {
+      "path": "scripts/adventure_candidates_v8.py",
+      "sha256_lf": "fb170f6e7338af378ad2521a5593c956163bf1cb382f71117e3f4935d03967b5"
+    },
+    {
+      "path": "engine-backend/adventure/candidate.py",
+      "sha256_lf": "0a669b95c0b5c43859a0b515cd88289a32e4b93d3818e97b1554f7ca26b88caa"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_validation.py",
+      "sha256_lf": "0bb4d3725bb8b970336cb0a9350cc0bec939c61de613f26827aad771b80ab705"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v2.py",
+      "sha256_lf": "d4c80bfd47807ce499ccf5cef7502af8b66b4edaa81bc8b6f05c86439c186ec0"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v2_validation.py",
+      "sha256_lf": "6a842a429f1e79261254b3876d4fde46a5ea70ff9d64aa7a3b3ca27d679b3569"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v3.py",
+      "sha256_lf": "43142a609db40a8af8536ff5ff57883ec2ffa5c37abc1c26412a0575719c3376"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v3_validation.py",
+      "sha256_lf": "0ec6a878729d53d4a2335623035127f8067d0ddb2db8326f02e22a017c2ea233"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v4.py",
+      "sha256_lf": "f091d7f3fdec675b698a400a329892b83dce4d03a95f66f3b426eeb91310e5b4"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v4_validation.py",
+      "sha256_lf": "cc765d431d0967dc97831f04da4eeffefd13288c08988c0d4673eb7f7ff1b87d"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v5.py",
+      "sha256_lf": "3d786348613bfb751a41f70d590a99cd1633244a946ea66be87cc85bd9bca732"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v5_validation.py",
+      "sha256_lf": "0a4b0fe460ac482f70847c1ed934a01f176b9e03aee91aa42cd93048f0f52906"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v6.py",
+      "sha256_lf": "610f0cf7fef6a2247d15069102641d0a979fd3ab22b58858a718e7f40cc62b1f"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v6_validation.py",
+      "sha256_lf": "8af1e86375fc0727210fb953226a2ab18a70ab0e9ecaecf1ca3639d200b87124"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v7.py",
+      "sha256_lf": "120a8aa6f706bf48ea327fa7e94a7615c637a338a47209baf9d7b8d0a0a2069f"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v7_validation.py",
+      "sha256_lf": "cc164014d9e9b0a1565ec26feb8d9d92d2e7c068bd52bec212e32b1dcaf02441"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v8.py",
+      "sha256_lf": "896f536a9817f83dbe883d7c85c08eb27cdb31af8c0e688820fdbce6d54c7207"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v8_validation.py",
+      "sha256_lf": "851bf616b6f95feec021f5ff8d898237487725c9c025e95c9c4edb06b14778b5"
+    },
+    {
+      "path": "engine-backend/adventure/composition.py",
+      "sha256_lf": "e8406362d1686e0c74848e5c35be5be67657917482a82f98e01daa5455b8731a"
+    },
+    {
+      "path": "engine-backend/adventure/composition_v6.py",
+      "sha256_lf": "85c85bc58a38238a0f837b1e4376bd3755533ec9f16e0b38ecdb2e91182c3118"
+    },
+    {
+      "path": "engine-backend/adventure/composition_v8.py",
+      "sha256_lf": "cbabfa606b39346730eedccc13a57616c9eac402585081a6026cd0adb4aaa38c"
+    },
+    {
+      "path": "engine-backend/adventure/composition_current.py",
+      "sha256_lf": "5a3b1937bb64de13281974780215fb4c9c9aa75e311c4b1ca59803c151a1a8d3"
+    },
+    {
+      "path": "engine-backend/adventure/loader.py",
+      "sha256_lf": "f667d53b2da00a19f40dc6f5dd6b9d7ef0980a0900c52b930a68da53bf9eb46f"
+    },
+    {
+      "path": "engine-backend/adventure/botanical_scene_declarations.py",
+      "sha256_lf": "35610dd8721add7f8a80ea1c30bb5651ebb985dfea68b5fbf7ee886a640c298f"
+    },
+    {
+      "path": "engine-backend/adventure/text_assets.py",
+      "sha256_lf": "ad9d55385ae4edd93e2032a51876b0aded5a3a8950ce4b6ae32d3d0b210d1463"
+    },
+    {
+      "path": "engine-backend/adventure/text_supplements.py",
+      "sha256_lf": "2980a4dac148ebc5b01044128f5ef04d27ec33734faa6b3c721ea8a2c220ef94"
+    },
+    {
+      "path": "engine-backend/srd/monsters.py",
+      "sha256_lf": "f0b73e01b8c836c5f4178218bfefc298f36c1c95244848172dae65535a53eef5"
+    },
+    {
+      "path": "engine-backend/srd/monsters_v5.py",
+      "sha256_lf": "863af8276c684d5f9e91874ae3dc64fd1f0de967fa33827343a9c5cff3b5e3d3"
+    },
+    {
+      "path": "engine-backend/srd/monsters_v6.py",
+      "sha256_lf": "bd01586f90f09fa03327f4c983cb59dea3f982c51837e7555f17088f3adb1ca4"
+    },
+    {
+      "path": "docs/adventure-candidates/v7-invariants.json",
+      "sha256_lf": "5b3ad967daac2e04f5da1da04eaa051fc97302fd5eca03fb3ba06a6479e7ca81"
+    },
+    {
+      "path": "docs/adventure-candidates/v7-invariants-runtime-traces-v1.json",
+      "sha256_lf": "1f34c439b83c211cdddfd1f899d147236ab6ed0a4eddab5cc4b3217193e7a25f"
+    },
+    {
+      "path": "docs/adventure-candidates/v7-invariants-runtime-traces-v2.json",
+      "sha256_lf": "3d3b49781fec444f9e57e5642c730eccd6fcdf66bd8d88ba879b6f8e09316f12"
+    },
+    {
+      "path": "docs/adventure-candidates/v7-invariants-runtime-traces-v3.json",
+      "sha256_lf": "7ad4341a3935214b95abc0b4fa7033e2b94898ccaf6da7d2b66f70723e700549"
+    }
+  ],
+  "format_version": 1,
+  "historical_validators_unchanged": true,
+  "immutable_parent_metadata": [
+    {
+      "bytes": 7992,
+      "commit": "337743d74a3df84e54e1a9ef60ccae34354ef482",
+      "git_blob": "957845a92cb97c46ab64615469ab06bce72336a3",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/generation-inputs.json",
+      "provenance": "Immutable published Git bytes; coordinator-only parent metadata",
+      "sha256_git_raw": "a978fda16d3df1650eaf961d2b6990ea5729381e52bcca0336419d3064f1db76"
+    },
+    {
+      "bytes": 25896,
+      "commit": "337743d74a3df84e54e1a9ef60ccae34354ef482",
+      "git_blob": "a7946805544189a5f2120cc42dcc426b6e0c71e6",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/validator-contract.json",
+      "provenance": "Immutable published Git bytes; coordinator-only parent metadata",
+      "sha256_git_raw": "232a6519e938b3e8f9f70f47693b90eb29fd3914cd5a6f25267c87405d6826b0"
+    },
+    {
+      "bytes": 29737,
+      "commit": "337743d74a3df84e54e1a9ef60ccae34354ef482",
+      "git_blob": "bd1e2c196fed02f7162bc9070ad58bfa02a7a32d",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/procedure-v3.json",
+      "provenance": "Immutable published Git bytes; coordinator-only parent metadata",
+      "sha256_git_raw": "2c7cb9b8c82a342cede3706f3c63d286bd7729222e12bb2afc2731bf8354c015"
+    },
+    {
+      "bytes": 19046,
+      "commit": "337743d74a3df84e54e1a9ef60ccae34354ef482",
+      "git_blob": "22d1d93227769ef81c985ff3d8933653c6ade8c3",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/packet/frozen-source-metadata.json",
+      "provenance": "Immutable published Git bytes; coordinator-only parent metadata",
+      "sha256_git_raw": "f689b44f02ddcec5c445fd9431b3437013150bd5b26e79b3bad17d0b87b1c3d0"
+    }
+  ],
+  "status": "Prepared unexecuted procedure-v6 source/control bytes; activation remains pending independent exact-byte review, separately withheld expectation freeze, installed source/schema/executable checks, exact publication and explicit Root dispatch. No initial generation has started.",
+  "whole_git_tree_is_coordinator_pin": true,
+  "original_executable_pin_count": 34,
+  "original_dependency_pin_count": 16,
+  "pin_scope": "files and coordinator_dependencies are unchanged original84 declarations; not newly installed/current-runtime validation evidence. Referenced dependency prose remains coordinator-only and was not read by this worker.",
+  "installed_checks": "not_performed; Root must separately verify original pins/schema and actual current consumer/composition joins",
+  "runtime_player_join": {
+    "status": "pending_separate_root_integration",
+    "runtime_admission": "not_performed",
+    "composition": "not_performed",
+    "player_acceptance": "not_performed"
+  }
+}

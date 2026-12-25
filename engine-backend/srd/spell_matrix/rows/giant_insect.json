@@ -1,0 +1,55 @@
+{
+ "id": "giant_insect",
+ "status": "implemented",
+ "owner": "TKT-73",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:giant_insect",
+    "registry:c5_l4_l6:giant_insect_command",
+    "registry:c5_l4_l6:giant_insect_poison_jab",
+    "registry:c5_l4_l6:giant_insect_web_bolt",
+    "registry:c5_l4_l6:giant_insect_venomous_spew"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat summon (Concentration 10 minutes; tactical Large companion on the combat grid)."
+  }
+ },
+ "presentation": {
+  "icon": "giant_insect",
+  "asset": "assets/sprites/abilities/icons/giant_insect.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Concentration up to 10 minutes (100 rounds); summon and its debuffs are removed on 0 HP, lost Concentration, or encounter end."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_giant_insect.py::test_giant_insect_three_forms_stat_block_and_upcast_scaling",
+   "tests/test_c5_giant_insect.py::test_giant_insect_form_specific_actions_poison_jab_web_bolt_venomous_spew",
+   "tests/test_c5_giant_insect.py::test_giant_insect_initiative_command_and_default_dodge_avoid_danger",
+   "tests/test_c5_giant_insect.py::test_giant_insect_cleanup_on_death_and_lost_concentration",
+   "tests/test_c5_giant_insect.py::test_giant_insect_eligible_druid_access_placement_cost_rejection_and_cancel",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l4.py::test_higher_slot_changes_duration_size_and_summon_statistics"
+  ],
+  "reload": "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l4-spells/giant_insect_prompt.png and giant_insect.png (2026-12-21, 1600x900): offered and cast in combat from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

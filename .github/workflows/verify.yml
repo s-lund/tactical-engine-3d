@@ -1,0 +1,145 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend pytest shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch pinned baseline 19d20985 commit for rollback compatibility tests
+        run: |
+          if ! git cat-file -e 19d20985bc20fab1172a63313df64621e35ce6df^{commit} 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin 19d20985bc20fab1172a63313df64621e35ce6df
+          fi
+          git cat-file -e 19d20985bc20fab1172a63313df64621e35ce6df^{commit}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: map-visualizer/package-lock.json
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.9.7'
+          enable-cache: true
+          cache-dependency-glob: engine-backend/uv.lock
+      - name: Install backend dependencies
+        run: uv sync --project engine-backend --locked --group qa --python 3.12
+      # The backend asset regression invokes the locked Sharp decoder.
+      - name: Install frontend dependencies
+        run: npm ci --prefix map-visualizer
+      - name: Backend pytest
+        run: >-
+          uv run --project engine-backend --locked --group qa
+          python scripts/verify.py
+          --backend-shard "${{ matrix.shard }}" "${{ strategy.job-total }}"
+          --timings-weights scripts/backend_test_timings.json
+          --timings-out "tmp/timings/shard-${{ matrix.shard }}-of-${{ strategy.job-total }}.json"
+          --timings-run-id "ci-${{ github.run_id }}-shard-${{ matrix.shard }}"
+      - name: Upload backend shard timings
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: backend-timings-shard-${{ matrix.shard }}
+          path: tmp/timings/shard-${{ matrix.shard }}-of-${{ strategy.job-total }}.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  static:
+    name: Static and frontend checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: map-visualizer/package-lock.json
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.9.7'
+          enable-cache: true
+          cache-dependency-glob: engine-backend/uv.lock
+      - name: Install backend dependencies
+        run: uv sync --project engine-backend --locked --group qa --python 3.12
+      - name: Install frontend dependencies
+        run: npm ci --prefix map-visualizer
+      - name: Verify static and frontend scopes
+        run: >-
+          uv run --project engine-backend --locked --group qa
+          python scripts/verify.py --scope text,contracts,freezes,assets,catalogs,frontend
+
+  browser:
+    name: Browser QA journeys
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: map-visualizer/package-lock.json
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.9.7'
+          enable-cache: true
+          cache-dependency-glob: engine-backend/uv.lock
+      - name: Install backend dependencies
+        run: uv sync --project engine-backend --locked --group qa --python 3.12
+      - name: Install frontend dependencies
+        run: npm ci --prefix map-visualizer
+      - name: Install pinned Chromium and OS dependencies
+        run: uv run --project engine-backend --locked --group qa playwright install --with-deps chromium
+      - name: Verify batched browser smoke and regressions
+        run: uv run --project engine-backend --locked --group qa python scripts/verify.py --scope browser
+      - name: W7 acceptance regressions
+        run: uv run --project engine-backend --locked --group qa python -m unittest discover -s scripts -p test_qa_w7_journeys.py
+      - name: C1 class HUD regressions (batched)
+        run: >-
+          uv run --project engine-backend --locked --group qa
+          python scripts/qa.py --cases c1-sorcerer,c1-paladin,c1-ranger
+      - name: W7 equipment and reward UI journeys
+        run: uv run --project engine-backend --locked --group qa python scripts/qa_w7_journeys.py --kind all
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: browser-qa
+          path: |
+            tmp/visual-checks/qa-*
+            tmp/visual-checks/c1-*
+            tmp/visual-checks/f2-*
+            tmp/visual-checks/f3-*
+            tmp/visual-checks/f4-*
+            tmp/visual-checks/w7-*
+          if-no-files-found: ignore
+          retention-days: 7
+
+  verify:
+    needs: [backend, static, browser]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require backend, static/frontend, and browser checks to pass
+        env:
+          BACKEND_RESULT: ${{ needs.backend.result }}
+          STATIC_RESULT: ${{ needs.static.result }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+        run: |
+          printf 'Backend pytest shards: %s\nStatic and frontend checks: %s\nBrowser QA journeys: %s\n' \
+            "$BACKEND_RESULT" "$STATIC_RESULT" "$BROWSER_RESULT"
+          test "$BACKEND_RESULT" = success && test "$STATIC_RESULT" = success && test "$BROWSER_RESULT" = success

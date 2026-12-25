@@ -1,0 +1,544 @@
+{
+ "arcane_eye": {
+  "spell": "arcane_eye",
+  "prompts": [
+   "Cast Arcane Eye (Caster, scout adjacent passages, Conc 1 hr)"
+  ],
+  "surface": "exploration",
+  "outcome": "arcane_eye.png",
+  "errors": []
+ },
+ "aura_of_life": {
+  "spell": "aura_of_life",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "aura_of_life",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Scavenger dog attacks Ally with Bite — miss\nd20 11 +3 (STR +1, PB +2) = 14 vs AC 17",
+   "Round 1: Caster takes a turn.",
+   "Caster radiates Aura of Life (30-ft Emanation): allies gain Necrotic Resistance, HP max protection, and 1-HP recovery from 0 HP."
+  ],
+  "after": 0,
+  "conc": "aura_of_life",
+  "errors": []
+ },
+ "banishment": {
+  "spell": "banishment",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "banishment",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Caster takes a turn.",
+   "Scavenger dog fails CHA save (5 vs DC 13) and is banished to a harmless demiplane!"
+  ],
+  "after": 0,
+  "conc": "banishment",
+  "errors": []
+ },
+ "black_tentacles": {
+  "spell": "black_tentacles",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "black_tentacles",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Bite 1d6 = 5 piercing",
+   "Round 1: Caster takes a turn.",
+   "Caster summons squirming Black Tentacles (20-ft square Difficult Terrain)."
+  ],
+  "after": 0,
+  "conc": "black_tentacles",
+  "errors": []
+ },
+ "blight": {
+  "spell": "blight",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "blight",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Caster takes a turn.",
+   "Caster casts Blight (8d8): Scavenger dog saves for half (14 vs DC 13) and takes 22 Necrotic damage."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "charm_monster": {
+  "spell": "charm_monster",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "charm_monster",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Caster takes a turn.",
+   "Scavenger dog resists Charm Monster (14 vs DC 13)."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "compulsion": {
+  "spell": "compulsion",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "compulsion",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Caster takes a turn.",
+   "Scavenger dog fails WIS save (12 vs DC 13) and is Charmed by Compulsion!",
+   "Scavenger dog fails WIS save (6 vs DC 13) and is Charmed by Compulsion!"
+  ],
+  "after": 0,
+  "conc": "compulsion",
+  "errors": []
+ },
+ "confusion": {
+  "spell": "confusion",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "confusion",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Caster casts Confusion (10-ft radius).",
+   "Ally resists Confusion (20 vs DC 13).",
+   "Scavenger dog fails WIS save (2 vs DC 13) and is Confused!",
+   "Scavenger dog fails WIS save (8 vs DC 13) and is Confused!",
+   "Scavenger dog fails WIS save (8 vs DC 13) and is Confused!"
+  ],
+  "after": 0,
+  "conc": "confusion",
+  "errors": []
+ },
+ "conjure_minor_elementals": {
+  "spell": "conjure_minor_elementals",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "conjure_minor_elementals",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Caster takes a turn.",
+   "Caster casts Conjure Minor Elementals (Level 4, 15-ft Emanation): attacks deal +2d8 Acid/Cold/Fire/Lightning damage on hits inside the Emanation, and ground inside is Difficult Terrain for enemies."
+  ],
+  "after": 0,
+  "conc": "conjure_minor_elementals",
+  "errors": []
+ },
+ "conjure_woodland_beings": {
+  "spell": "conjure_woodland_beings",
+  "prompts": [
+   "Conjure Woodland Beings -> Use",
+   "Conjure Woodland Beings -> Use",
+   "Conjure Woodland Beings -> Use"
+  ],
+  "surface": "combat",
+  "icon": "conjure_woodland_beings",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Conjure Woodland Beings: Ally fails WIS save (11 vs DC 13) and takes 23 Force damage.",
+   "Conjure Woodland Beings: Scavenger dog saves for half (13 vs DC 13) and takes 13 Force damage.",
+   "Conjure Woodland Beings: Scavenger dog fails WIS save (8 vs DC 13) and takes 30 Force damage."
+  ],
+  "after": 0,
+  "conc": "conjure_woodland_beings",
+  "errors": []
+ },
+ "control_water": {
+  "spell": "control_water",
+  "prompts": [
+   "Control Water -> Flood (rise 20 ft / wave)"
+  ],
+  "surface": "combat",
+  "icon": "control_water",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Bite 2d6 = 4+3 = 7 piercing (critical)",
+   "Round 1: Caster takes a turn.",
+   "Caster casts Control Water (Flood)."
+  ],
+  "after": 0,
+  "conc": "control_water",
+  "errors": []
+ },
+ "death_ward": {
+  "spell": "death_ward",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "death_ward",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Scavenger dog takes a turn.",
+   "Round 1: Caster takes a turn.",
+   "Caster wards Caster with Death Ward (L4, 8 hours)."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "dimension_door": {
+  "spell": "dimension_door",
+  "prompts": [
+   "Dimension Door -> Teleport alone"
+  ],
+  "surface": "combat",
+  "icon": "dimension_door",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Caster takes a turn.",
+   "Caster teleports via Dimension Door to (0, 0)."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "divination": {
+  "spell": "divination",
+  "prompts": [
+   "Cast Divination (Caster, L4+ slot, 25 gp incense)",
+   "Divination (Caster, paid): Omen for Mill Floor (within 7 days)"
+  ],
+  "surface": "exploration",
+  "outcome": "divination.png",
+  "errors": []
+ },
+ "dominate_beast": {
+  "spell": "dominate_beast",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "dominate_beast",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Ally takes a turn.",
+   "Round 1: Caster takes a turn.",
+   "Scavenger dog resists Dominate Beast (19 vs DC 13, Advantage)."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "fabricate": {
+  "spell": "fabricate",
+  "prompts": [
+   "Cast Fabricate: Wooden Bridge (10-ft span) from Timber (Caster, L4 slot · 2× Raw Timber, 10 min)"
+  ],
+  "surface": "exploration",
+  "outcome": "fabricate.png",
+  "errors": []
+ },
+ "faithful_hound": {
+  "spell": "faithful_hound",
+  "prompts": [
+   "Cast Faithful Hound (Caster, 8h watchdog)"
+  ],
+  "surface": "exploration",
+  "outcome": "faithful_hound.png",
+  "errors": []
+ },
+ "fire_shield": {
+  "spell": "fire_shield",
+  "prompts": [
+   "Fire Shield -> Warm Shield (Cold Resistance; melee attackers take 2d8 Fire)"
+  ],
+  "surface": "combat",
+  "icon": "fire_shield",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Caster takes a turn.",
+   "Caster raises a Warm Fire Shield (10 min, no Concentration)."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "freedom_of_movement": {
+  "spell": "freedom_of_movement",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "freedom_of_movement",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Caster takes a turn.",
+   "Caster casts Freedom of Movement on Caster (1 hour; ignores Difficult Terrain, Paralyzed, Restrained, and Speed reduction)."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "giant_insect": {
+  "spell": "giant_insect",
+  "prompts": [
+   "Giant Insect -> Giant Centipede (Venomous Spew)"
+  ],
+  "surface": "combat",
+  "icon": "giant_insect",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Bite 1d6 = 5 piercing",
+   "Round 1: Caster takes a turn.",
+   "Caster summons Giant Insect (Centipede) (AC 15, 30 HP, slot level 4)."
+  ],
+  "after": 0,
+  "conc": "giant_insect",
+  "errors": []
+ },
+ "greater_invisibility": {
+  "spell": "greater_invisibility",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "greater_invisibility",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Caster takes a turn.",
+   "Caster casts Greater Invisibility on Caster (persists through attacks and spells)."
+  ],
+  "after": 0,
+  "conc": "greater_invisibility",
+  "errors": []
+ },
+ "guardian_of_faith": {
+  "spell": "guardian_of_faith",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "guardian_of_faith",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Ally takes a turn.",
+   "Round 1: Caster takes a turn.",
+   "Caster conjures a Large Guardian of Faith at (0, 0) (60 Radiant damage capacity, 8 hours)."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "hallucinatory_terrain": {
+  "spell": "hallucinatory_terrain",
+  "prompts": [
+   "Cast Hallucinatory Terrain (Caster, 10 min, 24h)",
+   "Hallucinatory Terrain (Caster): Treacherous Swamp"
+  ],
+  "surface": "exploration",
+  "outcome": "hallucinatory_terrain.png",
+  "errors": []
+ },
+ "ice_storm": {
+  "spell": "ice_storm",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "ice_storm",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Ally takes a turn.",
+   "Round 1: Caster takes a turn.",
+   "Caster unleashes Ice Storm (2d10=11 Bludgeoning + 4d6=12 Cold); hailstones turn the ground into Difficult Terrain."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "locate_creature": {
+  "spell": "locate_creature",
+  "prompts": [
+   "Cast Locate Creature (Caster, L4+ slot, Conc 1 hr)",
+   "Locate Creature (Caster): Wren Halloway"
+  ],
+  "surface": "exploration",
+  "outcome": "locate_creature.png",
+  "errors": []
+ },
+ "phantasmal_killer": {
+  "spell": "phantasmal_killer",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "phantasmal_killer",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Phantasmal Killer: Scavenger dog fails WIS save (4 vs DC 13), takes 28 Psychic damage and drops."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "polymorph": {
+  "spell": "polymorph",
+  "prompts": [
+   "Polymorph -> Frog (CR 0, AC 11, 1 Temp HP)"
+  ],
+  "surface": "combat",
+  "icon": "polymorph",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Caster takes a turn.",
+   "Caster transforms Scavenger dog into a Frog (AC 11, +1 Temp HP)!"
+  ],
+  "after": 0,
+  "conc": "polymorph",
+  "errors": []
+ },
+ "private_sanctum": {
+  "spell": "private_sanctum",
+  "prompts": [
+   "Cast Private Sanctum (Caster, L4+ slot, 10 min)",
+   "Quick Cast — Full Ward (all 6 protections) (100 ft, L4)"
+  ],
+  "surface": "exploration",
+  "outcome": "private_sanctum.png",
+  "errors": []
+ },
+ "resilient_sphere": {
+  "spell": "resilient_sphere",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "resilient_sphere",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Scavenger dog attacks Ally with Bite — miss\nd20 4 +3 (STR +1, PB +2) = 7 vs AC 17",
+   "Round 1: Caster takes a turn.",
+   "Scavenger dog dodges Resilient Sphere (20 vs DC 13)."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "secret_chest": {
+  "spell": "secret_chest",
+  "prompts": [
+   "Acquire Secret Chest & Replica (Caster, 5,050 gp)",
+   "Cast Secret Chest (Caster)"
+  ],
+  "surface": "exploration",
+  "outcome": "secret_chest.png",
+  "errors": []
+ },
+ "stone_shape": {
+  "spell": "stone_shape",
+  "prompts": [
+   "Cast Stone Shape: Open 5-ft stone passage (mill masonry, Caster)"
+  ],
+  "surface": "exploration",
+  "outcome": "stone_shape.png",
+  "errors": []
+ },
+ "stoneskin": {
+  "spell": "stoneskin",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "stoneskin",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Ally takes a turn.",
+   "Round 1: Caster takes a turn.",
+   "Caster hardens Caster with Stoneskin (Resistance to Bludgeoning, Piercing, and Slashing damage)."
+  ],
+  "after": 0,
+  "conc": "stoneskin",
+  "errors": []
+ },
+ "vitriolic_sphere": {
+  "spell": "vitriolic_sphere",
+  "prompts": [],
+  "surface": "combat",
+  "icon": "vitriolic_sphere",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Round 1: Scavenger dog takes a turn.",
+   "Round 1: Caster takes a turn.",
+   "Caster hurls Vitriolic Sphere (10d4 = 26 Acid)."
+  ],
+  "after": 0,
+  "conc": "",
+  "errors": []
+ },
+ "wall_of_fire": {
+  "spell": "wall_of_fire",
+  "prompts": [
+   "Wall of Fire -> 60-ft East-West Wall (hot North)"
+  ],
+  "surface": "combat",
+  "icon": "wall_of_fire",
+  "before": 1,
+  "icon_loaded": [
+   256
+  ],
+  "outcome": [
+   "Caster raises a Wall of Fire.",
+   "Wall of Fire erupts under Scavenger dog (3 vs DC 13) for 24 Fire damage."
+  ],
+  "after": 0,
+  "conc": "wall_of_fire",
+  "errors": []
+ }
+}

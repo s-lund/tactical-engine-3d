@@ -1,0 +1,25 @@
+{
+  "format": "reviewed-adaptation-freeze-v1",
+  "version": 2,
+  "date": "2026-09-27",
+  "generation_inputs": [
+    {
+      "path": "docs/adventures/blackmarsh/UNDERCASTLE.md",
+      "sha256_lf": "6f8edcb4d74b42f5671ab2e671f6fb7d3859f3a8d784fd3e02969e50637db241"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/UNDERCASTLE_CONTRACTS_V2.md",
+      "sha256_lf": "989b56f1101ba5ec1a11d673caa87ba8d21ad5e57e80a8df06affb0f4a31969d"
+    },
+    {
+      "path": "content/text/blackmarsh_undercastle.yaml",
+      "sha256_lf": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404"
+    }
+  ],
+  "withheld_oracle": {
+    "path": "docs/adventures/blackmarsh/undercastle-expectations-v2.json",
+    "sha256_lf": "eee9c0eaad55d72737eee1900f33f4bdf67f035898671cd829e91827ed79844b"
+  },
+  "scope": "Authorized BM13 correction cycle; original BM10 freeze preserved.",
+  "hash_convention": "SHA-256 of UTF-8 text with universal newlines normalized to LF."
+}

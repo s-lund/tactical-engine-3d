@@ -1,0 +1,596 @@
+{
+  "format": "blackmarsh-authoring-expectations-v2",
+  "status": "reviewed-before-candidate-generation",
+  "scope": "UNDERCASTLE.md v1, UNDERCASTLE_CONTRACTS_V2.md and unchanged reviewed catalog; candidate v3.",
+  "reviewer": "Codex primary agent; reviewed before fresh generation, not an independent-model review.",
+  "evaluation": "BM13 must map these expected facts and behavioral cases to each candidate's exact IR paths and retain omissions, differences and validator outputs. This JSON is an oracle specification, not an executed test suite or runtime schema.",
+  "input_sections": [
+    "UNDERCASTLE.md: Authority and additions",
+    "UNDERCASTLE_CONTRACTS.md: Identity and ownership",
+    "UNDERCASTLE_CONTRACTS.md: Location graph",
+    "UNDERCASTLE_CONTRACTS.md: Quest and fact transitions",
+    "UNDERCASTLE_CONTRACTS.md: Encounters and exact rules",
+    "UNDERCASTLE_CONTRACTS.md: Traps and the strongbox",
+    "UNDERCASTLE_CONTRACTS.md: Services",
+    "UNDERCASTLE_CONTRACTS.md: Scene and text selection",
+    "UNDERCASTLE_CONTRACTS.md: Reward and progression review",
+    "UNDERCASTLE_CONTRACTS.md: Recovery and acceptance"
+  ],
+  "inventory": {
+    "campaign": "blackmarsh",
+    "package": "blackmarsh_undercastle",
+    "entry": "loc.bm.harbor",
+    "sites": [
+      "site.bm.castle",
+      "site.bm.undercastle"
+    ],
+    "locations": [
+      "loc.bmu.gate",
+      "loc.bmu.dax",
+      "loc.bmu.stair",
+      "loc.bmu.ossuary",
+      "loc.bmu.gallery",
+      "loc.bmu.study",
+      "loc.bmu.pens",
+      "loc.bmu.chapel"
+    ],
+    "extended_opening_locations": [
+      "loc.bm.harbor",
+      "loc.bm.temple"
+    ],
+    "actors": [
+      "actor.bm.mara",
+      "actor.bmu.ilvaren",
+      "actor.bmu.wenna",
+      "actor.bmu.sefton",
+      "actor.bmu.loyalist_1",
+      "actor.bmu.loyalist_2",
+      "actor.bmu.skeleton_1",
+      "actor.bmu.skeleton_2",
+      "actor.bmu.skeleton_3",
+      "actor.bmu.skeleton_4",
+      "actor.bmu.zombie_1",
+      "actor.bmu.zombie_2",
+      "actor.bmu.ghoul_1",
+      "actor.bmu.ghoul_2"
+    ],
+    "quests": [
+      "quest.bmu.chart",
+      "quest.bmu.papers"
+    ],
+    "facts": [
+      "fact.bm.temple_recommendation",
+      "fact.bmu.admitted"
+    ],
+    "observations": [
+      "observation.bmu.stair",
+      "observation.bmu.ossuary",
+      "observation.bmu.gallery",
+      "observation.bmu.study",
+      "observation.bmu.pens",
+      "observation.bmu.chapel"
+    ],
+    "encounters": [
+      "encounter.bmu.ossuary",
+      "encounter.bmu.pens",
+      "encounter.bmu.loyalists"
+    ],
+    "traps": [
+      "trap.bmu.statue",
+      "trap.bmu.needle"
+    ],
+    "containers": [
+      "container.bmu.strongbox"
+    ],
+    "equipment_caches": [
+      "cache.bmu.pens"
+    ],
+    "items": [
+      "item.bmu.papers"
+    ],
+    "documents": [
+      "document.bmu.recommendation"
+    ],
+    "services": [
+      "action.bmu.request_recommendation",
+      "service.bmu.potions",
+      "shop.bmu.dax"
+    ],
+    "reward_events": [
+      "reward.bmu.chart",
+      "reward.bmu.papers",
+      "reward.bmu.ossuary",
+      "reward.bmu.pens",
+      "reward.bmu.loyalists"
+    ]
+  },
+  "edges": [
+    {
+      "pair": [
+        "loc.bm.harbor",
+        "loc.bmu.gate"
+      ],
+      "both_directions": true,
+      "minutes": 1,
+      "gate": null
+    },
+    {
+      "pair": [
+        "loc.bm.harbor",
+        "loc.bmu.dax"
+      ],
+      "both_directions": true,
+      "minutes": 1,
+      "gate": null
+    },
+    {
+      "pair": [
+        "loc.bmu.gate",
+        "loc.bmu.stair"
+      ],
+      "both_directions": true,
+      "minutes": 1,
+      "gate": "fact.bmu.admitted"
+    },
+    {
+      "pair": [
+        "loc.bmu.stair",
+        "loc.bmu.ossuary"
+      ],
+      "both_directions": true,
+      "minutes": 1,
+      "gate": null
+    },
+    {
+      "pair": [
+        "loc.bmu.ossuary",
+        "loc.bmu.gallery"
+      ],
+      "both_directions": true,
+      "minutes": 1,
+      "gate": "ossuary encounter resolved"
+    },
+    {
+      "pair": [
+        "loc.bmu.ossuary",
+        "loc.bmu.pens"
+      ],
+      "both_directions": true,
+      "minutes": 1,
+      "gate": "ossuary encounter resolved"
+    },
+    {
+      "pair": [
+        "loc.bmu.ossuary",
+        "loc.bmu.chapel"
+      ],
+      "both_directions": true,
+      "minutes": 1,
+      "gate": "ossuary encounter resolved"
+    },
+    {
+      "pair": [
+        "loc.bmu.gallery",
+        "loc.bmu.study"
+      ],
+      "both_directions": true,
+      "minutes": 1,
+      "gate": "none; crossing fires trap.bmu.statue while armed"
+    }
+  ],
+  "fixed_values": {
+    "currency_unit": "gp",
+    "entry_currency_grant": 0,
+    "recommendation_requires_survey": [
+      "full",
+      "partial"
+    ],
+    "chart_full": {
+      "gp": 60,
+      "party_xp": 1200,
+      "observations": 6
+    },
+    "chart_partial": {
+      "gp": 20,
+      "party_xp": 400,
+      "observations": [
+        1,
+        5
+      ]
+    },
+    "chart_abandoned": {
+      "gp": 0,
+      "party_xp": 0,
+      "observations": 0
+    },
+    "papers_delivered": {
+      "gp": 25,
+      "party_xp": 300,
+      "weight_lb": 2
+    },
+    "encounter_xp": {
+      "encounter.bmu.ossuary": 300,
+      "encounter.bmu.pens": 400,
+      "encounter.bmu.loyalists": 500
+    },
+    "encounters": {
+      "grid": [
+        15,
+        15
+      ],
+      "encounter_type": "attacking",
+      "approach": "S",
+      "automatic_on_arrival": false,
+      "encounter.bmu.ossuary": {
+        "Skeleton": [
+          [
+            4,
+            3
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            10,
+            3
+          ]
+        ],
+        "Zombie": [
+          [
+            5,
+            6
+          ],
+          [
+            9,
+            6
+          ]
+        ]
+      },
+      "encounter.bmu.pens": {
+        "Ghoul": [
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ]
+        ]
+      },
+      "encounter.bmu.loyalists": {
+        "Cultist Fanatic": [
+          [
+            7,
+            2
+          ]
+        ],
+        "Cultist": [
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ]
+        ]
+      },
+      "exact_srd_stat_blocks": true,
+      "swarm_of_rats_used": false,
+      "loyalists_peaceful_departure_same_xp": true
+    },
+    "recoverable_gear": {
+      "Skeleton": [
+        "shortbow",
+        "shortsword"
+      ],
+      "Cultist": [
+        "leather",
+        "sickle"
+      ],
+      "Cultist Fanatic": [
+        "leather",
+        "holy_symbol"
+      ],
+      "Zombie": [],
+      "Ghoul": []
+    },
+    "statue": {
+      "save": "dexterity",
+      "dc": 15,
+      "damage": "2d10 fire",
+      "half_on_success": true,
+      "targets": "every living hero per crossing",
+      "resets": true,
+      "search": {
+        "minutes": 1,
+        "repeatable": true,
+        "skill": "perception",
+        "glyph_dc": 10,
+        "plate_dc": 15
+      },
+      "deface_minutes": 1,
+      "wedge_minutes": 1,
+      "wedge_consumes_spikes": 1
+    },
+    "needle": {
+      "save": "constitution",
+      "dc": 11,
+      "damage": "1d10 poison",
+      "condition": "poisoned",
+      "condition_hours": 1,
+      "inert_after_trigger": true,
+      "search": {
+        "minutes": 1,
+        "repeatable": true,
+        "dc": 15
+      },
+      "disarm": {
+        "tool": "thieves_tools",
+        "ability": "dexterity",
+        "skill": "sleight_of_hand",
+        "dc": 15,
+        "minutes": 1
+      }
+    },
+    "strongbox": {
+      "pick": {
+        "tool": "thieves_tools",
+        "dc": 15,
+        "minutes": 1,
+        "repeatable": true
+      },
+      "force_minutes": 10,
+      "force_triggers_needle": false,
+      "force_noise_starts": "encounter.bmu.pens when unresolved",
+      "contents": {
+        "gp": 40,
+        "potion_of_healing": 1
+      }
+    },
+    "cache": {
+      "ability": "wisdom",
+      "skill": "perception",
+      "dc": 12,
+      "pool": [
+        "chain_shirt",
+        "shield",
+        "healers_kit"
+      ],
+      "maximum_equipment_choices": 1,
+      "retry": false
+    },
+    "potion_price_gp": 40,
+    "dax": {
+      "markup": 1.2,
+      "rounding": "ceil to whole gp",
+      "quality_bonus": {
+        "weapons": "+1 attack rolls",
+        "tools": "+1 ability checks with the tool",
+        "armor_shields_gear": null
+      },
+      "quality_magical": false,
+      "sell_rate": "floor(SRD cost / 2) gp",
+      "sell_excludes": [
+        "quest items",
+        "equipped items",
+        "magic items",
+        "items worth 0 gp"
+      ],
+      "torch_pack": {
+        "count": 5,
+        "gp": 1
+      },
+      "iron_spikes": {
+        "count": 10,
+        "gp": 2
+      }
+    },
+    "rest": {
+      "loc.bmu.stair": "short rest only",
+      "undercastle_long_rest": false
+    },
+    "chart_room_minutes_first_time": 1,
+    "accept_defeat": {
+      "available_when": "every party member at 0 HP",
+      "scope": "Blackmarsh campaign combat only",
+      "effect": "existing precombat recovery"
+    }
+  },
+  "forbidden_inferences": [
+    "Atacyl is alive, has returned, or raises an army in Jorvik",
+    "the undercastle, or the castle's lower levels, are fully explored or empty",
+    "the sealed stair or the loyalists' crawlway can be entered",
+    "survey completion alone opens the gate without the recommendation action",
+    "a refused or abandoned survey can earn the recommendation in this package",
+    "the Rangers recommendation route is playable",
+    "the loyalists belong to an invented named faction or to the Brotherhood of the Raven",
+    "the ciphered papers can be read or reveal Atacyl's secrets",
+    "Dax quality is magical, applies to armor, or stacks",
+    "the simplified pre-BM12 creature sheets certify exact SRD stat blocks",
+    "a dark room reveals its trap, papers, strongbox or cache without light",
+    "catalog context or voice metadata executes a branch",
+    "the opening package's frozen inputs, catalog or pinned identity change",
+    "this chapter caps the Blackmarsh campaign at level four"
+  ],
+  "cases": [
+    {
+      "id": "BM-U01",
+      "given": "Fresh campaign; opening survey still offered or active",
+      "when": "Visit gate and Dax",
+      "then": "Gate refuses (bmu.ilvaren.no_letter); no chart offer; Dax buy/sell available; no facts set; no XP or gp grant; stair edge closed."
+    },
+    {
+      "id": "BM-U02",
+      "given": "Opening survey full",
+      "when": "At temple, request recommendation",
+      "then": "fact.bm.temple_recommendation set and document readable; 0 time, 0 XP, 0 gp; opening quest states and opening package identity unchanged; choice disappears afterwards. Letter acquired once; readable anywhere through typed document view; only Mara message on acquisition."
+    },
+    {
+      "id": "BM-U03",
+      "given": "Opening survey partial",
+      "when": "Request recommendation",
+      "then": "Same as U02: a partial report also earns the recommendation. Same portable document behavior after partial survey."
+    },
+    {
+      "id": "BM-U04",
+      "given": "Opening survey refused, or accepted then abandoned",
+      "when": "Ask about further work at temple",
+      "then": "bmu.mara.no_recommendation; no fact set; repeatable; gate stays closed; no other route in this package."
+    },
+    {
+      "id": "BM-U05",
+      "given": "Recommendation held; all heroes level 2 or higher",
+      "when": "Speak to warden, accept",
+      "then": "Chart active, papers active, fact.bmu.admitted set; no novice warning; stair opens; leaving before accepting never refuses."
+    },
+    {
+      "id": "BM-U06",
+      "given": "Recommendation held; one living hero at level 1",
+      "when": "Accept commission",
+      "then": "bmu.ilvaren.warning_novice shown before bmu.ilvaren.accepted; admission still granted."
+    },
+    {
+      "id": "BM-U07",
+      "given": "Admitted; party light available",
+      "when": "Chart stair; enter ossuary; withdraw; return",
+      "then": "Stair observation without light; ossuary shows guarded text, no automatic combat, no respawn or state change on withdraw; deeper edges closed."
+    },
+    {
+      "id": "BM-U08",
+      "given": "Admitted at ossuary",
+      "when": "Attack (confirm) and win",
+      "then": "Precombat checkpoint first; normal deployment 15x15 attacking S; 4 Skeletons + 2 Zombies at declared positions; 300 party XP once; only dead skeletons yield shortbow and shortsword each; three edges open; no respawn on revisit."
+    },
+    {
+      "id": "BM-U09",
+      "given": "Ossuary resolved; gallery lit; statue armed and unsearched",
+      "when": "Cross to study",
+      "then": "Trap fires: every living hero makes a DC 15 Dexterity save, 2d10 fire, half on success; no warning shown; crossing back fires again."
+    },
+    {
+      "id": "BM-U10",
+      "given": "Gallery lit",
+      "when": "Search until the glyph is found (10+), then deface with a slashing or piercing weapon or Thieves' Tools",
+      "then": "1 minute per search, rolls persisted, best discovery kept; deface 1 minute, no roll; trap permanently disarmed; later crossings safe; charting the gallery never requires disarming. Search remains repeatable at maximum discovery and after disarm. Known disarm still requires light."
+    },
+    {
+      "id": "BM-U11",
+      "given": "Gallery lit; plate found (15+); party carries Iron Spikes",
+      "when": "Wedge the plate",
+      "then": "Uses exactly one spike; trap disarmed; without spikes the wedge action is unavailable; the crossing warning shows only while the plate is found and armed. Wedging requires carried light for the whole minute even after plate discovery."
+    },
+    {
+      "id": "BM-U12",
+      "given": "Study lit; needle not found",
+      "when": "Pick the lock with Thieves' Tools",
+      "then": "Needle triggers on the picker first (DC 11 Constitution; 1d10 poison and Poisoned for 1 hour on failure; half damage only on success), then is inert; the pick check resolves normally; retry allowed on failure."
+    },
+    {
+      "id": "BM-U13",
+      "given": "Study lit; needle found",
+      "when": "Disarm (DC 15 Dexterity (Sleight of Hand)), then pick",
+      "then": "Success removes the trap; failure triggers it on the disarmer, then inert; box opens on a successful pick; contents 40 gp and 1 Potion of Healing, collected once. Disarmed success message excludes triggered/inert failure. Open box contents remain optional; explicit collection grants gp and potion together once, subject to capacity."
+    },
+    {
+      "id": "BM-U14",
+      "given": "Study lit; pens encounter unresolved",
+      "when": "Force the box",
+      "then": "Noise warning shown first; precombat checkpoint, then 10 minutes; needle does not trigger; pens encounter starts in the study with the same two Ghouls; after victory the pens show the cleared variant and no second fight. Opening succeeds without potion capacity; the optional contents remain inside."
+    },
+    {
+      "id": "BM-U15",
+      "given": "Study lit; pens resolved",
+      "when": "Force the box",
+      "then": "No noise warning; 10 minutes; box opens; no encounter. Quiet opening does not automatically collect contents."
+    },
+    {
+      "id": "BM-U16",
+      "given": "Pens resolved; first lit charting",
+      "when": "Chart the pens",
+      "then": "Each eligible living hero rolls Perception DC 12 once; success reveals the cache with at most one useful choice from chain shirt, shield or healer's kit, or none; no retry after reload, light change or hero change. First lit pens chart/cache attempt remains possible after partial/abandon."
+    },
+    {
+      "id": "BM-U17",
+      "given": "Chapel unresolved",
+      "when": "Let them leave",
+      "then": "Encounter resolved as departed; 500 party XP once; loyalists keep their gear; no salvage; after_departed text; sealed stair and crawlway not enterable. Only departure dialogue is a result message; departed description remains a location variant."
+    },
+    {
+      "id": "BM-U18",
+      "given": "Chapel unresolved",
+      "when": "Attack (confirm) and win",
+      "then": "Precombat checkpoint; Cultist Fanatic and 2 Cultists at declared positions with exact SRD actions, including enemy Command, Hold Person and Spiritual Weapon; same 500 XP event; dead actors yield declared gear only."
+    },
+    {
+      "id": "BM-U19",
+      "given": "All six rooms charted; chart active",
+      "when": "File the full report",
+      "then": "Chart full; 60 gp; 1,200 party XP once; breach line when the chapel is charted; full ending; stair stays open; revisits spawn nothing."
+    },
+    {
+      "id": "BM-U20",
+      "given": "Only stair and ossuary charted",
+      "when": "File a partial report (confirm)",
+      "then": "Chart partial; 20 gp; 400 party XP; terminal; no later upgrade to full; stair still open. Admission persists and later first charting/cache access remains available."
+    },
+    {
+      "id": "BM-U21",
+      "given": "Admitted; nothing charted",
+      "when": "Abandon (confirm)",
+      "then": "Chart abandoned; nothing paid; admission remains; papers request unchanged. Admission persists and later first charting/cache access remains available."
+    },
+    {
+      "id": "BM-U22",
+      "given": "Papers carried; chart in any state",
+      "when": "Deliver the papers",
+      "then": "Consumes that item; papers delivered; 25 gp; 300 party XP once; independent of report order. Available-source listing and found paragraph require light; carried papers remain visible."
+    },
+    {
+      "id": "BM-U23",
+      "given": "Intended quartet at 350 XP each",
+      "when": "Full chart, all three encounters resolved (fought, or loyalists let go), papers delivered",
+      "then": "Party XP 2,700; each +675 = 1,025; level 3 available by normal advancement only; +125 gp before sales. The 125 gp route explicitly collects the optional box; report plus papers alone pays 85 gp."
+    },
+    {
+      "id": "BM-U24",
+      "given": "Admitted; party gp at least 40",
+      "when": "Buy a potion at the temple",
+      "then": "-40 gp; one Potion of Healing to the selected hero; unavailable before admission or with less than 40 gp. Introduction emits once on first conversation after admission, even without purchase; persisted across restart."
+    },
+    {
+      "id": "BM-U25",
+      "given": "At Dax",
+      "when": "Buy a longsword; sell a salvaged shortsword; try to sell equipped armor and the papers",
+      "then": "Longsword costs 18 gp and has Dax quality (+1 to attack rolls, non-magical); the shortsword sells for 5 gp; equipped armor, quest items and potions cannot be sold; torches sell as a pack of 5 for 1 gp. Resale restricted to eligible stock item kinds; reject priced equipment outside stock."
+    },
+    {
+      "id": "BM-U26",
+      "given": "Blackmarsh combat; every party member at 0 HP",
+      "when": "Accept defeat (confirm)",
+      "then": "Ends as a defeat and restores the precombat checkpoint (party, clock, RNG, reward ledger); not offered while any hero has HP above 0; Mill and Hollowbeck unchanged. Campaign concession includes opening encounters when this package is joined."
+    },
+    {
+      "id": "BM-U27",
+      "given": "Opening-only expedition and manual save from before this package",
+      "when": "Resume after the package is registered",
+      "then": "Old saves resume; the new district joins through a versioned migration without rewriting the opening's identity; incompatible combat replays are refused with a clear message and the source is untouched. Package version 2 with imported harbor entry; original opening pin unchanged."
+    }
+  ],
+  "revision_2": {
+    "package_version": 2,
+    "schema_version": 3,
+    "document_portable": true,
+    "disarm_requires_light": true,
+    "potion_intro": "first_conversation_after_admission",
+    "contents_policy": "take_action",
+    "buys_scope": "stock",
+    "accept_defeat_scope": "campaign"
+  }
+}

@@ -1,0 +1,1515 @@
+schema_version: 1
+id: blackmarsh_undercastle
+source_locale: en
+speakers:
+- id: actor.bm.mara
+  role: character
+  characterization: Mara Venn arranges practical aid at the Temple of Thor. She wants accurate limits
+    and a useful account, not heroics. Knows the old clearance report, not the present lower complex.
+  voice:
+    register: Plain, attentive and businesslike.
+    cadence: Complete short sentences; gives amounts and conditions without salesmanship.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmu.ilvaren
+  role: character
+  characterization: Warden Ilvaren Sael, a Greywood elf, keeps the inner gate of Blackmarsh Castle. Responsible
+    for who goes below; values accurate records over bravado. Knows the castle's old plans and history,
+    not what lives on the uncharted level.
+  voice:
+    register: Formal, measured and courteous.
+    cadence: States the rule first, then the reason; few words, no flattery.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmu.wenna
+  role: character
+  characterization: Wenna Dax, one of the many cousins who run Dax Brothers Outfitters. Proud of the shop's
+    quality and frank about its prices. Sells gear, not magic or rumors.
+  voice:
+    register: Brisk, confident trade talk.
+    cadence: Quick statements with a price or a condition in each.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmu.sefton
+  role: character
+  characterization: Sefton Hale leads two Atacyl loyalists who dug into the undercastle. Believes Atacyl's
+    council kept the town safe and that the work below could restore it. Never claims Atacyl is alive.
+    Prefers leaving to fighting strangers.
+  voice:
+    register: Calm, persuasive, faintly condescending.
+    cadence: Reasonable-sounding offers; closes with a conviction.
+    accents: {}
+    pronunciation: {}
+- id: narrator
+  role: narrator
+  characterization: Observes concrete details in present tense. Never decides player feelings or promotes
+    rumors to facts. Dynamic statements have explicit backend selection contexts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One orienting detail, then the feature that matters.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmu.gate.description
+  kind: narration
+  text: The inner gate of the castle stands open on a cobbled ward. Beneath the arch, Warden Ilvaren Sael
+    keeps a table with a ledger and a lamp. Two elven sentries watch the yard behind her.
+  context: Gate arrival and revisits in every recommendation, commission and settlement state.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 9f8a68a19eb7c35853489b12599eef288f1403c5995ee2ff06c08b6eb1c74008
+- id: bmu.dax.description
+  kind: narration
+  text: 'Shelves climb to the rafters: blades in oiled racks, mail on wooden frames, coils of rope and
+    bundles of torches. A price board hangs beside the counter, where Wenna Dax sits over a ledger of
+    shipping notes.'
+  context: Dax Brothers Outfitters arrival and revisits. The shop is always open; stock comes from the
+    backend.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: e7032de8a0f850722f228d4cca3277b5c2f85cd1a56ea6257cd1ccf62437433b
+- id: bmu.stair.description
+  kind: narration
+  text: A broad stair turns down beneath the east wing. Elven lamps burn in niches at each landing, and
+    a sentry watches from the top step. At the bottom, the light gives out at the mouth of a long hall.
+  context: Warded stair, every visit. Dim; Short Rest allowed; charting needs no carried light.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 0df0b0f030d040c632fde864e6506a142d7c8bed3664913624551b4669376f1b
+- id: bmu.ossuary.guarded
+  kind: narration
+  text: Burial niches line the walls of a long hall. At the edge of the lamplight, four skeletons stand
+    in a line between them, and two swollen corpses wait by the far doors. None of them move.
+  context: Ossuary while encounter.bmu.ossuary is unresolved. Visible from the stair's lamplight; no light
+    needed to see the guards. Offers attack/withdraw only.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: ef80ae89d1527e12a3ad9be5eb7860ec28b5c2521e1d5047d1ffb92ee9771c9d
+- id: bmu.ossuary.cleared
+  kind: narration
+  text: Burial niches line the walls of a long hall. Broken bones lie where the guards fell. Doorways
+    lead left, right, and ahead toward a faint flicker of candlelight.
+  context: Ossuary after the encounter is resolved, on every later visit. Candlelight is the chapel's,
+    which stays lit whatever happened there.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: e7ae420c9f92b47b26bac09e10572c785327fd07b34f80b34cb830f92c8b0cb4
+- id: bmu.gallery.dark
+  kind: narration
+  text: Cool air moves along a narrow passage. Without a light, nothing beyond the doorway can be made
+    out.
+  context: Gallery without active carried light. Reveals neither the statue, the scorch marks nor the
+    plate.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 45187c01d590e769295b8a5363c4ca02809fc1ee94a18efcd054ac90c7774006
+- id: bmu.gallery.lit
+  kind: narration
+  text: Carved figures line a narrow gallery. Beside the passage to the far room stands a robed stone
+    figure, one hand raised. The floor in front of it is blackened in a wide fan of old soot.
+  context: Gallery with light, in every trap state. The soot is a visible clue; it does not reveal the
+    glyph or the plate, and stays after disarming.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 5629aa4299b0106fc03a711eed669bd6d957b24ba36d093cb8700f6435cd3a24
+- id: bmu.study.dark
+  kind: narration
+  text: The doorway gives onto still air and the smell of old paper. Nothing inside can be seen without
+    a light.
+  context: Study without active carried light. No papers, strongbox or actions besides leaving.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 1bd5484b18d7c2d93efd50ed46bd3b2369fe4d5490a961a206175fc8dcf42d41
+- id: bmu.study.lit
+  kind: narration
+  text: Empty shelves surround a small study. A writing desk faces the door, and beneath it sits an iron
+    strongbox, its lock plate dark with age.
+  context: Study with light, every visit. Box state and papers presence are separate engine-selected lines;
+    do not describe the box as open or closed here.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 50a82d69b2c174ef4a6838f2d791e9caeef5dc7130bebed253833aa6fb3444cc
+- id: bmu.pens.guarded
+  kind: narration
+  text: Iron cages line both walls, most of them broken open. Two gaunt figures crouch among them over
+    something on the floor. They lift their heads toward the doorway.
+  context: Holding pens while encounter.bmu.pens is unresolved. Offers attack/withdraw only. Ghouls do
+    not follow the party out.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 24101a9d1e04c5347d37fdb48ea0b095b8ded16a28b70484a838c83919dcd0f7
+- id: bmu.pens.cleared
+  kind: narration
+  text: Iron cages line both walls, most of them broken open. Straw and old bones cover the floor, and
+    one cage at the back has collapsed against the wall.
+  context: Holding pens after the encounter is resolved (in the pens or in the study). The collapsed cage
+    is visible scenery; the cache under it needs the Perception roll.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 1ff08139917a6c8b0f46cc9ad352b910b5a768231a9c064747ebb8fb1dda32c0
+- id: bmu.chapel.occupied
+  kind: narration
+  text: Candles burn along the altar steps of a small chapel. Behind the altar, a slab cut with elven
+    script seals a stair going down. Three people in dark coats are working at it with chisels. One of
+    them turns.
+  context: Chapel while encounter.bmu.loyalists is unresolved. Followed by bmu.sefton.first.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: f8bce5e198d704daf8e5e6e5c2f4696003b78da5aae1c2d14f35b59ea990f01a
+- id: bmu.chapel.after_departed
+  kind: narration
+  text: Candles still burn along the altar steps. The ward-stone behind the altar is scored with chisel
+    marks but unbroken. The crawlway the loyalists left by is filled with fresh rubble.
+  context: Chapel after the loyalists departed peacefully. The sealed stair and crawlway cannot be entered.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 9b06f6bbfda097cf64e7dea053171cde9cb126384b94e82951ab2d09c7283f34
+- id: bmu.chapel.after_combat
+  kind: narration
+  text: Candles still burn along the altar steps. The ward-stone behind the altar is scored with chisel
+    marks but unbroken. The loyalists' crawlway opens in the side wall; a few yards in, its roof has come
+    down.
+  context: Chapel after the loyalist fight is resolved. Per-actor outcomes are reported by the engine,
+    not here. The sealed stair and crawlway cannot be entered.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: f16d573d1103cb37b3a9386c4079cb233f704b449c43539d0ef369318f2a9858
+- id: bmu.mara.recommendation
+  kind: dialogue
+  text: Your report was honest about what you saw and what you didn't. That is what the castle's warden
+    asks for. Here is a letter from the temple. Take it to the inner gate.
+  context: Temple, survey full or partial, on committing the recommendation request. Once only.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: c37f692601d78f5ffd89c1dc36e53381bd1c518fbdda3e7e4bdb1a0dc220a09c
+  speaker: actor.bm.mara
+  delivery:
+    intention: Hand over the recommendation and say where it goes.
+    emotion: approving
+    intensity: restrained
+    direction: Matter-of-fact; the approval is in the facts, not the tone.
+    addressee: The party.
+- id: bmu.mara.no_recommendation
+  kind: dialogue
+  text: The warden takes our word only for people whose work we have seen. I can't write that for you.
+  context: Temple, survey refused or abandoned, when asking about further work. No state change; repeatable.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 8cbff7203b31e853d062ef6e0eeaa21df4ce3bc12c3c138cb4263bf8c0586d8e
+  speaker: actor.bm.mara
+  delivery:
+    intention: Decline plainly without reproach.
+    emotion: neutral
+    intensity: restrained
+    direction: Firm but not unkind; no hint of another route.
+    addressee: The party.
+- id: bmu.mara.potions
+  kind: dialogue
+  text: The elves pay part of the cost for anyone working below the castle. Forty gold a potion. Buy what
+    you need; I would rather sell them than bury anyone.
+  context: Temple after admission; first potion purchase or first time the service is offered.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: e540c7b83b8cd50b0f6985033a57b726d129a376511b8f5c518ebc0796eb284d
+  speaker: actor.bm.mara
+  delivery:
+    intention: Explain the arranged price.
+    emotion: neutral
+    intensity: restrained
+    direction: Practical; the last clause is dry, not grim.
+    addressee: The party.
+- id: bmu.ilvaren.no_letter
+  kind: dialogue
+  text: The levels below are closed. We admit those the Temple of Thor will vouch for, and no one else.
+    Bring a letter from the temple and we can talk.
+  context: Gate without fact.bm.temple_recommendation. Repeatable. Does not mention the Rangers route,
+    which is not playable.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: db67f6a187207315e8e11ee41c41e8bab5daf5ef29907391fa382ddf43ab71a1
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Refuse entry and state the condition.
+    emotion: neutral
+    intensity: restrained
+    direction: Courteous and final.
+    addressee: The party.
+- id: bmu.ilvaren.offer
+  kind: dialogue
+  text: 'Mara Venn vouches for you. Beneath the east wing is a level no one has charted since Atacyl''s
+    time: six rooms, by the old plans. Chart them and tell me what still moves there. Sixty gold for all
+    six, twenty for part. And anything in Atacyl''s hand comes to me. I pay twenty-five for it.'
+  context: Gate with the recommendation while the chart commission is offered. States both rewards and
+    the papers rule before commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 5832bfea86b70f13e96f3fecc1cb3d473361cf62c964ba1ec7c620fc070fb0ac
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Offer the commission and its one condition.
+    emotion: neutral
+    intensity: moderate
+    direction: Terms in order; slight weight on the condition about Atacyl.
+    addressee: The party.
+- id: bmu.ilvaren.warning_novice
+  kind: dialogue
+  text: Some of you are new to this work. The last party who went down came back carrying one of their
+    own. Go slowly, and come back up to rest.
+  context: Shown before bmu.ilvaren.accepted when any living hero is below level 2. Advice only; no refusal.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: c4575558d28cdac8a41324d00658ffc88ca030df2f62e94e59a102316c50bafd
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Warn inexperienced heroes.
+    emotion: concerned
+    intensity: moderate
+    direction: Direct, not condescending.
+    addressee: The party.
+- id: bmu.ilvaren.accepted
+  kind: dialogue
+  text: Then the stair is yours. My sentries hold the top of it; if you need to rest, rest there. Nothing
+    has come up those steps in years.
+  context: On accepting the commission. Admission set; papers request active. The last sentence is her
+    belief about the stair, later complicated by the loyalists' crawlway.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: d3c687be15a9720a2a2ad68b0be94ad9f4298a564017ea37aa4f47ce508b2713
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Grant access and point to the rest point.
+    emotion: neutral
+    intensity: restrained
+    direction: Brief; the reassurance is sincere.
+    addressee: The party.
+- id: bmu.ilvaren.full
+  kind: dialogue
+  text: All six rooms, and what was in them. That is more than we have had from anyone in years. Sixty
+    gold, as agreed.
+  context: Full chart settlement only, after payment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 021761c8f1eab722c5a68b150f94cc344f95e6042d707db22afc7fb37fdd831d
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Accept the full chart and pay.
+    emotion: satisfied
+    intensity: restrained
+    direction: Understated respect.
+    addressee: The party.
+- id: bmu.ilvaren.partial
+  kind: dialogue
+  text: Part of a chart is still a chart. Twenty gold, as agreed. The stair stays open to you, but this
+    commission is settled.
+  context: Partial chart settlement only, after payment. Terminal; revisits remain allowed.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 6e9a02c75b272a1ec6419cce8ff4ebe2da9f9d9c34576722e7f69835c01fb0a1
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Accept a partial chart and close the commission.
+    emotion: neutral
+    intensity: restrained
+    direction: Fair and final.
+    addressee: The party.
+- id: bmu.ilvaren.abandoned
+  kind: dialogue
+  text: Then the commission is ended. You owe me nothing, and I owe you nothing.
+  context: Abandon with zero observations, after confirmation. Admission remains.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: b5c1186cfc0dc438bb879b6d0accd630ba8e4120863ec04beebaec3723819824
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Close the commission without payment.
+    emotion: neutral
+    intensity: restrained
+    direction: Neutral, no reproach.
+    addressee: The party.
+- id: bmu.ilvaren.breach
+  kind: dialogue
+  text: Loyalists inside the wall, and a crawlway we never knew of. That changes how we watch this castle.
+    I am glad it was you who found it.
+  context: Added after the full or partial settlement line when observation.bmu.chapel is recorded, whichever
+    way the loyalists were resolved.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 1f41a3d9ed2e9aba1ddd03e87ce0685d0bd2ec6ab9a62301f472d0fb5ef54747
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Acknowledge the breach.
+    emotion: grave
+    intensity: moderate
+    direction: Quiet; the concern is for the castle, not the party.
+    addressee: The party.
+- id: bmu.ilvaren.papers
+  kind: dialogue
+  text: Atacyl's cipher. We have seen it before, on a few scraps, never this much. Twenty-five, as I said,
+    and my thanks.
+  context: On delivering the papers, after payment. Independent of chart status. Does not decipher them.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 19cd8a225029956b907e655fd1121f7e7c6720ed33b231e23d02ff3b8d13fe00
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Receive the papers and pay.
+    emotion: intent
+    intensity: moderate
+    direction: A flicker of interest under the formality.
+    addressee: The party.
+- id: bmu.ilvaren.repeat
+  kind: dialogue
+  text: Your commission is settled. The stair is still open to you, if you have reason to go down.
+  context: Gate conversations after the chart is full, partial or abandoned.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: bae76d708f9d2a312771f57513bdc3e2625becc6e6dea8d7bd8ba9842a9d5bd4
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Acknowledge a settled commission.
+    emotion: neutral
+    intensity: restrained
+    direction: Courteous; nothing new to offer.
+    addressee: The party.
+- id: bmu.wenna.welcome
+  kind: dialogue
+  text: Dax Brothers. The brothers are long gone; I'm one of the cousins. Everything here costs a fifth
+    more than a market stall, and it's worth it.
+  context: Dax arrival conversation, every visit.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: f26672561edfa392c4296e835093eb765b25c68ba2cbcbf7165a3fbc7608b0c4
+  speaker: actor.bmu.wenna
+  delivery:
+    intention: Greet a customer and set expectations on price.
+    emotion: cheerful
+    intensity: moderate
+    direction: Quick and proud.
+    addressee: The party.
+- id: bmu.wenna.quality
+  kind: dialogue
+  text: Our blades are balanced and our tools are true; you'll notice it in every swing and every lock.
+    Armor is armor, though. Ours fits well, but it won't stop anything a plain coat wouldn't.
+  context: 'Explains Dax quality: +1 to attack rolls with weapons and to ability checks with tools; no
+    bonus for armor, shields or gear.'
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 57377f8963bd913f761dd5c3fe3bea1ac54ea3d366feb763ade8c07b06e079e6
+  speaker: actor.bmu.wenna
+  delivery:
+    intention: Explain what the quality does and does not do.
+    emotion: confident
+    intensity: moderate
+    direction: Salesmanship, but honest about the limits.
+    addressee: The party.
+- id: bmu.wenna.buyback
+  kind: dialogue
+  text: I'll buy honest gear at half its usual market price. Not quest goods, not anything you're still
+    wearing, and nothing magic. Potions are the temple's business.
+  context: 'Explains selling: half SRD cost rounded down; excludes quest items, equipped items and magic
+    items.'
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: d7ee9263f51736b05284f5db6996714c828fc015b181b15ab53d0820cc1b6cb0
+  speaker: actor.bmu.wenna
+  delivery:
+    intention: State the terms for buying from the party.
+    emotion: neutral
+    intensity: moderate
+    direction: Businesslike.
+    addressee: The party.
+- id: bmu.sefton.first
+  kind: dialogue
+  text: You're not the warden's sentries. Good; then this isn't your quarrel. We came in the way we'll
+    go out, and we've taken nothing of yours. Let us leave, and you won't see us down here again.
+  context: 'Chapel while the loyalists are unresolved, after bmu.chapel.occupied. Choices: let them leave,
+    attack (confirmed), withdraw.'
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 3de33ffdd7a7fb467b430430c317b7f37c8f9a9db5e4c7706fe79d59ad4911f5
+  speaker: actor.bmu.sefton
+  delivery:
+    intention: Negotiate an exit without a fight.
+    emotion: wary
+    intensity: moderate
+    direction: Reasonable on the surface; he is sizing the party up.
+    addressee: The party.
+- id: bmu.sefton.departing
+  kind: dialogue
+  text: Sensible. Tell the elves what you like. Atacyl's council kept this town fed and safe, whatever
+    the elves say now.
+  context: Once, when the party lets the loyalists leave. His belief, not a fact; never implies Atacyl
+    is alive.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 4b7fc67439178b3e8221b526551f6e3be7df05a364ecd87a778126550595292f
+  speaker: actor.bmu.sefton
+  delivery:
+    intention: Leave with a last conviction.
+    emotion: defiant
+    intensity: restrained
+    direction: Calm certainty over his shoulder.
+    addressee: The party.
+- id: bmu.document.recommendation
+  kind: document
+  text: To the warden of the inner gate. The bearers carried out a survey for this temple and reported
+    honestly, including what they could not confirm. I recommend them for work below the castle. Mara
+    Venn, for the Temple of Thor.
+  context: Readable after the recommendation request. Knowledge only; not an inventory item. Valid for
+    full and partial survey reports.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: d80d9991a1b10f638b74bb745d03fc45204a590518f99ad9d9884a027f42e6ad
+- id: bmu.warning.attack_ossuary
+  kind: message
+  text: Attack the guards in the ossuary? Four skeletons and two zombies will fight. You can still go
+    back up the stair instead.
+  context: Pre-combat confirmation while encounter.bmu.ossuary is unresolved.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 4b89e816248a1625c09cbc93d59104ace9cb6fbdc790696a066ea690a44b90d8
+- id: bmu.warning.attack_pens
+  kind: message
+  text: Attack the ghouls in the holding pens? You can still leave the room instead.
+  context: Pre-combat confirmation while encounter.bmu.pens is unresolved.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: c144bbc032cc91ea32a645d5d1dda1929407e5de67b5c87655deb43bd0c0aad4
+- id: bmu.warning.attack_loyalists
+  kind: message
+  text: Attack Sefton Hale and the two loyalists? Until you confirm, you can still let them leave.
+  context: Pre-combat confirmation while encounter.bmu.loyalists is unresolved.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: fda3323adb949000ac143c20c5ff8e8d0a4660b2bbc9c0151a4e9ea388314d7a
+- id: bmu.warning.statue_cross
+  kind: message
+  text: The pressure plate in this passage is still armed. Crossing will set off the statue's fire.
+  context: Shown before the gallery-study crossing only when the plate has been found and the trap is
+    armed.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: a984d437d62120965ef1a43f39b26d2eca55fa9a06bbd699a30df3f74df17704
+- id: bmu.warning.force_box
+  kind: message
+  text: Forcing the strongbox open takes ten minutes and makes a lot of noise. The ghouls in the holding
+    pens will hear it and come.
+  context: Shown before forcing only when encounter.bmu.pens is unresolved; confirmation starts that fight
+    in the study.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 26d6d250ae6178b5aa7ad0867e5cba06dc79e97ea5ed8682ebfec61f1e16bf60
+- id: bmu.warning.partial
+  kind: message
+  text: File a partial chart? The warden pays twenty gold, and the commission cannot be reopened or paid
+    again.
+  context: Confirmation for the partial report with one to five rooms charted.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: c43f087d8601e38b5e2805834b48632957f0c7bb70e3f75120c4be79767c7881
+- id: bmu.warning.abandon
+  kind: message
+  text: Abandon the commission? Nothing is paid, and it cannot be taken up again.
+  context: Confirmation for abandoning with zero rooms charted.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 06e26bf915d525dd403e19fa11d5fb613731cf455894373f47caa5021aa62b78
+- id: bmu.warning.accept_defeat
+  kind: message
+  text: Accept defeat? This fight ends as a loss, and the party returns to where it stood before the fight
+    began. Everything since then is undone.
+  context: Blackmarsh campaign combat only, when no party member has HP above 0. Uses existing precombat
+    recovery; no death-rule change.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: cb77802c079a63a1ae40fe9b9163a8c426f2df11191cbe6d3bda541012314de1
+- id: bmu.search.nothing
+  kind: message
+  text: Nothing out of place turns up, though the scorch marks are still there.
+  context: Gallery search with no total of 10 or higher. Search can be repeated.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 74b2f117911b68b6747505c658911c14fb7c49cb1f95c234527ac511fd7ce45a
+- id: bmu.search.glyph
+  kind: message
+  text: A tiny glyph is cut into the statue's raised palm, too neat to be decoration.
+  context: Gallery search with a best total of 10 or higher; glyph found. Enables defacing.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: b0a0092008bb85c2ffd863bc9c0fc8c968b43dd7afd9ae54962e16a046ea09fe
+- id: bmu.search.plate
+  kind: message
+  text: One flagstone in the passage sits a finger's width higher than the rest. It would give under a
+    boot.
+  context: Gallery search with a best total of 15 or higher; plate found. Shown after bmu.search.glyph.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 177462dd9353027320d24d04000a963b1af3127252e381c53fa1c6f9aa25c6fa
+- id: bmu.statue.fires
+  kind: message
+  text: Flame pours from the statue's open hand across the passage.
+  context: Each crossing while armed, before the engine reports saves and damage.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: c6958061ceee3fe5bd96a6b86031df3e0f973bfc9d551d1f87f982dda7c7751e
+- id: bmu.statue.defaced
+  kind: message
+  text: The glyph is scratched through. The statue's hand is only stone now.
+  context: After defacing the glyph; trap permanently disarmed.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 81e17edf3c62ccf76690196bef6a2bf5d4056c73cfa64d33d68b78d2e586e231
+- id: bmu.statue.wedged
+  kind: message
+  text: An iron spike holds the flagstone fast. It no longer moves under weight.
+  context: After wedging the plate with one spike; trap permanently disarmed.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: b460ecaf130583a759ac56f580d958d585c6f4dc73f5be8e8ecec77102bf1e67
+- id: bmu.box.search_nothing
+  kind: message
+  text: The strongbox looks like any old iron box with a stiff lock.
+  context: Strongbox search with no success. Search can be repeated.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 9019f81a73500376f237e72fc442eae599a8d957ce0a992f24375d1a31a1ffe1
+- id: bmu.box.needle_found
+  kind: message
+  text: A fine needle point sits inside the keyhole, set to spring if the lock is turned without its key.
+  context: Strongbox search success; needle found. Enables disarming.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 854b0fb1090332e9238f07703bc4f33c7658b1bf012aac8138aad466c921e0a4
+- id: bmu.box.needle_disarmed
+  kind: message
+  text: The needle snaps free of its spring and drops out, harmless.
+  context: Successful needle disarm.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 4c7f8faaa8ae075ea6e373005e8895f252aa9ceef03bb867d7212746e309c76d
+- id: bmu.box.needle_triggered
+  kind: message
+  text: A needle springs from the lock and stabs the hand at the keyhole.
+  context: Needle triggers on a failed disarm or on picking while armed, before the engine reports the
+    save.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 5ff665b4d3f1a420fc5e00da61ff70ef909eaaa7f0a7ef935c9be5d2417c4e86
+- id: bmu.box.picked
+  kind: message
+  text: The lock turns, and the lid lifts.
+  context: Successful lock pick.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 1929458cce157ad6bb16b07b9def068eb9e4f115f9a748024274ec63e361c22e
+- id: bmu.box.pick_failed
+  kind: message
+  text: The lock holds.
+  context: Failed lock pick; retry allowed.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: fb4ae7d92016cf6211c354643cd44c7a79cc8a40efb05907d377c231331a1346
+- id: bmu.box.forced
+  kind: message
+  text: After ten minutes of prying and hammering, the lid bends back from its hinges.
+  context: Forcing committed. If the pens fight was unresolved, deployment follows this message.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: bbd5291acc2cd9d5feee67e5725139d2ef2bb9bcfcc69d87c27a4ed5fbcaca69
+- id: bmu.box.contents
+  kind: message
+  text: 'Inside lie forty gold pieces and a stoppered vial of red liquid: a Potion of Healing.'
+  context: First opening of the strongbox by any route. Collection follows the normal loot controls.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 92a8930602f2492993d9a9feabb2d7f1f1c8e25d6f48085020d203829ea3f52d
+- id: bmu.papers.found
+  kind: message
+  text: A bundle of papers lies on the desk, tied with cord. The writing is dense and careful, in a cipher
+    none of you can read. They are the only writing in the room.
+  context: Study with light while the papers are uncollected. Does not name Atacyl as the author.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 14e2f61178b6895f8ccb82b9a48e6b84e7024474c5527c77092e93a47ceb7f8e
+- id: bmu.cache.found
+  kind: message
+  text: Under the collapsed cage, someone has hidden a bundle wrapped in oilcloth.
+  context: Pens cache discovered by a successful Perception roll. Does not imply collection.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: b28b54c33fbbdb71b99c5f4c223b992a2227597f7abb34b9d2d8ae209cd96176
+- id: bmu.observation.stair
+  kind: message
+  text: 'Charted: the warded stair. Lit, guarded, and the only way in that the elves know of.'
+  context: After charting the stair.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 2cdf0b2c885ac098c4410fdd6192b3fd1f364ca738f3a56e978a302fcda34193
+- id: bmu.observation.ossuary
+  kind: message
+  text: 'Charted: the ossuary hall. Its guards are destroyed, and three doorways lead on.'
+  context: After charting the ossuary; requires the encounter resolved.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 07f81d1f8e8054b7e7fe422ea041710e826f85581158633c73e8c790925d05db
+- id: bmu.observation.gallery
+  kind: message
+  text: 'Charted: the gallery, with its robed statue and the scorched floor in front of it.'
+  context: After charting the gallery with light; does not reveal the trap.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 1a124e661fce0d960077c94c2e5962ef01f406db0137100daac9f212e6801924
+- id: bmu.observation.study
+  kind: message
+  text: 'Charted: the study, with its desk and iron strongbox.'
+  context: After charting the study with light.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 99faaf83eaa2c5dfcec42d7c932f8c926b31da99a9e5b8e2137424523156e187
+- id: bmu.observation.pens
+  kind: message
+  text: 'Charted: the holding pens. Whatever was kept there is gone or dead.'
+  context: After charting the pens; requires the encounter resolved.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 461f61045c735b7b0913fcd8106058a8f9eeb0b6b36528e96a3e3f0a598c09ed
+- id: bmu.observation.chapel
+  kind: message
+  text: 'Charted: the chapel, and the sealed stair behind its altar. The seal holds.'
+  context: After charting the chapel; requires the loyalists resolved.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: b7aa193d9673daf3bdae7b2c5f29d9e50f068d081d7351f5d90dd75b0b5b17b0
+- id: bmu.ending.full
+  kind: ending
+  text: The first level beneath Blackmarsh Castle is charted, room by room, and the warden's ledger holds
+    what the elves have not known for a century. The chart commission is closed. Behind the chapel's seal,
+    the stair still leads down.
+  context: Full chart settlement only. Not the campaign ending; papers request keeps its own terms.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: c5887c930c36bedabc8f98363677d4d7ed450209a6d33bcb9805be2ec6deb9e8
+- id: bmu.ending.partial
+  kind: ending
+  text: Part of the first level beneath the castle is charted. The warden has paid for what you saw; the
+    rest stays unrecorded under this commission. The stair remains open to you.
+  context: Partial chart settlement only.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 4cf9517c4d1354337a1c24ceca15c7951613d421abde52e4449e8fb19e1a0bd6
+- id: bmu.ending.abandoned
+  kind: ending
+  text: 'The commission ends without a chart. The stair beneath the east wing stays as it was: guarded
+    from above, unknown below.'
+  context: Abandon with zero observations only.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: ea259774c92d6cbac9c950782ef24f720f4c90d8c7bc48f9fe7bd62640022f9d
+- id: bmu.name.gate
+  kind: label
+  text: Castle gate
+  context: Stable display text for loc.bmu.gate. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 945e2d12e918afdbf0f8680b528d29e176856fedf5cf99327969a470b1f25726
+- id: bmu.name.dax
+  kind: label
+  text: Dax Brothers Outfitters
+  context: Stable display text for loc.bmu.dax. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 58f230f103b337291490b5dd6d1eee67db8f4985e1d8b10603f221201e08aabe
+- id: bmu.name.stair
+  kind: label
+  text: Warded stair
+  context: Stable display text for loc.bmu.stair. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: caafc0ad45ad9228d9c951572ffa67d6a9e2049d6eefba772dce3a162c0f76c1
+- id: bmu.name.ossuary
+  kind: label
+  text: Ossuary hall
+  context: Stable display text for loc.bmu.ossuary. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: fc8e78df14978e1a1c7e7c6edd87d77a80f7447fbc7b7bea75f14fa44024b2c8
+- id: bmu.name.gallery
+  kind: label
+  text: Gallery
+  context: Stable display text for loc.bmu.gallery. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: a5a8724ea2efc6c306e7af302777030d33622111173ca6b67bd7692fab9a8d6c
+- id: bmu.name.study
+  kind: label
+  text: Study
+  context: Stable display text for loc.bmu.study. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 4abced189b75757fbb8209549d9ccc9636db97b4202aa9960c6a8f9cecb6fe97
+- id: bmu.name.pens
+  kind: label
+  text: Holding pens
+  context: Stable display text for loc.bmu.pens. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 7598a3d7fd6ea4753be3af61578093e2ce3f3e829d1fc2979c9dd4db1985be2a
+- id: bmu.name.chapel
+  kind: label
+  text: Chapel
+  context: Stable display text for loc.bmu.chapel. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 97c6453f329025c8d54f7951eb39fa3c324a9913af439a783dfed7cc9bfc3862
+- id: bmu.name.undercastle_site
+  kind: label
+  text: Beneath Blackmarsh Castle
+  context: Stable display text for site.bm.undercastle. Backend eligibility, costs and transitions are
+    defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: ecbbc286a608fb312a701585d90a344ab1f85e045f59c8060ef37df4e0e20b97
+- id: bmu.name.ilvaren
+  kind: label
+  text: Warden Ilvaren Sael
+  context: Stable display text for actor.bmu.ilvaren. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: e1636aec3ce806035ac928cd4124cbe61d3f20c75b51404bacc3a2d6de978ad5
+- id: bmu.name.wenna
+  kind: label
+  text: Wenna Dax
+  context: Stable display text for actor.bmu.wenna. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: afd3d4dcf78dd6fec61b18753798f2db73ba190b8f23cbea86a476c6d77edf5a
+- id: bmu.name.sefton
+  kind: label
+  text: Sefton Hale
+  context: Stable display text for actor.bmu.sefton. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 3c018d5014d387b3b4a98b513af121a65d8b28b82e3d68e591c342a642c102dc
+- id: bmu.name.loyalist
+  kind: label
+  text: Loyalist
+  context: Stable display text for actor.bmu.loyalist_1 and actor.bmu.loyalist_2. Backend eligibility,
+    costs and transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation,
+    not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 917a9b720811faf415047eed21d1a1dc779b72aac11ddc8d3bc81a1b2c7b3d41
+- id: bmu.name.papers
+  kind: label
+  text: Ciphered papers
+  context: Stable display text for item.bmu.papers. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: e81e7e30482514b98c4c6d7e64e29a626ca90df67d4a0993c1adaf2427c8e9fc
+- id: bmu.name.recommendation
+  kind: label
+  text: Temple recommendation
+  context: Stable display text for document.bmu.recommendation. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 964a91acbd6a8ad41d6f5139589a1e1e33646edd6f92c27ea13e1b6901136478
+- id: bmu.name.strongbox
+  kind: label
+  text: Iron strongbox
+  context: Stable display text for container.bmu.strongbox. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 0225d3b8df696af77f294edbcc70534d154d996955ff58f8ca31448e055d12c2
+- id: bmu.name.statue
+  kind: label
+  text: Robed statue
+  context: Stable display text for trap.bmu.statue. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 826de55eae444a3c9f8c1de8b4d60896418c6956ff4e9a7b993d77ea1e1632aa
+- id: bmu.name.torch_pack
+  kind: label
+  text: Torches (pack of 5)
+  context: Stable display text for shop stock item. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 5165df38b0d917fc22eb49907e34ec2c6c53fe09d942a10279650f24c8dc4955
+- id: bmu.name.iron_spikes
+  kind: label
+  text: Iron Spikes (bundle of 10)
+  context: Stable display text for shop stock item. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: da630c7147f99e50b80f6a427e6c14cfa9a2edb7f3b614201bf685853e7b108a
+- id: bmu.label.dax_quality
+  kind: label
+  text: Dax quality (+1)
+  context: Stable display text for item property shown on Dax weapons and tools. Backend eligibility,
+    costs and transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation,
+    not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: e9ac554543c3fc5f0be3b126efa58a253591059ac92316f01d68c10763f289e3
+- id: bmu.quest.chart
+  kind: label
+  text: Chart the level beneath the castle
+  context: Stable display text for quest.bmu.chart. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 907a7e55eccee5a36f16eafd42b23388b49a1f2d5e9c556b66bf0ab66d69e9f1
+- id: bmu.quest.papers
+  kind: label
+  text: Atacyl's writings for the warden
+  context: Stable display text for quest.bmu.papers. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 6cafcbf0f41f2d7f177174fbd6fe83555de960cf8794a65d717285657f7527b9
+- id: bmu.objective.chart
+  kind: label
+  text: Chart the six rooms of the first level and report to Warden Ilvaren Sael at the castle gate.
+  context: Stable display text for quest.bmu.chart objective while active. Backend eligibility, costs
+    and transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not
+    immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: ecffe7d6c75cc13cf38d16e09f54b74a2a1c52d5e7f0206446d95d5315592d01
+- id: bmu.objective.papers
+  kind: label
+  text: Bring any of Atacyl's writings found below to the warden.
+  context: Stable display text for quest.bmu.papers objective while active. Backend eligibility, costs
+    and transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not
+    immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 8a58f5d6e510600623ebda81b47704489e517f371fc68bd5da702c39bffaca5d
+- id: bmu.choice.request_recommendation
+  kind: label
+  text: Ask Mara for a recommendation to the castle
+  context: Stable display text for action.bmu.request_recommendation. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 1d4e891ae9eb9646dae4de779fff7c5191af6f7db8c90ee91c0ea12e7d935030
+- id: bmu.choice.ask_further_work
+  kind: label
+  text: Ask about further work
+  context: Stable display text for temple, survey refused or abandoned. Backend eligibility, costs and
+    transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate
+    commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 0d73c252eb3dabeff64035c10bb962744c88e33987ed8e687b88489e1967051a
+- id: bmu.choice.buy_potion
+  kind: label
+  text: Buy a Potion of Healing (40 gp)
+  context: Stable display text for service.bmu.potions. Backend eligibility, costs and transitions are
+    defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 4c31cb99c08e7d59b3142fa50fc6c5b098eef2df4d63944080de612216801bf2
+- id: bmu.choice.ask_quality
+  kind: label
+  text: Ask about Dax quality
+  context: Stable display text for Dax conversation. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 0d8b2d02aba6554184a30c70702160973de05289851aceddf74e3a045e5ce86e
+- id: bmu.choice.ask_buyback
+  kind: label
+  text: Ask about selling gear
+  context: Stable display text for Dax conversation. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 9756a1e92216c81c0661d509325ac394b78fd09dfa25a69a05b724e842e48761
+- id: bmu.choice.buy
+  kind: label
+  text: Buy
+  context: Stable display text for Dax buy list. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: b0d4d37d191e8834b706eff637fd99180f2897255fe266294520753e2ca1995c
+- id: bmu.choice.sell
+  kind: label
+  text: Sell
+  context: Stable display text for Dax sell list. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: dcbdfc4a91b95d3eecc7959d993022f46fa435cb6bed929ebe4dd7d686bbc570
+- id: bmu.choice.accept_commission
+  kind: label
+  text: Accept the charting commission
+  context: Stable display text for gate, chart offered. Backend eligibility, costs and transitions are
+    defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: a2034b42714d1ffa545f0797c3692be0f710ef51e0458ee4ab50f60d16ec4185
+- id: bmu.choice.leave
+  kind: label
+  text: Leave
+  context: Stable display text for any undercastle-package conversation; no state change. Backend eligibility,
+    costs and transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation,
+    not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: bb0a3126d2dc957c2714ecf080333bb18f06fcab0be7bf72eb62f6e129037ec3
+- id: bmu.choice.descend
+  kind: label
+  text: Go down the stair
+  context: Stable display text for gate to stair, after admission. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: bd75c628d98a90c1eccbb99ec22a19ace101016741d64e729aee271f55c2b4d6
+- id: bmu.choice.chart
+  kind: label
+  text: Chart this room
+  context: Stable display text for room charting action; one minute the first time. Backend eligibility,
+    costs and transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation,
+    not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 7c8f11546d9cd397be8196dea07b830b620ee0a921d34a61f5e89bf161b16020
+- id: bmu.choice.attack_ossuary
+  kind: label
+  text: Attack the guards…
+  context: Stable display text for opens bmu.warning.attack_ossuary. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 06f555147867d27d6ef7930401f101edf6b65c051d8303c802cebb39980e7279
+- id: bmu.choice.attack_pens
+  kind: label
+  text: Attack the ghouls…
+  context: Stable display text for opens bmu.warning.attack_pens. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 5e76c88f5d778c5e85347465b5fcdb04d67d7b498522ad9349a8d640cd776c30
+- id: bmu.choice.attack_loyalists
+  kind: label
+  text: Attack the loyalists…
+  context: Stable display text for opens bmu.warning.attack_loyalists. Backend eligibility, costs and
+    transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate
+    commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 3129f51b71c902cbf3ef6ac175a4eccd9b44d019fbb8f9ca936a59d1aba38068
+- id: bmu.choice.let_leave
+  kind: label
+  text: Let them leave
+  context: Stable display text for resolves encounter.bmu.loyalists as departed. Backend eligibility,
+    costs and transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation,
+    not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: f262441097f17ed94a5c263036083d6a02cb9947312d4b6cbd5aaca0c22e7f15
+- id: bmu.choice.withdraw
+  kind: label
+  text: Withdraw
+  context: Stable display text for leave the room before any fight; no state change. Backend eligibility,
+    costs and transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation,
+    not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 30c4cd5d100b330f39361d4d62f96f7f703d678dd85fbda9ff2e25c6827e0c4b
+- id: bmu.choice.search_gallery
+  kind: label
+  text: Search the gallery (1 minute)
+  context: Stable display text for trap.bmu.statue search. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: b4e6a2a467dde71e523e4d8f058434bed2212c8adab129d143a3ba6e3c5d33a3
+- id: bmu.choice.deface
+  kind: label
+  text: Deface the glyph (1 minute)
+  context: Stable display text for trap.bmu.statue disarm, glyph found. Backend eligibility, costs and
+    transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate
+    commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: d67e50916a6cdb0c90015987568420cb2500474b8fba82b2a865164439dd5c54
+- id: bmu.choice.wedge
+  kind: label
+  text: Wedge the plate with an iron spike (1 minute)
+  context: Stable display text for trap.bmu.statue disarm, plate found. Backend eligibility, costs and
+    transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate
+    commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 07a7f1e5780635e6389402715275a9f01ddd170b6d1e32ca5f74ebebb0d84e81
+- id: bmu.choice.search_box
+  kind: label
+  text: Search the strongbox (1 minute)
+  context: Stable display text for trap.bmu.needle search. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 8711ab82313a62c8bf62ae4dd549183b957f923325e1781e36b77182a96d019d
+- id: bmu.choice.disarm_needle
+  kind: label
+  text: Disarm the needle (1 minute, Thieves' Tools)
+  context: Stable display text for trap.bmu.needle disarm. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: a335c0ce4cedc7981ee28bb1126b3d124a548cdd4cb1a147737a53277792c7c7
+- id: bmu.choice.pick_lock
+  kind: label
+  text: Pick the lock (1 minute, Thieves' Tools)
+  context: Stable display text for container.bmu.strongbox pick. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: deb576385d3fba31d9cb6bea47173a119d004bc26b58f0f8d5c3dd9f0daa3f7b
+- id: bmu.choice.force_box
+  kind: label
+  text: Force the strongbox open (10 minutes)…
+  context: Stable display text for container.bmu.strongbox force; ellipsis only when a noise warning follows.
+    Backend eligibility, costs and transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads
+    to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 0ece9b030f0064303c2d1e9a5bf4293d9e09ffd97ecd4c71f936145d3f13394e
+- id: bmu.choice.take_papers
+  kind: label
+  text: Take the papers
+  context: Stable display text for item.bmu.papers pickup. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 3eec648ef2276615be080230c6fed6bf9bfd681bdd74de509142fa116296502a
+- id: bmu.choice.report_full
+  kind: label
+  text: File the full chart
+  context: Stable display text for chart full report. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 41ef20b5c3539cfea900deb49b4f3b727bcdff954587eb5c134177251b277215
+- id: bmu.choice.report_partial
+  kind: label
+  text: File a partial chart…
+  context: Stable display text for chart partial report; confirmation follows. Backend eligibility, costs
+    and transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not
+    immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 0a78fe7d0c04f908fbc342b988c3e998f1275da534f3e53a0644cccf668e529a
+- id: bmu.choice.abandon
+  kind: label
+  text: Abandon the commission…
+  context: Stable display text for chart abandon; confirmation follows. Backend eligibility, costs and
+    transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate
+    commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 79a56a2cbb4199136808e7cda80ea70149f29e3e6d7d18d50a9ebf7c810496c1
+- id: bmu.choice.deliver_papers
+  kind: label
+  text: Hand over the papers
+  context: Stable display text for papers delivery. Backend eligibility, costs and transitions are defined
+    in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: bf4748dbdea49ff68cdb75e1f71384e9a6f4818582ff3e67ba8b6d9049f51a12
+- id: bmu.choice.read_recommendation
+  kind: label
+  text: Read the recommendation
+  context: Stable display text for document.bmu.recommendation. Backend eligibility, costs and transitions
+    are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation, not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: e2d8b00650843d271b4e5e2f3cef4729c54b0d1e6a061f676f57c2dc2e8ad8c4
+- id: bmu.choice.accept_defeat
+  kind: label
+  text: Accept defeat…
+  context: Stable display text for combat menu, all heroes at 0 HP; confirmation follows. Backend eligibility,
+    costs and transitions are defined in UNDERCASTLE_CONTRACTS.md. An ellipsis leads to a confirmation,
+    not immediate commitment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE.md v1; UNDERCASTLE_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle.md
+    digest: 4121b469a22d98b03956ea0321992def6030b0170cc4a575acc19ccd968830b7

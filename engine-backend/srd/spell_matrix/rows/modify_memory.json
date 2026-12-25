@@ -1,0 +1,56 @@
+{
+ "id": "modify_memory",
+ "status": "implemented",
+ "owner": "TKT-89",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:modify_memory"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.modify_memory:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "modify_memory",
+  "asset": "assets/sprites/abilities/icons/modify_memory.png"
+ },
+ "persistence": {
+  "kind": "permanent_record",
+  "note": "Completed per-target memory overlays persist in session.equipment_state['modify_memory'] across WorldSnapshot reload without altering immutable historical events; restored by Remove Curse or Greater Restoration."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_modify_memory.py::test_auto_discovery_spec_rank_windows_and_matrix_structure",
+   "tests/test_c5_modify_memory.py::test_live_combat_cast_advantage_when_fighting_interruption_and_completed_narration",
+   "tests/test_c5_modify_memory.py::test_event_window_by_rank_illogical_dismissal_and_language_barrier",
+   "tests/test_c5_modify_memory.py::test_world_session_menu_reload_later_interaction_and_restoration_without_altering_history",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_modify_memory.py::test_world_session_menu_reload_later_interaction_and_restoration_without_altering_history",
+  "playwright": "docs/visual/l5-spells/modify_memory_prompt.png and modify_memory.png (in combat); modify_memory_exploration_prompt.png and modify_memory_exploration.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "open_ended_command",
+   "persistent_world_change"
+  ],
+  "note": "Authored backend memory-event preset menu (A2) with reload-safe per-target memory overlays separate from immutable historical events (A1).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

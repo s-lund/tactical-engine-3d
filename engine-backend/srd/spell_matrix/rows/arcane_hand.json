@@ -1,0 +1,58 @@
+{
+ "id": "arcane_hand",
+ "status": "implemented",
+ "owner": "TKT-80",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:arcane_hand",
+    "registry:c5_l4_l6:arcane_hand_command"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat-scoped 1-minute Concentration Force hand. Confirmed at the level 5 closeout (TKT-115)."
+  }
+ },
+ "presentation": {
+  "icon": "arcane_hand",
+  "asset": "assets/sprites/abilities/icons/arcane_hand.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Concentration up to 1 minute (10 rounds); Large Force hand object (AC 20, HP = caster HP max) with Bonus Action commands; cleaned up on destruction or Concentration loss."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_arcane_hand.py::test_arcane_hand_metadata_registration_and_matrix_structure",
+   "tests/test_c5_arcane_hand.py::test_arcane_hand_all_four_modes_and_bonus_action_no_extra_slot",
+   "tests/test_c5_arcane_hand.py::test_arcane_hand_upcast_damage_destruction_and_concentration_cleanup",
+   "tests/test_c5_arcane_hand.py::test_arcane_hand_atomic_rejections_and_cancel",
+   "tests/test_c5_arcane_hand.py::test_arcane_hand_live_cast_action",
+   "tests/test_c5_arcane_hand.py::test_arcane_hand_replaces_existing_concentration_without_crash",
+   "tests/test_c5_arcane_hand.py::test_interposing_hand_wired_into_los_cover_ac_and_dex_saves",
+   "tests/test_c5_arcane_hand.py::test_arcane_hand_targetable_and_destructible_in_combat",
+   "tests/test_c5_arcane_hand.py::test_arcane_hand_command_interactive_choose_and_skip_cancel",
+   "tests/test_c5_arcane_hand.py::test_arcane_hand_does_not_occupy_space_and_preserves_interposing_difficult_terrain",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l5.py::test_arcane_hand_offers_its_effects_when_cast_beside_an_enemy",
+   "tests/test_spell_closeout_l5.py::test_winning_with_an_arcane_hand_ends_the_fight_cleanly"
+  ],
+  "reload": "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l5-spells/arcane_hand_prompt.png and arcane_hand.png (in combat) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

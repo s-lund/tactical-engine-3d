@@ -1,0 +1,21 @@
+0a1,2
+> """BM21 evaluator erratum 1 of the frozen revision-2 routes.py; the three changed
+> assertions are marked ERRATUM. See ERRATUM.md."""
+19c21
+<                      talk_if, to_gate_and_talk, unchanged, win, xp)
+---
+>                      talk_if, tier_id, to_gate_and_talk, unchanged, win, xp)
+307c309
+<     assert set(s.state.traps[DARTS].found) == {'holes', 'plate'}
+---
+>     assert set(s.state.traps[DARTS].found) == {tier_id(s, 'holes'), tier_id(s, 'plate')}  # ERRATUM
+312c314
+<     assert set(s.state.traps[DARTS].found) == {'holes', 'plate'}
+---
+>     assert set(s.state.traps[DARTS].found) == {tier_id(s, 'holes'), tier_id(s, 'plate')}  # ERRATUM
+498c500,502
+<     assert view.description.id == 'bmu2.ring.dark' and not view.actions
+---
+>     assert view.description.id == 'bmu2.ring.dark'
+>     # ERRATUM: BM-L2-20 forbids attack, chart and take; pre-combat withdrawal stays available.
+>     assert not labels(s) & {'bmu2.choice.attack_ring', 'bmu2.choice.chart', 'bmu2.choice.take_notes'}

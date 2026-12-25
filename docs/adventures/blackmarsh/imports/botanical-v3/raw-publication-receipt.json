@@ -1,0 +1,86 @@
+{
+  "scope": "Exact opaque raw publication only; no YAML parse, repair, Source/G2, generation or runtime acceptance",
+  "reviewer": "/root",
+  "files": [
+    {
+      "run": 1,
+      "commit": "75a809c02bd27d560a14d5aa0f37a54cb2ca879e",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-01/candidate.yaml",
+      "bytes": 163024,
+      "sha256_raw": "a2948d84cbc147ab95ba8c502c55bf98fe002a038871552aeb941bea1bbc6d3c",
+      "exact_preserved_bytes": true
+    },
+    {
+      "run": 1,
+      "commit": "75a809c02bd27d560a14d5aa0f37a54cb2ca879e",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-01/generation-report.md",
+      "bytes": 21134,
+      "sha256_raw": "7eab681d3a3185305873ed2e48f89cdefa8776ad90b00e2e7484640fb9e3708c",
+      "exact_preserved_bytes": true
+    },
+    {
+      "run": 2,
+      "commit": "251029c87d8d21b51d799f95933e52ed3ca2253d",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-02/candidate.yaml",
+      "bytes": 204880,
+      "sha256_raw": "07dca9d2834c9cfeccf1fea43be200086933d840725955980ef9a14fa5c46a5f",
+      "exact_preserved_bytes": true
+    },
+    {
+      "run": 2,
+      "commit": "251029c87d8d21b51d799f95933e52ed3ca2253d",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-02/generation-report.md",
+      "bytes": 21822,
+      "sha256_raw": "e33fb9a33578dee3cb9ce09e0a4347aac91140c1bab544267be20c0b23cb80f6",
+      "exact_preserved_bytes": true
+    },
+    {
+      "run": 3,
+      "commit": "f116d5fa3d4d4ac2b5fb3b1aaae84f8d6dd707d8",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-03/candidate.yaml",
+      "bytes": 247694,
+      "sha256_raw": "dc184abe4d64358e64ed4e5eaba99351e951c2b3ff0dee77cf2a92b561771260",
+      "exact_preserved_bytes": true
+    },
+    {
+      "run": 3,
+      "commit": "f116d5fa3d4d4ac2b5fb3b1aaae84f8d6dd707d8",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-03/generation-report.md",
+      "bytes": 20109,
+      "sha256_raw": "bc7c7de1b2726187fed4e817b0e52e8a7fb42d977b4264d7c3532196bf313d87",
+      "exact_preserved_bytes": true
+    },
+    {
+      "run": 4,
+      "commit": "a5df11e2165e3600bea2a27716db46c7e8810739",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-04/candidate.yaml",
+      "bytes": 250108,
+      "sha256_raw": "9e7cbb82fe2d565096876cce33e80893b19d0d471304be01733ae4fe4d9b1b71",
+      "exact_preserved_bytes": true
+    },
+    {
+      "run": 4,
+      "commit": "a5df11e2165e3600bea2a27716db46c7e8810739",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-04/generation-report.md",
+      "bytes": 21206,
+      "sha256_raw": "544f91860f5e9ec2589d064bd31b0e12e4105407d1c669cb54f3d79fbd7bc1d9",
+      "exact_preserved_bytes": true
+    },
+    {
+      "run": 5,
+      "commit": "253fb87c447470b39cd247ce86d06effa04c9296",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-05/candidate.yaml",
+      "bytes": 196356,
+      "sha256_raw": "79682519550a53b29583a3b8f4a2743443c9b0dcefccf868b846f75d421628c5",
+      "exact_preserved_bytes": true
+    },
+    {
+      "run": 5,
+      "commit": "253fb87c447470b39cd247ce86d06effa04c9296",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v3/trials/procedure-v3/run-05/generation-report.md",
+      "bytes": 17826,
+      "sha256_raw": "c7673b9d50ae70ecafe8a70a090ac8c1ddfe3ab97c90237c74c582e33ca983a4",
+      "exact_preserved_bytes": true
+    }
+  ]
+}

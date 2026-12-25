@@ -1,0 +1,56 @@
+{
+ "id": "fabricate",
+ "status": "implemented",
+ "owner": "TKT-71",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Casting time is 10 minutes; cast outside combat.",
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Casting Time 10 minutes per Spell Descriptions -> Fabricate (p. 129), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.fabricate:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "fabricate",
+  "asset": "assets/sprites/abilities/icons/fabricate.png"
+ },
+ "persistence": {
+  "kind": "permanent_record",
+  "note": "Consumes raw material ItemStacks once, grants usable output ItemStack once, records quality/recipe in equipment_state['fabricated_objects'], and advances elapsed_rounds by 100 (10 minutes); persists across WorldSnapshot reload without duplication."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_fabricate.py::test_fabricate_metadata_registration_and_matrix_structure",
+   "tests/test_c5_fabricate.py::test_fabricate_constraints_material_volume_visibility_craftsmanship_and_tools",
+   "tests/test_c5_fabricate.py::test_fabricate_world_conversion_low_and_high_skill_spends_slot_and_clock",
+   "tests/test_c5_fabricate.py::test_fabricate_cancel_and_rejections_preserve_slots_clock_and_inventory",
+   "tests/test_c5_fabricate.py::test_fabricate_reload_preserves_inventory_without_duplication",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l4.py::test_exploration_cast_costs_one_slot_and_reloads"
+  ],
+  "reload": "tests/test_c5_fabricate.py::test_fabricate_reload_preserves_inventory_without_duplication",
+  "playwright": "docs/visual/l4-spells/fabricate_prompt.png and fabricate.png (2026-12-21, 1600x900): offered and cast in exploration from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "free_form_object",
+   "persistent_world_change"
+  ],
+  "note": "Bounded recipe/item catalog enforcing SRD material, volume, visibility, craftsmanship, tool proficiency, quality inheritance, and atomic single-consumption inventory persistence (A3, A4).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

@@ -1,0 +1,89 @@
+{
+  "quest_visibility": {
+    "quest.bmr.hydra_crisis": {
+      "op": "quest_status",
+      "quest": "quest.bmr.hydra_crisis",
+      "states": ["offered", "active", "partial", "full", "abandoned"]
+    },
+    "quest.bmr.rinisar_dispatch": {
+      "op": "quest_status",
+      "quest": "quest.bmr.rinisar_dispatch",
+      "states": ["active", "delivered"]
+    },
+    "quest.bmr.raven_resistance": {
+      "op": "quest_status",
+      "quest": "quest.bmr.raven_resistance",
+      "states": ["offered", "active", "partial", "full_combat", "full_truce", "abandoned"]
+    },
+    "quest.bmr.scytheback_intel": {
+      "op": "quest_status",
+      "quest": "quest.bmr.scytheback_intel",
+      "states": ["active", "delivered"]
+    }
+  },
+  "objectives": {
+    "quest.bmr.hydra_crisis": [
+      {
+        "id": "scout_approach",
+        "text": {"text_id": "bmr.name.hydra_approach"},
+        "done": {"op": "facts", "facts": ["observation.bmr.s1_scout"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "rinisar_camp",
+        "text": {"text_id": "bmr.name.rinisar_camp"},
+        "done": {"op": "encounter_status", "encounter": "encounter.bmr.rinisar_camp", "state": "combat"}
+      },
+      {
+        "id": "hydra_cave",
+        "text": {"text_id": "bmr.name.hydra_cave"},
+        "done": {"op": "encounter_status", "encounter": "encounter.bmr.hydra_cave", "state": "combat"}
+      }
+    ],
+    "quest.bmr.rinisar_dispatch": [
+      {
+        "id": "dispatch_delivered",
+        "text": {"text_id": "bmr.name.wessex_keep"},
+        "done": {"op": "quest_status", "quest": "quest.bmr.rinisar_dispatch", "states": ["delivered"]}
+      }
+    ],
+    "quest.bmr.raven_resistance": [
+      {
+        "id": "bateaters_halted",
+        "text": {"text_id": "bmr.name.bateater_hollow"},
+        "done": {"op": "facts", "facts": ["fact.bmr.bateaters_halted"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "tribute_place_broken",
+        "text": {"text_id": "bmr.name.tribute_hall"},
+        "done": {"op": "facts", "facts": ["fact.bmr.kinkaris_neutralized"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "bloodcrushers_resolved",
+        "text": {"text_id": "bmr.name.bloodcrusher_ledge"},
+        "done": {"op": "facts", "facts": ["fact.bmr.bloodcrushers_halted"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "slave_uprising_ready",
+        "text": {"text_id": "bmr.name.raven_stockade"},
+        "done": {"op": "facts", "facts": ["fact.bmr.slave_uprising_ready"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "council_split",
+        "text": {"text_id": "bmr.name.raven_ravines"},
+        "done": {"op": "facts", "facts": ["fact.bmr.raven_council_split"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "elana_sanctum",
+        "text": {"text_id": "bmr.name.elana_sanctum"},
+        "done": {"op": "quest_status", "quest": "quest.bmr.raven_resistance", "states": ["full_combat", "full_truce"]}
+      }
+    ],
+    "quest.bmr.scytheback_intel": [
+      {
+        "id": "scytheback_delivered",
+        "text": {"text_id": "bmr.name.wessex_keep"},
+        "done": {"op": "quest_status", "quest": "quest.bmr.scytheback_intel", "states": ["delivered"]}
+      }
+    ]
+  }
+}

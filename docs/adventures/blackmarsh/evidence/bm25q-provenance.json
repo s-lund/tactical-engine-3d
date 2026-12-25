@@ -1,0 +1,2463 @@
+{
+  "task": "BM25q",
+  "scope": "acceptance preparation; no gameplay, UI, migration, source-only generation or botanical oracle run",
+  "base_sha": "810f991f981831af879e77e3f38ea51b57c7561c",
+  "branch": "codex/blackmarsh-bm25q",
+  "review": {
+    "reviewer": "coordinator /root",
+    "date": "2026-10-02",
+    "status": "preparation approved after objective-XP/Sear wording corrections; G0/G1 and hosted release pending"
+  },
+  "contracts": {
+    "G0": "pending reviewed release",
+    "G1": "pending reviewed release",
+    "botanical_oracle": "not authored; no frozen botanical input available"
+  },
+  "preservation": {
+    "source_root": "C:\\Users\\big10\\projects\\tactical-engine\\tmp\\bm23-accepted-data",
+    "preserved_root": "C:\\Users\\big10\\projects\\tactical-engine\\tmp\\blackmarsh-parallel\\bm25q\\tmp\\bm25q\\retained-bm23",
+    "source_read_only": true,
+    "preserved_files_read_only": true,
+    "source_before_after_identical": true,
+    "files": [
+      {
+        "path": "campaign_manual_saves.sqlite3",
+        "bytes": 180224,
+        "sha256": "6f1222e1a919af660207b9f54cd6d877c8b1dc9d11a64b3d66810118668b5c46"
+      },
+      {
+        "path": "campaigns.sqlite3",
+        "bytes": 507904,
+        "sha256": "824df3a47a9542773bfdedb824501f149441812b9263ba94903d7d17f97d4ec6"
+      },
+      {
+        "path": "characters/1514f107-a730-4d26-8874-886f8746ce0a.json",
+        "bytes": 3045,
+        "sha256": "aaaf9f1f2ac7e6e10c1e77a4962ac8ab53e2c80655f8c411d2a509874d85a596"
+      },
+      {
+        "path": "characters/86ff2b12-e051-46aa-93cf-2747be83f592.json",
+        "bytes": 3130,
+        "sha256": "15b810888dbda92d5aab99a514947654b2da301be7885a536ca0d0c5d737864a"
+      },
+      {
+        "path": "characters/90053ea7-5bb4-4e53-bce2-510b4cadfcc6.json",
+        "bytes": 3076,
+        "sha256": "39fc65431c2d087ca95e5d642357060bd358f7f940b074fe2e24852f439daef2"
+      },
+      {
+        "path": "characters/ce228495-8364-42df-b75d-8cc471496bc7.json",
+        "bytes": 3274,
+        "sha256": "078421bb498f1a9d2860dbb9809a1231ef07b817b0d7cc1d1697dcb309ada76d"
+      },
+      {
+        "path": "parties/2eacd09f-980e-44d9-95f5-6ee5c09fbd0e.json",
+        "bytes": 4191,
+        "sha256": "eff4b8681d6d7bef78c7e8e965b99a33931acc60efcdb4a2212c3fa996520414"
+      },
+      {
+        "path": "parties/2fca7e05-6cdd-4632-b336-27b9012013ea.json",
+        "bytes": 4433,
+        "sha256": "08c046cecd4f9ec103016432fc6d55cd1a4a6500ad2fdaff983de4e76048b393"
+      },
+      {
+        "path": "parties/2fe506bf-597e-489c-a853-0185f743d6c8.json",
+        "bytes": 4155,
+        "sha256": "42f568db9b245ff8a01306eb412530c17d14e9ef0be2fe4765ea424c675c0356"
+      },
+      {
+        "path": "parties/65722c87-a39b-4863-9fd4-aa54974d0e18.json",
+        "bytes": 38668,
+        "sha256": "be41978beaa5489b2e85f9ea5703e7dd6c8f588507a183b59859c0df52a81cfc"
+      },
+      {
+        "path": "parties/852ef825-ebf5-4547-a1bd-1215df74fe26.json",
+        "bytes": 38981,
+        "sha256": "7d836743a8f30b9f38298e116dde2e77d01049297bb264436176f14b4e6985d5"
+      },
+      {
+        "path": "parties/99d75e7e-24f5-4fd5-b8d4-e562babe1b6d.json",
+        "bytes": 4261,
+        "sha256": "5fbf5c4922ebbe224a55bcf5bc98b0b2b7a3ede5a00ef38e625c8ea563bbe5e1"
+      },
+      {
+        "path": "parties/bd683f0b-617a-44b0-83f5-f1fc9023acae.json",
+        "bytes": 4426,
+        "sha256": "efd531bd7f7a694b60de89e2438de2e86dcfa58d79199acb4bef12e22ce0b4c3"
+      },
+      {
+        "path": "parties/e6614645-40a6-4f8e-917e-1a5e2f15a621.json",
+        "bytes": 15608,
+        "sha256": "50ceffb115e3da5fb805d9bf86dda2e79c3c994d5a49f492c1a30b93b246672a"
+      },
+      {
+        "path": "saves/67c225e0-2997-425e-8d22-1e11648bc1f6.json",
+        "bytes": 79543,
+        "sha256": "18a68392532559c3e80974a83e8dff3a213f757162ef0ffd519124090ed8b356"
+      },
+      {
+        "path": "saves/db5eea42-2473-43a9-8ddf-e961d25b5a2a.json",
+        "bytes": 78298,
+        "sha256": "c1c359361f0535a71dee61423be3f6465f7bbf9d0e4ea4b2514a086683151ffe"
+      }
+    ],
+    "sqlite_access": "COPY ONLY, URI mode=ro&immutable=1",
+    "sqlite_integrity_check": "both copied databases: ok",
+    "manifest_file_count": 16,
+    "source_rechecked_after_inventory": true
+  },
+  "database_counts": {
+    "campaign_autosaves": 12,
+    "manual_saves": 4
+  },
+  "package_pins": [
+    {
+      "id": "blackmarsh_opening",
+      "version": 1,
+      "fingerprint": "1020bfba221677ff1d5b917548e04fb9f6e5ff0de95958276a0a8cce2e12a9c8"
+    },
+    {
+      "id": "blackmarsh_undercastle",
+      "version": 3,
+      "fingerprint": "165e7fe53ffe9f8d2c44f7d3a34083dd8b790b4f3dfa5280a5ba3771a055b996"
+    },
+    {
+      "id": "blackmarsh_undercastle_l2",
+      "version": 1,
+      "fingerprint": "74b2f35853a4b9b4f92c2ae72e67baa4fd0a36f675472759f07f06f89f19ce75"
+    }
+  ],
+  "earned_level_four": {
+    "manual_save_id": "4d542e7b-a5e6-45ae-b5e6-63c97da522e1",
+    "name": "BM23 earned level 4",
+    "version": 4,
+    "origin_campaign": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+    "origin_party": "3db31727-24d5-4329-8933-a069bf1ed7d6",
+    "revision": 1044,
+    "elapsed_rounds": 106666,
+    "currency_gp": 499,
+    "location": "loc.bmu.gate",
+    "mode": "explore",
+    "events": 0,
+    "digest": "884d5e79ca36df329a7a3420ad5556c14e36b757f91cce0af463eb542920b084",
+    "engine_fingerprint": "709815ec2795f492d4872f2c7a5c15cdf51e62a8ed5795419ef059c257f52ec4",
+    "snapshot_state_sha256": "4409e76503b346720afc0a0c2d3d58367e91e103f92088ce2dc49ba714ffb2d3",
+    "rng_sha256": "fd75cd68028df9063cfcf2265c9f329255d66292aa4a4d806897ce9d5d95704b",
+    "heroes": [
+      {
+        "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+        "name": "Ada",
+        "class_id": "fighter",
+        "subclass": "champion",
+        "level": 4,
+        "xp": 2775,
+        "hp": [
+          36,
+          36
+        ],
+        "hp_max_reduction": 0,
+        "proficiency_bonus": 2,
+        "slots": [
+          0,
+          0
+        ],
+        "slot_capacity": [
+          0,
+          0
+        ],
+        "hit_dice_spent": 0,
+        "feature_uses": {
+          "second_wind": 3,
+          "action_surge": 1
+        },
+        "light_state": {
+          "supplies_checked": true
+        },
+        "unit_carried_light": {},
+        "conditions": [],
+        "dead": false,
+        "equipped": {
+          "armor": "chain_mail",
+          "shield": false,
+          "weapon": "greatsword",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "greatsword",
+              "off_hand": null
+            },
+            {
+              "main_hand": null,
+              "off_hand": null
+            }
+          ],
+          "active_set": 0
+        },
+        "stash": [],
+        "carried": [
+          {
+            "id": "chain_mail",
+            "name": "Chain Mail",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "greatsword",
+            "name": "Greatsword",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "flail",
+            "name": "Flail",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "javelin",
+            "name": "Javelin",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dungeoneers_pack",
+            "name": "Dungeoneer's Pack",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "spear",
+            "name": "Spear",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "arrows",
+            "name": "Arrows",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "gaming_set",
+            "name": "Gaming Set",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "healers_kit",
+            "name": "Healer's Kit",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "quiver",
+            "name": "Quiver",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "shortbow",
+            "name": "Shortbow",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "greatsword",
+            "name": "Greatsword",
+            "qty": 1,
+            "quality": "dax"
+          }
+        ],
+        "spell_selection": {
+          "cantrips": [],
+          "prepared": [],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "unit_sha256": "acb1395beed205cb7d39b1c0abaaf85f51b643fafe980d558459cf95618f88de",
+        "record_sha256": "2ccf7ab1f6d82fb444a413496ee1c4acf13cb45e418f3a0b3fa42598f4fb06c2"
+      },
+      {
+        "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+        "name": "Ember",
+        "class_id": "sorcerer",
+        "subclass": "draconic_sorcery",
+        "level": 4,
+        "xp": 2775,
+        "hp": [
+          34,
+          34
+        ],
+        "hp_max_reduction": 0,
+        "proficiency_bonus": 2,
+        "slots": [
+          4,
+          3
+        ],
+        "slot_capacity": [
+          4,
+          3
+        ],
+        "hit_dice_spent": 0,
+        "feature_uses": {
+          "innate_sorcery": 2,
+          "sorcery_points": 4
+        },
+        "light_state": {
+          "supplies_checked": true,
+          "fuel": {
+            "torch": 0
+          }
+        },
+        "unit_carried_light": {},
+        "conditions": [],
+        "dead": false,
+        "equipped": {
+          "armor": null,
+          "shield": false,
+          "weapon": "torch",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "torch",
+              "off_hand": null
+            },
+            {
+              "main_hand": null,
+              "off_hand": null
+            }
+          ],
+          "active_set": 0
+        },
+        "stash": [
+          {
+            "id": "item.potion_healing",
+            "name": "Potion of Healing",
+            "type": "consumable"
+          }
+        ],
+        "carried": [
+          {
+            "id": "spear",
+            "name": "Spear",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "arcane_focus",
+            "name": "Arcane Focus",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "thieves_tools",
+            "name": "Thieves' Tools",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "crowbar",
+            "name": "Crowbar",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "pouch",
+            "name": "Pouch",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "torch",
+            "name": "Torch",
+            "qty": 4,
+            "quality": null
+          },
+          {
+            "id": "oil",
+            "name": "Oil",
+            "qty": 2,
+            "quality": null
+          },
+          {
+            "id": "tinderbox",
+            "name": "Tinderbox",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dungeoneers_pack_remainder",
+            "name": "Dungeoneer's Pack (remaining contents)",
+            "qty": 1,
+            "quality": null
+          }
+        ],
+        "spell_selection": {
+          "cantrips": [
+            "fire_bolt",
+            "ray_of_frost",
+            "shocking_grasp",
+            "sorcerous_burst",
+            "acid_splash"
+          ],
+          "prepared": [
+            "magic_missile",
+            "shield",
+            "mage_armor",
+            "burning_hands",
+            "charm_person",
+            "color_spray",
+            "mirror_image"
+          ],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "unit_sha256": "56ce21b17c3f83b8ab9fbe0f2a4aa01e2196c708ec8965fba5f3c25ab2756f2e",
+        "record_sha256": "c6e0114adff6d392c52b9578f0edc7336716dc4d1f664afa70a2eb3e12e27ad1"
+      },
+      {
+        "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+        "name": "Dawn",
+        "class_id": "cleric",
+        "subclass": "life_domain",
+        "level": 4,
+        "xp": 2775,
+        "hp": [
+          31,
+          31
+        ],
+        "hp_max_reduction": 0,
+        "proficiency_bonus": 2,
+        "slots": [
+          4,
+          3
+        ],
+        "slot_capacity": [
+          4,
+          3
+        ],
+        "hit_dice_spent": 0,
+        "feature_uses": {
+          "channel_divinity": 2
+        },
+        "light_state": {
+          "supplies_checked": true
+        },
+        "unit_carried_light": {},
+        "conditions": [],
+        "dead": false,
+        "equipped": {
+          "armor": "chain_shirt",
+          "shield": true,
+          "weapon": "mace",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "mace",
+              "off_hand": "shield"
+            },
+            {
+              "main_hand": null,
+              "off_hand": null
+            }
+          ],
+          "active_set": 0
+        },
+        "stash": [],
+        "carried": [
+          {
+            "id": "chain_shirt",
+            "name": "Chain Shirt",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "shield",
+            "name": "Shield",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "mace",
+            "name": "Mace",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "holy_symbol",
+            "name": "Holy Symbol",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "priests_pack",
+            "name": "Priest's Pack",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "spear",
+            "name": "Spear",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "shortbow",
+            "name": "Shortbow",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "arrows",
+            "name": "Arrows",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "gaming_set",
+            "name": "Gaming Set",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "healers_kit",
+            "name": "Healer's Kit",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "quiver",
+            "name": "Quiver",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1,
+            "quality": null
+          }
+        ],
+        "spell_selection": {
+          "cantrips": [
+            "guidance",
+            "sacred_flame",
+            "spare_the_dying",
+            "thaumaturgy"
+          ],
+          "prepared": [
+            "healing_word",
+            "guiding_bolt",
+            "shield_of_faith",
+            "protection_from_evil_and_good",
+            "blindness_deafness",
+            "hold_person",
+            "spiritual_weapon"
+          ],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "unit_sha256": "71216002050ff58bc0248d1a726915ad45e4c2d987a7145389f9916dcc73f968",
+        "record_sha256": "27f96c105a8f1fd0aec681643837d837f86134e18b3d86c70fd3ba0b1d9ffb28"
+      },
+      {
+        "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+        "name": "Shade",
+        "class_id": "rogue",
+        "subclass": "thief",
+        "level": 4,
+        "xp": 2775,
+        "hp": [
+          31,
+          31
+        ],
+        "hp_max_reduction": 0,
+        "proficiency_bonus": 2,
+        "slots": [
+          0,
+          0
+        ],
+        "slot_capacity": [
+          0,
+          0
+        ],
+        "hit_dice_spent": 0,
+        "feature_uses": {},
+        "light_state": {
+          "supplies_checked": true
+        },
+        "unit_carried_light": {},
+        "conditions": [],
+        "dead": false,
+        "equipped": {
+          "armor": "studded_leather",
+          "shield": false,
+          "weapon": "longbow",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "shortsword",
+              "off_hand": null
+            },
+            {
+              "main_hand": "longbow",
+              "off_hand": null
+            }
+          ],
+          "active_set": 1
+        },
+        "stash": [],
+        "carried": [
+          {
+            "id": "leather",
+            "name": "Leather Armor",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "shortsword",
+            "name": "Shortsword",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "longbow",
+            "name": "Longbow",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "thieves_tools",
+            "name": "Thieves' Tools",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "burglars_pack",
+            "name": "Burglar's Pack",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "thieves_tools",
+            "name": "Thieves' Tools",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "crowbar",
+            "name": "Crowbar",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "pouch",
+            "name": "Pouch",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "studded_leather",
+            "name": "Studded Leather Armor",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "longbow",
+            "name": "Longbow",
+            "qty": 1,
+            "quality": "dax"
+          },
+          {
+            "id": "thieves_tools",
+            "name": "Thieves' Tools",
+            "qty": 1,
+            "quality": "dax"
+          }
+        ],
+        "spell_selection": {
+          "cantrips": [],
+          "prepared": [],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "unit_sha256": "e64e7bf60a74d9249d6198f3b89cb55dadf0b659ea5b1ff9c7ce3b5aa459a9d0",
+        "record_sha256": "e8c9a2b0dc2164cd7210b285a580595c2f5bc53125a564370d4c9e5db3f4b2d5"
+      }
+    ]
+  },
+  "later_autosave": {
+    "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+    "party_id": "3db31727-24d5-4329-8933-a069bf1ed7d6",
+    "revision": 1053,
+    "elapsed_rounds": 106747,
+    "currency_gp": 499,
+    "location": "loc.bmu.gate",
+    "mode": "explore",
+    "snapshot_state_sha256": "b765952900488ff1e4204df9ffe05aee85d978ce20dd41f165cca9176918f773",
+    "rng_sha256": "fd75cd68028df9063cfcf2265c9f329255d66292aa4a4d806897ce9d5d95704b",
+    "heroes": [
+      {
+        "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+        "name": "Ada",
+        "class_id": "fighter",
+        "subclass": "champion",
+        "level": 4,
+        "xp": 2775,
+        "hp": [
+          36,
+          36
+        ],
+        "hp_max_reduction": 0,
+        "proficiency_bonus": 2,
+        "slots": [
+          0,
+          0
+        ],
+        "slot_capacity": [
+          0,
+          0
+        ],
+        "hit_dice_spent": 0,
+        "feature_uses": {
+          "second_wind": 3,
+          "action_surge": 1
+        },
+        "light_state": {
+          "supplies_checked": true
+        },
+        "unit_carried_light": {},
+        "conditions": [],
+        "dead": false,
+        "equipped": {
+          "armor": "chain_mail",
+          "shield": false,
+          "weapon": "greatsword",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "greatsword",
+              "off_hand": null
+            },
+            {
+              "main_hand": null,
+              "off_hand": null
+            }
+          ],
+          "active_set": 0
+        },
+        "stash": [],
+        "carried": [
+          {
+            "id": "chain_mail",
+            "name": "Chain Mail",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "greatsword",
+            "name": "Greatsword",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "flail",
+            "name": "Flail",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "javelin",
+            "name": "Javelin",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dungeoneers_pack",
+            "name": "Dungeoneer's Pack",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "spear",
+            "name": "Spear",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "arrows",
+            "name": "Arrows",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "gaming_set",
+            "name": "Gaming Set",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "healers_kit",
+            "name": "Healer's Kit",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "quiver",
+            "name": "Quiver",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "shortbow",
+            "name": "Shortbow",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "greatsword",
+            "name": "Greatsword",
+            "qty": 1,
+            "quality": "dax"
+          }
+        ],
+        "spell_selection": {
+          "cantrips": [],
+          "prepared": [],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "unit_sha256": "acb1395beed205cb7d39b1c0abaaf85f51b643fafe980d558459cf95618f88de",
+        "record_sha256": "2ccf7ab1f6d82fb444a413496ee1c4acf13cb45e418f3a0b3fa42598f4fb06c2"
+      },
+      {
+        "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+        "name": "Ember",
+        "class_id": "sorcerer",
+        "subclass": "draconic_sorcery",
+        "level": 4,
+        "xp": 2775,
+        "hp": [
+          34,
+          34
+        ],
+        "hp_max_reduction": 0,
+        "proficiency_bonus": 2,
+        "slots": [
+          4,
+          3
+        ],
+        "slot_capacity": [
+          4,
+          3
+        ],
+        "hit_dice_spent": 0,
+        "feature_uses": {
+          "innate_sorcery": 2,
+          "sorcery_points": 4
+        },
+        "light_state": {
+          "supplies_checked": true,
+          "fuel": {
+            "torch": 559
+          },
+          "lit": "torch"
+        },
+        "unit_carried_light": {
+          "item": "torch",
+          "bright": 4,
+          "total": 8
+        },
+        "conditions": [],
+        "dead": false,
+        "equipped": {
+          "armor": null,
+          "shield": false,
+          "weapon": "torch",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "torch",
+              "off_hand": null
+            },
+            {
+              "main_hand": null,
+              "off_hand": null
+            }
+          ],
+          "active_set": 0
+        },
+        "stash": [
+          {
+            "id": "item.potion_healing",
+            "name": "Potion of Healing",
+            "type": "consumable"
+          }
+        ],
+        "carried": [
+          {
+            "id": "spear",
+            "name": "Spear",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "arcane_focus",
+            "name": "Arcane Focus",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "thieves_tools",
+            "name": "Thieves' Tools",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "crowbar",
+            "name": "Crowbar",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "pouch",
+            "name": "Pouch",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "torch",
+            "name": "Torch",
+            "qty": 4,
+            "quality": null
+          },
+          {
+            "id": "oil",
+            "name": "Oil",
+            "qty": 2,
+            "quality": null
+          },
+          {
+            "id": "tinderbox",
+            "name": "Tinderbox",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dungeoneers_pack_remainder",
+            "name": "Dungeoneer's Pack (remaining contents)",
+            "qty": 1,
+            "quality": null
+          }
+        ],
+        "spell_selection": {
+          "cantrips": [
+            "fire_bolt",
+            "ray_of_frost",
+            "shocking_grasp",
+            "sorcerous_burst",
+            "acid_splash"
+          ],
+          "prepared": [
+            "magic_missile",
+            "shield",
+            "mage_armor",
+            "burning_hands",
+            "charm_person",
+            "color_spray",
+            "mirror_image"
+          ],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "unit_sha256": "e14327a9e772c5061815fd363e309b6e28849f1be4bfa9fe78252a785b2c9878",
+        "record_sha256": "7fb6f899f6c6532219c2fe46dd3787f2f5209fb0b22fb9a9d091d924eed28725"
+      },
+      {
+        "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+        "name": "Dawn",
+        "class_id": "cleric",
+        "subclass": "life_domain",
+        "level": 4,
+        "xp": 2775,
+        "hp": [
+          31,
+          31
+        ],
+        "hp_max_reduction": 0,
+        "proficiency_bonus": 2,
+        "slots": [
+          4,
+          3
+        ],
+        "slot_capacity": [
+          4,
+          3
+        ],
+        "hit_dice_spent": 0,
+        "feature_uses": {
+          "channel_divinity": 2
+        },
+        "light_state": {
+          "supplies_checked": true
+        },
+        "unit_carried_light": {},
+        "conditions": [],
+        "dead": false,
+        "equipped": {
+          "armor": "chain_shirt",
+          "shield": true,
+          "weapon": "mace",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "mace",
+              "off_hand": "shield"
+            },
+            {
+              "main_hand": null,
+              "off_hand": null
+            }
+          ],
+          "active_set": 0
+        },
+        "stash": [],
+        "carried": [
+          {
+            "id": "chain_shirt",
+            "name": "Chain Shirt",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "shield",
+            "name": "Shield",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "mace",
+            "name": "Mace",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "holy_symbol",
+            "name": "Holy Symbol",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "priests_pack",
+            "name": "Priest's Pack",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "spear",
+            "name": "Spear",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "shortbow",
+            "name": "Shortbow",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "arrows",
+            "name": "Arrows",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "gaming_set",
+            "name": "Gaming Set",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "healers_kit",
+            "name": "Healer's Kit",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "quiver",
+            "name": "Quiver",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1,
+            "quality": null
+          }
+        ],
+        "spell_selection": {
+          "cantrips": [
+            "guidance",
+            "sacred_flame",
+            "spare_the_dying",
+            "thaumaturgy"
+          ],
+          "prepared": [
+            "healing_word",
+            "guiding_bolt",
+            "shield_of_faith",
+            "protection_from_evil_and_good",
+            "blindness_deafness",
+            "hold_person",
+            "spiritual_weapon"
+          ],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "unit_sha256": "71216002050ff58bc0248d1a726915ad45e4c2d987a7145389f9916dcc73f968",
+        "record_sha256": "27f96c105a8f1fd0aec681643837d837f86134e18b3d86c70fd3ba0b1d9ffb28"
+      },
+      {
+        "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+        "name": "Shade",
+        "class_id": "rogue",
+        "subclass": "thief",
+        "level": 4,
+        "xp": 2775,
+        "hp": [
+          31,
+          31
+        ],
+        "hp_max_reduction": 0,
+        "proficiency_bonus": 2,
+        "slots": [
+          0,
+          0
+        ],
+        "slot_capacity": [
+          0,
+          0
+        ],
+        "hit_dice_spent": 0,
+        "feature_uses": {},
+        "light_state": {
+          "supplies_checked": true
+        },
+        "unit_carried_light": {},
+        "conditions": [],
+        "dead": false,
+        "equipped": {
+          "armor": "studded_leather",
+          "shield": false,
+          "weapon": "longbow",
+          "head": null,
+          "neck": null,
+          "cloak": null,
+          "hands": null,
+          "belt": null,
+          "boots": null,
+          "ring_left": null,
+          "ring_right": null,
+          "weapon_sets": [
+            {
+              "main_hand": "shortsword",
+              "off_hand": null
+            },
+            {
+              "main_hand": "longbow",
+              "off_hand": null
+            }
+          ],
+          "active_set": 1
+        },
+        "stash": [],
+        "carried": [
+          {
+            "id": "leather",
+            "name": "Leather Armor",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "shortsword",
+            "name": "Shortsword",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "longbow",
+            "name": "Longbow",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "thieves_tools",
+            "name": "Thieves' Tools",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "burglars_pack",
+            "name": "Burglar's Pack",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "thieves_tools",
+            "name": "Thieves' Tools",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "crowbar",
+            "name": "Crowbar",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "pouch",
+            "name": "Pouch",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "travelers_clothes",
+            "name": "Traveler's Clothes",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "studded_leather",
+            "name": "Studded Leather Armor",
+            "qty": 1,
+            "quality": null
+          },
+          {
+            "id": "longbow",
+            "name": "Longbow",
+            "qty": 1,
+            "quality": "dax"
+          },
+          {
+            "id": "thieves_tools",
+            "name": "Thieves' Tools",
+            "qty": 1,
+            "quality": "dax"
+          }
+        ],
+        "spell_selection": {
+          "cantrips": [],
+          "prepared": [],
+          "spellbook": [],
+          "savant": [],
+          "land": [],
+          "warrior_cantrips": []
+        },
+        "unit_sha256": "e64e7bf60a74d9249d6198f3b89cb55dadf0b659ea5b1ff9c7ce3b5aa459a9d0",
+        "record_sha256": "e8c9a2b0dc2164cd7210b285a580595c2f5bc53125a564370d4c9e5db3f4b2d5"
+      }
+    ],
+    "differences_from_earned_named_save": [
+      "/elapsed_rounds",
+      "/party/records/90053ea7-5bb4-4e53-bce2-510b4cadfcc6/light_state/fuel/torch",
+      "/party/records/90053ea7-5bb4-4e53-bce2-510b4cadfcc6/light_state/lit",
+      "/party/units/90053ea7-5bb4-4e53-bce2-510b4cadfcc6/carried_light/bright",
+      "/party/units/90053ea7-5bb4-4e53-bce2-510b4cadfcc6/carried_light/item",
+      "/party/units/90053ea7-5bb4-4e53-bce2-510b4cadfcc6/carried_light/total",
+      "/party/units/90053ea7-5bb4-4e53-bce2-510b4cadfcc6/melee_damage",
+      "/revision"
+    ]
+  },
+  "campaign_inventory": [
+    {
+      "id": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+      "party_id": "3db31727-24d5-4329-8933-a069bf1ed7d6",
+      "name": "Lanis surveyors",
+      "schema": 4,
+      "revision": 1053,
+      "snapshot_revision": 1053,
+      "location": "loc.bmu.gate",
+      "mode": "explore",
+      "elapsed_rounds": 106747,
+      "currency_gp": 499,
+      "precombat_present": false,
+      "interrupted_combat": false
+    },
+    {
+      "id": "7bb26898-73a4-4319-b71a-b7c2c560acbd",
+      "party_id": "75017d86-f5fe-4f7f-a311-502242f68752",
+      "name": "Lanis combat",
+      "schema": 1,
+      "revision": 59,
+      "snapshot_revision": 59,
+      "location": "loc.bm.temple",
+      "mode": "explore",
+      "elapsed_rounds": 19242,
+      "currency_gp": 62,
+      "precombat_present": false,
+      "interrupted_combat": false
+    },
+    {
+      "id": "09c6715f-3e2e-4d54-a7c3-f2bacfeb1434",
+      "party_id": "b7334335-f2ac-4680-8215-23a0c902a937",
+      "name": "Lanis recovery",
+      "schema": 1,
+      "revision": 121,
+      "snapshot_revision": 16,
+      "location": "loc.bm.landing",
+      "mode": "explore",
+      "elapsed_rounds": 21640,
+      "currency_gp": 47,
+      "precombat_present": true,
+      "interrupted_combat": true
+    },
+    {
+      "id": "95cf290f-c03a-456f-8f74-98f60da5e33b",
+      "party_id": "3e09c053-5a18-44c9-aaff-56af0d421fd5",
+      "name": "Solo recovery check",
+      "schema": 1,
+      "revision": 53,
+      "snapshot_revision": 7,
+      "location": "loc.bm.landing",
+      "mode": "explore",
+      "elapsed_rounds": 7220,
+      "currency_gp": 28,
+      "precombat_present": true,
+      "interrupted_combat": true
+    },
+    {
+      "id": "d0962e27-57b4-43d0-adb8-a2ed7ee36a84",
+      "party_id": "8f3c8ba5-bd66-4775-9f7d-bc230de47150",
+      "name": "Solo Shade recovery",
+      "schema": 1,
+      "revision": 50,
+      "snapshot_revision": 7,
+      "location": "loc.bm.landing",
+      "mode": "explore",
+      "elapsed_rounds": 7220,
+      "currency_gp": 8,
+      "precombat_present": true,
+      "interrupted_combat": true
+    },
+    {
+      "id": "b890008c-bd8f-4318-95eb-fa4d94f3d92e",
+      "party_id": "f7db7657-9162-48b1-8a07-fb38d49deb86",
+      "name": "Solo recovery check",
+      "schema": 1,
+      "revision": 65,
+      "snapshot_revision": 7,
+      "location": "loc.bm.landing",
+      "mode": "explore",
+      "elapsed_rounds": 7220,
+      "currency_gp": 28,
+      "precombat_present": true,
+      "interrupted_combat": true
+    },
+    {
+      "id": "544d2dbc-e111-4f05-bc57-84cee245f5fe",
+      "party_id": "b81222ef-782f-4cdc-a56d-1d5100546e93",
+      "name": "Ada recovery check",
+      "schema": 1,
+      "revision": 61,
+      "snapshot_revision": 7,
+      "location": "loc.bm.landing",
+      "mode": "explore",
+      "elapsed_rounds": 7220,
+      "currency_gp": 4,
+      "precombat_present": true,
+      "interrupted_combat": true
+    },
+    {
+      "id": "c8011f9a-11e6-4cae-9a5f-6ed6233e54b0",
+      "party_id": "02fe1e62-603d-4de4-991d-f1a976c3ec09",
+      "name": "Dawn recovery check",
+      "schema": 1,
+      "revision": 30,
+      "snapshot_revision": 30,
+      "location": "loc.bm.landing",
+      "mode": "explore",
+      "elapsed_rounds": 7220,
+      "currency_gp": 7,
+      "precombat_present": false,
+      "interrupted_combat": false
+    },
+    {
+      "id": "60ffe764-4560-411c-9373-a58af1faccfd",
+      "party_id": "96f677fe-4e45-4521-be4b-fc82c7ddba2f",
+      "name": "BM08 refusal",
+      "schema": 1,
+      "revision": 3,
+      "snapshot_revision": 3,
+      "location": "loc.bm.temple",
+      "mode": "explore",
+      "elapsed_rounds": 10,
+      "currency_gp": 7,
+      "precombat_present": false,
+      "interrupted_combat": false
+    },
+    {
+      "id": "96473b8c-5dee-4bf1-aa26-6589f3ce62d5",
+      "party_id": "4586cb0e-b840-46cb-9a76-73e5e916048b",
+      "name": "Lanis surveyors",
+      "schema": 4,
+      "revision": 611,
+      "snapshot_revision": 611,
+      "location": "loc.bmu2.ring",
+      "mode": "explore",
+      "elapsed_rounds": 63541,
+      "currency_gp": 142,
+      "precombat_present": false,
+      "interrupted_combat": false
+    },
+    {
+      "id": "5758b622-3fa4-4bf9-a5b7-adad0f2e5e67",
+      "party_id": "83249c3e-3865-40dc-86ea-cb078ada8fa9",
+      "name": "Lanis surveyors",
+      "schema": 4,
+      "revision": 588,
+      "snapshot_revision": 588,
+      "location": "loc.bmu2.ring",
+      "mode": "explore",
+      "elapsed_rounds": 63537,
+      "currency_gp": 142,
+      "precombat_present": false,
+      "interrupted_combat": false
+    },
+    {
+      "id": "136eab49-5156-4b25-92df-71c8ded3bbf9",
+      "party_id": "91d63d5a-47ea-4608-aa5a-210e1b0de415",
+      "name": "Lanis surveyors",
+      "schema": 4,
+      "revision": 331,
+      "snapshot_revision": 331,
+      "location": "loc.bmu2.hall",
+      "mode": "explore",
+      "elapsed_rounds": 34939,
+      "currency_gp": 180,
+      "precombat_present": false,
+      "interrupted_combat": false
+    }
+  ],
+  "manual_inventory": [
+    {
+      "id": "942ff355-fa62-42d0-8f5a-1801380f7510",
+      "name": "BM23 earned level 3",
+      "version": 4,
+      "origin_revision": 256,
+      "origin_campaign": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+      "elapsed_rounds": 34889,
+      "location": "loc.bmu.gate",
+      "event_count": 0,
+      "summary_mode": "explore",
+      "digest": "d0a3469af648aeed3ba952d8a66b15e6921b04877589de0937b8fae4bb652e29",
+      "engine_fingerprint": "30b5d6f94f6fd592a0f493977f561edd228da2ea453c393ada6052b1c82c9b70"
+    },
+    {
+      "id": "f02db553-2ca5-4cc6-a3b3-7b0e304e0ccb",
+      "name": "BM23 binding entry",
+      "version": 4,
+      "origin_revision": 519,
+      "origin_campaign": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+      "elapsed_rounds": 63537,
+      "location": "loc.bmu2.ring",
+      "event_count": 0,
+      "summary_mode": "explore",
+      "digest": "69e50fbc1043e57e54bb84a9c088879fee4d103a8f03d4bfa09d859a79d8f606",
+      "engine_fingerprint": "709815ec2795f492d4872f2c7a5c15cdf51e62a8ed5795419ef059c257f52ec4"
+    },
+    {
+      "id": "01b7ff74-d7ae-4fe4-8c1f-397ac5440c37",
+      "name": "BM23 drained binding",
+      "version": 4,
+      "origin_revision": 611,
+      "origin_campaign": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+      "elapsed_rounds": 63541,
+      "location": "loc.bmu2.ring",
+      "event_count": 0,
+      "summary_mode": "explore",
+      "digest": "2eb59930e87089f3d23e9a70b4ee927a9ae4b58022f1d2cbde4b04217c1ad4f3",
+      "engine_fingerprint": "709815ec2795f492d4872f2c7a5c15cdf51e62a8ed5795419ef059c257f52ec4"
+    },
+    {
+      "id": "4d542e7b-a5e6-45ae-b5e6-63c97da522e1",
+      "name": "BM23 earned level 4",
+      "version": 4,
+      "origin_revision": 1044,
+      "origin_campaign": "fb77b4e6-be75-4ca7-8a5b-96bfec7a8d61",
+      "elapsed_rounds": 106666,
+      "location": "loc.bmu.gate",
+      "event_count": 0,
+      "summary_mode": "explore",
+      "digest": "884d5e79ca36df329a7a3420ad5556c14e36b757f91cce0af463eb542920b084",
+      "engine_fingerprint": "709815ec2795f492d4872f2c7a5c15cdf51e62a8ed5795419ef059c257f52ec4"
+    }
+  ],
+  "legacy_world_saves": [
+    {
+      "file": "saves/67c225e0-2997-425e-8d22-1e11648bc1f6.json",
+      "id": "67c225e0-2997-425e-8d22-1e11648bc1f6",
+      "title": "BM08 Mill regression \u2014 The Drowned Mill of Ashgate",
+      "schema": 1,
+      "scenario": "drowned_mill",
+      "party_id": "852ef825-ebf5-4547-a1bd-1215df74fe26",
+      "location": "loc.grain_store",
+      "mode": "explore",
+      "elapsed_rounds": 12,
+      "party_names": [
+        "Ada",
+        "Dawn",
+        "Ember",
+        "Shade"
+      ],
+      "party_levels": {
+        "1514f107-a730-4d26-8874-886f8746ce0a": 1,
+        "ce228495-8364-42df-b75d-8cc471496bc7": 1,
+        "90053ea7-5bb4-4e53-bce2-510b4cadfcc6": 1,
+        "86ff2b12-e051-46aa-93cf-2747be83f592": 1
+      }
+    },
+    {
+      "file": "saves/db5eea42-2473-43a9-8ddf-e961d25b5a2a.json",
+      "id": "db5eea42-2473-43a9-8ddf-e961d25b5a2a",
+      "title": "BM08 Hollowbeck regression \u2014 The Hollowbeck Digging",
+      "schema": 1,
+      "scenario": "hollowbeck",
+      "party_id": "65722c87-a39b-4863-9fd4-aa54974d0e18",
+      "location": "loc.street",
+      "mode": "explore",
+      "elapsed_rounds": 10,
+      "party_names": [
+        "Ada",
+        "Dawn",
+        "Ember",
+        "Shade"
+      ],
+      "party_levels": {
+        "1514f107-a730-4d26-8874-886f8746ce0a": 1,
+        "ce228495-8364-42df-b75d-8cc471496bc7": 1,
+        "90053ea7-5bb4-4e53-bce2-510b4cadfcc6": 1,
+        "86ff2b12-e051-46aa-93cf-2747be83f592": 1
+      }
+    }
+  ],
+  "standalone_character_files": [
+    {
+      "file": "characters/1514f107-a730-4d26-8874-886f8746ce0a.json",
+      "id": "1514f107-a730-4d26-8874-886f8746ce0a",
+      "name": "Ada",
+      "class_id": "fighter",
+      "class_level": 1,
+      "xp": 0,
+      "hp_max": 12,
+      "hp": 12
+    },
+    {
+      "file": "characters/86ff2b12-e051-46aa-93cf-2747be83f592.json",
+      "id": "86ff2b12-e051-46aa-93cf-2747be83f592",
+      "name": "Shade",
+      "class_id": "rogue",
+      "class_level": 1,
+      "xp": 0,
+      "hp_max": 10,
+      "hp": 10
+    },
+    {
+      "file": "characters/90053ea7-5bb4-4e53-bce2-510b4cadfcc6.json",
+      "id": "90053ea7-5bb4-4e53-bce2-510b4cadfcc6",
+      "name": "Ember",
+      "class_id": "sorcerer",
+      "class_level": 1,
+      "xp": 0,
+      "hp_max": 9,
+      "hp": 9
+    },
+    {
+      "file": "characters/ce228495-8364-42df-b75d-8cc471496bc7.json",
+      "id": "ce228495-8364-42df-b75d-8cc471496bc7",
+      "name": "Dawn",
+      "class_id": "cleric",
+      "class_level": 1,
+      "xp": 0,
+      "hp_max": 10,
+      "hp": 10
+    }
+  ],
+  "tracked_compatibility_fixtures": [
+    {
+      "path": "engine-backend/tests/fixtures/bm10_legacy_saves.json",
+      "sha256": "774a52b9c8abd5d1e914fb8f5832c8e07269dacf15ffd962b3ec8f5e6a6980e4",
+      "engine_commit": "3c55c11",
+      "setup": null,
+      "top_keys": [
+        "engine_commit",
+        "note",
+        "campaigns",
+        "manual_saves"
+      ],
+      "notes": "Genuine stored payloads written by the BM10 engine; never edit by hand.",
+      "campaign_names": [
+        "full_survey",
+        "refused_survey",
+        "interrupted_combat"
+      ],
+      "manual_names": [
+        "exploration",
+        "combat"
+      ]
+    },
+    {
+      "path": "engine-backend/tests/fixtures/bm11_saves.json",
+      "sha256": "430572d4089615ba431b8f7d93c3ea0a8255c908ef480c75f9c915fd2917edcf",
+      "engine_commit": "6f2d575",
+      "setup": null,
+      "top_keys": [
+        "engine_commit",
+        "note",
+        "campaigns",
+        "manual_saves"
+      ],
+      "notes": "Genuine stored payloads written by the BM11 engine; never edit by hand.",
+      "campaign_names": [
+        "full_survey",
+        "joined_bm11_fixture"
+      ],
+      "manual_names": [
+        "exploration"
+      ]
+    },
+    {
+      "path": "engine-backend/tests/fixtures/bm15_saves.json",
+      "sha256": "dcc4aa4b5af1c793604ebe7d52eadac63391044646ea7f0324270dd2216896df",
+      "engine_commit": "5be6bd2",
+      "setup": {
+        "gallery_glyph_found": "party 4: one gallery search found the glyph only",
+        "study_stranded": "party 1: first crossing left a survivor",
+        "statue_wedged": "party 1: plate found, then wedged"
+      },
+      "top_keys": [
+        "engine_commit",
+        "note",
+        "setup",
+        "campaigns",
+        "manual_saves"
+      ],
+      "notes": "Genuine stored payloads written by the BM15 engine (engine files identical to 4bcc54f) through the public REST API; never edit by hand. SYNTHETIC setup: the ossuary outcome is seeded; statue, light, shop and pens are real intents. Recorder: record_bm15_saves.py.",
+      "campaign_names": [
+        "gallery_glyph_found",
+        "study_stranded",
+        "pens_interrupted_combat",
+        "statue_wedged"
+      ],
+      "manual_names": [
+        "study_stranded",
+        "pens_combat",
+        "statue_wedged"
+      ]
+    }
+  ],
+  "assets_read_only_inventory": {
+    "root_public_indexes_equal": true,
+    "review_status": "metadata and file presence only; no pixel/map acceptance",
+    "entries": [
+      {
+        "path": "sprites/characters/player/mage/mage_spritesheet_2048x256.png",
+        "kind": "mage",
+        "role": null,
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/fighter/fighter_spritesheet_2048x256.png",
+        "kind": "fighter",
+        "role": null,
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/cleric/cleric_spritesheet_2048x256.png",
+        "kind": "cleric",
+        "role": null,
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/elf_rogue/elf_rogue_spritesheet_2048x256.png",
+        "kind": "elf_rogue",
+        "role": null,
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/terrain/bushes/round_shrub/round_shrub_spritesheet_2048x256.png",
+        "kind": null,
+        "role": null,
+        "pose": null,
+        "category": "terrain/bushes",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/terrain/bushes/thorny_hedge/thorny_hedge_spritesheet_2048x256.png",
+        "kind": null,
+        "role": null,
+        "pose": null,
+        "category": "terrain/bushes",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/terrain/bushes/dead_scrub/dead_scrub_spritesheet_2048x256.png",
+        "kind": null,
+        "role": null,
+        "pose": null,
+        "category": "terrain/bushes",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/mage/mage_attack_spritesheet_2048x256.png",
+        "kind": "mage",
+        "role": null,
+        "pose": "attack",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/mage/mage_defend_spritesheet_2048x256.png",
+        "kind": "mage",
+        "role": null,
+        "pose": "defend",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/mage/mage_hit_spritesheet_2048x256.png",
+        "kind": "mage",
+        "role": null,
+        "pose": "hit",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/fighter/fighter_attack_spritesheet_2048x256.png",
+        "kind": "fighter",
+        "role": null,
+        "pose": "attack",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/fighter/fighter_defend_spritesheet_2048x256.png",
+        "kind": "fighter",
+        "role": null,
+        "pose": "defend",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/fighter/fighter_hit_spritesheet_2048x256.png",
+        "kind": "fighter",
+        "role": null,
+        "pose": "hit",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/cleric/cleric_attack_spritesheet_2048x256.png",
+        "kind": "cleric",
+        "role": null,
+        "pose": "attack",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/cleric/cleric_defend_spritesheet_2048x256.png",
+        "kind": "cleric",
+        "role": null,
+        "pose": "defend",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/cleric/cleric_hit_spritesheet_2048x256.png",
+        "kind": "cleric",
+        "role": null,
+        "pose": "hit",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/elf_rogue/elf_rogue_attack_spritesheet_2048x256.png",
+        "kind": "elf_rogue",
+        "role": null,
+        "pose": "attack",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/elf_rogue/elf_rogue_defend_spritesheet_2048x256.png",
+        "kind": "elf_rogue",
+        "role": null,
+        "pose": "defend",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/characters/player/elf_rogue/elf_rogue_hit_spritesheet_2048x256.png",
+        "kind": "elf_rogue",
+        "role": null,
+        "pose": "hit",
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/terrain/trees/oak_tree/oak_tree_spritesheet_2048x256.png",
+        "kind": "oak_tree",
+        "role": null,
+        "pose": null,
+        "category": "terrain/trees",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/terrain/trees/oak_tree/oak_tree_trunk_spritesheet_2048x256.png",
+        "kind": "oak_tree",
+        "role": null,
+        "pose": "trunk",
+        "category": "terrain/trees",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/terrain/trees/birch_tree/birch_tree_spritesheet_2048x256.png",
+        "kind": "birch_tree",
+        "role": null,
+        "pose": null,
+        "category": "terrain/trees",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/terrain/trees/birch_tree/birch_tree_trunk_spritesheet_2048x256.png",
+        "kind": "birch_tree",
+        "role": null,
+        "pose": "trunk",
+        "category": "terrain/trees",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/terrain/trees/pine_tree/pine_tree_spritesheet_2048x256.png",
+        "kind": "pine_tree",
+        "role": null,
+        "pose": null,
+        "category": "terrain/trees",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/terrain/trees/pine_tree/pine_tree_trunk_spritesheet_2048x256.png",
+        "kind": "pine_tree",
+        "role": null,
+        "pose": "trunk",
+        "category": "terrain/trees",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/portraits/mage/mage_portrait.png",
+        "kind": "mage",
+        "role": "portrait",
+        "pose": null,
+        "category": "portraits",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/portraits/fighter/fighter_portrait.png",
+        "kind": "fighter",
+        "role": "portrait",
+        "pose": null,
+        "category": "portraits",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/portraits/cleric/cleric_portrait.png",
+        "kind": "cleric",
+        "role": "portrait",
+        "pose": null,
+        "category": "portraits",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "sprites/portraits/elf_rogue/elf_rogue_portrait.png",
+        "kind": "elf_rogue",
+        "role": "portrait",
+        "pose": null,
+        "category": "portraits",
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/region.png",
+        "kind": null,
+        "role": "site_map",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/castle.png",
+        "kind": null,
+        "role": "site_map",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/lighthouse.png",
+        "kind": null,
+        "role": "site_map",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/tower.png",
+        "kind": null,
+        "role": "site_map",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/beacon.png",
+        "kind": null,
+        "role": "site_map",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/lower.png",
+        "kind": null,
+        "role": "site_map",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/store.png",
+        "kind": null,
+        "role": "site_map",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/harbor.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/temple.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/inn.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/mara.png",
+        "kind": null,
+        "role": "portrait",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/oren.png",
+        "kind": null,
+        "role": "portrait",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle/gate.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle/dax.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle/ilvaren.png",
+        "kind": null,
+        "role": "portrait",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle/wenna.png",
+        "kind": null,
+        "role": "portrait",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle/stair.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle/ossuary.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle/gallery.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle/chapel.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle/undercastle.png",
+        "kind": null,
+        "role": "site_map",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle/study.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle/pens.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle_l2/descent.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle_l2/hall.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle_l2/archive.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle_l2/ring.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle_l2/cistern.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle_l2/castellan.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle_l2/workroom.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle_l2/chapel_unsealed.png",
+        "kind": null,
+        "role": "background",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      },
+      {
+        "path": "blackmarsh/undercastle_l2/lower_works.png",
+        "kind": null,
+        "role": "site_map",
+        "pose": null,
+        "category": null,
+        "source_exists": true,
+        "public_exists": true,
+        "source_public_hash_match": true
+      }
+    ]
+  },
+  "checks": [
+    "all 16 copy/source hashes identical before/after preservation and after inventory",
+    "both copied SQLite integrity_check = ok",
+    "revision 1044 named origin and revision 1053 autosave exact content assertions passed",
+    "quartet level 4 / 2775 XP / 499 gp / full HP / zero drain assertions passed",
+    "three package pins equal across checkpoint choices",
+    "JSON parses and rich indexes semantically equal"
+  ],
+  "not_executed": [
+    "new engine load/migration/refusal tests",
+    "botanical runtime/source-only generation acceptance",
+    "UI/map/portrait/yaw inspection",
+    "earned level-five player journey"
+  ],
+  "rules_source": {
+    "path": "rules/SRD_CC_v5.2.pdf",
+    "sha256": "cf18e1f88a360646940b6fada63fd1bd04c1c02581ca668a9115c2f4577bf8aa",
+    "sections": [
+      "Character Advancement",
+      "Classes: Fighter/Rogue/Cleric/Sorcerer; Life Domain/Draconic Sorcery",
+      "Spells: Fear/Fly/Mass Healing Word/Revivify/Fireball"
+    ]
+  }
+}

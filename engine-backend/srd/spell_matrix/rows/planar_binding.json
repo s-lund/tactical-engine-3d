@@ -1,0 +1,59 @@
+{
+ "id": "planar_binding",
+ "status": "implemented",
+ "owner": "TKT-91",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "1-hour casting time (Longer Casting Times, p. 105) — cast outside combat; active 'accompany' bindings carry into combat.",
+   "srd": "Spell Descriptions -> Planar Binding, rules/SRD_CC_v5.2.pdf, pp. 152-153"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.planar_binding:handle_action",
+    "attr:adventure.world_spells_l4_l6.planar_binding:tick_effects"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "planar_binding",
+  "asset": "assets/sprites/abilities/icons/planar_binding.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Bound extraplanar creatures, service instructions, linked summoning duration extensions, and slot-scaled expiry persist in session.equipment_state across WorldSnapshot reload on the single campaign world clock."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_planar_binding.py::test_auto_discovery_spec_and_matrix_structure",
+   "tests/test_c5_planar_binding.py::test_creature_type_material_cost_and_charisma_save",
+   "tests/test_c5_planar_binding.py::test_target_leaves_early_or_cancelled_spends_zero_resources",
+   "tests/test_c5_planar_binding.py::test_higher_slot_durations_linked_summon_and_service_reporting",
+   "tests/test_c5_planar_binding.py::test_world_do_action_e2e_reload_expiry_and_combat_carryover",
+   "tests/test_c5_planar_binding.py::test_combat_registry_parity_and_fail_closed_combat_rejection",
+   "tests/test_c5_planar_binding.py::test_runtime_target_discovery_begin_cancel_and_start_combat_carryover",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_planar_binding.py::test_world_do_action_e2e_reload_expiry_and_combat_carryover",
+  "playwright": "docs/visual/l5-spells/planar_binding_prompt.png and planar_binding.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "planar_service",
+   "open_ended_command"
+  ],
+  "note": "Backend-supported service menu (accompany, guard_location, deliver_message) with hostile twist flag and single campaign world clock persistence (A1 + A2 + A4).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

@@ -1,0 +1,68 @@
+# HAND-AUTHORED DEVELOPMENT FIXTURE for Blackmarsh — Smoking Bay Slice 1 (L8–10).
+# Blackmarsh text/cartography: Robert S. Conley, copyright 2011, Bat in the Attic Games; CC BY 4.0.
+# Rules authority: rules/SRD_CC_v5.2.pdf (CC-BY-4.0; verbatim attribution in NOTICE).
+format: adventure-development-slice
+schema_version: 1
+id: blackmarsh_smoking_bay_slice1
+campaign: blackmarsh
+package_version: 1
+namespace: bmsb
+title:
+  text_id: bmsb1.title
+text_catalog: blackmarsh_smoking_bay_slice1
+rules_pdf: rules/SRD_CC_v5.2.pdf
+entry: loc.bmsb.harbor_viz_club
+party_size: 4
+entry_level: 8
+target_exit_level: 10
+strict_locks:
+  rumor_07_canonical_partial: true
+  rumor_14_canonical_true: true
+  rumor_17_canonical_false: true
+  no_ship_to_ship_naval_combat: true
+  no_giant_army_spawns: true
+  trigger_on_hook_clocks_only: true
+  no_downscaling_srd_creatures: true
+reward_review: >-
+  Smoking Bay Slice 1 (0913 Harbor/Viz Club, 1107 King Neptar's Funeral, 0909 Maelstrom &
+  Water Elemental, 1112 Sunken Imperial Treasure Fleet, 1816 Sunken Ochre Expedition, 2618
+  Ochre Search Ship). Full route budgets 120,000 party XP (30,000/hero, L8 34,000 -> L10
+  64,000), ~3,650 gp, and 19 physical Viz units usable for slotless casting (N Viz = LN),
+  100 gp/Viz crafting, or 200 gp/Viz Mazardan trade.
+sites:
+- id: site.bmsb.harbor
+  name:
+    text_id: bmsb1.site.harbor
+  source_key: blackmarsh.hex.0913
+  hex: "0913"
+  fortified_rest: true
+- id: site.bmsb.neptar
+  name:
+    text_id: bmsb1.site.neptar
+  source_key: blackmarsh.hex.1107
+  hex: "1107"
+  fortified_rest: true
+- id: site.bmsb.maelstrom
+  name:
+    text_id: bmsb1.site.maelstrom
+  source_key: blackmarsh.hex.0909
+  hex: "0909"
+  fortified_rest: false
+- id: site.bmsb.imperial_fleet
+  name:
+    text_id: bmsb1.site.imperial_fleet
+  source_key: blackmarsh.hex.1112
+  hex: "1112"
+  fortified_rest: false
+- id: site.bmsb.ochre_lagoon
+  name:
+    text_id: bmsb1.site.ochre_lagoon
+  source_key: blackmarsh.hex.1816
+  hex: "1816"
+  fortified_rest: false
+- id: site.bmsb.ochre_ship
+  name:
+    text_id: bmsb1.site.ochre_ship
+  source_key: blackmarsh.hex.2618
+  hex: "2618"
+  fortified_rest: false

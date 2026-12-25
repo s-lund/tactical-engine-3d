@@ -1,0 +1,19 @@
+{
+  "quest_visibility": {
+    "quest.bmu.chart": {"op": "quest_status", "quest": "quest.bmu.chart", "states": ["offered", "active", "full", "partial", "abandoned"]},
+    "quest.bmu.papers": {"op": "quest_status", "quest": "quest.bmu.papers", "states": ["active", "delivered"]}
+  },
+  "objectives": {
+    "quest.bmu.chart": [
+      {"id": "stair", "text": {"text_id": "bmu.name.stair"}, "done": {"op": "facts", "facts": ["observation.bmu.stair"], "minimum": 1, "maximum": 1}},
+      {"id": "ossuary", "text": {"text_id": "bmu.name.ossuary"}, "done": {"op": "facts", "facts": ["observation.bmu.ossuary"], "minimum": 1, "maximum": 1}},
+      {"id": "gallery", "text": {"text_id": "bmu.name.gallery"}, "done": {"op": "facts", "facts": ["observation.bmu.gallery"], "minimum": 1, "maximum": 1}},
+      {"id": "study", "text": {"text_id": "bmu.name.study"}, "done": {"op": "facts", "facts": ["observation.bmu.study"], "minimum": 1, "maximum": 1}},
+      {"id": "pens", "text": {"text_id": "bmu.name.pens"}, "done": {"op": "facts", "facts": ["observation.bmu.pens"], "minimum": 1, "maximum": 1}},
+      {"id": "chapel", "text": {"text_id": "bmu.name.chapel"}, "done": {"op": "facts", "facts": ["observation.bmu.chapel"], "minimum": 1, "maximum": 1}}
+    ],
+    "quest.bmu.papers": [
+      {"id": "delivered", "text": {"text_id": "bmu.objective.papers"}, "done": {"op": "quest_status", "quest": "quest.bmu.papers", "states": ["delivered"]}}
+    ]
+  }
+}

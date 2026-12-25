@@ -1,0 +1,576 @@
+schema_version: 1
+id: drowned_mill
+source_locale: en
+speakers:
+  - id: actor.wren
+    role: character
+    characterization: >-
+      A hungry scavenger with a broken ankle. Wary and practical; bargains with
+      what she overheard. Pain shortens her sentences. Help earns cooperation,
+      not instant intimacy. She knows the raiders and the chain, not Kessel's fate.
+    voice:
+      register: Plain, direct words; no theatrical rustic spelling.
+      cadence: Short defensive clauses; steadier when passing on useful information.
+      accents:
+        en: Local rural colour, lightly suggested. No real-world regional accent is prescribed.
+      pronunciation:
+        Wren: As the English bird, ren.
+        Kessel: KESS-uhl, stress on the first syllable.
+  - id: narrator
+    role: narrator
+    characterization: >-
+      An observant, restrained narrator. Present tense, concrete physical details.
+      Describes available evidence without dictating the party's feelings.
+      Endings may state only outcomes selected by the engine.
+    voice:
+      register: Clear contemporary English with a spare low-fantasy vocabulary.
+      cadence: Measured sentences, with room for a significant final detail.
+      accents: {}
+      pronunciation:
+        Ashgate: ASH-gayt.
+assets:
+  - id: mill.wren.intro
+    kind: dialogue
+    text: >-
+      Don't come closer. I can't stand on it. Have you any food? I'll tell you
+      what's below. Or promise you'll get me out. Just don't leave me here.
+    speaker: actor.wren
+    delivery:
+      intention: Keep strangers at a distance while bargaining for help.
+      emotion: fear
+      intensity: restrained
+      direction: Starts firmly; the last request is quieter. Pain, not melodrama.
+      addressee: The arriving party.
+    context: >-
+      First meeting or return to the root node. Do not reveal the raiders,
+      Kessel or chain instructions before help is offered. No escort has happened.
+    source: story/fixture-drowned-mill.md; actor.wren; existing node.wren_intro.
+    review: {status: approved, digest: 56c4ea00cfd7709e304088f61cd51b4a3b0a9a625c1c7e9c1d29abdc73fb2e4d, record: docs/writing/mill-pilot.md}
+  - id: mill.wren.trades
+    kind: dialogue
+    text: >-
+      Keep your voice down. I heard them through the boards. Kessel keeps
+      counting the crossings. Gets to the end, then starts again. Like he's
+      waiting for a different number.
+    speaker: actor.wren
+    delivery:
+      intention: Repay help with what she overheard without attracting attention.
+      emotion: apprehension
+      intensity: restrained
+      direction: Low and practical. Leave a small pause before the final observation.
+      addressee: The party that offered food or promised an escort.
+    context: >-
+      The same node follows food or a promise, so do not claim both happened.
+      The engine separately displays the three granted facts, including the
+      usable chain instructions. Do not explain the river's claim or heal Wren.
+    source: story/fixture-drowned-mill.md Parts 1 and 5; existing node.wren_trades.
+    review: {status: approved, digest: da7c639f91cb04674417cab6d9fe3f790fb6c2ef00e3532ca2e7290f422011fb, record: docs/writing/mill-pilot.md}
+  - id: mill.wren.refuses
+    kind: dialogue
+    text: "I've nothing you can frighten out of me. Leave me alone."
+    speaker: actor.wren
+    delivery:
+      intention: End the interrogation without giving information.
+      emotion: defiance
+      intensity: restrained
+      direction: Clipped and exhausted; no triumphant flourish.
+      addressee: The party after a threat.
+    context: No knowledge is granted. Offering food may reopen the conversation.
+    source: story/fixture-drowned-mill.md; existing node.wren_shuts_down, wording retained.
+    review: {status: approved, digest: d3f91adc247f014c6088ae523b3b15b5d7f186857dd30bc240b149d67854d8f0, record: docs/writing/mill-pilot.md}
+  - id: mill.floor.description
+    kind: narration
+    text: >-
+      Cut sacks lie among cracked grindstones. Someone has pried the brass
+      fittings from the gear housing. Flour dust cakes the floor around the
+      stones. Below the stairs, water moves through the mill.
+    speaker: narrator
+    delivery:
+      intention: Establish the stripped mill floor and the route down.
+      emotion: unease
+      intensity: restrained
+      direction: Observe the damage plainly. Let the sound of water close the description.
+    context: >-
+      Reusable on arrival and revisit, including after the wheel restarts.
+      Wren's presence and current lighting are appended by the engine. Do not
+      describe hidden loot, a silent wheel, or an unimplemented search opportunity.
+    source: story/fixture-drowned-mill.md; loc.mill_floor; existing description_seed.
+    review: {status: approved, digest: 8dac35fb7d138af4a140e0924b538692e21567a0b74ca8f17823a0f72f09ca44, record: docs/writing/mill-pilot.md}
+  - id: mill.ending.kessel_departed
+    kind: ending
+    text: >-
+      The crossings are named; the river has released its claim. No figure
+      rises beside the turning wheel. Downstream, a loose barge rope catches
+      on a willow, then slips free. Kessel has made his last landing.
+    speaker: narrator
+    delivery:
+      intention: Close the peaceful release without inventing a new reward.
+      emotion: release
+      intensity: restrained
+      direction: Quiet finality. No celebration over the mill's losses.
+    context: >-
+      Only at quest completion with flag.kessel_departed. Wheel restoration is
+      already complete. Wren's outcome and payment are separate engine-selected lines.
+    source: story/fixture-drowned-mill.md Part 5; existing departed completion vignette.
+    review: {status: approved, digest: cdadc28927bf659e2a53e76f185f0ccd36160c0082918a6371ffc744e9e0dd7f, record: docs/writing/mill-pilot.md}
+  - id: mill.ending.kessel_dead
+    kind: ending
+    text: >-
+      Kessel's body settles into the silt. The current runs one way again.
+      He will give no account of the miller's death. The damage upstairs,
+      and any papers you recovered, must speak for those who cannot.
+    speaker: narrator
+    delivery:
+      intention: Close the violent resolution while preserving uncertainty and losses.
+      emotion: sorrow
+      intensity: restrained
+      direction: Matter-of-fact first sentence; no accusation directed at the party.
+    context: >-
+      Only at quest completion with flag.kessel_dead. Do not assume the ledger
+      was recovered. Do not imply Wren was rescued, healed or abandoned.
+    source: story/fixture-drowned-mill.md Part 5; existing dead completion vignette.
+    review: {status: approved, digest: aa69a9a082b31069926795ce94a312f90715f4b9d8630efd1aa164fef5b6880f, record: docs/writing/mill-pilot.md}
+  - id: mill.reaction.wren_disguise_spotted
+    kind: dialogue
+    text: >-
+      Wait. Your shadow doesn't sit right on the boards. Whatever face you're
+      wearing, keep back from my ankle.
+    speaker: actor.wren
+    delivery:
+      intention: Call out a pierced disguise while staying defensively out of reach.
+      emotion: suspicion
+      intensity: restrained
+      direction: Quiet, sharp intake before the first word; clipped and guarded.
+      addressee: A disguised hero on the mill floor.
+    context: >-
+      Fires when Wren pierces Disguise Self or Alter Self on the Mill Floor.
+      Does not reveal true identity or permanently block her food/escort branch.
+    source: story/fixture-drowned-mill.md; actor.wren; W4 reaction contract.
+    review: {status: approved, digest: 5c0d238184eed490fca37707e617fad8b1d2b91fd24579e3cb76ce52d22df56b, record: docs/writing/w4-reactions-review.md}
+  - id: mill.reaction.wren_disguise_holds
+    kind: message
+    text: >-
+      Wren eyes you from the flour sacks without recognizing anything amiss in
+      your appearance.
+    speaker: narrator
+    delivery:
+      intention: Confirm that an active disguise passes Wren's scrutiny.
+      emotion: neutral
+      intensity: restrained
+      direction: Plain present-tense observation; no claim of automatic trust.
+    context: >-
+      Fires when Wren fails her recognition check against Disguise Self or Alter
+      Self on the Mill Floor.
+    source: story/fixture-drowned-mill.md; actor.wren; W4 reaction contract.
+    review: {status: approved, digest: 598329e9993b0b44e4fa33a6ac5c6f77e7d1b2a2aec52eeda2bfb75ed8844c4d, record: docs/writing/w4-reactions-review.md}
+  - id: mill.reaction.wren_casting
+    kind: dialogue
+    text: >-
+      Keep your hands where I can see them. I've had enough trouble in this mill
+      without hedge-magic over my head.
+    speaker: actor.wren
+    delivery:
+      intention: Warn off overt spellcasting on the mill floor.
+      emotion: apprehension
+      intensity: restrained
+      direction: Terse, defensive; keeps her voice low so nothing below hears.
+      addressee: The caster on the mill floor.
+    context: >-
+      Fires on visible_casting at loc.mill_floor when Subtle Spell does not
+      conceal the casting. Resets on leaving loc.mill_floor.
+    source: story/fixture-drowned-mill.md; actor.wren; W4 reaction contract.
+    review: {status: approved, digest: 8622564e667878e95bd312205d74abb7bb0eef1a1fd40a14448b9f28f77eee5f, record: docs/writing/w4-reactions-review.md}
+  - id: mill.reaction.wren_hostile
+    kind: dialogue
+    text: >-
+      You'll get nothing more from me by threats. Bring food if you want my
+      voice back.
+    speaker: actor.wren
+    delivery:
+      intention: Shut down cooperation after an explicit threat.
+      emotion: defiance
+      intensity: restrained
+      direction: Hard, tired refusal; no raised voice.
+      addressee: The threatening party.
+    context: >-
+      Fires on hostile_act (opt.threaten) at loc.mill_floor. Resets when
+      flag.wren_fed is set.
+    source: story/fixture-drowned-mill.md; actor.wren; W4 reaction contract.
+    review: {status: approved, digest: b5b50ba630a556c22d4e500f05cfc30721284bf6788f253222a70b534c0ce71b, record: docs/writing/w4-reactions-review.md}
+  - id: mill.reaction.kessel_noise
+    kind: message
+    text: >-
+      The sharp sound hammers down through the wet timbers into the wheel pit.
+      Below the boards, the steady humming stops; Kessel is alert.
+    speaker: narrator
+    delivery:
+      intention: Report that a loud sound carried down to Kessel in the wheel pit.
+      emotion: tension
+      intensity: restrained
+      direction: Concrete acoustic detail; ends cleanly on the silence below.
+    context: >-
+      Fires when Knock, Thaumaturgy, loud forcing, or a sound illusion triggers
+      suspicious_sound from the sluice gate or miller's room while Kessel is
+      unresolved.
+    source: story/fixture-drowned-mill.md; encounter.kessel; W4 reaction contract.
+    review: {status: approved, digest: 5829d039c400b21e41dc070ff1e1dfe9fc59029d6b93d6c327b7673faade15c2, record: docs/writing/w4-reactions-review.md}
+  - id: mill.reaction.bandits_light
+    kind: message
+    text: >-
+      Your light spills west through the open sluice arch across the black
+      water. Low voices cut off in the undercroft; the lookouts know you are
+      coming.
+    speaker: narrator
+    delivery:
+      intention: Report that carried or magical light alerted the undercroft bandits.
+      emotion: tension
+      intensity: restrained
+      direction: Measured, sensory description; no fabricated mechanical bonus.
+    context: >-
+      Fires on lighting at loc.sluice_gate only after flag.sluice_open is set
+      and while encounter.bandits remains unresolved.
+    source: story/fixture-drowned-mill.md; encounter.bandits; W4 reaction contract.
+    review: {status: approved, digest: e4c9cd79f1f4813bbb91d1b3d0594ea4892fa0f1ad38283d6b52c962306542e1, record: docs/writing/w4-reactions-review.md}
+  - id: mill.adventure.title
+    kind: label
+    text: The Drowned Mill of Ashgate
+    context: Adventure title displayed in scenario picker, HUD header, and save metadata.
+    source: story/fixture-drowned-mill.md; adventure.title.
+    review: {status: approved, digest: 13d8aa3e40d8763cd52e093d0776c6da3173bcc5609a1269ebc08dccd3cb72e8, record: docs/writing/mill-migration.md}
+  - id: mill.quest.restore_mill.title
+    kind: label
+    text: The reeve's commission
+    context: Primary quest title in the quest journal and HUD tracker.
+    source: story/fixture-drowned-mill.md; quest.restore_mill.title.
+    review: {status: approved, digest: 3aa976276531ba37fb78412f23e94b6a64cf2ea7fbff58c32ab575a82af5eb6a, record: docs/writing/mill-migration.md}
+  - id: mill.quest.restore_mill.hook
+    kind: narration
+    text: >-
+      The mill at Ashgate has sent no flour for five weeks. The reeve pays
+      forty silver for an answer, forty more if the wheel turns again.
+    speaker: narrator
+    delivery:
+      intention: State the commission terms and five-week silence plainly.
+      emotion: neutral
+      intensity: restrained
+      direction: Matter-of-fact framing; preserve exact forty-plus-forty silver figures.
+    context: Pre-accepted quest hook displayed in the journal and opening brief.
+    source: story/fixture-drowned-mill.md; quest.restore_mill.hook.
+    review: {status: approved, digest: 473b3818a79281254f505ff26fca8d3508fde0a01c7d9fa96fdc645a88b25916, record: docs/writing/mill-migration.md}
+  - id: mill.quest.restore_mill.obj.discover_fate
+    kind: label
+    text: Learn what happened to the mill
+    context: Required quest objective summary satisfied by flag.knows_kessel.
+    source: story/fixture-drowned-mill.md; quest.restore_mill; obj.discover_fate.
+    review: {status: approved, digest: 6b707bd93f0cd1e6b9cd93f37d0bba9ced2cfb3414fb5a417a6f53e08696984d, record: docs/writing/mill-migration.md}
+  - id: mill.quest.restore_mill.obj.neutralise_kessel
+    kind: label
+    text: End the threat in the wheel pit
+    context: Required quest objective summary satisfied by flag.kessel_dead or flag.kessel_departed.
+    source: story/fixture-drowned-mill.md; quest.restore_mill; obj.neutralise_kessel.
+    review: {status: approved, digest: bb83d690756384798784deaef8eef66073fa3e6ac1920e885dfe1a6705249cca, record: docs/writing/mill-migration.md}
+  - id: mill.quest.restore_mill.obj.restart_wheel
+    kind: label
+    text: Re-engage the drive shaft
+    context: Required quest objective summary satisfied by flag.wheel_running.
+    source: story/fixture-drowned-mill.md; quest.restore_mill; obj.restart_wheel.
+    review: {status: approved, digest: 1cb107ac06d755c90061392aef890743ffe6d70efb894746a84b59ffb830f3c7, record: docs/writing/mill-migration.md}
+  - id: mill.location.mill_floor.name
+    kind: label
+    text: Mill Floor
+    context: Location display name for loc.mill_floor in map, HUD, and logs.
+    source: story/fixture-drowned-mill.md; loc.mill_floor.name.
+    review: {status: approved, digest: aee36d68f1d32baf73dc47d075cb6601b6900296ac70dcde466f9739bfa185f9, record: docs/writing/mill-migration.md}
+  - id: mill.location.loft.name
+    kind: label
+    text: Mill Loft
+    context: Location display name for loc.loft in map, HUD, and logs.
+    source: story/fixture-drowned-mill.md; loc.loft.name.
+    review: {status: approved, digest: 24a53c096e323b83244fb661b95e5663ef9e02f4012a0795ffdd5574071991bc, record: docs/writing/mill-migration.md}
+  - id: mill.location.loft.description
+    kind: narration
+    text: Empty. Nothing here. Bare rafters, dust and daylight through split boards.
+    speaker: narrator
+    delivery:
+      intention: Confirm the loft is bare without teasing hidden loot.
+      emotion: neutral
+      intensity: restrained
+      direction: Spare, dry observation; matches the deliberately empty space.
+    context: Location description for loc.loft on arrival and revisit.
+    source: story/fixture-drowned-mill.md; loc.loft.description_seed.
+    review: {status: approved, digest: e8918a472b06e6a744e83a3bb860c5060cf47e32c868030b12bb890fa2e086d4, record: docs/writing/mill-migration.md}
+  - id: mill.location.grain_store.name
+    kind: label
+    text: Grain Store
+    context: Location display name for loc.grain_store in map, HUD, and logs.
+    source: story/fixture-drowned-mill.md; loc.grain_store.name.
+    review: {status: approved, digest: 041e2ba2e3b2b3b11a12af8f3bcc70de3b8334fcf884110b69d56789f44d4ccb, record: docs/writing/mill-migration.md}
+  - id: mill.location.grain_store.description
+    kind: narration
+    text: >-
+      Ruined grain gone to black slurry. A heap of sacking above the waterline.
+      The smell is the dominant feature: sour grain and stagnant water cling
+      to the back of your throat. The stairs are slick beneath your boots.
+    speaker: narrator
+    delivery:
+      intention: Establish the flooded grain store, sacking heap, and slick footing.
+      emotion: unease
+      intensity: restrained
+      direction: Grounded sensory detail; no mention of dogs before encounter state.
+    context: Location description for loc.grain_store on arrival and revisit.
+    source: story/fixture-drowned-mill.md; loc.grain_store.description_seed.
+    review: {status: approved, digest: 7212c57a1ca730a22f4fb6ff2f256c6c4f3ef5cd9ff0746afa47636e57d2141f, record: docs/writing/mill-migration.md}
+  - id: mill.location.sluice_gate.name
+    kind: label
+    text: Sluice Gate
+    context: Location display name for loc.sluice_gate in map, HUD, and logs.
+    source: story/fixture-drowned-mill.md; loc.sluice_gate.name.
+    review: {status: approved, digest: 9d80d5e8077e095bfb04fb2e4b19dd7bc66d3b360347942ff254c74ab19af389, record: docs/writing/mill-migration.md}
+  - id: mill.location.sluice_gate.description
+    kind: narration
+    text: >-
+      Narrow chamber. Oak slab banded in iron holds back water. A rusted
+      counterweight chain runs to a walkway overhead. Each link shivers under
+      the pressure behind the gate; the wall carries old high-water stains.
+    speaker: narrator
+    delivery:
+      intention: Describe the sluice gate and overhead counterweight chain clearly.
+      emotion: tension
+      intensity: restrained
+      direction: Concrete mechanical detail; hints at the chain without solving it.
+    context: Location description for loc.sluice_gate on arrival and revisit.
+    source: story/fixture-drowned-mill.md; loc.sluice_gate.description_seed.
+    review: {status: approved, digest: ffac7cddbac709a8b2f0d292f8c14b4a5ddc36f93af6179fbc3bee1df69e60b2, record: docs/writing/mill-migration.md}
+  - id: mill.location.millers_room.name
+    kind: label
+    text: Miller's Room
+    context: Location display name for loc.millers_room in map, HUD, and logs.
+    source: story/fixture-drowned-mill.md; loc.millers_room.name.
+    review: {status: approved, digest: 90f0c1c8e8c248bbd447fd3d848d24cc2c0a25394c73de7e84fdad741f7d9ffa, record: docs/writing/mill-migration.md}
+  - id: mill.location.millers_room.description
+    kind: narration
+    text: >-
+      Above the waterline. A cot, a table, the miller five weeks dead with his
+      throat cut. Searched, but carelessly. Drawers hang open and the bedding
+      has been kicked aside. The dry boards creak over the machinery below.
+    speaker: narrator
+    delivery:
+      intention: Present the ransacked dry room, dead miller, and creaking boards above the pit.
+      emotion: sorrow
+      intensity: restrained
+      direction: Unsentimental, observant; preserves the five-week timeline and acoustic link below.
+    context: Location description for loc.millers_room on arrival and revisit.
+    source: story/fixture-drowned-mill.md; loc.millers_room.description_seed.
+    review: {status: approved, digest: 141d49ca52d7fcc1c997c4bfbc942509f0e188a8e30100a7507c5240de308151, record: docs/writing/mill-migration.md}
+  - id: mill.location.undercroft.name
+    kind: label
+    text: Flooded Undercroft
+    context: Location display name for loc.undercroft in map, HUD, and logs.
+    source: story/fixture-drowned-mill.md; loc.undercroft.name.
+    review: {status: approved, digest: 17ae895b02d8e7e5d6b5808576a4ecb2253f7262c5b5c11d4c5fabb1272a4eed, record: docs/writing/mill-migration.md}
+  - id: mill.location.undercroft.description
+    kind: narration
+    text: >-
+      Two dry stone ledges run north and south above black water. Movement in
+      the water is slow and loud. Every splash returns from the low vault,
+      making it difficult to tell where the next sound began.
+    speaker: narrator
+    delivery:
+      intention: Convey the twin ledges, dark water, and echoing acoustics of the undercroft.
+      emotion: tension
+      intensity: restrained
+      direction: Measured cadence; reinforces tactical footing and noise without game jargon.
+    context: Location description for loc.undercroft on arrival and revisit.
+    source: story/fixture-drowned-mill.md; loc.undercroft.description_seed.
+    review: {status: approved, digest: 9dfc566850e3b417753a12e3d6cbdf90192bd83dfb15713d5b5fe21e789ed4f8, record: docs/writing/mill-migration.md}
+  - id: mill.location.wheel_pit.name
+    kind: label
+    text: The Wheel Pit
+    context: Location display name for loc.wheel_pit in map, HUD, and logs.
+    source: story/fixture-drowned-mill.md; loc.wheel_pit.name.
+    review: {status: approved, digest: 2ef0fde44ef565bcad8e15b08bf9d82afcc04842a6577592a0d26b4f3d761c20, record: docs/writing/mill-migration.md}
+  - id: mill.location.wheel_pit.description
+    kind: narration
+    text: >-
+      The great undershot wheel fills the stone pit. Silt marks the walls
+      above black water; a frayed barge rope trails beside the axle. Kessel
+      came here a barge master and became a drowned thing bound to his
+      unfinished tally: flesh, silt and the habit of bringing a boat home.
+      The mill bears the cost of that work long after its wages ran out.
+    speaker: narrator
+    delivery:
+      intention: Frame the wheel pit and Kessel's river-bound nature without dictating combat.
+      emotion: dread
+      intensity: restrained
+      direction: Steady, somber pace; lets the final sentence land quietly.
+    context: Location description for loc.wheel_pit on arrival and revisit.
+    source: story/fixture-drowned-mill.md; loc.wheel_pit.description_seed.
+    review: {status: approved, digest: ae88755675e0afafb07ded657f0ebae375c6e4c9235a1f1042abd54029604f59, record: docs/writing/mill-migration.md}
+  - id: mill.actor.wren.name
+    kind: label
+    text: Wren Halloway
+    context: Display name for actor.wren in dialogue, HUD, and logs.
+    source: story/fixture-drowned-mill.md; actor.wren.name.
+    review: {status: approved, digest: 65567883b642efd5d9d98262bab1a5c220acd224651507508ad280e07a580273, record: docs/writing/mill-migration.md}
+  - id: mill.wren.knowledge.raiders
+    kind: message
+    text: Four or five men took the mill five weeks ago.
+    speaker: narrator
+    delivery:
+      intention: Record the raider count and timeline learned from Wren.
+      emotion: neutral
+      intensity: restrained
+      direction: Concise factual note displayed after Wren cooperates.
+    context: Knowledge entry know.raiders granted by node.wren_trades.
+    source: story/fixture-drowned-mill.md; actor.wren; know.raiders.
+    review: {status: approved, digest: b7d8316d4d9aa1f405c7cc18e10a2553ee19048b6b1d73f9da719cc7d0e18a19, record: docs/writing/mill-migration.md}
+  - id: mill.wren.knowledge.kessel
+    kind: message
+    text: Their leader is called Kessel. He works the wheel pit and talks to it.
+    speaker: narrator
+    delivery:
+      intention: Record Kessel's name and location in the wheel pit.
+      emotion: neutral
+      intensity: restrained
+      direction: Plain factual note; grants flag.knows_kessel.
+    context: Knowledge entry know.kessel granted by node.wren_trades.
+    source: story/fixture-drowned-mill.md; actor.wren; know.kessel.
+    review: {status: approved, digest: 7792edb750e25806c61a0be4e096fc5c15467b8132e35c589b6679aef218321d, record: docs/writing/mill-migration.md}
+  - id: mill.wren.knowledge.sluice
+    kind: message
+    text: The gate opens by hauling the counterweight chain from the walkway.
+    speaker: narrator
+    delivery:
+      intention: Record the non-destructive method for opening the sluice gate.
+      emotion: neutral
+      intensity: restrained
+      direction: Direct instruction; grants flag.knows_sluice_trick.
+    context: Knowledge entry know.sluice granted by node.wren_trades.
+    source: story/fixture-drowned-mill.md; actor.wren; know.sluice.
+    review: {status: approved, digest: 137a804b92cf2c838d44564049ff6f438e1d7321a83ccc46b1644e6a377fdc95, record: docs/writing/mill-migration.md}
+  - id: mill.actor.dead_miller.name
+    kind: label
+    text: The Miller
+    context: Display name for actor.dead_miller in Miller's Room.
+    source: story/fixture-drowned-mill.md; actor.dead_miller.name.
+    review: {status: approved, digest: 7e8f1a92f734fc83fb7bdaa820d4f20bb24b65a81697703fae704b2e088c3b5c, record: docs/writing/mill-migration.md}
+  - id: mill.item.pry_bar.name
+    kind: label
+    text: Iron Pry Bar
+    context: Display name for item.pry_bar in inventory and room actions.
+    source: story/fixture-drowned-mill.md; item.pry_bar.name.
+    review: {status: approved, digest: 00df5b2fba05acab9690120f19a1cba94d6c3985091981a76bb9928f453fe4a3, record: docs/writing/mill-migration.md}
+  - id: mill.item.strongbox_key.name
+    kind: label
+    text: Small Iron Key
+    context: Display name for item.strongbox_key in inventory and search results.
+    source: story/fixture-drowned-mill.md; item.strongbox_key.name.
+    review: {status: approved, digest: 9dc1ccfbc0d6d8f8f410fd82f22324d4b9f1a738ff337acf648357da08c5af5f, record: docs/writing/mill-migration.md}
+  - id: mill.item.silver_sixty.name
+    kind: label
+    text: Sixty Silver
+    context: Display name for item.silver_sixty in strongbox loot and logs.
+    source: story/fixture-drowned-mill.md; item.silver_sixty.name.
+    review: {status: approved, digest: 92e38741e4630ef0788d0870dca310e5c000b8139187607e9786425645c69950, record: docs/writing/mill-migration.md}
+  - id: mill.item.ledger.name
+    kind: label
+    text: River-Pilot's Ledger
+    context: Display name for item.ledger in inventory and readable document header.
+    source: story/fixture-drowned-mill.md; item.ledger.name.
+    review: {status: approved, digest: da14f4a245e038a2406ab6f520a4c4855a604369ed53b04e1fe38f271d908405, record: docs/writing/mill-migration.md}
+  - id: mill.item.ledger.document
+    kind: document
+    text: >-
+      Eleven barge crossings, dates and payments, in Kessel's hand. The last
+      entry is a week old. Each crossing carried sacks of stolen flour and
+      stripped mill fittings past the reeve's toll reach to a waiting cart.
+      Beside each landing Kessel wrote the crew's names and a share owed.
+      The eleventh account ends with the same names repeated beneath
+      "all ashore". No shares were paid. Water has blurred the sums, but the
+      landing names remain legible: Reed Steps, Old Ferry, Clay Bank, Willow
+      Cut, North Weir, Tanners' Landing, Low Bridge, Eel Bank, Split Oak,
+      Ashgate Reach, Home Mooring. Read in order, they finish the tally he
+      cannot put down.
+    speaker: narrator
+    delivery:
+      intention: Present the readable ledger and the eleven landing names that enable peaceful release.
+      emotion: neutral
+      intensity: restrained
+      direction: Clear documentary tone; preserve all eleven landing names in exact order.
+    context: Readable document page mill_ledger on item.ledger; enables res.ledger.
+    source: story/fixture-drowned-mill.md; item.ledger.document_text.
+    review: {status: approved, digest: 959a0fc416130c3ab55c89573dfa0e724a9e503c5745bd7cf80adc81ff24f9ca, record: docs/writing/mill-migration.md}
+  - id: mill.item.wheel_key.name
+    kind: label
+    text: Bronze Wheel-Key
+    context: Display name for item.wheel_key in inventory and drive shaft interaction.
+    source: story/fixture-drowned-mill.md; item.wheel_key.name.
+    review: {status: approved, digest: b95fe106e94f5a2cf45a968c0f2f7736962e064b8dec521554ed42f0522059dc, record: docs/writing/mill-migration.md}
+  - id: mill.item.foremans_seal.name
+    kind: label
+    text: Sluice Foreman's Seal
+    context: Display name for item.foremans_seal looted from encounter.kessel.
+    source: story/fixture-drowned-mill.md; item.foremans_seal.name.
+    review: {status: approved, digest: 9c3927a388d8219317f2bcb1aeb287588ffb4fa4dcfc4df1aff15c632dc95917, record: docs/writing/mill-migration.md}
+  - id: mill.ending.wren_promised
+    kind: ending
+    text: >-
+      Above the wheel, Wren hears the mill working and calls down to remind
+      you of your promise. She has bound her ankle with strips of sacking.
+      She is alive, and the cleared stairs leave a way to carry her out;
+      she asks that you take it slowly.
+    speaker: narrator
+    delivery:
+      intention: Close Wren's outcome when the party promised her an escort.
+      emotion: relief
+      intensity: restrained
+      direction: Practical, grounded warmth; does not heal her ankle.
+    context: Completion vignette selected when flag.promised_wren is set.
+    source: story/fixture-drowned-mill.md Part 5; completion_vignettes[2].
+    review: {status: approved, digest: 86075932053f8ada51b4773db60f728e456e126007b8ef7b39c1395d36c734d0, record: docs/writing/mill-migration.md}
+  - id: mill.ending.wren_fed
+    kind: ending
+    text: >-
+      Wren has kept the last of your food for the walk she still cannot make.
+      The wheel's first turn brings her upright against the wall. She is
+      alive on the main floor, waiting for help with her broken ankle.
+    speaker: narrator
+    delivery:
+      intention: Close Wren's outcome when she was fed but not promised an escort.
+      emotion: neutral
+      intensity: restrained
+      direction: Quiet, matter-of-fact; notes she is alive yet still unable to walk out.
+    context: Completion vignette selected when flag.wren_fed is set and flag.promised_wren is absent.
+    source: story/fixture-drowned-mill.md Part 5; completion_vignettes[3].
+    review: {status: approved, digest: bc16a2259a976f6f71cbb39d284de7f508d252eccde9e296abe4f179012632d5, record: docs/writing/mill-migration.md}
+  - id: mill.ending.wren_unhelped
+    kind: ending
+    text: >-
+      The mill is saved, but Wren's ankle has not healed with it. She remains
+      on the main floor, hungry and unable to leave alone. Restoring the
+      machinery has left that human task unfinished.
+    speaker: narrator
+    delivery:
+      intention: Close Wren's outcome when neither food nor escort was provided.
+      emotion: sorrow
+      intensity: restrained
+      direction: Plain, unsentimental; leaves the unfinished human cost clear.
+    context: Completion vignette selected when both flag.promised_wren and flag.wren_fed are absent.
+    source: story/fixture-drowned-mill.md Part 5; completion_vignettes[4].
+    review: {status: approved, digest: 3fb9ada6d93c5e8255c6670ce423d4255ed28ca5c7f0e6fd5638dc9ca487cb22, record: docs/writing/mill-migration.md}
+  - id: mill.ending.reeve_commission
+    kind: ending
+    text: >-
+      The reeve's commission is settled: forty silver for the answer and
+      forty for the working wheel, eighty in all. The first flour must wait
+      for clean grain and new hands. Ashgate has its mill back, not the five
+      weeks or the miller it lost.
+    speaker: narrator
+    delivery:
+      intention: Close the adventure with the reeve's payout and the mill's sober recovery.
+      emotion: neutral
+      intensity: restrained
+      direction: Measured finality; preserves exact eighty-silver settlement and losses.
+    context: Unconditional final completion vignette for quest.restore_mill.
+    source: story/fixture-drowned-mill.md Part 5; completion_vignettes[5].
+    review: {status: approved, digest: 5069e34f0f1178a631e6481e8c9e0fd576acb07c17d99854380122ea064f32cb, record: docs/writing/mill-migration.md}

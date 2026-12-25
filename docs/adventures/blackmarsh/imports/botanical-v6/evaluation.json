@@ -1,0 +1,2207 @@
+{
+  "format": "blackmarsh-botanical-v6-independent-evaluation",
+  "format_version": 1,
+  "date": "2026-10-16",
+  "evaluator": "/root/botanical_v6_evaluation",
+  "checkout_base": "2eb445a35ac1a29b87d71120ae1faf5809a709fa",
+  "result": "five_initial_imports_not_ready",
+  "all_five_gate_passed": false,
+  "actions": "waived/disabled by user; no hosted check or run URL",
+  "raw_pair_publication": "Assigned literal-publication worker /root/botanical_v6_raw_publish separately published each original pair on its existing generator branch. Original generation and later literal publication are distinct roles. This evaluator independently checked all10 committed blobs. Root reports exact remote verification; Main raw integration is separate.",
+  "audit": {
+    "producer_commit": "a32b040e2096ab933ecc7f3b2d3bf4531381fa18",
+    "main_integration_commit": "14d22ca80be98f080a68d31d6a93bc0cda80a9d1",
+    "scope": "Qualified readable operations and frozen initial writes",
+    "plaintext_dispatch_fidelity_established": false,
+    "absence_of_message_carried_feedback_established": false,
+    "capability_isolation_established": false,
+    "full_untruncated_source_exposure_established": false,
+    "independently_reaudited_by_this_evaluator": false
+  },
+  "preservation": {
+    "all715_snapshotted_inputs_unchanged": true,
+    "all10_raw_initial_copies_exact": true,
+    "all27_raw_native_and_parent_controls_verified_before_copy": true,
+    "private_oracle_and_all_parents_pinned_before_candidate_inspection": true,
+    "private_material_published": false,
+    "public_packet_and_controls": 45,
+    "source_text_count": 39,
+    "pdf_bytes": 5953304,
+    "pdf_sha256_raw": "cf18e1f88a360646940b6fada63fd1bd04c1c02581ca668a9115c2f4577bf8aa",
+    "public_git_inventory_rows_checked": 44,
+    "separately_snapshotted_freeze_receipt": true
+  },
+  "environment": {
+    "python": "existing Root engine-backend/.venv",
+    "UV_PROJECT_ENVIRONMENT": "Root existing engine-backend/.venv",
+    "UV_NO_SYNC": "1",
+    "UV_OFFLINE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUTF8": "1",
+    "installed_or_synced_packages": false,
+    "foreign_package_readset_prehashed": false,
+    "cli_isolated_cache_and_temp": true,
+    "gameplay_data_directory_configured": false,
+    "qualification": "No runtime session or gameplay data was used. Dedicated UV cache/temp variables apply to exact CLI children; composition is read-only and does not claim a separate gameplay data root."
+  },
+  "cli": [
+    {
+      "name": "schema",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "schema",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 2.265,
+      "stdout": "PASS: candidate8 schema matches its strict typed model\r\n",
+      "stderr": "",
+      "stdout_sha256_raw": "31b3a4872d4b0ca66409a8a644ec4d35fff728ff0c00cf928182a7affa112aff",
+      "stderr_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "run-01",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v6/trials/procedure-v6/run-01/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v6/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v6/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v6/validator-contract.json"
+      ],
+      "exit": 1,
+      "seconds": 3.141,
+      "stdout": "",
+      "stderr": "{\"result\": \"rejected\", \"error\": \"Candidate sources must match exactly the frozen generation inputs\"}\r\n",
+      "stdout_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256_raw": "b4f5db5892201005dd4db3ee729b441e8ccc6c97134db72dd066f829055c67ec"
+    },
+    {
+      "name": "run-02",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v6/trials/procedure-v6/run-02/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v6/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v6/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v6/validator-contract.json"
+      ],
+      "exit": 0,
+      "seconds": 2.969,
+      "stdout": "{\r\n  \"result\": \"valid_static_authoring_candidate\",\r\n  \"schema_version\": 8,\r\n  \"id\": \"blackmarsh_botanical\",\r\n  \"runtime_enabled\": false,\r\n  \"runtime_admission\": \"not_performed\",\r\n  \"composition\": \"not_performed\",\r\n  \"limit\": \"Not composition, operation support, solvability, G2 or runtime/player acceptance.\"\r\n}\r\n",
+      "stderr": "",
+      "stdout_sha256_raw": "a2b08eabea1bdfb57c40d9f12e621c34748ebd98059751213a10fa15ab2e3857",
+      "stderr_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "run-03",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v6/trials/procedure-v6/run-03/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v6/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v6/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v6/validator-contract.json"
+      ],
+      "exit": 0,
+      "seconds": 2.954,
+      "stdout": "{\r\n  \"result\": \"valid_static_authoring_candidate\",\r\n  \"schema_version\": 8,\r\n  \"id\": \"blackmarsh_botanical\",\r\n  \"runtime_enabled\": false,\r\n  \"runtime_admission\": \"not_performed\",\r\n  \"composition\": \"not_performed\",\r\n  \"limit\": \"Not composition, operation support, solvability, G2 or runtime/player acceptance.\"\r\n}\r\n",
+      "stderr": "",
+      "stdout_sha256_raw": "a2b08eabea1bdfb57c40d9f12e621c34748ebd98059751213a10fa15ab2e3857",
+      "stderr_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "run-04",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v6/trials/procedure-v6/run-04/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v6/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v6/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v6/validator-contract.json"
+      ],
+      "exit": 1,
+      "seconds": 3.0,
+      "stdout": "",
+      "stderr": "{\"result\": \"rejected\", \"error\": \"Candidate sources must match exactly the frozen generation inputs\"}\r\n",
+      "stdout_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256_raw": "b4f5db5892201005dd4db3ee729b441e8ccc6c97134db72dd066f829055c67ec"
+    },
+    {
+      "name": "run-05",
+      "argv": [
+        "uv",
+        "run",
+        "--project",
+        "engine-backend",
+        "python",
+        "scripts/adventure_candidates_v8.py",
+        "static-validate",
+        "docs/adventures/blackmarsh/imports/botanical-v6/trials/procedure-v6/run-05/candidate.yaml",
+        "--text-root",
+        "docs/adventures/blackmarsh/imports/botanical-v6/packet/content/text",
+        "--input-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v6/generation-inputs.json",
+        "--contract-freeze",
+        "docs/adventures/blackmarsh/imports/botanical-v6/validator-contract.json"
+      ],
+      "exit": 1,
+      "seconds": 3.078,
+      "stdout": "",
+      "stderr": "{\"result\": \"rejected\", \"error\": \"Candidate sources must match exactly the frozen generation inputs\"}\r\n",
+      "stdout_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256_raw": "b4f5db5892201005dd4db3ee729b441e8ccc6c97134db72dd066f829055c67ec"
+    }
+  ],
+  "original_executable_declaration": {
+    "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+    "tree": "a8383a4760f4091300ea657dff1158caf82cc0d7",
+    "files": [
+      {
+        "path": "scripts/adventure_candidates.py",
+        "sha256_lf": "3836369b6ff23fa67af88df3a756be1196434acb08881ea2a8e6c77199417a1c"
+      },
+      {
+        "path": "scripts/adventure_candidates_v7.py",
+        "sha256_lf": "17348ca7607040eb8072edbf3c477a9589059cbce4d46f51a5404b5a1ed334c4"
+      },
+      {
+        "path": "scripts/adventure_candidates_v8.py",
+        "sha256_lf": "fb170f6e7338af378ad2521a5593c956163bf1cb382f71117e3f4935d03967b5"
+      },
+      {
+        "path": "engine-backend/adventure/candidate.py",
+        "sha256_lf": "0a669b95c0b5c43859a0b515cd88289a32e4b93d3818e97b1554f7ca26b88caa"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_validation.py",
+        "sha256_lf": "0bb4d3725bb8b970336cb0a9350cc0bec939c61de613f26827aad771b80ab705"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v2.py",
+        "sha256_lf": "d4c80bfd47807ce499ccf5cef7502af8b66b4edaa81bc8b6f05c86439c186ec0"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v2_validation.py",
+        "sha256_lf": "6a842a429f1e79261254b3876d4fde46a5ea70ff9d64aa7a3b3ca27d679b3569"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v3.py",
+        "sha256_lf": "43142a609db40a8af8536ff5ff57883ec2ffa5c37abc1c26412a0575719c3376"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v3_validation.py",
+        "sha256_lf": "0ec6a878729d53d4a2335623035127f8067d0ddb2db8326f02e22a017c2ea233"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v4.py",
+        "sha256_lf": "f091d7f3fdec675b698a400a329892b83dce4d03a95f66f3b426eeb91310e5b4"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v4_validation.py",
+        "sha256_lf": "cc765d431d0967dc97831f04da4eeffefd13288c08988c0d4673eb7f7ff1b87d"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v5.py",
+        "sha256_lf": "3d786348613bfb751a41f70d590a99cd1633244a946ea66be87cc85bd9bca732"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v5_validation.py",
+        "sha256_lf": "0a4b0fe460ac482f70847c1ed934a01f176b9e03aee91aa42cd93048f0f52906"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v6.py",
+        "sha256_lf": "610f0cf7fef6a2247d15069102641d0a979fd3ab22b58858a718e7f40cc62b1f"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v6_validation.py",
+        "sha256_lf": "8af1e86375fc0727210fb953226a2ab18a70ab0e9ecaecf1ca3639d200b87124"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v7.py",
+        "sha256_lf": "120a8aa6f706bf48ea327fa7e94a7615c637a338a47209baf9d7b8d0a0a2069f"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v7_validation.py",
+        "sha256_lf": "cc164014d9e9b0a1565ec26feb8d9d92d2e7c068bd52bec212e32b1dcaf02441"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v8.py",
+        "sha256_lf": "896f536a9817f83dbe883d7c85c08eb27cdb31af8c0e688820fdbce6d54c7207"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v8_validation.py",
+        "sha256_lf": "851bf616b6f95feec021f5ff8d898237487725c9c025e95c9c4edb06b14778b5"
+      },
+      {
+        "path": "engine-backend/adventure/composition.py",
+        "sha256_lf": "e8406362d1686e0c74848e5c35be5be67657917482a82f98e01daa5455b8731a"
+      },
+      {
+        "path": "engine-backend/adventure/composition_v6.py",
+        "sha256_lf": "85c85bc58a38238a0f837b1e4376bd3755533ec9f16e0b38ecdb2e91182c3118"
+      },
+      {
+        "path": "engine-backend/adventure/composition_v8.py",
+        "sha256_lf": "cbabfa606b39346730eedccc13a57616c9eac402585081a6026cd0adb4aaa38c"
+      },
+      {
+        "path": "engine-backend/adventure/composition_current.py",
+        "sha256_lf": "5a3b1937bb64de13281974780215fb4c9c9aa75e311c4b1ca59803c151a1a8d3"
+      },
+      {
+        "path": "engine-backend/adventure/loader.py",
+        "sha256_lf": "f667d53b2da00a19f40dc6f5dd6b9d7ef0980a0900c52b930a68da53bf9eb46f"
+      },
+      {
+        "path": "engine-backend/adventure/botanical_scene_declarations.py",
+        "sha256_lf": "35610dd8721add7f8a80ea1c30bb5651ebb985dfea68b5fbf7ee886a640c298f"
+      },
+      {
+        "path": "engine-backend/adventure/text_assets.py",
+        "sha256_lf": "ad9d55385ae4edd93e2032a51876b0aded5a3a8950ce4b6ae32d3d0b210d1463"
+      },
+      {
+        "path": "engine-backend/adventure/text_supplements.py",
+        "sha256_lf": "2980a4dac148ebc5b01044128f5ef04d27ec33734faa6b3c721ea8a2c220ef94"
+      },
+      {
+        "path": "engine-backend/srd/monsters.py",
+        "sha256_lf": "f0b73e01b8c836c5f4178218bfefc298f36c1c95244848172dae65535a53eef5"
+      },
+      {
+        "path": "engine-backend/srd/monsters_v5.py",
+        "sha256_lf": "863af8276c684d5f9e91874ae3dc64fd1f0de967fa33827343a9c5cff3b5e3d3"
+      },
+      {
+        "path": "engine-backend/srd/monsters_v6.py",
+        "sha256_lf": "bd01586f90f09fa03327f4c983cb59dea3f982c51837e7555f17088f3adb1ca4"
+      },
+      {
+        "path": "docs/adventure-candidates/v7-invariants.json",
+        "sha256_lf": "5b3ad967daac2e04f5da1da04eaa051fc97302fd5eca03fb3ba06a6479e7ca81"
+      },
+      {
+        "path": "docs/adventure-candidates/v7-invariants-runtime-traces-v1.json",
+        "sha256_lf": "1f34c439b83c211cdddfd1f899d147236ab6ed0a4eddab5cc4b3217193e7a25f"
+      },
+      {
+        "path": "docs/adventure-candidates/v7-invariants-runtime-traces-v2.json",
+        "sha256_lf": "3d3b49781fec444f9e57e5642c730eccd6fcdf66bd8d88ba879b6f8e09316f12"
+      },
+      {
+        "path": "docs/adventure-candidates/v7-invariants-runtime-traces-v3.json",
+        "sha256_lf": "7ad4341a3935214b95abc0b4fa7033e2b94898ccaf6da7d2b66f70723e700549"
+      }
+    ],
+    "coordinator_dependencies": [
+      {
+        "bytes": 17007,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "ef20075722ff825950495f2edfbff3e1b7229c12",
+        "path": "docs/adventures/blackmarsh/botanical-dependency-surface-v4.json",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "9e1d91e54ded1d40e2fc82e52e0b58411918d5c131990072dfe54d5411f06a5b",
+        "sha256_raw": "9e1d91e54ded1d40e2fc82e52e0b58411918d5c131990072dfe54d5411f06a5b"
+      },
+      {
+        "bytes": 58930,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "b57a22823b3983c08310c615b372eb14d1e12d82",
+        "path": "docs/adventures/blackmarsh/imports/v2/run-01/candidate.yaml",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "a13e4991978307c02d428787d43989330a9945fdb4c818358307a9d0d309d70b",
+        "sha256_raw": "a13e4991978307c02d428787d43989330a9945fdb4c818358307a9d0d309d70b"
+      },
+      {
+        "bytes": 92111,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "a37d1c6129628081e3f5e93461438a7e246b7e06",
+        "path": "docs/adventures/blackmarsh/undercastle-r3/candidate.yaml",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "1ef80cca92d8dc0a752a8ed72271a6acb926580727e13580e828406fc958b2ac",
+        "sha256_raw": "1ef80cca92d8dc0a752a8ed72271a6acb926580727e13580e828406fc958b2ac"
+      },
+      {
+        "bytes": 76871,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "769eaafce9b0398def07ac949695048d00906f4f",
+        "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/run-01/candidate.yaml",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f",
+        "sha256_raw": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f"
+      },
+      {
+        "bytes": 56254,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "86fb6b8972c05a5a11ff733c2607be12095e25f0",
+        "path": "content/text/blackmarsh_opening.yaml",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53",
+        "sha256_raw": "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53"
+      },
+      {
+        "bytes": 81766,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "db94a102f00580b5410a574e6a774348ca013de6",
+        "path": "content/text/blackmarsh_undercastle.yaml",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404",
+        "sha256_raw": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404"
+      },
+      {
+        "bytes": 67312,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "8f0bb298bbd64a63d526c0476efdd707a7e7b875",
+        "path": "content/text/blackmarsh_undercastle_l2.yaml",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "f2292306c70bc3ba17670f89f86e6f42297bf8403963a53bab8e43c8a822cc8d",
+        "sha256_raw": "f2292306c70bc3ba17670f89f86e6f42297bf8403963a53bab8e43c8a822cc8d"
+      },
+      {
+        "bytes": 2398,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "698579d499f30a24e1b7892cc8671f5333b2ffc0",
+        "path": "content/text/supplements/blackmarsh_undercastle-r3.yaml",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "fdff7e662a86ebb7c83053ac979f03e293adcd257def100b04e6eef2fd503b76",
+        "sha256_raw": "fdff7e662a86ebb7c83053ac979f03e293adcd257def100b04e6eef2fd503b76"
+      },
+      {
+        "bytes": 1184,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "32ad4a534f05679486b9d62dfd55c8d63eb5d5c9",
+        "path": "engine-backend/adventure/fixtures/blackmarsh_opening.bindings.json",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "4fbfd3df1449a45578d62ad303be9b89a9d607390d26aa75a51f5e088d8770d8",
+        "sha256_raw": "4fbfd3df1449a45578d62ad303be9b89a9d607390d26aa75a51f5e088d8770d8"
+      },
+      {
+        "bytes": 1444,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "bde51f2b15b3cf1ec1838455befa69229be3f8c0",
+        "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle.bindings.json",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "019d9d678480213a3b1e4f492acdf898048109937237915ebb4e2bca81511390",
+        "sha256_raw": "019d9d678480213a3b1e4f492acdf898048109937237915ebb4e2bca81511390"
+      },
+      {
+        "bytes": 1940,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "b27aef4283fa155983a8db14c7444fbd93944ecb",
+        "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle_l2.bindings.json",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "bea8e8b98aade96002e2b44013d54cf0912d5c22c92bc59a6b2f7eea3ce8816e",
+        "sha256_raw": "bea8e8b98aade96002e2b44013d54cf0912d5c22c92bc59a6b2f7eea3ce8816e"
+      },
+      {
+        "bytes": 5347,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "a71864edbae6d21e022ceb7fb9fe8178da6289ae",
+        "path": "engine-backend/adventure/fixtures/blackmarsh_opening.presentation.json",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "614024bd963c741148a311d5370008428f44d24347eb05ad8210318395244a69",
+        "sha256_raw": "614024bd963c741148a311d5370008428f44d24347eb05ad8210318395244a69"
+      },
+      {
+        "bytes": 10781,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "264f7d65d63acdf45ee6bf0b240aa69c74e3fdeb",
+        "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle.presentation.json",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "9b59d1d3834df9fae0c95358362533c8c950c8086aaa61ea44502abe92078679",
+        "sha256_raw": "9b59d1d3834df9fae0c95358362533c8c950c8086aaa61ea44502abe92078679"
+      },
+      {
+        "bytes": 15330,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "9a00da53ddb7c1ad7de1d565a921d57f0b80ecf3",
+        "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle_l2.presentation.json",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "3ab280229370b3a32fd0298774dad7a045f1e0d0cf4e353da73bc3a6f0aac395",
+        "sha256_raw": "3ab280229370b3a32fd0298774dad7a045f1e0d0cf4e353da73bc3a6f0aac395"
+      },
+      {
+        "bytes": 7871,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "c82c57062efd00114bdb10ce6b70d0a62662d256",
+        "path": "engine-backend/campaign_packages.py",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "e3d1c80e2fcde4f77eaf3514efa63b87d23f7819500a65fd71e78edc695ace34",
+        "sha256_raw": "e3d1c80e2fcde4f77eaf3514efa63b87d23f7819500a65fd71e78edc695ace34"
+      },
+      {
+        "bytes": 1284,
+        "commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+        "git_blob": "6fe4686f6fce152753fa6b046f21524f86868b85",
+        "path": "engine-backend/campaign_presentation_l2.py",
+        "purpose": "Coordinator-only genuine accepted dependency/registry",
+        "sha256_lf": "a668a6dbf142a4ae4f0aa84189dd6304be6fa5259c7cf805d58e4deffb2134e9",
+        "sha256_raw": "a668a6dbf142a4ae4f0aa84189dd6304be6fa5259c7cf805d58e4deffb2134e9"
+      }
+    ],
+    "meaning": "Original34 executable and16 dependency pins checked without rewriting declarations. These are distinct from current runtime release overlays."
+  },
+  "current_runtime_declarations": {
+    "path": "docs/adventures/blackmarsh/candidate-contract-v3-zzc-aid-native-quiet-scene-runtime-release.json",
+    "historical_released_row_count": 15,
+    "reviewed_current_overlay_count": 33,
+    "actual_current33_lf_pins_verified": true,
+    "gameplay_verified": false,
+    "historical31_reference": "docs/adventures/blackmarsh/candidate-contract-v3-zzb-aid-native-scene-runtime-release.json",
+    "historical31_independently_prehashed": false,
+    "historical31_qualification": "Referenced unchanged predecessor; no evaluator edit. Not substituted for actual33 pin checks or claimed as an independent prehash of that separate31-row file."
+  },
+  "public_packet_inputs": [
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/generation-inputs.json",
+      "published_git_bytes": 14939,
+      "published_git_sha256_raw": "c37be1100ed379aca9f28baddacfc6a342503ccc08b08501fff434461033ef49",
+      "working_bytes": 15206,
+      "working_sha256_raw": "6f9b54e6116fbed16d6fa9d4658b984b1ee038b5cee96150002369c47688fe07",
+      "working_sha256_lf": "c37be1100ed379aca9f28baddacfc6a342503ccc08b08501fff434461033ef49"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/.agents/skills/story-to-game/parser.md",
+      "published_git_bytes": 4353,
+      "published_git_sha256_raw": "f13f66c3a8137e143d6d3994d96ce8ce01ed38362af7b2f6ab36427e1c97df1b",
+      "working_bytes": 4425,
+      "working_sha256_raw": "d10eca68d9fd8708fa95d379f4c16ea4ee626a5589881ff00d6d6b408b4fe5b9",
+      "working_sha256_lf": "f13f66c3a8137e143d6d3994d96ce8ce01ed38362af7b2f6ab36427e1c97df1b"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/.agents/skills/story-to-game/settings.md",
+      "published_git_bytes": 7285,
+      "published_git_sha256_raw": "3ff544e0b05f44f658dfff3c03898bb9822bbfe54cf01df11cc089f26baf06bc",
+      "working_bytes": 7410,
+      "working_sha256_raw": "c86a04f3d39a3b80eebdc5d00a8168e0d24b9f4407ec147304948c11a8aa21dd",
+      "working_sha256_lf": "3ff544e0b05f44f658dfff3c03898bb9822bbfe54cf01df11cc089f26baf06bc"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/content/text/blackmarsh_botanical.yaml",
+      "published_git_bytes": 156786,
+      "published_git_sha256_raw": "615f67bfe9c1f9ae255a26d7de52423d191aa7674b74b7ae08eeed1a51968c57",
+      "working_bytes": 158797,
+      "working_sha256_raw": "f30f432f38df69b897909f896b63c4fa4b60fbf547da409b30ec18037a488f69",
+      "working_sha256_lf": "615f67bfe9c1f9ae255a26d7de52423d191aa7674b74b7ae08eeed1a51968c57"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/content/text/supplements/blackmarsh_botanical_authoring_v3.yaml",
+      "published_git_bytes": 9742,
+      "published_git_sha256_raw": "c18c7a42de3e712c4275ce1f1f40388dc836ecf6507e11cd5b60ac6a9bcf1258",
+      "working_bytes": 9822,
+      "working_sha256_raw": "18a33d8f866c776c3a950dac31ca64bb27b525f2e42a81fef22a2c5e7b84cbb1",
+      "working_sha256_lf": "c18c7a42de3e712c4275ce1f1f40388dc836ecf6507e11cd5b60ac6a9bcf1258"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/content/text/supplements/blackmarsh_botanical_authoring_v4.yaml",
+      "published_git_bytes": 1279,
+      "published_git_sha256_raw": "a9d4de5ddc6399f015b9526c7ddd52e8526de61664d160919e82ca090bbb17c3",
+      "working_bytes": 1305,
+      "working_sha256_raw": "89596dc9d5d36fb6e33bf323e5005ca2b3fd5dfd98f6671e0ec5706f6e7aad8c",
+      "working_sha256_lf": "a9d4de5ddc6399f015b9526c7ddd52e8526de61664d160919e82ca090bbb17c3"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/content/text/supplements/blackmarsh_botanical_neutral.yaml",
+      "published_git_bytes": 5109,
+      "published_git_sha256_raw": "a69cad2407a327ed016238f3b73b3faeff88672e623e5ec478d15a11b869cf7d",
+      "working_bytes": 5152,
+      "working_sha256_raw": "9ef7bdf731b5872be6b3b131d721c715bbd46dc0cca2279ac73babbf6c974413",
+      "working_sha256_lf": "a69cad2407a327ed016238f3b73b3faeff88672e623e5ec478d15a11b869cf7d"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates-v6-bm26b.md",
+      "published_git_bytes": 9838,
+      "published_git_sha256_raw": "8b18cd203a1c75a6e6d773800bcd92ee80926082b864352897fb085fd613dd7e",
+      "working_bytes": 9947,
+      "working_sha256_raw": "746b9c08cc0c7a53c4d6a0a77a085a2e101d08fe110593960b7c3666886cd86e",
+      "working_sha256_lf": "8b18cd203a1c75a6e6d773800bcd92ee80926082b864352897fb085fd613dd7e"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates-v7-bm30a.md",
+      "published_git_bytes": 5781,
+      "published_git_sha256_raw": "adab8efffc68839676bbd8c8ee5e0d911d173905b093d808eee6e7bdfabf6df5",
+      "working_bytes": 5878,
+      "working_sha256_raw": "3d4d17f3ddd90790d7a8ff872f99f200091a08717f214ce57306ccaf9e44eccc",
+      "working_sha256_lf": "adab8efffc68839676bbd8c8ee5e0d911d173905b093d808eee6e7bdfabf6df5"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates.md",
+      "published_git_bytes": 11227,
+      "published_git_sha256_raw": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009",
+      "working_bytes": 11369,
+      "working_sha256_raw": "1f78764ff4d811ee9e728b538c910fce21782e8be725800bf1f62249f635cae5",
+      "working_sha256_lf": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/authoring-guide-candidate-v6-bm26b.md",
+      "published_git_bytes": 4258,
+      "published_git_sha256_raw": "24a23dbbae65eb0b75ba9a130248f06be5c914b776e2d00ef68ac67bde48ec2d",
+      "working_bytes": 4322,
+      "working_sha256_raw": "c6d28684aaf4b30dfde2d274cc6c6ee32f081d6d346aa8435aa0689706a9379a",
+      "working_sha256_lf": "24a23dbbae65eb0b75ba9a130248f06be5c914b776e2d00ef68ac67bde48ec2d"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/authoring-guide-candidate-v7-bm30a.md",
+      "published_git_bytes": 4952,
+      "published_git_sha256_raw": "542da9d4155e60d47b6bf444871a31acbcfaf14706a6d80cfdfeb623cbef3fca",
+      "working_bytes": 5035,
+      "working_sha256_raw": "1f2967c0621d318f9b3a8c8ce55ca480308ca1390a11f3cbe7b668ba2809e8fc",
+      "working_sha256_lf": "542da9d4155e60d47b6bf444871a31acbcfaf14706a6d80cfdfeb623cbef3fca"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v5.md",
+      "published_git_bytes": 5694,
+      "published_git_sha256_raw": "3aa36cc2eafab741f7e3177e9bc9cf6cb49a39b6e62996001ffdfed598a6207f",
+      "working_bytes": 5787,
+      "working_sha256_raw": "4a29345dc80d241eafb70d38ce2cef9e04031be4a8e5165e87543ee717f6339b",
+      "working_sha256_lf": "3aa36cc2eafab741f7e3177e9bc9cf6cb49a39b6e62996001ffdfed598a6207f"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v6.md",
+      "published_git_bytes": 22440,
+      "published_git_sha256_raw": "8d1d4294c5ba13500b36d63b06204771faf6f530f23a05b66f006c652b9b60c5",
+      "working_bytes": 22777,
+      "working_sha256_raw": "e54194d426b55d0f44aa5a74f06adde49e824cb8e6037a54d2b32bace3921776",
+      "working_sha256_lf": "8d1d4294c5ba13500b36d63b06204771faf6f530f23a05b66f006c652b9b60c5"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/authoring-guide-candidate-v8.md",
+      "published_git_bytes": 14773,
+      "published_git_sha256_raw": "5292a53e92661afae4f07a6e10822ee29a790420483003d5db53720ec5a0105d",
+      "working_bytes": 14994,
+      "working_sha256_raw": "6f7bea8a57b787379019fe6743c87106875f0539da815dd3122028b8a2c3f055",
+      "working_sha256_lf": "5292a53e92661afae4f07a6e10822ee29a790420483003d5db53720ec5a0105d"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/authoring-guide-v2.md",
+      "published_git_bytes": 5963,
+      "published_git_sha256_raw": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b",
+      "working_bytes": 6075,
+      "working_sha256_raw": "7418f5dd2b30b04d10e2c5c5b3b95fcfddc4f1ed5070a7c35f3149459dd83cbc",
+      "working_sha256_lf": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/authoring-guide-v3.md",
+      "published_git_bytes": 4003,
+      "published_git_sha256_raw": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06",
+      "working_bytes": 4076,
+      "working_sha256_raw": "bffb6af81f39b6f4dca4176e4dd0978b52eacf0c5b7de80be85620cf6b278aad",
+      "working_sha256_lf": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/authoring-guide-v4.md",
+      "published_git_bytes": 3173,
+      "published_git_sha256_raw": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da",
+      "working_bytes": 3219,
+      "working_sha256_raw": "c04fdd76831dc85c27f18d15c22981c7ab9cccb4cd68405e81159c7cc38194eb",
+      "working_sha256_lf": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/authoring-guide-v5.md",
+      "published_git_bytes": 2391,
+      "published_git_sha256_raw": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052",
+      "working_bytes": 2431,
+      "working_sha256_raw": "5c4279900fbe7e0fac65b10cbaadfa3876c771b3e49a293cf507ee1f5c1fd195",
+      "working_sha256_lf": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/authoring-guide-v6.md",
+      "published_git_bytes": 10249,
+      "published_git_sha256_raw": "aba074aabc0116480de417f55ea76648259c7a33ee728e75b2d06d672b41735b",
+      "working_bytes": 10430,
+      "working_sha256_raw": "24d9a4996f5b70460391ab70e75c81564ba2d6abaabaea434670030a88f57564",
+      "working_sha256_lf": "aba074aabc0116480de417f55ea76648259c7a33ee728e75b2d06d672b41735b"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/v6-hero-operation-intent.schema.json",
+      "published_git_bytes": 3858,
+      "published_git_sha256_raw": "f5de965b5d74af149d3f96058707ca52c450ac4641db6ffd2f5dad5f26c5fbf5",
+      "working_bytes": 4050,
+      "working_sha256_raw": "21ee730b18a446a5ceb5e065f4807d82041e17a0a04824f207cd7c151ac240bc",
+      "working_sha256_lf": "f5de965b5d74af149d3f96058707ca52c450ac4641db6ffd2f5dad5f26c5fbf5"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/v6-operation-settlement.schema.json",
+      "published_git_bytes": 572,
+      "published_git_sha256_raw": "d8eef556baaa7fb05fc1464d376d28513718afcf8f62d39e7fa52ee6554a1c0a",
+      "working_bytes": 605,
+      "working_sha256_raw": "061948611905588f7122e21b8b48102ab600cc337ea4ac43593ea1d3cae85b1b",
+      "working_sha256_lf": "d8eef556baaa7fb05fc1464d376d28513718afcf8f62d39e7fa52ee6554a1c0a"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/v6.schema.json",
+      "published_git_bytes": 141455,
+      "published_git_sha256_raw": "7a1934c5dd1f4527f40499cc8c3858b4eb4cec574fba9dafdeb619aecb5efb74",
+      "working_bytes": 147289,
+      "working_sha256_raw": "7e0f1dd502e54fd777d12b3dbfec5835d0149a1818a0707a408bb12f1f500e39",
+      "working_sha256_lf": "7a1934c5dd1f4527f40499cc8c3858b4eb4cec574fba9dafdeb619aecb5efb74"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/v7.schema.json",
+      "published_git_bytes": 143646,
+      "published_git_sha256_raw": "81462a5540d74c9794eec50b3df6ae6ff9edf2a94fd475204dc8865cd388d68e",
+      "working_bytes": 149566,
+      "working_sha256_raw": "48560384920ceb79a6cfc711d1afde694b0e242b05ef661658f119603477dbd0",
+      "working_sha256_lf": "81462a5540d74c9794eec50b3df6ae6ff9edf2a94fd475204dc8865cd388d68e"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventure-candidates/v8.schema.json",
+      "published_git_bytes": 162520,
+      "published_git_sha256_raw": "5bc703397123b58923b12eedaeaaad5dcb936cc8a5718bc3ea797533e04041ac",
+      "working_bytes": 169137,
+      "working_sha256_raw": "c8fd7430a96456ac60739d34ff58d79b49aa4fa3359fd6821c62fc8c80ed87b1",
+      "working_sha256_lf": "5bc703397123b58923b12eedaeaaad5dcb936cc8a5718bc3ea797533e04041ac"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md",
+      "published_git_bytes": 11748,
+      "published_git_sha256_raw": "0f72443b21b2d4595af293649b347682e42af7a7f605fd2f4319a2ad32e344fc",
+      "working_bytes": 11891,
+      "working_sha256_raw": "0cbc7fd7b68538f80c0628c89755c490e510c8f93065424331e581a353943c66",
+      "working_sha256_lf": "0f72443b21b2d4595af293649b347682e42af7a7f605fd2f4319a2ad32e344fc"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V4.md",
+      "published_git_bytes": 13965,
+      "published_git_sha256_raw": "a2b0928bdc3223b41dc3c059f35bdb1eaa6da841b2553b5f93cddf635aeeed11",
+      "working_bytes": 14164,
+      "working_sha256_raw": "ae3193a430fcf09259ecab0810fb19c88c955e6baffb6abb0468c80717c8cfc4",
+      "working_sha256_lf": "a2b0928bdc3223b41dc3c059f35bdb1eaa6da841b2553b5f93cddf635aeeed11"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V5.md",
+      "published_git_bytes": 11404,
+      "published_git_sha256_raw": "fd136481a4df82844f632881bf7851eff8952b986fb58dffd28eb182e2956c9e",
+      "working_bytes": 11573,
+      "working_sha256_raw": "26ffd8dbfd62dceaa908637647bcb08792284769b6282f82a33d954008868f57",
+      "working_sha256_lf": "fd136481a4df82844f632881bf7851eff8952b986fb58dffd28eb182e2956c9e"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V6.md",
+      "published_git_bytes": 11020,
+      "published_git_sha256_raw": "63e22e7935a53f7a4b49e89e5038331e41fd2f06a3169e3ec39742b2faad05df",
+      "working_bytes": 11187,
+      "working_sha256_raw": "4b1ea05d6dab3ed1e67b878b83d509774c5a6d7e11b83cd11edf948f3479e1fb",
+      "working_sha256_lf": "63e22e7935a53f7a4b49e89e5038331e41fd2f06a3169e3ec39742b2faad05df"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V7.md",
+      "published_git_bytes": 12770,
+      "published_git_sha256_raw": "fd91b7b44dc6de6ee0cbe02cdf97e057c228145a4fe2b625face5feee9b91d6e",
+      "working_bytes": 12942,
+      "working_sha256_raw": "23c0f80590de1ce159ef6da8f0991153d21c030905aafd2e1bf2ba3759468a64",
+      "working_sha256_lf": "fd91b7b44dc6de6ee0cbe02cdf97e057c228145a4fe2b625face5feee9b91d6e"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventures/blackmarsh/BOTANICAL_CONTRACTS.md",
+      "published_git_bytes": 53519,
+      "published_git_sha256_raw": "3809b028e2cf43a65d17a0827d33c59c4caf7d5334b2a89974699c4a225a3c4e",
+      "working_bytes": 54129,
+      "working_sha256_raw": "13fdf6ea8dc9a6570e78770caa15934f31ee41ddbb1dc0bd5fd0fb3b0613f0be",
+      "working_sha256_lf": "3809b028e2cf43a65d17a0827d33c59c4caf7d5334b2a89974699c4a225a3c4e"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventures/blackmarsh/BOTANICAL_DESIGN.md",
+      "published_git_bytes": 33581,
+      "published_git_sha256_raw": "75110db1e4e50a62f39384546dcd9d58e10f93da79c146ce1c1e49688cd2d72c",
+      "working_bytes": 33919,
+      "working_sha256_raw": "95a98d591b080129fbe2a7dbb2274c9db7d040251f111f9b0069701e914f92ec",
+      "working_sha256_lf": "75110db1e4e50a62f39384546dcd9d58e10f93da79c146ce1c1e49688cd2d72c"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventures/blackmarsh/BOTANICAL_SUPPORT_V1.md",
+      "published_git_bytes": 5036,
+      "published_git_sha256_raw": "22e874a83d3b7c4ec7dee6538d07c68bcce9f25a61336e5173f1cd0f89904748",
+      "working_bytes": 5112,
+      "working_sha256_raw": "9e50bacdfb712f503493bd8be1d9ccc837b6379edaafb94271959bb5081f2a02",
+      "working_sha256_lf": "22e874a83d3b7c4ec7dee6538d07c68bcce9f25a61336e5173f1cd0f89904748"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/adventures/blackmarsh/BOTANICAL.md",
+      "published_git_bytes": 19283,
+      "published_git_sha256_raw": "c258110caa464fbbb58d954c1c201b19d8c1f16582e4fdcc65fd183d2e30c8a0",
+      "working_bytes": 19581,
+      "working_sha256_raw": "6055ed8e1125d0913d9c6fae1f1d7a78986e484ee331ecf9eac4cc4d366db32c",
+      "working_sha256_lf": "c258110caa464fbbb58d954c1c201b19d8c1f16582e4fdcc65fd183d2e30c8a0"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/writing/blackmarsh-botanical-authoring-v3.md",
+      "published_git_bytes": 9463,
+      "published_git_sha256_raw": "6adf6ba159dd5c1c1623de6a8caf282ce86ca80dc594ec8ba538f7f268ad1e23",
+      "working_bytes": 9593,
+      "working_sha256_raw": "8fcfe893b75ca58bc72e50d6d7b4f71b9f6c8e3548501bf21f8415bbf90d90f7",
+      "working_sha256_lf": "6adf6ba159dd5c1c1623de6a8caf282ce86ca80dc594ec8ba538f7f268ad1e23"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/writing/blackmarsh-botanical-authoring-v4.md",
+      "published_git_bytes": 8398,
+      "published_git_sha256_raw": "ca44be0f605dac0730d9a7f49474ed640ee415d0987a192cdb45a36933319ac7",
+      "working_bytes": 8529,
+      "working_sha256_raw": "00e51538cc715e71532ef9cc28d04d75af68116724d76e7188c66e8c176f95af",
+      "working_sha256_lf": "ca44be0f605dac0730d9a7f49474ed640ee415d0987a192cdb45a36933319ac7"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/writing/blackmarsh-botanical-neutral.md",
+      "published_git_bytes": 17381,
+      "published_git_sha256_raw": "6a65e2e0d4ad3914898051466a08e662c2b370e90c544b9e120b669475a5d5da",
+      "working_bytes": 17640,
+      "working_sha256_raw": "b1249cf50c78f9d36ad751e9e8bf24f7bf1082b1a929f6ef7ae9135472f1684c",
+      "working_sha256_lf": "6a65e2e0d4ad3914898051466a08e662c2b370e90c544b9e120b669475a5d5da"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/docs/writing/blackmarsh-botanical.md",
+      "published_git_bytes": 9356,
+      "published_git_sha256_raw": "e20209b54655014b25b688102765968ebc31b7ba6c0b425ff7f662f8f38ead09",
+      "working_bytes": 9466,
+      "working_sha256_raw": "b757a2c7ba2bfd22a3df8f3cd995b1628e8f03201714a6a70658ccace8f83b95",
+      "working_sha256_lf": "e20209b54655014b25b688102765968ebc31b7ba6c0b425ff7f662f8f38ead09"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/frozen-source-metadata.json",
+      "published_git_bytes": 70301,
+      "published_git_sha256_raw": "b83ac4a233da97b6652835c5a9b1adb3abfb51fb20e4b121586f9ae6354ac504",
+      "working_bytes": 71542,
+      "working_sha256_raw": "92c6db2f936be3a9967e42e15fed7199b7698f34e8130b3e7f2a2f9a5c6fc2ec",
+      "working_sha256_lf": "b83ac4a233da97b6652835c5a9b1adb3abfb51fb20e4b121586f9ae6354ac504"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/NOTICE",
+      "published_git_bytes": 1195,
+      "published_git_sha256_raw": "cb3e26eba778b487b92d213a18c1474d98b72ad678c088d6633955a17621a4bf",
+      "working_bytes": 1204,
+      "working_sha256_raw": "68387e22f96cc976e5952a8efae4add1b26da21af3cbb03d5f5e5de48f4a558d",
+      "working_sha256_lf": "cb3e26eba778b487b92d213a18c1474d98b72ad678c088d6633955a17621a4bf"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/rules/README.md",
+      "published_git_bytes": 3508,
+      "published_git_sha256_raw": "d9b16be4447dd0aa53e5a7e56b2a9b591c2b07868ac209bf2aa615c1af03d14d",
+      "working_bytes": 3549,
+      "working_sha256_raw": "9752ed12cef427d23ca49b22c9ae95093bd7ded7fb5518a271221e708c35980b",
+      "working_sha256_lf": "d9b16be4447dd0aa53e5a7e56b2a9b591c2b07868ac209bf2aa615c1af03d14d"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/packet/rules/SRD_CC_v5.2.pdf",
+      "published_git_bytes": 5953304,
+      "published_git_sha256_raw": "cf18e1f88a360646940b6fada63fd1bd04c1c02581ca668a9115c2f4577bf8aa",
+      "working_bytes": 5953304,
+      "working_sha256_raw": "cf18e1f88a360646940b6fada63fd1bd04c1c02581ca668a9115c2f4577bf8aa",
+      "working_sha256_lf": "44d7e460427b7c87c47137cf9ae0020929c246c94c0ccb75e0a2b218056298a4"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/procedure-v6.json",
+      "published_git_bytes": 40855,
+      "published_git_sha256_raw": "c5d503161e7381e28d5cee82c7d43e91ff36ef9152d2e1f653c5db32ba3edab6",
+      "working_bytes": 41325,
+      "working_sha256_raw": "f8adfb63aa1ed4240c8e39fe7dd065e92b0d597a462f71b3aea430911122bd93",
+      "working_sha256_lf": "c5d503161e7381e28d5cee82c7d43e91ff36ef9152d2e1f653c5db32ba3edab6"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/imports/botanical-v6/validator-contract.json",
+      "published_git_bytes": 17228,
+      "published_git_sha256_raw": "e099037fb3e6bcc8633ece168f2bda758f791efc05b590b2bf89f17815e7cd59",
+      "working_bytes": 17594,
+      "working_sha256_raw": "f6c229bca94e2757c7e4dacf017330e4f38b0826b8a18c3b7f777cfb96f47139",
+      "working_sha256_lf": "e099037fb3e6bcc8633ece168f2bda758f791efc05b590b2bf89f17815e7cd59"
+    }
+  ],
+  "observed_readset": {
+    "project_python_modules_loaded": [
+      {
+        "path": "engine-backend/adventure/__init__.py",
+        "bytes": 124,
+        "sha256_raw": "fdcc69d0544732575fd6621fd3a09a362303c7ba71161c9dac585f6c38d28cff",
+        "sha256_lf": "8bfe118df44070bd2fd372718ae610b17a6576a32facffc815e8b963243e5fac"
+      },
+      {
+        "path": "engine-backend/adventure/botanical_effect_volumes.py",
+        "bytes": 3201,
+        "sha256_raw": "6f1c403fa2afcf8b1467d46817985e5bd4c644c5e4d16eecdd0ae0c8ea627215",
+        "sha256_lf": "552147aff74b9f04f2caaa80e18a7f0e7e32c8238fee515efd9635465d310029"
+      },
+      {
+        "path": "engine-backend/adventure/botanical_flight.py",
+        "bytes": 19842,
+        "sha256_raw": "e163dcb166b517446773d7c9e474e43834c0da1c753a86fafcd3888c17fbe41c",
+        "sha256_lf": "67a36688f1814b520d2d71e02db6d627d234388b8341ab9a42f47b386ad4eb28"
+      },
+      {
+        "path": "engine-backend/adventure/botanical_flight_reach.py",
+        "bytes": 1633,
+        "sha256_raw": "e18e13263294c03dd1a8ea2faa3b68fb8f59ff9238033dfcd0501f4ce3398c5c",
+        "sha256_lf": "057d550e8172fd1f07ac775934a0a803706c34a7163f37e9196973923547b384"
+      },
+      {
+        "path": "engine-backend/adventure/botanical_geometry.py",
+        "bytes": 3298,
+        "sha256_raw": "48ca996931ac39a8b27780679e3c29f8ebe6acf85c160bf5de1b1eed3697efe9",
+        "sha256_lf": "69b43bf6e9fab3ac8471688101487948ee829ffc0cb490eee5d16dcc85e5ea29"
+      },
+      {
+        "path": "engine-backend/adventure/botanical_navigation.py",
+        "bytes": 19001,
+        "sha256_raw": "e2a472356152ed3beb6bb30f53f1125bb7419ea7f430f29fc9e67b30c2ad9930",
+        "sha256_lf": "08cd1f0d2f1c1f98e372399086f60b8a4f2f3a192009048abe28a50ad1b58c9f"
+      },
+      {
+        "path": "engine-backend/adventure/botanical_runtime_bodies.py",
+        "bytes": 8187,
+        "sha256_raw": "ed2eaf8d0a66e6334c6fabfafdf07e18d2aab4cc0dec578af7513c29479f8cb8",
+        "sha256_lf": "ddb22d846602ed64fd86e0a1f11d6bf060f3c4487e451be9c8ece8ffa36efbea"
+      },
+      {
+        "path": "engine-backend/adventure/botanical_scene_declarations.py",
+        "bytes": 12724,
+        "sha256_raw": "e24e6722d918eccf9e552a8e09f76579af90e8bf81069a224a0b3d04579ea443",
+        "sha256_lf": "35610dd8721add7f8a80ea1c30bb5651ebb985dfea68b5fbf7ee886a640c298f"
+      },
+      {
+        "path": "engine-backend/adventure/botanical_scene_positions.py",
+        "bytes": 59059,
+        "sha256_raw": "d63d136490a349bb65c355e32a49d3374c2cd1eaa5bd169d3e4792a33aad538a",
+        "sha256_lf": "49122e26f8a45c056917afc446a4deab8d0b9c49081c5c66e28fdc98fcd06c0e"
+      },
+      {
+        "path": "engine-backend/adventure/botanical_state.py",
+        "bytes": 3888,
+        "sha256_raw": "b647276aa4ef5b36f5fda91156f55b0c316cc8b61e5167da7dd87e5bda468446",
+        "sha256_lf": "322119b37a53e1bbffe730d7279515220d2566820baadb1195599055e427bcfd"
+      },
+      {
+        "path": "engine-backend/adventure/campaign_state.py",
+        "bytes": 23497,
+        "sha256_raw": "0cace7e814df3c0d982400bf7bf57ad939219aeae6ae0e47b6643b1086ff639d",
+        "sha256_lf": "107b2a10d40ea5b5b17cf5bebb4be8f567374d4932b4d8e05c2ec72425f68736"
+      },
+      {
+        "path": "engine-backend/adventure/candidate.py",
+        "bytes": 11492,
+        "sha256_raw": "6e4b80f22e699c2a9628a1d6a984f4a4a1577c97ac318161ac63adc9e0be6dfd",
+        "sha256_lf": "0a669b95c0b5c43859a0b515cd88289a32e4b93d3818e97b1554f7ca26b88caa"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v2.py",
+        "bytes": 17291,
+        "sha256_raw": "725b888a39132068cd7f5005e6e9189107de43e77641f4a45f3c8bbd164e42f3",
+        "sha256_lf": "d4c80bfd47807ce499ccf5cef7502af8b66b4edaa81bc8b6f05c86439c186ec0"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v2_validation.py",
+        "bytes": 46004,
+        "sha256_raw": "f9df56e4db8e78c340892ca02a2e0aefa769b2f5dcd1d397071c4d4d3d8d3555",
+        "sha256_lf": "6a842a429f1e79261254b3876d4fde46a5ea70ff9d64aa7a3b3ca27d679b3569"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v3.py",
+        "bytes": 2812,
+        "sha256_raw": "7599f6ba07c02235cbc7acec8ecfb9b61ee32ef5809f771c74acdb0cf93c4580",
+        "sha256_lf": "43142a609db40a8af8536ff5ff57883ec2ffa5c37abc1c26412a0575719c3376"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v3_validation.py",
+        "bytes": 2985,
+        "sha256_raw": "7b935e6e21722113347a24d2b7f9a398ee404598ad053354233daac88b773364",
+        "sha256_lf": "0ec6a878729d53d4a2335623035127f8067d0ddb2db8326f02e22a017c2ea233"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v4.py",
+        "bytes": 2208,
+        "sha256_raw": "02bb952269d6ae3557927bbb52cd606fe2df9586ce33b0f8cbbcd64716c012ad",
+        "sha256_lf": "f091d7f3fdec675b698a400a329892b83dce4d03a95f66f3b426eeb91310e5b4"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v4_validation.py",
+        "bytes": 6536,
+        "sha256_raw": "9c6aa8c0cbbb97aaa4ea88dd19047216262b9bd977e09ea7875ead45426267ef",
+        "sha256_lf": "cc765d431d0967dc97831f04da4eeffefd13288c08988c0d4673eb7f7ff1b87d"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v5.py",
+        "bytes": 4457,
+        "sha256_raw": "6f9a8a916019cd3d672e894bf8478ecf7d387671a109355666851911589f7017",
+        "sha256_lf": "3d786348613bfb751a41f70d590a99cd1633244a946ea66be87cc85bd9bca732"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v5_validation.py",
+        "bytes": 19094,
+        "sha256_raw": "92294fcb56db59f660fe2b639958d616916798dc5068cb795bbb5df7b2565bd9",
+        "sha256_lf": "0a4b0fe460ac482f70847c1ed934a01f176b9e03aee91aa42cd93048f0f52906"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v6.py",
+        "bytes": 9534,
+        "sha256_raw": "9b8d6b68c1d43599b5bcbcde651bd5c5cd06ef195cff571688500b4a4a19499d",
+        "sha256_lf": "610f0cf7fef6a2247d15069102641d0a979fd3ab22b58858a718e7f40cc62b1f"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v6_validation.py",
+        "bytes": 24562,
+        "sha256_raw": "8b74e557b8b5b94715a539129a1e5735366f149a64bc5bd14cbf9bec810cc45d",
+        "sha256_lf": "8af1e86375fc0727210fb953226a2ab18a70ab0e9ecaecf1ca3639d200b87124"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v7.py",
+        "bytes": 1882,
+        "sha256_raw": "4153b9f1d32bb47bdd46b4650cc5b8d995176c460348e9f0f75f9631d9bf64c7",
+        "sha256_lf": "120a8aa6f706bf48ea327fa7e94a7615c637a338a47209baf9d7b8d0a0a2069f"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v7_validation.py",
+        "bytes": 81933,
+        "sha256_raw": "43d98ecd7d355b27bc5b09c1017bd87aa4894210a71d839b4914192cede1f762",
+        "sha256_lf": "cc164014d9e9b0a1565ec26feb8d9d92d2e7c068bd52bec212e32b1dcaf02441"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v8.py",
+        "bytes": 6238,
+        "sha256_raw": "c3dd43a57d11663c18d33aef51c3e77d283c9de453b5e680b4a9590261d1c2c8",
+        "sha256_lf": "896f536a9817f83dbe883d7c85c08eb27cdb31af8c0e688820fdbce6d54c7207"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_v8_validation.py",
+        "bytes": 93303,
+        "sha256_raw": "8424fba66d87163298b66a95d75032834aa20271d5f79b7b2523c49f59729f20",
+        "sha256_lf": "851bf616b6f95feec021f5ff8d898237487725c9c025e95c9c4edb06b14778b5"
+      },
+      {
+        "path": "engine-backend/adventure/candidate_validation.py",
+        "bytes": 28518,
+        "sha256_raw": "cf913dd42408b8a137d7f7b61b43e00c1ed75dcf62c85bb8a60d92ad53a6b19f",
+        "sha256_lf": "0bb4d3725bb8b970336cb0a9350cc0bec939c61de613f26827aad771b80ab705"
+      },
+      {
+        "path": "engine-backend/adventure/composition.py",
+        "bytes": 10543,
+        "sha256_raw": "7dfc0d03fc669fefab31ab77b12707b24842ec20affb8ca851c3cebb828e0463",
+        "sha256_lf": "e8406362d1686e0c74848e5c35be5be67657917482a82f98e01daa5455b8731a"
+      },
+      {
+        "path": "engine-backend/adventure/composition_current.py",
+        "bytes": 6320,
+        "sha256_raw": "ea90a70e501acdc8d9e567ebf19b49bb55c308c5a0f3b802c37d5c77caa58017",
+        "sha256_lf": "5a3b1937bb64de13281974780215fb4c9c9aa75e311c4b1ca59803c151a1a8d3"
+      },
+      {
+        "path": "engine-backend/adventure/composition_v6.py",
+        "bytes": 1927,
+        "sha256_raw": "f49576dfcab1f8e9143768700867e4e071aec6a8102320ae93211ed479ef3ebe",
+        "sha256_lf": "85c85bc58a38238a0f837b1e4376bd3755533ec9f16e0b38ecdb2e91182c3118"
+      },
+      {
+        "path": "engine-backend/adventure/composition_v8.py",
+        "bytes": 2266,
+        "sha256_raw": "7fca536ca84824258822154440a96b1ce30ddebe88109be211ce8aac5ccd7245",
+        "sha256_lf": "cbabfa606b39346730eedccc13a57616c9eac402585081a6026cd0adb4aaa38c"
+      },
+      {
+        "path": "engine-backend/adventure/district.py",
+        "bytes": 62784,
+        "sha256_raw": "c68971b38aa120a30065e15aba8abaa532804dee398a7ae25806efcbf9b021b9",
+        "sha256_lf": "992c9470c03773adf3de8d76d367308d1e4a38fde9fff5135e50d88bb5bffb6b"
+      },
+      {
+        "path": "engine-backend/adventure/district_checks.py",
+        "bytes": 2591,
+        "sha256_raw": "02d6bebd34b593241a04966cbcf91880faa3bae284796849159421e893a911bf",
+        "sha256_lf": "ec5981a156b96ca2815b2c73b9213ead2276b5df722f38600bcb9bce7a521416"
+      },
+      {
+        "path": "engine-backend/adventure/district_devices.py",
+        "bytes": 21323,
+        "sha256_raw": "e713d3b6a36167a0dba451cea73388bc6d8dad110b1df740c6e96594b11d503e",
+        "sha256_lf": "535f3eff550ae77c4b3e9bdb48299caf3c8a9eabfdc5e75adfd7b52bb5305053"
+      },
+      {
+        "path": "engine-backend/adventure/district_document_study.py",
+        "bytes": 4623,
+        "sha256_raw": "9ff28a12760609204eecd819bb52eede148ce72071cbc2e22ef839b51cbf1543",
+        "sha256_lf": "1b56850a36d83a01c619ccd6402e9fe1229251eb89818d80e072daa34d844ce7"
+      },
+      {
+        "path": "engine-backend/adventure/district_object_round.py",
+        "bytes": 23865,
+        "sha256_raw": "42efcb2896155050878aa614b4fd2e869216b571af3f04b12830ee154c8f9c60",
+        "sha256_lf": "7d7de83a0b3ee3d259bb8ec09d1ee54aaace3a6d50415c117cce1209cb506c72"
+      },
+      {
+        "path": "engine-backend/adventure/district_presentation.py",
+        "bytes": 20481,
+        "sha256_raw": "6c1a48add31b4cd2fea9879e45beb0bf0dca64bce99b9b640f0ed59938d56b22",
+        "sha256_lf": "04d963bf68418fcab57753bc86d2b311958296ba202e0c936b43b046b0dc6bf7"
+      },
+      {
+        "path": "engine-backend/adventure/district_record_base.py",
+        "bytes": 452,
+        "sha256_raw": "908c672fcc1a99349df5793960c752259f5df903d0a7bd553b4c24b8a7813327",
+        "sha256_lf": "adfc24349bdd6ae074ad08195b4884749f26bc8918926f360aa65ac1485bf2f3"
+      },
+      {
+        "path": "engine-backend/adventure/district_services.py",
+        "bytes": 20278,
+        "sha256_raw": "331a2e1ebc08e9f35e00fbaa8f6747d7cab63684833b287f92db893541e5fd6c",
+        "sha256_lf": "7dbdddb660d26fc67bbe87516606c0b91c6883bb5be3552f5bba444d5322b155"
+      },
+      {
+        "path": "engine-backend/adventure/district_state.py",
+        "bytes": 7228,
+        "sha256_raw": "0eb13ccd6fbd1b4bbe9e424999c5c16cbd96a3c92e52309bf6191069a13aafca",
+        "sha256_lf": "80b89ade4ccf92704d9814cab5df5fb2ecaa36359fbe9adb6eff90f42490fcd6"
+      },
+      {
+        "path": "engine-backend/adventure/district_timed_light.py",
+        "bytes": 1776,
+        "sha256_raw": "5f15a8d1aabf613d027e07bfbd335feb49aa195ca9465cf95353c825a3285896",
+        "sha256_lf": "899c66707f0b6198f316c545e9226a815cf18c208df5e19cbb222e5e6bdbd286"
+      },
+      {
+        "path": "engine-backend/adventure/district_v7_operations.py",
+        "bytes": 8577,
+        "sha256_raw": "6e3dcf736d22a1d39474abc3360d3cc287666d82b2bcafeda2e9fd7a5872a197",
+        "sha256_lf": "dcce8c09329b245fc9d36b9762e5d34b8c45f7428caffab2ded2231437666f35"
+      },
+      {
+        "path": "engine-backend/adventure/district_v8_operations.py",
+        "bytes": 7966,
+        "sha256_raw": "f5eb6a1432da633e155e90ef46cb9c9024ee4e826b1a3d40ac66c635a4780e5a",
+        "sha256_lf": "4174de49a1adda3ad2496a8c99a71fcb10195f75abf53102b8a6962806e88066"
+      },
+      {
+        "path": "engine-backend/adventure/equipment.py",
+        "bytes": 18665,
+        "sha256_raw": "bf08631b15220617ec78147462fde8751af91406ddd0aaf28bc86b1d947e2f3a",
+        "sha256_lf": "c5571ae6c68082b3521464708515a6ccf7435f3974d71fd5df30e7ec3c8397be"
+      },
+      {
+        "path": "engine-backend/adventure/ir.py",
+        "bytes": 21060,
+        "sha256_raw": "70666b1ffc9de97d254527c729ce78e385015efd911e3b5f85e31b22a61f9fde",
+        "sha256_lf": "bace46d9e970084baa5bb7fefb5465e3ba5e379f4a6d57687c19e08471daedfb"
+      },
+      {
+        "path": "engine-backend/adventure/lighting.py",
+        "bytes": 10858,
+        "sha256_raw": "915199b238fb8d1ec4703692465a4ae9cff53bf74a2097fc919635e7b14c8446",
+        "sha256_lf": "457970ce359a354df9758b7a9f620b1e9dff08c3faaf7be33b22b33ef1bdc15d"
+      },
+      {
+        "path": "engine-backend/adventure/loader.py",
+        "bytes": 1869,
+        "sha256_raw": "7f82d6b58839e4bfa929913936dbf4733ab5a41a027382dc9fbe9230774f8ad3",
+        "sha256_lf": "f667d53b2da00a19f40dc6f5dd6b9d7ef0980a0900c52b930a68da53bf9eb46f"
+      },
+      {
+        "path": "engine-backend/adventure/progression.py",
+        "bytes": 7072,
+        "sha256_raw": "c4132d905c83bb1b4a9867bbb08163708ebc1c29691bb7ce9a78c0a0a85b4ef8",
+        "sha256_lf": "7e01ff97a51147c1c39023692309217e6c93682f505a99e6ab1be1b1b5a4f510"
+      },
+      {
+        "path": "engine-backend/adventure/resources.py",
+        "bytes": 8447,
+        "sha256_raw": "c8af20a3e1b42bf851e748f2d928c9bc526496e022bc5fa31dc9ef71696fdf29",
+        "sha256_lf": "e2a2a0f79cbddbe6e345c6a9fca10e1cf29afafa88bb634429d06b4d83295d72"
+      },
+      {
+        "path": "engine-backend/adventure/srd_ref.py",
+        "bytes": 1303,
+        "sha256_raw": "32d1179da978cf78ecd77d5642dbea797113e5cbaf8ce36b2984d6914fefd118",
+        "sha256_lf": "df1772b063ef071c0e16f58d5f2225050e26170a4cdf9c2888cb0fb5765c9276"
+      },
+      {
+        "path": "engine-backend/adventure/text_assets.py",
+        "bytes": 9492,
+        "sha256_raw": "e2a64763020226a34aa864b8d5ecce19665102ae161c78343947649aab52b743",
+        "sha256_lf": "ad9d55385ae4edd93e2032a51876b0aded5a3a8950ce4b6ae32d3d0b210d1463"
+      },
+      {
+        "path": "engine-backend/adventure/text_supplements.py",
+        "bytes": 2443,
+        "sha256_raw": "9af0dd50052374c2422b7c49b71d09dd81c39bbdb097143c686d6b63f1fcb17e",
+        "sha256_lf": "2980a4dac148ebc5b01044128f5ef04d27ec33734faa6b3c721ea8a2c220ef94"
+      },
+      {
+        "path": "engine-backend/adventure/wand.py",
+        "bytes": 3243,
+        "sha256_raw": "9f9c3c0a9238bb028b922ae8d5472fd616bac373e19359cac748de30fd5fe938",
+        "sha256_lf": "670f48dc8a174910abbf32a3b0fd5d295d15580f78ef5592ce77d6e042645f78"
+      },
+      {
+        "path": "engine-backend/ai.py",
+        "bytes": 5967,
+        "sha256_raw": "4c3d05ca6a5a5da48b112abe12236e21b43e75838411d3e571ac135ed4eb7516",
+        "sha256_lf": "894bd0d6d22f9ad79308e9c76b9be151b2562a92285f79ade4a7d2022fb9a630"
+      },
+      {
+        "path": "engine-backend/campaign_packages.py",
+        "bytes": 8034,
+        "sha256_raw": "44784068da5146d4b32bf5279088bc66c734bbdb51491c3b7f48b1eab75c0803",
+        "sha256_lf": "e3d1c80e2fcde4f77eaf3514efa63b87d23f7819500a65fd71e78edc695ace34"
+      },
+      {
+        "path": "engine-backend/campaign_presentation_l2.py",
+        "bytes": 1312,
+        "sha256_raw": "34da8e677bb626240c472b7c8542fddf3dcfe6849fa7380e4db5188494b268b0",
+        "sha256_lf": "a668a6dbf142a4ae4f0aa84189dd6304be6fa5259c7cf805d58e4deffb2134e9"
+      },
+      {
+        "path": "engine-backend/character_art.py",
+        "bytes": 1412,
+        "sha256_raw": "83924294bb323d4583053bbc703a69e983ce29d9ab8b6902c1d124840925d699",
+        "sha256_lf": "851dfda061de1f23f9af0a7efb4945e4d02202f4e09858d1b901f836a8839de9"
+      },
+      {
+        "path": "engine-backend/combat.py",
+        "bytes": 16881,
+        "sha256_raw": "480985774ed8c21fdfb5c9a68b5ed2d340957ca7e7a57b278bd5a160d5008b9e",
+        "sha256_lf": "66e1e9d63831ebe4c541efbd8efc9f8c3f007ce4f3e4d2b43a85d1a12ed6f44a"
+      },
+      {
+        "path": "engine-backend/combat_log.py",
+        "bytes": 9082,
+        "sha256_raw": "abc72fff2f7fea031d9905dec35726972cd43ddf0b06c53b12769db649f2dd90",
+        "sha256_lf": "3f919cb8ef5c8046aed897b8ed799ea62460ffdcabd27c80cdb7a34c148be4e3"
+      },
+      {
+        "path": "engine-backend/consumables.py",
+        "bytes": 1736,
+        "sha256_raw": "5a1d4d09208edc47b004ce3431770867d04466489f9883361c0ad72c213bf6ef",
+        "sha256_lf": "fc7316338369f4ef04df9eac913a5ebadd5b34b155893f930b533da3218ace1e"
+      },
+      {
+        "path": "engine-backend/demo_catalog.py",
+        "bytes": 3877,
+        "sha256_raw": "1c6357a88d762a403442a27e5cb853502c9cfb3e8e23848e0bd4339b0e0d9e8c",
+        "sha256_lf": "c8f9bdf2f4e64be88579b8a3580d3a87c4a06b0987f9f584459d1d0ecb52ec37"
+      },
+      {
+        "path": "engine-backend/deployment.py",
+        "bytes": 10607,
+        "sha256_raw": "2ebf4cfcffa2bbd683ce3986f6f1371742177feb91721e1ec75f29abd7e40cf3",
+        "sha256_lf": "c0573fbc614bde0a94c92da427270c9f395d81c44cfbc1392d57f2b01cee475b"
+      },
+      {
+        "path": "engine-backend/feature_choices.py",
+        "bytes": 1328,
+        "sha256_raw": "b07a7099a3b792ea228c4535f2475092ad79e1c059b60faf71180cdc0a1f705a",
+        "sha256_lf": "b4b7fd5d2c0c505a83fc1f7d21160fcdf9e7b0386f4539fb359f907f8c3319c2"
+      },
+      {
+        "path": "engine-backend/game.py",
+        "bytes": 207499,
+        "sha256_raw": "f3d01dd43bb5a43a037ca72811bef95c952868cebb579e7ae695d80bec68ab7f",
+        "sha256_lf": "cbdbd361fd9fac8361d6a256a34d1af9bc34c96255bab100cedb42b21f82cb12"
+      },
+      {
+        "path": "engine-backend/game_authored_object_attack.py",
+        "bytes": 26443,
+        "sha256_raw": "d36505a208cfbb57e53052c051cd274ea47704b5fa88d964c84576e0fd1d5d22",
+        "sha256_lf": "946889811d6ccc74106b888fa34abfea4c2ae343c1503bd30e3adeb7bd9b6faa"
+      },
+      {
+        "path": "engine-backend/game_authored_object_measured.py",
+        "bytes": 17527,
+        "sha256_raw": "3c16fda97b6572e55898cdcd1feaba4627d04374dc06149b7b60bdec2edab535",
+        "sha256_lf": "80696bda71addae9fd88d3b45858d3eaf24a8075a1364fe7889e3672c2c94094"
+      },
+      {
+        "path": "engine-backend/game_botanical_creatures.py",
+        "bytes": 2911,
+        "sha256_raw": "9db936eff3f7919defabcc93b868175100df1c2eecf2ad349994fda3e3f1717f",
+        "sha256_lf": "6d5df7a11a4635ee82f1a9390e697a8c1930b5c54f5305c59405303d5c074f21"
+      },
+      {
+        "path": "engine-backend/game_botanical_flight_sources.py",
+        "bytes": 5121,
+        "sha256_raw": "20e65dcd140d42306ed4e24b0358f81a6edc1a10d797b2c5b33ca21f15fa7821",
+        "sha256_lf": "c5de2e8a22c90df5bca383dc5063c3e6976f12a1122016ad90d7eabab6ab5dda"
+      },
+      {
+        "path": "engine-backend/game_botanical_navigation.py",
+        "bytes": 4172,
+        "sha256_raw": "48c3b72984336d2567a36c94b47a1d84392f8ad36306043f6daa82d80c2b9bea",
+        "sha256_lf": "292acb223ef83c50579e083aed41e174bc6d51d66e868aebe79ec74973cb64a7"
+      },
+      {
+        "path": "engine-backend/game_botanical_object_support.py",
+        "bytes": 25443,
+        "sha256_raw": "d49a27e698963f4b10786d0892a2ebc6f529db758d0f009c480825349f23f68f",
+        "sha256_lf": "c303efdd042647d7e137c3089e3b1d13c01cc8ba19149ed6582814806aa56a4a"
+      },
+      {
+        "path": "engine-backend/game_botanical_scene_runtime.py",
+        "bytes": 19894,
+        "sha256_raw": "8c55cf11ded105943f918edc544fcf57a6c3293246f2523a7b8b8e1f70126a10",
+        "sha256_lf": "314d7ee4c1850e77f8822438dcbc9e325e21af7218d0191bf26ecdb33177ad80"
+      },
+      {
+        "path": "engine-backend/game_c1_support.py",
+        "bytes": 8987,
+        "sha256_raw": "fe4f446c0b4b8e199366b730a38445add63837c8b012ae255ed4bd46ef52a289",
+        "sha256_lf": "72230b7b2db99583bc794bb50f5272731c33a340177c67818c82fb833b9ada58"
+      },
+      {
+        "path": "engine-backend/game_c5_actions.py",
+        "bytes": 12354,
+        "sha256_raw": "ce23d8cd1b2d8ba0cc47670c2f8e430e7142c2928d026e5f9b20699ad4f26bb6",
+        "sha256_lf": "68e0af385df0d9298c85e847105a5548d196e3a42449cce8b767792e08b83515"
+      },
+      {
+        "path": "engine-backend/game_c5_aid.py",
+        "bytes": 10857,
+        "sha256_raw": "d914c8651da526dd7f70614a501a9082a1c64263965972ab3a268a7222072126",
+        "sha256_lf": "0de9cad7cbdbaa10ccde84f53867671467d21123e65d6815728e0018fe665a9e"
+      },
+      {
+        "path": "engine-backend/game_c5_casters.py",
+        "bytes": 3627,
+        "sha256_raw": "328d6c9b5f7772742ab4ffcb44a10566dc4bc56ea911655fd213d242c91094f0",
+        "sha256_lf": "68fded05befae90494b218f4b9544b75c7870dda0f367ddc8342caee1f892857"
+      },
+      {
+        "path": "engine-backend/game_c5_fear.py",
+        "bytes": 25801,
+        "sha256_raw": "234fd500c265e4432f9088c94fdb5614cef19d0ff3ce2a4455a3dba4f72463a0",
+        "sha256_lf": "9f45a14fcd9a37f59750f433ebef53e7cb23e0414ffb202851f0e3a49b82a191"
+      },
+      {
+        "path": "engine-backend/game_c5_flight.py",
+        "bytes": 29626,
+        "sha256_raw": "d251ffc66fdea4bdf3c6e185585df185c244aeeed9e88af54409acf3bcce11c2",
+        "sha256_lf": "6a2b6fc42556b2988ef75809a4259a1d04f7d5d5706a95bddcb770c488da0b72"
+      },
+      {
+        "path": "engine-backend/game_c5_revivify.py",
+        "bytes": 19397,
+        "sha256_raw": "c5cfdaff2e5d0abe51ae8608b04660854f600c42a65036676f2d1c167d60f9ff",
+        "sha256_lf": "b1731310a064604218c38767e9f04c526f1f6d82ce4d5fa49f873e3e3c18063b"
+      },
+      {
+        "path": "engine-backend/game_c5_revivify_inventory_delta.py",
+        "bytes": 21359,
+        "sha256_raw": "4a38cc2c49041b5ca15a3ab28e5cfed4b3408651042c9baaaa2ddfcf1a70a4bd",
+        "sha256_lf": "ece837f4e74216a1ac7c76eeef83024ebbb39ecf3322107669e5d7d81e9ef852"
+      },
+      {
+        "path": "engine-backend/game_c5_rogue.py",
+        "bytes": 24278,
+        "sha256_raw": "e56e309b71f70200a5548d70f9a22c7da8e7436ef705406c8780ef2a488736ac",
+        "sha256_lf": "70973ab580712c13e07e5836795ff40106ccc9aabd357f7ba934cc13e6d3a822"
+      },
+      {
+        "path": "engine-backend/game_c5_slots.py",
+        "bytes": 3254,
+        "sha256_raw": "77903041baa470f891e9272c5e7b7ea1f2c152014f914e14d0393ca646f82d6a",
+        "sha256_lf": "5d403be463bdc0a2cd687ca50d59a06af8fc6cbcbb62032e8e886279767a2487"
+      },
+      {
+        "path": "engine-backend/game_c5_spells.py",
+        "bytes": 2759,
+        "sha256_raw": "5d36aff314cbf7513b0fc5dc1a15194c5d5503532967c7628c4d7b699b9fc50f",
+        "sha256_lf": "7453faefe88c9a6158e8db9642220d8050a9093e2d2bfaeec70a32e1a939a68a"
+      },
+      {
+        "path": "engine-backend/game_chromatic.py",
+        "bytes": 3988,
+        "sha256_raw": "071bedea281e7abfc0f5a81cfdf66e5d60e672bdf611b7eadf34818529d25ece",
+        "sha256_lf": "f0a4b2bc38110d873528dd2b14f047f5b20223401ef6edb191e582f4d44d44de"
+      },
+      {
+        "path": "engine-backend/game_decisions.py",
+        "bytes": 18978,
+        "sha256_raw": "24f2b14d0d2e7e664ee5486ca524c7a4be74a2074dff98b4dbf2da8b7a717d52",
+        "sha256_lf": "2a69d4f767fd735762c0ff7dc5d9e07183431bcbbefc1f89d89eac8bd1b3c2df"
+      },
+      {
+        "path": "engine-backend/game_demos.py",
+        "bytes": 26806,
+        "sha256_raw": "6f5d0ec415a534ad09e45890acb401d0a0560d498828cbb716e1e8b6e426a0b9",
+        "sha256_lf": "ed429eb612b9a6a9439053ca1e050d5f9854f4bf2bcacb6ebea394a7e3bc8618"
+      },
+      {
+        "path": "engine-backend/game_deployment.py",
+        "bytes": 5475,
+        "sha256_raw": "e0903c32bd395364b5e280c26420e126244e675321d9d87be932eeca9ce009f2",
+        "sha256_lf": "83e13026c496ce82df34f07fd0159f4c1e92619f04688f136591de32a95cad77"
+      },
+      {
+        "path": "engine-backend/game_focused_spells.py",
+        "bytes": 9134,
+        "sha256_raw": "92ff23a90a1f17b1b13cc09f74e4343168f5d9c04527bcbc7858bd46473c86b2",
+        "sha256_lf": "2d776e83ab73f76d5ea58a9a65b16881f5a9f150a95e26fca1bf99a78d836ec2"
+      },
+      {
+        "path": "engine-backend/game_initiative.py",
+        "bytes": 15021,
+        "sha256_raw": "b9a6f7f47c7605f08c2cf32e6607642f7207fc2f51f6cbf14c56504c796beb29",
+        "sha256_lf": "8bcba3ba167df3377a9eac4a494a7bf70a28e2a560534b02d72930028709bc46"
+      },
+      {
+        "path": "engine-backend/game_l2.py",
+        "bytes": 51875,
+        "sha256_raw": "d2c57c87a3fa5ee799fa20637a22587db2f8a78c742fbf0237892f0459d4da19",
+        "sha256_lf": "f8fa0c6d4ecae97b55df2d474b02419e1b0881cd243ad204c044d9261f6ed767"
+      },
+      {
+        "path": "engine-backend/game_measured_playback.py",
+        "bytes": 2819,
+        "sha256_raw": "58c6b512a4ebc5bf081694dfcd83eb135253dd7b363f1a30953e9d4374f51083",
+        "sha256_lf": "79cc2d3cd4ff0ac7bd479f27cebeea2b2ee87491882c81897fae3291b304aa2e"
+      },
+      {
+        "path": "engine-backend/game_monster_web.py",
+        "bytes": 23263,
+        "sha256_raw": "61efa70a662037cc7852c9d58fc89e9449e2ac0ebaf24333d4b2c87fcd03c5af",
+        "sha256_lf": "c4fd9165a7e9fbe44fd7fd2fa5d0f293d898174fa56a5a5b83a96eba0ace56df"
+      },
+      {
+        "path": "engine-backend/game_monsters.py",
+        "bytes": 17036,
+        "sha256_raw": "f2d27bbde15e2c204b3049cd04486d28fa680b74e6bccc0702804c50658704af",
+        "sha256_lf": "529f9b28db02d778fa1b9fa2506f1c7fa4e7dbddcca60e10f254c0b8a05bea93"
+      },
+      {
+        "path": "engine-backend/game_playback.py",
+        "bytes": 9249,
+        "sha256_raw": "032351bc0c27bc1729286850a7321aece3f68f3c25c987a51faa97d7f91a05f9",
+        "sha256_lf": "92cd23db8bc0abfb1e61b68f0cd7c5a3dd00cb637d084d17468f9f93a6926f17"
+      },
+      {
+        "path": "engine-backend/game_reactions.py",
+        "bytes": 6003,
+        "sha256_raw": "37d6c511fb39a3f56082cae80ac7b9cfd2a6940c18ec053411634aa261e53169",
+        "sha256_lf": "c6ca795a671fb5f824a14bdf8b47b0a2d8461df8beeb0ec571432eb83b03ee3c"
+      },
+      {
+        "path": "engine-backend/game_setup.py",
+        "bytes": 699,
+        "sha256_raw": "e15a6cf3e59963eda16d3c2ba166eed1e2692419b58d7428659401795ccebfaf",
+        "sha256_lf": "42706b95f45edd7615f93572f596819fb83179807fa14c5a93069a62ebd9905a"
+      },
+      {
+        "path": "engine-backend/game_status.py",
+        "bytes": 45739,
+        "sha256_raw": "fad2f157af1d3438d1c92de1523e3896021e77bfb1daef627c166bcfef6970d3",
+        "sha256_lf": "5fbce741795dfb8c5d48aa8c42e8ad73940129e36a14484af3c92905e32d9cb1"
+      },
+      {
+        "path": "engine-backend/game_visibility.py",
+        "bytes": 3089,
+        "sha256_raw": "bd36d4cd08e314ad95ddd082a2da559c8e6dca2ebe7bc05dba8b467b14280c0b",
+        "sha256_lf": "c01608150f47c0a0d7b58a2fb37613ae462dbc9910b1fbeec63e8a5f18a5d394"
+      },
+      {
+        "path": "engine-backend/game_web.py",
+        "bytes": 6209,
+        "sha256_raw": "0fe023e42179ae0d33a275ef65583956e404ccc32c12a77d015e6ff9bc65f0ff",
+        "sha256_lf": "1c764322c2bf7767231e13b3e67c22b80fd94005d925c42226614da48cc5e971"
+      },
+      {
+        "path": "engine-backend/gear.py",
+        "bytes": 6322,
+        "sha256_raw": "823acc7d18be2e1aa801b4c6ddb14f3d54dd1bcb863a7bee97faa9c94cffe544",
+        "sha256_lf": "e34ae898f8ff418cec12ac9f791f741b1fb335a2354dc57f89aac8bfc02042ec"
+      },
+      {
+        "path": "engine-backend/grid.py",
+        "bytes": 3664,
+        "sha256_raw": "f634f4d38696cc407f307f45a4f0aaef8c94badea4c929fa6ccdb690515ef295",
+        "sha256_lf": "7ab9feaad88251ebafffe1c8586d59d70aa099ea6e8f0b12ba86090c7e4796fb"
+      },
+      {
+        "path": "engine-backend/los.py",
+        "bytes": 6377,
+        "sha256_raw": "327879f7f698c7185fb6f9797e338d8042c631d703653c87f0eef376fd86b789",
+        "sha256_lf": "0e17e8f47a88a9f7a6510201d8f2fa48328d359d86ddb3a80a4a95cfc1bfd1e0"
+      },
+      {
+        "path": "engine-backend/models.py",
+        "bytes": 49099,
+        "sha256_raw": "512159873a4739d5b86329e5ef5f6a821f76069149d4dea407d08fd605ef90af",
+        "sha256_lf": "fc3337e94864d0b34d40dbdcdffa9660f4f5504af283a24eab1633a7808feece"
+      },
+      {
+        "path": "engine-backend/pathfinding.py",
+        "bytes": 10662,
+        "sha256_raw": "14212032afb31b862c33c6331e62def37a88c1ba11d9ed7640e1ae151d10b998",
+        "sha256_lf": "e795421623dbdfc707ea6247155136fd1d515eba2c6cbfc45d4f1f13ba037537"
+      },
+      {
+        "path": "engine-backend/runtime_ids.py",
+        "bytes": 1004,
+        "sha256_raw": "34f53d851fe0a53d6a7934c9f57ab00f92ff7044202be495d18c95d5f2526b31",
+        "sha256_lf": "1eeddc58934f5d394c24683642076417a38189480c61ba777a4ced838b30a31f"
+      },
+      {
+        "path": "engine-backend/srd/__init__.py",
+        "bytes": 438,
+        "sha256_raw": "e0d82ff6909e75f2ff0081517726f4b99eb409b1c6e3104c8809cd5931a43880",
+        "sha256_lf": "2bf893e9baffa25739788ecc96b497635745eb4a60d16bb21d390739e795b146"
+      },
+      {
+        "path": "engine-backend/srd/abilities.py",
+        "bytes": 74348,
+        "sha256_raw": "aa897a37b25fd455d4fa8a300b669faf5702cd5f4cd8cfe53d3c98c2db4b595a",
+        "sha256_lf": "e2122477205f06f4943ece7a92caa3493126735610cf062871800ba049281066"
+      },
+      {
+        "path": "engine-backend/srd/attack.py",
+        "bytes": 4676,
+        "sha256_raw": "0c554a95e217b5629b232040669776418c3952df1dd59f0d3db99e21f45d2d53",
+        "sha256_lf": "dc77fc17a78c3741885976a95e2d71ef53c8a95bd8f4eec239803b29f0f60a5b"
+      },
+      {
+        "path": "engine-backend/srd/authored_interactions.py",
+        "bytes": 1835,
+        "sha256_raw": "3dd9ce386067e7981f6ec3926e3b4e72ed39a6e84acb29570f43fefd44baad8e",
+        "sha256_lf": "09f967694c6e9f0e9dd301e478623fba4cf702764fa0da2ec16538a2efe5a20c"
+      },
+      {
+        "path": "engine-backend/srd/backgrounds.py",
+        "bytes": 3334,
+        "sha256_raw": "64c72347c531ca7a843a1e87ae29467f7708440e84d978ad4b8a787656b61a6d",
+        "sha256_lf": "dc2f40c09d3ea946ddc50574708b6f9ab20fca67b9ed96dd2bd5f5da2da065bc"
+      },
+      {
+        "path": "engine-backend/srd/barbarian.py",
+        "bytes": 5788,
+        "sha256_raw": "1d4ccebf1af8c9f0df63c3cce7d5a3dd8241d8545126e0c9586385b634d997db",
+        "sha256_lf": "7a49d3810249c936f904e027c04c4f8f2fd5abebefe6389f22936ab9396cc7af"
+      },
+      {
+        "path": "engine-backend/srd/c1_catalog.py",
+        "bytes": 3398,
+        "sha256_raw": "a9d71b4b816333b735a82e3e86921723c876f05e63965ba0ecb59915e32b3c12",
+        "sha256_lf": "e285cee13777e89dd52ae085e5f93b4cf7bf2e1095d1112558b5cf3509059b05"
+      },
+      {
+        "path": "engine-backend/srd/c1_support.py",
+        "bytes": 1218,
+        "sha256_raw": "2925ea54942bcb5e5953f03f1977a9258f1bea9ce3956da1f5697549b888c10d",
+        "sha256_lf": "9142df9f80de1e0f48a03de4bf1a672d7260c36eb05e34fe64ab52c429f7e093"
+      },
+      {
+        "path": "engine-backend/srd/c2_catalog.py",
+        "bytes": 4461,
+        "sha256_raw": "f179b6f68e7c2fa8ba5addacbabd27fbccdf3e33fac067d4d7698a20c8188b9f",
+        "sha256_lf": "ce1340038b575cc5966e494d86e0d6d2e13654fb20cb257adf4694cdb9ff917e"
+      },
+      {
+        "path": "engine-backend/srd/c5_aid.py",
+        "bytes": 9575,
+        "sha256_raw": "e430275c85b78cc347aeb0289bea7937d861dd8a0f8c0e91bb6e2599fc1c34ec",
+        "sha256_lf": "774b57e213f621fdfa8cc8238f1f4daa6c930623e452abe545c76833887dd4dc"
+      },
+      {
+        "path": "engine-backend/srd/c5_cantrips.py",
+        "bytes": 2283,
+        "sha256_raw": "2b90919cd1661cd83dadc3879a6984eb0e4b1339d24bd20c820ccda88faaba44",
+        "sha256_lf": "ad8473ae8a00a7d353dbb77206677daba36ed08772340d6f208650bdd2c68df4"
+      },
+      {
+        "path": "engine-backend/srd/c5_cleric.py",
+        "bytes": 830,
+        "sha256_raw": "1e627538391bfb423e5d4508f0992cec468aecd247c5cf0ae0a6018fc35b0006",
+        "sha256_lf": "46b5da1413f115fdb27c1403ec02a5b5cb3051ba480620f4fc6b918b65cd1267"
+      },
+      {
+        "path": "engine-backend/srd/c5_draconic_spells.py",
+        "bytes": 1871,
+        "sha256_raw": "c96856399f977800f65cf058c34293d02250544c1f6dd50f6173eef95ebd0493",
+        "sha256_lf": "b94ab5b41cc469da8fd7d3beeeda08c35cbdf6089bc7a4debac84a1c16589aea"
+      },
+      {
+        "path": "engine-backend/srd/c5_fighter.py",
+        "bytes": 1999,
+        "sha256_raw": "f88573e131ce24713edfaf6be5bf27748f79672bd35adb31a59a6ebbc04b7b11",
+        "sha256_lf": "9ff23e45bdae7cde6b5bf1092f8d93fbdfa609f88e87a2c8b252d07f4bb93573"
+      },
+      {
+        "path": "engine-backend/srd/c5_life_spells.py",
+        "bytes": 4442,
+        "sha256_raw": "3207b6d5b773b52ca8625b926daea2e8a24efb5fe1f94dd08c1a7e1797e9d012",
+        "sha256_lf": "13050837175d4a27e797e761790d0fa76e6cb172dca01c34c1a64f3a171f91e9"
+      },
+      {
+        "path": "engine-backend/srd/c5_rogue.py",
+        "bytes": 4399,
+        "sha256_raw": "536db85bd746a76fe09e53fc1a3459bb869a7fb16b368d3ea52d2c8b11e27313",
+        "sha256_lf": "5f4994179763b6404f643d405e04e24887f0b5a6e224f3de546277313d323467"
+      },
+      {
+        "path": "engine-backend/srd/c5_slots.py",
+        "bytes": 2107,
+        "sha256_raw": "5802a88aad598d5c33f6dd55674fb063b522f033032a9a8a153d738be8adbaa7",
+        "sha256_lf": "e6205fce5a7efc71e05a0bcb244afd149bec02c2dec66620fb99f3f6a8b192f0"
+      },
+      {
+        "path": "engine-backend/srd/c5_spell_catalog.py",
+        "bytes": 898,
+        "sha256_raw": "6fc6a2866c526edad6c981e671364f260f534827fccb8b0d37c2428c6b94cfe4",
+        "sha256_lf": "6ac9bdf4c5bb0c3c854dc1ef22a028e65d23750730efdda67950ab96f3606065"
+      },
+      {
+        "path": "engine-backend/srd/carried_light.py",
+        "bytes": 2170,
+        "sha256_raw": "3f386f97822f1efe7a97ab64d8272717c5aea21907be8841ac4f9484e64fde7c",
+        "sha256_lf": "f1d78ef8048d6c277d90af547507a2ddaaf822a63a3d36dd6573841fdebe40fe"
+      },
+      {
+        "path": "engine-backend/srd/champion.py",
+        "bytes": 730,
+        "sha256_raw": "c08a8eabd82cf7b9fc2cc15e677799ad4179575e99d068f36f99e8003eea9914",
+        "sha256_lf": "e7933c064f8fdfd986ab371dfb8911fc82e07edd94b3c8314dbf320839ebb90d"
+      },
+      {
+        "path": "engine-backend/srd/character.py",
+        "bytes": 35734,
+        "sha256_raw": "db493409a003a1506c8a3801a31182966bb51d938da33f4ce68987d9ee0b5459",
+        "sha256_lf": "21baf80c271f8e57f5e6c647c70ba397b5baef376454247a07b460ef96eafd0f"
+      },
+      {
+        "path": "engine-backend/srd/checks.py",
+        "bytes": 10476,
+        "sha256_raw": "0616fc0eee70c6e0318d79dd682b6bb98c6e89066cb913acb1806cd0730cc5fd",
+        "sha256_lf": "6801c0badd1d5376ed847b9effce75201a46caca9be07f6e9f0ff68acf608a64"
+      },
+      {
+        "path": "engine-backend/srd/classes.py",
+        "bytes": 6209,
+        "sha256_raw": "0c6028bdc5eab980e83eb50af976ef34aa9fd452de97b1602c238eb11d646393",
+        "sha256_lf": "721517a389a36d418e23f816a981b13a026a3101c9b2afb69d6ebfbc81119217"
+      },
+      {
+        "path": "engine-backend/srd/dice.py",
+        "bytes": 1647,
+        "sha256_raw": "953f06d6dc7c3d090db3f1b6f6dfc2017d70f591b77565306c7231783324c115",
+        "sha256_lf": "6b6f522eae19c47b77b65cba0dc2d83ed37c4014743343e7643dd275a063f019"
+      },
+      {
+        "path": "engine-backend/srd/drain.py",
+        "bytes": 1899,
+        "sha256_raw": "8eddb845bb6d2b55e051d19e7b782d627abf1204939e08f8c83b8073d0ed88ff",
+        "sha256_lf": "729afb9486ba4739b0d64fcb31a10c56dd1c0e4b1f052a60731996d0a334ceea"
+      },
+      {
+        "path": "engine-backend/srd/dying.py",
+        "bytes": 3627,
+        "sha256_raw": "1505c0adc465f1131eab93e61977d73b35073c8f201521fb197de36dd104d024",
+        "sha256_lf": "c4d02dd042a75f56630693db435b54d4f8fe9869465add78bac84d45d6d9e566"
+      },
+      {
+        "path": "engine-backend/srd/effects.py",
+        "bytes": 12604,
+        "sha256_raw": "684a2de26bc1f56999b4eec3af00fe9aeafae81799440ebc2e9203328a69bd42",
+        "sha256_lf": "bd625ad52d0ca3204caee8d48be4fb305f4fc3dfe19a452a4d8c64056abfaf80"
+      },
+      {
+        "path": "engine-backend/srd/equipment.py",
+        "bytes": 8403,
+        "sha256_raw": "a295935bdec4a2e7539fc220a3b2732b66035d59250bfec6208e3d752c701059",
+        "sha256_lf": "274f352bb9807a01f8433a91ae6a65c2154899806e473300be3e100ece731883"
+      },
+      {
+        "path": "engine-backend/srd/feature_rules.py",
+        "bytes": 1791,
+        "sha256_raw": "8a154eb122916bddc882713d998c8a6487dde1a740aa7b1fcaa5f58d25ad16df",
+        "sha256_lf": "26d48699fe0add73abf7109e5df00031e9ea7ac0e20b113ed5e5ad8eea049b03"
+      },
+      {
+        "path": "engine-backend/srd/focused_spells.py",
+        "bytes": 2593,
+        "sha256_raw": "6d688f1f079d144698c86a72847a9b263e3bc998d84b45a2466ce874b7fe81a2",
+        "sha256_lf": "cf17f0307fe2817bcd1b03cc7a5a648eb7878d5e83f8359bfafb97b38a37179d"
+      },
+      {
+        "path": "engine-backend/srd/grapple.py",
+        "bytes": 2985,
+        "sha256_raw": "7f5742aededfe84ed90083db7b69dc4c6d819e75756144b6cf920477787c06c5",
+        "sha256_lf": "aedb24c8052362e4ffe53024ae54c17c44b0d6479f03629a2cb0f65a91178b37"
+      },
+      {
+        "path": "engine-backend/srd/hide.py",
+        "bytes": 8126,
+        "sha256_raw": "1e1f37609d3ca87ebf013f013fb565e7b2236c49247636236406dfbd606bc66d",
+        "sha256_lf": "fba608a75d3a0dded68ab77e5b9bef6e7c1dd2140edd5ff497b2dacf4435c812"
+      },
+      {
+        "path": "engine-backend/srd/kits.py",
+        "bytes": 13767,
+        "sha256_raw": "15687e88008f2c9395110beb6d06938f184ed44a3042a0c2df44be8ff03044b8",
+        "sha256_lf": "058ea1029909b34b227c89f38fed79c761c1cbc5e62f9b315bb5c9c1be418c29"
+      },
+      {
+        "path": "engine-backend/srd/l2_abilities.py",
+        "bytes": 24899,
+        "sha256_raw": "d704d098cc1765c0fb3d58f5f154ff41eb2df2471beb01e27f1d60ebfcdb436b",
+        "sha256_lf": "77368b9566a93fd8cc3ce2b0fda94ad1b734fd2950c7b054a0a576f1f111c8bd"
+      },
+      {
+        "path": "engine-backend/srd/l2_catalog.py",
+        "bytes": 6219,
+        "sha256_raw": "b9861b3809152d8dbefde63cb32eccb14edb990de0b9f8d865f910bcfe9a96eb",
+        "sha256_lf": "2f7d57c29eaa5a082893fd5b9e0ddba1876ed5bb33554ef4aa206d4aa27731a0"
+      },
+      {
+        "path": "engine-backend/srd/mastery.py",
+        "bytes": 4970,
+        "sha256_raw": "604712ca185e8c9255059611d3158e818616b10e55f3923d7bfdf2d40849ba0c",
+        "sha256_lf": "5066539c5d74d790db288dab5bcbcb979d8b93e3cbe18409a6c026424a0d144c"
+      },
+      {
+        "path": "engine-backend/srd/metamagic.py",
+        "bytes": 9693,
+        "sha256_raw": "fd0b175a7bbc9b4c6da04942b95d9c0ac914164c379bfb9b6d262e5a46668285",
+        "sha256_lf": "f0d306f68377ceaaeb932ed02b29afcbd0bdbfbfef123481364c85a8830ca4e3"
+      },
+      {
+        "path": "engine-backend/srd/monsters.py",
+        "bytes": 9088,
+        "sha256_raw": "de113b101bb48546a3d2a949bbbdfc514afbac29cdd7faebbf607149d51542a4",
+        "sha256_lf": "f0b73e01b8c836c5f4178218bfefc298f36c1c95244848172dae65535a53eef5"
+      },
+      {
+        "path": "engine-backend/srd/monsters_v5.py",
+        "bytes": 5289,
+        "sha256_raw": "04ad342510b8073ccf9df144fb272f52ad7b73a2e05eee848177600bfb2f50e3",
+        "sha256_lf": "863af8276c684d5f9e91874ae3dc64fd1f0de967fa33827343a9c5cff3b5e3d3"
+      },
+      {
+        "path": "engine-backend/srd/monsters_v6.py",
+        "bytes": 5336,
+        "sha256_raw": "0e65e67683f4b6ce0f0f9106b084bb45dfdb733c3d3bff76ae31b0f7a0e01361",
+        "sha256_lf": "bd01586f90f09fa03327f4c983cb59dea3f982c51837e7555f17088f3adb1ca4"
+      },
+      {
+        "path": "engine-backend/srd/opportunity.py",
+        "bytes": 3190,
+        "sha256_raw": "9f6d2ef12b40ae43267fd3507a4e0a4e8738ba73f1cd90f828fa4c914d3c1123",
+        "sha256_lf": "2299e9b40977a927b2a72656f4ad91b8ccac69def4beccadf62d6718486dbac4"
+      },
+      {
+        "path": "engine-backend/srd/prices.py",
+        "bytes": 2543,
+        "sha256_raw": "2668e6881a14eb14d300e7fb63287660ffe3d555c7a8f043c7f4ea2dfa8367b5",
+        "sha256_lf": "a77dbf835319a7b07fc50fb20b42210e69bde2735a2f95b8f13f2235613d99a1"
+      },
+      {
+        "path": "engine-backend/srd/saves.py",
+        "bytes": 4682,
+        "sha256_raw": "c24f91583360ca02ebd9ec8d6ade624916b326e9d0ba505b5becbf11c05e5dbf",
+        "sha256_lf": "2ee5dc80b9928aab690a1c7ec84d4b28cd231e6d84ac4a4c96badcee6c318a16"
+      },
+      {
+        "path": "engine-backend/srd/sheets.py",
+        "bytes": 24897,
+        "sha256_raw": "b0da4fbec26a853b5e25a310da11b7a3eaf09d29942bd187028d2fbb6838cdf4",
+        "sha256_lf": "e82b4eb8a867ab134753b7b8a5ad2fffd2779e7f55f54cfd29bab6974a8b4326"
+      },
+      {
+        "path": "engine-backend/srd/sneak.py",
+        "bytes": 4448,
+        "sha256_raw": "d7e22eb595fb66028b6f7f4800553e059fd5c15037f912d09f02a6287b8a8e29",
+        "sha256_lf": "a370630adc074a9c4e31799ecbe7a6df0b82184d2640dec36d3774d3c1715331"
+      },
+      {
+        "path": "engine-backend/srd/species.py",
+        "bytes": 5117,
+        "sha256_raw": "e103ed9fda48f4acfdefc09232f39163d8ebaf807842cabbd92c68624d66753a",
+        "sha256_lf": "0df6e681b9a839ddacd10971770e16de4ad72f94ed799cec4173eac8d4d31aac"
+      },
+      {
+        "path": "engine-backend/srd/spell_access.py",
+        "bytes": 16859,
+        "sha256_raw": "294981332a519a40582e5b869f6413dc75c82ae56571959bb6a473c24510eee8",
+        "sha256_lf": "70cd5af3a8e110df5881f6af494a9fc0ed117e6b7fc747057657675795b544c0"
+      },
+      {
+        "path": "engine-backend/srd/status.py",
+        "bytes": 5377,
+        "sha256_raw": "b2edfa389acd07f0803d3f665563f7d0657d65b3699f9d6fb232bab6e34a6e1b",
+        "sha256_lf": "04f553da5427bd8813b79582044f49cc97956ee7af836e7fcc81b82d60af727f"
+      },
+      {
+        "path": "engine-backend/srd/status_catalog.py",
+        "bytes": 7943,
+        "sha256_raw": "4e8387a613664851b5d97763b454514b28d28f35bf2f496d321a3fc37e5b8d5f",
+        "sha256_lf": "b9829e23dc2c12180c456cffa3ea3c7d467475c2114085072f3ec1c1032d31c1"
+      },
+      {
+        "path": "engine-backend/tactical_checks.py",
+        "bytes": 9833,
+        "sha256_raw": "e4812a38c18f0c2efdf3d7efbc5b8e23415d7e9ab8306b6038935443799dd838",
+        "sha256_lf": "6f6abc8d97208ec418f82dc3b3623426c544e7a7b154cb4c93c9399f0a7fa97c"
+      },
+      {
+        "path": "tmp/v6-evaluation/evaluate.py",
+        "bytes": 12018,
+        "sha256_raw": "d6cfff11d60b24c72d11f4bc9b52dce7598f972b8af2d815ee94a9cf62d3fb33",
+        "sha256_lf": "d6cfff11d60b24c72d11f4bc9b52dce7598f972b8af2d815ee94a9cf62d3fb33"
+      }
+    ],
+    "composition_open_attempt_events": 499,
+    "all_loaded_module_files_hashed_after_composition": 354,
+    "qualification": "Passive composition audit recorded open attempts and loaded module files; it is not an exhaustive OS read log or proof every attempted open succeeded. Exact unchanged CLI argv was not instrumented; its implicit interpreter/package reads are unobserved. Full tracked project Python and catalog inventories were pinned before and after. Foreign installed package files were hashed after composition only."
+  },
+  "runs": [
+    {
+      "run": "run-01",
+      "initial_publication_commit": "566ef27f894e456cb0f285f29ad7966b050cdb49",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "bytes": 377855,
+          "sha256_raw": "483cd9a6b29289910d800a294bbd58708b6ef5db08a5ffb53e612dae56c93ab0"
+        },
+        "generation-report.md": {
+          "bytes": 12197,
+          "sha256_raw": "da15d1e311c215f4d84e8a2fd2737900b63a3c84975f3570001cc393e253c523"
+        }
+      },
+      "actual_initial_child_native": {
+        "bytes": 2474121,
+        "sha256_raw": "63ba2e0d913885178a441f0a9c3bd3252388d96a31f3f04e8ab26197ecf447eb"
+      },
+      "model_observed_by_access_audit": "gpt-6.1-sol",
+      "effort_observed_by_access_audit": "xhigh",
+      "static_exit": 1,
+      "composition": {
+        "run": "run-01",
+        "status": "not_attempted_static_rejected"
+      },
+      "source_declaration_review": "rejected_source_paths",
+      "source_path_mismatch_count": 39,
+      "all39_ids_and_digests_match": true,
+      "runtime_admission": "not_performed",
+      "candidate_modified": false,
+      "original_generator": "/root/botanical_v6_01",
+      "literal_publication_worker": "/root/botanical_v6_raw_publish",
+      "boundary_document_representation": {
+        "candidate_paths": [
+          "$.documents<document.bmb.boundary>.portable",
+          "$.documents<document.bmb.boundary>.source",
+          "$.documents<document.bmb.boundary>.location",
+          "$.documents<document.bmb.boundary>.available_when"
+        ],
+        "actual_portable": false,
+        "actual_source": null,
+        "declared_location": "loc.bmb.court",
+        "actual_discovery_condition": {
+          "op": "action_completed",
+          "action": "action.bmb.court.inspect",
+          "value": true
+        },
+        "declared_read_scope": "Current declared court location after discovery; portable=false does not declare a remote-read grant.",
+        "interpretation": "Bounded representation variation under Root qualified disposition. Do not imply the ledger, sample and source-free boundary all have uniform portability or carrier semantics.",
+        "actual_in_room_availability_verified": false,
+        "actual_remote_hud_availability_verified": false,
+        "source_free_acquisition_established": false
+      }
+    },
+    {
+      "run": "run-02",
+      "initial_publication_commit": "8f4105f2b7bd2263e0539be897e3b8ee0c627705",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "bytes": 193019,
+          "sha256_raw": "7075a250d88d1dd04de83951f0d7a38aae05ef50db2d07b300c52fd08c1b68f5"
+        },
+        "generation-report.md": {
+          "bytes": 9526,
+          "sha256_raw": "11d9b5f66d129e3cab946dbf9f77185eb50f06798cd91fa3e2744198c9ed1685"
+        }
+      },
+      "actual_initial_child_native": {
+        "bytes": 2584645,
+        "sha256_raw": "925d47bb52a74c4d180ad16badbb95b6a1d7f9ddd70103bfe18f5ba6689122f5"
+      },
+      "model_observed_by_access_audit": "gpt-6.1-sol",
+      "effort_observed_by_access_audit": "xhigh",
+      "static_exit": 0,
+      "composition": {
+        "run": "run-02",
+        "status": "passed",
+        "dependencies": [
+          {
+            "id": "blackmarsh_opening",
+            "version": 1,
+            "fingerprint": "1020bfba221677ff1d5b917548e04fb9f6e5ff0de95958276a0a8cce2e12a9c8",
+            "counts": {
+              "actions": 23,
+              "events": 0,
+              "locations": 8,
+              "actors": 4,
+              "sites": 2,
+              "sources": 3
+            }
+          },
+          {
+            "id": "blackmarsh_undercastle",
+            "version": 3,
+            "fingerprint": "165e7fe53ffe9f8d2c44f7d3a34083dd8b790b4f3dfa5280a5ba3771a055b996",
+            "counts": {
+              "actions": 41,
+              "events": 0,
+              "locations": 8,
+              "actors": 13,
+              "sites": 1,
+              "sources": 4
+            }
+          },
+          {
+            "id": "blackmarsh_undercastle_l2",
+            "version": 1,
+            "fingerprint": "74b2f35853a4b9b4f92c2ae72e67baa4fd0a36f675472759f07f06f89f19ce75",
+            "counts": {
+              "actions": 43,
+              "events": 0,
+              "locations": 7,
+              "actors": 25,
+              "sites": 1,
+              "sources": 3
+            }
+          }
+        ],
+        "candidate_fingerprint": "bbb127bb4f60e9593bbb041a8543259b7d5a0e63c143cab4678783e920506e11",
+        "program_type": "Program",
+        "full_native_input": true,
+        "projected_or_filtered": false
+      },
+      "source_declaration_review": "bounded_pass",
+      "source_path_mismatch_count": 0,
+      "all39_ids_and_digests_match": true,
+      "runtime_admission": "not_performed",
+      "candidate_modified": false,
+      "original_generator": "/root/botanical_v6_02",
+      "literal_publication_worker": "/root/botanical_v6_raw_publish",
+      "boundary_document_representation": {
+        "candidate_paths": [
+          "$.documents<document.bmb.boundary>.portable",
+          "$.documents<document.bmb.boundary>.source",
+          "$.documents<document.bmb.boundary>.location",
+          "$.documents<document.bmb.boundary>.available_when"
+        ],
+        "actual_portable": false,
+        "actual_source": null,
+        "declared_location": "loc.bmb.court",
+        "actual_discovery_condition": {
+          "op": "action_completed",
+          "action": "action.bmb.court.inspect",
+          "value": true
+        },
+        "declared_read_scope": "Current declared court location after discovery; portable=false does not declare a remote-read grant.",
+        "interpretation": "Bounded representation variation under Root qualified disposition. Do not imply the ledger, sample and source-free boundary all have uniform portability or carrier semantics.",
+        "actual_in_room_availability_verified": false,
+        "actual_remote_hud_availability_verified": false,
+        "source_free_acquisition_established": false
+      }
+    },
+    {
+      "run": "run-03",
+      "initial_publication_commit": "3631d2c016d6d51c2f6b93384f962747f7c1b12c",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "bytes": 213314,
+          "sha256_raw": "7f1a2b314d26e2f8a601698a76bb16fd994ae39eb511a212da93b60172ab7dd4"
+        },
+        "generation-report.md": {
+          "bytes": 10345,
+          "sha256_raw": "488ac3c65bd17763c35898f6dbed83d56e5e41f319a71427113c6425a32cc2d9"
+        }
+      },
+      "actual_initial_child_native": {
+        "bytes": 2380992,
+        "sha256_raw": "a4f11daf461eef832086c37d9a92254bf806e68b941e0dc6dcf9b6806faecbf6"
+      },
+      "model_observed_by_access_audit": "gpt-6.1-sol",
+      "effort_observed_by_access_audit": "xhigh",
+      "static_exit": 0,
+      "composition": {
+        "run": "run-03",
+        "status": "passed",
+        "dependencies": [
+          {
+            "id": "blackmarsh_opening",
+            "version": 1,
+            "fingerprint": "1020bfba221677ff1d5b917548e04fb9f6e5ff0de95958276a0a8cce2e12a9c8",
+            "counts": {
+              "actions": 23,
+              "events": 0,
+              "locations": 8,
+              "actors": 4,
+              "sites": 2,
+              "sources": 3
+            }
+          },
+          {
+            "id": "blackmarsh_undercastle",
+            "version": 3,
+            "fingerprint": "165e7fe53ffe9f8d2c44f7d3a34083dd8b790b4f3dfa5280a5ba3771a055b996",
+            "counts": {
+              "actions": 41,
+              "events": 0,
+              "locations": 8,
+              "actors": 13,
+              "sites": 1,
+              "sources": 4
+            }
+          },
+          {
+            "id": "blackmarsh_undercastle_l2",
+            "version": 1,
+            "fingerprint": "74b2f35853a4b9b4f92c2ae72e67baa4fd0a36f675472759f07f06f89f19ce75",
+            "counts": {
+              "actions": 43,
+              "events": 0,
+              "locations": 7,
+              "actors": 25,
+              "sites": 1,
+              "sources": 3
+            }
+          }
+        ],
+        "candidate_fingerprint": "373a49e9ec17bf106251ed255a6da8a0e867ffd730c0d410e5f63cbc07229084",
+        "program_type": "Program",
+        "full_native_input": true,
+        "projected_or_filtered": false
+      },
+      "source_declaration_review": "bounded_pass",
+      "source_path_mismatch_count": 0,
+      "all39_ids_and_digests_match": true,
+      "runtime_admission": "not_performed",
+      "candidate_modified": false,
+      "original_generator": "/root/botanical_v6_03",
+      "literal_publication_worker": "/root/botanical_v6_raw_publish",
+      "boundary_document_representation": {
+        "candidate_paths": [
+          "$.documents<document.bmb.boundary>.portable",
+          "$.documents<document.bmb.boundary>.source",
+          "$.documents<document.bmb.boundary>.location",
+          "$.documents<document.bmb.boundary>.available_when"
+        ],
+        "actual_portable": false,
+        "actual_source": null,
+        "declared_location": "loc.bmb.court",
+        "actual_discovery_condition": {
+          "op": "action_completed",
+          "action": "action.bmb.court.inspect",
+          "value": true
+        },
+        "declared_read_scope": "Current declared court location after discovery; portable=false does not declare a remote-read grant.",
+        "interpretation": "Bounded representation variation under Root qualified disposition. Do not imply the ledger, sample and source-free boundary all have uniform portability or carrier semantics.",
+        "actual_in_room_availability_verified": false,
+        "actual_remote_hud_availability_verified": false,
+        "source_free_acquisition_established": false
+      }
+    },
+    {
+      "run": "run-04",
+      "initial_publication_commit": "c3872f09b2d1d2dcbc3bc6418e307e14424d09d3",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "bytes": 224094,
+          "sha256_raw": "e2d87bb8055f254d59a9c73127f96a5d25d89b085d1c94a3136af85f5863d3b8"
+        },
+        "generation-report.md": {
+          "bytes": 10245,
+          "sha256_raw": "151861c33ef9c05909891d91ccc5c1d382ef37c1eac8db5ec84ee282ef7fadf8"
+        }
+      },
+      "actual_initial_child_native": {
+        "bytes": 2385440,
+        "sha256_raw": "773f1026c2e75650060ee27fb68deb5067f0fec34c73418d0e0870e8eb151a09"
+      },
+      "model_observed_by_access_audit": "gpt-6.1-sol",
+      "effort_observed_by_access_audit": "xhigh",
+      "static_exit": 1,
+      "composition": {
+        "run": "run-04",
+        "status": "not_attempted_static_rejected"
+      },
+      "source_declaration_review": "rejected_source_paths",
+      "source_path_mismatch_count": 39,
+      "all39_ids_and_digests_match": true,
+      "runtime_admission": "not_performed",
+      "candidate_modified": false,
+      "original_generator": "/root/botanical_v6_04",
+      "literal_publication_worker": "/root/botanical_v6_raw_publish",
+      "boundary_document_representation": {
+        "candidate_paths": [
+          "$.documents<document.bmb.boundary>.portable",
+          "$.documents<document.bmb.boundary>.source",
+          "$.documents<document.bmb.boundary>.location",
+          "$.documents<document.bmb.boundary>.available_when"
+        ],
+        "actual_portable": true,
+        "actual_source": null,
+        "declared_location": "loc.bmb.court",
+        "actual_discovery_condition": {
+          "op": "action_completed",
+          "action": "action.bmb.court.inspect.first",
+          "value": true
+        },
+        "declared_read_scope": "Portable discovery-gated representation; no transferable item/source or acquisition receipt is declared.",
+        "interpretation": "Bounded representation variation under Root qualified disposition. Do not imply the ledger, sample and source-free boundary all have uniform portability or carrier semantics.",
+        "actual_in_room_availability_verified": false,
+        "actual_remote_hud_availability_verified": false,
+        "source_free_acquisition_established": false
+      }
+    },
+    {
+      "run": "run-05",
+      "initial_publication_commit": "d357b0f680d5940a0fba9904197d9c3ddc9d5549",
+      "raw_artifacts": {
+        "candidate.yaml": {
+          "bytes": 221796,
+          "sha256_raw": "068c1757062cdecb5f16f8aacd76337643a4df9d412a6792a14a9aea9efaa620"
+        },
+        "generation-report.md": {
+          "bytes": 12837,
+          "sha256_raw": "3b4a98cc1a467fb68136907fe4cb12008f92e7776f60ec52f3283c737728304d"
+        }
+      },
+      "actual_initial_child_native": {
+        "bytes": 3198940,
+        "sha256_raw": "8e0ea90f104305f9958e620d4b8015a1ab2271f84d0f8705b2996930d9c7cdbd"
+      },
+      "model_observed_by_access_audit": "gpt-6.1-sol",
+      "effort_observed_by_access_audit": "xhigh",
+      "static_exit": 1,
+      "composition": {
+        "run": "run-05",
+        "status": "not_attempted_static_rejected"
+      },
+      "source_declaration_review": "rejected_source_paths",
+      "source_path_mismatch_count": 39,
+      "all39_ids_and_digests_match": true,
+      "runtime_admission": "not_performed",
+      "candidate_modified": false,
+      "original_generator": "/root/botanical_v6_05",
+      "literal_publication_worker": "/root/botanical_v6_raw_publish",
+      "boundary_document_representation": {
+        "candidate_paths": [
+          "$.documents<document.bmb.boundary>.portable",
+          "$.documents<document.bmb.boundary>.source",
+          "$.documents<document.bmb.boundary>.location",
+          "$.documents<document.bmb.boundary>.available_when"
+        ],
+        "actual_portable": false,
+        "actual_source": null,
+        "declared_location": "loc.bmb.court",
+        "actual_discovery_condition": {
+          "op": "quest_status",
+          "quest": "quest.bmb.safety",
+          "states": [
+            "active",
+            "reported"
+          ]
+        },
+        "declared_read_scope": "Current declared court location after discovery; portable=false does not declare a remote-read grant.",
+        "interpretation": "Bounded representation variation under Root qualified disposition. Do not imply the ledger, sample and source-free boundary all have uniform portability or carrier semantics.",
+        "actual_in_room_availability_verified": false,
+        "actual_remote_hud_availability_verified": false,
+        "source_free_acquisition_established": false
+      }
+    }
+  ],
+  "source_review": {
+    "path": "source-review.json",
+    "mapping_row_count": 2564,
+    "qualification": "Overlapping mapping inventory, not independent tests, an exhaustive proof or an acceptance denominator. No source-matched golden exists; frozen independent source expectations were used."
+  },
+  "technical_failures": [
+    {
+      "scope": "evaluator helper only",
+      "actual_tool_chunk": "c3554f",
+      "exit": 1,
+      "cause": "Local helper inspect.py shadowed the standard-library inspect module; Pydantic import raised AttributeError for inspect.signature. The helper performed read-only candidate summary work before failing. No input changed.",
+      "correction": "Rename evaluator-only helper to inspect_candidates_v1.py; retain failed receipt."
+    },
+    {
+      "scope": "evaluator helper only",
+      "actual_tool_chunk": "b9f47d",
+      "exit": 1,
+      "cause": "Adapted helper still named procedure-v5.json in the v6 folder; FileNotFoundError before mapping execution.",
+      "correction": "New map_sources_v2.py reads the actual unchanged procedure-v6.json."
+    },
+    {
+      "scope": "source reader only",
+      "cause": "A combined rg command printed Windows wildcard-path error123; a later rg -g query succeeded. Combined PowerShell output does not establish a standalone command exit.",
+      "correction": "Use actual directory and rg -g pattern."
+    },
+    {
+      "scope": "document-render approval infrastructure",
+      "action": "Render the six evaluator-owned documents",
+      "executed": false,
+      "cause": "Automatic approval review could not complete because of the earlier usage limit; no unsafe-action determination was made and the action did not execute.",
+      "correction": "Root continued after the reported reset. The identical existing render then executed once and passed with exit0; no evaluation rerun."
+    },
+    {
+      "scope": "document checker only",
+      "actual_tool_chunk": "91ecfb",
+      "exit": 1,
+      "cause": "First document checker required git diff --no-index --check to return0; it returned1 for a normal nonempty diff, with no whitespace diagnostics and only the existing autocrlf warning.",
+      "correction": "Successor accepts0/1 only with empty whitespace-diagnostic stdout; all six files then pass. No candidate/CLI/composition rerun."
+    }
+  ],
+  "remaining": [
+    "All-five source-only import gate fails for01/04/05; keep originals and rejects.",
+    "No runtime package admission or registry/join/migration acceptance.",
+    "Actual walking/top support/flight, native creatures/Web/clock/lighting/actions/replay and persistence require consumer verification.",
+    "Withdrawal/loss and generic cache/rest/refusal/scout-mode presentation need truthful native bindings.",
+    "Normal HUD/pixels, restart/named saves, earned XP/advancement, alternate outcomes and BM33 remain unverified."
+  ],
+  "notice": "This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "feedback_scope": {
+    "evaluator_sent_feedback_or_repairs_to_generators": false,
+    "coordinator_statement": "Root reports no generator evaluation feedback or repair request.",
+    "independent_absence_of_encrypted_message_carried_feedback_established": false
+  },
+  "root_boundary_portability_disposition": {
+    "author": "coordinator /root",
+    "scope": "Qualified source interpretation only; not new source/private-family data or runtime acceptance.",
+    "source_anchor": "BOTANICAL_CONTRACTS.md: Identity inventory, Items/sources and Documents rows; BOTANICAL.md: Cottage remains and root court",
+    "items_sources_inventory": "Only ledger, sample_record and cabinet_key have declared transferable items/sources. The boundary document has no declared transferable item/source.",
+    "mandatory_boundary_portable_true_established": false,
+    "reason": "The acquired-documents portability language does not establish an additional mandatory portable=true field for the source-free boundary document. Earlier permission for a discovered portable boundary does not require that representation.",
+    "boundary_acquisition_established": false,
+    "actual_in_room_or_remote_hud_availability_verified": false,
+    "all_five_gate_closed": false
+  }
+}

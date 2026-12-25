@@ -1,0 +1,94 @@
+{
+  "icons": {
+    "conjure_fey": {
+      "src": "http://127.0.0.1:3097/assets/sprites/abilities/icons/conjure_fey.png",
+      "w": 256,
+      "h": 256
+    },
+    "flesh_to_stone": {
+      "src": "http://127.0.0.1:3097/assets/sprites/abilities/icons/flesh_to_stone.png",
+      "w": 256,
+      "h": 256
+    },
+    "mass_suggestion": {
+      "src": "http://127.0.0.1:3097/assets/sprites/abilities/icons/mass_suggestion.png",
+      "w": 256,
+      "h": 256
+    },
+    "contingency": {
+      "src": "http://127.0.0.1:3097/assets/sprites/abilities/icons/contingency.png",
+      "w": 256,
+      "h": 256
+    },
+    "create_undead": {
+      "src": "http://127.0.0.1:3097/assets/sprites/abilities/icons/create_undead.png",
+      "w": 256,
+      "h": 256
+    },
+    "forbiddance": {
+      "src": "http://127.0.0.1:3097/assets/sprites/abilities/icons/forbiddance.png",
+      "w": 256,
+      "h": 256
+    },
+    "find_the_path": {
+      "src": "http://127.0.0.1:3097/assets/sprites/abilities/icons/find_the_path.png",
+      "w": 256,
+      "h": 256
+    },
+    "guards_and_wards": {
+      "src": "http://127.0.0.1:3097/assets/sprites/abilities/icons/guards_and_wards.png",
+      "w": 256,
+      "h": 256
+    },
+    "instant_summons": {
+      "src": "http://127.0.0.1:3097/assets/sprites/abilities/icons/instant_summons.png",
+      "w": 256,
+      "h": 256
+    }
+  },
+  "casts": {
+    "conjure_fey": {
+      "ok": true,
+      "picked": null,
+      "pending": false,
+      "units": [
+        "caster-1",
+        "foe-1"
+      ],
+      "areas": [
+        "conjure_fey"
+      ],
+      "log_tail": [
+        "Sylva conjures a Fey spirit at (4, 5) (L6, Conc 10 min)."
+      ]
+    },
+    "flesh_to_stone": {
+      "ok": true,
+      "picked": null,
+      "pending": false,
+      "units": [
+        "caster-1",
+        "foe-1"
+      ],
+      "areas": [],
+      "log_tail": [
+        "Raider A fails Flesh to Stone (CON save 3 vs DC 17) and is Restrained as its body begins to harden."
+      ]
+    },
+    "mass_suggestion": {
+      "ok": true,
+      "picked": "lay_down_arms",
+      "pending": false,
+      "units": [
+        "caster-1",
+        "foe-1",
+        "foe-2"
+      ],
+      "areas": [],
+      "log_tail": [
+        "Lyra casts Mass Suggestion (L6, DC 17, \"Lay Down Arms\"): Charmed: Raider A, Raider B."
+      ]
+    }
+  },
+  "errors": []
+}

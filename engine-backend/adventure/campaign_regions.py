@@ -1,0 +1,1533 @@
+"""Strictly typed, revision-bound regional arc snapshots for single-owner campaign storage.
+
+Part of R6 Task P1 (`docs/restructuring/save-compatibility.md` Section 4.1).
+Regional arc state belongs to the same SQLite database (`campaigns.sqlite3`) and
+atomic transaction as its owning `CampaignRecord`.
+
+Every snapshot is bound to:
+- `campaign_id`: the owning `CampaignRecord.id` UUID (never `CampaignRecord.campaign_id`),
+- `revision`: the exact matching `CampaignRecord.revision`.
+
+All models enforce `ConfigDict(extra="forbid")`, strict integer/boolean separation,
+and full inner arc payload + K1/K3 ledger validation. Existing SRD 5.2 rules consumers
+are referenced unchanged; see repository `NOTICE`.
+"""
+from __future__ import annotations
+
+from collections.abc import Iterable
+from contextlib import closing
+import hashlib
+import json
+import math
+from pathlib import Path
+import sqlite3
+from typing import TYPE_CHECKING, Annotated, Any, Literal
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, ValidationInfo, field_validator, model_validator
+
+from adventure.borders_operations import (
+    BORDERS_SLICE2_P5_CARRYOVER_FIELDS,
+    BordersSlice1State,
+    Slice2State,
+    slice2_lossless_baseline_19d20985_dict,
+)
+from adventure.k1_factions import (
+    BLACKMARSH_ALL_KNOWLEDGE,
+    BLACKMARSH_BORDERS_KNOWLEDGE,
+    BLACKMARSH_FACTIONS,
+    BLACKMARSH_LEGACY_KNOWLEDGE,
+    BLACKMARSH_RAVEN_KNOWLEDGE,
+    BLACKMARSH_SMOKING_BAY_KNOWLEDGE,
+    BLACKMARSH_VASAN_KNOWLEDGE,
+    FactionLedgerState,
+    validate_faction_ledger,
+)
+from adventure.k3_travel import (
+    BLACKMARSH_ALL_CLOCKS,
+    BLACKMARSH_ALL_LARGE_FORCES,
+    BLACKMARSH_BORDERS_CLOCKS,
+    BLACKMARSH_BORDERS_LARGE_FORCES,
+    BLACKMARSH_BORDERS_SIGNALS,
+    BLACKMARSH_RAVEN_CLOCKS,
+    BLACKMARSH_RAVEN_LARGE_FORCES,
+    BLACKMARSH_SMOKING_BAY_CLOCKS,
+    BLACKMARSH_VASAN_CLOCKS,
+    BLACKMARSH_VASAN_LARGE_FORCES,
+    TravelLedgerState,
+    validate_travel_ledger,
+)
+from adventure.legacy_operations import LEGACY_SCHEMA_VERSION, TEMPLE_SCROLL_STOCK, LegacySlice1State
+from adventure.raven_operations import (
+    RAVEN_SCHEMA_VERSION,
+    WESSEX_SHOP_CATALOG,
+    RavenSlice1State,
+    RavenSlice2State,
+)
+from adventure.smoking_bay_operations import (
+    LOCATIONS_HEX as SMOKING_BAY_LOCATIONS_HEX,
+    SMOKING_BAY_FACTIONS,
+    SMOKING_BAY_K3_CLOCKS,
+    SMOKING_BAY_KNOWLEDGE,
+    SmokingBayState,
+)
+from adventure.vasan_operations import (
+    TAVIS_SCROLL_STOCK,
+    VASAN_FACTIONS,
+    VASAN_K3_CLOCKS,
+    VASAN_KNOWLEDGE,
+    VasanSchema13Envelope,
+)
+from storage_records import RecordUnavailable
+
+if TYPE_CHECKING:
+    from adventure.campaign_state import CampaignRecord
+    from adventure.district_state import State
+
+CURRENT_REGION_SCHEMA = 1
+READABLE_REGION_SCHEMAS: tuple[int, ...] = (1,)
+REGION_FORMAT = "campaign-regional-snapshot"
+LEGACY_ARC_SIDECAR_FILENAME = "campaign_arcs.sqlite3"
+LEGACY_ARC_SIDECAR_DB_VERSION = 0
+
+ArcName = Literal["borders", "legacy", "raven", "vasan", "smoking_bay"]
+ActiveArc = Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay"]
+ArcSlice = Literal["slice1", "slice2"]
+
+Nat = Annotated[int, Field(strict=True, ge=0)]
+StrictInt = Annotated[int, Field(strict=True)]
+StrictStr = Annotated[str, Field(strict=True)]
+
+_REQUIRED_SNAPSHOT_KEYS = frozenset(
+    {
+        "schema_version",
+        "format",
+        "campaign_id",
+        "revision",
+        "active_arc",
+        "borders",
+        "legacy",
+        "raven",
+        "vasan",
+        "smoking_bay",
+        "raven_shared_consumables",
+        "messages",
+        "provenance",
+    }
+)
+
+
+def _reject_json_constant(token: str) -> Any:
+    raise ValueError(f"invalid_json_constant:{token}")
+
+
+def _reject_duplicate_json_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"duplicate_json_key:{key}")
+        out[key] = value
+    return out
+
+
+def _strict_json_loads(raw: str) -> Any:
+    if not isinstance(raw, str):
+        raise ValueError("json_payload_must_be_string")
+    return json.loads(
+        raw,
+        parse_constant=_reject_json_constant,
+        object_pairs_hook=_reject_duplicate_json_pairs,
+    )
+
+
+_BORDERS_SLICE1_KEYS: frozenset[str] = frozenset(BordersSlice1State.model_fields.keys())
+_BORDERS_SLICE2_FULL_KEYS: frozenset[str] = frozenset(Slice2State.model_fields.keys())
+_BORDERS_SLICE2_BASELINE_KEYS: frozenset[str] = _BORDERS_SLICE2_FULL_KEYS - frozenset(
+    BORDERS_SLICE2_P5_CARRYOVER_FIELDS
+)
+
+# Fixed initialized map key sets per arc (legitimately sparse maps like flags/caches stay unconstrained).
+_BORDERS_SLICE1_QUEST_KEYS: frozenset[str] = frozenset(
+    {
+        "quest.bmb1.caravan_smoke",
+        "quest.bmb1.signal_watch",
+        "quest.bmb1.causari_inquiry",
+    }
+)
+_BORDERS_SLICE1_ENCOUNTER_KEYS: frozenset[str] = frozenset(
+    {
+        "encounter.bmb1.troll_wagon_pack",
+        "encounter.bmb1.troll_prowlers",
+        "encounter.bmb1.troll_carrion_pair",
+        "encounter.bmb1.shore_scouts",
+    }
+)
+_BORDERS_SLICE2_ENCOUNTER_KEYS: frozenset[str] = frozenset(
+    {
+        "encounter.bmb2.ochre_jellies",
+        "encounter.bmb2.black_pudding",
+        "encounter.bm.0107.vanguard",
+        "encounter.bm.0107.supply_train",
+        "encounter.bm.0107.sigrun_command",
+        "encounter.bmb2.maracan_court",
+    }
+)
+_LEGACY_SCROLL_STOCK_KEYS: frozenset[str] = frozenset(TEMPLE_SCROLL_STOCK.keys())
+_RAVEN_SHOP_STOCK_KEYS: frozenset[str] = frozenset(WESSEX_SHOP_CATALOG.keys())
+_VASAN_SLICE1_QUEST_KEYS: frozenset[str] = frozenset(
+    {
+        "quest.bmv.coastal_raiders",
+        "quest.bmv.crab_hunt",
+    }
+)
+_VASAN_SLICE2_QUEST_KEYS: frozenset[str] = frozenset(
+    {
+        "quest.bmv.signet_ring",
+        "quest.bmv.vasan_succession",
+    }
+)
+_VASAN_SCROLL_STOCK_KEYS: frozenset[str] = frozenset(TAVIS_SCROLL_STOCK.keys())
+
+_STORED_ARC_KEYS_V1: frozenset[str] = frozenset(
+    {
+        "active_arc",
+        "borders_slice",
+        "borders_json",
+        "borders_messages",
+        "legacy_json",
+        "legacy_messages",
+    }
+)
+_STORED_ARC_KEYS_V2: frozenset[str] = _STORED_ARC_KEYS_V1 | frozenset(
+    {
+        "raven_slice",
+        "raven_json",
+        "raven_messages",
+        "raven_shared_consumables",
+    }
+)
+_STORED_ARC_KEYS_V3: frozenset[str] = _STORED_ARC_KEYS_V2 | frozenset(
+    {
+        "vasan_slice",
+        "vasan_json",
+        "vasan_messages",
+    }
+)
+_STORED_ARC_KEYS_V4: frozenset[str] = _STORED_ARC_KEYS_V3 | frozenset(
+    {
+        "smoking_bay_slice",
+        "smoking_bay_json",
+        "smoking_bay_messages",
+    }
+)
+_STORED_ARC_HISTORICAL_KEY_SETS: tuple[frozenset[str], ...] = (
+    _STORED_ARC_KEYS_V1,
+    _STORED_ARC_KEYS_V2,
+    _STORED_ARC_KEYS_V3,
+    _STORED_ARC_KEYS_V4,
+)
+
+_LEGACY_PAYLOAD_MIN_KEYS: frozenset[str] = frozenset(
+    {"schema_version", "package_id", "legacy_state", "seed"}
+)
+_LEGACY_PAYLOAD_FULL_KEYS: frozenset[str] = _LEGACY_PAYLOAD_MIN_KEYS | frozenset(
+    {"k1_factions", "k3_travel"}
+)
+_RAVEN_PAYLOAD_MIN_KEYS: frozenset[str] = frozenset({"schema_version", "slice_id", "raven_state"})
+_RAVEN_PAYLOAD_FULL_KEYS: frozenset[str] = _RAVEN_PAYLOAD_MIN_KEYS | frozenset({"k1_hooks"})
+
+
+def _allowed_key_sets_for_model(
+    model_cls: type[BaseModel],
+    *,
+    allow_historical_sidecar: bool = False,
+) -> tuple[frozenset[str], ...]:
+    if allow_historical_sidecar:
+        if model_cls is Slice2State:
+            return (_BORDERS_SLICE2_FULL_KEYS, _BORDERS_SLICE2_BASELINE_KEYS)
+        if model_cls.__name__ == "LegacyArcPayload":
+            return (_LEGACY_PAYLOAD_FULL_KEYS, _LEGACY_PAYLOAD_MIN_KEYS)
+        if model_cls.__name__ == "RavenArcPayload":
+            return (_RAVEN_PAYLOAD_FULL_KEYS, _RAVEN_PAYLOAD_MIN_KEYS)
+    return (frozenset(model_cls.model_fields.keys()),)
+
+
+def _check_persisted_model_keys(
+    raw: Any,
+    model_cls: type[BaseModel],
+    *,
+    context: str,
+    allow_historical_sidecar: bool = False,
+) -> None:
+    if not isinstance(raw, dict):
+        raise ValueError(f"{context}_must_be_object")
+    actual = frozenset(raw.keys())
+    if actual not in _allowed_key_sets_for_model(model_cls, allow_historical_sidecar=allow_historical_sidecar):
+        raise ValueError(f"{context}_missing_or_unknown_fields")
+
+
+def _validate_persisted_tree(
+    raw: Any,
+    parsed: Any,
+    *,
+    context: str,
+    allow_historical_sidecar: bool = False,
+) -> None:
+    """Recursively verify persisted dicts supply every required field with strict scalar types.
+
+    Prevents Pydantic default factories from silently inventing missing quests, flags,
+    encounters, ledgers, or nested submodel fields, and blocks bool/int/str coercions.
+    """
+    if isinstance(parsed, BaseModel):
+        if isinstance(raw, BaseModel):
+            return
+        _check_persisted_model_keys(
+            raw,
+            type(parsed),
+            context=context,
+            allow_historical_sidecar=allow_historical_sidecar,
+        )
+        for key in raw:
+            _validate_persisted_tree(
+                raw[key],
+                getattr(parsed, key),
+                context=f"{context}.{key}",
+                allow_historical_sidecar=allow_historical_sidecar,
+            )
+        return
+    if isinstance(parsed, dict):
+        if not isinstance(raw, dict) or raw.keys() != parsed.keys():
+            raise ValueError(f"{context}_dict_shape_mismatch")
+        for key, parsed_val in parsed.items():
+            _validate_persisted_tree(
+                raw[key],
+                parsed_val,
+                context=f"{context}[{key}]",
+                allow_historical_sidecar=allow_historical_sidecar,
+            )
+        return
+    if isinstance(parsed, (list, tuple)):
+        if not isinstance(raw, (list, tuple)) or len(raw) != len(parsed):
+            raise ValueError(f"{context}_sequence_shape_mismatch")
+        for idx, (raw_item, parsed_item) in enumerate(zip(raw, parsed)):
+            _validate_persisted_tree(
+                raw_item,
+                parsed_item,
+                context=f"{context}[{idx}]",
+                allow_historical_sidecar=allow_historical_sidecar,
+            )
+        return
+    if isinstance(parsed, (set, frozenset)):
+        if not isinstance(raw, (list, tuple, set, frozenset)):
+            raise ValueError(f"{context}_set_shape_mismatch")
+        if parsed:
+            elem_types = {type(item) for item in parsed}
+            for item in raw:
+                if type(item) not in elem_types:
+                    raise ValueError(f"{context}_set_element_type_mismatch")
+        return
+    if parsed is None:
+        if raw is not None:
+            raise ValueError(f"{context}_expected_null")
+        return
+    if type(parsed) is bool:
+        if type(raw) is not bool:
+            raise ValueError(f"{context}_expected_bool")
+        return
+    if type(parsed) is int:
+        if type(raw) is not int:
+            raise ValueError(f"{context}_expected_int")
+        return
+    if type(parsed) is float:
+        if type(raw) not in (int, float) or not math.isfinite(raw):
+            raise ValueError(f"{context}_expected_finite_number")
+        return
+    if type(parsed) is str:
+        if type(raw) is not str:
+            raise ValueError(f"{context}_expected_str")
+        return
+
+
+def _validate_persisted_model(
+    raw: Any,
+    model_cls: type[BaseModel],
+    *,
+    context: str,
+    allow_historical_sidecar: bool = False,
+) -> Any:
+    """Validate required keys BEFORE Pydantic defaults run, then verify nested shape and scalar types."""
+    _check_persisted_model_keys(
+        raw,
+        model_cls,
+        context=context,
+        allow_historical_sidecar=allow_historical_sidecar,
+    )
+    parsed = model_cls.model_validate(
+        raw,
+        context={"allow_historical_sidecar": allow_historical_sidecar},
+    )
+    _validate_persisted_tree(
+        raw,
+        parsed,
+        context=context,
+        allow_historical_sidecar=allow_historical_sidecar,
+    )
+    return parsed
+
+
+def _canonicalize(value: Any) -> Any:
+    """Produce a JSON-safe, hash-seed-independent canonical Python structure."""
+    if isinstance(value, dict):
+        return {str(key): _canonicalize(val) for key, val in sorted(value.items(), key=lambda item: str(item[0]))}
+    if isinstance(value, (set, frozenset)):
+        items = [_canonicalize(item) for item in value]
+        return sorted(items, key=lambda item: json.dumps(item, sort_keys=True, ensure_ascii=False, allow_nan=False))
+    if isinstance(value, (list, tuple)):
+        return [_canonicalize(item) for item in value]
+    return value
+
+
+def _validate_campaign_k3_group_completeness(ledger: TravelLedgerState) -> None:
+    """Enforce per-arc K3 clock and large-force group completeness when integrated entries exist."""
+    clock_keys = frozenset(ledger.clocks.keys())
+    force_keys = frozenset(ledger.large_forces.keys())
+    raven_clocks = frozenset(BLACKMARSH_RAVEN_CLOCKS.keys())
+    raven_forces = frozenset(BLACKMARSH_RAVEN_LARGE_FORCES.keys())
+    if (clock_keys & raven_clocks) or (force_keys & raven_forces):
+        if not (raven_clocks <= clock_keys):
+            raise ValueError("k3_raven_clocks_incomplete")
+        if not (raven_forces <= force_keys):
+            raise ValueError("k3_raven_large_forces_incomplete")
+    vasan_clocks = frozenset(BLACKMARSH_VASAN_CLOCKS.keys())
+    vasan_forces = frozenset(BLACKMARSH_VASAN_LARGE_FORCES.keys())
+    if (clock_keys & vasan_clocks) or (force_keys & vasan_forces):
+        if not (vasan_clocks <= clock_keys):
+            raise ValueError("k3_vasan_clocks_incomplete")
+        if not (vasan_forces <= force_keys):
+            raise ValueError("k3_vasan_large_forces_incomplete")
+    sb_clocks = frozenset(BLACKMARSH_SMOKING_BAY_CLOCKS.keys())
+    if (clock_keys & sb_clocks) and not (sb_clocks <= clock_keys):
+        raise ValueError("k3_smoking_bay_clocks_incomplete")
+
+
+def _validate_borders_k1_knowledge_groups(ledger: FactionLedgerState) -> None:
+    """Enforce per-arc K1 knowledge group completeness when campaign-wide entries are seeded."""
+    knowledge_keys = frozenset(ledger.knowledge.keys())
+    for group_name, group in (
+        ("legacy", BLACKMARSH_LEGACY_KNOWLEDGE),
+        ("raven", BLACKMARSH_RAVEN_KNOWLEDGE),
+        ("vasan", BLACKMARSH_VASAN_KNOWLEDGE),
+        ("smoking_bay", BLACKMARSH_SMOKING_BAY_KNOWLEDGE),
+    ):
+        gkeys = frozenset(group.keys())
+        if (knowledge_keys & gkeys) and not (gkeys <= knowledge_keys):
+            raise ValueError(f"k1_{group_name}_knowledge_incomplete")
+
+
+def _require_strict_int(value: Any, *, field_name: str, minimum: int | None = None) -> int:
+    if type(value) is not int:
+        raise ValueError(f"invalid_{field_name}_not_int")
+    if minimum is not None and value < minimum:
+        raise ValueError(f"invalid_{field_name}_below_minimum")
+    return value
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class RegionMigrationProvenance(_Strict):
+    """Audit metadata recorded when a regional snapshot is imported or forked."""
+
+    source: Literal["legacy_arc_sidecar", "manual_save_branch"]
+    source_owner_id: StrictStr = Field(min_length=1)
+    source_file: StrictStr | None = None
+    source_sha256: StrictStr | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    imported_at_revision: Nat | None = None
+
+    @field_validator("imported_at_revision", mode="before")
+    @classmethod
+    def _validate_imported_revision(cls, value: Any) -> Any:
+        if value is not None:
+            _require_strict_int(value, field_name="imported_at_revision", minimum=0)
+        return value
+
+
+class RegionalMessages(_Strict):
+    """Display message queues preserved per regional arc."""
+
+    borders: list[StrictStr] = Field(default_factory=list)
+    legacy: list[StrictStr] = Field(default_factory=list)
+    raven: list[StrictStr] = Field(default_factory=list)
+    vasan: list[StrictStr] = Field(default_factory=list)
+    smoking_bay: list[StrictStr] = Field(default_factory=list)
+
+    def has_any(self) -> bool:
+        return bool(self.borders or self.legacy or self.raven or self.vasan or self.smoking_bay)
+
+
+class BordersArcSnapshot(_Strict):
+    """Typed Borders (Slice 1 or Slice 2) state snapshot with K1/K3 validation."""
+
+    slice: ArcSlice
+    state: BordersSlice1State | Slice2State
+
+    @model_validator(mode="before")
+    @classmethod
+    def _parse_slice_state(cls, value: Any, info: ValidationInfo) -> Any:
+        if not isinstance(value, dict):
+            return value
+        allow_hist = bool(info.context and info.context.get("allow_historical_sidecar"))
+        slice_name = value.get("slice")
+        raw_state = value.get("state")
+        if slice_name == "slice1":
+            if type(raw_state) is BordersSlice1State:
+                parsed = BordersSlice1State.model_validate(raw_state.model_dump(mode="json"))
+            elif isinstance(raw_state, dict):
+                parsed = _validate_persisted_model(
+                    raw_state,
+                    BordersSlice1State,
+                    context="borders_slice1",
+                    allow_historical_sidecar=allow_hist,
+                )
+            else:
+                raise ValueError("borders_slice1_state_required")
+            return {**value, "state": parsed}
+        if slice_name == "slice2":
+            if type(raw_state) is Slice2State:
+                parsed = Slice2State.model_validate(raw_state.model_dump(mode="json"))
+            elif isinstance(raw_state, dict):
+                parsed = _validate_persisted_model(
+                    raw_state,
+                    Slice2State,
+                    context="borders_slice2",
+                    allow_historical_sidecar=allow_hist,
+                )
+            else:
+                raise ValueError("borders_slice2_state_required")
+            return {**value, "state": parsed}
+        return value
+
+    @model_validator(mode="after")
+    def _validate_consistency(self) -> BordersArcSnapshot:
+        expected_cls = BordersSlice1State if self.slice == "slice1" else Slice2State
+        if type(self.state) is not expected_cls:
+            raise ValueError(f"borders_slice_state_mismatch:{self.slice}")
+        if (
+            type(self.state.elapsed_rounds) is not int
+            or self.state.elapsed_rounds < 0
+            or type(self.state.party_gp) is not int
+            or self.state.party_gp < 0
+            or type(self.state.party_xp) is not int
+            or self.state.party_xp < 0
+        ):
+            raise ValueError("borders_negative_or_invalid_counters")
+        if self.slice == "slice1":
+            assert isinstance(self.state, BordersSlice1State)
+            if frozenset(self.state.quests.keys()) != _BORDERS_SLICE1_QUEST_KEYS:
+                raise ValueError("borders_slice1_quests_incomplete_or_unknown")
+            if frozenset(self.state.encounters.keys()) != _BORDERS_SLICE1_ENCOUNTER_KEYS:
+                raise ValueError("borders_slice1_encounters_incomplete_or_unknown")
+        else:
+            assert isinstance(self.state, Slice2State)
+            if frozenset(self.state.encounters.keys()) != _BORDERS_SLICE2_ENCOUNTER_KEYS:
+                raise ValueError("borders_slice2_encounters_incomplete_or_unknown")
+            if self.state.slice1_quests and frozenset(self.state.slice1_quests.keys()) != _BORDERS_SLICE1_QUEST_KEYS:
+                raise ValueError("borders_slice2_slice1_quests_incomplete_or_unknown")
+        validate_faction_ledger(
+            self.state.k1_factions,
+            factions=BLACKMARSH_FACTIONS,
+            declarations=BLACKMARSH_ALL_KNOWLEDGE,
+            required_factions=BLACKMARSH_FACTIONS.keys(),
+            required_knowledge=BLACKMARSH_BORDERS_KNOWLEDGE.keys() if self.slice == "slice1" else None,
+        )
+        if self.slice == "slice1":
+            _validate_borders_k1_knowledge_groups(self.state.k1_factions)
+        validate_travel_ledger(
+            self.state.k3_travel,
+            clock_specs=BLACKMARSH_ALL_CLOCKS,
+            signal_specs=BLACKMARSH_BORDERS_SIGNALS,
+            force_specs=BLACKMARSH_ALL_LARGE_FORCES,
+            required_clocks=BLACKMARSH_BORDERS_CLOCKS.keys(),
+            required_signals=BLACKMARSH_BORDERS_SIGNALS.keys(),
+            required_forces=BLACKMARSH_BORDERS_LARGE_FORCES.keys(),
+        )
+        _validate_campaign_k3_group_completeness(self.state.k3_travel)
+        return self
+
+    def to_legacy_json(self) -> str:
+        return json.dumps(_canonicalize(self.state.model_dump(mode="python")), sort_keys=True, allow_nan=False)
+
+    def to_baseline_v1_json(self) -> str:
+        """Serialize to genuine baseline `19d20985`-compatible JSON, refusing lossy downgrades."""
+        if self.slice == "slice2":
+            assert isinstance(self.state, Slice2State)
+            return json.dumps(
+                _canonicalize(slice2_lossless_baseline_19d20985_dict(self.state)),
+                sort_keys=True,
+                allow_nan=False,
+            )
+        return self.to_legacy_json()
+
+
+class LegacyArcPayload(_Strict):
+    """Typed payload matching `LegacySlice1Session.dump_snapshot_json()`."""
+
+    schema_version: Literal[13] = LEGACY_SCHEMA_VERSION
+    package_id: Literal["blackmarsh_legacy_slice1"] = "blackmarsh_legacy_slice1"
+    legacy_state: LegacySlice1State
+    seed: StrictInt = 918
+    k1_factions: FactionLedgerState | None = None
+    k3_travel: TravelLedgerState | None = None
+
+    @field_validator("schema_version", mode="before")
+    @classmethod
+    def _validate_schema_version(cls, value: Any) -> int:
+        version = _require_strict_int(value, field_name="legacy_schema_version")
+        if version != LEGACY_SCHEMA_VERSION:
+            raise ValueError(f"unsupported_legacy_schema_version:{version}")
+        return version
+
+    @field_validator("seed", mode="before")
+    @classmethod
+    def _validate_seed(cls, value: Any) -> int:
+        return _require_strict_int(value, field_name="legacy_seed")
+
+    @model_validator(mode="after")
+    def _validate_ledgers(self) -> LegacyArcPayload:
+        if frozenset(self.legacy_state.temple_scroll_stock.keys()) != _LEGACY_SCROLL_STOCK_KEYS:
+            raise ValueError("legacy_temple_scroll_stock_incomplete_or_unknown")
+        if self.k1_factions is not None:
+            validate_faction_ledger(
+                self.k1_factions,
+                factions=BLACKMARSH_FACTIONS,
+                declarations=BLACKMARSH_ALL_KNOWLEDGE,
+                required_factions=BLACKMARSH_FACTIONS.keys(),
+            )
+        if self.k3_travel is not None:
+            k3_initialized = bool(
+                self.k3_travel.clocks or self.k3_travel.signals or self.k3_travel.large_forces
+            )
+            validate_travel_ledger(
+                self.k3_travel,
+                clock_specs=BLACKMARSH_ALL_CLOCKS,
+                signal_specs=BLACKMARSH_BORDERS_SIGNALS,
+                force_specs=BLACKMARSH_ALL_LARGE_FORCES,
+                required_clocks=BLACKMARSH_BORDERS_CLOCKS.keys() if k3_initialized else None,
+                required_signals=BLACKMARSH_BORDERS_SIGNALS.keys() if k3_initialized else None,
+                required_forces=BLACKMARSH_BORDERS_LARGE_FORCES.keys() if k3_initialized else None,
+            )
+            if k3_initialized:
+                _validate_campaign_k3_group_completeness(self.k3_travel)
+        return self
+
+    def to_legacy_json(self) -> str:
+        data = _canonicalize(self.model_dump(mode="python"))
+        if self.k1_factions is None:
+            data.pop("k1_factions", None)
+        if self.k3_travel is None:
+            data.pop("k3_travel", None)
+        return json.dumps(data, sort_keys=True, allow_nan=False)
+
+
+class LegacyArcSnapshot(_Strict):
+    """Typed Atacyl's Legacy Slice 1 arc snapshot."""
+
+    payload: LegacyArcPayload
+
+    @model_validator(mode="before")
+    @classmethod
+    def _validate_persisted_payload(cls, value: Any, info: ValidationInfo) -> Any:
+        if isinstance(value, dict) and isinstance(value.get("payload"), dict):
+            allow_hist = bool(info.context and info.context.get("allow_historical_sidecar"))
+            parsed = _validate_persisted_model(
+                value["payload"],
+                LegacyArcPayload,
+                context="legacy_payload",
+                allow_historical_sidecar=allow_hist,
+            )
+            return {**value, "payload": parsed}
+        return value
+
+    def to_legacy_json(self) -> str:
+        return self.payload.to_legacy_json()
+
+
+class RavenK1Hooks(_Strict):
+    """Strict model for `export_raven_save_payload()["k1_hooks"]`."""
+
+    ostrobards_standing: StrictInt
+    raven_standing: StrictInt
+    verified_knowledge: list[StrictStr] = Field(default_factory=list)
+    rumor_13_untouched_false: Literal[True] = True
+    greywood_distinct_from_raven: Literal[True] = True
+    witness_reports: list[StrictStr] = Field(default_factory=list)
+
+    @field_validator("ostrobards_standing", "raven_standing", mode="before")
+    @classmethod
+    def _validate_standing_int(cls, value: Any) -> int:
+        return _require_strict_int(value, field_name="raven_standing")
+
+
+class RavenArcPayload(_Strict):
+    """Typed payload matching `RavenCampaignSession.dump_snapshot_json()`."""
+
+    schema_version: Literal[13] = RAVEN_SCHEMA_VERSION
+    slice_id: ArcSlice
+    # Keep subclass `RavenSlice2State` first so Pydantic union serialization never drops Slice 2 fields.
+    raven_state: RavenSlice2State | RavenSlice1State
+    k1_hooks: RavenK1Hooks | None = None
+
+    @field_validator("schema_version", mode="before")
+    @classmethod
+    def _validate_schema_version(cls, value: Any) -> int:
+        version = _require_strict_int(value, field_name="raven_schema_version")
+        if version != RAVEN_SCHEMA_VERSION:
+            raise ValueError(f"unsupported_raven_schema_version:{version}")
+        return version
+
+    @model_validator(mode="before")
+    @classmethod
+    def _parse_raven_state(cls, value: Any) -> Any:
+        if not isinstance(value, dict):
+            return value
+        slice_id = value.get("slice_id")
+        raw_state = value.get("raven_state")
+        if slice_id == "slice1":
+            if type(raw_state) is RavenSlice1State:
+                raw_dict = raw_state.model_dump(mode="json")
+                _require_strict_int(raw_dict.get("schema_version"), field_name="raven_state_schema_version")
+                parsed: RavenSlice1State | RavenSlice2State = RavenSlice1State.model_validate(raw_dict)
+            elif isinstance(raw_state, dict):
+                if "schema_version" in raw_state:
+                    _require_strict_int(raw_state.get("schema_version"), field_name="raven_state_schema_version")
+                parsed = _validate_persisted_model(raw_state, RavenSlice1State, context="raven_slice1")
+            else:
+                raise ValueError("raven_slice1_state_required")
+            return {**value, "raven_state": parsed}
+        if slice_id == "slice2":
+            if type(raw_state) is RavenSlice2State:
+                raw_dict = raw_state.model_dump(mode="json")
+                _require_strict_int(raw_dict.get("schema_version"), field_name="raven_state_schema_version")
+                parsed = RavenSlice2State.model_validate(raw_dict)
+            elif isinstance(raw_state, dict):
+                if "schema_version" in raw_state:
+                    _require_strict_int(raw_state.get("schema_version"), field_name="raven_state_schema_version")
+                parsed = _validate_persisted_model(raw_state, RavenSlice2State, context="raven_slice2")
+            else:
+                raise ValueError("raven_slice2_state_required")
+            return {**value, "raven_state": parsed}
+        return value
+
+    @model_validator(mode="after")
+    def _validate_consistency(self) -> RavenArcPayload:
+        expected_cls = RavenSlice1State if self.slice_id == "slice1" else RavenSlice2State
+        if type(self.raven_state) is not expected_cls:
+            raise ValueError(f"raven_slice_state_mismatch:{self.slice_id}")
+        if self.raven_state.slice_id != self.slice_id:
+            raise ValueError(
+                f"raven_slice_id_mismatch:envelope={self.slice_id},state={self.raven_state.slice_id}"
+            )
+        if type(self.raven_state.schema_version) is not int or self.raven_state.schema_version != RAVEN_SCHEMA_VERSION:
+            raise ValueError(f"unsupported_raven_state_schema_version:{self.raven_state.schema_version}")
+        if frozenset(self.raven_state.shop_stock.keys()) != _RAVEN_SHOP_STOCK_KEYS:
+            raise ValueError("raven_shop_stock_incomplete_or_unknown")
+        return self
+
+    def to_legacy_json(self) -> str:
+        data = _canonicalize(self.model_dump(mode="python"))
+        if self.k1_hooks is None:
+            data.pop("k1_hooks", None)
+        return json.dumps(data, sort_keys=True, allow_nan=False)
+
+
+class RavenArcSnapshot(_Strict):
+    """Typed Raven Pressure & Resistance (Slice 1 or Slice 2) arc snapshot."""
+
+    slice: ArcSlice
+    payload: RavenArcPayload
+
+    @model_validator(mode="before")
+    @classmethod
+    def _validate_persisted_payload(cls, value: Any, info: ValidationInfo) -> Any:
+        if isinstance(value, dict) and isinstance(value.get("payload"), dict):
+            allow_hist = bool(info.context and info.context.get("allow_historical_sidecar"))
+            parsed = _validate_persisted_model(
+                value["payload"],
+                RavenArcPayload,
+                context="raven_payload",
+                allow_historical_sidecar=allow_hist,
+            )
+            return {**value, "payload": parsed}
+        return value
+
+    @model_validator(mode="after")
+    def _validate_slice_match(self) -> RavenArcSnapshot:
+        if self.payload.slice_id != self.slice:
+            raise ValueError(f"raven_snapshot_slice_mismatch:{self.slice}!={self.payload.slice_id}")
+        return self
+
+    def to_legacy_json(self) -> str:
+        return self.payload.to_legacy_json()
+
+
+class VasanArcSnapshot(_Strict):
+    """Typed Vasan (Slice 1 or Slice 2) arc snapshot backed by `VasanSchema13Envelope`."""
+
+    slice: ArcSlice
+    payload: VasanSchema13Envelope
+
+    @model_validator(mode="before")
+    @classmethod
+    def _check_raw_schema_version(cls, value: Any) -> Any:
+        if isinstance(value, dict):
+            raw_payload = value.get("payload")
+            if isinstance(raw_payload, dict):
+                if "schema_version" in raw_payload:
+                    _require_strict_int(raw_payload["schema_version"], field_name="vasan_schema_version")
+                parsed = _validate_persisted_model(raw_payload, VasanSchema13Envelope, context="vasan_payload")
+                return {**value, "payload": parsed}
+        return value
+
+    @model_validator(mode="after")
+    def _validate_consistency(self) -> VasanArcSnapshot:
+        _require_strict_int(self.payload.schema_version, field_name="vasan_schema_version")
+        expected_slice_id = "blackmarsh_vasan_slice1" if self.slice == "slice1" else "blackmarsh_vasan_slice2"
+        if self.payload.vasan_state.slice_id != expected_slice_id:
+            raise ValueError(
+                f"vasan_slice_mismatch:expected={expected_slice_id},actual={self.payload.vasan_state.slice_id}"
+            )
+        qkeys = frozenset(self.payload.vasan_state.quests.keys())
+        if self.slice == "slice1":
+            if qkeys != _VASAN_SLICE1_QUEST_KEYS:
+                raise ValueError("vasan_slice1_quests_incomplete_or_unknown")
+        elif qkeys not in (_VASAN_SLICE2_QUEST_KEYS, _VASAN_SLICE1_QUEST_KEYS | _VASAN_SLICE2_QUEST_KEYS):
+            raise ValueError("vasan_slice2_quests_incomplete_or_unknown")
+        if frozenset(self.payload.vasan_state.scroll_stock.keys()) != _VASAN_SCROLL_STOCK_KEYS:
+            raise ValueError("vasan_scroll_stock_incomplete_or_unknown")
+        req_factions = frozenset(VASAN_FACTIONS.keys())
+        req_knowledge = frozenset(VASAN_KNOWLEDGE.keys())
+        req_clocks = frozenset(VASAN_K3_CLOCKS.keys())
+        force_required = (
+            self.slice == "slice1"
+            or (_VASAN_SLICE1_QUEST_KEYS <= qkeys)
+            or bool(self.payload.k3_travel.large_forces)
+            or bool(self.payload.vasan_state.k3_travel.large_forces)
+        )
+        req_forces = frozenset(BLACKMARSH_VASAN_LARGE_FORCES.keys()) if force_required else None
+        validate_faction_ledger(
+            self.payload.k1_factions,
+            factions=VASAN_FACTIONS,
+            declarations=VASAN_KNOWLEDGE,
+            required_factions=req_factions,
+            required_knowledge=req_knowledge,
+        )
+        validate_travel_ledger(
+            self.payload.k3_travel,
+            clock_specs=VASAN_K3_CLOCKS,
+            force_specs=BLACKMARSH_VASAN_LARGE_FORCES,
+            required_clocks=req_clocks,
+            required_forces=req_forces,
+        )
+        validate_faction_ledger(
+            self.payload.vasan_state.k1_factions,
+            factions=VASAN_FACTIONS,
+            declarations=VASAN_KNOWLEDGE,
+            required_factions=req_factions,
+            required_knowledge=req_knowledge,
+        )
+        validate_travel_ledger(
+            self.payload.vasan_state.k3_travel,
+            clock_specs=VASAN_K3_CLOCKS,
+            force_specs=BLACKMARSH_VASAN_LARGE_FORCES,
+            required_clocks=req_clocks,
+            required_forces=req_forces,
+        )
+        if self.payload.k1_factions != self.payload.vasan_state.k1_factions:
+            raise ValueError("vasan_outer_nested_k1_mismatch")
+        if self.payload.k3_travel != self.payload.vasan_state.k3_travel:
+            raise ValueError("vasan_outer_nested_k3_mismatch")
+        return self
+
+    def to_legacy_json(self) -> str:
+        data = _canonicalize(self.payload.model_dump(mode="python"))
+        return json.dumps(data, sort_keys=True, allow_nan=False)
+
+
+class SmokingBayArcSnapshot(_Strict):
+    """Typed Smoking Bay & Viz (Slice 1 or Slice 2) arc snapshot."""
+
+    slice: ArcSlice
+    state: SmokingBayState
+
+    @model_validator(mode="before")
+    @classmethod
+    def _check_raw_slice_unlocked(cls, value: Any) -> Any:
+        if isinstance(value, dict):
+            raw_state = value.get("state")
+            if isinstance(raw_state, dict):
+                if "slice_unlocked" in raw_state:
+                    _require_strict_int(raw_state["slice_unlocked"], field_name="smoking_bay_slice_unlocked")
+                parsed = _validate_persisted_model(raw_state, SmokingBayState, context="smoking_bay_state")
+                return {**value, "state": parsed}
+        return value
+
+    @model_validator(mode="after")
+    def _validate_consistency(self) -> SmokingBayArcSnapshot:
+        _require_strict_int(self.state.slice_unlocked, field_name="smoking_bay_slice_unlocked")
+        expected_unlocked = 2 if self.slice == "slice2" else 1
+        if self.state.slice_unlocked != expected_unlocked:
+            raise ValueError(
+                f"smoking_bay_slice_mismatch:slice={self.slice},slice_unlocked={self.state.slice_unlocked}"
+            )
+        if self.state.location_id not in SMOKING_BAY_LOCATIONS_HEX:
+            raise ValueError(f"unknown_smoking_bay_location:{self.state.location_id}")
+        if any(loc not in SMOKING_BAY_LOCATIONS_HEX for loc in self.state.visited_locations):
+            raise ValueError("unknown_smoking_bay_visited_location")
+        if (
+            type(self.state.elapsed_rounds) is not int
+            or self.state.elapsed_rounds < 0
+            or type(self.state.party_gp) is not int
+            or self.state.party_gp < 0
+            or type(self.state.party_xp) is not int
+            or self.state.party_xp < 0
+            or type(self.state.party_size) is not int
+            or self.state.party_size < 1
+        ):
+            raise ValueError("smoking_bay_invalid_counters")
+        validate_faction_ledger(
+            self.state.k1,
+            factions=BLACKMARSH_FACTIONS,
+            declarations=BLACKMARSH_ALL_KNOWLEDGE,
+            required_factions=SMOKING_BAY_FACTIONS.keys(),
+            required_knowledge=SMOKING_BAY_KNOWLEDGE.keys(),
+        )
+        validate_travel_ledger(
+            self.state.k3,
+            clock_specs=SMOKING_BAY_K3_CLOCKS,
+            required_clocks=SMOKING_BAY_K3_CLOCKS.keys(),
+        )
+        return self
+
+    def to_legacy_json(self) -> str:
+        data = _canonicalize(self.state.model_dump(mode="python"))
+        return json.dumps(data, sort_keys=True, allow_nan=False)
+
+
+class LegacyArcRecordFields(_Strict):
+    """Strict mirror of legacy `campaign_arcs.StoredArcRecord` for decoupled conversion."""
+
+    active_arc: ActiveArc = "none"
+    borders_slice: ArcSlice | None = None
+    borders_json: StrictStr | None = None
+    borders_messages: list[StrictStr] = Field(default_factory=list)
+    legacy_json: StrictStr | None = None
+    legacy_messages: list[StrictStr] = Field(default_factory=list)
+    raven_slice: ArcSlice | None = None
+    raven_json: StrictStr | None = None
+    raven_messages: list[StrictStr] = Field(default_factory=list)
+    raven_shared_consumables: dict[StrictStr, Nat] = Field(default_factory=dict)
+    vasan_slice: ArcSlice | None = None
+    vasan_json: StrictStr | None = None
+    vasan_messages: list[StrictStr] = Field(default_factory=list)
+    smoking_bay_slice: ArcSlice | None = None
+    smoking_bay_json: StrictStr | None = None
+    smoking_bay_messages: list[StrictStr] = Field(default_factory=list)
+
+    @field_validator("raven_shared_consumables", mode="before")
+    @classmethod
+    def _validate_consumables(cls, value: Any) -> Any:
+        if not isinstance(value, dict):
+            raise ValueError("invalid_raven_shared_consumables")
+        for key, qty in value.items():
+            if type(key) is not str or not key:
+                raise ValueError("invalid_consumable_key")
+            _require_strict_int(qty, field_name="consumable_qty", minimum=0)
+        return value
+
+
+def _parse_legacy_arc_components(
+    legacy: LegacyArcRecordFields,
+) -> tuple[
+    BordersArcSnapshot | None,
+    LegacyArcSnapshot | None,
+    RavenArcSnapshot | None,
+    VasanArcSnapshot | None,
+    SmokingBayArcSnapshot | None,
+]:
+    """Strictly parse and validate every populated inner arc JSON string."""
+    legacy_ctx = {"allow_historical_sidecar": True}
+    borders: BordersArcSnapshot | None = None
+    if (legacy.borders_slice is None) != (legacy.borders_json is None):
+        raise ValueError("borders_slice_and_json_must_both_be_present_or_absent")
+    if legacy.borders_json is not None and legacy.borders_slice is not None:
+        raw_borders = _strict_json_loads(legacy.borders_json)
+        if not isinstance(raw_borders, dict):
+            raise ValueError("borders_json_must_be_object")
+        borders = BordersArcSnapshot.model_validate(
+            {"slice": legacy.borders_slice, "state": raw_borders},
+            context=legacy_ctx,
+        )
+
+    legacy_snap: LegacyArcSnapshot | None = None
+    if legacy.legacy_json is not None:
+        raw_legacy = _strict_json_loads(legacy.legacy_json)
+        if not isinstance(raw_legacy, dict):
+            raise ValueError("legacy_json_must_be_object")
+        legacy_snap = LegacyArcSnapshot.model_validate({"payload": raw_legacy}, context=legacy_ctx)
+
+    raven: RavenArcSnapshot | None = None
+    if (legacy.raven_slice is None) != (legacy.raven_json is None):
+        raise ValueError("raven_slice_and_json_must_both_be_present_or_absent")
+    if legacy.raven_json is not None and legacy.raven_slice is not None:
+        raw_raven = _strict_json_loads(legacy.raven_json)
+        if not isinstance(raw_raven, dict):
+            raise ValueError("raven_json_must_be_object")
+        raven = RavenArcSnapshot.model_validate(
+            {"slice": legacy.raven_slice, "payload": raw_raven},
+            context=legacy_ctx,
+        )
+
+    vasan: VasanArcSnapshot | None = None
+    if (legacy.vasan_slice is None) != (legacy.vasan_json is None):
+        raise ValueError("vasan_slice_and_json_must_both_be_present_or_absent")
+    if legacy.vasan_json is not None and legacy.vasan_slice is not None:
+        raw_vasan = _strict_json_loads(legacy.vasan_json)
+        if not isinstance(raw_vasan, dict):
+            raise ValueError("vasan_json_must_be_object")
+        vasan = VasanArcSnapshot.model_validate({"slice": legacy.vasan_slice, "payload": raw_vasan})
+
+    smoking_bay: SmokingBayArcSnapshot | None = None
+    if (legacy.smoking_bay_slice is None) != (legacy.smoking_bay_json is None):
+        raise ValueError("smoking_bay_slice_and_json_must_both_be_present_or_absent")
+    if legacy.smoking_bay_json is not None and legacy.smoking_bay_slice is not None:
+        raw_sb = _strict_json_loads(legacy.smoking_bay_json)
+        if not isinstance(raw_sb, dict):
+            raise ValueError("smoking_bay_json_must_be_object")
+        smoking_bay = SmokingBayArcSnapshot.model_validate({"slice": legacy.smoking_bay_slice, "state": raw_sb})
+
+    return borders, legacy_snap, raven, vasan, smoking_bay
+
+
+class RegionalSnapshot(_Strict):
+    """Authoritative, revision-bound regional arc snapshot owned by one `CampaignRecord`.
+
+    `campaign_id` matches `CampaignRecord.id` (the campaign instance UUID, stored in
+    `campaigns.id` and `campaign_regions.campaign_id`), and `revision` matches
+    `CampaignRecord.revision`.
+    """
+
+    schema_version: Literal[1] = CURRENT_REGION_SCHEMA
+    format: Literal["campaign-regional-snapshot"] = REGION_FORMAT
+    campaign_id: StrictStr
+    revision: Nat = 0
+    active_arc: ActiveArc = "none"
+    borders: BordersArcSnapshot | None = None
+    legacy: LegacyArcSnapshot | None = None
+    raven: RavenArcSnapshot | None = None
+    vasan: VasanArcSnapshot | None = None
+    smoking_bay: SmokingBayArcSnapshot | None = None
+    raven_shared_consumables: dict[StrictStr, Nat] = Field(default_factory=dict)
+    messages: RegionalMessages = Field(default_factory=RegionalMessages)
+    provenance: RegionMigrationProvenance | None = None
+
+    @field_validator("schema_version", mode="before")
+    @classmethod
+    def _validate_schema_version(cls, value: Any) -> int:
+        version = _require_strict_int(value, field_name="region_schema_version")
+        if version not in READABLE_REGION_SCHEMAS:
+            raise ValueError(f"unsupported_region_schema_version:{version}")
+        return version
+
+    @field_validator("campaign_id")
+    @classmethod
+    def _validate_campaign_uuid(cls, value: str) -> str:
+        if str(UUID(value)) != value:
+            raise ValueError("invalid_region_campaign_id")
+        return value
+
+    @field_validator("revision", mode="before")
+    @classmethod
+    def _validate_revision(cls, value: Any) -> int:
+        return _require_strict_int(value, field_name="region_revision", minimum=0)
+
+    @field_validator("raven_shared_consumables", mode="before")
+    @classmethod
+    def _validate_consumables(cls, value: Any) -> Any:
+        if not isinstance(value, dict):
+            raise ValueError("invalid_raven_shared_consumables")
+        for key, qty in value.items():
+            if type(key) is not str or not key:
+                raise ValueError("invalid_consumable_key")
+            _require_strict_int(qty, field_name="consumable_qty", minimum=0)
+        return value
+
+    @model_validator(mode="after")
+    def _validate_active_arc(self) -> RegionalSnapshot:
+        if self.active_arc != "none" and getattr(self, self.active_arc) is None:
+            raise ValueError(f"active_arc_missing_state:{self.active_arc}")
+        return self
+
+    def has_progress(self) -> bool:
+        """Return True when this snapshot carries any active arc, arc state, consumables, or messages."""
+        return (
+            self.active_arc != "none"
+            or self.borders is not None
+            or self.legacy is not None
+            or self.raven is not None
+            or self.vasan is not None
+            or self.smoking_bay is not None
+            or bool(self.raven_shared_consumables)
+            or self.messages.has_any()
+        )
+
+    def with_revision(self, revision: int) -> RegionalSnapshot:
+        """Return a validated deep copy aligned to `revision` while preserving all regional progress."""
+        _require_strict_int(revision, field_name="region_revision", minimum=0)
+        data = self.canonical_dump()
+        data["revision"] = revision
+        return RegionalSnapshot.model_validate(data)
+
+    def rebind(
+        self,
+        *,
+        campaign_id: str,
+        revision: int,
+        provenance: RegionMigrationProvenance | None = None,
+    ) -> RegionalSnapshot:
+        """Return a validated deep copy rebound to a new campaign owner (for manual-save branching)."""
+        _require_strict_int(revision, field_name="region_revision", minimum=0)
+        data = self.canonical_dump()
+        data["campaign_id"] = campaign_id
+        data["revision"] = revision
+        if provenance is not None:
+            data["provenance"] = provenance.model_dump(mode="json")
+        return RegionalSnapshot.model_validate(data)
+
+    def canonical_dump(self) -> dict[str, Any]:
+        """Return a deterministic, JSON-safe dict (sets sorted, keys ordered)."""
+        return _canonicalize(self.model_dump(mode="python"))
+
+    def canonical_json(self) -> str:
+        """Return deterministic canonical JSON suitable for storage and digest hashing."""
+        return json.dumps(
+            self.canonical_dump(),
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        )
+
+    def to_stored_arc_dict(self) -> dict[str, Any]:
+        """Convert back to the exact 16-key `campaign_arcs.StoredArcRecord` dictionary shape."""
+        return {
+            "active_arc": self.active_arc,
+            "borders_slice": self.borders.slice if self.borders is not None else None,
+            "borders_json": self.borders.to_legacy_json() if self.borders is not None else None,
+            "borders_messages": list(self.messages.borders),
+            "legacy_json": self.legacy.to_legacy_json() if self.legacy is not None else None,
+            "legacy_messages": list(self.messages.legacy),
+            "raven_slice": self.raven.slice if self.raven is not None else None,
+            "raven_json": self.raven.to_legacy_json() if self.raven is not None else None,
+            "raven_messages": list(self.messages.raven),
+            "raven_shared_consumables": dict(sorted(self.raven_shared_consumables.items())),
+            "vasan_slice": self.vasan.slice if self.vasan is not None else None,
+            "vasan_json": self.vasan.to_legacy_json() if self.vasan is not None else None,
+            "vasan_messages": list(self.messages.vasan),
+            "smoking_bay_slice": self.smoking_bay.slice if self.smoking_bay is not None else None,
+            "smoking_bay_json": self.smoking_bay.to_legacy_json() if self.smoking_bay is not None else None,
+            "smoking_bay_messages": list(self.messages.smoking_bay),
+        }
+
+    def to_stored_arc_json(self) -> str:
+        """Serialize to legacy `StoredArcRecord` JSON text for compatibility bridges."""
+        return json.dumps(self.to_stored_arc_dict(), sort_keys=True, allow_nan=False)
+
+    def to_baseline_v1_stored_arc_dict(self) -> dict[str, Any]:
+        """Convert to a baseline `19d20985`-compatible 16-key `StoredArcRecord` dict iff lossless."""
+        return {
+            **self.to_stored_arc_dict(),
+            "borders_json": self.borders.to_baseline_v1_json() if self.borders is not None else None,
+        }
+
+    def to_baseline_v1_stored_arc_json(self) -> str:
+        """Serialize to baseline `19d20985`-compatible `StoredArcRecord` JSON, refusing lossy downgrades."""
+        return json.dumps(self.to_baseline_v1_stored_arc_dict(), sort_keys=True, allow_nan=False)
+
+    @classmethod
+    def from_stored_arc(
+        cls,
+        stored: Any,
+        *,
+        campaign_id: str,
+        revision: int,
+        provenance: RegionMigrationProvenance | None = None,
+    ) -> RegionalSnapshot:
+        """Convert and strictly validate a legacy `StoredArcRecord` (or dict) into a `RegionalSnapshot`."""
+        legacy = validate_stored_arc_payload(stored)
+        borders, legacy_snap, raven, vasan, smoking_bay = _parse_legacy_arc_components(legacy)
+        return cls(
+            campaign_id=campaign_id,
+            revision=revision,
+            active_arc=legacy.active_arc,
+            borders=borders,
+            legacy=legacy_snap,
+            raven=raven,
+            vasan=vasan,
+            smoking_bay=smoking_bay,
+            raven_shared_consumables=dict(legacy.raven_shared_consumables),
+            messages=RegionalMessages(
+                borders=list(legacy.borders_messages),
+                legacy=list(legacy.legacy_messages),
+                raven=list(legacy.raven_messages),
+                vasan=list(legacy.vasan_messages),
+                smoking_bay=list(legacy.smoking_bay_messages),
+            ),
+            provenance=provenance,
+        )
+
+    @classmethod
+    def from_stored_arc_json(
+        cls,
+        raw_json: str,
+        *,
+        campaign_id: str,
+        revision: int,
+        provenance: RegionMigrationProvenance | None = None,
+    ) -> RegionalSnapshot:
+        """Parse and strictly validate raw legacy `arc_states.payload` JSON into a `RegionalSnapshot`."""
+        data = _strict_json_loads(raw_json)
+        if not isinstance(data, dict):
+            raise ValueError("stored_arc_json_must_be_object")
+        if frozenset(data.keys()) not in _STORED_ARC_HISTORICAL_KEY_SETS:
+            raise ValueError("stored_arc_missing_or_unknown_fields")
+        return cls.from_stored_arc(data, campaign_id=campaign_id, revision=revision, provenance=provenance)
+
+
+def validate_stored_arc_payload(data: Any) -> LegacyArcRecordFields:
+    """Strictly validate a legacy `StoredArcRecord` object or dict AND every populated inner arc JSON."""
+    if isinstance(data, LegacyArcRecordFields):
+        raw_dict = data.model_dump(mode="json")
+    elif hasattr(data, "model_dump") and callable(data.model_dump):
+        raw_dict = data.model_dump(mode="json")
+    elif isinstance(data, dict):
+        raw_dict = data
+    else:
+        raise ValueError("stored_arc_must_be_mapping_or_model")
+    legacy = LegacyArcRecordFields.model_validate(raw_dict)
+    borders, legacy_snap, raven, vasan, smoking_bay = _parse_legacy_arc_components(legacy)
+    by_arc = {
+        "borders": borders,
+        "legacy": legacy_snap,
+        "raven": raven,
+        "vasan": vasan,
+        "smoking_bay": smoking_bay,
+    }
+    if legacy.active_arc != "none" and by_arc[legacy.active_arc] is None:
+        raise ValueError(f"active_arc_missing_state:{legacy.active_arc}")
+    return legacy
+
+
+def validate_regional_snapshot(snapshot: RegionalSnapshot) -> RegionalSnapshot:
+    """Revalidate a `RegionalSnapshot` completely (including `model_copy`/`model_construct` inputs)."""
+    if not isinstance(snapshot, RegionalSnapshot):
+        raise TypeError("region must be a RegionalSnapshot")
+    data = snapshot.canonical_dump()
+    if type(data.get("schema_version")) is not int or data["schema_version"] != CURRENT_REGION_SCHEMA:
+        raise ValueError("Unsupported regional snapshot version")
+    if type(data.get("revision")) is not int or data["revision"] < 0:
+        raise ValueError("Invalid regional snapshot revision")
+    if data.get("format") != REGION_FORMAT:
+        raise ValueError("Unsupported regional snapshot format")
+    return decode_regional_snapshot_json(snapshot.canonical_json())
+
+
+def decode_regional_snapshot_json(raw: str) -> RegionalSnapshot:
+    """Strictly decode a stored `campaign_regions.payload` JSON string without filling missing keys."""
+    data = _strict_json_loads(raw)
+    return decode_regional_snapshot_dict(data)
+
+
+def decode_regional_snapshot_dict(data: Any) -> RegionalSnapshot:
+    """Strictly decode an already-parsed regional snapshot dict without filling missing keys."""
+    if not isinstance(data, dict):
+        raise ValueError("Expected a regional snapshot object")
+    if set(data.keys()) != _REQUIRED_SNAPSHOT_KEYS:
+        raise ValueError("Regional snapshot payload has missing or unknown top-level fields")
+    if type(data["schema_version"]) is not int or data["schema_version"] not in READABLE_REGION_SCHEMAS:
+        raise ValueError("Unsupported regional snapshot version")
+    if data["format"] != REGION_FORMAT:
+        raise ValueError("Unsupported regional snapshot format")
+    if type(data["revision"]) is not int or data["revision"] < 0:
+        raise ValueError("Invalid regional snapshot revision")
+    parsed = RegionalSnapshot.model_validate(data, context={"allow_historical_sidecar": False})
+    _validate_persisted_tree(data, parsed, context="regional_snapshot", allow_historical_sidecar=False)
+    return parsed
+
+
+def read_legacy_arc_sidecar_raw(root: Path, owner_id: str) -> tuple[str | None, str | None]:
+    """Read one legacy `campaign_arcs.sqlite3` row strictly read-only (`?mode=ro`).
+
+    Part of R6 Task P3 (`docs/restructuring/save-compatibility.md` Section 4.3):
+    - Absent `campaign_arcs.sqlite3` -> `(None, None)`.
+    - Present valid DB with valid `arc_states` table and no row for `owner_id` -> `(None, None)`.
+    - Corrupt / truncated / non-SQLite DB, unsupported `user_version`, missing or damaged
+      `arc_states` table, or non-string payload -> fail closed with `RecordUnavailable`
+      without modifying a single byte on disk.
+    """
+    sidecar_path = Path(root) / LEGACY_ARC_SIDECAR_FILENAME
+    if not sidecar_path.exists():
+        return None, None
+    if not sidecar_path.is_file():
+        raise RecordUnavailable(
+            f"{sidecar_path.name}: legacy regional database path is unavailable; records were preserved."
+        )
+    uri = f"{sidecar_path.resolve().as_uri()}?mode=ro"
+    try:
+        with closing(sqlite3.connect(uri, uri=True)) as db:
+            db.row_factory = sqlite3.Row
+            db_version = db.execute("PRAGMA user_version").fetchone()[0]
+            if type(db_version) is not int or db_version != LEGACY_ARC_SIDECAR_DB_VERSION:
+                raise RecordUnavailable(
+                    f"{sidecar_path.name}: unsupported legacy regional database version; records were preserved."
+                )
+            table_row = db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='arc_states'"
+            ).fetchone()
+            if table_row is None:
+                raise RecordUnavailable(
+                    f"{sidecar_path.name}: legacy regional database is missing arc_states table; records were preserved."
+                )
+            columns = {
+                col["name"]: (str(col["type"]).upper(), int(col["notnull"]), int(col["pk"]))
+                for col in db.execute("PRAGMA table_info(arc_states)").fetchall()
+            }
+            if (
+                set(columns.keys()) != {"owner_id", "payload"}
+                or columns["owner_id"][0] != "TEXT"
+                or columns["owner_id"][2] != 1
+                or columns["payload"][0] != "TEXT"
+            ):
+                raise RecordUnavailable(
+                    f"{sidecar_path.name}: legacy regional database schema is damaged or incompatible; records were preserved."
+                )
+            row = db.execute(
+                "SELECT payload FROM arc_states WHERE owner_id=?",
+                (owner_id,),
+            ).fetchone()
+    except RecordUnavailable:
+        raise
+    except sqlite3.DatabaseError as exc:
+        raise RecordUnavailable(
+            f"{sidecar_path.name}: legacy regional database is damaged or unavailable; records were preserved."
+        ) from exc
+    if row is None:
+        return None, None
+    raw_payload = row["payload"]
+    if not isinstance(raw_payload, str):
+        raise RecordUnavailable(
+            f"{sidecar_path.name}: legacy regional payload is damaged or non-text; records were preserved."
+        )
+    sha256 = hashlib.sha256(sidecar_path.read_bytes()).hexdigest()
+    return raw_payload, sha256
+
+
+def read_legacy_arc_sidecar_snapshot(
+    root: Path,
+    owner_id: str,
+    *,
+    campaign_id: str,
+    revision: int,
+    source: Literal["legacy_arc_sidecar", "manual_save_branch"] = "legacy_arc_sidecar",
+) -> RegionalSnapshot | None:
+    """Strictly parse and validate one legacy `campaign_arcs.sqlite3` row into a `RegionalSnapshot`.
+
+    Never creates, modifies, or deletes `campaign_arcs.sqlite3`. Raises `RecordUnavailable`
+    on corrupt DB, missing `arc_states` table, invalid JSON, extra/unknown fields,
+    malformed inner arc JSON, unsupported future schema versions, or slice/arc mismatches.
+    """
+    raw, sha256 = read_legacy_arc_sidecar_raw(root, owner_id)
+    if raw is None:
+        return None
+    try:
+        provenance = RegionMigrationProvenance(
+            source=source,
+            source_owner_id=owner_id,
+            source_file=LEGACY_ARC_SIDECAR_FILENAME,
+            source_sha256=sha256,
+            imported_at_revision=revision,
+        )
+        return RegionalSnapshot.from_stored_arc_json(
+            raw,
+            campaign_id=campaign_id,
+            revision=revision,
+            provenance=provenance,
+        )
+    except (ValueError, TypeError, UnicodeError, ValidationError) as exc:
+        raise RecordUnavailable(
+            f"{LEGACY_ARC_SIDECAR_FILENAME}: legacy regional record is damaged or incompatible; records were preserved."
+        ) from exc
+
+
+_RAVEN_CLOCK_STATUS_TO_K3: dict[str, str] = {
+    "dormant": "dormant",
+    "ticking": "active",
+    "escalated": "expired",
+    "defused": "resolved",
+}
+
+
+def _require_campaign_ledgers(
+    factions: FactionLedgerState | None, travel: TravelLedgerState | None,
+) -> None:
+    """Check the complete registries seeded together by _ensure_k1_k3_initialized."""
+    if factions is None or travel is None:
+        raise ValueError("missing_campaign_ledgers")
+    validate_faction_ledger(
+        factions,
+        factions=BLACKMARSH_FACTIONS,
+        declarations=BLACKMARSH_ALL_KNOWLEDGE,
+        required_factions=BLACKMARSH_FACTIONS,
+        required_knowledge=BLACKMARSH_ALL_KNOWLEDGE,
+    )
+    validate_travel_ledger(
+        travel,
+        clock_specs=BLACKMARSH_ALL_CLOCKS,
+        signal_specs=BLACKMARSH_BORDERS_SIGNALS,
+        force_specs=BLACKMARSH_ALL_LARGE_FORCES,
+        required_clocks=BLACKMARSH_ALL_CLOCKS,
+        required_signals=BLACKMARSH_BORDERS_SIGNALS,
+        required_forces=BLACKMARSH_ALL_LARGE_FORCES,
+    )
+
+
+def validate_owner_region_ledger_completeness(
+    record: CampaignRecord,
+    region: RegionalSnapshot,
+) -> None:
+    validate_shared_ledgers(record.snapshot.state, region)
+
+
+def _validate_shared_copy(
+    state: State,
+    arc: BordersSlice1State | Slice2State | LegacyArcPayload,
+    *,
+    active: bool,
+) -> None:
+    """Borders and Legacy copy both ledgers in full at each regional commit."""
+    _require_campaign_ledgers(arc.k1_factions, arc.k3_travel)
+    if active:
+        if state.k1_factions != arc.k1_factions:
+            raise ValueError("active_region_k1_drift")
+        if state.k3_travel != arc.k3_travel:
+            raise ValueError("active_region_k3_drift")
+        return
+
+    # A parked arc can lag travel and newly acquired knowledge. Re-entry copies
+    # the owner over it, so the owner must still carry previously witnessed facts.
+    assert arc.k1_factions is not None
+    for key, parked in arc.k1_factions.knowledge.items():
+        if parked.status != "witnessed":
+            continue
+        current = state.k1_factions.knowledge[key]
+        if (
+            current.status != "witnessed"
+            or current.recorded_round < parked.recorded_round
+            or (parked.evidence_note and not current.evidence_note)
+        ):
+            raise ValueError(f"parked_witness_lost:{key}")
+
+
+def validate_shared_ledgers(state: State, region: RegionalSnapshot) -> None:
+    """Check a decoded campaign pair before reads, explicit writes or live synchronization.
+
+    Every campaign arc is entered through _ensure_k1_k3_initialized. The presence
+    of the arc, even when parked, establishes that those registries were seeded.
+    Standalone arc decoders have no owner and keep their local, sparse contracts.
+    """
+    if not any((region.borders, region.legacy, region.raven, region.vasan, region.smoking_bay)):
+        return
+    _require_campaign_ledgers(state.k1_factions, state.k3_travel)
+
+    def check_counters(name: ArcName, elapsed: int, gold: int) -> None:
+        if elapsed > state.elapsed_rounds:
+            raise ValueError(f"{name}_elapsed_ahead_of_campaign")
+        if region.active_arc == name:
+            if elapsed != state.elapsed_rounds:
+                raise ValueError(f"{name}_elapsed_rounds_drift")
+            if gold != state.party.currency_gp:
+                raise ValueError(f"{name}_party_gp_drift")
+
+    if region.borders is not None:
+        borders = region.borders.state
+        check_counters("borders", borders.elapsed_rounds, borders.party_gp)
+        _validate_shared_copy(state, borders, active=region.active_arc == "borders")
+    if region.legacy is not None:
+        legacy = region.legacy.payload.legacy_state
+        check_counters("legacy", legacy.clock_rounds, legacy.gold_gp)
+        _validate_shared_copy(state, region.legacy.payload, active=region.active_arc == "legacy")
+
+    # The other arcs synchronize only their own clocks. Their local ledgers
+    # must not be required to contain another arc's entries.
+    if region.smoking_bay is not None:
+        bay = region.smoking_bay.state
+        check_counters("smoking_bay", bay.elapsed_rounds, bay.party_gp)
+        if region.active_arc == "smoking_bay":
+            _check_local_clocks(state, bay.k3, SMOKING_BAY_K3_CLOCKS)
+    if region.vasan is not None:
+        vasan = region.vasan.payload.vasan_state
+        check_counters("vasan", vasan.elapsed_rounds, vasan.party_gp)
+        if region.active_arc == "vasan":
+            _check_local_clocks(state, vasan.k3_travel, VASAN_K3_CLOCKS)
+    if region.raven is not None:
+        raven = region.raven.payload.raven_state
+        check_counters("raven", raven.clock_rounds, raven.gold_gp)
+        if region.active_arc == "raven":
+            hydra = state.k3_travel.clocks["clock.bmr.hydra_drive"]
+            if hydra.status != _RAVEN_CLOCK_STATUS_TO_K3[raven.hydra_drive_clock_status]:
+                raise ValueError("raven_hydra_clock_drift")
+
+
+def _check_local_clocks(state: State, travel: TravelLedgerState, keys: Iterable[str]) -> None:
+    for key in keys:
+        local = travel.clocks.get(key)
+        owner = state.k3_travel.clocks[key]
+        if local is None or local.status != owner.status or local.elapsed_rounds != owner.elapsed_rounds:
+            raise ValueError(f"regional_clock_drift:{key}")
+
+
+def validate_legacy_sidecar_consistency(
+    record: CampaignRecord,
+    region: RegionalSnapshot,
+) -> None:
+    """Fail closed if a legacy sidecar snapshot disagrees with its owning `CampaignRecord`.
+
+    Detects pre-P2 split-store crashes where `campaigns.sqlite3` committed elapsed rounds,
+    gold, or K3 travel/clock/signal changes while `campaign_arcs.sqlite3` failed to write,
+    or where a sidecar contradicts the campaign owner/revision/state. Never guesses or repairs.
+    """
+    try:
+        validated = validate_regional_snapshot(region)
+    except (TypeError, ValueError, ValidationError) as exc:
+        raise RecordUnavailable(
+            f"{LEGACY_ARC_SIDECAR_FILENAME}: legacy regional record is damaged or incompatible; records were preserved."
+        ) from exc
+
+    def _mismatch(reason: str) -> RecordUnavailable:
+        return RecordUnavailable(
+            f"{LEGACY_ARC_SIDECAR_FILENAME}: legacy regional sidecar disagrees with campaign record "
+            f"({reason}); records were preserved."
+        )
+
+    if validated.campaign_id != record.id:
+        raise _mismatch("campaign_id_mismatch")
+    if validated.revision != record.revision:
+        raise _mismatch("revision_mismatch")
+    try:
+        validate_owner_region_ledger_completeness(record, validated)
+    except ValueError as exc:
+        raise _mismatch(str(exc)) from exc
+
+
+# Public alias for clarity across P1/P2/P3 consumers.
+CampaignRegionRecord = RegionalSnapshot

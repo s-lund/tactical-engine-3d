@@ -1,0 +1,2011 @@
+schema_version: 1
+id: blackmarsh_botanical
+source_locale: en
+speakers:
+- id: actor.bmu.ilvaren
+  role: character
+  characterization: Warden Ilvaren Sael, a Greywood elf, keeps the inner gate of Blackmarsh Castle. Responsible for who goes below; values accurate records over bravado. Knows the castle's old plans and history, not what lives on the uncharted level.
+  voice:
+    register: Formal, measured and courteous.
+    cadence: States the rule first, then the reason; few words, no flattery.
+    accents: {}
+    pronunciation: {}
+- id: narrator
+  role: narrator
+  characterization: Observes concrete details in present tense. Never decides player feelings or promotes rumors to facts. Dynamic statements have explicit backend selection contexts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One orienting detail, then the feature that matters.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb.glass_tree_1
+  role: character
+  characterization: An awakened marsh alder, an intelligent Neutral Plant. Keeps strangers on the dry paths and out of the planted beds. Knows its own boundary, not the party or the present town. This is the distinct glass_tree_1 actor; only its actual alive state permits speech.
+  voice:
+    register: Plain, patient and territorial without bluster.
+    cadence: Short statements naming the ground or action permitted; no riddles or human jokes.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb.glass_tree_2
+  role: character
+  characterization: An awakened marsh alder, an intelligent Neutral Plant. Keeps strangers on the dry paths and out of the planted beds. Knows its own boundary, not the party or the present town. This is the distinct glass_tree_2 actor; only its actual alive state permits speech.
+  voice:
+    register: Plain, patient and territorial without bluster.
+    cadence: Short statements naming the ground or action permitted; no riddles or human jokes.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb.court_tree_1
+  role: character
+  characterization: An awakened marsh alder, an intelligent Neutral Plant. Guards the research court. Requires a read method and recorded sample niches before agreeing to manual work. Does not promise magic, medicine or a safe fight. This is the distinct court_tree_1 actor; only its actual alive state permits speech.
+  voice:
+    register: Deliberate, practical and exact.
+    cadence: Names each control separately and insists on the order; little ornament.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb.court_tree_2
+  role: character
+  characterization: An awakened marsh alder, an intelligent Neutral Plant. Guards the research court. Requires a read method and recorded sample niches before agreeing to manual work. Does not promise magic, medicine or a safe fight. This is the distinct court_tree_2 actor; only its actual alive state permits speech.
+  voice:
+    register: Deliberate, practical and exact.
+    cadence: Names each control separately and insists on the order; little ornament.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb.annex_tree_1
+  role: character
+  characterization: An awakened marsh alder, an intelligent Neutral Plant. Guards the reserve outlet and permits the offered manual intervention. Knows the local shutter, not campaign XP or classes. This is the distinct annex_tree_1 actor; only its actual alive state permits speech.
+  voice:
+    register: Low, terse and watchful.
+    cadence: A short boundary followed by a direct instruction; does not rehearse earlier encounters.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmb.annex_tree_2
+  role: character
+  characterization: An awakened marsh alder, an intelligent Neutral Plant. Guards the reserve outlet and permits the offered manual intervention. Knows the local shutter, not campaign XP or classes. This is the distinct annex_tree_2 actor; only its actual alive state permits speech.
+  voice:
+    register: Low, terse and watchful.
+    cadence: A short boundary followed by a direct instruction; does not rehearse earlier encounters.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmb.title
+  kind: label
+  text: The Botanical Dwellings
+  context: New botanical package title; authored site designation, not a name from the original 0814 paragraph.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: becd60f74866090596d657ce3ff07ba69e76475048a9b6dc1712be5827334395
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.site.name
+  kind: label
+  text: Botanical dwellings
+  context: Name of site.bmb.dwellings; canonical supported site-name slot.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 21ce82642c12b2bb92836428bdce209adb6b372a7ff4b43981867ff3e8ede04f
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.location.apron.name
+  kind: label
+  text: Raised apron
+  context: Name of loc.bmb.apron; actual known/visited/admission determines visibility. Reserve name remains undisclosed until the actual offer.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 2c2ecbc6f20b54af8222763ebc1213237b215b820b8ab1a2ed123dd57c1afc98
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.location.fork.name
+  kind: label
+  text: Stone-path fork
+  context: Name of loc.bmb.fork; actual known/visited/admission determines visibility. Reserve name remains undisclosed until the actual offer.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 6893548bbe8a93b81515d61f73f9a38bf516d236fb16e1adbf9a791c3544e969
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.location.herbarium.name
+  kind: label
+  text: Herbarium house
+  context: Name of loc.bmb.herbarium; actual known/visited/admission determines visibility. Reserve name remains undisclosed until the actual offer.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 908d164dd3cf852c8a0b68d72924b64128e9d638875f6c9d4ebd5cb00e49baad
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.location.glasshouse.name
+  kind: label
+  text: Glasshouse residence and plot
+  context: Name of loc.bmb.glasshouse; actual known/visited/admission determines visibility. Reserve name remains undisclosed until the actual offer.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: f3892e89b1aa49ad4413b7eb1d90933997152e0b7fd074a34ef0aaf68c9a8c6c
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.location.cistern.name
+  kind: label
+  text: Cistern dwelling
+  context: Name of loc.bmb.cistern; actual known/visited/admission determines visibility. Reserve name remains undisclosed until the actual offer.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: f2d64d601fbb33c4df035d154c79a1773e02546971e5a443507543377e7cac80
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.location.court.name
+  kind: label
+  text: Cottage and root court
+  context: Name of loc.bmb.court; actual known/visited/admission determines visibility. Reserve name remains undisclosed until the actual offer.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 130be507755968f9a64e7796560e5d77aa701c9d7b0867fddcb660165756f3f7
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.location.east_walk.name
+  kind: label
+  text: Eastern circuit
+  context: Name of loc.bmb.east_walk; actual known/visited/admission determines visibility. Reserve name remains undisclosed until the actual offer.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 27ae07960aec44d55c072221d758934ffb11fe9d125f67f2c640a0762474b73e
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.location.annex.name
+  kind: label
+  text: Reserve outlet
+  context: Name of loc.bmb.annex; actual known/visited/admission determines visibility. Reserve name remains undisclosed until the actual offer.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 382d552decf4a2d1aab409f8d92ba8e11cecebd7d5de0689fb2402e717ef20e1
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.actor.spider_1.name
+  kind: label
+  text: Western herbarium spider
+  context: Name of unique actor.bmb.spider_1; directional posting identifies its initial authored position, not a camera/AI rule or source-given personal name. Kind/species remain the exact G1 binding.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 84fa9c1f3912e12451b5e9c162db5c0f5ab897fea5a600b88d5fbf4e825df8b0
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.actor.spider_2.name
+  kind: label
+  text: Eastern herbarium spider
+  context: Name of unique actor.bmb.spider_2; directional posting identifies its initial authored position, not a camera/AI rule or source-given personal name. Kind/species remain the exact G1 binding.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 32ce131f29599b3fcd963d2cd3da6f582e2b7fcd5dece7dbd7c7c1faaf629523
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.actor.glass_tree_1.name
+  kind: label
+  text: Western glasshouse alder
+  context: Name of unique actor.bmb.glass_tree_1; directional posting identifies its initial authored position, not a camera/AI rule or source-given personal name. Kind/species remain the exact G1 binding.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 46dd06fe9cd6ccf4884ad6521f0cab6d6a0b1c39b5fb59313ea420afc0ceabc2
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.actor.glass_tree_2.name
+  kind: label
+  text: Eastern glasshouse alder
+  context: Name of unique actor.bmb.glass_tree_2; directional posting identifies its initial authored position, not a camera/AI rule or source-given personal name. Kind/species remain the exact G1 binding.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 13663aee16d902873f89801e4bc9b7054d7b87267b500594fec7dd5bd6bee83e
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.actor.court_tree_1.name
+  kind: label
+  text: Western court alder
+  context: Name of unique actor.bmb.court_tree_1; directional posting identifies its initial authored position, not a camera/AI rule or source-given personal name. Kind/species remain the exact G1 binding.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 1f008dd0e7c27ee83004fc1e18181f752c3dace1a943f8c66ba913c11cbcface
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.actor.court_tree_2.name
+  kind: label
+  text: Eastern court alder
+  context: Name of unique actor.bmb.court_tree_2; directional posting identifies its initial authored position, not a camera/AI rule or source-given personal name. Kind/species remain the exact G1 binding.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 7b1bde3290b17f101fdc78668dc3d1e15abdbc77368291f22f7866dfd1eba854
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.actor.annex_tree_1.name
+  kind: label
+  text: Western reserve alder
+  context: Name of unique actor.bmb.annex_tree_1; directional posting identifies its initial authored position, not a camera/AI rule or source-given personal name. Kind/species remain the exact G1 binding.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: b01887fcc5ff5a21a9d22b8b26b1208e2cc954e3bbeb721014a6dd8b148a5c89
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.actor.annex_tree_2.name
+  kind: label
+  text: Eastern reserve alder
+  context: Name of unique actor.bmb.annex_tree_2; directional posting identifies its initial authored position, not a camera/AI rule or source-given personal name. Kind/species remain the exact G1 binding.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5aa1ed4a6ba59721e354c80c1e98d86ad2985418ec8ff093bc4140c893037f4a
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.item.ledger.name
+  kind: label
+  text: Research ledger
+  context: Name of item.bmb.ledger; real source/weight/capacity/pickup/delivery ownership from G1, not a generic consumable.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 84acc219ff074a2eaa74c06e79e7c8c34198e773865617238a339e37e3e067a8
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.item.sample_record.name
+  kind: label
+  text: Sample niche record
+  context: Name of item.bmb.sample_record; real source/weight/capacity/pickup/delivery ownership from G1, not a generic consumable.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 44a5309e8e1cd86e34661a8fbfa5b0c94f1d1510ad17f15dd8aed64c2e01c278
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.item.cabinet_key.name
+  kind: label
+  text: Cabinet key
+  context: Name of item.bmb.cabinet_key; real source/weight/capacity/pickup/delivery ownership from G1, not a generic consumable.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: a462fa1baff41f61470285863f701c23b902cff44189a269eab614cf9944e1f1
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.quest.survey
+  kind: label
+  text: Survey the botanical dwellings
+  context: Title of quest.bmb.survey; only its real visibility predicate exposes it.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 7b7383bd0276383436d8a01fef055d8ce87f9c646146d9d1b444befd6699d828
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.quest.ledger
+  kind: label
+  text: Return the research ledger
+  context: Title of quest.bmb.ledger; only its real visibility predicate exposes it.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: b7f0639c08ec0c8d11e4d5bac2d0b45797482a081c42d74d0ba0d90225691bde
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.quest.samples
+  kind: label
+  text: Return the sample record
+  context: Title of quest.bmb.samples; only its real visibility predicate exposes it.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 92b4a879410d7566faedae11b61875371cf7f81a2439a9a99a2745c7b5c9b949
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.quest.safety
+  kind: label
+  text: Secure the old test frame
+  context: Title of quest.bmb.safety; only its real visibility predicate exposes it.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: cce2aa5aca13fa2210e3048468b0ba6003510b63dc25f9fbc0a7563283025d28
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.quest.annex
+  kind: label
+  text: Restore the reserve outlet
+  context: Title of quest.bmb.annex; only its real visibility predicate exposes it.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 1fce6d114c3f4a8446ba1346daff9bcbdf3153bd33b381742d94d3a570a74802
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.objective.survey
+  kind: label
+  text: Mark all four dwellings and report to Ilvaren.
+  context: Objective text for real quest.bmb.survey; copy creates no fact, source, quest or reward.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 0202300181c8588bc2719e420e104e240f9df4abae1107719130f5839cfbe03a
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.objective.ledger
+  kind: label
+  text: Carry the research ledger back to Ilvaren.
+  context: Objective text for real quest.bmb.ledger; copy creates no fact, source, quest or reward.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 67154d65225331989b44e09cecd254abc4166a4fcdfa8aabdaa53859a18e2d2b
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.objective.samples
+  kind: label
+  text: Record the sample niches and return the written record.
+  context: Objective text for real quest.bmb.samples; copy creates no fact, source, quest or reward.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 24534f7a22892c0c2852fafb6e0e036990126e95f464fdc61af35a060f8a8466
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.objective.safety
+  kind: label
+  text: Close the feed vents, open the drain shutter, release the test frame, then report.
+  context: Objective text for real quest.bmb.safety; copy creates no fact, source, quest or reward.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: ecd9a7bab1c13ff0a4352528cedcdab826ffd261230644815a38dac9062ca318
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.objective.annex
+  kind: label
+  text: Inspect and reset the reserve outlet after resolving its guardians; report to Ilvaren.
+  context: Objective text for real quest.bmb.annex; copy creates no fact, source, quest or reward.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: c398422e1718344cfbd467c8197b33a74d9191d0827448e737034c6b4def4cc5
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.offer
+  kind: dialogue
+  text: The botanical houses lie beyond the marsh road. Mark all four dwellings and bring back the plan. The full survey pays one hundred and sixty gold. I can pay separately for useful records and work you complete there.
+  context: Initial botanical offer or reconsideration while survey offered; map landmark disclosed by this offer, admission only by actual acceptance. No annex disclosure.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 648d18a7bb243649569fb3381f1891835f96e70dc19c79b3217a567e37e04d0b
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Commission a bounded survey and distinguish its account from independent work.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.offer.partial_terms
+  kind: dialogue
+  text: A partial plan pays forty gold and closes the survey account. The remaining dwellings cannot be added to that payment later. You may still return records or finish the containment work.
+  context: Offer terms and partial-report confirmation, before a terminal survey settlement. One to three observations for partial; zero uses abandonment.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: be2f1f03e52104413ac582028452f0080197351ae05ffade2093bcee9ac1fd0d
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Explain finality without withdrawing continuing access.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.refused
+  kind: dialogue
+  text: Then I will leave the survey open. Return if you decide to take it on.
+  context: After refusal of offered commission; survey remains offered, no admission or payment granted by refusal. Reconsideration remains possible.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 104568b230da652e3ef4f74979c07e0b44f726676585b7d40454b47434c183d6
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Acknowledge refusal and leave the actual offer available.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.accepted
+  kind: dialogue
+  text: Follow the marsh road to the raised apron. Inspect the old span before using it; the eastern circuit gives you another way through. Bring back what you can verify.
+  context: After real commission acceptance/admission; advises visible exterior route alternatives, not hidden room contents, rewards or annex.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 3d3f61cdb4ee67c2c01229294f98e6c5fbe040b5d264410ebd243db05f435d9c
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Give the first destination and require reliable reporting.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.active
+  kind: dialogue
+  text: The survey remains open. Mark the four dwellings before asking me to settle the full plan. If you stop early, say so before we close the account.
+  context: Gate revisit with active survey, regardless of travel withdrawal or independent deliveries; no automatic completion.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 7f8c8ff6966a9774ba0fd42faf8a3d18773368f67028b8354a84f74d444f7f80
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Restate the current account and choices.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.report.full
+  kind: dialogue
+  text: 'All four dwellings are marked. I accept the plan: one hundred and sixty gold. The survey account is complete; any records or containment work still outstanding keep their own payments.'
+  context: Actual full survey settlement, active plus four observations; does not claim safety/ledger/sample/access objectives or L5 confirmation automatically.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 8fa2952cf264480472abb0370f1c9c16c82e6baebb0d8a9c493ebee4c0c416da
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Settle the full survey while preserving independent work.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.report.partial
+  kind: dialogue
+  text: I accept this as a partial plan and pay forty gold. The survey account is closed. You may return to the houses and finish other work, but this plan will not receive a second payment.
+  context: Confirmed partial settlement with one to three actual observations; terminal partial, no full top-up or access withdrawal.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: b057d2061dbb44739568c9c1439383c8d3e593412aa57d59b34d43bb740ffbbc
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Settle a partial account with exact consequences.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.report.abandoned
+  kind: dialogue
+  text: There are no marked dwellings on this plan, so there is no survey payment. I will close the account. You may still bring back records or report completed containment work.
+  context: Confirmed abandonment with zero observations; terminal abandoned, no XP/gp claim beyond recorded zero variant. Does not imply no sites were visited.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: f2d73562cfbbdcab5e44fc04d6dfa0f739b66aca6870eebf079c8c3aa2d7ad70
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Close an uncompleted survey without erasing other work.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.ledger.delivered
+  kind: dialogue
+  text: The ledger is received. Sixty gold for the record. I will keep the original here with the survey papers.
+  context: Only after actual carried ledger consumption and independent delivered quest/2400XP/60gp claim; not generic prose pickup or research-method grant.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 7fbc82139dc2c8cc606e7c008d775e102254af8c50b010909595bb62c5d6149c
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Acknowledge a real document transfer and its payment.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.samples.delivered
+  kind: dialogue
+  text: This record identifies the sample niches and their labels. Sixty gold. The written account is enough; I did not ask you to take the plants.
+  context: Only after actual sample_record source transfer and 2000XP/60gp claim; no botanical ingredient or potion reward.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: ad1be47943aa786a6f0f6e46e87811b9d1d2a15a785c701fa4865fce1873435b
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Accept documented research rather than invent harvested goods.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.safety.reported
+  kind: dialogue
+  text: The feed is closed, the drain is open, and the frame is released. I accept your account of the completed work. Eighty gold, paid separately from the survey.
+  context: Only after all three ordered isolation flags and experiment_isolated, then actual safety report/2800XP/80gp claim.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 81fe44ad7f4cd34c9a4a38f9a54ecbaebea7bbbe13cc4aa584e80372b0aa4455
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Settle verified containment work without asserting every encounter ended by force.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.annex.offer
+  kind: dialogue
+  text: Your full survey is on file. There is an old reserve beyond the eastern walk whose outlet should be inspected and put in order. I can pay forty gold when the work is reported. It may still be occupied.
+  context: First annex offer only after full survey and actual confirmed L5 accepted units/records via advancement_cap. No XP-only gate, physical key or prior annex disclosure. Current occupants are not established by Ilvaren.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: cfc0e0bd06769c14415605dde80a8601c2da097eecaceecbfcc76872fc1b7f36
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Offer a distinct optional intervention with a bounded payment and uncertain current danger.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.annex.accepted
+  kind: dialogue
+  text: Take the reserve entrance beyond the eastern walk. Inspect the outlet, reset it, and return with an account. If you withdraw, the commission will remain open.
+  context: After actual annex acceptance/admission; reveals separate east_annex route. No free supplies/refill, mandatory flight or replay of old battles.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: a2c184207942c2fdcdb65880466250cfb7f642077b0c6fdc91e96dff749908bb
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Give the new route and preserve temporary withdrawal.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.annex.deferred
+  kind: dialogue
+  text: I will keep the reserve commission open. There is no need to decide today.
+  context: Defer annex while offered; no admission/payment or invented deadline.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 9c9b9612977cf77b5f16fedac8752e1b033efc8d49bd35e8cc5fe8fa0d10d355
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Leave an offered optional commission available.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.annex.declined
+  kind: dialogue
+  text: Then I will close that commission. Your survey and earlier payments stand.
+  context: After confirmed permanent annex decline; terminal declined, core access/rewards unchanged.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 340d60ee7d63bc59d48649cffd544604a2cf79f7c88110ce218441d3bd2205fb
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Acknowledge a final decline without reversing earlier work.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.annex.reported
+  kind: dialogue
+  text: The reserve outlet is working again. Forty gold for the completed intervention. That closes this commission.
+  context: Only after distinct annex scene resolution plus real20-round inspection/100-round reset and actual report; zero report XP/40gp once, scene XP not repeated.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 30b18f8a65faebf3e2e1b074bdd5ddc4f70310f2cb9a535be7132c6f445d9e9b
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Pay the separate intervention report once.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.apron.description
+  kind: narration
+  text: A raised apron of fitted stone rises above the reeds. Broken roofs mark the old research homes farther in. Ahead, the path divides between a worn span on the west and a narrow dry circuit to the east.
+  context: Apron arrival/revisit, after actual entry. Exterior brightness; no inner room/cache/annex disclosure or claim of repair.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 4fe7579d67faf5b0bed0d76ac71d1ac9793bf663404a7882320eec470138cad9
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.fork.unrepaired
+  kind: narration
+  text: The west span ends at a five-foot gap. Dry stone banks stand level with one another, with ten feet of clear run-up on either side. Two feet below, shallow reed mud covers the missing stones. The eastern circuit remains dry.
+  context: Fork or far-bank inspection before span repaired; both-side same geometry and ground detour. No automatic jump roll or whole-party crossing.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 456363f270b673bfeedc6ec526133a4af1f840137cdfa98ec499ec46f4336dfc
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.fork.repaired
+  kind: narration
+  text: Driven spikes secure the repaired west span. The dry eastern circuit remains open around the research homes. Both ways lead back to the raised apron.
+  context: Only when typed span.bmb.west phase repaired; payment already claimed or not does not determine physical appearance.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: bd2f96290b22c3d52036dce6856f8645716cecb4fe08f4b09402a97b46c1cc40
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.east.description
+  kind: narration
+  text: A narrow line of dry stone runs along the eastern edge of the dwellings. Reeds brush both sides, but the footing is sound. The glasshouse plot lies ahead; the court path returns to this circuit farther south.
+  context: East walk core arrival/revisit. Five-foot ground route; no annex location/entrance before its actual offer.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 2dfcf19af22e6208c5e5c66fbb705ed395db775ad72f9df27cee4836acf99c50
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.east.annex_disclosed
+  kind: narration
+  text: Beyond the eastern circuit, a separate path reaches the reserve entrance described by Ilvaren. The older paths still lead to the glasshouse plot, court and raised apron.
+  context: Additional paragraph only after actual annex offer/known-route disclosure; travel itself requires annex_admitted. No change to core path costs.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 6886b8dd69e28954e0317fbc2ee3951e5e704cf98c142d0ad3e6d4511734447f
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.herbarium.dark
+  kind: narration
+  text: The house opens into a dark room. Daylight reaches the threshold, then gives out beyond the shutters. The shelves and desk cannot be examined from here without a working light.
+  context: Herbarium dark exploration variant; do not reveal reliable source/key/cache details before actual carried-light display condition. No combat sight rule added.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: a3e11c21df4a500c61092fee0f93d863662f7b5ff8df337f28593c6cf6a17577
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.herbarium.lit
+  kind: narration
+  text: Broad drawers line one wall, with a desk and cabinet beside them. Across the room, shutters divide the desk from the inner workroom. A stone gallery runs ten feet above the northern floor.
+  context: Lit herbarium base in every item/container state; gallery/map10ft support and20ft ceiling. Actual source/container paragraphs add only their matching state; hidden cache contents not revealed.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 7115473d55cdd783823f2f54da3360ea461bedc8357bb70d372eba8a72f0fbea
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.herbarium.ledger_available
+  kind: narration
+  text: A research ledger lies open on the desk.
+  context: Lit herbarium only while source.bmb.ledger is available; taking/delivery/owner departure use actual source state, not a static taken flag.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: a09a127bd1044addabe72ba94e955371f2e49489e84c0139bb26a4648185870f
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.herbarium.key_available
+  kind: narration
+  text: A small cabinet key rests beside the desk drawers.
+  context: Lit herbarium only while source.bmb.cabinet_key available; independently selected from ledger state, so one-source pickup leaves no stale other-source claim.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 199565b6f6839d71f432b7c93e89a331ca596b265d603f48529824ac7d171ab7
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.herbarium.records_taken
+  kind: narration
+  text: The desk is cleared of its ledger and key.
+  context: Optional lit paragraph only while both desk sources no longer available; base lit paragraph remains valid with cabinet locked/open/damaged.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 4ad5b6eba5d22cc5be736ed1d04577d0efa26dcf2e85ae737723ba0e34f33f39
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.herbarium.guarded
+  kind: narration
+  text: Web fibers cross the inner workroom. Beyond the shutters, a broad-legged spider moves between the drawers. Disturbing that room or striking the cabinet may bring the occupants out.
+  context: Additional unresolved encounter warning when actual sight/light permits; does not promise two living actors after a recorded loss or web awareness from decorative paint.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: e9de0800d905c303c6e756bef231f22457b6062208501a1adfe4a44a13f927b8
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.herbarium.peaceful
+  kind: narration
+  text: The shutters are closed and braced. Movement continues behind them, but the outer desk and passage are clear. The inner room remains occupied.
+  context: Only peaceful spider isolation; spiders remain actual alive actors and there is no new re-fight control.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: ced66ab5c9d261e6ad0c7d76fccd5a9f35ff7aaef953b65f57dfa9037bb62087
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.herbarium.combat_resolved
+  kind: narration
+  text: The inner workroom is quiet. The shutters, desk and gallery remain accessible, and the surviving evidence lies where the room left it.
+  context: Only actual herbarium combat resolution; no statement that every actor is dead, no healing/refill or re-fight offered. Bound-hero aftermath gets separate paragraph.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: a4741897e00b6016a7d6750cb4a0f30af17376523d0163adfef39bd5aa840626
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.herbarium.gallery
+  kind: narration
+  text: Two strips of handholds climb the gallery face, one beside each end of the workroom. The stone above is dry and ten feet high; the ceiling stands another ten feet above it. The desk and shutters can also be reached from the ground.
+  context: Declared gallery inspection/brief; exact geometry from C. No roof/ceiling occupancy or free Spider Climb movement promised.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: a897b9c1748120481ffe21b0ead95bc72062c5a989cebdbe366be9de3e7a89e9
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.cabinet.open
+  kind: narration
+  text: The cabinet stands open. Its shelves can be inspected, and any revealed contents remain subject to what you can actually carry.
+  context: Only container open; does not claim optional potion/equipment source still exists or automatically collect it.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 8ed505b178d5a7d4b4da4ad6f53b6c81a70177994d77dae97ed56b4798eaa6bc
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.glasshouse.unresolved
+  kind: narration
+  text: Beside a small ruined residence, broken glazing leans against the research beds. Broad alder roots hold the soil within low stone borders. At the dry path, a branch lifts and a voice speaks from the bark.
+  context: Unresolved glasshouse with an actual alive guardian available. No named guardian origin/Empire awakening claim; tree speech uses actual actor profile.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 7f6d731bb6649470f8325adaba083512606961163ed11c16f4a2ec81827440db
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.glasshouse.peaceful
+  kind: narration
+  text: The boundary is agreed. The stone passage lies open beside the residence remains and runs toward the cistern dwelling.
+  context: Only actual peaceful glasshouse resolution; preserve prior dead/unconscious/departed actors and never restore them for this line. No plural living-actor count.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: ec3616a2ac0e34dce39f6d65de8179af4607aa335702d2efa3fa84ac4a0b0229
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.glasshouse.combat_resolved
+  kind: narration
+  text: The guardians no longer bar the passage. Broken glass lies among the beds, and the small residence remains can be surveyed from the dry stones.
+  context: Actual glasshouse combat resolution. Does not claim all actors dead, plants healed or a fresh fight available.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 2d7eeaacd4892b192c8433671088ec6c5b4bc46241d2514743f2d85eff18a83d
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.cistern.dark
+  kind: narration
+  text: A doorway opens into the cistern dwelling. Beyond it, the room is dark. The niches and wall labels need a working light before they can be recorded.
+  context: Cistern dark variant. Does not reveal sample label contents, record source or controls through prose.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 60ddc11077119232252d6ededae11f7a6b53de02104c922dd5f015508edc2818
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.cistern.lit
+  kind: narration
+  text: Mineral stains mark the cistern wall. Labelled sample niches fill the opposite side of the room, with a writing shelf beneath them. A ground-level passage leads onward to the ruined cottage and its research court.
+  context: Cistern lit variant; source record requires actual100-round documentation. Painted liquid grants no swimming route or magic resource.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: b3e26f2a0e6f6e883bc038387a7001f9a8a3621756e0bdaa05e3087dda544225
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.court.unresolved
+  kind: narration
+  text: 'The ruined cottage opens onto a dry court. Roots lift the edges of an old test frame. Three ground-level controls are marked in order: feed vents, drain shutter, frame release. The guardians watch the path to them.'
+  context: Root court unresolved with actual alive guardians; visible manual sequence before fight/agreement, safety activates only by real inspection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 7c522c664c5b3f4e127fdfdbf3b15e8ddf3a51cd55959eac85a574f8bce4c19e
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.court.resolved
+  kind: narration
+  text: The test-frame controls are accessible from the dry court beside the cottage. Their marked order runs from the feed vents to the drain shutter, then to the frame release.
+  context: Court peaceful or combat resolved, before final isolation; no false alive/dead counts or automatic procedure completion.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 0391fde0ef3ad7a1f7b7f87173a69edcbbcdc530e39b29c4f098eea6f7741292
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.court.isolated
+  kind: narration
+  text: The feed vents are closed and the drain shutter stands open. Released from the old frame, the roots no longer press against its braces. The controls remain in their completed positions beside the cottage.
+  context: Only actual ordered isolation complete/experiment_isolated. No new damage reduction, spread deadline, loot or living actor revival.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 2852b143b38e8ee65d2bceb8a69d66b976643ec841ebbee51a5e750edfeedeba
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.annex.unresolved
+  kind: narration
+  text: The reserve path ends at an outdoor outlet beside a low retaining wall. The drainage shutter sits crooked in its guides. Alder roots crowd the far bank, and the guardians hold the approach.
+  context: Actual admitted annex entry with unresolved encounter; new unique actors/encounter. No prior map disclosure or replayed core fight.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5da455fb989a9d2e2ea644e97ad05e1d6d35e38f0af5c61562ce9c22fa54ee46
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.annex.resolved
+  kind: narration
+  text: The reserve outlet is accessible. Its shutter still needs a close inspection and a reset in the guides before the intervention can be reported.
+  context: Annex encounter peaceful/combat resolved, annex_inspected false. Scene900XP already claimed; text promises no second scene payment.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 97d02dae03b26c2c2dcd2439e74389e5cbc4af321fad22d18861450330950cc8
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.annex.inspected
+  kind: narration
+  text: The inspected shutter is ready to be reset in its existing guides. The dry stone approach gives access to the outlet.
+  context: Annex encounter resolved and annex_inspected true, annex_repaired false. Does not repeat the need for completed inspection or invent a missing material.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: b406709fd38511c824d1d9bc980576c1a451a2a81316655af25cf976e84f350a
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.annex.repaired
+  kind: narration
+  text: The shutter sits straight in its guides, and water passes through the reserve outlet. The path back to the eastern circuit remains open.
+  context: Only actual annex20-round inspection plus100-round repair; quest remains active until real gate report. No party refill or actor reset.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 7e6a987467abac4f0a52188d0e6d462bb183537bb738442a6bb98426387f28d1
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.web.retained
+  kind: narration
+  text: A binding web still holds a member of the party. The fight has ended, but the web remains. Break the web before the bound member can leave with the party.
+  context: Only actual retained monster web, not spell Web/Entangle. Destruction source-owned, no automatic release from spider death or arena cleanup; corpse binding also blocks departure.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 11007296431ffbdfbd4bd4fe023676773270fe62408adb7229270e80eeb6a2de
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.glasshouse.boundary.1
+  kind: dialogue
+  text: The beds are ours. You may use the stones. Keep your tools from the roots.
+  context: Unresolved glasshouse talk; explains actual peaceful boundary option without granting it by dialogue. Actual speaker actor.bmb.glass_tree_1 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 86a63579bc20c3d9c2e8e9c313ce1cf6f5809764185fd624ac1a665c761c7e5a
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.glass_tree_1
+  delivery:
+    intention: State the boundary and allow a voluntary agreement.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.glasshouse.boundary.2
+  kind: dialogue
+  text: Take the stone path. The planting ground stays with us.
+  context: Unresolved glasshouse talk; explains actual peaceful boundary option without granting it by dialogue. Actual speaker actor.bmb.glass_tree_2 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 723fbc6c547ebccb27be5a6b9cbff734283a41d59ade59cd8ba31cb4921caa4d
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.glass_tree_2
+  delivery:
+    intention: State the boundary and allow a voluntary agreement.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.glasshouse.agreed.1
+  kind: dialogue
+  text: Keep to the stones, and pass.
+  context: After actual glasshouse agreement/peaceful resolution and one900XP claim. Actual speaker actor.bmb.glass_tree_1 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 248d1170dd4342ff654190f85f1a5d83c76d38cc9e26157828414fd9b94f664c
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.glass_tree_1
+  delivery:
+    intention: Confirm the agreed passage without altering inventory or actor health.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.glasshouse.agreed.2
+  kind: dialogue
+  text: The stone passage is yours to use. Leave the beds undisturbed.
+  context: After actual glasshouse agreement/peaceful resolution and one900XP claim. Actual speaker actor.bmb.glass_tree_2 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: f8f46115a6937252eecdf9a18fbb25ec9c5814ec0526c9951a886c2c6ae8301a
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.glass_tree_2
+  delivery:
+    intention: Confirm the agreed passage without altering inventory or actor health.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.court.requirements.1
+  kind: dialogue
+  text: Read the method. Record the sample niches. Then we will permit work at the frame.
+  context: Unresolved court talk before method fact and samples_documented; knowledge requirements remain real backend gates, no speech-parsed success. Actual speaker actor.bmb.court_tree_1 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 24422f6d5e1ba7aa14a23ecaec46fbce507f1fd0298568f589c28dace7a33193
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.court_tree_1
+  delivery:
+    intention: Explain the existing peaceful-work requirements.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.court.requirements.2
+  kind: dialogue
+  text: Read the method and record the sample niches. Bring that knowledge before you touch the controls.
+  context: Unresolved court talk before method fact and samples_documented; knowledge requirements remain real backend gates, no speech-parsed success. Actual speaker actor.bmb.court_tree_2 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 4f499f5d9f206d2c6ba85de81770ba20be3e5682d7967a6b77f934afa7d171a7
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.court_tree_2
+  delivery:
+    intention: Explain the existing peaceful-work requirements.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.court.agreed.1
+  kind: dialogue
+  text: You know the method and have logged the niches. Close the feed vents. Open the drain shutter. Release the frame last.
+  context: Only actual court agreement after research_method plus samples_documented, then peaceful900XP once. Manual steps remain separate timed actions. Actual speaker actor.bmb.court_tree_1 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: a2d8374364b62cdb18783499269efe15fa5ce83e14fed5da02377a8c30fc40c5
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.court_tree_1
+  delivery:
+    intention: Permit the exact manual procedure without completing it by speech.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.court.agreed.2
+  kind: dialogue
+  text: 'Work in the marked order: feed vents closed, drain open, frame released. Keep the tools away from our roots.'
+  context: Only actual court agreement after research_method plus samples_documented, then peaceful900XP once. Manual steps remain separate timed actions. Actual speaker actor.bmb.court_tree_2 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 96621a53351ade4c2f886f4c14dd1c79d096f35d4e6e35e14916b41971580ac3
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.court_tree_2
+  delivery:
+    intention: Permit the exact manual procedure without completing it by speech.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.annex.boundary.1
+  kind: dialogue
+  text: Set the shutter in its guides. The outlet may be worked from the stones. Do not cut the roots.
+  context: Unresolved offered/admitted annex talk, actual new guardians; agreement has no new spell/ability-check/material requirement. Actual speaker actor.bmb.annex_tree_1 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 8fa6547ca310c4121dc6d64216ada99f8931c097a8ae062366e37ce7265c113b
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.annex_tree_1
+  delivery:
+    intention: State a local boundary for the separate intervention.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.annex.boundary.2
+  kind: dialogue
+  text: The shutter is crooked. Use the stone approach and leave our roots alone.
+  context: Unresolved offered/admitted annex talk, actual new guardians; agreement has no new spell/ability-check/material requirement. Actual speaker actor.bmb.annex_tree_2 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 69fd049de78961191e1d15dbb6cd20e7d24443ad84780572f1d1a0ccc63a68f4
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.annex_tree_2
+  delivery:
+    intention: State a local boundary for the separate intervention.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.annex.agreed.1
+  kind: dialogue
+  text: You may work at the outlet. Leave the planting bank as it stands.
+  context: Only after actual annex peaceful resolution and separate900XP scene claim; inspection/repair/report still required. Actual speaker actor.bmb.annex_tree_1 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: c3d98ea25735c32bfdbf66b4ec67edc10c306f2c3bf27525214e06294bd426c5
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.annex_tree_1
+  delivery:
+    intention: Allow the intervention without pretending it is already complete.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.annex.agreed.2
+  kind: dialogue
+  text: Take the stone approach. Reset the shutter, then go.
+  context: Only after actual annex peaceful resolution and separate900XP scene claim; inspection/repair/report still required. Actual speaker actor.bmb.annex_tree_2 must be alive; no proxy or resurrection.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 4319550ba31e4f7912cd42837fc6092841a8f3cff9024d83838a60c48cf3f1d6
+    record: docs/writing/blackmarsh-botanical.md
+  speaker: actor.bmb.annex_tree_2
+  delivery:
+    intention: Allow the intervention without pretending it is already complete.
+    emotion: neutral
+    intensity: restrained
+    direction: Speak the practical meaning clearly; do not turn a boundary or price into a threat.
+    addressee: party
+- id: bmb.document.ledger.title
+  kind: label
+  text: Research ledger
+  context: Reliable herbarium document title; availability follows actual source ownership/light.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 9aa914ec1c454835bec7e117094722dd4c5020d199dd0aa58a0faadba4d879b0
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.document.sample_record.title
+  kind: label
+  text: Sample niche record
+  context: Actual documented source title; no live specimen/ingredient grant.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: bb62e09e9cd1e24e27199a1e016f9681cb8732415927caedcc6b5adc1cacec5b
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.document.boundary.title
+  kind: label
+  text: Marked control sequence
+  context: Root-court visible procedure document after actual inspection; does not learn research_method by this text alone.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: a827abd2d1bd9668d6cda51c620cd4679bfa2eb694badd9922fa2a3b5b259972
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.document.ledger
+  kind: document
+  text: 'The ledger groups the work by bed and sample niche. Its final procedure reads: close the feed vents, open the drain shutter, then release the test frame. The margin warns against cutting roots while the frame remains loaded.'
+  context: Visible ledger document only through actual availability/read action or carried source. Explicit read action learns research_method; plain document rendering does not. Authored method addition, not a quote from0814. No annex clue, hazard or harvesting rule.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 304611cbf9b342f659262fe56b08a06886023e45e2935acda62832fa29e12bb1
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.document.sample_record
+  kind: document
+  text: The record lists the niche labels and their positions beside the cistern. Mineral traces and root growth are noted separately. No entry identifies a usable medicine or instructions for preparing one.
+  context: Only actual sample_record source after100-round documentation; written record, not physical harvested samples or a potion recipe. No automatic research-method fact.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 6e5eaa44e946526d50aeb38576c28ad7b96ad37c770f722f6563b5c62848d869
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.document.boundary
+  kind: document
+  text: 'FEED VENTS: close. DRAIN SHUTTER: open. TEST FRAME: release last. Work from the dry court. The three controls are marked to match this order.'
+  context: Procedure displayed only after actual root controls inspection; manual30/30/40-round actions remain real ordered operations. Text does not complete them.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: c9a8e230e2a89a292a2a8682570b0e227b1323f228d710ac3c8b1134a2f23303
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.accept
+  kind: label
+  text: Accept the survey commission
+  context: Offered survey; actual active/admitted transition together.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 9e23cdbe1a1760ef5f91d69788599cf0ebfa48ffcf0ca9a6f893532370c434a3
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.refuse
+  kind: label
+  text: Decline for now
+  context: Offered survey; acknowledgment only, offered retained.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: abba3de489beba4671b2f323ab08ba28c4af1db3540d5b8d6ab78d64cd24e0be
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.leave_dialogue
+  kind: label
+  text: Leave the conversation
+  context: Actual navigation only; no quest abandonment/payment.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: cb4ab08dfe8664c3da89784b5374c8a1890511486f0ef5ba649c14d028c2b0dd
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.report.full
+  kind: label
+  text: Submit the full four-dwelling plan
+  context: Active survey plus exactly four observations; full settlement only.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 70765823a570ca07f03452595ee603850fa3efd7521c461111219319ef47d9a1
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.report.partial
+  kind: label
+  text: Settle a partial survey
+  context: Active survey plus one to three observations; confirmation previews permanent partial.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: ffa87d903a3e78a067d1430c326f63a64c64ec311771ba313bf862fb053f55f2
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.report.abandon
+  kind: label
+  text: Close the survey without payment
+  context: Active survey plus zero observations; confirmed abandoned variant.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5be19eb29a052d75f41b138059132aafb6117fbe7e79a4b3d5807100b078e3e8
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.ledger.deliver
+  kind: label
+  text: Hand over the research ledger
+  context: Actual carried reliable ledger source at gate; consumed once for delivery.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 78ac81727c52a32d14d800f1ea2ff942ea8ef53b4c4f2097c004be82aa334ab8
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.samples.deliver
+  kind: label
+  text: Hand over the sample record
+  context: Actual carried sample_record source at gate; consumed once for delivery.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5c45093a3dd880fbbe9731aa23e44174a7b246f34479b11c9151990525e37930
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.safety.report
+  kind: label
+  text: Report completed containment work
+  context: All actual ordered isolation stages; independent safety claim.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 770dae4ed37db024fb0452f811e933430994dec90b0e6e6b2f3e9c2a0741a66e
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.span.scout
+  kind: label
+  text: Scout the far bank and return (2 minutes)
+  context: Temporary selected-hero out-and-back20 rounds, legal printed Long Jump distance; no party split/whole-party unlock.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5ce531647df3ed91671be667f2025398a249b1ee090cb38e332119bebf6facb7
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.span.repair
+  kind: label
+  text: Secure the west span (10 minutes)
+  context: Prepared revision, personal Rope+two spikes+held blunt object; real DC10 Sleight of Hand and100rounds.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 4f3cc74db7f60bb78e1652be563c2efed88e84c07cbfbb414db153b2158ef55a
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.span.prepare
+  kind: label
+  text: Inspect and retension the anchors (10 minutes)
+  context: Only failed unrepaired revision; actual100rounds/revision increment, no payment/material reset.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 70bb059df81ac771a6248f9ce133058432d0f608d41814e4ceedd85657c5502b
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.detour.survey
+  kind: label
+  text: Survey the dry eastern circuit (10 minutes)
+  context: Actual100rounds/east_plan/safe_access; shares2400XP claim with repair.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5c39a1f6cbbcf8b440c262df13bae0192114fd0084f0d0854badc6fa424d9c7c
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.herbarium.isolate
+  kind: label
+  text: Brace the workroom shutters (2 minutes)
+  context: Unalerted unresolved spiders, actual selected DC14 Dexterity(Stealth),20rounds; confirmed failure starts real same fight.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: ff4174a127c8cc9820c641c0aaddecfd461f83a7f00026fafa3d2d06f444496a
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.herbarium.attack
+  kind: label
+  text: Engage the herbarium spiders
+  context: Unresolved actual encounter; normal deployment/Initiative, no repeated fight after resolution.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 8ddfa8bcd7b2db546b4373359a9eb5d86adbeb4f4487ccdb14faa17362fd8bd8
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.ledger.read
+  kind: label
+  text: Read the research method (1 minute)
+  context: Actual10rounds/research_method with sufficient owned light; only while reliable room/carried source allows.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 65d9d35527fc1dbe1e4868bcd4c6ce14fe303fc0f23f8b8759c5693913019eaf
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.ledger.take
+  kind: label
+  text: Take the research ledger
+  context: Actual source transfer/capacity/weight; first pickup activates delivery quest, no read-method grant.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 4986f2bc351e14f91675394bbaa4a14f2cacdd4925fdcb4140bcd43061072a03
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.key.take
+  kind: label
+  text: Take the cabinet key
+  context: Actual0.1lb reliable personal source/capacity; key retained when used.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 3c9930b81b86b0f2f4cf06ec303a2a587f3a867490d1367307b6a31a0b84acb4
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.cabinet.inspect
+  kind: label
+  text: Inspect the cabinet
+  context: First eligible lit DC14 cache inspection; actual source/revealed-result policy, no reroll.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: ef60cdf564f11d246a486b9f45debddbf02a621ee210f44277146d467e266188
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.cabinet.unlock
+  kind: label
+  text: Unlock the cabinet with its key (1 minute)
+  context: Actual carried key,10rounds owned light; key retained, no noise/check.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 2c2dc6604d097b36649d6826f33b9ac2311d841c42292d3a280cdd54a89da8dc
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.cabinet.attack
+  kind: label
+  text: Strike the locked cabinet
+  context: Actual shared Attack action/remaining-strike budget, AC15/HP10 object, noise after completed round; no instant break.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 79f79403eaf0189f6860f870ef4f8f25b9f6a145fb1cae73df261127b8e9bf3e
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.cabinet.potions
+  kind: label
+  text: Take the two healing potions
+  context: Actual optional atomic group/capacity after open; no entry refill.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: a331f1d74ebd8c0599b18100f5b005536d10855d3d4de2fa72f286908efd8f02
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.cabinet.equipment
+  kind: label
+  text: Take the revealed useful equipment
+  context: Actual once-only supported missing-useful choice source/capacity; separate from potion group.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 6122ba7e6dc974cca75f44582057ea59603d57048ee18410f4a4a38f46278e5a
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.glasshouse.inspect
+  kind: label
+  text: Inspect the planted boundary (1 minute)
+  context: Actual10rounds; no peaceful resolution automatically.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: b91727fc1888aae68aac496a3014ee9e2919831e166c57620797402ec5f43667
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.glasshouse.agree
+  kind: label
+  text: Agree to keep to the stone path (2 minutes)
+  context: Actual20rounds/no check/no required spell; peaceful900 same claim as combat.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: c07dae1b3c9b6e379151ead9ebc758628e0b22d76b35cd74fec5cd50f224f5b8
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.glasshouse.attack
+  kind: label
+  text: Attack the glasshouse guardians
+  context: Actual unresolved two-tree encounter, persistent actor outcomes.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 63d16f13224c8760829f9d4502919b47408700048bf89f8050b4e84a289ffffe
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.samples.record
+  kind: label
+  text: Record the sample niches (10 minutes)
+  context: Actual100rounds/samples_documented and reliable sample_record reveal; sufficient owned light.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 06b22f05e28be3f5abdf60f5677d8c9f567a41045c1521b58f5c21f8170a74b8
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.samples.take
+  kind: label
+  text: Take the written sample record
+  context: Actual source transfer/capacity; activates quest on first pickup, no plants/ingredients taken.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: c95930b4aaab537650ddd7160e29891b0559c50602d4514b68ab1dfc8d845276
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.court.inspect
+  kind: label
+  text: Inspect the frame controls (1 minute)
+  context: Actual10rounds, safety quest activation; controls visible before agreement/combat.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 1ddd201384e069bbb13bcf164297fe5f58a7ef4a49fc626f26803380f6619e98
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.court.agree
+  kind: label
+  text: Present the method and recorded niches (2 minutes)
+  context: Actual research_method plus samples_documented;20rounds peaceful900, no carried-record prerequisite if records already delivered.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 7d043799a9c87bfe569b76fc37221ccd1b690d9fc78b11696c1ffc49a10f16d1
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.court.attack
+  kind: label
+  text: Attack the court guardians
+  context: Actual unresolved core encounter; same900 event as agreement.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 9414428a776a5c0b2d0730dada925c8bcb83edd31632c6587c63e187906b30d2
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.vents.close
+  kind: label
+  text: Close the feed vents (3 minutes)
+  context: Actual30rounds first ordered isolation flag after court resolution.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 44e67190a73f8ae1485fff6ae98b38cab10a6bbce2725984099b16c2155c8222
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.drain.open
+  kind: label
+  text: Open the drain shutter (3 minutes)
+  context: Actual30rounds, only after vents_closed.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 1037365f6ef11927d5056645baea74fb139968293147fb46d75db30ae8c07807
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.frame.release
+  kind: label
+  text: Release the test frame (4 minutes)
+  context: Actual40rounds after vents/drain; experiment_isolated, no immediate safety-report claim.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: a29d696ba821396f1e41359157a93db150467ac0fa43bca9ff13ca6babf2f6c8
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.annex.accept
+  kind: label
+  text: Accept the reserve intervention
+  context: Actually offered after full survey plus confirmed accepted L5; active/admitted/revealroute.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 10de53499ad04ddaa51bc562371b9ab9665840711a3d95f02134164d8c47cb45
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.annex.defer
+  kind: label
+  text: Leave the reserve offer open
+  context: Offered stays offered; no payment/admission.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 1c93d30c06804d3d87012fd5a7c0b239a3f8579549d9eda25b0a4b596942a678
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.annex.decline
+  kind: label
+  text: Decline the reserve commission permanently
+  context: Confirmed offered→declined terminal; core preserved.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: c63419f5a3be04e1f4b314653d5bfbd834d245643f92569296a5ea834c0d38c1
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.annex.agree
+  kind: label
+  text: Agree to work from the reserve stones (2 minutes)
+  context: Actual optional20round tree agreement/no new spell/tool gate; separate900XP claim.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: deb06238a63a1afc17ddad4289e6c646964520eb18d43c360436f36902578d70
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.annex.attack
+  kind: label
+  text: Attack the reserve guardians
+  context: Distinct once-only two-tree encounter; no core actor replay.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 4b36d208dba0b589712bddabecc18c1d6a1c539b20f8c33f12591db1171d3b74
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.annex.inspect
+  kind: label
+  text: Inspect the reserve outlet (2 minutes)
+  context: Actual20rounds after annex scene resolution; annex_inspected flag, no XP.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 8fbfe201502be98973a8ad0c7bf75734497d2860541971905de2f08207e9a567
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.annex.repair
+  kind: label
+  text: Reset the outlet shutter (10 minutes)
+  context: Actual100rounds after inspection/resolution; annex_repaired, no supplies invented.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 4ca0a045fffc7f6ff37477149978eef5dec9fe6f923663080b5ac7f0a5c2127e
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.annex.report
+  kind: label
+  text: Report the completed reserve intervention
+  context: Actual gate report after scene+inspection+repair; zeroXP/40gp claim once.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 62480e8433766ba0d8e762153bc13e5a8542628a4227b882da3198da9d919bee
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.web.attack
+  kind: label
+  text: Attack the binding web
+  context: Actual reachable live monster-web object; shared Attack/Magic legality, Restrained permits own attack at Disadvantage.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: ad424af90769285be6ad60cecbeef151d5649aeb1c001c8e8ea60075e21b5efe
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.web.approach
+  kind: label
+  text: Approach the binding web
+  context: Actual eligible free-hero path from retained origin; source movement/time, no bound-hero teleport.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 9cdcceb0b396ca657c7df2c6acc4501756e772a9b07172a3c21f2dd53a3bd5cb
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.rest.short
+  kind: label
+  text: Take a Short Rest at the apron (1 hour)
+  context: Actual600rounds/Hit Dice/Arcane Recovery; no Long Rest/refill on entry and no live-bound or pending-action state.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: b6df979ca80e312d9ab2967be46f48e6f5f2f15761c59414d58a923a5c76b34e
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.supply.rope
+  kind: label
+  text: Buy rope for this hero (1 gold)
+  context: Actual new personal supply consumer,1gp/5lb/capacity and gp charged atomically; no free or shared abstract Rope.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 49987c794df2d0fd2d2d0eb026280220605cf9ab83d8ffafe10666d432ea5fd7
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.chart.herbarium
+  kind: label
+  text: Mark this dwelling on the plan (1 minute)
+  context: First actual observation.bmb.herbarium,10rounds, light/eligible witness and guarded-scene resolution where required; terminal partial survey does not hide charting.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 9ef9e6aa84707a246494d4f3a4fb88a4c27fb293ae1a8a1864f67ca6e5f9cded
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.chart.glasshouse
+  kind: label
+  text: Mark this dwelling on the plan (1 minute)
+  context: First actual observation.bmb.glasshouse,10rounds, light/eligible witness and guarded-scene resolution where required; terminal partial survey does not hide charting.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 572ae2685e3733488a262b8a19a29d23814db3dbec3080e733ec3f6d79852440
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.chart.cistern
+  kind: label
+  text: Mark this dwelling on the plan (1 minute)
+  context: First actual observation.bmb.cistern,10rounds, light/eligible witness and guarded-scene resolution where required; terminal partial survey does not hide charting.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 9275e2aee8d49f0b9237c54bc3a788c446b83e66385df6ed7ff80abb3280ab48
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.choice.chart.court
+  kind: label
+  text: Mark this dwelling on the plan (1 minute)
+  context: First actual observation.bmb.court,10rounds, light/eligible witness and guarded-scene resolution where required; terminal partial survey does not hide charting.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 61bb03b932124ed187afb805fa100ca9196c705c7a6b6f36a2cfe4921a6b84dc
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.confirmation.report.partial
+  kind: message
+  text: This pays forty gold and closes the survey account as partial. Later visits will not earn the full-survey balance. Records and containment work keep their own claims.
+  context: Before terminal partial settlement, one to three observations; no XP top-up/reopening.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 1f7a07b2a04b41dfbc37745a77fc75eafafa989d42afb86359c3bc469b8b56ae
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.confirmation.report.abandon
+  kind: message
+  text: Close the survey without payment. Later visits will not reopen it; independent records and containment work remain available.
+  context: Before zero-observation abandonment; no admission withdrawal.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5b476c8971f9d8dcf247a8644799afa4c2bd9c8b978f603be758d8594881b337
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.confirmation.herbarium.risk
+  kind: message
+  text: Failure will alert the spiders and start their encounter. Confirm before attempting the shutters.
+  context: Before real single DC14 stealth attempt,20rounds; no combat prior to explicit risk choice.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: b5acac80a1c1d29091d5a6dc160dac82a72d695bfa6b0c1991f5e7906878628c
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.confirmation.cabinet.noise
+  kind: message
+  text: Striking the cabinet uses your Attack action and makes noise. If the spider encounter remains unresolved, it will start when that action is finished.
+  context: Actual shared Attack round/remaining strikes and live unresolved encounter; no resolved-fight replay.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 10d2c3d25eed21f9fe8fb8c2b086a064ac6c85c09781d3e8a751f8a9473e8bda
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.confirmation.annex.decline
+  kind: message
+  text: This closes the reserve commission permanently. Your earlier survey, access and payments remain.
+  context: Before offered annex→declined; defer is distinct.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 6b62138f3ae043e906a8b5c4e83457b38f143f13381fca08f1587027f41a8a7c
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.span.scouted
+  kind: message
+  text: The far-bank support is recorded. The scout returns; the party has not crossed the broken span.
+  context: After actual temporary20-round legal scout; west_support fact only, no interior visit/XP/whole-party route.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 9f5c54456827b06bf4ba547e6f714dce9e736e82af8b2039522fbd35d93ccad2
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.span.success
+  kind: message
+  text: The knot holds and the spikes are set. The west span is usable. Two owned spikes are spent; the rope remains with its owner.
+  context: After actual successful100-round repair and2400XP shared claim, if not already paid via detour. No double payment implied.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 052f447c84b9ef2ac1180101d52399ef83c24bfadaa997cf0389310e1ade4af4
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.span.failure
+  kind: message
+  text: The knot pulls loose under load. No supplies are spent. Inspect and retension the anchors before another attempt.
+  context: Actual failed prepared revision/DC10 knot;100rounds/roll retained, needs_preparation.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 94e2ef493bbf7cb898fe341852632adb7df9830bc95fa928adf36fc140da6321
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.span.prepared
+  kind: message
+  text: The anchors have been inspected and retensioned. A new repair attempt is ready.
+  context: Only actual100-round re-preparation and revision increment; no free reroll or new claim.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 64b4360a4b760e1059fb1f396cf9c7c600d7d86a90b82f709b6e277db8ead6b4
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.detour.surveyed
+  kind: message
+  text: The dry eastern circuit is recorded. It provides a dependable route around the broken span.
+  context: Actual100-round survey/east_plan/safe_access; repaired bridge remains independent typed state.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 936171a2392f407855684921fd6fa394b8bf8e79b144190e825410a84398ca2d
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.herbarium.isolated
+  kind: message
+  text: The shutters are braced. The workroom remains occupied, but its spiders no longer obstruct the outer room.
+  context: Actual successful stealth isolation/peaceful400; actors not killed/looted/respawned.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 2449aa63305a850e6294a09ab4fdfafdfb1fbe378e896e682031096b6c4c3a0d
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.herbarium.alerted
+  kind: message
+  text: The shutters scrape against the frame. The workroom is alerted; the spider encounter begins.
+  context: Actual confirmed stealth failure and live encounter start, no peaceful payout.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5c009402e8fd6233e61e72bf5ed88e6a3d7225e835048df33f172e27df554708
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.method.read
+  kind: message
+  text: 'The research method is recorded: feed vents closed, drain shutter open, test frame released last.'
+  context: Only actual10-round read learns research_method; taking/rendering ledger alone does not.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 57e10c8f32d6056ff0a50e59a4eeb46ebc63fdab63a57c11d5fe06fe38d2f712
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.samples.recorded
+  kind: message
+  text: The niche labels and positions are recorded. The written sample record is ready to carry.
+  context: Only actual100-round documentation with owned light; source/capacity still required for pickup.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 58bfe7d6ca6165186990695c9f3342b4b8d5438b4ad7220b894134df6d95522c
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.vents.closed
+  kind: message
+  text: The feed vents are closed.
+  context: Only actual first30-round isolation step.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 465f32319e7976a752b01c5ff35efc83216fec21050e895d55a818643466f866
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.drain.open
+  kind: message
+  text: The drain shutter is open.
+  context: Only actual second30-round isolation step after vents.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 97e31cb96fec5445b6419fa4e5e5237e25ea0275d3ba624e7143f6dba8f414f7
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.frame.released
+  kind: message
+  text: The test frame is released. The isolation work can now be reported to Ilvaren.
+  context: Only actual final40-round stage/experiment_isolated; no immediate2800XP/80gp before report.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 655a182cef666afd5e94a96d720e6195897e77d7b345437a09c03e3f59e08e6d
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.annex.inspected
+  kind: message
+  text: The outlet has been inspected. The shutter can be reset in its existing guides.
+  context: Actual20round inspection after scene resolution; no material/key grant.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 673f4ba426bbfaff1d15ac5eb244f97d57168b269ae400e0a40beecaa2881bd7
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.annex.repaired
+  kind: message
+  text: The reserve outlet is reset. Return to Ilvaren to report this intervention.
+  context: Actual100round repair after inspection; scene900XP not repeated, report still needed.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 13d7d810afb99ba7a0359706b4ea5fe8d0427eedb0962ee2cdb863cb3834f24e
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.web.destroyed
+  kind: message
+  text: The binding web is destroyed.
+  context: After real HP0/source destruction; another web/Entangle/grapple may remain and must not be removed by this message.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 45360157ec0c1fa4491c0b5ac7cfc04a97cb027738072cb187f89de639b71491
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.web.departure_blocked
+  kind: message
+  text: A binding web must be destroyed before the party can leave with the bound member or body.
+  context: Actual retained monster web; no generic timer/free-all cleanup/companion abandonment.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 8351da6593d180332f634ecac04b1e3bb91af2790378618b2538b05d2576bb14
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.isolation.order
+  kind: message
+  text: 'Use the marked controls in order: feed vents, drain shutter, then test frame.'
+  context: Rejected out-of-order/repeated action; no RNG/time/spend or invented toxic penalty.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 18d6dbcf55d386ef3de92a9aa3a20dc494ef53bca43c2ccdad88d2f41cd8d78c
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.light.required
+  kind: message
+  text: Keep a carried light burning for the whole task before attempting it.
+  context: Rejected authored timed interior action when actual eligible owned-light duration insufficient; no resource consumption.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5e873ceab49461c1384e4656b12b2eedaf0596355c4a918f5af11c871737f2be
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.repair.supplies
+  kind: message
+  text: The selected hero needs owned rope, two iron spikes and a held blunt object for this repair.
+  context: Rejected missing/stale personal supplies/tool/capacity; does not grant/consume supplies.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: e081d491ecae30f5e9921313cd37ec26dca02f1734db81495f4cbe90acd1ecf8
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.message.annex.level_pending
+  kind: message
+  text: The reserve offer is not ready until every eligible party member has confirmed level five.
+  context: Authoring reference for actual G0 advancement cap/level/records gate, not XP6500 alone or an unimplemented generic frontend message consumer.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 8c5f64a5ce36d0ac726f95734dcecd2f441e25fdc3d620c3f987d012343b2c1d
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.ending.full
+  kind: ending
+  text: Ilvaren files the four-dwelling plan with the gate records. The survey account is settled in full. Any records or containment work still outstanding remain separate work, and the paths you have opened remain available.
+  context: Actual full survey only; no automatic full-route15000/confirmedL5/safety/annex claim.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 85a36269cbbd694e2e8a2966433184cb4e0b33f889ad0173a2c163db10c8a797
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.ending.partial
+  kind: ending
+  text: Ilvaren files the partial plan and closes its survey account. Unmarked dwellings remain beyond the marsh road. You may return, deliver records and finish other work, but this survey will receive no later balance.
+  context: Actual partial terminal; no lower XP route guaranteedL5, no top-up or admission withdrawal.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 9c479c566353826218eed15cf3273936c87aa373ae38c5b3d9981c76c2d50182
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.ending.abandoned
+  kind: ending
+  text: The unmarked survey is closed without payment. The dwellings remain accessible under the earlier admission, and any independent records or containment work retain their own accounts.
+  context: Actual zero-observation abandonment after acceptance; offered refusal is different.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: d1e63d70f3e1e90791174cbf977f42cde28de366416d57a8c4648b5223d47f4e
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.ending.withdrawal
+  kind: ending
+  text: The party returns along the known route. The survey and other active commissions remain as you left them; completed work, spent supplies and the passage of time are not undone.
+  context: Actual safe summarized return to gate, not tactical escape/surrender or a terminal ending; actual inventory/source ownership remains backend authority.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 679211dd493244914b721eb3899998ffabdac7eba16e700478f9fca08f5cf7a9
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.ending.loss
+  kind: ending
+  text: The expedition has ended in defeat. The recorded outcome and spent resources remain. Recovery and earlier named saves follow the campaign controls; the failed encounter grants no victory or completion payment.
+  context: Only real defeated campaign state; no rescue/revival/refill, tactical flee or reward claim invented. Explicit existing recovery policy may restore its prior checkpoint, not an automatic rewind from this text.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: c532d56f11d2fd781a210dbb89c00a7dc045dc2f5a8f8458a0f23e8ba9a0f403
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.ending.annex
+  kind: ending
+  text: Ilvaren closes the reserve commission after receiving the completed intervention report. The outlet is restored, and the earlier survey and encounters keep their recorded outcomes.
+  context: Actual annex resolved/report0XP40gp; optional900scene XP not repeated, dead core actors not replayed.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 8385873372c048e95474217700756c13bc9949f3ad0ff1e5ccb0371b679f9130
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.town_apron.out
+  kind: label
+  text: Follow the marsh road to the raised apron (3 hours)
+  context: Forward label for actual route.bmb.town_apron; exact bidirectional cost/gate from C, backend advances fuel/effects/clock once.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: bba79803faadfbffe2303a00f0716539c388473f11e1d754940b6a62f0a5deaa
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.apron_fork.out
+  kind: label
+  text: Take the stone path to the fork (5 minutes)
+  context: Forward label for actual route.bmb.apron_fork; exact bidirectional cost/gate from C, backend advances fuel/effects/clock once.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5cd786166468a133595acc7af383739fb01c32776e5fea0c670bf834a1b25c13
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.fork_herbarium.out
+  kind: label
+  text: Go to the herbarium house (2 minutes)
+  context: Forward label for actual route.bmb.fork_herbarium; exact bidirectional cost/gate from C, backend advances fuel/effects/clock once.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: cda7c5f1f96bb91d44fa4f841f13182467b479d5423b3507d87087f48409eb98
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.west_span.out
+  kind: label
+  text: Use the repaired west span (2 minutes)
+  context: Forward label for actual route.bmb.west_span; exact bidirectional cost/gate from C, backend advances fuel/effects/clock once.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 95ea0d3397d7fb9df90bb03fd259bbc81a1d3a7413ce7c220e06596272188124
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.fork_east.out
+  kind: label
+  text: Follow the dry eastern circuit (20 minutes)
+  context: Forward label for actual route.bmb.fork_east; exact bidirectional cost/gate from C, backend advances fuel/effects/clock once.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: e65548db7411baa8413e50158f239e3a3c2186fa8f88a5a5d7955ec245bfe102
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.east_glasshouse.out
+  kind: label
+  text: Go to the glasshouse residence and plot (3 minutes)
+  context: Forward label for actual route.bmb.east_glasshouse; exact bidirectional cost/gate from C, backend advances fuel/effects/clock once.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: f2b0791733c6be673bccc3ba2ba6a6ca148a356cf77a76bd28b0e2dc5c540192
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.glasshouse_cistern.out
+  kind: label
+  text: Go to the cistern dwelling (3 minutes)
+  context: Forward label for actual route.bmb.glasshouse_cistern; exact bidirectional cost/gate from C, backend advances fuel/effects/clock once.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 150ca63357724fecee7cb988730334cdff7820ab50e6e5a9a2ec4d3a4241464b
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.cistern_court.out
+  kind: label
+  text: Go to the ruined cottage and root court (2 minutes)
+  context: Forward label for actual route.bmb.cistern_court; exact bidirectional cost/gate from C, backend advances fuel/effects/clock once.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: d56f56761d7e0a5cdca271e46b97c3013b6785b5ad1b7fe3fd5f33c42ff51cfd
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.court_east.out
+  kind: label
+  text: Return to the eastern circuit (8 minutes)
+  context: Forward label for actual route.bmb.court_east; exact bidirectional cost/gate from C, backend advances fuel/effects/clock once.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: d83be4b0b9d46fbaec1c89cac1245ed04a51d80c981d7fdd2bdfa28e3d7ceccb
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.east_annex.out
+  kind: label
+  text: Go to the reserve outlet (3 minutes)
+  context: Forward label for actual route.bmb.east_annex; exact bidirectional cost/gate from C, backend advances fuel/effects/clock once.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 6a0409756a564c31f107c51aa25607d166f8ea4221f8b4edd6731ed6dbb84272
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.town_apron.back
+  kind: label
+  text: Return to Ilvaren at the castle gate (3 hours)
+  context: Reverse label for actual route.bmb.town_apron; same exact gate/cost, returns do not require victory or an active quest except physical/admission conditions from C.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 110cfd9823f862d1a1778a16abf632d49b74b64745402171b5639d2500f27060
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.apron_fork.back
+  kind: label
+  text: Return to the raised apron (5 minutes)
+  context: Reverse label for actual route.bmb.apron_fork; same exact gate/cost, returns do not require victory or an active quest except physical/admission conditions from C.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: c775ba98f4914b078fc00ae98b5d52f0d3932ec0b9f85f66d3f2a7a562092f55
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.fork_herbarium.back
+  kind: label
+  text: Return from the herbarium to the fork (2 minutes)
+  context: Reverse label for actual route.bmb.fork_herbarium; same exact gate/cost, returns do not require victory or an active quest except physical/admission conditions from C.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: b55ab6d1666668469a28b03ada97bf069e17df5127ef48c38e10203df9a92403
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.west_span.back
+  kind: label
+  text: Return across the repaired west span (2 minutes)
+  context: Reverse label for actual route.bmb.west_span; same exact gate/cost, returns do not require victory or an active quest except physical/admission conditions from C.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: e0fc88c3449d7ab1777e44fddc233da1f2aa72552d5905fd6383639207d2a461
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.fork_east.back
+  kind: label
+  text: Return along the eastern circuit to the fork (20 minutes)
+  context: Reverse label for actual route.bmb.fork_east; same exact gate/cost, returns do not require victory or an active quest except physical/admission conditions from C.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: feca4f7e7591fb68f6dc853259d17c1f6e13a2bf264e07fd4a9c15408e69d8ab
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.east_glasshouse.back
+  kind: label
+  text: Return from the glasshouse plot to the eastern walk (3 minutes)
+  context: Reverse label for actual route.bmb.east_glasshouse; same exact gate/cost, returns do not require victory or an active quest except physical/admission conditions from C.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 3b8bdea80ca3fff2487ada7d4e4d57d14ab3e8d861adada9ab530dd66e0a1c2c
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.glasshouse_cistern.back
+  kind: label
+  text: Return from the cistern to the glasshouse plot (3 minutes)
+  context: Reverse label for actual route.bmb.glasshouse_cistern; same exact gate/cost, returns do not require victory or an active quest except physical/admission conditions from C.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 538189f0aebad3d4eb0d2ef38ee25961d0bef93760cac3d5759a5db920adb297
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.cistern_court.back
+  kind: label
+  text: Return from the court to the cistern dwelling (2 minutes)
+  context: Reverse label for actual route.bmb.cistern_court; same exact gate/cost, returns do not require victory or an active quest except physical/admission conditions from C.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 666a82b15886b7469beedc9575bd25d4907d036b9b03bf324bbc4e44b1e7cf21
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.court_east.back
+  kind: label
+  text: Go from the eastern walk to the root court (8 minutes)
+  context: Reverse label for actual route.bmb.court_east; same exact gate/cost, returns do not require victory or an active quest except physical/admission conditions from C.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: cba7300430aaab7bc6c5159a3358e214c22f664252c878883ec6c965050fee59
+    record: docs/writing/blackmarsh-botanical.md
+- id: bmb.route.east_annex.back
+  kind: label
+  text: Return from the reserve to the eastern walk (3 minutes)
+  context: Reverse label for actual route.bmb.east_annex; same exact gate/cost, returns do not require victory or an active quest except physical/admission conditions from C.
+  source: BM25b BOTANICAL_DESIGN.md, task a262def7e30a697924db7b0aee961dfb58e1fa76; reviewed BM25c bm25c-g1-v1 BOTANICAL_CONTRACTS.md; authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 1d3da4074058489b76c642386808cda491c893bb41046ad9bef62ea22e63375d
+    record: docs/writing/blackmarsh-botanical.md

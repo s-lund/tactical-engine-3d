@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "id": "blackmarsh-candidate-contract-v3",
+  "frozen_at": "2026-09-27T14:38:11.127625+00:00",
+  "scope": "Versioned v3 schema, validation, composition and runtime; original v1/v2 files preserved.",
+  "files": [
+    {
+      "path": "docs/adventure-candidates/v3.schema.json",
+      "sha256_lf": "2a6d144264c6a25d5edf7c76d99e43f01c91bfdcf277212c5bcd7b93b17c3fc5"
+    },
+    {
+      "path": "docs/adventure-candidates-v3.md",
+      "sha256_lf": "0d614dc49c370dcc637514ef6060b68c94b5afbd6b09c001e6f1bfb6d81b21fb"
+    },
+    {
+      "path": "docs/adventure-candidates/authoring-guide-v2.md",
+      "sha256_lf": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b"
+    },
+    {
+      "path": "docs/adventure-candidates/authoring-guide-v3.md",
+      "sha256_lf": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06"
+    },
+    {
+      "path": "docs/adventure-candidates/authoring-guide-v4.md",
+      "sha256_lf": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/opening-extension-surface.json",
+      "sha256_lf": "b7f81b84e817760a457759a4e2ac6425262d7a05c4ae2071f9562a97785b28e3"
+    },
+    {
+      "path": "docs/adventure-candidates/v2.schema.json",
+      "sha256_lf": "1933780cf63bcfaf9b0fd0d3cf2f89aa84898ce27cc9f543f5a253f101f60099"
+    },
+    {
+      "path": "docs/adventure-candidates-v2.md",
+      "sha256_lf": "0ae0b1080e7c072bc749e98f1bded94b356bfa66a7291b2264d137e41203539a"
+    },
+    {
+      "path": "engine-backend/adventure/candidate.py",
+      "sha256_lf": "0a669b95c0b5c43859a0b515cd88289a32e4b93d3818e97b1554f7ca26b88caa"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_validation.py",
+      "sha256_lf": "0bb4d3725bb8b970336cb0a9350cc0bec939c61de613f26827aad771b80ab705"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v2.py",
+      "sha256_lf": "d4c80bfd47807ce499ccf5cef7502af8b66b4edaa81bc8b6f05c86439c186ec0"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v2_validation.py",
+      "sha256_lf": "6a842a429f1e79261254b3876d4fde46a5ea70ff9d64aa7a3b3ca27d679b3569"
+    },
+    {
+      "path": "engine-backend/adventure/composition.py",
+      "sha256_lf": "e8406362d1686e0c74848e5c35be5be67657917482a82f98e01daa5455b8731a"
+    },
+    {
+      "path": "engine-backend/adventure/loader.py",
+      "sha256_lf": "8e4ce7a21a7b713255bc46b3342442e5cce04b61fd573f60f4bd4a7a49e5d3f9"
+    },
+    {
+      "path": "engine-backend/adventure/text_assets.py",
+      "sha256_lf": "ad9d55385ae4edd93e2032a51876b0aded5a3a8950ce4b6ae32d3d0b210d1463"
+    },
+    {
+      "path": "engine-backend/adventure/srd_ref.py",
+      "sha256_lf": "df1772b063ef071c0e16f58d5f2225050e26170a4cdf9c2888cb0fb5765c9276"
+    },
+    {
+      "path": "engine-backend/deployment.py",
+      "sha256_lf": "c0573fbc614bde0a94c92da427270c9f395d81c44cfbc1392d57f2b01cee475b"
+    },
+    {
+      "path": "engine-backend/gear.py",
+      "sha256_lf": "2e94b9a19efc0dff45845e6f570bab1ba756872c4ca57f2fe0ee1086b9842180"
+    },
+    {
+      "path": "engine-backend/srd/checks.py",
+      "sha256_lf": "22c482d2a1ebfca430c55699c5ba21d89881dcbbc42a737660845f6d2b774c6e"
+    },
+    {
+      "path": "engine-backend/srd/equipment.py",
+      "sha256_lf": "274f352bb9807a01f8433a91ae6a65c2154899806e473300be3e100ece731883"
+    },
+    {
+      "path": "engine-backend/srd/sheets.py",
+      "sha256_lf": "e82b4eb8a867ab134753b7b8a5ad2fffd2779e7f55f54cfd29bab6974a8b4326"
+    },
+    {
+      "path": "engine-backend/srd/monsters.py",
+      "sha256_lf": "f0b73e01b8c836c5f4178218bfefc298f36c1c95244848172dae65535a53eef5"
+    },
+    {
+      "path": "engine-backend/srd/prices.py",
+      "sha256_lf": "fcc6314d781b1cbcd621daea9aec73d71d13aca63444ca7acdf564608a2a0c65"
+    },
+    {
+      "path": "engine-backend/pyproject.toml",
+      "sha256_lf": "dbc817cd99e46633f0989cda53d18d4b72aae755b43d6a8d41196ecc46c47177"
+    },
+    {
+      "path": "engine-backend/uv.lock",
+      "sha256_lf": "4fdab4c15558f2a70f34e47fdac99aa03342d9695342f7398a6c98ec2494c4bd"
+    },
+    {
+      "path": "scripts/adventure_candidates.py",
+      "sha256_lf": "3836369b6ff23fa67af88df3a756be1196434acb08881ea2a8e6c77199417a1c"
+    },
+    {
+      "path": "scripts/adventure_candidates_v2.py",
+      "sha256_lf": "48fa64568c4f23a703c0b95c3cbc047da968c3b1fe7f52a65216ac7021f652da"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v3.py",
+      "sha256_lf": "43142a609db40a8af8536ff5ff57883ec2ffa5c37abc1c26412a0575719c3376"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v3_validation.py",
+      "sha256_lf": "0ec6a878729d53d4a2335623035127f8067d0ddb2db8326f02e22a017c2ea233"
+    },
+    {
+      "path": "engine-backend/adventure/composition_current.py",
+      "sha256_lf": "7d99cc7cf214ada27ee83a3a1e92178f691c73f14c01d074fae7c233a36abfee"
+    },
+    {
+      "path": "engine-backend/adventure/district.py",
+      "sha256_lf": "a03ec5695179d266a70d35916a3f49030ed7e6651702e20efc4076f44e46fb12"
+    },
+    {
+      "path": "engine-backend/adventure/district_devices.py",
+      "sha256_lf": "636d9ca82522758c9ca04fcecf8bbd2d5f390f9b6eb8a213e71e5a064d32ae5d"
+    },
+    {
+      "path": "engine-backend/adventure/district_services.py",
+      "sha256_lf": "6441658cdf7917402339da333e0e9b3597d369e86f43b9b41b222aac9b3eae6e"
+    },
+    {
+      "path": "engine-backend/adventure/district_state.py",
+      "sha256_lf": "a8dd284c17a6393f24e71ef9373f981b8e6f85cd25e8c4250649f31c12be6dd1"
+    },
+    {
+      "path": "engine-backend/adventure/campaign.py",
+      "sha256_lf": "0631064b75c5f82116e34676cf7e4f73128304768044e62313754626f8566b75"
+    },
+    {
+      "path": "engine-backend/adventure/campaign_state.py",
+      "sha256_lf": "9bdd08981e41643c0455d75793e52a388ed159f3cc0a623bf7ce97bc9b7e850a"
+    },
+    {
+      "path": "engine-backend/campaign_api.py",
+      "sha256_lf": "90670ae4fa2633e8dcdf7b26264a668ae6a29a79db670e4589b91dacf69805da"
+    },
+    {
+      "path": "engine-backend/campaign_api_models.py",
+      "sha256_lf": "fe5d79375f82ccc637f67f374221b0d9f29b12cf0a2dab8bb3082801fb99e5f8"
+    },
+    {
+      "path": "engine-backend/campaign_packages.py",
+      "sha256_lf": "5c6a7c46319d322883f3f5bbbf87655e557408ba6c866f192cecba631b2edfa1"
+    },
+    {
+      "path": "engine-backend/campaign_player.py",
+      "sha256_lf": "0e2cd2238dc33e6da2aca143882c2f3af4476d7a21df78c0eb589f1f5495ec31"
+    },
+    {
+      "path": "scripts/adventure_candidates_v3.py",
+      "sha256_lf": "2e9c44be0c05375d688f53739a5aa057c0ca83a585d67bd4f595c51977226ca0"
+    }
+  ],
+  "content_freeze": "docs/adventures/blackmarsh/undercastle-v2-freeze.json"
+}

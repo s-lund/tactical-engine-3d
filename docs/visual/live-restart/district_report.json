@@ -1,0 +1,22 @@
+{
+ "checks": {
+  "resumed_equals_before": true,
+  "play_continues": true,
+  "rewound_party": true,
+  "rewound_place": true,
+  "saved_fight_retired": true,
+  "autosave_still_on": true
+ },
+ "errors": [],
+ "shots": [
+  "district_1_autosave_off.png",
+  "district_2_autosave_on.png",
+  "district_3_before_restart.png",
+  "district_4_choices_after_restart.png",
+  "district_5_resumed.png",
+  "district_6_next_turn.png",
+  "district_7_rewound.png",
+  "district_8_after_rewind.png"
+ ],
+ "ok": true
+}

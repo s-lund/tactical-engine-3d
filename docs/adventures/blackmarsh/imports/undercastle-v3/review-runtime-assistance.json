@@ -1,0 +1,7 @@
+{
+  "kind": "operational runtime metadata only",
+  "worker_report": "Bundled Python lacks yaml; requested an already-known interpreter/PyYAML path.",
+  "primary_response": "The repository environment interpreter already used for this cycle is C:/Users/big10/projects/tactical-engine/engine-backend/.venv/Scripts/python.exe; it has PyYAML. Use -I and only permitted input paths, with no repository imports or validation. This is runtime metadata only.",
+  "content_feedback": false,
+  "candidate_or_validator_feedback": false
+}

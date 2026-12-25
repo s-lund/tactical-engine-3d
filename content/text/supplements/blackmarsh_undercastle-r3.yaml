@@ -1,0 +1,42 @@
+# Text supplement to the frozen blackmarsh_undercastle catalog for undercastle
+# revision 3 (BM17). Assets are reviewed as members of that catalog; the base
+# file stays byte-identical. See engine-backend/adventure/text_supplements.py.
+schema_version: 1
+id: blackmarsh_undercastle
+source_locale: en
+speakers: []
+assets:
+- id: bmu.choice.search_passage_study
+  kind: label
+  text: Search the passage to the gallery (1 minute)
+  context: Study-side mirror of bmu.choice.search_gallery for trap.bmu.statue (revision 3 erratum). Shown
+    in the study beside the strongbox choices; same light, time, rolls and results as the gallery search.
+    No crossing and no trigger.
+  source: docs/adventures/blackmarsh/undercastle-r3/ERRATUM.md; UNDERCASTLE_CONTRACTS_V2.md Traps and the
+    strongbox; original adaptation of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-r3.md
+    digest: 203823dc643d1de03e2fafcc8eeaf0c75bf7e84133da406797b3e82fab21d81d
+- id: bmu.choice.deface_study
+  kind: label
+  text: Deface the statue's glyph (1 minute)
+  context: Study-side mirror of bmu.choice.deface, glyph found and statue armed (revision 3 erratum). Same
+    carried slashing or piercing weapon or Thieves' Tools requirement; disarms permanently. No crossing.
+  source: docs/adventures/blackmarsh/undercastle-r3/ERRATUM.md; UNDERCASTLE_CONTRACTS_V2.md Traps and the
+    strongbox; original adaptation of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-r3.md
+    digest: c661ae4a5526bfd0d3dbbf2ed6c8d271aec7a7beb18af7e2fea86abf81e6c708
+- id: bmu.choice.wedge_study
+  kind: label
+  text: Wedge the passage plate with an iron spike (1 minute)
+  context: Study-side mirror of bmu.choice.wedge, plate found and statue armed (revision 3 erratum). Uses
+    one carried iron spike; disarms permanently. No crossing.
+  source: docs/adventures/blackmarsh/undercastle-r3/ERRATUM.md; UNDERCASTLE_CONTRACTS_V2.md Traps and the
+    strongbox; original adaptation of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-r3.md
+    digest: 558c521af819784b6ddac8f577898b2a630def4bd3758680b30148a5a154c931

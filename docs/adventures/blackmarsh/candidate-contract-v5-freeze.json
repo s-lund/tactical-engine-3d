@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "blackmarsh-candidate-contract-v5",
+  "frozen_at": "2026-10-01T05:56:07.179922+00:00",
+  "scope": "BM20 candidate v5: read-only imported facts, transitively imported location sites, imported quest givers, imported description variants, conditional rests, the Poisoned Darts registry entry and the exact Specter/Wight registry. v1-v4 files unchanged; runtime consumers are covered by the recorded BM20 release of the v3 freeze.",
+  "files": [
+    {
+      "path": "docs/adventure-candidates/v5.schema.json",
+      "sha256_lf": "fc0c2a6dda14d6bfc4215b04bf573e3f1481780d3b9b5af8c05690e09133013e"
+    },
+    {
+      "path": "docs/adventure-candidates-v5.md",
+      "sha256_lf": "1346c6fbbaa14413bc2c800acf2e448bdac057c3c37a527b7c921124b8010645"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v5.py",
+      "sha256_lf": "3d786348613bfb751a41f70d590a99cd1633244a946ea66be87cc85bd9bca732"
+    },
+    {
+      "path": "engine-backend/adventure/candidate_v5_validation.py",
+      "sha256_lf": "0a4b0fe460ac482f70847c1ed934a01f176b9e03aee91aa42cd93048f0f52906"
+    },
+    {
+      "path": "engine-backend/srd/monsters_v5.py",
+      "sha256_lf": "863af8276c684d5f9e91874ae3dc64fd1f0de967fa33827343a9c5cff3b5e3d3"
+    },
+    {
+      "path": "scripts/adventure_candidates_v5.py",
+      "sha256_lf": "5746ec7ac7da926aa87ba4cacc1f9db358f1af5752e72250d82542b880a36218"
+    }
+  ]
+}

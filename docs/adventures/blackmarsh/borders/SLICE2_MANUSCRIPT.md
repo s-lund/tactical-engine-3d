@@ -1,0 +1,50 @@
+# Blackmarsh Borders — Slice 2 Manuscript: Bright Ruins, Brigand March & Jorvik Court (`0309`, `0107`, `1316`)
+
+**Arc:** Blackmarsh — Rangers & Disputed Borders (Slice 2, L6–7 continuation; standalone optional entry also supported for L6 parties)  
+**Source authority:** `docs/adventures/blackmarsh/intake/extracted/Blackmarsh_Ver_11.rtf.txt` (`0309` L166–167; `0107` L152–153; `1316` L318–323; `0407` L170–179; `0914`/`1113` anti-conflation boundaries per `SOURCE_REVIEW.md`).  
+**Rules authority:** `rules/SRD_CC_v5.2.pdf` (`Ochre Jelly` p. 309, `Black Pudding` pp. 262–263, `Bandit` p. 258, `Bandit Captain` pp. 258–259, `Scout` p. 319, `Tough` & `Tough Boss` p. 329, `Warrior Veteran` p. 334, `Gladiator` p. 286, `Knight` p. 299, `Guard` p. 293, `Noble` p. 309, `Mending` p. 146); attribution in [NOTICE](../../../../NOTICE).
+
+---
+
+## 1. Source Facts vs. Authored Additions
+
+| Locale | Source Facts (`Blackmarsh_Ver_11.rtf.txt`) | Authored Additions (Labeled) |
+| --- | --- | --- |
+| **`0309` Ruined Wizard's Keep** | Crumbling wizard's keep dating back 1,000 years to the **Bright Empire**. An experiment gone awry left the keep infested with numerous **Ochre Jellies** and one very large **Black Pudding** in the old great hall. | Three-node layout (`keep_portico`, `keep_alembic_wing`, `keep_great_hall`); carved Bright Empire warning plaque disclosing Split/Mending properties; sealed acid-vial chest & Bright Empire containment ledger; Sinerian western-approach bounty (`2,000 XP / 150 gp`). |
+| **`0107` Sigrun's Brigand March** | A band of brigands bent on vengeance against the Blackmarsh Rangers marches on Blackoak Castle: **Sigrun the Boneless** (Ftr9), **two captains** (Ftr6, 5), and **three lieutenants** (Ftr4) leading **115 brigands**. | Explicit trigger-on-hook clock (`clock.bm.0107.sigrun_march`) and 3-stage bounded skirmish layout (`march_ridge`, `march_baggage`, `march_command`) per Grill Q2; stealth/oil baggage sabotage alternative; Ranger flank support at `cordial+` standing; Sigrun surrender/parley branch; fail-forward Blackoak outer-gate defense if clock expires. |
+| **`1316` Jorvik & Lord Maracan** | Population 481, Human, Neutral, Market; ruled by **Lord Maracan** (Ftr11, C). Fortified ex-village that sheltered Atacyl's supporters and paid tribute to Castle Blackmarsh after `0712`. Maracan poses as a regional expert to Grand Kingdom scouts while stoking resentment against the elves and Rangers. | Three-node layout (`jorvik_gate`, `jorvik_market`, `jorvik_manor`); named Grand Kingdom envoy (**Master Corin**) and Jorvik Market bailiff (**Greta**); evidence-backed diplomatic refutation of Maracan's propaganda (`fact.bm.0407.rangers_multiracial_accord`, `fact.bm.0912.signal_chain_verified`, `fact.bm.1113.causari_lawful_advocacy`), pragmatic cold-peace trade accord, or manor-court confrontation with Maracan's armed retainers. |
+
+---
+
+## 2. Locale Flows & Player Decisions
+
+### A. `0309` Ruined Wizard's Keep — Bright Empire Ooze Containment
+1. **Approach (`leg.bm.0407_to_0309` → `loc.bmb2.keep_portico`):** Ten miles southwest of Blackoak Castle, pale thousand-year Bright Empire arches sag under marsh pines. An acrid vinegar smell hangs in the doorway.
+2. **Threshold Inspection (`inspect_keep_plaque`):** Inspecting the acid-pitted doorway plinth uncovers a Bright Empire containment glyph warning that **Slashing blades and Lightning split the crawling jellies**, while **`Mending` restores corroded steel** before it crumbles (`fact.bm.0309.bright_empire_containment` + `fact.bm.0309.ooze_spillover`, +1,000 XP discovery).
+3. **Alembic Wing (`loc.bmb2.keep_alembic_wing`):** Two Large **Ochre Jellies** (`encounter.bmb2.ochre_jellies`, SRD 5.2 p. 309 — 450 XP × 2 = 900 XP combat). Slashing/Lightning hits on a jelly with 10+ HP trigger exact SRD 5.2 **Split** into two Medium jellies; non-splitting damage or careful focus avoids multiplying foes. Clearing the wing yields 2 flasks of Acid, 1 `Spell Scroll` of `Mending`, and an intact Bright Empire reagent ledger (+1,500 XP objective, 50 gp).
+4. **Old Great Hall (`loc.bmb2.keep_great_hall`):** One very large **Black Pudding** (`encounter.bmb2.black_pudding`, SRD 5.2 pp. 262–263 — 1,100 XP combat) clings to collapsed marble arches. Melee hits with nonmagical weapons risk **Corrosive Form** (`-1` penalty, destroyed at `-5`) and its pseudopod corrodes nonmagical armor (**Dissolving Pseudopod**); casting `Mending` restores non-destroyed gear cleanly. Clearing the great hall recovers the sealed **Bright Empire Containment Ledger** (+2,500 XP, 100 gp ancient Bright Empire coin).
+5. **Settlement at Blackoak (`0407`):** Delivering the containment ledger to **High Captain Sinerian** confirms the southwest road safe (`+2` `faction.bm.rangers`, +2,000 XP, +150 gp). *(Total `0309` route: 8,000 party XP / 300 gp.)*
+
+### B. `0107` Sigrun's Brigand March — 3-Stage Bounded Skirmishes
+1. **Hook & Clock Activation (`accept_sigrun_dispatch` at `0407` or scouting `0107`):** `clock.bm.0107.sigrun_march` stays **dormant** until the party accepts Sinerian's dispatch or scouts the western ridge road. Once active, it runs a 3-day (43,200-round) committed-time deadline with two warning stages (`vanguard_crosses_holmes_water`, `column_encamps_outside_blackoak`).
+2. **Stage 1 — Vanguard Outriders (`loc.bmb2.march_ridge`, `stage.0107.vanguard_outriders`):** Bounded skirmish against 1 × `Bandit Captain` + 2 × `Scout` + 2 × `Bandit` (700 XP combat + 2,300 XP stage objective = 3,000 XP). If `faction.bm.rangers` standing is `cordial` or `allied`, Sinerian's trail-markers grant the party opening ambush initiative (`enemy_surprised = True`).
+3. **Stage 2 — Baggage Train Sabotage (`loc.bmb2.march_baggage`, `stage.0107.supply_or_signal_sabotage`):** Two distinct paths — **assault** the three lieutenants' supply guard (1 × `Warrior Veteran` + 1 × `Bandit Captain` + 2 × `Tough`, 1,350 XP combat + 2,150 XP objective = 3,500 XP) OR **stealth/oil sabotage** (`Stealth` DC 15 or spent lamp oil / Alchemist's Fire to fire the powder & grain wagons without a pitched battle, awarding the full 3,500 XP objective credit and stripping Sigrun's reserves).
+4. **Stage 3 — Command Tent Strike (`loc.bmb2.march_command`, `stage.0107.command_tent_strike`):** While Sinerian's Blackoak garrison pins down the remaining 115 brigands off-grid along the east timberline, the party confronts **Sigrun the Boneless** (`Gladiator`, 1,800 XP) and **two captains** (`Warrior Veteran` × 2, 1,400 XP) = 3,200 XP combat + 1,800 XP objective = 5,000 XP. Once both captains fall or Sigrun drops below half HP, the player may **demand parley/surrender** (sparing Sigrun for Blackoak trial, awarding the exact same 5,000 XP and extra Ranger standing!).
+5. **Clock Resolution & Fail-Forward Gate:** Completing all 3 stages resolves `clock.bm.0107.sigrun_march` (`brigand_column_broken`) and earns Blackoak's defense bounty (+3,500 XP, +250 gp, `+3` `faction.bm.rangers`). If the 3-day clock expires before Stage 3 finishes, the column hits Blackoak's outer palisade — triggering a **desperate gate defense** (`resolve_blackoak_palisade_defense`, fail-forward alternate settlement: 3,200 XP combat + 1,800 XP + 150 gp, never a hard game-over or soft-lock). *(Total `0107` on-time route: 15,000 party XP / 250 gp.)*
+
+### C. `1316` Jorvik & Lord Maracan — Market Politics & Grand Kingdom Scouts
+1. **Arrival (`leg.bm.0913_to_1316` or `leg.bm.1113_to_1316` → `loc.bmb2.jorvik_gate`):** Timber palisade atop stone footings, busy market square (`loc.bmb2.jorvik_market`), and Maracan's manor hall (`loc.bmb2.jorvik_manor`).
+2. **Anti-Conflation Core:** In `loc.bmb2.jorvik_market`, **Lord Maracan**'s heralds tell newly arrived Grand Kingdom envoy **Master Corin** that Castle Blackmarsh's elves rule through "Ranger lackeys" and that Sir Causari will soon rise in revolt (echoing false `rumor.bm.10` and `rumor.bm.13`). Inspecting the market speeches verifies `fact.bm.1316.maracan_propaganda` (+1,500 XP).
+3. **Jorvik Market Services:** Bailiff **Greta** runs Jorvik Market supplies using K1 standing pricing (`faction.bm.jorvik`), never blocked even if political relations cool.
+4. **Three Resolutions at `1316` (Mutually Exclusive Outcome Ledger):**
+   - **Evidence-Backed Counter-Briefing (`brief_grand_kingdom_envoy`):** Presenting verified K1 facts (`fact.bm.0407.rangers_multiracial_accord`, `fact.bm.0912.signal_chain_verified`, `fact.bm.1113.causari_lawful_advocacy`, `fact.bm.1316.maracan_propaganda`) to Master Corin dismantles Maracan's smear without violence (`+3` `faction.bm.grand_kingdom`, `+2` `faction.bm.rangers`, `+1` `faction.bm.greywood_court`, `-2` `faction.bm.jorvik`, +7,500 XP, +150 gp envoy stipend).
+   - **Pragmatic Cold-Peace Trade Accord (`negotiate_maracan_accord`):** Cutting a quiet tribute-and-roadway compact directly with Lord Maracan in `loc.bmb2.jorvik_manor` stabilizes southern market traffic (`+3` `faction.bm.jorvik`, `+1` `faction.bm.grand_kingdom`, `-1` `faction.bm.greywood_court`, +6,000 XP, +150 gp trade charter).
+   - **Manor Court Confrontation (`confront_maracan_retainers`):** If Maracan attempts to silence the party's evidence by force, a bounded manor-hall clash against **Maracan's Champion** (`Knight`, 700 XP) + 2 × `Guard` (50 XP) + **Lord Maracan** (`Noble` / `Gladiator` court duel, 1,800 XP) = 2,550 XP combat + 4,950 XP political fallout = 7,500 XP (+150 gp seized charter seal; `-4` `faction.bm.jorvik`, `+2` `faction.bm.grand_kingdom`).
+   - *(Total `1316` full evidence route: 9,000 party XP / 150 gp.)*
+
+---
+
+Blackmarsh source: Robert S. Conley, CC BY 4.0; [source credit and decisions](../SOURCE_REVIEW.md).  
+Rules attribution: [NOTICE](../../../../NOTICE).
+
+This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.

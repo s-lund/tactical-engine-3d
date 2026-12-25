@@ -1,0 +1,56 @@
+{
+ "id": "mass_suggestion",
+ "status": "implemented",
+ "owner": "TKT-106",
+ "closeout": "TKT-116",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:mass_suggestion"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.mass_suggestion:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "mass_suggestion",
+  "asset": "assets/sprites/abilities/icons/mass_suggestion.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Per-recipient suggestion status (active/completed/broken_by_damage/expired) persisted in session.equipment_state['mass_suggestion'] on the single world clock (24h/10d/30d/366d); reload restores unfinished entries without repeating completed ones."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_mass_suggestion.py::test_mass_suggestion_registration_access_upcast_and_matrix",
+   "tests/test_c5_mass_suggestion.py::test_mass_suggestion_combat_cap_sight_hearing_language_immunity_and_saves",
+   "tests/test_c5_mass_suggestion.py::test_mass_suggestion_fulfillment_ally_damage_and_expiry_per_recipient",
+   "tests/test_c5_mass_suggestion.py::test_mass_suggestion_world_do_action_reload_and_combat_carryover",
+   "tests/test_c5_mass_suggestion.py::test_mass_suggestion_invisible_beast_silenced_fey_ancestry_start_combat_and_ai_obedience",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l6.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_mass_suggestion.py::test_mass_suggestion_world_do_action_reload_and_combat_carryover",
+  "playwright": "Playwright live check (2026-12-21, 1366x768, 0 errors): 256x256 icon verified in Spells tray (docs/visual/l6-spells/l6_hud_combat.png) and live CastAction+DecideAction outcome inspected (docs/visual/l6-spells/mass_suggestion_outcome.png: CH badges on Raider A and Raider B, non-Concentration, Lay Down Arms log). TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ mass_suggestion_prompt.png and mass_suggestion.png (in combat); mass_suggestion_exploration_prompt.png and mass_suggestion_exploration.png (exploring); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "persistent_world_change"
+  ],
+  "note": "A1 single world-clock persistence across exploration/combat reload; A2 explicit permissible non-harmful suggestion preset menu (no free-form text).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

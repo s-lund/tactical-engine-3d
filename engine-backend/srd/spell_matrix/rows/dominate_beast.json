@@ -1,0 +1,61 @@
+{
+ "id": "dominate_beast",
+ "status": "implemented",
+ "owner": "TKT-70",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "ranger"
+    ],
+    "kind": "level_cap",
+    "reason": "Half casters gain 4th-level slots only at class level 13, above the supported cap of 12; the spell stays on the PDF list but is unreachable by slots.",
+    "srd": "Paladin/Ranger Features tables (Spell Slots per Spell Level), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:dominate_beast",
+    "registry:c5_l4_l6:dominate_beast_command",
+    "registry:c5_l4_l6:dominate_beast_reaction"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat-only Beast control spell with no exploration consumer."
+  }
+ },
+ "presentation": {
+  "icon": "dominate_beast",
+  "asset": "assets/sprites/abilities/icons/dominate_beast.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Concentration-bound temporary controller transfer in combat; restores original ownership when Concentration ends or repeat WIS save succeeds."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_dominate_beast.py::test_rejects_non_beast_and_applies_conditional_save_advantage",
+   "tests/test_c5_dominate_beast.py::test_telepathic_commands_and_dual_reaction_control",
+   "tests/test_c5_dominate_beast.py::test_damage_triggers_repeat_save_upcast_duration_and_concentration_cleanup",
+   "tests/test_c5_dominate_beast.py::test_cost_atomic_rejection_and_interactive_command_cancellation",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l4.py::test_higher_slot_changes_duration_size_and_summon_statistics"
+  ],
+  "reload": "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l4-spells/dominate_beast_prompt.png and dominate_beast.png (2026-12-21, 1600x900): offered and cast in combat from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

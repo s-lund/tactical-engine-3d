@@ -1,0 +1,28 @@
+{
+  "format": "reviewed-adaptation-freeze-v1",
+  "version": 1,
+  "date": "2026-09-27",
+  "hash_convention": "SHA-256 of UTF-8 decoded text with universal newlines normalized to LF; no other normalization.",
+  "generation_inputs": [
+    {
+      "path": "docs/adventures/blackmarsh/UNDERCASTLE.md",
+      "sha256_lf": "6f8edcb4d74b42f5671ab2e671f6fb7d3859f3a8d784fd3e02969e50637db241"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/UNDERCASTLE_CONTRACTS.md",
+      "sha256_lf": "d888762ca8fef0a62c95fa94fea664501241129f437d8ca0bc3d219d012189d9"
+    },
+    {
+      "path": "content/text/blackmarsh_undercastle.yaml",
+      "sha256_lf": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404"
+    }
+  ],
+  "withheld_oracle": {
+    "path": "docs/adventures/blackmarsh/undercastle-expectations.json",
+    "sha256_lf": "d23e1c02a82b7b84e5b5356787c454943a39f2deae2eb9b548806789748e42f0"
+  },
+  "generation_policy": "Generate from these three inputs and the candidate schema/procedure frozen by BM12 only; no prior candidates, golden or oracle. The user selected five independent imports (BM13). Relative evidence links inside inputs are provenance, not authorization to load a candidate or the oracle.",
+  "claims": "BM10 reviewed adaptation only. No candidate IR, import, runtime, visual or playthrough acceptance.",
+  "author": "Claude (Opus 5.5) primary agent",
+  "reviewer": "Same agent; separate editorial/continuity pass, not independent model review."
+}

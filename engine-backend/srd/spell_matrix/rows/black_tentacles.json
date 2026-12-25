@@ -1,0 +1,47 @@
+{
+ "id": "black_tentacles",
+ "status": "implemented",
+ "owner": "TKT-114",
+ "closeout": "TKT-114",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:black_tentacles",
+    "registry:l4_l6_area"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat-only in the shipped contract: srd.c5_l4_l6_spells.L4_L6_EXPLORATION_SPELLS lists the 12 exploration consumers and no out-of-combat effect is modelled for this spell. Confirmed at the level 4 closeout (TKT-114)."
+  }
+ },
+ "presentation": {
+  "icon": "black_tentacles",
+  "asset": "assets/sprites/abilities/icons/black_tentacles.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Selection and spent slots survive the end of the fight and a snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l4_l6_spells.py::test_l4_black_tentacles_restrain_and_athletics_escape",
+   "tests/test_spell_closeout_l4.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload"
+  ],
+  "reload": "tests/test_spell_closeout_l4.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "docs/visual/l4-spells/black_tentacles_prompt.png and black_tentacles.png (2026-12-21, 1600x900): offered and cast in combat from its real level 7 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

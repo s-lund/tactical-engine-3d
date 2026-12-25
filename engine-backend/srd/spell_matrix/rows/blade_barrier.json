@@ -1,0 +1,48 @@
+{
+ "id": "blade_barrier",
+ "status": "implemented",
+ "owner": "TKT-116",
+ "closeout": "TKT-116",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:blade_barrier",
+    "registry:l4_l6_area"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat-only in the shipped contract: srd.c5_l4_l6_spells.L4_L6_EXPLORATION_SPELLS lists the 12 exploration consumers and no out-of-combat effect is modelled for this spell. Confirmed at the level 6 closeout (TKT-116)."
+  }
+ },
+ "presentation": {
+  "icon": "blade_barrier",
+  "asset": "assets/sprites/abilities/icons/blade_barrier.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Selection and spent slots survive the end of the fight and a snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l4_l6_spells.py::test_l6_blade_barrier_force_damage_and_three_quarters_cover",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l6.py::test_previews_match_the_cast"
+  ],
+  "reload": "tests/test_spell_closeout_l6.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+  "playwright": "TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ blade_barrier_prompt.png and blade_barrier.png (in combat); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

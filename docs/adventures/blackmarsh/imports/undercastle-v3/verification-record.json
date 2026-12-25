@@ -1,0 +1,29 @@
+{
+  "recorded_at": "2026-09-27T16:40:36.891549+00:00",
+  "command": "uv run --project engine-backend --locked python scripts/verify.py",
+  "exit_code": 0,
+  "log": "root-verify.log",
+  "log_sha256_lf": "a3d3a0d4c4a9eb60415f56ca9f9a371201268e66ffeab5f5a8d29596e7339286",
+  "backend": {
+    "passed": 1624,
+    "skipped": 3
+  },
+  "images": {
+    "passed": 842,
+    "total": 842
+  },
+  "other_checks": "text, assets, schemas, old/new freezes, catalogs, TypeScript/lint and frontend assertions passed",
+  "complete_attempts": 1,
+  "frozen_import_checks": {
+    "passed": 360,
+    "failed_or_error": 0,
+    "skipped": 0
+  },
+  "negative_probes": {
+    "attempts": 75,
+    "isolated_rejections": 75,
+    "invalid_baseline": 0
+  },
+  "hosted_status": "Not started at evidence commit; exact pushed SHA and run result reported in task completion",
+  "player_acceptance": false
+}

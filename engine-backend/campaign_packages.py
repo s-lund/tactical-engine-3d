@@ -1,0 +1,338 @@
+"""Registered candidate packages remain distinct from legacy AdventureIR files.
+
+A Blackmarsh campaign pins an ordered package set: the opening first, then any
+registered districts. Registration is explicit and versioned through each
+package's pin; existing campaigns receive a new district only through the
+campaign join migration (adventure/campaign.py:join_districts). A corrected
+package version reaches them through the upgrade migration (upgrade_districts).
+"""
+from functools import lru_cache
+from pathlib import Path
+
+from adventure.composition_current import Package
+from adventure.loader import load_candidate
+from adventure.district_state import Bindings
+from adventure.district_presentation import load_presentation
+from adventure.text_assets import load_catalog
+
+ROOT = Path(__file__).resolve().parents[1]
+SCENARIO_ID = 'blackmarsh_opening'
+FIXTURES = ROOT / 'engine-backend/adventure/fixtures'
+# BM11/BM12 hand-authored DEVELOPMENT fixture for the undercastle. It is not one
+# of the five BM13 imports and is never registered for player campaigns.
+UNDERCASTLE_DEV = FIXTURES / 'development/blackmarsh_undercastle.yaml'
+UNDERCASTLE_DEV_BINDINGS = FIXTURES / 'development/blackmarsh_undercastle.bindings.json'
+# BM15 registered the unchanged, accepted BM13 revision-3 run-01 import
+# (blackmarsh_undercastle@2). BM17 retires it: it stays readable so that saves
+# pinned to it can resume and upgrade, but it is never joined or created again.
+# Its raw file is never edited here.
+UNDERCASTLE_R2 = ROOT / 'docs/adventures/blackmarsh/imports/undercastle-v3/run-01/candidate.yaml'
+# BM17: blackmarsh_undercastle@3 is run-01 plus the recorded study-side statue
+# erratum (candidate contract v4); see undercastle-r3/ERRATUM.md.
+UNDERCASTLE = ROOT / 'docs/adventures/blackmarsh/undercastle-r3/candidate.yaml'
+# BM20 hand-authored DEVELOPMENT fixture for the undercastle's second level
+# (candidate v5). It is not a BM21 import and is never registered for players.
+UNDERCASTLE_L2_DEV = FIXTURES / 'development/blackmarsh_undercastle_l2.yaml'
+UNDERCASTLE_L2_DEV_BINDINGS = FIXTURES / 'development/blackmarsh_undercastle_l2.bindings.json'
+COMPOSED_PRESENTATION = FIXTURES / 'blackmarsh_undercastle.presentation.json'
+# Player objectives and quest visibility beside the immutable import, like the
+# opening's BM08 bindings. Part of the pinned package fingerprint.
+UNDERCASTLE_BINDINGS = FIXTURES / 'blackmarsh_undercastle.bindings.json'
+
+
+@lru_cache(maxsize=1)
+def package():
+    ir = load_candidate(ROOT / 'docs/adventures/blackmarsh/imports/v2/run-01/candidate.yaml')
+    catalog = load_catalog(ir.text_catalog)
+    catalog.require_approved()
+    bindings = Bindings.model_validate_json((FIXTURES / 'blackmarsh_opening.bindings.json').read_text(encoding='utf-8'))
+    presentation = load_presentation(FIXTURES / 'blackmarsh_opening.presentation.json',
+                                     ir, catalog, require_complete=True)
+    return ir, catalog, bindings, presentation
+
+
+@lru_cache(maxsize=1)
+def primary_package() -> Package:
+    ir, catalog, bindings, _ = package()
+    return Package.of(ir, catalog, bindings)
+
+
+def _undercastle_bindings():
+    return Bindings.model_validate_json(UNDERCASTLE_BINDINGS.read_text(encoding='utf-8'))
+
+
+@lru_cache(maxsize=1)
+def undercastle_package() -> Package:
+    from adventure.candidate_v4 import load_candidate_v4
+    return Package.of(load_candidate_v4(UNDERCASTLE), bindings=_undercastle_bindings())
+
+
+@lru_cache(maxsize=1)
+def retired_undercastle_package() -> Package:
+    from adventure.candidate_v3 import load_candidate_v3
+    return Package.of(load_candidate_v3(UNDERCASTLE_R2), bindings=_undercastle_bindings())
+
+
+def registered_districts() -> list[Package]:
+    """Districts that new player campaigns pin and existing ones join, in dependency order.
+
+    BM17 provides the corrected undercastle, BM23 the lower works and BM33
+    the authored Botanical Dwellings.
+    Tests may substitute the development fixture explicitly.
+    """
+    from campaign_presentation_botanical import botanical_package
+    from campaign_presentation_l2 import level_two_package
+    return [undercastle_package(), level_two_package(), botanical_package()]
+
+
+def district_upgrades() -> list[tuple[Package, Package]]:
+    """(retired, successor) pairs: saves pinned to the retired package upgrade at
+    their next quiet exploration checkpoint (adventure/campaign.py:upgrade_districts)."""
+    return [(retired_undercastle_package(), undercastle_package())]
+
+
+def readable_districts() -> list[Package]:
+    """Every package a stored record may still pin: the registered ones plus the
+    retired ones, so deferred records and older manual saves resume before upgrading."""
+    return [*registered_districts(), *(old for old, _ in district_upgrades())]
+
+
+def upgrade_notes(steps, state) -> list[str]:
+    """One-time interface lines after an upgrade (BM17). They report the change
+    only: the statue detail appears only to a party that already knows the trap."""
+    notes = []
+    for old, new in steps:
+        if (old.id, old.ir.package_version, new.ir.package_version) != ('blackmarsh_undercastle', 2, 3):
+            continue
+        line = 'This expedition now uses the corrected undercastle. Your progress is unchanged.'
+        trap = state.traps.get('trap.bmu.statue')
+        if trap is not None and (trap.triggers or trap.found):
+            line += ' The statue passage can now also be searched and disarmed from the study.'
+        notes.append(line)
+    return notes
+
+
+def presentation_for(session):
+    """The reviewed art manifest for exactly this session's pinned package set.
+
+    An opening-only campaign keeps the BM07 manifest. The BM14 companion is
+    validated against the composed program and only applies to an exact
+    registered or retired undercastle pin. BM23 selects the BM22 companion for
+    the exact undercastle@3 plus accepted lower-works pins; other district sets
+    (including test fixtures) receive the opening manifest without district art.
+    """
+    _, _, _, opening = package()
+    pins = {(p.id, p.fingerprint()) for p in session.packages[1:]}
+    if not pins:
+        return opening
+    from campaign_presentation_l2 import level_two_package, level_two_presentation
+    if any(package_id == 'blackmarsh_botanical' for package_id, _ in pins):
+        from campaign_presentation_botanical import botanical_package, botanical_presentation
+        expected = (undercastle_package(), level_two_package(), botanical_package())
+        if pins == {(district.id, district.fingerprint()) for district in expected}:
+            key = tuple(p.fingerprint() for p in session.packages)
+            if key not in _composed:
+                _composed[key] = botanical_presentation(session)
+            return _composed[key]
+    if pins == {(d.id, d.fingerprint()) for d in (undercastle_package(), level_two_package())}:
+        key = tuple(p.fingerprint() for p in session.packages)
+        if key not in _composed:
+            _composed[key] = level_two_presentation(session)
+        return _composed[key]
+    if not any(pins == {(d.id, d.fingerprint())} for d in (undercastle_package(), retired_undercastle_package())):
+        return opening
+    return _composed_presentation(session)
+
+
+_composed = {}
+
+
+def _composed_presentation(session):
+    # An exact pin fixes the composed program, so one validated copy per pin serves
+    # all sessions; build_maps/build_scene still revalidate on every projection.
+    key = tuple(p.fingerprint() for p in session.packages)
+    if key not in _composed:
+        catalog = session.catalog.model_copy(update={'assets': list(session.texts.values())})
+        _composed[key] = load_presentation(COMPOSED_PRESENTATION, session.program, catalog, require_complete=True)
+    return _composed[key]
+
+
+@lru_cache(maxsize=1)
+def undercastle_development_package() -> Package:
+    from adventure.candidate_v2 import load_candidate_v2
+    ir = load_candidate_v2(UNDERCASTLE_DEV)
+    bindings = Bindings.model_validate_json(UNDERCASTLE_DEV_BINDINGS.read_text(encoding='utf-8'))
+    return Package.of(ir, load_catalog(ir.text_catalog), bindings)
+
+
+@lru_cache(maxsize=1)
+def undercastle_l2_development_package() -> Package:
+    """BM20 development fixture; tests pass it explicitly (never registered)."""
+    from adventure.candidate_v5 import load_candidate_v5
+    bindings = Bindings.model_validate_json(UNDERCASTLE_L2_DEV_BINDINGS.read_text(encoding='utf-8'))
+    return Package.of(load_candidate_v5(UNDERCASTLE_L2_DEV), bindings=bindings)
+
+
+@lru_cache(maxsize=1)
+def optional_arc_packages() -> tuple[dict[str, object], ...]:
+    """Optional L5+ Blackmarsh regional arcs reachable from Castle Blackmarsh (0913).
+
+    Kept separate from `registered_districts()` so frozen historical Candidate
+    package pins (`opening`, `undercastle@3`, `lower_works`, `blackmarsh_botanical@1`)
+    and Schema-12/13 save fingerprints stay byte-identical while normal campaigns
+    gain full Borders (Slice 1 + Slice 2) and Atacyl's Legacy (Slice 1) entry.
+    Legacy Slice 2 (deeper Undercastle) remains intentionally deferred.
+    """
+    from adventure.borders_operations import load_slice1_fixture, load_slice2_fixture
+    from adventure.district_presentation import Presentation
+    from adventure.text_assets import load_catalog, read_yaml
+    from campaign_arcs_smoking_bay import SMOKING_BAY_MAP_URL, SMOKING_BAY_SLICE2_MAP_URL
+
+    b1_fix, b1_cat = load_slice1_fixture()
+    b2_fix, b2_cat = load_slice2_fixture()
+    legacy_path = FIXTURES / 'development/blackmarsh_legacy_slice1.yaml'
+    legacy_raw = read_yaml(legacy_path)
+    legacy_cat = load_catalog(legacy_raw['text_catalog'], approved=True)
+    legacy_docs = ROOT / 'docs/adventures/blackmarsh/legacy'
+    Bindings.model_validate_json((legacy_docs / 'proposed_bindings.json').read_text(encoding='utf-8'))
+    Presentation.model_validate_json((legacy_docs / 'proposed_presentation.json').read_text(encoding='utf-8'))
+
+    r1_raw = read_yaml(FIXTURES / 'development/blackmarsh_raven_slice1.yaml')
+    r2_raw = read_yaml(FIXTURES / 'development/blackmarsh_raven_slice2.yaml')
+    raven_cat = load_catalog(r1_raw['text_catalog'], approved=True)
+    raven_docs = ROOT / 'docs/adventures/blackmarsh/raven'
+    Bindings.model_validate_json((raven_docs / 'proposed_bindings.json').read_text(encoding='utf-8'))
+    Presentation.model_validate_json((raven_docs / 'proposed_presentation.json').read_text(encoding='utf-8'))
+
+    v1_raw = read_yaml(FIXTURES / 'development/blackmarsh_vasan_slice1.yaml')
+    v2_raw = read_yaml(FIXTURES / 'development/blackmarsh_vasan_slice2.yaml')
+    vasan1_cat = load_catalog(v1_raw['text_catalog'], approved=True)
+    vasan2_cat = load_catalog(v2_raw['text_catalog'], approved=True)
+    vasan_docs = ROOT / 'docs/adventures/blackmarsh/vasan'
+    Bindings.model_validate_json((vasan_docs / 'proposed_bindings.json').read_text(encoding='utf-8'))
+    Presentation.model_validate_json((vasan_docs / 'proposed_presentation.json').read_text(encoding='utf-8'))
+
+    sb1_raw = read_yaml(FIXTURES / 'development/blackmarsh_smoking_bay_slice1.yaml')
+    sb2_raw = read_yaml(FIXTURES / 'development/blackmarsh_smoking_bay_slice2.yaml')
+    sb1_cat = load_catalog(sb1_raw['text_catalog'], approved=True)
+    sb2_cat = load_catalog(sb2_raw['text_catalog'], approved=True)
+
+    return (
+        {
+            'id': 'blackmarsh_borders_slice1',
+            'arc': 'borders',
+            'slice': 'slice1',
+            'version': b1_fix.package_version,
+            'title': 'Rangers & Disputed Borders — Slice 1 (0407 / 0702 / 0912 / 1113)',
+            'subtitle': 'Blackoak Castle, Muncaester Troll Caravan, Fishing Island Signals & Inuacus Keep',
+            'level_band': list(b1_fix.entry_level_band),
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bm.temple', 'loc.bm.inn', 'loc.bmu.gate'],
+            'text_catalog': b1_cat.id,
+            'map_url': '/assets/scenes/blackmarsh_borders/borders_region_map-v1.png',
+        },
+        {
+            'id': 'blackmarsh_borders_slice2',
+            'arc': 'borders',
+            'slice': 'slice2',
+            'version': b2_fix.package_version,
+            'title': 'Rangers & Disputed Borders — Slice 2 (0309 / 0107 / 1316)',
+            'subtitle': "Ruined Wizard's Keep (Oozes), Sigrun's 3-Stage March & Jorvik Politics",
+            'level_band': list(b2_fix.entry_level_band),
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bm.temple', 'loc.bm.inn', 'loc.bmu.gate'],
+            'text_catalog': b2_cat.id,
+            'map_url': '/assets/scenes/blackmarsh_borders/wizards_ooze_keep-v1.png',
+        },
+        {
+            'id': 'blackmarsh_legacy_slice1',
+            'arc': 'legacy',
+            'slice': 'slice1',
+            'version': int(legacy_raw.get('package_version', 1)),
+            'title': "Atacyl's Legacy — Slice 1 (0918 Conclave & 1214 Coven)",
+            'subtitle': "Sir Autse Darkheart's Bluff Conclave, Sun-Shutters & Atacyl's Surviving Coven",
+            'level_band': [5, 8],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.temple', 'loc.bmu.gate', 'loc.bm.inn', 'loc.bm.harbor'],
+            'text_catalog': legacy_cat.id,
+            'map_url': '/assets/scenes/blackmarsh_legacy/conclave_map-v1.png',
+        },
+        {
+            'id': 'blackmarsh_raven_slice1',
+            'arc': 'raven',
+            'slice': 'slice1',
+            'version': int(r1_raw.get('package_version', 1)),
+            'title': 'Raven Pressure & Resistance — Slice 1 (1602 / 1905 / 1701)',
+            'subtitle': "Wessex Keep Charter, Rinisar's Hydra Drive & the Five-Headed Tide-Cave Hydra",
+            'level_band': list(r1_raw.get('level_band', [6, 8])),
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': raven_cat.id,
+            'map_url': '/assets/scenes/blackmarsh_raven/raven_region_map-v1.png',
+        },
+        {
+            'id': 'blackmarsh_raven_slice2',
+            'arc': 'raven',
+            'slice': 'slice2',
+            'version': int(r2_raw.get('package_version', 1)),
+            'title': 'Raven Pressure & Resistance — Slice 2 (1911 / 2109 / 2207 / 1807)',
+            'subtitle': "Orc Tribute Network, Kinkaris Double-Ledger & Autarch Elana's Three-Lever HQ Climax",
+            'level_band': list(r2_raw.get('level_band', [8, 10])),
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': raven_cat.id,
+            'map_url': '/assets/scenes/blackmarsh_raven/elana_sanctum-v1.png',
+        },
+        {
+            'id': 'blackmarsh_vasan_slice1',
+            'arc': 'vasan',
+            'slice': 'slice1',
+            'version': int(v1_raw.get('package_version', 1)),
+            'title': 'Vasan Coast — Slice 1 (2411 / 1515 / 2707 / 2706 / 2015 / 1406)',
+            'subtitle': "Ysby, Tavis's Shrine, Kostbera's Omens, the Giant-Crab Shoals & Egil Longhair's Sunrise Raid",
+            'level_band': [int(v1_raw.get('entry_level', 6)), int(v1_raw.get('target_exit_level', 8))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': vasan1_cat.id,
+            'map_url': '/assets/scenes/blackmarsh_vasan/vasan_coast_map-v1.png',
+        },
+        {
+            'id': 'blackmarsh_vasan_slice2',
+            'arc': 'vasan',
+            'slice': 'slice2',
+            'version': int(v2_raw.get('package_version', 1)),
+            'title': 'Vasan Succession — Slice 2 (2505 / 2509 / 2704 / 0913)',
+            'subtitle': "King Ragnar's Lost Signet, Daretop's Failing Chief, Chief Yngvar's Holmgang & the Thingstead",
+            'level_band': [int(v2_raw.get('entry_level', 8)), int(v2_raw.get('target_exit_level', 10))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': vasan2_cat.id,
+            'map_url': '/assets/scenes/blackmarsh_vasan/taldane_hall-v1.png',
+        },
+        {
+            'id': 'blackmarsh_smoking_bay_slice1',
+            'arc': 'smoking_bay',
+            'slice': 'slice1',
+            'version': int(sb1_raw.get('package_version', 1)),
+            'title': 'Smoking Bay — Slice 1 (0909 / 1107 / 1112 / 1816 / 2618)',
+            'subtitle': "Maelstrom Water Elemental, King Neptar's Funeral, Imperial Wreck Fleet & Ochre Search Ship",
+            'level_band': [int(sb1_raw.get('entry_level', 8)), int(sb1_raw.get('target_exit_level', 10))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': sb1_cat.id,
+            'map_url': SMOKING_BAY_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_smoking_bay_slice2',
+            'arc': 'smoking_bay',
+            'slice': 'slice2',
+            'version': int(sb2_raw.get('package_version', 1)),
+            'title': 'Smoking Bay — Slice 2 (2114 / 2410 / 2416 / 2714 / 1914)',
+            'subtitle': "Moonlit Mermaid Viz, Six Submerged Pillars, Azure King's Grottos, Crystalline Skeleton & Dragon Turtle",
+            'level_band': [int(sb2_raw.get('entry_level', 10)), int(sb2_raw.get('target_exit_level', 12))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': sb2_cat.id,
+            'map_url': SMOKING_BAY_SLICE2_MAP_URL,
+        },
+    )

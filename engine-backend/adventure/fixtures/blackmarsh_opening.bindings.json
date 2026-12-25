@@ -1,0 +1,22 @@
+{
+  "navigation": {
+    "action.bm.history": {"kind": "return_root"},
+    "action.bm.leave_temple": {"kind": "dismiss"},
+    "action.bm.leave_inn": {"kind": "dismiss"},
+    "action.bm.leave_scavengers": {"kind": "dismiss"},
+    "action.bm.read_note": {"kind": "document", "document": "document.bm.survey_note"}
+  },
+  "quest_visibility": {
+    "quest.bm.supplies": {"op": "quest_status", "quest": "quest.bm.supplies", "states": ["offered", "active", "returned", "declined"]}
+  },
+  "objectives": {
+    "quest.bm.survey": [
+      {"id": "exterior", "text": {"text_id": "bm.name.landing"}, "done": {"op": "facts", "facts": ["observation.bm.exterior"], "minimum": 1, "maximum": 1}},
+      {"id": "beacon", "text": {"text_id": "bm.name.beacon"}, "done": {"op": "facts", "facts": ["observation.bm.beacon"], "minimum": 1, "maximum": 1}},
+      {"id": "lower", "text": {"text_id": "bm.name.lower"}, "done": {"op": "facts", "facts": ["observation.bm.lower"], "minimum": 1, "maximum": 1}}
+    ],
+    "quest.bm.supplies": [
+      {"id": "delivered", "text": {"text_id": "bm.objective.supplies"}, "done": {"op": "quest_status", "quest": "quest.bm.supplies", "states": ["returned"]}}
+    ]
+  }
+}

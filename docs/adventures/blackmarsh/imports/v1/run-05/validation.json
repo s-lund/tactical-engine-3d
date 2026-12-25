@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\big10\\projects\\tactical-engine\\scripts\\adventure_candidates.py",
+    "validate",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\v1\\run-05\\candidate.yaml",
+    "--input-freeze",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\opening-freeze.json",
+    "--contract-freeze",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\candidate-contract-freeze.json"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "{\"status\": \"rejected\", \"error\": \"Candidate validation failed:\\n$.scenes[3].paragraphs[0]: text kind label must be one of ['dialogue', 'message', 'narration']\\n$.scenes[6].paragraphs[0]: text kind label must be one of ['dialogue', 'message', 'narration']\"}\n"
+}

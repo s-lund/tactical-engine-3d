@@ -1,0 +1,2103 @@
+{
+  "format": "blackmarsh-botanical-source-metadata",
+  "version": 1,
+  "status": "preparation; independent coordinator review and withheld-evaluation freeze required",
+  "selection_authority": "Held recommendations.md and input-pin-audit.json, revision 1; source/transport metadata only.",
+  "held_recommendation_raw_sha256": "c721bf797626c511a3858e5d0c5f106c46267b23097b85bd415287ee81d29eed",
+  "held_audit_raw_sha256": "6fbf1cad0865477137d3e9b4a3385c5c373c8c2a9c45cbdfcad7280829de65fc",
+  "authored_package_commit": "1e64699d96c8023f2f014381254317421d9561a1",
+  "g1_commit": "41a100eceadcafa174fc2c26eadd388da831b315",
+  "sources": [
+    {
+      "id": "botanical_manuscript",
+      "original_path": "docs/adventures/blackmarsh/BOTANICAL.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventures/blackmarsh/BOTANICAL.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "c258110caa464fbbb58d954c1c201b19d8c1f16582e4fdcc65fd183d2e30c8a0",
+      "raw_bytes": 19283,
+      "sha256_lf": "c258110caa464fbbb58d954c1c201b19d8c1f16582e4fdcc65fd183d2e30c8a0",
+      "approved_git_object_id": "17dbe8c7e3e69d9fda61c7ea7b0adef680fefbeb",
+      "approved_commit": "1e64699d96c8023f2f014381254317421d9561a1",
+      "original_held_audit": {
+        "path": "docs/adventures/blackmarsh/BOTANICAL.md",
+        "approved_commit": "1e64699d96c8023f2f014381254317421d9561a1",
+        "git_blob_id": "17dbe8c7e3e69d9fda61c7ea7b0adef680fefbeb",
+        "git_blob_sha256": "c258110caa464fbbb58d954c1c201b19d8c1f16582e4fdcc65fd183d2e30c8a0",
+        "git_blob_bytes": 19283,
+        "sha256_lf": "c258110caa464fbbb58d954c1c201b19d8c1f16582e4fdcc65fd183d2e30c8a0",
+        "main_raw_sha256": "6055ed8e1125d0913d9c6fae1f1d7a78986e484ee331ecf9eac4cc4d366db32c",
+        "main_raw_bytes": 19581,
+        "main_identical_to_blob": false,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "botanical_contracts",
+      "original_path": "docs/adventures/blackmarsh/BOTANICAL_CONTRACTS.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventures/blackmarsh/BOTANICAL_CONTRACTS.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "3809b028e2cf43a65d17a0827d33c59c4caf7d5334b2a89974699c4a225a3c4e",
+      "raw_bytes": 53519,
+      "sha256_lf": "3809b028e2cf43a65d17a0827d33c59c4caf7d5334b2a89974699c4a225a3c4e",
+      "approved_git_object_id": "fd079b42a07cbdcbd56d1882e26a3ce5436431bf",
+      "approved_commit": "41a100eceadcafa174fc2c26eadd388da831b315",
+      "original_held_audit": {
+        "path": "docs/adventures/blackmarsh/BOTANICAL_CONTRACTS.md",
+        "approved_commit": "41a100eceadcafa174fc2c26eadd388da831b315",
+        "git_blob_id": "fd079b42a07cbdcbd56d1882e26a3ce5436431bf",
+        "git_blob_sha256": "3809b028e2cf43a65d17a0827d33c59c4caf7d5334b2a89974699c4a225a3c4e",
+        "git_blob_bytes": 53519,
+        "sha256_lf": "3809b028e2cf43a65d17a0827d33c59c4caf7d5334b2a89974699c4a225a3c4e",
+        "main_raw_sha256": "13fdf6ea8dc9a6570e78770caa15934f31ee41ddbb1dc0bd5fd0fb3b0613f0be",
+        "main_raw_bytes": 54129,
+        "main_identical_to_blob": false,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "botanical_text_catalog",
+      "original_path": "content/text/blackmarsh_botanical.yaml",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/content/text/blackmarsh_botanical.yaml",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "615f67bfe9c1f9ae255a26d7de52423d191aa7674b74b7ae08eeed1a51968c57",
+      "raw_bytes": 156786,
+      "sha256_lf": "615f67bfe9c1f9ae255a26d7de52423d191aa7674b74b7ae08eeed1a51968c57",
+      "approved_git_object_id": "bd7b858f37ec69f4d4a07154a4f8d573b7b167e5",
+      "approved_commit": "1e64699d96c8023f2f014381254317421d9561a1",
+      "original_held_audit": {
+        "path": "content/text/blackmarsh_botanical.yaml",
+        "approved_commit": "1e64699d96c8023f2f014381254317421d9561a1",
+        "git_blob_id": "bd7b858f37ec69f4d4a07154a4f8d573b7b167e5",
+        "git_blob_sha256": "615f67bfe9c1f9ae255a26d7de52423d191aa7674b74b7ae08eeed1a51968c57",
+        "git_blob_bytes": 156786,
+        "sha256_lf": "615f67bfe9c1f9ae255a26d7de52423d191aa7674b74b7ae08eeed1a51968c57",
+        "main_raw_sha256": "f30f432f38df69b897909f896b63c4fa4b60fbf547da409b30ec18037a488f69",
+        "main_raw_bytes": 158797,
+        "main_identical_to_blob": false,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "botanical_writing_brief",
+      "original_path": "docs/writing/blackmarsh-botanical.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/writing/blackmarsh-botanical.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "e20209b54655014b25b688102765968ebc31b7ba6c0b425ff7f662f8f38ead09",
+      "raw_bytes": 9356,
+      "sha256_lf": "e20209b54655014b25b688102765968ebc31b7ba6c0b425ff7f662f8f38ead09",
+      "approved_git_object_id": "0a68de952efe43f7527ca04d42e7229cf3b2ae54",
+      "approved_commit": "1e64699d96c8023f2f014381254317421d9561a1",
+      "original_held_audit": {
+        "path": "docs/writing/blackmarsh-botanical.md",
+        "approved_commit": "1e64699d96c8023f2f014381254317421d9561a1",
+        "git_blob_id": "0a68de952efe43f7527ca04d42e7229cf3b2ae54",
+        "git_blob_sha256": "e20209b54655014b25b688102765968ebc31b7ba6c0b425ff7f662f8f38ead09",
+        "git_blob_bytes": 9356,
+        "sha256_lf": "e20209b54655014b25b688102765968ebc31b7ba6c0b425ff7f662f8f38ead09",
+        "main_raw_sha256": "b757a2c7ba2bfd22a3df8f3cd995b1628e8f03201714a6a70658ccace8f83b95",
+        "main_raw_bytes": 9466,
+        "main_identical_to_blob": false,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "candidate_base_contract",
+      "original_path": "docs/adventure-candidates.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventure-candidates.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009",
+      "raw_bytes": 11227,
+      "sha256_lf": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009",
+      "approved_git_object_id": "5baf24294a85c3531714c34c317dc04acb19895c",
+      "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+      "original_held_audit": {
+        "path": "docs/adventure-candidates.md",
+        "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+        "git_blob_id": "5baf24294a85c3531714c34c317dc04acb19895c",
+        "git_blob_sha256": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009",
+        "git_blob_bytes": 11227,
+        "sha256_lf": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009",
+        "main_raw_sha256": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009",
+        "main_raw_bytes": 11227,
+        "main_identical_to_blob": true,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "candidate_v2_authoring_guide",
+      "original_path": "docs/adventure-candidates/authoring-guide-v2.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventure-candidates/authoring-guide-v2.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b",
+      "raw_bytes": 5963,
+      "sha256_lf": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b",
+      "approved_git_object_id": "771dc9c42dcbd6f667b1a2654ba2888ddc297128",
+      "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+      "original_held_audit": {
+        "path": "docs/adventure-candidates/authoring-guide-v2.md",
+        "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+        "git_blob_id": "771dc9c42dcbd6f667b1a2654ba2888ddc297128",
+        "git_blob_sha256": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b",
+        "git_blob_bytes": 5963,
+        "sha256_lf": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b",
+        "main_raw_sha256": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b",
+        "main_raw_bytes": 5963,
+        "main_identical_to_blob": true,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "candidate_v3_authoring_guide",
+      "original_path": "docs/adventure-candidates/authoring-guide-v3.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventure-candidates/authoring-guide-v3.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06",
+      "raw_bytes": 4003,
+      "sha256_lf": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06",
+      "approved_git_object_id": "e6d758891733ae537d055f0f3791029d916f8b50",
+      "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+      "original_held_audit": {
+        "path": "docs/adventure-candidates/authoring-guide-v3.md",
+        "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+        "git_blob_id": "e6d758891733ae537d055f0f3791029d916f8b50",
+        "git_blob_sha256": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06",
+        "git_blob_bytes": 4003,
+        "sha256_lf": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06",
+        "main_raw_sha256": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06",
+        "main_raw_bytes": 4003,
+        "main_identical_to_blob": true,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "candidate_v4_authoring_guide",
+      "original_path": "docs/adventure-candidates/authoring-guide-v4.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventure-candidates/authoring-guide-v4.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da",
+      "raw_bytes": 3173,
+      "sha256_lf": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da",
+      "approved_git_object_id": "8105690d298c2852ae09bc8c293fab29349f269a",
+      "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+      "original_held_audit": {
+        "path": "docs/adventure-candidates/authoring-guide-v4.md",
+        "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+        "git_blob_id": "8105690d298c2852ae09bc8c293fab29349f269a",
+        "git_blob_sha256": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da",
+        "git_blob_bytes": 3173,
+        "sha256_lf": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da",
+        "main_raw_sha256": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da",
+        "main_raw_bytes": 3173,
+        "main_identical_to_blob": true,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "candidate_v5_authoring_guide",
+      "original_path": "docs/adventure-candidates/authoring-guide-v5.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventure-candidates/authoring-guide-v5.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052",
+      "raw_bytes": 2391,
+      "sha256_lf": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052",
+      "approved_git_object_id": "2915b097b8d6f4bbcae7c6b9b5895f7182ba2b00",
+      "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+      "original_held_audit": {
+        "path": "docs/adventure-candidates/authoring-guide-v5.md",
+        "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+        "git_blob_id": "2915b097b8d6f4bbcae7c6b9b5895f7182ba2b00",
+        "git_blob_sha256": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052",
+        "git_blob_bytes": 2391,
+        "sha256_lf": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052",
+        "main_raw_sha256": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052",
+        "main_raw_bytes": 2391,
+        "main_identical_to_blob": true,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "candidate_semantic_authoring_guide",
+      "original_path": "docs/adventure-candidates/authoring-guide-v6.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventure-candidates/authoring-guide-v6.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "aba074aabc0116480de417f55ea76648259c7a33ee728e75b2d06d672b41735b",
+      "raw_bytes": 10249,
+      "sha256_lf": "aba074aabc0116480de417f55ea76648259c7a33ee728e75b2d06d672b41735b",
+      "approved_git_object_id": "cb46734dfcc3243542760f87c2ab277674605e76",
+      "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+      "original_held_audit": {
+        "path": "docs/adventure-candidates/authoring-guide-v6.md",
+        "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+        "git_blob_id": "cb46734dfcc3243542760f87c2ab277674605e76",
+        "git_blob_sha256": "aba074aabc0116480de417f55ea76648259c7a33ee728e75b2d06d672b41735b",
+        "git_blob_bytes": 10249,
+        "sha256_lf": "aba074aabc0116480de417f55ea76648259c7a33ee728e75b2d06d672b41735b",
+        "main_raw_sha256": "aba074aabc0116480de417f55ea76648259c7a33ee728e75b2d06d672b41735b",
+        "main_raw_bytes": 10249,
+        "main_identical_to_blob": true,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "candidate_v6_contract",
+      "original_path": "docs/adventure-candidates-v6-bm26b.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventure-candidates-v6-bm26b.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "8b18cd203a1c75a6e6d773800bcd92ee80926082b864352897fb085fd613dd7e",
+      "raw_bytes": 9838,
+      "sha256_lf": "8b18cd203a1c75a6e6d773800bcd92ee80926082b864352897fb085fd613dd7e",
+      "approved_git_object_id": "c784e2899ad68349431b614024f9a050334c67ef",
+      "approved_commit": "3657734724d59ec49209d4e5fdb7a9c89c84f28c",
+      "original_held_audit": {
+        "path": "docs/adventure-candidates-v6-bm26b.md",
+        "approved_commit": "3657734724d59ec49209d4e5fdb7a9c89c84f28c",
+        "git_blob_id": "c784e2899ad68349431b614024f9a050334c67ef",
+        "git_blob_sha256": "8b18cd203a1c75a6e6d773800bcd92ee80926082b864352897fb085fd613dd7e",
+        "git_blob_bytes": 9838,
+        "sha256_lf": "8b18cd203a1c75a6e6d773800bcd92ee80926082b864352897fb085fd613dd7e",
+        "main_raw_sha256": "746b9c08cc0c7a53c4d6a0a77a085a2e101d08fe110593960b7c3666886cd86e",
+        "main_raw_bytes": 9947,
+        "main_identical_to_blob": false,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "candidate_v6_authoring_guide",
+      "original_path": "docs/adventure-candidates/authoring-guide-candidate-v6-bm26b.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventure-candidates/authoring-guide-candidate-v6-bm26b.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "24a23dbbae65eb0b75ba9a130248f06be5c914b776e2d00ef68ac67bde48ec2d",
+      "raw_bytes": 4258,
+      "sha256_lf": "24a23dbbae65eb0b75ba9a130248f06be5c914b776e2d00ef68ac67bde48ec2d",
+      "approved_git_object_id": "2dec2ad48621b965be71a2395c38aa8f89acf56d",
+      "approved_commit": "3657734724d59ec49209d4e5fdb7a9c89c84f28c",
+      "original_held_audit": {
+        "path": "docs/adventure-candidates/authoring-guide-candidate-v6-bm26b.md",
+        "approved_commit": "3657734724d59ec49209d4e5fdb7a9c89c84f28c",
+        "git_blob_id": "2dec2ad48621b965be71a2395c38aa8f89acf56d",
+        "git_blob_sha256": "24a23dbbae65eb0b75ba9a130248f06be5c914b776e2d00ef68ac67bde48ec2d",
+        "git_blob_bytes": 4258,
+        "sha256_lf": "24a23dbbae65eb0b75ba9a130248f06be5c914b776e2d00ef68ac67bde48ec2d",
+        "main_raw_sha256": "c6d28684aaf4b30dfde2d274cc6c6ee32f081d6d346aa8435aa0689706a9379a",
+        "main_raw_bytes": 4322,
+        "main_identical_to_blob": false,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "candidate_v6_schema",
+      "original_path": "docs/adventure-candidates/v6.schema.json",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventure-candidates/v6.schema.json",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "7a1934c5dd1f4527f40499cc8c3858b4eb4cec574fba9dafdeb619aecb5efb74",
+      "raw_bytes": 141455,
+      "sha256_lf": "7a1934c5dd1f4527f40499cc8c3858b4eb4cec574fba9dafdeb619aecb5efb74",
+      "approved_git_object_id": "5b1435743e99c4cb137d99b3a1ecf5a1a622505f",
+      "approved_commit": "3657734724d59ec49209d4e5fdb7a9c89c84f28c",
+      "original_held_audit": {
+        "path": "docs/adventure-candidates/v6.schema.json",
+        "approved_commit": "3657734724d59ec49209d4e5fdb7a9c89c84f28c",
+        "git_blob_id": "5b1435743e99c4cb137d99b3a1ecf5a1a622505f",
+        "git_blob_sha256": "7a1934c5dd1f4527f40499cc8c3858b4eb4cec574fba9dafdeb619aecb5efb74",
+        "git_blob_bytes": 141455,
+        "sha256_lf": "7a1934c5dd1f4527f40499cc8c3858b4eb4cec574fba9dafdeb619aecb5efb74",
+        "main_raw_sha256": "7e0f1dd502e54fd777d12b3dbfec5835d0149a1818a0707a408bb12f1f500e39",
+        "main_raw_bytes": 147289,
+        "main_identical_to_blob": false,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "hero_operation_intent_schema",
+      "original_path": "docs/adventure-candidates/v6-hero-operation-intent.schema.json",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventure-candidates/v6-hero-operation-intent.schema.json",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "f5de965b5d74af149d3f96058707ca52c450ac4641db6ffd2f5dad5f26c5fbf5",
+      "raw_bytes": 3858,
+      "sha256_lf": "f5de965b5d74af149d3f96058707ca52c450ac4641db6ffd2f5dad5f26c5fbf5",
+      "approved_git_object_id": "f764aed510a6af381ea13a1a9f1b91fd43a2eb99",
+      "approved_commit": "3657734724d59ec49209d4e5fdb7a9c89c84f28c",
+      "original_held_audit": {
+        "path": "docs/adventure-candidates/v6-hero-operation-intent.schema.json",
+        "approved_commit": "3657734724d59ec49209d4e5fdb7a9c89c84f28c",
+        "git_blob_id": "f764aed510a6af381ea13a1a9f1b91fd43a2eb99",
+        "git_blob_sha256": "f5de965b5d74af149d3f96058707ca52c450ac4641db6ffd2f5dad5f26c5fbf5",
+        "git_blob_bytes": 3858,
+        "sha256_lf": "f5de965b5d74af149d3f96058707ca52c450ac4641db6ffd2f5dad5f26c5fbf5",
+        "main_raw_sha256": "21ee730b18a446a5ceb5e065f4807d82041e17a0a04824f207cd7c151ac240bc",
+        "main_raw_bytes": 4050,
+        "main_identical_to_blob": false,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "operation_settlement_schema",
+      "original_path": "docs/adventure-candidates/v6-operation-settlement.schema.json",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/docs/adventure-candidates/v6-operation-settlement.schema.json",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "d8eef556baaa7fb05fc1464d376d28513718afcf8f62d39e7fa52ee6554a1c0a",
+      "raw_bytes": 572,
+      "sha256_lf": "d8eef556baaa7fb05fc1464d376d28513718afcf8f62d39e7fa52ee6554a1c0a",
+      "approved_git_object_id": "459439d0315571f99425a1859e89e0e1329e9902",
+      "approved_commit": "3657734724d59ec49209d4e5fdb7a9c89c84f28c",
+      "original_held_audit": {
+        "path": "docs/adventure-candidates/v6-operation-settlement.schema.json",
+        "approved_commit": "3657734724d59ec49209d4e5fdb7a9c89c84f28c",
+        "git_blob_id": "459439d0315571f99425a1859e89e0e1329e9902",
+        "git_blob_sha256": "d8eef556baaa7fb05fc1464d376d28513718afcf8f62d39e7fa52ee6554a1c0a",
+        "git_blob_bytes": 572,
+        "sha256_lf": "d8eef556baaa7fb05fc1464d376d28513718afcf8f62d39e7fa52ee6554a1c0a",
+        "main_raw_sha256": "061948611905588f7122e21b8b48102ab600cc337ea4ac43593ea1d3cae85b1b",
+        "main_raw_bytes": 605,
+        "main_identical_to_blob": false,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "canonical_parser_procedure",
+      "original_path": ".agents/skills/story-to-game/parser.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/.agents/skills/story-to-game/parser.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "f13f66c3a8137e143d6d3994d96ce8ce01ed38362af7b2f6ab36427e1c97df1b",
+      "raw_bytes": 4353,
+      "sha256_lf": "f13f66c3a8137e143d6d3994d96ce8ce01ed38362af7b2f6ab36427e1c97df1b",
+      "approved_git_object_id": "57225ddeadeaf89cb777831ef4c8f110c5f2a782",
+      "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+      "original_held_audit": {
+        "path": ".agents/skills/story-to-game/parser.md",
+        "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+        "git_blob_id": "57225ddeadeaf89cb777831ef4c8f110c5f2a782",
+        "git_blob_sha256": "f13f66c3a8137e143d6d3994d96ce8ce01ed38362af7b2f6ab36427e1c97df1b",
+        "git_blob_bytes": 4353,
+        "sha256_lf": "f13f66c3a8137e143d6d3994d96ce8ce01ed38362af7b2f6ab36427e1c97df1b",
+        "main_raw_sha256": "f13f66c3a8137e143d6d3994d96ce8ce01ed38362af7b2f6ab36427e1c97df1b",
+        "main_raw_bytes": 4353,
+        "main_identical_to_blob": true,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "canonical_setting_procedure",
+      "original_path": ".agents/skills/story-to-game/settings.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/.agents/skills/story-to-game/settings.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "3ff544e0b05f44f658dfff3c03898bb9822bbfe54cf01df11cc089f26baf06bc",
+      "raw_bytes": 7285,
+      "sha256_lf": "3ff544e0b05f44f658dfff3c03898bb9822bbfe54cf01df11cc089f26baf06bc",
+      "approved_git_object_id": "63865bf71e821ccd670cfaeb59dd8174a14394d1",
+      "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+      "original_held_audit": {
+        "path": ".agents/skills/story-to-game/settings.md",
+        "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+        "git_blob_id": "63865bf71e821ccd670cfaeb59dd8174a14394d1",
+        "git_blob_sha256": "3ff544e0b05f44f658dfff3c03898bb9822bbfe54cf01df11cc089f26baf06bc",
+        "git_blob_bytes": 7285,
+        "sha256_lf": "3ff544e0b05f44f658dfff3c03898bb9822bbfe54cf01df11cc089f26baf06bc",
+        "main_raw_sha256": "3ff544e0b05f44f658dfff3c03898bb9822bbfe54cf01df11cc089f26baf06bc",
+        "main_raw_bytes": 7285,
+        "main_identical_to_blob": true,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "rules_readme",
+      "original_path": "rules/README.md",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/rules/README.md",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "d9b16be4447dd0aa53e5a7e56b2a9b591c2b07868ac209bf2aa615c1af03d14d",
+      "raw_bytes": 3508,
+      "sha256_lf": "d9b16be4447dd0aa53e5a7e56b2a9b591c2b07868ac209bf2aa615c1af03d14d",
+      "approved_git_object_id": "0a766fe5ee19000339206dfb99b5b6220b7b0eae",
+      "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+      "original_held_audit": {
+        "path": "rules/README.md",
+        "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+        "git_blob_id": "0a766fe5ee19000339206dfb99b5b6220b7b0eae",
+        "git_blob_sha256": "d9b16be4447dd0aa53e5a7e56b2a9b591c2b07868ac209bf2aa615c1af03d14d",
+        "git_blob_bytes": 3508,
+        "sha256_lf": "d9b16be4447dd0aa53e5a7e56b2a9b591c2b07868ac209bf2aa615c1af03d14d",
+        "main_raw_sha256": "d9b16be4447dd0aa53e5a7e56b2a9b591c2b07868ac209bf2aa615c1af03d14d",
+        "main_raw_bytes": 3508,
+        "main_identical_to_blob": true,
+        "main_lf_identical_to_blob": true
+      }
+    },
+    {
+      "id": "license_notice",
+      "original_path": "NOTICE",
+      "packet_path": "docs/adventures/blackmarsh/imports/botanical-v1/packet/NOTICE",
+      "selected_transport": "exact approved Git blob bytes; no newline conversion",
+      "raw_sha256": "cb3e26eba778b487b92d213a18c1474d98b72ad678c088d6633955a17621a4bf",
+      "raw_bytes": 1195,
+      "sha256_lf": "cb3e26eba778b487b92d213a18c1474d98b72ad678c088d6633955a17621a4bf",
+      "approved_git_object_id": "676b1a7b8d4fab780c1702af108d9322fa402108",
+      "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+      "original_held_audit": {
+        "path": "NOTICE",
+        "approved_commit": "3a5b6a222c1b0ada2df633291e43a6a5ebc124b7",
+        "git_blob_id": "676b1a7b8d4fab780c1702af108d9322fa402108",
+        "git_blob_sha256": "cb3e26eba778b487b92d213a18c1474d98b72ad678c088d6633955a17621a4bf",
+        "git_blob_bytes": 1195,
+        "sha256_lf": "cb3e26eba778b487b92d213a18c1474d98b72ad678c088d6633955a17621a4bf",
+        "main_raw_sha256": "68387e22f96cc976e5952a8efae4add1b26da21af3cbb03d5f5e5de48f4a558d",
+        "main_raw_bytes": 1204,
+        "main_identical_to_blob": false,
+        "main_lf_identical_to_blob": true
+      }
+    }
+  ],
+  "catalog_original_review_metadata": {
+    "id": "blackmarsh_botanical",
+    "schema_version": 1,
+    "source_locale": "en",
+    "asset_count": 194,
+    "speaker_count": 8,
+    "speakers_verbatim_data": [
+      {
+        "id": "actor.bmu.ilvaren",
+        "role": "character",
+        "characterization": "Warden Ilvaren Sael, a Greywood elf, keeps the inner gate of Blackmarsh Castle. Responsible for who goes below; values accurate records over bravado. Knows the castle's old plans and history, not what lives on the uncharted level.",
+        "voice": {
+          "register": "Formal, measured and courteous.",
+          "cadence": "States the rule first, then the reason; few words, no flattery.",
+          "accents": {},
+          "pronunciation": {}
+        }
+      },
+      {
+        "id": "narrator",
+        "role": "narrator",
+        "characterization": "Observes concrete details in present tense. Never decides player feelings or promotes rumors to facts. Dynamic statements have explicit backend selection contexts.",
+        "voice": {
+          "register": "Clear, restrained low fantasy.",
+          "cadence": "One orienting detail, then the feature that matters.",
+          "accents": {},
+          "pronunciation": {}
+        }
+      },
+      {
+        "id": "actor.bmb.glass_tree_1",
+        "role": "character",
+        "characterization": "An awakened marsh alder, an intelligent Neutral Plant. Keeps strangers on the dry paths and out of the planted beds. Knows its own boundary, not the party or the present town. This is the distinct glass_tree_1 actor; only its actual alive state permits speech.",
+        "voice": {
+          "register": "Plain, patient and territorial without bluster.",
+          "cadence": "Short statements naming the ground or action permitted; no riddles or human jokes.",
+          "accents": {},
+          "pronunciation": {}
+        }
+      },
+      {
+        "id": "actor.bmb.glass_tree_2",
+        "role": "character",
+        "characterization": "An awakened marsh alder, an intelligent Neutral Plant. Keeps strangers on the dry paths and out of the planted beds. Knows its own boundary, not the party or the present town. This is the distinct glass_tree_2 actor; only its actual alive state permits speech.",
+        "voice": {
+          "register": "Plain, patient and territorial without bluster.",
+          "cadence": "Short statements naming the ground or action permitted; no riddles or human jokes.",
+          "accents": {},
+          "pronunciation": {}
+        }
+      },
+      {
+        "id": "actor.bmb.court_tree_1",
+        "role": "character",
+        "characterization": "An awakened marsh alder, an intelligent Neutral Plant. Guards the research court. Requires a read method and recorded sample niches before agreeing to manual work. Does not promise magic, medicine or a safe fight. This is the distinct court_tree_1 actor; only its actual alive state permits speech.",
+        "voice": {
+          "register": "Deliberate, practical and exact.",
+          "cadence": "Names each control separately and insists on the order; little ornament.",
+          "accents": {},
+          "pronunciation": {}
+        }
+      },
+      {
+        "id": "actor.bmb.court_tree_2",
+        "role": "character",
+        "characterization": "An awakened marsh alder, an intelligent Neutral Plant. Guards the research court. Requires a read method and recorded sample niches before agreeing to manual work. Does not promise magic, medicine or a safe fight. This is the distinct court_tree_2 actor; only its actual alive state permits speech.",
+        "voice": {
+          "register": "Deliberate, practical and exact.",
+          "cadence": "Names each control separately and insists on the order; little ornament.",
+          "accents": {},
+          "pronunciation": {}
+        }
+      },
+      {
+        "id": "actor.bmb.annex_tree_1",
+        "role": "character",
+        "characterization": "An awakened marsh alder, an intelligent Neutral Plant. Guards the reserve outlet and permits the offered manual intervention. Knows the local shutter, not campaign XP or classes. This is the distinct annex_tree_1 actor; only its actual alive state permits speech.",
+        "voice": {
+          "register": "Low, terse and watchful.",
+          "cadence": "A short boundary followed by a direct instruction; does not rehearse earlier encounters.",
+          "accents": {},
+          "pronunciation": {}
+        }
+      },
+      {
+        "id": "actor.bmb.annex_tree_2",
+        "role": "character",
+        "characterization": "An awakened marsh alder, an intelligent Neutral Plant. Guards the reserve outlet and permits the offered manual intervention. Knows the local shutter, not campaign XP or classes. This is the distinct annex_tree_2 actor; only its actual alive state permits speech.",
+        "voice": {
+          "register": "Low, terse and watchful.",
+          "cadence": "A short boundary followed by a direct instruction; does not rehearse earlier encounters.",
+          "accents": {},
+          "pronunciation": {}
+        }
+      }
+    ],
+    "asset_reviews_verbatim_data": [
+      {
+        "id": "bmb.title",
+        "review": {
+          "status": "approved",
+          "digest": "becd60f74866090596d657ce3ff07ba69e76475048a9b6dc1712be5827334395",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.site.name",
+        "review": {
+          "status": "approved",
+          "digest": "21ce82642c12b2bb92836428bdce209adb6b372a7ff4b43981867ff3e8ede04f",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.location.apron.name",
+        "review": {
+          "status": "approved",
+          "digest": "2c2ecbc6f20b54af8222763ebc1213237b215b820b8ab1a2ed123dd57c1afc98",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.location.fork.name",
+        "review": {
+          "status": "approved",
+          "digest": "6893548bbe8a93b81515d61f73f9a38bf516d236fb16e1adbf9a791c3544e969",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.location.herbarium.name",
+        "review": {
+          "status": "approved",
+          "digest": "908d164dd3cf852c8a0b68d72924b64128e9d638875f6c9d4ebd5cb00e49baad",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.location.glasshouse.name",
+        "review": {
+          "status": "approved",
+          "digest": "f3892e89b1aa49ad4413b7eb1d90933997152e0b7fd074a34ef0aaf68c9a8c6c",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.location.cistern.name",
+        "review": {
+          "status": "approved",
+          "digest": "f2d64d601fbb33c4df035d154c79a1773e02546971e5a443507543377e7cac80",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.location.court.name",
+        "review": {
+          "status": "approved",
+          "digest": "130be507755968f9a64e7796560e5d77aa701c9d7b0867fddcb660165756f3f7",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.location.east_walk.name",
+        "review": {
+          "status": "approved",
+          "digest": "27ae07960aec44d55c072221d758934ffb11fe9d125f67f2c640a0762474b73e",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.location.annex.name",
+        "review": {
+          "status": "approved",
+          "digest": "382d552decf4a2d1aab409f8d92ba8e11cecebd7d5de0689fb2402e717ef20e1",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.actor.spider_1.name",
+        "review": {
+          "status": "approved",
+          "digest": "84fa9c1f3912e12451b5e9c162db5c0f5ab897fea5a600b88d5fbf4e825df8b0",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.actor.spider_2.name",
+        "review": {
+          "status": "approved",
+          "digest": "32ce131f29599b3fcd963d2cd3da6f582e2b7fcd5dece7dbd7c7c1faaf629523",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.actor.glass_tree_1.name",
+        "review": {
+          "status": "approved",
+          "digest": "46dd06fe9cd6ccf4884ad6521f0cab6d6a0b1c39b5fb59313ea420afc0ceabc2",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.actor.glass_tree_2.name",
+        "review": {
+          "status": "approved",
+          "digest": "13663aee16d902873f89801e4bc9b7054d7b87267b500594fec7dd5bd6bee83e",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.actor.court_tree_1.name",
+        "review": {
+          "status": "approved",
+          "digest": "1f008dd0e7c27ee83004fc1e18181f752c3dace1a943f8c66ba913c11cbcface",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.actor.court_tree_2.name",
+        "review": {
+          "status": "approved",
+          "digest": "7b1bde3290b17f101fdc78668dc3d1e15abdbc77368291f22f7866dfd1eba854",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.actor.annex_tree_1.name",
+        "review": {
+          "status": "approved",
+          "digest": "b01887fcc5ff5a21a9d22b8b26b1208e2cc954e3bbeb721014a6dd8b148a5c89",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.actor.annex_tree_2.name",
+        "review": {
+          "status": "approved",
+          "digest": "5aa1ed4a6ba59721e354c80c1e98d86ad2985418ec8ff093bc4140c893037f4a",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.item.ledger.name",
+        "review": {
+          "status": "approved",
+          "digest": "84acc219ff074a2eaa74c06e79e7c8c34198e773865617238a339e37e3e067a8",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.item.sample_record.name",
+        "review": {
+          "status": "approved",
+          "digest": "44a5309e8e1cd86e34661a8fbfa5b0c94f1d1510ad17f15dd8aed64c2e01c278",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.item.cabinet_key.name",
+        "review": {
+          "status": "approved",
+          "digest": "a462fa1baff41f61470285863f701c23b902cff44189a269eab614cf9944e1f1",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.quest.survey",
+        "review": {
+          "status": "approved",
+          "digest": "7b7383bd0276383436d8a01fef055d8ce87f9c646146d9d1b444befd6699d828",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.quest.ledger",
+        "review": {
+          "status": "approved",
+          "digest": "b7f0639c08ec0c8d11e4d5bac2d0b45797482a081c42d74d0ba0d90225691bde",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.quest.samples",
+        "review": {
+          "status": "approved",
+          "digest": "92b4a879410d7566faedae11b61875371cf7f81a2439a9a99a2745c7b5c9b949",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.quest.safety",
+        "review": {
+          "status": "approved",
+          "digest": "cce2aa5aca13fa2210e3048468b0ba6003510b63dc25f9fbc0a7563283025d28",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.quest.annex",
+        "review": {
+          "status": "approved",
+          "digest": "1fce6d114c3f4a8446ba1346daff9bcbdf3153bd33b381742d94d3a570a74802",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.objective.survey",
+        "review": {
+          "status": "approved",
+          "digest": "0202300181c8588bc2719e420e104e240f9df4abae1107719130f5839cfbe03a",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.objective.ledger",
+        "review": {
+          "status": "approved",
+          "digest": "67154d65225331989b44e09cecd254abc4166a4fcdfa8aabdaa53859a18e2d2b",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.objective.samples",
+        "review": {
+          "status": "approved",
+          "digest": "24534f7a22892c0c2852fafb6e0e036990126e95f464fdc61af35a060f8a8466",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.objective.safety",
+        "review": {
+          "status": "approved",
+          "digest": "ecd9a7bab1c13ff0a4352528cedcdab826ffd261230644815a38dac9062ca318",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.objective.annex",
+        "review": {
+          "status": "approved",
+          "digest": "c398422e1718344cfbd467c8197b33a74d9191d0827448e737034c6b4def4cc5",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.offer",
+        "review": {
+          "status": "approved",
+          "digest": "648d18a7bb243649569fb3381f1891835f96e70dc19c79b3217a567e37e04d0b",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.offer.partial_terms",
+        "review": {
+          "status": "approved",
+          "digest": "be2f1f03e52104413ac582028452f0080197351ae05ffade2093bcee9ac1fd0d",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.refused",
+        "review": {
+          "status": "approved",
+          "digest": "104568b230da652e3ef4f74979c07e0b44f726676585b7d40454b47434c183d6",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.accepted",
+        "review": {
+          "status": "approved",
+          "digest": "3d3f61cdb4ee67c2c01229294f98e6c5fbe040b5d264410ebd243db05f435d9c",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.active",
+        "review": {
+          "status": "approved",
+          "digest": "7f8c8ff6966a9774ba0fd42faf8a3d18773368f67028b8354a84f74d444f7f80",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.report.full",
+        "review": {
+          "status": "approved",
+          "digest": "8fa2952cf264480472abb0370f1c9c16c82e6baebb0d8a9c493ebee4c0c416da",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.report.partial",
+        "review": {
+          "status": "approved",
+          "digest": "b057d2061dbb44739568c9c1439383c8d3e593412aa57d59b34d43bb740ffbbc",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.report.abandoned",
+        "review": {
+          "status": "approved",
+          "digest": "f2d73562cfbbdcab5e44fc04d6dfa0f739b66aca6870eebf079c8c3aa2d7ad70",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.ledger.delivered",
+        "review": {
+          "status": "approved",
+          "digest": "7fbc82139dc2c8cc606e7c008d775e102254af8c50b010909595bb62c5d6149c",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.samples.delivered",
+        "review": {
+          "status": "approved",
+          "digest": "ad1be47943aa786a6f0f6e46e87811b9d1d2a15a785c701fa4865fce1873435b",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.safety.reported",
+        "review": {
+          "status": "approved",
+          "digest": "81fe44ad7f4cd34c9a4a38f9a54ecbaebea7bbbe13cc4aa584e80372b0aa4455",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.offer",
+        "review": {
+          "status": "approved",
+          "digest": "cfc0e0bd06769c14415605dde80a8601c2da097eecaceecbfcc76872fc1b7f36",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.accepted",
+        "review": {
+          "status": "approved",
+          "digest": "a2c184207942c2fdcdb65880466250cfb7f642077b0c6fdc91e96dff749908bb",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.deferred",
+        "review": {
+          "status": "approved",
+          "digest": "9c9b9612977cf77b5f16fedac8752e1b033efc8d49bd35e8cc5fe8fa0d10d355",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.declined",
+        "review": {
+          "status": "approved",
+          "digest": "340d60ee7d63bc59d48649cffd544604a2cf79f7c88110ce218441d3bd2205fb",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.reported",
+        "review": {
+          "status": "approved",
+          "digest": "30b18f8a65faebf3e2e1b074bdd5ddc4f70310f2cb9a535be7132c6f445d9e9b",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.apron.description",
+        "review": {
+          "status": "approved",
+          "digest": "4fe7579d67faf5b0bed0d76ac71d1ac9793bf663404a7882320eec470138cad9",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.fork.unrepaired",
+        "review": {
+          "status": "approved",
+          "digest": "456363f270b673bfeedc6ec526133a4af1f840137cdfa98ec499ec46f4336dfc",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.fork.repaired",
+        "review": {
+          "status": "approved",
+          "digest": "bd2f96290b22c3d52036dce6856f8645716cecb4fe08f4b09402a97b46c1cc40",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.east.description",
+        "review": {
+          "status": "approved",
+          "digest": "2dfcf19af22e6208c5e5c66fbb705ed395db775ad72f9df27cee4836acf99c50",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.east.annex_disclosed",
+        "review": {
+          "status": "approved",
+          "digest": "6886b8dd69e28954e0317fbc2ee3951e5e704cf98c142d0ad3e6d4511734447f",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.herbarium.dark",
+        "review": {
+          "status": "approved",
+          "digest": "a3e11c21df4a500c61092fee0f93d863662f7b5ff8df337f28593c6cf6a17577",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.herbarium.lit",
+        "review": {
+          "status": "approved",
+          "digest": "7115473d55cdd783823f2f54da3360ea461bedc8357bb70d372eba8a72f0fbea",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.herbarium.ledger_available",
+        "review": {
+          "status": "approved",
+          "digest": "a09a127bd1044addabe72ba94e955371f2e49489e84c0139bb26a4648185870f",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.herbarium.key_available",
+        "review": {
+          "status": "approved",
+          "digest": "199565b6f6839d71f432b7c93e89a331ca596b265d603f48529824ac7d171ab7",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.herbarium.records_taken",
+        "review": {
+          "status": "approved",
+          "digest": "4ad5b6eba5d22cc5be736ed1d04577d0efa26dcf2e85ae737723ba0e34f33f39",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.herbarium.guarded",
+        "review": {
+          "status": "approved",
+          "digest": "e9de0800d905c303c6e756bef231f22457b6062208501a1adfe4a44a13f927b8",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.herbarium.peaceful",
+        "review": {
+          "status": "approved",
+          "digest": "ced66ab5c9d261e6ad0c7d76fccd5a9f35ff7aaef953b65f57dfa9037bb62087",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.herbarium.combat_resolved",
+        "review": {
+          "status": "approved",
+          "digest": "a4741897e00b6016a7d6750cb4a0f30af17376523d0163adfef39bd5aa840626",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.herbarium.gallery",
+        "review": {
+          "status": "approved",
+          "digest": "a897b9c1748120481ffe21b0ead95bc72062c5a989cebdbe366be9de3e7a89e9",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.cabinet.open",
+        "review": {
+          "status": "approved",
+          "digest": "8ed505b178d5a7d4b4da4ad6f53b6c81a70177994d77dae97ed56b4798eaa6bc",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.glasshouse.unresolved",
+        "review": {
+          "status": "approved",
+          "digest": "7f6d731bb6649470f8325adaba083512606961163ed11c16f4a2ec81827440db",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.glasshouse.peaceful",
+        "review": {
+          "status": "approved",
+          "digest": "ec3616a2ac0e34dce39f6d65de8179af4607aa335702d2efa3fa84ac4a0b0229",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.glasshouse.combat_resolved",
+        "review": {
+          "status": "approved",
+          "digest": "2d7eeaacd4892b192c8433671088ec6c5b4bc46241d2514743f2d85eff18a83d",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.cistern.dark",
+        "review": {
+          "status": "approved",
+          "digest": "60ddc11077119232252d6ededae11f7a6b53de02104c922dd5f015508edc2818",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.cistern.lit",
+        "review": {
+          "status": "approved",
+          "digest": "b3e26f2a0e6f6e883bc038387a7001f9a8a3621756e0bdaa05e3087dda544225",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.court.unresolved",
+        "review": {
+          "status": "approved",
+          "digest": "7c522c664c5b3f4e127fdfdbf3b15e8ddf3a51cd55959eac85a574f8bce4c19e",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.court.resolved",
+        "review": {
+          "status": "approved",
+          "digest": "0391fde0ef3ad7a1f7b7f87173a69edcbbcdc530e39b29c4f098eea6f7741292",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.court.isolated",
+        "review": {
+          "status": "approved",
+          "digest": "2852b143b38e8ee65d2bceb8a69d66b976643ec841ebbee51a5e750edfeedeba",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.unresolved",
+        "review": {
+          "status": "approved",
+          "digest": "5da455fb989a9d2e2ea644e97ad05e1d6d35e38f0af5c61562ce9c22fa54ee46",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.resolved",
+        "review": {
+          "status": "approved",
+          "digest": "97d02dae03b26c2c2dcd2439e74389e5cbc4af321fad22d18861450330950cc8",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.inspected",
+        "review": {
+          "status": "approved",
+          "digest": "b406709fd38511c824d1d9bc980576c1a451a2a81316655af25cf976e84f350a",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.repaired",
+        "review": {
+          "status": "approved",
+          "digest": "7e6a987467abac4f0a52188d0e6d462bb183537bb738442a6bb98426387f28d1",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.web.retained",
+        "review": {
+          "status": "approved",
+          "digest": "11007296431ffbdfbd4bd4fe023676773270fe62408adb7229270e80eeb6a2de",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.glasshouse.boundary.1",
+        "review": {
+          "status": "approved",
+          "digest": "86a63579bc20c3d9c2e8e9c313ce1cf6f5809764185fd624ac1a665c761c7e5a",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.glasshouse.boundary.2",
+        "review": {
+          "status": "approved",
+          "digest": "723fbc6c547ebccb27be5a6b9cbff734283a41d59ade59cd8ba31cb4921caa4d",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.glasshouse.agreed.1",
+        "review": {
+          "status": "approved",
+          "digest": "248d1170dd4342ff654190f85f1a5d83c76d38cc9e26157828414fd9b94f664c",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.glasshouse.agreed.2",
+        "review": {
+          "status": "approved",
+          "digest": "f8f46115a6937252eecdf9a18fbb25ec9c5814ec0526c9951a886c2c6ae8301a",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.court.requirements.1",
+        "review": {
+          "status": "approved",
+          "digest": "24422f6d5e1ba7aa14a23ecaec46fbce507f1fd0298568f589c28dace7a33193",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.court.requirements.2",
+        "review": {
+          "status": "approved",
+          "digest": "4f499f5d9f206d2c6ba85de81770ba20be3e5682d7967a6b77f934afa7d171a7",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.court.agreed.1",
+        "review": {
+          "status": "approved",
+          "digest": "a2d8374364b62cdb18783499269efe15fa5ce83e14fed5da02377a8c30fc40c5",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.court.agreed.2",
+        "review": {
+          "status": "approved",
+          "digest": "96621a53351ade4c2f886f4c14dd1c79d096f35d4e6e35e14916b41971580ac3",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.boundary.1",
+        "review": {
+          "status": "approved",
+          "digest": "8fa6547ca310c4121dc6d64216ada99f8931c097a8ae062366e37ce7265c113b",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.boundary.2",
+        "review": {
+          "status": "approved",
+          "digest": "69fd049de78961191e1d15dbb6cd20e7d24443ad84780572f1d1a0ccc63a68f4",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.agreed.1",
+        "review": {
+          "status": "approved",
+          "digest": "c3d98ea25735c32bfdbf66b4ec67edc10c306f2c3bf27525214e06294bd426c5",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.annex.agreed.2",
+        "review": {
+          "status": "approved",
+          "digest": "4319550ba31e4f7912cd42837fc6092841a8f3cff9024d83838a60c48cf3f1d6",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.document.ledger.title",
+        "review": {
+          "status": "approved",
+          "digest": "9aa914ec1c454835bec7e117094722dd4c5020d199dd0aa58a0faadba4d879b0",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.document.sample_record.title",
+        "review": {
+          "status": "approved",
+          "digest": "bb62e09e9cd1e24e27199a1e016f9681cb8732415927caedcc6b5adc1cacec5b",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.document.boundary.title",
+        "review": {
+          "status": "approved",
+          "digest": "a827abd2d1bd9668d6cda51c620cd4679bfa2eb694badd9922fa2a3b5b259972",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.document.ledger",
+        "review": {
+          "status": "approved",
+          "digest": "304611cbf9b342f659262fe56b08a06886023e45e2935acda62832fa29e12bb1",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.document.sample_record",
+        "review": {
+          "status": "approved",
+          "digest": "6e5eaa44e946526d50aeb38576c28ad7b96ad37c770f722f6563b5c62848d869",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.document.boundary",
+        "review": {
+          "status": "approved",
+          "digest": "c9a8e230e2a89a292a2a8682570b0e227b1323f228d710ac3c8b1134a2f23303",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.accept",
+        "review": {
+          "status": "approved",
+          "digest": "9e23cdbe1a1760ef5f91d69788599cf0ebfa48ffcf0ca9a6f893532370c434a3",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.refuse",
+        "review": {
+          "status": "approved",
+          "digest": "abba3de489beba4671b2f323ab08ba28c4af1db3540d5b8d6ab78d64cd24e0be",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.leave_dialogue",
+        "review": {
+          "status": "approved",
+          "digest": "cb4ab08dfe8664c3da89784b5374c8a1890511486f0ef5ba649c14d028c2b0dd",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.report.full",
+        "review": {
+          "status": "approved",
+          "digest": "70765823a570ca07f03452595ee603850fa3efd7521c461111219319ef47d9a1",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.report.partial",
+        "review": {
+          "status": "approved",
+          "digest": "ffa87d903a3e78a067d1430c326f63a64c64ec311771ba313bf862fb053f55f2",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.report.abandon",
+        "review": {
+          "status": "approved",
+          "digest": "5be19eb29a052d75f41b138059132aafb6117fbe7e79a4b3d5807100b078e3e8",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.ledger.deliver",
+        "review": {
+          "status": "approved",
+          "digest": "78ac81727c52a32d14d800f1ea2ff942ea8ef53b4c4f2097c004be82aa334ab8",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.samples.deliver",
+        "review": {
+          "status": "approved",
+          "digest": "5c45093a3dd880fbbe9731aa23e44174a7b246f34479b11c9151990525e37930",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.safety.report",
+        "review": {
+          "status": "approved",
+          "digest": "770dae4ed37db024fb0452f811e933430994dec90b0e6e6b2f3e9c2a0741a66e",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.span.scout",
+        "review": {
+          "status": "approved",
+          "digest": "5ce531647df3ed91671be667f2025398a249b1ee090cb38e332119bebf6facb7",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.span.repair",
+        "review": {
+          "status": "approved",
+          "digest": "4f3cc74db7f60bb78e1652be563c2efed88e84c07cbfbb414db153b2158ef55a",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.span.prepare",
+        "review": {
+          "status": "approved",
+          "digest": "70bb059df81ac771a6248f9ce133058432d0f608d41814e4ceedd85657c5502b",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.detour.survey",
+        "review": {
+          "status": "approved",
+          "digest": "5c39a1f6cbbcf8b440c262df13bae0192114fd0084f0d0854badc6fa424d9c7c",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.herbarium.isolate",
+        "review": {
+          "status": "approved",
+          "digest": "ff4174a127c8cc9820c641c0aaddecfd461f83a7f00026fafa3d2d06f444496a",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.herbarium.attack",
+        "review": {
+          "status": "approved",
+          "digest": "8ddfa8bcd7b2db546b4373359a9eb5d86adbeb4f4487ccdb14faa17362fd8bd8",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.ledger.read",
+        "review": {
+          "status": "approved",
+          "digest": "65d9d35527fc1dbe1e4868bcd4c6ce14fe303fc0f23f8b8759c5693913019eaf",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.ledger.take",
+        "review": {
+          "status": "approved",
+          "digest": "4986f2bc351e14f91675394bbaa4a14f2cacdd4925fdcb4140bcd43061072a03",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.key.take",
+        "review": {
+          "status": "approved",
+          "digest": "3c9930b81b86b0f2f4cf06ec303a2a587f3a867490d1367307b6a31a0b84acb4",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.cabinet.inspect",
+        "review": {
+          "status": "approved",
+          "digest": "ef60cdf564f11d246a486b9f45debddbf02a621ee210f44277146d467e266188",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.cabinet.unlock",
+        "review": {
+          "status": "approved",
+          "digest": "2c2dc6604d097b36649d6826f33b9ac2311d841c42292d3a280cdd54a89da8dc",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.cabinet.attack",
+        "review": {
+          "status": "approved",
+          "digest": "79f79403eaf0189f6860f870ef4f8f25b9f6a145fb1cae73df261127b8e9bf3e",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.cabinet.potions",
+        "review": {
+          "status": "approved",
+          "digest": "a331f1d74ebd8c0599b18100f5b005536d10855d3d4de2fa72f286908efd8f02",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.cabinet.equipment",
+        "review": {
+          "status": "approved",
+          "digest": "6122ba7e6dc974cca75f44582057ea59603d57048ee18410f4a4a38f46278e5a",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.glasshouse.inspect",
+        "review": {
+          "status": "approved",
+          "digest": "b91727fc1888aae68aac496a3014ee9e2919831e166c57620797402ec5f43667",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.glasshouse.agree",
+        "review": {
+          "status": "approved",
+          "digest": "c07dae1b3c9b6e379151ead9ebc758628e0b22d76b35cd74fec5cd50f224f5b8",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.glasshouse.attack",
+        "review": {
+          "status": "approved",
+          "digest": "63d16f13224c8760829f9d4502919b47408700048bf89f8050b4e84a289ffffe",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.samples.record",
+        "review": {
+          "status": "approved",
+          "digest": "06b22f05e28be3f5abdf60f5677d8c9f567a41045c1521b58f5c21f8170a74b8",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.samples.take",
+        "review": {
+          "status": "approved",
+          "digest": "c95930b4aaab537650ddd7160e29891b0559c50602d4514b68ab1dfc8d845276",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.court.inspect",
+        "review": {
+          "status": "approved",
+          "digest": "1ddd201384e069bbb13bcf164297fe5f58a7ef4a49fc626f26803380f6619e98",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.court.agree",
+        "review": {
+          "status": "approved",
+          "digest": "7d043799a9c87bfe569b76fc37221ccd1b690d9fc78b11696c1ffc49a10f16d1",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.court.attack",
+        "review": {
+          "status": "approved",
+          "digest": "9414428a776a5c0b2d0730dada925c8bcb83edd31632c6587c63e187906b30d2",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.vents.close",
+        "review": {
+          "status": "approved",
+          "digest": "44e67190a73f8ae1485fff6ae98b38cab10a6bbce2725984099b16c2155c8222",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.drain.open",
+        "review": {
+          "status": "approved",
+          "digest": "1037365f6ef11927d5056645baea74fb139968293147fb46d75db30ae8c07807",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.frame.release",
+        "review": {
+          "status": "approved",
+          "digest": "a29d696ba821396f1e41359157a93db150467ac0fa43bca9ff13ca6babf2f6c8",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.annex.accept",
+        "review": {
+          "status": "approved",
+          "digest": "10de53499ad04ddaa51bc562371b9ab9665840711a3d95f02134164d8c47cb45",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.annex.defer",
+        "review": {
+          "status": "approved",
+          "digest": "1c93d30c06804d3d87012fd5a7c0b239a3f8579549d9eda25b0a4b596942a678",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.annex.decline",
+        "review": {
+          "status": "approved",
+          "digest": "c63419f5a3be04e1f4b314653d5bfbd834d245643f92569296a5ea834c0d38c1",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.annex.agree",
+        "review": {
+          "status": "approved",
+          "digest": "deb06238a63a1afc17ddad4289e6c646964520eb18d43c360436f36902578d70",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.annex.attack",
+        "review": {
+          "status": "approved",
+          "digest": "4b36d208dba0b589712bddabecc18c1d6a1c539b20f8c33f12591db1171d3b74",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.annex.inspect",
+        "review": {
+          "status": "approved",
+          "digest": "8fbfe201502be98973a8ad0c7bf75734497d2860541971905de2f08207e9a567",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.annex.repair",
+        "review": {
+          "status": "approved",
+          "digest": "4ca0a045fffc7f6ff37477149978eef5dec9fe6f923663080b5ac7f0a5c2127e",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.annex.report",
+        "review": {
+          "status": "approved",
+          "digest": "62480e8433766ba0d8e762153bc13e5a8542628a4227b882da3198da9d919bee",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.web.attack",
+        "review": {
+          "status": "approved",
+          "digest": "ad424af90769285be6ad60cecbeef151d5649aeb1c001c8e8ea60075e21b5efe",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.web.approach",
+        "review": {
+          "status": "approved",
+          "digest": "9cdcceb0b396ca657c7df2c6acc4501756e772a9b07172a3c21f2dd53a3bd5cb",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.rest.short",
+        "review": {
+          "status": "approved",
+          "digest": "b6df979ca80e312d9ab2967be46f48e6f5f2f15761c59414d58a923a5c76b34e",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.supply.rope",
+        "review": {
+          "status": "approved",
+          "digest": "49987c794df2d0fd2d2d0eb026280220605cf9ab83d8ffafe10666d432ea5fd7",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.chart.herbarium",
+        "review": {
+          "status": "approved",
+          "digest": "9ef9e6aa84707a246494d4f3a4fb88a4c27fb293ae1a8a1864f67ca6e5f9cded",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.chart.glasshouse",
+        "review": {
+          "status": "approved",
+          "digest": "572ae2685e3733488a262b8a19a29d23814db3dbec3080e733ec3f6d79852440",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.chart.cistern",
+        "review": {
+          "status": "approved",
+          "digest": "9275e2aee8d49f0b9237c54bc3a788c446b83e66385df6ed7ff80abb3280ab48",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.choice.chart.court",
+        "review": {
+          "status": "approved",
+          "digest": "61bb03b932124ed187afb805fa100ca9196c705c7a6b6f36a2cfe4921a6b84dc",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.confirmation.report.partial",
+        "review": {
+          "status": "approved",
+          "digest": "1f7a07b2a04b41dfbc37745a77fc75eafafa989d42afb86359c3bc469b8b56ae",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.confirmation.report.abandon",
+        "review": {
+          "status": "approved",
+          "digest": "5b476c8971f9d8dcf247a8644799afa4c2bd9c8b978f603be758d8594881b337",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.confirmation.herbarium.risk",
+        "review": {
+          "status": "approved",
+          "digest": "b5acac80a1c1d29091d5a6dc160dac82a72d695bfa6b0c1991f5e7906878628c",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.confirmation.cabinet.noise",
+        "review": {
+          "status": "approved",
+          "digest": "10d2c3d25eed21f9fe8fb8c2b086a064ac6c85c09781d3e8a751f8a9473e8bda",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.confirmation.annex.decline",
+        "review": {
+          "status": "approved",
+          "digest": "6b62138f3ae043e906a8b5c4e83457b38f143f13381fca08f1587027f41a8a7c",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.span.scouted",
+        "review": {
+          "status": "approved",
+          "digest": "9f5c54456827b06bf4ba547e6f714dce9e736e82af8b2039522fbd35d93ccad2",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.span.success",
+        "review": {
+          "status": "approved",
+          "digest": "052f447c84b9ef2ac1180101d52399ef83c24bfadaa997cf0389310e1ade4af4",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.span.failure",
+        "review": {
+          "status": "approved",
+          "digest": "94e2ef493bbf7cb898fe341852632adb7df9830bc95fa928adf36fc140da6321",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.span.prepared",
+        "review": {
+          "status": "approved",
+          "digest": "64b4360a4b760e1059fb1f396cf9c7c600d7d86a90b82f709b6e277db8ead6b4",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.detour.surveyed",
+        "review": {
+          "status": "approved",
+          "digest": "936171a2392f407855684921fd6fa394b8bf8e79b144190e825410a84398ca2d",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.herbarium.isolated",
+        "review": {
+          "status": "approved",
+          "digest": "2449aa63305a850e6294a09ab4fdfafdfb1fbe378e896e682031096b6c4c3a0d",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.herbarium.alerted",
+        "review": {
+          "status": "approved",
+          "digest": "5c009402e8fd6233e61e72bf5ed88e6a3d7225e835048df33f172e27df554708",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.method.read",
+        "review": {
+          "status": "approved",
+          "digest": "57e10c8f32d6056ff0a50e59a4eeb46ebc63fdab63a57c11d5fe06fe38d2f712",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.samples.recorded",
+        "review": {
+          "status": "approved",
+          "digest": "58bfe7d6ca6165186990695c9f3342b4b8d5438b4ad7220b894134df6d95522c",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.vents.closed",
+        "review": {
+          "status": "approved",
+          "digest": "465f32319e7976a752b01c5ff35efc83216fec21050e895d55a818643466f866",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.drain.open",
+        "review": {
+          "status": "approved",
+          "digest": "97e31cb96fec5445b6419fa4e5e5237e25ea0275d3ba624e7143f6dba8f414f7",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.frame.released",
+        "review": {
+          "status": "approved",
+          "digest": "655a182cef666afd5e94a96d720e6195897e77d7b345437a09c03e3f59e08e6d",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.annex.inspected",
+        "review": {
+          "status": "approved",
+          "digest": "673f4ba426bbfaff1d15ac5eb244f97d57168b269ae400e0a40beecaa2881bd7",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.annex.repaired",
+        "review": {
+          "status": "approved",
+          "digest": "13d7d810afb99ba7a0359706b4ea5fe8d0427eedb0962ee2cdb863cb3834f24e",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.web.destroyed",
+        "review": {
+          "status": "approved",
+          "digest": "45360157ec0c1fa4491c0b5ac7cfc04a97cb027738072cb187f89de639b71491",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.web.departure_blocked",
+        "review": {
+          "status": "approved",
+          "digest": "8351da6593d180332f634ecac04b1e3bb91af2790378618b2538b05d2576bb14",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.isolation.order",
+        "review": {
+          "status": "approved",
+          "digest": "18d6dbcf55d386ef3de92a9aa3a20dc494ef53bca43c2ccdad88d2f41cd8d78c",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.light.required",
+        "review": {
+          "status": "approved",
+          "digest": "5e873ceab49461c1384e4656b12b2eedaf0596355c4a918f5af11c871737f2be",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.repair.supplies",
+        "review": {
+          "status": "approved",
+          "digest": "e081d491ecae30f5e9921313cd37ec26dca02f1734db81495f4cbe90acd1ecf8",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.message.annex.level_pending",
+        "review": {
+          "status": "approved",
+          "digest": "8c5f64a5ce36d0ac726f95734dcecd2f441e25fdc3d620c3f987d012343b2c1d",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.ending.full",
+        "review": {
+          "status": "approved",
+          "digest": "85a36269cbbd694e2e8a2966433184cb4e0b33f889ad0173a2c163db10c8a797",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.ending.partial",
+        "review": {
+          "status": "approved",
+          "digest": "9c479c566353826218eed15cf3273936c87aa373ae38c5b3d9981c76c2d50182",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.ending.abandoned",
+        "review": {
+          "status": "approved",
+          "digest": "d1e63d70f3e1e90791174cbf977f42cde28de366416d57a8c4648b5223d47f4e",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.ending.withdrawal",
+        "review": {
+          "status": "approved",
+          "digest": "679211dd493244914b721eb3899998ffabdac7eba16e700478f9fca08f5cf7a9",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.ending.loss",
+        "review": {
+          "status": "approved",
+          "digest": "c532d56f11d2fd781a210dbb89c00a7dc045dc2f5a8f8458a0f23e8ba9a0f403",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.ending.annex",
+        "review": {
+          "status": "approved",
+          "digest": "8385873372c048e95474217700756c13bc9949f3ad0ff1e5ccb0371b679f9130",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.town_apron.out",
+        "review": {
+          "status": "approved",
+          "digest": "bba79803faadfbffe2303a00f0716539c388473f11e1d754940b6a62f0a5deaa",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.apron_fork.out",
+        "review": {
+          "status": "approved",
+          "digest": "5cd786166468a133595acc7af383739fb01c32776e5fea0c670bf834a1b25c13",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.fork_herbarium.out",
+        "review": {
+          "status": "approved",
+          "digest": "cda7c5f1f96bb91d44fa4f841f13182467b479d5423b3507d87087f48409eb98",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.west_span.out",
+        "review": {
+          "status": "approved",
+          "digest": "95ea0d3397d7fb9df90bb03fd259bbc81a1d3a7413ce7c220e06596272188124",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.fork_east.out",
+        "review": {
+          "status": "approved",
+          "digest": "e65548db7411baa8413e50158f239e3a3c2186fa8f88a5a5d7955ec245bfe102",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.east_glasshouse.out",
+        "review": {
+          "status": "approved",
+          "digest": "f2b0791733c6be673bccc3ba2ba6a6ca148a356cf77a76bd28b0e2dc5c540192",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.glasshouse_cistern.out",
+        "review": {
+          "status": "approved",
+          "digest": "150ca63357724fecee7cb988730334cdff7820ab50e6e5a9a2ec4d3a4241464b",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.cistern_court.out",
+        "review": {
+          "status": "approved",
+          "digest": "d56f56761d7e0a5cdca271e46b97c3013b6785b5ad1b7fe3fd5f33c42ff51cfd",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.court_east.out",
+        "review": {
+          "status": "approved",
+          "digest": "d83be4b0b9d46fbaec1c89cac1245ed04a51d80c981d7fdd2bdfa28e3d7ceccb",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.east_annex.out",
+        "review": {
+          "status": "approved",
+          "digest": "6a0409756a564c31f107c51aa25607d166f8ea4221f8b4edd6731ed6dbb84272",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.town_apron.back",
+        "review": {
+          "status": "approved",
+          "digest": "110cfd9823f862d1a1778a16abf632d49b74b64745402171b5639d2500f27060",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.apron_fork.back",
+        "review": {
+          "status": "approved",
+          "digest": "c775ba98f4914b078fc00ae98b5d52f0d3932ec0b9f85f66d3f2a7a562092f55",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.fork_herbarium.back",
+        "review": {
+          "status": "approved",
+          "digest": "b55ab6d1666668469a28b03ada97bf069e17df5127ef48c38e10203df9a92403",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.west_span.back",
+        "review": {
+          "status": "approved",
+          "digest": "e0fc88c3449d7ab1777e44fddc233da1f2aa72552d5905fd6383639207d2a461",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.fork_east.back",
+        "review": {
+          "status": "approved",
+          "digest": "feca4f7e7591fb68f6dc853259d17c1f6e13a2bf264e07fd4a9c15408e69d8ab",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.east_glasshouse.back",
+        "review": {
+          "status": "approved",
+          "digest": "3b8bdea80ca3fff2487ada7d4e4d57d14ab3e8d861adada9ab530dd66e0a1c2c",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.glasshouse_cistern.back",
+        "review": {
+          "status": "approved",
+          "digest": "538189f0aebad3d4eb0d2ef38ee25961d0bef93760cac3d5759a5db920adb297",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.cistern_court.back",
+        "review": {
+          "status": "approved",
+          "digest": "666a82b15886b7469beedc9575bd25d4907d036b9b03bf324bbc4e44b1e7cf21",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.court_east.back",
+        "review": {
+          "status": "approved",
+          "digest": "cba7300430aaab7bc6c5159a3358e214c22f664252c878883ec6c965050fee59",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      },
+      {
+        "id": "bmb.route.east_annex.back",
+        "review": {
+          "status": "approved",
+          "digest": "1d3da4074058489b76c642386808cda491c893bb41046ad9bef62ea22e63375d",
+          "record": "docs/writing/blackmarsh-botanical.md"
+        }
+      }
+    ],
+    "review_preservation": "Read and preserved existing review data; no digest or record was generated, refreshed or rewritten.",
+    "current_approval_check": "All 194 existing review fingerprints accepted by pinned load_catalog(require_approved)."
+  },
+  "link_policy": "Source snapshots retain their original links byte-for-byte. Links outside the 19-row read allowlist are provenance, not additional permitted generation input."
+}

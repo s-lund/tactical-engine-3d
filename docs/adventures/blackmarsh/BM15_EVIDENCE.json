@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "milestone": "BM15",
+  "date": "2026-09-28",
+  "services": {"frontend": "http://127.0.0.1:3038", "backend": "http://127.0.0.1:8038", "seed_copy_of": "tmp/bm08-accepted-data"},
+  "driver": "scripts/bm15_driver.py (Python Playwright; ordinary input and read-only /campaigns/active)",
+  "package": {"registered": "docs/adventures/blackmarsh/imports/undercastle-v3/run-01/candidate.yaml", "version": 2, "bindings": "engine-backend/adventure/fixtures/blackmarsh_undercastle.bindings.json"},
+  "continuing_quartet": {
+    "source": "genuine BM08 record 'Lanis surveyors' (L2, 350 XP each, 95 gp, survey full)",
+    "join": {"revision": [60, 61], "migrations": ["record-v1-to-v2", "record-v2-to-v3", "join-district-v1:blackmarsh_undercastle@2"]},
+    "access_refused_without_letter": true,
+    "novice_warning": false,
+    "economy_gp": {"arrive": 95, "after_dax": 80, "after_potion": 40, "after_selling_four_shortswords": 60, "after_strongbox": 100, "after_settlement": 185},
+    "withdraw": {"from": "loc.bmu.ossuary", "to": "loc.bmu.stair", "rounds": 10, "revisions": 1, "encounter": "unresolved"},
+    "ossuary_fight": {"rounds": 4, "hero_downed": "Ada (revived by Healing Word)", "spent": ["Bless", "Magic Missile x2", "Healing Word x2", "Turn Undead", "Action Surge", "Second Wind"], "salvage": {"shortbow": 4, "shortsword": 4}, "xp_each": [350, 425]},
+    "stair_rest": "Short Rest only",
+    "manual_save": "BM15 after ossuary (Temple of Thor, exploration)",
+    "trap_failure": {"first_crossing_hp": {"Ada": "13/20", "Ember": "1/16", "Dawn": "10/17", "Shade": "2/17"}, "return_crossing_hp": {"Ada": "10/20", "Ember": "0/16", "Dawn": "3/17", "Shade": "0/17"}, "after_travel": "Ember stable at 0, Shade 1 HP"},
+    "manual_load": {"gp": 60, "elapsed_rounds": 35388, "chart_done": ["stair", "ossuary"], "branch": "separate expedition"},
+    "trap_success": {"search": ["glyph", "plate"], "warning_dialog": true, "disarm": "iron spike wedge", "safe_crossing": true},
+    "strongbox": {"needle_found": true, "disarmed_by": "Shade (Dax Thieves' Tools)", "opened": "pick", "contents_taken_once": ["40 gp", "potion_of_healing"]},
+    "pens_fight": {"rounds": 2, "damage_taken": 0, "xp_each": 525, "cache": "revealed, no useful item (party owned all three)"},
+    "chapel": {"resolution": "departed", "xp_each": 650},
+    "true_restart": {"expedition": "054afdd2 (loaded branch)", "revision": 291, "projection_equal": ["revision", "view", "party", "equipment", "sources", "caches", "salvage", "services", "rest", "advancement", "maps", "scene"]},
+    "settlement": {"chart": "full", "papers": "delivered", "xp_each": 1025, "levels": {"Ada": 3, "Ember": 3, "Dawn": 3, "Shade": 3}, "hp_max_after": {"Ada": 28, "Ember": 26, "Dawn": 24, "Shade": 24}}
+  },
+  "fresh_party": {
+    "name": "BM15 fresh",
+    "route": "survey accepted, landing recorded, partial report (47 -> 62 gp, 125 XP each), recommendation",
+    "novice_warning": true,
+    "yaws_inspected": [0, 1, 2, 3],
+    "defeat": {"passive_round": 5, "accept_defeat": "confirmed", "restored": "precombat checkpoint: full HP, 62 gp, exploration, guards unresolved"},
+    "withdraw_after": "ossuary -> stair"
+  },
+  "legacy": ["BM08 Mill regression save loaded", "BM08 Hollowbeck regression save loaded", "Blackmarsh expedition resumed afterwards"],
+  "desktop_sizes": ["1366x768", "1920x1080", "3440x1440"],
+  "defects_fixed": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9"]
+}

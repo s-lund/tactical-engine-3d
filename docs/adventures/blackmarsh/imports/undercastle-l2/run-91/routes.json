@@ -1,0 +1,249 @@
+{
+  "candidate_sha256_bytes": "10ee28b4698082d988be9b0ee5bf15dc13a1aea11fe128460f21a1558c872720",
+  "suite": "routes",
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\undercastle-l2\\routes.py",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=C:\\Users\\big10\\projects\\tactical-engine\\tmp\\bm21\\routes-91.xml"
+  ],
+  "exit_code": 0,
+  "stdout": ".............................................                            [100%]\n45 passed in 76.51s (0:01:16)\n",
+  "stderr": "",
+  "cases": [
+    {
+      "name": "test_L2_01_no_offer_while_level_one_is_active_even_with_the_chapel_charted",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_02_full_level_one_with_the_chapel_charted_earns_the_offer_at_no_cost",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_03_partial_level_one_with_the_chapel_charted_earns_the_offer",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_04_no_offer_after_a_partial_without_the_chapel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_04_contract_offer_follows_state_once_the_chapel_is_charted_after_a_partial",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_04_no_offer_after_level_one_was_abandoned",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_05_acceptance_at_level_three_unseals_the_chapel_and_opens_the_stair",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_06_novice_warning_precedes_acceptance_and_never_refuses",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_06_a_dead_hero_below_level_three_does_not_warn",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_07_leaving_undecided_keeps_the_offer",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_08_descent_is_dim_charted_once_without_light_and_offers_no_rest",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_09_hall_is_guarded_with_attack_and_withdraw_only",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_10_hall_victory_pays_once_salvages_skeletons_and_offers_a_short_rest",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_11_L2_12_unsearched_crossings_fire_three_times_then_the_tubes_are_empty",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_11_a_successful_save_takes_no_damage",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_13_search_from_the_hall_finds_both_and_warns_before_crossing",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_13_a_failed_search_reports_nothing_and_finds_nothing",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_14_search_and_wedge_from_the_archive_after_an_unsearched_crossing",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_14_search_and_wedge_from_the_hall_make_the_crossing_safe",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_15_without_spikes_only_the_ten_minute_plug_disarms",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_15_plug_from_the_archive_after_a_crossing",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_16_the_dark_archive_shows_and_offers_nothing",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_17_ledger_request_starts_on_pickup_and_delivery_pays_once",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_17_delivery_needs_the_ledger_actually_carried",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_18_forcing_the_coffer_warns_then_fights_the_cistern_in_the_archive",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_18_forcing_after_the_cistern_is_quiet",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_19_the_coffer_is_picked_with_thieves_tools_and_collected_once",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_19_picking_needs_a_hero_with_thieves_tools",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_20_the_dark_binding_room_offers_nothing_and_rechecks_light",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_21_the_ring_is_charted_unfought_and_its_specters_stay",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_22_winning_the_ring_frees_the_notes_and_their_request",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_24_the_cistern_is_guarded_in_any_light_and_pays_once_without_salvage",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_25_the_castellan_challenges_on_the_first_arrival_only",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_26_the_castellan_victory_pays_once_and_leaves_only_studded_leather",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_27_the_workroom_chest_is_forced_quietly_and_collected_once",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_27_the_chest_can_be_picked_and_the_dark_workroom_hides_it",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_29_partial_report_of_the_descent_and_hall_is_terminal",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_28_L2_31_full_route_reaches_level_four_with_both_writings",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_28_no_rubble_line_without_the_workroom",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_30_abandoning_without_charting_pays_nothing_and_deliveries_stay_open",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_30_abandon_is_offered_only_with_nothing_charted",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_L2_32_level_one_concession_covers_level_two_fights",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_contract_rejected_and_stale_intents_change_nothing",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_contract_every_edge_costs_one_minute_both_ways_and_the_rubble_stair_is_closed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_harness_composes_the_selected_raw_candidate",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "passed": 45,
+  "failed": 0,
+  "skipped": 0,
+  "scope": "Raw candidate with empty bindings; intents by reviewed label at the location; win() is a labelled synthetic settlement, as are the labelled state edits. Backend only; no UI proof."
+}

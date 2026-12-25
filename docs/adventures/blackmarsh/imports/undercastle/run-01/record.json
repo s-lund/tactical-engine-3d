@@ -1,0 +1,18 @@
+{
+  "run": 1,
+  "status": "retained_not_accepted_primary_review_complete",
+  "base_commit": "99cd3ba0ec18e8545a11dc53a0b59eb385e55b33",
+  "prompt_sha256_lf": "be2be094df9abfcdea66753f67c4189714840eb0052a41fba51d0e1619f4fb5a",
+  "packet_manifest_sha256_lf": "4ab7b7784015b203ac597e977fe95813ed74e1bd80dee6f0a8f736e9efed1e5d",
+  "procedure_freeze_sha256_lf": "e0d454ca873851b30da0867962943a9c4c12e85e43f2133e88fca71f94ee1979",
+  "model": "Codex, described as based on GPT-6; inherited parent; exact serving model ID unavailable",
+  "settings": "No model or reasoning override; exact effective settings unavailable",
+  "isolation": "collaboration.spawn_agent fork_turns=none; nine-file packet scope; own output directory; shared filesystem, not OS isolation",
+  "candidate_sha256_lf": "ac824bb68728fdd8c39a1ab29717fbd47e3ac20f713a25aa4bdc7f401c226eb0",
+  "agent_task": "/root/bm13_run01",
+  "launch_recorded_at": "2026-09-27T12:54:23.8612771Z",
+  "candidate_sha256_bytes": "ac824bb68728fdd8c39a1ab29717fbd47e3ac20f713a25aa4bdc7f401c226eb0",
+  "generation_report_sha256_lf": "0c94710406f340c6def68be11f6964f797956f79d8ea0c19a4419a89601fbb53",
+  "output_retained_at": "2026-09-27T13:06:04.032073+00:00",
+  "validator_exit_code": 0
+}

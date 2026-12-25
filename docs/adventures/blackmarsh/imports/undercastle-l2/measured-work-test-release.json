@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "undercastle-l2-measured-work-test-release",
+  "freeze": "docs/adventures/blackmarsh/imports/undercastle-l2/procedure-freeze.json",
+  "baseline_commit": "a439e13150a57760578e3a7fe9215689897c6742",
+  "approved": "Root reviewed the exact test-only actual-Work interceptor successor under the user-authorized Blackmarsh implementation and reviewed integration. Initial import results and their freezes remain historical and unchanged. Full native verification is still pending after the retained failed v4 run; this is permission to check the reviewed successor, not an acceptance claim.",
+  "reason": "Forward the new keyword-only Work authority unchanged through a legacy test spy. Preserve every existing combat/reward/resource assertion and add two explicit Work/state/Game identity assertions. No authoring source, candidate, oracle, production implementation or checker changes.",
+  "released": [
+    {
+      "path": "engine-backend/tests/test_district_combat_session.py",
+      "sha256_lf": "82f9f484c2e93ceb489345dfd6a5ad41be66aa9c8955eaacef606a8e91e923c6"
+    }
+  ],
+  "reviewed_current_test": {
+    "path": "engine-backend/tests/test_district_combat_session.py",
+    "proposed_sha256_lf": "d718e50d158915d3f5cd05e56d234164f93615c17cd6b074d674e5d29e044a00",
+    "before_sha256_lf": "82f9f484c2e93ceb489345dfd6a5ad41be66aa9c8955eaacef606a8e91e923c6",
+    "review_patch_sha256_raw": "3e51f33e21c5a77826bc4f64899d2d52c38a9e1a6a56c5d67ddd64c42dcf57e9",
+    "review_manifest_sha256_raw": "071f10f024c8ca9059b2e040632bd12e8433e087b19b0e50334787b4c395bfa7",
+    "all_existing_assertions_preserved": true,
+    "actual_work_identity_assertions_added": 2
+  },
+  "verification": "The unchanged historical-release checker checks all unreleased paths. The normal-source launcher additionally pins the exact reviewed current test and every other actual verification input before/after execution. Actions waived/disabled; ordinary player acceptance remains open."
+}

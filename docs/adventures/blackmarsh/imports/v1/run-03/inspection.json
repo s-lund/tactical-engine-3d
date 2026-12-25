@@ -1,0 +1,3648 @@
+{
+  "declared_ids": {
+    "blackmarsh_opening": [
+      "$"
+    ],
+    "input.opening": [
+      "$.sources[0]"
+    ],
+    "input.contracts": [
+      "$.sources[1]"
+    ],
+    "input.text": [
+      "$.sources[2]"
+    ],
+    "site.bm.castle": [
+      "$.sites[0]"
+    ],
+    "site.bm.lighthouse": [
+      "$.sites[1]"
+    ],
+    "loc.bm.harbor": [
+      "$.locations[0]"
+    ],
+    "loc.bm.temple": [
+      "$.locations[1]"
+    ],
+    "loc.bm.inn": [
+      "$.locations[2]"
+    ],
+    "loc.bm.landing": [
+      "$.locations[3]"
+    ],
+    "loc.bm.tower": [
+      "$.locations[4]"
+    ],
+    "loc.bm.beacon": [
+      "$.locations[5]"
+    ],
+    "loc.bm.lower": [
+      "$.locations[6]"
+    ],
+    "loc.bm.store": [
+      "$.locations[7]"
+    ],
+    "route.bm.harbor_temple": [
+      "$.routes[0]"
+    ],
+    "route.bm.harbor_inn": [
+      "$.routes[1]"
+    ],
+    "route.bm.charter": [
+      "$.routes[2]"
+    ],
+    "route.bm.landing_tower": [
+      "$.routes[3]"
+    ],
+    "route.bm.tower_beacon": [
+      "$.routes[4]"
+    ],
+    "route.bm.tower_lower": [
+      "$.routes[5]"
+    ],
+    "route.bm.lower_store": [
+      "$.routes[6]"
+    ],
+    "actor.bm.mara": [
+      "$.actors[0]"
+    ],
+    "actor.bm.oren": [
+      "$.actors[1]"
+    ],
+    "actor.bm.tavin": [
+      "$.actors[2]"
+    ],
+    "actor.bm.bera": [
+      "$.actors[3]"
+    ],
+    "quest.bm.survey": [
+      "$.quests[0]"
+    ],
+    "quest.bm.supplies": [
+      "$.quests[1]"
+    ],
+    "flag.bm.charter_unlocked": [
+      "$.flags[0]"
+    ],
+    "flag.bm.rack_cleared": [
+      "$.flags[1]"
+    ],
+    "observation.bm.exterior": [
+      "$.facts[0]"
+    ],
+    "observation.bm.beacon": [
+      "$.facts[1]"
+    ],
+    "observation.bm.lower": [
+      "$.facts[2]"
+    ],
+    "document.bm.survey_note": [
+      "$.documents[0]"
+    ],
+    "item.bm.repair_bundle": [
+      "$.items[0]"
+    ],
+    "source.bm.supplies": [
+      "$.item_sources[0]"
+    ],
+    "cache.bm.workbench": [
+      "$.caches[0]"
+    ],
+    "obstacle.bm.rack": [
+      "$.obstacles[0]"
+    ],
+    "reward.bm.survey": [
+      "$.rewards[0]"
+    ],
+    "full": [
+      "$.rewards[0].variants[0]"
+    ],
+    "partial": [
+      "$.rewards[0].variants[1]"
+    ],
+    "reward.bm.supplies": [
+      "$.rewards[1]"
+    ],
+    "returned": [
+      "$.rewards[1].variants[0]"
+    ],
+    "reward.bm.approach": [
+      "$.rewards[2]"
+    ],
+    "resolved": [
+      "$.rewards[2].variants[0]"
+    ],
+    "encounter.bm.scavengers": [
+      "$.encounters[0]"
+    ],
+    "scene.bm.harbor": [
+      "$.scenes[0]"
+    ],
+    "scene.bm.temple": [
+      "$.scenes[1]"
+    ],
+    "scene.bm.survey_offered": [
+      "$.scenes[2]"
+    ],
+    "scene.bm.survey_settled": [
+      "$.scenes[3]"
+    ],
+    "scene.bm.supplies_offered": [
+      "$.scenes[4]"
+    ],
+    "scene.bm.inn": [
+      "$.scenes[5]"
+    ],
+    "scene.bm.oren": [
+      "$.scenes[6]"
+    ],
+    "scene.bm.landing": [
+      "$.scenes[7]"
+    ],
+    "scene.bm.scavengers": [
+      "$.scenes[8]"
+    ],
+    "scene.bm.peaceful": [
+      "$.scenes[9]"
+    ],
+    "scene.bm.combat_aftermath": [
+      "$.scenes[10]"
+    ],
+    "scene.bm.tower": [
+      "$.scenes[11]"
+    ],
+    "scene.bm.beacon": [
+      "$.scenes[12]"
+    ],
+    "scene.bm.lower_uncleared": [
+      "$.scenes[13]"
+    ],
+    "scene.bm.rack_preview": [
+      "$.scenes[14]"
+    ],
+    "scene.bm.lower_cleared": [
+      "$.scenes[15]"
+    ],
+    "scene.bm.store_dark": [
+      "$.scenes[16]"
+    ],
+    "scene.bm.store_lit": [
+      "$.scenes[17]"
+    ],
+    "scene.bm.supplies_visible": [
+      "$.scenes[18]"
+    ],
+    "scene.bm.cache_visible": [
+      "$.scenes[19]"
+    ],
+    "art.bm.region": [
+      "$.assets[0]"
+    ],
+    "art.bm.town": [
+      "$.assets[1]"
+    ],
+    "art.bm.lighthouse_exterior": [
+      "$.assets[2]"
+    ],
+    "art.bm.lighthouse_interior": [
+      "$.assets[3]"
+    ],
+    "art.bm.portrait_mara": [
+      "$.assets[4]"
+    ],
+    "art.bm.portrait_oren": [
+      "$.assets[5]"
+    ],
+    "art.bm.portrait_tavin": [
+      "$.assets[6]"
+    ],
+    "art.bm.portrait_bera": [
+      "$.assets[7]"
+    ],
+    "art.bm.harbor_background": [
+      "$.assets[8]"
+    ],
+    "art.bm.landing_background": [
+      "$.assets[9]"
+    ],
+    "art.bm.interior_background": [
+      "$.assets[10]"
+    ],
+    "action.bm.accept": [
+      "$.actions[0]"
+    ],
+    "action.bm.refuse": [
+      "$.actions[1]"
+    ],
+    "action.bm.history": [
+      "$.actions[2]"
+    ],
+    "action.bm.supplies_accept": [
+      "$.actions[3]"
+    ],
+    "action.bm.supplies_decline": [
+      "$.actions[4]"
+    ],
+    "action.bm.leave_temple": [
+      "$.actions[5]"
+    ],
+    "action.bm.leave_inn": [
+      "$.actions[6]"
+    ],
+    "action.bm.leave_landing": [
+      "$.actions[7]"
+    ],
+    "action.bm.read": [
+      "$.actions[8]"
+    ],
+    "action.bm.observe_exterior": [
+      "$.actions[9]"
+    ],
+    "action.bm.reread_exterior": [
+      "$.actions[10]"
+    ],
+    "action.bm.observe_beacon": [
+      "$.actions[11]"
+    ],
+    "action.bm.reread_beacon": [
+      "$.actions[12]"
+    ],
+    "action.bm.observe_lower": [
+      "$.actions[13]"
+    ],
+    "action.bm.reread_lower": [
+      "$.actions[14]"
+    ],
+    "action.bm.agree": [
+      "$.actions[15]"
+    ],
+    "action.bm.attack": [
+      "$.actions[16]"
+    ],
+    "action.bm.combat_resolved": [
+      "$.actions[17]"
+    ],
+    "action.bm.full": [
+      "$.actions[18]"
+    ],
+    "action.bm.partial": [
+      "$.actions[19]"
+    ],
+    "action.bm.abandon": [
+      "$.actions[20]"
+    ],
+    "action.bm.deliver": [
+      "$.actions[21]"
+    ],
+    "action.bm.investigate": [
+      "$.actions[22]"
+    ],
+    "action.bm.clear": [
+      "$.actions[23]"
+    ],
+    "action.bm.inspect_store": [
+      "$.actions[24]"
+    ],
+    "action.bm.pickup": [
+      "$.actions[25]"
+    ]
+  },
+  "text_references": {
+    "bm.title": [
+      "$.title"
+    ],
+    "bm.name.castle_site": [
+      "$.sites[0].name"
+    ],
+    "bm.name.lighthouse_site": [
+      "$.sites[1].name"
+    ],
+    "bm.name.harbor": [
+      "$.locations[0].name",
+      "$.routes[0].return_label",
+      "$.routes[1].return_label"
+    ],
+    "bm.harbor.description": [
+      "$.locations[0].description.fallback",
+      "$.scenes[0].paragraphs[0]"
+    ],
+    "bm.name.temple": [
+      "$.locations[1].name",
+      "$.routes[0].outbound_label"
+    ],
+    "bm.temple.description": [
+      "$.locations[1].description.fallback",
+      "$.scenes[1].paragraphs[0]"
+    ],
+    "bm.name.inn": [
+      "$.locations[2].name",
+      "$.routes[1].outbound_label"
+    ],
+    "bm.inn.description": [
+      "$.locations[2].description.fallback",
+      "$.scenes[5].paragraphs[0]"
+    ],
+    "bm.name.landing": [
+      "$.locations[3].name",
+      "$.routes[3].return_label"
+    ],
+    "bm.landing.description": [
+      "$.locations[3].description.fallback",
+      "$.scenes[7].paragraphs[0]"
+    ],
+    "bm.name.tower": [
+      "$.locations[4].name",
+      "$.routes[3].outbound_label",
+      "$.routes[4].return_label",
+      "$.routes[5].return_label"
+    ],
+    "bm.tower.description": [
+      "$.locations[4].description.fallback",
+      "$.scenes[11].paragraphs[0]"
+    ],
+    "bm.name.beacon": [
+      "$.locations[5].name",
+      "$.routes[4].outbound_label"
+    ],
+    "bm.beacon.description": [
+      "$.locations[5].description.fallback",
+      "$.scenes[12].paragraphs[0]"
+    ],
+    "bm.name.lower": [
+      "$.locations[6].name",
+      "$.routes[5].outbound_label",
+      "$.routes[6].return_label"
+    ],
+    "bm.lower.description": [
+      "$.locations[6].description.fallback",
+      "$.scenes[13].paragraphs[0]"
+    ],
+    "bm.lower.cleared": [
+      "$.locations[6].description.variants[0].text",
+      "$.scenes[15].paragraphs[0]"
+    ],
+    "bm.name.store": [
+      "$.locations[7].name",
+      "$.routes[6].outbound_label"
+    ],
+    "bm.store.dark": [
+      "$.locations[7].description.fallback",
+      "$.scenes[16].paragraphs[0]"
+    ],
+    "bm.store.lit": [
+      "$.locations[7].description.variants[0].text",
+      "$.scenes[17].paragraphs[0]"
+    ],
+    "bm.choice.outbound": [
+      "$.routes[2].outbound_label"
+    ],
+    "bm.choice.return": [
+      "$.routes[2].return_label"
+    ],
+    "bm.name.mara": [
+      "$.actors[0].name"
+    ],
+    "bm.name.oren": [
+      "$.actors[1].name"
+    ],
+    "bm.name.tavin": [
+      "$.actors[2].name"
+    ],
+    "bm.name.bera": [
+      "$.actors[3].name"
+    ],
+    "bm.quest.survey": [
+      "$.quests[0].title"
+    ],
+    "bm.objective.survey": [
+      "$.quests[0].objective"
+    ],
+    "bm.quest.supplies": [
+      "$.quests[1].title"
+    ],
+    "bm.objective.supplies": [
+      "$.quests[1].objective"
+    ],
+    "bm.observation.exterior": [
+      "$.facts[0].text",
+      "$.actions[9].resolution.result.messages[0].text",
+      "$.actions[10].resolution.result.messages[0].text"
+    ],
+    "bm.observation.beacon": [
+      "$.facts[1].text",
+      "$.actions[11].resolution.result.messages[0].text",
+      "$.actions[12].resolution.result.messages[0].text"
+    ],
+    "bm.observation.lower": [
+      "$.facts[2].text",
+      "$.actions[13].resolution.result.messages[0].text",
+      "$.actions[14].resolution.result.messages[0].text"
+    ],
+    "bm.document.survey_note": [
+      "$.documents[0].text",
+      "$.actions[8].resolution.result.messages[0].text"
+    ],
+    "bm.name.bundle": [
+      "$.items[0].name"
+    ],
+    "bm.mara.offer": [
+      "$.scenes[2].paragraphs[0]"
+    ],
+    "bm.mara.repeat": [
+      "$.scenes[3].paragraphs[0]"
+    ],
+    "bm.mara.supplies": [
+      "$.scenes[4].paragraphs[0]"
+    ],
+    "bm.oren.welcome": [
+      "$.scenes[6].paragraphs[0]"
+    ],
+    "bm.tavin.first": [
+      "$.scenes[8].paragraphs[0]"
+    ],
+    "bm.landing.peaceful": [
+      "$.scenes[9].paragraphs[0]"
+    ],
+    "bm.landing.combat_resolved": [
+      "$.scenes[10].paragraphs[0]",
+      "$.actions[17].resolution.result.messages[0].text"
+    ],
+    "bm.obstacle.description": [
+      "$.scenes[14].paragraphs[0]"
+    ],
+    "bm.supplies.found": [
+      "$.scenes[18].paragraphs[0]",
+      "$.actions[24].resolution.result.messages[0].text"
+    ],
+    "bm.cache.found": [
+      "$.scenes[19].paragraphs[0]",
+      "$.actions[24].resolution.result.messages[1].text"
+    ],
+    "bm.choice.accept": [
+      "$.actions[0].label"
+    ],
+    "bm.mara.accepted": [
+      "$.actions[0].resolution.result.messages[0].text"
+    ],
+    "bm.choice.refuse": [
+      "$.actions[1].label"
+    ],
+    "bm.ending.refused": [
+      "$.actions[1].resolution.result.messages[0].text"
+    ],
+    "bm.choice.history": [
+      "$.actions[2].label"
+    ],
+    "bm.mara.history": [
+      "$.actions[2].resolution.result.messages[0].text"
+    ],
+    "bm.choice.supplies_accept": [
+      "$.actions[3].label"
+    ],
+    "bm.choice.supplies_decline": [
+      "$.actions[4].label"
+    ],
+    "bm.choice.leave": [
+      "$.actions[5].label",
+      "$.actions[6].label",
+      "$.actions[7].label"
+    ],
+    "bm.choice.read": [
+      "$.actions[8].label"
+    ],
+    "bm.choice.exterior": [
+      "$.actions[9].label",
+      "$.actions[10].label"
+    ],
+    "bm.choice.beacon": [
+      "$.actions[11].label",
+      "$.actions[12].label"
+    ],
+    "bm.choice.lower": [
+      "$.actions[13].label",
+      "$.actions[14].label"
+    ],
+    "bm.choice.agree": [
+      "$.actions[15].label"
+    ],
+    "bm.tavin.agreement": [
+      "$.actions[15].resolution.result.messages[0].text"
+    ],
+    "bm.choice.attack": [
+      "$.actions[16].label",
+      "$.actions[17].label"
+    ],
+    "bm.warning.attack": [
+      "$.actions[16].confirmation"
+    ],
+    "bm.choice.full": [
+      "$.actions[18].label"
+    ],
+    "bm.mara.full": [
+      "$.actions[18].resolution.result.messages[0].text"
+    ],
+    "bm.ending.full": [
+      "$.actions[18].resolution.result.messages[1].text"
+    ],
+    "bm.choice.partial": [
+      "$.actions[19].label"
+    ],
+    "bm.mara.partial": [
+      "$.actions[19].resolution.result.messages[0].text"
+    ],
+    "bm.ending.partial": [
+      "$.actions[19].resolution.result.messages[1].text"
+    ],
+    "bm.warning.partial": [
+      "$.actions[19].confirmation"
+    ],
+    "bm.choice.abandon": [
+      "$.actions[20].label"
+    ],
+    "bm.mara.abandoned": [
+      "$.actions[20].resolution.result.messages[0].text"
+    ],
+    "bm.ending.abandoned": [
+      "$.actions[20].resolution.result.messages[1].text"
+    ],
+    "bm.warning.abandon": [
+      "$.actions[20].confirmation"
+    ],
+    "bm.choice.deliver": [
+      "$.actions[21].label"
+    ],
+    "bm.mara.returned": [
+      "$.actions[21].resolution.result.messages[0].text"
+    ],
+    "bm.choice.investigate": [
+      "$.actions[22].label"
+    ],
+    "bm.obstacle.success": [
+      "$.actions[22].resolution.success.messages[0].text"
+    ],
+    "bm.obstacle.failure": [
+      "$.actions[22].resolution.failure.messages[0].text"
+    ],
+    "bm.choice.clear": [
+      "$.actions[23].label"
+    ],
+    "bm.obstacle.manual": [
+      "$.actions[23].resolution.result.messages[0].text"
+    ],
+    "bm.choice.inspect_store": [
+      "$.actions[24].label"
+    ],
+    "bm.choice.pickup": [
+      "$.actions[25].label"
+    ]
+  },
+  "actions": [
+    {
+      "path": "$.actions[0]",
+      "id": "action.bm.accept",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bm.choice.accept"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bm.survey",
+            "states": [
+              "offered"
+            ]
+          },
+          {
+            "op": "quest_status",
+            "quest": "quest.bm.supplies",
+            "states": [
+              "unavailable"
+            ]
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "transition_quest",
+              "quest": "quest.bm.survey",
+              "from_states": [
+                "offered"
+              ],
+              "to_state": "active"
+            },
+            {
+              "op": "set_flag",
+              "flag": "flag.bm.charter_unlocked",
+              "value": true
+            },
+            {
+              "op": "transition_quest",
+              "quest": "quest.bm.supplies",
+              "from_states": [
+                "unavailable"
+              ],
+              "to_state": "offered"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.mara.accepted"
+              }
+            }
+          ]
+        }
+      },
+      "speaker": "actor.bm.mara"
+    },
+    {
+      "path": "$.actions[1]",
+      "id": "action.bm.refuse",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bm.choice.refuse"
+      },
+      "requires": {
+        "op": "quest_status",
+        "quest": "quest.bm.survey",
+        "states": [
+          "offered"
+        ]
+      },
+      "duration_rounds": 0,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "transition_quest",
+              "quest": "quest.bm.survey",
+              "from_states": [
+                "offered"
+              ],
+              "to_state": "refused"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.ending.refused"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "$.actions[2]",
+      "id": "action.bm.history",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bm.choice.history"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "once": false,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.mara.history"
+              }
+            }
+          ]
+        }
+      },
+      "speaker": "actor.bm.mara"
+    },
+    {
+      "path": "$.actions[3]",
+      "id": "action.bm.supplies_accept",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bm.choice.supplies_accept"
+      },
+      "requires": {
+        "op": "quest_status",
+        "quest": "quest.bm.supplies",
+        "states": [
+          "offered"
+        ]
+      },
+      "duration_rounds": 0,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "transition_quest",
+              "quest": "quest.bm.supplies",
+              "from_states": [
+                "offered"
+              ],
+              "to_state": "active"
+            }
+          ],
+          "messages": []
+        }
+      }
+    },
+    {
+      "path": "$.actions[4]",
+      "id": "action.bm.supplies_decline",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bm.choice.supplies_decline"
+      },
+      "requires": {
+        "op": "quest_status",
+        "quest": "quest.bm.supplies",
+        "states": [
+          "offered"
+        ]
+      },
+      "duration_rounds": 0,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "transition_quest",
+              "quest": "quest.bm.supplies",
+              "from_states": [
+                "offered"
+              ],
+              "to_state": "declined"
+            }
+          ],
+          "messages": []
+        }
+      }
+    },
+    {
+      "path": "$.actions[5]",
+      "id": "action.bm.leave_temple",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bm.choice.leave"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "once": false,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      }
+    },
+    {
+      "path": "$.actions[6]",
+      "id": "action.bm.leave_inn",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.inn",
+      "label": {
+        "text_id": "bm.choice.leave"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "once": false,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      }
+    },
+    {
+      "path": "$.actions[7]",
+      "id": "action.bm.leave_landing",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.landing",
+      "label": {
+        "text_id": "bm.choice.leave"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "once": false,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      }
+    },
+    {
+      "path": "$.actions[8]",
+      "id": "action.bm.read",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.inn",
+      "label": {
+        "text_id": "bm.choice.read"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "once": false,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.document.survey_note"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "$.actions[9]",
+      "id": "action.bm.observe_exterior",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.landing",
+      "label": {
+        "text_id": "bm.choice.exterior"
+      },
+      "requires": {
+        "op": "facts",
+        "facts": [
+          "observation.bm.exterior"
+        ],
+        "minimum": 0,
+        "maximum": 0
+      },
+      "duration_rounds": 10,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "learn",
+              "fact": "observation.bm.exterior"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.observation.exterior"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "$.actions[10]",
+      "id": "action.bm.reread_exterior",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.landing",
+      "label": {
+        "text_id": "bm.choice.exterior"
+      },
+      "requires": {
+        "op": "facts",
+        "facts": [
+          "observation.bm.exterior"
+        ],
+        "minimum": 1,
+        "maximum": 1
+      },
+      "duration_rounds": 0,
+      "once": false,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.observation.exterior"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "$.actions[11]",
+      "id": "action.bm.observe_beacon",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.beacon",
+      "label": {
+        "text_id": "bm.choice.beacon"
+      },
+      "requires": {
+        "op": "facts",
+        "facts": [
+          "observation.bm.beacon"
+        ],
+        "minimum": 0,
+        "maximum": 0
+      },
+      "duration_rounds": 10,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "learn",
+              "fact": "observation.bm.beacon"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.observation.beacon"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "$.actions[12]",
+      "id": "action.bm.reread_beacon",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.beacon",
+      "label": {
+        "text_id": "bm.choice.beacon"
+      },
+      "requires": {
+        "op": "facts",
+        "facts": [
+          "observation.bm.beacon"
+        ],
+        "minimum": 1,
+        "maximum": 1
+      },
+      "duration_rounds": 0,
+      "once": false,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.observation.beacon"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "$.actions[13]",
+      "id": "action.bm.observe_lower",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.lower",
+      "label": {
+        "text_id": "bm.choice.lower"
+      },
+      "requires": {
+        "op": "facts",
+        "facts": [
+          "observation.bm.lower"
+        ],
+        "minimum": 0,
+        "maximum": 0
+      },
+      "duration_rounds": 10,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "learn",
+              "fact": "observation.bm.lower"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.observation.lower"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "$.actions[14]",
+      "id": "action.bm.reread_lower",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.lower",
+      "label": {
+        "text_id": "bm.choice.lower"
+      },
+      "requires": {
+        "op": "facts",
+        "facts": [
+          "observation.bm.lower"
+        ],
+        "minimum": 1,
+        "maximum": 1
+      },
+      "duration_rounds": 0,
+      "once": false,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.observation.lower"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "$.actions[15]",
+      "id": "action.bm.agree",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.landing",
+      "label": {
+        "text_id": "bm.choice.agree"
+      },
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bm.scavengers",
+        "state": "unresolved"
+      },
+      "duration_rounds": 0,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "resolve_encounter",
+              "encounter": "encounter.bm.scavengers",
+              "method": "peaceful"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.tavin.agreement"
+              }
+            }
+          ]
+        }
+      },
+      "speaker": "actor.bm.tavin"
+    },
+    {
+      "path": "$.actions[16]",
+      "id": "action.bm.attack",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.landing",
+      "label": {
+        "text_id": "bm.choice.attack"
+      },
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bm.scavengers",
+        "state": "unresolved"
+      },
+      "duration_rounds": 0,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "start_encounter",
+              "encounter": "encounter.bm.scavengers"
+            }
+          ],
+          "messages": []
+        }
+      },
+      "confirmation": {
+        "text_id": "bm.warning.attack"
+      }
+    },
+    {
+      "path": "$.actions[17]",
+      "id": "action.bm.combat_resolved",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.landing",
+      "label": {
+        "text_id": "bm.choice.attack"
+      },
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bm.scavengers",
+        "state": "unresolved"
+      },
+      "duration_rounds": 0,
+      "once": true,
+      "trigger": "combat_resolved",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "resolve_encounter",
+              "encounter": "encounter.bm.scavengers",
+              "method": "combat"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.landing.combat_resolved"
+              }
+            }
+          ]
+        }
+      },
+      "encounter": "encounter.bm.scavengers"
+    },
+    {
+      "path": "$.actions[18]",
+      "id": "action.bm.full",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bm.choice.full"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bm.survey",
+            "states": [
+              "active"
+            ]
+          },
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bm.exterior",
+              "observation.bm.beacon",
+              "observation.bm.lower"
+            ],
+            "minimum": 3,
+            "maximum": 3
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "transition_quest",
+              "quest": "quest.bm.survey",
+              "from_states": [
+                "active"
+              ],
+              "to_state": "full"
+            },
+            {
+              "op": "claim_reward",
+              "event": "reward.bm.survey",
+              "variant": "full"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.mara.full"
+              }
+            },
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.ending.full"
+              }
+            }
+          ]
+        }
+      },
+      "speaker": "actor.bm.mara"
+    },
+    {
+      "path": "$.actions[19]",
+      "id": "action.bm.partial",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bm.choice.partial"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bm.survey",
+            "states": [
+              "active"
+            ]
+          },
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bm.exterior",
+              "observation.bm.beacon",
+              "observation.bm.lower"
+            ],
+            "minimum": 1,
+            "maximum": 2
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "transition_quest",
+              "quest": "quest.bm.survey",
+              "from_states": [
+                "active"
+              ],
+              "to_state": "partial"
+            },
+            {
+              "op": "claim_reward",
+              "event": "reward.bm.survey",
+              "variant": "partial"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.mara.partial"
+              }
+            },
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.ending.partial"
+              }
+            }
+          ]
+        }
+      },
+      "speaker": "actor.bm.mara",
+      "confirmation": {
+        "text_id": "bm.warning.partial"
+      }
+    },
+    {
+      "path": "$.actions[20]",
+      "id": "action.bm.abandon",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bm.choice.abandon"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bm.survey",
+            "states": [
+              "active"
+            ]
+          },
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bm.exterior",
+              "observation.bm.beacon",
+              "observation.bm.lower"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "transition_quest",
+              "quest": "quest.bm.survey",
+              "from_states": [
+                "active"
+              ],
+              "to_state": "abandoned"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.mara.abandoned"
+              }
+            },
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.ending.abandoned"
+              }
+            }
+          ]
+        }
+      },
+      "speaker": "actor.bm.mara",
+      "confirmation": {
+        "text_id": "bm.warning.abandon"
+      }
+    },
+    {
+      "path": "$.actions[21]",
+      "id": "action.bm.deliver",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Quest state transitions and transactions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bm.choice.deliver"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bm.supplies",
+            "states": [
+              "active"
+            ]
+          },
+          {
+            "op": "source_state",
+            "source": "source.bm.supplies",
+            "state": "carried"
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "consume_source",
+              "source": "source.bm.supplies"
+            },
+            {
+              "op": "transition_quest",
+              "quest": "quest.bm.supplies",
+              "from_states": [
+                "active"
+              ],
+              "to_state": "returned"
+            },
+            {
+              "op": "claim_reward",
+              "event": "reward.bm.supplies",
+              "variant": "returned"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.mara.returned"
+              }
+            }
+          ]
+        }
+      },
+      "speaker": "actor.bm.mara"
+    },
+    {
+      "path": "$.actions[22]",
+      "id": "action.bm.investigate",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Checks and supplies",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.lower",
+      "label": {
+        "text_id": "bm.choice.investigate"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "flag",
+            "flag": "flag.bm.rack_cleared",
+            "value": false
+          },
+          {
+            "op": "attempted",
+            "attempt": "attempt.bm.rack",
+            "value": false
+          }
+        ]
+      },
+      "duration_rounds": 10,
+      "once": false,
+      "trigger": "player",
+      "resolution": {
+        "kind": "skill_check",
+        "attempt": "attempt.bm.rack",
+        "ability": "intelligence",
+        "skill": "investigation",
+        "dc": 10,
+        "policy": "selected_living_hero_once_per_party",
+        "success": {
+          "effects": [
+            {
+              "op": "set_flag",
+              "flag": "flag.bm.rack_cleared",
+              "value": true
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.obstacle.success"
+              }
+            }
+          ]
+        },
+        "failure": {
+          "effects": [],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.obstacle.failure"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "$.actions[23]",
+      "id": "action.bm.clear",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Checks and supplies",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.lower",
+      "label": {
+        "text_id": "bm.choice.clear"
+      },
+      "requires": {
+        "op": "flag",
+        "flag": "flag.bm.rack_cleared",
+        "value": false
+      },
+      "duration_rounds": 100,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "set_flag",
+              "flag": "flag.bm.rack_cleared",
+              "value": true
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bm.obstacle.manual"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "$.actions[24]",
+      "id": "action.bm.inspect_store",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Checks and supplies",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.store",
+      "label": {
+        "text_id": "bm.choice.inspect_store"
+      },
+      "requires": {
+        "op": "carried_light",
+        "minimum_rounds": 10,
+        "active": true
+      },
+      "duration_rounds": 10,
+      "once": true,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "reveal_source",
+              "source": "source.bm.supplies"
+            },
+            {
+              "op": "inspect_cache",
+              "cache": "cache.bm.workbench"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "source_state",
+                "source": "source.bm.supplies",
+                "state": "available"
+              },
+              "text": {
+                "text_id": "bm.supplies.found"
+              }
+            },
+            {
+              "when": {
+                "op": "cache_revealed",
+                "cache": "cache.bm.workbench",
+                "value": true
+              },
+              "text": {
+                "text_id": "bm.cache.found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "$.actions[25]",
+      "id": "action.bm.pickup",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Checks and supplies",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.store",
+      "label": {
+        "text_id": "bm.choice.pickup"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bm.supplies",
+            "states": [
+              "active"
+            ]
+          },
+          {
+            "op": "source_state",
+            "source": "source.bm.supplies",
+            "state": "available"
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "once": false,
+      "trigger": "player",
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "take_source",
+              "source": "source.bm.supplies"
+            }
+          ],
+          "messages": []
+        }
+      }
+    }
+  ],
+  "routes": [
+    {
+      "path": "$.routes[0]",
+      "id": "route.bm.harbor_temple",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Location graph",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bm.harbor",
+      "end": "loc.bm.temple",
+      "bidirectional": true,
+      "kind": "local",
+      "duration_rounds": 10,
+      "outbound_label": {
+        "text_id": "bm.name.temple"
+      },
+      "return_label": {
+        "text_id": "bm.name.harbor"
+      },
+      "requires": {
+        "op": "always"
+      }
+    },
+    {
+      "path": "$.routes[1]",
+      "id": "route.bm.harbor_inn",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Location graph",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bm.harbor",
+      "end": "loc.bm.inn",
+      "bidirectional": true,
+      "kind": "local",
+      "duration_rounds": 10,
+      "outbound_label": {
+        "text_id": "bm.name.inn"
+      },
+      "return_label": {
+        "text_id": "bm.name.harbor"
+      },
+      "requires": {
+        "op": "always"
+      }
+    },
+    {
+      "path": "$.routes[2]",
+      "id": "route.bm.charter",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Location graph",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bm.harbor",
+      "end": "loc.bm.landing",
+      "bidirectional": true,
+      "kind": "charter",
+      "duration_rounds": 7200,
+      "outbound_label": {
+        "text_id": "bm.choice.outbound"
+      },
+      "return_label": {
+        "text_id": "bm.choice.return"
+      },
+      "requires": {
+        "op": "flag",
+        "flag": "flag.bm.charter_unlocked",
+        "value": true
+      }
+    },
+    {
+      "path": "$.routes[3]",
+      "id": "route.bm.landing_tower",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Location graph",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bm.landing",
+      "end": "loc.bm.tower",
+      "bidirectional": true,
+      "kind": "local",
+      "duration_rounds": 10,
+      "outbound_label": {
+        "text_id": "bm.name.tower"
+      },
+      "return_label": {
+        "text_id": "bm.name.landing"
+      },
+      "requires": {
+        "op": "any",
+        "conditions": [
+          {
+            "op": "encounter_status",
+            "encounter": "encounter.bm.scavengers",
+            "state": "peaceful"
+          },
+          {
+            "op": "encounter_status",
+            "encounter": "encounter.bm.scavengers",
+            "state": "combat"
+          }
+        ]
+      }
+    },
+    {
+      "path": "$.routes[4]",
+      "id": "route.bm.tower_beacon",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Location graph",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bm.tower",
+      "end": "loc.bm.beacon",
+      "bidirectional": true,
+      "kind": "local",
+      "duration_rounds": 10,
+      "outbound_label": {
+        "text_id": "bm.name.beacon"
+      },
+      "return_label": {
+        "text_id": "bm.name.tower"
+      },
+      "requires": {
+        "op": "always"
+      }
+    },
+    {
+      "path": "$.routes[5]",
+      "id": "route.bm.tower_lower",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Location graph",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bm.tower",
+      "end": "loc.bm.lower",
+      "bidirectional": true,
+      "kind": "local",
+      "duration_rounds": 10,
+      "outbound_label": {
+        "text_id": "bm.name.lower"
+      },
+      "return_label": {
+        "text_id": "bm.name.tower"
+      },
+      "requires": {
+        "op": "always"
+      }
+    },
+    {
+      "path": "$.routes[6]",
+      "id": "route.bm.lower_store",
+      "evidence": [
+        {
+          "source": "input.contracts",
+          "anchor": "Location graph",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bm.lower",
+      "end": "loc.bm.store",
+      "bidirectional": true,
+      "kind": "local",
+      "duration_rounds": 10,
+      "outbound_label": {
+        "text_id": "bm.name.store"
+      },
+      "return_label": {
+        "text_id": "bm.name.lower"
+      },
+      "requires": {
+        "op": "flag",
+        "flag": "flag.bm.rack_cleared",
+        "value": true
+      }
+    }
+  ],
+  "tables": {
+    "sites": [
+      {
+        "path": "$.sites[0]",
+        "id": "site.bm.castle",
+        "evidence": [
+          {
+            "source": "input.opening",
+            "anchor": "Authority and additions: locale 0913, establishments 3 and 5",
+            "derivation": "extracted"
+          },
+          {
+            "source": "input.contracts",
+            "anchor": "Identity and ownership",
+            "derivation": "authored"
+          }
+        ],
+        "name": {
+          "text_id": "bm.name.castle_site"
+        },
+        "source_key": "0913",
+        "map_asset": "art.bm.town"
+      },
+      {
+        "path": "$.sites[1]",
+        "id": "site.bm.lighthouse",
+        "evidence": [
+          {
+            "source": "input.opening",
+            "anchor": "Authority and additions: locale 0712",
+            "derivation": "extracted"
+          },
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "adapted"
+          }
+        ],
+        "name": {
+          "text_id": "bm.name.lighthouse_site"
+        },
+        "source_key": "0712",
+        "map_asset": "art.bm.lighthouse_exterior"
+      }
+    ],
+    "locations": [
+      {
+        "path": "$.locations[0]",
+        "id": "loc.bm.harbor",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.harbor",
+            "derivation": "authored"
+          }
+        ],
+        "site": "site.bm.castle",
+        "name": {
+          "text_id": "bm.name.harbor"
+        },
+        "description": {
+          "fallback": {
+            "text_id": "bm.harbor.description"
+          }
+        },
+        "lighting": "bright",
+        "map_layer": "exterior",
+        "initially_known": true,
+        "map_reveal": "on_visit",
+        "kindling_fire": false,
+        "rest": null
+      },
+      {
+        "path": "$.locations[1]",
+        "id": "loc.bm.temple",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.temple",
+            "derivation": "authored"
+          }
+        ],
+        "site": "site.bm.castle",
+        "name": {
+          "text_id": "bm.name.temple"
+        },
+        "description": {
+          "fallback": {
+            "text_id": "bm.temple.description"
+          }
+        },
+        "lighting": "bright",
+        "map_layer": "exterior",
+        "initially_known": true,
+        "map_reveal": "on_visit",
+        "kindling_fire": false,
+        "rest": {
+          "profile": "existing_srd52_hub_rest",
+          "short_rest": true,
+          "long_rest_gp": 0
+        }
+      },
+      {
+        "path": "$.locations[2]",
+        "id": "loc.bm.inn",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.inn",
+            "derivation": "authored"
+          }
+        ],
+        "site": "site.bm.castle",
+        "name": {
+          "text_id": "bm.name.inn"
+        },
+        "description": {
+          "fallback": {
+            "text_id": "bm.inn.description"
+          }
+        },
+        "lighting": "bright",
+        "map_layer": "exterior",
+        "initially_known": true,
+        "map_reveal": "on_visit",
+        "kindling_fire": true,
+        "rest": {
+          "profile": "existing_srd52_hub_rest",
+          "short_rest": true,
+          "long_rest_gp": 1
+        }
+      },
+      {
+        "path": "$.locations[3]",
+        "id": "loc.bm.landing",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.landing",
+            "derivation": "authored"
+          }
+        ],
+        "site": "site.bm.lighthouse",
+        "name": {
+          "text_id": "bm.name.landing"
+        },
+        "description": {
+          "fallback": {
+            "text_id": "bm.landing.description"
+          }
+        },
+        "lighting": "bright",
+        "map_layer": "exterior",
+        "initially_known": true,
+        "map_reveal": "on_visit",
+        "kindling_fire": false,
+        "rest": null
+      },
+      {
+        "path": "$.locations[4]",
+        "id": "loc.bm.tower",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.tower",
+            "derivation": "authored"
+          }
+        ],
+        "site": "site.bm.lighthouse",
+        "name": {
+          "text_id": "bm.name.tower"
+        },
+        "description": {
+          "fallback": {
+            "text_id": "bm.tower.description"
+          }
+        },
+        "lighting": "bright",
+        "map_layer": "interior",
+        "initially_known": false,
+        "map_reveal": "on_visit",
+        "kindling_fire": false,
+        "rest": null
+      },
+      {
+        "path": "$.locations[5]",
+        "id": "loc.bm.beacon",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.beacon",
+            "derivation": "authored"
+          }
+        ],
+        "site": "site.bm.lighthouse",
+        "name": {
+          "text_id": "bm.name.beacon"
+        },
+        "description": {
+          "fallback": {
+            "text_id": "bm.beacon.description"
+          }
+        },
+        "lighting": "bright",
+        "map_layer": "interior",
+        "initially_known": false,
+        "map_reveal": "on_visit",
+        "kindling_fire": false,
+        "rest": null
+      },
+      {
+        "path": "$.locations[6]",
+        "id": "loc.bm.lower",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.lower",
+            "derivation": "authored"
+          }
+        ],
+        "site": "site.bm.lighthouse",
+        "name": {
+          "text_id": "bm.name.lower"
+        },
+        "description": {
+          "fallback": {
+            "text_id": "bm.lower.description"
+          },
+          "variants": [
+            {
+              "when": {
+                "op": "flag",
+                "flag": "flag.bm.rack_cleared",
+                "value": true
+              },
+              "text": {
+                "text_id": "bm.lower.cleared"
+              }
+            }
+          ]
+        },
+        "lighting": "dim",
+        "map_layer": "interior",
+        "initially_known": false,
+        "map_reveal": "on_visit",
+        "kindling_fire": false,
+        "rest": null
+      },
+      {
+        "path": "$.locations[7]",
+        "id": "loc.bm.store",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.store",
+            "derivation": "authored"
+          }
+        ],
+        "site": "site.bm.lighthouse",
+        "name": {
+          "text_id": "bm.name.store"
+        },
+        "description": {
+          "fallback": {
+            "text_id": "bm.store.dark"
+          },
+          "variants": [
+            {
+              "when": {
+                "op": "carried_light",
+                "minimum_rounds": 0,
+                "active": true
+              },
+              "text": {
+                "text_id": "bm.store.lit"
+              }
+            }
+          ]
+        },
+        "lighting": "dark",
+        "map_layer": "interior",
+        "initially_known": false,
+        "map_reveal": "on_visit",
+        "kindling_fire": false,
+        "rest": null
+      }
+    ],
+    "actors": [
+      {
+        "path": "$.actors[0]",
+        "id": "actor.bm.mara",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Identity and ownership",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.mara",
+            "derivation": "authored"
+          }
+        ],
+        "name": {
+          "text_id": "bm.name.mara"
+        },
+        "location": "loc.bm.temple"
+      },
+      {
+        "path": "$.actors[1]",
+        "id": "actor.bm.oren",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Identity and ownership",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.oren",
+            "derivation": "authored"
+          }
+        ],
+        "name": {
+          "text_id": "bm.name.oren"
+        },
+        "location": "loc.bm.inn"
+      },
+      {
+        "path": "$.actors[2]",
+        "id": "actor.bm.tavin",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Identity and ownership",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.tavin",
+            "derivation": "authored"
+          }
+        ],
+        "name": {
+          "text_id": "bm.name.tavin"
+        },
+        "location": "loc.bm.landing"
+      },
+      {
+        "path": "$.actors[3]",
+        "id": "actor.bm.bera",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Identity and ownership",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.bera",
+            "derivation": "authored"
+          }
+        ],
+        "name": {
+          "text_id": "bm.name.bera"
+        },
+        "location": "loc.bm.landing"
+      }
+    ],
+    "quests": [
+      {
+        "path": "$.quests[0]",
+        "id": "quest.bm.survey",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Quest state transitions and transactions",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.quest.survey",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.objective.survey",
+            "derivation": "authored"
+          }
+        ],
+        "title": {
+          "text_id": "bm.quest.survey"
+        },
+        "objective": {
+          "text_id": "bm.objective.survey"
+        },
+        "giver": "actor.bm.mara",
+        "states": [
+          "offered",
+          "active",
+          "full",
+          "partial",
+          "refused",
+          "abandoned"
+        ],
+        "initial": "offered",
+        "terminal": [
+          "full",
+          "partial",
+          "refused",
+          "abandoned"
+        ],
+        "required_success": [
+          "full",
+          "partial"
+        ]
+      },
+      {
+        "path": "$.quests[1]",
+        "id": "quest.bm.supplies",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Quest state transitions and transactions",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.quest.supplies",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.objective.supplies",
+            "derivation": "authored"
+          }
+        ],
+        "title": {
+          "text_id": "bm.quest.supplies"
+        },
+        "objective": {
+          "text_id": "bm.objective.supplies"
+        },
+        "giver": "actor.bm.mara",
+        "states": [
+          "unavailable",
+          "offered",
+          "active",
+          "returned",
+          "declined"
+        ],
+        "initial": "unavailable",
+        "terminal": [
+          "returned",
+          "declined"
+        ],
+        "required_success": [
+          "returned"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "path": "$.facts[0]",
+        "id": "observation.bm.exterior",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Quest state transitions and transactions",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.observation.exterior",
+            "derivation": "authored"
+          }
+        ],
+        "text": {
+          "text_id": "bm.observation.exterior"
+        }
+      },
+      {
+        "path": "$.facts[1]",
+        "id": "observation.bm.beacon",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Quest state transitions and transactions",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.observation.beacon",
+            "derivation": "authored"
+          }
+        ],
+        "text": {
+          "text_id": "bm.observation.beacon"
+        }
+      },
+      {
+        "path": "$.facts[2]",
+        "id": "observation.bm.lower",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Quest state transitions and transactions",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.observation.lower",
+            "derivation": "authored"
+          }
+        ],
+        "text": {
+          "text_id": "bm.observation.lower"
+        }
+      }
+    ],
+    "flags": [
+      {
+        "path": "$.flags[0]",
+        "id": "flag.bm.charter_unlocked",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Quest state transitions and transactions",
+            "derivation": "authored"
+          }
+        ],
+        "initial": false
+      },
+      {
+        "path": "$.flags[1]",
+        "id": "flag.bm.rack_cleared",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Quest state transitions and transactions",
+            "derivation": "authored"
+          }
+        ],
+        "initial": false
+      }
+    ],
+    "items": [
+      {
+        "path": "$.items[0]",
+        "id": "item.bm.repair_bundle",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Checks and supplies",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.name.bundle",
+            "derivation": "authored"
+          }
+        ],
+        "name": {
+          "text_id": "bm.name.bundle"
+        },
+        "kind": "quest_bundle",
+        "weight_lb": 5,
+        "sale_value_gp": 0
+      }
+    ],
+    "item_sources": [
+      {
+        "path": "$.item_sources[0]",
+        "id": "source.bm.supplies",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Checks and supplies",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.store",
+        "item": "item.bm.repair_bundle",
+        "quantity": 1,
+        "initially_revealed": false,
+        "transferable": true,
+        "leave_policy": "return_to_source"
+      }
+    ],
+    "caches": [
+      {
+        "path": "$.caches[0]",
+        "id": "cache.bm.workbench",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Checks and supplies",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.store",
+        "perception_dc": 12,
+        "policy": "first_lit_inspection_each_living_member_no_retry",
+        "gear_pool": [
+          "studded_leather",
+          "shortbow",
+          "thieves_tools"
+        ],
+        "selection": "one_missing_usable_or_none_frozen_on_discovery",
+        "reward_note": "Optional mundane local repair/survey equipment, no XP or money; one missing useful item or none. Separate from temple supplies; unlocked and untrapped."
+      }
+    ],
+    "rewards": [
+      {
+        "path": "$.rewards[0]",
+        "id": "reward.bm.survey",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Reward and rest review",
+            "derivation": "authored"
+          }
+        ],
+        "quest": "quest.bm.survey",
+        "policy": "once_per_campaign_instance",
+        "variants": [
+          {
+            "id": "full",
+            "gp": 40,
+            "party_xp": 1200,
+            "quest_status": "full"
+          },
+          {
+            "id": "partial",
+            "gp": 15,
+            "party_xp": 400,
+            "quest_status": "partial"
+          }
+        ]
+      },
+      {
+        "path": "$.rewards[1]",
+        "id": "reward.bm.supplies",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Reward and rest review",
+            "derivation": "authored"
+          }
+        ],
+        "quest": "quest.bm.supplies",
+        "consumes_source": "source.bm.supplies",
+        "policy": "once_per_campaign_instance",
+        "variants": [
+          {
+            "id": "returned",
+            "gp": 8,
+            "party_xp": 100,
+            "quest_status": "returned"
+          }
+        ]
+      },
+      {
+        "path": "$.rewards[2]",
+        "id": "reward.bm.approach",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Encounter and exact rules boundary",
+            "derivation": "authored"
+          }
+        ],
+        "policy": "once_per_campaign_instance",
+        "variants": [
+          {
+            "id": "resolved",
+            "gp": 0,
+            "party_xp": 100
+          }
+        ]
+      }
+    ],
+    "encounters": [
+      {
+        "path": "$.encounters[0]",
+        "id": "encounter.bm.scavengers",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Encounter and exact rules boundary",
+            "derivation": "adapted"
+          }
+        ],
+        "location": "loc.bm.landing",
+        "width": 15,
+        "height": 15,
+        "deployment": "attacking",
+        "approach": "S",
+        "combatants": [
+          {
+            "actor": "actor.bm.tavin",
+            "creature": {
+              "kind": "variant",
+              "variant": "bandit_shortsword_v1"
+            },
+            "x": 5,
+            "y": 4,
+            "facing": "S",
+            "recoverable_gear": [
+              "leather",
+              "shortsword"
+            ]
+          },
+          {
+            "actor": "actor.bm.bera",
+            "creature": {
+              "kind": "variant",
+              "variant": "bandit_shortsword_v1"
+            },
+            "x": 9,
+            "y": 4,
+            "facing": "S",
+            "recoverable_gear": [
+              "leather",
+              "shortsword"
+            ]
+          }
+        ],
+        "trigger": "explicit_confirmed_action",
+        "salvage": "dead_actors_declared_gear_only",
+        "reward_event": "reward.bm.approach",
+        "reward_variant": "resolved",
+        "recovery": "explicit_precombat_campaign_and_party_checkpoint"
+      }
+    ],
+    "scenes": [
+      {
+        "path": "$.scenes[0]",
+        "id": "scene.bm.harbor",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.harbor",
+        "requires": {
+          "op": "always"
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.harbor.description"
+          }
+        ],
+        "actions": []
+      },
+      {
+        "path": "$.scenes[1]",
+        "id": "scene.bm.temple",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.temple",
+        "requires": {
+          "op": "always"
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.temple.description"
+          }
+        ],
+        "actions": [
+          "action.bm.history",
+          "action.bm.leave_temple",
+          "action.bm.full",
+          "action.bm.partial",
+          "action.bm.abandon",
+          "action.bm.deliver"
+        ]
+      },
+      {
+        "path": "$.scenes[2]",
+        "id": "scene.bm.survey_offered",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.temple",
+        "requires": {
+          "op": "quest_status",
+          "quest": "quest.bm.survey",
+          "states": [
+            "offered"
+          ]
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.mara.offer"
+          }
+        ],
+        "actions": [
+          "action.bm.accept",
+          "action.bm.refuse",
+          "action.bm.history",
+          "action.bm.leave_temple"
+        ],
+        "speaker": "actor.bm.mara"
+      },
+      {
+        "path": "$.scenes[3]",
+        "id": "scene.bm.survey_settled",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.temple",
+        "requires": {
+          "op": "quest_status",
+          "quest": "quest.bm.survey",
+          "states": [
+            "full",
+            "partial"
+          ]
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.mara.repeat"
+          }
+        ],
+        "actions": [
+          "action.bm.history",
+          "action.bm.leave_temple"
+        ],
+        "speaker": "actor.bm.mara"
+      },
+      {
+        "path": "$.scenes[4]",
+        "id": "scene.bm.supplies_offered",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.temple",
+        "requires": {
+          "op": "quest_status",
+          "quest": "quest.bm.supplies",
+          "states": [
+            "offered"
+          ]
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.mara.supplies"
+          }
+        ],
+        "actions": [
+          "action.bm.supplies_accept",
+          "action.bm.supplies_decline",
+          "action.bm.leave_temple"
+        ],
+        "speaker": "actor.bm.mara"
+      },
+      {
+        "path": "$.scenes[5]",
+        "id": "scene.bm.inn",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.inn",
+        "requires": {
+          "op": "always"
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.inn.description"
+          }
+        ],
+        "actions": []
+      },
+      {
+        "path": "$.scenes[6]",
+        "id": "scene.bm.oren",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.inn",
+        "requires": {
+          "op": "always"
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.oren.welcome"
+          }
+        ],
+        "actions": [
+          "action.bm.read",
+          "action.bm.leave_inn"
+        ],
+        "speaker": "actor.bm.oren"
+      },
+      {
+        "path": "$.scenes[7]",
+        "id": "scene.bm.landing",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.landing",
+        "requires": {
+          "op": "always"
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.landing.description"
+          }
+        ],
+        "actions": [
+          "action.bm.observe_exterior",
+          "action.bm.reread_exterior"
+        ]
+      },
+      {
+        "path": "$.scenes[8]",
+        "id": "scene.bm.scavengers",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.landing",
+        "requires": {
+          "op": "encounter_status",
+          "encounter": "encounter.bm.scavengers",
+          "state": "unresolved"
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.tavin.first"
+          }
+        ],
+        "actions": [
+          "action.bm.agree",
+          "action.bm.attack",
+          "action.bm.leave_landing"
+        ],
+        "speaker": "actor.bm.tavin"
+      },
+      {
+        "path": "$.scenes[9]",
+        "id": "scene.bm.peaceful",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.landing",
+        "requires": {
+          "op": "encounter_status",
+          "encounter": "encounter.bm.scavengers",
+          "state": "peaceful"
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.landing.peaceful"
+          }
+        ],
+        "actions": []
+      },
+      {
+        "path": "$.scenes[10]",
+        "id": "scene.bm.combat_aftermath",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.landing",
+        "requires": {
+          "op": "encounter_status",
+          "encounter": "encounter.bm.scavengers",
+          "state": "combat"
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.landing.combat_resolved"
+          }
+        ],
+        "actions": []
+      },
+      {
+        "path": "$.scenes[11]",
+        "id": "scene.bm.tower",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.tower",
+        "requires": {
+          "op": "always"
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.tower.description"
+          }
+        ],
+        "actions": []
+      },
+      {
+        "path": "$.scenes[12]",
+        "id": "scene.bm.beacon",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.beacon",
+        "requires": {
+          "op": "always"
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.beacon.description"
+          }
+        ],
+        "actions": [
+          "action.bm.observe_beacon",
+          "action.bm.reread_beacon"
+        ]
+      },
+      {
+        "path": "$.scenes[13]",
+        "id": "scene.bm.lower_uncleared",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.lower",
+        "requires": {
+          "op": "flag",
+          "flag": "flag.bm.rack_cleared",
+          "value": false
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.lower.description"
+          }
+        ],
+        "actions": [
+          "action.bm.observe_lower",
+          "action.bm.reread_lower",
+          "action.bm.investigate",
+          "action.bm.clear"
+        ]
+      },
+      {
+        "path": "$.scenes[14]",
+        "id": "scene.bm.rack_preview",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.lower",
+        "requires": {
+          "op": "all",
+          "conditions": [
+            {
+              "op": "flag",
+              "flag": "flag.bm.rack_cleared",
+              "value": false
+            },
+            {
+              "op": "attempted",
+              "attempt": "attempt.bm.rack",
+              "value": false
+            }
+          ]
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.obstacle.description"
+          }
+        ],
+        "actions": [
+          "action.bm.investigate",
+          "action.bm.clear"
+        ]
+      },
+      {
+        "path": "$.scenes[15]",
+        "id": "scene.bm.lower_cleared",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.lower",
+        "requires": {
+          "op": "flag",
+          "flag": "flag.bm.rack_cleared",
+          "value": true
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.lower.cleared"
+          }
+        ],
+        "actions": [
+          "action.bm.observe_lower",
+          "action.bm.reread_lower"
+        ]
+      },
+      {
+        "path": "$.scenes[16]",
+        "id": "scene.bm.store_dark",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.store",
+        "requires": {
+          "op": "carried_light",
+          "minimum_rounds": 0,
+          "active": false
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.store.dark"
+          }
+        ],
+        "actions": []
+      },
+      {
+        "path": "$.scenes[17]",
+        "id": "scene.bm.store_lit",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.store",
+        "requires": {
+          "op": "carried_light",
+          "minimum_rounds": 0,
+          "active": true
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.store.lit"
+          }
+        ],
+        "actions": [
+          "action.bm.inspect_store",
+          "action.bm.pickup"
+        ]
+      },
+      {
+        "path": "$.scenes[18]",
+        "id": "scene.bm.supplies_visible",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.store",
+        "requires": {
+          "op": "all",
+          "conditions": [
+            {
+              "op": "carried_light",
+              "minimum_rounds": 0,
+              "active": true
+            },
+            {
+              "op": "source_state",
+              "source": "source.bm.supplies",
+              "state": "available"
+            }
+          ]
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.supplies.found"
+          }
+        ],
+        "actions": [
+          "action.bm.pickup"
+        ]
+      },
+      {
+        "path": "$.scenes[19]",
+        "id": "scene.bm.cache_visible",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.store",
+        "requires": {
+          "op": "all",
+          "conditions": [
+            {
+              "op": "carried_light",
+              "minimum_rounds": 0,
+              "active": true
+            },
+            {
+              "op": "cache_revealed",
+              "cache": "cache.bm.workbench",
+              "value": true
+            }
+          ]
+        },
+        "paragraphs": [
+          {
+            "text_id": "bm.cache.found"
+          }
+        ],
+        "actions": []
+      }
+    ],
+    "obstacles": [
+      {
+        "path": "$.obstacles[0]",
+        "id": "obstacle.bm.rack",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Checks and supplies",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.lower",
+        "cleared_flag": "flag.bm.rack_cleared",
+        "actions": [
+          "action.bm.investigate",
+          "action.bm.clear"
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "path": "$.documents[0]",
+        "id": "document.bm.survey_note",
+        "evidence": [
+          {
+            "source": "input.opening",
+            "anchor": "1. Harbor and commission",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.text",
+            "anchor": "assets/bm.document.survey_note",
+            "derivation": "authored"
+          }
+        ],
+        "location": "loc.bm.inn",
+        "text": {
+          "text_id": "bm.document.survey_note"
+        }
+      }
+    ],
+    "assets": [
+      {
+        "path": "$.assets[0]",
+        "id": "art.bm.region",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          }
+        ],
+        "role": "region_map",
+        "status": "pending_visual_review",
+        "subjects": [
+          "site.bm.castle",
+          "site.bm.lighthouse",
+          "route.bm.charter"
+        ],
+        "visibility": "exterior"
+      },
+      {
+        "path": "$.assets[1]",
+        "id": "art.bm.town",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          }
+        ],
+        "role": "town_map",
+        "status": "pending_visual_review",
+        "subjects": [
+          "site.bm.castle",
+          "loc.bm.harbor",
+          "loc.bm.temple",
+          "loc.bm.inn"
+        ],
+        "visibility": "exterior"
+      },
+      {
+        "path": "$.assets[2]",
+        "id": "art.bm.lighthouse_exterior",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          }
+        ],
+        "role": "site_map",
+        "status": "pending_visual_review",
+        "subjects": [
+          "site.bm.lighthouse",
+          "loc.bm.landing"
+        ],
+        "visibility": "exterior"
+      },
+      {
+        "path": "$.assets[3]",
+        "id": "art.bm.lighthouse_interior",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          }
+        ],
+        "role": "site_map",
+        "status": "pending_visual_review",
+        "subjects": [
+          "loc.bm.tower",
+          "loc.bm.beacon",
+          "loc.bm.lower",
+          "loc.bm.store"
+        ],
+        "visibility": "revealed_interior"
+      },
+      {
+        "path": "$.assets[4]",
+        "id": "art.bm.portrait_mara",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Identity and ownership",
+            "derivation": "authored"
+          }
+        ],
+        "role": "portrait",
+        "status": "pending_visual_review",
+        "subjects": [
+          "actor.bm.mara"
+        ],
+        "visibility": "dialogue"
+      },
+      {
+        "path": "$.assets[5]",
+        "id": "art.bm.portrait_oren",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Identity and ownership",
+            "derivation": "authored"
+          }
+        ],
+        "role": "portrait",
+        "status": "pending_visual_review",
+        "subjects": [
+          "actor.bm.oren"
+        ],
+        "visibility": "dialogue"
+      },
+      {
+        "path": "$.assets[6]",
+        "id": "art.bm.portrait_tavin",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Identity and ownership",
+            "derivation": "authored"
+          }
+        ],
+        "role": "portrait",
+        "status": "pending_visual_review",
+        "subjects": [
+          "actor.bm.tavin"
+        ],
+        "visibility": "dialogue"
+      },
+      {
+        "path": "$.assets[7]",
+        "id": "art.bm.portrait_bera",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Identity and ownership",
+            "derivation": "authored"
+          }
+        ],
+        "role": "portrait",
+        "status": "pending_visual_review",
+        "subjects": [
+          "actor.bm.bera"
+        ],
+        "visibility": "dialogue"
+      },
+      {
+        "path": "$.assets[8]",
+        "id": "art.bm.harbor_background",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          }
+        ],
+        "role": "background",
+        "status": "pending_visual_review",
+        "subjects": [
+          "loc.bm.harbor"
+        ],
+        "visibility": "exterior"
+      },
+      {
+        "path": "$.assets[9]",
+        "id": "art.bm.landing_background",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          }
+        ],
+        "role": "background",
+        "status": "pending_visual_review",
+        "subjects": [
+          "loc.bm.landing"
+        ],
+        "visibility": "exterior"
+      },
+      {
+        "path": "$.assets[10]",
+        "id": "art.bm.interior_background",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Location graph",
+            "derivation": "authored"
+          }
+        ],
+        "role": "background",
+        "status": "pending_visual_review",
+        "subjects": [
+          "loc.bm.tower",
+          "loc.bm.beacon",
+          "loc.bm.lower",
+          "loc.bm.store"
+        ],
+        "visibility": "revealed_interior"
+      }
+    ]
+  },
+  "unused_reviewed_text": []
+}

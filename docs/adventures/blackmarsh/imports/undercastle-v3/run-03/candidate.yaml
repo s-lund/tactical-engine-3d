@@ -1,0 +1,4450 @@
+# This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+{
+  "format": "adventure-candidate",
+  "schema_version": 3,
+  "profile": "authored-district-v3",
+  "id": "blackmarsh_undercastle",
+  "campaign": "blackmarsh",
+  "package_version": 2,
+  "title": {
+    "text_id": "bmu.name.undercastle_site"
+  },
+  "text_catalog": "blackmarsh_undercastle",
+  "rules_pdf": "rules/SRD_CC_v5.2.pdf",
+  "entry": "loc.bm.harbor",
+  "party_size": 4,
+  "entry_level": 2,
+  "reward_review": "Intended quartet starts at level 2, about 350 XP each (325 without supplies); entry_level is advisory and admission has no level gate. Full chart with all encounters neutralized and papers yields 2700 party XP, or 675 each; at 325 this reaches 1000 XP. Peaceful loyalist departure earns the same 500 XP as combat. Full report 60 gp plus papers 25 gp, plus optional box collection 40 gp, totals 125 gp only when contents are collected. Partial stair/ossuary route grants 300 encounter XP plus 400 report XP and 20 gp. Abandonment awards nothing. Traps award no XP. Dax quality is a nonmagical, nonstacking +1 on weapon attacks and applicable tool checks, not armor or magic resistance bypass. Torches are bundled in fives for gp-only currency. Arena darkness is abstracted as party light; no arena obscurement simulation. No entry refill, respawn, forced advancement, cap change or countdown. Existing checkpoint recovery and shared event splitting apply.",
+  "sources": [
+    {
+      "id": "source.manuscript",
+      "path": "docs/adventures/blackmarsh/UNDERCASTLE.md",
+      "sha256_lf": "6f8edcb4d74b42f5671ab2e671f6fb7d3859f3a8d784fd3e02969e50637db241"
+    },
+    {
+      "id": "source.contracts",
+      "path": "docs/adventures/blackmarsh/UNDERCASTLE_CONTRACTS_V2.md",
+      "sha256_lf": "989b56f1101ba5ec1a11d673caa87ba8d21ad5e57e80a8df06affb0f4a31969d"
+    },
+    {
+      "id": "source.text",
+      "path": "content/text/blackmarsh_undercastle.yaml",
+      "sha256_lf": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404"
+    }
+  ],
+  "extends": [
+    {
+      "package": "blackmarsh_opening",
+      "package_version": 1,
+      "sites": [
+        "site.bm.castle"
+      ],
+      "locations": [
+        {
+          "id": "loc.bm.harbor",
+          "site": "site.bm.castle",
+          "name": {
+            "text_id": "bm.name.harbor"
+          }
+        },
+        {
+          "id": "loc.bm.temple",
+          "site": "site.bm.castle",
+          "name": {
+            "text_id": "bm.name.temple"
+          }
+        }
+      ],
+      "actors": [
+        {
+          "id": "actor.bm.mara",
+          "location": "loc.bm.temple"
+        }
+      ],
+      "quests": [
+        {
+          "id": "quest.bm.survey",
+          "states": [
+            "full",
+            "partial",
+            "refused",
+            "abandoned"
+          ]
+        }
+      ],
+      "campaign_facts": []
+    }
+  ],
+  "accept_defeat": {
+    "label": {
+      "text_id": "bmu.choice.accept_defeat"
+    },
+    "confirmation": {
+      "text_id": "bmu.warning.accept_defeat"
+    },
+    "scope": "campaign"
+  },
+  "campaign_facts": [
+    {
+      "id": "fact.bm.temple_recommendation",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Identity and ownership; Quest and fact transitions",
+          "derivation": "authored"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "id": "fact.bmu.admitted",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Identity and ownership; Quest and fact transitions",
+          "derivation": "authored"
+        }
+      ],
+      "type": "boolean"
+    }
+  ],
+  "flags": [
+    {
+      "id": "flag.bmu.potions_greeted",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Revision 2 clarifications: first conversation with Mara after admission",
+          "derivation": "authored"
+        }
+      ],
+      "initial": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "observation.bmu.stair",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Quest and fact transitions: observations and room chart rules",
+          "derivation": "authored"
+        }
+      ],
+      "text": {
+        "text_id": "bmu.observation.stair"
+      }
+    },
+    {
+      "id": "observation.bmu.ossuary",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Quest and fact transitions: observations and room chart rules",
+          "derivation": "authored"
+        }
+      ],
+      "text": {
+        "text_id": "bmu.observation.ossuary"
+      }
+    },
+    {
+      "id": "observation.bmu.gallery",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Quest and fact transitions: observations and room chart rules",
+          "derivation": "authored"
+        }
+      ],
+      "text": {
+        "text_id": "bmu.observation.gallery"
+      }
+    },
+    {
+      "id": "observation.bmu.study",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Quest and fact transitions: observations and room chart rules",
+          "derivation": "authored"
+        }
+      ],
+      "text": {
+        "text_id": "bmu.observation.study"
+      }
+    },
+    {
+      "id": "observation.bmu.pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Quest and fact transitions: observations and room chart rules",
+          "derivation": "authored"
+        }
+      ],
+      "text": {
+        "text_id": "bmu.observation.pens"
+      }
+    },
+    {
+      "id": "observation.bmu.chapel",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Quest and fact transitions: observations and room chart rules",
+          "derivation": "authored"
+        }
+      ],
+      "text": {
+        "text_id": "bmu.observation.chapel"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "asset.bmu.undercastle_map",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph: public undercastle map shows entrance stair only",
+          "derivation": "authored"
+        }
+      ],
+      "role": "site_map",
+      "status": "pending_visual_review",
+      "subjects": [
+        "site.bm.undercastle"
+      ],
+      "visibility": "revealed_interior"
+    }
+  ],
+  "sites": [
+    {
+      "id": "site.bm.undercastle",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Identity and ownership: establishment blackmarsh.town.01 within locale 0913",
+          "derivation": "authored"
+        }
+      ],
+      "name": {
+        "text_id": "bmu.name.undercastle_site"
+      },
+      "source_key": "blackmarsh.town.01",
+      "map_asset": "asset.bmu.undercastle_map"
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc.bmu.gate",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph; Scene and text selection: gate",
+          "derivation": "authored"
+        }
+      ],
+      "site": "site.bm.castle",
+      "name": {
+        "text_id": "bmu.name.gate"
+      },
+      "description": {
+        "fallback": {
+          "text_id": "bmu.gate.description"
+        },
+        "variants": []
+      },
+      "lighting": "bright",
+      "map_layer": "exterior",
+      "initially_known": true,
+      "map_reveal": "on_visit"
+    },
+    {
+      "id": "loc.bmu.dax",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph; Scene and text selection: dax",
+          "derivation": "authored"
+        }
+      ],
+      "site": "site.bm.castle",
+      "name": {
+        "text_id": "bmu.name.dax"
+      },
+      "description": {
+        "fallback": {
+          "text_id": "bmu.dax.description"
+        },
+        "variants": []
+      },
+      "lighting": "bright",
+      "map_layer": "exterior",
+      "initially_known": true,
+      "map_reveal": "on_visit"
+    },
+    {
+      "id": "loc.bmu.stair",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph; Scene and text selection: stair",
+          "derivation": "authored"
+        }
+      ],
+      "site": "site.bm.undercastle",
+      "name": {
+        "text_id": "bmu.name.stair"
+      },
+      "description": {
+        "fallback": {
+          "text_id": "bmu.stair.description"
+        },
+        "variants": []
+      },
+      "lighting": "dim",
+      "map_layer": "interior",
+      "initially_known": false,
+      "map_reveal": "on_visit",
+      "rest": {
+        "profile": "existing_srd52_hub_rest",
+        "short_rest": true,
+        "long_rest_gp": null
+      }
+    },
+    {
+      "id": "loc.bmu.ossuary",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph; Scene and text selection: ossuary",
+          "derivation": "authored"
+        }
+      ],
+      "site": "site.bm.undercastle",
+      "name": {
+        "text_id": "bmu.name.ossuary"
+      },
+      "description": {
+        "fallback": {
+          "text_id": "bmu.ossuary.guarded"
+        },
+        "variants": [
+          {
+            "when": {
+              "op": "any",
+              "conditions": [
+                {
+                  "op": "encounter_status",
+                  "encounter": "encounter.bmu.ossuary",
+                  "state": "combat"
+                },
+                {
+                  "op": "encounter_status",
+                  "encounter": "encounter.bmu.ossuary",
+                  "state": "departed"
+                },
+                {
+                  "op": "encounter_status",
+                  "encounter": "encounter.bmu.ossuary",
+                  "state": "peaceful"
+                }
+              ]
+            },
+            "text": {
+              "text_id": "bmu.ossuary.cleared"
+            }
+          }
+        ]
+      },
+      "lighting": "dark",
+      "map_layer": "interior",
+      "initially_known": false,
+      "map_reveal": "on_visit"
+    },
+    {
+      "id": "loc.bmu.gallery",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph; Scene and text selection: gallery",
+          "derivation": "authored"
+        }
+      ],
+      "site": "site.bm.undercastle",
+      "name": {
+        "text_id": "bmu.name.gallery"
+      },
+      "description": {
+        "fallback": {
+          "text_id": "bmu.gallery.dark"
+        },
+        "variants": [
+          {
+            "when": {
+              "op": "carried_light",
+              "minimum_rounds": 0,
+              "active": true
+            },
+            "text": {
+              "text_id": "bmu.gallery.lit"
+            }
+          }
+        ]
+      },
+      "lighting": "dark",
+      "map_layer": "interior",
+      "initially_known": false,
+      "map_reveal": "on_visit"
+    },
+    {
+      "id": "loc.bmu.study",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph; Scene and text selection: study",
+          "derivation": "authored"
+        }
+      ],
+      "site": "site.bm.undercastle",
+      "name": {
+        "text_id": "bmu.name.study"
+      },
+      "description": {
+        "fallback": {
+          "text_id": "bmu.study.dark"
+        },
+        "variants": [
+          {
+            "when": {
+              "op": "carried_light",
+              "minimum_rounds": 0,
+              "active": true
+            },
+            "text": {
+              "text_id": "bmu.study.lit"
+            }
+          }
+        ]
+      },
+      "lighting": "dark",
+      "map_layer": "interior",
+      "initially_known": false,
+      "map_reveal": "on_visit"
+    },
+    {
+      "id": "loc.bmu.pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph; Scene and text selection: pens",
+          "derivation": "authored"
+        }
+      ],
+      "site": "site.bm.undercastle",
+      "name": {
+        "text_id": "bmu.name.pens"
+      },
+      "description": {
+        "fallback": {
+          "text_id": "bmu.pens.guarded"
+        },
+        "variants": [
+          {
+            "when": {
+              "op": "any",
+              "conditions": [
+                {
+                  "op": "encounter_status",
+                  "encounter": "encounter.bmu.pens",
+                  "state": "combat"
+                },
+                {
+                  "op": "encounter_status",
+                  "encounter": "encounter.bmu.pens",
+                  "state": "departed"
+                },
+                {
+                  "op": "encounter_status",
+                  "encounter": "encounter.bmu.pens",
+                  "state": "peaceful"
+                }
+              ]
+            },
+            "text": {
+              "text_id": "bmu.pens.cleared"
+            }
+          }
+        ]
+      },
+      "lighting": "dark",
+      "map_layer": "interior",
+      "initially_known": false,
+      "map_reveal": "on_visit"
+    },
+    {
+      "id": "loc.bmu.chapel",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph; Scene and text selection: chapel",
+          "derivation": "authored"
+        }
+      ],
+      "site": "site.bm.undercastle",
+      "name": {
+        "text_id": "bmu.name.chapel"
+      },
+      "description": {
+        "fallback": {
+          "text_id": "bmu.chapel.occupied"
+        },
+        "variants": [
+          {
+            "when": {
+              "op": "encounter_status",
+              "encounter": "encounter.bmu.loyalists",
+              "state": "departed"
+            },
+            "text": {
+              "text_id": "bmu.chapel.after_departed"
+            }
+          },
+          {
+            "when": {
+              "op": "encounter_status",
+              "encounter": "encounter.bmu.loyalists",
+              "state": "combat"
+            },
+            "text": {
+              "text_id": "bmu.chapel.after_combat"
+            }
+          }
+        ]
+      },
+      "lighting": "dim",
+      "map_layer": "interior",
+      "initially_known": false,
+      "map_reveal": "on_visit"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route.bmu.harbor_gate",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph: harbor to gate",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bm.harbor",
+      "end": "loc.bmu.gate",
+      "outbound_label": {
+        "text_id": "bmu.name.gate"
+      },
+      "return_label": {
+        "text_id": "bm.name.harbor"
+      },
+      "kind": "local",
+      "duration_rounds": 10,
+      "bidirectional": true,
+      "requires": {
+        "op": "always"
+      }
+    },
+    {
+      "id": "route.bmu.harbor_dax",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph: harbor to dax",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bm.harbor",
+      "end": "loc.bmu.dax",
+      "outbound_label": {
+        "text_id": "bmu.name.dax"
+      },
+      "return_label": {
+        "text_id": "bm.name.harbor"
+      },
+      "kind": "local",
+      "duration_rounds": 10,
+      "bidirectional": true,
+      "requires": {
+        "op": "always"
+      }
+    },
+    {
+      "id": "route.bmu.gate_stair",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph: gate to stair",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bmu.gate",
+      "end": "loc.bmu.stair",
+      "outbound_label": {
+        "text_id": "bmu.choice.descend"
+      },
+      "return_label": {
+        "text_id": "bmu.name.gate"
+      },
+      "kind": "passage",
+      "duration_rounds": 10,
+      "bidirectional": true,
+      "requires": {
+        "op": "campaign_fact",
+        "fact": "fact.bmu.admitted",
+        "value": true
+      }
+    },
+    {
+      "id": "route.bmu.stair_ossuary",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph: stair to ossuary",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bmu.stair",
+      "end": "loc.bmu.ossuary",
+      "outbound_label": {
+        "text_id": "bmu.name.ossuary"
+      },
+      "return_label": {
+        "text_id": "bmu.name.stair"
+      },
+      "kind": "local",
+      "duration_rounds": 10,
+      "bidirectional": true,
+      "requires": {
+        "op": "always"
+      }
+    },
+    {
+      "id": "route.bmu.ossuary_gallery",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph: ossuary to gallery",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bmu.ossuary",
+      "end": "loc.bmu.gallery",
+      "outbound_label": {
+        "text_id": "bmu.name.gallery"
+      },
+      "return_label": {
+        "text_id": "bmu.name.ossuary"
+      },
+      "kind": "local",
+      "duration_rounds": 10,
+      "bidirectional": true,
+      "requires": {
+        "op": "any",
+        "conditions": [
+          {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu.ossuary",
+            "state": "combat"
+          },
+          {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu.ossuary",
+            "state": "departed"
+          },
+          {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu.ossuary",
+            "state": "peaceful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "route.bmu.ossuary_pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph: ossuary to pens",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bmu.ossuary",
+      "end": "loc.bmu.pens",
+      "outbound_label": {
+        "text_id": "bmu.name.pens"
+      },
+      "return_label": {
+        "text_id": "bmu.name.ossuary"
+      },
+      "kind": "local",
+      "duration_rounds": 10,
+      "bidirectional": true,
+      "requires": {
+        "op": "any",
+        "conditions": [
+          {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu.ossuary",
+            "state": "combat"
+          },
+          {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu.ossuary",
+            "state": "departed"
+          },
+          {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu.ossuary",
+            "state": "peaceful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "route.bmu.ossuary_chapel",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph: ossuary to chapel",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bmu.ossuary",
+      "end": "loc.bmu.chapel",
+      "outbound_label": {
+        "text_id": "bmu.name.chapel"
+      },
+      "return_label": {
+        "text_id": "bmu.name.ossuary"
+      },
+      "kind": "local",
+      "duration_rounds": 10,
+      "bidirectional": true,
+      "requires": {
+        "op": "any",
+        "conditions": [
+          {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu.ossuary",
+            "state": "combat"
+          },
+          {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu.ossuary",
+            "state": "departed"
+          },
+          {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu.ossuary",
+            "state": "peaceful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "route.bmu.gallery_study",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Location graph: gallery to study",
+          "derivation": "authored"
+        }
+      ],
+      "start": "loc.bmu.gallery",
+      "end": "loc.bmu.study",
+      "outbound_label": {
+        "text_id": "bmu.name.study"
+      },
+      "return_label": {
+        "text_id": "bmu.name.gallery"
+      },
+      "kind": "local",
+      "duration_rounds": 10,
+      "bidirectional": true,
+      "requires": {
+        "op": "always"
+      }
+    }
+  ],
+  "actors": [
+    {
+      "id": "actor.bmu.ilvaren",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Identity and ownership: actors",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "name": {
+        "text_id": "bmu.name.ilvaren"
+      }
+    },
+    {
+      "id": "actor.bmu.wenna",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Identity and ownership: actors",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.dax",
+      "name": {
+        "text_id": "bmu.name.wenna"
+      }
+    },
+    {
+      "id": "actor.bmu.sefton",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Identity and ownership: actors",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.chapel",
+      "name": {
+        "text_id": "bmu.name.sefton"
+      }
+    },
+    {
+      "id": "actor.bmu.skeleton_1",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: skeleton",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary"
+    },
+    {
+      "id": "actor.bmu.skeleton_2",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: skeleton",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary"
+    },
+    {
+      "id": "actor.bmu.skeleton_3",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: skeleton",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary"
+    },
+    {
+      "id": "actor.bmu.skeleton_4",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: skeleton",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary"
+    },
+    {
+      "id": "actor.bmu.zombie_1",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: zombie",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary"
+    },
+    {
+      "id": "actor.bmu.zombie_2",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: zombie",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary"
+    },
+    {
+      "id": "actor.bmu.ghoul_1",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: ghoul",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.pens"
+    },
+    {
+      "id": "actor.bmu.ghoul_2",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: ghoul",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.pens"
+    },
+    {
+      "id": "actor.bmu.loyalist_1",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: loyalist",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.chapel",
+      "name": {
+        "text_id": "bmu.name.loyalist"
+      }
+    },
+    {
+      "id": "actor.bmu.loyalist_2",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: loyalist",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.chapel",
+      "name": {
+        "text_id": "bmu.name.loyalist"
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "quest.bmu.chart",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Quest and fact transitions: chart commission",
+          "derivation": "authored"
+        }
+      ],
+      "title": {
+        "text_id": "bmu.quest.chart"
+      },
+      "objective": {
+        "text_id": "bmu.objective.chart"
+      },
+      "giver": "actor.bmu.ilvaren",
+      "states": [
+        "unavailable",
+        "offered",
+        "active",
+        "full",
+        "partial",
+        "abandoned"
+      ],
+      "initial": "unavailable",
+      "terminal": [
+        "full",
+        "partial",
+        "abandoned"
+      ],
+      "required_success": [
+        "full"
+      ]
+    },
+    {
+      "id": "quest.bmu.papers",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Quest and fact transitions: papers request independent of chart",
+          "derivation": "authored"
+        }
+      ],
+      "title": {
+        "text_id": "bmu.quest.papers"
+      },
+      "objective": {
+        "text_id": "bmu.objective.papers"
+      },
+      "giver": "actor.bmu.ilvaren",
+      "states": [
+        "unavailable",
+        "active",
+        "delivered"
+      ],
+      "initial": "unavailable",
+      "terminal": [
+        "delivered"
+      ],
+      "required_success": [
+        "delivered"
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward.bmu.chart",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Quest and fact transitions: report rewards",
+          "derivation": "authored"
+        }
+      ],
+      "quest": "quest.bmu.chart",
+      "variants": [
+        {
+          "id": "full",
+          "gp": 60,
+          "party_xp": 1200,
+          "quest_status": "full"
+        },
+        {
+          "id": "partial",
+          "gp": 20,
+          "party_xp": 400,
+          "quest_status": "partial"
+        }
+      ]
+    },
+    {
+      "id": "reward.bmu.papers",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Quest and fact transitions: papers reward",
+          "derivation": "authored"
+        }
+      ],
+      "quest": "quest.bmu.papers",
+      "consumes_source": "source.bmu.papers",
+      "variants": [
+        {
+          "id": "delivered",
+          "gp": 25,
+          "party_xp": 300,
+          "quest_status": "delivered"
+        }
+      ]
+    },
+    {
+      "id": "reward.bmu.ossuary",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: ossuary neutralization XP",
+          "derivation": "authored"
+        }
+      ],
+      "variants": [
+        {
+          "id": "resolved",
+          "gp": 0,
+          "party_xp": 300
+        }
+      ]
+    },
+    {
+      "id": "reward.bmu.pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: pens neutralization XP",
+          "derivation": "authored"
+        }
+      ],
+      "variants": [
+        {
+          "id": "resolved",
+          "gp": 0,
+          "party_xp": 400
+        }
+      ]
+    },
+    {
+      "id": "reward.bmu.loyalists",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: loyalists neutralization XP",
+          "derivation": "authored"
+        }
+      ],
+      "variants": [
+        {
+          "id": "resolved",
+          "gp": 0,
+          "party_xp": 500
+        }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "encounter.bmu.ossuary",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: ossuary; Recovery and acceptance",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary",
+      "width": 15,
+      "height": 15,
+      "deployment": "attacking",
+      "approach": "S",
+      "combatants": [
+        {
+          "actor": "actor.bmu.skeleton_1",
+          "creature": {
+            "kind": "srd",
+            "srd_ref": "Skeleton"
+          },
+          "x": 4,
+          "y": 3,
+          "facing": "S",
+          "recoverable_gear": [
+            "shortbow",
+            "shortsword"
+          ]
+        },
+        {
+          "actor": "actor.bmu.skeleton_2",
+          "creature": {
+            "kind": "srd",
+            "srd_ref": "Skeleton"
+          },
+          "x": 6,
+          "y": 3,
+          "facing": "S",
+          "recoverable_gear": [
+            "shortbow",
+            "shortsword"
+          ]
+        },
+        {
+          "actor": "actor.bmu.skeleton_3",
+          "creature": {
+            "kind": "srd",
+            "srd_ref": "Skeleton"
+          },
+          "x": 8,
+          "y": 3,
+          "facing": "S",
+          "recoverable_gear": [
+            "shortbow",
+            "shortsword"
+          ]
+        },
+        {
+          "actor": "actor.bmu.skeleton_4",
+          "creature": {
+            "kind": "srd",
+            "srd_ref": "Skeleton"
+          },
+          "x": 10,
+          "y": 3,
+          "facing": "S",
+          "recoverable_gear": [
+            "shortbow",
+            "shortsword"
+          ]
+        },
+        {
+          "actor": "actor.bmu.zombie_1",
+          "creature": {
+            "kind": "srd",
+            "srd_ref": "Zombie"
+          },
+          "x": 5,
+          "y": 6,
+          "facing": "S",
+          "recoverable_gear": []
+        },
+        {
+          "actor": "actor.bmu.zombie_2",
+          "creature": {
+            "kind": "srd",
+            "srd_ref": "Zombie"
+          },
+          "x": 9,
+          "y": 6,
+          "facing": "S",
+          "recoverable_gear": []
+        }
+      ],
+      "noise_locations": [],
+      "trigger": "explicit_confirmed_action",
+      "salvage": "dead_actors_declared_gear_only",
+      "reward_event": "reward.bmu.ossuary",
+      "reward_variant": "resolved",
+      "recovery": "explicit_precombat_campaign_and_party_checkpoint"
+    },
+    {
+      "id": "encounter.bmu.pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: pens; Recovery and acceptance",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.pens",
+      "width": 15,
+      "height": 15,
+      "deployment": "attacking",
+      "approach": "S",
+      "combatants": [
+        {
+          "actor": "actor.bmu.ghoul_1",
+          "creature": {
+            "kind": "srd",
+            "srd_ref": "Ghoul"
+          },
+          "x": 5,
+          "y": 4,
+          "facing": "S",
+          "recoverable_gear": []
+        },
+        {
+          "actor": "actor.bmu.ghoul_2",
+          "creature": {
+            "kind": "srd",
+            "srd_ref": "Ghoul"
+          },
+          "x": 9,
+          "y": 4,
+          "facing": "S",
+          "recoverable_gear": []
+        }
+      ],
+      "noise_locations": [
+        "loc.bmu.study"
+      ],
+      "trigger": "explicit_confirmed_action",
+      "salvage": "dead_actors_declared_gear_only",
+      "reward_event": "reward.bmu.pens",
+      "reward_variant": "resolved",
+      "recovery": "explicit_precombat_campaign_and_party_checkpoint"
+    },
+    {
+      "id": "encounter.bmu.loyalists",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Encounters and exact rules: loyalists; Recovery and acceptance",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.chapel",
+      "width": 15,
+      "height": 15,
+      "deployment": "attacking",
+      "approach": "S",
+      "combatants": [
+        {
+          "actor": "actor.bmu.sefton",
+          "creature": {
+            "kind": "srd",
+            "srd_ref": "Cultist Fanatic"
+          },
+          "x": 7,
+          "y": 2,
+          "facing": "S",
+          "recoverable_gear": [
+            "leather",
+            "holy_symbol"
+          ]
+        },
+        {
+          "actor": "actor.bmu.loyalist_1",
+          "creature": {
+            "kind": "srd",
+            "srd_ref": "Cultist"
+          },
+          "x": 5,
+          "y": 4,
+          "facing": "S",
+          "recoverable_gear": [
+            "leather",
+            "sickle"
+          ]
+        },
+        {
+          "actor": "actor.bmu.loyalist_2",
+          "creature": {
+            "kind": "srd",
+            "srd_ref": "Cultist"
+          },
+          "x": 9,
+          "y": 4,
+          "facing": "S",
+          "recoverable_gear": [
+            "leather",
+            "sickle"
+          ]
+        }
+      ],
+      "noise_locations": [],
+      "trigger": "explicit_confirmed_action",
+      "salvage": "dead_actors_declared_gear_only",
+      "reward_event": "reward.bmu.loyalists",
+      "reward_variant": "resolved",
+      "recovery": "explicit_precombat_campaign_and_party_checkpoint"
+    }
+  ],
+  "items": [
+    {
+      "id": "item.bmu.papers",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Traps and the strongbox: item.bmu.papers",
+          "derivation": "authored"
+        }
+      ],
+      "name": {
+        "text_id": "bmu.name.papers"
+      },
+      "weight_lb": 2,
+      "kind": "quest_bundle",
+      "sale_value_gp": 0
+    }
+  ],
+  "item_sources": [
+    {
+      "id": "source.bmu.papers",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Revision 2 clarifications: working papers visible on lit study desk from first visit",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "item": "item.bmu.papers",
+      "initially_revealed": true,
+      "quantity": 1,
+      "transferable": true,
+      "leave_policy": "return_to_source",
+      "visible_when": {
+        "op": "carried_light",
+        "minimum_rounds": 0,
+        "active": true
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "document.bmu.recommendation",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Revision 2 clarifications: acquired portable recommendation; manuscript section 1",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "text": {
+        "text_id": "bmu.document.recommendation"
+      },
+      "available_when": {
+        "op": "campaign_fact",
+        "fact": "fact.bm.temple_recommendation",
+        "value": true
+      },
+      "portable": true
+    }
+  ],
+  "caches": [
+    {
+      "id": "cache.bmu.pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Traps and the strongbox: cache.bmu.pens; revision 2 charting after settlement",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.pens",
+      "perception_dc": 12,
+      "policy": "first_lit_inspection_each_living_member_no_retry",
+      "gear_pool": [
+        "chain_shirt",
+        "shield",
+        "healers_kit"
+      ],
+      "selection": "one_missing_usable_or_none_frozen_on_discovery",
+      "reward_note": "At most one missing useful item, or none; once on first lit charting after encounter resolution, including after partial settlement or abandonment. No retry."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap.bmu.statue",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Traps and the strongbox: Fire-Casting Statue; revision 2 continuing-light disarming",
+          "derivation": "authored"
+        }
+      ],
+      "srd_trap": "Fire-Casting Statue",
+      "name": {
+        "text_id": "bmu.name.statue"
+      },
+      "location": "loc.bmu.gallery",
+      "trigger": {
+        "kind": "route",
+        "route": "route.bmu.gallery_study"
+      },
+      "targets": "all_living_heroes",
+      "save": {
+        "ability": "dexterity",
+        "dc": 15
+      },
+      "damage": {
+        "dice": 2,
+        "die": 10,
+        "damage_type": "fire"
+      },
+      "on_success": "half_damage",
+      "reset": "rearm",
+      "adaptation": "Exploration crossing of the gallery-study edge in either direction puts every living hero together in the 15-foot Cone. An armed statue fires on each crossing and rearms between crossings instead of each tactical turn. Search, defacing and wedging each take one minute and require carried light throughout; defacing or wedging permanently disarms.",
+      "discovery": {
+        "skill": "perception",
+        "policy": "each_eligible_living_hero_best_total_repeatable",
+        "requires_light": true,
+        "tiers": [
+          {
+            "id": "glyph",
+            "minimum_total": 10
+          },
+          {
+            "id": "plate",
+            "minimum_total": 15
+          }
+        ]
+      },
+      "disarm": [
+        {
+          "id": "deface",
+          "method": "carried_item_class",
+          "requires_tier": "glyph",
+          "classes": [
+            "slashing_weapon",
+            "piercing_weapon",
+            "thieves_tools"
+          ]
+        },
+        {
+          "id": "wedge",
+          "method": "consume_item",
+          "requires_tier": "plate",
+          "item": "iron_spikes",
+          "quantity": 1
+        }
+      ],
+      "trigger_message": {
+        "text_id": "bmu.statue.fires"
+      },
+      "warning": {
+        "tier": "plate",
+        "text": {
+          "text_id": "bmu.warning.statue_cross"
+        }
+      }
+    },
+    {
+      "id": "trap.bmu.needle",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Traps and the strongbox: Poisoned Needle; revision 2 continuing-light disarm",
+          "derivation": "authored"
+        }
+      ],
+      "srd_trap": "Poisoned Needle",
+      "location": "loc.bmu.study",
+      "trigger": {
+        "kind": "lock",
+        "container": "container.bmu.strongbox"
+      },
+      "targets": "triggering_hero",
+      "save": {
+        "ability": "constitution",
+        "dc": 11
+      },
+      "damage": {
+        "dice": 1,
+        "die": 10,
+        "damage_type": "poison"
+      },
+      "condition": {
+        "condition": "poisoned",
+        "duration_rounds": 600
+      },
+      "on_success": "half_damage",
+      "reset": "inert_after_trigger",
+      "adaptation": "The strongbox lock needle affects the selected tool user on failed disarming, or triggers before the pick-lock check while armed regardless of its result. It becomes inert after one trigger. Searches and tool actions are one-minute exploration intents with continuing carried light. Forcing takes ten minutes without triggering this needle; the failure condition lasts one hour.",
+      "discovery": {
+        "skill": "perception",
+        "policy": "each_eligible_living_hero_best_total_repeatable",
+        "requires_light": true,
+        "tiers": [
+          {
+            "id": "needle",
+            "minimum_total": 15
+          }
+        ]
+      },
+      "disarm": [
+        {
+          "id": "tools",
+          "method": "tool_check",
+          "requires_tier": "needle",
+          "tool": "thieves_tools",
+          "ability": "dexterity",
+          "skill": "sleight_of_hand",
+          "dc": 15,
+          "failure": "trigger_on_hero"
+        }
+      ],
+      "trigger_message": {
+        "text_id": "bmu.box.needle_triggered"
+      }
+    }
+  ],
+  "containers": [
+    {
+      "id": "container.bmu.strongbox",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Traps and the strongbox; Revision 2: opening and optional atomic collection are separate",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "name": {
+        "text_id": "bmu.name.strongbox"
+      },
+      "lock": {
+        "tool": "thieves_tools",
+        "ability": "dexterity",
+        "skill": "sleight_of_hand",
+        "dc": 15
+      },
+      "requires_light": true,
+      "trap": "trap.bmu.needle",
+      "force": {
+        "method": "no_roll",
+        "adaptation": "Ten minutes of forcing abstracts SRD Breaking Objects for an iron Small resilient box (AC 19, 10 HP); no weapon attacks or needle trigger. Noise starts the unresolved pens encounter here; checkpoint precedes the forcing commit.",
+        "noise": {
+          "encounter": "encounter.bmu.pens",
+          "warning": {
+            "text_id": "bmu.warning.force_box"
+          }
+        }
+      },
+      "contents": {
+        "gp": 40,
+        "items": [
+          "potion_of_healing"
+        ]
+      },
+      "contents_policy": "take_action"
+    }
+  ],
+  "services": [
+    {
+      "id": "service.bmu.potions",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Services: Temple potions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "item": "potion_of_healing",
+      "price_gp": 40,
+      "stock_policy": "unlimited"
+    }
+  ],
+  "shops": [
+    {
+      "id": "shop.bmu.dax",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Services: Dax Brothers stock and resale; revision 2 stock-only policy",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.dax",
+      "keeper": "actor.bmu.wenna",
+      "markup_percent": 120,
+      "rounding": "ceil_whole_gp",
+      "quality": "dax",
+      "stock_policy": "unlimited",
+      "buys": "srd_half_cost_floor_whole_gp",
+      "buys_scope": "stock",
+      "stock": [
+        {
+          "item": "dagger"
+        },
+        {
+          "item": "mace"
+        },
+        {
+          "item": "spear"
+        },
+        {
+          "item": "shortsword"
+        },
+        {
+          "item": "scimitar"
+        },
+        {
+          "item": "longsword"
+        },
+        {
+          "item": "greatsword"
+        },
+        {
+          "item": "shortbow"
+        },
+        {
+          "item": "longbow"
+        },
+        {
+          "item": "leather"
+        },
+        {
+          "item": "studded_leather"
+        },
+        {
+          "item": "chain_shirt"
+        },
+        {
+          "item": "chain_mail"
+        },
+        {
+          "item": "shield"
+        },
+        {
+          "item": "thieves_tools"
+        },
+        {
+          "item": "healers_kit"
+        },
+        {
+          "item": "iron_spikes_10",
+          "name": {
+            "text_id": "bmu.name.iron_spikes"
+          }
+        },
+        {
+          "item": "torches_5",
+          "name": {
+            "text_id": "bmu.name.torch_pack"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "action.bmu.leave_gate",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: leave_gate",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "label": {
+        "text_id": "bmu.choice.leave"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      },
+      "navigation": {
+        "kind": "dismiss"
+      }
+    },
+    {
+      "id": "action.bmu.leave_dax",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: leave_dax",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.dax",
+      "label": {
+        "text_id": "bmu.choice.leave"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      },
+      "navigation": {
+        "kind": "dismiss"
+      }
+    },
+    {
+      "id": "action.bmu.leave_stair",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: leave_stair",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.stair",
+      "label": {
+        "text_id": "bmu.choice.leave"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      },
+      "navigation": {
+        "kind": "dismiss"
+      }
+    },
+    {
+      "id": "action.bmu.leave_gallery",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: leave_gallery",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gallery",
+      "label": {
+        "text_id": "bmu.choice.leave"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      },
+      "navigation": {
+        "kind": "dismiss"
+      }
+    },
+    {
+      "id": "action.bmu.leave_study",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: leave_study",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "label": {
+        "text_id": "bmu.choice.leave"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      },
+      "navigation": {
+        "kind": "dismiss"
+      }
+    },
+    {
+      "id": "action.bmu.leave_ossuary",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: leave_ossuary",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary",
+      "label": {
+        "text_id": "bmu.choice.withdraw"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      },
+      "navigation": {
+        "kind": "dismiss"
+      }
+    },
+    {
+      "id": "action.bmu.leave_pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: leave_pens",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.pens",
+      "label": {
+        "text_id": "bmu.choice.withdraw"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      },
+      "navigation": {
+        "kind": "dismiss"
+      }
+    },
+    {
+      "id": "action.bmu.leave_chapel",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: leave_chapel",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.chapel",
+      "label": {
+        "text_id": "bmu.choice.withdraw"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      },
+      "navigation": {
+        "kind": "dismiss"
+      }
+    },
+    {
+      "id": "action.bmu.request_recommendation",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: request_recommendation",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bmu.choice.request_recommendation"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bm.survey",
+            "states": [
+              "full",
+              "partial"
+            ]
+          },
+          {
+            "op": "campaign_fact",
+            "fact": "fact.bm.temple_recommendation",
+            "value": false
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "set_campaign_fact",
+              "fact": "fact.bm.temple_recommendation"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.mara.recommendation"
+              }
+            }
+          ]
+        }
+      },
+      "once": true,
+      "speaker": "actor.bm.mara"
+    },
+    {
+      "id": "action.bmu.ask_further_work",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: ask_further_work",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bmu.choice.ask_further_work"
+      },
+      "requires": {
+        "op": "quest_status",
+        "quest": "quest.bm.survey",
+        "states": [
+          "refused",
+          "abandoned"
+        ]
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.mara.no_recommendation"
+              }
+            }
+          ]
+        }
+      },
+      "speaker": "actor.bm.mara"
+    },
+    {
+      "id": "action.bmu.buy_potion",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: buy_potion",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bmu.choice.buy_potion"
+      },
+      "requires": {
+        "op": "campaign_fact",
+        "fact": "fact.bmu.admitted",
+        "value": true
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "use_service",
+              "service": "service.bmu.potions"
+            }
+          ],
+          "messages": []
+        }
+      },
+      "speaker": "actor.bm.mara"
+    },
+    {
+      "id": "action.bmu.read_recommendation_gate",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: read_recommendation_gate",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "label": {
+        "text_id": "bmu.choice.read_recommendation"
+      },
+      "requires": {
+        "op": "campaign_fact",
+        "fact": "fact.bm.temple_recommendation",
+        "value": true
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      },
+      "navigation": {
+        "kind": "document",
+        "document": "document.bmu.recommendation"
+      }
+    },
+    {
+      "id": "action.bmu.read_recommendation_temple",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: read_recommendation_temple",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "label": {
+        "text_id": "bmu.choice.read_recommendation"
+      },
+      "requires": {
+        "op": "campaign_fact",
+        "fact": "fact.bm.temple_recommendation",
+        "value": true
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": []
+        }
+      },
+      "navigation": {
+        "kind": "document",
+        "document": "document.bmu.recommendation"
+      }
+    },
+    {
+      "id": "action.bmu.accept_commission",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: accept_commission",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "label": {
+        "text_id": "bmu.choice.accept_commission"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "campaign_fact",
+            "fact": "fact.bm.temple_recommendation",
+            "value": true
+          },
+          {
+            "op": "quest_status",
+            "quest": "quest.bmu.chart",
+            "states": [
+              "offered"
+            ]
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "transition_quest",
+              "quest": "quest.bmu.chart",
+              "from_states": [
+                "offered"
+              ],
+              "to_state": "active"
+            },
+            {
+              "op": "transition_quest",
+              "quest": "quest.bmu.papers",
+              "from_states": [
+                "unavailable"
+              ],
+              "to_state": "active"
+            },
+            {
+              "op": "set_campaign_fact",
+              "fact": "fact.bmu.admitted"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "party_level_below",
+                "level": 2
+              },
+              "text": {
+                "text_id": "bmu.ilvaren.warning_novice"
+              }
+            },
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.ilvaren.accepted"
+              }
+            }
+          ]
+        }
+      },
+      "once": true,
+      "speaker": "actor.bmu.ilvaren"
+    },
+    {
+      "id": "action.bmu.report_full",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: report_full",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "label": {
+        "text_id": "bmu.choice.report_full"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bmu.chart",
+            "states": [
+              "active"
+            ]
+          },
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.stair",
+              "observation.bmu.ossuary",
+              "observation.bmu.gallery",
+              "observation.bmu.study",
+              "observation.bmu.pens",
+              "observation.bmu.chapel"
+            ],
+            "minimum": 6,
+            "maximum": 6
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "transition_quest",
+              "quest": "quest.bmu.chart",
+              "from_states": [
+                "active"
+              ],
+              "to_state": "full"
+            },
+            {
+              "op": "claim_reward",
+              "event": "reward.bmu.chart",
+              "variant": "full"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.ilvaren.full"
+              }
+            },
+            {
+              "when": {
+                "op": "facts",
+                "facts": [
+                  "observation.bmu.chapel"
+                ],
+                "minimum": 1,
+                "maximum": 1
+              },
+              "text": {
+                "text_id": "bmu.ilvaren.breach"
+              }
+            },
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.ending.full"
+              }
+            }
+          ]
+        }
+      },
+      "once": true,
+      "speaker": "actor.bmu.ilvaren"
+    },
+    {
+      "id": "action.bmu.report_partial",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: report_partial",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "label": {
+        "text_id": "bmu.choice.report_partial"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bmu.chart",
+            "states": [
+              "active"
+            ]
+          },
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.stair",
+              "observation.bmu.ossuary",
+              "observation.bmu.gallery",
+              "observation.bmu.study",
+              "observation.bmu.pens",
+              "observation.bmu.chapel"
+            ],
+            "minimum": 1,
+            "maximum": 5
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "transition_quest",
+              "quest": "quest.bmu.chart",
+              "from_states": [
+                "active"
+              ],
+              "to_state": "partial"
+            },
+            {
+              "op": "claim_reward",
+              "event": "reward.bmu.chart",
+              "variant": "partial"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.ilvaren.partial"
+              }
+            },
+            {
+              "when": {
+                "op": "facts",
+                "facts": [
+                  "observation.bmu.chapel"
+                ],
+                "minimum": 1,
+                "maximum": 1
+              },
+              "text": {
+                "text_id": "bmu.ilvaren.breach"
+              }
+            },
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.ending.partial"
+              }
+            }
+          ]
+        }
+      },
+      "once": true,
+      "confirmation": {
+        "text_id": "bmu.warning.partial"
+      },
+      "speaker": "actor.bmu.ilvaren"
+    },
+    {
+      "id": "action.bmu.abandon",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: abandon",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "label": {
+        "text_id": "bmu.choice.abandon"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bmu.chart",
+            "states": [
+              "active"
+            ]
+          },
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.stair",
+              "observation.bmu.ossuary",
+              "observation.bmu.gallery",
+              "observation.bmu.study",
+              "observation.bmu.pens",
+              "observation.bmu.chapel"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "transition_quest",
+              "quest": "quest.bmu.chart",
+              "from_states": [
+                "active"
+              ],
+              "to_state": "abandoned"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.ilvaren.abandoned"
+              }
+            },
+            {
+              "when": {
+                "op": "facts",
+                "facts": [
+                  "observation.bmu.chapel"
+                ],
+                "minimum": 1,
+                "maximum": 1
+              },
+              "text": {
+                "text_id": "bmu.ilvaren.breach"
+              }
+            },
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.ending.abandoned"
+              }
+            }
+          ]
+        }
+      },
+      "once": true,
+      "confirmation": {
+        "text_id": "bmu.warning.abandon"
+      },
+      "speaker": "actor.bmu.ilvaren"
+    },
+    {
+      "id": "action.bmu.deliver_papers",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: deliver_papers",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "label": {
+        "text_id": "bmu.choice.deliver_papers"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bmu.papers",
+            "states": [
+              "active"
+            ]
+          },
+          {
+            "op": "source_state",
+            "source": "source.bmu.papers",
+            "state": "carried"
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "consume_source",
+              "source": "source.bmu.papers"
+            },
+            {
+              "op": "transition_quest",
+              "quest": "quest.bmu.papers",
+              "from_states": [
+                "active"
+              ],
+              "to_state": "delivered"
+            },
+            {
+              "op": "claim_reward",
+              "event": "reward.bmu.papers",
+              "variant": "delivered"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.ilvaren.papers"
+              }
+            }
+          ]
+        }
+      },
+      "once": true,
+      "speaker": "actor.bmu.ilvaren"
+    },
+    {
+      "id": "action.bmu.ask_quality",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: ask_quality",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.dax",
+      "label": {
+        "text_id": "bmu.choice.ask_quality"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.wenna.quality"
+              }
+            }
+          ]
+        }
+      },
+      "speaker": "actor.bmu.wenna"
+    },
+    {
+      "id": "action.bmu.ask_buyback",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: ask_buyback",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.dax",
+      "label": {
+        "text_id": "bmu.choice.ask_buyback"
+      },
+      "requires": {
+        "op": "always"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.wenna.buyback"
+              }
+            }
+          ]
+        }
+      },
+      "speaker": "actor.bmu.wenna"
+    },
+    {
+      "id": "action.bmu.chart_stair",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: chart_stair",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.stair",
+      "label": {
+        "text_id": "bmu.choice.chart"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.stair"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          }
+        ]
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "learn",
+              "fact": "observation.bmu.stair"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.observation.stair"
+              }
+            }
+          ]
+        }
+      },
+      "once": true
+    },
+    {
+      "id": "action.bmu.chart_ossuary",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: chart_ossuary",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary",
+      "label": {
+        "text_id": "bmu.choice.chart"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.ossuary"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "op": "any",
+            "conditions": [
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.ossuary",
+                "state": "combat"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.ossuary",
+                "state": "departed"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.ossuary",
+                "state": "peaceful"
+              }
+            ]
+          },
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          }
+        ]
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "learn",
+              "fact": "observation.bmu.ossuary"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.observation.ossuary"
+              }
+            }
+          ]
+        }
+      },
+      "once": true
+    },
+    {
+      "id": "action.bmu.chart_gallery",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: chart_gallery",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gallery",
+      "label": {
+        "text_id": "bmu.choice.chart"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.gallery"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          }
+        ]
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "learn",
+              "fact": "observation.bmu.gallery"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.observation.gallery"
+              }
+            }
+          ]
+        }
+      },
+      "once": true
+    },
+    {
+      "id": "action.bmu.chart_study",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: chart_study",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "label": {
+        "text_id": "bmu.choice.chart"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.study"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          }
+        ]
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "learn",
+              "fact": "observation.bmu.study"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.observation.study"
+              }
+            }
+          ]
+        }
+      },
+      "once": true
+    },
+    {
+      "id": "action.bmu.chart_pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: chart_pens",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.pens",
+      "label": {
+        "text_id": "bmu.choice.chart"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.pens"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "op": "any",
+            "conditions": [
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.pens",
+                "state": "combat"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.pens",
+                "state": "departed"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.pens",
+                "state": "peaceful"
+              }
+            ]
+          },
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          }
+        ]
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "learn",
+              "fact": "observation.bmu.pens"
+            },
+            {
+              "op": "inspect_cache",
+              "cache": "cache.bmu.pens"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.observation.pens"
+              }
+            },
+            {
+              "when": {
+                "op": "cache_revealed",
+                "cache": "cache.bmu.pens",
+                "value": true
+              },
+              "text": {
+                "text_id": "bmu.cache.found"
+              }
+            }
+          ]
+        }
+      },
+      "once": true
+    },
+    {
+      "id": "action.bmu.chart_chapel",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: chart_chapel",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.chapel",
+      "label": {
+        "text_id": "bmu.choice.chart"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.chapel"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "op": "any",
+            "conditions": [
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.loyalists",
+                "state": "combat"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.loyalists",
+                "state": "departed"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.loyalists",
+                "state": "peaceful"
+              }
+            ]
+          }
+        ]
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "learn",
+              "fact": "observation.bmu.chapel"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.observation.chapel"
+              }
+            }
+          ]
+        }
+      },
+      "once": true
+    },
+    {
+      "id": "action.bmu.attack_ossuary",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: attack_ossuary",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary",
+      "label": {
+        "text_id": "bmu.choice.attack_ossuary"
+      },
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bmu.ossuary",
+        "state": "unresolved"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "start_encounter",
+              "encounter": "encounter.bmu.ossuary"
+            }
+          ],
+          "messages": []
+        }
+      },
+      "confirmation": {
+        "text_id": "bmu.warning.attack_ossuary"
+      }
+    },
+    {
+      "id": "action.bmu.resolved_ossuary",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: resolved_ossuary",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary",
+      "label": {
+        "text_id": "bmu.choice.attack_ossuary"
+      },
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bmu.ossuary",
+        "state": "unresolved"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "resolve_encounter",
+              "encounter": "encounter.bmu.ossuary",
+              "method": "combat"
+            }
+          ],
+          "messages": []
+        }
+      },
+      "trigger": "combat_resolved",
+      "encounter": "encounter.bmu.ossuary",
+      "once": true
+    },
+    {
+      "id": "action.bmu.attack_pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: attack_pens",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.pens",
+      "label": {
+        "text_id": "bmu.choice.attack_pens"
+      },
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bmu.pens",
+        "state": "unresolved"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "start_encounter",
+              "encounter": "encounter.bmu.pens"
+            }
+          ],
+          "messages": []
+        }
+      },
+      "confirmation": {
+        "text_id": "bmu.warning.attack_pens"
+      }
+    },
+    {
+      "id": "action.bmu.resolved_pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: resolved_pens",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.pens",
+      "label": {
+        "text_id": "bmu.choice.attack_pens"
+      },
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bmu.pens",
+        "state": "unresolved"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "resolve_encounter",
+              "encounter": "encounter.bmu.pens",
+              "method": "combat"
+            }
+          ],
+          "messages": []
+        }
+      },
+      "trigger": "combat_resolved",
+      "encounter": "encounter.bmu.pens",
+      "once": true
+    },
+    {
+      "id": "action.bmu.attack_loyalists",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: attack_loyalists",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.chapel",
+      "label": {
+        "text_id": "bmu.choice.attack_loyalists"
+      },
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bmu.loyalists",
+        "state": "unresolved"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "start_encounter",
+              "encounter": "encounter.bmu.loyalists"
+            }
+          ],
+          "messages": []
+        }
+      },
+      "confirmation": {
+        "text_id": "bmu.warning.attack_loyalists"
+      }
+    },
+    {
+      "id": "action.bmu.resolved_loyalists",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: resolved_loyalists",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.chapel",
+      "label": {
+        "text_id": "bmu.choice.attack_loyalists"
+      },
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bmu.loyalists",
+        "state": "unresolved"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "resolve_encounter",
+              "encounter": "encounter.bmu.loyalists",
+              "method": "combat"
+            }
+          ],
+          "messages": []
+        }
+      },
+      "trigger": "combat_resolved",
+      "encounter": "encounter.bmu.loyalists",
+      "once": true
+    },
+    {
+      "id": "action.bmu.let_leave",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: let_leave",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.chapel",
+      "label": {
+        "text_id": "bmu.choice.let_leave"
+      },
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bmu.loyalists",
+        "state": "unresolved"
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "resolve_encounter",
+              "encounter": "encounter.bmu.loyalists",
+              "method": "departed"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "always"
+              },
+              "text": {
+                "text_id": "bmu.sefton.departing"
+              }
+            }
+          ]
+        }
+      },
+      "once": true,
+      "speaker": "actor.bmu.sefton"
+    },
+    {
+      "id": "action.bmu.search_gallery",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: search_gallery",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gallery",
+      "label": {
+        "text_id": "bmu.choice.search_gallery"
+      },
+      "requires": {
+        "op": "carried_light",
+        "minimum_rounds": 10,
+        "active": true
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "search_trap",
+              "trap": "trap.bmu.statue"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "trap_found",
+                "trap": "trap.bmu.statue",
+                "tier": "glyph",
+                "value": false
+              },
+              "text": {
+                "text_id": "bmu.search.nothing"
+              }
+            },
+            {
+              "when": {
+                "op": "trap_found",
+                "trap": "trap.bmu.statue",
+                "tier": "glyph",
+                "value": true
+              },
+              "text": {
+                "text_id": "bmu.search.glyph"
+              }
+            },
+            {
+              "when": {
+                "op": "trap_found",
+                "trap": "trap.bmu.statue",
+                "tier": "plate",
+                "value": true
+              },
+              "text": {
+                "text_id": "bmu.search.plate"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "action.bmu.deface",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: deface",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gallery",
+      "label": {
+        "text_id": "bmu.choice.deface"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          },
+          {
+            "op": "trap_armed",
+            "trap": "trap.bmu.statue",
+            "value": true
+          },
+          {
+            "op": "trap_found",
+            "trap": "trap.bmu.statue",
+            "tier": "glyph",
+            "value": true
+          }
+        ]
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "disarm_trap",
+              "trap": "trap.bmu.statue",
+              "method": "deface"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "trap_status",
+                "trap": "trap.bmu.statue",
+                "state": "disarmed"
+              },
+              "text": {
+                "text_id": "bmu.statue.defaced"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "action.bmu.wedge",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: wedge",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gallery",
+      "label": {
+        "text_id": "bmu.choice.wedge"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          },
+          {
+            "op": "trap_armed",
+            "trap": "trap.bmu.statue",
+            "value": true
+          },
+          {
+            "op": "trap_found",
+            "trap": "trap.bmu.statue",
+            "tier": "plate",
+            "value": true
+          }
+        ]
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "disarm_trap",
+              "trap": "trap.bmu.statue",
+              "method": "wedge"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "trap_status",
+                "trap": "trap.bmu.statue",
+                "state": "disarmed"
+              },
+              "text": {
+                "text_id": "bmu.statue.wedged"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "action.bmu.search_box",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: search_box",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "label": {
+        "text_id": "bmu.choice.search_box"
+      },
+      "requires": {
+        "op": "carried_light",
+        "minimum_rounds": 10,
+        "active": true
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "search_trap",
+              "trap": "trap.bmu.needle"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "trap_found",
+                "trap": "trap.bmu.needle",
+                "tier": "needle",
+                "value": false
+              },
+              "text": {
+                "text_id": "bmu.box.search_nothing"
+              }
+            },
+            {
+              "when": {
+                "op": "trap_found",
+                "trap": "trap.bmu.needle",
+                "tier": "needle",
+                "value": true
+              },
+              "text": {
+                "text_id": "bmu.box.needle_found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "action.bmu.disarm_needle",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: disarm_needle",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "label": {
+        "text_id": "bmu.choice.disarm_needle"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          },
+          {
+            "op": "trap_armed",
+            "trap": "trap.bmu.needle",
+            "value": true
+          },
+          {
+            "op": "trap_found",
+            "trap": "trap.bmu.needle",
+            "tier": "needle",
+            "value": true
+          }
+        ]
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "disarm_trap",
+              "trap": "trap.bmu.needle",
+              "method": "tools"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "trap_status",
+                "trap": "trap.bmu.needle",
+                "state": "disarmed"
+              },
+              "text": {
+                "text_id": "bmu.box.needle_disarmed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "action.bmu.pick_lock",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: pick_lock",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "label": {
+        "text_id": "bmu.choice.pick_lock"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          },
+          {
+            "op": "container_open",
+            "container": "container.bmu.strongbox",
+            "value": false
+          }
+        ]
+      },
+      "duration_rounds": 10,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "pick_lock",
+              "container": "container.bmu.strongbox"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "container_open",
+                "container": "container.bmu.strongbox",
+                "value": true
+              },
+              "text": {
+                "text_id": "bmu.box.picked"
+              }
+            },
+            {
+              "when": {
+                "op": "container_open",
+                "container": "container.bmu.strongbox",
+                "value": false
+              },
+              "text": {
+                "text_id": "bmu.box.pick_failed"
+              }
+            },
+            {
+              "when": {
+                "op": "container_open",
+                "container": "container.bmu.strongbox",
+                "value": true
+              },
+              "text": {
+                "text_id": "bmu.box.contents"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "action.bmu.force_box",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: force_box",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "label": {
+        "text_id": "bmu.choice.force_box"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "carried_light",
+            "minimum_rounds": 100,
+            "active": true
+          },
+          {
+            "op": "container_open",
+            "container": "container.bmu.strongbox",
+            "value": false
+          }
+        ]
+      },
+      "duration_rounds": 100,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "force_container",
+              "container": "container.bmu.strongbox"
+            }
+          ],
+          "messages": [
+            {
+              "when": {
+                "op": "container_open",
+                "container": "container.bmu.strongbox",
+                "value": true
+              },
+              "text": {
+                "text_id": "bmu.box.forced"
+              }
+            },
+            {
+              "when": {
+                "op": "container_open",
+                "container": "container.bmu.strongbox",
+                "value": true
+              },
+              "text": {
+                "text_id": "bmu.box.contents"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "action.bmu.take_papers",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Quest and fact transitions; Traps and the strongbox: take_papers",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "label": {
+        "text_id": "bmu.choice.take_papers"
+      },
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "carried_light",
+            "minimum_rounds": 0,
+            "active": true
+          },
+          {
+            "op": "quest_status",
+            "quest": "quest.bmu.papers",
+            "states": [
+              "active"
+            ]
+          },
+          {
+            "op": "source_state",
+            "source": "source.bmu.papers",
+            "state": "available"
+          }
+        ]
+      },
+      "duration_rounds": 0,
+      "resolution": {
+        "kind": "fixed",
+        "result": {
+          "effects": [
+            {
+              "op": "take_source",
+              "source": "source.bmu.papers"
+            }
+          ],
+          "messages": []
+        }
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.bmu.recommendation",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: recommendation",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "quest_status",
+            "quest": "quest.bm.survey",
+            "states": [
+              "full",
+              "partial"
+            ]
+          },
+          {
+            "op": "campaign_fact",
+            "fact": "fact.bm.temple_recommendation",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        "action.bmu.request_recommendation"
+      ],
+      "paragraphs": [],
+      "speaker": "actor.bm.mara"
+    },
+    {
+      "id": "scene.bmu.no_recommendation",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: no_recommendation",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "requires": {
+        "op": "quest_status",
+        "quest": "quest.bm.survey",
+        "states": [
+          "refused",
+          "abandoned"
+        ]
+      },
+      "actions": [
+        "action.bmu.ask_further_work"
+      ],
+      "paragraphs": [],
+      "speaker": "actor.bm.mara"
+    },
+    {
+      "id": "scene.bmu.potions",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: potions",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "requires": {
+        "op": "campaign_fact",
+        "fact": "fact.bmu.admitted",
+        "value": true
+      },
+      "actions": [
+        "action.bmu.buy_potion"
+      ],
+      "paragraphs": [],
+      "greeting": {
+        "seen_flag": "flag.bmu.potions_greeted",
+        "text": {
+          "text_id": "bmu.mara.potions"
+        }
+      },
+      "speaker": "actor.bm.mara"
+    },
+    {
+      "id": "scene.bmu.read_recommendation_gate",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: read_recommendation_gate",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "requires": {
+        "op": "campaign_fact",
+        "fact": "fact.bm.temple_recommendation",
+        "value": true
+      },
+      "actions": [
+        "action.bmu.read_recommendation_gate"
+      ],
+      "paragraphs": [],
+      "speaker": "actor.bmu.ilvaren"
+    },
+    {
+      "id": "scene.bmu.read_recommendation_temple",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: read_recommendation_temple",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bm.temple",
+      "requires": {
+        "op": "campaign_fact",
+        "fact": "fact.bm.temple_recommendation",
+        "value": true
+      },
+      "actions": [
+        "action.bmu.read_recommendation_temple"
+      ],
+      "paragraphs": [],
+      "speaker": "actor.bm.mara"
+    },
+    {
+      "id": "scene.bmu.gate_no_letter",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: gate_no_letter",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "requires": {
+        "op": "campaign_fact",
+        "fact": "fact.bm.temple_recommendation",
+        "value": false
+      },
+      "actions": [
+        "action.bmu.leave_gate"
+      ],
+      "paragraphs": [
+        {
+          "text_id": "bmu.ilvaren.no_letter"
+        }
+      ],
+      "speaker": "actor.bmu.ilvaren"
+    },
+    {
+      "id": "scene.bmu.gate_first_offer",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: gate_first_offer",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "campaign_fact",
+            "fact": "fact.bm.temple_recommendation",
+            "value": true
+          },
+          {
+            "op": "quest_status",
+            "quest": "quest.bmu.chart",
+            "states": [
+              "unavailable"
+            ]
+          }
+        ]
+      },
+      "actions": [
+        "action.bmu.leave_gate"
+      ],
+      "paragraphs": [
+        {
+          "text_id": "bmu.ilvaren.offer"
+        }
+      ],
+      "on_talk": [
+        {
+          "op": "transition_quest",
+          "quest": "quest.bmu.chart",
+          "from_states": [
+            "unavailable"
+          ],
+          "to_state": "offered"
+        }
+      ],
+      "speaker": "actor.bmu.ilvaren"
+    },
+    {
+      "id": "scene.bmu.gate_offered",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: gate_offered",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "campaign_fact",
+            "fact": "fact.bm.temple_recommendation",
+            "value": true
+          },
+          {
+            "op": "quest_status",
+            "quest": "quest.bmu.chart",
+            "states": [
+              "offered"
+            ]
+          }
+        ]
+      },
+      "actions": [
+        "action.bmu.accept_commission",
+        "action.bmu.leave_gate"
+      ],
+      "paragraphs": [
+        {
+          "text_id": "bmu.ilvaren.offer"
+        }
+      ],
+      "speaker": "actor.bmu.ilvaren"
+    },
+    {
+      "id": "scene.bmu.gate_active",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: gate_active",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "requires": {
+        "op": "quest_status",
+        "quest": "quest.bmu.chart",
+        "states": [
+          "active"
+        ]
+      },
+      "actions": [
+        "action.bmu.report_full",
+        "action.bmu.report_partial",
+        "action.bmu.abandon",
+        "action.bmu.deliver_papers",
+        "action.bmu.leave_gate"
+      ],
+      "paragraphs": [],
+      "speaker": "actor.bmu.ilvaren"
+    },
+    {
+      "id": "scene.bmu.gate_settled",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: gate_settled",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gate",
+      "requires": {
+        "op": "quest_status",
+        "quest": "quest.bmu.chart",
+        "states": [
+          "full",
+          "partial",
+          "abandoned"
+        ]
+      },
+      "actions": [
+        "action.bmu.deliver_papers",
+        "action.bmu.leave_gate"
+      ],
+      "paragraphs": [
+        {
+          "text_id": "bmu.ilvaren.repeat"
+        }
+      ],
+      "speaker": "actor.bmu.ilvaren"
+    },
+    {
+      "id": "scene.bmu.dax",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: dax",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.dax",
+      "requires": {
+        "op": "always"
+      },
+      "actions": [
+        "action.bmu.ask_quality",
+        "action.bmu.ask_buyback",
+        "action.bmu.leave_dax"
+      ],
+      "paragraphs": [
+        {
+          "text_id": "bmu.wenna.welcome"
+        }
+      ],
+      "speaker": "actor.bmu.wenna"
+    },
+    {
+      "id": "scene.bmu.chart_stair",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: chart_stair",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.stair",
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.stair"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          }
+        ]
+      },
+      "actions": [
+        "action.bmu.chart_stair"
+      ],
+      "paragraphs": []
+    },
+    {
+      "id": "scene.bmu.chart_ossuary",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: chart_ossuary",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary",
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.ossuary"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "op": "any",
+            "conditions": [
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.ossuary",
+                "state": "combat"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.ossuary",
+                "state": "departed"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.ossuary",
+                "state": "peaceful"
+              }
+            ]
+          },
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          }
+        ]
+      },
+      "actions": [
+        "action.bmu.chart_ossuary"
+      ],
+      "paragraphs": []
+    },
+    {
+      "id": "scene.bmu.chart_gallery",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: chart_gallery",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gallery",
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.gallery"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          }
+        ]
+      },
+      "actions": [
+        "action.bmu.chart_gallery"
+      ],
+      "paragraphs": []
+    },
+    {
+      "id": "scene.bmu.chart_study",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: chart_study",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.study"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          }
+        ]
+      },
+      "actions": [
+        "action.bmu.chart_study"
+      ],
+      "paragraphs": []
+    },
+    {
+      "id": "scene.bmu.chart_pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: chart_pens",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.pens",
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.pens"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "op": "any",
+            "conditions": [
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.pens",
+                "state": "combat"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.pens",
+                "state": "departed"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.pens",
+                "state": "peaceful"
+              }
+            ]
+          },
+          {
+            "op": "carried_light",
+            "minimum_rounds": 10,
+            "active": true
+          }
+        ]
+      },
+      "actions": [
+        "action.bmu.chart_pens"
+      ],
+      "paragraphs": []
+    },
+    {
+      "id": "scene.bmu.chart_chapel",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: chart_chapel",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.chapel",
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "facts",
+            "facts": [
+              "observation.bmu.chapel"
+            ],
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "op": "any",
+            "conditions": [
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.loyalists",
+                "state": "combat"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.loyalists",
+                "state": "departed"
+              },
+              {
+                "op": "encounter_status",
+                "encounter": "encounter.bmu.loyalists",
+                "state": "peaceful"
+              }
+            ]
+          }
+        ]
+      },
+      "actions": [
+        "action.bmu.chart_chapel"
+      ],
+      "paragraphs": []
+    },
+    {
+      "id": "scene.bmu.encounter_ossuary",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: encounter_ossuary",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.ossuary",
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bmu.ossuary",
+        "state": "unresolved"
+      },
+      "actions": [
+        "action.bmu.attack_ossuary",
+        "action.bmu.leave_ossuary"
+      ],
+      "paragraphs": []
+    },
+    {
+      "id": "scene.bmu.encounter_pens",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: encounter_pens",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.pens",
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bmu.pens",
+        "state": "unresolved"
+      },
+      "actions": [
+        "action.bmu.attack_pens",
+        "action.bmu.leave_pens"
+      ],
+      "paragraphs": []
+    },
+    {
+      "id": "scene.bmu.encounter_loyalists",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: encounter_loyalists",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.chapel",
+      "requires": {
+        "op": "encounter_status",
+        "encounter": "encounter.bmu.loyalists",
+        "state": "unresolved"
+      },
+      "actions": [
+        "action.bmu.let_leave",
+        "action.bmu.attack_loyalists",
+        "action.bmu.leave_chapel"
+      ],
+      "paragraphs": [
+        {
+          "text_id": "bmu.sefton.first"
+        }
+      ],
+      "speaker": "actor.bmu.sefton"
+    },
+    {
+      "id": "scene.bmu.gallery_devices",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: gallery_devices",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.gallery",
+      "requires": {
+        "op": "carried_light",
+        "minimum_rounds": 0,
+        "active": true
+      },
+      "actions": [
+        "action.bmu.search_gallery",
+        "action.bmu.deface",
+        "action.bmu.wedge",
+        "action.bmu.leave_gallery"
+      ],
+      "paragraphs": []
+    },
+    {
+      "id": "scene.bmu.study_devices",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: study_devices",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "requires": {
+        "op": "carried_light",
+        "minimum_rounds": 0,
+        "active": true
+      },
+      "actions": [
+        "action.bmu.search_box",
+        "action.bmu.disarm_needle",
+        "action.bmu.pick_lock",
+        "action.bmu.force_box",
+        "action.bmu.leave_study"
+      ],
+      "paragraphs": []
+    },
+    {
+      "id": "scene.bmu.papers_available",
+      "evidence": [
+        {
+          "source": "source.contracts",
+          "anchor": "Scene and text selection; Revision 2 clarifications: papers_available",
+          "derivation": "authored"
+        }
+      ],
+      "location": "loc.bmu.study",
+      "requires": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "carried_light",
+            "minimum_rounds": 0,
+            "active": true
+          },
+          {
+            "op": "source_state",
+            "source": "source.bmu.papers",
+            "state": "available"
+          }
+        ]
+      },
+      "actions": [
+        "action.bmu.take_papers"
+      ],
+      "paragraphs": [
+        {
+          "text_id": "bmu.papers.found"
+        }
+      ]
+    }
+  ],
+  "obstacles": []
+}

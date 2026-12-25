@@ -1,0 +1,682 @@
+{
+  "format": "district-presentation",
+  "coalesce_dismiss": true,
+  "version": 1,
+  "package_id": "blackmarsh_opening",
+  "assets": [
+    {
+      "request": "asset.bm.region_map",
+      "url": "/assets/blackmarsh/region.png"
+    },
+    {
+      "request": "asset.bm.castle_map",
+      "url": "/assets/blackmarsh/castle.png"
+    },
+    {
+      "request": "asset.bm.lighthouse_exterior",
+      "url": "/assets/blackmarsh/lighthouse.png"
+    },
+    {
+      "request": "asset.bm.tower_map",
+      "url": "/assets/blackmarsh/tower.png"
+    },
+    {
+      "request": "asset.bm.beacon_map",
+      "url": "/assets/blackmarsh/beacon.png"
+    },
+    {
+      "request": "asset.bm.lower_map",
+      "url": "/assets/blackmarsh/lower.png"
+    },
+    {
+      "request": "asset.bm.store_map",
+      "url": "/assets/blackmarsh/store.png"
+    },
+    {
+      "request": "asset.bm.harbor_background",
+      "url": "/assets/blackmarsh/harbor.png"
+    },
+    {
+      "request": "asset.bm.temple_background",
+      "url": "/assets/blackmarsh/temple.png"
+    },
+    {
+      "request": "asset.bm.inn_background",
+      "url": "/assets/blackmarsh/inn.png"
+    },
+    {
+      "request": "asset.bm.landing_background",
+      "url": "/assets/blackmarsh/lighthouse.png"
+    },
+    {
+      "request": "asset.bm.tower_background",
+      "url": "/assets/blackmarsh/tower.png"
+    },
+    {
+      "request": "asset.bm.beacon_background",
+      "url": "/assets/blackmarsh/beacon.png"
+    },
+    {
+      "request": "asset.bm.lower_background",
+      "url": "/assets/blackmarsh/lower.png"
+    },
+    {
+      "request": "asset.bm.store_background",
+      "url": "/assets/blackmarsh/store.png"
+    },
+    {
+      "request": "asset.bm.mara_portrait",
+      "url": "/assets/blackmarsh/mara.png"
+    },
+    {
+      "request": "asset.bm.oren_portrait",
+      "url": "/assets/blackmarsh/oren.png"
+    },
+    {
+      "request": "asset.bm.tavin_portrait",
+      "url": "/assets/blackmarsh/tavin.png"
+    },
+    {
+      "request": "asset.bm.bera_portrait",
+      "url": "/assets/blackmarsh/bera.png"
+    },
+    {
+      "request": "art.bmu.gate",
+      "url": "/assets/blackmarsh/undercastle/gate.png"
+    },
+    {
+      "request": "art.bmu.dax",
+      "url": "/assets/blackmarsh/undercastle/dax.png"
+    },
+    {
+      "request": "art.bmu.stair",
+      "url": "/assets/blackmarsh/undercastle/stair.png"
+    },
+    {
+      "request": "art.bmu.ossuary",
+      "url": "/assets/blackmarsh/undercastle/ossuary.png"
+    },
+    {
+      "request": "art.bmu.gallery",
+      "url": "/assets/blackmarsh/undercastle/gallery.png"
+    },
+    {
+      "request": "art.bmu.study",
+      "url": "/assets/blackmarsh/undercastle/study.png"
+    },
+    {
+      "request": "art.bmu.pens",
+      "url": "/assets/blackmarsh/undercastle/pens.png"
+    },
+    {
+      "request": "art.bmu.chapel",
+      "url": "/assets/blackmarsh/undercastle/chapel.png",
+      "variants": [
+        {
+          "description_text_id": "bmu2.chapel.unsealed",
+          "url": "/assets/blackmarsh/undercastle_l2/chapel_unsealed.png"
+        }
+      ]
+    },
+    {
+      "request": "art.bmu.ilvaren",
+      "url": "/assets/blackmarsh/undercastle/ilvaren.png"
+    },
+    {
+      "request": "art.bmu.wenna",
+      "url": "/assets/blackmarsh/undercastle/wenna.png"
+    },
+    {
+      "request": "art.bmu.sefton",
+      "url": "/assets/blackmarsh/undercastle/sefton.png"
+    },
+    {
+      "request": "asset.bmu.undercastle_map",
+      "url": "/assets/blackmarsh/undercastle/undercastle.png"
+    },
+    {
+      "request": "art.bmu2.descent",
+      "url": "/assets/blackmarsh/undercastle_l2/descent.png"
+    },
+    {
+      "request": "art.bmu2.hall",
+      "url": "/assets/blackmarsh/undercastle_l2/hall.png"
+    },
+    {
+      "request": "art.bmu2.archive",
+      "url": "/assets/blackmarsh/undercastle_l2/archive.png"
+    },
+    {
+      "request": "art.bmu2.ring",
+      "url": "/assets/blackmarsh/undercastle_l2/ring.png"
+    },
+    {
+      "request": "art.bmu2.cistern",
+      "url": "/assets/blackmarsh/undercastle_l2/cistern.png"
+    },
+    {
+      "request": "art.bmu2.castellan",
+      "url": "/assets/blackmarsh/undercastle_l2/castellan.png"
+    },
+    {
+      "request": "art.bmu2.workroom",
+      "url": "/assets/blackmarsh/undercastle_l2/workroom.png"
+    },
+    {
+      "request": "asset.bmu2.lower_map",
+      "url": "/assets/blackmarsh/undercastle_l2/lower_works.png"
+    },
+    {
+      "request": "art.bmu2.thale",
+      "url": "/assets/sprites/portraits/wight/wight_portrait.png"
+    }
+  ],
+  "maps": [
+    {
+      "id": "region",
+      "title_text_id": "bm.title",
+      "background": "asset.bm.region_map",
+      "aspect_ratio": 1.294,
+      "marker_size": 2.5,
+      "nodes": [
+        {
+          "location": "loc.bm.harbor",
+          "x": 33.8,
+          "y": 62.8
+        },
+        {
+          "location": "loc.bm.landing",
+          "x": 25.8,
+          "y": 55.5
+        }
+      ],
+      "edges": [
+        {
+          "route": "route.bm.charter",
+          "via": [
+            [
+              34.8,
+              59
+            ],
+            [
+              30,
+              57
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "castle",
+      "site": "site.bm.castle",
+      "title_text_id": "bm.name.castle_site",
+      "background": "asset.bm.castle_map",
+      "aspect_ratio": 0.647,
+      "marker_size": 6,
+      "nodes": [
+        {
+          "location": "loc.bm.harbor",
+          "x": 80,
+          "y": 48
+        },
+        {
+          "location": "loc.bm.temple",
+          "x": 25.5,
+          "y": 52.5
+        },
+        {
+          "location": "loc.bm.inn",
+          "x": 51,
+          "y": 53.5
+        },
+        {
+          "location": "loc.bmu.gate",
+          "x": 50,
+          "y": 29
+        },
+        {
+          "location": "loc.bmu.dax",
+          "x": 51,
+          "y": 44
+        }
+      ],
+      "edges": [
+        {
+          "route": "route.bm.harbor_temple",
+          "via": [
+            [
+              66,
+              48
+            ],
+            [
+              59,
+              48
+            ],
+            [
+              56,
+              45
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              30,
+              48
+            ]
+          ]
+        },
+        {
+          "route": "route.bm.harbor_inn",
+          "via": [
+            [
+              67,
+              48
+            ],
+            [
+              65,
+              53.5
+            ]
+          ]
+        },
+        {
+          "route": "route.bmu.harbor_gate",
+          "via": [
+            [
+              66,
+              48
+            ],
+            [
+              59,
+              40
+            ],
+            [
+              50,
+              35
+            ]
+          ]
+        },
+        {
+          "route": "route.bmu.harbor_dax",
+          "via": [
+            [
+              66,
+              48
+            ],
+            [
+              60,
+              44
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "site": "site.bm.lighthouse",
+      "title_text_id": "bm.name.lighthouse_site",
+      "background": "asset.bm.lighthouse_exterior",
+      "aspect_ratio": 1.5,
+      "marker_size": 10,
+      "nodes": [
+        {
+          "location": "loc.bm.landing",
+          "x": 23,
+          "y": 73
+        },
+        {
+          "location": "loc.bm.tower",
+          "x": 62,
+          "y": 42,
+          "image": "asset.bm.tower_map"
+        },
+        {
+          "location": "loc.bm.beacon",
+          "level": "Upper floor",
+          "x": 62,
+          "y": 14,
+          "image": "asset.bm.beacon_map"
+        },
+        {
+          "location": "loc.bm.lower",
+          "level": "Lower floor",
+          "x": 80,
+          "y": 63,
+          "image": "asset.bm.lower_map"
+        },
+        {
+          "location": "loc.bm.store",
+          "level": "Lower floor",
+          "x": 80,
+          "y": 85,
+          "image": "asset.bm.store_map"
+        }
+      ],
+      "edges": [
+        {
+          "route": "route.bm.landing_tower",
+          "via": []
+        },
+        {
+          "route": "route.bm.tower_beacon",
+          "via": []
+        },
+        {
+          "route": "route.bm.tower_lower",
+          "via": []
+        },
+        {
+          "route": "route.bm.lower_store",
+          "via": []
+        }
+      ]
+    },
+    {
+      "id": "undercastle",
+      "site": "site.bm.undercastle",
+      "title_text_id": "bmu.name.undercastle_site",
+      "background": "asset.bmu.undercastle_map",
+      "entrance": "loc.bmu.stair",
+      "aspect_ratio": 1.5,
+      "marker_size": 10,
+      "nodes": [
+        {
+          "location": "loc.bmu.stair",
+          "x": 18,
+          "y": 50,
+          "image": "art.bmu.stair",
+          "level": "Lower floor"
+        },
+        {
+          "location": "loc.bmu.ossuary",
+          "x": 40,
+          "y": 50,
+          "image": "art.bmu.ossuary",
+          "level": "Lower floor"
+        },
+        {
+          "location": "loc.bmu.gallery",
+          "x": 63,
+          "y": 24,
+          "image": "art.bmu.gallery",
+          "level": "Lower floor"
+        },
+        {
+          "location": "loc.bmu.study",
+          "x": 84,
+          "y": 24,
+          "image": "art.bmu.study",
+          "level": "Lower floor"
+        },
+        {
+          "location": "loc.bmu.pens",
+          "x": 67,
+          "y": 51,
+          "image": "art.bmu.pens",
+          "level": "Lower floor"
+        },
+        {
+          "location": "loc.bmu.chapel",
+          "x": 65,
+          "y": 80,
+          "image": "art.bmu.chapel",
+          "level": "Lower floor"
+        }
+      ],
+      "edges": [
+        {
+          "route": "route.bmu.stair_ossuary"
+        },
+        {
+          "route": "route.bmu.ossuary_gallery"
+        },
+        {
+          "route": "route.bmu.gallery_study"
+        },
+        {
+          "route": "route.bmu.ossuary_pens"
+        },
+        {
+          "route": "route.bmu.ossuary_chapel"
+        }
+      ]
+    },
+    {
+      "id": "lower_works",
+      "site": "site.bmu2.lower",
+      "title_text_id": "bmu2.name.lower_site",
+      "background": "asset.bmu2.lower_map",
+      "entrance": "loc.bmu2.descent",
+      "aspect_ratio": 1.5,
+      "marker_size": 10,
+      "nodes": [
+        {
+          "location": "loc.bmu2.descent",
+          "x": 18.0,
+          "y": 50.0,
+          "image": "art.bmu2.descent",
+          "level": "Lower floor"
+        },
+        {
+          "location": "loc.bmu2.hall",
+          "x": 38.0,
+          "y": 50.0,
+          "image": "art.bmu2.hall",
+          "level": "Lower floor"
+        },
+        {
+          "location": "loc.bmu2.archive",
+          "x": 57.0,
+          "y": 24.0,
+          "image": "art.bmu2.archive",
+          "level": "Lower floor"
+        },
+        {
+          "location": "loc.bmu2.ring",
+          "x": 81.0,
+          "y": 24.0,
+          "image": "art.bmu2.ring",
+          "level": "Lower floor"
+        },
+        {
+          "location": "loc.bmu2.cistern",
+          "x": 58.0,
+          "y": 55.0,
+          "image": "art.bmu2.cistern",
+          "level": "Lower floor"
+        },
+        {
+          "location": "loc.bmu2.castellan",
+          "x": 81.0,
+          "y": 55.0,
+          "image": "art.bmu2.castellan",
+          "level": "Lower floor"
+        },
+        {
+          "location": "loc.bmu2.workroom",
+          "x": 81.0,
+          "y": 81.0,
+          "image": "art.bmu2.workroom",
+          "level": "Lower floor"
+        }
+      ],
+      "edges": [
+        {
+          "route": "route.bmu2.descent_hall"
+        },
+        {
+          "route": "route.bmu2.hall_archive"
+        },
+        {
+          "route": "route.bmu2.hall_ring"
+        },
+        {
+          "route": "route.bmu2.hall_cistern"
+        },
+        {
+          "route": "route.bmu2.cistern_castellan"
+        },
+        {
+          "route": "route.bmu2.castellan_workroom"
+        }
+      ]
+    }
+  ],
+  "supplemental_assets": [
+    {
+      "id": "art.bmu.gate",
+      "role": "background",
+      "subjects": [
+        "loc.bmu.gate"
+      ],
+      "visibility": "exterior"
+    },
+    {
+      "id": "art.bmu.dax",
+      "role": "background",
+      "subjects": [
+        "loc.bmu.dax"
+      ],
+      "visibility": "exterior"
+    },
+    {
+      "id": "art.bmu.stair",
+      "role": "background",
+      "subjects": [
+        "loc.bmu.stair"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu.ossuary",
+      "role": "background",
+      "subjects": [
+        "loc.bmu.ossuary"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu.gallery",
+      "role": "background",
+      "subjects": [
+        "loc.bmu.gallery"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu.study",
+      "role": "background",
+      "subjects": [
+        "loc.bmu.study"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu.pens",
+      "role": "background",
+      "subjects": [
+        "loc.bmu.pens"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu.chapel",
+      "role": "background",
+      "subjects": [
+        "loc.bmu.chapel"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu.ilvaren",
+      "role": "portrait",
+      "subjects": [
+        "actor.bmu.ilvaren"
+      ],
+      "visibility": "dialogue"
+    },
+    {
+      "id": "art.bmu.wenna",
+      "role": "portrait",
+      "subjects": [
+        "actor.bmu.wenna"
+      ],
+      "visibility": "dialogue"
+    },
+    {
+      "id": "art.bmu.sefton",
+      "role": "portrait",
+      "subjects": [
+        "actor.bmu.sefton"
+      ],
+      "visibility": "dialogue"
+    },
+    {
+      "id": "art.bmu2.descent",
+      "role": "background",
+      "subjects": [
+        "loc.bmu2.descent"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu2.hall",
+      "role": "background",
+      "subjects": [
+        "loc.bmu2.hall"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu2.archive",
+      "role": "background",
+      "subjects": [
+        "loc.bmu2.archive"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu2.ring",
+      "role": "background",
+      "subjects": [
+        "loc.bmu2.ring"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu2.cistern",
+      "role": "background",
+      "subjects": [
+        "loc.bmu2.cistern"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu2.castellan",
+      "role": "background",
+      "subjects": [
+        "loc.bmu2.castellan"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu2.workroom",
+      "role": "background",
+      "subjects": [
+        "loc.bmu2.workroom"
+      ],
+      "visibility": "revealed_interior"
+    },
+    {
+      "id": "art.bmu2.thale",
+      "role": "portrait",
+      "subjects": [
+        "actor.bmu2.thale"
+      ],
+      "visibility": "dialogue"
+    }
+  ],
+  "arrival_greetings": [
+    "scene.bmu2.castellan_guarded"
+  ]
+}

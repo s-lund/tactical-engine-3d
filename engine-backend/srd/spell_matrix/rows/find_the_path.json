@@ -1,0 +1,55 @@
+{
+ "id": "find_the_path",
+ "status": "implemented",
+ "owner": "TKT-100",
+ "closeout": "TKT-116",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Find the Path takes 1 minute to cast and can only be cast during exploration.",
+   "srd": "Spell Descriptions -> Find the Path (p. 131), rules/SRD_CC_v5.2.pdf; adaptations A1 + A4 (docs/c5-l4-l6-spell-adaptations.md)"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.find_the_path:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "find_the_path",
+  "asset": "assets/sprites/abilities/icons/find_the_path.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Persists active route guidance and 1-day Concentration clock in WorldSession.equipment_state['find_the_path_active'] across WorldSnapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_find_the_path.py::test_auto_discovery_metadata_combat_fail_closed_and_matrix_structure",
+   "tests/test_c5_find_the_path.py::test_invalid_destinations_and_focus_reject_atomically_while_travel_graph_picks_shortest_route",
+   "tests/test_c5_find_the_path.py::test_world_session_cast_travel_refresh_reload_and_concentration_loss",
+   "tests/test_c5_find_the_path.py::test_1_day_expiry_and_plane_change_clear_guidance",
+   "tests/test_c5_find_the_path.py::test_normal_world_session_currency_focus_and_elapse_hook",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l6.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_find_the_path.py::test_world_session_cast_travel_refresh_reload_and_concentration_loss",
+  "playwright": "Playwright live check (2026-12-21, 1366x768, 0 errors): 256x256 icon and combat-restricted disabled reason verified in Spells tray (docs/visual/l6-spells/l6_hud_explore_b.png); exploration flow covered by pytest. TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ find_the_path_prompt.png and find_the_path.png (exploring); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "world_travel"
+  ],
+  "note": "Guides toward a fixed location that may lie on another map.",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

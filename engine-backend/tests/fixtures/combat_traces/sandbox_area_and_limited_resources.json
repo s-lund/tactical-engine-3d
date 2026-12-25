@@ -1,0 +1,3312 @@
+{
+  "initial_rng_sha256": "0395261d4b1a45b91ac38342dca220fd92975a40ee601a1ca5250fe9292063cb",
+  "initial_state": {
+    "active_side": "player",
+    "active_unit_id": "hero_wizard",
+    "combat_over": false,
+    "deployment_pending": false,
+    "discovered_tile_count": 196,
+    "initiative_order": [
+      "hero_wizard",
+      "goblin_a",
+      "goblin_b",
+      "goblin_c"
+    ],
+    "initiative_ties": [],
+    "pending_decision": null,
+    "playback": null,
+    "playback_epoch": null,
+    "queue_length": 0,
+    "round_number": 1,
+    "selected_unit_id": "hero_wizard",
+    "targeting": {
+      "area_aim_count": 0,
+      "attackable_units": [],
+      "combat_actions": [
+        {
+          "enabled": true,
+          "id": "dagger",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "dash",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "dodge",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "disengage",
+          "reason": null
+        },
+        {
+          "enabled": false,
+          "id": "hide",
+          "reason": "An enemy can see you."
+        },
+        {
+          "enabled": true,
+          "id": "search",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "fire_bolt",
+          "reason": null
+        },
+        {
+          "enabled": false,
+          "id": "light",
+          "reason": "No objects to light in this fight."
+        },
+        {
+          "enabled": false,
+          "id": "mage_hand",
+          "reason": "No objects to manipulate in this fight."
+        },
+        {
+          "enabled": true,
+          "id": "mage_armor",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "magic_missile",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "sleep",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "thunderwave",
+          "reason": null
+        },
+        {
+          "enabled": true,
+          "id": "fireball",
+          "reason": null
+        }
+      ],
+      "reachable_tiles": []
+    },
+    "units": [
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "ai",
+        "dead": false,
+        "extra_action": false,
+        "facing": "W",
+        "feature_uses": {},
+        "flight_altitude_feet": 0,
+        "hp": 8,
+        "hp_max": 10,
+        "id": "goblin_a",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          8,
+          6,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "ai",
+        "dead": false,
+        "extra_action": false,
+        "facing": "W",
+        "feature_uses": {},
+        "flight_altitude_feet": 0,
+        "hp": 8,
+        "hp_max": 10,
+        "id": "goblin_b",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          9,
+          6,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "ai",
+        "dead": false,
+        "extra_action": false,
+        "facing": "W",
+        "feature_uses": {},
+        "flight_altitude_feet": 0,
+        "hp": 40,
+        "hp_max": 40,
+        "id": "goblin_c",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          8,
+          7,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "player",
+        "dead": false,
+        "extra_action": false,
+        "facing": "E",
+        "feature_uses": {
+          "heroic_inspiration": 1
+        },
+        "flight_altitude_feet": 0,
+        "hp": 34,
+        "hp_max": 34,
+        "id": "hero_wizard",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          2,
+          6,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {
+          "1": 4,
+          "2": 3,
+          "3": 2
+        },
+        "status_sources": [],
+        "temp_hp": 0
+      }
+    ],
+    "visible_tile_count": 196
+  },
+  "mechanics": [
+    "area_targets",
+    "limited_resources",
+    "death"
+  ],
+  "mode": "sandbox",
+  "scenario_id": "sandbox_area_and_limited_resources",
+  "schema_version": 1,
+  "seed": 303,
+  "steps": [
+    {
+      "action": {
+        "action_id": "fireball",
+        "type": "arm",
+        "unit_id": "hero_wizard"
+      },
+      "error": null,
+      "index": 0,
+      "log_delta": [],
+      "rng_sha256": "0395261d4b1a45b91ac38342dca220fd92975a40ee601a1ca5250fe9292063cb",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_wizard",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "hero_wizard",
+          "goblin_a",
+          "goblin_b",
+          "goblin_c"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": "hero_wizard",
+        "targeting": {
+          "area_aim_count": 196,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "dagger",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "fire_bolt",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "mage_hand",
+              "reason": "No objects to manipulate in this fight."
+            },
+            {
+              "enabled": true,
+              "id": "mage_armor",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "magic_missile",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "sleep",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "thunderwave",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "fireball",
+              "reason": null
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 8,
+            "hp_max": 10,
+            "id": "goblin_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 8,
+            "hp_max": 10,
+            "id": "goblin_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 40,
+            "hp_max": 40,
+            "id": "goblin_c",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 34,
+            "hp_max": 34,
+            "id": "hero_wizard",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 2
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "ability_id": "fireball",
+        "condition": null,
+        "confirm": true,
+        "effect_color": null,
+        "skill": null,
+        "slot_level": null,
+        "target": {
+          "x": 8,
+          "y": 6
+        },
+        "target_height_feet": null,
+        "target_id": null,
+        "target_ids": null,
+        "type": "cast",
+        "unit_id": "hero_wizard"
+      },
+      "error": null,
+      "index": 1,
+      "log_delta": [
+        {
+          "actor": "Goblin A",
+          "attack_name": null,
+          "damage": null,
+          "kind": "save",
+          "target": null,
+          "text": "Goblin A: Dexterity save 7 vs 13 \u2014 failure."
+        },
+        {
+          "actor": "Tamsin",
+          "attack_name": "Fireball",
+          "damage": 33,
+          "kind": "damage",
+          "target": "Goblin A",
+          "text": "Fireball deals 33 Fire damage to Goblin A."
+        },
+        {
+          "actor": "Goblin B",
+          "attack_name": null,
+          "damage": null,
+          "kind": "save",
+          "target": null,
+          "text": "Goblin B: Dexterity save 20 vs 13 \u2014 success."
+        },
+        {
+          "actor": "Tamsin",
+          "attack_name": "Fireball",
+          "damage": 16,
+          "kind": "damage",
+          "target": "Goblin B",
+          "text": "Fireball deals 16 Fire damage to Goblin B."
+        },
+        {
+          "actor": "Goblin C",
+          "attack_name": null,
+          "damage": null,
+          "kind": "save",
+          "target": null,
+          "text": "Goblin C: Dexterity save 14 vs 13 \u2014 success."
+        },
+        {
+          "actor": "Tamsin",
+          "attack_name": "Fireball",
+          "damage": 16,
+          "kind": "damage",
+          "target": "Goblin C",
+          "text": "Fireball deals 16 Fire damage to Goblin C."
+        }
+      ],
+      "rng_sha256": "a179c981fc091f15541e60630e75993612f9e57cffd26d56eab6766ad527858d",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_wizard",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "hero_wizard",
+          "goblin_a",
+          "goblin_b",
+          "goblin_c"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "ability_id": "fireball",
+          "attack_name": "Fireball",
+          "attacker_id": "hero_wizard",
+          "damage": 33,
+          "damage_type": "fire",
+          "defender_id": "goblin_a",
+          "defender_origin_height_feet": null,
+          "id": 1,
+          "kind": "combat",
+          "outcome": "hit",
+          "target_ids": [
+            "goblin_a",
+            "goblin_b",
+            "goblin_c"
+          ]
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": "hero_wizard",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": false,
+              "id": "dagger",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dash",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dodge",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "disengage",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "search",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fire_bolt",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "mage_hand",
+              "reason": "No objects to manipulate in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "mage_armor",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "magic_missile",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "sleep",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "thunderwave",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fireball",
+              "reason": "You already used your Action this turn."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 24,
+            "hp_max": 40,
+            "id": "goblin_c",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 34,
+            "hp_max": 34,
+            "id": "hero_wizard",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "type": "settle_combat"
+      },
+      "error": null,
+      "index": 2,
+      "log_delta": [],
+      "rng_sha256": "a179c981fc091f15541e60630e75993612f9e57cffd26d56eab6766ad527858d",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_wizard",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "hero_wizard",
+          "goblin_a",
+          "goblin_b",
+          "goblin_c"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": "hero_wizard",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": false,
+              "id": "dagger",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dash",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dodge",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "disengage",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "search",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fire_bolt",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "mage_hand",
+              "reason": "No objects to manipulate in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "mage_armor",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "magic_missile",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "sleep",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "thunderwave",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fireball",
+              "reason": "You already used your Action this turn."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              6,
+              0
+            ],
+            "reaction_available": false,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              6,
+              0
+            ],
+            "reaction_available": false,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 24,
+            "hp_max": 40,
+            "id": "goblin_c",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 34,
+            "hp_max": 34,
+            "id": "hero_wizard",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "ability_id": "fireball",
+        "condition": null,
+        "confirm": true,
+        "effect_color": null,
+        "skill": null,
+        "slot_level": null,
+        "target": {
+          "x": 8,
+          "y": 6
+        },
+        "target_height_feet": null,
+        "target_id": null,
+        "target_ids": null,
+        "type": "cast",
+        "unit_id": "hero_wizard"
+      },
+      "error": "You already used a spell slot to cast a spell this turn.",
+      "index": 3,
+      "log_delta": [],
+      "rng_sha256": "a179c981fc091f15541e60630e75993612f9e57cffd26d56eab6766ad527858d",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_wizard",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "hero_wizard",
+          "goblin_a",
+          "goblin_b",
+          "goblin_c"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": "hero_wizard",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": false,
+              "id": "dagger",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dash",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "dodge",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "disengage",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "search",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fire_bolt",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "mage_hand",
+              "reason": "No objects to manipulate in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "mage_armor",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "magic_missile",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "sleep",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "thunderwave",
+              "reason": "You already used your Action this turn."
+            },
+            {
+              "enabled": false,
+              "id": "fireball",
+              "reason": "You already used your Action this turn."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              6,
+              0
+            ],
+            "reaction_available": false,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              6,
+              0
+            ],
+            "reaction_available": false,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 24,
+            "hp_max": 40,
+            "id": "goblin_c",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 34,
+            "hp_max": 34,
+            "id": "hero_wizard",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "type": "end_turn"
+      },
+      "error": null,
+      "index": 4,
+      "log_delta": [
+        {
+          "actor": "Goblin C",
+          "attack_name": null,
+          "damage": null,
+          "kind": "end_turn",
+          "target": null,
+          "text": "Round 1: Goblin C takes a turn."
+        }
+      ],
+      "rng_sha256": "a179c981fc091f15541e60630e75993612f9e57cffd26d56eab6766ad527858d",
+      "state": {
+        "active_side": "enemy",
+        "active_unit_id": "goblin_c",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "hero_wizard",
+          "goblin_a",
+          "goblin_b",
+          "goblin_c"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "altitudes_feet": [],
+          "cancellable": false,
+          "id": 2,
+          "kind": "move",
+          "path": [
+            [
+              8,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "unit_id": "goblin_c"
+        },
+        "playback_epoch": null,
+        "queue_length": 1,
+        "round_number": 1,
+        "selected_unit_id": null,
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              6,
+              0
+            ],
+            "reaction_available": false,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              6,
+              0
+            ],
+            "reaction_available": false,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 24,
+            "hp_max": 40,
+            "id": "goblin_c",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "E",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 34,
+            "hp_max": 34,
+            "id": "hero_wizard",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "type": "settle_move"
+      },
+      "error": null,
+      "index": 5,
+      "log_delta": [
+        {
+          "actor": "Goblin C",
+          "attack_name": "Club",
+          "damage": null,
+          "kind": "attack",
+          "target": "Tamsin",
+          "text": "Goblin C attacks Tamsin with Club \u2014 miss\nd20 1 +4 (DEX +2, PB +2) = 5 vs AC 11 \u00b7 natural 1"
+        }
+      ],
+      "rng_sha256": "5553ffa38e3e22e9080e696d53f2d642b33b2e6f3c9e51c1ed67757df185b2df",
+      "state": {
+        "active_side": "enemy",
+        "active_unit_id": "goblin_c",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "hero_wizard",
+          "goblin_a",
+          "goblin_b",
+          "goblin_c"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "ability_id": "",
+          "attack_name": "Club",
+          "attacker_id": "goblin_c",
+          "damage": 0,
+          "damage_type": "bludgeoning",
+          "defender_id": "hero_wizard",
+          "defender_origin_height_feet": null,
+          "id": 3,
+          "kind": "combat",
+          "outcome": "miss",
+          "target_ids": []
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": null,
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              6,
+              0
+            ],
+            "reaction_available": false,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              6,
+              0
+            ],
+            "reaction_available": false,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "NW",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 24,
+            "hp_max": 40,
+            "id": "goblin_c",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 1.0,
+            "pact_slots": 0,
+            "position": [
+              3,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "SE",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 34,
+            "hp_max": 34,
+            "id": "hero_wizard",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    },
+    {
+      "action": {
+        "type": "settle_combat"
+      },
+      "error": null,
+      "index": 6,
+      "log_delta": [
+        {
+          "actor": "Tamsin",
+          "attack_name": null,
+          "damage": null,
+          "kind": "end_turn",
+          "target": null,
+          "text": "Round 2: Tamsin takes a turn."
+        }
+      ],
+      "rng_sha256": "5553ffa38e3e22e9080e696d53f2d642b33b2e6f3c9e51c1ed67757df185b2df",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero_wizard",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 196,
+        "initiative_order": [
+          "hero_wizard",
+          "goblin_a",
+          "goblin_b",
+          "goblin_c"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 2,
+        "selected_unit_id": "hero_wizard",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [
+            {
+              "hit_chance": 50,
+              "target_ac": 15,
+              "unit_id": "goblin_c"
+            }
+          ],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "dagger",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "fire_bolt",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "light",
+              "reason": "No objects to light in this fight."
+            },
+            {
+              "enabled": false,
+              "id": "mage_hand",
+              "reason": "No objects to manipulate in this fight."
+            },
+            {
+              "enabled": true,
+              "id": "mage_armor",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "magic_missile",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "sleep",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "thunderwave",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "fireball",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "grapple",
+              "reason": null
+            }
+          ],
+          "reachable_tiles": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              8,
+              6,
+              0
+            ],
+            "reaction_available": false,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": false,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [
+              "downed",
+              "incapacitated",
+              "prone",
+              "unconscious"
+            ],
+            "controller": "ai",
+            "dead": true,
+            "extra_action": false,
+            "facing": "W",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 0,
+            "hp_max": 10,
+            "id": "goblin_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              6,
+              0
+            ],
+            "reaction_available": false,
+            "spell_slots": {},
+            "status_sources": [
+              {
+                "ability_id": null,
+                "rounds_left": null,
+                "source_id": null
+              }
+            ],
+            "temp_hp": 0
+          },
+          {
+            "action_available": false,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "NW",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 24,
+            "hp_max": 40,
+            "id": "goblin_c",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 1.0,
+            "pact_slots": 0,
+            "position": [
+              3,
+              7,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "SE",
+            "feature_uses": {
+              "heroic_inspiration": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 34,
+            "hp_max": 34,
+            "id": "hero_wizard",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              2,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {
+              "1": 4,
+              "2": 3,
+              "3": 1
+            },
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 196
+      }
+    }
+  ]
+}

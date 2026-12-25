@@ -1,0 +1,22 @@
+{
+ "checks": {
+  "resumed_equals_before": true,
+  "play_continues": true,
+  "rewound_party": true,
+  "rewound_place": true,
+  "saved_fight_retired": true,
+  "autosave_still_on": true
+ },
+ "errors": [],
+ "shots": [
+  "regional_1_autosave_off.png",
+  "regional_2_autosave_on.png",
+  "regional_3_before_restart.png",
+  "regional_4_choices_after_restart.png",
+  "regional_5_resumed.png",
+  "regional_6_next_turn.png",
+  "regional_7_rewound.png",
+  "regional_8_after_rewind.png"
+ ],
+ "ok": true
+}

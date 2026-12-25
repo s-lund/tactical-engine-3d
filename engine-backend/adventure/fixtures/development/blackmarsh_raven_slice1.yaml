@@ -1,0 +1,198 @@
+schema_version: 1
+id: blackmarsh_raven_slice1
+package_version: 1
+campaign: blackmarsh
+title:
+  text_id: bmr.quest.hydra_crisis.title
+text_catalog: blackmarsh_raven
+entry: loc.bmr.wessex_keep
+party_size: 4
+level_band: [6, 8]
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.1602 (RTF L340-342)
+  - blackmarsh.hex.1701 (RTF L345-346)
+  - blackmarsh.hex.1905 (RTF L359-360)
+  - blackmarsh.rumor.12 (RTF L138)
+strict_locks:
+  rumor_12_canonical_truth: true
+  rumor_13_stays_false: true
+  greywood_distinct_from_raven: true
+  scytheback_2105_intel_only_no_boss: true
+  hydra_unmodified_srd_cr8: true
+  max_population_spawn_banned: true
+reward_review:
+  standard: docs/equipment-rewards.md
+  currency_total_gp: 550
+  xp_total_party: 18000
+  noncombat_xp_parity: 17200
+  humanoid_recoverable_gear: exact_srd_gear_on_slay_only
+  monster_zero_gear: [hydra]
+  required_documents_not_hidden: [item.bmr.rinisar_dispatch]
+  optional_perception_caches: [cache.bmr.hydra_bank_salvage, cache.bmr.rinisar_quarter_chest]
+  capacity_weight_enforced: true
+
+sites:
+  - id: site.bmr.wessex_coast
+    name: {text_id: bmr.name.site_wessex}
+  - id: site.bmr.rinisar_camp
+    name: {text_id: bmr.name.site_rinisar}
+  - id: site.bmr.hydra_cave
+    name: {text_id: bmr.name.site_hydra}
+
+locations:
+  - id: loc.bm.harbor
+    site: null
+    map_layer: exterior
+    initially_known: true
+    name: {text_id: bmr.name.harbor_origin}
+    description: {text_id: bmr.harbor_origin.description}
+  - id: loc.bmr.wessex_keep
+    site: site.bmr.wessex_coast
+    map_layer: exterior
+    initially_known: true
+    name: {text_id: bmr.name.wessex_keep}
+    description:
+      fallback: {text_id: bmr.wessex_keep.description}
+      variants:
+        - when: quest.bmr.hydra_crisis == full
+          text: {text_id: bmr.wessex_keep.cleared}
+  - id: loc.bmr.rinisar_ridge
+    site: site.bmr.rinisar_camp
+    map_layer: exterior
+    initially_known: false
+    name: {text_id: bmr.name.rinisar_ridge}
+    description: {text_id: bmr.rinisar_ridge.description}
+  - id: loc.bmr.rinisar_camp
+    site: site.bmr.rinisar_camp
+    map_layer: exterior
+    initially_known: false
+    name: {text_id: bmr.name.rinisar_camp}
+    description:
+      fallback: {text_id: bmr.rinisar_camp.guarded}
+      variants:
+        - when: encounter.bmr.rinisar_camp == cleared_or_routed
+          text: {text_id: bmr.rinisar_camp.cleared}
+        - when: fact.bmr.rinisar_split == true
+          text: {text_id: bmr.rinisar_camp.split}
+  - id: loc.bmr.hydra_approach
+    site: site.bmr.hydra_cave
+    map_layer: exterior
+    initially_known: false
+    name: {text_id: bmr.name.hydra_approach}
+    description: {text_id: bmr.hydra_approach.description}
+  - id: loc.bmr.hydra_cave
+    site: site.bmr.hydra_cave
+    map_layer: interior
+    initially_known: false
+    name: {text_id: bmr.name.hydra_cave}
+    description:
+      fallback: {text_id: bmr.hydra_cave.guarded}
+      variants:
+        - when: fact.bmr.hydra_sealed == true
+          text: {text_id: bmr.hydra_cave.sealed}
+        - when: encounter.bmr.hydra_cave == cleared
+          text: {text_id: bmr.hydra_cave.cleared}
+
+actors:
+  - id: actor.bmr.bedewald
+    location: loc.bmr.wessex_keep
+    stat_block: bedewald_atheling
+    hostile: false
+  - id: actor.bmr.rinisar
+    location: loc.bmr.rinisar_camp
+    stat_block: rinisar_anothil
+    hostile: true
+  - id: actor.bmr.hydra
+    location: loc.bmr.hydra_cave
+    stat_block: hydra
+    hostile: true
+
+shops:
+  - id: shop.bmr.wessex
+    location: loc.bmr.wessex_keep
+    name: {text_id: bmr.name.shop_wessex}
+    brief: {text_id: bmr.wessex_keep.shop_brief}
+    items:
+      - {id: alchemists_fire, price_gp: 50, stock: 6, weight_lb: 1.0, srd_page: 94}
+      - {id: oil_bundle_10, price_gp: 1, stock: 4, weight_lb: 10.0, srd_page: 98}
+      - {id: torch_bundle_10, price_gp: 1, stock: 4, weight_lb: 10.0, srd_page: 100}
+      - {id: lantern_hooded, price_gp: 5, stock: 4, weight_lb: 2.0, srd_page: 97}
+      - {id: potion_of_healing, price_gp: 50, stock: 6, weight_lb: 0.5, srd_page: 99}
+      - {id: potion_of_greater_healing, price_gp: 250, stock: 3, weight_lb: 0.5, srd_page: 99}
+
+encounters:
+  - id: encounter.bmr.rinisar_camp
+    location: loc.bmr.rinisar_camp
+    variants:
+      alerted:
+        key: rinisar_camp_alerted
+        xp: 3500
+        members: [rinisar_anothil, raven_elven_blade, raven_elven_blade, raven_elven_blade, raven_elf_scout, raven_elf_scout, raven_elf_scout]
+      split:
+        key: rinisar_camp_split
+        xp: 2600
+        sabotage_bonus_xp: 900
+        members: [rinisar_anothil, raven_elven_blade, raven_elven_blade, raven_elf_scout]
+      sabotage_rout:
+        xp: 3200
+        noncombat: true
+  - id: encounter.bmr.hydra_cave
+    location: loc.bmr.hydra_cave
+    variants:
+      combat:
+        key: hydra_cave
+        xp: 3900
+        members: [hydra]
+      fire_seal:
+        xp: 3400
+        noncombat: true
+
+items:
+  - id: item.bmr.rinisar_dispatch
+    name: {text_id: bmr.name.item.rinisar_dispatch}
+    document_text: {text_id: bmr.doc.rinisar_dispatch}
+    weight_lb: 1.0
+    location: loc.bmr.rinisar_camp
+    hidden: false
+
+caches:
+  - id: cache.bmr.hydra_bank_salvage
+    name: {text_id: bmr.name.cache.hydra_bank}
+    location: loc.bmr.hydra_cave
+    perception_dc: 14
+    gp: 65
+    items: [chain_shirt, oil_flask, oil_flask, potion_of_healing]
+  - id: cache.bmr.rinisar_quarter_chest
+    name: {text_id: bmr.name.cache.rinisar_chest}
+    location: loc.bmr.rinisar_camp
+    perception_dc: 14
+    gp: 110
+    items: [breastplate, longbow, alchemists_fire, potion_of_greater_healing]
+
+quests:
+  - id: quest.bmr.hydra_crisis
+    title: {text_id: bmr.quest.hydra_crisis.title}
+    summary: {text_id: bmr.quest.hydra_crisis.summary}
+    xp_partial: 3500
+    gp_partial: 200
+    xp_full: 8000
+    gp_full: 450
+  - id: quest.bmr.rinisar_dispatch
+    title: {text_id: bmr.quest.rinisar_dispatch.title}
+    summary: {text_id: bmr.quest.rinisar_dispatch.summary}
+    xp_delivery: 1700
+    gp_delivery: 100
+
+clock_hooks:
+  - id: clock.bmr.hydra_drive
+    mode: hook_triggered
+    trigger_event: accept_slice1_commission_and_field_entry
+    deadline_rounds: 57600
+
+k1_hooks:
+  factions: [faction.bm.raven, faction.bm.ostrobards]
+  rumors:
+    rumor.bm.12: verified_true_on_dispatch_delivery
+    rumor.bm.13: untouched_false
+  witness_reports: [report.bmr.hydra_plot_bedewald]

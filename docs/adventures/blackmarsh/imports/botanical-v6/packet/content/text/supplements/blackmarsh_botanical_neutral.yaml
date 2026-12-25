@@ -1,0 +1,43 @@
+schema_version: 1
+id: blackmarsh_botanical
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes concrete details in present tense. Never decides player feelings or promotes rumors to facts. Dynamic statements have explicit backend selection contexts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One orienting detail, then the feature that matters.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmb.glasshouse.neutral
+  kind: narration
+  speaker: narrator
+  text: The small ruined residence stands beside research beds edged with low stone borders. Broken glazing remains by the beds, and a dry stone path runs beside the residence.
+  context: Actor-independent physical base or fallback at the actually admitted loc.bmb.glasshouse, on first entry and every revisit. Valid while encounter.bmb.glasshouse is unresolved, peacefully resolved or combat resolved, including dead, unconscious, departed or absent guardians. It asserts no guardian presence, speech, permission, resolution or passage eligibility. Original state-selected paragraphs retain their exact source guards; this text never selects or changes those states.
+  source: Additive BOTANICAL_AUTHORING_V7.md; complete reviewed BOTANICAL.md glasshouse scene, BOTANICAL_DESIGN.md scene brief, BOTANICAL_CONTRACTS.md G1 identities and outcomes, and canonical blackmarsh_botanical.yaml glasshouse paragraphs. Uses only their ruined residence, research beds, low stone borders, broken glazing and dry stone path. Detailed site is an authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 5eb45ea81c31a9fc5a5168a6328f1642392f3797e342a09b7ac9a4afa0f625eb
+    record: docs/writing/blackmarsh-botanical-neutral.md
+- id: bmb.court.neutral
+  kind: narration
+  speaker: narrator
+  text: 'Beside the ruined cottage, an old test frame stands in the dry court. Its three ground-level controls are marked in order: feed vents, drain shutter, frame release.'
+  context: Actor-independent physical base or fallback at the actually admitted loc.bmb.court, on first entry and every revisit. Valid before and after encounter.bmb.court resolution and at every actual ordered isolation stage, including completed isolation and dead, unconscious, departed or absent guardians. The visible control names and order are original scene information; no control position, root pressure, permission, learned method, inspection, action completion or reward is asserted. Original state-selected paragraphs retain their exact source guards.
+  source: Additive BOTANICAL_AUTHORING_V7.md; complete reviewed BOTANICAL.md cottage/root-court scene, BOTANICAL_DESIGN.md scene brief, BOTANICAL_CONTRACTS.md G1 visible-controls and ordered-work contracts, and canonical blackmarsh_botanical.yaml court paragraphs and marked-control document. Uses only their ruined cottage, dry court, old test frame and visible ground-level feed vents, drain shutter and frame release labels. Detailed site is an authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 8bee655fbad9ab367d850c377cd935ed04481c7901b5865d4ded67ee0c43db0f
+    record: docs/writing/blackmarsh-botanical-neutral.md
+- id: bmb.annex.neutral
+  kind: narration
+  speaker: narrator
+  text: The reserve path ends at an outdoor outlet beside a low retaining wall. From the dry stone approach, the drainage shutter and its guides are visible.
+  context: Actor-independent physical base or fallback only at the actual current loc.bmb.annex after fact.bmb.annex_admitted is true through real acceptance and entry. Valid on admitted first entry and every revisit, before or after encounter.bmb.annex resolution, inspection, repair or report, including dead, unconscious, departed or absent guardians. No guardian, access permission, crooked or repaired shutter, water flow, work completion or reward is asserted. Never disclose this location, route or paragraph before actual annex admission. Original state-selected paragraphs retain their exact source guards.
+  source: Additive BOTANICAL_AUTHORING_V7.md; complete reviewed BOTANICAL.md optional reserve sequence, BOTANICAL_DESIGN.md reserve brief, BOTANICAL_CONTRACTS.md G1 annex admission and intervention stages, and canonical blackmarsh_botanical.yaml annex paragraphs. Uses only their reserve path, outdoor outlet, low retaining wall, dry stone approach, drainage shutter and existing guides. Detailed site is an authored addition to sparse 0814 in supplied Blackmarsh, Robert S. Conley / Bat in the Attic Games (2011), CC BY 4.0; see docs/adventures/blackmarsh/SOURCE_REVIEW.md and repository NOTICE.
+  review:
+    status: approved
+    digest: 6b649895675a74e837556bf2e5e8ebce5e2b008bc00c5d2c7747038e93ea282f
+    record: docs/writing/blackmarsh-botanical-neutral.md

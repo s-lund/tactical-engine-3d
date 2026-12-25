@@ -1,0 +1,2192 @@
+# This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+# Blackmarsh text and cartography: Robert S. Conley, copyright 2011, Bat in the Attic Games; CC BY 4.0. Original opening additions are identified by authored evidence.
+format: "adventure-candidate"
+schema_version: 1
+profile: "authored-district-v1"
+id: "blackmarsh_opening"
+campaign: "blackmarsh"
+package_version: 1
+title:
+  text_id: "bm.title"
+text_catalog: "blackmarsh_opening"
+rules_pdf: "rules/SRD_CC_v5.2.pdf"
+sources:
+  -
+    id: "opening"
+    path: "docs/adventures/blackmarsh/OPENING.md"
+    sha256_lf: "a2cb9c5a6a4aa0e3f3228504aeb93472fa67c2764349b1dfa1e75e75da5e2988"
+  -
+    id: "contracts"
+    path: "docs/adventures/blackmarsh/CONTRACTS.md"
+    sha256_lf: "a16e90465206764ba90fc349a9606a21e83adabe640b2c3f4651606b12a1bad1"
+  -
+    id: "catalog"
+    path: "content/text/blackmarsh_opening.yaml"
+    sha256_lf: "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53"
+entry: "loc.bm.harbor"
+party_size: 4
+entry_level: 1
+reward_review: "CONTRACTS.md#reward-and-rest-review: authored 100 party XP approach resolution plus 1,200 full survey XP = 1,300, or 325 each for the reviewed fresh Fighter/Sorcerer/Cleric/Rogue quartet; full report pays 40 gp. Supplies add 100 party XP and 8 gp, total 1,400 XP/48 gp. Exterior-only partial pays 400 party XP/15 gp; with approach 500 XP/15 gp, with approach and supplies 600 XP/23 gp. Initial refusal or abandonment before observations/approach pays zero. Acceptance, reading, travel, cache discovery and rack clearance award no XP. Existing portable shared-event splitter/remainder and player advancement apply; no level assignment. Paper balance only; runtime and player journey evidence remain pending."
+sites:
+  -
+    id: "site.bm.castle"
+    evidence:
+      -
+        source: "opening"
+        anchor: "#authority-and-additions: locale 0913, lines 220–232"
+        derivation: "extracted"
+      -
+        source: "contracts"
+        anchor: "#identity-and-ownership"
+        derivation: "authored"
+    name:
+      text_id: "bm.name.castle_site"
+    source_key: "0913"
+    map_asset: "art.bm.town"
+  -
+    id: "site.bm.lighthouse"
+    evidence:
+      -
+        source: "opening"
+        anchor: "#authority-and-additions: locale 0712, line 206"
+        derivation: "extracted"
+      -
+        source: "contracts"
+        anchor: "#identity-and-ownership"
+        derivation: "authored"
+    name:
+      text_id: "bm.name.lighthouse_site"
+    source_key: "0712"
+    map_asset: "art.bm.lighthouse.exterior"
+locations:
+  -
+    id: "loc.bm.harbor"
+    evidence:
+      -
+        source: "opening"
+        anchor: "#authority-and-additions: locale 0913, lines 220–232"
+        derivation: "extracted"
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    site: "site.bm.castle"
+    name:
+      text_id: "bm.name.harbor"
+    description:
+      fallback:
+        text_id: "bm.harbor.description"
+      variants: []
+    lighting: "bright"
+    map_layer: "exterior"
+    initially_known: true
+    map_reveal: "on_visit"
+    kindling_fire: false
+    rest: null
+  -
+    id: "loc.bm.temple"
+    evidence:
+      -
+        source: "opening"
+        anchor: "#authority-and-additions: establishment 3, lines 241–242"
+        derivation: "extracted"
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    site: "site.bm.castle"
+    name:
+      text_id: "bm.name.temple"
+    description:
+      fallback:
+        text_id: "bm.temple.description"
+      variants: []
+    lighting: "bright"
+    map_layer: "exterior"
+    initially_known: true
+    map_reveal: "on_visit"
+    kindling_fire: false
+    rest:
+      profile: "existing_srd52_hub_rest"
+      short_rest: true
+      long_rest_gp: 0
+  -
+    id: "loc.bm.inn"
+    evidence:
+      -
+        source: "opening"
+        anchor: "#authority-and-additions: establishment 5, lines 247–248"
+        derivation: "extracted"
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    site: "site.bm.castle"
+    name:
+      text_id: "bm.name.inn"
+    description:
+      fallback:
+        text_id: "bm.inn.description"
+      variants: []
+    lighting: "bright"
+    map_layer: "exterior"
+    initially_known: true
+    map_reveal: "on_visit"
+    kindling_fire: true
+    rest:
+      profile: "existing_srd52_hub_rest"
+      short_rest: true
+      long_rest_gp: 1
+  -
+    id: "loc.bm.landing"
+    evidence:
+      -
+        source: "opening"
+        anchor: "#authority-and-additions: locale 0712, line 206"
+        derivation: "extracted"
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    site: "site.bm.lighthouse"
+    name:
+      text_id: "bm.name.landing"
+    description:
+      fallback:
+        text_id: "bm.landing.description"
+      variants: []
+    lighting: "bright"
+    map_layer: "exterior"
+    initially_known: true
+    map_reveal: "on_visit"
+    kindling_fire: false
+    rest: null
+  -
+    id: "loc.bm.tower"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    site: "site.bm.lighthouse"
+    name:
+      text_id: "bm.name.tower"
+    description:
+      fallback:
+        text_id: "bm.tower.description"
+      variants: []
+    lighting: "bright"
+    map_layer: "interior"
+    initially_known: false
+    map_reveal: "on_visit"
+    kindling_fire: false
+    rest: null
+  -
+    id: "loc.bm.beacon"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    site: "site.bm.lighthouse"
+    name:
+      text_id: "bm.name.beacon"
+    description:
+      fallback:
+        text_id: "bm.beacon.description"
+      variants: []
+    lighting: "bright"
+    map_layer: "interior"
+    initially_known: false
+    map_reveal: "on_visit"
+    kindling_fire: false
+    rest: null
+  -
+    id: "loc.bm.lower"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    site: "site.bm.lighthouse"
+    name:
+      text_id: "bm.name.lower"
+    description:
+      fallback:
+        text_id: "bm.lower.description"
+      variants:
+        -
+          when:
+            op: "flag"
+            flag: "flag.bm.rack_cleared"
+            value: true
+          text:
+            text_id: "bm.lower.cleared"
+    lighting: "dim"
+    map_layer: "interior"
+    initially_known: false
+    map_reveal: "on_visit"
+    kindling_fire: false
+    rest: null
+  -
+    id: "loc.bm.store"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    site: "site.bm.lighthouse"
+    name:
+      text_id: "bm.name.store"
+    description:
+      fallback:
+        text_id: "bm.store.dark"
+      variants:
+        -
+          when:
+            op: "carried_light"
+            active: true
+            minimum_rounds: 0
+          text:
+            text_id: "bm.store.lit"
+    lighting: "dark"
+    map_layer: "interior"
+    initially_known: false
+    map_reveal: "on_visit"
+    kindling_fire: false
+    rest: null
+routes:
+  -
+    id: "route.bm.harbor_temple"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    start: "loc.bm.harbor"
+    end: "loc.bm.temple"
+    outbound_label:
+      text_id: "bm.name.temple"
+    return_label:
+      text_id: "bm.name.harbor"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "always"
+    bidirectional: true
+  -
+    id: "route.bm.harbor_inn"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    start: "loc.bm.harbor"
+    end: "loc.bm.inn"
+    outbound_label:
+      text_id: "bm.name.inn"
+    return_label:
+      text_id: "bm.name.harbor"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "always"
+    bidirectional: true
+  -
+    id: "route.bm.charter"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    start: "loc.bm.harbor"
+    end: "loc.bm.landing"
+    outbound_label:
+      text_id: "bm.choice.outbound"
+    return_label:
+      text_id: "bm.choice.return"
+    kind: "charter"
+    duration_rounds: 7200
+    requires:
+      op: "flag"
+      flag: "flag.bm.charter_unlocked"
+      value: true
+    bidirectional: true
+  -
+    id: "route.bm.landing_tower"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    start: "loc.bm.landing"
+    end: "loc.bm.tower"
+    outbound_label:
+      text_id: "bm.name.tower"
+    return_label:
+      text_id: "bm.name.landing"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "any"
+      conditions:
+        -
+          op: "encounter_status"
+          encounter: "encounter.bm.scavengers"
+          state: "peaceful"
+        -
+          op: "encounter_status"
+          encounter: "encounter.bm.scavengers"
+          state: "combat"
+    bidirectional: true
+  -
+    id: "route.bm.tower_beacon"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    start: "loc.bm.tower"
+    end: "loc.bm.beacon"
+    outbound_label:
+      text_id: "bm.name.beacon"
+    return_label:
+      text_id: "bm.name.tower"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "always"
+    bidirectional: true
+  -
+    id: "route.bm.tower_lower"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    start: "loc.bm.tower"
+    end: "loc.bm.lower"
+    outbound_label:
+      text_id: "bm.name.lower"
+    return_label:
+      text_id: "bm.name.tower"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "always"
+    bidirectional: true
+  -
+    id: "route.bm.lower_store"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    start: "loc.bm.lower"
+    end: "loc.bm.store"
+    outbound_label:
+      text_id: "bm.name.store"
+    return_label:
+      text_id: "bm.name.lower"
+    kind: "local"
+    duration_rounds: 10
+    requires:
+      op: "flag"
+      flag: "flag.bm.rack_cleared"
+      value: true
+    bidirectional: true
+actors:
+  -
+    id: "actor.bm.mara"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#identity-and-ownership"
+        derivation: "authored"
+    name:
+      text_id: "bm.name.mara"
+    location: "loc.bm.temple"
+  -
+    id: "actor.bm.oren"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#identity-and-ownership"
+        derivation: "authored"
+    name:
+      text_id: "bm.name.oren"
+    location: "loc.bm.inn"
+  -
+    id: "actor.bm.tavin"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#identity-and-ownership"
+        derivation: "authored"
+    name:
+      text_id: "bm.name.tavin"
+    location: "loc.bm.landing"
+  -
+    id: "actor.bm.bera"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#identity-and-ownership"
+        derivation: "authored"
+    name:
+      text_id: "bm.name.bera"
+    location: "loc.bm.landing"
+quests:
+  -
+    id: "quest.bm.survey"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    title:
+      text_id: "bm.quest.survey"
+    objective:
+      text_id: "bm.objective.survey"
+    giver: "actor.bm.mara"
+    states:
+      - "offered"
+      - "active"
+      - "full"
+      - "partial"
+      - "refused"
+      - "abandoned"
+    initial: "offered"
+    terminal:
+      - "full"
+      - "partial"
+      - "refused"
+      - "abandoned"
+    required_success:
+      - "full"
+      - "partial"
+  -
+    id: "quest.bm.supplies"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    title:
+      text_id: "bm.quest.supplies"
+    objective:
+      text_id: "bm.objective.supplies"
+    giver: "actor.bm.mara"
+    states:
+      - "unavailable"
+      - "offered"
+      - "active"
+      - "returned"
+      - "declined"
+    initial: "unavailable"
+    terminal:
+      - "returned"
+      - "declined"
+    required_success:
+      - "returned"
+flags:
+  -
+    id: "flag.bm.charter_unlocked"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    initial: false
+  -
+    id: "flag.bm.rack_cleared"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#checks-and-supplies"
+        derivation: "authored"
+    initial: false
+facts:
+  -
+    id: "observation.bm.exterior"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    text:
+      text_id: "bm.observation.exterior"
+  -
+    id: "observation.bm.beacon"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    text:
+      text_id: "bm.observation.beacon"
+  -
+    id: "observation.bm.lower"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    text:
+      text_id: "bm.observation.lower"
+items:
+  -
+    id: "item.bm.repair_bundle"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#checks-and-supplies"
+        derivation: "authored"
+    name:
+      text_id: "bm.name.bundle"
+    weight_lb: 5
+    kind: "quest_bundle"
+    sale_value_gp: 0
+item_sources:
+  -
+    id: "source.bm.supplies"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#checks-and-supplies"
+        derivation: "authored"
+    location: "loc.bm.store"
+    item: "item.bm.repair_bundle"
+    initially_revealed: false
+    quantity: 1
+    transferable: true
+    leave_policy: "return_to_source"
+caches:
+  -
+    id: "cache.bm.workbench"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#checks-and-supplies"
+        derivation: "authored"
+    location: "loc.bm.store"
+    perception_dc: 12
+    policy: "first_lit_inspection_each_living_member_no_retry"
+    gear_pool:
+      - "studded_leather"
+      - "shortbow"
+      - "thieves_tools"
+    selection: "one_missing_usable_or_none_frozen_on_discovery"
+    reward_note: "Original local mundane repair/survey stock; optional capacity-aware gear only, no XP, no money and no quest bundle. Persist initial member attempts and freeze contents on discovery."
+obstacles:
+  -
+    id: "obstacle.bm.rack"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#checks-and-supplies"
+        derivation: "authored"
+    location: "loc.bm.lower"
+    cleared_flag: "flag.bm.rack_cleared"
+    actions:
+      - "action.bm.investigate"
+      - "action.bm.clear"
+encounters:
+  -
+    id: "encounter.bm.scavengers"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#encounter-and-exact-rules-boundary"
+        derivation: "adapted"
+      -
+        source: "opening"
+        anchor: "#2-arrival-at-the-lighthouse"
+        derivation: "authored"
+    location: "loc.bm.landing"
+    width: 15
+    height: 15
+    deployment: "attacking"
+    approach: "S"
+    combatants:
+      -
+        actor: "actor.bm.tavin"
+        creature:
+          kind: "variant"
+          variant: "bandit_shortsword_v1"
+        x: 5
+        y: 4
+        facing: "S"
+        recoverable_gear:
+          - "leather"
+          - "shortsword"
+      -
+        actor: "actor.bm.bera"
+        creature:
+          kind: "variant"
+          variant: "bandit_shortsword_v1"
+        x: 9
+        y: 4
+        facing: "S"
+        recoverable_gear:
+          - "leather"
+          - "shortsword"
+    trigger: "explicit_confirmed_action"
+    salvage: "dead_actors_declared_gear_only"
+    reward_event: "reward.bm.approach"
+    reward_variant: "resolved"
+    recovery: "explicit_precombat_campaign_and_party_checkpoint"
+rewards:
+  -
+    id: "reward.bm.survey"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#reward-and-rest-review"
+        derivation: "authored"
+    policy: "once_per_campaign_instance"
+    quest: "quest.bm.survey"
+    consumes_source: null
+    variants:
+      -
+        id: "full"
+        gp: 40
+        party_xp: 1200
+        quest_status: "full"
+      -
+        id: "partial"
+        gp: 15
+        party_xp: 400
+        quest_status: "partial"
+  -
+    id: "reward.bm.supplies"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#reward-and-rest-review"
+        derivation: "authored"
+    policy: "once_per_campaign_instance"
+    quest: "quest.bm.supplies"
+    consumes_source: "source.bm.supplies"
+    variants:
+      -
+        id: "returned"
+        gp: 8
+        party_xp: 100
+        quest_status: "returned"
+  -
+    id: "reward.bm.approach"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#encounter-and-exact-rules-boundary"
+        derivation: "authored"
+    policy: "once_per_campaign_instance"
+    quest: null
+    consumes_source: null
+    variants:
+      -
+        id: "resolved"
+        gp: 0
+        party_xp: 100
+        quest_status: null
+actions:
+  -
+    id: "action.bm.accept"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bm.choice.accept"
+    requires:
+      op: "quest_status"
+      quest: "quest.bm.survey"
+      states:
+        - "offered"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "transition_quest"
+            quest: "quest.bm.survey"
+            from_states:
+              - "offered"
+            to_state: "active"
+          -
+            op: "set_flag"
+            flag: "flag.bm.charter_unlocked"
+            value: true
+          -
+            op: "transition_quest"
+            quest: "quest.bm.supplies"
+            from_states:
+              - "unavailable"
+            to_state: "offered"
+        messages:
+          -
+            text:
+              text_id: "bm.mara.accepted"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: "actor.bm.mara"
+    confirmation: null
+  -
+    id: "action.bm.refuse"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bm.choice.refuse"
+    requires:
+      op: "quest_status"
+      quest: "quest.bm.survey"
+      states:
+        - "offered"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "transition_quest"
+            quest: "quest.bm.survey"
+            from_states:
+              - "offered"
+            to_state: "refused"
+        messages:
+          -
+            text:
+              text_id: "bm.ending.refused"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.history"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bm.choice.history"
+    requires:
+      op: "always"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages:
+          -
+            text:
+              text_id: "bm.mara.history"
+            when:
+              op: "always"
+    once: false
+    trigger: "player"
+    encounter: null
+    speaker: "actor.bm.mara"
+    confirmation: null
+  -
+    id: "action.bm.supplies_accept"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bm.choice.supplies_accept"
+    requires:
+      op: "quest_status"
+      quest: "quest.bm.supplies"
+      states:
+        - "offered"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "transition_quest"
+            quest: "quest.bm.supplies"
+            from_states:
+              - "offered"
+            to_state: "active"
+        messages: []
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.supplies_decline"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bm.choice.supplies_decline"
+    requires:
+      op: "quest_status"
+      quest: "quest.bm.supplies"
+      states:
+        - "offered"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "transition_quest"
+            quest: "quest.bm.supplies"
+            from_states:
+              - "offered"
+            to_state: "declined"
+        messages: []
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.leave_temple"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bm.choice.leave"
+    requires:
+      op: "always"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages: []
+    once: false
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.leave_inn"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.inn"
+    label:
+      text_id: "bm.choice.leave"
+    requires:
+      op: "always"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages: []
+    once: false
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.leave_landing"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.landing"
+    label:
+      text_id: "bm.choice.leave"
+    requires:
+      op: "always"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages: []
+    once: false
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.full"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bm.choice.full"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bm.survey"
+          states:
+            - "active"
+        -
+          op: "facts"
+          facts:
+            - "observation.bm.exterior"
+            - "observation.bm.beacon"
+            - "observation.bm.lower"
+          minimum: 3
+          maximum: 3
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "transition_quest"
+            quest: "quest.bm.survey"
+            from_states:
+              - "active"
+            to_state: "full"
+          -
+            op: "claim_reward"
+            event: "reward.bm.survey"
+            variant: "full"
+        messages:
+          -
+            text:
+              text_id: "bm.mara.full"
+            when:
+              op: "always"
+          -
+            text:
+              text_id: "bm.ending.full"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: "actor.bm.mara"
+    confirmation: null
+  -
+    id: "action.bm.partial"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bm.choice.partial"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bm.survey"
+          states:
+            - "active"
+        -
+          op: "facts"
+          facts:
+            - "observation.bm.exterior"
+            - "observation.bm.beacon"
+            - "observation.bm.lower"
+          minimum: 1
+          maximum: 2
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "transition_quest"
+            quest: "quest.bm.survey"
+            from_states:
+              - "active"
+            to_state: "partial"
+          -
+            op: "claim_reward"
+            event: "reward.bm.survey"
+            variant: "partial"
+        messages:
+          -
+            text:
+              text_id: "bm.mara.partial"
+            when:
+              op: "always"
+          -
+            text:
+              text_id: "bm.ending.partial"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: "actor.bm.mara"
+    confirmation:
+      text_id: "bm.warning.partial"
+  -
+    id: "action.bm.abandon"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bm.choice.abandon"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bm.survey"
+          states:
+            - "active"
+        -
+          op: "facts"
+          facts:
+            - "observation.bm.exterior"
+            - "observation.bm.beacon"
+            - "observation.bm.lower"
+          minimum: 0
+          maximum: 0
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "transition_quest"
+            quest: "quest.bm.survey"
+            from_states:
+              - "active"
+            to_state: "abandoned"
+        messages:
+          -
+            text:
+              text_id: "bm.mara.abandoned"
+            when:
+              op: "always"
+          -
+            text:
+              text_id: "bm.ending.abandoned"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: "actor.bm.mara"
+    confirmation:
+      text_id: "bm.warning.abandon"
+  -
+    id: "action.bm.deliver"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    label:
+      text_id: "bm.choice.deliver"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bm.supplies"
+          states:
+            - "active"
+        -
+          op: "source_state"
+          source: "source.bm.supplies"
+          state: "carried"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "consume_source"
+            source: "source.bm.supplies"
+          -
+            op: "transition_quest"
+            quest: "quest.bm.supplies"
+            from_states:
+              - "active"
+            to_state: "returned"
+          -
+            op: "claim_reward"
+            event: "reward.bm.supplies"
+            variant: "returned"
+        messages:
+          -
+            text:
+              text_id: "bm.mara.returned"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: "actor.bm.mara"
+    confirmation: null
+  -
+    id: "action.bm.read"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.inn"
+    label:
+      text_id: "bm.choice.read"
+    requires:
+      op: "always"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects: []
+        messages:
+          -
+            text:
+              text_id: "bm.document.survey_note"
+            when:
+              op: "always"
+    once: false
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.exterior"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.landing"
+    label:
+      text_id: "bm.choice.exterior"
+    requires:
+      op: "facts"
+      facts:
+        - "observation.bm.exterior"
+      minimum: 0
+      maximum: 0
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "learn"
+            fact: "observation.bm.exterior"
+        messages:
+          -
+            text:
+              text_id: "bm.observation.exterior"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.beacon"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.beacon"
+    label:
+      text_id: "bm.choice.beacon"
+    requires:
+      op: "facts"
+      facts:
+        - "observation.bm.beacon"
+      minimum: 0
+      maximum: 0
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "learn"
+            fact: "observation.bm.beacon"
+        messages:
+          -
+            text:
+              text_id: "bm.observation.beacon"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.lower"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.lower"
+    label:
+      text_id: "bm.choice.lower"
+    requires:
+      op: "facts"
+      facts:
+        - "observation.bm.lower"
+      minimum: 0
+      maximum: 0
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "learn"
+            fact: "observation.bm.lower"
+        messages:
+          -
+            text:
+              text_id: "bm.observation.lower"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.agree"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#quest-state-transitions-and-transactions"
+        derivation: "authored"
+    location: "loc.bm.landing"
+    label:
+      text_id: "bm.choice.agree"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bm.scavengers"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "resolve_encounter"
+            encounter: "encounter.bm.scavengers"
+            method: "peaceful"
+        messages:
+          -
+            text:
+              text_id: "bm.tavin.agreement"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: "actor.bm.tavin"
+    confirmation: null
+  -
+    id: "action.bm.attack"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#encounter-and-exact-rules-boundary"
+        derivation: "authored"
+    location: "loc.bm.landing"
+    label:
+      text_id: "bm.choice.attack"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bm.scavengers"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "start_encounter"
+            encounter: "encounter.bm.scavengers"
+        messages: []
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation:
+      text_id: "bm.warning.attack"
+  -
+    id: "action.bm.combat_resolved"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#encounter-and-exact-rules-boundary"
+        derivation: "authored"
+    location: "loc.bm.landing"
+    label:
+      text_id: "bm.name.landing"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bm.scavengers"
+      state: "unresolved"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "resolve_encounter"
+            encounter: "encounter.bm.scavengers"
+            method: "combat"
+        messages:
+          -
+            text:
+              text_id: "bm.landing.combat_resolved"
+            when:
+              op: "always"
+    once: true
+    trigger: "combat_resolved"
+    encounter: "encounter.bm.scavengers"
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.investigate"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#checks-and-supplies"
+        derivation: "authored"
+    location: "loc.bm.lower"
+    label:
+      text_id: "bm.choice.investigate"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "flag"
+          flag: "flag.bm.rack_cleared"
+          value: false
+        -
+          op: "attempted"
+          attempt: "attempt.bm.rack"
+          value: false
+    duration_rounds: 10
+    resolution:
+      kind: "skill_check"
+      attempt: "attempt.bm.rack"
+      ability: "intelligence"
+      skill: "investigation"
+      dc: 10
+      policy: "selected_living_hero_once_per_party"
+      success:
+        effects:
+          -
+            op: "set_flag"
+            flag: "flag.bm.rack_cleared"
+            value: true
+        messages:
+          -
+            text:
+              text_id: "bm.obstacle.success"
+            when:
+              op: "always"
+      failure:
+        effects: []
+        messages:
+          -
+            text:
+              text_id: "bm.obstacle.failure"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.clear"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#checks-and-supplies"
+        derivation: "authored"
+    location: "loc.bm.lower"
+    label:
+      text_id: "bm.choice.clear"
+    requires:
+      op: "flag"
+      flag: "flag.bm.rack_cleared"
+      value: false
+    duration_rounds: 100
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "set_flag"
+            flag: "flag.bm.rack_cleared"
+            value: true
+        messages:
+          -
+            text:
+              text_id: "bm.obstacle.manual"
+            when:
+              op: "always"
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.inspect_store"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#checks-and-supplies"
+        derivation: "authored"
+    location: "loc.bm.store"
+    label:
+      text_id: "bm.choice.inspect_store"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          active: true
+          minimum_rounds: 10
+        -
+          op: "source_state"
+          source: "source.bm.supplies"
+          state: "hidden"
+    duration_rounds: 10
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "reveal_source"
+            source: "source.bm.supplies"
+          -
+            op: "inspect_cache"
+            cache: "cache.bm.workbench"
+        messages:
+          -
+            text:
+              text_id: "bm.supplies.found"
+            when:
+              op: "source_state"
+              source: "source.bm.supplies"
+              state: "available"
+          -
+            text:
+              text_id: "bm.cache.found"
+            when:
+              op: "cache_revealed"
+              cache: "cache.bm.workbench"
+              value: true
+    once: true
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+  -
+    id: "action.bm.pickup"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#checks-and-supplies"
+        derivation: "authored"
+    location: "loc.bm.store"
+    label:
+      text_id: "bm.choice.pickup"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "quest_status"
+          quest: "quest.bm.supplies"
+          states:
+            - "active"
+        -
+          op: "source_state"
+          source: "source.bm.supplies"
+          state: "available"
+    duration_rounds: 0
+    resolution:
+      kind: "fixed"
+      result:
+        effects:
+          -
+            op: "take_source"
+            source: "source.bm.supplies"
+        messages: []
+    once: false
+    trigger: "player"
+    encounter: null
+    speaker: null
+    confirmation: null
+scenes:
+  -
+    id: "scene.bm.harbor"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.harbor"
+    requires:
+      op: "always"
+    paragraphs:
+      -
+        text_id: "bm.harbor.description"
+    actions: []
+    speaker: null
+  -
+    id: "scene.bm.temple"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    requires:
+      op: "always"
+    paragraphs:
+      -
+        text_id: "bm.temple.description"
+    actions:
+      - "action.bm.history"
+      - "action.bm.leave_temple"
+    speaker: null
+  -
+    id: "scene.bm.survey_offered"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    requires:
+      op: "quest_status"
+      quest: "quest.bm.survey"
+      states:
+        - "offered"
+    paragraphs:
+      -
+        text_id: "bm.mara.offer"
+    actions:
+      - "action.bm.accept"
+      - "action.bm.refuse"
+    speaker: "actor.bm.mara"
+  -
+    id: "scene.bm.survey_active"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    requires:
+      op: "quest_status"
+      quest: "quest.bm.survey"
+      states:
+        - "active"
+    paragraphs:
+      -
+        text_id: "bm.objective.survey"
+    actions:
+      - "action.bm.full"
+      - "action.bm.partial"
+      - "action.bm.abandon"
+    speaker: null
+  -
+    id: "scene.bm.survey_filed"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    requires:
+      op: "quest_status"
+      quest: "quest.bm.survey"
+      states:
+        - "full"
+        - "partial"
+    paragraphs:
+      -
+        text_id: "bm.mara.repeat"
+    actions: []
+    speaker: "actor.bm.mara"
+  -
+    id: "scene.bm.supplies_offered"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    requires:
+      op: "quest_status"
+      quest: "quest.bm.supplies"
+      states:
+        - "offered"
+    paragraphs:
+      -
+        text_id: "bm.mara.supplies"
+    actions:
+      - "action.bm.supplies_accept"
+      - "action.bm.supplies_decline"
+    speaker: "actor.bm.mara"
+  -
+    id: "scene.bm.supplies_active"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.temple"
+    requires:
+      op: "quest_status"
+      quest: "quest.bm.supplies"
+      states:
+        - "active"
+    paragraphs:
+      -
+        text_id: "bm.objective.supplies"
+    actions:
+      - "action.bm.deliver"
+    speaker: null
+  -
+    id: "scene.bm.inn"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.inn"
+    requires:
+      op: "always"
+    paragraphs:
+      -
+        text_id: "bm.inn.description"
+    actions: []
+    speaker: null
+  -
+    id: "scene.bm.oren"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.inn"
+    requires:
+      op: "always"
+    paragraphs:
+      -
+        text_id: "bm.oren.welcome"
+    actions:
+      - "action.bm.read"
+      - "action.bm.leave_inn"
+    speaker: "actor.bm.oren"
+  -
+    id: "scene.bm.landing"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.landing"
+    requires:
+      op: "always"
+    paragraphs:
+      -
+        text_id: "bm.landing.description"
+    actions:
+      - "action.bm.exterior"
+    speaker: null
+  -
+    id: "scene.bm.tavin"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.landing"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bm.scavengers"
+      state: "unresolved"
+    paragraphs:
+      -
+        text_id: "bm.tavin.first"
+    actions:
+      - "action.bm.agree"
+      - "action.bm.attack"
+      - "action.bm.leave_landing"
+    speaker: "actor.bm.tavin"
+  -
+    id: "scene.bm.landing_peaceful"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.landing"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bm.scavengers"
+      state: "peaceful"
+    paragraphs:
+      -
+        text_id: "bm.landing.peaceful"
+    actions: []
+    speaker: null
+  -
+    id: "scene.bm.landing_combat"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.landing"
+    requires:
+      op: "encounter_status"
+      encounter: "encounter.bm.scavengers"
+      state: "combat"
+    paragraphs:
+      -
+        text_id: "bm.landing.combat_resolved"
+    actions: []
+    speaker: null
+  -
+    id: "scene.bm.tower"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.tower"
+    requires:
+      op: "always"
+    paragraphs:
+      -
+        text_id: "bm.tower.description"
+    actions: []
+    speaker: null
+  -
+    id: "scene.bm.beacon"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.beacon"
+    requires:
+      op: "always"
+    paragraphs:
+      -
+        text_id: "bm.beacon.description"
+    actions:
+      - "action.bm.beacon"
+    speaker: null
+  -
+    id: "scene.bm.lower_uncleared"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.lower"
+    requires:
+      op: "flag"
+      flag: "flag.bm.rack_cleared"
+      value: false
+    paragraphs:
+      -
+        text_id: "bm.lower.description"
+    actions:
+      - "action.bm.lower"
+      - "action.bm.investigate"
+      - "action.bm.clear"
+    speaker: null
+  -
+    id: "scene.bm.rack_preview"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.lower"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "flag"
+          flag: "flag.bm.rack_cleared"
+          value: false
+        -
+          op: "attempted"
+          attempt: "attempt.bm.rack"
+          value: false
+    paragraphs:
+      -
+        text_id: "bm.obstacle.description"
+    actions: []
+    speaker: null
+  -
+    id: "scene.bm.lower_cleared"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.lower"
+    requires:
+      op: "flag"
+      flag: "flag.bm.rack_cleared"
+      value: true
+    paragraphs:
+      -
+        text_id: "bm.lower.cleared"
+    actions:
+      - "action.bm.lower"
+    speaker: null
+  -
+    id: "scene.bm.store_dark"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.store"
+    requires:
+      op: "carried_light"
+      active: false
+      minimum_rounds: 0
+    paragraphs:
+      -
+        text_id: "bm.store.dark"
+    actions: []
+    speaker: null
+  -
+    id: "scene.bm.store_lit"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.store"
+    requires:
+      op: "carried_light"
+      active: true
+      minimum_rounds: 0
+    paragraphs:
+      -
+        text_id: "bm.store.lit"
+    actions:
+      - "action.bm.inspect_store"
+      - "action.bm.pickup"
+    speaker: null
+  -
+    id: "scene.bm.supplies_visible"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.store"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          active: true
+          minimum_rounds: 0
+        -
+          op: "source_state"
+          source: "source.bm.supplies"
+          state: "available"
+    paragraphs:
+      -
+        text_id: "bm.supplies.found"
+    actions: []
+    speaker: null
+  -
+    id: "scene.bm.cache_visible"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#scene-and-text-selection"
+        derivation: "authored"
+    location: "loc.bm.store"
+    requires:
+      op: "all"
+      conditions:
+        -
+          op: "carried_light"
+          active: true
+          minimum_rounds: 0
+        -
+          op: "cache_revealed"
+          cache: "cache.bm.workbench"
+          value: true
+    paragraphs:
+      -
+        text_id: "bm.cache.found"
+    actions: []
+    speaker: null
+documents:
+  -
+    id: "document.bm.survey_note"
+    evidence:
+      -
+        source: "opening"
+        anchor: "#1-harbor-and-commission"
+        derivation: "authored"
+      -
+        source: "catalog"
+        anchor: "assets[id=bm.document.survey_note]"
+        derivation: "authored"
+    location: "loc.bm.inn"
+    text:
+      text_id: "bm.document.survey_note"
+assets:
+  -
+    id: "art.bm.region"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "region_map"
+    status: "pending_visual_review"
+    subjects:
+      - "site.bm.castle"
+      - "site.bm.lighthouse"
+    visibility: "exterior"
+  -
+    id: "art.bm.town"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "town_map"
+    status: "pending_visual_review"
+    subjects:
+      - "site.bm.castle"
+      - "loc.bm.harbor"
+      - "loc.bm.temple"
+      - "loc.bm.inn"
+    visibility: "exterior"
+  -
+    id: "art.bm.lighthouse.exterior"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "site_map"
+    status: "pending_visual_review"
+    subjects:
+      - "site.bm.lighthouse"
+      - "loc.bm.landing"
+    visibility: "exterior"
+  -
+    id: "art.bm.lighthouse.interior"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "site_map"
+    status: "pending_visual_review"
+    subjects:
+      - "loc.bm.tower"
+      - "loc.bm.beacon"
+      - "loc.bm.lower"
+      - "loc.bm.store"
+    visibility: "revealed_interior"
+  -
+    id: "art.bm.portrait.mara"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#identity-and-ownership"
+        derivation: "authored"
+    role: "portrait"
+    status: "pending_visual_review"
+    subjects:
+      - "actor.bm.mara"
+    visibility: "dialogue"
+  -
+    id: "art.bm.portrait.oren"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#identity-and-ownership"
+        derivation: "authored"
+    role: "portrait"
+    status: "pending_visual_review"
+    subjects:
+      - "actor.bm.oren"
+    visibility: "dialogue"
+  -
+    id: "art.bm.portrait.tavin"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#identity-and-ownership"
+        derivation: "authored"
+    role: "portrait"
+    status: "pending_visual_review"
+    subjects:
+      - "actor.bm.tavin"
+    visibility: "dialogue"
+  -
+    id: "art.bm.portrait.bera"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#identity-and-ownership"
+        derivation: "authored"
+    role: "portrait"
+    status: "pending_visual_review"
+    subjects:
+      - "actor.bm.bera"
+    visibility: "dialogue"
+  -
+    id: "art.bm.background.harbor"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "background"
+    status: "pending_visual_review"
+    subjects:
+      - "loc.bm.harbor"
+    visibility: "exterior"
+  -
+    id: "art.bm.background.temple"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "background"
+    status: "pending_visual_review"
+    subjects:
+      - "loc.bm.temple"
+    visibility: "exterior"
+  -
+    id: "art.bm.background.inn"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "background"
+    status: "pending_visual_review"
+    subjects:
+      - "loc.bm.inn"
+    visibility: "exterior"
+  -
+    id: "art.bm.background.landing"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "background"
+    status: "pending_visual_review"
+    subjects:
+      - "loc.bm.landing"
+    visibility: "exterior"
+  -
+    id: "art.bm.background.tower"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "background"
+    status: "pending_visual_review"
+    subjects:
+      - "loc.bm.tower"
+    visibility: "revealed_interior"
+  -
+    id: "art.bm.background.beacon"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "background"
+    status: "pending_visual_review"
+    subjects:
+      - "loc.bm.beacon"
+    visibility: "revealed_interior"
+  -
+    id: "art.bm.background.lower"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "background"
+    status: "pending_visual_review"
+    subjects:
+      - "loc.bm.lower"
+    visibility: "revealed_interior"
+  -
+    id: "art.bm.background.store"
+    evidence:
+      -
+        source: "contracts"
+        anchor: "#location-graph"
+        derivation: "authored"
+    role: "background"
+    status: "pending_visual_review"
+    subjects:
+      - "loc.bm.store"
+    visibility: "revealed_interior"
+

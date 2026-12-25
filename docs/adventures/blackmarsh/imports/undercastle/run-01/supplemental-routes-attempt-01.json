@@ -1,0 +1,61 @@
+{
+  "candidate_sha256_bytes": "ac824bb68728fdd8c39a1ab29717fbd47e3ac20f713a25aa4bdc7f401c226eb0",
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py",
+    "-q",
+    "--tb=short",
+    "--junitxml=C:\\Users\\big10\\projects\\tactical-engine\\tmp\\bm13\\supplemental-routes-01.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "...F..F.                                                                 [100%]\n================================== FAILURES ===================================\n___________________ test_needle_success_then_contents_once ____________________\ndocs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:68: in test_needle_success_then_contents_once\n    routes.rejected(s, lambda: support.act(s, \"action.bmu.pick_lock\", hero=\"shade\"))\nengine-backend\\tests\\test_undercastle_routes.py:32: in rejected\n    before, rng = s.state, s.rng_state()\n                           ^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:171: in rng_state\n    return self._work.rng.getstate()\n           ^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'ScriptedRng' object has no attribute 'getstate'\n_____________ test_full_reward_ledger_uses_candidate_variant_ids ______________\ndocs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:107: in test_full_reward_ledger_uses_candidate_variant_ids\n    expected = {e.reward: e.reward_variant for e in package.ir.encounters}\n                ^^^^^^^^\nengine-backend\\.venv\\Lib\\site-packages\\pydantic\\main.py:1042: in __getattr__\n    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')\nE   AttributeError: 'Encounter' object has no attribute 'reward'\n=========================== short test summary info ===========================\nFAILED docs/adventures/blackmarsh/imports/undercastle/supplemental_routes.py::test_needle_success_then_contents_once\nFAILED docs/adventures/blackmarsh/imports/undercastle/supplemental_routes.py::test_full_reward_ledger_uses_candidate_variant_ids\n2 failed, 6 passed in 17.02s\n",
+  "stderr": "",
+  "cases": [
+    {
+      "name": "test_recommendation_state_and_reread_after_extra_text[full]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_recommendation_state_and_reread_after_extra_text[partial]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_statue_deface_and_warning_after_repeatable_search",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_needle_success_then_contents_once",
+      "status": "failure",
+      "detail": "docs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:68: in test_needle_success_then_contents_once\n    routes.rejected(s, lambda: support.act(s, \"action.bmu.pick_lock\", hero=\"shade\"))\nengine-backend\\tests\\test_undercastle_routes.py:32: in rejected\n    before, rng = s.state, s.rng_state()\n                           ^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:171: in rng_state\n    return self._work.rng.getstate()\n           ^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'ScriptedRng' object has no attribute 'getstate'"
+    },
+    {
+      "name": "test_uncharted_room_remains_chartable_after_settlement[partial]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_uncharted_room_remains_chartable_after_settlement[abandoned]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_full_reward_ledger_uses_candidate_variant_ids",
+      "status": "failure",
+      "detail": "docs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:107: in test_full_reward_ledger_uses_candidate_variant_ids\n    expected = {e.reward: e.reward_variant for e in package.ir.encounters}\n                ^^^^^^^^\nengine-backend\\.venv\\Lib\\site-packages\\pydantic\\main.py:1042: in __getattr__\n    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')\nE   AttributeError: 'Encounter' object has no attribute 'reward'"
+    },
+    {
+      "name": "test_departure_outcomes_after_extra_message",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "passed": 6,
+  "failed": 2,
+  "skipped": 0,
+  "scope": "Test-only registered raw candidate; BM12 assertions via candidate label/location lookup. win() is synthetic settlement; three real seeded fights separately identified. No UI proof."
+}

@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "extractor_version": 1,
+  "tools": {
+    "pypdf": "6.19.0",
+    "striprtf": "0.0.33"
+  },
+  "documents": [
+    {
+      "id": "source.3154a3db583421c9",
+      "path": "Blackmarsh Blank.jpg",
+      "sha256": "f505de888c344b2622d5c5190e2dfdf21ddd63f88804db5f573997ac4aeac39f",
+      "bytes": 1083920,
+      "format": "jpg",
+      "status": "review_required",
+      "text_file": null,
+      "units": [],
+      "issues": [
+        {
+          "code": "visual_source",
+          "detail": "Inspect the original image; no geography or text was extracted.",
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "source.f77f3e85bbaeee6d",
+      "path": "Blackmarsh Map Rev 3.pdf",
+      "sha256": "59aa0ce423654aed5245e097e834d38ef2c2093462c5d489aa6d64334d6bca0b",
+      "bytes": 960792,
+      "format": "pdf",
+      "status": "review_required",
+      "text_file": "extracted/Blackmarsh Map Rev 3.pdf.txt",
+      "units": [
+        {
+          "anchor": "source.f77f3e85bbaeee6d:page:1",
+          "page": 1,
+          "line_start": 2,
+          "line_end": 2,
+          "text_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "characters": 1
+        }
+      ],
+      "issues": [
+        {
+          "code": "reader_warning",
+          "detail": "Xref table not zero-indexed. ID numbers for objects will be corrected.",
+          "page": null
+        },
+        {
+          "code": "layout_review",
+          "detail": "Inspect source layout, tables and graphics; plain text extraction does not certify their coverage.",
+          "page": null
+        },
+        {
+          "code": "no_text",
+          "detail": "No text extracted; may be blank or image-only. Visual inspection required; no automatic OCR performed.",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "source.d3eef4d8df96b0ed",
+      "path": "Blackmarsh Rev 5.pdf",
+      "sha256": "3f2357220a489eca27d08b2cf3ed9a3940355b7864aeec5ddca8104b8f37c89d",
+      "bytes": 3609740,
+      "format": "pdf",
+      "status": "review_required",
+      "text_file": "extracted/Blackmarsh Rev 5.pdf.txt",
+      "units": [
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:1",
+          "page": 1,
+          "line_start": 2,
+          "line_end": 20,
+          "text_sha256": "7c3de7dceb810e46b2e39cf499323b6786205ea63f884aa66604d774aab5b8f5",
+          "characters": 669
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:2",
+          "page": 2,
+          "line_start": 22,
+          "line_end": 69,
+          "text_sha256": "90206f668067d65e09dc7aae89227278624719d6032b23197b9caebcd71d62de",
+          "characters": 3300
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:3",
+          "page": 3,
+          "line_start": 71,
+          "line_end": 99,
+          "text_sha256": "a1fbaedf1eaa6572090b056b114dd23d3aa3e5f90b36be1de9fcaf835a02e381",
+          "characters": 2001
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:4",
+          "page": 4,
+          "line_start": 101,
+          "line_end": 147,
+          "text_sha256": "27032f0ae627f3953ac0b24a3145e018746b7374ee282863bb817c2c61235050",
+          "characters": 3171
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:5",
+          "page": 5,
+          "line_start": 149,
+          "line_end": 182,
+          "text_sha256": "29c836dc9e6638780412d06e98db318cc11b42e3b47c62485b5888bc7d20b599",
+          "characters": 2378
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:6",
+          "page": 6,
+          "line_start": 184,
+          "line_end": 230,
+          "text_sha256": "d10af388d1cda24c6733bd4ce4d161bd629ca6e86e47e0ba49b307904e417ee5",
+          "characters": 2936
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:7",
+          "page": 7,
+          "line_start": 232,
+          "line_end": 261,
+          "text_sha256": "23c2339c04b9d1ee2a82b20a63d091131b1436859e665ef991fffdcb239c488a",
+          "characters": 1900
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:8",
+          "page": 8,
+          "line_start": 263,
+          "line_end": 306,
+          "text_sha256": "1b4ec7d1e9fd5f67a9a6cd20b22589f13ffc5086fef14abf6f9d2f3b5f2888a6",
+          "characters": 2611
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:9",
+          "page": 9,
+          "line_start": 308,
+          "line_end": 358,
+          "text_sha256": "3ca2ea12d80f9c47d41344569e50aa9b967946d4aa5b15a72a7574e3a170f85b",
+          "characters": 2896
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:10",
+          "page": 10,
+          "line_start": 360,
+          "line_end": 404,
+          "text_sha256": "8b5a21ac23dbf4d790939c55653c64113b124db646e3b70e015d6edd2442b108",
+          "characters": 3194
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:11",
+          "page": 11,
+          "line_start": 406,
+          "line_end": 450,
+          "text_sha256": "3fab3da7f3f2507fdde8b7cd00d4a4d8e3a7bed4ff4df2c8921385482d64f6ee",
+          "characters": 3085
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:12",
+          "page": 12,
+          "line_start": 452,
+          "line_end": 483,
+          "text_sha256": "6a5dfb4b94bbffbccd81d18bbf8ad9da9e268cb50c7bc9df337395263e6ce413",
+          "characters": 2119
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:13",
+          "page": 13,
+          "line_start": 485,
+          "line_end": 513,
+          "text_sha256": "5d79b8177d98536811add56bc2c84a108b5e990afc957526eca78648c0839ee9",
+          "characters": 2056
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:14",
+          "page": 14,
+          "line_start": 515,
+          "line_end": 515,
+          "text_sha256": "c83d8ef2407aff4fd886f9c831ee96772ebe6333e585b68f98ff7d9de6930f1c",
+          "characters": 5
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:15",
+          "page": 15,
+          "line_start": 517,
+          "line_end": 559,
+          "text_sha256": "11ffd993c1f684a4011dcf98dd74b202f0e384ddc7529009fa4c13499b7dec64",
+          "characters": 2713
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:16",
+          "page": 16,
+          "line_start": 561,
+          "line_end": 599,
+          "text_sha256": "e1ae3dc92def0fc7f2664fcf2b32e76a6bac3e43b6f86893a8eab1ecd81e8b35",
+          "characters": 2675
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:17",
+          "page": 17,
+          "line_start": 601,
+          "line_end": 645,
+          "text_sha256": "981e3675a0e246023971d4a1cfde81c3415fee0adada48d0f711c3bef6184878",
+          "characters": 2572
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:18",
+          "page": 18,
+          "line_start": 647,
+          "line_end": 688,
+          "text_sha256": "11e9c47c5369de3e016bc525d34e4eb049f02301a154097e8d544ea4cb14a510",
+          "characters": 2962
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:19",
+          "page": 19,
+          "line_start": 690,
+          "line_end": 731,
+          "text_sha256": "7ec5ac5a5922dd3c477b8047be6c5dbe9b27673df8403924de9d8fff3dce6fc0",
+          "characters": 2582
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:20",
+          "page": 20,
+          "line_start": 733,
+          "line_end": 760,
+          "text_sha256": "c15f160c309a67f413435558ee6dbe6c4a2a2396a9ae8f1882e98e0b7e8d2a3f",
+          "characters": 1914
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:21",
+          "page": 21,
+          "line_start": 762,
+          "line_end": 802,
+          "text_sha256": "a54fec91aa4d859cfb5ec4f3338fb63f165241077d7ac234c3141b70f8a88b41",
+          "characters": 2862
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:22",
+          "page": 22,
+          "line_start": 804,
+          "line_end": 848,
+          "text_sha256": "0f78e13d9243247863149e6174d93b6f4db574672de231cc1e283583ac9a25bc",
+          "characters": 2925
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:23",
+          "page": 23,
+          "line_start": 850,
+          "line_end": 882,
+          "text_sha256": "2ba25ce3f4b6460d1559ec8c8a0b651ed4c78bae626dfcf924ca3d0e8ac85dd1",
+          "characters": 2200
+        },
+        {
+          "anchor": "source.d3eef4d8df96b0ed:page:24",
+          "page": 24,
+          "line_start": 884,
+          "line_end": 954,
+          "text_sha256": "eb9e900b5bda513734fb59371c0f55c092d15e41b26d80a49c616091ed7ccbde",
+          "characters": 7251
+        }
+      ],
+      "issues": [
+        {
+          "code": "reader_warning",
+          "detail": "Xref table not zero-indexed. ID numbers for objects will be corrected.",
+          "page": null
+        },
+        {
+          "code": "layout_review",
+          "detail": "Inspect source layout, tables and graphics; plain text extraction does not certify their coverage.",
+          "page": null
+        },
+        {
+          "code": "sparse_text",
+          "detail": "Only a small amount of text was extracted; a page number does not account for map or image content.",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "id": "source.993c463d141762f9",
+      "path": "Blackmarsh_Southland_Combined_Rev_1.jpg",
+      "sha256": "860a6f220ab011655b6d07510111ce044bd4e766b6df2473e8d16b668bfe290d",
+      "bytes": 5400320,
+      "format": "jpg",
+      "status": "review_required",
+      "text_file": null,
+      "units": [],
+      "issues": [
+        {
+          "code": "visual_source",
+          "detail": "Inspect the original image; no geography or text was extracted.",
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "source.24bd2a7a43effdf7",
+      "path": "Blackmarsh_Ver_11.rtf",
+      "sha256": "852316ea8141f6f935ea3fba168fcffb3d544ee7b229874a3afb9c3e84274d5b",
+      "bytes": 384885,
+      "format": "rtf",
+      "status": "review_required",
+      "text_file": "extracted/Blackmarsh_Ver_11.rtf.txt",
+      "units": [
+        {
+          "anchor": "source.24bd2a7a43effdf7:text",
+          "page": null,
+          "line_start": 1,
+          "line_end": 571,
+          "text_sha256": "567e280d29131e3dd3d0dd6d4f3ccbebc55d1ee86e908da8524e9aaf751bcc0a",
+          "characters": 76447
+        }
+      ],
+      "issues": [
+        {
+          "code": "layout_review",
+          "detail": "Inspect source layout, tables and graphics; plain text extraction does not certify their coverage.",
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "source.9edda64b76a29373",
+      "path": "Castle Blackmarsh Blank.jpg",
+      "sha256": "ced828af0c79679b7b5947b9bc117a9fcedf9d2b3916d6ae9fb3eede0fb58cbd",
+      "bytes": 451835,
+      "format": "jpg",
+      "status": "review_required",
+      "text_file": null,
+      "units": [],
+      "issues": [
+        {
+          "code": "visual_source",
+          "detail": "Inspect the original image; no geography or text was extracted.",
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "source.dec24e0441ff9485",
+      "path": "Castle Blackmarsh Rev 1.pdf",
+      "sha256": "99c94898db109ed69d59675233616607e40609b89e55c11a5855c7d0134de208",
+      "bytes": 714234,
+      "format": "pdf",
+      "status": "review_required",
+      "text_file": "extracted/Castle Blackmarsh Rev 1.pdf.txt",
+      "units": [
+        {
+          "anchor": "source.dec24e0441ff9485:page:1",
+          "page": 1,
+          "line_start": 2,
+          "line_end": 2,
+          "text_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "characters": 1
+        }
+      ],
+      "issues": [
+        {
+          "code": "reader_warning",
+          "detail": "Xref table not zero-indexed. ID numbers for objects will be corrected.",
+          "page": null
+        },
+        {
+          "code": "layout_review",
+          "detail": "Inspect source layout, tables and graphics; plain text extraction does not certify their coverage.",
+          "page": null
+        },
+        {
+          "code": "no_text",
+          "detail": "No text extracted; may be blank or image-only. Visual inspection required; no automatic OCR performed.",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "source.f2e7ad65b86f0afe",
+      "path": "combined_map_notes.txt",
+      "sha256": "1c7f22e98e5ee25286f0b97db93578b7d80711bd287440a1559fb932e85ce00f",
+      "bytes": 1770,
+      "format": "txt",
+      "status": "text_extracted",
+      "text_file": "extracted/combined_map_notes.txt.txt",
+      "units": [
+        {
+          "anchor": "source.f2e7ad65b86f0afe:text",
+          "page": null,
+          "line_start": 1,
+          "line_end": 21,
+          "text_sha256": "115764654ff19bf1decdda924bf79df74521b9fb6be9e9122270d89c1eccb46e",
+          "characters": 1751
+        }
+      ],
+      "issues": []
+    }
+  ]
+}

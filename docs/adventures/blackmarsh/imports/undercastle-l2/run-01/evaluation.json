@@ -1,0 +1,66 @@
+{
+  "run": 1,
+  "reviewer": "Claude Opus 5.5 primary agent (same model as the generator; separate context). Not an independent model.",
+  "reviewed_at": "2026-10-01T17:53:36.077713+00:00",
+  "candidate_sha256_lf": "d9e9144c0a7ee32a72e8abd8fd591f540df14556dce0d3fef4f8a3cbeee0c6e0",
+  "generation_report_sha256_lf": "1822ca8f3798d30523cedd875862f46c40e8e15e21aef4cb19946b34f4bc82aa",
+  "mapping_sha256_lf": "678ba04a7a291319b3c68490001fd70266b00c52bfda8368814f91a4efdbaacd",
+  "verdict": "not_accepted",
+  "gate": {
+    "cli_validation_and_composition": {
+      "exit_code": 1,
+      "result": "fail",
+      "error": "Candidate validation failed:\n$.locations[0].initially_known: interior requires visit discovery in this profile"
+    },
+    "routes": {
+      "passed": 0,
+      "failed": 45,
+      "cause": "every check stops when loading the candidate, with the same validator error"
+    },
+    "fights": {
+      "passed": 0,
+      "failed": 6,
+      "cause": "same load error"
+    },
+    "negative_probes": {
+      "status": "baseline_invalid_not_isolated",
+      "isolated": 0,
+      "of": 20,
+      "cause": "baseline invalid, so no rejection is isolated"
+    },
+    "primary_semantic_review": "one blocking defect (below); otherwise source-faithful within the format"
+  },
+  "blocking_defect": {
+    "path": "$.locations[0].initially_known",
+    "value": true,
+    "rule": "candidate_validation.py (v1, inherited through v5): an interior location must be discovered on visit",
+    "generator_reason": "generation-report.md, Assumptions 6: the contract says the public lower-works map shows the broken stair only, so the descent was declared known.",
+    "classification": "Packet gap plus a contract/validator tension, not careless authoring. The rule is stated in none of the fifteen packet files: the v5 schema shows only `default: false`, and no format document or guide mentions it. The contract's disclosure sentence reads naturally as 'the descent is known from the start'; in the engine the public map is a BM22 presentation binding, not `initially_known`. The BM20 fixture, written by the evaluator who knew the rule, used false.",
+    "diagnostic": "run-91 (not an import): this one field set to false, nothing else changed. It validates and composes, passes 45/45 route and 6/6 fight checks, and all 20 probes are isolated rejections. Retained only to show the defect is single; not gate evidence."
+  },
+  "mapping": {
+    "inventory_missing": [],
+    "fixed_value_mismatches": [],
+    "edges": "7/7 single routes, 10 rounds, contract gates",
+    "cases_linked": 33
+  },
+  "review_notes": [
+    "Identity, sources (three inputs, exact LF digests) and extends @3 (site, gate with transitive site.bm.castle, chapel, Ilvaren, chart full/partial, observation.bmu.chapel) match the contracts and the @3 surface.",
+    "Offer: ask_seal requires level-one chart full or partial, the chapel charted and the new chart unavailable ($.actions[0].requires). Accept sets fact.bmu2.admitted and activates the chart; warning_novice is a result message before accepted when party_level_below 3 (contract order; no refusal).",
+    "Imported description $.imported_descriptions[0] reads only fact.bmu2.admitted; the chapel route requires it.",
+    "Rooms: guarded/cleared descriptions by encounter state whatever the light; archive, ring and workroom lit/dark; the ring shows bound only while unresolved and lit.",
+    "Encounters: positions, facing S, 15x15, attacking/S, exact srd_refs, gear (skeletons shortbow and shortsword, Wight studded_leather, others none), cistern noise_locations [archive], one combat reward variant each with the SRD XP.",
+    "Darts $.traps[0]: Poisoned Darts, route_ends, DC 13 Dexterity, 1d3 x 1d6 Poison, no damage on a success, rearm_until/3 with the exhausted message, tiers holes/plate at 15, wedge (one iron spike, plate) and plug (no item, holes), warning on plate, own adaptation string. Direct actions at both ends (v5), not mirrors. Hall-side actions also require the hall resolved, which the hall route already requires: no behavioural change.",
+    "Wedge and plug also require trap_armed, so neither is offered after three firings. Harmless (an inert trap needs no disarm) and consistent with the catalog label context.",
+    "Containers: SRD Lock DC 15, light, take_action, no-roll force; the coffer's noise starts the cistern; the chest is silent. The contents line is both a result message and a scene paragraph, so it can appear twice right after opening (presentation note for BM22, reported by the generator).",
+    "Documents: two pickup actions per item (the first takes the source and moves the request unavailable -> active atomically; the second requires active), the pattern stated in the v5 document. Notes need the ring resolved. Deliveries consume the source, transition and claim; the reward events' quest/consumes_source fields are declarative links (no double transition in the diagnostic checks).",
+    "Reports: full 7/7, partial 1-6 (confirmed), abandon 0 (confirmed, no reward event, allowed by guide 5); the rubble line only with the workroom charted; ask_lower after settlement; deliveries in their own scene while either request is active.",
+    "Rest: hall Short Rest only, requiring the hall resolved; no other level-two rest.",
+    "Castellan: a greeting with a dedicated initially false flag on the speaker scene. It fires on the first conversation (the BM20 consumer), so 'first arrival' depends on the UI opening that conversation: a BM22/BM23 presentation check, also reported by the generator.",
+    "Withdraw and leave are zero-time dismiss navigation; physical retreat is ordinary travel (the known BM13/BM15 presentation requirement). The ring's withdraw also requires light; with no light the room offers no actions at all, so nothing is lost.",
+    "No invented prose, prices or statistics: every text ID is from the level-two catalog (all 107 used) or the owner's imported names; creature statistics come from srd_ref only; no accept_defeat (relies on @3's campaign scope, as the v5 document says).",
+    "Forbidden inferences: none found. No living or returned Atacyl, helmet, readable document, bargaining, extra creature, Long Rest below ground or level cap."
+  ],
+  "reported_unrepresentable": "generation-report.md lists 15 items; all are engine, presentation or runtime properties already owned by BM20 consumers or BM22/BM23 (creature adaptations, drain persistence, arena behaviour, one-click withdrawal, journal visibility, concession scope, checkpoint and noise preview, map disclosure, chain proofs, device rules, warning timing, greeting trigger, level-one wording, persistence and balance, plug time).",
+  "runtime_proven": false
+}

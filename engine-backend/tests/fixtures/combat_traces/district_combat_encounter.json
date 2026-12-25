@@ -1,0 +1,2563 @@
+{
+  "initial_rng_sha256": "425bac70ab1869c14189a5622d15c49743f3355621338fde35a243e39daff656",
+  "initial_state": {
+    "active_side": "player",
+    "active_unit_id": null,
+    "combat_over": false,
+    "deployment_pending": true,
+    "discovered_tile_count": 225,
+    "initiative_order": [],
+    "initiative_ties": [],
+    "pending_decision": null,
+    "playback": null,
+    "playback_epoch": null,
+    "queue_length": 0,
+    "round_number": 0,
+    "selected_unit_id": null,
+    "targeting": {
+      "area_aim_count": 0,
+      "attackable_units": [],
+      "combat_actions": [],
+      "reachable_tiles": []
+    },
+    "units": [
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "player",
+        "dead": false,
+        "extra_action": false,
+        "facing": "N",
+        "feature_uses": {
+          "heroic_inspiration": 1,
+          "second_wind": 2,
+          "w7_stealth_disadv": 1
+        },
+        "flight_altitude_feet": 0,
+        "hp": 11,
+        "hp_max": 11,
+        "id": "hero-0",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          6,
+          12,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "player",
+        "dead": false,
+        "extra_action": false,
+        "facing": "N",
+        "feature_uses": {
+          "heroic_inspiration": 1,
+          "second_wind": 2,
+          "w7_stealth_disadv": 1
+        },
+        "flight_altitude_feet": 0,
+        "hp": 11,
+        "hp_max": 11,
+        "id": "hero-1",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          7,
+          12,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "ai",
+        "dead": false,
+        "extra_action": false,
+        "facing": "S",
+        "feature_uses": {},
+        "flight_altitude_feet": 0,
+        "hp": 11,
+        "hp_max": 11,
+        "id": "scavenger_a",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          5,
+          4,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      },
+      {
+        "action_available": true,
+        "bonus_available": true,
+        "concentrating_ability": "",
+        "concentration_rounds_left": 0,
+        "concentration_target_ids": [],
+        "conditions": [],
+        "controller": "ai",
+        "dead": false,
+        "extra_action": false,
+        "facing": "S",
+        "feature_uses": {},
+        "flight_altitude_feet": 0,
+        "hp": 11,
+        "hp_max": 11,
+        "id": "scavenger_b",
+        "movement_max": 6.0,
+        "movement_mode": "ground",
+        "movement_remaining": 6.0,
+        "pact_slots": 0,
+        "position": [
+          9,
+          4,
+          0
+        ],
+        "reaction_available": true,
+        "spell_slots": {},
+        "status_sources": [],
+        "temp_hp": 0
+      }
+    ],
+    "visible_tile_count": 225
+  },
+  "mechanics": [
+    "deployment"
+  ],
+  "mode": "district",
+  "scenario_id": "district_combat_encounter",
+  "schema_version": 1,
+  "seed": 505,
+  "steps": [
+    {
+      "action": {
+        "type": "confirm_deployment"
+      },
+      "error": null,
+      "index": 0,
+      "log_delta": [
+        {
+          "actor": "Test label.",
+          "attack_name": null,
+          "damage": null,
+          "kind": "end_turn",
+          "target": null,
+          "text": "Round 1: Test label. takes a turn."
+        }
+      ],
+      "rng_sha256": "276b8420754bfab069c6fc7b1281b45fc2ecadcbd5defef2db8e797c593a6cf3",
+      "state": {
+        "active_side": "enemy",
+        "active_unit_id": "scavenger_a",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 225,
+        "initiative_order": [
+          "scavenger_a",
+          "scavenger_b",
+          "hero-1",
+          "hero-0"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "altitudes_feet": [],
+          "cancellable": false,
+          "id": 1,
+          "kind": "move",
+          "path": [
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              10
+            ]
+          ],
+          "unit_id": "scavenger_a"
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": null,
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-0",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              6,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              7,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              4,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              4,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 225
+      }
+    },
+    {
+      "action": {
+        "type": "settle_move"
+      },
+      "error": null,
+      "index": 1,
+      "log_delta": [
+        {
+          "actor": "Test label.",
+          "attack_name": null,
+          "damage": null,
+          "kind": "end_turn",
+          "target": null,
+          "text": "Round 1: Test label. takes a turn."
+        }
+      ],
+      "rng_sha256": "276b8420754bfab069c6fc7b1281b45fc2ecadcbd5defef2db8e797c593a6cf3",
+      "state": {
+        "active_side": "enemy",
+        "active_unit_id": "scavenger_b",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 225,
+        "initiative_order": [
+          "scavenger_a",
+          "scavenger_b",
+          "hero-1",
+          "hero-0"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "altitudes_feet": [],
+          "cancellable": false,
+          "id": 2,
+          "kind": "move",
+          "path": [
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "unit_id": "scavenger_b"
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": null,
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-0",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              6,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              7,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              10,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              4,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 225
+      }
+    },
+    {
+      "action": {
+        "type": "settle_move"
+      },
+      "error": null,
+      "index": 2,
+      "log_delta": [
+        {
+          "actor": "Hero 1",
+          "attack_name": null,
+          "damage": null,
+          "kind": "end_turn",
+          "target": null,
+          "text": "Round 1: Hero 1 takes a turn."
+        }
+      ],
+      "rng_sha256": "276b8420754bfab069c6fc7b1281b45fc2ecadcbd5defef2db8e797c593a6cf3",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero-1",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 225,
+        "initiative_order": [
+          "scavenger_a",
+          "scavenger_b",
+          "hero-1",
+          "hero-0"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": "hero-1",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "greatsword",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "second_wind",
+              "reason": "You are already at full Hit Points."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              3,
+              14
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              4,
+              13
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              5,
+              13
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              6,
+              14
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              7,
+              14
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              12,
+              11
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              12
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-0",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              6,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              7,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              10,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              10,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 225
+      }
+    },
+    {
+      "action": {
+        "type": "select",
+        "unit_id": "hero-1"
+      },
+      "error": null,
+      "index": 3,
+      "log_delta": [],
+      "rng_sha256": "276b8420754bfab069c6fc7b1281b45fc2ecadcbd5defef2db8e797c593a6cf3",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero-1",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 225,
+        "initiative_order": [
+          "scavenger_a",
+          "scavenger_b",
+          "hero-1",
+          "hero-0"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": "hero-1",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "greatsword",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "second_wind",
+              "reason": "You are already at full Hit Points."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              3,
+              14
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              4,
+              13
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              5,
+              13
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              6,
+              14
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              7,
+              14
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              12,
+              11
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              12
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-0",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              6,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              7,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              10,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              10,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 225
+      }
+    },
+    {
+      "action": {
+        "target": {
+          "x": 7,
+          "y": 6
+        },
+        "type": "move",
+        "unit_id": "hero-1"
+      },
+      "error": null,
+      "index": 4,
+      "log_delta": [],
+      "rng_sha256": "276b8420754bfab069c6fc7b1281b45fc2ecadcbd5defef2db8e797c593a6cf3",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero-1",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 225,
+        "initiative_order": [
+          "scavenger_a",
+          "scavenger_b",
+          "hero-1",
+          "hero-0"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": {
+          "altitudes_feet": [],
+          "cancellable": true,
+          "id": 3,
+          "kind": "move",
+          "path": [
+            [
+              7,
+              12
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              6
+            ]
+          ],
+          "unit_id": "hero-1"
+        },
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": "hero-1",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "greatsword",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "second_wind",
+              "reason": "You are already at full Hit Points."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-0",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              6,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              7,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              10,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              10,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 225
+      }
+    },
+    {
+      "action": {
+        "type": "settle_move"
+      },
+      "error": null,
+      "index": 5,
+      "log_delta": [],
+      "rng_sha256": "276b8420754bfab069c6fc7b1281b45fc2ecadcbd5defef2db8e797c593a6cf3",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero-1",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 225,
+        "initiative_order": [
+          "scavenger_a",
+          "scavenger_b",
+          "hero-1",
+          "hero-0"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": "hero-1",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "greatsword",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "second_wind",
+              "reason": "You are already at full Hit Points."
+            }
+          ],
+          "reachable_tiles": []
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-0",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              6,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              7,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              10,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              10,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 225
+      }
+    },
+    {
+      "action": {
+        "type": "end_turn"
+      },
+      "error": null,
+      "index": 6,
+      "log_delta": [
+        {
+          "actor": "Hero 0",
+          "attack_name": null,
+          "damage": null,
+          "kind": "end_turn",
+          "target": null,
+          "text": "Round 1: Hero 0 takes a turn."
+        }
+      ],
+      "rng_sha256": "276b8420754bfab069c6fc7b1281b45fc2ecadcbd5defef2db8e797c593a6cf3",
+      "state": {
+        "active_side": "player",
+        "active_unit_id": "hero-0",
+        "combat_over": false,
+        "deployment_pending": false,
+        "discovered_tile_count": 225,
+        "initiative_order": [
+          "scavenger_a",
+          "scavenger_b",
+          "hero-1",
+          "hero-0"
+        ],
+        "initiative_ties": [],
+        "pending_decision": null,
+        "playback": null,
+        "playback_epoch": null,
+        "queue_length": 0,
+        "round_number": 1,
+        "selected_unit_id": "hero-0",
+        "targeting": {
+          "area_aim_count": 0,
+          "attackable_units": [],
+          "combat_actions": [
+            {
+              "enabled": true,
+              "id": "greatsword",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dash",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "dodge",
+              "reason": null
+            },
+            {
+              "enabled": true,
+              "id": "disengage",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "hide",
+              "reason": "An enemy can see you."
+            },
+            {
+              "enabled": true,
+              "id": "search",
+              "reason": null
+            },
+            {
+              "enabled": false,
+              "id": "second_wind",
+              "reason": "You are already at full Hit Points."
+            }
+          ],
+          "reachable_tiles": [
+            [
+              0,
+              12
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              1,
+              13
+            ],
+            [
+              1,
+              14
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              3,
+              14
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              4,
+              13
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              5,
+              13
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              6,
+              14
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              7,
+              14
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              12
+            ]
+          ]
+        },
+        "units": [
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-0",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 6.0,
+            "pact_slots": 0,
+            "position": [
+              6,
+              12,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "player",
+            "dead": false,
+            "extra_action": false,
+            "facing": "N",
+            "feature_uses": {
+              "heroic_inspiration": 1,
+              "second_wind": 2,
+              "w7_stealth_disadv": 1
+            },
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "hero-1",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              7,
+              6,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_a",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              5,
+              10,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          },
+          {
+            "action_available": true,
+            "bonus_available": true,
+            "concentrating_ability": "",
+            "concentration_rounds_left": 0,
+            "concentration_target_ids": [],
+            "conditions": [],
+            "controller": "ai",
+            "dead": false,
+            "extra_action": false,
+            "facing": "S",
+            "feature_uses": {},
+            "flight_altitude_feet": 0,
+            "hp": 11,
+            "hp_max": 11,
+            "id": "scavenger_b",
+            "movement_max": 6.0,
+            "movement_mode": "ground",
+            "movement_remaining": 0.0,
+            "pact_slots": 0,
+            "position": [
+              9,
+              10,
+              0
+            ],
+            "reaction_available": true,
+            "spell_slots": {},
+            "status_sources": [],
+            "temp_hp": 0
+          }
+        ],
+        "visible_tile_count": 225
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "format": "candidate7-reviewed-trace-coordinate-release",
+  "version": 3,
+  "reviewer": "/root",
+  "original_inventory_sha256_lf": "5b3ad967daac2e04f5da1da04eaa051fc97302fd5eca03fb3ba06a6479e7ca81",
+  "supersedes": "docs/adventure-candidates/v7-invariants-runtime-traces-v2.json",
+  "supersedes_sha256_lf": "3d3b49781fec444f9e57e5642c730eccd6fcdf66bd8d88ba879b6f8e09316f12",
+  "scope": "Only the identical transitive import-proof expression moves two lines after typed measured declaration imports and pre-dump checking. Prior inventory, releases, source pins, predicate, AST expression and nearest condition remain unchanged.",
+  "changes": [
+    {
+      "row_index": 5,
+      "before": {
+        "path": "engine-backend/adventure/composition_current.py",
+        "function": "v5_import_issues",
+        "line": 104,
+        "expression": "issues.append(f\"{path}.extends<{extension.package}>.locations: {row.id} names site \"",
+        "ast_expression": "issues.append(f'{path}.extends<{extension.package}>.locations: {row.id} names site {row.site}, neither imported here nor by the dependency')",
+        "nearest_condition": "row.site not in extension.sites and row.site not in transitive"
+      },
+      "after": {
+        "path": "engine-backend/adventure/composition_current.py",
+        "function": "v5_import_issues",
+        "line": 106,
+        "expression": "issues.append(f\"{path}.extends<{extension.package}>.locations: {row.id} names site \"",
+        "ast_expression": "issues.append(f'{path}.extends<{extension.package}>.locations: {row.id} names site {row.site}, neither imported here nor by the dependency')",
+        "nearest_condition": "row.site not in extension.sites and row.site not in transitive"
+      }
+    }
+  ]
+}

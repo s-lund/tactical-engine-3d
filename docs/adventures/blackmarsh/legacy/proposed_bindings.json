@@ -1,0 +1,74 @@
+{
+  "quest_visibility": {
+    "quest.bml.conclave": {
+      "op": "quest_status",
+      "quest": "quest.bml.conclave",
+      "states": ["offered", "active", "partial", "full", "abandoned"]
+    },
+    "quest.bml.coven": {
+      "op": "quest_status",
+      "quest": "quest.bml.coven",
+      "states": ["met", "allied", "hostile_resolved"]
+    },
+    "quest.bml.ledger": {
+      "op": "quest_status",
+      "quest": "quest.bml.ledger",
+      "states": ["active", "delivered"]
+    },
+    "quest.bml.orders": {
+      "op": "quest_status",
+      "quest": "quest.bml.orders",
+      "states": ["active", "delivered"]
+    }
+  },
+  "objectives": {
+    "quest.bml.conclave": [
+      {
+        "id": "bluff_overlook",
+        "text": {"text_id": "bml.name.bluff_overlook"},
+        "done": {"op": "facts", "facts": ["observation.bml.bluff_overlook"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "gatehouse",
+        "text": {"text_id": "bml.name.gatehouse"},
+        "done": {"op": "facts", "facts": ["observation.bml.gatehouse"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "scriptorium",
+        "text": {"text_id": "bml.name.scriptorium"},
+        "done": {"op": "facts", "facts": ["observation.bml.scriptorium"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "barracks",
+        "text": {"text_id": "bml.name.barracks"},
+        "done": {"op": "facts", "facts": ["observation.bml.barracks"], "minimum": 1, "maximum": 1}
+      },
+      {
+        "id": "sanctum",
+        "text": {"text_id": "bml.name.sanctum"},
+        "done": {"op": "encounter_status", "encounter": "encounter.bml.darkheart", "state": "combat"}
+      }
+    ],
+    "quest.bml.coven": [
+      {
+        "id": "coven_shrine",
+        "text": {"text_id": "bml.name.coven_shrine"},
+        "done": {"op": "quest_status", "quest": "quest.bml.coven", "states": ["allied", "hostile_resolved"]}
+      }
+    ],
+    "quest.bml.ledger": [
+      {
+        "id": "ledger_delivered",
+        "text": {"text_id": "bml.name.scriptorium"},
+        "done": {"op": "quest_status", "quest": "quest.bml.ledger", "states": ["delivered"]}
+      }
+    ],
+    "quest.bml.orders": [
+      {
+        "id": "orders_delivered",
+        "text": {"text_id": "bml.name.sanctum"},
+        "done": {"op": "quest_status", "quest": "quest.bml.orders", "states": ["delivered"]}
+      }
+    ]
+  }
+}

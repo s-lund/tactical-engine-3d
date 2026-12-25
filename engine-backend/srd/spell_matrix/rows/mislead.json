@@ -1,0 +1,59 @@
+{
+ "id": "mislead",
+ "status": "implemented",
+ "owner": "TKT-88",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l4_l6:mislead",
+    "registry:c5_l4_l6:mislead_move"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.mislead:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "mislead",
+  "asset": "assets/sprites/abilities/icons/mislead.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Concentration-bound 1-hour (600-round) illusory double + separate invisibility tracked on the single backend world clock and persisted in equipment_state across WorldSnapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_mislead_selection.py::test_bard_selects_mislead_at_ninth_level_and_casts",
+   "tests/test_c5_mislead.py::test_remote_sight_and_hearing_are_lost_with_concentration",
+   "tests/test_mislead_world.py::test_mislead_scout_uses_real_exit_and_world_clock",
+   "tests/test_mislead_world.py::test_mislead_arena_exit_never_revives_ended_effects",
+   "tests/test_c5_mislead.py::test_live_cast_creation_intangible_movement_and_remote_senses",
+   "tests/test_c5_mislead.py::test_breaking_invisibility_keeps_double_and_ending_concentration_removes_it",
+   "tests/test_c5_mislead.py::test_world_session_single_clock_reload_carry_and_atomic_rejection",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_combat_cast_costs_one_slot_and_survives_the_fight_and_reload",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads"
+  ],
+  "reload": "tests/test_c5_mislead.py::test_world_session_single_clock_reload_carry_and_atomic_rejection",
+  "playwright": "docs/visual/l5-spells/mislead_prompt.png and mislead.png (in combat); mislead_exploration_prompt.png and mislead_exploration.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "precedent",
+  "topics": [
+   "world_travel"
+  ],
+  "source": "docs/c5-l4-l6-spell-adaptations.md, A1 (remote observation)",
+  "note": "The party can scout with one exploration double. Each Magic action crosses one open local exit from the double and reveals the authored room description. Arena entry places the double at the caster. Arena exit discards grid coordinates."
+ },
+ "known_deviations": []
+}

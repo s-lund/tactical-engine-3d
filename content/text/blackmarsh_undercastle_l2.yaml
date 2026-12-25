@@ -1,0 +1,1258 @@
+schema_version: 1
+id: blackmarsh_undercastle_l2
+source_locale: en
+speakers:
+- id: actor.bmu.ilvaren
+  role: character
+  characterization: Warden Ilvaren Sael, a Greywood elf, keeps the inner gate of Blackmarsh Castle. Responsible
+    for who goes below; values accurate records over bravado. Knows the castle's old plans and history,
+    not what lives on the uncharted level.
+  voice:
+    register: Formal, measured and courteous.
+    cadence: States the rule first, then the reason; few words, no flattery.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmu2.thale
+  role: character
+  characterization: Castellan Voryn Thale commanded Atacyl's guard on the lower works and swore the Oathbinder's
+    oath to hold them. Now a wight. Keeps his post and believes the oath binds him until the one who bound
+    him releases it. Never says whether Atacyl lives, has returned or ever came back here.
+  voice:
+    register: Dry, clipped, old-fashioned military formality.
+    cadence: Name, oath, order. Asks nothing and offers nothing.
+    accents: {}
+    pronunciation: {}
+- id: narrator
+  role: narrator
+  characterization: Observes concrete details in present tense. Never decides player feelings or promotes
+    rumors to facts. Dynamic statements have explicit backend selection contexts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One orienting detail, then the feature that matters.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmu2.chapel.unsealed
+  kind: narration
+  text: Candles still burn along the altar steps. Behind the altar, the ward-stone lies broken in three
+    pieces, and a narrow stair turns down into the dark. Two elven sentries stand beside it under a hooded
+    lamp. The loyalists' crawlway stays blocked.
+  context: Chapel while fact.bmu2.admitted holds, on every visit. Replaces the level-one after_departed
+    and after_combat descriptions, which call the ward-stone unbroken; true for both loyalist outcomes
+    (the crawlway is blocked either way). Exit to the broken stair.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 8c930852e63dad1d6f66bac107457b1e82b73f5ff268098a92a8b7efd78db7df
+- id: bmu2.descent.description
+  kind: narration
+  text: Narrow steps turn down through the broken seal, worn hollow in the middle. The sentries' lamp
+    lights the first few turns. At the bottom, a pair of doors stands open on a long, dark room.
+  context: Broken stair, every visit. Dim from the sentries' lamp; charting needs no carried light; no
+    rest.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: eb0efaa7f45925d2113185a3177dd491990312fb61adec65f5b197b0bdda0aaa
+- id: bmu2.hall.guarded
+  kind: narration
+  text: Stone tablets line both walls of a long hall, each cut with rows of names. Six skeletons stand
+    at the benches beneath them, and four zombies wait by the inner doors. Nothing in the hall moves.
+  context: Hall of oaths while encounter.bmu2.hall is unresolved, whatever the light (level-one pens rule).
+    Counts match bmu2.warning.attack_hall. Offers attack/withdraw only. The guards do not move unless
+    the party crosses the hall.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 9da43e697c5629c4a62b9812a3a0ce7c81f89175781863264d1268ebafa0f757
+- id: bmu2.hall.cleared
+  kind: narration
+  text: Stone tablets line both walls, each cut with rows of names in different hands. The guards lie
+    where they fell. The inner doors take heavy bars from this side, and three passages lead on.
+  context: Hall of oaths after the encounter is resolved, every later visit. The barred doors explain
+    the Short Rest allowed here. The three passages are to the archive, the binding room and the cistern.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: ad82a84becf73c364c432bd3fd131c29ff644797e0f11ae657b3e69e184c81f2
+- id: bmu2.archive.dark
+  kind: narration
+  text: Dry air and a smell of mould come through the doorway. Without a light, nothing inside can be
+    made out.
+  context: Archive without active carried light. Reveals neither the ledger, the coffer nor the shelves.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 0d43590e6aa9735fbd0793a22fbc8fea33256a4dba030311e580c9ae1f7931ed
+- id: bmu2.archive.lit
+  kind: narration
+  text: Shelves of books have rotted into grey lumps along three walls. A reading stand faces the door,
+    and a small iron coffer is chained to the wall beside it.
+  context: Archive with light, every visit. Ledger presence and coffer state are separate engine-selected
+    lines; do not describe the coffer as open or closed here.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 45e3f3b188e6964c3f5fd71fc5beeae8d96fa36d42273354bac1673afe3868cd
+- id: bmu2.ring.dark
+  kind: narration
+  text: The air beyond the doorway is colder than the hall. Without a light, nothing inside can be seen.
+  context: Binding room without active carried light, whatever the encounter state. No attack choice is
+    offered in the dark. Reveals neither the ring, the specters nor the notes.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 5984e3fb79a1f274cbce0f644988b56755adca0d6c5be2d6f751d25d71d4f519
+- id: bmu2.ring.bound
+  kind: narration
+  text: A ring of silver is set into the floor of a bare room, scored with small marks all the way round.
+    Inside it, three grey shapes drift above the stone. They turn toward the light but do not cross the
+    silver.
+  context: Binding room with light while encounter.bmu2.ring is unresolved, including after the chart
+    is settled. The specters cannot leave the ring. Offers chart (from the threshold), attack (confirmed)
+    and leave.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 9df52cdcd2e0cbdbf3414c02bcf4e39954dac8bbf038e776ac126be2fa367665
+- id: bmu2.ring.cleared
+  kind: narration
+  text: A ring of silver is set into the floor, scored with small marks and scuffed through in one place.
+    Nothing moves in the room.
+  context: Binding room with light after the encounter is resolved, every later visit.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 9f7964e751f01a256f7eaf7189fb16516a836c74c9a44e2af9bf814aba0e692b
+- id: bmu2.cistern.guarded
+  kind: narration
+  text: A low vault covers a cistern of black water, knee-deep. At its edge, three gaunt figures are pulling
+    at something half-sunk in the shallows, and two bloated corpses stand in the water behind them. A
+    doorway opens on the far side.
+  context: Cistern while encounter.bmu2.cistern is unresolved, whatever the light. Counts match bmu2.warning.attack_cistern.
+    The occupants do not follow the party out. The water has no rules effect.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: f5b8dc3c4b48a02a876c8b2de5657b4c21f121b635244948c95e23ca3b941c01
+- id: bmu2.cistern.cleared
+  kind: narration
+  text: A low vault covers a cistern of black water, knee-deep. Nothing moves in it now. On the far side,
+    a doorway opens above the waterline.
+  context: Cistern after the encounter is resolved (here or in the archive after forcing the coffer),
+    every later visit.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 6c42d0b8c3e2693302c949de1c84b241a83156e172d60dafe53a925744a9981e
+- id: bmu2.castellan.guarded
+  kind: narration
+  text: A high-backed chair stands against the far wall of a narrow hall. Before it stands a tall figure
+    in studded leather, dead but upright, with a sword at its hip and a bow across its back. Two ghouls
+    crouch by the chair; four zombies line the walls. Behind the chair is a closed door.
+  context: Castellan's hall while encounter.bmu2.castellan is unresolved, whatever the light, every visit.
+    On the first arrival it is followed by bmu2.thale.challenge. Counts match bmu2.warning.attack_castellan.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: bc49e80a9576145fdd43899b3bb41d3f8b1a158e469217b59a72f97c14dd8c96
+- id: bmu2.castellan.cleared
+  kind: narration
+  text: A high-backed chair stands against the far wall. Castellan Voryn Thale lies in front of it with
+    the ghouls and zombies he kept. The door behind the chair stands open.
+  context: 'Castellan''s hall after the encounter is resolved, every later visit. The name is known: his
+    challenge always plays on the first arrival, before any fight can start.'
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: aa387cf655d2d8bc0702fdb45e7578ad332b5bac69ebbb4d79682cf25c201cc7
+- id: bmu2.workroom.dark
+  kind: narration
+  text: The doorway opens on a smell of rust and old lamp oil. Without a light, nothing inside can be
+    seen.
+  context: Workroom without active carried light. Reveals neither the table, the chest nor the blocked
+    stair.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: b0ef12136755007ff598ca55290b305c0fe36f6a6c9a0fa53e2189040c4c5c4f
+- id: bmu2.workroom.lit
+  kind: narration
+  text: A long stone table fills the middle of the room, its top cut with channels that run down to a
+    drain. Iron rings are set into its sides. An iron-bound chest stands against one wall. At the back,
+    a stair leads down into packed rubble.
+  context: Workroom with light, every visit. Chest state is a separate engine-selected line. The rubble-filled
+    stair cannot be entered or cleared in this chapter.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 2e36eb1b0aeee02b369954c321b3244b871440971bb6bd7983384b0d8a2e0a1a
+- id: bmu2.ilvaren.offer
+  kind: dialogue
+  text: That seal is ours, set when the rangers took the castle. You have seen who wants it open. Better
+    we open it ourselves, and you go first. Our one page of the old plans shows seven chambers below it.
+    A hundred and twenty gold to chart all seven, forty for part. Atacyl's writing still comes to me,
+    forty a piece.
+  context: 'Gate, after bmu2.choice.ask_seal: level-one chart full or partial and the chapel charted.
+    States both rewards and the writing rule before commitment. She knows the chamber count from the plans,
+    not what is in them. The elves set the seal a century ago; she has not been below it.'
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 543ed32081f57860ca20a274c0aa3fb19ecb2c1d2f9373e6777f22b3ab270069
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Offer the second commission and its terms.
+    emotion: neutral
+    intensity: moderate
+    direction: Terms in order; the seal is the news, the payment is routine.
+    addressee: The party.
+- id: bmu2.ilvaren.warning_novice
+  kind: dialogue
+  text: Some of you are new to work this deep. Whatever is under that seal has had a century to itself.
+    Go down if you choose, but come back up before you have to be carried.
+  context: Shown before bmu2.ilvaren.accepted when any living hero is below level 3. Advice only; no refusal.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: bfb4b88ef16916e9f22199c99f72ce5c68d24154edec5eb4bb2dda33a4038f7d
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Warn heroes who are below the level's intended strength.
+    emotion: concerned
+    intensity: moderate
+    direction: Plain and serious; she respects the choice but wants it made knowingly.
+    addressee: The party.
+- id: bmu2.ilvaren.accepted
+  kind: dialogue
+  text: Then it is done. The seal will be broken by the time you reach the chapel, and my sentries will
+    hold the top of the stair. Bring me the chart, and anything he wrote.
+  context: On accepting the second commission. Admission set; the edge opens at once. 'He' is Atacyl,
+    named in her offer just before. The writing requests themselves start on pickup.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 309fbea7d32699ab5b0bda5dae5aca9e707f000996f249f9b4cf1e58c4705cb8
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Grant access and restate what she wants back.
+    emotion: neutral
+    intensity: restrained
+    direction: Brief and decisive; the order has already been given.
+    addressee: The party.
+- id: bmu2.ilvaren.full
+  kind: dialogue
+  text: All seven chambers, and what was in them. Now we know what we have been guarding all these years.
+    A hundred and twenty gold, as agreed.
+  context: Full chart settlement of the lower works only, after payment.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: ffa600ceeade412eb98bf174548af498369fce748ac14b614f80bfc008259e0b
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Accept the full chart and pay.
+    emotion: satisfied
+    intensity: restrained
+    direction: Understated respect; relief underneath.
+    addressee: The party.
+- id: bmu2.ilvaren.partial
+  kind: dialogue
+  text: Part of the level is better than none of it. Forty gold, as agreed. The stair stays open to you,
+    but this commission is closed.
+  context: Partial chart settlement of the lower works only, after payment. Revisits stay allowed.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: f794c71ea8baeac0f7c985a58ea1f2501e168fce79da5e928f532b539a1c81f7
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Accept a partial chart and close the commission.
+    emotion: neutral
+    intensity: restrained
+    direction: Fair and final.
+    addressee: The party.
+- id: bmu2.ilvaren.abandoned
+  kind: dialogue
+  text: Then the commission is ended. The seal stays broken, and my sentries will keep the chapel.
+  context: Abandon with zero observations only. The descent stays open; no refusal.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: bad50e009379f42862f281450e1b2aa007e61a3bf8fd39074de657abda87a427
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Close the commission without blame.
+    emotion: neutral
+    intensity: restrained
+    direction: Matter-of-fact.
+    addressee: The party.
+- id: bmu2.ilvaren.rubble
+  kind: dialogue
+  text: A stair filled on purpose. Someone wanted that way shut more than they wanted it hidden. I will
+    not open it without more hands than I have, and a better reason.
+  context: Added after the full or partial settlement line when observation.bmu2.workroom is recorded.
+    Names no one as the builder; the stair is a future boundary.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 5ed159d4bf0278afa8851eef16d989af4cc28f2fcd3b5ef4b132ee4ed0af1050
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Take in the blocked stair and decline to open it.
+    emotion: grave
+    intensity: moderate
+    direction: Thinking aloud, then deciding.
+    addressee: The party.
+- id: bmu2.ilvaren.ledger
+  kind: dialogue
+  text: 'His cipher again, but these columns are plain: dates, and a count against each. The counts rise
+    every year of his rule. I can guess what was counted. Forty gold, as I said.'
+  context: On delivering the ledger, after payment. Independent of the chart and of the notes. Reads only
+    the plain numerals, never the cipher; her guess stays unspoken.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: e34a019366de7b6e168adaac947479286f72917a6a7d066bfc31b8ca95773462
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Receive the ledger, pay, and share the one thing she can read.
+    emotion: troubled
+    intensity: moderate
+    direction: Level voice; the pause before the guess does the work.
+    addressee: The party.
+- id: bmu2.ilvaren.notes
+  kind: dialogue
+  text: A body laid in a ring, and then the same body drawn standing. He was studying how the dead are
+    raised. Forty gold, as I said. The temple should see these before anyone else does.
+  context: On delivering the binding notes, after payment. Independent of the chart and of the ledger.
+    Her reading of the drawings is her judgement, not a statement of how Atacyl was later raised or by
+    whom.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 919a7fd6b10013d410d293771869114a51ff22385cfcf986b8b020a99fb10e44
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Receive the notes, pay, and name what they show.
+    emotion: grave
+    intensity: moderate
+    direction: Quiet; she chooses each word.
+    addressee: The party.
+- id: bmu2.ilvaren.repeat
+  kind: dialogue
+  text: Your commission below the chapel is settled. The stair is still open to you, and my sentries still
+    hold it.
+  context: Gate conversations after the lower works chart is full, partial or abandoned, via bmu2.choice.ask_lower.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 241c00e4d8e75b6076ae6951e4b6aa86e78ea8f16ad44eff052f89f2e36aba2f
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: Acknowledge a settled commission.
+    emotion: neutral
+    intensity: restrained
+    direction: Courteous; nothing new to offer.
+    addressee: The party.
+- id: bmu2.thale.challenge
+  kind: dialogue
+  text: I am Voryn Thale, castellan of these works. I swore the Oathbinder's oath, and it holds until
+    he releases me. You have no leave to be here. Go back up.
+  context: 'Castellan''s hall, first arrival only (greeting, once), after bmu2.castellan.guarded. Choices:
+    attack (confirmed) or withdraw. His belief about the oath is not a claim that Atacyl lives.'
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: a9133d9762751f292d748502d89b57ba2cc682126f142183af4a14c60b7e024f
+  speaker: actor.bmu2.thale
+  delivery:
+    intention: Identify himself and order the intruders out.
+    emotion: cold
+    intensity: moderate
+    direction: Flat, formal and unhurried; a sentry's challenge, not a threat.
+    addressee: The party.
+- id: bmu2.warning.attack_hall
+  kind: message
+  text: Attack the guards in the hall of oaths? Six skeletons and four zombies will fight. You can still
+    go back up the stair instead.
+  context: Confirmation before encounter.bmu2.hall. Counts match bmu2.hall.guarded.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: b2d58166a0249eb7c2d00a5141bd29608e5789a1faf6af64b480282dcb56cfae
+- id: bmu2.warning.attack_cistern
+  kind: message
+  text: Attack the ghouls in the cistern? Three ghouls and two zombies will fight. You can still leave
+    the room instead.
+  context: Confirmation before encounter.bmu2.cistern. Counts match bmu2.cistern.guarded.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 2b2b5c892447cf91b17f7350ac0e6ecbf9d4c078f90bd599d3d9fba9bb102f00
+- id: bmu2.warning.attack_ring
+  kind: message
+  text: Step into the silver ring? That breaks it, and the three specters inside will fight. Their touch
+    lowers your Hit Point maximum until a Long Rest. You can still leave them bound.
+  context: Confirmation before encounter.bmu2.ring, lit binding room only. States the SRD Life Drain consequence
+    because it outlasts the fight.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 5c40392c4bac1279c645e6d38fa96abcadb4b912cb6d0dbfeb7ece15f1879dac
+- id: bmu2.warning.attack_castellan
+  kind: message
+  text: Attack Castellan Voryn Thale? He fights with two ghouls and four zombies, and his touch can lower
+    your Hit Point maximum until a Long Rest. You can still withdraw instead.
+  context: Confirmation before encounter.bmu2.castellan. Counts match bmu2.castellan.guarded.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: c07f083ab0fd6c8886f22f57815e7342145cbf93011ab713867d9dc4140939a2
+- id: bmu2.warning.darts_cross
+  kind: message
+  text: The pressure plate in this passage is still armed. Crossing will set off the darts.
+  context: Shown, with a crossing confirmation, only while trap.bmu2.darts has its plate found and is
+    armed, in either direction.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 2741c9c735d6021e555773d0a3c5105d8f6e1835d196bfd32204415eb3f72b74
+- id: bmu2.warning.force_coffer
+  kind: message
+  text: Forcing the coffer open takes ten minutes and makes a lot of noise. Something else on this level
+    will hear it and come.
+  context: Shown before forcing only while encounter.bmu2.cistern is unresolved; confirmation starts that
+    fight in the archive. Does not name the cistern or its occupants, which the party may not have seen.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 5752ce68ed67e0c6b137ef8ad1237dcfb31337b61e002f3bd0e54dc21701b19e
+- id: bmu2.warning.partial
+  kind: message
+  text: File a partial chart of the lower works? The warden pays forty gold, and the commission cannot
+    be reopened or paid again.
+  context: Confirmation for the partial report, one to six observations.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: f97b47a2f65be0121b8c9cf1df1f327d069696ba9d8cb48744af5d302ba31d9c
+- id: bmu2.warning.abandon
+  kind: message
+  text: Abandon the commission below the chapel? Nothing is paid, and it cannot be taken up again.
+  context: Confirmation for abandoning with zero observations.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: fd0d45e37d238d3c280de458950b5f7e8b28d019d687450aac09c36868920861
+- id: bmu2.search.nothing
+  kind: message
+  text: Nothing in the walls or the floor of the passage looks out of place.
+  context: Dart passage search, either end, best Perception below 15.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 48b57cb785cb259445461781f6dedcfb86364d4d4ece17183fd55b02c79d068f
+- id: bmu2.search.found
+  kind: message
+  text: Tiny holes are hidden among the carvings on both walls, and one flagstone in the middle is cut
+    apart from its neighbours by a hairline gap all the way round.
+  context: 'Dart passage search, either end, best Perception 15 or higher: holes and plate found together.'
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 8180c3b8dee798479ce7dd9858fa88e70736b0e02587c828777bf295387ef056
+- id: bmu2.darts.fire
+  kind: message
+  text: Darts hiss out of the carved walls from both sides.
+  context: Crossing the passage while trap.bmu2.darts is armed, in either direction. The engine reports
+    saves and damage separately.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 8dc233b37c320aa144d4f0f4f9b6ca29a28fa3fa930e6a6d5bdaa08068569f74
+- id: bmu2.darts.empty
+  kind: message
+  text: The last darts rattle out, and the holes in the walls fall silent. The tubes are empty.
+  context: After bmu2.darts.fire on the third firing only; the trap is inert from then on.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 99e3c0558d6f49ff9908234d277d062a737530a541575a142ffa703ee14e31bf
+- id: bmu2.darts.wedged
+  kind: message
+  text: An iron spike is driven under the raised flagstone. It no longer gives under weight.
+  context: After wedging the plate, from either end. The trap is disarmed.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 7d5f33b1b889a47a7f89763ca1485b4b533c28223249b2738665c5e2528a7c6c
+- id: bmu2.darts.plugged
+  kind: message
+  text: Every hole in both walls is packed with cloth and grit. Nothing will come out of them now.
+  context: After plugging the holes (10 minutes), from either end. The trap is disarmed.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: d6cde46f99420f3283ba8dc11cb32d02330e537525e838b6fd96c8a4b71372b6
+- id: bmu2.coffer.picked
+  kind: message
+  text: The lock turns, and the coffer's lid swings up.
+  context: Coffer lock picked. Contents are collected separately.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 25991e2f98c328cde21f38639f568e4ca8e677244d47ff9c750c85f170309f99
+- id: bmu2.coffer.pick_failed
+  kind: message
+  text: The coffer's lock holds.
+  context: Coffer pick failed; retry allowed.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: ef22d139107f8b427779340e9f9f5bfa140b33c6789904d9faf4733b967151e9
+- id: bmu2.coffer.forced
+  kind: message
+  text: After ten minutes of levering and hammering, the coffer's hasp tears loose.
+  context: Coffer forced open. If the cistern fight was unresolved, the fight starts after this line.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 84fc508df40bc079d9fd3769bbe53ce1b3d6309fe87f8f8975bb76195864356a
+- id: bmu2.coffer.contents
+  kind: message
+  text: 'Inside lie ninety gold pieces and a stoppered vial of red liquid: a Potion of Healing.'
+  context: Coffer open with light, contents not yet collected.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: ab198033575fd6105c9f90defe08ce475f34628609bb784058d73070f6332974
+- id: bmu2.chest.picked
+  kind: message
+  text: The lock turns, and the chest's lid lifts.
+  context: Chest lock picked. Contents are collected separately.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 6bbadf9138a0d9d4f1c6a6fcb72a099dcd2013e20aa9fe17f2ccdd1eb357bb8b
+- id: bmu2.chest.pick_failed
+  kind: message
+  text: The chest's lock holds.
+  context: Chest pick failed; retry allowed.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: f29ea6664e5626f114c7781743aa13bd81df7c7f9633105a16ab93f4bc762760
+- id: bmu2.chest.forced
+  kind: message
+  text: After ten minutes of prying, the chest's lid bends back from its hinges.
+  context: Chest forced open; no noise consequence.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: dac7a2af40e2987906d80db161126b5f93f3acd65ee968f7171c1c18505e93c7
+- id: bmu2.chest.contents
+  kind: message
+  text: 'Inside lie a hundred and sixty gold pieces and two stoppered vials of red liquid: Potions of
+    Healing.'
+  context: Chest open with light, contents not yet collected.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: d0c6cf295ddb48ff8dbef91d531715fc0ee34368c10f8eadf67e5e7aeeb513b3
+- id: bmu2.ledger.found
+  kind: message
+  text: A ledger bound in black leather lies open on the reading stand. Most of it is written in a close
+    cipher none of you can read, but some columns are plain numbers. It is the only book here still whole.
+  context: Archive with light while the ledger is on the stand. Does not assume the party found level
+    one's papers, and does not name Atacyl as the author.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 24846bd5d6a917075bc120ae75ca215f5e45dd2823a857d6fff7d876213c5e4b
+- id: bmu2.notes.found
+  kind: message
+  text: 'A bundle of leaves lies at the center of the ring. The top sheet is a drawing: a figure laid
+    out inside a circle, with notes in cipher crowded around it.'
+  context: Binding room with light while the notes are in the ring, before or after the fight. Taking
+    them needs the specters destroyed. The second drawing is described only by the warden on delivery.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 2ccfcc66db74699cfc56fd8580cdb5c30b4cc3fbd3e7ae1b7d876c39badc1870
+- id: bmu2.observation.descent
+  kind: message
+  text: 'Charted: the broken stair below the chapel, lit from above by the sentries'' lamp.'
+  context: After charting the descent.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 2679dd4d2efa7a3c0fcb8a5a7e6c56c5b8d7536bf9710755954064bad35b6201
+- id: bmu2.observation.hall
+  kind: message
+  text: 'Charted: the hall of oaths. Its guards are destroyed, and its doors can be barred for a rest.'
+  context: After charting the hall; requires the encounter resolved.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 1e4bc0bf791879f50ec5d911f89f29dbdfd52bb7fa593f30798d07620c7d0d73
+- id: bmu2.observation.archive
+  kind: message
+  text: 'Charted: the archive, its chained coffer and the dart passage from the hall.'
+  context: After charting the archive, whatever the trap state.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 035d45dc821ae28b9e56232daaed3f7b5ce7ca382d8b0933f5021b5a0958e165
+- id: bmu2.observation.ring
+  kind: message
+  text: 'Charted: the binding room and the silver ring set into its floor.'
+  context: After charting the binding room, with or without the specters destroyed.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: b5a7c2be8ae35004a382023c281f59d714dafede6e3dbfb0a7537579f85b80e1
+- id: bmu2.observation.cistern
+  kind: message
+  text: 'Charted: the cistern. Its water stands knee-deep, and a doorway leads on.'
+  context: After charting the cistern; requires the encounter resolved.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 0d73f8605a5bb9a090ee5bc5012ffbd35ad58e4ede50208cf7444ed0c2fea74b
+- id: bmu2.observation.castellan
+  kind: message
+  text: 'Charted: the castellan''s hall, where Voryn Thale kept his post.'
+  context: After charting the castellan's hall; requires the encounter resolved.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 863719d79eb9330f108b3426b9c3f0bc3dadb57cb2f5868f9c6b3b46a5c87aa6
+- id: bmu2.observation.workroom
+  kind: message
+  text: 'Charted: the workroom, and the rubble-filled stair at its back.'
+  context: After charting the workroom.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 80df68e444c8767b2509c66ea6c6b1e878f3dd0d3555e51df4493ee646db1b27
+- id: bmu2.ending.full
+  kind: ending
+  text: The lower works beneath Blackmarsh Castle are charted, all seven chambers, and the warden's ledger
+    now holds what the old plans could not show. The chart commission is closed. At the back of the workroom,
+    the rubble-filled stair still leads down.
+  context: Full chart settlement only. Not the campaign ending; each writing request keeps its own terms.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: c37058cda4a9b615d5a0e370dc1da83685e39295db50f7ae47b036a8a5b6e5a7
+- id: bmu2.ending.partial
+  kind: ending
+  text: Part of the lower works is charted. The warden has paid for what you saw; the rest stays unrecorded
+    under this commission. The stair behind the chapel remains open to you.
+  context: Partial chart settlement only.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 4c10fabc7a173c3f32b7e843241b47a3a19d63524a8d4444bb342de83ac6e9a9
+- id: bmu2.ending.abandoned
+  kind: ending
+  text: The commission ends without a chart. The seal behind the chapel stays broken, and the elves keep
+    watch over a stair no one has mapped.
+  context: Abandon with zero observations only.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: a61a275d489746b37e23a01f2285805c402d909dc7378bf3cdf77ec244417410
+- id: bmu2.name.lower_site
+  kind: label
+  text: The lower works
+  context: Site name for site.bmu2.lower (map title).
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 83f88ac77bc475d72ab3f2d765c3194900c1ec50559bd2f7ed44ac9e76a8c793
+- id: bmu2.name.descent
+  kind: label
+  text: Broken stair
+  context: loc.bmu2.descent; also the chapel exit label.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 25b5a5309157908f533d4751804682f7d547168e109d3be4b6837bdff1511e89
+- id: bmu2.name.hall
+  kind: label
+  text: Hall of oaths
+  context: loc.bmu2.hall.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 072d3c2d92e8b2c4d37ae9719ff77a8df6509ff4c52afa15fac3f0c59e5451ea
+- id: bmu2.name.archive
+  kind: label
+  text: Archive
+  context: loc.bmu2.archive.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 5905be80b4c87e627bc3350d3c3f2057c951476b2ba81492bd41cb5eac3b6489
+- id: bmu2.name.ring
+  kind: label
+  text: Binding room
+  context: loc.bmu2.ring.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: a2fe2397b2bebda6fa1f21976006219ffc60ea5a127b3c6eccd858352d4764e1
+- id: bmu2.name.cistern
+  kind: label
+  text: Cistern
+  context: loc.bmu2.cistern.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 7535ae8b0314cc1eafc464d61b96e16a44001414f23d745ee42ea268565022dc
+- id: bmu2.name.castellan
+  kind: label
+  text: Castellan's hall
+  context: loc.bmu2.castellan.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: c2333fdf7a88ce92fea70370de039e9ccbedece7ea60946fec42d9c73433fecb
+- id: bmu2.name.workroom
+  kind: label
+  text: Workroom
+  context: loc.bmu2.workroom.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: c62dc25a82e22bed5ce98b40ac24f0e1c95aaaee900317152d53fb5897e2647a
+- id: bmu2.name.thale
+  kind: label
+  text: Castellan Voryn Thale
+  context: actor.bmu2.thale display name (combat and dialogue).
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: bad31cb43eb18b030c701d2ab8ab404bf15defd7a7ea318507054110baf4d8df
+- id: bmu2.name.ledger
+  kind: label
+  text: Ciphered ledger
+  context: item.bmu2.ledger.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: b80acf54379ac74dbc34801746f7fab30a8ae59a8a58cdaec6a70870cecbedbd
+- id: bmu2.name.notes
+  kind: label
+  text: Binding notes
+  context: item.bmu2.notes.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: bcc831e48a3886c1c013ae6043f9779214dee67200a9bb1f48bf0d7d7997cfca
+- id: bmu2.name.coffer
+  kind: label
+  text: Iron coffer
+  context: container.bmu2.coffer.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 594f5348ceb7523f329b94c056c74aabd4c07490b6aaae3ce03d8febcac910b2
+- id: bmu2.name.chest
+  kind: label
+  text: Iron-bound chest
+  context: container.bmu2.chest.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: f87177bae487187ab0f41509a61cc7ac17fb0d7494a21d8431768a6c1481bbe7
+- id: bmu2.name.darts
+  kind: label
+  text: Dart passage
+  context: trap.bmu2.darts display name.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 0ebecd05db6a183b7e226e80b2869a27fb3e0bd0117cc55dac50d263cf70313a
+- id: bmu2.quest.chart
+  kind: label
+  text: Chart the lower works
+  context: quest.bmu2.chart title.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 865c1276422b1d3bba102eafb292bfbf7bec25450ed1457fcaf9ca6cdc7c8f7c
+- id: bmu2.quest.ledger
+  kind: label
+  text: The ciphered ledger
+  context: quest.bmu2.ledger title; visible only after the first pickup.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 3299cfbf32d89d723b0b9a19c0c56cacbf011a446ab72dbcb369397069df29ca
+- id: bmu2.quest.notes
+  kind: label
+  text: The binding notes
+  context: quest.bmu2.notes title; visible only after the first pickup.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 14f95f2a01fdb9d726e7bdf2405e07995e62e433896bccbf1645d152a37f0a51
+- id: bmu2.objective.chart
+  kind: label
+  text: Chart the seven chambers below the chapel and report to Warden Ilvaren Sael at the castle gate.
+    Bring her any of Atacyl's writing you find.
+  context: quest.bmu2.chart objective while active. Names no specific document.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 3cfb3fdf24dfcc0f39fbc54150f55abef823be9ceeb27ce19df6f832da98bdc7
+- id: bmu2.objective.ledger
+  kind: label
+  text: Bring the ciphered ledger to Warden Ilvaren Sael at the castle gate.
+  context: quest.bmu2.ledger objective while active.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 027cc65c4ac7df7a50e3980d8904161357ad160d6b800215d68df0a70420a1e9
+- id: bmu2.objective.notes
+  kind: label
+  text: Bring the binding notes to Warden Ilvaren Sael at the castle gate.
+  context: quest.bmu2.notes objective while active.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: df5d5593e9cbed6973b428047d4e643a0134692c12798584b940c71e41a2c737
+- id: bmu2.choice.ask_seal
+  kind: label
+  text: Ask about the sealed stair
+  context: 'Gate: level-one chart full or partial, chapel charted, lower works chart unavailable.'
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 3d9d893d28132c92b6e41d8c37c0bb9a93de39c68c052951e92d122894d9d2fe
+- id: bmu2.choice.accept_commission
+  kind: label
+  text: Accept the commission below the chapel
+  context: Gate, chart offered.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 22d65da5ede311a2be7ee99ead38d8cceb9881f239bea411280102321aff1ced
+- id: bmu2.choice.ask_lower
+  kind: label
+  text: Ask about the lower works
+  context: Gate, lower works chart settled.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 706cc0558a0955f34731543fed84c7d7b2ab52ba57d78119caf28204fc903814
+- id: bmu2.choice.leave
+  kind: label
+  text: Leave
+  context: Leave the warden without choosing; never a refusal.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: f01ceca02f1c8feda17411311be1625ecf4abfb700fe1444274a6633739f107a
+- id: bmu2.choice.chart
+  kind: label
+  text: Chart this room
+  context: Any level-two room whose chart rule is met.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 1163efbba8af87341480c164bc9f464944a8b4cec3c775e30e1e0ea9406336c8
+- id: bmu2.choice.attack_hall
+  kind: label
+  text: Attack the guards…
+  context: Hall of oaths, unresolved; confirmation follows.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 40fbcac127c6ea6a14cf3d4c67e292b1618669743e72139f461f9b0bde4c0d47
+- id: bmu2.choice.attack_cistern
+  kind: label
+  text: Attack the ghouls…
+  context: Cistern, unresolved; confirmation follows.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 6737640fb4f67a73438e571e18ed3374fd676153520e031fa4b0fcaf3bc60708
+- id: bmu2.choice.attack_ring
+  kind: label
+  text: Step into the ring…
+  context: Binding room with light, unresolved; confirmation follows.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 16baf31aeadb2f3e59b1195d55309476ae925e408bc6832c87173f69d67c8f36
+- id: bmu2.choice.attack_castellan
+  kind: label
+  text: Attack the castellan…
+  context: Castellan's hall, unresolved; confirmation follows.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 1b11895b36ce8f4f15a969e9ac13c5fed98fc25ef3a81522ece5d04a0658ec3a
+- id: bmu2.choice.withdraw
+  kind: label
+  text: Withdraw
+  context: Pre-combat withdrawal from any level-two encounter room.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 9a5a3b550ac505fa85dbafeacbb960d3465ed18748556c321b44459e19547949
+- id: bmu2.choice.search_passage_hall
+  kind: label
+  text: Search the passage to the archive (1 minute)
+  context: Hall side of trap.bmu2.darts; needs light; repeatable in every trap state.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: ee68b545dca63679d913ac5113d945a5374f9d1c23322faa6d74100e66d8df30
+- id: bmu2.choice.search_passage_archive
+  kind: label
+  text: Search the passage to the hall (1 minute)
+  context: Archive side (route-end mirror) of the dart passage search; same rules.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 2a084e3b9f0e45ed0db078e33d38b6e39602fcfc9f2a20ab2047330cdc31b469
+- id: bmu2.choice.wedge_darts_hall
+  kind: label
+  text: Wedge the dart plate with an iron spike (1 minute)
+  context: Hall side; plate found, trap armed; uses one carried iron spike.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: c308e30724bbb883f1baf0d74581d65d650a8ccaf0a694c3f6189d44879602db
+- id: bmu2.choice.wedge_darts_archive
+  kind: label
+  text: Wedge the dart plate with an iron spike (1 minute)
+  context: Archive side (route-end mirror); same rules as the hall side.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: d2924c2a13c01e2fab9e72b9e5fa41f100aa702fafe8188e38f0bffcc5043732
+- id: bmu2.choice.plug_darts_hall
+  kind: label
+  text: Plug the dart holes (10 minutes)
+  context: Hall side; holes found, trap armed; no item, no roll.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 1e4915aed4fbf9b15f650d61f939b7247ba208adaa6bb03893c65a46e4646367
+- id: bmu2.choice.plug_darts_archive
+  kind: label
+  text: Plug the dart holes (10 minutes)
+  context: Archive side (route-end mirror); same rules as the hall side.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 428ce668daaa1d7afa4ed2b6257cf539c7a8c87f8955fc381da619c706c255c7
+- id: bmu2.choice.pick_coffer
+  kind: label
+  text: Pick the coffer's lock (1 minute, Thieves' Tools)
+  context: Archive with light; coffer locked.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 7df9750a0ede37bea82ca5c8cc8227f46283f05856f27a5bb0670693a06c0075
+- id: bmu2.choice.force_coffer
+  kind: label
+  text: Force the coffer open (10 minutes)…
+  context: Archive with light; coffer locked. Confirmation with bmu2.warning.force_coffer while the cistern
+    is unresolved.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 7f3c11c1fb9f4b3ea3a9ea8c29cf009f9266241575c20425e08ed28ca308c0ad
+- id: bmu2.choice.pick_chest
+  kind: label
+  text: Pick the chest's lock (1 minute, Thieves' Tools)
+  context: Workroom with light; chest locked.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 2dbd9d1264929a0dd36a8e925e6cf4750393e1fdbe3806e1ff4d58f5c7863206
+- id: bmu2.choice.force_chest
+  kind: label
+  text: Force the chest open (10 minutes)
+  context: 'Workroom with light; chest locked. No confirmation: no noise consequence.'
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 0bf395bc597c63de210880a7305fc66c590bbf1aabd9206d5b7f97420c15b7e1
+- id: bmu2.choice.take_ledger
+  kind: label
+  text: Take the ledger
+  context: Archive with light while the ledger is on the stand.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 8a4f1ab892cdf8293142805c7578d3dc5a4cec980b578ac2967b644e5542ddb9
+- id: bmu2.choice.take_notes
+  kind: label
+  text: Take the binding notes
+  context: Binding room with light, specters destroyed, notes in the ring.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: c851615141e464b6c2e68e8682a98147b34bc36429fff1db94e3241f417ccbb1
+- id: bmu2.choice.report_full
+  kind: label
+  text: File the full chart of the lower works
+  context: Gate, seven observations.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: ee156b447572e46d134e335b506e2b26a15b319e5047c00be6b35901c18359ed
+- id: bmu2.choice.report_partial
+  kind: label
+  text: File a partial chart of the lower works…
+  context: Gate, one to six observations; confirmation follows.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: acbd200b5bb7bb6b56d9145a3b7e0461666d31cba2d8aa8b0ed5fe335d6cd219
+- id: bmu2.choice.abandon
+  kind: label
+  text: Abandon the commission below the chapel…
+  context: Gate, zero observations; confirmation follows.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 5ef2713a335db3a14612f3f5bff40a8c2859f015ea2ce96940fb20f32ff6cc9f
+- id: bmu2.choice.deliver_ledger
+  kind: label
+  text: Hand over the ledger
+  context: Gate, ledger carried, ledger request active.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: 5d00842a2a9815552ce3e00cd7c7b2b744a6e15c658d39405d36aaf53d6dca1a
+- id: bmu2.choice.deliver_notes
+  kind: label
+  text: Hand over the binding notes
+  context: Gate, notes carried, notes request active.
+  source: docs/adventures/blackmarsh/UNDERCASTLE_L2.md v1; UNDERCASTLE_L2_CONTRACTS.md v1; original adaptation
+    of supplied Blackmarsh, Robert S. Conley (2011), CC BY 4.0; see SOURCE_REVIEW.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-undercastle-l2.md
+    digest: dbaab8a0cf7390586cffc47e35983c5c66332d3acf0fb77c1c63e3286cbf2a90

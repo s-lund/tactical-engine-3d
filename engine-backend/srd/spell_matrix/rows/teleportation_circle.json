@@ -1,0 +1,58 @@
+{
+ "id": "teleportation_circle",
+ "status": "implemented",
+ "owner": "TKT-96",
+ "closeout": "TKT-115",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Teleportation Circle has a 1-minute casting time and cannot be cast during combat.",
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Casting Time 1 minute per Spell Descriptions -> Teleportation Circle (p. 168), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.teleportation_circle:handle_action",
+    "attr:adventure.world_spells_l4_l6.teleportation_circle:cast_teleportation_circle",
+    "attr:adventure.world_spells_l4_l6.teleportation_circle:traverse_teleportation_circle"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "teleportation_circle",
+  "asset": "assets/sprites/abilities/icons/teleportation_circle.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "Persists learned sigil sequences, 1-round portal aperture lifetime, 365-day consecutive daily casting streaks, disrupted streaks, and completed permanent circles in WorldSession.equipment_state['teleportation_circles'] across WorldSnapshot save/reload without duplicating heroes or items."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_teleportation_circle.py::test_teleportation_circle_metadata_access_matrix_and_combat_restriction",
+   "tests/test_c5_teleportation_circle.py::test_learned_sigils_same_plane_component_spending_aperture_lifetime_and_arrival_spaces",
+   "tests/test_c5_teleportation_circle.py::test_traversal_ownership_365_day_permanence_and_disrupted_progress_across_reload",
+   "tests/test_c5_teleportation_circle.py::test_playable_hollowbeck_route_cost_rejection_and_zero_spend_cancellation",
+   "tests/test_spell_closeout_l5.py::test_every_listed_full_caster_can_select_it",
+   "tests/test_spell_closeout_l5.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l5.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads",
+   "tests/test_spell_closeout_l5.py::test_teleportation_circle_carries_the_party_to_the_linked_circle"
+  ],
+  "reload": "tests/test_c5_teleportation_circle.py::test_traversal_ownership_365_day_permanence_and_disrupted_progress_across_reload",
+  "playwright": "docs/visual/l5-spells/teleportation_circle_prompt.png and teleportation_circle.png (in exploration) (2026-12-21, 1600x900): offered and cast from its real level 9 selection; report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "world_travel",
+   "persistent_world_change"
+  ],
+  "note": "Links authored adventure locations to known same-plane permanent circle sigil sequences (2 initial Material Plane sigils, 1-minute study for discovered circles, 50 GP consumed rare inks, 1-round portal aperture, 365 consecutive daily casts for permanence on the single campaign world clock).",
+  "source": "docs/c5-l4-l6-spell-adaptations.md"
+ },
+ "known_deviations": []
+}

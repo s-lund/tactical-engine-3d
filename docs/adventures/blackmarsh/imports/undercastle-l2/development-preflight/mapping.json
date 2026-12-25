@@ -1,0 +1,1806 @@
+{
+  "candidate_sha256_lf": "6e6a7058a0f13c6ac39e9f30074cb458109ac22a0ca9f9b6cead55f3e5f1bf94",
+  "oracle_sha256_lf": "5835305a61d20d3c666c86052d0967f83ea455850e0d887edb347b9e139e6cf3",
+  "scope": "Raw declared values mapped to oracle facts; linked checks certify only their assertions.",
+  "inventory": {
+    "sites": {
+      "site.bmu2.lower": {
+        "paths": [
+          "$.sites[0]"
+        ],
+        "present": true
+      }
+    },
+    "locations": {
+      "loc.bmu2.descent": {
+        "paths": [
+          "$.locations[0]"
+        ],
+        "present": true
+      },
+      "loc.bmu2.hall": {
+        "paths": [
+          "$.locations[1]"
+        ],
+        "present": true
+      },
+      "loc.bmu2.archive": {
+        "paths": [
+          "$.locations[2]"
+        ],
+        "present": true
+      },
+      "loc.bmu2.ring": {
+        "paths": [
+          "$.locations[3]"
+        ],
+        "present": true
+      },
+      "loc.bmu2.cistern": {
+        "paths": [
+          "$.locations[4]"
+        ],
+        "present": true
+      },
+      "loc.bmu2.castellan": {
+        "paths": [
+          "$.locations[5]"
+        ],
+        "present": true
+      },
+      "loc.bmu2.workroom": {
+        "paths": [
+          "$.locations[6]"
+        ],
+        "present": true
+      }
+    },
+    "extended_locations": {
+      "loc.bmu.gate": {
+        "paths": [
+          "$.extends[0].locations[0]"
+        ],
+        "present": true
+      },
+      "loc.bmu.chapel": {
+        "paths": [
+          "$.extends[0].locations[1]"
+        ],
+        "present": true
+      }
+    },
+    "imported_reads": {
+      "quest.bmu.chart": {
+        "paths": [
+          "$.extends[0].quests[0]"
+        ],
+        "present": true
+      },
+      "observation.bmu.chapel": {
+        "paths": [
+          "$.actions[0].requires.conditions[1].facts[0]",
+          "$.extends[0].facts[0]"
+        ],
+        "present": true
+      }
+    },
+    "actors": {
+      "actor.bmu.ilvaren": {
+        "paths": [
+          "$.extends[0].actors[0]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.thale": {
+        "paths": [
+          "$.actors[0]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.skeleton_1": {
+        "paths": [
+          "$.actors[1]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.skeleton_2": {
+        "paths": [
+          "$.actors[2]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.skeleton_3": {
+        "paths": [
+          "$.actors[3]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.skeleton_4": {
+        "paths": [
+          "$.actors[4]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.skeleton_5": {
+        "paths": [
+          "$.actors[5]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.skeleton_6": {
+        "paths": [
+          "$.actors[6]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.zombie_1": {
+        "paths": [
+          "$.actors[7]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.zombie_2": {
+        "paths": [
+          "$.actors[8]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.zombie_3": {
+        "paths": [
+          "$.actors[9]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.zombie_4": {
+        "paths": [
+          "$.actors[10]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.zombie_5": {
+        "paths": [
+          "$.actors[14]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.zombie_6": {
+        "paths": [
+          "$.actors[15]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.zombie_7": {
+        "paths": [
+          "$.actors[21]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.zombie_8": {
+        "paths": [
+          "$.actors[22]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.zombie_9": {
+        "paths": [
+          "$.actors[23]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.zombie_10": {
+        "paths": [
+          "$.actors[24]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.ghoul_1": {
+        "paths": [
+          "$.actors[11]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.ghoul_2": {
+        "paths": [
+          "$.actors[12]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.ghoul_3": {
+        "paths": [
+          "$.actors[13]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.ghoul_4": {
+        "paths": [
+          "$.actors[19]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.ghoul_5": {
+        "paths": [
+          "$.actors[20]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.specter_1": {
+        "paths": [
+          "$.actors[16]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.specter_2": {
+        "paths": [
+          "$.actors[17]"
+        ],
+        "present": true
+      },
+      "actor.bmu2.specter_3": {
+        "paths": [
+          "$.actors[18]"
+        ],
+        "present": true
+      }
+    },
+    "quests": {
+      "quest.bmu2.chart": {
+        "paths": [
+          "$.quests[0]"
+        ],
+        "present": true
+      },
+      "quest.bmu2.ledger": {
+        "paths": [
+          "$.quests[1]"
+        ],
+        "present": true
+      },
+      "quest.bmu2.notes": {
+        "paths": [
+          "$.quests[2]"
+        ],
+        "present": true
+      }
+    },
+    "facts": {
+      "fact.bmu2.admitted": {
+        "paths": [
+          "$.campaign_facts[0]"
+        ],
+        "present": true
+      }
+    },
+    "observations": {
+      "observation.bmu2.descent": {
+        "paths": [
+          "$.facts[0]"
+        ],
+        "present": true
+      },
+      "observation.bmu2.hall": {
+        "paths": [
+          "$.facts[1]"
+        ],
+        "present": true
+      },
+      "observation.bmu2.archive": {
+        "paths": [
+          "$.facts[2]"
+        ],
+        "present": true
+      },
+      "observation.bmu2.ring": {
+        "paths": [
+          "$.facts[3]"
+        ],
+        "present": true
+      },
+      "observation.bmu2.cistern": {
+        "paths": [
+          "$.facts[4]"
+        ],
+        "present": true
+      },
+      "observation.bmu2.castellan": {
+        "paths": [
+          "$.facts[5]"
+        ],
+        "present": true
+      },
+      "observation.bmu2.workroom": {
+        "paths": [
+          "$.facts[6]"
+        ],
+        "present": true
+      }
+    },
+    "encounters": {
+      "encounter.bmu2.hall": {
+        "paths": [
+          "$.encounters[0]"
+        ],
+        "present": true
+      },
+      "encounter.bmu2.cistern": {
+        "paths": [
+          "$.encounters[1]"
+        ],
+        "present": true
+      },
+      "encounter.bmu2.ring": {
+        "paths": [
+          "$.encounters[2]"
+        ],
+        "present": true
+      },
+      "encounter.bmu2.castellan": {
+        "paths": [
+          "$.encounters[3]"
+        ],
+        "present": true
+      }
+    },
+    "traps": {
+      "trap.bmu2.darts": {
+        "paths": [
+          "$.traps[0]"
+        ],
+        "present": true
+      }
+    },
+    "containers": {
+      "container.bmu2.coffer": {
+        "paths": [
+          "$.containers[0]"
+        ],
+        "present": true
+      },
+      "container.bmu2.chest": {
+        "paths": [
+          "$.containers[1]"
+        ],
+        "present": true
+      }
+    },
+    "items": {
+      "item.bmu2.ledger": {
+        "paths": [
+          "$.items[0]"
+        ],
+        "present": true
+      },
+      "item.bmu2.notes": {
+        "paths": [
+          "$.items[1]"
+        ],
+        "present": true
+      }
+    },
+    "reward_events": {
+      "reward.bmu2.chart": {
+        "paths": [
+          "$.rewards[4]"
+        ],
+        "present": true
+      },
+      "reward.bmu2.ledger": {
+        "paths": [
+          "$.rewards[5]"
+        ],
+        "present": true
+      },
+      "reward.bmu2.notes": {
+        "paths": [
+          "$.rewards[6]"
+        ],
+        "present": true
+      },
+      "reward.bmu2.hall": {
+        "paths": [
+          "$.rewards[0]"
+        ],
+        "present": true
+      },
+      "reward.bmu2.cistern": {
+        "paths": [
+          "$.rewards[1]"
+        ],
+        "present": true
+      },
+      "reward.bmu2.ring": {
+        "paths": [
+          "$.rewards[2]"
+        ],
+        "present": true
+      },
+      "reward.bmu2.castellan": {
+        "paths": [
+          "$.rewards[3]"
+        ],
+        "present": true
+      }
+    },
+    "extends": {
+      "expected": "blackmarsh_undercastle@3",
+      "actual": "blackmarsh_undercastle@3"
+    },
+    "campaign": {
+      "expected": "blackmarsh",
+      "actual": "blackmarsh"
+    },
+    "package": {
+      "expected": "blackmarsh_undercastle_l2",
+      "actual": "blackmarsh_undercastle_l2"
+    }
+  },
+  "edges": [
+    {
+      "pair": [
+        "loc.bmu.chapel",
+        "loc.bmu2.descent"
+      ],
+      "oracle_gate": "fact.bmu2.admitted",
+      "routes": [
+        {
+          "path": "$.routes[0]",
+          "id": "route.bmu2.chapel_descent",
+          "duration_rounds": 10,
+          "requires": {
+            "op": "campaign_fact",
+            "fact": "fact.bmu2.admitted",
+            "value": true
+          },
+          "match_minutes": true
+        }
+      ],
+      "route_traps": [],
+      "single_route": true
+    },
+    {
+      "pair": [
+        "loc.bmu2.descent",
+        "loc.bmu2.hall"
+      ],
+      "oracle_gate": null,
+      "routes": [
+        {
+          "path": "$.routes[1]",
+          "id": "route.bmu2.descent_hall",
+          "duration_rounds": 10,
+          "requires": {
+            "op": "always"
+          },
+          "match_minutes": true
+        }
+      ],
+      "route_traps": [],
+      "single_route": true
+    },
+    {
+      "pair": [
+        "loc.bmu2.hall",
+        "loc.bmu2.archive"
+      ],
+      "oracle_gate": "hall encounter resolved; trap.bmu2.darts on this route",
+      "routes": [
+        {
+          "path": "$.routes[2]",
+          "id": "route.bmu2.hall_archive",
+          "duration_rounds": 10,
+          "requires": {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu2.hall",
+            "state": "combat"
+          },
+          "match_minutes": true
+        }
+      ],
+      "route_traps": [
+        "$.traps[0]"
+      ],
+      "single_route": true
+    },
+    {
+      "pair": [
+        "loc.bmu2.hall",
+        "loc.bmu2.ring"
+      ],
+      "oracle_gate": "hall encounter resolved",
+      "routes": [
+        {
+          "path": "$.routes[3]",
+          "id": "route.bmu2.hall_ring",
+          "duration_rounds": 10,
+          "requires": {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu2.hall",
+            "state": "combat"
+          },
+          "match_minutes": true
+        }
+      ],
+      "route_traps": [],
+      "single_route": true
+    },
+    {
+      "pair": [
+        "loc.bmu2.hall",
+        "loc.bmu2.cistern"
+      ],
+      "oracle_gate": "hall encounter resolved",
+      "routes": [
+        {
+          "path": "$.routes[4]",
+          "id": "route.bmu2.hall_cistern",
+          "duration_rounds": 10,
+          "requires": {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu2.hall",
+            "state": "combat"
+          },
+          "match_minutes": true
+        }
+      ],
+      "route_traps": [],
+      "single_route": true
+    },
+    {
+      "pair": [
+        "loc.bmu2.cistern",
+        "loc.bmu2.castellan"
+      ],
+      "oracle_gate": "cistern encounter resolved",
+      "routes": [
+        {
+          "path": "$.routes[5]",
+          "id": "route.bmu2.cistern_castellan",
+          "duration_rounds": 10,
+          "requires": {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu2.cistern",
+            "state": "combat"
+          },
+          "match_minutes": true
+        }
+      ],
+      "route_traps": [],
+      "single_route": true
+    },
+    {
+      "pair": [
+        "loc.bmu2.castellan",
+        "loc.bmu2.workroom"
+      ],
+      "oracle_gate": "castellan encounter resolved",
+      "routes": [
+        {
+          "path": "$.routes[6]",
+          "id": "route.bmu2.castellan_workroom",
+          "duration_rounds": 10,
+          "requires": {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu2.castellan",
+            "state": "combat"
+          },
+          "match_minutes": true
+        }
+      ],
+      "route_traps": [],
+      "single_route": true
+    }
+  ],
+  "fixed_values": {
+    "chart_rewards": {
+      "expected": [
+        [
+          40,
+          800
+        ],
+        [
+          120,
+          2700
+        ]
+      ],
+      "actual": [
+        [
+          40,
+          800
+        ],
+        [
+          120,
+          2700
+        ]
+      ],
+      "path": "$.rewards[4]",
+      "match": true
+    },
+    "chart_abandoned_pays_nothing": {
+      "variants": {
+        "full": {
+          "gp": 120,
+          "party_xp": 2700
+        },
+        "partial": {
+          "gp": 40,
+          "party_xp": 800
+        }
+      },
+      "path": "$.rewards[4]",
+      "note": "No event or a zero-valued terminal event both satisfy \"nothing paid\"."
+    },
+    "ledger_delivered": {
+      "expected": [
+        [
+          40,
+          600
+        ]
+      ],
+      "actual": [
+        [
+          40,
+          600
+        ]
+      ],
+      "path": "$.rewards[5]",
+      "match": true
+    },
+    "notes_delivered": {
+      "expected": [
+        [
+          40,
+          600
+        ]
+      ],
+      "actual": [
+        [
+          40,
+          600
+        ]
+      ],
+      "path": "$.rewards[6]",
+      "match": true
+    },
+    "xp:encounter.bmu2.hall": {
+      "expected": [
+        500
+      ],
+      "actual": [
+        500
+      ],
+      "path": "$.encounters[0]",
+      "match": true,
+      "reward_event": "reward.bmu2.hall"
+    },
+    "xp:encounter.bmu2.cistern": {
+      "expected": [
+        700
+      ],
+      "actual": [
+        700
+      ],
+      "path": "$.encounters[1]",
+      "match": true,
+      "reward_event": "reward.bmu2.cistern"
+    },
+    "xp:encounter.bmu2.ring": {
+      "expected": [
+        600
+      ],
+      "actual": [
+        600
+      ],
+      "path": "$.encounters[2]",
+      "match": true,
+      "reward_event": "reward.bmu2.ring"
+    },
+    "xp:encounter.bmu2.castellan": {
+      "expected": [
+        1300
+      ],
+      "actual": [
+        1300
+      ],
+      "path": "$.encounters[3]",
+      "match": true,
+      "reward_event": "reward.bmu2.castellan"
+    },
+    "positions:encounter.bmu2.hall": {
+      "expected": {
+        "Skeleton": [
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            11,
+            3
+          ]
+        ],
+        "Zombie": [
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            10,
+            6
+          ]
+        ]
+      },
+      "actual": {
+        "Skeleton": [
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            11,
+            3
+          ]
+        ],
+        "Zombie": [
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            10,
+            6
+          ]
+        ]
+      },
+      "path": "$.encounters[0]",
+      "match": true,
+      "grid": {
+        "width": 15,
+        "height": 15,
+        "deployment": "attacking",
+        "approach": "S"
+      },
+      "grid_match": true,
+      "facing": [
+        "S"
+      ],
+      "gear": {
+        "Skeleton": [
+          "shortbow",
+          "shortsword"
+        ],
+        "Zombie": []
+      },
+      "gear_match": true
+    },
+    "positions:encounter.bmu2.cistern": {
+      "expected": {
+        "Ghoul": [
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            4
+          ]
+        ],
+        "Zombie": [
+          [
+            5,
+            6
+          ],
+          [
+            9,
+            6
+          ]
+        ]
+      },
+      "actual": {
+        "Ghoul": [
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            4
+          ]
+        ],
+        "Zombie": [
+          [
+            5,
+            6
+          ],
+          [
+            9,
+            6
+          ]
+        ]
+      },
+      "path": "$.encounters[1]",
+      "match": true,
+      "grid": {
+        "width": 15,
+        "height": 15,
+        "deployment": "attacking",
+        "approach": "S"
+      },
+      "grid_match": true,
+      "facing": [
+        "S"
+      ],
+      "gear": {
+        "Ghoul": [],
+        "Zombie": []
+      },
+      "gear_match": true
+    },
+    "positions:encounter.bmu2.ring": {
+      "expected": {
+        "Specter": [
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            8,
+            5
+          ]
+        ]
+      },
+      "actual": {
+        "Specter": [
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            8,
+            5
+          ]
+        ]
+      },
+      "path": "$.encounters[2]",
+      "match": true,
+      "grid": {
+        "width": 15,
+        "height": 15,
+        "deployment": "attacking",
+        "approach": "S"
+      },
+      "grid_match": true,
+      "facing": [
+        "S"
+      ],
+      "gear": {
+        "Specter": []
+      },
+      "gear_match": true
+    },
+    "positions:encounter.bmu2.castellan": {
+      "expected": {
+        "Wight": [
+          [
+            7,
+            2
+          ]
+        ],
+        "Ghoul": [
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ]
+        ],
+        "Zombie": [
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            10,
+            6
+          ]
+        ]
+      },
+      "actual": {
+        "Wight": [
+          [
+            7,
+            2
+          ]
+        ],
+        "Ghoul": [
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            4
+          ]
+        ],
+        "Zombie": [
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            10,
+            6
+          ]
+        ]
+      },
+      "path": "$.encounters[3]",
+      "match": true,
+      "grid": {
+        "width": 15,
+        "height": 15,
+        "deployment": "attacking",
+        "approach": "S"
+      },
+      "grid_match": true,
+      "facing": [
+        "S"
+      ],
+      "gear": {
+        "Wight": [
+          "studded_leather"
+        ],
+        "Ghoul": [],
+        "Zombie": []
+      },
+      "gear_match": true
+    },
+    "darts": {
+      "path": "$.traps[0]",
+      "srd_trap": "Poisoned Darts",
+      "save": {
+        "ability": "dexterity",
+        "dc": 13
+      },
+      "damage": {
+        "dice": 1,
+        "die": 6,
+        "damage_type": "poison",
+        "count": {
+          "dice": 1,
+          "die": 3
+        }
+      },
+      "on_success": "no_damage",
+      "reset": "rearm_until",
+      "max_triggers": 3,
+      "access": "route_ends",
+      "trigger": {
+        "kind": "route",
+        "route": "route.bmu2.hall_archive"
+      },
+      "discovery": {
+        "skill": "perception",
+        "policy": "each_eligible_living_hero_best_total_repeatable",
+        "requires_light": true,
+        "tiers": [
+          {
+            "id": "holes",
+            "minimum_total": 15
+          },
+          {
+            "id": "plate",
+            "minimum_total": 15
+          }
+        ]
+      },
+      "disarm": [
+        {
+          "id": "wedge",
+          "method": "consume_item",
+          "requires_tier": "plate",
+          "item": "iron_spikes",
+          "quantity": 1
+        },
+        {
+          "id": "plug",
+          "method": "no_item",
+          "requires_tier": "holes"
+        }
+      ],
+      "adaptation": "The whole party crosses together in the darts path, in either direction, as one activation; the darts and each dart's 1d6 are rolled once per firing for every hero who fails. It resets after each crossing until it has fired three times. The SRD's two DC 15 Search actions (walls, floor) are one search with one threshold because the DCs are equal. Plugging takes ten authored minutes; wedging uses one iron spike. Search and disarm need carried light.",
+      "match": true
+    },
+    "coffer": {
+      "path": "$.containers[0]",
+      "location": {
+        "expected": "loc.bmu2.archive",
+        "actual": "loc.bmu2.archive",
+        "path": "$.containers[0]",
+        "match": true
+      },
+      "lock_dc": {
+        "expected": 15,
+        "actual": 15,
+        "path": "$.containers[0]",
+        "match": true
+      },
+      "contents": {
+        "expected": {
+          "gp": 90,
+          "potion_of_healing": 1
+        },
+        "actual": {
+          "gp": 90,
+          "potion_of_healing": 1
+        },
+        "path": "$.containers[0]",
+        "match": true
+      },
+      "noise": "encounter.bmu2.cistern",
+      "noise_match": true,
+      "trap": null,
+      "requires_light": true,
+      "contents_policy": "take_action"
+    },
+    "chest": {
+      "path": "$.containers[1]",
+      "location": {
+        "expected": "loc.bmu2.workroom",
+        "actual": "loc.bmu2.workroom",
+        "path": "$.containers[1]",
+        "match": true
+      },
+      "lock_dc": {
+        "expected": 15,
+        "actual": 15,
+        "path": "$.containers[1]",
+        "match": true
+      },
+      "contents": {
+        "expected": {
+          "gp": 160,
+          "potion_of_healing": 2
+        },
+        "actual": {
+          "gp": 160,
+          "potion_of_healing": 2
+        },
+        "path": "$.containers[1]",
+        "match": true
+      },
+      "noise": null,
+      "noise_match": true,
+      "trap": null,
+      "requires_light": true,
+      "contents_policy": "take_action"
+    },
+    "weight:item.bmu2.ledger": {
+      "expected": 2,
+      "actual": 2.0,
+      "path": "$.items[0]",
+      "match": true
+    },
+    "weight:item.bmu2.notes": {
+      "expected": 1,
+      "actual": 1.0,
+      "path": "$.items[1]",
+      "match": true
+    },
+    "lighting": {
+      "expected": {
+        "loc.bmu2.descent": "dim",
+        "loc.bmu2.hall": "dark",
+        "loc.bmu2.archive": "dark",
+        "loc.bmu2.ring": "dark",
+        "loc.bmu2.cistern": "dark",
+        "loc.bmu2.castellan": "dark",
+        "loc.bmu2.workroom": "dark"
+      },
+      "actual": {
+        "loc.bmu2.descent": "dim",
+        "loc.bmu2.hall": "dark",
+        "loc.bmu2.archive": "dark",
+        "loc.bmu2.ring": "dark",
+        "loc.bmu2.cistern": "dark",
+        "loc.bmu2.castellan": "dark",
+        "loc.bmu2.workroom": "dark"
+      },
+      "path": "$.locations",
+      "match": true
+    },
+    "rest": {
+      "actual": {
+        "loc.bmu2.hall": {
+          "profile": "existing_srd52_hub_rest",
+          "short_rest": true,
+          "long_rest_gp": null,
+          "requires": {
+            "op": "encounter_status",
+            "encounter": "encounter.bmu2.hall",
+            "state": "combat"
+          }
+        }
+      },
+      "match": true
+    },
+    "entry_level": {
+      "actual": 3,
+      "warning_below_level": 3
+    },
+    "accept_defeat": {
+      "declared_here": null,
+      "note": "Contract v5: the package relies on @3 campaign scope unless it declares its own."
+    }
+  },
+  "cases": [
+    {
+      "id": "BM-L2-01",
+      "given": "Fresh campaign; level-one chart active or not yet offered",
+      "when": "Visit the gate and the chapel",
+      "then": "No bmu2.choice.ask_seal; chapel shows level one's text; no edge to loc.bmu2.descent; no bmu2 facts, quests, XP or gp.",
+      "checks": [
+        {
+          "check": "test_L2_01_no_offer_while_level_one_is_active_even_with_the_chapel_charted",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-02",
+      "given": "Level-one chart settled full, chapel charted",
+      "when": "At the gate, ask about the sealed stair",
+      "then": "bmu2.ilvaren.offer; chart offered; 0 time, 0 XP, 0 gp; level-one quests, catalog and pinned identity unchanged.",
+      "checks": [
+        {
+          "check": "test_L2_02_full_level_one_with_the_chapel_charted_earns_the_offer_at_no_cost",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-03",
+      "given": "Level-one chart settled partial with the chapel among its observations",
+      "when": "Ask about the sealed stair",
+      "then": "Same as L2-02: a partial report with the chapel charted also earns the offer.",
+      "checks": [
+        {
+          "check": "test_L2_03_partial_level_one_with_the_chapel_charted_earns_the_offer",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-04",
+      "given": "Level-one chart partial without the chapel; or abandoned, with the chapel charted afterwards",
+      "when": "Visit the gate",
+      "then": "No offer in this increment; bmu2.choice.ask_seal absent; no alternative route.",
+      "checks": [
+        {
+          "check": "test_L2_04_contract_offer_follows_state_once_the_chapel_is_charted_after_a_partial",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_04_no_offer_after_a_partial_without_the_chapel",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_04_no_offer_after_level_one_was_abandoned",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-05",
+      "given": "Chart offered; every living hero level 3 or higher",
+      "when": "Accept the commission",
+      "then": "bmu2.ilvaren.accepted without the warning; fact.bmu2.admitted set; chart active; ledger and notes requests still unavailable; chapel shows bmu2.chapel.unsealed; chapel <-> descent edge open; 0 time.",
+      "checks": [
+        {
+          "check": "test_L2_05_acceptance_at_level_three_unseals_the_chapel_and_opens_the_stair",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-06",
+      "given": "Chart offered; one living hero at level 2 (a dead hero below level 3 does not count)",
+      "when": "Accept",
+      "then": "bmu2.ilvaren.warning_novice first, then bmu2.ilvaren.accepted; admission granted; no refusal.",
+      "checks": [
+        {
+          "check": "test_L2_06_a_dead_hero_below_level_three_does_not_warn",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_06_novice_warning_precedes_acceptance_and_never_refuses",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-07",
+      "given": "Chart offered",
+      "when": "Leave without accepting, return later",
+      "then": "No state change; the offer remains; no permanent refusal.",
+      "checks": [
+        {
+          "check": "test_L2_07_leaving_undecided_keeps_the_offer",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-08",
+      "given": "Admitted; no carried light",
+      "when": "Go down and chart the broken stair",
+      "then": "Dim; charting allowed without light; 1 minute first time; observation.bmu2.descent; no rest offered.",
+      "checks": [
+        {
+          "check": "test_L2_08_descent_is_dim_charted_once_without_light_and_offers_no_rest",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-09",
+      "given": "Descent; hall unresolved",
+      "when": "Enter the hall",
+      "then": "bmu2.hall.guarded whatever the light; only attack (confirmed, bmu2.warning.attack_hall: six skeletons, four zombies) and withdraw; archive, ring and cistern exits closed; no automatic combat.",
+      "checks": [
+        {
+          "check": "test_L2_09_hall_is_guarded_with_attack_and_withdraw_only",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-10",
+      "given": "Hall attacked and won",
+      "when": "Return to exploration",
+      "then": "Reward 500 party XP once; salvage from dead skeletons only (shortbow, shortsword each); hall exits open; Short Rest offered in the hall, no Long Rest; bmu2.hall.cleared thereafter; nothing respawns.",
+      "checks": [
+        {
+          "check": "test_L2_10_hall_victory_pays_once_salvages_skeletons_and_offers_a_short_rest",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-11",
+      "given": "Hall resolved; darts unsearched and armed",
+      "when": "Cross to the archive",
+      "then": "No warning; darts fire (bmu2.darts.fire); every living hero DC 13 Dexterity save; 1d3 darts and 1d6 Poison per dart rolled once and applied to each failure; success takes no damage; firing count 1; trap stays armed.",
+      "checks": [
+        {
+          "check": "test_L2_11_L2_12_unsearched_crossings_fire_three_times_then_the_tubes_are_empty",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_11_a_successful_save_takes_no_damage",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-12",
+      "given": "Darts have fired twice and are unsearched",
+      "when": "Cross twice more",
+      "then": "The third crossing fires and emits bmu2.darts.empty; the trap is inert; the fourth crossing is safe with no save.",
+      "checks": [
+        {
+          "check": "test_L2_11_L2_12_unsearched_crossings_fire_three_times_then_the_tubes_are_empty",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-13",
+      "given": "Hall side with light",
+      "when": "Search the passage; best Perception 15 or more",
+      "then": "1 minute; bmu2.search.found; holes and plate found; later crossings need confirmation with bmu2.warning.darts_cross while armed. Best below 15: bmu2.search.nothing; repeatable; best discovery kept.",
+      "checks": [
+        {
+          "check": "test_L2_13_a_failed_search_reports_nothing_and_finds_nothing",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_13_search_from_the_hall_finds_both_and_warns_before_crossing",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-14",
+      "given": "Party in the archive after an unsearched crossing, light available",
+      "when": "Search, then wedge from the archive",
+      "then": "Route-end access: bmu2.choice.search_passage_archive and bmu2.choice.wedge_darts_archive work in the archive with the same rules; one iron spike used; bmu2.darts.wedged; the return crossing does not fire; the hall side then offers no disarm.",
+      "checks": [
+        {
+          "check": "test_L2_14_search_and_wedge_from_the_archive_after_an_unsearched_crossing",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_14_search_and_wedge_from_the_hall_make_the_crossing_safe",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-15",
+      "given": "Holes found; no iron spikes carried",
+      "when": "Look at the dart choices, then plug",
+      "then": "Wedge unavailable without a spike; plug available: 10 minutes, no roll, no item; bmu2.darts.plugged; permanently disarmed. Search stays repeatable after disarming.",
+      "checks": [
+        {
+          "check": "test_L2_15_plug_from_the_archive_after_a_crossing",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_15_without_spikes_only_the_ten_minute_plug_disarms",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-16",
+      "given": "Archive without active carried light",
+      "when": "Look around",
+      "then": "bmu2.archive.dark; no ledger listing, coffer actions, dart search/disarm or chart choice.",
+      "checks": [
+        {
+          "check": "test_L2_16_the_dark_archive_shows_and_offers_nothing",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-17",
+      "given": "Archive lit",
+      "when": "Take the ledger; later hand it over at the gate",
+      "then": "bmu2.ledger.found while on the stand; pickup at 0 time starts the ledger request; the journal names it only now; delivery removes the item: 40 gp, 600 party XP once, bmu2.ilvaren.ledger; independent of the chart.",
+      "checks": [
+        {
+          "check": "test_L2_17_delivery_needs_the_ledger_actually_carried",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_17_ledger_request_starts_on_pickup_and_delivery_pays_once",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-18",
+      "given": "Archive lit; cistern unresolved",
+      "when": "Force the coffer",
+      "then": "bmu2.warning.force_coffer first; precombat checkpoint, then 10 minutes; bmu2.coffer.forced; encounter.bmu2.cistern starts in the archive with the same three ghouls and two zombies; after victory the cistern shows its cleared text and no second fight.",
+      "checks": [
+        {
+          "check": "test_L2_18_forcing_after_the_cistern_is_quiet",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_18_forcing_the_coffer_warns_then_fights_the_cistern_in_the_archive",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-19",
+      "given": "Archive lit; coffer locked; hero with Thieves' Tools",
+      "when": "Pick the lock; then collect",
+      "then": "1 minute; DC 15 Dexterity (Sleight of Hand), repeatable; no trap; collect once: 90 gp and one Potion of Healing to the selected hero, atomic.",
+      "checks": [
+        {
+          "check": "test_L2_19_picking_needs_a_hero_with_thieves_tools",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_19_the_coffer_is_picked_with_thieves_tools_and_collected_once",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-20",
+      "given": "Binding room without light",
+      "when": "Look around",
+      "then": "bmu2.ring.dark; no attack, chart or take choices.",
+      "checks": [
+        {
+          "check": "test_L2_20_the_dark_binding_room_offers_nothing_and_rechecks_light",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-21",
+      "given": "Binding room lit; specters bound",
+      "when": "Chart it, leave, return later",
+      "then": "Chart allowed without fighting (observation.bmu2.ring); bmu2.notes.found visible; take-notes unavailable; specters never leave the ring or pursue; attack still offered on later visits, including after settlement.",
+      "checks": [
+        {
+          "check": "test_L2_21_the_ring_is_charted_unfought_and_its_specters_stay",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-22",
+      "given": "Binding room lit",
+      "when": "Step into the ring (confirm) and win",
+      "then": "bmu2.warning.attack_ring first; three exact Specters; 600 party XP once; bmu2.ring.cleared; take notes now allowed and starts the notes request; delivery 40 gp, 600 party XP once, bmu2.ilvaren.notes.",
+      "checks": [
+        {
+          "check": "test_L2_22_L2_23_real_ring_fight_uses_exact_specters_and_drains_persist_until_a_long_rest",
+          "suite": "fights",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_22_winning_the_ring_frees_the_notes_and_their_request",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-23",
+      "given": "A hero hit by a specter's Life Drain for 9 Necrotic damage",
+      "when": "Finish the fight, Short Rest in the hall, cast Cure Wounds, save, restart, then Long Rest in town",
+      "then": "Hit Point maximum lowered by 9 and still lowered after the fight, the Short Rest, healing (capped at the lowered maximum), save/load and restart; the Long Rest restores it. A maximum reaching 0 kills.",
+      "checks": [
+        {
+          "check": "test_L2_22_L2_23_real_ring_fight_uses_exact_specters_and_drains_persist_until_a_long_rest",
+          "suite": "fights",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_23_real_drain_survives_store_resume_and_a_true_restart",
+          "suite": "fights",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-24",
+      "given": "Hall resolved",
+      "when": "Enter the cistern; attack (confirm) and win",
+      "then": "bmu2.cistern.guarded whatever the light; three ghouls and two zombies; 700 party XP once; edge to the castellan's hall opens; no salvage.",
+      "checks": [
+        {
+          "check": "test_L2_24_the_cistern_is_guarded_in_any_light_and_pays_once_without_salvage",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-25",
+      "given": "Cistern resolved",
+      "when": "Enter the castellan's hall twice before fighting",
+      "then": "First arrival: bmu2.castellan.guarded then bmu2.thale.challenge once; second arrival: guarded text only; attack (confirmed) or withdraw; he does not pursue; workroom edge closed.",
+      "checks": [
+        {
+          "check": "test_L2_25_the_castellan_challenges_on_the_first_arrival_only",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-26",
+      "given": "Castellan's hall",
+      "when": "Attack and win",
+      "then": "Exact Wight with two ghouls and four zombies; Multiattack with Necrotic Sword/Bow and Life Drain (DC 13 Con, Hit Point maximum loss); 1,300 party XP once; salvage studded_leather from the wight only; no zombie rising simulated; workroom edge opens; bmu2.castellan.cleared thereafter.",
+      "checks": [
+        {
+          "check": "test_L2_26_L2_32_real_castellan_defeat_uses_the_wight_and_is_conceded_exactly",
+          "suite": "fights",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_26_the_castellan_victory_pays_once_and_leaves_only_studded_leather",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-27",
+      "given": "Workroom lit",
+      "when": "Chart; force or pick the chest; collect",
+      "then": "bmu2.workroom.lit; force: 10 minutes, no roll, no noise warning, no encounter; pick: DC 15 as the coffer; collect once: 160 gp and two Potions of Healing; the rubble-filled stair is not enterable.",
+      "checks": [
+        {
+          "check": "test_L2_27_the_chest_can_be_picked_and_the_dark_workroom_hides_it",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_27_the_workroom_chest_is_forced_quietly_and_collected_once",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-28",
+      "given": "Seven observations; chart active",
+      "when": "File the full report",
+      "then": "Chart full; 120 gp; 2,700 party XP once; bmu2.ilvaren.full, then bmu2.ilvaren.rubble, then bmu2.ending.full; stair stays open; revisits spawn nothing.",
+      "checks": [
+        {
+          "check": "test_L2_28_L2_31_full_route_reaches_level_four_with_both_writings",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_28_no_rubble_line_without_the_workroom",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-29",
+      "given": "Only the descent and the hall charted",
+      "when": "File a partial report (confirm)",
+      "then": "Chart partial; 40 gp; 800 party XP; terminal; no later upgrade; no rubble line; stair still open.",
+      "checks": [
+        {
+          "check": "test_L2_29_partial_report_of_the_descent_and_hall_is_terminal",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-30",
+      "given": "Admitted; nothing charted",
+      "when": "Abandon (confirm)",
+      "then": "Chart abandoned; nothing paid; admission and the open stair remain; writing requests unaffected.",
+      "checks": [
+        {
+          "check": "test_L2_30_abandon_is_offered_only_with_nothing_charted",
+          "suite": "routes",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_30_abandoning_without_charting_pays_nothing_and_deliveries_stay_open",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-31",
+      "given": "BM15 quartet at 1,025 XP each",
+      "when": "Full chart, all four fights, both writings delivered",
+      "then": "Party XP 7,000; each +1,750 = 2,775; level 4 available by normal advancement only; +450 gp before sales; three Potions of Healing.",
+      "checks": [
+        {
+          "check": "test_L2_28_L2_31_full_route_reaches_level_four_with_both_writings",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-32",
+      "given": "Any level-two fight; every party member at 0 HP",
+      "when": "Accept defeat (confirm)",
+      "then": "Ends as a defeat and restores the precombat checkpoint (party with any earlier Hit Point maximum reductions, clock, RNG, reward ledger); not offered while any hero has HP above 0.",
+      "checks": [
+        {
+          "check": "test_L2_26_L2_32_real_castellan_defeat_uses_the_wight_and_is_conceded_exactly",
+          "suite": "fights",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_32_accept_defeat_restores_earlier_drains_with_the_checkpoint",
+          "suite": "fights",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_32_level_one_concession_covers_level_two_fights",
+          "suite": "routes",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    },
+    {
+      "id": "BM-L2-33",
+      "given": "Existing campaign pinned to @3 (or @2 awaiting upgrade), with or without level one settled",
+      "when": "Resume after this package is registered",
+      "then": "The package joins through a versioned migration after any pending @2 -> @3 upgrade, without rewriting earlier pins; level-one state unchanged; combat replays keep their engine-version rule.",
+      "checks": [
+        {
+          "check": "test_L2_33_level_two_cannot_join_a_campaign_still_on_undercastle_two",
+          "suite": "fights",
+          "status": "pass"
+        },
+        {
+          "check": "test_L2_33_resume_upgrades_to_three_then_joins_the_import_and_manual_saves_keep_all_pins",
+          "suite": "fights",
+          "status": "pass"
+        }
+      ],
+      "all_linked_pass": true,
+      "runtime_proven": false
+    }
+  ]
+}

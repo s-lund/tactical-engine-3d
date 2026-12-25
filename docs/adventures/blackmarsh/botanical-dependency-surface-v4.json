@@ -1,0 +1,431 @@
+{
+  "format": "blackmarsh-botanical-public-dependency-surface",
+  "schema_version": 1,
+  "campaign": "blackmarsh",
+  "derived_from_git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+  "scope": "Read-only ownership and attach surface from the three registered accepted packages; no botanical candidate or expected behavior rows.",
+  "derivation": {
+    "registry": [
+      {
+        "path": "engine-backend/campaign_packages.py",
+        "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+        "git_blob_oid": "c82c57062efd00114bdb10ce6b70d0a62662d256",
+        "git_blob_bytes": 7871,
+        "sha256_lf": "e3d1c80e2fcde4f77eaf3514efa63b87d23f7819500a65fd71e78edc695ace34",
+        "raw_checkout_bytes": 8034,
+        "sha256_raw_checkout": "44784068da5146d4b32bf5279088bc66c734bbdb51491c3b7f48b1eab75c0803"
+      },
+      {
+        "path": "engine-backend/campaign_presentation_l2.py",
+        "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+        "git_blob_oid": "6fe4686f6fce152753fa6b046f21524f86868b85",
+        "git_blob_bytes": 1284,
+        "sha256_lf": "a668a6dbf142a4ae4f0aa84189dd6304be6fa5259c7cf805d58e4deffb2134e9",
+        "raw_checkout_bytes": 1312,
+        "sha256_raw_checkout": "34da8e677bb626240c472b7c8542fddf3dcfe6849fa7380e4db5188494b268b0"
+      }
+    ],
+    "resolver": [
+      {
+        "path": "engine-backend/adventure/composition.py",
+        "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+        "git_blob_oid": "0b4059f76606efac07a819adf402cc13baafa421",
+        "git_blob_bytes": 10313,
+        "sha256_lf": "e8406362d1686e0c74848e5c35be5be67657917482a82f98e01daa5455b8731a",
+        "raw_checkout_bytes": 10543,
+        "sha256_raw_checkout": "7dfc0d03fc669fefab31ab77b12707b24842ec20affb8ca851c3cebb828e0463"
+      },
+      {
+        "path": "engine-backend/adventure/composition_current.py",
+        "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+        "git_blob_oid": "e8cae224d0409a8a99dff4b72cdd1566d901bc11",
+        "git_blob_bytes": 5632,
+        "sha256_lf": "404e9f86b2b056ff1b2638107f24aa534058df98442c55c1088cb5d65f53b0db",
+        "raw_checkout_bytes": 5737,
+        "sha256_raw_checkout": "3899d5903fce29c72358c9380b7e3a39e8f000da584402068ff94392921495a7"
+      }
+    ],
+    "owner_rule": "compose registers owners from each package's declared TABLES rows; extends imports never transfer ownership.",
+    "transitive_site_rule": "v5_import_issues permits an imported location's site to be supplied by the earlier dependency's own extends.sites.",
+    "accepted_dependencies_composed": true
+  },
+  "packages": [
+    {
+      "id": "blackmarsh_opening",
+      "package_version": 1,
+      "candidate_schema_version": 1,
+      "profile": "authored-district-v1",
+      "registered_source": {
+        "path": "docs/adventures/blackmarsh/imports/v2/run-01/candidate.yaml",
+        "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+        "git_blob_oid": "b57a22823b3983c08310c615b372eb14d1e12d82",
+        "git_blob_bytes": 58930,
+        "sha256_lf": "a13e4991978307c02d428787d43989330a9945fdb4c818358307a9d0d309d70b",
+        "raw_checkout_bytes": 58930,
+        "sha256_raw_checkout": "a13e4991978307c02d428787d43989330a9945fdb4c818358307a9d0d309d70b"
+      },
+      "text_catalog": "blackmarsh_opening",
+      "text_supplements": [],
+      "text_sources": [
+        {
+          "path": "content/text/blackmarsh_opening.yaml",
+          "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+          "git_blob_oid": "86fb6b8972c05a5a11ff733c2607be12095e25f0",
+          "git_blob_bytes": 56254,
+          "sha256_lf": "9c43508947fe708bb0cafe2d2a7b6962ea75bf2704d8600c504d7fc27dce2f53",
+          "raw_checkout_bytes": 57308,
+          "sha256_raw_checkout": "c068687f64c762dbd9de03879c914fb72010f8a0c73de93a29e2a9ed23730cb7"
+        }
+      ],
+      "bindings": {
+        "path": "engine-backend/adventure/fixtures/blackmarsh_opening.bindings.json",
+        "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+        "git_blob_oid": "32ad4a534f05679486b9d62dfd55c8d63eb5d5c9",
+        "git_blob_bytes": 1184,
+        "sha256_lf": "4fbfd3df1449a45578d62ad303be9b89a9d607390d26aa75a51f5e088d8770d8",
+        "raw_checkout_bytes": 1206,
+        "sha256_raw_checkout": "3afd631b44731378f89bf5a951860ba405b98407d4960ec25f8139b3b24185ec"
+      },
+      "runtime_package_fingerprint": "1020bfba221677ff1d5b917548e04fb9f6e5ff0de95958276a0a8cce2e12a9c8",
+      "declared_sites": [
+        "site.bm.castle",
+        "site.bm.lighthouse"
+      ],
+      "actual_extends": []
+    },
+    {
+      "id": "blackmarsh_undercastle",
+      "package_version": 3,
+      "candidate_schema_version": 4,
+      "profile": "authored-district-v4",
+      "registered_source": {
+        "path": "docs/adventures/blackmarsh/undercastle-r3/candidate.yaml",
+        "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+        "git_blob_oid": "a37d1c6129628081e3f5e93461438a7e246b7e06",
+        "git_blob_bytes": 92111,
+        "sha256_lf": "1ef80cca92d8dc0a752a8ed72271a6acb926580727e13580e828406fc958b2ac",
+        "raw_checkout_bytes": 95672,
+        "sha256_raw_checkout": "1b5f27692548c8d87f1eebea4c4d9dab08ea722b4592caa9df9971d833796175"
+      },
+      "text_catalog": "blackmarsh_undercastle",
+      "text_supplements": [
+        "blackmarsh_undercastle-r3"
+      ],
+      "text_sources": [
+        {
+          "path": "content/text/blackmarsh_undercastle.yaml",
+          "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+          "git_blob_oid": "db94a102f00580b5410a574e6a774348ca013de6",
+          "git_blob_bytes": 81766,
+          "sha256_lf": "95a07b4a100baf7e84106c8b8b1ab0f0324478510e6f6015df47ac92f57cb404",
+          "raw_checkout_bytes": 83281,
+          "sha256_raw_checkout": "17b6c3a0dcafc736131c05a4f870a3f0ff5be929533f2a950db5caf48a35a94c"
+        },
+        {
+          "path": "content/text/supplements/blackmarsh_undercastle-r3.yaml",
+          "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+          "git_blob_oid": "698579d499f30a24e1b7892cc8671f5333b2ffc0",
+          "git_blob_bytes": 2398,
+          "sha256_lf": "fdff7e662a86ebb7c83053ac979f03e293adcd257def100b04e6eef2fd503b76",
+          "raw_checkout_bytes": 2440,
+          "sha256_raw_checkout": "884186181306914f9a90d0ec8bdde0a00fc8048e8bf711d4cdb4cd22d629ae6a"
+        }
+      ],
+      "bindings": {
+        "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle.bindings.json",
+        "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+        "git_blob_oid": "bde51f2b15b3cf1ec1838455befa69229be3f8c0",
+        "git_blob_bytes": 1444,
+        "sha256_lf": "019d9d678480213a3b1e4f492acdf898048109937237915ebb4e2bca81511390",
+        "raw_checkout_bytes": 1463,
+        "sha256_raw_checkout": "0e37373bad7cfb02662f4cd9cc7084fd5e8b2675a46e1fca4d5574e18a9eb283"
+      },
+      "runtime_package_fingerprint": "165e7fe53ffe9f8d2c44f7d3a34083dd8b790b4f3dfa5280a5ba3771a055b996",
+      "declared_sites": [
+        "site.bm.undercastle"
+      ],
+      "actual_extends": [
+        {
+          "package": "blackmarsh_opening",
+          "package_version": 1,
+          "sites": [
+            "site.bm.castle"
+          ],
+          "locations": [
+            {
+              "id": "loc.bm.harbor",
+              "site": "site.bm.castle",
+              "name": {
+                "text_id": "bm.name.harbor"
+              }
+            },
+            {
+              "id": "loc.bm.temple",
+              "site": "site.bm.castle",
+              "name": {
+                "text_id": "bm.name.temple"
+              }
+            }
+          ],
+          "actors": [
+            {
+              "id": "actor.bm.mara",
+              "location": "loc.bm.temple"
+            }
+          ],
+          "quests": [
+            {
+              "id": "quest.bm.survey",
+              "states": [
+                "full",
+                "partial",
+                "refused",
+                "abandoned"
+              ]
+            }
+          ],
+          "campaign_facts": []
+        }
+      ]
+    },
+    {
+      "id": "blackmarsh_undercastle_l2",
+      "package_version": 1,
+      "candidate_schema_version": 5,
+      "profile": "authored-district-v5",
+      "registered_source": {
+        "path": "docs/adventures/blackmarsh/imports/undercastle-l2-v2/run-01/candidate.yaml",
+        "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+        "git_blob_oid": "769eaafce9b0398def07ac949695048d00906f4f",
+        "git_blob_bytes": 76871,
+        "sha256_lf": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f",
+        "raw_checkout_bytes": 76871,
+        "sha256_raw_checkout": "d3a46037987560ff3e03bcebead46ae4e51565098c08cf72c555a734fe803d6f"
+      },
+      "text_catalog": "blackmarsh_undercastle_l2",
+      "text_supplements": [],
+      "text_sources": [
+        {
+          "path": "content/text/blackmarsh_undercastle_l2.yaml",
+          "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+          "git_blob_oid": "8f0bb298bbd64a63d526c0476efdd707a7e7b875",
+          "git_blob_bytes": 67312,
+          "sha256_lf": "f2292306c70bc3ba17670f89f86e6f42297bf8403963a53bab8e43c8a822cc8d",
+          "raw_checkout_bytes": 68570,
+          "sha256_raw_checkout": "54bdd8f2deb877c5ef266edd3feb14286bee0089d405b76bb99859a643e18f38"
+        }
+      ],
+      "bindings": {
+        "path": "engine-backend/adventure/fixtures/blackmarsh_undercastle_l2.bindings.json",
+        "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+        "git_blob_oid": "b27aef4283fa155983a8db14c7444fbd93944ecb",
+        "git_blob_bytes": 1940,
+        "sha256_lf": "bea8e8b98aade96002e2b44013d54cf0912d5c22c92bc59a6b2f7eea3ce8816e",
+        "raw_checkout_bytes": 1964,
+        "sha256_raw_checkout": "12169804abd1e4bfa2e6477df570029521bda951317429ad8d7af4587ac80e57"
+      },
+      "runtime_package_fingerprint": "74b2f35853a4b9b4f92c2ae72e67baa4fd0a36f675472759f07f06f89f19ce75",
+      "declared_sites": [
+        "site.bmu2.lower"
+      ],
+      "actual_extends": [
+        {
+          "package": "blackmarsh_undercastle",
+          "package_version": 3,
+          "sites": [
+            "site.bm.undercastle"
+          ],
+          "locations": [
+            {
+              "id": "loc.bmu.gate",
+              "site": "site.bm.castle",
+              "name": {
+                "text_id": "bmu.name.gate"
+              }
+            },
+            {
+              "id": "loc.bmu.chapel",
+              "site": "site.bm.undercastle",
+              "name": {
+                "text_id": "bmu.name.chapel"
+              }
+            }
+          ],
+          "actors": [
+            {
+              "id": "actor.bmu.ilvaren",
+              "location": "loc.bmu.gate"
+            }
+          ],
+          "quests": [
+            {
+              "id": "quest.bmu.chart",
+              "states": [
+                "full",
+                "partial"
+              ]
+            }
+          ],
+          "facts": [
+            "observation.bmu.chapel"
+          ]
+        }
+      ]
+    }
+  ],
+  "owner_rows": [
+    {
+      "table": "sites",
+      "id": "site.bm.castle",
+      "declaring_package": "blackmarsh_opening",
+      "declaring_package_version": 1,
+      "source_path": "docs/adventures/blackmarsh/imports/v2/run-01/candidate.yaml",
+      "anchor": "sites[id=site.bm.castle]",
+      "declared_row": {
+        "id": "site.bm.castle",
+        "evidence": [
+          {
+            "source": "input.contracts",
+            "anchor": "Identity and ownership",
+            "derivation": "authored"
+          },
+          {
+            "source": "input.opening",
+            "anchor": "Authority and additions: locale 0913, primary extraction lines 220–232",
+            "derivation": "extracted"
+          }
+        ],
+        "name": {
+          "text_id": "bm.name.castle_site"
+        },
+        "source_key": "0913",
+        "map_asset": "asset.bm.castle_map"
+      },
+      "read_only": true
+    },
+    {
+      "table": "locations",
+      "id": "loc.bmu.gate",
+      "declaring_package": "blackmarsh_undercastle",
+      "declaring_package_version": 3,
+      "source_path": "docs/adventures/blackmarsh/undercastle-r3/candidate.yaml",
+      "anchor": "locations[id=loc.bmu.gate]",
+      "declared_row": {
+        "id": "loc.bmu.gate",
+        "evidence": [
+          {
+            "source": "source.contracts",
+            "anchor": "Location graph; Scene and text selection",
+            "derivation": "authored"
+          }
+        ],
+        "site": "site.bm.castle",
+        "name": {
+          "text_id": "bmu.name.gate"
+        },
+        "description": {
+          "variants": [],
+          "fallback": {
+            "text_id": "bmu.gate.description"
+          }
+        },
+        "lighting": "bright",
+        "initially_known": true,
+        "map_layer": "exterior",
+        "map_reveal": "on_visit",
+        "kindling_fire": false
+      },
+      "read_only": true,
+      "site_declaring_package": "blackmarsh_opening",
+      "site_declaring_package_version": 1
+    },
+    {
+      "table": "actors",
+      "id": "actor.bmu.ilvaren",
+      "declaring_package": "blackmarsh_undercastle",
+      "declaring_package_version": 3,
+      "source_path": "docs/adventures/blackmarsh/undercastle-r3/candidate.yaml",
+      "anchor": "actors[id=actor.bmu.ilvaren]",
+      "declared_row": {
+        "id": "actor.bmu.ilvaren",
+        "evidence": [
+          {
+            "source": "source.contracts",
+            "anchor": "Identity and ownership; Encounters and exact rules",
+            "derivation": "authored"
+          }
+        ],
+        "name": {
+          "text_id": "bmu.name.ilvaren"
+        },
+        "location": "loc.bmu.gate"
+      },
+      "read_only": true,
+      "location_declaring_package": "blackmarsh_undercastle",
+      "location_declaring_package_version": 3
+    }
+  ],
+  "transitive_gate_site_example": {
+    "package": "blackmarsh_undercastle_l2",
+    "package_version": 1,
+    "dependency": "blackmarsh_undercastle",
+    "dependency_version": 3,
+    "actual_extension_sites": [
+      "site.bm.undercastle"
+    ],
+    "imported_location": "loc.bmu.gate",
+    "location_site": "site.bm.castle",
+    "location_site_in_actual_extension_sites": false,
+    "site_owner": "blackmarsh_opening",
+    "site_owner_version": 1,
+    "dependency_imports_location_site_from_owner": true,
+    "note": "The accepted lower-works full extension is not sites: []; its gate.site is absent from its sites list and is supplied transitively by undercastle@3 extending opening@1. A gate-only attachment need not pretend the site is declared by undercastle."
+  },
+  "unchanged_botanical_source_pins": [
+    {
+      "path": "docs/adventures/blackmarsh/BOTANICAL.md",
+      "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+      "git_blob_oid": "17dbe8c7e3e69d9fda61c7ea7b0adef680fefbeb",
+      "git_blob_bytes": 19283,
+      "sha256_lf": "c258110caa464fbbb58d954c1c201b19d8c1f16582e4fdcc65fd183d2e30c8a0",
+      "raw_checkout_bytes": 19581,
+      "sha256_raw_checkout": "6055ed8e1125d0913d9c6fae1f1d7a78986e484ee331ecf9eac4cc4d366db32c"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/BOTANICAL_CONTRACTS.md",
+      "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+      "git_blob_oid": "fd079b42a07cbdcbd56d1882e26a3ce5436431bf",
+      "git_blob_bytes": 53519,
+      "sha256_lf": "3809b028e2cf43a65d17a0827d33c59c4caf7d5334b2a89974699c4a225a3c4e",
+      "raw_checkout_bytes": 54129,
+      "sha256_raw_checkout": "13fdf6ea8dc9a6570e78770caa15934f31ee41ddbb1dc0bd5fd0fb3b0613f0be"
+    },
+    {
+      "path": "docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md",
+      "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+      "git_blob_oid": "9e023cf1ba37cb89f5c4689275bf30066285d402",
+      "git_blob_bytes": 11748,
+      "sha256_lf": "0f72443b21b2d4595af293649b347682e42af7a7f605fd2f4319a2ad32e344fc",
+      "raw_checkout_bytes": 11891,
+      "sha256_raw_checkout": "0cbc7fd7b68538f80c0628c89755c490e510c8f93065424331e581a353943c66"
+    },
+    {
+      "path": "content/text/blackmarsh_botanical.yaml",
+      "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+      "git_blob_oid": "bd7b858f37ec69f4d4a07154a4f8d573b7b167e5",
+      "git_blob_bytes": 156786,
+      "sha256_lf": "615f67bfe9c1f9ae255a26d7de52423d191aa7674b74b7ae08eeed1a51968c57",
+      "raw_checkout_bytes": 158797,
+      "sha256_raw_checkout": "f30f432f38df69b897909f896b63c4fa4b60fbf547da409b30ec18037a488f69"
+    },
+    {
+      "path": "content/text/supplements/blackmarsh_botanical_authoring_v3.yaml",
+      "git_commit": "b28da23df59b47ee17c99ff874d20b2a26378866",
+      "git_blob_oid": "df2610f9c447c1d6ef6c8f87f2a8ea207501a013",
+      "git_blob_bytes": 9742,
+      "sha256_lf": "c18c7a42de3e712c4275ce1f1f40388dc836ecf6507e11cd5b60ac6a9bcf1258",
+      "raw_checkout_bytes": 9822,
+      "sha256_raw_checkout": "18a33d8f866c776c3a950dac31ca64bb27b525f2e42a81fef22a2c5e7b84cbb1"
+    }
+  ]
+}

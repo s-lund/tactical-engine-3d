@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "id": "candidate-contract-v3-revivify-production-release",
+  "freeze": "docs/adventures/blackmarsh/candidate-contract-v3-freeze.json",
+  "supersedes": "docs/adventures/blackmarsh/candidate-contract-v3-bm29e-candidate8-release.json",
+  "baseline_commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+  "approved": "User authorized the independent Revivify implementation preparation and waived hosted Actions. Root read the complete draft, preservation record, read-set-v12 and checker and approved this exact narrow source-code preparation scope: retain all fifteen historical released hashes; pin the seven public-84/proposed LF overlays; preserve actual State7 native transitions, ordered empty-table legacy migration and genuine Work/State/RNG/material ownership, with the five reviewed test successors. This authorizes joined local verification, not complete production, measured quiet spatial, earned-player or Source/G2 acceptance. Root additionally read and approved the exact generated capability-catalog successor: one bounded enabled Revivify row, unchanged generator and explicit historical Git/archive raw/LF identities. Root additionally read and approved the exact six-function persistence successor and sole generated importer Revivify bounded-resolver row; no runtime change, blanket substitution or skip.",
+  "reason": "Retain every previous released path and its original historical frozen hash. These seven already-released paths have a new narrowly reviewed Revivify proposal: State7 native corpse provenance, explicit ordered migration, genuine owned quiet/combat Work dispatch and native death observation, typed revival intents, and API/manual transaction ownership. The exact public baseline and proposed LF bytes are recorded below. The native stamp comes only from real source-owned death transitions; legacy migration adds empty tables. The canonical optional replay seam restores genuine State/ack/RNG in place and diamond reconciliation never copies stale held/light/inventory. Other public shared runtime overlays remain in the separate complete read-set. This draft is no Source/G2, earned-player, visual, measured quiet spatial join or production acceptance. Historical freezes/releases remain unchanged.",
+  "released": [
+    {
+      "path": "engine-backend/campaign_packages.py",
+      "sha256_lf": "5c6a7c46319d322883f3f5bbbf87655e557408ba6c866f192cecba631b2edfa1"
+    },
+    {
+      "path": "engine-backend/campaign_player.py",
+      "sha256_lf": "0e2cd2238dc33e6da2aca143882c2f3af4476d7a21df78c0eb589f1f5495ec31"
+    },
+    {
+      "path": "engine-backend/campaign_api.py",
+      "sha256_lf": "90670ae4fa2633e8dcdf7b26264a668ae6a29a79db670e4589b91dacf69805da"
+    },
+    {
+      "path": "engine-backend/adventure/campaign.py",
+      "sha256_lf": "0631064b75c5f82116e34676cf7e4f73128304768044e62313754626f8566b75"
+    },
+    {
+      "path": "engine-backend/adventure/campaign_state.py",
+      "sha256_lf": "9bdd08981e41643c0455d75793e52a388ed159f3cc0a623bf7ce97bc9b7e850a"
+    },
+    {
+      "path": "engine-backend/adventure/composition_current.py",
+      "sha256_lf": "7d99cc7cf214ada27ee83a3a1e92178f691c73f14c01d074fae7c233a36abfee"
+    },
+    {
+      "path": "engine-backend/adventure/district.py",
+      "sha256_lf": "a03ec5695179d266a70d35916a3f49030ed7e6651702e20efc4076f44e46fb12"
+    },
+    {
+      "path": "engine-backend/adventure/district_devices.py",
+      "sha256_lf": "636d9ca82522758c9ca04fcecf8bbd2d5f390f9b6eb8a213e71e5a064d32ae5d"
+    },
+    {
+      "path": "engine-backend/campaign_api_models.py",
+      "sha256_lf": "fe5d79375f82ccc637f67f374221b0d9f29b12cf0a2dab8bb3082801fb99e5f8"
+    },
+    {
+      "path": "engine-backend/adventure/district_state.py",
+      "sha256_lf": "a8dd284c17a6393f24e71ef9373f981b8e6f85cd25e8c4250649f31c12be6dd1"
+    },
+    {
+      "path": "engine-backend/gear.py",
+      "sha256_lf": "2e94b9a19efc0dff45845e6f570bab1ba756872c4ca57f2fe0ee1086b9842180"
+    },
+    {
+      "path": "engine-backend/srd/prices.py",
+      "sha256_lf": "fcc6314d781b1cbcd621daea9aec73d71d13aca63444ca7acdf564608a2a0c65"
+    },
+    {
+      "path": "engine-backend/adventure/district_services.py",
+      "sha256_lf": "6441658cdf7917402339da333e0e9b3597d369e86f43b9b41b222aac9b3eae6e"
+    },
+    {
+      "path": "engine-backend/srd/checks.py",
+      "sha256_lf": "22c482d2a1ebfca430c55699c5ba21d89881dcbbc42a737660845f6d2b774c6e"
+    },
+    {
+      "path": "engine-backend/adventure/loader.py",
+      "sha256_lf": "8e4ce7a21a7b713255bc46b3342442e5cce04b61fd573f60f4bd4a7a49e5d3f9"
+    }
+  ],
+  "reviewed_runtime_overlays": [
+    {
+      "path": "engine-backend/adventure/district_state.py",
+      "historical_frozen_sha256_lf": "a8dd284c17a6393f24e71ef9373f981b8e6f85cd25e8c4250649f31c12be6dd1",
+      "baseline84_sha256_lf": "8af85c3aa2609dee19105ecc3e6cddf53f49b96369654a5b8f985916a17b4887",
+      "proposed_sha256_lf": "6071565b16838cb4ae6f3564631ef99109f683a26570b943dd541f16b08f9c71"
+    },
+    {
+      "path": "engine-backend/adventure/campaign_state.py",
+      "historical_frozen_sha256_lf": "9bdd08981e41643c0455d75793e52a388ed159f3cc0a623bf7ce97bc9b7e850a",
+      "baseline84_sha256_lf": "eca1167248fbe69ba3faccc125602750b08f0c9a2bfc0f9d8d611b0d02e35d9c",
+      "proposed_sha256_lf": "ca1318bfa884bb5cdd10829b4926debbe540d1b5519487b2fe6b8a0fac6b57bb"
+    },
+    {
+      "path": "engine-backend/adventure/district_services.py",
+      "historical_frozen_sha256_lf": "6441658cdf7917402339da333e0e9b3597d369e86f43b9b41b222aac9b3eae6e",
+      "baseline84_sha256_lf": "d919e9847f4b5f7620ec5ef9ce263bbd97828b2250174edd7219f4e63494942f",
+      "proposed_sha256_lf": "cd8a3cf9636cacfbb63e0a35b36443f7d05b4f850da597edbb60562f7b87ba76"
+    },
+    {
+      "path": "engine-backend/adventure/district.py",
+      "historical_frozen_sha256_lf": "a03ec5695179d266a70d35916a3f49030ed7e6651702e20efc4076f44e46fb12",
+      "baseline84_sha256_lf": "200090fce316d48227e0198caead5c34df798fb364dab594ab653cac021dfef6",
+      "proposed_sha256_lf": "fd9e5ce3a8eb919f25e115b9d913ee5f9fb7d93f720788ecb358e4e289471ec4"
+    },
+    {
+      "path": "engine-backend/campaign_api_models.py",
+      "historical_frozen_sha256_lf": "fe5d79375f82ccc637f67f374221b0d9f29b12cf0a2dab8bb3082801fb99e5f8",
+      "baseline84_sha256_lf": "df4ae218d4f1af82ffa4fdaa32e47addad8ce368d230b1ba07c17160f947a7c5",
+      "proposed_sha256_lf": "ff1389bc4f7c3920ffdacb6de68f5c603e39200c1860a04986c213b21024e538"
+    },
+    {
+      "path": "engine-backend/campaign_player.py",
+      "historical_frozen_sha256_lf": "0e2cd2238dc33e6da2aca143882c2f3af4476d7a21df78c0eb589f1f5495ec31",
+      "baseline84_sha256_lf": "d9a6fa2c115209b122f1e6cfdfb1e4f5a1d7818e9d4996669cb7d23cbc4d1ef7",
+      "proposed_sha256_lf": "4b743427f48aa5304cb633bb07616b87bb63cd47d4b0edd9f322ddcf9eaa9431"
+    },
+    {
+      "path": "engine-backend/campaign_api.py",
+      "historical_frozen_sha256_lf": "90670ae4fa2633e8dcdf7b26264a668ae6a29a79db670e4589b91dacf69805da",
+      "baseline84_sha256_lf": "61512ec2c29688baf053aaef5b0b0a976406f464b1068eaa458124cb77bbe4dc",
+      "proposed_sha256_lf": "8ec531bec50c1f4fc0822207c504a65f00c25c683c9a950c4d6e34d0b7aee1f6"
+    }
+  ],
+  "review_manifest_sha256_raw": "0812be147014b4cc7948634f2c961b60ff118fde6bf5386b6fd7c438039f8e6c",
+  "review_disposition": "Exact narrow runtime/test/catalog source scope reviewed; frozenv13 full failed6 backend assertions plus importer inventory, all6843 inputs unchanged. New bounded affected3+actual18 focus authorized; default full requires result/readset review. No production/spatial/G2/player acceptance.",
+  "prior_runtime_scope_readset_sha256_raw": "7994d5db2d199969cdbf1cce719f994eb97eed1889eba5a061ed439fa8d8fdf6",
+  "prior_review_manifest_sha256_raw": "304389f35daf5de7950c710ce9543acd4aaa64273a8fe0a9a1f07d031071bc12",
+  "generated_capability_catalog": {
+    "disposition": "Root read and approved exact one-row unchanged-generator correction on 2026-10-04; no production or player acceptance.",
+    "path": "CAPABILITIES.md",
+    "before_bytes_raw": 19534,
+    "before_sha256_raw": "7a9546c59fca450a0a3f0ef9334700f8e27a46db25a2b34b0aadd8ba45cb7926",
+    "before_sha256_lf": "9ecf0293dd74a43a1c99ec047b6d6a5d4034f475199a7a61c2d6efea1ad79b68",
+    "git84_blob_sha256_raw": "9ecf0293dd74a43a1c99ec047b6d6a5d4034f475199a7a61c2d6efea1ad79b68",
+    "git84_archive_lf_equal": true,
+    "after_bytes_raw": 19378,
+    "after_sha256_raw": "d3461204ef9f79e715f1a2e2e9c9b74a0ecf440b2746dcfa3345448a9fc48427",
+    "patch_sha256_raw": "443617931256f670be5050ed7091a6c46bb853c7067a0a635b310193ab20cec0",
+    "changed_rows": 1,
+    "registry_source_sha256_lf": "db03d7ac0fd04940ba05a571579bc7e98dc6cd236197eb208568c4f05e378ca3",
+    "failed_raw_equality_attempt_retained": "capabilities-delta-v1",
+    "no_tracked_or_frozen_input_write": true
+  },
+  "generated_import_capability_catalog": {
+    "path": "docs/import-capabilities.json",
+    "public_baseline_commit": "84c1776033e27f4564b8db5c4947d1f23edda8ec",
+    "before_git_lf_bytes": 28759,
+    "before_git_lf_sha256": "70cc01f2fff76111102572c986d4eaed967d58925ba82e199c77df2af8da29aa",
+    "before_stage_raw_bytes": 29527,
+    "before_stage_raw_sha256": "997fead3690de1ba8b6699c20b103086a78eace5e88eaf6053ebe87552a9fea7",
+    "before_stage_crlf_count": 768,
+    "before_stage_lf_equals_git": true,
+    "after_lf_bytes": 28904,
+    "after_lf_sha256": "cb506f9b3d7868749976663744169ce7e34bf8d7c52479eb99a9b0c398d0f702",
+    "unchanged_generator": "scripts/import_capabilities.py",
+    "generator_raw_sha256": "6f1e7317cf428aeaf009e1670dbdedd5d16f25278e1bdb4d3406c7b7d05d9f9a",
+    "generator_lf_sha256": "177b11bfcd5d90150533974949888369baa6e7471644dfd40d2bf208af9442c7",
+    "exact_changed_row": {
+      "revivify": {
+        "status": "bounded-resolver",
+        "limitation": "Class, level, resources and valid targets still restrict use."
+      }
+    },
+    "all_previous_rows_and_nonability_fields_identical": true,
+    "disposition": "Root read and approved the exact unchanged-generator sole Revivify bounded-resolver row on 2026-10-05; no production or player acceptance.",
+    "v13_preserved": true
+  },
+  "persistence_test_successor": {
+    "manifest_sha256_raw": "811d8d6dd6fb4dc7d79b97f8794cb3cab6a2e87194ef15da9eac78f257748b5e",
+    "new_six_function_patch_sha256_raw": "53700eb6a275eb3b793b947f53d1db38277b4746468719c83294fecdf5737949",
+    "previous_five_exact": true,
+    "root_review": "Root approved explicit historical6/current7 and complete snapshot/SQLite protections on 2026-10-05; focused execution pending."
+  }
+}

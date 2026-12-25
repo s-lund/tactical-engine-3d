@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-09-27T15:15:54.848983+00:00",
+  "command": "uv run --project engine-backend --locked python scripts/verify.py",
+  "exit_code": 0,
+  "log": "root-verify.log",
+  "log_sha256_lf": "d871156c85f58bbbc3be45d86bf5dcb5c3783f2d29ee56f661fda00f108b58d1",
+  "backend": {
+    "passed": 1624,
+    "skipped": 3
+  },
+  "images": {
+    "passed": 842,
+    "total": 842
+  },
+  "other_checks": "text, assets, schemas, all old/new freezes, catalogs, TypeScript and frontend assertions passed",
+  "first_attempt": {
+    "log": "root-verify-attempt-01.log",
+    "log_sha256_lf": "0ccd7f555192eddbc71fd80ad58579f762320401f8a88820cacd042054ca619b",
+    "passed": 1623,
+    "skipped": 3,
+    "errors": 1,
+    "cause": "Existing persistence fixture socket bind: WinError10055",
+    "isolated_retry": "test_party_journal_recovers_both_records_after_interrupted_materialization: 1 passed in1.87s; full second run then passed without code changes"
+  },
+  "frozen_import_checks": {
+    "passed": 275,
+    "failed_or_error": 75,
+    "skipped": 0
+  },
+  "post_freeze_diagnostics": {
+    "passed": 16,
+    "invalid_baseline_errors": 4
+  },
+  "negative_probes": {
+    "attempts": 45,
+    "isolated_rejections": 36,
+    "invalid_baseline": 9
+  },
+  "hosted_status": "Not started at evidence commit; exact pushed SHA and run result reported in task completion",
+  "player_acceptance": false
+}

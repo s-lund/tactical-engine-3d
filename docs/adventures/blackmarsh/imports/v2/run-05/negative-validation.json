@@ -1,0 +1,37 @@
+{
+  "candidate_sha256_bytes": "0798afd314caea56d6552188f8999c6f2a0b7da98f2cecbf03236f669a12bb13",
+  "runtime_proven": false,
+  "probes": [
+    {
+      "mutation": "unknown_operation",
+      "rejected": true,
+      "error": "1 validation error for Candidate\nactions.0.resolution.fixed.result.effects.3\n  Input tag 'grant_currncy' found using 'op' does not match any of the expected tags: 'set_flag', 'learn', 'transition_quest', 'claim_reward', 'reveal_source', 'take_source', 'consume_source', 'inspect_cache', 'start_encounter', 'resolve_encounter' [type=union_tag_invalid, input_value={'op': 'grant_currncy', 'gp': 50}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/union_tag_invalid"
+    },
+    {
+      "mutation": "missing_actor",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.quests[0].giver: unknown actors ID 'missing.actor'"
+    },
+    {
+      "mutation": "missing_quest",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.rewards[0].quest: unknown quests ID 'missing.quest'\n$.actions[8].resolution.result.effects[1]: quest payout must atomically transition its owner to the variant status\n$.actions[9].resolution.result.effects[1]: quest payout must atomically transition its owner to the variant status"
+    },
+    {
+      "mutation": "missing_text",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.title: unknown text ID missing.text"
+    },
+    {
+      "mutation": "false_exact_bandit",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.encounters[0].combatants[0].creature.srd_ref: unresolved exact SRD reference 'Bandit'"
+    },
+    {
+      "mutation": "charter_unlock_behind_its_own_route",
+      "rejected": true,
+      "error": "Candidate validation failed:\n$.quests[0].required_success: 'full' is unreachable even under relaxed prerequisites (missing producer/circular gate)\n$.quests[0].required_success: 'partial' is unreachable even under relaxed prerequisites (missing producer/circular gate)\n$.quests[1].required_success: 'returned' is unreachable even under relaxed prerequisites (missing producer/circular gate)"
+    }
+  ],
+  "status": "pass"
+}

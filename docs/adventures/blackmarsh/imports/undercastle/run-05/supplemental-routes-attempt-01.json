@@ -1,0 +1,61 @@
+{
+  "candidate_sha256_bytes": "2a90ca5ec502f22042e7baec2221e21f1080c9814823c2a0e61874d90b236cb7",
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py",
+    "-q",
+    "--tb=short",
+    "--junitxml=C:\\Users\\big10\\projects\\tactical-engine\\tmp\\bm13\\supplemental-routes-05.xml"
+  ],
+  "exit_code": 1,
+  "stdout": "...FFFF.                                                                 [100%]\n================================== FAILURES ===================================\n___________________ test_needle_success_then_contents_once ____________________\ndocs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:68: in test_needle_success_then_contents_once\n    routes.rejected(s, lambda: support.act(s, \"action.bmu.pick_lock\", hero=\"shade\"))\nengine-backend\\tests\\test_undercastle_routes.py:32: in rejected\n    before, rng = s.state, s.rng_state()\n                           ^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:171: in rng_state\n    return self._work.rng.getstate()\n           ^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'ScriptedRng' object has no attribute 'getstate'\n_______ test_uncharted_room_remains_chartable_after_settlement[partial] _______\ndocs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:88: in test_uncharted_room_remains_chartable_after_settlement\n    support.act(s, \"action.bmu.chart_ossuary\")\ndocs\\adventures\\blackmarsh\\imports\\undercastle\\route_harness.py:87: in act\n    return session.execute(actual, expected_revision=session.state.revision, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:562: in execute\n    return self._transaction(expected_revision, mutate, optional=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:287: in _transaction\n    run_optional(work, mutate, answers or [])\nengine-backend\\adventure\\district_checks.py:61: in run_optional\n    result = mutate(work)\n             ^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:511: in mutate\n    self._guard(action, state)\nengine-backend\\adventure\\district.py:350: in _guard\n    raise IntentError(\"action_unavailable\")\nE   adventure.district.IntentError: action_unavailable\n______ test_uncharted_room_remains_chartable_after_settlement[abandoned] ______\ndocs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:88: in test_uncharted_room_remains_chartable_after_settlement\n    support.act(s, \"action.bmu.chart_ossuary\")\ndocs\\adventures\\blackmarsh\\imports\\undercastle\\route_harness.py:87: in act\n    return session.execute(actual, expected_revision=session.state.revision, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:562: in execute\n    return self._transaction(expected_revision, mutate, optional=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:287: in _transaction\n    run_optional(work, mutate, answers or [])\nengine-backend\\adventure\\district_checks.py:61: in run_optional\n    result = mutate(work)\n             ^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:511: in mutate\n    self._guard(action, state)\nengine-backend\\adventure\\district.py:350: in _guard\n    raise IntentError(\"action_unavailable\")\nE   adventure.district.IntentError: action_unavailable\n_____________ test_full_reward_ledger_uses_candidate_variant_ids ______________\ndocs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:107: in test_full_reward_ledger_uses_candidate_variant_ids\n    expected = {e.reward: e.reward_variant for e in package.ir.encounters}\n                ^^^^^^^^\nengine-backend\\.venv\\Lib\\site-packages\\pydantic\\main.py:1042: in __getattr__\n    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')\nE   AttributeError: 'Encounter' object has no attribute 'reward'\n=========================== short test summary info ===========================\nFAILED docs/adventures/blackmarsh/imports/undercastle/supplemental_routes.py::test_needle_success_then_contents_once\nFAILED docs/adventures/blackmarsh/imports/undercastle/supplemental_routes.py::test_uncharted_room_remains_chartable_after_settlement[partial]\nFAILED docs/adventures/blackmarsh/imports/undercastle/supplemental_routes.py::test_uncharted_room_remains_chartable_after_settlement[abandoned]\nFAILED docs/adventures/blackmarsh/imports/undercastle/supplemental_routes.py::test_full_reward_ledger_uses_candidate_variant_ids\n4 failed, 4 passed in 17.33s\n",
+  "stderr": "",
+  "cases": [
+    {
+      "name": "test_recommendation_state_and_reread_after_extra_text[full]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_recommendation_state_and_reread_after_extra_text[partial]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_statue_deface_and_warning_after_repeatable_search",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_needle_success_then_contents_once",
+      "status": "failure",
+      "detail": "docs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:68: in test_needle_success_then_contents_once\n    routes.rejected(s, lambda: support.act(s, \"action.bmu.pick_lock\", hero=\"shade\"))\nengine-backend\\tests\\test_undercastle_routes.py:32: in rejected\n    before, rng = s.state, s.rng_state()\n                           ^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:171: in rng_state\n    return self._work.rng.getstate()\n           ^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'ScriptedRng' object has no attribute 'getstate'"
+    },
+    {
+      "name": "test_uncharted_room_remains_chartable_after_settlement[partial]",
+      "status": "failure",
+      "detail": "docs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:88: in test_uncharted_room_remains_chartable_after_settlement\n    support.act(s, \"action.bmu.chart_ossuary\")\ndocs\\adventures\\blackmarsh\\imports\\undercastle\\route_harness.py:87: in act\n    return session.execute(actual, expected_revision=session.state.revision, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:562: in execute\n    return self._transaction(expected_revision, mutate, optional=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:287: in _transaction\n    run_optional(work, mutate, answers or [])\nengine-backend\\adventure\\district_checks.py:61: in run_optional\n    result = mutate(work)\n             ^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:511: in mutate\n    self._guard(action, state)\nengine-backend\\adventure\\district.py:350: in _guard\n    raise IntentError(\"action_unavailable\")\nE   adventure.district.IntentError: action_unavailable"
+    },
+    {
+      "name": "test_uncharted_room_remains_chartable_after_settlement[abandoned]",
+      "status": "failure",
+      "detail": "docs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:88: in test_uncharted_room_remains_chartable_after_settlement\n    support.act(s, \"action.bmu.chart_ossuary\")\ndocs\\adventures\\blackmarsh\\imports\\undercastle\\route_harness.py:87: in act\n    return session.execute(actual, expected_revision=session.state.revision, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:562: in execute\n    return self._transaction(expected_revision, mutate, optional=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:287: in _transaction\n    run_optional(work, mutate, answers or [])\nengine-backend\\adventure\\district_checks.py:61: in run_optional\n    result = mutate(work)\n             ^^^^^^^^^^^^\nengine-backend\\adventure\\district.py:511: in mutate\n    self._guard(action, state)\nengine-backend\\adventure\\district.py:350: in _guard\n    raise IntentError(\"action_unavailable\")\nE   adventure.district.IntentError: action_unavailable"
+    },
+    {
+      "name": "test_full_reward_ledger_uses_candidate_variant_ids",
+      "status": "failure",
+      "detail": "docs\\adventures\\blackmarsh\\imports\\undercastle\\supplemental_routes.py:107: in test_full_reward_ledger_uses_candidate_variant_ids\n    expected = {e.reward: e.reward_variant for e in package.ir.encounters}\n                ^^^^^^^^\nengine-backend\\.venv\\Lib\\site-packages\\pydantic\\main.py:1042: in __getattr__\n    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')\nE   AttributeError: 'Encounter' object has no attribute 'reward'"
+    },
+    {
+      "name": "test_departure_outcomes_after_extra_message",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "passed": 4,
+  "failed": 4,
+  "skipped": 0,
+  "scope": "Test-only registered raw candidate; BM12 assertions via candidate label/location lookup. win() is synthetic settlement; three real seeded fights separately identified. No UI proof."
+}

@@ -1,0 +1,61 @@
+# HAND-AUTHORED DEVELOPMENT FIXTURE for Blackmarsh — Smoking Bay Slice 2 (L10–12).
+# Blackmarsh text/cartography: Robert S. Conley, copyright 2011, Bat in the Attic Games; CC BY 4.0.
+# Rules authority: rules/SRD_CC_v5.2.pdf (CC-BY-4.0; verbatim attribution in NOTICE).
+format: adventure-development-slice
+schema_version: 1
+id: blackmarsh_smoking_bay_slice2
+campaign: blackmarsh
+package_version: 1
+namespace: bmsb
+title:
+  text_id: bmsb2.title
+text_catalog: blackmarsh_smoking_bay_slice2
+rules_pdf: rules/SRD_CC_v5.2.pdf
+entry: loc.bmsb.mermaid_isle_2114
+party_size: 4
+entry_level: 10
+target_exit_level: 12
+strict_locks:
+  lunar_full_moon_trigger_2114: true
+  labeled_adaptation_2410_pillars: true
+  labeled_adaptation_2714_skeleton: true
+  unmodified_cr17_dragon_turtle_1914: true
+  no_giant_army_spawns: true
+  trigger_on_hook_clocks_only: true
+reward_review: >-
+  Smoking Bay Slice 2 (2114 Mermaids & Moonlit Viz, 2410 Six Submerged Viz Pillars, 2416
+  Azure King's Grottos, 2714 Rebuilding Crystalline Skeleton, 1914 Sleeping Dragon Turtle).
+  Full route budgets 144,000 party XP (36,000/hero, L10 64,000 -> L12 100,000; 264,000 total
+  L8->L12) with strict noncombat/stealth parity so no party is forced to fight the unmodified
+  CR 17 Dragon Turtle to attain Level 12.
+sites:
+- id: site.bmsb.mermaid_isle
+  name:
+    text_id: bmsb2.site.mermaid_isle
+  source_key: blackmarsh.hex.2114
+  hex: "2114"
+  fortified_rest: true
+- id: site.bmsb.viz_pillars
+  name:
+    text_id: bmsb2.site.viz_pillars
+  source_key: blackmarsh.hex.2410
+  hex: "2410"
+  fortified_rest: false
+- id: site.bmsb.azure_grottos
+  name:
+    text_id: bmsb2.site.azure_grottos
+  source_key: blackmarsh.hex.2416
+  hex: "2416"
+  fortified_rest: true
+- id: site.bmsb.crystalline
+  name:
+    text_id: bmsb2.site.crystalline
+  source_key: blackmarsh.hex.2714
+  hex: "2714"
+  fortified_rest: false
+- id: site.bmsb.dragon_turtle
+  name:
+    text_id: bmsb2.site.dragon_turtle
+  source_key: blackmarsh.hex.1914
+  hex: "1914"
+  fortified_rest: false

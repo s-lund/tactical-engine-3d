@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "package_id": "blackmarsh_borders_slice1",
+  "source_contracts": "docs/adventures/blackmarsh/borders/SLICE1_CONTRACTS.md",
+  "expectations": [
+    {
+      "id": "exp.bmb1.optional_entry",
+      "category": "entry",
+      "description": "Slice 1 starts cleanly from Castle Blackmarsh without requiring Botanical 0814 or Atacyl 0918 completion."
+    },
+    {
+      "id": "exp.bmb1.clocks_dormant_on_start",
+      "category": "k3_clocks",
+      "description": "Both clock.bm.0912.raider_watch and clock.bm.0107.sigrun_march start dormant and do not tick until activated."
+    },
+    {
+      "id": "exp.bmb1.rumor10_false_guard",
+      "category": "k1_epistemic",
+      "description": "Hearing rumor.bm.10 never unlocks truth gates; attempting to verify it raises ValueError; inspecting Inuacus muster + talking to Causari refutes it cleanly."
+    },
+    {
+      "id": "exp.bmb1.rumor13_false_guard",
+      "category": "k1_epistemic",
+      "description": "Rumor 13 (Atacyl alive in Jorvik) remains strictly false and cannot be verified."
+    },
+    {
+      "id": "exp.bmb1.causari_truthful_vs_slanted",
+      "category": "k1_witness",
+      "description": "Filing a truthful report raises Inuacus, Greywood Court, and Rangers standing; slanted report penalizes Inuacus and Rangers; duplicate report is refused."
+    },
+    {
+      "id": "exp.bmb1.signal_relay_chain",
+      "category": "k3_signals",
+      "description": "Lighting signal.bm.0912.south_tower relays to 0913 and 1113 after 30 committed rounds and settles quest.bmb1.signal_watch."
+    },
+    {
+      "id": "exp.bmb1.caravan_distant_smoke_approach",
+      "category": "k3_approach",
+      "description": "Traveling 0407 -> 0702 produces a spotted_distant approach context with prep window and never forces a blind 6-troll pile."
+    },
+    {
+      "id": "exp.bmb1.troll_regeneration_and_fire_kill",
+      "category": "srd_combat",
+      "description": "Trolls at 0702 regenerate 15 HP/turn even from 0 HP unless damaged by Fire or Acid; Fire/Acid suppression kills a 0-HP Troll cleanly."
+    },
+    {
+      "id": "exp.bmb1.wilderness_camp_spells",
+      "category": "k3_camp",
+      "description": "At caravan_ridge, Tiny Hut blocks random night ambush, Alarm prevents party_surprised, and Goodberry/Create Food and Water satisfy rations."
+    },
+    {
+      "id": "exp.bmb1.full_route_xp_budget",
+      "category": "rewards",
+      "description": "Full Slice 1 route awards exactly 20,000 party XP and 400 gp once-only; repeat settlement claims fail loudly without double payouts."
+    },
+    {
+      "id": "exp.bmb1.partial_and_driven_off_routes",
+      "category": "alternatives",
+      "description": "Driving off the third Troll pair or filing a partial ledger-only report settles atomically with its declared alternate XP/gp."
+    },
+    {
+      "id": "exp.bmb1.standing_discount_non_blocking",
+      "category": "k1_standing",
+      "description": "Cordial Ranger standing reduces Doran's store prices by 10% and unlocks Sinerian's scouting notes, while neutral/wary standing never blocks core travel."
+    }
+  ]
+}

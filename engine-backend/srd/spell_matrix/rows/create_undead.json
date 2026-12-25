@@ -1,0 +1,64 @@
+{
+ "id": "create_undead",
+ "status": "implemented",
+ "owner": "TKT-99",
+ "closeout": "TKT-116",
+ "grants": [
+  "warlock/mystic_arcanum@11"
+ ],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "warlock"
+    ],
+    "kind": "arcanum_only",
+    "reason": "Pact Magic slots stop at level 5; a level 6 Warlock spell is reachable only through Mystic Arcanum (class level 11).",
+    "srd": "Warlock Features table and Level 11: Mystic Arcanum (p. 75), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "Casting Time is 1 minute (night only); animated Ghouls carry into combat and are commanded with a Bonus Action.",
+   "srd": "Longer Casting Times (p. 105) and Create Undead (p. 121), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l4_l6.create_undead:handle_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "create_undead",
+  "asset": "assets/sprites/abilities/icons/create_undead.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "24-hour (14400-round) Ghoul control and consumed corpse IDs persisted in equipment_state across WorldSnapshot reload; reassert refreshes 24h control and prevents corpse reuse."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_create_undead.py::test_metadata_auto_discovery_and_matrix_structure",
+   "tests/test_c5_create_undead.py::test_nighttime_corpse_eligibility_limit_onyx_cost_and_pinned_ghoul_stat_block",
+   "tests/test_c5_create_undead.py::test_command_default_dodge_reassert_expiry_and_reload_prevents_corpse_reuse",
+   "tests/test_c5_create_undead.py::test_combat_restriction_skip_cancel_and_atomic_rejections",
+   "tests/test_c5_create_undead.py::test_warlock_mystic_arcanum_unprepared_wizard_reusable_onyx_elapse_and_start_combat",
+   "tests/test_spell_closeout_l6.py::test_every_listed_slot_caster_can_select_it",
+   "tests/test_spell_closeout_l6.py::test_long_casts_are_unavailable_in_combat_with_a_reason",
+   "tests/test_spell_closeout_l6.py::test_exploration_cast_costs_one_slot_reads_cleanly_and_reloads",
+   "tests/test_spell_closeout_l6.py::test_mystic_arcanum_works_while_exploring"
+  ],
+  "reload": "tests/test_c5_create_undead.py::test_command_default_dodge_reassert_expiry_and_reload_prevents_corpse_reuse",
+  "playwright": "Playwright live check (2026-12-21, 1366x768, 0 errors): 256x256 icon and combat-restricted disabled reason verified in Spells tray (docs/visual/l6-spells/l6_hud_explore_a.png); exploration flow covered by pytest. TKT-116 closeout (2026-12-23, 1280x720): docs/visual/l6-spells/closeout/ create_undead_prompt.png and create_undead.png (exploring); cast from its real level 11 selection with 0 browser errors. docs/visual/l6-spells/closeout/report.json records the prompts and outcome."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\Users\\big10\\projects\\tactical-engine\\engine-backend\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\big10\\projects\\tactical-engine\\scripts\\adventure_candidates.py",
+    "validate",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\v2\\run-05\\candidate.yaml",
+    "--input-freeze",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\opening-freeze.json",
+    "--contract-freeze",
+    "C:\\Users\\big10\\projects\\tactical-engine\\docs\\adventures\\blackmarsh\\imports\\v2\\procedure-freeze.json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"status\": \"valid_authoring_candidate\", \"id\": \"blackmarsh_opening\", \"schema_version\": 1, \"runtime_enabled\": false, \"solvability\": \"relaxed_prerequisites_only; full route acceptance still required\"}\n",
+  "stderr": ""
+}
