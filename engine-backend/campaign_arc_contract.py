@@ -38,7 +38,7 @@ PosInt = Annotated[int, Field(strict=True, gt=0)]
 StrictStr = Annotated[str, Field(strict=True)]
 StrictBool = Annotated[bool, Field(strict=True)]
 
-ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay"]
+ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
 ArcCombatMode = Literal["combat", "holmgang"]
 ArcEntryTransition = Literal[
     "fresh",
@@ -421,6 +421,15 @@ class ArcUnderwaterConfig(_StrictContractModel):
     has_trident_of_the_reef: StrictBool = False
 
 
+class ArcOstrobardPrepConfig(_StrictContractModel):
+    """Typed Ostrobard Heartland & Dragonbane tactical preparation configuration."""
+
+    pyrocantha_salve_active: StrictBool = False
+    feather_charm_active: StrictBool = False
+    camden_cold_iron_active: StrictBool = False
+    dragonbane_volley_active: StrictBool = False
+
+
 class ArcCombatSetup(_StrictContractModel):
     """Declarative staged tactical arena specification produced by an arc adapter."""
 
@@ -438,6 +447,7 @@ class ArcCombatSetup(_StrictContractModel):
     holmgang_leader_id: StrictStr | None = None
     shared_consumables: dict[StrictStr, NatInt] = Field(default_factory=dict)
     underwater: ArcUnderwaterConfig | None = None
+    ostrobard_prep: ArcOstrobardPrepConfig | None = None
     ragnar_sober: StrictBool | None = None
     extra_logs: list[tuple[StrictStr, StrictStr, StrictStr]] = Field(default_factory=list)
 

@@ -1,0 +1,34 @@
+schema_version: 1
+id: blackmarsh_ostrobard_slice1
+package_version: 1
+campaign: blackmarsh
+entry_level: 5
+target_exit_level: 7
+title:
+  text_id: bmo1.title
+text_catalog: blackmarsh_ostrobard_slice1
+entry: loc.bmo.muncaester_1305
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.1305 (RTF L302-307)
+  - blackmarsh.hex.1002 (RTF L276-279)
+  - blackmarsh.hex.1103 (RTF L282-283)
+  - blackmarsh.hex.1503 (RTF L326-327)
+  - blackmarsh.rumor.05 (RTF L131, T)
+  - blackmarsh.rumor.15 (RTF L141, T)
+  - blackmarsh.rumor.20 (RTF L146, F)
+strict_locks:
+  rumor_05_canonical_truth: true
+  rumor_15_canonical_truth: true
+  rumor_20_stays_false: true
+  zero_srd_downscaling: true
+  bounded_large_groups: true
+sites:
+  - id: site.bmo.muncaester_1305
+    name: {text_id: bmo1.site.muncaester}
+  - id: site.bmo.wedmor_1002
+    name: {text_id: bmo1.site.wedmor}
+  - id: site.bmo.centaur_range_1103
+    name: {text_id: bmo1.site.centaur_range}
+  - id: site.bmo.egberts_farm_1503
+    name: {text_id: bmo1.site.egberts_farm}

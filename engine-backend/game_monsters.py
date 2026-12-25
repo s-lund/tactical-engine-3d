@@ -85,7 +85,38 @@ class MonsterMixin:
             defender.conditions.append("prone")
             self._push_log("buff", actor=defender.name,
                            text=f"{defender.name} falls Prone from the bite.")
-        _, attack = self._block_attack(attacker)
+        block, attack = self._block_attack(attacker)
+        # Ostrobard SRD 5.2 Claw Grapple (Griffon Rend p. 292, Roc Talons p. 317).
+        from srd.creatures_ostrobard import OstrobardBlock, resolve_claw_grapple
+        if (isinstance(block, OstrobardBlock) and attack is not None
+                and block.claw_grapple is not None and not defender.dead and defender.hp > 0):
+            grapple = resolve_claw_grapple(attacker, defender, attack_id=attack.id)
+            if grapple.get("applied"):
+                restrained = bool(grapple.get("applies_restrained"))
+                conds = ["grappled"]
+                if restrained and "restrained" not in defender.condition_immunities:
+                    conds.append("restrained")
+                for c in conds:
+                    if c not in defender.conditions:
+                        defender.conditions.append(c)
+                meta = dict(getattr(defender, "spell_modifiers", None) or {})
+                meta["ostrobard_grapple"] = {
+                    "grappler_id": attacker.id,
+                    "escape_dc": int(grapple["escape_dc"]),
+                    "restrained": restrained,
+                }
+                defender.spell_modifiers = meta
+                extra = " and Restrained" if "restrained" in conds else ""
+                self._push_log(
+                    "buff",
+                    actor=attacker.name,
+                    target=defender.name,
+                    attack_name=attack.name,
+                    text=(
+                        f"{attacker.name}'s {attack.name} seizes {defender.name} — Grappled{extra} "
+                        f"(escape DC {grapple['escape_dc']})!"
+                    ),
+                )
         effect = attack.on_hit if attack else None
         if effect is None or defender.dead or defender.hp <= 0:
             return
@@ -217,8 +248,22 @@ class MonsterMixin:
             return result
         block = block_for(defender)
         from srd.creatures_borders import BordersBlock, resolve_parry_reaction
+        from srd.creatures_ostrobard import OstrobardBlock, resolve_ostrobard_parry
         from srd.creatures_raven import RavenBlock, resolve_parry as resolve_raven_parry
         from srd.creatures_vasan import VasanBlock, resolve_vasan_parry
+        if isinstance(block, OstrobardBlock) and block.parry_ac_bonus > 0:
+            triggered, bonus = resolve_ostrobard_parry(defender, result.d20_total)
+            if not triggered:
+                return result
+            boosted_ac = result.target_ac + bonus
+            self._push_log(
+                'buff',
+                actor=defender.name,
+                target=attacker.name,
+                attack_name='Parry',
+                text=f"{defender.name} uses Parry (+{bonus} AC to {boosted_ac}), turning {attacker.name}'s strike into a miss.",
+            )
+            return replace(result, outcome='miss', damage=0, damage_faces=(), target_ac=boosted_ac)
         if isinstance(block, VasanBlock):
             # X1 Vasan Parry (+2/+3/+4 AC vs one melee hit; never a Critical Hit), creatures_vasan.py.
             triggered, boosted_ac, _ = resolve_vasan_parry(
@@ -1154,8 +1199,138 @@ class MonsterMixin:
             self._use_block_attack(hunter, block.attacks[0].id)
             return len(block.multiattack) or 1
         from srd.creatures_borders import BordersBlock
+        from srd.creatures_ostrobard import (
+            OstrobardBlock,
+            resolve_roc_swoop_drop,
+            resolve_trampling_charge,
+            roll_recharge,
+        )
         from srd.creatures_raven import RavenBlock, get_hydra_state, hydra_multiattack_count
         from srd.creatures_vasan import VasanBlock
+        if isinstance(block, OstrobardBlock):
+            dice = Dice(self.rng)
+            meta = dict(getattr(hunter, 'spell_modifiers', None) or {})
+            traits_meta = dict(meta.get('ostrobard_traits') or {})
+            # SRD 5.2 Centaur Trooper Trampling Charge (Recharge 5-6, p. 269)
+            if block.trampling_charge is not None:
+                if not traits_meta.get('trampling_charge_ready', False):
+                    if roll_recharge(dice, block.trampling_charge.recharge_min):
+                        traits_meta['trampling_charge_ready'] = True
+                if traits_meta.get('trampling_charge_ready', False) and hunter.bonus_available:
+                    # Fire Trampling Charge against nearest Medium-or-smaller hero within movement range
+                    eligible_targets = [
+                        h for h in heroes
+                        if h.hp > 0 and not h.dead and h.size in block.trampling_charge.max_target_sizes
+                        and chebyshev_distance((hunter.position.x, hunter.position.y), (h.position.x, h.position.y)) <= max(2, int(hunter.movement_remaining))
+                    ]
+                    if eligible_targets:
+                        charge_target = min(
+                            eligible_targets,
+                            key=lambda u: (chebyshev_distance((hunter.position.x, hunter.position.y), (u.position.x, u.position.y)), u.id),
+                        )
+                        hunter.bonus_available = False
+                        traits_meta['trampling_charge_ready'] = False
+                        res = resolve_trampling_charge(hunter, charge_target, dice, spec=block.trampling_charge)
+                        if res.get('eligible'):
+                            if res.get('saved'):
+                                self._push_log(
+                                    'save',
+                                    actor=charge_target.name,
+                                    target=hunter.name,
+                                    attack_name='Trampling Charge',
+                                    save_ability='STR',
+                                    save_dc=int(res['dc']),
+                                    save_success=True,
+                                    text=f"{charge_target.name} braces against {hunter.name}'s Trampling Charge (DC {res['dc']} STR save succeeded).",
+                                )
+                            else:
+                                taken = self._hurt(charge_target, int(res['damage']), dice, damage_type='bludgeoning', source=hunter)
+                                if res.get('prone') and charge_target.hp > 0 and 'prone' not in charge_target.conditions:
+                                    charge_target.conditions.append('prone')
+                                self._push_log(
+                                    'damage',
+                                    actor=hunter.name,
+                                    target=charge_target.name,
+                                    damage=taken,
+                                    attack_name='Trampling Charge',
+                                    save_ability='STR',
+                                    save_dc=int(res['dc']),
+                                    save_success=False,
+                                    text=(
+                                        f"{hunter.name} crashes through {charge_target.name} with Trampling Charge "
+                                        f"for {taken} Bludgeoning damage — {charge_target.name} falls Prone!"
+                                    ),
+                                )
+            # SRD 5.2 Roc Swoop (Recharge 5-6, p. 317) — drop a grappled creature
+            if block.roc_swoop is not None:
+                if not traits_meta.get('roc_swoop_ready', False):
+                    if roll_recharge(dice, block.roc_swoop.recharge_min):
+                        traits_meta['roc_swoop_ready'] = True
+                grappled_victim = next(
+                    (
+                        h for h in heroes
+                        if h.hp > 0 and not h.dead
+                        and isinstance((getattr(h, 'spell_modifiers', None) or {}).get('ostrobard_grapple'), dict)
+                        and h.spell_modifiers['ostrobard_grapple'].get('grappler_id') == hunter.id
+                    ),
+                    None,
+                )
+                if grappled_victim is not None and traits_meta.get('roc_swoop_ready', False) and hunter.bonus_available:
+                    hunter.bonus_available = False
+                    traits_meta['roc_swoop_ready'] = False
+                    has_ff = bool({'feather_fall', 'feather_fall_charm'} & set(grappled_victim.conditions))
+                    drop = resolve_roc_swoop_drop(hunter, grappled_victim, dice, feather_fall_active=has_ff)
+                    grappled_victim.spell_modifiers.pop('ostrobard_grapple', None)
+                    grappled_victim.conditions = [
+                        c for c in grappled_victim.conditions if c not in {'grappled', 'restrained'}
+                    ]
+                    if drop['mitigated_by']:
+                        self._push_log(
+                            'buff',
+                            actor=grappled_victim.name,
+                            target=hunter.name,
+                            attack_name='Swoop',
+                            text=(
+                                f"{hunter.name} Swoops skyward and drops {grappled_victim.name} from {drop['drop_height_feet']} ft — "
+                                f"Feather Fall slows the descent for 0 damage!"
+                            ),
+                        )
+                    else:
+                        taken = self._hurt(grappled_victim, int(drop['damage']), dice, damage_type='bludgeoning', source=hunter)
+                        if drop['prone'] and grappled_victim.hp > 0 and 'prone' not in grappled_victim.conditions:
+                            grappled_victim.conditions.append('prone')
+                        self._push_log(
+                            'damage',
+                            actor=hunter.name,
+                            target=grappled_victim.name,
+                            damage=taken,
+                            attack_name='Swoop',
+                            text=(
+                                f"{hunter.name} Swoops aloft and drops {grappled_victim.name} from {drop['drop_height_feet']} ft "
+                                f"for {taken} Bludgeoning falling damage — {grappled_victim.name} lands Prone!"
+                            ),
+                        )
+            meta['ostrobard_traits'] = traits_meta
+            hunter.spell_modifiers = meta
+
+            # Roc Multiattack (p. 317): 2x Beak, or Beak + Talons if not yet grappling a creature.
+            if block.id == 'roc':
+                already_grappling = any(
+                    h.hp > 0 and not h.dead
+                    and isinstance((getattr(h, 'spell_modifiers', None) or {}).get('ostrobard_grapple'), dict)
+                    and h.spell_modifiers['ostrobard_grapple'].get('grappler_id') == hunter.id
+                    for h in heroes
+                )
+                self._use_block_attack(hunter, 'beak')
+                return ['beak', 'beak'] if already_grappling else ['beak', 'talons']
+
+            melee_atk = next((a for a in block.attacks if a.kind == 'melee'), block.attacks[0])
+            ranged_atk = next((a for a in block.attacks if a.kind != 'melee'), None)
+            if ranged_atk is not None and not self._reaches_melee(hunter, prey, melee=melee_atk.id):
+                self._use_block_attack(hunter, ranged_atk.id)
+                return len(block.multiattack) or 1
+            self._use_block_attack(hunter, melee_atk.id)
+            return len(block.multiattack) or 1
         if isinstance(block, RavenBlock) and block.warchief_roar is not None and hunter.bonus_available and hunter.feature_uses.get('warchief_roar', 0) > 0:
             hunter.bonus_available = False
             hunter.feature_uses['warchief_roar'] = 0

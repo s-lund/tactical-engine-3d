@@ -1,5 +1,21 @@
 # Tactical game and engine roadmap
 
+- [x] **Blackmarsh — Ostrobard Heartland & Dragonbane (L5–10, 25 December 2026)** —
+  Shipped all 7 Ostrobard Heartland & Dragonbane hexes across Slice 1 (`1305` Muncaester
+  & Duke Caedwine, `1002` Wedmor, `1103` Centaur Rustlers, `1503` Hippogriffs at Egbert's
+  Farm) and Slice 2 (`1302` Camden Iron Mines, `1506` Ethanfeld & Dragonbane Company,
+  `1706` Four Rocs & Dead Young Red Dragon) with verbatim SRD 5.2 `Centaur Trooper`,
+  `Hippogriff` (`Flyby`), `Griffon` (`Rend` Grapple), and Gargantuan `4×4` CR 11 `Roc`
+  (`Talons` Grapple/Restrained + `Swoop` drop), live Ostrobard prep buffs (`Pyrocantha Salve`,
+  `Camden Cold Iron`, `Feather-Fall Charm`, `Dragonbane Ridge Flare`), Schema-13 persistence,
+  and full 4-pose 8-direction `2048×256` sprite maps (`16/16` `check_sheet.py` passes) +
+  `9` portraits + `8` scenes/map as 3D modelling foundations. Verified locally via
+  `scripts/verify.py --without-backend`, `101` backend pytest tests, and isolated live
+  Playwright visual playtesting across all 4 `?check=` demos and all 7 hexes (`0` errors).
+  [Arc plan](docs/adventures/blackmarsh/ostrobard/PLAN.md) ·
+  [X2 Balance Review](docs/adventures/blackmarsh/ostrobard/X2_BALANCE_REVIEW.md) ·
+  [Learnings](learnings/2026-12-25-blackmarsh-ostrobard-integration.md).
+
 - [ ] **Godot client (in work since 25 December 2026)** — The game is built anew in 3D with
   Godot 4.7.2 in `game-godot/`; Python stays the source of truth and the browser version the
   reference. Task: [prompts/1-game-to-godot.md](prompts/1-game-to-godot.md).

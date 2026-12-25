@@ -34,9 +34,11 @@ from adventure.borders_operations import (
 )
 from adventure.k1_factions import (
     BLACKMARSH_ALL_KNOWLEDGE,
+    BLACKMARSH_BASELINE_KNOWLEDGE,
     BLACKMARSH_BORDERS_KNOWLEDGE,
     BLACKMARSH_FACTIONS,
     BLACKMARSH_LEGACY_KNOWLEDGE,
+    BLACKMARSH_OSTROBARD_KNOWLEDGE,
     BLACKMARSH_RAVEN_KNOWLEDGE,
     BLACKMARSH_SMOKING_BAY_KNOWLEDGE,
     BLACKMARSH_VASAN_KNOWLEDGE,
@@ -46,9 +48,11 @@ from adventure.k1_factions import (
 from adventure.k3_travel import (
     BLACKMARSH_ALL_CLOCKS,
     BLACKMARSH_ALL_LARGE_FORCES,
+    BLACKMARSH_BASELINE_CLOCKS,
     BLACKMARSH_BORDERS_CLOCKS,
     BLACKMARSH_BORDERS_LARGE_FORCES,
     BLACKMARSH_BORDERS_SIGNALS,
+    BLACKMARSH_OSTROBARD_CLOCKS,
     BLACKMARSH_RAVEN_CLOCKS,
     BLACKMARSH_RAVEN_LARGE_FORCES,
     BLACKMARSH_SMOKING_BAY_CLOCKS,
@@ -58,6 +62,13 @@ from adventure.k3_travel import (
     validate_travel_ledger,
 )
 from adventure.legacy_operations import LEGACY_SCHEMA_VERSION, TEMPLE_SCROLL_STOCK, LegacySlice1State
+from adventure.ostrobard_operations import (
+    LOCATIONS_HEX as OSTROBARD_LOCATIONS_HEX,
+    OSTROBARD_FACTIONS,
+    OSTROBARD_K3_CLOCKS,
+    OSTROBARD_KNOWLEDGE,
+    OstrobardState,
+)
 from adventure.raven_operations import (
     RAVEN_SCHEMA_VERSION,
     WESSEX_SHOP_CATALOG,
@@ -90,15 +101,15 @@ REGION_FORMAT = "campaign-regional-snapshot"
 LEGACY_ARC_SIDECAR_FILENAME = "campaign_arcs.sqlite3"
 LEGACY_ARC_SIDECAR_DB_VERSION = 0
 
-ArcName = Literal["borders", "legacy", "raven", "vasan", "smoking_bay"]
-ActiveArc = Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay"]
+ArcName = Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
+ActiveArc = Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
 ArcSlice = Literal["slice1", "slice2"]
 
 Nat = Annotated[int, Field(strict=True, ge=0)]
 StrictInt = Annotated[int, Field(strict=True)]
 StrictStr = Annotated[str, Field(strict=True)]
 
-_REQUIRED_SNAPSHOT_KEYS = frozenset(
+_REQUIRED_SNAPSHOT_KEYS_V1 = frozenset(
     {
         "schema_version",
         "format",
@@ -115,6 +126,11 @@ _REQUIRED_SNAPSHOT_KEYS = frozenset(
         "provenance",
     }
 )
+_REQUIRED_SNAPSHOT_KEYS_V2 = _REQUIRED_SNAPSHOT_KEYS_V1 | frozenset({"ostrobard"})
+_REQUIRED_SNAPSHOT_KEYS = _REQUIRED_SNAPSHOT_KEYS_V2
+
+_REGIONAL_MESSAGES_KEYS_V1 = frozenset({"borders", "legacy", "raven", "vasan", "smoking_bay"})
+_REGIONAL_MESSAGES_KEYS_V2 = _REGIONAL_MESSAGES_KEYS_V1 | frozenset({"ostrobard"})
 
 
 def _reject_json_constant(token: str) -> Any:
@@ -220,11 +236,19 @@ _STORED_ARC_KEYS_V4: frozenset[str] = _STORED_ARC_KEYS_V3 | frozenset(
         "smoking_bay_messages",
     }
 )
+_STORED_ARC_KEYS_V5: frozenset[str] = _STORED_ARC_KEYS_V4 | frozenset(
+    {
+        "ostrobard_slice",
+        "ostrobard_json",
+        "ostrobard_messages",
+    }
+)
 _STORED_ARC_HISTORICAL_KEY_SETS: tuple[frozenset[str], ...] = (
     _STORED_ARC_KEYS_V1,
     _STORED_ARC_KEYS_V2,
     _STORED_ARC_KEYS_V3,
     _STORED_ARC_KEYS_V4,
+    _STORED_ARC_KEYS_V5,
 )
 
 _LEGACY_PAYLOAD_MIN_KEYS: frozenset[str] = frozenset(
@@ -242,6 +266,10 @@ def _allowed_key_sets_for_model(
     *,
     allow_historical_sidecar: bool = False,
 ) -> tuple[frozenset[str], ...]:
+    if model_cls.__name__ == "RegionalSnapshot":
+        return (_REQUIRED_SNAPSHOT_KEYS_V2, _REQUIRED_SNAPSHOT_KEYS_V1)
+    if model_cls.__name__ == "RegionalMessages":
+        return (_REGIONAL_MESSAGES_KEYS_V2, _REGIONAL_MESSAGES_KEYS_V1)
     if allow_historical_sidecar:
         if model_cls is Slice2State:
             return (_BORDERS_SLICE2_FULL_KEYS, _BORDERS_SLICE2_BASELINE_KEYS)
@@ -408,6 +436,9 @@ def _validate_campaign_k3_group_completeness(ledger: TravelLedgerState) -> None:
     sb_clocks = frozenset(BLACKMARSH_SMOKING_BAY_CLOCKS.keys())
     if (clock_keys & sb_clocks) and not (sb_clocks <= clock_keys):
         raise ValueError("k3_smoking_bay_clocks_incomplete")
+    ost_clocks = frozenset(BLACKMARSH_OSTROBARD_CLOCKS.keys())
+    if (clock_keys & ost_clocks) and not (ost_clocks <= clock_keys):
+        raise ValueError("k3_ostrobard_clocks_incomplete")
 
 
 def _validate_borders_k1_knowledge_groups(ledger: FactionLedgerState) -> None:
@@ -418,6 +449,7 @@ def _validate_borders_k1_knowledge_groups(ledger: FactionLedgerState) -> None:
         ("raven", BLACKMARSH_RAVEN_KNOWLEDGE),
         ("vasan", BLACKMARSH_VASAN_KNOWLEDGE),
         ("smoking_bay", BLACKMARSH_SMOKING_BAY_KNOWLEDGE),
+        ("ostrobard", BLACKMARSH_OSTROBARD_KNOWLEDGE),
     ):
         gkeys = frozenset(group.keys())
         if (knowledge_keys & gkeys) and not (gkeys <= knowledge_keys):
@@ -461,9 +493,10 @@ class RegionalMessages(_Strict):
     raven: list[StrictStr] = Field(default_factory=list)
     vasan: list[StrictStr] = Field(default_factory=list)
     smoking_bay: list[StrictStr] = Field(default_factory=list)
+    ostrobard: list[StrictStr] = Field(default_factory=list)
 
     def has_any(self) -> bool:
-        return bool(self.borders or self.legacy or self.raven or self.vasan or self.smoking_bay)
+        return bool(self.borders or self.legacy or self.raven or self.vasan or self.smoking_bay or self.ostrobard)
 
 
 class BordersArcSnapshot(_Strict):
@@ -914,6 +947,66 @@ class SmokingBayArcSnapshot(_Strict):
         return json.dumps(data, sort_keys=True, allow_nan=False)
 
 
+class OstrobardArcSnapshot(_Strict):
+    """Typed Ostrobard Heartland & Dragonbane (Slice 1 or Slice 2) arc snapshot."""
+
+    slice: ArcSlice
+    state: OstrobardState
+
+    @model_validator(mode="before")
+    @classmethod
+    def _check_raw_slice_unlocked(cls, value: Any) -> Any:
+        if isinstance(value, dict):
+            raw_state = value.get("state")
+            if isinstance(raw_state, dict):
+                if "slice_unlocked" in raw_state:
+                    _require_strict_int(raw_state["slice_unlocked"], field_name="ostrobard_slice_unlocked")
+                parsed = _validate_persisted_model(raw_state, OstrobardState, context="ostrobard_state")
+                return {**value, "state": parsed}
+        return value
+
+    @model_validator(mode="after")
+    def _validate_consistency(self) -> OstrobardArcSnapshot:
+        _require_strict_int(self.state.slice_unlocked, field_name="ostrobard_slice_unlocked")
+        expected_unlocked = 2 if self.slice == "slice2" else 1
+        if self.state.slice_unlocked != expected_unlocked:
+            raise ValueError(
+                f"ostrobard_slice_mismatch:slice={self.slice},slice_unlocked={self.state.slice_unlocked}"
+            )
+        if self.state.location_id not in OSTROBARD_LOCATIONS_HEX:
+            raise ValueError(f"unknown_ostrobard_location:{self.state.location_id}")
+        if any(loc not in OSTROBARD_LOCATIONS_HEX for loc in self.state.visited_locations):
+            raise ValueError("unknown_ostrobard_visited_location")
+        if (
+            type(self.state.elapsed_rounds) is not int
+            or self.state.elapsed_rounds < 0
+            or type(self.state.party_gp) is not int
+            or self.state.party_gp < 0
+            or type(self.state.party_xp) is not int
+            or self.state.party_xp < 0
+            or type(self.state.party_size) is not int
+            or self.state.party_size < 1
+        ):
+            raise ValueError("ostrobard_invalid_counters")
+        validate_faction_ledger(
+            self.state.k1,
+            factions=BLACKMARSH_FACTIONS,
+            declarations=BLACKMARSH_ALL_KNOWLEDGE,
+            required_factions=OSTROBARD_FACTIONS.keys(),
+            required_knowledge=OSTROBARD_KNOWLEDGE.keys(),
+        )
+        validate_travel_ledger(
+            self.state.k3,
+            clock_specs=OSTROBARD_K3_CLOCKS,
+            required_clocks=OSTROBARD_K3_CLOCKS.keys(),
+        )
+        return self
+
+    def to_legacy_json(self) -> str:
+        data = _canonicalize(self.state.model_dump(mode="python"))
+        return json.dumps(data, sort_keys=True, allow_nan=False)
+
+
 class LegacyArcRecordFields(_Strict):
     """Strict mirror of legacy `campaign_arcs.StoredArcRecord` for decoupled conversion."""
 
@@ -933,6 +1026,9 @@ class LegacyArcRecordFields(_Strict):
     smoking_bay_slice: ArcSlice | None = None
     smoking_bay_json: StrictStr | None = None
     smoking_bay_messages: list[StrictStr] = Field(default_factory=list)
+    ostrobard_slice: ArcSlice | None = None
+    ostrobard_json: StrictStr | None = None
+    ostrobard_messages: list[StrictStr] = Field(default_factory=list)
 
     @field_validator("raven_shared_consumables", mode="before")
     @classmethod
@@ -954,6 +1050,7 @@ def _parse_legacy_arc_components(
     RavenArcSnapshot | None,
     VasanArcSnapshot | None,
     SmokingBayArcSnapshot | None,
+    OstrobardArcSnapshot | None,
 ]:
     """Strictly parse and validate every populated inner arc JSON string."""
     legacy_ctx = {"allow_historical_sidecar": True}
@@ -1006,7 +1103,16 @@ def _parse_legacy_arc_components(
             raise ValueError("smoking_bay_json_must_be_object")
         smoking_bay = SmokingBayArcSnapshot.model_validate({"slice": legacy.smoking_bay_slice, "state": raw_sb})
 
-    return borders, legacy_snap, raven, vasan, smoking_bay
+    ostrobard: OstrobardArcSnapshot | None = None
+    if (legacy.ostrobard_slice is None) != (legacy.ostrobard_json is None):
+        raise ValueError("ostrobard_slice_and_json_must_both_be_present_or_absent")
+    if legacy.ostrobard_json is not None and legacy.ostrobard_slice is not None:
+        raw_ost = _strict_json_loads(legacy.ostrobard_json)
+        if not isinstance(raw_ost, dict):
+            raise ValueError("ostrobard_json_must_be_object")
+        ostrobard = OstrobardArcSnapshot.model_validate({"slice": legacy.ostrobard_slice, "state": raw_ost})
+
+    return borders, legacy_snap, raven, vasan, smoking_bay, ostrobard
 
 
 class RegionalSnapshot(_Strict):
@@ -1027,6 +1133,7 @@ class RegionalSnapshot(_Strict):
     raven: RavenArcSnapshot | None = None
     vasan: VasanArcSnapshot | None = None
     smoking_bay: SmokingBayArcSnapshot | None = None
+    ostrobard: OstrobardArcSnapshot | None = None
     raven_shared_consumables: dict[StrictStr, Nat] = Field(default_factory=dict)
     messages: RegionalMessages = Field(default_factory=RegionalMessages)
     provenance: RegionMigrationProvenance | None = None
@@ -1077,6 +1184,7 @@ class RegionalSnapshot(_Strict):
             or self.raven is not None
             or self.vasan is not None
             or self.smoking_bay is not None
+            or self.ostrobard is not None
             or bool(self.raven_shared_consumables)
             or self.messages.has_any()
         )
@@ -1137,6 +1245,9 @@ class RegionalSnapshot(_Strict):
             "smoking_bay_slice": self.smoking_bay.slice if self.smoking_bay is not None else None,
             "smoking_bay_json": self.smoking_bay.to_legacy_json() if self.smoking_bay is not None else None,
             "smoking_bay_messages": list(self.messages.smoking_bay),
+            "ostrobard_slice": self.ostrobard.slice if self.ostrobard is not None else None,
+            "ostrobard_json": self.ostrobard.to_legacy_json() if self.ostrobard is not None else None,
+            "ostrobard_messages": list(self.messages.ostrobard),
         }
 
     def to_stored_arc_json(self) -> str:
@@ -1145,10 +1256,16 @@ class RegionalSnapshot(_Strict):
 
     def to_baseline_v1_stored_arc_dict(self) -> dict[str, Any]:
         """Convert to a baseline `19d20985`-compatible 16-key `StoredArcRecord` dict iff lossless."""
-        return {
+        if self.active_arc == "ostrobard" or self.ostrobard is not None or self.messages.ostrobard:
+            raise ValueError("ostrobard_cannot_downgrade_to_baseline_v1")
+        out = {
             **self.to_stored_arc_dict(),
             "borders_json": self.borders.to_baseline_v1_json() if self.borders is not None else None,
         }
+        out.pop("ostrobard_slice", None)
+        out.pop("ostrobard_json", None)
+        out.pop("ostrobard_messages", None)
+        return out
 
     def to_baseline_v1_stored_arc_json(self) -> str:
         """Serialize to baseline `19d20985`-compatible `StoredArcRecord` JSON, refusing lossy downgrades."""
@@ -1165,7 +1282,7 @@ class RegionalSnapshot(_Strict):
     ) -> RegionalSnapshot:
         """Convert and strictly validate a legacy `StoredArcRecord` (or dict) into a `RegionalSnapshot`."""
         legacy = validate_stored_arc_payload(stored)
-        borders, legacy_snap, raven, vasan, smoking_bay = _parse_legacy_arc_components(legacy)
+        borders, legacy_snap, raven, vasan, smoking_bay, ostrobard = _parse_legacy_arc_components(legacy)
         return cls(
             campaign_id=campaign_id,
             revision=revision,
@@ -1175,6 +1292,7 @@ class RegionalSnapshot(_Strict):
             raven=raven,
             vasan=vasan,
             smoking_bay=smoking_bay,
+            ostrobard=ostrobard,
             raven_shared_consumables=dict(legacy.raven_shared_consumables),
             messages=RegionalMessages(
                 borders=list(legacy.borders_messages),
@@ -1182,6 +1300,7 @@ class RegionalSnapshot(_Strict):
                 raven=list(legacy.raven_messages),
                 vasan=list(legacy.vasan_messages),
                 smoking_bay=list(legacy.smoking_bay_messages),
+                ostrobard=list(legacy.ostrobard_messages),
             ),
             provenance=provenance,
         )
@@ -1215,13 +1334,14 @@ def validate_stored_arc_payload(data: Any) -> LegacyArcRecordFields:
     else:
         raise ValueError("stored_arc_must_be_mapping_or_model")
     legacy = LegacyArcRecordFields.model_validate(raw_dict)
-    borders, legacy_snap, raven, vasan, smoking_bay = _parse_legacy_arc_components(legacy)
+    borders, legacy_snap, raven, vasan, smoking_bay, ostrobard = _parse_legacy_arc_components(legacy)
     by_arc = {
         "borders": borders,
         "legacy": legacy_snap,
         "raven": raven,
         "vasan": vasan,
         "smoking_bay": smoking_bay,
+        "ostrobard": ostrobard,
     }
     if legacy.active_arc != "none" and by_arc[legacy.active_arc] is None:
         raise ValueError(f"active_arc_missing_state:{legacy.active_arc}")
@@ -1252,7 +1372,7 @@ def decode_regional_snapshot_dict(data: Any) -> RegionalSnapshot:
     """Strictly decode an already-parsed regional snapshot dict without filling missing keys."""
     if not isinstance(data, dict):
         raise ValueError("Expected a regional snapshot object")
-    if set(data.keys()) != _REQUIRED_SNAPSHOT_KEYS:
+    if frozenset(data.keys()) not in (_REQUIRED_SNAPSHOT_KEYS_V1, _REQUIRED_SNAPSHOT_KEYS_V2):
         raise ValueError("Regional snapshot payload has missing or unknown top-level fields")
     if type(data["schema_version"]) is not int or data["schema_version"] not in READABLE_REGION_SCHEMAS:
         raise ValueError("Unsupported regional snapshot version")
@@ -1378,27 +1498,34 @@ _RAVEN_CLOCK_STATUS_TO_K3: dict[str, str] = {
 
 
 def _require_campaign_ledgers(
-    factions: FactionLedgerState | None, travel: TravelLedgerState | None,
+    factions: FactionLedgerState | None,
+    travel: TravelLedgerState | None,
+    *,
+    require_ostrobard: bool = False,
 ) -> None:
     """Check the complete registries seeded together by _ensure_k1_k3_initialized."""
     if factions is None or travel is None:
         raise ValueError("missing_campaign_ledgers")
+    req_knowledge = BLACKMARSH_ALL_KNOWLEDGE if require_ostrobard else BLACKMARSH_BASELINE_KNOWLEDGE
+    req_clocks = BLACKMARSH_ALL_CLOCKS if require_ostrobard else BLACKMARSH_BASELINE_CLOCKS
     validate_faction_ledger(
         factions,
         factions=BLACKMARSH_FACTIONS,
         declarations=BLACKMARSH_ALL_KNOWLEDGE,
         required_factions=BLACKMARSH_FACTIONS,
-        required_knowledge=BLACKMARSH_ALL_KNOWLEDGE,
+        required_knowledge=req_knowledge,
     )
+    _validate_borders_k1_knowledge_groups(factions)
     validate_travel_ledger(
         travel,
         clock_specs=BLACKMARSH_ALL_CLOCKS,
         signal_specs=BLACKMARSH_BORDERS_SIGNALS,
         force_specs=BLACKMARSH_ALL_LARGE_FORCES,
-        required_clocks=BLACKMARSH_ALL_CLOCKS,
+        required_clocks=req_clocks,
         required_signals=BLACKMARSH_BORDERS_SIGNALS,
         required_forces=BLACKMARSH_ALL_LARGE_FORCES,
     )
+    _validate_campaign_k3_group_completeness(travel)
 
 
 def validate_owner_region_ledger_completeness(
@@ -1445,9 +1572,13 @@ def validate_shared_ledgers(state: State, region: RegionalSnapshot) -> None:
     of the arc, even when parked, establishes that those registries were seeded.
     Standalone arc decoders have no owner and keep their local, sparse contracts.
     """
-    if not any((region.borders, region.legacy, region.raven, region.vasan, region.smoking_bay)):
+    if not any((region.borders, region.legacy, region.raven, region.vasan, region.smoking_bay, region.ostrobard)):
         return
-    _require_campaign_ledgers(state.k1_factions, state.k3_travel)
+    _require_campaign_ledgers(
+        state.k1_factions,
+        state.k3_travel,
+        require_ostrobard=(region.ostrobard is not None),
+    )
 
     def check_counters(name: ArcName, elapsed: int, gold: int) -> None:
         if elapsed > state.elapsed_rounds:
@@ -1474,6 +1605,11 @@ def validate_shared_ledgers(state: State, region: RegionalSnapshot) -> None:
         check_counters("smoking_bay", bay.elapsed_rounds, bay.party_gp)
         if region.active_arc == "smoking_bay":
             _check_local_clocks(state, bay.k3, SMOKING_BAY_K3_CLOCKS)
+    if region.ostrobard is not None:
+        ost = region.ostrobard.state
+        check_counters("ostrobard", ost.elapsed_rounds, ost.party_gp)
+        if region.active_arc == "ostrobard":
+            _check_local_clocks(state, ost.k3, OSTROBARD_K3_CLOCKS)
     if region.vasan is not None:
         vasan = region.vasan.payload.vasan_state
         check_counters("vasan", vasan.elapsed_rounds, vasan.party_gp)

@@ -94,6 +94,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=c5_expanded` | `place_c5_expanded_demo` |
 | `?check=c5_high` | `place_c5_high_demo` |
 | `?check=call_lightning` | `place_c5_demo` |
+| `?check=centaur_trooper` | `place_centaur_trooper_demo` |
 | `?check=chain_lightning` | `place_c5_high_demo` |
 | `?check=charm_person` | `place_vicious_mockery_demo` |
 | `?check=color_spray` | `place_vicious_mockery_demo` |
@@ -132,6 +133,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=giant_sea_serpent` | `place_giant_sea_serpent_demo` |
 | `?check=goodberry` | `place_wave_d2_demo` |
 | `?check=grain_sacks` | `place_grain_sacks_demo` |
+| `?check=griffon` | `place_griffon_demo` |
 | `?check=guidance` | `place_guidance_demo` |
 | `?check=guiding_bolt` | `place_guiding_bolt_demo` |
 | `?check=hanging_lantern` | `place_hanging_lantern_demo` |
@@ -139,6 +141,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=healing_word` | `place_healing_word_demo` |
 | `?check=heroism` | `place_heroism_demo` |
 | `?check=hide` | `place_hide_demo` |
+| `?check=hippogriff` | `place_hippogriff_demo` |
 | `?check=hold_person` | `place_l3_wizard_demo` |
 | `?check=human_female_cleric` | `place_human_female_cleric_demo` |
 | `?check=human_male_fighter_two_handed_sword` | `place_human_male_fighter_two_handed_sword_demo` |
@@ -179,6 +182,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=rat_swarm` | `place_rat_swarm_demo` |
 | `?check=reef_crab_matriarch` | `place_reef_crab_matriarch_demo` |
 | `?check=river_bandit` | `place_river_bandit_demo` |
+| `?check=roc` | `place_roc_demo` |
 | `?check=sacred_flame` | `place_sacred_flame_demo` |
 | `?check=sapphire_enchantress` | `place_sapphire_enchantress_demo` |
 | `?check=scavenger_dog_brindle` | `place_scavenger_dog_brindle_demo` |

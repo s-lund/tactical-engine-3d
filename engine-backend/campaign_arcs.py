@@ -52,6 +52,7 @@ from adventure.k3_travel import (
     BLACKMARSH_ALL_LARGE_FORCES,
     BLACKMARSH_BORDERS_CLOCKS,
     BLACKMARSH_BORDERS_SIGNALS,
+    BLACKMARSH_OSTROBARD_CLOCKS,
     BLACKMARSH_RAVEN_CLOCKS,
     BLACKMARSH_SMOKING_BAY_CLOCKS,
     BLACKMARSH_VASAN_CLOCKS,
@@ -101,6 +102,12 @@ from campaign_arcs_smoking_bay import (
     SMOKING_BAY_PORTRAITS,
     SMOKING_BAY_SCENES,
     build_smoking_bay_adapter,
+)
+from campaign_arcs_ostrobard import (
+    OSTROBARD_MAP_URL,
+    OSTROBARD_PORTRAITS,
+    OSTROBARD_SCENES,
+    build_ostrobard_adapter,
 )
 from campaign_arcs_vasan import (
     VASAN_MAP_URL,
@@ -160,7 +167,7 @@ CASTLE_HUB_LOCATIONS: frozenset[str] = frozenset({
 
 
 class StoredArcRecord(_Strict):
-    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay"] = "none"
+    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"] = "none"
     borders_slice: Literal["slice1", "slice2"] | None = None
     borders_json: str | None = None
     borders_messages: list[str] = Field(default_factory=list)
@@ -176,6 +183,9 @@ class StoredArcRecord(_Strict):
     smoking_bay_slice: Literal["slice1", "slice2"] | None = None
     smoking_bay_json: str | None = None
     smoking_bay_messages: list[str] = Field(default_factory=list)
+    ostrobard_slice: Literal["slice1", "slice2"] | None = None
+    ostrobard_json: str | None = None
+    ostrobard_messages: list[str] = Field(default_factory=list)
 
 
 class ArcPlaybackConflict(CampaignConflict):
@@ -447,7 +457,7 @@ def _read_stored_arc_for_projection(session) -> StoredArcRecord:
 
 class ArcOptionView(_Strict):
     id: str
-    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay"]
+    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
     slice: Literal["slice1", "slice2"]
     title: str
     subtitle: str
@@ -469,7 +479,7 @@ class ArcActionButton(_Strict):
     id: str
     label: str
     detail: str | None = None
-    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay"]
+    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
     method: str
     params: dict[str, Any] = Field(default_factory=dict)
     enabled: bool = True
@@ -726,8 +736,43 @@ class SmokingBayArcView(_Strict):
     messages: list[str]
 
 
+class OstrobardArcView(_Strict):
+    """Ostrobard Heartland & Dragonbane (L5–10) campaign workspace (campaign_arcs_ostrobard.py)."""
+
+    slice: Literal["slice1", "slice2"]
+    title: str
+    location_id: str
+    location_name: str
+    hex_code: str
+    description: str
+    scene_url: str
+    map_url: str
+    portraits: list[ArcPortraitView]
+    party_xp: int
+    party_gp: int
+    elapsed_rounds: int
+    rations_days: int
+    supply_stock: dict[str, int]
+    pyrocantha_armed: bool
+    feather_charm_armed: bool
+    camden_cold_iron_forged: bool
+    dragonbane_volley_enlisted: bool
+    roc_distraction_active: bool
+    tourney_rumor_refuted: bool
+    muncaester_ledger_available: bool
+    site_status: dict[str, str]
+    factions: list[ArcFactionRow]
+    knowledge: list[ArcKnowledgeRow]
+    clocks: list[ArcClockRow]
+    travel_legs: list[ArcActionButton]
+    actions: list[ArcActionButton]
+    messages: list[str]
+    ending_text: str | None = None
+    can_advance_slice2: bool = False
+
+
 class ArcCombatBanner(_Strict):
-    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay"]
+    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
     encounter_id: str
     title: str
     can_retreat_bluff: bool = False
@@ -737,7 +782,7 @@ class ArcCombatBanner(_Strict):
 
 
 class RegionalArcsView(_Strict):
-    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay"] = "none"
+    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"] = "none"
     party_min_level: int
     party_max_level: int
     at_castle_hub: bool
@@ -749,12 +794,13 @@ class RegionalArcsView(_Strict):
     raven: RavenArcView | None = None
     vasan: VasanArcView | None = None
     smoking_bay: SmokingBayArcView | None = None
+    ostrobard: OstrobardArcView | None = None
     active_combat: ArcCombatBanner | None = None
 
 
 @dataclass
 class ArcCombatContext:
-    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay"]
+    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
     encounter_id: str
     title: str
     game: GameSession
@@ -823,6 +869,7 @@ def _ensure_k1_k3_initialized(state) -> None:
             **BLACKMARSH_RAVEN_CLOCKS,
             **BLACKMARSH_VASAN_CLOCKS,
             **BLACKMARSH_SMOKING_BAY_CLOCKS,
+            **BLACKMARSH_OSTROBARD_CLOCKS,
         }
         seeded = initialize_travel_ledger(
             clocks=all_clocks,
@@ -841,7 +888,12 @@ def _ensure_k1_k3_initialized(state) -> None:
         seeded.travel_log = list(state.k3_travel.travel_log)
         state.k3_travel = seeded
     else:
-        for cid, cspec in {**BLACKMARSH_RAVEN_CLOCKS, **BLACKMARSH_VASAN_CLOCKS, **BLACKMARSH_SMOKING_BAY_CLOCKS}.items():
+        for cid, cspec in {
+            **BLACKMARSH_RAVEN_CLOCKS,
+            **BLACKMARSH_VASAN_CLOCKS,
+            **BLACKMARSH_SMOKING_BAY_CLOCKS,
+            **BLACKMARSH_OSTROBARD_CLOCKS,
+        }.items():
             if cid not in state.k3_travel.clocks:
                 state.k3_travel.clocks[cid] = AwayClockState(
                     clock_id=cid,
@@ -874,6 +926,7 @@ REGIONAL_ARC_REGISTRY.register(build_legacy_adapter())
 REGIONAL_ARC_REGISTRY.register(build_raven_adapter())
 REGIONAL_ARC_REGISTRY.register(build_vasan_adapter())
 REGIONAL_ARC_REGISTRY.register(build_smoking_bay_adapter())
+REGIONAL_ARC_REGISTRY.register(build_ostrobard_adapter())
 
 
 def get_regional_arc_registry() -> RegionalArcRegistry:
@@ -887,6 +940,7 @@ _STORED_ARC_FIELDS: dict[ArcName, tuple[str | None, str, str, str | None]] = {
     "raven": ("raven_slice", "raven_json", "raven_messages", "raven_shared_consumables"),
     "vasan": ("vasan_slice", "vasan_json", "vasan_messages", None),
     "smoking_bay": ("smoking_bay_slice", "smoking_bay_json", "smoking_bay_messages", None),
+    "ostrobard": ("ostrobard_slice", "ostrobard_json", "ostrobard_messages", None),
 }
 
 
@@ -1060,6 +1114,18 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
             rough_water=uw.rough_water,
             pillar_blessing_active=uw.pillar_blessing_active,
         )
+    if setup.ostrobard_prep is not None:
+        prep = setup.ostrobard_prep
+        for u in arena.units.values():
+            if u.controller == "player":
+                if prep.pyrocantha_salve_active and "pyrocantha_salve" not in u.conditions:
+                    u.conditions.append("pyrocantha_salve")
+                    u.armor_class += 1
+                if prep.feather_charm_active and "feather_fall_charm" not in u.conditions:
+                    u.conditions.append("feather_fall_charm")
+                if prep.camden_cold_iron_active and "camden_cold_iron" not in u.conditions:
+                    u.conditions.append("camden_cold_iron")
+                    u.attack_bonus += 1
     for log_kind, log_actor, log_text in setup.extra_logs:
         arena._push_log(log_kind, actor=log_actor, text=log_text)
     # Projection refreshes sight and discovery. Make that part of the launch, not of
@@ -1168,6 +1234,10 @@ def _spawn_enemy_unit(actor_id: str, name: str, ref_or_id: str, x: int, y: int) 
         from campaign_arcs_smoking_bay import spawn_smoking_bay_unit
 
         return spawn_smoking_bay_unit(actor_id, name, ref_or_id.removeprefix("smoking_bay:"), x, y)
+    if ref_or_id.startswith("ostrobard:"):
+        from campaign_arcs_ostrobard import spawn_ostrobard_unit
+
+        return spawn_ostrobard_unit(actor_id, name, ref_or_id.removeprefix("ostrobard:"), x, y)
     if ref_or_id in BORDERS_BY_ID:
         blk = BORDERS_BY_ID[ref_or_id]
         kind = BORDERS_STANDIN_KINDS[blk.srd_ref]
@@ -1270,11 +1340,38 @@ def _build_arc_arena(
             })
         game.units[unit.id] = unit
 
-    # Place enemies cleanly along the northern half, respecting 2x2 and 3x3 footprints!
+    # Place enemies cleanly along the northern half, respecting 2x2, 3x3, and 4x4 footprints!
     spawn_coords = [(5, 2), (8, 2), (2, 3), (10, 3), (2, 1), (9, 4), (4, 4), (11, 2)]
+    occupied_cells: set[tuple[int, int]] = set()
+    for u in game.units.values():
+        occupied_cells.update(u.occupied_cells())
     for idx, (actor_id, label, ref) in enumerate(combatant_specs):
         sx, sy = spawn_coords[idx % len(spawn_coords)]
         enemy = _spawn_enemy_unit(actor_id, label, ref, sx, sy)
+        fw, fh = enemy.footprint_w, enemy.footprint_h
+
+        def _fits(px: int, py: int) -> bool:
+            if px < 0 or py < 0 or px + fw > width or py + fh > height:
+                return False
+            return all((px + dx, py + dy) not in occupied_cells for dx in range(fw) for dy in range(fh))
+
+        if not _fits(sx, sy):
+            placed = False
+            for cand_x, cand_y in spawn_coords:
+                if _fits(cand_x, cand_y):
+                    enemy.position = Vec3(x=cand_x, y=cand_y, z=0)
+                    placed = True
+                    break
+            if not placed:
+                for cand_y in range(1, max(2, height - fh)):
+                    for cand_x in range(1, max(2, width - fw)):
+                        if _fits(cand_x, cand_y):
+                            enemy.position = Vec3(x=cand_x, y=cand_y, z=0)
+                            placed = True
+                            break
+                    if placed:
+                        break
+        occupied_cells.update(enemy.occupied_cells())
         if sunlight_active:
             enemy.conditions.append("in_sunlight")
         game.units[enemy.id] = enemy
@@ -1314,8 +1411,22 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
         unit.conditions = [
             c
             for c in unit.conditions
-            if c not in {"dodge", "disengage", "burning", "oil_coated", "underwater", "suffocating", "whelmed", "pillar_tide_blessing"}
+            if c not in {
+                "dodge",
+                "disengage",
+                "burning",
+                "oil_coated",
+                "underwater",
+                "suffocating",
+                "whelmed",
+                "pillar_tide_blessing",
+                "pyrocantha_salve",
+                "feather_fall_charm",
+                "camden_cold_iron",
+            }
         ]
+        if isinstance(unit.spell_modifiers, dict):
+            unit.spell_modifiers.pop("ostrobard_grapple", None)
         if not any(e.get("spell") == "aura_of_life" for e in unit.status_sources):
             unit.conditions = [c for c in unit.conditions if c != "aura_of_life"]
         stand_outside_combat(unit)
@@ -1611,7 +1722,7 @@ def retreat_active_arc_combat(session, *, expected_revision: int) -> None:
 def execute_regional_arc_intent(
     session,
     *,
-    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay"],
+    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"],
     method: str,
     params: dict[str, Any],
     expected_revision: int,
@@ -1851,5 +1962,6 @@ def project_regional_arcs(session) -> RegionalArcsView:
         raven=_adapter_view("raven", RavenArcView),
         vasan=_adapter_view("vasan", VasanArcView),
         smoking_bay=_adapter_view("smoking_bay", SmokingBayArcView),
+        ostrobard=_adapter_view("ostrobard", OstrobardArcView),
         active_combat=combat_banner,
     )

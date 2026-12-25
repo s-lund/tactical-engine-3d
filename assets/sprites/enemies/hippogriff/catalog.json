@@ -1,0 +1,23 @@
+{
+  "species": "hippogriff",
+  "category": "enemies",
+  "path": "sprites/enemies/hippogriff",
+  "kind_pattern": "{species}",
+  "notes": "Blackmarsh Ostrobard (hex 1503 Egbert's Farm) Hippogriff 8-direction 4-pose sprite package & 3:4 HUD portrait. SRD 5.2 Monsters -> Hippogriff (p. 295, rules/SRD_CC_v5.2.pdf; attribution in NOTICE). Large (2x2) footprint.",
+  "variants": [
+    {
+      "kind": "hippogriff",
+      "loadout": "hippogriff",
+      "stem": "hippogriff",
+      "sheet": "sprites/enemies/hippogriff/hippogriff_spritesheet_2048x256.png",
+      "target_height": 210,
+      "poses": {
+        "idle": "sprites/enemies/hippogriff/hippogriff_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/hippogriff/hippogriff_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/hippogriff/hippogriff_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/hippogriff/hippogriff_hit_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/hippogriff/hippogriff_portrait.png"
+    }
+  ]
+}

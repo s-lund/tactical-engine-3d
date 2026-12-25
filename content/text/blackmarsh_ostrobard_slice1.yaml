@@ -1,0 +1,178 @@
+schema_version: 1
+id: blackmarsh_ostrobard_slice1
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes Ostrobard river towns, autumn pastures, farmsteads, and threats in present tense without deciding player feelings or treating rumors as facts.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: One concrete physical detail, then the actionable tension or landmark.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmo.caedwine
+  role: character
+  characterization: Duke Caedwine (Ftr4, L), stout, boisterous ruler of Muncaester (1305) famed for wild banquets and demanding tales from every newcomer.
+  voice:
+    register: Booming, warm, insistent frontier lord.
+    cadence: Hearty welcomes, pointed curiosity for adventure tales, brisk generosity when his realm is aided.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmo.octa
+  role: character
+  characterization: Lord Octa (Ftr5, L), practical ruler of Wedmor (1002) overseeing the autumn cattle roundup and salted-meat barges down the Rednut River.
+  voice:
+    register: Blunt, weather-worn frontier stockman.
+    cadence: Short tallies of cattle, salt barrels, and riders needed on the northern ridge.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmo.egbert
+  role: character
+  characterization: Farmer Egbert (1503), distressed Ostrobard smallholder watching a flock of hippogriffs devour his pigs and chickens while neighbors look on.
+  voice:
+    register: Plainspoken, desperate farmer.
+    cadence: Urgent pleas, tearful tallies of lost pens, practical gratitude if his stock is spared.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmo1.title
+  kind: label
+  text: Ostrobard Heartland — River & Pasture Defense
+  context: Slice 1 arc title.
+  source: docs/adventures/blackmarsh/ostrobard/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: f5f9438c78d9d0d4303e805b16a337ae26dd7b0268ce10a1eb42ab94259011c6
+- id: bmo1.site.muncaester
+  kind: label
+  text: Muncaester & Duke Caedwine's Hall
+  context: Site title for hex 1305.
+  source: Blackmarsh 1305 (RTF L302-307).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 8b6bd2c2bb07c03df00e26986b802eefe133d3371e71f122bc11d452719b2110
+- id: bmo1.site.wedmor
+  kind: label
+  text: Wedmor Cattle Settlement
+  context: Site title for hex 1002.
+  source: Blackmarsh 1002 (RTF L276-279).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 7e6b234fedbcccfc45c97cac5023bd94da73e8af2281c23b83c9374c6f2fab15
+- id: bmo1.site.centaur_range
+  kind: label
+  text: Rednut Upland Pastures (Centaur Rustlers)
+  context: Site title for hex 1103.
+  source: Blackmarsh 1103 (RTF L282-283).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: e3de7ddb5941ce68e17519c6581a6491ff6f5b1d445ff914af51cf4e6c53f2e7
+- id: bmo1.site.egberts_farm
+  kind: label
+  text: Egbert's Farm (Hippogriff Flock)
+  context: Site title for hex 1503.
+  source: Blackmarsh 1503 & Rumor 15 (RTF L141, L326-327).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: e999a4888d25386f9177336ed76c871efc05f0846563ddfd6dd9511448766b35
+- id: bmo1.loc.muncaester_1305
+  kind: narration
+  speaker: narrator
+  text: Muncaester's timber quays ring an island where the Rednut River meets the River Eamont. Fur stalls, herb crates, and Grey Sea barges crowd the docks beneath Duke Caedwine's torchlit longhall. Liveried agents already watch the gangplanks for travelers with fresh tales for tonight's feast.
+  context: Location description for hex 1305 Muncaester.
+  source: Blackmarsh 1305 (RTF L302-307).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: d8ce26a36a2cd97aedebf4eb1338af8dbb471b0813fd5ddd48c903edad6c7783
+- id: bmo1.loc.wedmor_1002
+  kind: narration
+  speaker: narrator
+  text: Split-rail stockyards and brine-scented salting sheds line the Rednut bank at Wedmor. Autumn roundup smoke drifts over penned longhorns and river barges bound for Muncaester. Lord Octa stands by the north gate watching the upland trail for trouble.
+  context: Location description for hex 1002 Wedmor.
+  source: Blackmarsh 1002 (RTF L276-279).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 8c896f668148afe87f389c5caa5ef6df46ee0be9778139235684a360bc901251
+- id: bmo1.loc.centaur_range_1103
+  kind: narration
+  speaker: narrator
+  text: Wind flattens the dry autumn grass across the hills east of Wedmor. Ahead, a band of sixteen armored centaurs wheels wide around a panicking herd of Ostrobard cattle, pikes lowered to cut the stragglers off while dust rolls across the ridge.
+  context: Location description for hex 1103 Centaur cattle rustlers.
+  source: Blackmarsh 1103 (RTF L282-283).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 708da2d6389449d71e925df0bc2e1c1045fa5b68afaca129e780b3f936e6e7b1
+- id: bmo1.loc.egberts_farm_1503
+  kind: narration
+  speaker: narrator
+  text: Two miles inland from the Rednut River, splintered fences surround Egbert's muddy yard. Nine broad-winged hippogriffs stalk between overturned coops and a broken pigsty while neighbors watch from behind a low stone wall and Egbert pleads for anyone to drive the beasts off.
+  context: Location description for hex 1503 Egbert's Farm.
+  source: Blackmarsh 1503 (RTF L326-327).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: d93dbe0f752c6b6c1fd64f28f3171e88209c1a7cd3ea9fd039135449d429e38f
+- id: bmo1.dlg.caedwine_welcome
+  kind: dialogue
+  speaker: actor.bmo.caedwine
+  delivery:
+    intention: welcome
+    emotion: hearty
+    direction: Booming hospitality across the longhall feast table.
+  text: Set your packs by the hearth and draw up a bench—no stranger walks Muncaester's quays without paying a tale for their roast and ale. Speak plainly of the roads you walked, and I will tell you where honest steel can earn silver upriver.
+  context: Duke Caedwine welcoming newcomers to his banquet hall (1305).
+  source: Blackmarsh 1305 & Rumor 5 (RTF L131, L306).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: e4c83cfb09eb000c0ef7d648871a2940ac52f2c62f9da76c6786a80e01eb7fb3
+- id: bmo1.dlg.caedwine_no_tourney
+  kind: dialogue
+  speaker: actor.bmo.caedwine
+  delivery:
+    intention: refute
+    emotion: amused
+    direction: Brisk laugh dismissing tavern gossip before turning serious.
+  text: A grand tourney? Some Castle Blackmarsh tavern-wag spun that yarn from thin air. My feasts are loud enough, yes, but with hippogriffs snapping at river farms and Varxis short of men in the Camden iron hills, no silver is going to tilt-yards.
+  context: Duke Caedwine refuting false Rumor 20.
+  source: Blackmarsh Rumor 20 (RTF L146, F).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 0236a270677975e00bbcbe4bc3118c6bd8182e842a53e7802fb4419f9b55bd4e
+- id: bmo1.dlg.octa_roundup
+  kind: dialogue
+  speaker: actor.bmo.octa
+  delivery:
+    intention: brief
+    emotion: urgent
+    direction: Clipped stockman report by the stockyard north gate.
+  text: Two of my herders just rode in with lathered mounts from the eastern ridge—sixteen centaurs running down our autumn beef. Bring those cattle back whole, whether by silver tongue or cold spear, and Wedmor pays in coin and salt beef.
+  context: Lord Octa briefing on the 1103 centaur rustlers.
+  source: Blackmarsh 1002 & 1103 (RTF L278, L282).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 466a708708ea6eb97896920c6681fdd6ce8c2691e40d94bea42f2dd5c84187d1
+- id: bmo1.dlg.egbert_plea
+  kind: dialogue
+  speaker: actor.bmo.egbert
+  delivery:
+    intention: implore
+    emotion: distressed
+    direction: Breathless plea beside the low stone pasture wall.
+  text: Look at them—nine great winged brutes right in my yard, tearing through the pens while half the parish only stares from the wall. If you cannot cut them down, they follow rednuts down on the river tide every autumn. Just save what stock is left.
+  context: Farmer Egbert pleading at hex 1503.
+  source: Blackmarsh 1503 & Rednut River (RTF L89, L326).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 33df93b17ea434486ca1920365d42d385994ae1c79522815bf4be52ed1694629

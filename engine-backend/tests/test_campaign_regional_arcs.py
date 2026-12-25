@@ -103,6 +103,8 @@ def test_optional_arc_packages_preserve_frozen_districts():
         "blackmarsh_vasan_slice2",
         "blackmarsh_smoking_bay_slice1",
         "blackmarsh_smoking_bay_slice2",
+        "blackmarsh_ostrobard_slice1",
+        "blackmarsh_ostrobard_slice2",
     ]
     assert all(a["optional_entry"] is True for a in arcs)
 
@@ -112,7 +114,7 @@ def test_borders_slice1_to_slice2_live_troll_combat_restart_and_manual_save(tmp_
     view0 = project(session)
     assert view0.regional_arcs is not None
     assert view0.regional_arcs.active_arc == "none"
-    assert len(view0.regional_arcs.available_arcs) == 9
+    assert len(view0.regional_arcs.available_arcs) == 11
 
     # Enter Borders Slice 1 from Castle Blackmarsh hub.
     v = _send_arc(session, "hub", "enter_borders", {"slice": "slice1"})

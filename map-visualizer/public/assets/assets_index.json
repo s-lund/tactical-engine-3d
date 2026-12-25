@@ -777,6 +777,102 @@
     "description": "Reviewed Blackmarsh Atacyl's Legacy Slice 1 illustration (L1-SCENE-SCRIPTORIUM, hex 0918 Collapsed Scriptorium). Backend owns disclosure and labels.",
     "provenance": "assets/scenes/blackmarsh_legacy/proposed-bindings.json"
   },
+  "scenes/blackmarsh_ostrobard/camden_1302-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh Ostrobard (1302) Camden Iron Mines timber palisade, mine adits, glowing smelters & distant highland griffons.",
+    "provenance": "docs/adventures/blackmarsh/ostrobard/PLAN.md"
+  },
+  "scenes/blackmarsh_ostrobard/centaur_range_1103-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh Ostrobard (1103) northern grassland ridge with centaur warriors overlooking a turf-diked cattle hollow.",
+    "provenance": "docs/adventures/blackmarsh/ostrobard/PLAN.md"
+  },
+  "scenes/blackmarsh_ostrobard/egberts_farm_1503-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh Ostrobard (1503) Egbert's farmstead besieged by swooping hippogriffs while villagers shelter behind a stone wall.",
+    "provenance": "docs/adventures/blackmarsh/ostrobard/PLAN.md"
+  },
+  "scenes/blackmarsh_ostrobard/ethanfeld_1506-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh Ostrobard (1506) Ethanfeld river docks, Dragonbane Company outfitter hall & Dragonbone Peaks backdrop.",
+    "provenance": "docs/adventures/blackmarsh/ostrobard/PLAN.md"
+  },
+  "scenes/blackmarsh_ostrobard/muncaester_1305-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh Ostrobard (1305) Muncaester braided river-island capital & Duke Caedwine's torchlit stone keep.",
+    "provenance": "docs/adventures/blackmarsh/ostrobard/PLAN.md"
+  },
+  "scenes/blackmarsh_ostrobard/ostrobard_region_map-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh Ostrobard Heartland & Dragonbane regional hand-painted parchment map (1305 Muncaester, 1002 Wedmor, 1103 Centaur Range, 1503 Egbert's Farm, 1302 Camden Iron Mines, 1506 Ethanfeld, 1706 Dragonbone Foothills).",
+    "provenance": "docs/adventures/blackmarsh/ostrobard/PLAN.md"
+  },
+  "scenes/blackmarsh_ostrobard/roc_kill_1706-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh Ostrobard (1706) Dragonbone Foothills with charred fifth roc in foreground and four living rocs over fallen young red dragon.",
+    "provenance": "docs/adventures/blackmarsh/ostrobard/PLAN.md"
+  },
+  "scenes/blackmarsh_ostrobard/wedmor_1002-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh Ostrobard (1002) Wedmor cattle settlement, split-rail corrals, longhorn herds & Lord Octa's watchtower.",
+    "provenance": "docs/adventures/blackmarsh/ostrobard/PLAN.md"
+  },
   "scenes/blackmarsh_raven/bateater_hollow-v1.png": {
     "type": "image",
     "status": "indexed",
@@ -1363,6 +1459,24 @@
     ],
     "description": "Illustrated site background; navigation and progression are backend-owned.",
     "frontend_bindings": []
+  },
+  "sprites/abilities/areas/wall_of_ice.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      256,
+      256
+    ],
+    "kind": "wall_of_ice",
+    "category": "abilities/areas",
+    "role": "area_texture",
+    "frontend_bindings": [
+      {
+        "group": "AREA_TEXTURES",
+        "id": "wall_of_ice"
+      }
+    ]
   },
   "sprites/abilities/icons/abjure_foes.png": {
     "type": "image",
@@ -5812,42 +5926,6 @@
       }
     ]
   },
-  "sprites/abilities/icons/transport_via_plants.png": {
-    "type": "image",
-    "status": "indexed",
-    "frames": 1,
-    "frame_size": [
-      256,
-      256
-    ],
-    "kind": "transport_via_plants",
-    "category": "abilities/icons",
-    "role": "hud_icon",
-    "frontend_bindings": [
-      {
-        "group": "ABILITY_ICONS",
-        "id": "transport_via_plants"
-      }
-    ]
-  },
-  "sprites/abilities/icons/word_of_recall.png": {
-    "type": "image",
-    "status": "indexed",
-    "frames": 1,
-    "frame_size": [
-      256,
-      256
-    ],
-    "kind": "word_of_recall",
-    "category": "abilities/icons",
-    "role": "hud_icon",
-    "frontend_bindings": [
-      {
-        "group": "ABILITY_ICONS",
-        "id": "word_of_recall"
-      }
-    ]
-  },
   "sprites/abilities/icons/move_earth.png": {
     "type": "image",
     "status": "indexed",
@@ -7665,6 +7743,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/transport_via_plants.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      256,
+      256
+    ],
+    "kind": "transport_via_plants",
+    "category": "abilities/icons",
+    "role": "hud_icon",
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "transport_via_plants"
+      }
+    ]
+  },
   "sprites/abilities/icons/tree_stride.png": {
     "type": "image",
     "status": "indexed",
@@ -7879,21 +7975,6 @@
       {
         "group": "ABILITY_ICONS",
         "id": "wall_of_force"
-      }
-    ]
-  },
-  "sprites/abilities/areas/wall_of_ice.png": {
-    "type": "image",
-    "status": "indexed",
-    "frames": 1,
-    "frame_size": [256, 256],
-    "kind": "wall_of_ice",
-    "category": "abilities/areas",
-    "role": "area_texture",
-    "frontend_bindings": [
-      {
-        "group": "AREA_TEXTURES",
-        "id": "wall_of_ice"
       }
     ]
   },
@@ -8140,6 +8221,24 @@
       {
         "group": "ABILITY_ICONS",
         "id": "wind_wall"
+      }
+    ]
+  },
+  "sprites/abilities/icons/word_of_recall.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      256,
+      256
+    ],
+    "kind": "word_of_recall",
+    "category": "abilities/icons",
+    "role": "hud_icon",
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "word_of_recall"
       }
     ]
   },
@@ -11326,6 +11425,128 @@
       }
     ]
   },
+  "sprites/enemies/centaur_trooper/centaur_trooper_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "centaur_trooper",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "centaur_trooper",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/centaur_trooper/centaur_trooper_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "centaur_trooper",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "centaur_trooper",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/centaur_trooper/centaur_trooper_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "centaur_trooper",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "centaur_trooper",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/centaur_trooper/centaur_trooper_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "centaur_trooper",
+    "category": "enemies",
+    "note": "Blackmarsh Ostrobard (1103) Centaur Trooper combatant. Large (2x2) footprint, target height 210. Monsters -> Centaur Trooper, SRD 5.2 (p. 269, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/centaur_trooper/centaur_trooper_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/centaur_trooper/centaur_trooper_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/centaur_trooper/centaur_trooper_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/centaur_trooper/centaur_trooper_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "centaur_trooper",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/enemies/coven_warlock/coven_warlock_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -13300,6 +13521,250 @@
       }
     ]
   },
+  "sprites/enemies/griffon/griffon_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "griffon",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "griffon",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/griffon/griffon_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "griffon",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "griffon",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/griffon/griffon_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "griffon",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "griffon",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/griffon/griffon_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "griffon",
+    "category": "enemies",
+    "note": "Blackmarsh Ostrobard (1302 Camden Iron Mines) Highland Griffon combatant. Large (2x2) footprint, target height 210. Monsters -> Griffon, SRD 5.2 (p. 292, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/griffon/griffon_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/griffon/griffon_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/griffon/griffon_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/griffon/griffon_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "griffon",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/hippogriff/hippogriff_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hippogriff",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "hippogriff",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/hippogriff/hippogriff_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hippogriff",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "hippogriff",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/hippogriff/hippogriff_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hippogriff",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "hippogriff",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/hippogriff/hippogriff_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hippogriff",
+    "category": "enemies",
+    "note": "Blackmarsh Ostrobard (1503 Egbert's Farm) Hippogriff combatant. Large (2x2) footprint, target height 210. Monsters -> Hippogriff, SRD 5.2 (p. 295, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/hippogriff/hippogriff_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/hippogriff/hippogriff_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/hippogriff/hippogriff_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/hippogriff/hippogriff_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "hippogriff",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/enemies/hydra/hydra_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -13981,6 +14446,128 @@
       {
         "group": "IDLE",
         "id": "orc_warrior",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/roc/roc_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "roc",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "roc",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/roc/roc_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "roc",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "roc",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/roc/roc_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "roc",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "roc",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/roc/roc_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "roc",
+    "category": "enemies",
+    "note": "Blackmarsh Ostrobard (1706 Dragonbone Foothills) Mountain That Fell Roc combatant. Gargantuan (4x4) footprint, target height 210. Monsters -> Roc, SRD 5.2 (p. 317, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/roc/roc_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/roc/roc_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/roc/roc_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/roc/roc_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "roc",
         "query": "v=1"
       }
     ]
@@ -16731,6 +17318,27 @@
       }
     ]
   },
+  "sprites/portraits/centaur_trooper/centaur_trooper_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "centaur_trooper",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Ostrobard (1103) Centaur Trooper combatant. Large (2x2) footprint, target height 210. Monsters -> Centaur Trooper, SRD 5.2 (p. 269, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "centaur_trooper",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/chief_bjarni/chief_bjarni_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -16955,6 +17563,27 @@
       }
     ]
   },
+  "sprites/portraits/duke_caedwine/duke_caedwine_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "duke_caedwine",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Ostrobard (1305) Duke Caedwine (Ftr4) CRPG bust portrait (384x512, 3:4).",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Duke Caedwine",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/dwarf_paladin/dwarf_paladin_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -17051,6 +17680,27 @@
       {
         "group": "PORTRAITS",
         "id": "familiar_owl",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/farmer_egbert/farmer_egbert_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "farmer_egbert",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Ostrobard (1503) Farmer Egbert CRPG bust portrait (384x512, 3:4).",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Farmer Egbert",
         "query": "v=1"
       }
     ]
@@ -17215,6 +17865,27 @@
       }
     ]
   },
+  "sprites/portraits/griffon/griffon_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "griffon",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Ostrobard (1302 Camden Iron Mines) Highland Griffon combatant. Large (2x2) footprint, target height 210. Monsters -> Griffon, SRD 5.2 (p. 292, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "griffon",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/hamdir/hamdir_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -17276,6 +17947,27 @@
       {
         "group": "NPC_PORTRAITS",
         "id": "High Captain Sinerian",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/hippogriff/hippogriff_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "hippogriff",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Ostrobard (1503 Egbert's Farm) Hippogriff combatant. Large (2x2) footprint, target height 210. Monsters -> Hippogriff, SRD 5.2 (p. 295, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "hippogriff",
         "query": "v=1"
       }
     ]
@@ -17470,6 +18162,27 @@
       }
     ]
   },
+  "sprites/portraits/lord_ingwold/lord_ingwold_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "lord_ingwold",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Ostrobard (1506) Lord Ingwold of Ethanfeld's Dragonbane Company (Ftr6) CRPG bust portrait (384x512, 3:4).",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Lord Ingwold",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/lord_maracan/lord_maracan_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -17492,6 +18205,27 @@
       }
     ]
   },
+  "sprites/portraits/lord_octa/lord_octa_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "lord_octa",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Ostrobard (1002) Lord Octa of Wedmor (Ftr5) CRPG bust portrait (384x512, 3:4).",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Lord Octa",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/lord_travvarn/lord_travvarn_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -17509,6 +18243,27 @@
       {
         "group": "NPC_PORTRAITS",
         "id": "Lord Travvarn",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/lord_varxis/lord_varxis_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "lord_varxis",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Ostrobard (1302) Lord Varxis of Camden (Ftr8) CRPG bust portrait (384x512, 3:4).",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Lord Varxis",
         "query": "v=1"
       }
     ]
@@ -17881,6 +18636,27 @@
         "group": "PORTRAITS",
         "id": "river_bandit",
         "query": "v=3"
+      }
+    ]
+  },
+  "sprites/portraits/roc/roc_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "roc",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Ostrobard (1706 Dragonbone Foothills) Mountain That Fell Roc combatant. Gargantuan (4x4) footprint, target height 210. Monsters -> Roc, SRD 5.2 (p. 317, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "roc",
+        "query": "v=1"
       }
     ]
   },

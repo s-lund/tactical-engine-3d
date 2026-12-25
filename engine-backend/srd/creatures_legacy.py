@@ -469,6 +469,11 @@ def block_for_any(unit: Any) -> StatBlock | None:
     smoking_bay = SMOKING_BAY_BY_ID.get(key)
     if smoking_bay is not None:
         return smoking_bay
+    from srd.creatures_ostrobard import OSTROBARD_BY_ID
+
+    ostrobard = OSTROBARD_BY_ID.get(key)
+    if ostrobard is not None:
+        return ostrobard
     from srd.monsters_v6 import block_for as v6_block_for
 
     return v6_block_for(unit)

@@ -5,11 +5,11 @@
 
 // --- Named Literal Unions ---
 export type AbilityName = "charisma" | "constitution" | "dexterity" | "intelligence" | "strength" | "wisdom";
-export type ActiveArc = "borders" | "legacy" | "none" | "raven" | "smoking_bay" | "vasan";
+export type ActiveArc = "borders" | "legacy" | "none" | "ostrobard" | "raven" | "smoking_bay" | "vasan";
 export type ArcCombatMode = "combat" | "holmgang";
-export type ArcName = "borders" | "legacy" | "raven" | "smoking_bay" | "vasan";
+export type ArcName = "borders" | "legacy" | "ostrobard" | "raven" | "smoking_bay" | "vasan";
 export type ArcSlice = "slice1" | "slice2";
-export type ArcTarget = "borders" | "hub" | "legacy" | "raven" | "smoking_bay" | "vasan";
+export type ArcTarget = "borders" | "hub" | "legacy" | "ostrobard" | "raven" | "smoking_bay" | "vasan";
 export type AttackKind = "melee" | "ranged_spell" | "ranged_weapon";
 export type BackgroundAsiMode = "plus1_all" | "plus2_plus1";
 export type Cardinal = "E" | "N" | "S" | "W";
@@ -31,7 +31,7 @@ export type ScoreMethod = "class_array" | "point_buy" | "standard";
 export type SessionMode = "combat" | "explore" | "sandbox";
 export type Side = "enemy" | "player";
 export type SpellcastingAbility = "" | "charisma" | "intelligence" | "wisdom";
-export type UnitKind = "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "hanging_lantern" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
+export type UnitKind = "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "centaur_trooper" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "griffon" | "hanging_lantern" | "hippogriff" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "roc" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
 
 // --- OpenAPI Component Schemas ---
 
@@ -60,7 +60,7 @@ export interface AdvancementChoice {
 }
 
 export interface ArcActionButton {
-  arc: "borders" | "hub" | "legacy" | "raven" | "smoking_bay" | "vasan";
+  arc: "borders" | "hub" | "legacy" | "ostrobard" | "raven" | "smoking_bay" | "vasan";
   category?: string;
   detail?: string | null;
   enabled?: boolean;
@@ -73,7 +73,7 @@ export interface ArcActionButton {
 }
 
 export interface ArcAdapterErrorDetail {
-  arc?: "borders" | "hub" | "legacy" | "raven" | "smoking_bay" | "vasan" | null;
+  arc?: "borders" | "hub" | "legacy" | "ostrobard" | "raven" | "smoking_bay" | "vasan" | null;
   code: string;
   http_status: 400 | 404 | 409 | 422;
   message: string;
@@ -105,7 +105,7 @@ export interface ArcClockRow {
 }
 
 export interface ArcCombatBanner {
-  arc: "borders" | "legacy" | "raven" | "smoking_bay" | "vasan";
+  arc: "borders" | "legacy" | "ostrobard" | "raven" | "smoking_bay" | "vasan";
   can_retreat_bluff?: boolean;
   can_withdraw?: boolean;
   coven_ward_active?: boolean;
@@ -116,7 +116,7 @@ export interface ArcCombatBanner {
 
 export interface ArcEntryCommand {
   advance_slice2?: boolean;
-  arc: "borders" | "legacy" | "raven" | "smoking_bay" | "vasan";
+  arc: "borders" | "legacy" | "ostrobard" | "raven" | "smoking_bay" | "vasan";
   slice?: "slice1" | "slice2" | null;
 }
 
@@ -149,14 +149,14 @@ export interface ArcLargeForceRow {
 }
 
 export interface ArcLaunchIntent {
-  arc: "borders" | "hub" | "legacy" | "raven" | "smoking_bay" | "vasan";
+  arc: "borders" | "hub" | "legacy" | "ostrobard" | "raven" | "smoking_bay" | "vasan";
   method: string;
   params?: Record<string, unknown>;
   type: "regional_arc";
 }
 
 export interface ArcLaunchIntentSpec {
-  arc: "borders" | "hub" | "legacy" | "raven" | "smoking_bay" | "vasan";
+  arc: "borders" | "hub" | "legacy" | "ostrobard" | "raven" | "smoking_bay" | "vasan";
   method: string;
   params?: Record<string, unknown>;
   type: "regional_arc";
@@ -164,7 +164,7 @@ export interface ArcLaunchIntentSpec {
 
 export interface ArcOptionView {
   active?: boolean;
-  arc: "borders" | "legacy" | "raven" | "smoking_bay" | "vasan";
+  arc: "borders" | "legacy" | "ostrobard" | "raven" | "smoking_bay" | "vasan";
   id: string;
   launch_intent?: ArcLaunchIntentSpec | null;
   level_band: number[];
@@ -455,11 +455,11 @@ export interface Cell {
 
 export interface CharacterAppearanceUpdate {
   art_prompt?: string | null;
-  kind: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "hanging_lantern" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
+  kind: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "centaur_trooper" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "griffon" | "hanging_lantern" | "hippogriff" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "roc" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
 }
 
 export interface CharacterDraft {
-  appearance_kind?: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "hanging_lantern" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie" | null;
+  appearance_kind?: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "centaur_trooper" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "griffon" | "hanging_lantern" | "hippogriff" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "roc" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie" | null;
   art_prompt?: string;
   background_asi?: BackgroundAsi;
   background_equipment?: "A" | "B" | "C";
@@ -536,7 +536,7 @@ export interface CharacterRecord {
   id: string;
   intelligence?: number;
   keen_senses_skill?: string | null;
-  kind?: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "hanging_lantern" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
+  kind?: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "centaur_trooper" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "griffon" | "hanging_lantern" | "hippogriff" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "roc" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
   languages?: string[];
   level_choices?: Record<string, string>;
   level_four_feat?: string;
@@ -604,7 +604,7 @@ export interface ClassCatalog {
   skill_list: string[];
   spellbook_count?: number;
   standard_array: number[];
-  suggested_kind?: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "hanging_lantern" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
+  suggested_kind?: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "centaur_trooper" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "griffon" | "hanging_lantern" | "hippogriff" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "roc" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
   suggested_scores?: Record<string, number>;
 }
 
@@ -1319,6 +1319,39 @@ export interface ObjectiveView {
   text: Text;
 }
 
+export interface OstrobardArcView {
+  actions: ArcActionButton[];
+  camden_cold_iron_forged: boolean;
+  can_advance_slice2?: boolean;
+  clocks: ArcClockRow[];
+  description: string;
+  dragonbane_volley_enlisted: boolean;
+  elapsed_rounds: number;
+  ending_text?: string | null;
+  factions: ArcFactionRow[];
+  feather_charm_armed: boolean;
+  hex_code: string;
+  knowledge: ArcKnowledgeRow[];
+  location_id: string;
+  location_name: string;
+  map_url: string;
+  messages: string[];
+  muncaester_ledger_available: boolean;
+  party_gp: number;
+  party_xp: number;
+  portraits: ArcPortraitView[];
+  pyrocantha_armed: boolean;
+  rations_days: number;
+  roc_distraction_active: boolean;
+  scene_url: string;
+  site_status: Record<string, string>;
+  slice: "slice1" | "slice2";
+  supply_stock: Record<string, number>;
+  title: string;
+  tourney_rumor_refuted: boolean;
+  travel_legs: ArcActionButton[];
+}
+
 export interface PartyAdventureRequest {
   revision: number;
   scenario_id: string;
@@ -1343,7 +1376,7 @@ export interface PartyMemberView {
   hp_max: number;
   hp_max_reduction?: number;
   id: string;
-  kind: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "hanging_lantern" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
+  kind: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "centaur_trooper" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "griffon" | "hanging_lantern" | "hippogriff" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "roc" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
   name: string;
 }
 
@@ -1604,14 +1637,14 @@ export interface RecoveryOption {
 }
 
 export interface RegionalArcIntent {
-  arc: "borders" | "hub" | "legacy" | "raven" | "smoking_bay" | "vasan";
+  arc: "borders" | "hub" | "legacy" | "ostrobard" | "raven" | "smoking_bay" | "vasan";
   method: string;
   params?: Record<string, unknown>;
   type: "regional_arc";
 }
 
 export interface RegionalArcsView {
-  active_arc?: "borders" | "legacy" | "none" | "raven" | "smoking_bay" | "vasan";
+  active_arc?: "borders" | "legacy" | "none" | "ostrobard" | "raven" | "smoking_bay" | "vasan";
   active_combat?: ArcCombatBanner | null;
   at_castle_hub: boolean;
   available_arcs: ArcOptionView[];
@@ -1619,6 +1652,7 @@ export interface RegionalArcsView {
   castle_location: string;
   hub_hooks: ArcActionButton[];
   legacy?: LegacyArcView | null;
+  ostrobard?: OstrobardArcView | null;
   party_max_level: number;
   party_min_level: number;
   raven?: RavenArcView | null;
@@ -2120,7 +2154,7 @@ export interface Unit {
   id: string;
   intelligence?: number;
   interaction_tools?: boolean;
-  kind: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "hanging_lantern" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
+  kind: "autarch_elana" | "authored_object" | "awakened_tree_natural" | "azure_king" | "bandit_short_sword" | "barbarian" | "bard" | "birch_tree" | "black_pudding" | "burial_skeleton" | "centaur_trooper" | "cleric" | "coven_warlock" | "cracked_menhir" | "crystalline_skeleton" | "cultist" | "cultist_fanatic" | "darkheart_wraith" | "dead_scrub" | "draconic_spirit" | "dragon_turtle" | "dwarf_paladin" | "elf_mage" | "elf_rogue" | "familiar_owl" | "fighter" | "ghoul" | "giant_crab" | "giant_sea_serpent" | "giant_spider_natural" | "goblin_club_shield" | "goblin_shaman" | "goblin_spear" | "grain_sacks" | "griffon" | "hanging_lantern" | "hippogriff" | "huge_boulder" | "human_female_cleric" | "human_male_fighter_two_handed_sword" | "hydra" | "kessel" | "king_suduk" | "kinkaris" | "mage" | "miller_corpse" | "monk" | "monster_web" | "mossy_cobble" | "npc_hessian" | "npc_ned" | "npc_sela" | "npc_tam" | "oak_tree" | "ochre_jelly" | "orc_warrior" | "otherworldly_steed" | "pine_tree" | "ranger" | "rat_swarm" | "reef_crab_matriarch" | "river_bandit" | "roc" | "round_shrub" | "sapphire_enchantress" | "scavenger_dog" | "scavenger_dog_brindle" | "scavenger_dog_lean" | "skeleton" | "sorcerer" | "specter" | "spiritual_weapon" | "thorny_hedge" | "troll" | "unseen_servant" | "vasan_berserker" | "vasan_huscarl" | "water_elemental" | "wight" | "wild_shape_black_bear" | "wild_shape_rat" | "wild_shape_wolf" | "woodland_druid" | "wraith" | "wren" | "zombie";
   languages?: string[];
   last_weapon_hit_id?: string;
   level_choices?: Record<string, string>;

@@ -40,6 +40,7 @@ from adventure.k3_travel import (
     BLACKMARSH_ALL_LARGE_FORCES,
     BLACKMARSH_BORDERS_CLOCKS,
     BLACKMARSH_BORDERS_SIGNALS,
+    BLACKMARSH_OSTROBARD_CLOCKS,
     BLACKMARSH_RAVEN_CLOCKS,
     BLACKMARSH_SMOKING_BAY_CLOCKS,
     BLACKMARSH_VASAN_CLOCKS,
@@ -382,6 +383,7 @@ def _ensure_ledgers(resources: ArcSharedResources) -> tuple[Any, Any]:
             **BLACKMARSH_RAVEN_CLOCKS,
             **BLACKMARSH_VASAN_CLOCKS,
             **BLACKMARSH_SMOKING_BAY_CLOCKS,
+            **BLACKMARSH_OSTROBARD_CLOCKS,
         }
         seeded = initialize_travel_ledger(
             clocks=all_clocks,
@@ -403,6 +405,7 @@ def _ensure_ledgers(resources: ArcSharedResources) -> tuple[Any, Any]:
             **BLACKMARSH_RAVEN_CLOCKS,
             **BLACKMARSH_VASAN_CLOCKS,
             **BLACKMARSH_SMOKING_BAY_CLOCKS,
+            **BLACKMARSH_OSTROBARD_CLOCKS,
         }.items():
             if cid not in k3.clocks:
                 k3.clocks[cid] = AwayClockState(

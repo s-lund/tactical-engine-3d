@@ -1,0 +1,133 @@
+schema_version: 1
+id: blackmarsh_ostrobard_slice2
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes Camden's iron hills, Ethanfeld's frontier wharf, and the Dragonbone foothills in restrained present tense without dictating emotions or inventing unlisted monsters.
+  voice:
+    register: Clear, restrained low fantasy.
+    cadence: Concrete landscape and tactical sightlines first, then risk and opportunity.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmo.varxis
+  role: character
+  characterization: Lord Varxis (Ftr8, L), hard-pressed commander of Camden (1302) defending scattered western iron mines with stretched forces.
+  voice:
+    register: Soldierly, clipped, practical commander.
+    cadence: Clear tally of vulnerable mine adits, ore carts, and forged iron rewards.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmo.ingwold
+  role: character
+  characterization: Lord Ingwold (Ftr6, L), seasoned leader of Ethanfeld's twenty-man Dragonbane Company (1506) outfitting expeditions toward the Dragonbone Peaks.
+  voice:
+    register: Calm, weathered monster-hunter and outfitter.
+    cadence: Respectful of colossal flyers and dragonfire, generous with tactical discipline and signal plans.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmo2.title
+  kind: label
+  text: Ostrobard — Camden Iron & Dragonbane Peaks
+  context: Slice 2 arc title.
+  source: docs/adventures/blackmarsh/ostrobard/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: fe6b32b5c0857eebe8c425eba95acbe5a354bf14a89e4e4ec03ebaca0fceb78c
+- id: bmo2.site.camden
+  kind: label
+  text: Camden Iron Mines
+  context: Site title for hex 1302.
+  source: Blackmarsh 1302 (RTF L298-301).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 4a888a7f6949dc782ca7ff5ced4a27533b726cc7b412e37546dacf4462459037
+- id: bmo2.site.ethanfeld
+  kind: label
+  text: Ethanfeld & Dragonbane Company
+  context: Site title for hex 1506.
+  source: Blackmarsh 1506 (RTF L328-331).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 13b1c4faba8d58b89c96d4c7c608905378688946c6aeaf3daddf2ed6f2ed5a49
+- id: bmo2.site.roc_kill
+  kind: label
+  text: Dragonbone Foothills (Four Rocs & Fallen Dragon)
+  context: Site title for hex 1706.
+  source: Blackmarsh 1706 (RTF L347-348).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 6201c4e80c57459be997a92c90769cbfb4333008b9e8b8b45836c1b4172e4358
+- id: bmo2.loc.camden_1302
+  kind: narration
+  speaker: narrator
+  text: Charcoal smoke hangs low over Camden's palisade and the dark iron adits cut into the western hills. Loaded ore wagons wait behind iron-shod barricades while Lord Varxis's watchmen scan both the spoil ridges and the grey sky above the shafts.
+  context: Location description for hex 1302 Camden Iron Mines.
+  source: Blackmarsh 1302 (RTF L298-301).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: fafe00ac07e3b1270359661ea4ac9e997455047db8c02c03c773b5c1202ca857
+- id: bmo2.loc.ethanfeld_1506
+  kind: narration
+  speaker: narrator
+  text: Drying nets and river skiffs line Ethanfeld's gravel landing below the jagged wall of the Dragonbone Peaks. Inside the timber outfitter hall, iron harpoons, rope coils, and fire-proofed cloaks hang beside the banner of Lord Ingwold's twenty-man Dragonbane Company.
+  context: Location description for hex 1506 Ethanfeld.
+  source: Blackmarsh 1506 (RTF L328-331).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: c7d82e5ade7f65eeafa6f13658ee6c5b22a253c9252d8b963cb082f3ab0ce45e
+- id: bmo2.loc.roc_kill_1706
+  kind: narration
+  speaker: narrator
+  text: Ash drifts across a stony foothill ridge where the charred carcass of a gigantic roc lies cooling in the scrub. Three hundred yards west across the shallow basin, four living rocs from the Mountain That Fell tear at the crimson-scaled body of a fallen young red dragon.
+  context: Location description for hex 1706 Rocs and Dead Young Dragon.
+  source: Blackmarsh 1706, 1309 & 2105 (RTF L312, L347-348, L369).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: dff7c876966484c491b13438185255847f6ef060cb25dec57f95b7fd0f28a9e3
+- id: bmo2.dlg.varxis_mines
+  kind: dialogue
+  speaker: actor.bmo.varxis
+  delivery:
+    intention: commission
+    emotion: resolute
+    direction: Soldierly briefing beside Camden's iron-shod ore barricade.
+  text: Every hill shaft west of Camden feeds Muncaester's smiths and Ethanfeld's harpoons, yet my garrison cannot watch four adits at once. Break the raiders and highland griffons hitting the western carts, or broker steady pickets, and my smelters will forge cold-iron bolts for your march east.
+  context: Lord Varxis briefing at hex 1302.
+  source: Blackmarsh 1302 (RTF L298-301).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 01d455e8b5b739ca2e6f84cd3f848e95e3fe307fd6376acdb7ca25a3b14afa99
+- id: bmo2.dlg.ingwold_dragonbane
+  kind: dialogue
+  speaker: actor.bmo.ingwold
+  delivery:
+    intention: warn
+    emotion: steady
+    direction: Measured monster-hunter counsel over an inked foothill map.
+  text: Four rocs off the Mountain That Fell are gorging on a young red dragon east of our upriver watch, with a fifth roc burned crisp three hundred yards off. Rush all four and you die. Give my twenty men a ridge-flare mark, and we can draw three aloft so you deal with one—or scout the scorched bird and come home breathing.
+  context: Lord Ingwold briefing on hex 1706 and Dragonbane Company support.
+  source: Blackmarsh 1506, 1706, 1309 & 2105 (RTF L330, L347-348, L369).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: b79ccc4c5c397f13e5ec2efa484e61600fa97c7e5eb83287ddd6c548dc851832
+- id: bmo2.ending.heartland_secured
+  kind: ending
+  speaker: narrator
+  text: Word of the party's deeds travels down the Rednut and Eamont faster than the autumn salt barges. Wedmor's herds fill the salting racks, Egbert's yard stands quiet, Camden's smelters burn bright, and Ethanfeld's Dragonbane scouts watch the foothills with hard-won proof of what hunts beneath the Dragonbone Peaks.
+  context: Summary epilogue once key Ostrobard crises are settled.
+  source: Blackmarsh 1305, 1002, 1103, 1503, 1302, 1506, 1706 (RTF L276-348).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-ostrobard.md
+    digest: 59f7af829cb66bda5f0943a7cc796755eb901d79acf14a6e13d635f7667cea57

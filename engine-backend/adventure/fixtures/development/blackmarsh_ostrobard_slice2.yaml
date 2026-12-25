@@ -1,0 +1,30 @@
+schema_version: 1
+id: blackmarsh_ostrobard_slice2
+package_version: 1
+campaign: blackmarsh
+extends: blackmarsh_ostrobard_slice1
+entry_level: 7
+target_exit_level: 10
+title:
+  text_id: bmo2.title
+text_catalog: blackmarsh_ostrobard_slice2
+entry: loc.bmo.camden_1302
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.1302 (RTF L298-301)
+  - blackmarsh.hex.1506 (RTF L328-331)
+  - blackmarsh.hex.1706 (RTF L347-348)
+  - blackmarsh.hex.1309 (RTF L312, Roc origin lore)
+  - blackmarsh.hex.2105 (RTF L369, Scytheback missing young lore only)
+strict_locks:
+  zero_srd_downscaling: true
+  roc_cr11_unmodified: true
+  scytheback_2105_lore_only_no_boss: true
+  dragonbane_20_men_abstracted: true
+sites:
+  - id: site.bmo.camden_1302
+    name: {text_id: bmo2.site.camden}
+  - id: site.bmo.ethanfeld_1506
+    name: {text_id: bmo2.site.ethanfeld}
+  - id: site.bmo.roc_kill_1706
+    name: {text_id: bmo2.site.roc_kill}

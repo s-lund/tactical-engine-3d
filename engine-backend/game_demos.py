@@ -1713,6 +1713,96 @@ class DemoSetupMixin(VisualFixturesMixin):
         if monk is not None:
             self._focus_hero(monk.id)
 
+    def _place_ostrobard_creature_demo(
+        self,
+        *,
+        unit_id: str,
+        name: str,
+        kind: str,
+        block: Any,
+        footprint: int = 2,
+    ) -> None:
+        from srd.creatures_ostrobard import apply_ostrobard_block
+        self.show_deployment_zone = False
+        mage = self.units.get("mage-1")
+        if mage is None:
+            return
+        if footprint >= 4:
+            # Clear nearby scenery so a Gargantuan 4x4 Roc stands cleanly beside the mage.
+            for sid in [
+                k for k, u in list(self.units.items())
+                if u.controller == "scenery"
+                and abs(u.position.x - mage.position.x) <= 6
+                and abs(u.position.y - mage.position.y) <= 6
+            ]:
+                self.units.pop(sid, None)
+        occupied = self._occupied()
+        max_x = max(1, self.grid.width - footprint + 1)
+        max_y = max(1, self.grid.height - footprint + 1)
+        candidates = sorted(
+            ((x, y) for x in range(max_x) for y in range(max_y)),
+            key=lambda p: abs(p[0] - mage.position.x) + abs(p[1] - mage.position.y),
+        )
+        for x, y in candidates:
+            cells = {(x + ox, y + oy) for ox in range(footprint) for oy in range(footprint)}
+            if all(self.grid.is_walkable(fx, fy, occupied) for fx, fy in cells):
+                unit = Unit(
+                    id=unit_id,
+                    name=name,
+                    kind=kind,  # type: ignore[arg-type]
+                    controller="ai",
+                    position=Vec3(x=x, y=y, z=0),
+                    facing="S",
+                )
+                self.units[unit.id] = apply_ostrobard_block(unit, block)
+                mage.facing = "S"
+                return
+        raise ValueError(f"No walkable {footprint}x{footprint} clearing for {name} demo")
+
+    def place_centaur_trooper_demo(self) -> None:
+        """Blackmarsh Ostrobard (1103) Centaur Trooper 2x2 battle-map & pose check (SRD 5.2 p. 269)."""
+        from srd.creatures_ostrobard import CENTAUR_TROOPER
+        self._place_ostrobard_creature_demo(
+            unit_id="centaur-trooper-1",
+            name="Centaur Trooper",
+            kind="centaur_trooper",
+            block=CENTAUR_TROOPER,
+            footprint=2,
+        )
+
+    def place_hippogriff_demo(self) -> None:
+        """Blackmarsh Ostrobard (1503) Hippogriff 2x2 battle-map & pose check (SRD 5.2 p. 295)."""
+        from srd.creatures_ostrobard import HIPPOGRIFF
+        self._place_ostrobard_creature_demo(
+            unit_id="hippogriff-1",
+            name="Hippogriff",
+            kind="hippogriff",
+            block=HIPPOGRIFF,
+            footprint=2,
+        )
+
+    def place_griffon_demo(self) -> None:
+        """Blackmarsh Ostrobard (1302) Griffon 2x2 battle-map & pose check (SRD 5.2 p. 292)."""
+        from srd.creatures_ostrobard import GRIFFON
+        self._place_ostrobard_creature_demo(
+            unit_id="griffon-1",
+            name="Griffon",
+            kind="griffon",
+            block=GRIFFON,
+            footprint=2,
+        )
+
+    def place_roc_demo(self) -> None:
+        """Blackmarsh Ostrobard (1706) Gargantuan 4x4 Roc battle-map & pose check (SRD 5.2 p. 317)."""
+        from srd.creatures_ostrobard import ROC
+        self._place_ostrobard_creature_demo(
+            unit_id="roc-1",
+            name="Roc",
+            kind="roc",
+            block=ROC,
+            footprint=4,
+        )
+
     def place_ability_demo(self, ability_id: str) -> bool:
         """`?check=<ability_id>` → `<ability_id>_demo=1`."""
         known = {key: getattr(self, method) for key, method in ABILITY_DEMOS.items()}

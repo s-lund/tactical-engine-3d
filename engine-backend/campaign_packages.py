@@ -186,6 +186,7 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     from adventure.borders_operations import load_slice1_fixture, load_slice2_fixture
     from adventure.district_presentation import Presentation
     from adventure.text_assets import load_catalog, read_yaml
+    from campaign_arcs_ostrobard import OSTROBARD_MAP_URL, OSTROBARD_SLICE2_MAP_URL
     from campaign_arcs_smoking_bay import SMOKING_BAY_MAP_URL, SMOKING_BAY_SLICE2_MAP_URL
 
     b1_fix, b1_cat = load_slice1_fixture()
@@ -216,6 +217,11 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     sb2_raw = read_yaml(FIXTURES / 'development/blackmarsh_smoking_bay_slice2.yaml')
     sb1_cat = load_catalog(sb1_raw['text_catalog'], approved=True)
     sb2_cat = load_catalog(sb2_raw['text_catalog'], approved=True)
+
+    ost1_raw = read_yaml(FIXTURES / 'development/blackmarsh_ostrobard_slice1.yaml')
+    ost2_raw = read_yaml(FIXTURES / 'development/blackmarsh_ostrobard_slice2.yaml')
+    ost1_cat = load_catalog(ost1_raw['text_catalog'], approved=True)
+    ost2_cat = load_catalog(ost2_raw['text_catalog'], approved=True)
 
     return (
         {
@@ -334,5 +340,31 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
             'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
             'text_catalog': sb2_cat.id,
             'map_url': SMOKING_BAY_SLICE2_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_ostrobard_slice1',
+            'arc': 'ostrobard',
+            'slice': 'slice1',
+            'version': int(ost1_raw.get('package_version', 1)),
+            'title': 'Ostrobard Heartland — Slice 1 (1305 / 1002 / 1103 / 1503)',
+            'subtitle': "Muncaester & Duke Caedwine, Wedmor Cattle Settlement, Centaur Rustlers & Egbert's Hippogriffs",
+            'level_band': [int(ost1_raw.get('entry_level', 5)), int(ost1_raw.get('target_exit_level', 7))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': ost1_cat.id,
+            'map_url': OSTROBARD_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_ostrobard_slice2',
+            'arc': 'ostrobard',
+            'slice': 'slice2',
+            'version': int(ost2_raw.get('package_version', 1)),
+            'title': 'Ostrobard & Dragonbane — Slice 2 (1302 / 1506 / 1706)',
+            'subtitle': "Camden Iron Mines (Lord Varxis), Ethanfeld Dragonbane Company & Four Rocs Over a Fallen Red Dragon",
+            'level_band': [int(ost2_raw.get('entry_level', 7)), int(ost2_raw.get('target_exit_level', 10))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': ost2_cat.id,
+            'map_url': OSTROBARD_SLICE2_MAP_URL,
         },
     )

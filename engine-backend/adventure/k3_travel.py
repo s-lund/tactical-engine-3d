@@ -1525,11 +1525,47 @@ BLACKMARSH_SMOKING_BAY_CLOCKS: dict[str, AwayClockSpec] = {
 }
 
 
-BLACKMARSH_ALL_CLOCKS: dict[str, AwayClockSpec] = {
+BLACKMARSH_OSTROBARD_CLOCKS: dict[str, AwayClockSpec] = {
+    "clock.bm.1103.centaur_rustlers": AwayClockSpec(
+        clock_id="clock.bm.1103.centaur_rustlers",
+        label="1103 Centaur Cattle Rustling Drive",
+        source_anchor="1103 (RTF L282–283): two herders galloping back to Wedmor for help",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 3,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY, ROUNDS_PER_DAY * 2),
+        stage_ids=("stage.1103.herd_scattered", "stage.1103.herd_driven_north"),
+    ),
+    "clock.bm.1503.hippogriff_flock": AwayClockSpec(
+        clock_id="clock.bm.1503.hippogriff_flock",
+        label="1503 Hippogriff Flock at Egbert's Farm",
+        source_anchor="1503 (RTF L326–327): nine hippogriffs devouring pigs and chickens",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 2,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY,),
+        stage_ids=("stage.1503.pens_broken",),
+    ),
+    "clock.bm.1706.roc_feast": AwayClockSpec(
+        clock_id="clock.bm.1706.roc_feast",
+        label="1706 Rocs Feasting on Fallen Young Dragon",
+        source_anchor="1706 (RTF L347–348): four rocs feasting on sub-adult red dragon carcass",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 5,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 2, ROUNDS_PER_DAY * 4),
+        stage_ids=("stage.1706.rocs_gorged", "stage.1706.carcass_stripped"),
+    ),
+}
+
+
+BLACKMARSH_BASELINE_CLOCKS: dict[str, AwayClockSpec] = {
     **BLACKMARSH_BORDERS_CLOCKS,
     **BLACKMARSH_RAVEN_CLOCKS,
     **BLACKMARSH_VASAN_CLOCKS,
     **BLACKMARSH_SMOKING_BAY_CLOCKS,
+}
+
+BLACKMARSH_ALL_CLOCKS: dict[str, AwayClockSpec] = {
+    **BLACKMARSH_BASELINE_CLOCKS,
+    **BLACKMARSH_OSTROBARD_CLOCKS,
 }
 
 BLACKMARSH_BORDERS_LARGE_FORCES: dict[str, tuple[int, str | None]] = {

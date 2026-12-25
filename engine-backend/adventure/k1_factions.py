@@ -885,12 +885,66 @@ BLACKMARSH_SMOKING_BAY_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     )
 }
 
-BLACKMARSH_ALL_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
+# Ostrobard Heartland & Dragonbane (L5–10; docs/adventures/blackmarsh/ostrobard/PLAN.md).
+BLACKMARSH_OSTROBARD_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
+    k.id: k
+    for k in (
+        KnowledgeDeclaration(
+            id="rumor.bm.05",
+            source_anchor="Blackmarsh Rumor 5 (RTF L131, T); 1305 Muncaester (L306)",
+            canonical_truth="true",
+            summary="The Duke of the Ostrobards is noted for his wild parties and demands tales from newcomers.",
+            related_factions=("faction.bm.ostrobards",),
+        ),
+        KnowledgeDeclaration(
+            id="rumor.bm.15",
+            source_anchor="Blackmarsh Rumor 15 (RTF L141, T); 1503 Egbert's Farm (L326)",
+            canonical_truth="true",
+            summary="The Ostrobards are having trouble with attacks by hippogriffs.",
+            related_factions=("faction.bm.ostrobards", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="rumor.bm.20",
+            source_anchor="Blackmarsh Rumor 20 (RTF L146, F)",
+            canonical_truth="false",
+            summary="False rumor claiming the Duke of the Ostrobards is going to hold Blackmarsh's first grand tourney.",
+            related_factions=("faction.bm.ostrobards",),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmo.1103_centaur_rustlers",
+            source_anchor="1103 Centaur Cattle Rustlers (RTF L282–283)",
+            canonical_truth="true",
+            summary="Sixteen centaurs are running down a Wedmor cattle herd east of the settlement.",
+            related_factions=("faction.bm.ostrobards",),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmo.1302_camden_iron_pressure",
+            source_anchor="1302 Camden Iron Mines (RTF L298–301)",
+            canonical_truth="true",
+            summary="Lord Varxis's western iron shafts face raiders and highland griffons with stretched patrols.",
+            related_factions=("faction.bm.ostrobards",),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmo.1706_dragon_carcass",
+            source_anchor="1706 Rocs & Dead Young Dragon (RTF L347–348); 1309 (L312); 2105 (L369)",
+            canonical_truth="true",
+            summary="Four rocs from the Mountain That Fell feast on Scytheback's missing young red dragon 300 yards west of a charred fifth roc.",
+            related_factions=("faction.bm.ostrobards", "faction.bm.rangers"),
+        ),
+    )
+}
+
+BLACKMARSH_BASELINE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     **BLACKMARSH_BORDERS_KNOWLEDGE,
     **BLACKMARSH_LEGACY_KNOWLEDGE,
     **BLACKMARSH_RAVEN_KNOWLEDGE,
     **BLACKMARSH_VASAN_KNOWLEDGE,
     **BLACKMARSH_SMOKING_BAY_KNOWLEDGE,
+}
+
+BLACKMARSH_ALL_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
+    **BLACKMARSH_BASELINE_KNOWLEDGE,
+    **BLACKMARSH_OSTROBARD_KNOWLEDGE,
 }
 
 VASAN_WITNESS_REPORTS: dict[str, WitnessReportSpec] = {

@@ -1,0 +1,23 @@
+{
+  "species": "roc",
+  "category": "enemies",
+  "path": "sprites/enemies/roc",
+  "kind_pattern": "{species}",
+  "notes": "Blackmarsh Ostrobard (hex 1706 Dragonbone Foothills) Mountain That Fell Roc 8-direction 4-pose sprite package & 3:4 HUD portrait. SRD 5.2 Monsters -> Roc (p. 317, rules/SRD_CC_v5.2.pdf; attribution in NOTICE). Gargantuan (4x4) footprint.",
+  "variants": [
+    {
+      "kind": "roc",
+      "loadout": "roc",
+      "stem": "roc",
+      "sheet": "sprites/enemies/roc/roc_spritesheet_2048x256.png",
+      "target_height": 210,
+      "poses": {
+        "idle": "sprites/enemies/roc/roc_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/roc/roc_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/roc/roc_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/roc/roc_hit_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/roc/roc_portrait.png"
+    }
+  ]
+}

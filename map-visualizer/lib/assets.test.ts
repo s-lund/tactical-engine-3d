@@ -70,6 +70,10 @@ for (const kind of [
   "bard",
   "sorcerer",
   "woodland_druid",
+  "centaur_trooper",
+  "hippogriff",
+  "griffon",
+  "roc",
 ] as const) {
   assert.ok(sheetForKind(kind, "idle").includes(`${kind}_spritesheet_2048x256.png`));
   assert.ok(sheetForKind(kind, "attack").includes(`${kind}_attack_spritesheet_2048x256.png`));
@@ -79,6 +83,15 @@ for (const kind of [
 }
 assert.ok(portraitForKind("river_bandit")?.includes("river_bandit_portrait.png"));
 assert.ok(npcPortraitUrl("Archon Devers")?.includes("archon_devers_portrait.png"));
+for (const [npc, slug] of [
+  ["Duke Caedwine", "duke_caedwine_portrait.png"],
+  ["Lord Octa", "lord_octa_portrait.png"],
+  ["Farmer Egbert", "farmer_egbert_portrait.png"],
+  ["Lord Varxis", "lord_varxis_portrait.png"],
+  ["Lord Ingwold", "lord_ingwold_portrait.png"],
+] as const) {
+  assert.ok(npcPortraitUrl(npc)?.includes(slug), `expected Ostrobard NPC portrait for ${npc}`);
+}
 assert.ok(itemIconUrl("item.silver_sixty")?.includes("silver_sixty.png"));
 assert.ok(documentPageUrl("burial_ledger")?.includes("burial_ledger_page.png"));
 

@@ -227,9 +227,9 @@ class ObjectRoundFinish(Strict):
     round_revision: Annotated[int,Field(strict=True,ge=0)]
 
 class RegionalArcIntent(Strict):
-    """Backend-authoritative Borders (S1+S2), Atacyl's Legacy (S1), Raven (S1+S2), Vasan (S1+S2) and Smoking Bay (S1+S2) intent."""
+    """Backend-authoritative Borders, Atacyl's Legacy, Raven, Vasan, Smoking Bay, and Ostrobard intent."""
     type: Literal['regional_arc']
-    arc: Literal['hub', 'borders', 'legacy', 'raven', 'vasan', 'smoking_bay']
+    arc: Literal['hub', 'borders', 'legacy', 'raven', 'vasan', 'smoking_bay', 'ostrobard']
     method: str = Field(min_length=1)
     params: dict[str, Any] = Field(default_factory=dict)
 

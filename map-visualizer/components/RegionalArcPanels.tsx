@@ -12,6 +12,7 @@ export {
   BordersArcWorkspace,
   canLaunchArcOption,
   LegacyArcWorkspace,
+  OstrobardArcWorkspace,
   RavenArcWorkspace,
   RegionalArcsLauncher,
   RegionalHubHooksSection,

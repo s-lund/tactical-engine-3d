@@ -9,6 +9,7 @@ import { SpellChoicesPanel } from "./SpellChoicesPanel";
 import {
   BordersArcWorkspace,
   LegacyArcWorkspace,
+  OstrobardArcWorkspace,
   RavenArcWorkspace,
   SmokingBayArcWorkspace,
   VasanArcWorkspace,
@@ -351,6 +352,8 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
         <VasanArcWorkspace vasan={data.regional_arcs.vasan} busy={blocked} onIntent={onIntent} />
       ) : data.regional_arcs?.active_arc === "smoking_bay" && data.regional_arcs.smoking_bay ? (
         <SmokingBayArcWorkspace sb={data.regional_arcs.smoking_bay} busy={blocked} onIntent={onIntent} />
+      ) : data.regional_arcs?.active_arc === "ostrobard" && data.regional_arcs.ostrobard ? (
+        <OstrobardArcWorkspace ost={data.regional_arcs.ostrobard} busy={blocked} onIntent={onIntent} />
       ) : (
         <DistrictScene key={data.view.location} data={data} busy={blocked} onTravel={travel} controls={controls} desktop />
       )}

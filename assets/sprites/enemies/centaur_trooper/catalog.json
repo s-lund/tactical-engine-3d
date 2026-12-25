@@ -1,0 +1,23 @@
+{
+  "species": "centaur_trooper",
+  "category": "enemies",
+  "path": "sprites/enemies/centaur_trooper",
+  "kind_pattern": "{species}",
+  "notes": "Blackmarsh Ostrobard (hex 1103) Centaur Trooper 8-direction 4-pose sprite package & 3:4 HUD portrait. SRD 5.2 Monsters -> Centaur Trooper (p. 269, rules/SRD_CC_v5.2.pdf; attribution in NOTICE). Large (2x2) footprint.",
+  "variants": [
+    {
+      "kind": "centaur_trooper",
+      "loadout": "centaur_trooper",
+      "stem": "centaur_trooper",
+      "sheet": "sprites/enemies/centaur_trooper/centaur_trooper_spritesheet_2048x256.png",
+      "target_height": 210,
+      "poses": {
+        "idle": "sprites/enemies/centaur_trooper/centaur_trooper_spritesheet_2048x256.png",
+        "attack": "sprites/enemies/centaur_trooper/centaur_trooper_attack_spritesheet_2048x256.png",
+        "defend": "sprites/enemies/centaur_trooper/centaur_trooper_defend_spritesheet_2048x256.png",
+        "hit": "sprites/enemies/centaur_trooper/centaur_trooper_hit_spritesheet_2048x256.png"
+      },
+      "portrait": "sprites/portraits/centaur_trooper/centaur_trooper_portrait.png"
+    }
+  ]
+}

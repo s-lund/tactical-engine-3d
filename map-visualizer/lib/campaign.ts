@@ -53,6 +53,7 @@ export type {
   ArcTarget,
   ArcWitnessReportRow,
   BordersArcView,
+  OstrobardArcView,
   RegionalArcIntent,
   SmokingBayArcView,
   VasanArcView,

@@ -85,8 +85,11 @@ def opportunity_observers(
     """Observers who may OA as the mover steps from_tile -> to_tile."""
     if "disengage" in mover.conditions:
         return []
-    # Animals → Owl → Flyby p. 355, rules/SRD_CC_v5.2.pdf: does not provoke OAs when flying out of reach.
+    # Animals → Owl → Flyby p. 355 & Monsters → Hippogriff → Flyby p. 295, rules/SRD_CC_v5.2.pdf.
     if mover.kind == "familiar_owl":
+        return []
+    from srd.creatures_ostrobard import has_flyby
+    if has_flyby(mover):
         return []
     from srd.wild_shape import active_form
     form = active_form(mover)
