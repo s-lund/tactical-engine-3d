@@ -42,7 +42,7 @@ SPELL_SPEC = SpellSpec(
     damage_type="",
     upcast_scaling="",
     exploration_consumer=True,
-    combat_mode="utility_noncombat",
+    combat_mode="utility_action",
 )
 
 CLASS_LIST_ENTRIES: dict[str, dict[str, Any]] = {
@@ -55,6 +55,8 @@ CLASS_LIST_ENTRIES: dict[str, dict[str, Any]] = {
 }
 
 EXPLORATION_IDS: tuple[str, ...] = (SPELL_ID,)
+FOLLOWUP_IDS: frozenset[str] = frozenset({RECALL_ACTION_ID, DISMISS_ACTION_ID})
+AREA_IDS: frozenset[str] = frozenset({RECALL_ACTION_ID})
 ICON_IDS: tuple[str, ...] = (SPELL_ID,)
 
 
@@ -119,8 +121,47 @@ def cumulative_loss_chance_percent(elapsed_days: int) -> int:
     return min(100, (elapsed_days - SAFE_DAYS) * DAILY_LOSS_STEP_PERCENT)
 
 
+def has_valid_components(unit: Any) -> bool:
+    """Return True when `unit` carries a valid linked 5,000+ GP chest and intact 50+ GP Tiny replica."""
+    mods = getattr(unit, "spell_modifiers", None)
+    if not isinstance(mods, dict):
+        return False
+    raw = mods.get("secret_chest_components")
+    if not isinstance(raw, dict):
+        return False
+    try:
+        validate_components(
+            ChestComponentPair(
+                chest_id=str(raw.get("chest_id", "")),
+                chest_gp=int(raw.get("chest_gp", 0)),
+                replica_id=str(raw.get("replica_id", "")),
+                replica_gp=int(raw.get("replica_gp", 0)),
+                linked=bool(raw.get("linked", False)),
+                replica_intact=bool(raw.get("replica_intact", False)),
+            )
+        )
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+def granted_followups(unit: Any) -> tuple[str, ...]:
+    """Expose Magic-action Recall or Dismiss while an active Secret Chest has an intact Tiny replica."""
+    mods = getattr(unit, "spell_modifiers", None)
+    if not isinstance(mods, dict):
+        return ()
+    chest = mods.get(SPELL_ID)
+    if not isinstance(chest, dict) or not chest.get("active") or not chest.get("replica_intact", False):
+        return ()
+    if chest.get("state") == "ethereal":
+        return (RECALL_ACTION_ID,)
+    if chest.get("state") == "recalled":
+        return (DISMISS_ACTION_ID,)
+    return ()
+
+
 def install_abilities(abilities: dict[str, Any], definition: Any) -> None:
-    """Register Secret Chest in the spell ability catalog."""
+    """Register Secret Chest and its Magic-action Recall/Dismiss follow-ups in the ability catalog."""
     abilities[SPELL_ID] = definition(
         id=SPELL_ID,
         label="Secret Chest",
@@ -137,10 +178,54 @@ def install_abilities(abilities: dict[str, Any], definition: Any) -> None:
         icon=SPELL_ID,
         delivery="buff",
         requires_los=False,
-        disabled_reason="Exploration/world spell — cast outside combat to hide or recall your chest.",
         description=(
-            "Action. Touch, until dispelled. Hide a 5,000+ GP chest (up to 12 cu ft of nonliving "
-            "material) on the Ethereal Plane linked to a 50+ GP Tiny replica. Magic action recalls "
-            "or returns it. After 60 days, cumulative 5%/day chance the spell ends."
+            "Action. Touch, until dispelled (SRD 5.2 p. 160). Hide a linked 5,000+ GP chest "
+            "(up to 12 cu ft of nonliving material) on the Ethereal Plane using a 50+ GP Tiny "
+            "replica. Take a Magic action to recall or return it. After 60 days, cumulative "
+            "5%/day chance the spell ends."
+        ),
+    )
+    abilities[RECALL_ACTION_ID] = definition(
+        id=RECALL_ACTION_ID,
+        label="Recall Secret Chest",
+        kind="spell",
+        cost="action",
+        slot_level=0,
+        concentration=False,
+        duration_rounds=0,
+        range_feet=5,
+        touch=False,
+        max_targets=0,
+        target_filter="area",
+        multi_confirm=False,
+        icon=SPELL_ID,
+        delivery="buff",
+        requires_los=False,
+        requires_seen=False,
+        description=(
+            "Magic action (SRD 5.2 p. 160). Touch your intact Tiny replica to recall your "
+            "hidden Secret Chest to an unoccupied ground space within 5 feet."
+        ),
+    )
+    abilities[DISMISS_ACTION_ID] = definition(
+        id=DISMISS_ACTION_ID,
+        label="Dismiss Secret Chest",
+        kind="spell",
+        cost="action",
+        slot_level=0,
+        concentration=False,
+        duration_rounds=0,
+        range_feet=5,
+        touch=True,
+        max_targets=0,
+        target_filter="self",
+        multi_confirm=False,
+        icon=SPELL_ID,
+        delivery="buff",
+        requires_los=False,
+        requires_seen=False,
+        description=(
+            "Magic action (SRD 5.2 p. 160). Touch your recalled Secret Chest and intact Tiny "
+            "replica to return the chest to the Ethereal Plane."
         ),
     )

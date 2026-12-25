@@ -21,6 +21,10 @@ CHANGES = "move_earth_changes"
 # Neither is in the party's deployment zone. Only local, authored soil qualifies.
 PLOTS = {
     "encounter.row_skeletons": {"west": (1, 5), "east": (7, 5)},
+    "encounter.bm.scavengers": {"west": (2, 4), "east": (8, 4)},
+    "encounter.bmb.glasshouse": {"west": (3, 7), "east": (12, 7)},
+    "encounter.bmb.court": {"west": (3, 7), "east": (12, 7)},
+    "encounter.bmb.annex": {"west": (3, 7), "east": (12, 7)},
 }
 
 

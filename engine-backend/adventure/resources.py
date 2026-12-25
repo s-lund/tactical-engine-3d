@@ -58,6 +58,9 @@ def durable_copy(unit: Unit) -> Unit:
     """Never alias the disposable arena unit or its mutable effect dictionaries."""
     saved = unit.model_copy(deep=True)
     saved.spell_modifiers.pop("plant_crossing", None)  # Arena-only movement control.
+    chest = saved.spell_modifiers.get("secret_chest")
+    if isinstance(chest, dict):
+        chest.pop("arena_spot", None)
     saved.position = Vec3(x=0, y=0, z=0)
     # A dropped owned weapon still needs retrieval, but its old arena's tile
     # cannot constrain the retrieval control in a different encounter.
@@ -178,6 +181,7 @@ def recover(unit: Unit, fresh: Unit) -> None:
     unit.feature_uses.pop('relentless_rage_dc', None)
     unit.feature_uses.pop('prayer_of_healing_rested', None)
     unit.feature_uses.pop('augury_casts', None)
+    unit.feature_uses.pop('divination_casts', None)
     unit.feature_uses.pop('wild_resurgence_slot_used', None)
     unit.spell_modifiers.pop('memorize_spell', None)
     steed = unit.spell_modifiers.get('steed_state')

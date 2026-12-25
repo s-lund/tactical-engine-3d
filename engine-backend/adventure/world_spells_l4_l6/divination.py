@@ -19,6 +19,9 @@ from srd.spells_l4_l6.divination import (
     DIVINATION_WINDOW_DAYS,
     can_cast_divination_ritual,
     divination_no_answer_chance_pct,
+    record_unit_divination_cast,
+    reset_unit_divination_casts,
+    unit_divination_casts,
 )
 
 DIVINATION_STATE_KEY = "divination_state"
@@ -49,17 +52,28 @@ def _session_last_rest_round(session: Any) -> int:
     return int(getattr(session, "last_rest_round", 0) or 0)
 
 
+def _caster_unit(session: Any, caster_id: str) -> Unit | None:
+    units_fn = getattr(session, "_resource_units", None)
+    if callable(units_fn):
+        units = units_fn()
+        if isinstance(units, dict):
+            return units.get(caster_id)
+    return None
+
+
 def get_divination_casts_since_long_rest(session: Any, caster_id: str) -> int:
-    """Return casts since the last Long Rest; auto-resets when session.last_rest_round advances."""
+    """Return casts since the last Long Rest; shares count across combat & exploration."""
+    last_rest = _session_last_rest_round(session)
+    eq_count = 0
     state = session.equipment_state.get(DIVINATION_STATE_KEY)
-    if not isinstance(state, dict):
-        return 0
-    rec = state.get(caster_id)
-    if not isinstance(rec, dict):
-        return 0
-    if int(rec.get("last_rest_round", -1)) != _session_last_rest_round(session):
-        return 0
-    return max(0, int(rec.get("casts", 0)))
+    if isinstance(state, dict):
+        rec = state.get(caster_id)
+        if isinstance(rec, dict):
+            if int(rec.get("last_rest_round", -1)) == last_rest:
+                eq_count = max(0, int(rec.get("casts", 0)))
+    unit = _caster_unit(session, caster_id)
+    unit_count = unit_divination_casts(unit) if unit is not None else 0
+    return max(eq_count, unit_count)
 
 
 def _record_divination_cast(session: Any, caster_id: str) -> int:
@@ -71,18 +85,25 @@ def _record_divination_cast(session: Any, caster_id: str) -> int:
         "casts": new_count,
         "last_rest_round": _session_last_rest_round(session),
     }
+    unit = _caster_unit(session, caster_id)
+    if unit is not None:
+        record_unit_divination_cast(unit, new_count)
     return new_count
 
 
 def reset_divination_on_long_rest(session: Any, caster_id: str | None = None) -> None:
     """Explicitly clear cumulative Divination counters (also happens automatically on Long Rest)."""
     state = session.equipment_state.get(DIVINATION_STATE_KEY)
-    if not isinstance(state, dict):
-        return
-    if caster_id is None:
-        session.equipment_state.pop(DIVINATION_STATE_KEY, None)
-    else:
-        state.pop(caster_id, None)
+    if isinstance(state, dict):
+        if caster_id is None:
+            session.equipment_state.pop(DIVINATION_STATE_KEY, None)
+        else:
+            state.pop(caster_id, None)
+    units_fn = getattr(session, "_resource_units", None)
+    if callable(units_fn):
+        for uid, unit in units_fn().items():
+            if caster_id is None or uid == caster_id:
+                reset_unit_divination_casts(unit)
 
 
 def _location_threats(session: Any, loc: Any) -> list[str]:

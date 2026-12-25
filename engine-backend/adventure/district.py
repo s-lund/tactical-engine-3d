@@ -822,7 +822,13 @@ class _DistrictSessionBase:
             traps = devices.armed_route_traps(self.program, state, route_id)
             if self._crossing_warning(state, traps) and confirmed is not True:
                 raise IntentError("confirmation_required")
-            services.elapse(state, route.duration_rounds, work.rng, program=self.program, work=work)
+            prev_location = state.location
+            dest_location = route.end if state.location == route.start else route.start
+            from adventure import district_w5_spells
+            travel_rounds = district_w5_spells.planar_ally_travel_rounds(
+                self, state, prev_location, dest_location, route.duration_rounds
+            )
+            services.elapse(state, travel_rounds, work.rng, program=self.program, work=work)
             for trap in traps:
                 if state.mode != "explore":
                     break
@@ -839,9 +845,10 @@ class _DistrictSessionBase:
             spatial = current_quiet_geometry_owner(work, self.program)
             if spatial is not None:
                 spatial.close(success=True)
-            state.location = route.end if state.location == route.start else route.start
+            state.location = dest_location
             from adventure.district_w4 import clear_location_shelters
             clear_location_shelters(state)
+            district_w5_spells.on_location_change(self, state, prev_location, state.location)
             state.known_locations.add(state.location)
             from adventure.botanical_scene_positions import first_scene_receipt, first_native_scene_receipt
             # Obtain both genuine pure returns before installing either row.

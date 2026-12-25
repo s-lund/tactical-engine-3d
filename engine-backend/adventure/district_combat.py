@@ -173,6 +173,8 @@ def build_arena(ir: Candidate, state: State, rng: random.Random,
                 actor='Alarm',
                 text=f"{str(alarm.get('mode', 'mental')).title()} Alarm alerts the party in time — no hero is Surprised!",
             )
+    from adventure import district_w5_spells
+    district_w5_spells.prepare_combat_arena(ir, state, game, encounter)
     return game
 
 
@@ -231,6 +233,8 @@ def collect_aftermath(ir: Candidate, state: State, game: GameSession, *, work=No
         if (not isinstance(work, Work) or work.state is not state
                 or work.game is not game or work.rng is not game.rng):
             raise ValueError('scene_aftermath_actual_work_capture_consumer_required')
+    from adventure import district_w5_spells
+    district_w5_spells.collect_combat_aftermath(ir, state, game, encounter)
     expected = set(state.party.units) | {c.actor for c in encounter.combatants}
     if not expected <= game.units.keys():
         raise ValueError('The resolved arena is missing declared combatants.')

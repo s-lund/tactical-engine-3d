@@ -83,6 +83,14 @@ class C5ActionMixin:
                 from game_spells_l4_l6.wall_of_ice import valid_area_origins
                 if not valid_area_origins(self, unit, ability):
                     enabled, reason = False, "No ice section in reach with an available attack."
+            if enabled and ability.id == "secret_chest_recall":
+                from game_spells_l4_l6.secret_chest import recall_block_reason
+                reason = recall_block_reason(self, unit)
+                enabled = reason is None
+            if enabled and ability.id == "secret_chest_dismiss":
+                from game_spells_l4_l6.secret_chest import dismiss_block_reason
+                reason = dismiss_block_reason(self, unit)
+                enabled = reason is None
             if hasattr(self, '_w4_context_block'):
                 block = self._w4_context_block(unit, ability, units)
                 if block is not None:

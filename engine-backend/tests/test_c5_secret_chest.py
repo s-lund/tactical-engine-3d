@@ -309,8 +309,11 @@ def test_world_do_action_end_to_end_acquire_cast_recall_inventory_reload_and_ver
     assert rwiz.spell_modifiers[SPELL_ID]["end_reason"] == "voluntary_end"
 
 
-def test_combat_registry_parity_and_fail_closed_combat_rejection() -> None:
-    """Secret Chest maps to an explicit combat resolver entry that fails closed with zero spend."""
+def test_combat_registry_parity_action_cast_recall_dismiss_and_component_gate() -> None:
+    """TKT-147: Secret Chest is a 1-Action combat spell requiring linked components, with Recall & Dismiss follow-ups."""
+    from models import ArmAction, SettleCombatAction, Vec2, Vec3
+    from srd.spells_l4_l6.secret_chest import DISMISS_ACTION_ID, RECALL_ACTION_ID
+
     ability = get_ability(SPELL_ID)
     entry = DEFAULT_ABILITY_REGISTRY.lookup(ability, phase="mixin")
     sub_entry = C5_L4_L6_ABILITY_REGISTRY.lookup(ability, phase="mixin")
@@ -318,10 +321,11 @@ def test_combat_registry_parity_and_fail_closed_combat_rejection() -> None:
     assert entry.name == "c5_l4_l6:secret_chest"
     assert entry.group == "c5_l4_l6"
     assert sub_entry is not None and sub_entry.name == entry.name
+    assert ability.disabled_reason is None
 
-    # Attempting to cast Secret Chest in tactical combat fails closed without spending slots or action
     session = GameSession()
     wiz = _hero("wiz-1", "Morden", "elf_mage", (2, 2), "E")
+    wiz.class_kit = "wizard"
     wiz.class_level = 7
     wiz.spell_slots_4 = 2
     wiz.spell_slots_4_max = 2
@@ -329,12 +333,70 @@ def test_combat_registry_parity_and_fail_closed_combat_rejection() -> None:
     gob = _hero("gob-1", "Goblin", "goblin_spear", (5, 2), "W")
     gob.controller = "ai"
     session.units = {wiz.id: wiz, gob.id: gob}
-    session.turn_order = [wiz.id, gob.id]
-    session.active_index = 0
+    session.initiative_order = [wiz.id, gob.id]
+    session.initiative_counts = {wiz.id: 20, gob.id: 10}
+    session.initiative_rolls = {wiz.id: [20], gob.id: [10]}
+    session.turn_index = 0
+    session.active_unit_id = wiz.id
     session.selected_unit_id = wiz.id
-    session.phase = "combat"
+    session.deployment_pending = False
+    session.show_deployment_zone = False
 
-    with pytest.raises(ValueError, match="(?i)exploration|outside combat|Secret Chest"):
-        session.apply(CastAction(unit_id=wiz.id, ability_id=SPELL_ID))
+    # 1. Without linked 5,000 GP chest + 50 GP Tiny replica, combat refuses before spending Action or slot.
+    row = next(a for a in session.to_state().combat_actions if a.id == SPELL_ID)
+    assert not row.enabled and "5,000" in (row.reason or "")
+    with pytest.raises(ValueError, match="5,000"):
+        session.apply(CastAction(unit_id=wiz.id, ability_id=SPELL_ID, slot_level=4, confirm=True))
     assert wiz.spell_slots_4 == 2
+    assert wiz.action_available is True
+
+    # 2. With linked components, 1-Action Secret Chest casts cleanly and exposes Recall Secret Chest follow-up.
+    set_linked_components(wiz, _valid_pair())
+    row = next(a for a in session.to_state().combat_actions if a.id == SPELL_ID)
+    assert row.enabled
+    state = session.apply(CastAction(unit_id=wiz.id, ability_id=SPELL_ID, slot_level=4, confirm=True))
+    if state.playback is not None:
+        state = session.apply(SettleCombatAction())
+    assert wiz.spell_slots_4 == 1
+    assert wiz.action_available is False
+    assert wiz.spell_modifiers[SPELL_ID]["active"] is True
+    assert wiz.spell_modifiers[SPELL_ID]["state"] == "ethereal"
+
+    # 3. Next turn: Recall Secret Chest (Magic action, 0 slots) arms adjacent unoccupied ground tiles and recalls cleanly.
+    wiz.action_available = True
+    recall_row = next(a for a in session.to_state().combat_actions if a.id == RECALL_ACTION_ID)
+    assert recall_row.enabled
+    state = session.apply(ArmAction(unit_id=wiz.id, action_id=RECALL_ACTION_ID))
+    assert state.area_aim_tiles
+    aim = state.area_aim_tiles[0]
+    assert max(abs(aim.x - wiz.position.x), abs(aim.y - wiz.position.y)) == 1
+    state = session.apply(CastAction(unit_id=wiz.id, ability_id=RECALL_ACTION_ID, target=aim, confirm=True))
+    if state.playback is not None:
+        state = session.apply(SettleCombatAction())
+    assert wiz.spell_slots_4 == 1  # 0 slots spent!
+    assert wiz.action_available is False
+    assert wiz.spell_modifiers[SPELL_ID]["state"] == "recalled"
+    assert wiz.spell_modifiers[SPELL_ID]["arena_spot"] == [aim.x, aim.y]
+
+    # 4. Next turn: moving >5 ft away disables Dismiss Secret Chest; staying within 5 ft lets Dismiss return it.
+    wiz.action_available = True
+    saved_pos = wiz.position.model_copy()
+    wiz.position = Vec3(x=aim.x + 3, y=aim.y + 3, z=0)
+    far_row = next(a for a in session.to_state().combat_actions if a.id == DISMISS_ACTION_ID)
+    assert not far_row.enabled and "5 feet" in (far_row.reason or "")
+    wiz.position = saved_pos
+    dismiss_row = next(a for a in session.to_state().combat_actions if a.id == DISMISS_ACTION_ID)
+    assert dismiss_row.enabled
+    state = session.apply(CastAction(unit_id=wiz.id, ability_id=DISMISS_ACTION_ID))
+    if state.playback is not None:
+        state = session.apply(SettleCombatAction())
+    assert wiz.spell_slots_4 == 1  # 0 slots spent!
+    assert wiz.action_available is False
+    assert wiz.spell_modifiers[SPELL_ID]["state"] == "ethereal"
+    assert "arena_spot" not in wiz.spell_modifiers[SPELL_ID]
+
+    # 5. Reject recalling onto occupied or out-of-range tiles without spending Action.
+    wiz.action_available = True
+    with pytest.raises(ValueError, match="Choose a point in range"):
+        session.apply(CastAction(unit_id=wiz.id, ability_id=RECALL_ACTION_ID, target=Vec2(x=gob.position.x, y=gob.position.y), confirm=True))
     assert wiz.action_available is True

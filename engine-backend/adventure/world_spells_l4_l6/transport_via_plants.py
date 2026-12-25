@@ -11,6 +11,16 @@ LANDMARKS = {
         "loc.grounds": ("Cemetery yew", "material", (4, 4)),
         "loc.desecrated_row": ("Graveside yew", "material", (5, 9)),
     },
+    "blackmarsh_opening": {
+        "loc.bm.harbor": ("Harbor wind-willow", "material", (4, 4)),
+        "loc.bm.landing": ("Causeway salt-pine", "material", (4, 4)),
+        "loc.bmb.apron": ("Apron gnarled oak", "material", (4, 4)),
+        "loc.bmb.fork": ("Forkway birch", "material", (4, 4)),
+        "loc.bmb.glasshouse": ("Glasshouse ironwood", "material", (6, 6)),
+        "loc.bmb.court": ("Root court elder oak", "material", (6, 6)),
+        "loc.bmb.east_walk": ("Eastern walk willow", "material", (4, 4)),
+        "loc.bmb.annex": ("Reserve outlet alder", "material", (6, 6)),
+    },
 }
 SEEN = "seen_plants"
 

@@ -53,6 +53,18 @@ DEFAULT_REGION_FACTS: dict[str, tuple[str, list[TerritoryFact]]] = {
             TerritoryFact("powerful_creature", "No CR 10+ extraplanar or undead creature is detected within range.", 250, "hollowbeck"),
         ],
     ),
+    "blackmarsh_opening": (
+        "outdoor",
+        [
+            TerritoryFact("settlements", "Castle Blackmarsh overlooks the harbor, lighthouse causeway, and botanical terraces.", 300, "blackmarsh_opening"),
+            TerritoryFact("bodies_of_water", "Tidal marsh channels, Castle Blackmarsh harbor, and the lower cisterns cut through the headland.", 120, "blackmarsh_opening"),
+            TerritoryFact("prevalent_plant", "Salt-hardy willow, marsh sedge, and overgrown botanical rootstock thrive across the slopes.", 90, "blackmarsh_opening"),
+            TerritoryFact("prevalent_beast", "Harbor gulls, marsh rats, and giant web-spinning spiders stalk the headland and outbuildings.", 180, "blackmarsh_opening"),
+            TerritoryFact("prevalent_mineral", "Weathered coastal basalt, damp slate, and mortared limestone anchor the keep and vaults.", 60, "blackmarsh_opening"),
+            TerritoryFact("portals", "No open planar portals stir within range of Castle Blackmarsh.", 200, "blackmarsh_opening"),
+            TerritoryFact("powerful_creature", "Restless undead ward the undercastle vaults, though no CR 10+ planar power manifests nearby.", 240, "blackmarsh_opening"),
+        ],
+    ),
 }
 
 _UNDERGROUND_KEYWORDS: tuple[str, ...] = (

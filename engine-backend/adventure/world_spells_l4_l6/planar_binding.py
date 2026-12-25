@@ -265,8 +265,10 @@ def discover_runtime_binding_targets(
     for u in (units or {}).values():
         if u.dead or u.hp <= 0:
             continue
-        # Active Find Familiar (Celestial/Fey/Fiend)
-        fam = u.spell_modifiers.get("find_familiar")
+        # Active Find Familiar (Celestial/Fey/Fiend) — supports both WorldSession & district `familiar_state`.
+        fam = u.spell_modifiers.get("find_familiar") or (
+            u.familiar_state if isinstance(getattr(u, "familiar_state", None), dict) and u.familiar_state.get("active") and not u.familiar_state.get("dismissed") else None
+        )
         if isinstance(fam, dict) and fam.get("active", True):
             ftype = str(fam.get("creature_type") or fam.get("spirit_type") or "fey").strip().lower()
             if ftype in ELIGIBLE_CREATURE_TYPES:
@@ -287,10 +289,10 @@ def discover_runtime_binding_targets(
                         "plane": "material",
                         "location_id": loc_id,
                     }
-        # Active Find Steed (Celestial/Fey/Fiend)
-        steed = u.spell_modifiers.get("find_steed")
+        # Active Find Steed (Celestial/Fey/Fiend) — supports both WorldSession & district `steed_state`.
+        steed = u.spell_modifiers.get("find_steed") or u.spell_modifiers.get("steed_state")
         if isinstance(steed, dict) and steed.get("active", True):
-            stype = str(steed.get("creature_type") or steed.get("spirit_type") or "celestial").strip().lower()
+            stype = str(steed.get("creature_type") or steed.get("spirit_type") or steed.get("steed_type") or "celestial").strip().lower()
             if stype in ELIGIBLE_CREATURE_TYPES:
                 sid = f"steed_{u.id}"
                 if sid not in out:

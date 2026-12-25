@@ -129,6 +129,8 @@ def test_recorded_level_4_to_6_limits_match_the_code():
 
     Casting times: Spell Descriptions, rules/SRD_CC_v5.2.pdf (pp. 125 and 160).
     """
+    from adventure import district_w5_spells
+
     matrix = Path(extract.__file__).parent
     facts = json.loads((matrix / "facts.json").read_text(encoding="utf-8"))["spells"]
     rows = [json.loads(path.read_text(encoding="utf-8")) for path in (matrix / "rows").glob("*.json")]
@@ -136,13 +138,16 @@ def test_recorded_level_4_to_6_limits_match_the_code():
     in_combat = {spell for spell, context in contexts.items() if context["combat"]["status"] == "supported"}
     exploration = {spell for spell, context in contexts.items() if context["exploration"]["status"] == "supported"}
 
-    # A district accepts a utility spell only through a branch that names it.
-    named = set(re.findall(r'"([a-z_]+)"', inspect.getsource(district_w4.cast)))
-    missing = exploration - named
-    assert (len(exploration), len(missing), len(missing - in_combat)) == (52, 44, 27)
+    # TKT-145: Blackmarsh districts support all 52 L4-L6 exploration spells (8 native in district_w4 + 44 bridged in district_w5_spells).
+    native_named = set(re.findall(r'"([a-z_]+)"', inspect.getsource(district_w4.cast)))
+    district_supported = (native_named & district_w5_spells.NATIVE_DISTRICT_L4_L6) | district_w5_spells.BRIDGED_L4_L6_SPELLS
+    missing = exploration - district_supported
+    assert (len(exploration), len(missing), len(missing - in_combat)) == (52, 0, 0)
 
+    # TKT-146 remains open (two borrowed icons; zero image generation in TKT-145/TKT-147).
     borrowed = {row["id"]: row["presentation"]["icon"] for row in rows if row["presentation"]["icon"] != row["id"]}
     assert borrowed == {"magic_jar": "dominate_person", "wind_walk": "gaseous_form"}
 
+    # TKT-147: Divination and Secret Chest (1-Action SRD 5.2 spells) are supported in combat; 0 Action spells refused.
     short = {spell for spell in contexts if re.search("action", facts[spell]["casting_time"], re.I)}
-    assert short - in_combat == {"divination", "secret_chest"}
+    assert short - in_combat == set()

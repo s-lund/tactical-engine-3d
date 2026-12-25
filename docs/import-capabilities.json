@@ -509,8 +509,8 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "divination": {
-      "status": "disabled",
-      "limitation": "Cast Divination during exploration to consult authored omens (Action or 10-minute Ritual, 25 GP incense consumed)."
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "divine_favor": {
       "status": "bounded-resolver",
@@ -1533,8 +1533,16 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "secret_chest": {
-      "status": "disabled",
-      "limitation": "Exploration/world spell — cast outside combat to hide or recall your chest."
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "secret_chest_dismiss": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "secret_chest_recall": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "see_invisibility": {
       "status": "bounded-resolver",

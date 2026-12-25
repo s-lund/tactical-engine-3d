@@ -136,6 +136,7 @@ function CampaignHealing({ data, busy, onIntent }: {
 }
 
 const UTILITY_CATEGORY_ORDER: readonly { key: string; title: string }[] = [
+  { key: "utility:active", title: "Active spell choices" },
   { key: "utility:divination", title: "Detection & divination" },
   { key: "utility:locks", title: "Locks, traps & manipulation" },
   { key: "utility:survival", title: "Survival, rest & summons" },
@@ -172,8 +173,12 @@ function CampaignUtilitySpells({ data, busy, onSelect }: {
     <p className="text-xs text-stone-400">
       Cast prepared exploration spells, cantrips, and rituals. Rituals spend extra exploration time instead of a spell slot.
     </p>
-    {groups.map(group => <section key={group.key} className={`${box} space-y-2`} aria-label={group.title}>
-      <h3 className="text-sm font-semibold text-amber-100">{group.title}</h3>
+    {groups.map(group => <section
+      key={group.key}
+      className={`${box} space-y-2 ${group.key === "utility:active" ? "border-amber-500/70 bg-amber-950/20" : ""}`}
+      aria-label={group.title}
+    >
+      <h3 className={`text-sm font-semibold ${group.key === "utility:active" ? "text-amber-200" : "text-amber-100"}`}>{group.title}</h3>
       {group.items.map(service => {
         const icon = knownAbilityIcon(service.icon);
         return <div key={service.id}>

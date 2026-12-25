@@ -5,6 +5,8 @@ from srd.spells_l4_l6.planar_ally import SPELL_ID
 
 
 def _route_name(session, destination):
+    if getattr(session, "is_district_bridge", False):
+        return session.ir.location(destination).name
     from adventure.world_projection import project_site_map_view
     return next((node.name for node in project_site_map_view(session).nodes if node.id == destination),
                 session.ir.location(destination).name)

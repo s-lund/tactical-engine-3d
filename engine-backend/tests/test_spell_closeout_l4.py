@@ -84,6 +84,14 @@ def ready(spell, slot=4):
         cell = next((spot.x + dx, spot.y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)
                     if (spot.x + dx, spot.y + dy) not in taken and world.game.grid.in_bounds(spot.x + dx, spot.y + dy))
         world.game.units["cobble"] = _scenery_prop("cobble", "Cobble", "mossy_cobble", cell)
+    if spell == "secret_chest":  # A4 linked 5,000 GP chest & 50 GP Tiny replica.
+        from adventure.world_spells_l4_l6.secret_chest import set_linked_components
+        from srd.spells_l4_l6.secret_chest import ChestComponentPair
+
+        set_linked_components(
+            world.game.units[caster_id],
+            ChestComponentPair("chest-l4", 5000, "replica-l4", 50, True, True),
+        )
     return world, caster_id, ally_id
 
 

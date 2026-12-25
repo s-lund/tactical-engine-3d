@@ -2057,6 +2057,14 @@ def enablement(
         return False, PRAYER_OF_HEALING_COMBAT_REASON, detail
     if ability.id == "programmed_illusion" and "jade_dust" not in caster.spell_modifiers:
         return False, "Buy reusable jade dust during exploration (25 gp).", detail
+    if ability.id == "secret_chest":
+        from srd.spells_l4_l6.secret_chest import has_valid_components
+        if not has_valid_components(caster):
+            return (
+                False,
+                "Acquire a linked 5,000 GP chest and 50 GP Tiny replica during exploration before casting Secret Chest.",
+                detail,
+            )
     if ability.disabled_reason:
         return False, ability.disabled_reason, detail
     if ability.id in {'alter_self_change', 'alter_self_strike'}:

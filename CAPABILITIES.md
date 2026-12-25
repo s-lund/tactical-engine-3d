@@ -129,7 +129,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `dispel_evil_and_good` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dispel_magic` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dissonant_whispers` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
-| `divination` | disabled | Cast Divination during exploration to consult authored omens (Action or 10-minute Ritual, 25 GP incense consumed). |
+| `divination` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `divine_favor` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `divine_intervention` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `divine_sense` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -385,7 +385,9 @@ implemented character features separately; runtime resource/target restrictions 
 | `scrying` | disabled | Casting Time is 10 minutes — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105). |
 | `searing_smite` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `second_wind` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
-| `secret_chest` | disabled | Exploration/world spell — cast outside combat to hide or recall your chest. |
+| `secret_chest` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `secret_chest_dismiss` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `secret_chest_recall` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `see_invisibility` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `seeming` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `seeming_study` | implemented | Bounded catalog resolver; see tests and PLAN.md. |

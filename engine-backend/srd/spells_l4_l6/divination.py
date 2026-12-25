@@ -34,7 +34,7 @@ SPELL_SPEC = SpellSpec(
     damage_type="",
     upcast_scaling="",
     exploration_consumer=True,
-    combat_mode="exploration_only",
+    combat_mode="utility_action",
 )
 
 CLASS_LIST_ENTRIES: dict[str, dict[str, Any]] = {
@@ -47,6 +47,7 @@ CLASS_LIST_ENTRIES: dict[str, dict[str, Any]] = {
 }
 
 EXPLORATION_IDS: frozenset[str] = frozenset({"divination"})
+CHOICE_IDS: frozenset[str] = frozenset({"divination"})
 
 
 def divination_no_answer_chance_pct(casts_since_long_rest: int) -> int:
@@ -54,6 +55,31 @@ def divination_no_answer_chance_pct(casts_since_long_rest: int) -> int:
     if casts_since_long_rest <= 0:
         return 0
     return min(100, int(casts_since_long_rest) * 25)
+
+
+def unit_divination_casts(unit: Any) -> int:
+    """Return tracked Divination casts since the caster's last Long Rest."""
+    uses = getattr(unit, "feature_uses", None)
+    if not isinstance(uses, dict):
+        return 0
+    return max(0, int(uses.get("divination_casts", 0) or 0))
+
+
+def record_unit_divination_cast(unit: Any, count: int | None = None) -> int:
+    """Increment (or set) the caster's per-Long-Rest Divination counter."""
+    uses = getattr(unit, "feature_uses", None)
+    if not isinstance(uses, dict):
+        return 1
+    nxt = (unit_divination_casts(unit) + 1) if count is None else max(0, int(count))
+    uses["divination_casts"] = nxt
+    return nxt
+
+
+def reset_unit_divination_casts(unit: Any) -> None:
+    """Clear the caster's Divination repeat counter on Long Rest."""
+    uses = getattr(unit, "feature_uses", None)
+    if isinstance(uses, dict):
+        uses.pop("divination_casts", None)
 
 
 def can_cast_divination_ritual(unit: Any) -> bool:
@@ -72,7 +98,7 @@ def can_cast_divination_ritual(unit: Any) -> bool:
 
 
 def install_abilities(abilities: dict[str, Any], definition: Any) -> None:
-    """Register Divination in the shared ability catalog (exploration-only consumer)."""
+    """Register Divination in the shared ability catalog (1-Action combat + exploration/Ritual)."""
     abilities["divination"] = definition(
         id="divination",
         label="Divination",
@@ -90,14 +116,10 @@ def install_abilities(abilities: dict[str, Any], definition: Any) -> None:
         delivery="buff",
         requires_los=False,
         requires_seen=False,
-        disabled_reason=(
-            "Cast Divination during exploration to consult authored omens "
-            "(Action or 10-minute Ritual, 25 GP incense consumed)."
-        ),
         description=(
             "Action or Ritual (Cleric, Druid, Wizard; SRD 5.2 p. 125). Consumes 25 GP "
-            "incense. Ask one question about a supported event within 7 days for a "
-            "truthful authored reply; each cast after the first before a Long Rest "
+            "incense during exploration. Ask one question about a supported event within 7 days "
+            "for a truthful authored reply; each cast after the first before a Long Rest "
             "adds a cumulative 25% chance of no answer."
         ),
     )

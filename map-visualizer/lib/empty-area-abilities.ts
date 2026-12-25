@@ -80,4 +80,5 @@ export const EMPTY_AREA_ABILITIES: ReadonlySet<string> = new Set([
   "conjure_fey",
   "conjure_fey_command",
   "passwall",
+  "secret_chest_recall",
 ]);

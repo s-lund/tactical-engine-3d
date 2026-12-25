@@ -1,5 +1,22 @@
 # Tactical game and engine roadmap
 
+- [x] **Blackmarsh L4–L6 Exploration Spells & 1-Action Combat Divination / Secret Chest (`TKT-145` & `TKT-147`, 25 December 2026)** —
+  Enabled all **52/52** Level 4–6 exploration spells in Blackmarsh districts via
+  `engine-backend/adventure/district_w5_spells.py` alongside `district_w4.py` with
+  Schema-13 SQLite persistence (`CURRENT_SCHEMA == 13`, zero schema bump), elapsed-time
+  ticking, Long Rest resets, combat carryover, and a top `Active spell choices` section in
+  `CampaignHUD.tsx` (`TKT-145`). Enabled 1-Action tactical combat casting for `Divination`
+  (interactive 7-day omen choice menu + shared per-Long-Rest 25% repeat risk counter) and
+  `Secret Chest` (with `Recall Secret Chest` unoccupied-tile area placement in
+  `EMPTY_AREA_ABILITIES` and `Dismiss Secret Chest` touch follow-ups, `TKT-147`), closing
+  both limits in `docs/c5-l4-l6-spell-matrix.md` and `tests/test_milestone_coverage.py`
+  while leaving `TKT-146` (2 borrowed icons) open. Verified locally via
+  `scripts/verify.py --without-backend`, `23/23` `TKT-145`/`TKT-147`/milestone tests,
+  `53/53` district/campaign regression tests, and isolated live Playwright visual
+  playtesting (`:3096`/`:8096`, `15/15` PNGs inspected, `0` errors).
+  [Spell matrix](docs/c5-l4-l6-spell-matrix.md#remaining-limitations) ·
+  [Learnings](learnings/2026-12-25-blackmarsh-l4-l6-spells-and-tkt147.md).
+
 - [x] **Blackmarsh — Dragon Alliances and the Mountain (L10–12, 25 December 2026)** —
   Completed the final remaining full campaign arc from `BM24_RECONCILIATION.md` across
   Slice 1 (`1506` Ethanfeld Dragonbone Trailhead, `1902` Scytheback's Ruined Settlement
@@ -66,10 +83,11 @@
 
 - [x] **MS-3 · TKT-132 · Integrated milestone check (24 December 2026)** — Every
   spell of levels 0–6 and every feat below level 19 was compared with the rules PDF,
-  with none missing from the catalog. Three spell limits remain open: 44 of the 52
-  exploration spells of levels 4–6 cannot be cast in Blackmarsh districts (`TKT-145`),
-  Magic Jar and Wind Walk borrow icons (`TKT-146`), and combat refuses Divination and
-  Secret Chest although both are Actions (`TKT-147`);
+  with none missing from the catalog. Three spell limits were recorded at check time:
+  44 of the 52 exploration spells of levels 4–6 could not be cast in Blackmarsh districts
+  (`TKT-145`, closed 25 December 2026), Magic Jar and Wind Walk borrow icons (`TKT-146`,
+  still open), and combat refused Divination and Secret Chest although both are Actions
+  (`TKT-147`, closed 25 December 2026);
   [details](docs/c5-l4-l6-spell-matrix.md#remaining-limitations). One keyboard-only expedition heals and casts from higher slots,
   survives a killed backend and rewinds. The golden combat traces are unchanged.
   [Findings and limits](learnings/2026-12-24-ms3-integration.md) ·

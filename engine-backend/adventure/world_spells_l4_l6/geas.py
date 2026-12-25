@@ -33,6 +33,9 @@ def _knows(unit: Unit) -> bool:
 
 def _waiting_creatures(session: Any) -> dict[str, Unit]:
     """Creatures of an encounter the party can see here but has not engaged."""
+    custom = getattr(session, "_waiting_creatures", None)
+    if callable(custom):
+        return custom()
     from adventure.arena import load_encounter
     from game import GameSession
 

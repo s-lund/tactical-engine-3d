@@ -413,16 +413,20 @@ def tick_o1_effects(state: State, rounds: int) -> None:
             int(berries.get("expires_round", 0)) <= now or int(berries.get("count", 0)) <= 0
         ):
             unit.spell_modifiers.pop("goodberries", None)
+    from adventure import district_w5_spells
+    district_w5_spells.tick_effects(state, rounds)
 
 
 def on_long_rest(state: State) -> None:
-    """Reset per-Long-Rest W4 utility trackers on party units."""
+    """Reset per-Long-Rest W4/W5 utility trackers on party units."""
     for unit in state.party.units.values():
         unit.feature_uses.pop("augury_casts", None)
         unit.feature_uses.pop("prayer_of_healing_rested", None)
         shelter = unit.spell_modifiers.get("district_shelter")
         if isinstance(shelter, dict) and int(shelter.get("expires_round", 0)) <= state.elapsed_rounds:
             unit.spell_modifiers.pop("district_shelter", None)
+    from adventure import district_w5_spells
+    district_w5_spells.on_long_rest(state)
 
 
 # ------------------------------------------------------------------
@@ -1080,8 +1084,15 @@ def options(session, state: State) -> list[dict[str, Any]]:
                     not target_unit.dead
                     and (
                         target_unit.hp_max_reduction > 0
+                        or target_unit.feature_uses.get("exhaustion", 0) > 0
+                        or "exhaustion" in target_unit.conditions
                         or has_active_curse(target_unit)
                         or bool({"charmed", "petrified"} & set(target_unit.conditions))
+                        or any(e.get("spell") == "contact_other_plane" for e in target_unit.status_sources)
+                        or (
+                            isinstance(target_unit.spell_modifiers.get("ability_reductions"), dict)
+                            and bool(target_unit.spell_modifiers["ability_reductions"])
+                        )
                     )
                 )
                 if needs_gr:
@@ -1109,6 +1120,7 @@ def options(session, state: State) -> list[dict[str, Any]]:
                     target_unit.hp < target_unit.hp_max
                     or "blinded" in target_unit.conditions
                     or "deafened" in target_unit.conditions
+                    or "poisoned" in target_unit.conditions
                 ):
                     add(
                         key=f"w4:heal:slot:{hero_id}:{tid}",
@@ -1377,6 +1389,8 @@ def options(session, state: State) -> list[dict[str, Any]]:
                 category="utility:buffs",
             )
 
+    from adventure import district_w5_spells
+    rows.extend(district_w5_spells.options(session, state))
     return rows
 
 
@@ -1464,6 +1478,21 @@ def cast(
         services._sync_hp(state)
         services.elapse(state, 1, rng, program=program, work=work)
         return f"{recipient.name} eats a Goodberry and regains 1 Hit Point ({recipient.hp}/{recipient.hp_max} HP; {left} left)."
+
+    # Bridged Level 4–6 exploration spells (TKT-145): checked before `_caster_reason`
+    # so soul-in-vessel (Magic Jar), trance controls (Dream), and portal/cloud follow-ups
+    # enforce each spell's own exact SRD 5.2 eligibility rules.
+    from adventure import district_w5_spells
+    if mode == "w5" or spell in district_w5_spells.BRIDGED_L4_L6_SPELLS:
+        return district_w5_spells.cast(
+            session,
+            work,
+            hero_id,
+            spell,
+            mode=mode,
+            target=target,
+            confirmed=confirmed,
+        )
 
     failure = _caster_reason(state, hero_id)
     if failure:
@@ -2069,8 +2098,15 @@ def cast(
         trec = state.party.records[tid]
         if (
             tunit.hp_max_reduction <= 0
+            and tunit.feature_uses.get("exhaustion", 0) <= 0
+            and "exhaustion" not in tunit.conditions
             and not has_active_curse(tunit)
             and not ({"charmed", "petrified"} & set(tunit.conditions))
+            and not any(e.get("spell") == "contact_other_plane" for e in tunit.status_sources)
+            and not (
+                isinstance(tunit.spell_modifiers.get("ability_reductions"), dict)
+                and bool(tunit.spell_modifiers["ability_reductions"])
+            )
         ):
             raise IntentError(f"{tunit.name} has no drained Hit Point maximum, curse, or petrification to restore.")
         if state.party.currency_gp < GREATER_RESTORATION_COST_GP:
@@ -2085,11 +2121,29 @@ def cast(
             trec.hp_max = tunit.hp_max
             trec.hp_max_reduction = 0
             restored.append(f"+{delta} Max HP restored ({tunit.hp_max} max)")
+        if tunit.feature_uses.get("exhaustion", 0) > 0 or "exhaustion" in tunit.conditions:
+            cur_ex = int(tunit.feature_uses.get("exhaustion", 1))
+            nxt_ex = max(0, cur_ex - 1)
+            if nxt_ex:
+                tunit.feature_uses["exhaustion"] = nxt_ex
+            else:
+                tunit.feature_uses.pop("exhaustion", None)
+                tunit.conditions = [cnd for cnd in tunit.conditions if cnd != "exhaustion"]
+            restored.append("1 Exhaustion level removed")
+        if any(e.get("spell") == "contact_other_plane" for e in tunit.status_sources):
+            remove_status(tunit, spell="contact_other_plane")
+            restored.append("Contact Other Plane ended")
         for cname in ("charmed", "petrified", "bestow_curse", "cursed"):
             if cname in tunit.conditions or any(e.get("spell") == cname for e in tunit.status_sources):
                 remove_status(tunit, spell=cname)
                 remove_status(tunit, condition=cname)
                 restored.append(f"{cname.replace('_', ' ').title()} ended")
+        if isinstance(tunit.spell_modifiers.get("ability_reductions"), dict) and tunit.spell_modifiers["ability_reductions"]:
+            reds = tunit.spell_modifiers.pop("ability_reductions", {})
+            for ab_attr, delta in reds.items():
+                if hasattr(tunit, ab_attr):
+                    setattr(tunit, ab_attr, int(getattr(tunit, ab_attr)) + int(delta))
+            restored.append("Ability reductions restored")
         services._sync_hp(state)
         services.elapse(state, 1, rng, program=program, work=work)
         return f"{caster.name} casts Greater Restoration ({note}, {GREATER_RESTORATION_COST_GP} gp) on {tunit.name}: {', '.join(restored)}."
@@ -2157,9 +2211,9 @@ def cast(
         body.dead = False
         body.hp = max(1, min(body.hp_max, 1))
         body.death_round = None
-        body.death_cause = None
-        body.death_save_successes = 0
-        body.death_save_failures = 0
+        body.death_cause = "unknown"
+        body.death_successes = 0
+        body.death_failures = 0
         remove_status(body, spell="zero_hp")
         remove_status(body, spell="gentle_repose")
         remove_status(body, condition="poisoned")

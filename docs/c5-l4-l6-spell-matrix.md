@@ -18,14 +18,17 @@ state before the milestone and are kept as history.
 
 ### Remaining limitations
 
-Found by the SUB-16 alignment audit of `cefa563e` and recounted for `TKT-132`.
+Found by the SUB-16 alignment audit of `cefa563e`, recounted for `TKT-132`, and updated after closing `TKT-145` and `TKT-147` (25 December 2026).
 `test_recorded_level_4_to_6_limits_match_the_code` fails when this list goes stale.
 
 | Limit | Ticket |
 | --- | --- |
-| **Blackmarsh districts accept 8 of the 52 exploration spells:** Death Ward, Freedom of Movement, Greater Restoration, Heal, Heroes' Feast, Mass Cure Wounds, Raise Dead and True Seeing. The other 44 work only in the standalone world; 27 of them cannot be cast in combat either, so a Blackmarsh party cannot use them. | `TKT-145` |
 | **Two borrowed icons:** Magic Jar shows Dominate Person's icon and Wind Walk shows Gaseous Form's. | `TKT-146` |
-| **Two Actions refused in combat:** Divination (p. 125) and Secret Chest (p. 160) have a casting time of Action in `rules/SRD_CC_v5.2.pdf`, but can only be cast in exploration. | `TKT-147` |
+
+Closed since `TKT-132`:
+
+- **`TKT-145` (closed 25 December 2026):** All **52/52** Level 4–6 exploration spells now work in Blackmarsh districts (`8` native in `adventure/district_w4.py` + `44` bridged through `adventure/district_w5_spells.py` with Schema-13 SQLite durability, clock ticking, Long Rest reset, travel hooks, and combat carryover).
+- **`TKT-147` (closed 25 December 2026):** `Divination` (p. 125) and `Secret Chest` (p. 160, plus Magic-action Recall & Dismiss follow-ups) now cast as 1-Action tactical combat spells in `rules/SRD_CC_v5.2.pdf` parity; **0** Action spells are refused in combat.
 
 ## 2. Reconciled Baseline Counts (`f457c948` / `415d940a`)
 
