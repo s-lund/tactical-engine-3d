@@ -5,9 +5,11 @@
   reference. Task: [prompts/1-game-to-godot.md](prompts/1-game-to-godot.md).
   - [x] Step 1: 23 kinds as 3D models, all 80 as drawings, showroom and comparison.
   - [x] Step 2: one whole sandbox fight with the mouse, played by a script too, and a packed trial.
-  - [ ] Steps 3–10: battle map, controls, menus, adventures, campaign, own heroes, installer.
+  - [x] Step 3: the rest of the battle map: ground, light and sight, marks, figures, blows, lasting
+    spells, weather and sound.
+  - [ ] Steps 4–10: controls, menus, adventures, campaign, own heroes, installer.
   [State and tests](game-godot/PROGRESS.md) · [Gaps](game-godot/PARITY.md) ·
-  [Findings](learnings/2026-12-25-godot-battle.md).
+  [Findings](learnings/2026-12-25-godot-battle.md), [more](learnings/2026-12-25-godot-battle-map.md).
 
 - [x] **MS-3 · TKT-132 · Integrated milestone check (24 December 2026)** — Every
   spell of levels 0–6 and every feat below level 19 was compared with the rules PDF,

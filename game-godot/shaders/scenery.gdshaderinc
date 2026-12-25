@@ -15,8 +15,10 @@ instance uniform float tall = 1.0;
 instance uniform float sway = 0.0;
 instance uniform float phase = 0.0;
 instance uniform float seen = 1.0;
+varying flat float dim;      // what was seen once is remembered darker
 
 void vertex() {
+	dim = sight(NODE_POSITION_WORLD.xz);
 	float k = clamp(VERTEX.y / tall, 0.0, 1.0), w = wind_time + phase;
 	vec3 at = VERTEX;
 	k *= k;
@@ -27,7 +29,7 @@ void vertex() {
 
 vec4 stuff(vec2 uv, vec4 point) {
 	vec4 a = texture(albedo_map, uv) * colour;
-	return vec4(a.rgb * point.rgb, a.a);
+	return vec4(veil(a.rgb * point.rgb, dim), a.a);
 }
 
 void light() {

@@ -6,8 +6,14 @@ signal wish(action: Dictionary, playback: Dictionary)      ## a choice for the s
 signal blow_landed(info: Dictionary)      ## for tests: which number appeared when
 
 var stage := Stage.new()
-var marks := Marks.new()
+var land: Land
+var marks: Marks
 var hud: Hud
+var lights: Lights
+var effects: Effects
+var areas: Areas
+var weather: Weather
+var sounds: Sounds
 var figures := {}      ## id -> Figure
 var state := {}
 var acting := false      ## a movement is being played, or the server is thinking
@@ -15,6 +21,7 @@ var may_stop := false
 var outcome := ""      ## "won", "lost" or ""
 var stay := false      ## the player wants to look at the map after the end
 var hovered: Figure
+var way_costs := ""      ## what the way to the tile under the mouse costs
 var hover_tile := Vector2i(-1, -1)
 var inspected := ""
 var pace := 1.0      ## 2 = everything twice as fast
@@ -27,15 +34,33 @@ var _mouse := Vector2(-1, -1)
 var _down_at := Vector2(-99, -99)
 var _bolts: Array[Bolt] = []
 var _waiting: Array[Dictionary] = []
+var _save: Variant = null      ## the last roll against dying that was shown
+var _held := 0.0      ## a hard blow lets everybody stand still for a moment
 var _skip_at := -1.0
 var _skipped := ""
 
 func _init() -> void:
 	add_child(stage)
+	land = Land.new(stage)
+	add_child(land)
+	marks = Marks.new(land)
 	add_child(marks)
+	lights = Lights.new(self)
+	add_child(lights)
+	areas = Areas.new(self)
+	add_child(areas)
+	weather = Weather.new(self)
+	add_child(weather)
+	sounds = Sounds.new(self)
+	add_child(sounds)
+	effects = Effects.new(self)
+	add_child(effects)
 	hud = Hud.new(self)
 	add_child(hud)
-	hud.act.connect(func(a: Dictionary) -> void: if a: wish.emit(a, {}))
+	hud.act.connect(func(a: Dictionary) -> void:
+		if not a: return
+		sounds.chosen(a, state)
+		wish.emit(a, {}))
 	hud.turn.connect(stage.turn)
 	hud.cancel.connect(stop_walk)
 
@@ -45,8 +70,10 @@ static func tiles_of(u: Dictionary) -> Array:
 	return r
 
 ## Where a unit stands whose first tile is x, y.
-func spot(u: Dictionary, x: float, y: float, feet := 0.0) -> Vector3:
-	return marks.place(x + (u.get("footprint_w", 1) - 1) / 2.0, y + (u.get("footprint_h", 1) - 1) / 2.0) + Vector3(0, feet * .3, 0)
+func spot(u: Dictionary, x: float, y: float, feet_ := 0.0) -> Vector3:
+	var up := feet_ * Land.FOOT
+	for j in int(u.get("footprint_h", 1)): for i in int(u.get("footprint_w", 1)): up = maxf(up, land.floor_of(Vector2i(roundi(x) + i, roundi(y) + j)))
+	return land.place(x + (u.get("footprint_w", 1) - 1) / 2.0, y + (u.get("footprint_h", 1) - 1) / 2.0, up)
 
 func feet(u: Dictionary) -> float:
 	var f: Variant = state.get("foot_heights_feet")
@@ -64,6 +91,7 @@ func show_state(s: Dictionary) -> void:
 	state = s
 	var map := "%s %dx%d" % [s.session_instance, s.width, s.height]
 	if map != _map: _new_map(s, map)
+	land.show_state(s)
 	var pb := Link.playback_of(s)
 	var here := {}
 	for u: Dictionary in s.units:
@@ -74,6 +102,7 @@ func show_state(s: Dictionary) -> void:
 			figures[u.id] = f
 			f.position = spot(u, u.position.x, u.position.y, feet(u))
 			add_child(f)
+			f.stepped.connect(_stepped.bind(f))
 			f.actor.update(0)
 			if f.lamp: f.lamp.position = f.actor.muzzle("flame") - f.global_position
 			continue
@@ -105,6 +134,7 @@ func show_state(s: Dictionary) -> void:
 		if k != _skipped:
 			_skipped = k
 			_skip_at = _clock + 1.2
+	if pb.get("kind") != "combat": _saves(s)
 	_paint()
 
 func _exchange(f: Figure, u: Dictionary) -> void:      # it has turned into something else
@@ -112,7 +142,32 @@ func _exchange(f: Figure, u: Dictionary) -> void:      # it has turned into some
 	var n := Figure.new(u, stage)
 	n.position = f.position
 	figures[u.id] = n
+	n.stepped.connect(_stepped.bind(n))
 	add_child(n)
+
+func _stepped(f: Figure) -> void:
+	effects.step_of(f)
+	sounds.foot(f)
+
+## A roll against dying, above whoever lies there (formatDeathSaveCallout in lib/targetPreview.ts).
+func _saves(s: Dictionary) -> void:
+	var c: Variant = s.get("death_save_callout")
+	if not c is Dictionary or c.seq == _save: return
+	_save = c.seq
+	var f: Figure = figures.get(c.unit_id)
+	if f == null: return
+	var tally := "%d/3 ✓ · %d/3 ✕" % [c.successes, c.failures]
+	var roll := "ROLL %d · " % c.roll if c.get("roll") != null else ""
+	var how: Array = {revived = ["NAT 20! +1 HP", "REGAINS CONSCIOUSNESS", Ui.ACCENT, true, 1.65], stable = ["STABILIZED", "3/3 DEATH SAVES", Ui.HEAL, false, 1.45], died = ["SLAIN", "3/3 FAILURES", Ui.HURT, true, 1.65],
+		critical_failure = ["CRIT FAIL ✕✕", "ROLL 1 · " + tally, Ui.HURT, true, 1.4], failure = ["DEATH SAVE ✕", roll + tally, Ui.HURT, false, 1.35], success = ["DEATH SAVE ✓", roll + tally, Ui.HEAL, false, 1.35],
+		stable_tick = ["STABLE", "UNCONSCIOUS", Ui.MISS, false, 1.15], blocked = ["HEAL BLOCKED", "CHILL TOUCH", Ui.HURT, false, 1.35]}.get(c.outcome, [])
+	if how.is_empty(): return
+	hud.numbers.say(f.top(), how[0], how[2], how[3], how[1], how[4])
+	if c.outcome in ["revived", "stable"]: sounds.press("confirm")
+	elif c.outcome in ["died", "critical_failure"]: sounds.press("reaction")
+
+## Everything on the map stands still for a moment.
+func hold(seconds: float) -> void: _held = maxf(_held, seconds)
 
 func forget() -> void: _map = ""      # a new fight begins
 
@@ -120,6 +175,8 @@ func _new_map(s: Dictionary, map: String) -> void:
 	_map = map
 	for f: Figure in figures.values(): f.queue_free()
 	figures.clear()
+	for a: Actor in _spirits.values(): a.queue_free()
+	_spirits.clear()
 	for b in _bolts: if is_instance_valid(b): b.queue_free()
 	_bolts.clear()
 	for w in _waiting: w.who.over.emit.call_deferred()
@@ -129,8 +186,14 @@ func _new_map(s: Dictionary, map: String) -> void:
 	outcome = ""
 	stay = false
 	hovered = null
-	marks.size(s.width, s.height)
-	stage.lay_ground(s.width, s.height, Stage.clearing)
+	land.forget()
+	marks.forget()
+	lights.forget()
+	effects.forget()
+	areas.forget()
+	weather.forget()
+	sounds.forget()
+	_held = 0.0
 	stage.target_to = Vector3.ZERO
 	fit()
 
@@ -171,12 +234,50 @@ func _judge(s: Dictionary) -> void:
 
 func _paint() -> void:
 	marks.show_state(state, acting)
+	lights.show_state(state)
+	areas.show_state(state)
+	weather.show_state(state)
+	sounds.show_state(state)
+	var foes := Clicks.targets(state) if not acting else {}
+	var asks: Variant = state.get("pending_decision")
+	var matters: Array = [asks.unit_id, asks.get("trigger_unit_id")] if asks is Dictionary else []      # while somebody may react, the others step back
+	_show_spirits()
+	if not _struck_in(Link.playback_of(state)): effects.show_state(state)
 	for f: Figure in figures.values():
+		if f.lamp: f.lamp.visible = marks.sees(Vector2i(int(f.unit.position.x), int(f.unit.position.y)))
+		if f.actor is Thing: f.actor.cover(f.span, Vector2i(int(f.unit.position.x), int(f.unit.position.y)), self)
 		if f.ring == null: continue
+		f.show_signs(foes.get(f.id, {}))
+		f.actor.shade((.78 if f.hp <= 0 else 1.0) * (.62 if matters and not f.id in matters else 1.0))
 		f.ring.visible = f.id == state.selected_unit_id or (f.id == state.active_unit_id and not state.deployment_pending)
 		f.ring.set_instance_shader_parameter("colour", Marks.RED if f.unit.controller == "ai" else Marks.GOLD)
 	hud.show_state(state)
 	_point()
+
+# ---------------------------------------------------------------- weapons that float by themselves
+var _spirits := {}      ## id of the caster -> the weapon
+func _show_spirits() -> void:
+	var want := {}
+	for u: Dictionary in state.units: if u.get("spiritual_weapon_x") != null and u.get("spiritual_weapon_y") != null: want[u.id] = u
+	for id: String in _spirits.keys():
+		if not want.has(id):
+			_spirits[id].queue_free()
+			_spirits.erase(id)
+	for id: String in want:
+		var at := land.on(want[id].spiritual_weapon_x, want[id].spiritual_weapon_y) + Vector3(0, .5, 0)
+		if not _spirits.has(id):
+			var a := Kinds.make("spiritual_weapon")
+			a.position = at
+			add_child(a)
+			_spirits[id] = a
+		_spirits[id].set_meta("to", at)
+		_spirits[id].heading = Figure.angle(want[id].get("facing", "S"))
+
+func _move_spirits(dt: float) -> void:
+	for a: Actor in _spirits.values():
+		var to: Vector3 = a.get_meta("to")
+		a.position = to if dt == 0 else a.position.move_toward(to + Vector3(0, .07 * sin(_clock * 2.2), 0), dt * 6)
+		a.update(dt)
 
 # ---------------------------------------------------------------- walking
 func _walk(pb: Dictionary, key: String) -> void:
@@ -255,6 +356,7 @@ func _fight(pb: Dictionary, key: String) -> void:
 	var spell: bool = pb.get("ability_id", "") != "" or not pb.get("delivery", "melee") in ["melee", "projectile"] or (far and pb.projectile.get("style", "orb") != "missile")
 	var act := {blow = 0.0, end = 0.0, blows = [0.0]}
 	if a and not a.down: act = a.actor.cast() if spell else a.actor.attack(int(pb.id))
+	sounds.swing(pb, a)
 	var began := _clock
 	var guards := []      # whoever is missed lifts the shield in time
 	for h: Dictionary in hits:
@@ -266,9 +368,12 @@ func _fight(pb: Dictionary, key: String) -> void:
 		await wait(act.blow)
 		if played != key: return
 		var goal: Vector3 = first.middle() if first else spot({}, pb.projectile.target.x, pb.projectile.target.y) + Vector3(0, 1, 0)
-		if pb.outcome == "miss": goal = goal.lerp(marks.place(pb.projectile.miss_end.x, pb.projectile.miss_end.y) + Vector3(0, .5, 0), .35)
+		var past := marks.place(pb.projectile.miss_end.x, pb.projectile.miss_end.y) + Vector3(0, .12, 0)
+		if pb.outcome == "miss" and past.distance_to(goal) > .5: goal += (past - goal).cross(Vector3.UP).normalized() * .42      # beside the one who was meant
 		bolt = Bolt.new(pb.projectile, a.actor.muzzle(), goal)
+		if pb.outcome == "miss": bolt.beyond = past
 		add_child(bolt)
+		sounds.shot(pb, a)
 		_bolts.append(bolt)
 		fly = bolt.lasts
 	var left: float = fly if far else act.blow
@@ -291,17 +396,20 @@ static func _guard_time(f: Figure) -> float:
 
 ## The blow lands: number, reaction and loss of hit points in the same moment.
 func _land(pb: Dictionary, hits: Array, a: Figure, after: float) -> void:
+	effects.land(pb, hits, a)
+	sounds.blow(pb, hits, a, hits.size() >= 2)
+	_saves(state)
 	log_blows.append({id = pb.id, attacker = pb.attacker_id, after = after, card = a.actor.card.get("animations", {}).get("attack", {}).get("hit", []) if a and a.actor is Model else [], clip = a.actor.time if a else -1.0, frame = Engine.get_process_frames()})
 	for h: Dictionary in hits:
 		var t: Figure = figures.get(h.unit_id)
 		if t == null: continue
-		var at := t.global_position + Vector3(0, t.actor.tall + .15 if not t.down else 1.0, 0)
+		var at := t.top()
 		var own: bool = t.unit.controller == "player"
 		var crit: bool = h.get("critical", false)
 		if h.get("heal", 0) > 0: hud.numbers.say(at, "+%d" % h.heal, Ui.HEAL)
 		elif h.get("damage", 0) > 0:
 			hud.numbers.say(at, "%d%s" % [h.damage, "!" if crit else ""], Ui.ACCENT if crit else Ui.HURT if own else Color("#F3E9D2"), crit, "SAVED · HALF" if h.get("save_success") else "CRIT" if crit else "")
-			t.actor.flash(.45)
+			t.actor.flash(.24)
 		elif h.get("outcome") == "miss" or h.get("save_success"): hud.numbers.say(at, "SAVED" if h.get("save_success") else "MISS", Ui.MISS)
 		var was := t.down
 		t.settle()
@@ -320,11 +428,26 @@ func _bring_into_view(f: Figure) -> void:
 func _process(dt: float) -> void: step(dt * pace)
 
 func step(dt: float) -> void:
+	var real := dt
+	if _held > 0:
+		_held -= dt
+		dt = 0.0001
 	_clock += dt
-	stage.look(dt)
-	for f: Figure in figures.values(): f.update(dt)
+	stage.look(real)
+	land.step(real)
+	marks.step(real)
+	lights.step(real)
+	effects.step(real)
+	areas.step(real)
+	sounds.step(real)
+	for f: Figure in figures.values():
+		f.set_height(land)
+		f.update(dt)
+	_move_spirits(dt)
 	for i in range(_bolts.size() - 1, -1, -1):
-		if is_instance_valid(_bolts[i]) and not _bolts[i].is_queued_for_deletion(): _bolts[i].step(dt, stage)
+		if is_instance_valid(_bolts[i]) and not _bolts[i].is_queued_for_deletion():
+			_bolts[i].step(dt, stage)
+			effects.trail(_bolts[i], dt)
 		else: _bolts.remove_at(i)
 	for i in range(_waiting.size() - 1, -1, -1):
 		if i < _waiting.size() and _waiting[i].at <= _clock:
@@ -334,8 +457,8 @@ func step(dt: float) -> void:
 	if _skip_at > 0 and _clock >= _skip_at:
 		_skip_at = -1.0
 		if not acting: wish.emit({type = "end_turn"}, {})
-	_thin(dt)
-	hud.step(dt)
+	_thin(real)
+	hud.step(real)
 
 ## What stands in front of somebody turns thin, as in the browser version and the demo.
 func _thin(dt: float) -> void:
@@ -363,9 +486,11 @@ func _patch(p: Vector3, tall: float, wide: float) -> Rect2:
 
 # ---------------------------------------------------------------- mouse and keys
 func tile_under(at: Vector2) -> Vector2i:
-	var g := stage.under(at)
-	var t := Vector2i(roundi(g.x / Kinds.TILE + (marks.w - 1) / 2.0), roundi(g.z / Kinds.TILE + (marks.h - 1) / 2.0))
-	return t if Rect2i(0, 0, marks.w, marks.h).has_point(t) else Vector2i(-1, -1)
+	for y in land.steps():      # the highest ground is nearest to the eye
+		var g := stage.under(at, y)
+		var t := land.tile_at(g.x, g.z)
+		if land.inside_map(t) and is_equal_approx(land.top_of(t), y): return t
+	return Vector2i(-1, -1)
 
 ## The tile a click means.  The ground decides, except when the mouse is on the body of somebody who can be attacked: then it is their tile.
 func aim(at: Vector2) -> Vector2i:
@@ -392,6 +517,12 @@ func _point() -> void:
 	var way: Variant = null
 	if what.get("action", {}).get("type") == "move": way = state.reachable_routes.get("%d,%d" % [hover_tile.x, hover_tile.y])
 	marks.way(way.get("path", []) if way else [])
+	way_costs = ""
+	if way:
+		way_costs = _number(way.get("cost", 0))
+		for u: Dictionary in state.units: if u.id == state.selected_unit_id and u.get("movement_remaining") != null: way_costs += " / " + _number(u.movement_remaining)
+
+static func _number(n: float) -> String: return str(int(n)) if is_equal_approx(n, roundf(n)) else "%.1f" % n
 
 func click(at: Vector2) -> void:
 	if state.is_empty() or acting: return

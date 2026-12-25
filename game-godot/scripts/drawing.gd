@@ -52,9 +52,10 @@ func _materials(p: String) -> Array:
 			m.shader = s
 			m.set_shader_parameter("sheet", sheet)
 			if s != SHADOW:
-				m.set_shader_parameter("shade", card.shade)
+				m.set_shader_parameter("nearer", card.shade)
 				m.set_shader_parameter("sway", card.sway)
 				m.set_shader_parameter("wide", .32 * tall)
+				m.set_shader_parameter("scenery", Kinds.is_scenery(kind))
 			r.append(m)
 		_made[key] = r
 	return _made[key]
@@ -106,6 +107,7 @@ func see(part: float) -> void:
 	_thin = part < .995
 	face.visible = part > .01
 	face.material_override = _materials(pose)[1 if _thin else 0]
+func shade(part: float) -> void: face.set_instance_shader_parameter("shade", part)
 func muzzle(_what := "shoot") -> Vector3: return global_position + Vector3(0, tall * .8, 0)
 
 static func _ease(t: float) -> float: return 1 - pow(1 - clampf(t, 0, 1), 3)

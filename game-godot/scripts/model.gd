@@ -6,6 +6,7 @@ const OUTLINE := preload("res://shaders/outline.gdshader")
 const SOLID := preload("res://shaders/scenery.gdshader")
 const LEAVES := preload("res://shaders/leaves.gdshader")
 const THIN := preload("res://shaders/scenery_thin.gdshader")
+const FAINT := preload("res://shaders/figure_thin.gdshader")
 static var _made := {}      ## material of the file -> ours, shared by all figures of a kind
 static var _line: ShaderMaterial
 
@@ -168,11 +169,12 @@ func flash(strength: float) -> void: _flash = strength
 
 func rim(colour: Color) -> void: _tell("rim", Vector3(colour.r, colour.g, colour.b))
 
+func shade(part: float) -> void: _tell("shade", part)
+
 func see(part: float) -> void:
 	if part == seen: return
 	var was := seen
 	seen = part
-	if not _scenery: return
 	_tell("seen", part)
 	visible = part > .01
 	if (was < .995) == (part < .995): return
@@ -182,7 +184,8 @@ func see(part: float) -> void:
 			if s == null: continue
 			if part < .995 and not s.has_meta("thin"):
 				var t: ShaderMaterial = s.duplicate()
-				t.shader = THIN
+				t.shader = THIN if _scenery else FAINT
+				t.next_pass = null
 				s.set_meta("thin", t)
 			m.set_surface_override_material(i, s.get_meta("thin") if part < .995 else s)
 

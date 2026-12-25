@@ -17,7 +17,11 @@ var card := PanelContainer.new()
 var middle := VBoxContainer.new()
 var note := Label.new()
 var numbers: Numbers
+var signs: Signs
 var _note_left := 0.0
+var banner := VBoxContainer.new()      ## the turn that begins (TurnBanner.tsx)
+var _banner_age := 9.0
+var _turn := {}
 var _tied: Array = []
 var _shown := ""
 var _amounts := {}
@@ -28,6 +32,8 @@ func _init(battle_: Battle) -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
+	signs = Signs.new(battle)
+	root.add_child(signs)
 	numbers = Numbers.new(battle.stage)
 	root.add_child(numbers)
 	top.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
@@ -46,6 +52,15 @@ func _init(battle_: Battle) -> void:
 	note.visible = false
 	top.add_child(note)
 	root.add_child(top)
+	banner.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	banner.anchor_top = .16
+	banner.anchor_bottom = .16
+	banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	banner.add_theme_constant_override("separation", 2)
+	banner.draw.connect(_draw_banner)
+	banner.visible = false
+	root.add_child(banner)
 	bottom.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	bottom.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -81,14 +96,59 @@ func say(text: String) -> void:
 	note.visible = text != ""
 	_note_left = 6.0
 
+## Says whose turn begins, never while heroes are placed and never when a fight is shown for the first time.
+func _announce(s: Dictionary) -> void:
+	var now := {fight = "%s %s" % [s.session_instance, battle._map], round = int(s.round_number), side = s.get("active_side", "player")}
+	var was := _turn
+	_turn = now
+	if s.deployment_pending or now.round <= 0 or was.get("fight") != now.fight: return
+	var who := ""
+	for u: Dictionary in s.units: if u.id == s.get("active_unit_id") and not u.get("concealed", false): who = u.name
+	var foe: bool = now.side == "enemy"
+	if now.round > was.round: announce("Round %d" % now.round, "Enemy Turn" if foe else who if who else "Your Turn", foe)
+	elif now.side != was.side: announce("Enemy Turn" if foe else "Your Turn", "" if foe else who, foe)
+
+func announce(title: String, below: String, foe: bool) -> void:
+	clear(banner)
+	banner.set_meta("line", Ui.THREAT if foe else Ui.ACCENT)
+	var big := Ui.label(title.to_upper(), 38, Color("#E7A08E") if foe else Ui.TEXT, Ui.display())
+	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	banner.add_child(big)
+	if below:
+		var small := Ui.label(below, 18, Ui.SOFT)
+		small.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		banner.add_child(small)
+	_banner_age = 0.0
+	banner.visible = true
+	banner.reset_size()
+
+func _draw_banner() -> void:      # a dark band that fades to both sides, with a thin line above and below
+	var r := Rect2(Vector2(-160, -10), banner.size + Vector2(320, 20))
+	var dark := Color(.08, .07, .06, .84)
+	var none := Color(.08, .07, .06, 0)
+	var line: Color = banner.get_meta("line", Ui.ACCENT)
+	var x := [r.position.x, r.position.x + r.size.x * .22, r.position.x + r.size.x * .78, r.end.x]
+	for i in 3:
+		var a := none if i == 0 else dark
+		var b := none if i == 2 else dark
+		banner.draw_polygon([Vector2(x[i], r.position.y), Vector2(x[i + 1], r.position.y), Vector2(x[i + 1], r.end.y), Vector2(x[i], r.end.y)], [a, b, b, a])
+	for y: float in [r.position.y + 5, r.end.y - 5]:
+		var m := r.get_center().x
+		banner.draw_polyline_colors([Vector2(m - 130, y), Vector2(m, y), Vector2(m + 130, y)], [Color(line, 0), line, Color(line, 0)], 1.5)
+
 func step(dt: float) -> void:
+	if banner.visible:
+		_banner_age += dt
+		banner.modulate.a = clampf(_banner_age / .12, 0, 1) * clampf((1.05 - _banner_age) / .25, 0, 1)
+		if _banner_age > 1.05: banner.visible = false
 	numbers.step(dt)
+	signs.step(dt)
 	if note.visible:
 		_note_left -= dt
 		if _note_left <= 0: note.visible = false
 	if card.visible and battle.hovered and is_instance_valid(battle.hovered):
 		var f := battle.hovered
-		var at := battle.stage.camera.unproject_position(f.global_position + Vector3(0, f.actor.tall * .7, 0)) + Vector2(46, -card.size.y / 2)
+		var at := battle.stage.camera.unproject_position(f.middle()) + Vector2(46, -card.size.y / 2)
 		var room := root.size - card.size - Vector2(10, 10)
 		if at.x > room.x: at.x -= card.size.x + 92
 		card.position = at.clamp(Vector2(10, 10), room)
@@ -100,6 +160,7 @@ static func clear(n: Node) -> void:
 
 # ---------------------------------------------------------------- the state of the game
 func show_state(s: Dictionary) -> void:
+	_announce(s)
 	_order(s)
 	_log(s)
 	_middle(s)
@@ -331,6 +392,8 @@ func look_at_unit(f: Figure, aim: Dictionary) -> void:
 	v.add_child(Ui.label(u.name, 20, Color("#E19886") if u.controller == "ai" else Ui.TEXT, Ui.display()))
 	v.add_child(Ui.label("Down" if f.hp <= 0 else "HP %d / %d   AC %d" % [f.hp, u.hp_max, u.armor_class], 16, Ui.SOFT))
 	if u.get("conditions"): v.add_child(Ui.label(", ".join(u.conditions.map(func(c: String) -> String: return c.capitalize())), 15, Ui.MOVE))
+	for e: Dictionary in Signs.told(u, f.hp).slice(0, 6):
+		v.add_child(Ui.label(e.label + (" · %d rounds remaining" % e.remaining_rounds if e.get("remaining_rounds") != null else ""), 15, Ui.HEAL))
 	if aim:
 		var big := "%d%%" % aim.hit_chance
 		var about := "to hit"

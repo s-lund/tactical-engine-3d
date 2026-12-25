@@ -3,6 +3,8 @@ extends Node
 ##   godot --path game-godot                                    play a sandbox fight
 ##   ... -- --start troll_demo=true                             one of the demonstrations of the server
 ##   ... -- --play [--fights 1] [--pace 3] [--shots folder]     a script plays with the mouse, to the end
+##   ... -- --time rain                                         another light: morning, dusk, night, room, rain, sea
+##   ... -- --mute                                              without sound (a script that plays is silent unless --sound)
 ##   ... -- --data folder                                       other folder for characters and saves
 var host := Host.new()
 var link := Link.new()
@@ -22,6 +24,8 @@ func _ready() -> void:
 	battle = Battle.new()
 	add_child(battle)
 	battle.pace = float(args.get("pace", "1"))
+	battle.land.wish_time = args.get("time", "")
+	battle.sounds.muted = args.has("mute") or (args.has("play") and not args.has("sound"))
 	battle.visible = false
 	battle.hud.visible = false
 	battle.wish.connect(send)

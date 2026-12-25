@@ -1,6 +1,6 @@
 extends Node
 ## How long a frame takes with 13 figures in 3D on the map of a fight.  Needs a visible window:
-##   godot --path game-godot res://tests/speed.tscn -- [--size 2560x1440] [--drawn] [--walk] [--times 4] [--without actors|scenery|ground|shadow|finish|msaa]
+##   godot --path game-godot res://tests/speed.tscn -- [--size 2560x1440] [--drawn] [--walk] [--state file.json] [--time rain] [--times 4] [--without actors|scenery|ground|shadow|finish|msaa]
 const KINDS := ["fighter", "mage", "cleric", "elf_rogue", "goblin_shaman", "goblin_club_shield", "goblin_spear", "goblin_club_shield", "orc_warrior", "troll", "ranger", "barbarian", "wild_shape_wolf"]
 const THINGS := [["round_shrub", 5, 14, 1], ["thorny_hedge", 13, 8, 1], ["mossy_cobble", 3, 12, 1], ["cracked_menhir", 11, 12, 1], ["huge_boulder", 4, 7, 2], ["oak_tree", 7, 9, 2], ["birch_tree", 4, 10, 1], ["pine_tree", 10, 10, 1], ["dead_scrub", 11, 11, 1]]
 var battle := Battle.new()
@@ -25,6 +25,10 @@ func _ready() -> void:
 	var tiles := []
 	for x in 15: for y in 15: tiles.append({x = x, y = y})
 	battle.show_state({session_instance = "x", width = 15, height = 15, units = units, visible_tiles = tiles, discovered_tiles = tiles, reachable_tiles = tiles.slice(60, 120), attackable_unit_ids = [], deployment_pending = false, deployment_tiles = [], deployment_targets = [], selected_unit_id = null, active_unit_id = null, active_side = "player", initiative_order = [], initiative_ties = [], combat_actions = [], combat_log = [], round_number = 1, state_revision = 1, reachable_routes = {}, armed_action_id = null})
+	if args.has("state"):      # one of the states of tests/states.py instead
+		battle.land.wish_time = args.get("time", "")
+		battle.forget()
+		battle.show_state(JSON.parse_string(FileAccess.get_file_as_string(args.state)))
 	if "ground" in without: battle.stage.ground.visible = false
 	if "shadow" in without: battle.stage.sun.shadow_enabled = false
 	if "finish" in without: battle.stage.world.compositor = null

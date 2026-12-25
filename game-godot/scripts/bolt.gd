@@ -9,6 +9,9 @@ var to: Vector3
 var lasts := .3
 var age := 0.0
 var orb := true
+var beyond := Vector3.INF      ## where it ends if it misses
+var done := false
+var owed := 0.0      ## parts of the trail, see Effects
 signal landed
 
 func _init(spec: Dictionary, a: Vector3, b: Vector3) -> void:
@@ -50,6 +53,15 @@ func step(dt: float, stage: Stage) -> void:
 		var d := stage.camera.unproject_position(to) - stage.camera.unproject_position(from)
 		look.uv1_offset.x = .75      # the view that points to the right
 		plane.rotate_object_local(Vector3.BACK, -d.angle())
-	if k >= 1:
+	if k < 1: return
+	if not done:
+		done = true
 		landed.emit()
-		queue_free()
+		if beyond == Vector3.INF: queue_free()
+	if beyond == Vector3.INF: return
+	var past := age - lasts      # it missed: on to the ground behind, where an arrow stays for a moment
+	var on := minf(1, past / maxf(.05, to.distance_to(beyond) / (11.0 if orb else 21.0)))
+	position = to.lerp(beyond, on)
+	light.light_energy *= .9
+	if on >= 1: look.albedo_color.a = 0.0 if orb else clampf((1.6 - past) * 2, 0, 1)
+	if past > (.5 if orb else 1.6): queue_free()

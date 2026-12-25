@@ -27,6 +27,7 @@ func hold_pose(_pose: String) -> void: pass
 func flash(_strength: float) -> void: pass
 func rim(_colour: Color) -> void: pass
 func see(_part: float) -> void: pass
+func shade(_part: float) -> void: pass
 func update(_dt: float) -> void: pass
 ## Where an arrow, a spell or a flame begins, in the world.
 func muzzle(_what := "shoot") -> Vector3: return global_position + Vector3(0, tall * .75, 0)

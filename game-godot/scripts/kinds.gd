@@ -29,6 +29,7 @@ func shown_in_3d(kind: String) -> bool:
 
 ## A figure or a thing ready to stand on the map.  form: "3d", "sprite", or "" for what the card and the player's settings say.
 func make(kind: String, form := "") -> Actor:
+	if kind in ["authored_object", "monster_web"]: return Thing.new(kind)
 	if form == "": form = "3d" if shown_in_3d(kind) else "sprite"
 	if form == "3d" and models.has(kind): return Model.new(kind, models[kind])
 	if drawings.has(kind): return Drawing.new(kind, drawings[kind])

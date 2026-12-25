@@ -6,6 +6,10 @@ const TIMES := {      # dusk and night as in map-visualizer/lib/look.config.ts, 
 	morning = {key = ["#ffe9cf", 4.3, 118, 47], sky = ["#9fb4c6", "#4b4436", 1.75], own = Vector3(.40, .40, .41), room = .55, lamp = .25, back = "#10110e"},
 	dusk = {key = ["#f5ca94", 5.2, 255, 38], sky = ["#8499a8", "#443e36", 2.1], own = Vector3(.44, .43, .41), room = .62, lamp = .75, back = "#0e0d0c"},
 	night = {key = ["#86a0c4", 1.75, 235, 46], sky = ["#33486a", "#171614", 1.6], own = Vector3(.10, .12, .155), room = .2, lamp = 1.5, back = "#07080a"},
+	# rooms, rain and under water: strengths of the browser version, moved by the same steps that dusk was moved for the demo
+	room = {key = ["#e8b980", 2.1, 255, 55], sky = ["#5c6068", "#2b231a", 1.15], own = Vector3(.235, .215, .19), room = .34, lamp = 1.25, back = "#050404", corners = .42},
+	rain = {key = ["#b9c0c4", 2.6, 250, 45], sky = ["#5d6f7c", "#282622", 1.5], own = Vector3(.25, .27, .285), room = .36, lamp = 1.2, back = "#0a0c0d", saturation = .98},
+	sea = {key = ["#6fb3b0", 2.3, 235, 62], sky = ["#2f6a70", "#0f2a2a", 1.7], own = Vector3(.13, .235, .245), room = .3, lamp = 1.2, back = "#04100f", corners = .45},
 }
 var camera := Camera3D.new()
 var sun := DirectionalLight3D.new()
@@ -22,6 +26,11 @@ var target := Vector3.ZERO
 var target_to := Vector3.ZERO
 var lamp_strength := .75
 var clock := 0.0
+var time := ""
+var _trauma := 0.0
+var _punch := 9.0
+var _hush := 0.0
+var _hush_to := 0.0
 var _sky := ShaderMaterial.new()
 
 func _init() -> void:
@@ -60,6 +69,7 @@ func _ready() -> void:
 	look(0)
 
 func light(name_: String) -> void:
+	time = name_
 	var t: Dictionary = TIMES[name_]
 	var az := deg_to_rad(t.key[2])
 	var el := deg_to_rad(t.key[3])
@@ -79,6 +89,8 @@ func light(name_: String) -> void:
 	_sky.set_shader_parameter("room", t.room)
 	world.environment.background_color = Color(t.back)
 	lamp_strength = t.lamp
+	finish.corners = t.get("corners", .3)
+	finish.saturation = t.get("saturation", 1.12)
 
 ## A quarter turn, as with Q and E.
 func turn(n: int) -> void: yaw_to = roundf((yaw_to - PI / 4) / (PI / 2) + n) * PI / 2 + PI / 4
@@ -94,10 +106,22 @@ func look(dt: float) -> void:
 	zoom = zoom_to if dt == 0 else zoom * pow(zoom_to / zoom, 1 - exp(-dt * 12))
 	camera.position = target + Vector3(sin(yaw) * cos(up), sin(up), cos(yaw) * cos(up)) * 50
 	camera.look_at_from_position(camera.position, target)
-	camera.size = height() / zoom
+	camera.size = height() / zoom / (1 + .06 * (clampf(_punch / .12, 0, 1) if _punch < .12 else clampf((.52 - _punch) / .4, 0, 1)))
+	_punch += dt
+	if _trauma > 0:      # a blow shakes the view by a few pixels, without turning it
+		var by := Vector2(sin(clock * 61) + sin(clock * 37 + 1), sin(clock * 53 + 2) + sin(clock * 41)) * .5 * _trauma * _trauma * 6 / zoom
+		camera.position += camera.global_basis.x * by.x + camera.global_basis.y * by.y
+		_trauma = maxf(0, _trauma - dt * 1.5)
+	_hush = _hush_to if dt == 0 else move_toward(_hush, _hush_to, dt * 2)
+	RenderingServer.global_shader_parameter_set("hush", _hush)
 	Drawing.view_yaw = yaw
 	Drawing.view_up = up
 	RenderingServer.global_shader_parameter_set("view_yaw", yaw)
+
+func shake(much: float) -> void: _trauma = minf(1, _trauma + much)
+func punch() -> void: _punch = 0.0
+## Ground and scenery step back, because somebody has to decide.
+func hush(part: float) -> void: _hush_to = part
 
 ## Mouse and keys that move the view: wheel, drag with the right or middle button, Q and E.  True if the event was one of them.
 func steer(e: InputEvent) -> bool:
@@ -140,7 +164,6 @@ static func _array(file: String) -> Texture2DArray:
 
 ## paint: Callable(x, z) -> [path, stone, moss, wet], each 0 to 1, at a place in metres.  w, h: size of the map in tiles.
 func lay_ground(w: int, h: int, paint: Callable, tufts := 2600, seed_ := 5) -> void:
-	if ground: ground.queue_free()
 	var size := maxf(w, h) * Kinds.TILE + 56
 	var n := 320
 	var data := PackedByteArray()
@@ -149,20 +172,41 @@ func lay_ground(w: int, h: int, paint: Callable, tufts := 2600, seed_ := 5) -> v
 		for i in n:
 			var p: Array = paint.call((i + .5) / n * size - size / 2, (j + .5) / n * size - size / 2)
 			for k in 4: data[4 * (j * n + i) + k] = int(255 * clampf(p[k], 0, 1))
+	ground_from(Vector2(size, size), Vector2(w, h) * Kinds.TILE / 2, Image.create_from_data(n, n, false, Image.FORMAT_RGBA8, data), Image.create(1, 1, false, Image.FORMAT_R8))
+	see_all(w, h)
+	if tufts: ground.add_child(_tufts(tufts, w, h, paint, seed_))
+
+## mask: mud, stone, moss, wet; more: trodden earth.  Both cover size metres around the middle.
+func ground_from(size: Vector2, half_map: Vector2, mask: Image, more: Image) -> void:
+	if ground: ground.queue_free()
 	ground_look = ShaderMaterial.new()
 	ground_look.shader = preload("res://shaders/ground.gdshader")
 	for k: Array in [["albedo_layers", "albedo"], ["normal_layers", "normal"], ["rough_layers", "rough_height"]]: ground_look.set_shader_parameter(k[0], _array(k[1]))
-	ground_look.set_shader_parameter("mask", ImageTexture.create_from_image(Image.create_from_data(n, n, false, Image.FORMAT_RGBA8, data)))
+	ground_look.set_shader_parameter("mask", ImageTexture.create_from_image(mask))
+	ground_look.set_shader_parameter("more", ImageTexture.create_from_image(more))
 	ground_look.set_shader_parameter("size", size)
-	ground_look.set_shader_parameter("half_map", Vector2(w, h) * Kinds.TILE / 2)
+	ground_look.set_shader_parameter("half_map", half_map)
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(size, size)
+	plane.size = size
 	ground = MeshInstance3D.new()
 	ground.mesh = plane
 	ground.material_override = ground_look
 	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(ground)
-	if tufts: ground.add_child(_tufts(tufts, w, h, paint, seed_))
+
+static var _sight: ImageTexture
+## What is in sight, for all shaders: one point for each tile, red 1 = seen now, .5 = seen once, 0 = never, green = water.
+static func sight(im: Image, fog: bool, water := 0.0) -> void:
+	var half := Vector2(im.get_size()) * Kinds.TILE / 2
+	if _sight and Vector2i(_sight.get_size()) == im.get_size() and _sight.get_format() == im.get_format(): _sight.update(im)
+	else:
+		_sight = ImageTexture.create_from_image(im)
+		RenderingServer.global_shader_parameter_set("sight_map", _sight)
+	RenderingServer.global_shader_parameter_set("sight_box", Vector4(half.x, half.y, 1.0 if fog else 0.0, water))
+static func see_all(w: int, h: int) -> void:
+	var im := Image.create(w, h, false, Image.FORMAT_RG8)
+	im.fill(Color(1, 0, 0))
+	sight(im, false)
 
 func _tufts(count: int, w: int, h: int, paint: Callable, seed_: int) -> MultiMeshInstance3D:
 	var r := RandomNumberGenerator.new()

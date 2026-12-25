@@ -6,7 +6,7 @@ uniform sampler2D blades : source_color, filter_linear_mipmap;
 
 void fragment() {
 	vec4 c = texture(blades, UV);
-	ALBEDO = c.rgb * COLOR.rgb;
+	ALBEDO = c.rgb * COLOR.rgb * sight((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xz);
 	ALPHA = c.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.3;
 	ALPHA_ANTIALIASING_EDGE = 0.25;

@@ -12,7 +12,16 @@ var hp := 0      ## what the player sees; follows the server when the blow lands
 var down := false
 var scenery := false
 var span := Vector2i.ONE
+var signs := {}      ## rings for spells that work on it: name -> ring
+var size := 1.0      ## enlarged or reduced
+var float_to := 0.0      ## how far above its place it hovers, or how deep in the water it is
+var ground := 0.0      ## height of what is below it
+var _contact: MeshInstance3D
+var _line: MeshInstance3D      ## from the ground up to somebody who flies
+var _servers_span := Vector2i.ONE
 signal arrived
+signal stepped
+var _since := 0.0      ## metres since the last foot was set down
 
 const WAYS := {S = 0, SE = 1, E = 2, NE = 3, N = 4, NW = 5, W = 6, SW = 7}
 static func angle(way: String) -> float: return WAYS.get(way, 0) * PI / 4
@@ -26,11 +35,10 @@ func _init(u: Dictionary, stage: Stage) -> void:
 	add_child(actor)
 	var side := maxi(span.x, span.y)
 	var tree: bool = (u.kind as String).ends_with("tree")
-	add_child(Stage.contact((1.5 if tree else 2.0 if side > 1 else .8) if scenery else .55 if side == 1 else .5 * side))
-	if not scenery:
-		ring = Marks.ring(Kinds.TILE * .47 * side)
-		ring.visible = false
-		add_child(ring)
+	_contact = Stage.contact((1.5 if tree else 2.0 if side > 1 else .8) if scenery else .55 if side == 1 else .5 * side)
+	add_child(_contact)
+	_servers_span = Vector2i(Kinds.drawings.get(u.kind, {}).get("footprint", [1, 1])[0], 1)
+	if not scenery: _new_ring(side)
 	take(u)
 	hp = u.get("hp", 0)
 	turn_to = angle(u.get("facing", "S"))
@@ -44,10 +52,65 @@ func _init(u: Dictionary, stage: Stage) -> void:
 		add_child(lamp)
 		lamp.position = actor.muzzle("flame") - actor.global_position if actor.is_inside_tree() else Vector3(0, 2, 0)
 
-static func lies(u: Dictionary) -> bool:
-	return u.controller != "scenery" and (u.get("hp", 1) <= 0 or u.get("dead", false) or "unconscious" in u.get("conditions", []))
+func _new_ring(side: int) -> void:
+	var shown := ring != null and ring.visible
+	if ring: ring.queue_free()
+	ring = Marks.ring(Kinds.TILE * .47 * side)
+	ring.visible = shown
+	add_child(ring)
 
-func take(u: Dictionary) -> void: unit = u
+static func lies(u: Dictionary) -> bool:
+	return (u.controller != "scenery" or u.kind in ["authored_object", "monster_web"]) and (u.get("hp", 1) <= 0 or u.get("dead", false) or "unconscious" in u.get("conditions", []) or "prone" in u.get("conditions", []))
+
+func take(u: Dictionary) -> void:
+	unit = u
+	if scenery: return
+	var now := Vector2i(u.get("footprint_w", 1), u.get("footprint_h", 1))
+	if now != span:
+		span = now
+		_new_ring(maxi(span.x, span.y))
+	var c: Array = u.get("conditions", []) if u.get("conditions") else []
+	var grown := maxi(span.x, span.y) > maxi(_servers_span.x, 1)
+	size = (1.6 if grown else 1.25) if "enlarged" in c else .75 if "reduced" in c else 1.0
+	actor.see(.45 if "invisible" in c and Look.effect(u, "faerie_fire").is_empty() else 1.0)
+
+## A ring for every spell the server names on it, thin and with different corners.
+func show_signs(aim: Dictionary) -> void:
+	var want := {}
+	if not unit.get("concealed", false):
+		if Look.effect(unit, "bless"): want.bless = [.43, Color(Look.DAMAGE.radiant), 0]
+		if Look.effect(unit, "shield_of_faith"): want.shield_of_faith = [.46, Color("#A9C2CC"), 6]
+		if Look.effect(unit, "guiding_bolt"): want.guiding_bolt = [.47, Color(Look.DAMAGE.radiant), 4]
+		if "levitate" in unit.get("conditions", []): want.levitate = [.52, Color(Look.DAMAGE.force), 0]
+		if unit.kind == "unseen_servant": want.servant = [.42, Color("#A9C2CC"), 0]
+		if aim.get("sneak_applied") or (aim.get("implicit_effects") if aim.get("implicit_effects") else []).any(func(e: Dictionary) -> bool: return e.get("id") == "sneak_attack"): want.sneak = [.55, Color("#E08A3C"), 0]
+		if aim.get("selected"): want.picked = [.51, Marks.GOLD, 0]
+	for k: String in signs.keys():
+		if not want.has(k):
+			signs[k].queue_free()
+			signs.erase(k)
+	for k: String in want:
+		if signs.has(k): continue
+		var m := Marks.ring(Kinds.TILE * want[k][0] * maxi(span.x, span.y), want[k][1], want[k][2])
+		m.set_instance_shader_parameter("strength", .8)
+		add_child(m)
+		signs[k] = m
+
+## Where its feet are compared with the place the server gives: hovering, swimming, or with the water up to where the server says.
+func set_height(land: Land) -> void:
+	var tile := land.tile_at(position.x, position.z)
+	ground = land.top_of(tile)
+	float_to = 0.0
+	if scenery: return
+	var hover: float = unit.get("hover_z", 0) if unit.get("hover_z") else 0.0
+	var tall := actor.tall * size
+	if hover > 0: float_to = hover * Kinds.TILE * (.22 if unit.kind == "familiar_owl" else .55)
+	elif land.water.has(tile) and position.y < land.level:
+		var deep := land.level - position.y
+		if down: float_to = maxf(0.0, deep - .22)
+		elif "drowning" in unit.get("conditions", []): float_to = deep - tall * .82
+		elif unit.get("submerged"): float_to = deep - tall * .48
+		else: float_to = maxf(0.0, deep - tall * .55)      # who is small swims, or nothing of it would be seen
 
 ## Falls or gets up, if the server says so and nobody has shown it yet.
 func settle() -> void:
@@ -77,6 +140,10 @@ func stop() -> void:
 func update(dt: float) -> void:
 	if route:
 		var left := speed * dt
+		_since += left
+		if _since > (.75 if not down else 9.0) * maxf(1.0, actor.tall / 2.2):
+			_since = 0.0
+			stepped.emit()
 		while left > 0 and route:
 			var d := route[0] - position
 			var n := d.length()
@@ -90,8 +157,38 @@ func update(dt: float) -> void:
 		if route.is_empty():
 			stop()
 			arrived.emit()
+	actor.position.y = float_to if dt == 0 else move_toward(actor.position.y, float_to, dt * 2.5)
+	if not is_equal_approx(actor.scale.x, size): actor.scale = Vector3.ONE * (size if dt == 0 else move_toward(actor.scale.x, size, dt * 1.2))
+	var below := ground - position.y
+	_contact.position.y = below + .012
+	if ring: ring.position.y = below + .03
+	for k: String in signs: signs[k].position.y = below + .034
+	_show_line(actor.position.y - below)
 	var t := wrapf(turn_to - actor.heading, -PI, PI)
 	actor.heading += clampf(t, -dt * 14, dt * 14) * minf(1, .35 + absf(t))
 	actor.update(dt)
 
-func middle() -> Vector3: return global_position + Vector3(0, actor.tall * (.3 if down else .62), 0)
+func middle() -> Vector3: return global_position + Vector3(0, actor.position.y + actor.tall * size * (.3 if down else .62), 0)
+func top() -> Vector3: return global_position + Vector3(0, actor.position.y + (minf(1.0, actor.tall * .5) if down else actor.tall * size) + .12, 0)
+
+## A thin line from the ground up to the feet, or nobody could tell how high somebody flies.
+func _show_line(up: float) -> void:
+	if up < .5 or scenery:
+		if _line: _line.visible = false
+		_contact.scale = Vector3.ONE
+		return
+	if _line == null:
+		var c := CylinderMesh.new()
+		c.top_radius = .014
+		c.bottom_radius = .014
+		c.height = 1.0
+		c.radial_segments = 6
+		_line = MeshInstance3D.new()
+		_line.mesh = c
+		_line.material_override = Marks._paint(Color("#A9C2CC"), .5, 0)
+		_line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_line)
+	_line.visible = true
+	_line.scale.y = up
+	_line.position.y = actor.position.y - up / 2
+	_contact.scale = Vector3.ONE * clampf(1.1 - up * .08, .5, 1.0)
