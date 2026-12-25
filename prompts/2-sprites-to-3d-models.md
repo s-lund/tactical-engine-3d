@@ -253,3 +253,40 @@ I compare part by part, so check this before you show me something:
 - If you learn something new, add it to the skill it belongs to, as a check rather than advice where possible.
 - Commit and push only when I say so.
 - At each stop tell me in plain words what is finished, what the sprite still does better, what differs on purpose, and what you decided without me.
+
+## Progress & lessons from Steps 1–2 (Trial)
+
+### Status
+- **Step 1 (Overview): DONE.** All 23 finished comparison sheets and notes are in `library/compare/`; all 57 remaining kinds were audited across their 8 views.
+- **Step 2 (Trial): DONE & DELIVERED.** All three Trial models are approved and delivered to `game-godot/models/`:
+  - `bandit_short_sword` (`1.78 m`, `164,611` tris, `v1`) — assembled from modular gear via `library/people/assemble.py` with shared `shirt_bandit`, `vest_bandit`, `belt_rope` (fitted across all 27 bodies) and steep `sword_short` hold (`hang_steep`).
+  - `skeleton` (`1.75 m`, `103,704` tris, `v2` — alt-trial mesh paired with our v1 animations; v1 archived in `library/monsters/skeleton/v1/`).
+  - `scavenger_dog` (`0.78 m`, `176,568` tris, `v2` — alt-trial mesh paired with our v1 animations; v1 archived in `library/monsters/scavenger_dog/v1/`).
+- **Next:** **Step 3 (Group A)** — start with the first partial stop: **bandits (`river_bandit`, `kessel`), cultists (`cultist`, `cultist_fanatic`, `coven_warlock`), and Vasan warriors (`vasan_berserker`, `vasan_huscarl`)**, then stop and show the user in the live viewer.
+
+### Decisions already locked
+- Apply multiplicative Cycles crease AO + dusk `GRADE` + subtle upward gaze on new Group A figures so they read clearly from the 39° map camera.
+- `woodland_druid`: build a dedicated slim non-dwarf halfling body preset (not a scaled-down dwarf).
+- `spiritual_weapon`: floating glowing golden-amber warhammer (Group D).
+- Height adjustments to pass on to the Godot job (do not edit `game-godot/tools/kinds.py` directly): `miller_corpse` (~0.42 m lying) and `rat_swarm` (~0.40 m).
+
+### Learned in Step 2 — apply from Step 3 onward
+- **Animations stay ours:** Our workshop animations (`attacks/`, `game-godot/tools/moves.py`, `monsters/shared/moves_engine.py`) were clearly superior and remain the single motion authority for all figures and monsters.
+- **Humanoids (Group A — `library/people/assemble.py`):**
+  - Never run Blender `DECIMATE` on alpha hair/beard/eyebrow/braid cards (`Hair`, `Beard`, `Eyebrows`, `Head`, `*braid*`) — decimation stretches alpha cards into sharp spikes. Keep them undecimated (`keep_full`) and trim triangles from opaque cloth/body instead.
+  - Avoid `"parted"` wig hair on short-haired men (it is a long wig with back spikes); inspect every new head/hair at ~4× close-up zoom.
+  - Note: whenever running Blender scripts that require MPFB (e.g. `arm.py solve`), set `BLENDER_USER_RESOURCES` to `$env:LOCALAPPDATA\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Blender Foundation\Blender\5.2`.
+- **Creatures & reshaped humanoids (Groups B, C, D — `monsters/shared/sdf_kit.py` & `bake_crevice_ao.py`):**
+  - For skeletal/organic anatomy and beasts where warping human/wolf meshes or projecting 2D sprite RGB produces blobby heads, floating joints, or blurry faces, sculpt directly in millimetres with `sdf_kit.py`:
+    1. **High-res SDF + superquadrics (`Field`):** Polynomial smooth-union / smooth-cut (`1.0–2.6 mm` grids for skulls/heads/noses, `4–5 mm` for trunks) with superquadric `power > 2` for crisp anatomical planes, followed by curvature-preserving adaptive `DECIMATE` + 2 gentle `SMOOTH` steps.
+    2. **Short-range Cycles crevice AO (`bake_crevice_ao.py`):** `0.085 m` distance, 12 AO samples, raised to `ao**2..2.95`, SHA-256 cached in `work/ao.npz` so look-dev (`recoat`) iterates in seconds.
+    3. **Structure-tensor micro-texture (`structure_tensor_detail`) instead of RGB projection:** Extract only local strand growth direction and high-pass contrast from the front sprite luminance (masking out drawn eyes/nose/silhouette) into a sharp LIC tile, while vertex colors supply markings and shading. Use `patina_tile` for bone, chitin, bark, and stone.
+    4. **Dedicated facial parts + seam normal blending:** Sculpt recessed almond eyes tucked behind upper/lower lid rolls, 1 mm noses/nostrils, lofted asymmetric spline ears, and teeth/whiskers; blend normals across overlapping head/neck seams via `blend_seam_normals`.
+    5. **Skin-normal fur/feather blades (`generate_fur_strands`):** 1-triangle blades rooted `-0.45 * n` inside the skin copying smooth underlying normals; keep final GLB file size lean (~5–15 MB; `scavenger_dog` v2 is 19.5 MB, so trim fur/tile resolution slightly on future beasts).
+    6. **World-space relative-rotation retargeting (`SourceMotion`):** Transfer our canonical workshop animations by world-space deltas aligned to actual limb vectors (`align_vectors`), then clamp exact skinned lowest vertices to `0.0 mm` floor contact on every keyframe.
+  - Reuse `alt-trial/skeleton.py` as the starting base for `burial_skeleton` (and reference for `crystalline_skeleton`), and `alt-trial/dog.py` + `hound.py` + `pelt.py` for `scavenger_dog_lean` and `scavenger_dog_brindle`.
+- **Mandatory checks & live presentation before every stop:**
+  1. Run `python workshop-3d/monsters/shared/check_creature.py <glb> --joins` on every creature/monster GLB (enforces finite accessors, unit weights, triangle budget, per-frame skinned ground contact, `BVHTree` single-island bind connectivity, and dynamic rigid-joint contact).
+  2. Test every new model in an isolated copy of `game-godot/` (`tests/movements.gd` -> `all fine`); never touch `game-godot/models/` until approved at a stop.
+  3. Present every stop in the live side-by-side 3D-vs-sprite viewer (`library/compare/build_viewer.py` + `serve_viewer.py 8155` -> `http://127.0.0.1:8155/workshop-3d/library/compare/viewer.html`), and visually read close-up browser screenshots yourself before asking the user to review.
+
