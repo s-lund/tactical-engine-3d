@@ -5,6 +5,9 @@ class_name Clicks
 ## Answer for a place or a portrait: {action} to send (after {first}, if there is one), {inspect: id} to look at somebody or {inspect: null} to stop that, {say: text}, or {}.
 ## Answer for a button: the action, or {} if there is nothing to send.
 
+## A choice in the story, or one about equipment.
+static func world(id: String) -> Dictionary: return {type = "world", action_id = id}
+
 static func has(tiles: Variant, x: int, y: int) -> bool:
 	if tiles is Array:
 		for t: Dictionary in tiles: if t.x == x and t.y == y: return true

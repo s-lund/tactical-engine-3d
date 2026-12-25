@@ -11,7 +11,9 @@ const WANT := {
 	"300 yards west": "270 meters west", "10 gallons of water": "40 liters of water", "12/12 cu ft": "0.32/0.32 m³", "40,000 sq ft": "3,600 m²", "ten feet": "3 meters", "A twenty-foot tower": "A 6-meter tower",
 	"forty-five feet": "13.5 meters", "two hundred feet": "60 meters", "a hundred feet": "30 meters", "one hundred and twenty feet": "36 meters", "two or three miles": "3 or 4.5 kilometers", "two-mile": "3-kilometer",
 	"one five-foot step": "one 1.5-meter step", "a few yards in": "a few meters in", "Yard-wide grooves": "Meter-wide grooves", "1d6/20 ft": "1d6/6 m",
+	"10 gal of water": "40 L of water", "(+10 gal or +5 ft Cube)": "(+40 L or +1.5 m Cube)", "1 in of metal": "2.5 cm of metal", "300 yd East": "270 m East", "15 mi": "22.5 km",
 	# these stay
+	"1 in 6": "1 in 6", "3 in the room": "3 in the room", "2 in of course": "2 in of course",
 	"at your feet": "at your feet", "2 left": "2 left", "10 often": "10 often", "Speed is 0": "Speed is 0", "on foot": "on foot", "5 GP": "5 GP", "6 tiles": "6 tiles", "Level 5 footman": "Level 5 footman", "pounds the door": "pounds the door"}
 
 func _init() -> void:
@@ -27,7 +29,7 @@ func _init() -> void:
 	Metric.end()
 	var args := OS.get_cmdline_user_args()
 	if args:
-		var rest := RegEx.create_from_string("(?i)\\b(ft|feet|foot|inch|inches|miles?|lbs?|pounds?|ounces?|oz|gallons?|pints?|quarts?|yards?|acres?|leagues?|fathoms?|fahrenheit)\\b")
+		var rest := RegEx.create_from_string("(?i)\\b(ft|feet|foot|inch|inches|miles?|lbs?|pounds?|ounces?|oz|gallons?|gal|pints?|quarts?|yards?|yd|mi|in of (?:metal|stone|dirt|wood)|acres?|leagues?|fathoms?|fahrenheit)\\b")
 		var changed := []
 		var left := {}
 		for t: String in JSON.parse_string(FileAccess.get_file_as_string(args[0])):

@@ -2769,7 +2769,10 @@ class WorldSession(EquipmentWorld, WandWorld, LightingWorld, TypedTrapsWorld, W4
         if service.cost_gp:
             self.currency -= service.cost_gp
         if service.effect == "restore_hp":
+            units = self._resource_units()
             for slot_id, (hp, mx) in list(self.party_hp.items()):
+                if slot_id in units and units[slot_id].dead:
+                    continue  # Rules Glossary → Dead, rules/SRD_CC_v5.2.pdf: healing does not revive.
                 self.party_hp[slot_id] = (mx, mx)
             self._clear_authored_conditions_on("magical_healing")
             self._note_learned(service.use_text or ("Ilve binds the wounds." if self._is_hollowbeck() else "Wounds are treated."))

@@ -1,11 +1,13 @@
 class_name Hud extends CanvasLayer
 ## The controls of a fight, put together from their pieces: Order above, Party and Corner on the left, Record on the right, Dock below, Questions in between, Hover by the mouse.
+## In an adventure the Story lies on the right.  Between the fights only the Place, the Party and the Story are there.
 ## Texts and order as in the browser version.  Also decides where the keyboard is: on the map, on a button, or inside a question.
 signal act(action: Dictionary)
 signal again      ## a new fight
 signal turn(way: int)
 signal cancel
 signal menu      ## back to the main menu; the fight stays where it is
+signal save      ## the adventure is saved by hand
 
 var battle: Battle
 var parts: Array[Part] = []
@@ -19,6 +21,15 @@ var log_box: Record
 var dock: Dock
 var questions: Questions
 var help: Help
+var place := Place.new()
+var story: Story
+var defeat: Defeat
+var gear: Gear
+var large_map: Story.LargeMap
+var level: Level
+var prepare: Level.Prepare
+var risen: Part      ## says that a new level is done, until it is sent away
+var sheets: Array[Sheet] = []
 var card: Hover
 var note := Label.new()
 var cue := PanelContainer.new()      ## what the keyboard is on
@@ -44,6 +55,7 @@ func _init(battle_: Battle) -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
+	root.add_child(place)
 	signs = Signs.new(battle)
 	root.add_child(signs)
 	numbers = Numbers.new(battle.stage)
@@ -70,6 +82,11 @@ func _init(battle_: Battle) -> void:
 	top.add_theme_constant_override("separation", 7)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(order)
+	defeat = Defeat.new(self, "Defeat", "Defeat")
+	top.add_child(defeat)
+	risen = Part.new(self, "Risen")
+	risen.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	top.add_child(risen)
 	cue.add_theme_stylebox_override("panel", Ui.box(Color(.086, .075, .06, .94), Color(Ui.ACCENT, .65), 14, 8))
 	cue.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	cue.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -97,6 +114,13 @@ func _init(battle_: Battle) -> void:
 	banner.draw.connect(_draw_banner)
 	banner.visible = false
 	root.add_child(banner)
+	story = Story.new(self)
+	story.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_place(story, Control.PRESET_TOP_RIGHT, Vector2(-8, 10))
+	story.anchor_bottom = 1
+	story.below.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	story.below.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_place(story.below, Control.PRESET_BOTTOM_LEFT, Vector2(0, -14))
 	log_box = Record.new(self, "Record")
 	log_box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_place(log_box, Control.PRESET_TOP_RIGHT, Vector2(-14, 14))
@@ -109,6 +133,14 @@ func _init(battle_: Battle) -> void:
 	_place(questions, Control.PRESET_CENTER_BOTTOM, Vector2(0, -150))
 	card = Hover.new(self)
 	root.add_child(card)
+	large_map = Story.LargeMap.new(self)
+	root.add_child(large_map)
+	gear = Gear.new(self)
+	root.add_child(gear)
+	prepare = Level.Prepare.new(self)
+	root.add_child(prepare)
+	level = Level.new(self)
+	root.add_child(level)
 	help = Help.new(self)
 	root.add_child(help)
 
@@ -125,6 +157,7 @@ func _ready() -> void:
 	root.resized.connect(func() -> void: if battle.state: show_state(battle.state))
 
 func say(text: String) -> void:
+	for l in sheets: if text and l.hear(text): return      # what was asked from a sheet is answered there
 	note.text = text
 	note.visible = text != ""
 	_note_left = 6.0
@@ -180,20 +213,36 @@ func step(dt: float) -> void:
 	if note.visible:
 		_note_left -= dt
 		if _note_left <= 0: note.visible = false
+	if story.visible:      # beside the picture as high as the window, in a fight down to what lies below
+		story.offset_bottom = -(dock.size.y + 22) if story.fights else -10.0
+		place.step(dt)
 	if questions.visible: questions.offset_bottom = -(dock.size.y + 22 if dock.row.visible else 14.0)
 	corner.step()
 	card.step()
 
 # ---------------------------------------------------------------- the state of the game
 func show_state(s: Dictionary) -> void:
-	_announce(s)
+	var explores: bool = s.get("mode") == "explore"
+	place.visible = explores
+	place.right = Story.WIDE + 40
+	if explores:
+		place.show_state(s)
+		story.below.offset_left = Place.LEFT
+		story.below.offset_right = place.size.x - place.right - Place.EDGE
+	else: _announce(s)
+	for c: Control in [map, order, dock, signs, numbers]: c.visible = not explores
+	if explores: for c: Control in [banner, card]: c.visible = false
 	keep_focus(func() -> void:
 		questions.show_state(s)
+		story.show_state(s)
+		defeat.show_state(s)
 		order.show_state(s)
 		party.show_state(s)
 		corner.show_state(s)
 		log_box.show_state(s)
-		dock.show_state(s)
+		if not explores: dock.show_state(s)
+		for l in sheets: l.show_state(s)
+		prepare.offer(s)
 		for p in parts: p.busy(battle.acting or (questions.open() and not questions.is_ancestor_of(p) and p != questions)))
 	var now := questions.about()
 	if now == "": modal_over(questions)
@@ -204,9 +253,41 @@ func show_state(s: Dictionary) -> void:
 ## Another fight: nothing stays open from the one before.
 func forget() -> void:
 	dock.forget()
+	story.forget()
+	for l in sheets: l.close()
+	prepare.start_anew()
+	told_level("")
 	if help.visible: help.close()
 
+## Between two fights: the next one is announced anew.
+func rest() -> void:
+	_turn = {}
+	tell_focus("", "")
+	look_at_unit(null, {})
+	dock.forget()
+	if corner.open: corner.volumes(false)
+
 func look_at_unit(f: Figure, aim: Dictionary) -> void: card.show_unit(f, aim)
+
+## Says what became of a new level, until the player sends it away ("" = nothing any more).
+func told_level(text: String) -> void:
+	risen.build([text] if text else null, func() -> void:
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", Ui.box(Color(.13, .09, .05, .97), Ui.ACCENT, 14, 8))
+		var line := Ui.row(14)
+		var l := Ui.label(text, 18, Color("#F4E6C6"), Ui.strong())
+		l.accessibility_live = AccessibilityServer.LIVE_POLITE
+		line.add_child(l)
+		line.add_child(Ui.close_button("CloseRisen", func() -> void: keep_focus(told_level.bind("")), "Dismiss level-up notification"))
+		p.add_child(line)
+		risen.add_child(p))
+
+## The server has taken the choices for a level.
+func levelled(action: Dictionary) -> void:
+	level.close()
+	var v := Level.of(battle.state, action.unit_id)
+	told_level("%s: level %d choices applied." % [v.get("name", "Character"), action.target_level])
+	show_state(battle.state)
 
 ## What the keyboard is on, in words.
 func tell_focus(text: String, hint: String) -> void:
@@ -231,7 +312,7 @@ func keep_focus(work: Callable) -> void:
 	again_.grab_focus(not shown)
 
 ## Where the keyboard goes if the place it was at is gone.
-func _home() -> Control: return _modals[-1].who.panel if _modals and is_instance_valid(_modals[-1].who.panel) and _modals[-1].who.panel.is_inside_tree() else map
+func _home() -> Control: return _modals[-1].who.panel if _modals and is_instance_valid(_modals[-1].who.panel) and _modals[-1].who.panel.is_inside_tree() else story.home() if place.visible else map
 
 func go_to(name_: String) -> void:
 	var c := root.find_child(name_, true, false) as Control
@@ -259,7 +340,8 @@ func covered() -> bool: return not _modals.is_empty()
 
 ## A place of the screen that lies below a panel.
 func over_controls(p: Vector2) -> bool:
-	for c: Control in [dock.drawer, dock.flight, dock.notice, dock.strip, dock.row, log_box, order, party, corner._tools, corner._more, corner._who, questions]: if c.is_visible_in_tree() and c.get_global_rect().has_point(p): return true
+	if sheets.any(func(l: Sheet) -> bool: return l.visible): return true
+	for c: Control in [story.scroll, defeat, risen, dock.drawer, dock.flight, dock.notice, dock.strip, dock.row, log_box, order, party, corner._tools, corner._more, corner._who, questions]: if c.is_visible_in_tree() and c.get_global_rect().has_point(p): return true
 	return false
 
 ## Everything Tab stops at, in order: the map, what is ready, the hero, the open drawer, flying, portraits, sound and help, the log.  Inside a question only its own.  The cards of a drawer are one stop: arrows move between them.
@@ -268,7 +350,12 @@ func stops() -> Array[Control]:
 	if _modals:
 		_gather(_modals[-1].who, r)
 		return r
+	if place.visible:
+		for n: Node in [risen, story, story.below, party]: _gather(n, r)
+		return r
 	r.append(map)
+	_gather(defeat, r)
+	_gather(risen, r)
 	_gather(dock.strip, r)
 	_gather(dock.row, r)
 	var cards: Array[Control] = []
@@ -276,7 +363,7 @@ func stops() -> Array[Control]:
 	var at := r.size()
 	for i in r.size(): if (r[i].name as String).begins_with("Tab_"): at = i + 1
 	for i in cards.size(): r.insert(at + i, cards[i])
-	for n: Node in [dock.flight, party, corner, log_box]: _gather(n, r)
+	for n: Node in [dock.flight, party, corner, story if story.visible else log_box]: _gather(n, r)
 	return r
 
 static func _gather(n: Node, into: Array[Control]) -> void:
@@ -284,20 +371,24 @@ static func _gather(n: Node, into: Array[Control]) -> void:
 	if (n is BaseButton or n is Slider or n is LineEdit or n is RichTextLabel or n is ScrollContainer) and n.focus_mode == Control.FOCUS_ALL and not (n is BaseButton and n.disabled) and not n.name in [&"TurnLeft", &"TurnRight"]: into.append(n)      # to turn the view the keyboard has Q and E
 	for c in n.get_children(): _gather(c, into)
 
-func _in_cards(c: Control) -> bool: return is_instance_valid(dock._scroll) and dock._scroll.is_ancestor_of(c)
+## The cards of a drawer and every other group of choices are one stop; the arrows move inside.
+func _group(c: Control) -> String:
+	if c == null: return ""
+	return "cards" if is_instance_valid(dock._scroll) and dock._scroll.is_ancestor_of(c) else c.get_meta("group", "")
 
 func tab(way: int) -> void:
 	var all := stops()
 	if all.is_empty(): return
 	var had := get_viewport().gui_get_focus_owner()
 	var i := all.find(had)
-	var inside := had != null and _in_cards(had)
+	var inside := _group(had)
 	if i < 0: i = -1 if way > 0 else all.size()
 	for n in all.size():
 		i = posmod(i + way, all.size())
-		if inside and _in_cards(all[i]): continue
+		if inside and _group(all[i]) == inside: continue
 		break
-	if way < 0 and not inside and _in_cards(all[i]): while i > 0 and _in_cards(all[i - 1]): i -= 1      # enters the cards at the first
+	var into := _group(all[i])
+	if way < 0 and into: while i > 0 and _group(all[i - 1]) == into: i -= 1      # enters a group at the first
 	by_keyboard = true
 	all[i].grab_focus()
 
@@ -312,5 +403,7 @@ func _input(e: InputEvent) -> void:
 	elif e.keycode == KEY_ESCAPE and not e.echo:
 		get_viewport().set_input_as_handled()
 		if help.visible: help.close()
+		elif sheets.any(func(l: Sheet) -> bool: return l.visible):
+			for l in sheets: if l.visible: l.leave()
 		elif corner.open: corner.volumes(false)
 		else: battle.escape()

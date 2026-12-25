@@ -18,7 +18,9 @@ func show_unit(f: Figure, aim: Dictionary) -> void:
 	var s := hud.battle.state
 	var area: bool = Clicks.armed(s).get("target_filter") == "area"
 	var shows := [f.unit, f.hp, aim, s.get("armed_action_id"), area]
-	if shows == _shows: return
+	if shows == _shows:
+		step()
+		return
 	_shows = shows
 	Ui.clear(self)
 	var u := f.unit
@@ -46,6 +48,7 @@ func show_unit(f: Figure, aim: Dictionary) -> void:
 	hint.add_child(Ui.label("Right-click: inspect", 14, Color("#9C8F76")))
 	v.add_child(hint)
 	reset_size()
+	step()      # beside them at once, not one picture later
 
 func _forecast(v: VBoxContainer, aim: Dictionary, s: Dictionary, _area: bool) -> void:
 	var p := Preview.of(aim)

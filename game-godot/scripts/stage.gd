@@ -25,6 +25,7 @@ var zoom := 60.0      ## pixels for a metre
 var zoom_to := 60.0
 var target := Vector3.ZERO
 var target_to := Vector3.ZERO
+var aside := 0.0      ## how many pixels left of the middle of the window the middle of the view lies
 var lamp_strength := .75
 var clock := 0.0
 var time := ""
@@ -108,6 +109,7 @@ func look(dt: float) -> void:
 	camera.position = target + Vector3(sin(yaw) * cos(up), sin(up), cos(yaw) * cos(up)) * 50
 	camera.look_at_from_position(camera.position, target)
 	camera.size = height() / zoom / (1 + .06 * (clampf(_punch / .12, 0, 1) if _punch < .12 else clampf((.52 - _punch) / .4, 0, 1)))
+	camera.h_offset = aside / zoom
 	_punch += dt
 	if _trauma > 0:      # a blow shakes the view by a few pixels, without turning it
 		var by := Vector2(sin(clock * 61) + sin(clock * 37 + 1), sin(clock * 53 + 2) + sin(clock * 41)) * .5 * _trauma * _trauma * 6 / zoom

@@ -3,6 +3,7 @@ class_name Autoplay extends Node
 ##   --play  [--fights 1] [--pace 3] [--keys] [--shots folder] [--limit 240]      a sandbox fight to its end
 ##   --play  --menus ...      from the credits over the menus to a new hero, a party and a fight with it, and once back to the menu
 ##   --play  --menus --fights 0 ...      only until the heroes stand on the map
+##   --play  --menus --adventure drowned_mill ...      an adventure to its end, see storyplay.gd
 ##   --play  --demos troll,wight  [--wishes 10] ...      demonstrations: heroes in turn try what they can do, each thing once, aim, confirm, answer questions, end their turns (tests/demos.py plays all of them)
 ## Ends with 0 if everything came to its end, nothing was without effect and nothing was refused that should have worked.
 var game: Node
@@ -34,6 +35,8 @@ var _turns := 0
 var _aims := {}
 var _hope := {}      ## what was done last and has to have an effect
 var _faults := 0
+var _old_card := false
+var story: Storyplay      ## plays an adventure, or null
 var _pressed := 0
 var _times: Array[Vector3] = []      ## of every frame: ms on the clock, ms the graphics card worked, ms of our scripts
 
@@ -45,6 +48,7 @@ func _init(game_: Node) -> void:
 	limit = float(game.args.get("limit", "240"))
 	shots = game.args.get("shots", "")
 	keys = game.args.has("keys")
+	if game.args.has("adventure"): story = Storyplay.new(self, game.args)
 	_wishes = int(game.args.get("wishes", "10"))
 	if game.args.get("demos"):
 		demos = Array((game.args.demos as String).split(","))
@@ -67,6 +71,7 @@ func shot(what: String, later := 0.0) -> void:
 	await Cli.save(get_viewport(), shots.path_join("%02d_%s.jpg" % [_taken.size(), what]))
 
 func _process(dt: float) -> void:
+	_check_card()
 	_frames += 1
 	if battle.state and not battle.state.deployment_pending and shots == "":
 		var v := get_viewport().get_viewport_rid()
@@ -110,7 +115,10 @@ func _process(dt: float) -> void:
 	if _idle < (.12 if game._sent == 0 else 9.0): return
 	_idle = 0.0
 	_busy = true
-	await _next()
+	if battle.telling:
+		_check_hope()
+		if story: await story.next(battle.state)
+	else: await _next()
 	_busy = false
 
 # ---------------------------------------------------------------- menus
@@ -121,7 +129,7 @@ var _seen := false
 ## One thing on the screen that is open.
 func _through_menus() -> void:
 	var m: Menus = game.menus
-	if m.busy or not m.ready_ and m.screen != "credits":
+	if m.busy or not m.ready_ and m.screen != "credits" or m.screen == "parties" and not m.loaded:
 		await get_tree().process_frame
 		return
 	await get_tree().create_timer(.15).timeout
@@ -136,34 +144,34 @@ func _through_menus() -> void:
 	match where:
 		"credits": await press("Dismiss")
 		"menu":
-			if m.link.state.get("scenario_id"): await press("Continue")
+			if story and story.moves: await press("Parties")
+			elif m.link.state.get("scenario_id") or m.link.state.get("world") and battle.state: await press("Continue")
+			elif story and story.resumes: await press("Load")
 			else: await press("NewGame")
-		"scenario": await press("Scenario_sandbox")
+		"load": await press("Save_" + m.saves[0].id)
+		"parties":
+			var id: String = m.link.state.saved_party_id
+			if m._next_for.get(id) != story.what: await press("Next_%s_%s" % [id, story.what])
+			else:
+				await shot("menu_next_adventure")
+				await press("Depart_" + id)
+		"scenario": await press("Scenario_" + (story.what if story else "sandbox"))
 		"party":
-			if m.heroes.size() < 2: await press("CreateHero")
+			if m.heroes.size() < int(game.args.get("heroes", "2")): await press("CreateHero")
 			else:
 				for h: Dictionary in m.heroes: if not h.id in m.party_ids:
 					await press("Hero_" + h.id)
 					return
+				if story and m.party_name == "": await _type("PartyName", "The Wayfarers")
 				await shot("menu_party_chosen")
 				await press("StartParty")
 		"create_name":
-			var f := _top().find_child("HeroName", true, false) as LineEdit
-			if f == null: return
-			if m.creator.d.draft.name == "":
-				if keys: await _reach(f)
-				else: await _mouse(f.get_global_rect().get_center())
-				for c: String in ["Mira", "Tobren"][mini(m.heroes.size(), 1)]:
-					var k := InputEventKey.new()
-					k.unicode = c.unicode_at(0)
-					k.pressed = true
-					get_viewport().push_input(k, true)
-				await get_tree().process_frame
+			if m.creator.d.draft.name == "": await _type("HeroName", ["Mira", "Tobren", "Ysolde", "Garrick"][m.heroes.size() % 4])
 			await press("Next")
 		"create_species":
-			if await _pick("species", "elf" if m.heroes.is_empty() else "dwarf", m.creator.d.draft.species_id): await press("Next")
+			if await _pick("species", ["elf", "dwarf", "human", "orc"][m.heroes.size() % 4], m.creator.d.draft.species_id): await press("Next")
 		"create_look":
-			var way: Array = LOOKS[mini(m.heroes.size(), 1)]
+			var way: Array = LOOKS[m.heroes.size()] if m.heroes.size() < 2 else []
 			if _look_at < way.size():
 				var what: String = way[_look_at]
 				_look_at += 1
@@ -175,14 +183,27 @@ func _through_menus() -> void:
 				await shot("menu_look_%d_%d" % [m.heroes.size(), _look_at])
 			elif await press("Next"): _look_at = 0
 		"create_class":
-			if await _pick("class", "cleric" if m.heroes.is_empty() else "fighter", m.creator.d.draft.class_id): await press("Next")
+			if await _pick("class", ["cleric", "fighter", "paladin", "barbarian"][m.heroes.size() % 4], m.creator.d.draft.class_id): await press("Next")
 		"create_confirm":
 			if m.creator.preview.is_empty(): return
 			if m.creator.portraits.is_empty() or m.creator.d.draft.get("appearance_kind") or m.heroes.size(): await press("CreateDone")
 			else: await press("Portrait_" + m.creator.portraits[-1].kind)
 		_: if not await press("Next"): await get_tree().process_frame
 
+func _type(field: String, text: String) -> void:
+	var f := _top().find_child(field, true, false) as LineEdit
+	if f == null: return
+	if keys: await _reach(f)
+	else: await _mouse(f.get_global_rect().get_center())
+	for c: String in text:
+		var k := InputEventKey.new()
+		k.unicode = c.unicode_at(0)
+		k.pressed = true
+		get_viewport().push_input(k, true)
+	await get_tree().process_frame
+
 ## What is chosen for the first and the second hero in the step for body and face.
+const HEALS := ["healing_word", "cure_wounds", "lay_on_hands"]
 const LOOKS := [["Pick_look_body_female", "Slide_height", "Look_face", "Slide_nose_long", "Slide_age", "LookUndo", "LookRight", "Look_hair", "Pick_look_hair_braid", "Look_colours", "Pick_look_skin_tan", "Pick_look_hair_colour_ginger", "LookWhole"],
 	["Look_hair", "Pick_look_beard_forked", "Pick_look_hair_undercut", "Look_colours", "Pick_look_hair_colour_white"]]
 var _look_at := 0
@@ -217,6 +238,7 @@ func _pick(group: String, id: String, now: String) -> bool:
 func _fault(text: String) -> void:
 	_faults += 1
 	print("FAULT%s: %s" % [" in " + _demo if _demo else "", text])
+	if story and _faults >= 12: _finish(1)      # something is stuck
 
 # ---------------------------------------------------------------- mouse and keyboard
 func _move(at: Vector2) -> void:
@@ -272,12 +294,13 @@ func press(name_: String) -> bool:
 			w.pressed = down
 			get_viewport().push_input(w.duplicate(), true)
 		await get_tree().process_frame
+	if not _top().get_global_rect().has_point(b.get_global_rect().get_center()): _fault("%s is outside the window" % name_)
 	await _mouse(b.get_global_rect().get_center() - (Vector2(20, 0) if b is Card else Vector2.ZERO))
 	return true
 
 func _top() -> Control: return game.menus.root if game.menus and game.menus.visible else battle.hud.root
 func _together(a: Control, b: Control) -> bool:
-	if _top() == battle.hud.root: return battle.hud._in_cards(a) and battle.hud._in_cards(b)
+	if _top() == battle.hud.root: return battle.hud._group(a) != "" and battle.hud._group(a) == battle.hud._group(b)
 	return a.get_meta("group", "") != "" and a.get_meta("group") == b.get_meta("group", "")
 
 ## Tab until the keyboard is there; inside the cards of a list the arrows.
@@ -288,7 +311,8 @@ func _reach(c: Control) -> bool:
 		if not is_instance_valid(c): return false
 		if now and _together(now, c):
 			var way := c.get_global_rect().get_center() - now.get_global_rect().get_center()
-			if absf(way.y) > 24: await key(KEY_DOWN if way.y > 0 else KEY_UP)
+			if now.get_meta("group") == "site map": await key(KEY_RIGHT)
+			elif absf(way.y) > 24: await key(KEY_DOWN if way.y > 0 else KEY_UP)
 			else: await key(KEY_RIGHT if way.x > 0 else KEY_LEFT)
 		else: await key(KEY_TAB)
 	return false
@@ -340,6 +364,17 @@ func _once(what: String) -> bool:
 	_done[what] = true
 	return true
 
+## The card beside the mouse belongs to somebody who is on the map now, never to a fight that is over.
+func _check_card() -> void:
+	var c := battle.hud.card
+	if _old_card or not c.is_visible_in_tree() or is_instance_valid(c.on) and battle.figures.get(c.on.id) == c.on: return
+	_old_card = true
+	_fault("a card is shown for nobody on the map")
+
+func _check_hope() -> void:
+	if _hope and battle.state.state_revision == _hope.revision and _refused.size() == _hope.refused: _fault("without effect: " + _hope.what)
+	_hope = {}
+
 static func _apart(a: Dictionary, b: Dictionary) -> int: return maxi(absi(int(a.x - b.x)), absi(int(a.y - b.y)))
 
 func _next() -> void:
@@ -363,8 +398,7 @@ func _next() -> void:
 			for i in n: if d.options[i].id != "skip" and await press("Option_%d" % i): return
 		await press("Option_%d" % (n - 1))
 		return
-	if _hope and s.state_revision == _hope.revision and _refused.size() == _hope.refused: _fault("without effect: " + _hope.what)
-	_hope = {}
+	_check_hope()
 	if _demo:
 		await _show(s)
 		return
@@ -379,15 +413,23 @@ func _next() -> void:
 		await press("NewFight")
 		_placed = false
 		return
+	if story: story.fight(s)
 	if battle.hud.questions.open(): return
+	if story and s.get("accept_defeat"):
+		await story.defeat()
+		return
 	if battle._skip_at > 0: return      # an unconscious hero: the turn ends by itself
+	if story: await shot("fight_" + (s.world.location_id as String).trim_prefix("loc."), .4)
+	if story and story.loses:
+		if not await press("EndTurn"): await get_tree().create_timer(.1).timeout
+		return
 	var turn := "%d %s" % [s.round_number, s.active_unit_id]
 	if turn != _turn:
 		_turn = turn
 		_done.clear()
 		print("round %d, %s" % [s.round_number, s.active_unit_id])
 		for u: Dictionary in s.units: if u.id == s.active_unit_id: _been[_spot(u.position)] = _been.get(_spot(u.position), 0) + 1
-	var foes: Array = s.units.filter(func(u: Dictionary) -> bool: return u.controller == "ai" and u.hp > 0)
+	var foes: Array = s.units.filter(func(u: Dictionary) -> bool: return u.controller == "ai" and u.hp > 0 and not (story and ((u.id as String).begins_with("bystander-") or (u.id as String).begins_with("lantern-"))))      # nobody hits the prisoners they came for
 	var me := {}
 	for u: Dictionary in s.units: if u.id == s.selected_unit_id: me = u
 	if me.is_empty():
@@ -397,7 +439,7 @@ func _next() -> void:
 			return
 		await press("EndTurn")
 		return
-	if game.menus and not _been_back and s.round_number >= 2:
+	if game.menus and not _been_back and not story and s.round_number >= 2:
 		_been_back = true
 		await _expect_menu()
 		return
@@ -409,7 +451,16 @@ func _next() -> void:
 	if me.hp > 0:
 		shot("turn_of_hero", .05)
 		var aims: Array = s.attackable_unit_ids
-		if s.get("armed_action_id") == null:
+		var fallen: Array = s.units.filter(func(u: Dictionary) -> bool: return u.controller == "player" and u.hp <= 0 and not Clicks.list(u, "effects").any(func(e: Dictionary) -> bool: return e.label == "Dead"))
+		if s.get("armed_action_id") in HEALS:
+			for u: Dictionary in fallen: if aims.any(func(a: Dictionary) -> bool: return a.unit_id == u.id) and _once("help " + u.id):
+				print("  helps ", u.name)
+				if await tile(int(u.position.x), int(u.position.y)): return
+			if await press("Confirm"): return
+		elif s.get("armed_action_id") == null:
+			if story and fallen:
+				for h: String in HEALS: if s.combat_actions.any(func(a: Dictionary) -> bool: return a.id == h and a.enabled) and _once("arm " + h):
+					if await _use(s, h): return
 			if me.hp <= me.hp_max / 2.0 and s.combat_actions.any(func(a: Dictionary) -> bool: return a.id == "second_wind" and a.enabled) and _once("second_wind"):
 				if await _use(s, "second_wind"): return
 			for spell: String in ["fire_bolt", "sacred_flame", "guiding_bolt"]:

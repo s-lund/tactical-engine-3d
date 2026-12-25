@@ -56,6 +56,44 @@ def test_authored_healing_recovers_only_zero_hp_unconsciousness(magical_sleep):
         assert recovered.death_successes == 0
 
 
+def test_chapel_healing_leaves_the_dead_at_zero_hit_points():
+    # Rules Glossary -> Dead: a dead creature has no Hit Points and can't regain
+    # them unless it is first revived by magic, rules/SRD_CC_v5.2.pdf; NOTICE.
+    # Healed dead heroes counted as standing, so the next lost fight never ended.
+    from adventure.loader import load_hollowbeck
+    from srd.dying import mark_zero_hp
+    ir = load_hollowbeck()
+    world = WorldSession(ir=ir)
+    world.location_id = 'loc.chapel'
+    dead, dying, hurt, *_ = world._resource_units().values()
+    for unit, hp in ((dead, 0), (dying, 0), (hurt, 1)):
+        unit.hp = hp
+        world.party_hp[unit.id] = (hp, unit.hp_max)
+    mark_zero_hp(dead)
+    dead.dead = True
+    mark_zero_hp(dying)
+
+    world.do('service:svc.healing')
+
+    for session in (world, WorldSession(ir=ir, snapshot=world.snapshot())):
+        party = session._resource_units()
+        assert party[dead.id].dead and party[dead.id].hp == 0
+        assert session.party_hp[dead.id] == (0, dead.hp_max)
+        for unit in (dying, hurt):
+            assert not party[unit.id].dead
+            assert party[unit.id].hp == unit.hp_max
+            assert 'downed' not in party[unit.id].conditions
+
+    world._start_combat(world.ir.encounter('encounter.adit'))
+    fighting = world.game.units
+    assert fighting[dead.id].dead and fighting[dead.id].hp == 0
+    for unit in fighting.values():
+        if unit.controller == 'player' and unit.id != dead.id:
+            unit.hp = 0
+            mark_zero_hp(unit)
+    assert world.can_accept_defeat()
+
+
 def test_dropped_weapon_keeps_retrieval_requirement_without_old_arena_tile():
     from adventure.resources import arena_copy, durable_copy
     from models import Vec2

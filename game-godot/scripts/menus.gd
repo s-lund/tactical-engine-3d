@@ -1,13 +1,14 @@
 class_name Menus extends CanvasLayer
 ## Everything before and between the fights: credits, main menu, choice of adventure, party, saved parties, saved games, and around the creator of heroes (creator.gd).
 ## Texts and order as in StartupCredits.tsx, MainMenu.tsx, ScenarioSelect.tsx, PartySelect.tsx, SavedParties.tsx, LoadGame.tsx and FrameShell.tsx; how one screen leads to the next, and what is kept of a half finished party and hero, as in app/page.tsx and app/hooks/useSessionRestoration.ts.
-## Only the sandbox can be started so far.  Adventures, saved parties and games are listed and say so (steps 6 and 7).
+## The Blackmarsh campaign cannot be played yet; it and its saved games are listed and say so (step 7).
 signal entered      ## the state in link is the game to show now
 signal began(heroes: Array)      ## a fight with these heroes, before it is shown
 signal server_wanted      ## the rules server could not start; once more
 
 const NOTICE := "This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."      ## word for word the first paragraph of NOTICE; tests/same_heroes.mjs compares it
-const LATER := "Adventures cannot be started in this version yet."
+const READY := ["sandbox", "drowned_mill", "hollowbeck"]      ## what this version can play
+const LATER := "This adventure cannot be played in this version yet."
 const MOST := 4      ## heroes in a party
 const WIDE := 860.0
 const RED := Color("#F3B6A6")
@@ -48,6 +49,8 @@ var _next := ""      ## the screen after the credits
 var _round := 0
 var _open := {}      ## what is unfolded: id -> true
 var _names := {}      ## id of a party -> the new name that is being typed
+var _next_for := {}      ## id of a party -> the adventure chosen for it
+var _created := {}      ## a new party whose adventure could not be started: it is not created once more
 
 func _init(link_: Link) -> void:
 	link = link_
@@ -118,6 +121,8 @@ func fail(text: String, again := Callable()) -> void:
 
 func open() -> void:      ## from the fight back to the menu
 	visible = true
+	loaded = false      # what the party has now is not in the old list
+	parties = []
 	go("menu")
 	refresh()
 
@@ -172,13 +177,18 @@ func refresh() -> void:
 		loaded = true
 		party_ids = party_ids.filter(func(id: String) -> bool: return heroes.any(func(h: Dictionary) -> bool: return h.id == id))
 		Roster.learn(heroes)
+		for p: Dictionary in parties: for h: Dictionary in p.members: Roster.add(h)      # a party keeps its own copies, also of heroes who are not in the list any more
 		for id: String in party_ids + _fighting(): Roster.prepare(id)
 	draw()
 
-func _fighting() -> Array: return link.state.get("units", []).map(func(u: Dictionary) -> String: return u.id)
+## Whoever may stand on the map: the units, and between two fights the party.
+func _fighting() -> Array: return (Clicks.list(link.state, "units") + Clicks.list(link.state, "party")).map(func(u: Dictionary) -> String: return u.id)
 
 ## The heroes get their figures; only the first time does that take long enough to be told.
 func _dress() -> void:
+	if link.state.get("saved_party_id"):
+		var a := await link.ask(HTTPClient.METHOD_GET, "/parties/" + link.state.saved_party_id)
+		if a.ok: for h: Dictionary in a.data.members: Roster.add(h)
 	for id: String in _fighting(): Roster.prepare(id)
 	var from := Time.get_ticks_msec()
 	while Roster.busy():
@@ -226,13 +236,44 @@ func start_party() -> void:
 			return "", start_party)
 		return
 	_do(func() -> String:
-		var a := await link.ask(HTTPClient.METHOD_POST, "/parties", {name = party_name, character_ids = party_ids})
-		if not a.ok: return a.error
+		if _created.is_empty():
+			var a := await link.ask(HTTPClient.METHOD_POST, "/parties", {name = party_name, character_ids = party_ids})
+			if not a.ok: return a.error
+			_created = a.data
+		if scenario:
+			var why := await _departs(_created, scenario)
+			if why: return why
+			_created = {}
+			return ""
+		_created = {}
 		party_ids = []
 		party_name = ""
 		go("parties")
 		await refresh()
 		return "", start_party)
+
+func _departs(p: Dictionary, to: String) -> String: return await _enters("/parties/%s/adventures" % p.id, {scenario_id = to, revision = p.revision}, "Could not start adventure")
+
+func _enters(path: String, body: Variant, otherwise: String) -> String:
+	var why := await link.enter(path, body, otherwise)
+	if why: return why
+	await _dress()
+	began.emit([])
+	entered.emit()
+	return ""
+
+## The next adventure of a saved party.
+func depart(p: Dictionary, to: String) -> void:
+	_do(func() -> String:
+		var why := await _departs(p, to)
+		if why: await refresh()      # what is listed may be out of date
+		return why, func() -> void: depart(HeroDraft.by_id(parties, p.id) if HeroDraft.by_id(parties, p.id) else p, to))
+
+## A saved game: one from before there were saved parties becomes an independent party.
+func load_save(id: String) -> void:
+	_do(func() -> String:
+		var s := HeroDraft.by_id(saves, id)
+		return await _enters("/saves/%s/%s" % [id, "import-party" if s and not s.get("party_id") else "load"], null, "Could not load save"), load_save.bind(id))
 
 func rename(p: Dictionary, to: String) -> void:
 	_do(func() -> String:
@@ -252,6 +293,7 @@ func created(h: Dictionary) -> void:
 	go(create_return)
 
 func turn_hero(id: String) -> void:
+	_created = {}
 	if id in party_ids: party_ids.erase(id)
 	elif party_ids.size() < MOST:
 		party_ids.append(id)
@@ -263,6 +305,7 @@ func _new_party(for_: Variant) -> void:
 	scenario = for_
 	party_ids = []
 	party_name = ""
+	_created = {}
 	go("party")
 
 # ---------------------------------------------------------------- drawing
@@ -287,7 +330,7 @@ func draw() -> void:
 	var same := now == _shown
 	if not busy: _shown = now
 	if not is_inside_tree() or not visible: return
-	if same: for s: ScrollContainer in _middle.find_children("*", "ScrollContainer", true, false): if down.get(s.name): _scroll_back(s, down[s.name])
+	if same: for s: ScrollContainer in _middle.find_children("*", "ScrollContainer", true, false): if down.get(s.name): Ui.scroll_back(s, down[s.name])
 	_look_after(null if same else _home())
 	var again: Control = root.find_child(where, true, false) if same and where else null
 	if again == null or not again.is_visible_in_tree() or again is BaseButton and again.disabled or again.focus_mode == Control.FOCUS_NONE: again = _home()
@@ -308,12 +351,6 @@ func _look_after(c: Control) -> void:
 		up = up.get_parent()
 
 func _draw_create() -> void: creator.draw()
-
-## Lists keep their place when they are drawn anew.  Containers find their size a little later, but still before the next picture.
-func _scroll_back(s: ScrollContainer, y: int, tries := 60) -> void:
-	if not is_instance_valid(s): return
-	s.scroll_vertical = y
-	if s.scroll_vertical != y and tries > 0: _scroll_back.call_deferred(s, y, tries - 1)
 
 ## A sheet as in FrameShell.tsx: title, way back, what went wrong, the content, and what stays below while it scrolls.  high: 0 = as high as the content.
 func sheet(title: String, back := Callable(), wide := WIDE, high := 0.0, below: Control = null) -> VBoxContainer:
@@ -456,25 +493,26 @@ func _draw_menu() -> void:
 		create_return = "menu"
 		go("create"), false, not ready_)
 	add.call("Start a new game", "NewGame", go.bind("scenario"), not goes_on, not ready_)
-	add.call("Quit", "Quit", func() -> void: get_tree().quit(), false, false, "The current fight will not be kept." if goes_on else "")
+	add.call("Quit", "Quit", func() -> void: get_tree().quit(), false, false, "" if not goes_on or link.state.get("mode") == "explore" else "The current fight will not be kept.")
 
 func _draw_scenario() -> void:
 	var v := sheet("Start a new game", go.bind("menu"))
 	if not loaded and error == "": v.add_child(_quiet("Loading…"))
 	for s: Dictionary in scenarios:
-		var here: bool = s.id == "sandbox"
+		var here: bool = s.id in READY
 		var e := Entry.new("Scenario_" + s.id, WIDE, _new_party.bind(s.id), false, busy or not here or not s.playable)
 		v.add_child(e.head(s.title, 21).say(s.summary).say("" if here else LATER, 16, Color("#E0A95C")))
 
 func _draw_party() -> void:
 	var v := sheet("Party", go.bind("scenario" if scenario else "parties"))
 	v.add_child(_quiet("Choose 1–4 heroes. Create a new character if the roster is empty."))
-	var start := _button("Start" if scenario == "sandbox" else "Save party", "StartParty", start_party, "gold")
+	var start := _button("Start" if scenario == "sandbox" else "Save party and start" if scenario else "Save party", "StartParty", start_party, "gold")
 	var may := func() -> void: start.disabled = busy or party_ids.is_empty() or scenario != "sandbox" and party_name.strip_edges() == ""
 	if scenario != "sandbox":
 		v.add_child(Ui.label("Party name", 17, Ui.SOFT))
 		v.add_child(field("PartyName", party_name, "Party name", func(t: String) -> void:
 			party_name = t
+			_created = {}
 			keep()
 			may.call(), "The Wayfarers"))
 		v.add_child(_quiet("Your party keeps independent copies of these heroes. Starting coins are pooled; XP, equipment and supplies travel with this party.", WIDE, 16, Color("#B0A287")))
@@ -534,7 +572,6 @@ func _draw_parties() -> void:
 	const IN := WIDE - 40
 	var v := sheet("Saved parties", go.bind("menu"))
 	v.add_child(_quiet("Keep the same heroes and supplies across adventures. Loading an older adventure creates a separate party branch."))
-	if parties: v.add_child(_quiet(LATER, WIDE, 17, Color("#E0A95C")))
 	for p: Dictionary in parties:
 		var c := Ui.column(8)
 		var t := Ui.words(p.name, IN, 24, Ui.ACCENT)
@@ -558,7 +595,27 @@ func _draw_parties() -> void:
 		c.add_child(_quiet("Shared supplies: " + (", ".join(things) if things else "None yet"), IN))
 		if p.inventory.get("item.wand"): c.add_child(_quiet("Wand charges remaining: %d" % HeroDraft.count(p, "wand_charges"), IN, 16, Color("#B0A287")))
 		if p.adventure_history: c.add_child(_quiet("Adventures: " + " → ".join(p.adventure_history.map(func(id: String) -> String: return HeroDraft.by_id(scenarios, id).get("title", HeroDraft.words(id)))), IN, 16, Color("#B0A287")))
-		if p.get("active_save_id"): c.add_child(_button("Resume " + p.name, "Resume_" + p.id, Callable(), "", true))
+		if p.get("active_save_id"):
+			var of := HeroDraft.by_id(saves, p.active_save_id)
+			var may_go: bool = of.is_empty() or of.scenario_id in READY
+			c.add_child(_button("Resume " + p.name, "Resume_" + p.id, load_save.bind(p.active_save_id), "gold", not may_go))
+			if not may_go: c.add_child(_quiet(LATER, IN, 16, Color("#E0A95C")))
+		c.add_child(Ui.label("Next adventure for " + p.name, 17, Ui.SOFT))
+		var to := Ui.row(8, true)
+		to.custom_minimum_size.x = IN
+		for s: Dictionary in scenarios:
+			if s.kind != "adventure" or not s.playable: continue
+			var b := Ui.choice(s.title, "Next_%s_%s" % [p.id, s.id], _next_for.get(p.id) == s.id, func() -> void:
+				if _next_for.get(p.id) == s.id: _next_for.erase(p.id)
+				else: _next_for[p.id] = s.id
+				draw())
+			b.set_meta("group", "next " + p.id)
+			b.disabled = busy or not s.id in READY
+			if not s.id in READY: b.tooltip_text = LATER
+			to.add_child(b)
+		c.add_child(to)
+		c.add_child(_quiet("Carry XP, coins, gear and remaining resources. The previous adventure stays saved. Departure does not restore HP or spell slots.", IN, 16, Color("#B0A287")))
+		c.add_child(_button("Start adventure with " + p.name, "Depart_" + p.id, func() -> void: depart(p, _next_for[p.id]), "", not _next_for.get(p.id) in READY))
 		var row := Ui.row(8)
 		row.add_child(_fold("Rename party", "name " + p.id, "Rename " + p.name))
 		c.add_child(row)
@@ -583,8 +640,8 @@ func _draw_parties() -> void:
 func _draw_load() -> void:
 	var v := sheet("Load game", go.bind("menu"))
 	v.add_child(_quiet("Older adventures resume as independent party branches. Legacy saves are imported into a saved party, leaving their originals intact."))
-	v.add_child(_quiet("Saved games cannot be loaded in this version yet.", WIDE, 17, Color("#E0A95C")))
 	var amber := Color("#E0A95C")
+	if manual or expeditions: v.add_child(_quiet("The Blackmarsh campaign cannot be played in this version yet.", WIDE, 17, amber))
 	if manual: v.add_child(Ui.label("Blackmarsh manual saves", 22, Ui.ACCENT, Ui.display()))
 	for r: Dictionary in manual:
 		var e := _listed("Manual_" + r.id).head(r.name)
@@ -592,9 +649,10 @@ func _draw_load() -> void:
 	if expeditions: v.add_child(Ui.label("Blackmarsh expeditions", 22, Ui.ACCENT, Ui.display()))
 	for r: Dictionary in expeditions: v.add_child(_listed("Expedition_" + r.id).head(r.party_name if r.get("party_name") else "Blackmarsh expedition").say(", ".join(HeroDraft.list(r, "hero_names"))).say(r.unavailable_reason if r.get("unavailable_reason") else "Combat was interrupted." if r.get("interrupted_combat") else "", 16, amber))
 	for s: Dictionary in saves:
-		var e := _listed("Save_" + s.id)
+		var may_go: bool = not s.get("unavailable_reason") and s.scenario_id in READY
+		var e := Entry.new("Save_" + s.id, WIDE, load_save.bind(s.id), false, busy) if may_go else _listed("Save_" + s.id)
 		if s.get("unavailable_reason"): e.head("Unavailable save: " + s.title).say(s.unavailable_reason, 17, amber).say("Restore a known-good backup, or use the engine version that created this save.", 16)
-		else: e.head(s.title).say(s.party_name if s.get("party_name") else "", 17, amber).say(" · ".join([s.scenario_title] + ([", ".join(s.party_names)] if s.party_names else []) + ([_when(s.updated_at)] if s.get("updated_at") else [])), 16)
+		else: e.head(s.title).say(s.party_name if s.get("party_name") else "", 17, amber).say(" · ".join([s.scenario_title] + ([", ".join(s.party_names)] if s.party_names else []) + ([_when(s.updated_at)] if s.get("updated_at") else [])), 16).say("" if may_go else LATER, 16, amber)
 		v.add_child(e)
 	if saves.is_empty() and manual.is_empty() and expeditions.is_empty(): v.add_child(_quiet("No saved games."))
 

@@ -36,6 +36,7 @@ func _ready() -> void:
 	battle.wish.connect(send)
 	battle.hud.again.connect(begin)
 	battle.hud.menu.connect(_to_menu)
+	battle.hud.save.connect(_save)
 	link.fresh.connect(battle.forget)
 	link.changed.connect(func(s: Dictionary) -> void:
 		if menus and menus.visible: return      # shown when the menus close
@@ -69,7 +70,7 @@ func _ready() -> void:
 		else:
 			await Roster.ask(link)
 			begin())
-	host.died.connect(func() -> void: _lost("The rules server stopped. It is being started again" + ("; this fight is lost." if battle.visible or link.state.get("scenario_id") else ".")))
+	host.died.connect(func() -> void: _lost("The rules server stopped. It is being started again" + (". Load the adventure to go on." if link.state.get("world") is Dictionary else "; this fight is lost." if battle.visible or link.state.get("scenario_id") else ".")))
 	host.failed.connect(func(why: String) -> void:
 		if menus: _lost(why, true)
 		else: say(why)
@@ -116,8 +117,22 @@ func _to_menu() -> void:
 func _enter() -> void:
 	menus.close()
 	_fight(true)
+	battle.hud.story.saved = link.state.party_notice if link.state.get("party_notice") else ""
 	battle.show_state(link.state)
-	battle.hud.map.grab_focus(true)
+	(battle.hud.story.home() if battle.telling else battle.hud.map).grab_focus(not battle.hud.by_keyboard)
+
+## Writes the adventure down by hand; after every step the server does so by itself.
+func _save() -> void:
+	var story := battle.hud.story
+	if battle.acting or story.saving: return
+	var tell := func(saves: bool, text: String) -> void:
+		story.saving = saves
+		story.saved = text
+		if battle.state: battle.hud.show_state(battle.state)
+	tell.call(true, story.saved)
+	var a := await link.ask(HTTPClient.METHOD_POST, "/saves")
+	tell.call(false, "Saved." if a.ok else "")
+	if not a.ok: battle.hud.say(a.error if a.error else "Could not save")
 
 func _lost(why: String, final := false) -> void:
 	if menus == null:
@@ -147,6 +162,7 @@ func send(action: Dictionary, playback: Dictionary) -> void:
 	var good := await link.act(action, playback)
 	_sent -= 1
 	if good: _tries = 0
+	if good and action.type == "level_up": battle.hud.levelled(action)
 	if good or link.state.is_empty(): return
 	var still := Link.playback_of(link.state)
 	if confirm and still and still.id == playback.id and _tries < 5:      # the confirmation did not arrive, and the server is still waiting for it

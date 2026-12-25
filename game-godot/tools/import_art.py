@@ -6,17 +6,20 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); GAME = os.path.dirname(HERE); PROJECT = os.path.dirname(GAME); J = os.path.join; OUT = J(GAME, "art"); PUBLIC = J(PROJECT, "map-visualizer", "public")
 FLAT = '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode={mode}\ncompress/lossy_quality=0.9\nmipmaps/generate=true\nprocess/fix_alpha_border=true\ndetect_3d/compress_to=0\n'
 
+# The pictures of the story: places, people, items and pages to read, and how wide they are kept.
+STORY = {"LOCATION_ART": ("places", None), "NPC_PORTRAITS": ("people", 384), "ITEM_ICONS": ("items", 128), "DOCUMENT_PAGES": ("pages", None)}
+
 
 def new(src, dst):
     return not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst)
 
-def picture(src, dst, mode=1, size=None):
+def picture(src, dst, mode=1, size=None, quality=80):
     """mode 0: kept exactly, 1: small file, for pictures of the controls.  Without this note Godot would compress them for 3D, which shows in flat pictures."""
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     if new(src, dst):
         im = Image.open(src)
         if size and im.width > size: im = im.convert("RGBA" if "A" in im.getbands() else "RGB").resize((size, round(im.height * size / im.width)), Image.Resampling.LANCZOS)
-        im.save(dst)
+        im.save(dst, quality=quality)
     if not os.path.exists(dst + ".import"): open(dst + ".import", "w", newline="\n").write(FLAT.format(mode=mode))
 
 
@@ -119,6 +122,8 @@ if __name__ == "__main__":
             if b["group"] == "PORTRAITS": picture(J(PROJECT, "assets", path), J(OUT, "portraits", b["id"] + ".webp"), 1, 384); n += 1
             if b["group"] == "PROJECTILES": picture(J(PROJECT, "assets", path), J(OUT, "projectiles", b["id"] + ".png"), 0); n += 1
             if b["group"] == "ABILITY_ICONS": picture(J(PROJECT, "assets", path), J(OUT, "icons", b["id"] + ".webp"), 1, 128); n += 1
+            if b["group"] in STORY: folder, size = STORY[b["group"]]; picture(J(PROJECT, "assets", path), J(OUT, folder, b["id"] + ".webp"), 1, size, 92); n += 1
+    for f in os.listdir(J(PUBLIC, "assets", "site-maps")): picture(J(PUBLIC, "assets", "site-maps", f), J(OUT, "maps", f[:-4] + ".webp"), 1, None, 92); n += 1
     for room in sorted(os.listdir(J(PROJECT, "assets", "sprites", "terrain", "ground"))): picture(J(PROJECT, "assets", "sprites", "terrain", "ground", room, room + "_tile.png"), J(OUT, "floors", room + ".png"), 0); n += 1
     picture(J(PROJECT, "assets", "sprites", "abilities", "areas", "wall_of_ice.png"), J(OUT, "areas", "wall_of_ice.png"), 0); n += 1
     blades(J(OUT, "ground", "blades.png")); traces(J(OUT, "effects")); n += 9

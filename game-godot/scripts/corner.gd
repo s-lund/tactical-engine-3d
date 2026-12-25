@@ -23,7 +23,8 @@ func _init(hud_: Hud, name_: String) -> void:
 	visible = true
 
 func show_state(s: Dictionary) -> void:
-	_tools.build([title(s)], _build_tools.bind(title(s)))
+	visible = s.get("mode") != "explore"
+	_tools.build([title(s), s.get("world") is Dictionary], _build_tools.bind(title(s), s.get("world") is Dictionary))
 	_show_volumes()
 	var u := Clicks.unit(s, battle.inspected) if battle.inspected else {}
 	var f: Figure = battle.figures.get(u.get("id", ""))
@@ -40,7 +41,7 @@ static func title(s: Dictionary) -> String:
 	if not s.get("world") is Dictionary: return "Player team sandbox"
 	return s.world.title if s.world.get("title") else "Adventure"
 
-func _build_tools(title_: String) -> void:
+func _build_tools(title_: String, told: bool) -> void:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", Ui.box(Ui.PANEL, Ui.BORDER, 9, 8))
 	var all := Ui.column(6)
@@ -66,6 +67,10 @@ func _build_tools(title_: String) -> void:
 	help.tooltip_text = "Combat help & shortcuts"
 	help.custom_minimum_size = Vector2(38, 34)
 	row.add_child(help)
+	if told:      # the way to the menu lies in the column of the story
+		_tools.add_child(p)
+		_paint_mute()
+		return
 	var gap := Control.new()
 	gap.size_flags_horizontal = SIZE_EXPAND_FILL
 	gap.mouse_filter = MOUSE_FILTER_IGNORE

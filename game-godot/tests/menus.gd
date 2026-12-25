@@ -2,7 +2,8 @@ extends Node
 ## The menus and the creator when something goes wrong, with half finished things over a restart, by keyboard alone, and with very long lists and texts.
 ##   godot --headless --path game-godot res://tests/menus.tscn                                                    only the checks, about 20 s
 ##   godot --path game-godot res://tests/menus.tscn -- --out <folder> --size 1920x1080      also a picture of every screen; look at each one
-##   ... --only look      only this part, or several with a comma: creator, look, chance, lists.  Each can run at the same time as the others
+##   ... --only look      only this part, or several with a comma: creator, look, chance, lists, saves.  Each can run at the same time as the others
+##   ... --old <copy of a data folder>      instead of all this: tries every save in it.  It is changed by that, so never give it a folder that somebody plays with
 ## Starts a rules server of its own (folder for heroes: user://menus_test, emptied before).
 var host := Host.new()
 var link := Link.new()
@@ -20,14 +21,19 @@ func _ready() -> void:
 	Ui.fit(get_window())
 	var data := ProjectSettings.globalize_path("user://menus_test%d" % OS.get_process_id())
 	var file := data + ".json"
+	if args.has("old"): data = args.old
 	add_child(host)
 	add_child(link)
 	menus = _fresh(file)
+	if args.has("old"):
+		await _old(data)
+		return
 	await _first_start(data)
-	for part: String in (args.get("only", "creator,look,chance,lists") as String).split(","): match part:
+	for part: String in (args.get("only", "creator,look,chance,lists,saves") as String).split(","): match part:
 		"creator": await _creator()
 		"look": await _look()
 		"chance": await _chance()
+		"saves": await _saves(data)
 		"lists":
 			await _heroes()
 			await _keyboard()
@@ -114,7 +120,9 @@ func _first_start(data: String) -> void:
 	await shot("parties_none")
 	await press("Back")
 	await press("NewGame")
-	check(menus.root.find_children("Scenario_*", "Button", true, false).filter(func(b: Button) -> bool: return not b.disabled).size() == 1, "only the sandbox can be started")
+	check(menus.root.find_children("Scenario_*", "Button", true, false).filter(func(b: Button) -> bool: return not b.disabled).map(func(b: Button) -> String: return b.name) == ["Scenario_sandbox", "Scenario_drowned_mill", "Scenario_hollowbeck"], "what can be started")
+	var later := menus.root.find_children("Scenario_*", "Button", true, false).filter(func(b: Button) -> bool: return b.disabled)
+	check(later.size() > 0 and later.all(func(b: Entry) -> bool: return b.says.has(Menus.LATER)), "says what cannot be started yet")
 	await shot("adventures")
 	await press("Scenario_sandbox")
 	check((find("StartParty") as Button).disabled, "no start without heroes")
@@ -316,7 +324,8 @@ func _heroes() -> void:      # one of each class, through the calls of the creat
 	if menus.creator.d.options.is_empty():      # this part alone
 		menus.go("create")
 		await quiet()
-		menus.go("party")
+	menus.go("party")
+	await quiet()
 	var i := 0
 	var before := menus.heroes.size()
 	for k: Dictionary in menus.creator.d.options.classes:
@@ -364,6 +373,186 @@ func _heroes() -> void:      # one of each class, through the calls of the creat
 	await press("SaveName_" + menus.parties[0].id)
 	check(menus.parties[0].name == "The Lantern Company", "the party has its new name")
 	await shot("parties")
+
+## A hero through the calls of the creator, without its pages.
+func hero(name_: String, species: String, klass: String) -> Dictionary:
+	if menus.creator.d.options.is_empty():
+		menus.go("create")
+		await quiet()
+		menus.go("menu")
+	var d := HeroDraft.new()
+	d.take_options(menus.creator.d.options)
+	d.choose_species(species)
+	d.choose_class(klass)
+	d.draft.name = name_
+	var a := await link.ask(HTTPClient.METHOD_GET, "/meta/spell-options?class_id=%s&divine_order=%s&primal_order=%s" % [klass, d.draft.divine_order, d.draft.primal_order])
+	d.take_spells(d.key(), a.data)
+	a = await link.ask(HTTPClient.METHOD_POST, "/characters", d.hero())
+	check(a.ok, "%s: %s" % [name_, a.error])
+	return a.data if a.ok else {}
+
+func story(id: String) -> void: check(await link.act({type = "world", action_id = id}), "in the story: " + id)
+func stored(dir: String) -> Array: return Array(DirAccess.get_files_at(dir)).filter(func(f: String) -> bool: return f.ends_with(".json"))
+func read(path: String) -> Dictionary: return JSON.parse_string(FileAccess.get_file_as_string(path))
+## What the player would find again: everything of the state but the numbers of the session.
+func scene(s: Dictionary) -> String:
+	var r := s.duplicate(true)
+	for k: String in ["session_instance", "state_revision", "party_notice", "save_id", "saved_party_id", "saved_party_name", "combat_log", "playback_epoch"]: r.erase(k)
+	if r.get("advancement"): r.advancement.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return x.unit_id < y.unit_id)      # one list for each hero, in no fixed order
+	return JSON.stringify(Link.whole(r), "", true)
+
+func _old(data: String) -> void:
+	host.ready_at.connect(func(url: String) -> void:
+		link.move_to(url)
+		menus.server_ready())
+	host.start({data = data})
+	while not menus.ready_: await get_tree().process_frame
+	menus.go("load")
+	menus.refresh()
+	await quiet()
+	await shot("old_saves")
+	var entered := [0]
+	menus.entered.connect(func() -> void: entered[0] += 1)
+	for s: Dictionary in menus.saves.duplicate():
+		var b := find("Save_" + s.id) as Entry
+		var was: int = entered[0]
+		b.pressed.emit()
+		await quiet()
+		print("%s, %s, %s: %s" % [s.title, ", ".join(s.party_names), s.updated_at, s.unavailable_reason if s.get("unavailable_reason") else "%s, %s, \"%s\"" % [link.state.world.location_name if link.state.world.get("location_name") else link.state.world.location_id, ", ".join(link.state.party.map(func(h: Dictionary) -> String: return "%s %d/%d" % [h.name, h.hp, h.hp_max])), link.state.get("party_notice")] if entered[0] > was else menus.error if menus.error else ", ".join(b.says.slice(-1))])
+	OS.kill(host.pid)
+	host.set_process(false)
+	get_tree().quit()
+
+## Leaving with a new party and with a saved one, going on, loading, a branch from an older save, saves from before there were parties, and what the server refuses.
+func _saves(data: String) -> void:
+	var entered := [0]
+	menus.entered.connect(func() -> void: entered[0] += 1)
+	menus.party_ids = []
+	for h: Array in [["Mirabel", "human", "fighter"], ["Aldric of the Three Rivers and the Broken Bridge", "elf", "cleric"]]: await hero(h[0], h[1], h[2])
+	menus.go("menu")
+	menus.refresh()
+	await quiet()
+	await press("NewGame")
+	await press("Scenario_drowned_mill")
+	for h: Dictionary in menus.heroes: await press("Hero_" + h.id)
+	check((find("StartParty") as Button).disabled and (find("StartParty") as Button).text == "Save party and start", "an adventure needs a party with a name")
+	var f := find("PartyName") as LineEdit
+	f.text = "The Wayfarers"
+	f.text_changed.emit(f.text)
+	await shot("adventure_party")
+	menus.scenario = "nowhere"      # the party is made, the adventure cannot begin
+	await press("StartParty")
+	check(menus.error != "" and entered[0] == 0 and menus.screen == "party", "says why the adventure does not begin")
+	await shot("adventure_refused")
+	menus.scenario = "drowned_mill"
+	await press("Retry")
+	check(entered[0] == 1 and link.state.mode == "explore" and link.state.world.location_id == "loc.mill_floor", "the adventure begins")
+	check(stored(data + "/parties").size() == 1, "trying again does not make the party twice")
+	check(link.state.party_notice == "Party progress and supplies carried into this adventure.", "the note of the server")
+	var ids: Array = menus.heroes.map(func(h: Dictionary) -> String: return h.id)
+	check(link.state.party.map(func(h: Dictionary) -> String: return h.id) == ids, "the heroes keep their numbers")
+
+	await story("talk:actor.wren")
+	await story("dialogue:opt.promise_escort")
+	var saved := await link.ask(HTTPClient.METHOD_POST, "/saves")
+	check(saved.ok, "saving by hand: " + saved.error)
+	var there := scene(link.state)
+	var old := read(data + "/saves/" + stored(data + "/saves")[0])
+	menus.open()
+	await quiet()
+	check(says("Continue current adventure") or find("Continue") != null, "the menu goes on with it")
+	check(not says("The current fight will not be kept."), "an adventure is not lost by leaving")
+	await shot("menu_with_adventure")
+	await press("Continue")
+	check(entered[0] == 2 and scene(link.state) == there, "going on from the menu")
+
+	# the program is closed and opened again: only what is on the disk is left
+	OS.kill(host.pid)
+	link.state = {}
+	menus.open()
+	while menus.ready_: await get_tree().process_frame
+	while not menus.ready_: await get_tree().process_frame
+	await quiet()
+	check(find("Continue") == null and not (find("Load") as Button).disabled, "after a new start it is loaded")
+	for id: String in ids: check((await link.ask(HTTPClient.METHOD_DELETE, "/characters/" + id)).ok, "a hero is deleted from the list")
+	menus.refresh()
+	await quiet()
+	check(menus.heroes.is_empty() and Roster.has({id = ids[0], kind = menus.parties[0].members[0].kind}), "a hero who is only in the party any more keeps their body")
+	await press("Parties")
+	await shot("parties_resume")
+	await press("Resume_" + menus.parties[0].id)
+	check(entered[0] == 3 and scene(link.state) == there, "a saved party goes on exactly there")
+	check(link.state.get("party_notice") == null, "without a note, because nothing was branched")
+	check(Roster.has(link.state.party[0]), "and the hero has their body in the adventure")
+
+	# further on, then the older save: a branch of its own
+	await story("travel:loc.loft")
+	var text := Link.new_id()
+	var older := FileAccess.open("%s/saves/%s.json" % [data, text], FileAccess.WRITE)
+	older.store_string(JSON.stringify(Link.whole(old.merged({id = text}, true))))
+	older.close()
+	check(menus.parties.size() == 1, "a party is listed")
+	menus.open()
+	menus.go("parties")
+	check(says("Loading…") and menus.parties.is_empty(), "coming back from a game, no party is shown as it was before")
+	menus.go("menu")
+	await quiet()
+	await press("Load")
+	await shot("load_adventures")
+	await press("Save_" + text)
+	check(entered[0] == 4 and "separate party branch" in str(link.state.get("party_notice")) and stored(data + "/parties").size() == 2, "an older save goes on as a party of its own: %s" % link.state.get("party_notice"))
+	check(scene(link.state) == there, "where it was saved")
+
+	# a save from before there were saved parties
+	var was := await hero("Old Tom", "dwarf", "ranger")
+	var a := await link.ask(HTTPClient.METHOD_POST, "/parties", {name = "For the save", character_ids = [was.id]})
+	a = await link.ask(HTTPClient.METHOD_POST, "/parties/%s/adventures" % a.data.id, {scenario_id = "drowned_mill", revision = a.data.revision})
+	link.take(a.data)
+	for n: String in stored(data + "/saves"):
+		var s := read(data + "/saves/" + n)
+		if s.party_ids != [was.id]: continue
+		for k: String in ["party_id", "party_snapshot"]: s.erase(k)
+		s.id = Link.new_id()
+		s.title = "The Drowned Mill of Ashgate"
+		var o := FileAccess.open("%s/saves/%s.json" % [data, s.id], FileAccess.WRITE)
+		o.store_string(JSON.stringify(Link.whole(s)))
+		o.close()
+		text = s.id
+	menus.open()
+	await quiet()
+	var parties_ := stored(data + "/parties").size()
+	var kept := FileAccess.get_file_as_string("%s/saves/%s.json" % [data, text])
+	await press("Load")
+	await shot("load_old")
+	await press("Save_" + text)
+	check(entered[0] == 5 and "Imported as an independent party" in str(link.state.get("party_notice")), "an old save is imported: %s" % link.state.get("party_notice"))
+	check(stored(data + "/parties").size() == parties_ + 1 and FileAccess.get_file_as_string("%s/saves/%s.json" % [data, text]) == kept, "and stays as it was")
+
+	# the next adventure of a saved party
+	menus.open()
+	await quiet()
+	await press("Parties")
+	var p: Dictionary = menus.parties[0]
+	check((find("Depart_" + p.id) as Button).disabled, "an adventure has to be chosen first")
+	for n: Button in menus.root.find_children("Next_%s_*" % p.id, "Button", true, false): check(n.disabled != (n.name in [StringName("Next_%s_drowned_mill" % p.id), StringName("Next_%s_hollowbeck" % p.id)]), "both adventures can be chosen, nothing else yet: " + n.name)
+	await press("Next_%s_drowned_mill" % p.id)
+	await shot("parties_next")
+	await press("Depart_" + p.id)
+	check(entered[0] == 6 and link.state.saved_party_id == p.id and link.state.world.location_id == "loc.mill_floor", "a saved party leaves for an adventure")
+
+	# in a fight nothing is loaded
+	await story("travel:loc.grain_store")
+	check(link.state.mode == "combat", "a fight")
+	menus.open()
+	await quiet()
+	await press("Load")
+	await press("Save_" + text)
+	check(entered[0] == 6 and "Finish combat" in menus.error, "in a fight nothing is loaded: " + menus.error)
+	await shot("load_refused")
+	await press("Back")
+	check(says("The current fight will not be kept."), "says that a fight is not kept")
+	await press("Continue")
+	check(entered[0] == 7 and link.state.mode == "combat", "back in the fight")
 
 func _keyboard() -> void:
 	menus.go("menu")

@@ -124,7 +124,7 @@ func sees(t: Vector2i) -> bool: return not _fog or (t.x >= 0 and t.y >= 0 and t.
 func _show_sight() -> void: Stage.sight(Image.create_from_data(w, h, false, Image.FORMAT_RG8, _have), _fog, land.level)
 func forget() -> void: _have.clear()
 func step(dt: float) -> void:
-	if _have == _want: return
+	if _have.is_empty() or _have == _want: return
 	var n := maxi(1, roundi(dt * 700))
 	for i in _have.size(): _have[i] = move_toward(_have[i], _want[i], n)
 	_show_sight()

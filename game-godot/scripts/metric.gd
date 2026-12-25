@@ -9,11 +9,14 @@ const TEENS := {ten = 10, eleven = 11, twelve = 12, thirteen = 13, fourteen = 14
 const TENS := {twenty = 20, thirty = 30, forty = 40, fifty = 50, sixty = 60, seventy = 70, eighty = 80, ninety = 90}
 ## Unit: how much it is, one, many.
 const UNITS := {"cu ft": [.027, "m³", "m³"], "cubic foot": [.027, "cubic meter", "cubic meters"], "sq ft": [.09, "m²", "m²"], "square foot": [.09, "square meter", "square meters"],
-	"ft": [.3, "m", "m"], "foot": [.3, "meter", "meters"], "yard": [.9, "meter", "meters"], "mile": [1.5, "kilometer", "kilometers"], "inch": [2.5, "centimeter", "centimeters"],
+	"ft": [.3, "m", "m"], "foot": [.3, "meter", "meters"], "yard": [.9, "meter", "meters"], "yd": [.9, "m", "m"], "mile": [1.5, "kilometer", "kilometers"], "mi": [1.5, "km", "km"], "inch": [2.5, "centimeter", "centimeters"],
 	"lb": [.5, "kg", "kg"], "pound": [.5, "kilogram", "kilograms"], "oz": [30, "g", "g"], "ounce": [30, "gram", "grams"],
-	"gallon": [4, "liter", "liters"], "quart": [1, "liter", "liters"], "pint": [.5, "liter", "liters"]}
+	"gallon": [4, "liter", "liters"], "gal": [4, "L", "L"], "quart": [1, "liter", "liters"], "pint": [.5, "liter", "liters"]}
 const MANY := {"cubic feet": "cubic foot", "square feet": "square foot", "feet": "foot", "yards": "yard", "miles": "mile", "inches": "inch", "lbs": "lb", "pounds": "pound", "ounces": "ounce",
 	"gallons": "gallon", "quarts": "quart", "pints": "pint"}
+## "in" is a unit only before what is so thick.
+const INCH := {"in": [2.5, "cm", "cm"]}
+const THICK := "in(?= of (?:metal|stone|dirt|wood|iron|lead)\\b)"
 ## After these "ft." is an abbreviation; before anything else its dot ends the sentence.
 const GOES_ON := "(?=\\s+(?-i:[a-z]|Cube|Cone|Sphere|Line|Cylinder|Emanation|Square)|[,;:)/])"
 
@@ -55,15 +58,16 @@ static func _put(text: String) -> String:
 		var number := "(?:(?<![\\w.,])(?:%s)|(?<![\\w-])%s)" % [NUMBER, words]
 		var next := "(?:%s|%s)" % [NUMBER, words]
 		_digits = RegEx.create_from_string("(?i)" + next)
-		_find = RegEx.create_from_string("(?i)(?<article>\\ban?\\s+)?(?<number>%s(?:(?:x|×|/|–|-|-by-|-to-| by | to | or | / (?=[\\d.,]+ (?:lb|cu)))%s)*)(?<gap>[ -]?)(?<unit>%s|%s)\\b(?<dot>\\.%s)?" % [number, next, _any(MANY), _any(UNITS), GOES_ON])
+		_find = RegEx.create_from_string("(?i)(?<article>\\ban?\\s+)?(?<number>%s(?:(?:x|×|/|–|-|-by-|-to-| by | to | or | / (?=[\\d.,]+ (?:lb|cu)))%s)*)(?<gap>[ -]?)(?<unit>%s|%s|%s)\\b(?<dot>\\.%s)?" % [number, next, _any(MANY), _any(UNITS), THICK, GOES_ON])
 	var r := ""
 	var from := 0
 	for m: RegExMatch in _find.search_all(text):
 		var unit := m.get_string("unit").to_lower()
 		var many := MANY.has(unit)
 		unit = MANY.get(unit, unit)
-		var by: float = UNITS[unit][0]
-		var names: Array = UNITS[unit].slice(1)
+		var is_: Array = INCH[unit] if INCH.has(unit) else UNITS[unit]
+		var by: float = is_[0]
+		var names: Array = is_.slice(1)
 		var number := m.get_string("number")
 		if unit == "mile" and number.count("/") == 1: number = str(float(number.get_slice("/", 0)) / float(number.get_slice("/", 1)))
 		var found := _digits.search_all(number)

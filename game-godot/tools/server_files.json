@@ -482,6 +482,9 @@
  "assets/sprites/portraits/cleric/cleric_portrait.png": [
   "look character_art.py"
  ],
+ "assets/sprites/portraits/dryad/dryad_portrait.png": [
+  "look character_art.py"
+ ],
  "assets/sprites/portraits/dwarf_paladin/dwarf_paladin_portrait.png": [
   "look character_art.py"
  ],
@@ -527,10 +530,22 @@
  "content/text/blackmarsh_botanical.yaml": [
   "open adventure/text_assets.py"
  ],
+ "content/text/blackmarsh_dragon_mountain_slice1.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_dragon_mountain_slice2.yaml": [
+  "open adventure/text_assets.py"
+ ],
  "content/text/blackmarsh_legacy.yaml": [
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_opening.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_ostrobard_slice1.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_ostrobard_slice2.yaml": [
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_raven.yaml": [
@@ -623,6 +638,7 @@
   "list campaign_manual_saves.py"
  ],
  "engine-backend/adventure": [
+  "list campaign_api_models.py",
   "list campaign_manual_saves.py",
   "list campaign_packages.py",
   "list game_botanical_scene_elapsed.py"
@@ -664,8 +680,20 @@
  "engine-backend/adventure/fixtures/development/blackmarsh_borders_slice2.yaml": [
   "open adventure/text_assets.py"
  ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_dragon_mountain_slice1.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_dragon_mountain_slice2.yaml": [
+  "open adventure/text_assets.py"
+ ],
  "engine-backend/adventure/fixtures/development/blackmarsh_legacy_slice1.yaml": [
   "open adventure/legacy_operations.py",
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_ostrobard_slice1.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_ostrobard_slice2.yaml": [
   "open adventure/text_assets.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_raven_slice1.yaml": [
@@ -1068,7 +1096,7 @@
  "scripts": [
   "list adventure/source_intake.py"
  ],
- "tmp/bm22-preview-8ysim6q4/campaign_arcs.sqlite3": [
+ "tmp/bm22-preview-sq8yvcbz/campaign_arcs.sqlite3": [
   "look adventure/campaign_regions.py",
   "look adventure/campaign_store.py"
  ]

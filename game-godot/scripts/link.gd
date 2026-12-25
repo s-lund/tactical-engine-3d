@@ -147,9 +147,12 @@ func begin(how := "encounter=attacking&approach=S") -> bool:
 	return good
 
 ## Begins a scenario with the player's own heroes.  Answers why it does not work, or "".
-func start(scenario: String, heroes: Array) -> String:
-	var a := await ask(HTTPClient.METHOD_POST, "/game/start", {scenario_id = scenario, party_ids = heroes})
-	if not a.ok: return a.error if a.error else "Could not start"
+func start(scenario: String, heroes: Array) -> String: return await enter("/game/start", {scenario_id = scenario, party_ids = heroes}, "Could not start")
+
+## Asks for another game than the one that is played: a scenario, the next adventure of a party, a saved game.  Answers why it does not work, or "".
+func enter(path: String, body: Variant, otherwise: String) -> String:
+	var a := await ask(HTTPClient.METHOD_POST, path, body)
+	if not a.ok: return a.error if a.error else otherwise
 	_newly = true
 	take(a.data)
 	_newly = false

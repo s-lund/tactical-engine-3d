@@ -18,7 +18,8 @@ var figures := {}      ## id -> Figure
 var state := {}
 var acting := false      ## a movement is being played, or the server is thinking
 var may_stop := false
-var outcome := ""      ## "won", "lost" or ""
+var outcome := ""      ## "won", "lost" or ""; only for fights without a story around them
+var telling := false      ## between two fights of an adventure: no map, only the story
 var stay := false      ## the player wants to look at the map after the end
 var hovered: Figure
 var way_costs := ""      ## what the way to the tile under the mouse costs
@@ -63,6 +64,8 @@ func _init() -> void:
 	add_child(hud)
 	hud.act.connect(func(a: Dictionary) -> void:
 		if a.is_empty() or acting: return
+		if a.type == "world": hud.story.saved = ""
+		if a.type == "end_turn": hud.defeat.leave()
 		sounds.chosen(a, state)
 		wish.emit(a, {}))
 	hud.turn.connect(stage.turn)
@@ -93,6 +96,11 @@ class Waiter: signal over
 # ---------------------------------------------------------------- the state of the server
 func show_state(s: Dictionary) -> void:
 	state = s
+	telling = s.get("mode") == "explore"
+	visible = not telling
+	if telling:
+		_tell(s)
+		return
 	var whose := "%s:%s" % [s.session_instance, s.get("selected_unit_id")]
 	if whose != _whose:
 		_whose = whose
@@ -147,6 +155,21 @@ func show_state(s: Dictionary) -> void:
 	if pb.get("kind") != "combat": _saves(s)
 	_paint()
 
+## The map of the last fight is cleared away, and the controls show the story.
+func _tell(s: Dictionary) -> void:
+	if _map or figures:      # figures without a map: another game was loaded; whoever stays here would keep the hit points of the fight before
+		_sweep()
+		_map = ""
+		hud.rest()
+	acting = false
+	may_stop = false
+	_skip_at = -1.0
+	inspected = ""
+	height = null
+	focus = {}
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	hud.show_state(s)
+
 func _exchange(f: Figure, u: Dictionary) -> void:      # it has turned into something else
 	f.queue_free()
 	var n := Figure.new(u, stage)
@@ -185,6 +208,10 @@ func forget() -> void:      # a new fight begins
 
 func _new_map(s: Dictionary, map: String) -> void:
 	_map = map
+	_sweep()
+	fit()
+
+func _sweep() -> void:
 	for f: Figure in figures.values(): f.queue_free()
 	figures.clear()
 	for a: Actor in _spirits.values(): a.queue_free()
@@ -207,12 +234,18 @@ func _new_map(s: Dictionary, map: String) -> void:
 	sounds.forget()
 	_held = 0.0
 	stage.target_to = Vector3.ZERO
-	fit()
 
 func fit() -> void:
 	var v := get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(1920, 1080)
 	var side: float = (state.width + state.height) / 2.0 if state else 15.0
-	stage.zoom_to = minf(v.x / (side * 2.0 + 3), v.y / (side * 1.26 + 2.5))
+	var free := v.x / (side * 2.0 + 3)
+	stage.aside = 0.0
+	if state.get("world") is Dictionary:      # between the portraits and the column of the story
+		var left := Place.LEFT
+		var right := Story.NARROW + 26
+		stage.aside = (right - left) / 2
+		free = (v.x - left - right) / (side * 2.0 + 1)
+	stage.zoom_to = minf(free, v.y / (side * 1.26 + 2.5))
 	stage.look(0)
 
 ## Everybody stands where the server says.  Small differences are walked, others are set at once.
@@ -231,6 +264,9 @@ func _struck_in(pb: Dictionary) -> bool: return pb.get("kind") == "combat"
 
 ## The server never says that a sandbox fight is over (it goes on taking turns).  So this only reads its lists: is one of our own still up, is an enemy still up in sight?
 func _judge(s: Dictionary) -> void:
+	if s.get("world") is Dictionary:      # in an adventure the story says how it ended
+		outcome = ""
+		return
 	if Link.playback_of(s): return      # while somebody acts, what was found before stays
 	var was := outcome
 	outcome = ""
@@ -435,12 +471,16 @@ func _bring_into_view(f: Figure) -> void:
 	var v := get_viewport().get_visible_rect().size
 	var p := stage.camera.unproject_position(f.position)
 	var edge := Vector2(0, 0) if Settings.calm else Vector2(.12, .2)      # with less movement only if one could not see it at all, and then at once
-	if p.x < v.x * edge.x or p.x > v.x * (1 - edge.x) or p.y < v.y * edge.y or p.y > v.y * (1 - maxf(edge.y, .12)): stage.show_place(f.position)
+	if p.x < v.x * edge.x or p.x > minf(v.x * (1 - edge.x), v.x - 2 * stage.aside - Place.LEFT if stage.aside else INF) or p.y < v.y * edge.y or p.y > v.y * (1 - maxf(edge.y, .12)): stage.show_place(f.position)
 
 # ---------------------------------------------------------------- every frame
 func _process(dt: float) -> void: step(dt * pace)
 
 func step(dt: float) -> void:
+	if telling:      # nothing moves but the picture of the place
+		sounds.step(dt)
+		hud.step(dt)
+		return
 	var real := dt
 	if _held > 0:
 		_held -= dt
@@ -515,7 +555,7 @@ func aim(at: Vector2) -> Vector2i:
 	return Vector2i(int(best.unit.position.x), int(best.unit.position.y)) if best else tile_under(at)
 
 func _point() -> void:
-	if state.is_empty(): return
+	if state.is_empty() or telling: return
 	var quiet := acting or asks()
 	var by_key := {} if quiet else Keys.seen(state, focus)
 	hover_tile = by_key.tile if by_key else Vector2i(-1, -1) if _mouse.x < 0 else aim(_mouse)
@@ -575,6 +615,7 @@ func fly_at(feet_: Variant) -> void:
 
 ## The hero comes into view if a list that opens would cover them.
 func show_hero() -> void:
+	if telling: return
 	var f: Figure = figures.get(state.get("selected_unit_id"))
 	if f and hud.over_controls(stage.camera.unproject_position(f.position)): stage.show_place(f.position)
 
@@ -597,7 +638,7 @@ func _show_tile(t: Vector2i) -> void:
 
 ## Esc: first the focus, then a walk stops, or the weapon or spell is put away.
 func escape() -> void:
-	if state.is_empty(): return
+	if state.is_empty() or telling: return
 	focus = {}
 	if acting:
 		if may_stop: stop_walk()
@@ -605,6 +646,7 @@ func escape() -> void:
 	_point()
 
 func _unhandled_input(e: InputEvent) -> void:
+	if telling: return
 	if e is InputEventMouse: _mouse = e.position
 	if e is InputEventMouseMotion and e.relative != Vector2.ZERO: focus = {}      # the mouse takes over
 	if state.is_empty(): return

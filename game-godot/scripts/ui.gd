@@ -176,6 +176,17 @@ static func words(text: String, wide: float, size := 17, colour := Color("#D9CDB
 	l.custom_minimum_size.x = wide
 	return l
 
+## A button over the whole width that unfolds what belongs to it.
+static func fold(text: String, name_: String, open: bool, press: Callable) -> Button:
+	var b := button(text, name_, press, "small")
+	b.toggle_mode = true
+	b.set_pressed_no_signal(open)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.icon = drawn("<path d='%s' fill='#C5B291'/>" % ("M5 9 L19 9 L12 17 Z" if open else "M9 5 L17 12 L9 19 Z"))
+	b.add_theme_constant_override("icon_max_width", 15)
+	b.add_theme_font_size_override("font_size", 18)
+	return b
+
 static func row(gap := 8, wrap := false) -> Container:
 	if wrap:
 		var f := HFlowContainer.new()
@@ -195,6 +206,12 @@ static func column(gap := 6) -> VBoxContainer:
 
 ## Lists roll to what gets the keyboard, but only when it is used: under the mouse a card that is half in sight would slip away between press and release, and the click be lost.
 static func follow(n: Node, on: bool) -> void: for s: ScrollContainer in n.find_children("*", "ScrollContainer", true, false): s.follow_focus = on
+
+## Lists keep their place when they are drawn anew.  Containers find their size a little later, but still before the next picture.
+static func scroll_back(s: ScrollContainer, y: int, tries := 60) -> void:
+	if not is_instance_valid(s): return
+	s.scroll_vertical = y
+	if s.scroll_vertical != y and tries > 0: scroll_back.call_deferred(s, y, tries - 1)
 
 static func clear(n: Node) -> void:
 	for c in n.get_children():

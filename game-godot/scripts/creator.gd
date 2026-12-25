@@ -395,68 +395,15 @@ func _spells(v: Container) -> void:
 	if w.is_empty():
 		_note(v, "Loading spell choices…")
 		return
-	var always := HeroDraft.list(w, "always_prepared")
-	if always: _note(v, "Always prepared in addition to your choices: %s." % ", ".join(always.map(func(x: String) -> String: return x.replace("_", " "))))
-	for o: Dictionary in HeroDraft.list(w, "always_prepared_options"): if o.get("limitation"): _note(v, "%s: %s" % [o.label, o.limitation], AMBER)
-	var lists := d.spell_lists()
-	_note(v, w.rules if lists else "This class does not select spells.", Color("#D9CDB1"))
 	var gift := d.gift()
 	var got: Dictionary = d.gift_now() if gift else {}
-	var tabs: Array = lists.map(func(l: Array) -> Array: return [l[0], "%s %d/%d" % [l[1], d.picks(l[0]).size(), l[2]]])
-	if gift: tabs.append(["gift", "%s %d/3" % [gift.label, got.cantrips.size() + int(got.level_1_spell != "")]])
-	if tabs.is_empty(): return
-	if not tabs.any(func(t: Array) -> bool: return t[0] == _list): _list = tabs[0][0]
-	var line := Ui.row(8, true)
-	line.accessibility_name = "Spell lists"
-	for t: Array in tabs:
-		var b := Ui.choice(t[1], "List_" + t[0], t[0] == _list, func() -> void:
-			_list = t[0]
-			menus.draw())
-		b.custom_minimum_size.y = 44
-		b.add_theme_font_size_override("font_size", 19)
-		b.set_meta("group", "lists")
-		line.add_child(b)
-	v.add_child(line)
-	if _list == "gift":
-		_gift(v, gift, got)
-		return
-	_note(v, "Uncheck a selected spell to replace it. Review each list before continuing.")
-	var best: Array = HeroDraft.list(w.recommended, "cantrips") + HeroDraft.list(w.recommended, "prepared")
-	if w.options.any(func(o: Dictionary) -> bool: return o.get("limitation") and o.id in best): _note(v, "This class has fewer fully supported spells than required choices. Recommendations include unfinished spells after the supported ones; their limitations are listed below.", AMBER)
-	v.add_child(_left(Ui.button("Use recommended choices", "UseRecommended", func() -> void:
-		d.use_recommended()
-		_changed(), "small")))
-	var mine: Array = lists.filter(func(l: Array) -> bool: return l[0] == _list)[0]
-	var most: int = mine[2]
-	var now := d.picks(_list)
-	var elsewhere := d.gift_spells()
-	var may: bool = _list in w.editable_fields
-	var field := _list
-	_cards(v, field, mine[1], d.spell_pool(field).map(func(o: Dictionary) -> Dictionary:
-		var on: bool = o.id in now
-		var there: bool = o.id in elsewhere
-		var outside: bool = field == "prepared" and HeroDraft.count(w, "spellbook_count") > 0 and not o.id in d.picks("spellbook")
-		return {spell = o, on = on, off = not may or outside or there and not on or not on and now.size() >= most,
-			more = ["Already chosen via Magic Initiate." if there and not on else "", "Conflicts with Magic Initiate — uncheck to replace." if there and on else "", "Add to your spellbook first." if outside else ""]}), func(id: String) -> void: d.turn_spell(field, id))
-
-## Spells side by side: what they do, what does not work yet, why one cannot be taken.
-func _cards(v: Container, group: String, title: String, all: Array, turn: Callable, ring := false) -> void:
-	var grid := GridContainer.new()
-	grid.columns = 2
-	for k: String in ["h_separation", "v_separation"]: grid.add_theme_constant_override(k, 8)
-	for c: Dictionary in all:
-		var o: Dictionary = c.spell
-		var e := Entry.new("Tick_%s_%s" % [group, o.id], (WIDE - 8) / 2, func() -> void: if not (ring and c.on):
-			turn.call(o.id)
-			_changed(), c.on, c.off)
-		e.with_box(ring).head(o.label + ("  ·  Spell level %d" % o.level if o.level > 0 else ""), 19).say(o.description, 17)
-		if o.get("limitation"): e.say("Currently unavailable in combat: " + o.limitation, 16, AMBER)
-		for m: String in c.more: e.say(m, 16, AMBER)
-		e.accessibility_name = "%s: %s" % [title, o.label]
-		e.set_meta("group", group)
-		e.set_meta("pick", o.id)
-		grid.add_child(e)
-	v.add_child(grid)
+	var tabs: Array = SpellPick.lists(w).map(func(l: Array) -> String: return l[0]) + (["gift"] if gift else [])
+	if tabs and not _list in tabs: _list = tabs[0]
+	SpellPick.draw(v, w, d.chosen_spells(), _list, WIDE, func(next: Dictionary) -> void:
+		d.patch(next)
+		_changed(), func(list: String) -> void:
+		_list = list
+		menus.draw(), d.gift_spells(), ["gift", "%s %d/3" % [gift.label, got.cantrips.size() + int(got.level_1_spell != "")], _gift.bind(v, gift, got)] if gift else [])
 
 ## The spells that come with some backgrounds.
 func _gift(v: Container, g: Dictionary, now: Dictionary) -> void:
@@ -470,9 +417,14 @@ func _gift(v: Container, g: Dictionary, now: Dictionary) -> void:
 	_one(v, "Spellcasting ability", "gift_ability", _titled(g.abilities), now.ability, func(id: String) -> void: d.change_gift({ability = id}), g.label + " spellcasting ability")
 	var card := func(o: Dictionary, on: bool, full: bool) -> Dictionary: return {spell = o, on = on, off = o.id in taken or full and not on, more = ["Already chosen in class spells."] if o.id in taken else []}
 	_title(v, "%s cantrips — %d/2" % [g.label, now.cantrips.size()])
-	_cards(v, "gift_cantrips", g.label + " cantrip", g.cantrips.map(func(o: Dictionary) -> Dictionary: return card.call(o, o.id in now.cantrips, now.cantrips.size() >= 2)), func(id: String) -> void: d.change_gift({cantrips = HeroDraft.turned(now.cantrips, id)}))
+	_gifts(v, "gift_cantrips", g.label + " cantrip", g.cantrips.map(func(o: Dictionary) -> Dictionary: return card.call(o, o.id in now.cantrips, now.cantrips.size() >= 2)), func(id: String) -> void: d.change_gift({cantrips = HeroDraft.turned(now.cantrips, id)}))
 	_title(v, "%s level-1 spell — %d/1" % [g.label, int(now.level_1_spell != "")])
-	_cards(v, "gift_level_1", g.label + " level-1 spell", g.level_1_spells.map(func(o: Dictionary) -> Dictionary: return card.call(o, o.id == now.level_1_spell, false)), func(id: String) -> void: d.change_gift({level_1_spell = id}), true)
+	_gifts(v, "gift_level_1", g.label + " level-1 spell", g.level_1_spells.map(func(o: Dictionary) -> Dictionary: return card.call(o, o.id == now.level_1_spell, false)), func(id: String) -> void: d.change_gift({level_1_spell = id}), true)
+
+func _gifts(v: Container, group: String, title: String, all: Array, turn: Callable, ring := false) -> void:
+	SpellPick.cards(v, group, title, all, WIDE, func(id: String) -> void:
+		turn.call(id)
+		_changed(), ring)
 
 ## The hero on the left and the portraits on the right roll each for themselves: there may be many portraits.
 func _confirm(v: Container) -> void:

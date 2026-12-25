@@ -46,6 +46,7 @@ func _compare(c: Dictionary) -> void:
 	battle.height = null
 	battle.focus = {}
 	battle.show_state(s)
+	battle.hud.story.visible = false      # the column of an adventure has a test of its own, same_story.mjs
 	battle.acting = false
 	_seen = ""
 	_look()
@@ -163,8 +164,8 @@ func _open_all(s: Dictionary, said: Array) -> void:
 	battle.inspected = ""
 	hud.corner.show_state(s)
 
-## Only in the browser version: choosing at a new level comes with step 6; heights are buttons here, not a list with a first line.
-const LATER := ["Character choices for ", "Optional character choices available", "Choose a height"]
+## Only in the browser version: heights are buttons here, not a list with a first line.
+const THERE := ["Choose a height"]
 ## Every text on the controls has to be somewhere in the browser version too, except those that are new here (the title is there also while the heroes are placed) or that both write on the map (numbers, death saves).
 const NEW := ["Turn:", "Attacks", "Spells", "Healing", "All", "No entries yet.", "Turn"]
 func _words(s: Dictionary, want: Dictionary) -> void:
@@ -174,7 +175,7 @@ func _words(s: Dictionary, want: Dictionary) -> void:
 		same("texts", "\"%s\"" % l.text, true, _plain(l.text) in there)
 	_open_all(s, want.said)
 	for t: String in want.said:
-		if t.length() < 2 or LATER.any(func(x: String) -> bool: return t.begins_with(x)): continue
+		if t.length() < 2 or THERE.any(func(x: String) -> bool: return t.begins_with(x)) or t == "Menu" and s.get("world"): continue      # in an adventure it is in the column of the story
 		sums["texts of the browser"] = sums.get("texts of the browser", 0) + 1
 		if _plain(t) in _seen: continue
 		bad += 1

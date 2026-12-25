@@ -7,7 +7,7 @@ import ast, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-UNIT = re.compile(r"(?i)\b(ft|feet|foot|inch|inches|miles?|lbs?|pounds?|ounces?|oz|gallons?|pints?|quarts?|yards?|acres?|leagues?|fathoms?|fahrenheit)\b")
+UNIT = re.compile(r"(?i)\b(ft|feet|foot|inch|inches|miles?|lbs?|pounds?|ounces?|oz|gallons?|gal|pints?|quarts?|yards?|yd|mi|in of (?:metal|stone|dirt|wood)|acres?|leagues?|fathoms?|fahrenheit)\b")
 
 
 def spoken(tree):

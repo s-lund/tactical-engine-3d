@@ -6,11 +6,11 @@ const ONLY_THERE := {
 	"creator": ["Indexed art", "Request custom art", "Appearance", "Character appearance", ", idle South preview", "Idle South preview.", " portrait",      # one chooses a portrait here, and custom art is left out
 		"Spell lists"],      # there also where there is no list
 	"party": ["✓ "],      # here a box that is ticked
-	"parties": ["Next adventure for ", "Choose an adventure", "The Lanis survey", "Carry XP, coins, gear and remaining resources.", "Start adventure with "],      # leaving for an adventure: step 6
+	"parties": ["Choose an adventure", "The Lanis survey", "Carry XP, coins, gear and remaining resources.", "The previous adventure stays saved."],      # adventures are buttons here, not a list to unfold; Blackmarsh comes with step 7
 }
-## What only Godot says: the way through the steps, why Next is locked, how many are chosen, what a screen reader needs, how to leave the game, and what cannot be started yet (steps 6 and 7).
+## What only Godot says: the way through the steps, why Next is locked, how many are chosen, what a screen reader needs, how to leave the game, and what cannot be started yet (step 7).
 const ONLY_HERE := ["^(Name|Species|Appearance|Class|Background|Scores|Skills|Equipment|Spells|Confirm|›|Esc)$", "^Step \\d+ of \\d+$", "^\\w+ (base|final) score \\d+$", "^(Class skills|Expertise) — \\d/\\d$",
-	"^Choose \\d (class|expertise) skills, or clear them all( for the default set)?\\.$", "^Spend all \\d+ points to continue\\.$", "^Fill every spell list to continue\\.$", "^The portrait does not change your equipped items or stats\\.$", "^Portrait$", "^Magic Initiate \\(\\w+\\) \\d/3$", "^(Quit|Try again|The current fight will not be kept\\.|(Adventures|Saved games) cannot be (started|loaded) in this version yet\\.)$", "^(Review|Rename)( party)?( (Aud|Berin Olt|Cala|The Wayfarers))?$", "^Finish Magic Initiate \\(\\w+\\) to continue\\.$"]
+	"^Choose \\d (class|expertise) skills, or clear them all( for the default set)?\\.$", "^Spend all \\d+ points to continue\\.$", "^Fill every spell list to continue\\.$", "^The portrait does not change your equipped items or stats\\.$", "^Portrait$", "^Magic Initiate \\(\\w+\\) \\d/3$", "^(Quit|Try again|The current fight will not be kept\\.|(This adventure|The Blackmarsh campaign) cannot be played in this version yet\\.)$", "^(Review|Rename)( party)?( (Aud|Berin Olt|Cala|The Wayfarers))?$", "^Finish Magic Initiate \\(\\w+\\) to continue\\.$"]
 var link := Link.new()
 var menus: Menus
 var sums := {looks = 0, choices = 0, lists = 0, texts = 0, "texts of the browser" = 0, heroes = 0, screens = 0}

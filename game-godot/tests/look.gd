@@ -1,7 +1,7 @@
 extends Node
 ## Shows states of the game without a server and saves pictures (tests/states.py writes such states):
 ##   godot --path game-godot res://tests/look.tscn -- --states <folder> --only room_,fixture_f5 --out <folder> [--time night] [--turn 1] [--zoom 90] [--at x,y] [--after 1.5] [--bare] [--moments .05,.2,.5]
-## A state may say in "_do" what is pressed before the picture: press:<name of a button>, key:<name of a key>, hover:<id>, look:<id> (right click), about:<number of a card>.
+## A state may say in "_do" what is pressed before the picture: press:<name of a button>, key:<name of a key>, hover:<id>, look:<id> (right click), about:<number of a card>, down:<how far the column of the story is scrolled>.
 ## --after: seconds that pass before the picture.  --time: another light than the one that belongs to the place (morning, dusk, night, room, rain, sea).  --bare: without the controls.  --moments: seconds after a blow of the state has landed, one picture for each.
 var battle := Battle.new()
 
@@ -74,6 +74,7 @@ func _do(what: String, which: String) -> void:
 				k.pressed = down
 				get_viewport().push_input(k, true)
 				await get_tree().process_frame
+		"down": battle.hud.story.scroll.scroll_vertical = int(which)
 		"hover": battle.point_at(battle.figures[which].middle())
 		"look": battle.choose({inspect = which})
 		"about":

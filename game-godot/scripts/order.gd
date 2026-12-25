@@ -12,7 +12,7 @@ func show_state(s: Dictionary) -> void:
 		return [e, u.get("kind"), f.hp if f else int(u.get("hp", 0)), u.get("hp_max", 0), e.unit_id == s.active_unit_id])
 	var key: Variant = null
 	if rows: key = [rows, s.round_number, s.get("initiative_ties"), roundi(hud.root.size.x)]
-	elif not s.deployment_pending and s.get("active_side"): key = s.active_side
+	elif s.get("mode") != "explore" and not s.deployment_pending and s.get("active_side"): key = s.active_side
 	build(key, func() -> void:
 		var p := PanelContainer.new()
 		p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

@@ -4,6 +4,7 @@ var hud: Hud
 var battle: Battle
 var _shows: Variant = null
 var _waits: Array[Array] = []      ## [button, may be used when nobody acts]
+var holds := false      ## lists keep their place when it is built anew
 
 ## says: what a screen reader calls it, as in the browser version.
 func _init(hud_: Hud, name_: String, says := "") -> void:
@@ -21,8 +22,11 @@ func build(shows: Variant, how: Callable) -> bool:
 	if typeof(shows) == typeof(_shows) and shows == _shows: return false
 	_shows = shows
 	_waits.clear()
+	var down := {}
+	if holds: for l: ScrollContainer in find_children("*", "ScrollContainer", true, false): down[l.name] = l.scroll_vertical
 	Ui.clear(self)
 	if shows != null: how.call()
+	for n: StringName in down: if down[n]: Ui.scroll_back.call_deferred(find_child(n, true, false), down[n])
 	return true
 
 ## A button that can only be pressed while nobody acts.  Cards stay readable and can be reached even if they cannot be used.
@@ -35,4 +39,5 @@ func busy(on: bool) -> void: for w in _waits: _let(w[0], w[1] and not on)
 
 static func _let(b: Button, usable: bool) -> void:
 	if b is Card: b.use(usable)
+	elif b is SiteMap.Mark: b.of.wait(not usable)
 	else: b.disabled = not usable

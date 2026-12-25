@@ -26,7 +26,7 @@ registerHooks({
 });
 
 // ---------------------------------------------------------------- just enough of React
-let here = null, at = 0, kept = new Map(), waiting = [], dirty = false;
+let here = null, at = 0, kept = new Map(), drawn = new Set(), waiting = [], dirty = false;
 const same = (a, b) => a && b && a.length === b.length && a.every((v, i) => Object.is(v, b[i])), slot = (make) => { const list = here, i = at++; if (!(i in list)) list[i] = make(); return list[i]; };
 const memo = (make, on) => { const c = slot(() => ({})); if (!same(c.on, on)) { c.v = make(); c.on = on; } return c.v; };
 const hooks = {
@@ -45,6 +45,7 @@ export const clean = () => { kept = new Map(); waiting = []; };
 function call(f, props, path) {
   const before = [here, at];
   if (!kept.has(path)) kept.set(path, []);
+  drawn.add(path);
   here = kept.get(path); at = 0;
   try { return f(props); } finally { [here, at] = before; }
 }
@@ -64,7 +65,9 @@ export const load = (file) => import(pathToFileURL(join(web, file)).href);
 export function settle(e) {
   for (let n = 0; n < 100; n++) {
     dirty = false;
+    drawn = new Set();
     const now = draw(e), todo = waiting;
+    for (const [path, list] of kept) if (!drawn.has(path)) { kept.delete(path); for (const c of list) c?.end?.(); }      // what is not there any more forgets everything
     waiting = [];
     for (const f of todo) f();
     if (!dirty && !waiting.length) return now;

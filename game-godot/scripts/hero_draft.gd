@@ -145,21 +145,11 @@ func bonus(ability: String) -> int:
 func final_score(ability: String) -> int: return mini(MOST, int(scores()[ability]) + bonus(ability))
 
 # ---------------------------------------------------------------- spells
-const LISTS := [["cantrips", "Cantrips", "cantrip_count"], ["spellbook", "Spellbook", "spellbook_count"], ["prepared", "Prepared spells", "prepare_count"]]      ## the other lists of SpellPicker.tsx are for later levels (step 6)
-
-## The lists this class has: [field, title, how many].
-func spell_lists() -> Array: return LISTS.map(func(l: Array) -> Array: return [l[0], l[1], count(view(), l[2])]).filter(func(l: Array) -> bool: return l[2] > 0)
-func spell_pool(field: String) -> Array:
-	var v := view()
-	return list(v, "options").filter(func(o: Dictionary) -> bool: return (o.level == 0) == (field == "cantrips") and not (field == "prepared" and o.id in list(v, "always_prepared")))
-func turn_spell(field: String, id: String) -> void:
-	var out: bool = id in picks(field)
-	patch({cantrips = picks("cantrips"), prepared = picks("prepared"), spellbook = picks("spellbook")}.merged({field: turned(picks(field), id)}, true))
-	if field == "spellbook" and out: draft.prepared = picks("prepared").filter(func(x: String) -> bool: return x != id)
-func use_recommended() -> void: patch(view().recommended.duplicate(true))
+## What is chosen so far, for SpellPick.
+func chosen_spells() -> Dictionary: return {cantrips = picks("cantrips"), prepared = picks("prepared"), spellbook = picks("spellbook")}
 func _spells_done() -> bool:
 	var v := view()
-	return v.size() > 0 and LISTS.all(func(l: Array) -> bool: return picks(l[0]).size() == count(v, l[2])) and count(v, "savant_count") == 0 and list(v, "land_options").is_empty() and list(v, "warrior_options").is_empty()
+	return v.size() > 0 and SpellPick.done(v, chosen_spells())
 
 ## The spells of a background: which list, or {} if the background gives none.
 func gift() -> Dictionary:
