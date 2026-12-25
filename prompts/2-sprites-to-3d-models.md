@@ -10,6 +10,27 @@ The game `tactical-engine-3d` becomes one Godot game that people can install, an
 
 Follow "Order of work" below. **Stop after the overview, after the trial and after every group, and show me the result.**
 
+## What the first job has already built
+
+The job "Move the game to Godot" runs in the same project at the same time. As of 25 December 2026, 11:00, its steps 1 to 3 are done: the workshop has moved in, the 23 finished models stand in the game, and a whole fight can be played. It goes on with controls, menus and story. **Read first:** `workshop-3d/MOVED.md`, `workshop-3d/WISHES.md` (what I like and have decided), `game-godot/PROGRESS.md` (where things are, how to test, known faults). They are newer than this prompt: where they differ about what exists, they are right.
+
+| What you find there | What it means for you |
+|---|---|
+| `game-godot/tools/import_models.py` | Only for the 23 finished kinds. It leaves models from others alone. You deliver yours yourself, in the form described under "Delivering" |
+| `game-godot/tools/moves.py` | Already turns standing and walking of our figures into the clips `idle` and `walk`. Use it for people, do not write it again |
+| `game-godot/scenes/compare.tscn` with `scripts/compare.gd` | The comparison of sprite and model, in all directions and poses. The pictures for the 23 are in `game-godot/pictures/compare` |
+| `game-godot/tools/kinds.py` | The heights at which the sprites of all kinds stand on the map. Those of your 57 kinds are estimates |
+| `game-godot/scripts/kinds.gd` | Finds models by their folders. A new model needs no change to the code |
+| Known faults in `PROGRESS.md` | Faults of finished models that were found in the game, such as hems that go through the ground when a figure lies. Do not mend them unasked, but avoid them in new models |
+
+**Two jobs in one folder.** Both work on the same files, so:
+
+- **Try things in a copy.** Copy `game-godot/` to a folder outside the project and test your models there. The first job tests every model it finds in `game-godot/models/`, so half-finished ones there would disturb it.
+- **Deliver only what I have approved** at a stop. Afterwards Godot has to read it in once (`godot --headless --path game-godot --import`), and only while no other Godot has that project open.
+- You write in `workshop-3d/` and in `game-godot/models/<your kind>/`, nowhere else. The first job writes in the rest of `game-godot/`. If something has to change there, for example a height in `kinds.py`, tell me at the stop, and I pass it on.
+- Commit only when I say so, and then only your own files by name, never everything at once. Do not switch branches, undo or put aside changes: they may belong to the first job. Models and workshop are left out of Git, so they exist only on this computer.
+- This text is newer than the copy in `prompts/` of the project. Replace that copy with it first.
+
 ## Before anything else: the 3D workshop moves in
 
 Our 3D bodies, gear, movements, tools and skills were made in another project, `C:\Users\big10\projects\3d-test`. **When both jobs are done, `tactical-engine-3d` needs nothing from there any more:** not for playing, not for building the game, and not for improving models or making new ones.
@@ -73,7 +94,7 @@ The full drawings lie in `source_renders` beside each sprite: up to eight views 
 | Every piece it wears and carries | Size: all sprites are drawn almost equally tall |
 | How clearly it reads from the map's camera | Views that contradict each other: the front view decides |
 
-**For every model a comparison sheet**, in `library/compare/<kind>/v1.png`: sprite and model side by side, equally tall, same direction, same pose, same light, once large and once at the size it has on the map. If `game-godot/` already has the comparison scene, use it. Otherwise start from `battle-map/monsters.html`, which already shows each creature beside its drawing.
+**For every model a comparison sheet**, in `library/compare/<kind>/v1.png`: sprite and model side by side, equally tall, same direction, same pose, same light, once large and once at the size it has on the map. Use the comparison scene of the game, and add what it lacks, such as the figure large beside its sprite.
 
 **Beside it `notes.md`:** what the sprite still does better, part by part, the most visible point first. Be honest here. This list is where the next round begins.
 
@@ -168,13 +189,13 @@ The notes come from the front drawing only. They are a first guess, and all eigh
 ## Movements
 
 - **Every figure that fights:** standing, walking, attack, guard, hit, fall, getting up. People get attack to getting up from `attacks/` through their set of weapons. Monsters get their own, as goblins and wolf did. The sprites `attack`, `defend`, `hit` and `downed` are the model where they exist.
-- **Standing and walking** exist only as calculation in `battle-map/hero.js`, not as clips. Turn them into clips once, for all.
+- **Standing and walking** come from `game-godot/tools/moves.py`, which works them out for our figures as clips. Animals and monsters need their own, as before.
 - **Casting a spell** is missing altogether. Make one movement for a free hand and one with a staff.
 - **Ways to hold that are missing** among the 29 sets, as far as I see: one short sword, dagger or hand axe alone; trident with round shield; flail with round shield; no weapon at all; hands bound. `scimitar` already shows one weapon with an empty left hand.
 
 ## Sizes
 
-All sprites are drawn to nearly the same height, so they say nothing about size. Take `size` and the footprint from the server's creature files (`monsters*.py` and `creatures_*.py` in `engine-backend/srd`). A tile is 1.5 m wide. A large creature fills 2 × 2 tiles (troll, black pudding), a huge one 3 × 3 (hydra, sea serpent, crystal skeleton), the dragon turtle 4 × 4. The giant crab is only medium, 1 × 1. Write down the height you chose for each.
+All sprites are drawn to nearly the same height, so they say nothing about size. Take `size` and the footprint from the server's creature files (`monsters*.py` and `creatures_*.py` in `engine-backend/srd`). A tile is 1.5 m wide. A large creature fills 2 × 2 tiles (troll, black pudding), a huge one 3 × 3 (hydra, sea serpent, crystal skeleton), the dragon turtle 4 × 4. The giant crab is only medium, 1 × 1. Write down the height you chose for each. Where it differs from the one in `game-godot/tools/kinds.py`, tell me, because sprite and model have to be equally tall.
 
 ## Delivering
 
@@ -200,13 +221,13 @@ All sprites are drawn to nearly the same height, so they say nothing about size.
 
 `hit` says when a blow lands, `lies` from when on a fallen figure lies still, `points` where an arrow, spell or flame begins. `version` goes up with every improved model, `sprite` is the folder of its reference in `assets/sprites`, and `show` is `3d` or `sprite`. The numbers above are only an example.
 
-A model appears on the map as soon as its folder exists; until then the sprite is shown. If I find the sprite better, `show` becomes `sprite`: the model stays there for the next round, and the map shows the drawing. The job "Move the game to Godot" writes `game-godot/tools/import_models.py` for this form. Use it if it is there. If not, keep the models in the library and deliver them later. Change nothing else in `game-godot/`.
+A model appears on the map as soon as its folder exists; until then the sprite is shown. If I find the sprite better, `show` becomes `sprite`: the model stays there for the next round, and the map shows the drawing. Look at a finished one before the first delivery, for example `game-godot/models/troll/`. Its card has one more entry than shown above, `animations.walk.metres`: how far one round of the walk goes, so that feet do not slide. Yours need it too. Change nothing else in `game-godot/`.
 
 People will download the game, so size counts. Light means about 50,000 to 200,000 triangles; `battle-map/tools/figures.py` makes such copies.
 
 ## Order of work
 
-1. **Overview.** First the comparison sheets and notes for the 23 finished models. Then go through all eight views of the 57 kinds and correct the tables above. Name the pieces that several figures share, and make those first. **Stop and show me** the sheets, and the list if something important changed.
+1. **Overview.** First the comparison sheets and notes for the 23 finished models, from the pictures that exist already. Then go through all eight views of the 57 kinds and correct the tables above. Name the pieces that several figures share, and make those first. **Stop and show me** the sheets, and the list if something important changed.
 2. **Trial, one of each way:** `bandit_short_sword` (put together from pieces), `skeleton` (reshaped human), `scavenger_dog` (one object). Take them all the way, including movements and a look at them on the map. **Stop and show me.**
 3. **Group A**, those with the most existing gear first. After the bandits, cultists and Vasan warriors show me a first part.
 4. **Group B, C and D**, each with a stop at the end. Within C begin with the dogs, bear and rat.
