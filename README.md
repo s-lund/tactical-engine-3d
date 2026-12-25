@@ -199,6 +199,31 @@ saves live in `engine-backend/data/`. `ENGINE_DATA_DIR` overrides that location;
 `NEXT_PUBLIC_API_BASE` overrides the frontend's backend URL. Dedicated browser
 QA must supply both overrides and separate ports.
 
+## Godot version (being built)
+
+A second client in 3D for the same server, made with Godot 4.7.2 in `game-godot/`.
+The browser version above stays the reference until it is finished.
+
+```sh
+game-godot\start.cmd
+```
+
+It starts a rules server of its own on a free port and ends it with the window. Models
+and drawings are not in Git; these bring them back from `workshop-3d/` and `assets/`:
+
+```sh
+python game-godot/tools/import_models.py
+python game-godot/tools/import_art.py
+```
+
+A new model is a folder `game-godot/models/<kind>/` with `<kind>.glb` and `<kind>.json`.
+No folder, or `"show": "sprite"` in the card, means that the sprite is drawn.
+
+So far one whole sandbox fight can be played with the mouse. Missing: landscapes,
+weather, sounds, the rest of the controls, menus, character creator, adventures,
+campaign and the installer. [PROGRESS.md](game-godot/PROGRESS.md) has the state, the
+tests and the open points, [PARITY.md](game-godot/PARITY.md) every single component.
+
 ## Rules attribution
 
 This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.

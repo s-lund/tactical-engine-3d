@@ -1,0 +1,234 @@
+# Make 3D models from the remaining sprites
+
+Work in `C:\Users\big10\projects\tactical-engine-3d`, in its folder `workshop-3d/`: the skills, tools and the library are there, or you bring them there first (see below). **Paths in this prompt start in `workshop-3d/`**, except `assets/`, `engine-backend/`, `game-godot/` and `prompts/`, which start in the project itself. Outside `workshop-3d/` you only deliver finished models to `game-godot/models/`.
+
+## What I want
+
+The game `tactical-engine-3d` becomes one Godot game that people can install, and its battle map shows a 3D model wherever one exists. 80 kinds of figures and scenery have sprites. 23 of them are finished in 3D. Make the other 57 with the approach of our 3D workshop.
+
+**So far the sprites look better than our 3D models.** So they stay for good, as the reference for this job and for every later round of improvement. A model does not replace its sprite; it is measured against it.
+
+Follow "Order of work" below. **Stop after the overview, after the trial and after every group, and show me the result.**
+
+## Before anything else: the 3D workshop moves in
+
+Our 3D bodies, gear, movements, tools and skills were made in another project, `C:\Users\big10\projects\3d-test`. **When both jobs are done, `tactical-engine-3d` needs nothing from there any more:** not for playing, not for building the game, and not for improving models or making new ones.
+
+So the workshop moves to `workshop-3d/` in this project first. This section is the same in both prompts, and whichever job starts first does it:
+
+- `workshop-3d/MOVED.md` exists: done, go on with your job.
+- `workshop-3d/` exists without that file: the other job is still at it. Do not touch it, and tell me.
+- Neither exists: do it now, as follows. Paths in this section start in `3d-test`, and after copying in `workshop-3d/`.
+
+| What | How |
+|---|---|
+| Copy, do not move | `3d-test` stays untouched. After this step nobody reads from it again |
+| Same layout | The same folders inside `workshop-3d/` as in `3d-test`, `.claude/skills` included. The tools find each other that way. All of it is 28 GB, about 4 GB of that caches and logs. Leave out only what nobody needs, and list it. `bodies/work/*/body.npz` **is** needed |
+| Drawings | `battle-map/tools/sprites.py`, `battle-map/tools/scenery/kit.py` and `monsters/wolf/views.py` (with a copy in `library/monsters/wild_shape_wolf/source`) read the drawings of an older project, `tactical-engine`. Let them read `assets/sprites` of this one. The drawings are the same in both, all 5,965 files |
+| Names | `patterns/dnd` gets another name, and so does everything that refers to it. The name also stands in some READMEs, skills and JSON files. It is not allowed in this project |
+| My wishes | Claude's notes on what I like and what I decided lie in `C:\Users\big10\.claude\projects\C--Users-big10-projects-3d-test\memory`. A session in this project does not see them. Put what matters for further work into `workshop-3d/WISHES.md`, and read that file before you make anything |
+| These prompts | Copy both into `prompts/` of this project |
+| Git | **The repository is public.** Put `workshop-3d/` into `.gitignore` as a whole. Then propose what goes in later (code, skills and recipes have only about 6 MB) and where the large files are kept safe, and wait for my yes. Mind that `.gitignore` leaves out every folder called `out/`, so also `bodies/out`. The photos in `reference/photos` and `patterns/photos` belong to shops: never into the repository, never into the game |
+
+### What is finished is copied, never made again
+
+These exist, are finished, and are used as they are:
+
+| What | How many |
+|---|---|
+| Figures | 6 heroes, 6 monsters, 12 pieces of scenery |
+| Single pieces: clothes, armour, belts, weapons, shields, hair | 136, and 19 whole outfits fitted to all bodies |
+| Bodies and heads | 27 bodies; 3 faces with their sliders, hair and beards |
+| Holds and fight movements | for 29 sets of weapons on all bodies, and the monsters' own movements |
+| For the map | light copies of all figures and scenery, and cut sheets of their 23 sprites, in `battle-map/assets` |
+
+- **Copy the files themselves.** Do not run the tools to make them again, even where that would be possible. Some were corrected by hand afterwards, and that would be lost. After copying, compare all files with the originals by checksum, apart from those changed on purpose.
+- **Before you make anything, search** `library/catalogue.json`, `library/loadouts.json` and `bodies/out/gear.json`. New is only what is not there. If something is nearly right, take it and adapt a copy under a new name.
+- **Converting is allowed**, for example packing movements into a GLB for Godot, as long as the original stays as it is.
+- **Improving a finished asset** happens only when I say so, as a new version beside the old one.
+
+### Check the move
+
+With recorded file access: cut one sprite sheet, build one piece of gear, put together one person, build one monster, open the viewers. This only shows that the tools work, so **everything it makes goes into a temporary folder and is thrown away**; no finished file may change. Nothing may open a file in `3d-test` or in `tactical-engine`. Then write `MOVED.md`: what came along, what did not, which programs are needed (Blender 5.2 with the extension MPFB, Python with its packages, Godot 4.7.2), and how to repeat the check.
+
+## The main rule
+
+| What it is | How it is built |
+|---|---|
+| **Humanoid** | Never as one object. It is a body from `bodies/`, a head from `heads/`, and clothes, armour and weapons from the library, each a piece of its own. The enemy itself is only a recipe: which body, which head, which pieces, which colours. If a piece is missing, make that piece, not a new figure |
+| **Humanoid with a shape of its own** (skeleton, ghoul, ghost) | The human body, reshaped on the same 53 bones, as with goblins, orc and troll. Clothes and weapons are again pieces of their own |
+| **Animal or monster** | One object with its own skeleton, like the wolf |
+| **Thing** | One object without a skeleton, like boulder and sacks |
+
+Before you make anything, look for what is there. A bandit's sword is already in the library. For each new figure first list which finished pieces it uses and which are really missing, and show me that list at the stop.
+
+## The sprite is the reference
+
+The full drawings lie in `source_renders` beside each sprite: up to eight views each for standing, `attack`, `defend`, `hit` and `downed`, most of them 1024 pixels large. Only `spiritual_weapon` has none. Only read them, never change, move or delete them.
+
+| Follow the sprite in | Do not follow it in |
+|---|---|
+| Colours, contrast, light and dark, dirt and wear | Gear nobody could have worn, oversized pieces |
+| Posture, expression, what makes the figure this figure | Helmets and hoods too small for a real head |
+| Every piece it wears and carries | Size: all sprites are drawn almost equally tall |
+| How clearly it reads from the map's camera | Views that contradict each other: the front view decides |
+
+**For every model a comparison sheet**, in `library/compare/<kind>/v1.png`: sprite and model side by side, equally tall, same direction, same pose, same light, once large and once at the size it has on the map. If `game-godot/` already has the comparison scene, use it. Otherwise start from `battle-map/monsters.html`, which already shows each creature beside its drawing.
+
+**Beside it `notes.md`:** what the sprite still does better, part by part, the most visible point first. Be honest here. This list is where the next round begins.
+
+**A later round** makes `v2.png` with sprite, old model and new model, raises `version` on the card, and keeps the light GLB of the old version in the same folder. If the new one is not clearly closer to the sprite, the old one stays.
+
+**The 23 finished models** get their sheet and notes too, before the trial. Do not improve them in this job. Tell me which of them fall furthest behind their sprites, and what most of them have in common. A weakness they all share, for example in skin, cloth or light, is worth solving once for all before 57 more are made with it.
+
+## What exists
+
+| What | Where |
+|---|---|
+| Skills. If they are not offered to you, read the `SKILL.md` in their folders | `sprite-to-3d` (figures from drawings), `photos-to-assets` (single pieces), `fit-to-bodies` (one piece for other bodies), `weapon-holds` (who holds what, how) in `.claude/skills` |
+| 27 bodies | `bodies/README.md`: male, female, dwarf, each small to tall and thin to strong |
+| Heads | `heads/README.md`: 3 faces with 25 sliders, 13 hair styles, 8 beards, any colour |
+| Gear | `library/README.md` and `library/catalogue.html`; 19 outfits in `bodies/out/gear.json`, 29 sets of weapons in `library/loadouts.json` |
+| Fight movements | `attacks/README.md`: attack, guard, hit, fall and getting up for all 29 sets on all bodies |
+| Putting a person together | `character-creator/README.md`: body, head, colours, outfit and weapon as a recipe, saved as JSON and GLB |
+| Creatures | `monsters/README.md` and `sprite-to-3d/references/creatures.md`: goblins, orc, troll, wolf |
+| Things | `battle-map/README.md`, "Scenery in 3D" |
+
+Read these before the first model. They also list what went wrong before and how it was mended.
+
+**Finished:** `fighter`, `barbarian`, `cleric`, `ranger`, `mage`, `elf_rogue`, `goblin_spear`, `goblin_club_shield`, `goblin_shaman`, `orc_warrior`, `troll`, `wild_shape_wolf`, and the scenery `oak_tree`, `birch_tree`, `pine_tree`, `round_shrub`, `thorny_hedge`, `dead_scrub`, `huge_boulder`, `mossy_cobble`, `cracked_menhir`, `grain_sacks`, `hanging_lantern`. Leave them as they are.
+
+## What to make
+
+The notes come from the front drawing only. They are a first guess, and all eight views decide.
+
+### Group A: people, 30 figures
+
+| Kind | Body | Close to what exists | Probably new |
+|---|---|---|---|
+| `bandit_short_sword` | male | trousers, boots, short sword | torn leather vest over a shirt, rope belt |
+| `river_bandit` | male | as above, crossbow | nothing further |
+| `kessel` | male | as above, hand axe | pendant |
+| `cultist` | male | boots, dagger | torn brown robe with hood |
+| `cultist_fanatic` | male | boots, dagger | plain dark robe |
+| `coven_warlock` | female, old | staff | ragged hooded cape, robe, bones on belt and staff |
+| `vasan_berserker` | male, strong | almost everything of the barbarian | red tunic, fur at the belt |
+| `vasan_huscarl` | male, strong | mail, nasal helm, hand axe, round shield | mail collar, yellow and black shield, javelin on the back |
+| `wight` | male | studded jerkin, long sword | red sash, bow and quiver on the back, grey skin |
+| `zombie` | male | nothing | torn long shirt, rotting skin and face |
+| `darkheart_wraith` | male | full harness, greatsword | pointed helmet with visor, torn surcoat and cloak |
+| `autarch_elana` | female, elf | scale shirt, shoulder plates, sword | long split coat, crystal in the left hand |
+| `azure_king` | male, strong | scale shirt, plates, trident, round shield | blue skin, fins, crown |
+| `sapphire_enchantress` | female, elf | boots, belt | blue skin, robe with metal collar, crystal staff |
+| `king_suduk` | the orc's body | his axe, bracers | mail shirt, bone collar, headband |
+| `kinkaris` | the orc's body | bracers, boots | mail shirt, hooded cape, broad blade, key ring |
+| `human_male_fighter_two_handed_sword` | male | everything of the fighter, greatsword | nothing |
+| `dwarf_paladin` | dwarf | mail, shoulder plates, hammer, heater shield | surcoat in two colours, sun on the shield |
+| `human_female_cleric` | female | mail, flail, round shield | light stole |
+| `elf_mage` | male, elf | robe, belt | open blue coat, forked staff |
+| `bard` | female | trousers, high boots, pouches | beret with feather, short cape, doublet, lute on the back |
+| `monk` | male, strong | spear, shaved head | orange wrapped robe, wound cloth on arms and legs, beads |
+| `sorcerer` | male | boots, belt | coat with high collar, medallion; no weapon |
+| `woodland_druid` | smaller than all our bodies | leather jerkin, pouches | green cloak, staff with antlers, and a small body: suggest how |
+| `wren` | female, thin | nothing | torn dress, knife |
+| `npc_hessian`, `npc_ned`, `npc_sela`, `npc_tam` | two men, a girl, a man | trousers and boots for two of them | worn plain clothes, collar, bound hands: a way of standing without a weapon |
+| `miller_corpse` | male | trousers, boots | torn work clothes; only lies there |
+
+### Group B: humanoids with a shape of their own, 9 figures
+
+| Kinds | Notes |
+|---|---|
+| `skeleton`, `burial_skeleton` | One skeleton for both. One is bare with a sword, the other in a torn shroud with a rusty knife |
+| `ghoul` | Thin, bent, long arms, loincloth |
+| `specter`, `wraith`, `unseen_servant` | Ghosts in cloth, partly see-through, no feet that touch the ground |
+| `crystalline_skeleton` | Huge, with crystals; its own shape |
+| `water_elemental` | Upper body of water that ends in a whirl. Needs a moving material |
+| `awakened_tree_natural` | A tree that walks. Bark and leaves can come from the oak |
+
+### Group C: animals and monsters, 17 figures
+
+| Kinds | Notes |
+|---|---|
+| `scavenger_dog`, `scavenger_dog_lean`, `scavenger_dog_brindle` | One dog with three builds and coats, from the wolf's tools |
+| `wild_shape_black_bear`, `otherworldly_steed` | Four legs, also from the wolf's tools |
+| `wild_shape_rat`, `rat_swarm` | One rat; the swarm is many of it |
+| `giant_crab`, `reef_crab_matriarch` | One crab, the second larger and overgrown |
+| `giant_spider_natural` | Eight legs |
+| `giant_sea_serpent`, `hydra` | Perhaps shared: neck, head and scales |
+| `dragon_turtle`, `draconic_spirit`, `familiar_owl` | Each its own. The owl flies |
+| `ochre_jelly`, `black_pudding` | Shapeless. Perhaps one moving mass with two materials |
+
+### Group D: things
+
+- `spiritual_weapon`: the sprite is only a placeholder. Suggest a shape.
+- Arrow and crossbow bolt exist (`bodies/out/held`). Deliver them as `arrow` and `crossbow_bolt`.
+
+**Not part of this:** icons, portraits, pictures of places, ground surfaces, and the balls of light and fire of spells. Godot makes those itself or keeps them as pictures.
+
+## Movements
+
+- **Every figure that fights:** standing, walking, attack, guard, hit, fall, getting up. People get attack to getting up from `attacks/` through their set of weapons. Monsters get their own, as goblins and wolf did. The sprites `attack`, `defend`, `hit` and `downed` are the model where they exist.
+- **Standing and walking** exist only as calculation in `battle-map/hero.js`, not as clips. Turn them into clips once, for all.
+- **Casting a spell** is missing altogether. Make one movement for a free hand and one with a staff.
+- **Ways to hold that are missing** among the 29 sets, as far as I see: one short sword, dagger or hand axe alone; trident with round shield; flail with round shield; no weapon at all; hands bound. `scimitar` already shows one weapon with an empty left hand.
+
+## Sizes
+
+All sprites are drawn to nearly the same height, so they say nothing about size. Take `size` and the footprint from the server's creature files (`monsters*.py` and `creatures_*.py` in `engine-backend/srd`). A tile is 1.5 m wide. A large creature fills 2 × 2 tiles (troll, black pudding), a huge one 3 × 3 (hydra, sea serpent, crystal skeleton), the dragon turtle 4 × 4. The giant crab is only medium, 1 × 1. Write down the height you chose for each.
+
+## Delivering
+
+**In the workshop:** monsters go to `library/monsters/<kind>/` like the existing ones. People go to a new folder `library/people/<kind>/` with recipe, preview and finished GLB. New clothes, armour and weapons go to `library/items/` if a hero could wear them, fitted to the bodies as described in `bodies/README.md`, "New gear for bodies that are already finished". Rags that only one creature wears stay with that creature.
+
+**For the game:** `game-godot/models/<kind>/`, named exactly as in `UnitKind` in `engine-backend/models.py`:
+
+| File | Contents |
+|---|---|
+| `<kind>.glb` | Light figure in metres, y up, origin on the ground between the feet, front towards +z. Movements inside: `idle`, `walk`, `attack` (more: `attack_2`, ...), `cast`, `defend`, `hit`, `down`, `rise`. What does not exist is left out |
+| `<kind>.json` | Card, see below |
+
+```json
+{
+  "kind": "troll", "title": "Troll", "height_m": 2.53, "footprint": [2, 2], "triangles": 123630,
+  "version": 1, "source": "workshop-3d/library/monsters/troll",
+  "sprite": "enemies/troll/troll", "show": "3d",
+  "animations": {"attack": {"title": "Claws", "seconds": 2.05, "hit": [0.9]}, "down": {"seconds": 1.8, "lies": 1.5}},
+  "points": {"shoot": {"bone": "hand_r", "at": [0, 0, 0.1]}},
+  "vertex_shade": true
+}
+```
+
+`hit` says when a blow lands, `lies` from when on a fallen figure lies still, `points` where an arrow, spell or flame begins. `version` goes up with every improved model, `sprite` is the folder of its reference in `assets/sprites`, and `show` is `3d` or `sprite`. The numbers above are only an example.
+
+A model appears on the map as soon as its folder exists; until then the sprite is shown. If I find the sprite better, `show` becomes `sprite`: the model stays there for the next round, and the map shows the drawing. The job "Move the game to Godot" writes `game-godot/tools/import_models.py` for this form. Use it if it is there. If not, keep the models in the library and deliver them later. Change nothing else in `game-godot/`.
+
+People will download the game, so size counts. Light means about 50,000 to 200,000 triangles; `battle-map/tools/figures.py` makes such copies.
+
+## Order of work
+
+1. **Overview.** First the comparison sheets and notes for the 23 finished models. Then go through all eight views of the 57 kinds and correct the tables above. Name the pieces that several figures share, and make those first. **Stop and show me** the sheets, and the list if something important changed.
+2. **Trial, one of each way:** `bandit_short_sword` (put together from pieces), `skeleton` (reshaped human), `scavenger_dog` (one object). Take them all the way, including movements and a look at them on the map. **Stop and show me.**
+3. **Group A**, those with the most existing gear first. After the bandits, cultists and Vasan warriors show me a first part.
+4. **Group B, C and D**, each with a stop at the end. Within C begin with the dogs, bear and rat.
+
+## What counts as good
+
+I compare part by part, so check this before you show me something:
+
+- **Arms, hands and wrists:** strong enough, not bent wrong, fingers round the handle.
+- **Heads:** rather too small than too large. The map looks down at 39 degrees and makes heads look bigger. Measure them in the side view.
+- **In motion and close up:** clothes in a step from the side and from behind, armpits with raised arms, skin between hand and hip. For creatures run `torn()` in `battle-map/monsters.html`. Contact sheets have hidden such faults before.
+- **Real gear:** armour and clothes that could have been worn, belts at the waist, nothing oversized, even where a drawing exaggerates. For helmets and hoods the real head counts, not the drawing.
+- **Hidden hair is left out**, not squeezed under a hood or helmet.
+- **Close to the sprite:** on the comparison sheet and on the map, in the map's light. I decide for each kind whether the game shows model or sprite.
+- **Independent:** no recipe, card or tool points to a file in `3d-test` or to a fixed path on my computer. Every new model can be built again from what lies in this project. At the end repeat the check from the section on moving in.
+- **Loaded in Godot 4.7.2** once from the delivered folder, with every movement played.
+
+## Rules
+
+- The game will be given to other people. Use only what may be passed on, and write down where every picture, texture and base shape comes from.
+- Do not use "Dungeons & Dragons", "D&D" or `dnd` anywhere, also not in file names or cards.
+- Do not change finished figures, `bodies/work/*/body.npz` or holds that were corrected by hand (`handaxes` of cleric and mage; `pick_buckler` and `axe_shield` of the cleric). Other things depend on them.
+- If you learn something new, add it to the skill it belongs to, as a check rather than advice where possible.
+- Commit and push only when I say so.
+- At each stop tell me in plain words what is finished, what the sprite still does better, what differs on purpose, and what you decided without me.

@@ -74,3 +74,6 @@ mcp-skills/stone_crops/
 /mcp-skills/_shot_bandit_final.py
 /mcp-skills/_shot_downed.py
 /mcp-skills/_shot_fire_bolt.py
+
+# 3D workshop: bodies, gear, tools and skills. Local only (large, and it holds shop photos).
+/workshop-3d/

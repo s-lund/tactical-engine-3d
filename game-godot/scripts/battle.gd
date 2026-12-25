@@ -1,0 +1,419 @@
+class_name Battle extends Node3D
+## The battle map: shows the state of the server and plays the movements it asks for.  Decides nothing about the rules.
+## A walk or a blow in the state ("playback") is played once and then confirmed; until then the server waits.
+
+signal wish(action: Dictionary, playback: Dictionary)      ## a choice for the server
+signal blow_landed(info: Dictionary)      ## for tests: which number appeared when
+
+var stage := Stage.new()
+var marks := Marks.new()
+var hud: Hud
+var figures := {}      ## id -> Figure
+var state := {}
+var acting := false      ## a movement is being played, or the server is thinking
+var may_stop := false
+var outcome := ""      ## "won", "lost" or ""
+var stay := false      ## the player wants to look at the map after the end
+var hovered: Figure
+var hover_tile := Vector2i(-1, -1)
+var inspected := ""
+var pace := 1.0      ## 2 = everything twice as fast
+var played := ""      ## the last movement shown
+var settled := ""      ## the last movement confirmed
+var log_blows: Array[Dictionary] = []
+var _map := ""
+var _clock := 0.0
+var _mouse := Vector2(-1, -1)
+var _down_at := Vector2(-99, -99)
+var _bolts: Array[Bolt] = []
+var _waiting: Array[Dictionary] = []
+var _skip_at := -1.0
+var _skipped := ""
+
+func _init() -> void:
+	add_child(stage)
+	add_child(marks)
+	hud = Hud.new(self)
+	add_child(hud)
+	hud.act.connect(func(a: Dictionary) -> void: if a: wish.emit(a, {}))
+	hud.turn.connect(stage.turn)
+	hud.cancel.connect(stop_walk)
+
+static func tiles_of(u: Dictionary) -> Array:
+	var r := []
+	for y in int(u.get("footprint_h", 1)): for x in int(u.get("footprint_w", 1)): r.append({x = int(u.position.x) + x, y = int(u.position.y) + y})
+	return r
+
+## Where a unit stands whose first tile is x, y.
+func spot(u: Dictionary, x: float, y: float, feet := 0.0) -> Vector3:
+	return marks.place(x + (u.get("footprint_w", 1) - 1) / 2.0, y + (u.get("footprint_h", 1) - 1) / 2.0) + Vector3(0, feet * .3, 0)
+
+func feet(u: Dictionary) -> float:
+	var f: Variant = state.get("foot_heights_feet")
+	return float(f.get(u.id, 0)) if f is Dictionary else 0.0
+
+func wait(seconds: float) -> void:
+	if seconds <= 0: return
+	var w := Waiter.new()
+	_waiting.append({at = _clock + seconds, who = w})
+	await w.over
+class Waiter: signal over
+
+# ---------------------------------------------------------------- the state of the server
+func show_state(s: Dictionary) -> void:
+	state = s
+	var map := "%s %dx%d" % [s.session_instance, s.width, s.height]
+	if map != _map: _new_map(s, map)
+	var pb := Link.playback_of(s)
+	var here := {}
+	for u: Dictionary in s.units:
+		if u.get("concealed", false): continue
+		here[u.id] = true
+		if not figures.has(u.id):
+			var f := Figure.new(u, stage)
+			figures[u.id] = f
+			f.position = spot(u, u.position.x, u.position.y, feet(u))
+			add_child(f)
+			f.actor.update(0)
+			if f.lamp: f.lamp.position = f.actor.muzzle("flame") - f.global_position
+			continue
+		var f: Figure = figures[u.id]
+		if f.unit.kind != u.kind: _exchange(f, u)
+		f.take(u)
+	for id: String in figures.keys():
+		if not here.has(id):
+			figures[id].queue_free()
+			figures.erase(id)
+	if hovered and not figures.has(hovered.id): hovered = null
+	if not _struck_in(pb): for f: Figure in figures.values(): if not f.scenery: f.settle()
+	if pb.get("kind") != "move":
+		for f: Figure in figures.values(): _put_right(f, pb)
+	_judge(s)
+	var key := "" if pb.is_empty() else "%s:%s:%d" % [s.get("playback_epoch"), pb.kind, pb.id]
+	if key and key != played and key != settled:      # a stopped walk that is shown once more stays stopped
+		played = key
+		acting = true
+		may_stop = pb.kind == "move" and pb.get("cancellable", false)
+		if pb.kind == "move": _walk(pb, key)
+		else: _fight(pb, key)
+	elif key == "":
+		acting = false
+		may_stop = false
+	_skip_at = -1.0
+	if s.get("auto_end_turn") and key == "" and (outcome == "" or stay) and not s.get("pending_decision") and not s.get("accept_defeat"):
+		var k := "%s:%d:%s:%d" % [s.session_instance, s.round_number, s.active_unit_id, s.state_revision]
+		if k != _skipped:
+			_skipped = k
+			_skip_at = _clock + 1.2
+	_paint()
+
+func _exchange(f: Figure, u: Dictionary) -> void:      # it has turned into something else
+	f.queue_free()
+	var n := Figure.new(u, stage)
+	n.position = f.position
+	figures[u.id] = n
+	add_child(n)
+
+func forget() -> void: _map = ""      # a new fight begins
+
+func _new_map(s: Dictionary, map: String) -> void:
+	_map = map
+	for f: Figure in figures.values(): f.queue_free()
+	figures.clear()
+	for b in _bolts: if is_instance_valid(b): b.queue_free()
+	_bolts.clear()
+	for w in _waiting: w.who.over.emit.call_deferred()
+	_waiting.clear()
+	played = ""
+	settled = ""
+	outcome = ""
+	stay = false
+	hovered = null
+	marks.size(s.width, s.height)
+	stage.lay_ground(s.width, s.height, Stage.clearing)
+	stage.target_to = Vector3.ZERO
+	fit()
+
+func fit() -> void:
+	var v := get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(1920, 1080)
+	var side: float = (state.width + state.height) / 2.0 if state else 15.0
+	stage.zoom_to = minf(v.x / (side * 2.0 + 3), v.y / (side * 1.26 + 2.5))
+	stage.look(0)
+
+## Everybody stands where the server says.  Small differences are walked, others are set at once.
+func _put_right(f: Figure, pb: Dictionary) -> void:
+	if f.route: return
+	var u := f.unit
+	var at := spot(u, u.position.x, u.position.y, feet(u))
+	if pb.get("defender_id") == u.id and pb.get("defender_origin") is Dictionary: at = spot(u, pb.defender_origin.x, pb.defender_origin.y, pb.get("defender_origin_height_feet") if pb.get("defender_origin_height_feet") else 0.0)
+	var d := f.position.distance_to(at)
+	if d > .01:
+		if d < 2.4 and not f.scenery and not f.down and not state.deployment_pending: f.go([at] as Array[Vector3])
+		else: f.position = at
+	if not f.busy() and not f.route: f.turn_to = Figure.angle(u.get("facing", "S"))
+
+func _struck_in(pb: Dictionary) -> bool: return pb.get("kind") == "combat"
+
+## The server never says that a sandbox fight is over (it goes on taking turns).  So this only reads its lists: is one of our own still up, is an enemy still up in sight?
+func _judge(s: Dictionary) -> void:
+	if Link.playback_of(s): return      # while somebody acts, what was found before stays
+	var was := outcome
+	outcome = ""
+	if s.deployment_pending or not s.initiative_order: return
+	var own: Array = s.units.filter(func(u: Dictionary) -> bool: return u.controller == "player" and not u.get("bystander", false))
+	if own and own.all(func(u: Dictionary) -> bool: return u.hp <= 0): outcome = "lost"
+	else:
+		var foes: Array = s.units.filter(func(u: Dictionary) -> bool: return u.controller == "ai" and not u.get("bystander", false))
+		if foes and foes.all(func(u: Dictionary) -> bool: return u.hp <= 0): outcome = "won"
+	if outcome == "": stay = false
+	elif stay: outcome = ""
+	if outcome and outcome != was: may_stop = false
+
+func _paint() -> void:
+	marks.show_state(state, acting)
+	for f: Figure in figures.values():
+		if f.ring == null: continue
+		f.ring.visible = f.id == state.selected_unit_id or (f.id == state.active_unit_id and not state.deployment_pending)
+		f.ring.set_instance_shader_parameter("colour", Marks.RED if f.unit.controller == "ai" else Marks.GOLD)
+	hud.show_state(state)
+	_point()
+
+# ---------------------------------------------------------------- walking
+func _walk(pb: Dictionary, key: String) -> void:
+	var f: Figure = figures.get(pb.unit_id)
+	if f == null or pb.path.size() < 2:      # hidden: there is nothing to show, the server goes on at once
+		_confirm("settle_move", pb, key)
+		return
+	_bring_into_view(f)
+	var high: Variant = pb.get("altitudes_feet")
+	var way: Array[Vector3] = []
+	for i: int in pb.path.size(): way.append(spot(f.unit, pb.path[i].x, pb.path[i].y, high[i] if high else feet(f.unit)))
+	while f.busy(): await get_tree().process_frame
+	if played != key or not is_instance_valid(f): return
+	f.position = way[0]
+	for id: String in pb.get("companions", {}):
+		var c: Figure = figures.get(id)
+		if c == null: continue
+		var with: Array[Vector3] = []
+		for p: Dictionary in pb.companions[id]: with.append(spot(c.unit, p.x, p.y))
+		if with.size() > 1: c.go(with.slice(1))
+	f.speed = 4.6 * maxf(1.0, f.actor.tall / 1.9)
+	f.go(way.slice(1))
+	await f.arrived
+	if played == key: _confirm("settle_move", pb, key)
+
+## Ends the hero's own walk at the nearest tile of the way.
+func stop_walk() -> void:
+	var pb := Link.playback_of(state)
+	if pb.get("kind") != "move" or not pb.get("cancellable", false) or settled == played or played.begins_with("stopped "): return
+	var f: Figure = figures.get(pb.unit_id)
+	if f == null: return
+	var best := 0
+	for i: int in pb.path.size(): if spot(f.unit, pb.path[i].x, pb.path[i].y).distance_to(f.position) < spot(f.unit, pb.path[best].x, pb.path[best].y).distance_to(f.position): best = i
+	var stop := {x = int(pb.path[best].x), y = int(pb.path[best].y)}
+	settled = played
+	played = "stopped " + played
+	f.stop()
+	may_stop = false
+	var high: Variant = pb.get("altitudes_feet")
+	if pb.get("height_cancel_required", false) and high:
+		stop.height_feet = high[best]
+		wish.emit({type = "flight_cancel", stop = stop}, pb)
+	else: wish.emit({type = "cancel_move", stop = stop}, pb)
+
+func _confirm(what: String, pb: Dictionary, key: String) -> void:
+	if settled == key: return      # each movement is confirmed once
+	settled = key
+	wish.emit({type = what}, pb)
+
+# ---------------------------------------------------------------- blows
+func _fight(pb: Dictionary, key: String) -> void:
+	var a: Figure = figures.get(pb.attacker_id)
+	var hits: Array = pb.get("target_results", [])
+	if hits.is_empty() and figures.has(pb.defender_id):
+		hits = [{unit_id = pb.defender_id, damage = pb.damage, heal = pb.get("heal", 0), outcome = pb.outcome, critical = pb.get("critical", false), save_success = pb.get("save_success"), downed = pb.outcome == "hit" and figures[pb.defender_id].unit.hp <= 0}]
+	var first: Figure = figures.get(pb.defender_id)
+	if a: _bring_into_view(a)
+	elif first: _bring_into_view(first)
+	while (a and is_instance_valid(a) and (a.busy() or a.route)) or (first and is_instance_valid(first) and (first.route or (first.busy() and first != a))): await get_tree().process_frame
+	if played != key: return
+	if a: a.turn_to = Figure.angle(pb.attacker_facing)
+	if first and first != a and not first.down: first.turn_to = Figure.angle(pb.defender_facing)
+	await wait(.14)
+	if played != key: return
+	if pb.get("defender_origin") is Dictionary:      # pushed or pulled
+		if first:
+			first.speed = 6.0
+			first.go([spot(first.unit, first.unit.position.x, first.unit.position.y, feet(first.unit))] as Array[Vector3])
+			first.actor.walk(false)
+		await wait(.5)
+		_land(pb, hits, a, 0)
+		await wait(.6)
+		if played == key: _confirm("settle_combat", pb, key)
+		return
+	var far: bool = pb.get("delivery") == "projectile" and pb.get("projectile") is Dictionary
+	var spell: bool = pb.get("ability_id", "") != "" or not pb.get("delivery", "melee") in ["melee", "projectile"] or (far and pb.projectile.get("style", "orb") != "missile")
+	var act := {blow = 0.0, end = 0.0, blows = [0.0]}
+	if a and not a.down: act = a.actor.cast() if spell else a.actor.attack(int(pb.id))
+	var began := _clock
+	var guards := []      # whoever is missed lifts the shield in time
+	for h: Dictionary in hits:
+		var t: Figure = figures.get(h.unit_id)
+		if t and t != a and not t.down and h.get("outcome") == "miss" and h.get("damage", 0) == 0 and h.get("heal", 0) == 0: guards.append(t)
+	var fly := 0.0
+	var bolt: Bolt
+	if far and a:
+		await wait(act.blow)
+		if played != key: return
+		var goal: Vector3 = first.middle() if first else spot({}, pb.projectile.target.x, pb.projectile.target.y) + Vector3(0, 1, 0)
+		if pb.outcome == "miss": goal = goal.lerp(marks.place(pb.projectile.miss_end.x, pb.projectile.miss_end.y) + Vector3(0, .5, 0), .35)
+		bolt = Bolt.new(pb.projectile, a.actor.muzzle(), goal)
+		add_child(bolt)
+		_bolts.append(bolt)
+		fly = bolt.lasts
+	var left: float = fly if far else act.blow
+	var lead := 0.0
+	for t: Figure in guards: lead = maxf(lead, _guard_time(t))
+	lead = minf(lead, left)
+	await wait(left - lead)
+	if played != key: return
+	for t: Figure in guards: if is_instance_valid(t): t.actor.block()
+	await wait(lead)
+	if played != key: return
+	_land(pb, hits, a, _clock - began - fly)
+	var rest: float = act.end - act.blow - fly
+	await wait(clampf(rest, .45, .7))
+	if played == key: _confirm("settle_combat", pb, key)
+
+static func _guard_time(f: Figure) -> float:
+	if f.actor is Model: return (f.actor.card.animations.get("defend", {}).get("hit", [.1]) as Array)[0]
+	return .1
+
+## The blow lands: number, reaction and loss of hit points in the same moment.
+func _land(pb: Dictionary, hits: Array, a: Figure, after: float) -> void:
+	log_blows.append({id = pb.id, attacker = pb.attacker_id, after = after, card = a.actor.card.get("animations", {}).get("attack", {}).get("hit", []) if a and a.actor is Model else [], clip = a.actor.time if a else -1.0, frame = Engine.get_process_frames()})
+	for h: Dictionary in hits:
+		var t: Figure = figures.get(h.unit_id)
+		if t == null: continue
+		var at := t.global_position + Vector3(0, t.actor.tall + .15 if not t.down else 1.0, 0)
+		var own: bool = t.unit.controller == "player"
+		var crit: bool = h.get("critical", false)
+		if h.get("heal", 0) > 0: hud.numbers.say(at, "+%d" % h.heal, Ui.HEAL)
+		elif h.get("damage", 0) > 0:
+			hud.numbers.say(at, "%d%s" % [h.damage, "!" if crit else ""], Ui.ACCENT if crit else Ui.HURT if own else Color("#F3E9D2"), crit, "SAVED · HALF" if h.get("save_success") else "CRIT" if crit else "")
+			t.actor.flash(.45)
+		elif h.get("outcome") == "miss" or h.get("save_success"): hud.numbers.say(at, "SAVED" if h.get("save_success") else "MISS", Ui.MISS)
+		var was := t.down
+		t.settle()
+		if not was and not t.down and h.get("damage", 0) > 0 and t != a: t.actor.hit()
+	hud.show_state(state)
+	if hovered: hud.look_at_unit(hovered, {})
+	blow_landed.emit(log_blows[-1])
+
+func _bring_into_view(f: Figure) -> void:
+	if f == null: return
+	var v := get_viewport().get_visible_rect().size
+	var p := stage.camera.unproject_position(f.position)
+	if p.x < v.x * .12 or p.x > v.x * .88 or p.y < v.y * .2 or p.y > v.y * .78: stage.target_to = f.position
+
+# ---------------------------------------------------------------- every frame
+func _process(dt: float) -> void: step(dt * pace)
+
+func step(dt: float) -> void:
+	_clock += dt
+	stage.look(dt)
+	for f: Figure in figures.values(): f.update(dt)
+	for i in range(_bolts.size() - 1, -1, -1):
+		if is_instance_valid(_bolts[i]) and not _bolts[i].is_queued_for_deletion(): _bolts[i].step(dt, stage)
+		else: _bolts.remove_at(i)
+	for i in range(_waiting.size() - 1, -1, -1):
+		if i < _waiting.size() and _waiting[i].at <= _clock:
+			var w: Waiter = _waiting[i].who
+			_waiting.remove_at(i)
+			w.over.emit()
+	if _skip_at > 0 and _clock >= _skip_at:
+		_skip_at = -1.0
+		if not acting: wish.emit({type = "end_turn"}, {})
+	_thin(dt)
+	hud.step(dt)
+
+## What stands in front of somebody turns thin, as in the browser version and the demo.
+func _thin(dt: float) -> void:
+	var cam := stage.camera
+	var rects: Array[Rect2] = []
+	var deep: Array[float] = []
+	var toward := cam.global_basis.z
+	for f: Figure in figures.values():
+		if f.scenery: continue
+		rects.append(_patch(f.position, f.actor.tall * (.35 if f.down else .8), .5))
+		deep.append(f.position.dot(toward))
+	for s: Figure in figures.values():
+		if not s.scenery or s.actor.tall < 1.0: continue
+		var r := _patch(s.position, s.actor.tall * .92, s.actor.wide * .8)
+		var d := s.position.dot(toward)
+		var hides := false
+		for i in rects.size(): if d > deep[i] + .2 and r.intersects(rects[i]): hides = true
+		s.actor.see(move_toward(s.actor.seen, .25 if hides else 1.0, dt * 4))
+
+func _patch(p: Vector3, tall: float, wide: float) -> Rect2:
+	var a := stage.camera.unproject_position(p)
+	var b := stage.camera.unproject_position(p + Vector3(0, tall, 0))
+	var w := wide * stage.zoom
+	return Rect2(a.x - w / 2, b.y, w, a.y - b.y)
+
+# ---------------------------------------------------------------- mouse and keys
+func tile_under(at: Vector2) -> Vector2i:
+	var g := stage.under(at)
+	var t := Vector2i(roundi(g.x / Kinds.TILE + (marks.w - 1) / 2.0), roundi(g.z / Kinds.TILE + (marks.h - 1) / 2.0))
+	return t if Rect2i(0, 0, marks.w, marks.h).has_point(t) else Vector2i(-1, -1)
+
+## The tile a click means.  The ground decides, except when the mouse is on the body of somebody who can be attacked: then it is their tile.
+func aim(at: Vector2) -> Vector2i:
+	var foes := Clicks.targets(state)
+	var best: Figure
+	for f: Figure in figures.values():
+		if not foes.has(f.id): continue
+		if _patch(f.position, f.actor.tall * (.35 if f.down else 1.0), minf(1.6, f.actor.tall * .5)).has_point(at) and (best == null or f.position.dot(stage.camera.global_basis.z) > best.position.dot(stage.camera.global_basis.z)): best = f
+	return Vector2i(int(best.unit.position.x), int(best.unit.position.y)) if best else tile_under(at)
+
+func _point() -> void:
+	hover_tile = Vector2i(-1, -1) if _mouse.x < 0 or state.is_empty() else aim(_mouse)
+	var foes := Clicks.targets(state) if state and not acting else {}
+	var on := Clicks.unit_on(state, hover_tile.x, hover_tile.y, foes) if hover_tile.x >= 0 else {}
+	var now: Figure = figures.get(on.get("id", ""))
+	if hovered and is_instance_valid(hovered) and hovered != now: hovered.actor.rim(Color.BLACK)
+	hovered = now
+	if hovered and not hovered.scenery: hovered.actor.rim(Color(.5, .09, .04) if foes.has(hovered.id) else Color(.045, .038, .022))
+	hud.look_at_unit(hovered, foes.get(hovered.id, {}) if hovered else {})
+	var what := {} if acting or hover_tile.x < 0 else Clicks.tile(state, hover_tile.x, hover_tile.y)
+	Input.set_default_cursor_shape(Input.CURSOR_CROSS if hovered and foes.has(hovered.id) else Input.CURSOR_POINTING_HAND if what.has("action") else Input.CURSOR_ARROW)
+	if hovered and not hovered.scenery: marks.point(Vector2i(int(on.position.x), int(on.position.y)), hovered.span, Marks.RED if foes.has(hovered.id) else Color("#E6D9B4"))
+	else: marks.point(hover_tile if what.has("action") or hover_tile.x < 0 else Vector2i(-9, -9))
+	var way: Variant = null
+	if what.get("action", {}).get("type") == "move": way = state.reachable_routes.get("%d,%d" % [hover_tile.x, hover_tile.y])
+	marks.way(way.get("path", []) if way else [])
+
+func click(at: Vector2) -> void:
+	if state.is_empty() or acting: return
+	var t := aim(at)
+	if t.x >= 0: click_tile(t)
+
+func click_tile(t: Vector2i) -> void:
+	var r := Clicks.tile(state, t.x, t.y)
+	if r.get("say"): hud.say(r.say)
+	if r.get("first"): wish.emit(r.first, {})
+	if r.get("action"): wish.emit(r.action, {})
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventMouse: _mouse = e.position
+	if stage.steer(e):
+		stage.target_to = stage.target_to.clamp(Vector3(-marks.w, 0, -marks.h) * .75, Vector3(marks.w, 0, marks.h) * .75)
+		_point()
+		return
+	if e is InputEventMouseMotion: _point()
+	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+		if e.pressed: _down_at = e.position
+		elif e.position.distance_to(_down_at) < 8: click(e.position)
+	elif e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_ESCAPE:
+		if may_stop: stop_walk()
+		elif not acting and state.get("armed_action_id") and state.get("selected_unit_id"): wish.emit({type = "arm", unit_id = state.selected_unit_id, action_id = null}, {})

@@ -1,0 +1,1075 @@
+{
+ "assets/sprites/abilities/icons/animate_objects.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/antilife_shell.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/arcane_eye.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/arcane_hand.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/aura_of_life.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/awaken.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/banishment.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/black_tentacles.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/blade_barrier.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/blight.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/chain_lightning.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/charm_monster.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/circle_of_death.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/cloudkill.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/commune.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/commune_with_nature.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/compulsion.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/cone_of_cold.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/confusion.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/conjure_elemental.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/conjure_fey.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/conjure_minor_elementals.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/conjure_woodland_beings.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/contact_other_plane.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/contagion.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/contingency.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/control_water.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/create_undead.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/creation.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/death_ward.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/dimension_door.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/disintegrate.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/dispel_evil_and_good.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/divination.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/dominate_beast.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/dominate_person.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/dream.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/eyebite.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/fabricate.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/faithful_hound.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/find_the_path.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/fire_shield.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/flame_strike.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/flesh_to_stone.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/forbiddance.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/freedom_of_movement.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/freezing_sphere.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/gaseous_form.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/geas.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/giant_insect.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/globe_of_invulnerability.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/greater_invisibility.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/greater_restoration.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/guardian_of_faith.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/guards_and_wards.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/hallow.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/hallucinatory_terrain.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/harm.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/heal.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/heroes_feast.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/hold_monster.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/ice_storm.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/insect_plague.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/instant_summons.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/irresistible_dance.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/legend_lore.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/locate_creature.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/mass_cure_wounds.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/mass_suggestion.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/mislead.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/modify_memory.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/move_earth.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/passwall.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/phantasmal_killer.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/planar_ally.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/planar_binding.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/polymorph.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/private_sanctum.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/programmed_illusion.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/raise_dead.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/reincarnate.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/resilient_sphere.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/scrying.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/secret_chest.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/seeming.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/stone_shape.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/stoneskin.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/summon_dragon.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/sunbeam.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/telekinesis.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/telepathic_bond.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/teleportation_circle.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/transport_via_plants.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/tree_stride.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/true_seeing.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/vitriolic_sphere.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/wall_of_fire.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/wall_of_force.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/wall_of_ice.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/wall_of_stone.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/wall_of_thorns.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/abilities/icons/word_of_recall.png": [
+  "look srd/spell_matrix/__init__.py"
+ ],
+ "assets/sprites/characters/player/barbarian/barbarian_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/barbarian/barbarian_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/barbarian/barbarian_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/barbarian/barbarian_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/bard/bard_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/bard/bard_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/bard/bard_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/bard/bard_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/cleric/cleric_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/cleric/cleric_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/cleric/cleric_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/cleric/cleric_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/elf_mage/elf_mage_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/elf_mage/elf_mage_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/elf_mage/elf_mage_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/elf_mage/elf_mage_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/elf_rogue/elf_rogue_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/elf_rogue/elf_rogue_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/elf_rogue/elf_rogue_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/elf_rogue/elf_rogue_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/fighter/fighter_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/fighter/fighter_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/fighter/fighter_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/fighter/fighter_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/human_female_cleric/human_female_cleric_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/human_female_cleric/human_female_cleric_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/human_female_cleric/human_female_cleric_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/human_female_cleric/human_female_cleric_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/human_male_fighter_two_handed_sword/human_male_fighter_two_handed_sword_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/human_male_fighter_two_handed_sword/human_male_fighter_two_handed_sword_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/human_male_fighter_two_handed_sword/human_male_fighter_two_handed_sword_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/human_male_fighter_two_handed_sword/human_male_fighter_two_handed_sword_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/mage/mage_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/mage/mage_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/mage/mage_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/mage/mage_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/monk/monk_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/monk/monk_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/monk/monk_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/monk/monk_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/ranger/ranger_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/ranger/ranger_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/ranger/ranger_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/ranger/ranger_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/sorcerer/sorcerer_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/sorcerer/sorcerer_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/sorcerer/sorcerer_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/sorcerer/sorcerer_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/woodland_druid/woodland_druid_attack_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/woodland_druid/woodland_druid_defend_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/woodland_druid/woodland_druid_hit_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/characters/player/woodland_druid/woodland_druid_spritesheet_2048x256.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/barbarian/barbarian_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/bard/bard_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/cleric/cleric_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/dwarf_paladin/dwarf_paladin_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/elf_mage/elf_mage_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/elf_rogue/elf_rogue_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/fighter/fighter_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/human_female_cleric/human_female_cleric_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/human_male_fighter_two_handed_sword/human_male_fighter_two_handed_sword_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/mage/mage_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/monk/monk_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/ranger/ranger_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/sorcerer/sorcerer_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets/sprites/portraits/woodland_druid/woodland_druid_portrait.png": [
+  "look character_art.py"
+ ],
+ "assets_index.json": [
+  "open character_art.py"
+ ],
+ "content/text/blackmarsh_borders.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_borders_slice2.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_botanical.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_legacy.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_opening.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_raven.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_smoking_bay_slice1.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_smoking_bay_slice2.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_undercastle.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_undercastle_l2.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_vasan_slice1.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_vasan_slice2.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/drowned_mill.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/hollowbeck.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/supplements/blackmarsh_botanical_authoring_v3.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/supplements/blackmarsh_botanical_authoring_v4.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/supplements/blackmarsh_botanical_neutral.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "content/text/supplements/blackmarsh_undercastle-r3.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "docs/adventures/blackmarsh/imports/botanical-authored-v1/candidate.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "docs/adventures/blackmarsh/imports/undercastle-l2-v2/run-01/candidate.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "docs/adventures/blackmarsh/imports/undercastle-v3/run-01/candidate.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "docs/adventures/blackmarsh/imports/v2/run-01/candidate.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "docs/adventures/blackmarsh/imports/v2/run-02/candidate.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "docs/adventures/blackmarsh/imports/v2/run-03/candidate.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "docs/adventures/blackmarsh/imports/v2/run-04/candidate.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "docs/adventures/blackmarsh/imports/v2/run-05/candidate.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "docs/adventures/blackmarsh/legacy/proposed_bindings.json": [
+  "open campaign_packages.py",
+  "open legacy_api.py"
+ ],
+ "docs/adventures/blackmarsh/legacy/proposed_presentation.json": [
+  "open campaign_packages.py",
+  "open legacy_api.py"
+ ],
+ "docs/adventures/blackmarsh/raven/proposed_bindings.json": [
+  "open campaign_packages.py"
+ ],
+ "docs/adventures/blackmarsh/raven/proposed_presentation.json": [
+  "open campaign_packages.py"
+ ],
+ "docs/adventures/blackmarsh/undercastle-r3/candidate.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "docs/adventures/blackmarsh/vasan/proposed_bindings.json": [
+  "open campaign_packages.py"
+ ],
+ "docs/adventures/blackmarsh/vasan/proposed_presentation.json": [
+  "open campaign_packages.py"
+ ],
+ "engine-backend": [
+  "list campaign_manual_saves.py"
+ ],
+ "engine-backend/adventure": [
+  "list campaign_manual_saves.py",
+  "list campaign_packages.py",
+  "list game_botanical_scene_elapsed.py"
+ ],
+ "engine-backend/adventure/fixtures": [
+  "list campaign_manual_saves.py"
+ ],
+ "engine-backend/adventure/fixtures/blackmarsh_botanical.bindings.json": [
+  "open campaign_presentation_botanical.py"
+ ],
+ "engine-backend/adventure/fixtures/blackmarsh_botanical.presentation.json": [
+  "open campaign_presentation_botanical.py"
+ ],
+ "engine-backend/adventure/fixtures/blackmarsh_opening.bindings.json": [
+  "open campaign_packages.py"
+ ],
+ "engine-backend/adventure/fixtures/blackmarsh_opening.presentation.json": [
+  "open adventure/district_presentation.py"
+ ],
+ "engine-backend/adventure/fixtures/blackmarsh_undercastle.bindings.json": [
+  "open campaign_packages.py"
+ ],
+ "engine-backend/adventure/fixtures/blackmarsh_undercastle.presentation.json": [
+  "open adventure/district_presentation.py"
+ ],
+ "engine-backend/adventure/fixtures/blackmarsh_undercastle_l2.bindings.json": [
+  "open campaign_presentation_l2.py"
+ ],
+ "engine-backend/adventure/fixtures/blackmarsh_undercastle_l2.presentation.json": [
+  "open adventure/district_presentation.py",
+  "open campaign_presentation_botanical.py"
+ ],
+ "engine-backend/adventure/fixtures/development": [
+  "list campaign_manual_saves.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_borders_slice1.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_borders_slice2.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_legacy_slice1.yaml": [
+  "open adventure/legacy_operations.py",
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_raven_slice1.yaml": [
+  "open adventure/raven_operations.py",
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_raven_slice2.yaml": [
+  "open adventure/raven_operations.py",
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_smoking_bay_slice1.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_smoking_bay_slice2.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_undercastle.bindings.json": [
+  "open campaign_packages.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_undercastle.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_undercastle_l2.bindings.json": [
+  "open campaign_packages.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_undercastle_l2.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_vasan_slice1.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_vasan_slice2.yaml": [
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/drowned_mill.yaml": [
+  "look adventure/catalog.py",
+  "open adventure/catalog.py",
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/hollowbeck.yaml": [
+  "look adventure/catalog.py",
+  "open adventure/catalog.py",
+  "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/world_spells_l4_l6": [
+  "list adventure/world.py",
+  "list adventure/world_spells_l4_l6/__init__.py",
+  "list campaign_manual_saves.py"
+ ],
+ "engine-backend/game_spells_l4_l6": [
+  "list game_spells_l4_l6/__init__.py"
+ ],
+ "engine-backend/srd": [
+  "list adventure/candidate_validation.py",
+  "list adventure/progression.py",
+  "list campaign_manual_saves.py",
+  "list combat.py",
+  "list game.py",
+  "list gear.py",
+  "list tactical_checks.py"
+ ],
+ "engine-backend/srd/spell_lists.json": [
+  "open srd/spell_access.py",
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix": [
+  "list campaign_manual_saves.py"
+ ],
+ "engine-backend/srd/spell_matrix/facts.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows": [
+  "list campaign_manual_saves.py",
+  "list srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/animate_objects.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/antilife_shell.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/arcane_eye.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/arcane_hand.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/aura_of_life.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/awaken.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/banishment.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/black_tentacles.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/blade_barrier.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/blight.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/chain_lightning.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/charm_monster.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/circle_of_death.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/cloudkill.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/commune.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/commune_with_nature.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/compulsion.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/cone_of_cold.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/confusion.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/conjure_elemental.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/conjure_fey.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/conjure_minor_elementals.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/conjure_woodland_beings.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/contact_other_plane.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/contagion.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/contingency.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/control_water.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/create_undead.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/creation.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/death_ward.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/dimension_door.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/disintegrate.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/dispel_evil_and_good.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/divination.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/dominate_beast.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/dominate_person.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/dream.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/eyebite.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/fabricate.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/faithful_hound.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/find_the_path.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/fire_shield.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/flame_strike.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/flesh_to_stone.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/forbiddance.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/freedom_of_movement.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/freezing_sphere.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/geas.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/giant_insect.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/globe_of_invulnerability.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/greater_invisibility.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/greater_restoration.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/guardian_of_faith.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/guards_and_wards.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/hallow.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/hallucinatory_terrain.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/harm.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/heal.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/heroes_feast.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/hold_monster.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/ice_storm.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/insect_plague.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/instant_summons.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/irresistible_dance.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/legend_lore.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/locate_creature.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/magic_jar.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/mass_cure_wounds.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/mass_suggestion.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/mislead.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/modify_memory.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/move_earth.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/passwall.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/phantasmal_killer.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/planar_ally.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/planar_binding.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/polymorph.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/private_sanctum.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/programmed_illusion.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/raise_dead.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/reincarnate.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/resilient_sphere.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/scrying.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/secret_chest.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/seeming.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/stone_shape.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/stoneskin.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/summon_dragon.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/sunbeam.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/telekinesis.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/telepathic_bond.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/teleportation_circle.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/transport_via_plants.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/tree_stride.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/true_seeing.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/vitriolic_sphere.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/wall_of_fire.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/wall_of_force.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/wall_of_ice.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/wall_of_stone.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/wall_of_thorns.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/wind_walk.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spell_matrix/rows/word_of_recall.json": [
+  "open srd/spell_matrix/__init__.py"
+ ],
+ "engine-backend/srd/spells_l4_l6": [
+  "list campaign_manual_saves.py",
+  "list srd/spells_l4_l6/__init__.py"
+ ],
+ "engine-backend/tests": [
+  "list adventure/candidate.py",
+  "list models.py"
+ ],
+ "rules/README.md": [
+  "look adventure/loader.py",
+  "open adventure/loader.py"
+ ],
+ "rules/SRD_CC_v5.2.pdf": [
+  "open srd/spell_matrix/extract.py"
+ ],
+ "scripts": [
+  "list adventure/source_intake.py"
+ ],
+ "tmp/bm22-preview-8ysim6q4/campaign_arcs.sqlite3": [
+  "look adventure/campaign_regions.py",
+  "look adventure/campaign_store.py"
+ ]
+}

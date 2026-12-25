@@ -20,12 +20,20 @@ Canonical root instructions. Scoped rules live in [engine-backend/AGENTS.md](eng
 |---|---|
 | `engine-backend/` | FastAPI rules & session backend (`uv run --project engine-backend uvicorn main:app --reload --host 127.0.0.1 --port 8000`) |
 | `map-visualizer/` | Next.js / R3F visualizer (`npm run dev` → `http://localhost:3000`) |
+| `game-godot/` | Godot 4.7.2 client in 3D, being built (`game-godot/start.cmd`; state and tests in [PROGRESS.md](game-godot/PROGRESS.md)) |
 | `assets/` & `assets_index.json` | Canonical sprites/portraits and rich manifest; sync copies & TS maps via `scripts/sync_assets.py --write` |
 | `content/text/` | Reviewed player-facing text catalogs (`{text_id: ...}`, checked by `scripts/text_assets.py`) |
 | `story/` | Adventure prose / module inputs for `story-to-game` |
 | `rules/` & `NOTICE` | Pinned `SRD_CC_v5.2.pdf`, engine mapping, and required verbatim attribution |
 | `scripts/` | Verification (`verify.py`), asset sync/validation, invariant checks, and QA harnesses |
 | `.agents/`, `config/mcp.json`, `mcp-skills/` | Shared workflow rules, skills, MCP definitions, and `tactical_skills` server |
+
+## Godot version
+
+- **Same boundary as the browser client:** `game-godot/` paints the server's lists and sends choices; it works out no rule. The task is [prompts/1-game-to-godot.md](prompts/1-game-to-godot.md), the state [PROGRESS.md](game-godot/PROGRESS.md), the gaps [PARITY.md](game-godot/PARITY.md).
+- **Models:** `python game-godot/tools/import_models.py [kind]` brings them in from `workshop-3d/`. A folder `game-godot/models/<kind>/` with `<kind>.glb` and `<kind>.json` is enough for a new one. `models/`, `sprites/` and `art/` are made by scripts and not in Git; `assets/sprites` is only read.
+- **Own server for tests:** never port 8000, never `engine-backend/data`. Browser and Godot never share a session.
+- **Look at it:** `--headless` draws nothing. Take pictures from a window (`-- --play --shots <folder>`) and open every one.
 
 ## Workflow & skill router
 

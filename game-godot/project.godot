@@ -1,0 +1,71 @@
+; Godot reads and writes this file itself.  Settings that are not here have their default.
+config_version=5
+
+[application]
+config/name="tactical-engine"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(0.055, 0.051, 0.047, 1)
+boot_splash/show_image=false
+
+[autoload]
+Kinds="*res://scripts/kinds.gd"
+
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="disabled"
+window/vsync/vsync_mode=1
+
+[importer_defaults]
+scene={
+"animation/fps": 60.0,
+"animation/remove_immutable_tracks": false,
+"gltf/embedded_image_handling": 1,
+"meshes/ensure_tangents": true,
+"meshes/generate_lods": false
+}
+texture={
+"compress/mode": 2,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": true
+}
+
+[rendering]
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=2
+lights_and_shadows/directional_shadow/size=8192
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=4
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
+textures/default_filters/anisotropic_filtering_level=3
+textures/vram_compression/import_s3tc_bptc=true
+
+[shader_globals]
+view_yaw={
+"type": "float",
+"value": 0.785
+}
+sun_dir={
+"type": "vec3",
+"value": Vector3(0, 1, 0)
+}
+own_light={
+"type": "vec3",
+"value": Vector3(0.44, 0.43, 0.41)
+}
+sky_light={
+"type": "vec3",
+"value": Vector3(0.15, 0.21, 0.26)
+}
+ground_light={
+"type": "vec3",
+"value": Vector3(0.04, 0.03, 0.03)
+}
+room_light={
+"type": "float",
+"value": 0.62
+}
+wind_time={
+"type": "float",
+"value": 0.0
+}
