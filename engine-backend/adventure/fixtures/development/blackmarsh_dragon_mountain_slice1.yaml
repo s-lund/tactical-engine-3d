@@ -1,0 +1,29 @@
+schema_version: 1
+id: blackmarsh_dragon_mountain_slice1
+package_version: 1
+campaign: blackmarsh
+entry_level: 10
+target_exit_level: 11
+title:
+  text_id: bmdm1.title
+text_catalog: blackmarsh_dragon_mountain_slice1
+entry: loc.bmdm.ethanfeld_1506
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.1506 (RTF L328-331)
+  - blackmarsh.hex.1902 (RTF L357-358)
+  - blackmarsh.hex.2105 (RTF L367-370)
+  - blackmarsh.hex.1807 (RTF L351-354; cross-arc Raven alliance tie)
+  - blackmarsh.hex.1706 (RTF L347-348; cross-arc fallen sub-adult red dragon tie)
+strict_locks:
+  hex_1902_canonical_dragon_ref: "2105"
+  zero_srd_downscaling: true
+  bounded_dragon_encounters: true
+  no_compulsory_ancient_dragon_slaying: true
+sites:
+  - id: site.bmdm.ethanfeld_1506
+    name: {text_id: bmdm1.site.ethanfeld}
+  - id: site.bmdm.ruined_settlement_1902
+    name: {text_id: bmdm1.site.ruined_settlement}
+  - id: site.bmdm.scytheback_caverns_2105
+    name: {text_id: bmdm1.site.scytheback_caverns}

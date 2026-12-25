@@ -8,6 +8,7 @@ import { LevelUpPanel } from "./LevelUpPanel";
 import { SpellChoicesPanel } from "./SpellChoicesPanel";
 import {
   BordersArcWorkspace,
+  DragonMountainArcWorkspace,
   LegacyArcWorkspace,
   OstrobardArcWorkspace,
   RavenArcWorkspace,
@@ -354,6 +355,8 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
         <SmokingBayArcWorkspace sb={data.regional_arcs.smoking_bay} busy={blocked} onIntent={onIntent} />
       ) : data.regional_arcs?.active_arc === "ostrobard" && data.regional_arcs.ostrobard ? (
         <OstrobardArcWorkspace ost={data.regional_arcs.ostrobard} busy={blocked} onIntent={onIntent} />
+      ) : data.regional_arcs?.active_arc === "dragon_mountain" && data.regional_arcs.dragon_mountain ? (
+        <DragonMountainArcWorkspace dm={data.regional_arcs.dragon_mountain} busy={blocked} onIntent={onIntent} />
       ) : (
         <DistrictScene key={data.view.location} data={data} busy={blocked} onTravel={travel} controls={controls} desktop />
       )}

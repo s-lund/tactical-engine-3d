@@ -1082,7 +1082,7 @@ def resolve_giant_crab_claw_grapple(
 ) -> CrabGrappleOutcome:
     """SRD 5.2 Giant Crab Claw Grapple (p. 347): max 2 claws, Medium/smaller (Large for Matriarch)."""
     spec = getattr(block, "claw_grapple", None)
-    if spec is None:
+    if not isinstance(spec, ClawGrappleSpec):
         return CrabGrappleOutcome(grappled=False, claws_used=len(currently_grappled_ids), reason="lacks_claw_grapple")
     if target_size.lower() not in spec.eligible_sizes:
         return CrabGrappleOutcome(

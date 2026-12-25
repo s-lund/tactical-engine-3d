@@ -186,6 +186,7 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     from adventure.borders_operations import load_slice1_fixture, load_slice2_fixture
     from adventure.district_presentation import Presentation
     from adventure.text_assets import load_catalog, read_yaml
+    from campaign_arcs_dragon_mountain import DRAGON_MOUNTAIN_MAP_URL, DRAGON_MOUNTAIN_SLICE2_MAP_URL
     from campaign_arcs_ostrobard import OSTROBARD_MAP_URL, OSTROBARD_SLICE2_MAP_URL
     from campaign_arcs_smoking_bay import SMOKING_BAY_MAP_URL, SMOKING_BAY_SLICE2_MAP_URL
 
@@ -222,6 +223,11 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     ost2_raw = read_yaml(FIXTURES / 'development/blackmarsh_ostrobard_slice2.yaml')
     ost1_cat = load_catalog(ost1_raw['text_catalog'], approved=True)
     ost2_cat = load_catalog(ost2_raw['text_catalog'], approved=True)
+
+    dm1_raw = read_yaml(FIXTURES / 'development/blackmarsh_dragon_mountain_slice1.yaml')
+    dm2_raw = read_yaml(FIXTURES / 'development/blackmarsh_dragon_mountain_slice2.yaml')
+    dm1_cat = load_catalog(dm1_raw['text_catalog'], approved=True)
+    dm2_cat = load_catalog(dm2_raw['text_catalog'], approved=True)
 
     return (
         {
@@ -366,5 +372,31 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
             'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
             'text_catalog': ost2_cat.id,
             'map_url': OSTROBARD_SLICE2_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_dragon_mountain_slice1',
+            'arc': 'dragon_mountain',
+            'slice': 'slice1',
+            'version': int(dm1_raw.get('package_version', 1)),
+            'title': 'Dragon Alliances — Slice 1 (1506 / 1902 / 2105)',
+            'subtitle': "Ethanfeld Trailhead, Scytheback's Burned Silver Mines & the 2105 Dragonbone Caverns",
+            'level_band': [int(dm1_raw.get('entry_level', 10)), int(dm1_raw.get('target_exit_level', 11))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': dm1_cat.id,
+            'map_url': DRAGON_MOUNTAIN_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_dragon_mountain_slice2',
+            'arc': 'dragon_mountain',
+            'slice': 'slice2',
+            'version': int(dm2_raw.get('package_version', 1)),
+            'title': 'The Mountain That Fell — Slice 2 (1307 / 1309)',
+            'subtitle': "Naomi's Dryad Island, Basalt Cliff Ascent, Viz-Ledge Flyers & Wizard of the Isle / Cee-Three",
+            'level_band': [int(dm2_raw.get('entry_level', 11)), int(dm2_raw.get('target_exit_level', 12))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': dm2_cat.id,
+            'map_url': DRAGON_MOUNTAIN_SLICE2_MAP_URL,
         },
     )

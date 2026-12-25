@@ -11,7 +11,9 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "birch_tree": "/assets/sprites/terrain/trees/birch_tree/birch_tree_spritesheet_2048x256.png?v=2",
   "black_pudding": "/assets/sprites/enemies/black_pudding/black_pudding/black_pudding_spritesheet_2048x256.png",
   "burial_skeleton": "/assets/sprites/enemies/undead/skeleton_burial/burial_skeleton_spritesheet_2048x256.png?v=p-20260908",
+  "cee_three": "/assets/sprites/enemies/cee_three/cee_three_spritesheet_2048x256.png?v=1",
   "centaur_trooper": "/assets/sprites/enemies/centaur_trooper/centaur_trooper_spritesheet_2048x256.png?v=1",
+  "chimera": "/assets/sprites/enemies/griffon/griffon_spritesheet_2048x256.png?v=1",
   "cleric": "/assets/sprites/characters/player/cleric/cleric_spritesheet_2048x256.png?v=1",
   "coven_warlock": "/assets/sprites/enemies/coven_warlock/coven_warlock_spritesheet_2048x256.png",
   "cracked_menhir": "/assets/sprites/terrain/stones/cracked_menhir/cracked_menhir_spritesheet_2048x256.png?v=1",
@@ -22,11 +24,13 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "dead_scrub": "/assets/sprites/terrain/bushes/dead_scrub/dead_scrub_spritesheet_2048x256.png?v=2",
   "draconic_spirit": "/assets/sprites/summons/draconic_spirit/draconic_spirit_spritesheet_2048x256.png?v=1",
   "dragon_turtle": "/assets/sprites/enemies/dragon_turtle/dragon_turtle_spritesheet_2048x256.png?v=1",
+  "dryad": "/assets/sprites/characters/player/woodland_druid/woodland_druid_spritesheet_2048x256.png?v=1",
   "dwarf_paladin": "/assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_spritesheet_2048x256.png?v=1",
   "elf_mage": "/assets/sprites/characters/player/elf_mage/elf_mage_spritesheet_2048x256.png?v=1",
   "elf_rogue": "/assets/sprites/characters/player/elf_rogue/elf_rogue_spritesheet_2048x256.png?v=1",
   "familiar_owl": "/assets/sprites/beasts/owl/familiar_owl_spritesheet_2048x256.png?v=2",
   "fighter": "/assets/sprites/characters/player/fighter/fighter_spritesheet_2048x256.png?v=3",
+  "gargoyle": "/assets/sprites/enemies/gargoyle/gargoyle_spritesheet_2048x256.png?v=1",
   "ghoul": "/assets/sprites/enemies/undead/ghoul/ghoul_spritesheet_2048x256.png?v=p-20260908",
   "giant_crab": "/assets/sprites/enemies/giant_crab/giant_crab/giant_crab_spritesheet_2048x256.png?v=1",
   "giant_sea_serpent": "/assets/sprites/enemies/giant_sea_serpent/giant_sea_serpent_spritesheet_2048x256.png?v=1",
@@ -46,9 +50,11 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "king_suduk": "/assets/sprites/enemies/king_suduk/king_suduk_spritesheet_2048x256.png?v=1",
   "kinkaris": "/assets/sprites/enemies/kinkaris/kinkaris_spritesheet_2048x256.png?v=1",
   "mage": "/assets/sprites/characters/player/mage/mage_spritesheet_2048x256.png",
+  "manticore": "/assets/sprites/enemies/griffon/griffon_spritesheet_2048x256.png?v=1",
   "miller_corpse": "/assets/sprites/characters/npc/miller_corpse/miller_corpse_spritesheet_2048x256.png?v=1",
   "monk": "/assets/sprites/characters/player/monk/monk_spritesheet_2048x256.png?v=2",
   "mossy_cobble": "/assets/sprites/terrain/stones/mossy_cobble/mossy_cobble_spritesheet_2048x256.png?v=2",
+  "naomi": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_spritesheet_2048x256.png?v=1",
   "npc_hessian": "/assets/sprites/characters/npc/hessian/npc_hessian_spritesheet_2048x256.png?v=1",
   "npc_ned": "/assets/sprites/characters/npc/ned/npc_ned_spritesheet_2048x256.png?v=1",
   "npc_sela": "/assets/sprites/characters/npc/sela/npc_sela_spritesheet_2048x256.png?v=1",
@@ -60,6 +66,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "pine_tree": "/assets/sprites/terrain/trees/pine_tree/pine_tree_spritesheet_2048x256.png?v=2",
   "ranger": "/assets/sprites/characters/player/ranger/ranger_spritesheet_2048x256.png?v=2",
   "rat_swarm": "/assets/sprites/enemies/swarms/rat_swarm/rat_swarm_spritesheet_2048x256.png?v=2",
+  "red_dragon": "/assets/sprites/enemies/red_dragon/red_dragon_spritesheet_2048x256.png?v=1",
   "reef_crab_matriarch": "/assets/sprites/enemies/giant_crab/reef_crab_matriarch/reef_crab_matriarch_spritesheet_2048x256.png?v=1",
   "river_bandit": "/assets/sprites/enemies/bandits/crossbow/river_bandit_crossbow_spritesheet_2048x256.png?v=p-20260908",
   "roc": "/assets/sprites/enemies/roc/roc_spritesheet_2048x256.png?v=1",
@@ -82,9 +89,11 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "wild_shape_black_bear": "/assets/sprites/beasts/black_bear/wild_shape_black_bear_spritesheet_2048x256.png?v=1",
   "wild_shape_rat": "/assets/sprites/beasts/rat/wild_shape_rat_spritesheet_2048x256.png?v=1",
   "wild_shape_wolf": "/assets/sprites/beasts/wolf/wild_shape_wolf_spritesheet_2048x256.png?v=1",
+  "wizard_of_the_isle": "/assets/sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_spritesheet_2048x256.png?v=1",
   "woodland_druid": "/assets/sprites/characters/player/woodland_druid/woodland_druid_spritesheet_2048x256.png?v=1",
   "wraith": "/assets/sprites/enemies/wraith/wraith_spritesheet_2048x256.png",
   "wren": "/assets/sprites/characters/npc/wren/wren_spritesheet_2048x256.png?v=1",
+  "wyvern": "/assets/sprites/summons/draconic_spirit/draconic_spirit_spritesheet_2048x256.png?v=1",
   "zombie": "/assets/sprites/enemies/undead/zombie/zombie_spritesheet_2048x256.png?v=p-20260908"
 };
 
@@ -139,10 +148,20 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "downed": "/assets/sprites/enemies/undead/skeleton_burial/burial_skeleton_downed_spritesheet_2048x256.png?v=p-20260908",
     "hit": "/assets/sprites/enemies/undead/skeleton_burial/burial_skeleton_hit_spritesheet_2048x256.png?v=p-20260908"
   },
+  "cee_three": {
+    "attack": "/assets/sprites/enemies/cee_three/cee_three_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/cee_three/cee_three_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/cee_three/cee_three_hit_spritesheet_2048x256.png?v=1"
+  },
   "centaur_trooper": {
     "attack": "/assets/sprites/enemies/centaur_trooper/centaur_trooper_attack_spritesheet_2048x256.png?v=1",
     "defend": "/assets/sprites/enemies/centaur_trooper/centaur_trooper_defend_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/enemies/centaur_trooper/centaur_trooper_hit_spritesheet_2048x256.png?v=1"
+  },
+  "chimera": {
+    "attack": "/assets/sprites/enemies/griffon/griffon_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/griffon/griffon_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/griffon/griffon_hit_spritesheet_2048x256.png?v=1"
   },
   "cleric": {
     "attack": "/assets/sprites/characters/player/cleric/cleric_attack_spritesheet_2048x256.png?v=1",
@@ -187,6 +206,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "defend": "/assets/sprites/enemies/dragon_turtle/dragon_turtle_defend_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/enemies/dragon_turtle/dragon_turtle_hit_spritesheet_2048x256.png?v=1"
   },
+  "dryad": {
+    "attack": "/assets/sprites/characters/player/woodland_druid/woodland_druid_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/characters/player/woodland_druid/woodland_druid_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/characters/player/woodland_druid/woodland_druid_hit_spritesheet_2048x256.png?v=1"
+  },
   "dwarf_paladin": {
     "attack": "/assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_attack_spritesheet_2048x256.png?v=1",
     "defend": "/assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_defend_spritesheet_2048x256.png?v=1",
@@ -210,6 +234,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "defend": "/assets/sprites/characters/player/fighter/fighter_defend_spritesheet_2048x256.png?v=1",
     "downed": "/assets/sprites/characters/player/fighter/fighter_downed_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/characters/player/fighter/fighter_hit_spritesheet_2048x256.png?v=1"
+  },
+  "gargoyle": {
+    "attack": "/assets/sprites/enemies/gargoyle/gargoyle_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/gargoyle/gargoyle_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/gargoyle/gargoyle_hit_spritesheet_2048x256.png?v=1"
   },
   "ghoul": {
     "attack": "/assets/sprites/enemies/undead/ghoul/ghoul_attack_spritesheet_2048x256.png?v=p-20260908",
@@ -300,10 +329,20 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "downed": "/assets/sprites/characters/player/mage/mage_downed_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/characters/player/mage/mage_hit_spritesheet_2048x256.png?v=1"
   },
+  "manticore": {
+    "attack": "/assets/sprites/enemies/griffon/griffon_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/griffon/griffon_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/griffon/griffon_hit_spritesheet_2048x256.png?v=1"
+  },
   "monk": {
     "attack": "/assets/sprites/characters/player/monk/monk_attack_spritesheet_2048x256.png?v=2",
     "defend": "/assets/sprites/characters/player/monk/monk_defend_spritesheet_2048x256.png?v=2",
     "hit": "/assets/sprites/characters/player/monk/monk_hit_spritesheet_2048x256.png?v=2"
+  },
+  "naomi": {
+    "attack": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_hit_spritesheet_2048x256.png?v=1"
   },
   "ochre_jelly": {
     "attack": "/assets/sprites/enemies/ochre_jelly/ochre_jelly/ochre_jelly_attack_spritesheet_2048x256.png",
@@ -331,6 +370,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "defend": "/assets/sprites/enemies/swarms/rat_swarm/rat_swarm_defend_spritesheet_2048x256.png?v=2",
     "downed": "/assets/sprites/enemies/swarms/rat_swarm/rat_swarm_downed_spritesheet_2048x256.png?v=p-20260908",
     "hit": "/assets/sprites/enemies/swarms/rat_swarm/rat_swarm_hit_spritesheet_2048x256.png?v=2"
+  },
+  "red_dragon": {
+    "attack": "/assets/sprites/enemies/red_dragon/red_dragon_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/red_dragon/red_dragon_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/red_dragon/red_dragon_hit_spritesheet_2048x256.png?v=1"
   },
   "reef_crab_matriarch": {
     "attack": "/assets/sprites/enemies/giant_crab/reef_crab_matriarch/reef_crab_matriarch_attack_spritesheet_2048x256.png?v=1",
@@ -430,6 +474,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "downed": "/assets/sprites/beasts/wolf/wild_shape_wolf_downed_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/beasts/wolf/wild_shape_wolf_hit_spritesheet_2048x256.png?v=1"
   },
+  "wizard_of_the_isle": {
+    "attack": "/assets/sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_hit_spritesheet_2048x256.png?v=1"
+  },
   "woodland_druid": {
     "attack": "/assets/sprites/characters/player/woodland_druid/woodland_druid_attack_spritesheet_2048x256.png?v=1",
     "defend": "/assets/sprites/characters/player/woodland_druid/woodland_druid_defend_spritesheet_2048x256.png?v=1",
@@ -440,6 +489,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "attack": "/assets/sprites/enemies/wraith/wraith_attack_spritesheet_2048x256.png",
     "defend": "/assets/sprites/enemies/wraith/wraith_defend_spritesheet_2048x256.png",
     "hit": "/assets/sprites/enemies/wraith/wraith_hit_spritesheet_2048x256.png"
+  },
+  "wyvern": {
+    "attack": "/assets/sprites/summons/draconic_spirit/draconic_spirit_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/summons/draconic_spirit/draconic_spirit_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/summons/draconic_spirit/draconic_spirit_hit_spritesheet_2048x256.png?v=1"
   },
   "zombie": {
     "attack": "/assets/sprites/enemies/undead/zombie/zombie_attack_spritesheet_2048x256.png?v=p-20260908",
@@ -850,7 +904,9 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "bard": "/assets/sprites/portraits/bard/bard_portrait.png?v=1",
   "black_pudding": "/assets/sprites/portraits/black_pudding/black_pudding_portrait.png",
   "burial_skeleton": "/assets/sprites/portraits/burial_skeleton/burial_skeleton_portrait.png?v=p-20260908",
+  "cee_three": "/assets/sprites/portraits/cee_three/cee_three_portrait.png?v=1",
   "centaur_trooper": "/assets/sprites/portraits/centaur_trooper/centaur_trooper_portrait.png?v=1",
+  "chimera": "/assets/sprites/portraits/chimera/chimera_portrait.png?v=1",
   "cleric": "/assets/sprites/portraits/cleric/cleric_portrait.png?v=1",
   "coven_warlock": "/assets/sprites/portraits/coven_warlock/coven_warlock_portrait.png",
   "crystalline_skeleton": "/assets/sprites/portraits/crystalline_skeleton/crystalline_skeleton_portrait.png?v=1",
@@ -859,11 +915,13 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "darkheart_wraith": "/assets/sprites/portraits/darkheart_wraith/darkheart_wraith_portrait.png",
   "draconic_spirit": "/assets/sprites/portraits/draconic_spirit/draconic_spirit_portrait.png?v=1",
   "dragon_turtle": "/assets/sprites/portraits/dragon_turtle/dragon_turtle_portrait.png?v=1",
+  "dryad": "/assets/sprites/portraits/dryad/dryad_portrait.png?v=1",
   "dwarf_paladin": "/assets/sprites/portraits/dwarf_paladin/dwarf_paladin_portrait.png?v=1",
   "elf_mage": "/assets/sprites/portraits/elf_mage/elf_mage_portrait.png?v=1",
   "elf_rogue": "/assets/sprites/portraits/elf_rogue/elf_rogue_portrait.png?v=1",
   "familiar_owl": "/assets/sprites/portraits/familiar_owl/familiar_owl_portrait.png?v=1",
   "fighter": "/assets/sprites/portraits/fighter/fighter_portrait.png?v=1",
+  "gargoyle": "/assets/sprites/portraits/gargoyle/gargoyle_portrait.png?v=1",
   "ghoul": "/assets/sprites/portraits/ghoul/ghoul_portrait.png?v=p-20260908",
   "giant_crab": "/assets/sprites/portraits/giant_crab/giant_crab_portrait.png?v=1",
   "giant_sea_serpent": "/assets/sprites/portraits/giant_sea_serpent/giant_sea_serpent_portrait.png?v=1",
@@ -880,7 +938,9 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "king_suduk": "/assets/sprites/portraits/king_suduk/king_suduk_portrait.png?v=1",
   "kinkaris": "/assets/sprites/portraits/kinkaris/kinkaris_portrait.png?v=1",
   "mage": "/assets/sprites/portraits/mage/mage_portrait.png?v=1",
+  "manticore": "/assets/sprites/portraits/manticore/manticore_portrait.png?v=1",
   "monk": "/assets/sprites/portraits/monk/monk_portrait.png?v=1",
+  "naomi": "/assets/sprites/portraits/naomi/naomi_portrait.png?v=1",
   "npc_hessian": "/assets/sprites/portraits/npc/hessian_portrait.png?v=2",
   "npc_ned": "/assets/sprites/portraits/npc/ned_portrait.png?v=2",
   "npc_sela": "/assets/sprites/portraits/npc/sela_portrait.png?v=2",
@@ -890,6 +950,7 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "otherworldly_steed": "/assets/sprites/portraits/otherworldly_steed/otherworldly_steed_portrait.png?v=1",
   "ranger": "/assets/sprites/portraits/ranger/ranger_portrait.png?v=2",
   "rat_swarm": "/assets/sprites/portraits/rat_swarm/rat_swarm_portrait.png?v=2",
+  "red_dragon": "/assets/sprites/portraits/red_dragon/red_dragon_portrait.png?v=1",
   "reef_crab_matriarch": "/assets/sprites/portraits/reef_crab_matriarch/reef_crab_matriarch_portrait.png?v=1",
   "river_bandit": "/assets/sprites/portraits/river_bandit/river_bandit_portrait.png?v=3",
   "roc": "/assets/sprites/portraits/roc/roc_portrait.png?v=1",
@@ -909,8 +970,10 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "wild_shape_black_bear": "/assets/sprites/portraits/wild_shape_black_bear/wild_shape_black_bear_portrait.png?v=1",
   "wild_shape_rat": "/assets/sprites/portraits/wild_shape_rat/wild_shape_rat_portrait.png?v=1",
   "wild_shape_wolf": "/assets/sprites/portraits/wild_shape_wolf/wild_shape_wolf_portrait.png?v=1",
+  "wizard_of_the_isle": "/assets/sprites/portraits/wizard_of_the_isle/wizard_of_the_isle_portrait.png?v=1",
   "woodland_druid": "/assets/sprites/portraits/woodland_druid/woodland_druid_portrait.png?v=1",
   "wraith": "/assets/sprites/portraits/wraith/wraith_portrait.png",
+  "wyvern": "/assets/sprites/portraits/wyvern/wyvern_portrait.png?v=1",
   "zombie": "/assets/sprites/portraits/zombie/zombie_portrait.png?v=p-20260908"
 };
 

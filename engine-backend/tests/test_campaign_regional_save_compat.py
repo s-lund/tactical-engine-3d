@@ -1,0 +1,207 @@
+"""Multi-shape regional manual-save checksum compatibility and live-checkpoint binding checks.
+
+Verifies all three regional snapshot shapes for quiet named saves:
+- v1 (before 1a178fd): without ostrobard and without dragon_mountain
+- v2 (since 1a178fd): with ostrobard, without dragon_mountain
+- v3 (current): with both ostrobard and dragon_mountain
+
+Also proves that older shapes are accepted ONLY when every omitted arc is strictly empty
+(arc snapshot is None AND its message queue is empty), that newly written saves keep the
+full v3 checksum without stripping empty fields, and that LiveCombatCheckpoint stays
+strictly build-bound while decoding older origin_region shapes cleanly.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+from uuid import uuid4
+
+from adventure.campaign_live_storage import LiveCheckpointIndex
+from adventure.campaign_store import CampaignStore
+import campaign_live_checkpoint as live
+from campaign_manual_saves import (
+    ManualStore,
+    _exploration_origin_digest,
+    engine_fingerprint,
+)
+from persist import get_store
+from test_campaign_api import client, intent, start  # noqa: F401
+from test_campaign_manual_saves import load, save
+from test_session_runtime import Tab
+
+
+def _rewrite_saved_payload(store: ManualStore, save_id: str, payload: dict) -> None:
+    with sqlite3.connect(store.path) as db:
+        db.execute('UPDATE saves SET payload=? WHERE id=?', (json.dumps(payload), save_id))
+
+
+def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_empty_arcs(client):
+    """Quiet regional saves load across v1 (pre-1a178fd), v2 (1a178fd), and v3 (current) shapes,
+    but older shapes are accepted ONLY when every omitted arc is strictly empty (null + no messages)."""
+    tab = Tab(client)
+    start(tab)
+    # Enter Borders (Slice 1) so regional_snapshot is populated while ostrobard & dragon_mountain stay empty.
+    view = intent(tab, {
+        'type': 'regional_arc',
+        'arc': 'hub',
+        'method': 'enter_borders',
+        'params': {'slice': 'slice1'},
+    })
+    assert view['regional_arcs']['active_arc'] == 'borders'
+
+    saved_v3 = save(tab, 'Borders v3 current')
+    store = ManualStore(get_store().root)
+    record_v3 = store.get(saved_v3['id'])
+    assert record_v3.regional_snapshot is not None
+    region = record_v3.regional_snapshot
+    assert region.ostrobard is None and not region.messages.ostrobard
+    assert region.dragon_mountain is None and not region.messages.dragon_mountain
+
+    # Fresh saves MUST keep the full v3 checksum (empty fields are not dropped from new checksums).
+    d_v3 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v3')
+    d_v2 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v2')
+    d_v1 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v1')
+    assert len({d_v3, d_v2, d_v1}) == 3
+    assert record_v3.digest == d_v3
+
+    # Shape 3 (current: with ostrobard and with dragon_mountain) loads cleanly.
+    loaded_v3 = load(tab, saved_v3)
+    assert loaded_v3['regional_arcs']['active_arc'] == 'borders'
+
+    # Shape 2 (since 1a178fd: with ostrobard, without dragon_mountain) loads cleanly when dragon_mountain is empty.
+    saved_v2 = save(tab, 'Borders v2 ostrobard-era')
+    rec_v2 = store.get(saved_v2['id'])
+    raw_v2 = rec_v2.model_dump(mode='json')
+    raw_v2['regional_snapshot'].pop('dragon_mountain')
+    raw_v2['regional_snapshot']['messages'].pop('dragon_mountain')
+    raw_v2['digest'] = _exploration_origin_digest(
+        rec_v2.origin, rec_v2.version, regional=rec_v2.regional_snapshot, region_shape='v2',
+    )
+    _rewrite_saved_payload(store, saved_v2['id'], raw_v2)
+    loaded_v2 = load(tab, saved_v2)
+    assert loaded_v2['regional_arcs']['active_arc'] == 'borders'
+
+    # Shape 1 (before 1a178fd: without ostrobard and without dragon_mountain) loads cleanly when both are empty.
+    saved_v1 = save(tab, 'Borders v1 pre-ostrobard')
+    rec_v1 = store.get(saved_v1['id'])
+    raw_v1 = rec_v1.model_dump(mode='json')
+    raw_v1['regional_snapshot'].pop('ostrobard')
+    raw_v1['regional_snapshot'].pop('dragon_mountain')
+    raw_v1['regional_snapshot']['messages'].pop('ostrobard')
+    raw_v1['regional_snapshot']['messages'].pop('dragon_mountain')
+    raw_v1['digest'] = _exploration_origin_digest(
+        rec_v1.origin, rec_v1.version, regional=rec_v1.regional_snapshot, region_shape='v1',
+    )
+    _rewrite_saved_payload(store, saved_v1['id'], raw_v1)
+    loaded_v1 = load(tab, saved_v1)
+    assert loaded_v1['regional_arcs']['active_arc'] == 'borders'
+
+    # Guard: if ostrobard messages are non-empty (even with ostrobard=None), v1 shape MUST be refused!
+    saved_ost_msg = save(tab, 'Borders with ostrobard msg')
+    rec_ost_msg = store.get(saved_ost_msg['id'])
+    raw_ost_msg = rec_ost_msg.model_dump(mode='json')
+    v1_digest_before_msg = _exploration_origin_digest(
+        rec_ost_msg.origin, rec_ost_msg.version, regional=rec_ost_msg.regional_snapshot, region_shape='v1',
+    )
+    raw_ost_msg['regional_snapshot']['messages']['ostrobard'] = ['tampered note']
+    raw_ost_msg['digest'] = v1_digest_before_msg
+    _rewrite_saved_payload(store, saved_ost_msg['id'], raw_ost_msg)
+    assert tab.post(f"/campaign-saves/{saved_ost_msg['id']}/load", {}).status_code == 400
+
+    # Guard: if dragon_mountain messages are non-empty (even with dragon_mountain=None), v2 shape MUST be refused!
+    saved_dm_msg = save(tab, 'Borders with dm msg')
+    rec_dm_msg = store.get(saved_dm_msg['id'])
+    raw_dm_msg = rec_dm_msg.model_dump(mode='json')
+    v2_digest_before_msg = _exploration_origin_digest(
+        rec_dm_msg.origin, rec_dm_msg.version, regional=rec_dm_msg.regional_snapshot, region_shape='v2',
+    )
+    raw_dm_msg['regional_snapshot']['messages']['dragon_mountain'] = ['tampered dm note']
+    raw_dm_msg['digest'] = v2_digest_before_msg
+    _rewrite_saved_payload(store, saved_dm_msg['id'], raw_dm_msg)
+    assert tab.post(f"/campaign-saves/{saved_dm_msg['id']}/load", {}).status_code == 400
+
+    # Ostrobard-populated save from since 1a178fd: v2 shape loads, v1 shape is REFUSED.
+    intent(tab, {'type': 'regional_arc', 'arc': 'hub', 'method': 'return_to_castle', 'params': {}})
+    ost_view = intent(tab, {
+        'type': 'regional_arc',
+        'arc': 'hub',
+        'method': 'enter_ostrobard',
+        'params': {'slice': 'slice1'},
+    })
+    assert ost_view['regional_arcs']['active_arc'] == 'ostrobard'
+    saved_ost = save(tab, 'Ostrobard v2 populated')
+    rec_ost = store.get(saved_ost['id'])
+    assert rec_ost.regional_snapshot is not None
+    assert rec_ost.regional_snapshot.historical_digest_shapes() == ('v2',)
+    raw_ost_v2 = rec_ost.model_dump(mode='json')
+    raw_ost_v2['regional_snapshot'].pop('dragon_mountain')
+    raw_ost_v2['regional_snapshot']['messages'].pop('dragon_mountain')
+    raw_ost_v2['digest'] = _exploration_origin_digest(
+        rec_ost.origin, rec_ost.version, regional=rec_ost.regional_snapshot, region_shape='v2',
+    )
+    _rewrite_saved_payload(store, saved_ost['id'], raw_ost_v2)
+    loaded_ost_v2 = load(tab, saved_ost)
+    assert loaded_ost_v2['regional_arcs']['active_arc'] == 'ostrobard'
+
+    # Dragon Mountain-populated save: ONLY v3 shape is eligible (both v2 and v1 refused).
+    intent(tab, {'type': 'regional_arc', 'arc': 'hub', 'method': 'return_to_castle', 'params': {}})
+    dm_view = intent(tab, {
+        'type': 'regional_arc',
+        'arc': 'hub',
+        'method': 'enter_dragon_mountain',
+        'params': {'slice': 'slice1'},
+    })
+    assert dm_view['regional_arcs']['active_arc'] == 'dragon_mountain'
+    saved_dm = save(tab, 'Dragon Mountain v3 populated')
+    rec_dm = store.get(saved_dm['id'])
+    assert rec_dm.regional_snapshot is not None
+    assert rec_dm.regional_snapshot.historical_digest_shapes() == ()
+    loaded_dm = load(tab, saved_dm)
+    assert loaded_dm['regional_arcs']['active_arc'] == 'dragon_mountain'
+
+
+def test_live_checkpoint_stays_build_bound_and_decodes_older_origin_region_shapes(client):
+    """Live combat checkpoints are strictly engine-build-bound (v3 on this build; cross-build
+    checkpoints from older builds classify as incompatible_build without failing decode)."""
+    tab = Tab(client)
+    start(tab)
+    view = intent(tab, {
+        'type': 'regional_arc',
+        'arc': 'hub',
+        'method': 'enter_borders',
+        'params': {'slice': 'slice1'},
+    })
+    store = CampaignStore(get_store().root)
+    record, region = store.get_with_region(view['id'])
+    assert region is not None
+    # Verify canonical_sha256(region) matches v3 canonical JSON bytes.
+    assert live.canonical_sha256(region) == hashlib.sha256(region.canonical_json().encode('utf-8')).hexdigest()
+    # A v1-shaped origin_region payload decodes cleanly inside LiveCombatCheckpoint.
+    raw_v1_region = region.canonical_dump_for_shape('v1')
+    assert 'ostrobard' not in raw_v1_region and 'dragon_mountain' not in raw_v1_region
+    decoded = live.decode_regional_snapshot_dict(raw_v1_region)
+    assert decoded.ostrobard is None and decoded.dragon_mountain is None
+    assert decoded.canonical_json_for_shape('v1') == region.canonical_json_for_shape('v1')
+    # Cross-build checkpoint row with an older fingerprint classifies as incompatible_build.
+    old_fp = 'a' * 64 if engine_fingerprint() != 'a' * 64 else 'b' * 64
+    idx = LiveCheckpointIndex(
+        campaign_id=record.id,
+        party_id=record.party_id,
+        revision=record.revision,
+        event_count=1,
+        checkpoint_id=str(uuid4()),
+        owner='regional',
+        engine_fingerprint=old_fp,
+        payload_sha256='c' * 64,
+    )
+    assessment = live.assess_live_checkpoint(
+        record,
+        region,
+        index=idx,
+        row_present=True,
+        payload='{}',
+        current_engine_fingerprint=engine_fingerprint(),
+        setting_on=True,
+    )
+    assert assessment.status == 'incompatible_build'

@@ -141,14 +141,19 @@ def estimated_save_fail_chance(
 
     modifier = ability_modifier(score)
     from srd.monsters_v5 import block_for
+    from srd.creatures_dragon_mountain import DRAGON_MOUNTAIN_BY_ID
     block = block_for(target) if target is not None else None
-    if block is not None and ability in block.saves:
-        modifier = block.saves[ability]
+    dm_block = DRAGON_MOUNTAIN_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
+    save_block = block if block is not None else dm_block
+    if save_block is not None and ability in save_block.saves:
+        modifier = save_block.saves[ability]
     elif target is not None:
         from srd.classes import CLASS_SAVE_PROFICIENCIES, kit_of_kind
         kit = kit_of_kind(target.kind, target.class_kit)
         if ability in CLASS_SAVE_PROFICIENCIES.get(kit, ()):
             modifier += target.proficiency_bonus
+    if dm_block is not None and getattr(dm_block, "magic_resistance", False) and source is not None:
+        advantage = True
 
     if ability == "DEX" and target is not None and not ignore_cover and effect_cover is not None:
         extra += {"none": 0, "half": 2, "three_quarters": 5, "total": 0}.get(effect_cover, 0)
@@ -249,6 +254,12 @@ def resolve_save(
         advantage |= condition == "poisoned" and "protection_from_poison" in conditions
         from srd.status import protected_condition
         advantage |= protected_condition(target, source, condition)
+    from srd.monsters_v5 import block_for  # BM12 and BM20 exact blocks
+    from srd.creatures_dragon_mountain import DRAGON_MOUNTAIN_BY_ID
+    block = block_for(target) if target is not None else None
+    dm_block = DRAGON_MOUNTAIN_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
+    if dm_block is not None and getattr(dm_block, "magic_resistance", False) and source is not None:
+        advantage = True
     effective_advantage = advantage and not disadvantage
     effective_disadvantage = disadvantage and not advantage
     other: int | None = None
@@ -264,11 +275,10 @@ def resolve_save(
         from srd.c5_species import halfling_luck_reroll
         face, _ = halfling_luck_reroll(target, face, dice)
     modifier = ability_modifier(score)
-    from srd.monsters_v5 import block_for  # BM12 and BM20 exact blocks
-    block = block_for(target) if target is not None else None
-    if block is not None and ability in block.saves:
-        # Exact SRD 5.2 stat block (v2 district creatures): printed SAVE column.
-        modifier = block.saves[ability]
+    save_block = block if block is not None else dm_block
+    if save_block is not None and ability in save_block.saves:
+        # Exact SRD 5.2 stat block: printed SAVE column.
+        modifier = save_block.saves[ability]
     elif target is not None:
         from srd.classes import CLASS_SAVE_PROFICIENCIES, kit_of_kind
         kit = kit_of_kind(target.kind, target.class_kit)
@@ -282,6 +292,12 @@ def resolve_save(
         from los import cover_bonus
         extra += cover_bonus(source, target, units, botanical_context=botanical_context)
     total = face + modifier + extra
+    succeeded = metamagic.get('modifier') == 'careful' or not automatic_failure and total >= dc
+    if not succeeded and target is not None:
+        from srd.creatures_dragon_mountain import consume_legendary_resistance
+        used_lr, _ = consume_legendary_resistance(target)
+        if used_lr:
+            succeeded = True
     result = SaveResult(
         d20=face,
         d20_other=other,
@@ -289,7 +305,7 @@ def resolve_save(
         extra=extra,
         total=total,
         dc=dc,
-        success=metamagic.get('modifier') == 'careful' or not automatic_failure and total >= dc,
+        success=succeeded,
         ability=ability,
         advantage=effective_advantage,
         disadvantage=effective_disadvantage,

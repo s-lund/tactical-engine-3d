@@ -49,7 +49,7 @@ from campaign_manual_saves import CombatEvent, Event, IntentEvent
 Hex64 = Annotated[str, Field(pattern=r'^[0-9a-f]{64}$')]
 Nat = Annotated[int, Field(strict=True, ge=0)]
 DigestKind = Literal['district-manual-v1', 'regional-arena-v1']
-ArcId = Literal['borders', 'legacy', 'raven', 'vasan', 'smoking_bay', 'ostrobard']
+ArcId = Literal['borders', 'legacy', 'raven', 'vasan', 'smoking_bay', 'ostrobard', 'dragon_mountain']
 
 
 def canonical_sha256(model: Any) -> str:

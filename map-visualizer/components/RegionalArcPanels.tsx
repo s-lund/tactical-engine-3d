@@ -11,6 +11,7 @@ export {
   arcOptionActionLabel,
   BordersArcWorkspace,
   canLaunchArcOption,
+  DragonMountainArcWorkspace,
   LegacyArcWorkspace,
   OstrobardArcWorkspace,
   RavenArcWorkspace,

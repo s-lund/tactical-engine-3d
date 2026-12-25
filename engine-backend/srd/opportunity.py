@@ -53,8 +53,8 @@ def can_make_opportunity(unit: Unit) -> bool:
 
 
 def above_reach(observer: Unit, mover: Unit) -> bool:
-    """A Wind Walk height already separates the two (p. 174), so no step leaves reach."""
-    if not {"wind_walk", "wind_walk_descent"}.intersection([*observer.conditions, *mover.conditions]):
+    """Vertical altitude separation (Wind Walk p. 174 / Flying p. 182): out of melee reach vertically."""
+    if observer.flight_altitude_feet <= 0 and mover.flight_altitude_feet <= 0:
         return False
     gap = abs(observer.flight_altitude_feet - mover.flight_altitude_feet)
     return gap > max(5, observer.range_feet or 5)
@@ -90,6 +90,9 @@ def opportunity_observers(
         return []
     from srd.creatures_ostrobard import has_flyby
     if has_flyby(mover):
+        return []
+    from srd.creatures_dragon_mountain import has_dragon_mountain_flyby
+    if has_dragon_mountain_flyby(mover):
         return []
     from srd.wild_shape import active_form
     form = active_form(mover)

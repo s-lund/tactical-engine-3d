@@ -3224,6 +3224,9 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
 
         if soul_only(unit):
             return 0  # Magic Jar p. 146: no body is beside this soul.
+        bound_split = getattr(self, "_dragon_mountain_bound_split", None)
+        if bound_split is not None and amount > 0 and components is None:
+            amount = bound_split(unit, amount, dice, damage_type=damage_type, source=source)
         for hook_name in HURT_INTERCEPTOR_HOOKS:
             interceptor = getattr(self, hook_name, None)
             if interceptor is None:

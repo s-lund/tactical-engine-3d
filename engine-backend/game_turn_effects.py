@@ -70,6 +70,7 @@ TURN_START_PHASES: tuple[str, ...] = (
     "raven_turn_start",
     "borders_turn_start",
     "smoking_bay_turn_start",
+    "dragon_mountain_turn_start",
     "clear_per_turn_flags",
     "mastery_turn_start",
     "barbarian_turn_start",
@@ -104,6 +105,7 @@ TURN_END_PHASES: tuple[str, ...] = (
     "raven_turn_end",
     "borders_turn_end",
     "smoking_bay_turn_end",
+    "dragon_mountain_turn_end",
     "tick_guiding_bolt_sources",
     "clear_disengage",
     "clear_selection_and_disarm",
@@ -193,6 +195,7 @@ class TurnStartHooks:
     start_raven_turn: Callable[[Any], None] = _noop
     start_borders_turn: Callable[[Any], None] = _noop
     start_smoking_bay_turn: Callable[[Any, UnderwaterEncounterContext], None] = _noop
+    start_dragon_mountain_turn: Callable[[Any], None] = _noop
     clear_per_turn_flags: Callable[[], None] = _noop
     mastery_start: Callable[[Any, Any], None] = mastery_start
     is_phase_consumed: Callable[[str, str], bool] = _return_false
@@ -233,6 +236,7 @@ class TurnEndHooks:
     end_raven_turn: Callable[[str], None] = _noop
     end_borders_turn: Callable[[], None] = _noop
     end_smoking_bay_turn: Callable[[Any, UnderwaterEncounterContext], None] = _noop
+    end_dragon_mountain_turn: Callable[[str], None] = _noop
     clear_selection_and_disarm: Callable[[], None] = _noop
 
 
@@ -595,6 +599,7 @@ def run_turn_start(
     _run("raven_turn_start", lambda: hooks.start_raven_turn(unit))
     _run("borders_turn_start", lambda: hooks.start_borders_turn(unit))
     _run("smoking_bay_turn_start", lambda: hooks.start_smoking_bay_turn(unit, context.underwater))
+    _run("dragon_mountain_turn_start", lambda: hooks.start_dragon_mountain_turn(unit))
     _run("clear_per_turn_flags", hooks.clear_per_turn_flags)
     _run("mastery_turn_start", lambda: hooks.mastery_start(session.units.values(), unit))
     _run(
@@ -711,6 +716,7 @@ def run_turn_end(
     _run("raven_turn_end", lambda: hooks.end_raven_turn(uid))
     _run("borders_turn_end", hooks.end_borders_turn)
     _run("smoking_bay_turn_end", lambda: hooks.end_smoking_bay_turn(unit, context.underwater))
+    _run("dragon_mountain_turn_end", lambda: hooks.end_dragon_mountain_turn(uid))
 
     def _tick_guiding_bolt() -> None:
         for target in session.units.values():
@@ -1102,6 +1108,7 @@ def session_turn_start_hooks(session: Any) -> TurnStartHooks:
         start_raven_turn=session._raven_start_turn,
         start_borders_turn=session._borders_start_turn,
         start_smoking_bay_turn=_start_smoking_bay,
+        start_dragon_mountain_turn=session._dragon_mountain_start_turn,
         clear_per_turn_flags=_clear_flags,
         mastery_start=mastery_start,
         is_phase_consumed=lambda phase, uid: native_phase_consumed(session, phase, uid),
@@ -1158,6 +1165,7 @@ def session_turn_end_hooks(session: Any) -> TurnEndHooks:
         end_raven_turn=lambda uid: session._raven_end_any_turn(ending_unit_id=uid),
         end_borders_turn=session._borders_end_any_turn,
         end_smoking_bay_turn=_end_smoking_bay,
+        end_dragon_mountain_turn=lambda uid: session._dragon_mountain_end_any_turn(ending_unit_id=uid),
         clear_selection_and_disarm=_clear_selection_and_disarm,
     )
 

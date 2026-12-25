@@ -725,7 +725,7 @@ def test_safe_launcher_options_fresh_vs_slice1_vs_slice2(tmp_path: Path):
 
     # 1) Fresh hub: both Slice 1 and Slice 2 available for explicit first entry.
     v_fresh = project_regional_arcs(session)
-    assert len(v_fresh.available_arcs) == 11
+    assert len(v_fresh.available_arcs) == 13
     b_fresh = [o for o in v_fresh.available_arcs if o.arc == "borders"]
     assert [(o.id, o.slice, o.started, o.active) for o in b_fresh] == [
         ("blackmarsh_borders_slice1", "slice1", False, False),

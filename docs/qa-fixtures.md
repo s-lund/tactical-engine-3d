@@ -94,9 +94,11 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=c5_expanded` | `place_c5_expanded_demo` |
 | `?check=c5_high` | `place_c5_high_demo` |
 | `?check=call_lightning` | `place_c5_demo` |
+| `?check=cee_three` | `place_cee_three_demo` |
 | `?check=centaur_trooper` | `place_centaur_trooper_demo` |
 | `?check=chain_lightning` | `place_c5_high_demo` |
 | `?check=charm_person` | `place_vicious_mockery_demo` |
+| `?check=chimera` | `place_chimera_demo` |
 | `?check=color_spray` | `place_vicious_mockery_demo` |
 | `?check=conjure_animals` | `place_c5_high_demo` |
 | `?check=coven_warlock` | `place_coven_warlock_demo` |
@@ -119,6 +121,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=draconic_spirit` | `place_draconic_spirit_demo` |
 | `?check=dragon_turtle` | `place_dragon_turtle_demo` |
 | `?check=druidcraft` | `place_produce_flame_demo` |
+| `?check=dryad` | `place_dryad_demo` |
 | `?check=dwarf_paladin` | `place_dwarf_paladin_demo` |
 | `?check=eldritch_blast` | `place_c5_expanded_demo` |
 | `?check=elf_mage` | `place_elf_mage_demo` |
@@ -128,6 +131,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=find_familiar` | `place_wave_d2_demo` |
 | `?check=find_steed` | `place_c5_demo` |
 | `?check=fire_bolt` | `place_fire_bolt_demo` |
+| `?check=gargoyle` | `place_gargoyle_demo` |
 | `?check=ghoul` | `place_ghoul_demo` |
 | `?check=giant_crab` | `place_giant_crab_demo` |
 | `?check=giant_sea_serpent` | `place_giant_sea_serpent_demo` |
@@ -163,10 +167,12 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=mage_armor` | `place_mage_armor_demo` |
 | `?check=mage_hand` | `place_mage_armor_demo` |
 | `?check=magic_missile` | `place_magic_missile_demo` |
+| `?check=manticore` | `place_manticore_demo` |
 | `?check=miller_corpse` | `place_miller_corpse_demo` |
 | `?check=misty_step` | `place_l3_wizard_demo` |
 | `?check=monk` | `place_c5_expanded_demo` |
 | `?check=monk_art` | `place_monk_art_demo` |
+| `?check=naomi` | `place_naomi_demo` |
 | `?check=npc_hessian` | `place_npc_hessian_demo` |
 | `?check=npc_ned` | `place_npc_ned_demo` |
 | `?check=npc_sela` | `place_npc_sela_demo` |
@@ -180,6 +186,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=projectile` | `place_projectile_demo` |
 | `?check=ranger` | `place_ranger_demo` |
 | `?check=rat_swarm` | `place_rat_swarm_demo` |
+| `?check=red_dragon` | `place_red_dragon_demo` |
 | `?check=reef_crab_matriarch` | `place_reef_crab_matriarch_demo` |
 | `?check=river_bandit` | `place_river_bandit_demo` |
 | `?check=roc` | `place_roc_demo` |
@@ -229,7 +236,9 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=wild_companion` | `place_wave_d2_demo` |
 | `?check=wild_shape` | `place_wild_shape_demo` |
 | `?check=wild_shape_roster` | `place_wild_shape_roster_demo` |
+| `?check=wizard_of_the_isle` | `place_wizard_of_the_isle_demo` |
 | `?check=woodland_druid` | `place_woodland_druid_demo` |
 | `?check=wraith` | `place_wraith_demo` |
 | `?check=wren` | `place_wren_demo` |
+| `?check=wyvern` | `place_wyvern_demo` |
 | `?check=zombie` | `place_zombie_demo` |

@@ -226,6 +226,7 @@ const regionalArcs: RegionalArcsView = {
   vasan: null,
   smoking_bay: null,
   ostrobard: null,
+  dragon_mountain: null,
   active_combat: activeBanner,
 };
 

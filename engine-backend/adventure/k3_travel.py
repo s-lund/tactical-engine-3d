@@ -1556,6 +1556,28 @@ BLACKMARSH_OSTROBARD_CLOCKS: dict[str, AwayClockSpec] = {
 }
 
 
+BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS: dict[str, AwayClockSpec] = {
+    "clock.bm.2105.raven_tribute_envoy": AwayClockSpec(
+        clock_id="clock.bm.2105.raven_tribute_envoy",
+        label="2105 Raven Envoy Tribute March",
+        source_anchor="2105 / 1807 Raven-Dragon Alliance (RTF L351–354, L367–370)",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 4,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 2,),
+        stage_ids=("stage.2105.envoy_at_ridge",),
+    ),
+    "clock.bm.1309.summit_roc_patrol": AwayClockSpec(
+        clock_id="clock.bm.1309.summit_roc_patrol",
+        label="1309 Summit Roc & Flyer Sweep",
+        source_anchor="1309 Mountain That Fell Flyers (RTF L312–313)",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 2,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY,),
+        stage_ids=("stage.1309.rocs_circling",),
+    ),
+}
+
+
 BLACKMARSH_BASELINE_CLOCKS: dict[str, AwayClockSpec] = {
     **BLACKMARSH_BORDERS_CLOCKS,
     **BLACKMARSH_RAVEN_CLOCKS,
@@ -1566,6 +1588,7 @@ BLACKMARSH_BASELINE_CLOCKS: dict[str, AwayClockSpec] = {
 BLACKMARSH_ALL_CLOCKS: dict[str, AwayClockSpec] = {
     **BLACKMARSH_BASELINE_CLOCKS,
     **BLACKMARSH_OSTROBARD_CLOCKS,
+    **BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS,
 }
 
 BLACKMARSH_BORDERS_LARGE_FORCES: dict[str, tuple[int, str | None]] = {

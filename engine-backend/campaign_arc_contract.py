@@ -38,7 +38,7 @@ PosInt = Annotated[int, Field(strict=True, gt=0)]
 StrictStr = Annotated[str, Field(strict=True)]
 StrictBool = Annotated[bool, Field(strict=True)]
 
-ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
+ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain"]
 ArcCombatMode = Literal["combat", "holmgang"]
 ArcEntryTransition = Literal[
     "fresh",
@@ -430,6 +430,15 @@ class ArcOstrobardPrepConfig(_StrictContractModel):
     dragonbane_volley_active: StrictBool = False
 
 
+class ArcDragonMountainPrepConfig(_StrictContractModel):
+    """Typed Dragon Alliances & the Mountain (L10–12) tactical preparation configuration."""
+
+    fire_resistance_active: StrictBool = False
+    anchor_bolts_active: StrictBool = False
+    in_lair: StrictBool = False
+    bound_guardian_pair: tuple[StrictStr, StrictStr] | None = None
+
+
 class ArcCombatSetup(_StrictContractModel):
     """Declarative staged tactical arena specification produced by an arc adapter."""
 
@@ -448,6 +457,7 @@ class ArcCombatSetup(_StrictContractModel):
     shared_consumables: dict[StrictStr, NatInt] = Field(default_factory=dict)
     underwater: ArcUnderwaterConfig | None = None
     ostrobard_prep: ArcOstrobardPrepConfig | None = None
+    dragon_mountain_prep: ArcDragonMountainPrepConfig | None = None
     ragnar_sober: StrictBool | None = None
     extra_logs: list[tuple[StrictStr, StrictStr, StrictStr]] = Field(default_factory=list)
 

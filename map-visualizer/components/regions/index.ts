@@ -25,3 +25,4 @@ export { RavenArcWorkspace } from "./RavenArcWorkspace";
 export { VasanArcWorkspace } from "./VasanArcWorkspace";
 export { SmokingBayArcWorkspace } from "./SmokingBayArcWorkspace";
 export { OstrobardArcWorkspace } from "./OstrobardArcWorkspace";
+export { DragonMountainArcWorkspace } from "./DragonMountainArcWorkspace";

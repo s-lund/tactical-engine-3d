@@ -176,10 +176,11 @@ def can_attack_target(
             units,
             attack_preview_value(attacker, preview, 'range_feet'),
         )
-    # Levitate p146 / vertical melee reach: a creature 20 ft aloft is out of 5-ft melee reach.
-    if abs(attacker.flight_altitude_feet - defender.flight_altitude_feet) > 5:
-        return False
+    # Levitate p146 / SRD 5.2 Flying p182 vertical melee reach check across flight_altitude_feet.
     reach_ft = attack_preview_value(attacker, preview, 'range_feet') or 5
+    from srd.flight_rules import vertical_reach_gap_ok
+    if not vertical_reach_gap_ok(attacker, defender, reach_ft):
+        return False
     reach_steps = max(MELEE_RANGE_STEPS, reach_ft // 5)
     props = attack_preview_value(attacker, preview, 'weapon_properties') or ()
     has_reach = ('reach' in props) or reach_steps > MELEE_RANGE_STEPS

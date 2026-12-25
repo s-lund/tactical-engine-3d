@@ -1,0 +1,27 @@
+schema_version: 1
+id: blackmarsh_dragon_mountain_slice2
+package_version: 1
+campaign: blackmarsh
+entry_level: 11
+target_exit_level: 12
+title:
+  text_id: bmdm2.title
+text_catalog: blackmarsh_dragon_mountain_slice2
+entry: loc.bmdm.naomis_island_1307
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.1307 (RTF L310-311)
+  - blackmarsh.hex.1309 (RTF L38-42, L312-317)
+  - blackmarsh.rumor.06 (RTF L132, F)
+  - blackmarsh.hex.2416 (RTF L392; cross-arc Sapphire Enchantress bond)
+strict_locks:
+  rumor_06_stays_false: true
+  zero_srd_downscaling: true
+  perimeter_ascent_and_cee_three_escort: true
+sites:
+  - id: site.bmdm.naomis_island_1307
+    name: {text_id: bmdm2.site.naomis_island}
+  - id: site.bmdm.mountain_slopes_1309
+    name: {text_id: bmdm2.site.mountain_slopes}
+  - id: site.bmdm.wizards_isle_1309
+    name: {text_id: bmdm2.site.wizards_isle}

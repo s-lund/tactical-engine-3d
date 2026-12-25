@@ -32,7 +32,17 @@ from combat import chebyshev_distance
 from srd.abilities import get_ability, legal_targets
 from srd.dice import Dice
 from srd.drain import reduce_hp_max
-from srd.monsters import attack_profile
+from srd.monsters import attack_profile as _base_attack_profile
+
+
+def attack_profile(attack) -> dict:
+    """Wrap frozen srd.monsters.attack_profile with ranged_spell support."""
+    prof = _base_attack_profile(attack)
+    if attack.kind == "ranged_spell":
+        prof["range_feet"] = attack.range_feet
+        prof["projectile_asset"] = "fire_bolt" if attack.damage_type == "fire" else "mage_bolt"
+        prof["projectile_style"] = "orb"
+    return prof
 from srd.creatures_legacy import (
     block_for_any as block_for,
     check_commanders_order,
@@ -117,6 +127,42 @@ class MonsterMixin:
                         f"(escape DC {grapple['escape_dc']})!"
                     ),
                 )
+        # Dragon Mountain SRD 5.2 on-hit traits: Wyvern Sting (p. 340) & Chimera Ram (p. 270).
+        from srd.creatures_dragon_mountain import DragonMountainBlock
+        if isinstance(block, DragonMountainBlock) and attack is not None and not defender.dead and defender.hp > 0:
+            if (
+                block.wyvern_sting is not None
+                and attack.id == block.wyvern_sting.attack_id
+                and block.wyvern_sting.condition not in defender.condition_immunities
+            ):
+                if block.wyvern_sting.condition not in defender.conditions:
+                    defender.conditions.append(block.wyvern_sting.condition)
+                meta = dict(getattr(defender, "spell_modifiers", None) or {})
+                meta["wyvern_sting"] = {"source_id": attacker.id}
+                defender.spell_modifiers = meta
+                self._push_log(
+                    "buff",
+                    actor=attacker.name,
+                    target=defender.name,
+                    attack_name=attack.name,
+                    text=f"{attacker.name}'s Sting injects venom — {defender.name} is Poisoned until the start of {attacker.name}'s next turn!",
+                )
+            if (
+                attack.id == "ram"
+                and block.ram_prone_max_sizes
+                and defender.size in block.ram_prone_max_sizes
+                and "prone" not in defender.condition_immunities
+            ):
+                if "prone" not in defender.conditions:
+                    defender.conditions.append("prone")
+                self._push_log(
+                    "buff",
+                    actor=attacker.name,
+                    target=defender.name,
+                    attack_name=attack.name,
+                    text=f"{attacker.name}'s Ram slams {defender.name} Prone!",
+                )
+                self._check_unit_aerial_grounding(defender, dice)
         effect = attack.on_hit if attack else None
         if effect is None or defender.dead or defender.hp <= 0:
             return
@@ -240,13 +286,82 @@ class MonsterMixin:
 
     # ------------------------------------------------------------ planning
     def _block_parry_reaction(self, attacker, defender, result):
-        """Darkheart (X1 CR 8) / Borders Humanoid Parry Reaction (+2/+3 AC vs melee hit)."""
-        if not defender.stat_block or result.outcome != 'hit' or result.critical or attacker.attack_kind != 'melee':
+        """Monster AC Reactions: Archmage Protective Magic, Shield Guardian Protection & Parry."""
+        if not defender.stat_block or result.outcome != 'hit' or result.critical:
+            return result
+        block = block_for(defender)
+        from srd.creatures_dragon_mountain import (
+            DragonMountainBlock,
+            resolve_protective_magic_shield,
+            resolve_shield_guardian_protection,
+        )
+        # SRD 5.2 Shield Guardian Protection (+5 AC to bound master within 5 ft, p. 320).
+        if defender.hp > 0 and not defender.dead:
+            for ally in sorted(self.units.values(), key=lambda u: u.id):
+                if ally.id == defender.id or ally.controller != defender.controller or ally.dead or ally.hp <= 0:
+                    continue
+                ally_block = block_for(ally)
+                if not isinstance(ally_block, DragonMountainBlock) or ally_block.shield_guardian is None:
+                    continue
+                dm_meta = (getattr(ally, "spell_modifiers", None) or {}).get("dragon_mountain_traits") or {}
+                if dm_meta.get("bound_master_id") != defender.id:
+                    continue
+                dist_ft = min(
+                    chebyshev_distance(a, b) * 5
+                    for a in ally.occupied_cells()
+                    for b in defender.occupied_cells()
+                )
+                ok_prot, boosted_ac = resolve_shield_guardian_protection(
+                    ally,
+                    defender,
+                    result.d20_total,
+                    result.target_ac,
+                    distance_feet=dist_ft,
+                    is_critical=bool(result.critical),
+                )
+                if ok_prot:
+                    self._push_log(
+                        "buff",
+                        actor=ally.name,
+                        target=defender.name,
+                        attack_name="Protection",
+                        text=(
+                            f"{ally.name} interposes its golden frame (Protection +5 AC to {boosted_ac}), "
+                            f"deflecting {attacker.name}'s attack from {defender.name}!"
+                        ),
+                    )
+                    return replace(result, outcome="miss", damage=0, damage_faces=(), target_ac=boosted_ac)
+        # SRD 5.2 Archmage / Naomi Protective Magic (Shield +5 AC vs any hit, p. 302).
+        if (
+            isinstance(block, DragonMountainBlock)
+            and block.protective_magic_uses > 0
+            and defender.hp > 0
+            and not defender.dead
+            and not (set(defender.conditions) & {'incapacitated', 'paralyzed', 'stunned', 'unconscious'})
+        ):
+            ok_shield, boosted_ac = resolve_protective_magic_shield(
+                defender,
+                result.d20_total,
+                result.target_ac,
+                is_critical=bool(result.critical),
+            )
+            if ok_shield:
+                self._push_log(
+                    "buff",
+                    actor=defender.name,
+                    target=attacker.name,
+                    attack_name="Protective Magic (Shield)",
+                    text=(
+                        f"{defender.name} snaps a Protective Magic Shield (+5 AC to {boosted_ac}), "
+                        f"turning {attacker.name}'s attack aside!"
+                    ),
+                )
+                return replace(result, outcome="miss", damage=0, damage_faces=(), target_ac=boosted_ac)
+        if attacker.attack_kind != 'melee':
             return result
         if (defender.hp <= 0 or defender.dead or not defender.reaction_available
                 or set(defender.conditions) & {'incapacitated', 'paralyzed', 'stunned', 'unconscious'}):
             return result
-        block = block_for(defender)
         from srd.creatures_borders import BordersBlock, resolve_parry_reaction
         from srd.creatures_ostrobard import OstrobardBlock, resolve_ostrobard_parry
         from srd.creatures_raven import RavenBlock, resolve_parry as resolve_raven_parry
@@ -710,9 +825,9 @@ class MonsterMixin:
             return
         block = block_for(attacker)
         spec = getattr(block, 'claw_grapple', None)
-        if spec is None or attacker.attack_kind != 'melee':
+        from srd.creatures_vasan import ClawGrappleSpec as VasanClawGrappleSpec, resolve_giant_crab_claw_grapple
+        if not isinstance(spec, VasanClawGrappleSpec) or attacker.attack_kind != 'melee':
             return
-        from srd.creatures_vasan import resolve_giant_crab_claw_grapple
         from srd.grapple import apply_grapple, held_by
         held = [u.id for u in held_by(attacker, self.units.values())]
         outcome = resolve_giant_crab_claw_grapple(
@@ -1331,6 +1446,124 @@ class MonsterMixin:
                 return len(block.multiattack) or 1
             self._use_block_attack(hunter, melee_atk.id)
             return len(block.multiattack) or 1
+        from srd.creatures_dragon_mountain import (
+            DragonMountainBlock,
+            resolve_fire_breath_damage,
+            roll_breath_recharge,
+        )
+        from srd.flight_rules import compute_flyer_altitude_step
+        if isinstance(block, DragonMountainBlock):
+            dice = Dice(self.rng)
+            meta = dict(getattr(hunter, 'spell_modifiers', None) or {})
+            dm_meta = dict(meta.get('dragon_mountain_traits') or {})
+            # 1. Recharge Cone Fire Breath (5-6) on Young/Adult/Ancient Red Dragon & Chimera.
+            if block.fire_breath is not None:
+                if not dm_meta.get('fire_breath_ready', False):
+                    if roll_breath_recharge(dice, block.fire_breath.recharge_min):
+                        dm_meta['fire_breath_ready'] = True
+            breath_ready = bool(block.fire_breath is not None and dm_meta.get('fire_breath_ready', False))
+            melee_atk = next((a for a in block.attacks if a.kind == 'melee'), block.attacks[0])
+            ranged_atk = next((a for a in block.attacks if a.kind != 'melee'), None)
+
+            # 2. Live SRD 5.2 Fire Breath Cone (pp. 270, 315-316) if 1+ living heroes in cone range.
+            if breath_ready and block.fire_breath is not None and hunter.action_available:
+                cone_steps = max(2, block.fire_breath.cone_feet // 5)
+                in_cone = [
+                    h for h in heroes
+                    if h.hp > 0 and not h.dead
+                    and min(chebyshev_distance(a, b) for a in hunter.occupied_cells() for b in h.occupied_cells()) <= cone_steps
+                ]
+                if in_cone:
+                    if block.fly_feet > 0:
+                        compute_flyer_altitude_step(
+                            hunter,
+                            prefer_melee=False,
+                            melee_reach_feet=melee_atk.reach_feet or 5,
+                            breath_or_ranged_ready=True,
+                        )
+                    dm_meta['fire_breath_ready'] = False
+                    meta['dragon_mountain_traits'] = dm_meta
+                    hunter.spell_modifiers = meta
+                    self._consume_action(hunter, magic=False)
+                    raw_roll = dice.roll(block.fire_breath.damage_dice, block.fire_breath.damage_die)
+                    for tgt in sorted(in_cone, key=lambda u: u.id):
+                        br = resolve_fire_breath_damage(block.fire_breath, tgt, dice, raw_roll=raw_roll)
+                        taken = self._hurt(tgt, int(br['damage']), dice, damage_type='fire', source=hunter)
+                        self._push_log(
+                            'damage',
+                            actor=hunter.name,
+                            target=tgt.name,
+                            damage=taken,
+                            attack_name='Fire Breath',
+                            save_ability='DEX',
+                            save_dc=int(br['dc']),
+                            save_success=bool(br['saved']),
+                            text=(
+                                f"{hunter.name} unleashes a {block.fire_breath.cone_feet}-ft Fire Breath cone "
+                                f"(DC {br['dc']} DEX {'saved' if br['saved'] else 'failed'}) — "
+                                f"{tgt.name} takes {taken} Fire damage!"
+                            ),
+                        )
+                    if block.id == 'chimera':
+                        # SRD 5.2 Chimera p. 270: replaces Claw in Multiattack with Fire Breath (Ram + Bite remain).
+                        self._use_block_attack(hunter, 'ram')
+                        return ['ram', 'bite']
+                    return 0
+
+            meta['dragon_mountain_traits'] = dm_meta
+            hunter.spell_modifiers = meta
+
+            # 3. Dryad Charm Monster (DC 14 WIS, p. 279) if uncharmed hero in 30 ft.
+            if block.id == 'dryad' and block.charm_monster_dc > 0 and hunter.action_available:
+                uncharmed = [
+                    h for h in heroes
+                    if h.hp > 0 and not h.dead
+                    and 'charmed' not in h.conditions
+                    and 'charmed' not in h.condition_immunities
+                    and chebyshev_distance((hunter.position.x, hunter.position.y), (h.position.x, h.position.y)) <= 6
+                ]
+                if uncharmed:
+                    tgt = min(uncharmed, key=lambda u: (chebyshev_distance((hunter.position.x, hunter.position.y), (u.position.x, u.position.y)), u.id))
+                    save = resolve_save(dice, score=tgt.wisdom, dc=block.charm_monster_dc, ability='WIS', target=tgt, condition='charmed', source=hunter)
+                    if not save.success:
+                        self._add_status(hunter, tgt, 'charm_monster', ['charmed'], rounds=10, target_turn_ends=2)
+                    self._push_log(
+                        'save',
+                        actor=tgt.name,
+                        target=hunter.name,
+                        attack_name='Charm Monster',
+                        save_ability='WIS',
+                        save_dc=block.charm_monster_dc,
+                        save_success=save.success,
+                        text=(
+                            f"{tgt.name} resists {hunter.name}'s Charm Monster (DC {block.charm_monster_dc} WIS)."
+                            if save.success
+                            else f"{hunter.name}'s sylvan glamour binds {tgt.name} — Charmed (DC {block.charm_monster_dc} WIS)!"
+                        ),
+                    )
+
+            # 4. Generalized aerial altitude management for flying monsters.
+            can_melee = self._reaches_melee(hunter, prey, melee=melee_atk.id)
+            if block.fly_feet > 0:
+                compute_flyer_altitude_step(
+                    hunter,
+                    prefer_melee=can_melee or (ranged_atk is None),
+                    melee_reach_feet=melee_atk.reach_feet or 5,
+                    breath_or_ranged_ready=ranged_atk is not None and not can_melee,
+                )
+
+            # 5. Exact SRD 5.2 multiattack sequences.
+            if block.id == 'chimera':
+                self._use_block_attack(hunter, 'ram')
+                return ['ram', 'bite', 'claw']
+            if block.id == 'wyvern':
+                self._use_block_attack(hunter, 'bite')
+                return ['bite', 'sting']
+            if ranged_atk is not None and (block.attacks[0].kind == 'ranged_spell' or not can_melee):
+                self._use_block_attack(hunter, ranged_atk.id)
+                return len(block.multiattack) or 1
+            self._use_block_attack(hunter, melee_atk.id)
+            return len(block.multiattack) or 1
         if isinstance(block, RavenBlock) and block.warchief_roar is not None and hunter.bonus_available and hunter.feature_uses.get('warchief_roar', 0) > 0:
             hunter.bonus_available = False
             hunter.feature_uses['warchief_roar'] = 0
@@ -1440,3 +1673,280 @@ class MonsterMixin:
                 self._resolve_focused_spell(hunter, ability, [targets[0]], word='grovel')
                 return True
         return False
+
+    # ------------------------------------------------------------ Dragon Mountain live traits
+    def _check_unit_aerial_grounding(self, unit, dice) -> None:
+        """SRD 5.2 Flying / Falling (p. 182): ground non-hovering flyers on Prone/Incapacitated/Speed 0."""
+        from srd.flight_rules import resolve_aerial_grounding
+
+        if unit is None or getattr(unit, 'flight_altitude_feet', 0) <= 0:
+            return
+        outcome = resolve_aerial_grounding(unit, dice)
+        if not outcome.fell:
+            return
+        if outcome.mitigated_by:
+            self._push_log(
+                'buff',
+                actor=unit.name,
+                text=(
+                    f"{unit.name} falls {outcome.drop_feet} ft ({outcome.reason}) — "
+                    f"Feather Fall cushions the landing for 0 damage!"
+                ),
+            )
+            return
+        taken = 0
+        if outcome.damage > 0:
+            taken = self._hurt(unit, outcome.damage, dice, damage_type='bludgeoning')
+        if outcome.lands_prone and unit.hp > 0 and not unit.dead and 'prone' not in unit.conditions:
+            unit.conditions.append('prone')
+        self._push_log(
+            'damage',
+            actor=unit.name,
+            damage=taken,
+            text=(
+                f"{unit.name} plummets {outcome.drop_feet} ft from flight ({outcome.reason}) "
+                f"for {taken} Bludgeoning falling damage{' and lands Prone' if outcome.lands_prone else ''}!"
+            ),
+        )
+
+    def _dragon_mountain_bound_split(
+        self,
+        unit,
+        amount: int,
+        dice: Dice,
+        *,
+        damage_type: str = '',
+        source=None,
+    ) -> int:
+        """SRD 5.2 Shield Guardian Bound (p. 320): transfer half damage (round up) to guardian within 60 ft."""
+        if amount <= 0 or getattr(self, '_in_bound_transfer', False):
+            return amount
+        from srd.creatures_dragon_mountain import DragonMountainBlock, split_bound_guardian_damage
+
+        for ally in sorted(self.units.values(), key=lambda u: u.id):
+            if ally.id == unit.id or ally.controller != unit.controller or ally.dead or ally.hp <= 0:
+                continue
+            ally_block = block_for(ally)
+            if not isinstance(ally_block, DragonMountainBlock) or ally_block.shield_guardian is None:
+                continue
+            dm_meta = (getattr(ally, 'spell_modifiers', None) or {}).get('dragon_mountain_traits') or {}
+            if dm_meta.get('bound_master_id') != unit.id:
+                continue
+            dist_ft = min(
+                chebyshev_distance(a, b) * 5
+                for a in ally.occupied_cells()
+                for b in unit.occupied_cells()
+            )
+            if dist_ft > ally_block.shield_guardian.bound_range_feet:
+                continue
+            master_amt, guardian_amt = split_bound_guardian_damage(amount)
+            if guardian_amt <= 0:
+                return amount
+            self._in_bound_transfer = True
+            try:
+                taken_g = self._hurt(ally, guardian_amt, dice, damage_type=damage_type, source=source)
+            finally:
+                self._in_bound_transfer = False
+            self._push_log(
+                'buff',
+                actor=ally.name,
+                target=unit.name,
+                attack_name='Bound',
+                text=(
+                    f"{ally.name}'s Bound amulet absorbs half the blow ({taken_g} damage transferred "
+                    f"from {unit.name} to {ally.name})!"
+                ),
+            )
+            return master_amt
+        return amount
+
+    def _dragon_mountain_start_turn(self, unit) -> None:
+        """Start-of-turn Dragon Legendary Action refresh, Shield Guardian Regeneration & Wyvern Sting expiry."""
+        from srd.creatures_dragon_mountain import DragonMountainBlock
+
+        dice = Dice(self.rng)
+        # Only auto-ground stat-block monster flyers at turn boundaries; hero Fly/Levitate/
+        # Wind Walk lifecycles are governed deterministically by C5FlightMixin / BM28-BM29.
+        if unit.stat_block and getattr(unit, 'flight_altitude_feet', 0) > 0:
+            self._check_unit_aerial_grounding(unit, dice)
+
+        # Clear Wyvern Sting Poisoned on any target whose venom expires at the start of this Wyvern's turn.
+        for other in self.units.values():
+            meta = getattr(other, 'spell_modifiers', None) or {}
+            sting = meta.get('wyvern_sting')
+            if isinstance(sting, dict) and sting.get('source_id') == unit.id:
+                meta = dict(meta)
+                meta.pop('wyvern_sting', None)
+                other.spell_modifiers = meta
+                other.conditions = [c for c in other.conditions if c != 'poisoned']
+
+        if not unit.stat_block or unit.dead or unit.hp <= 0 or unit.surrendered:
+            return
+        block = block_for(unit)
+        if not isinstance(block, DragonMountainBlock):
+            return
+
+        # SRD 5.2 Red Dragon Legendary Actions refill (p. 316).
+        if block.legendary is not None:
+            max_la = int(unit.feature_uses.get('legendary_actions_max', block.legendary.action_uses))
+            unit.feature_uses['legendary_actions'] = max_la
+            meta = dict(getattr(unit, 'spell_modifiers', None) or {})
+            dm_meta = dict(meta.get('dragon_mountain_traits') or {})
+            dm_meta['legendary_command_used'] = False
+            dm_meta['legendary_rays_used'] = False
+            meta['dragon_mountain_traits'] = dm_meta
+            unit.spell_modifiers = meta
+
+        # SRD 5.2 Shield Guardian Regeneration (+10 HP if at least 1 HP, p. 320).
+        if block.shield_guardian is not None and unit.hp >= 1 and unit.hp < unit.hp_max:
+            healed = min(block.shield_guardian.regeneration_hp, unit.hp_max - unit.hp)
+            unit.hp += healed
+            self._push_log(
+                'heal',
+                actor=unit.name,
+                text=f"{unit.name}'s brass plates knit shut, regenerating {healed} Hit Points ({unit.hp}/{unit.hp_max}).",
+            )
+
+    def _dragon_mountain_end_any_turn(self, *, ending_unit_id: str) -> None:
+        """End-of-turn aerial grounding check & SRD 5.2 Dragon Legendary Actions (p. 316)."""
+        from srd.creatures_dragon_mountain import DragonMountainBlock
+
+        dice = Dice(self.rng)
+        for u in sorted(list(self.units.values()), key=lambda x: x.id):
+            if u.stat_block and getattr(u, 'flight_altitude_feet', 0) > 0:
+                self._check_unit_aerial_grounding(u, dice)
+
+        ending = self.units.get(ending_unit_id)
+        if ending is None or ending.controller != 'player':
+            return
+        incap = {'incapacitated', 'paralyzed', 'stunned', 'unconscious'}
+        heroes = [
+            u for u in self.units.values()
+            if u.controller == 'player' and u.hp > 0 and not u.dead and not u.surrendered
+        ]
+        if not heroes:
+            return
+        for dragon in sorted(self.units.values(), key=lambda x: x.id):
+            if (
+                dragon.id == ending_unit_id
+                or dragon.controller != 'ai'
+                or dragon.dead
+                or dragon.hp <= 0
+                or dragon.surrendered
+                or (set(dragon.conditions) & incap)
+            ):
+                continue
+            block = block_for(dragon)
+            if not isinstance(block, DragonMountainBlock) or block.legendary is None:
+                continue
+            rem = int(dragon.feature_uses.get('legendary_actions', 0) or 0)
+            if rem <= 0:
+                continue
+            meta = dict(getattr(dragon, 'spell_modifiers', None) or {})
+            dm_meta = dict(meta.get('dragon_mountain_traits') or {})
+            nearest = min(
+                heroes,
+                key=lambda h: (
+                    min(chebyshev_distance(a, b) for a in dragon.occupied_cells() for b in h.occupied_cells()),
+                    h.id,
+                ),
+            )
+            dist_ft = min(
+                chebyshev_distance(a, b) * 5
+                for a in dragon.occupied_cells()
+                for b in nearest.occupied_cells()
+            )
+            rend_atk = next((a for a in block.attacks if a.id == block.legendary.pounce_attack_id), block.attacks[0])
+            dragon.feature_uses['legendary_actions'] = rem - 1
+            if dist_ft <= (rend_atk.reach_feet or 10):
+                # Legendary Action: Pounce (half Speed + 1 Rend attack, p. 316).
+                roll_face = dice.d20()
+                hit = roll_face == 20 or (roll_face != 1 and (roll_face + rend_atk.bonus) >= nearest.armor_class)
+                crit = roll_face == 20
+                taken = 0
+                if hit:
+                    slash_dmg = dice.roll(rend_atk.dice * (2 if crit else 1), rend_atk.die) + rend_atk.modifier
+                    fire_dmg = (
+                        dice.roll(rend_atk.rider.dice * (2 if crit else 1), rend_atk.rider.die)
+                        if rend_atk.rider is not None
+                        else 0
+                    )
+                    taken = self._hurt(nearest, slash_dmg, dice, damage_type='slashing', source=dragon, critical=crit)
+                    if fire_dmg > 0 and nearest.hp > 0:
+                        taken += self._hurt(nearest, fire_dmg, dice, damage_type='fire', source=dragon, critical=crit)
+                self._push_log(
+                    'damage' if hit else 'attack',
+                    actor=dragon.name,
+                    target=nearest.name,
+                    damage=taken,
+                    attack_name='Legendary Action: Pounce',
+                    hit=hit,
+                    text=(
+                        f"{dragon.name} spends a Legendary Action ({rem - 1} left) to Pounce on {nearest.name} "
+                        f"with Rend for {taken} damage!"
+                        if hit
+                        else f"{dragon.name} spends a Legendary Action ({rem - 1} left) to Pounce on {nearest.name}, but Rend misses."
+                    ),
+                )
+            elif not dm_meta.get('legendary_rays_used', False) and dist_ft <= 120:
+                # Legendary Action: Fiery Rays (Scorching Ray, 1/round, p. 316).
+                dm_meta['legendary_rays_used'] = True
+                meta['dragon_mountain_traits'] = dm_meta
+                dragon.spell_modifiers = meta
+                total_fire = 0
+                hits = 0
+                for _ in range(block.legendary.scorching_ray_rays):
+                    r_face = dice.d20()
+                    if r_face == 20 or (r_face != 1 and (r_face + block.legendary.scorching_ray_bonus) >= nearest.armor_class):
+                        hits += 1
+                        dmg = dice.roll(4 if r_face == 20 else 2, 6)
+                        total_fire += self._hurt(nearest, dmg, dice, damage_type='fire', source=dragon, critical=(r_face == 20))
+                self._push_log(
+                    'damage' if hits > 0 else 'attack',
+                    actor=dragon.name,
+                    target=nearest.name,
+                    damage=total_fire,
+                    attack_name='Legendary Action: Fiery Rays',
+                    hit=hits > 0,
+                    text=(
+                        f"{dragon.name} spends a Legendary Action ({rem - 1} left) to fire Scorching Rays — "
+                        f"{hits}/{block.legendary.scorching_ray_rays} rays strike {nearest.name} for {total_fire} Fire damage!"
+                    ),
+                )
+            elif not dm_meta.get('legendary_command_used', False) and dist_ft <= 60:
+                # Legendary Action: Commanding Presence (Command L2 Grovel, 1/round, p. 316).
+                dm_meta['legendary_command_used'] = True
+                meta['dragon_mountain_traits'] = dm_meta
+                dragon.spell_modifiers = meta
+                save = resolve_save(
+                    dice,
+                    score=nearest.wisdom,
+                    dc=block.legendary.command_dc,
+                    ability='WIS',
+                    target=nearest,
+                    source=dragon,
+                )
+                if not save.success and 'prone' not in nearest.condition_immunities:
+                    if 'prone' not in nearest.conditions:
+                        nearest.conditions.append('prone')
+                    self._check_unit_aerial_grounding(nearest, dice)
+                self._push_log(
+                    'save',
+                    actor=nearest.name,
+                    target=dragon.name,
+                    attack_name='Legendary Action: Commanding Presence',
+                    save_ability='WIS',
+                    save_dc=block.legendary.command_dc,
+                    save_success=save.success,
+                    text=(
+                        f"{dragon.name} spends a Legendary Action ({rem - 1} left) for Commanding Presence — "
+                        + (
+                            f"{nearest.name} resists the Command (DC {block.legendary.command_dc} WIS)."
+                            if save.success
+                            else f"{nearest.name} kneels Prone under the dragon's draconic Command (DC {block.legendary.command_dc} WIS)!"
+                        )
+                    ),
+                )
+            else:
+                # Refund if no legal target within 120 ft.
+                dragon.feature_uses['legendary_actions'] = rem

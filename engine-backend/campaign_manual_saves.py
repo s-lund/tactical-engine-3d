@@ -22,6 +22,7 @@ from models import SCHEMA5_UNIT_DEFAULTS
 
 from adventure.campaign_regions import (
     LEGACY_ARC_SIDECAR_FILENAME,
+    RegionDigestShape,
     RegionalSnapshot,
     RegionMigrationProvenance,
     _strict_json_loads,
@@ -539,6 +540,7 @@ def digest_for_work(
     *,
     c2_shape='feature_latch',
     regional: RegionalSnapshot | None = None,
+    region_shape: RegionDigestShape = 'v3',
     pending_check=None,
 ):
     game = work.game
@@ -565,18 +567,26 @@ def digest_for_work(
     data = [state, RandomState.capture(work.rng.getstate()).model_dump(), combat, pending]
     if regional is not None:
         validated_region = validate_regional_snapshot(regional)
-        data.append({'regional_snapshot_v1': validated_region.canonical_json()})
+        data.append({'regional_snapshot_v1': validated_region.canonical_json_for_shape(region_shape)})
     # Sets must hash identically across fresh Python processes.
     return hashlib.sha256(json.dumps(_canonical(data), sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
-def digest(session, version=CURRENT_SCHEMA, *, c2_shape='feature_latch', regional: RegionalSnapshot | None = None):
+def digest(
+    session,
+    version=CURRENT_SCHEMA,
+    *,
+    c2_shape='feature_latch',
+    regional: RegionalSnapshot | None = None,
+    region_shape: RegionDigestShape = 'v3',
+):
     return digest_for_work(
         session,
         session._work,
         version,
         c2_shape=c2_shape,
         regional=regional,
+        region_shape=region_shape,
         pending_check=session._pending_check,
     )
 
@@ -586,13 +596,14 @@ def _exploration_origin_digest(
     version: int = CURRENT_SCHEMA,
     *,
     regional: RegionalSnapshot | None = None,
+    region_shape: RegionDigestShape = 'v3',
 ) -> str:
     """Compute the canonical quiet-save digest directly from a quiet save origin."""
     state = _legacy_shape(origin.snapshot.state.model_dump(mode='python'), version)
     data = [state, origin.snapshot.rng.model_dump(mode='python'), None, None]
     if regional is not None:
         validated_region = validate_regional_snapshot(regional)
-        data.append({'regional_snapshot_v1': validated_region.canonical_json()})
+        data.append({'regional_snapshot_v1': validated_region.canonical_json_for_shape(region_shape)})
     return hashlib.sha256(
         json.dumps(_canonical(data), sort_keys=True, separators=(',', ':')).encode()
     ).hexdigest()
@@ -781,6 +792,14 @@ def _verify_manual_save_source(
             if digest(session, save.version, c2_shape=shape) == save.digest:
                 matches = True
                 matched_c2_shape = shape
+                break
+    # Earlier regional snapshot shapes omit optional arcs added later (v2: since 1a178fd
+    # with ostrobard and without dragon_mountain; v1: before 1a178fd without either).
+    # Accept an older shape only for quiet saves where every omitted arc is strictly empty.
+    if not matches and not save.events and embedded_region is not None:
+        for region_shape in embedded_region.historical_digest_shapes():
+            if digest(session, save.version, regional=embedded_region, region_shape=region_shape) == save.digest:
+                matches = True
                 break
     if not matches:
         raise ValueError('This save does not match the current engine. The original save was preserved.')

@@ -934,6 +934,48 @@ BLACKMARSH_OSTROBARD_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     )
 }
 
+# Dragon Alliances & the Mountain (L10–12; docs/adventures/blackmarsh/dragon_mountain/PLAN.md).
+BLACKMARSH_DRAGON_MOUNTAIN_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
+    k.id: k
+    for k in (
+        KnowledgeDeclaration(
+            id="rumor.bm.06",
+            source_anchor="Blackmarsh Rumor 6 (RTF L132, F); 1309 Wizard of the Isle (L314–317)",
+            canonical_truth="false",
+            summary="False rumor claiming the Wizard of the Isle lets anyone who stumps him with a riddle stay on The Mountain That Fell.",
+            related_factions=("faction.bm.viz_club", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmdm.1902_silver_veins",
+            source_anchor="1902 Scytheback's Ruined Settlement (RTF L357–358); SOURCE_REVIEW.md L67",
+            canonical_truth="true",
+            summary="Scytheback (2105) burned out the Ostrobard settlement at 1902 decades ago, leaving abandoned silver mines and a Raven courier drop.",
+            related_factions=("faction.bm.ostrobards", "faction.bm.raven"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmdm.2105_brood_ledger",
+            source_anchor="2105 Scytheback, Dakack & Their Young (RTF L367–370); 1807 (L351); 1706 (L347)",
+            canonical_truth="true",
+            summary="Ancient red dragon Scytheback, adult mate Dakack, and their remaining sub-adult young lair at 2105, using the 1807 Brotherhood of the Raven as expendable pawns.",
+            related_factions=("faction.bm.ostrobards", "faction.bm.raven", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmdm.1307_naomi_history",
+            source_anchor="1307 Naomi's Island (RTF L310–311)",
+            canonical_truth="true",
+            summary="Sorceress Naomi guards an unspoiled Smoking Bay island with dryads after being spurned centuries ago by the Wizard of the Isle (1309).",
+            related_factions=("faction.bm.viz_club", "faction.bm.azure_court"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmdm.1309_mountain_viz_and_ward",
+            source_anchor="1309 The Mountain That Fell & Wizard of the Isle (RTF L38–42, L312–317, L349)",
+            canonical_truth="true",
+            summary="The beachless viz-rich slopes of 1309 teem with flyers and volcanic stone matching 1709; the Wizard and his golden construct Cee-Three apprehend survivors and escort them off the isle.",
+            related_factions=("faction.bm.viz_club", "faction.bm.rangers", "faction.bm.azure_court"),
+        ),
+    )
+}
+
 BLACKMARSH_BASELINE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     **BLACKMARSH_BORDERS_KNOWLEDGE,
     **BLACKMARSH_LEGACY_KNOWLEDGE,
@@ -945,6 +987,7 @@ BLACKMARSH_BASELINE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
 BLACKMARSH_ALL_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     **BLACKMARSH_BASELINE_KNOWLEDGE,
     **BLACKMARSH_OSTROBARD_KNOWLEDGE,
+    **BLACKMARSH_DRAGON_MOUNTAIN_KNOWLEDGE,
 }
 
 VASAN_WITNESS_REPORTS: dict[str, WitnessReportSpec] = {

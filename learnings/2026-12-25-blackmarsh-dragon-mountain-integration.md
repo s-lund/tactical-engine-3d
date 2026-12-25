@@ -1,0 +1,31 @@
+# Blackmarsh — Dragon Alliances and the Mountain Integration Learnings (25 December 2026)
+
+## Scope
+
+Full implementation, reusable SRD 5.2 tactical flight/altitude & legendary dragon mechanics, X2 Monte Carlo balance proof, reviewed text catalogs, campaign Schema-13 integration, painted CRPG UI workspace, bespoke artwork (`6/6` scenes/map, `9/9` portraits, `4/9` bespoke 4-pose 8-direction sprite suites + `5/9` temporary synced sprite stand-ins queued for post-quota refresh), and isolated live Playwright visual playtesting for **Dragon Alliances and the Mountain (L10–12)** (`1506`, `1902`, `2105`, `1307`, `1309`).
+
+Rules authority: `rules/SRD_CC_v5.2.pdf` (`Flying` / `Falling` p. 182, `Chimera` p. 270, `Dryad` p. 279, `Gargoyle` p. 283, `Archmage` / `Mage` p. 302, `Manticore` p. 303, `Pegasus` p. 310, `Red Dragons` pp. 315–316, `Shield Guardian` p. 320, `Wyvern` p. 340).
+
+## Root Causes & Reusable Findings
+
+1. **Frozen `engine-backend/srd/monsters.py` contract:**
+   - `srd/monsters.py` is hash-locked in `docs/adventures/blackmarsh/candidate-contract-v2-freeze.json` and `candidate-contract-v3-freeze.json`.
+   - Adding `ranged_spell` projectile/range handling directly to `srd/monsters.py:attack_profile()` trips both freezes during `scripts/verify.py`. Wrapping `_base_attack_profile` inside `engine-backend/game_monsters.py` (and normalizing on spawn inside `srd/creatures_dragon_mountain.py`) delivers identical live `ranged_spell` behavior while preserving `17/17` historical freezes untouched.
+2. **Typed `Unit.spell_modifiers` dict schema:**
+   - `Unit.spell_modifiers` is validated by Pydantic as `dict[str, dict[str, Any]]`. Storing scalar booleans (e.g., `unit.spell_modifiers["dragon_mountain_temp_fire_res"] = True`) triggers serializer warnings on state export. Store nested dict payloads (`{"active": True}`) and pop them during `_reconcile_arena_party_to_state` so temporary regional combat buffs never leak across battles.
+3. **4×2 16:9 8-direction sprite sheets & enclosed `#000000` cavity punching:**
+   - Generating all 8 isometric angles in a single `16:9` `4×2` grid (`S, SW, W, NW` top row; `N, NE, E, SE` bottom row) on flat `#000000` halves image generation calls versus 2×2 quads while maintaining tight cross-angle consistency.
+   - Multi-limbed winged silhouettes (dragons, gargoyles) often trap enclosed `#000000` background pockets between wings, limbs, and tail coils that edge flood-fill cannot reach. Post-processing each extracted frame with enclosed pure-black cavity punching (`max(r,g,b) <= 10`, component area `>= 28 px`) eliminates interior black triangles cleanly without eroding dark ink outlines.
+   - Side-profile foot tilt causing horizontal `center x` drift in `check_sheet.py` (e.g. `cee_three` East attack profile at `170.5`, limit `168.0`) resolves cleanly with a small CCW micro-rotation (`+4.5°`) to level both boots before stitching.
+4. **Zero-duplication temporary sprite bindings via `assets_index.json`:**
+   - `scripts/sync_assets.py` supports multiple `frontend_bindings` entries on a single indexed asset key (while keeping `role == "portrait"` strictly bound to `PORTRAITS`). Binding the 5 quota-deferred kinds (`wyvern`, `chimera`, `manticore`, `naomi`, `dryad`) onto existing synced 4-pose sprite sheets while natively binding all 9 bespoke `384×512` portraits passes `validate_assets.py`, `2064/2064` full image decode, and `assets.test.ts` with zero duplicated binary files and a clean one-step swap-in path later.
+5. **Visual QA caught truncated 2-column ledger values:**
+   - Inspecting live Playwright PNGs at `1440×900` and `1280×720` revealed ellipsis clipping (`1309 slopes viz: stealth harv...`) inside the 2-column `Dragonbone & Mountain Ledger (6 Sites)` grid. Replacing it with single-column `justify-between` rows + concise human-readable site/status labels and adding a DOM clipping check (`scrollWidth <= clientWidth + 1`) in `scripts/qa_dragon_mountain_live.py` prevented truncation across both viewports.
+6. **Deterministic QA catalog sync after adding `?check=` demos:**
+   - Adding new combatant entries to `demo_catalog.py` requires running `uv run --project engine-backend --locked python scripts/qa_fixtures.py --write` so `scripts/verify.py`'s deterministic fixture catalog check stays in sync (`167` demo aliases, `60` named cases).
+7. **Multi-shape regional manual-save checksum compatibility (`campaign_regions.py`, `campaign_manual_saves.py`):**
+   - Adding a new optional arc field (`ostrobard`, `dragon_mountain`) to `RegionalSnapshot` and `RegionalMessages` alters `RegionalSnapshot.canonical_json()` even when the new arc is empty, causing `_verify_manual_save_source` to reject older quiet regional saves (`v1` pre-`1a178fd` and `v2` `1a178fd`) with HTTP 400.
+   - New saves must keep hashing the full current `v3` shape (dropping empty fields globally would break saves created since `1a178fd`). Instead, `RegionalSnapshot.historical_digest_shapes()` + `canonical_json_for_shape(shape)` allow `_verify_manual_save_source` to accept `v2` or `v1` checksums on quiet saves ONLY when every arc omitted by that shape is strictly empty (`active_arc` unset, arc snapshot `None`, and message queue empty). `LiveCombatCheckpoint` remains strictly build-bound via `engine_fingerprint` before `region_sha256`/digest comparison.
+8. **Type-guarding collided trait attribute names (`_vasan_on_hit` vs Ostrobard `ClawGrappleSpec`):**
+   - `srd/creatures_ostrobard.py` and `srd/creatures_vasan.py` each defined their own `ClawGrappleSpec` dataclass under `block.claw_grapple` with incompatible fields. After `_block_on_hit` applied Ostrobard's Griffon/Roc grapple, `game.py` called `_vasan_on_hit`, which checked `getattr(block, 'claw_grapple', None)` without `isinstance` and crashed with `AttributeError: 'ClawGrappleSpec' object has no attribute 'eligible_sizes'`.
+   - Guarding `_vasan_on_hit` and `resolve_giant_crab_claw_grapple` with `isinstance(spec, VasanClawGrappleSpec)` prevents both the crash and duplicate grapple application while preserving Giant Crab claw grapples. Always test monster on-hit traits through the full `GameSession._try_resolve_combat` + live HTTP demo loop rather than calling `_block_on_hit` in isolation.

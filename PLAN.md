@@ -1,5 +1,30 @@
 # Tactical game and engine roadmap
 
+- [x] **Blackmarsh — Dragon Alliances and the Mountain (L10–12, 25 December 2026)** —
+  Completed the final remaining full campaign arc from `BM24_RECONCILIATION.md` across
+  Slice 1 (`1506` Ethanfeld Dragonbone Trailhead, `1902` Scytheback's Ruined Settlement
+  & Silver Mines, `2105` Scytheback, Dakack & Brood) and Slice 2 (`1307` Naomi's Island,
+  `1309` The Mountain That Fell Cliff Perimeter & Viz Slopes, `1309` Wizard's Southwest
+  Isle & Cee-Three), with cross-arc K1 ties to `1807` Raven HQ, `1706` Fallen Young
+  Dragon, and `2416` Sapphire Enchantress, strict `rumor.bm.06 = false` refutation,
+  reusable SRD 5.2 tactical flight/altitude & aerial falling (`srd/flight_rules.py`),
+  verbatim unmodified SRD 5.2 Red Dragons (Young CR 10 / Adult Dakack CR 17 / Ancient
+  `4×4` Scytheback CR 24 with live Fire Breath, Legendary Resistance, and Legendary
+  Actions), Wyvern, Chimera, Manticore, Flyby Gargoyle, Dryad, Archmage (`Wizard of the
+  Isle`), and Bound Shield Guardian (`Cee-Three`), `3,200`-trial X2 balance proof,
+  Schema-13 persistence (`10/10` immutable baseline SQLite fixtures preserved), `6/6`
+  bespoke scenes/map, `9/9` bespoke 3:4 HUD portraits, and `4/9` bespoke 4-pose 8-dir
+  sprite suites (`red_dragon`, `gargoyle`, `wizard_of_the_isle`, `cee_three`; remaining
+  5 sprite suites `wyvern`, `chimera`, `manticore`, `naomi`, `dryad` queued post-quota
+  on temporary zero-duplication synced bindings). Verified locally via
+  `scripts/verify.py --without-backend` (`17/17` freezes, `2064/2064` image decodes,
+  `167` demos / `60` named cases), `110/110` backend pytest tests, and isolated live
+  Playwright visual playtesting (`scripts/qa_dragon_mountain_live.py`, `:3095`/`:8095`,
+  `30/30` + `13/13` PNGs inspected, `0` errors).
+  [Arc plan](docs/adventures/blackmarsh/dragon_mountain/PLAN.md) ·
+  [X2 Balance Review](docs/adventures/blackmarsh/dragon_mountain/X2_BALANCE_REVIEW.md) ·
+  [Learnings](learnings/2026-12-25-blackmarsh-dragon-mountain-integration.md).
+
 - [x] **Blackmarsh — Ostrobard Heartland & Dragonbane (L5–10, 25 December 2026)** —
   Shipped all 7 Ostrobard Heartland & Dragonbane hexes across Slice 1 (`1305` Muncaester
   & Duke Caedwine, `1002` Wedmor, `1103` Centaur Rustlers, `1503` Hippogriffs at Egbert's

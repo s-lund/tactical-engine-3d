@@ -74,11 +74,22 @@ for (const kind of [
   "hippogriff",
   "griffon",
   "roc",
+  "red_dragon",
+  "gargoyle",
+  "wizard_of_the_isle",
+  "cee_three",
 ] as const) {
   assert.ok(sheetForKind(kind, "idle").includes(`${kind}_spritesheet_2048x256.png`));
   assert.ok(sheetForKind(kind, "attack").includes(`${kind}_attack_spritesheet_2048x256.png`));
   assert.ok(sheetForKind(kind, "defend").includes(`${kind}_defend_spritesheet_2048x256.png`));
   assert.ok(sheetForKind(kind, "hit").includes(`${kind}_hit_spritesheet_2048x256.png`));
+  assert.ok(portraitForKind(kind)?.includes(`${kind}_portrait.png`));
+}
+for (const kind of ["wyvern", "chimera", "manticore", "naomi", "dryad"] as const) {
+  assert.ok(sheetForKind(kind, "idle").includes("_spritesheet_2048x256.png"));
+  assert.ok(sheetForKind(kind, "attack").includes("_attack_spritesheet_2048x256.png"));
+  assert.ok(sheetForKind(kind, "defend").includes("_defend_spritesheet_2048x256.png"));
+  assert.ok(sheetForKind(kind, "hit").includes("_hit_spritesheet_2048x256.png"));
   assert.ok(portraitForKind(kind)?.includes(`${kind}_portrait.png`));
 }
 assert.ok(portraitForKind("river_bandit")?.includes("river_bandit_portrait.png"));

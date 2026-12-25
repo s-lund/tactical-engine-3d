@@ -52,6 +52,7 @@ from adventure.k3_travel import (
     BLACKMARSH_ALL_LARGE_FORCES,
     BLACKMARSH_BORDERS_CLOCKS,
     BLACKMARSH_BORDERS_SIGNALS,
+    BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS,
     BLACKMARSH_OSTROBARD_CLOCKS,
     BLACKMARSH_RAVEN_CLOCKS,
     BLACKMARSH_SMOKING_BAY_CLOCKS,
@@ -108,6 +109,12 @@ from campaign_arcs_ostrobard import (
     OSTROBARD_PORTRAITS,
     OSTROBARD_SCENES,
     build_ostrobard_adapter,
+)
+from campaign_arcs_dragon_mountain import (
+    DRAGON_MOUNTAIN_MAP_URL,
+    DRAGON_MOUNTAIN_PORTRAITS,
+    DRAGON_MOUNTAIN_SCENES,
+    build_dragon_mountain_adapter,
 )
 from campaign_arcs_vasan import (
     VASAN_MAP_URL,
@@ -167,7 +174,7 @@ CASTLE_HUB_LOCATIONS: frozenset[str] = frozenset({
 
 
 class StoredArcRecord(_Strict):
-    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"] = "none"
+    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain"] = "none"
     borders_slice: Literal["slice1", "slice2"] | None = None
     borders_json: str | None = None
     borders_messages: list[str] = Field(default_factory=list)
@@ -186,6 +193,9 @@ class StoredArcRecord(_Strict):
     ostrobard_slice: Literal["slice1", "slice2"] | None = None
     ostrobard_json: str | None = None
     ostrobard_messages: list[str] = Field(default_factory=list)
+    dragon_mountain_slice: Literal["slice1", "slice2"] | None = None
+    dragon_mountain_json: str | None = None
+    dragon_mountain_messages: list[str] = Field(default_factory=list)
 
 
 class ArcPlaybackConflict(CampaignConflict):
@@ -457,7 +467,7 @@ def _read_stored_arc_for_projection(session) -> StoredArcRecord:
 
 class ArcOptionView(_Strict):
     id: str
-    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
+    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain"]
     slice: Literal["slice1", "slice2"]
     title: str
     subtitle: str
@@ -479,7 +489,7 @@ class ArcActionButton(_Strict):
     id: str
     label: str
     detail: str | None = None
-    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
+    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain"]
     method: str
     params: dict[str, Any] = Field(default_factory=dict)
     enabled: bool = True
@@ -771,8 +781,47 @@ class OstrobardArcView(_Strict):
     can_advance_slice2: bool = False
 
 
+class DragonMountainArcView(_Strict):
+    """Dragon Alliances & the Mountain (L10–12) campaign workspace (campaign_arcs_dragon_mountain.py)."""
+
+    slice: Literal["slice1", "slice2"]
+    title: str
+    location_id: str
+    location_name: str
+    hex_code: str
+    description: str
+    scene_url: str
+    map_url: str
+    portraits: list[ArcPortraitView]
+    party_xp: int
+    party_gp: int
+    elapsed_rounds: int
+    rations_days: int
+    viz_collected: int
+    supply_stock: dict[str, int]
+    fire_resistance_armed: bool
+    anchor_bolts_armed: bool
+    dragon_scale_ward_owned: bool
+    naomi_tide_chart_owned: bool
+    slopes_1309_ascended: bool
+    slopes_1309_ascent_method: str
+    riddle_06_refuted: bool
+    raven_cipher_known: bool
+    fallen_dragon_known: bool
+    sapphire_bond_known: bool
+    site_status: dict[str, str]
+    factions: list[ArcFactionRow]
+    knowledge: list[ArcKnowledgeRow]
+    clocks: list[ArcClockRow]
+    travel_legs: list[ArcActionButton]
+    actions: list[ArcActionButton]
+    messages: list[str]
+    ending_text: str | None = None
+    can_advance_slice2: bool = False
+
+
 class ArcCombatBanner(_Strict):
-    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
+    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain"]
     encounter_id: str
     title: str
     can_retreat_bluff: bool = False
@@ -782,7 +831,7 @@ class ArcCombatBanner(_Strict):
 
 
 class RegionalArcsView(_Strict):
-    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"] = "none"
+    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain"] = "none"
     party_min_level: int
     party_max_level: int
     at_castle_hub: bool
@@ -795,12 +844,13 @@ class RegionalArcsView(_Strict):
     vasan: VasanArcView | None = None
     smoking_bay: SmokingBayArcView | None = None
     ostrobard: OstrobardArcView | None = None
+    dragon_mountain: DragonMountainArcView | None = None
     active_combat: ArcCombatBanner | None = None
 
 
 @dataclass
 class ArcCombatContext:
-    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"]
+    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain"]
     encounter_id: str
     title: str
     game: GameSession
@@ -870,6 +920,7 @@ def _ensure_k1_k3_initialized(state) -> None:
             **BLACKMARSH_VASAN_CLOCKS,
             **BLACKMARSH_SMOKING_BAY_CLOCKS,
             **BLACKMARSH_OSTROBARD_CLOCKS,
+            **BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS,
         }
         seeded = initialize_travel_ledger(
             clocks=all_clocks,
@@ -893,6 +944,7 @@ def _ensure_k1_k3_initialized(state) -> None:
             **BLACKMARSH_VASAN_CLOCKS,
             **BLACKMARSH_SMOKING_BAY_CLOCKS,
             **BLACKMARSH_OSTROBARD_CLOCKS,
+            **BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS,
         }.items():
             if cid not in state.k3_travel.clocks:
                 state.k3_travel.clocks[cid] = AwayClockState(
@@ -927,6 +979,7 @@ REGIONAL_ARC_REGISTRY.register(build_raven_adapter())
 REGIONAL_ARC_REGISTRY.register(build_vasan_adapter())
 REGIONAL_ARC_REGISTRY.register(build_smoking_bay_adapter())
 REGIONAL_ARC_REGISTRY.register(build_ostrobard_adapter())
+REGIONAL_ARC_REGISTRY.register(build_dragon_mountain_adapter())
 
 
 def get_regional_arc_registry() -> RegionalArcRegistry:
@@ -941,6 +994,7 @@ _STORED_ARC_FIELDS: dict[ArcName, tuple[str | None, str, str, str | None]] = {
     "vasan": ("vasan_slice", "vasan_json", "vasan_messages", None),
     "smoking_bay": ("smoking_bay_slice", "smoking_bay_json", "smoking_bay_messages", None),
     "ostrobard": ("ostrobard_slice", "ostrobard_json", "ostrobard_messages", None),
+    "dragon_mountain": ("dragon_mountain_slice", "dragon_mountain_json", "dragon_mountain_messages", None),
 }
 
 
@@ -1126,6 +1180,30 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
                 if prep.camden_cold_iron_active and "camden_cold_iron" not in u.conditions:
                     u.conditions.append("camden_cold_iron")
                     u.attack_bonus += 1
+    if setup.dragon_mountain_prep is not None:
+        dm_prep = setup.dragon_mountain_prep
+        for u in arena.units.values():
+            if u.controller == "player":
+                if dm_prep.fire_resistance_active and "dragon_fire_res" not in u.conditions:
+                    u.conditions.append("dragon_fire_res")
+                    if "fire" not in u.damage_resistances:
+                        u.damage_resistances.append("fire")
+                        u.spell_modifiers = {
+                            **(u.spell_modifiers or {}),
+                            "dragon_mountain_temp_fire_res": {"active": True},
+                        }
+                if dm_prep.anchor_bolts_active and "dragon_anchor_bolts" not in u.conditions:
+                    u.conditions.append("dragon_anchor_bolts")
+                    u.attack_bonus += 1
+        if dm_prep.bound_guardian_pair is not None:
+            guardian_id, master_id = dm_prep.bound_guardian_pair
+            guardian = arena.units.get(guardian_id)
+            if guardian is not None:
+                mods = dict(getattr(guardian, "spell_modifiers", None) or {})
+                traits = dict(mods.get("dragon_mountain_traits") or {})
+                traits["bound_master_id"] = master_id
+                mods["dragon_mountain_traits"] = traits
+                guardian.spell_modifiers = mods
     for log_kind, log_actor, log_text in setup.extra_logs:
         arena._push_log(log_kind, actor=log_actor, text=log_text)
     # Projection refreshes sight and discovery. Make that part of the launch, not of
@@ -1238,6 +1316,10 @@ def _spawn_enemy_unit(actor_id: str, name: str, ref_or_id: str, x: int, y: int) 
         from campaign_arcs_ostrobard import spawn_ostrobard_unit
 
         return spawn_ostrobard_unit(actor_id, name, ref_or_id.removeprefix("ostrobard:"), x, y)
+    if ref_or_id.startswith("dragon_mountain:"):
+        from campaign_arcs_dragon_mountain import spawn_dragon_mountain_unit
+
+        return spawn_dragon_mountain_unit(actor_id, name, ref_or_id.removeprefix("dragon_mountain:"), x, y)
     if ref_or_id in BORDERS_BY_ID:
         blk = BORDERS_BY_ID[ref_or_id]
         kind = BORDERS_STANDIN_KINDS[blk.srd_ref]
@@ -1408,6 +1490,7 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
         remove_status(unit, spell="grapple")
         # Clear temporary Coven ward aura copy after the single sanctified encounter.
         unit.status_sources = [e for e in unit.status_sources if not (e.get("spell") == "aura_of_life" and e.get("source") == "coven_marsh_ward")]
+        had_anchor_bolts = "dragon_anchor_bolts" in unit.conditions
         unit.conditions = [
             c
             for c in unit.conditions
@@ -1423,10 +1506,16 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
                 "pyrocantha_salve",
                 "feather_fall_charm",
                 "camden_cold_iron",
+                "dragon_fire_res",
+                "dragon_anchor_bolts",
             }
         ]
+        if had_anchor_bolts:
+            unit.attack_bonus -= 1
         if isinstance(unit.spell_modifiers, dict):
             unit.spell_modifiers.pop("ostrobard_grapple", None)
+            if unit.spell_modifiers.pop("dragon_mountain_temp_fire_res", None):
+                unit.damage_resistances = [r for r in unit.damage_resistances if r != "fire"]
         if not any(e.get("spell") == "aura_of_life" for e in unit.status_sources):
             unit.conditions = [c for c in unit.conditions if c != "aura_of_life"]
         stand_outside_combat(unit)
@@ -1722,7 +1811,7 @@ def retreat_active_arc_combat(session, *, expected_revision: int) -> None:
 def execute_regional_arc_intent(
     session,
     *,
-    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard"],
+    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain"],
     method: str,
     params: dict[str, Any],
     expected_revision: int,
@@ -1963,5 +2052,6 @@ def project_regional_arcs(session) -> RegionalArcsView:
         vasan=_adapter_view("vasan", VasanArcView),
         smoking_bay=_adapter_view("smoking_bay", SmokingBayArcView),
         ostrobard=_adapter_view("ostrobard", OstrobardArcView),
+        dragon_mountain=_adapter_view("dragon_mountain", DragonMountainArcView),
         active_combat=combat_banner,
     )

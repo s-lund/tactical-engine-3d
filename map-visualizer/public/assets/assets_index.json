@@ -705,6 +705,78 @@
     "description": "Reviewed Botanical Dwellings illustration. The backend owns disclosure and labels.",
     "provenance": "docs/adventures/blackmarsh/BM31A_ENVIRONMENT_ASSETS.md"
   },
+  "scenes/blackmarsh_dragon_mountain/dragon_mountain_map-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh Dragon Alliances and the Mountain regional hand-painted parchment map (1506 Ethanfeld, 1902 Scytheback's Ruins, 2105 Dragonbone Caverns, 1307 Naomi's Island, 1309 Mountain That Fell & Wizard's Isle).",
+    "provenance": "docs/adventures/blackmarsh/dragon_mountain/PLAN.md"
+  },
+  "scenes/blackmarsh_dragon_mountain/mountain_slopes_1309-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh 1309 The Mountain That Fell sheer beachless basalt cliffs, viz crystal seams, and mountain flyers.",
+    "provenance": "docs/adventures/blackmarsh/dragon_mountain/PLAN.md"
+  },
+  "scenes/blackmarsh_dragon_mountain/naomis_island_1307-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh 1307 Naomi's Island unspoiled silver-birch forest cove and dryad sanctuary in Smoking Bay.",
+    "provenance": "docs/adventures/blackmarsh/dragon_mountain/PLAN.md"
+  },
+  "scenes/blackmarsh_dragon_mountain/ruined_settlement_1902-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh 1902 Scytheback's Ruined Settlement & Abandoned Silver Mines at dusk.",
+    "provenance": "docs/adventures/blackmarsh/dragon_mountain/PLAN.md"
+  },
+  "scenes/blackmarsh_dragon_mountain/scytheback_caverns_2105-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh 2105 Scytheback, Dakack & Their Young volcanic Dragonbone caverns draped in Bright Empire standards.",
+    "provenance": "docs/adventures/blackmarsh/dragon_mountain/PLAN.md"
+  },
+  "scenes/blackmarsh_dragon_mountain/wizards_isle_1309-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh 1309 Wizard's Southwest Isle stone-and-brass astronomical observatory overlooking the smoking peak.",
+    "provenance": "docs/adventures/blackmarsh/dragon_mountain/PLAN.md"
+  },
   "scenes/blackmarsh_legacy/bluff_overlook-v1.png": {
     "type": "image",
     "status": "indexed",
@@ -10611,6 +10683,12 @@
         "id": "woodland_druid",
         "pose": "attack",
         "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "dryad",
+        "pose": "attack",
+        "query": "v=1"
       }
     ]
   },
@@ -10640,6 +10718,12 @@
       {
         "group": "POSES",
         "id": "woodland_druid",
+        "pose": "defend",
+        "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "dryad",
         "pose": "defend",
         "query": "v=1"
       }
@@ -10704,6 +10788,12 @@
         "id": "woodland_druid",
         "pose": "hit",
         "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "dryad",
+        "pose": "hit",
+        "query": "v=1"
       }
     ]
   },
@@ -10739,6 +10829,11 @@
       {
         "group": "IDLE",
         "id": "woodland_druid",
+        "query": "v=1"
+      },
+      {
+        "group": "IDLE",
+        "id": "dryad",
         "query": "v=1"
       }
     ]
@@ -11422,6 +11517,128 @@
       {
         "group": "IDLE",
         "id": "black_pudding"
+      }
+    ]
+  },
+  "sprites/enemies/cee_three/cee_three_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "cee_three",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "cee_three",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/cee_three/cee_three_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "cee_three",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "cee_three",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/cee_three/cee_three_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "cee_three",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "cee_three",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/cee_three/cee_three_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "cee_three",
+    "category": "enemies",
+    "note": "Blackmarsh Dragon Mountain (1309) Cee-Three golden Shield Guardian combatant (CR 7, 2x2). Monsters -> Shield Guardian, SRD 5.2 (p. 320, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/cee_three/cee_three_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/cee_three/cee_three_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/cee_three/cee_three_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/cee_three/cee_three_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "cee_three",
+        "query": "v=1"
       }
     ]
   },
@@ -12528,6 +12745,128 @@
       }
     ]
   },
+  "sprites/enemies/gargoyle/gargoyle_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "gargoyle",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "gargoyle",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/gargoyle/gargoyle_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "gargoyle",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "gargoyle",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/gargoyle/gargoyle_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "gargoyle",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "gargoyle",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/gargoyle/gargoyle_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "gargoyle",
+    "category": "enemies",
+    "note": "Blackmarsh Dragon Mountain (1309) Basalt Gargoyle combatant (CR 2, Flyby). Monsters -> Gargoyle, SRD 5.2 (p. 283, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/gargoyle/gargoyle_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/gargoyle/gargoyle_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/gargoyle/gargoyle_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/gargoyle/gargoyle_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "gargoyle",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/enemies/giant_crab/giant_crab/giant_crab_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -13547,6 +13886,18 @@
         "id": "griffon",
         "pose": "attack",
         "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "chimera",
+        "pose": "attack",
+        "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "manticore",
+        "pose": "attack",
+        "query": "v=1"
       }
     ]
   },
@@ -13576,6 +13927,18 @@
         "id": "griffon",
         "pose": "defend",
         "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "chimera",
+        "pose": "defend",
+        "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "manticore",
+        "pose": "defend",
+        "query": "v=1"
       }
     ]
   },
@@ -13603,6 +13966,18 @@
       {
         "group": "POSES",
         "id": "griffon",
+        "pose": "hit",
+        "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "chimera",
+        "pose": "hit",
+        "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "manticore",
         "pose": "hit",
         "query": "v=1"
       }
@@ -13639,6 +14014,16 @@
       {
         "group": "IDLE",
         "id": "griffon",
+        "query": "v=1"
+      },
+      {
+        "group": "IDLE",
+        "id": "chimera",
+        "query": "v=1"
+      },
+      {
+        "group": "IDLE",
+        "id": "manticore",
         "query": "v=1"
       }
     ]
@@ -14450,6 +14835,128 @@
       }
     ]
   },
+  "sprites/enemies/red_dragon/red_dragon_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "red_dragon",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "red_dragon",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/red_dragon/red_dragon_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "red_dragon",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "red_dragon",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/red_dragon/red_dragon_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "red_dragon",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "red_dragon",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/red_dragon/red_dragon_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "red_dragon",
+    "category": "enemies",
+    "note": "Blackmarsh Dragon Mountain (2105) Dragonbone Red Dragon combatant (Young CR 10 / Adult CR 17 / Ancient CR 24). Monsters -> Red Dragons, SRD 5.2 (pp. 315-316, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/red_dragon/red_dragon_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/red_dragon/red_dragon_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/red_dragon/red_dragon_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/red_dragon/red_dragon_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "red_dragon",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/enemies/roc/roc_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -14598,6 +15105,12 @@
         "id": "sapphire_enchantress",
         "pose": "attack",
         "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "naomi",
+        "pose": "attack",
+        "query": "v=1"
       }
     ]
   },
@@ -14627,6 +15140,12 @@
         "id": "sapphire_enchantress",
         "pose": "defend",
         "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "naomi",
+        "pose": "defend",
+        "query": "v=1"
       }
     ]
   },
@@ -14654,6 +15173,12 @@
       {
         "group": "POSES",
         "id": "sapphire_enchantress",
+        "pose": "hit",
+        "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "naomi",
         "pose": "hit",
         "query": "v=1"
       }
@@ -14690,6 +15215,11 @@
       {
         "group": "IDLE",
         "id": "sapphire_enchantress",
+        "query": "v=1"
+      },
+      {
+        "group": "IDLE",
+        "id": "naomi",
         "query": "v=1"
       }
     ]
@@ -15873,6 +16403,128 @@
       {
         "group": "IDLE",
         "id": "water_elemental",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "wizard_of_the_isle",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "wizard_of_the_isle",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "wizard_of_the_isle",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "wizard_of_the_isle",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "wizard_of_the_isle",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "wizard_of_the_isle",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "wizard_of_the_isle",
+    "category": "enemies",
+    "note": "Blackmarsh Dragon Mountain (1309) Wizard of the Isle combatant (Archmage CR 12). Monsters -> Archmage, SRD 5.2 (p. 302, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/wizard_of_the_isle/wizard_of_the_isle_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "wizard_of_the_isle",
         "query": "v=1"
       }
     ]
@@ -17318,6 +17970,27 @@
       }
     ]
   },
+  "sprites/portraits/cee_three/cee_three_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "cee_three",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Dragon Mountain (1309) Cee-Three golden Shield Guardian combatant (CR 7, 2x2). Monsters -> Shield Guardian, SRD 5.2 (p. 320, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "cee_three",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/centaur_trooper/centaur_trooper_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -17398,6 +18071,27 @@
       {
         "group": "NPC_PORTRAITS",
         "id": "Chief Yngvar",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/chimera/chimera_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "chimera",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Dragon Mountain (1309) Mountain Chimera combatant (CR 6, 2x2). Monsters -> Chimera, SRD 5.2 (p. 270, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait; temporary griffon sprite binding pending quota reset.",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "chimera",
         "query": "v=1"
       }
     ]
@@ -17563,6 +18257,27 @@
       }
     ]
   },
+  "sprites/portraits/dryad/dryad_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "dryad",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Dragon Mountain (1307) Grove Dryad combatant (CR 1). Monsters -> Dryad, SRD 5.2 (p. 279, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait; temporary woodland_druid sprite binding pending quota reset.",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "dryad",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/duke_caedwine/duke_caedwine_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -17722,6 +18437,27 @@
       {
         "group": "PORTRAITS",
         "id": "fighter",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/gargoyle/gargoyle_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "gargoyle",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Dragon Mountain (1309) Basalt Gargoyle combatant (CR 2, Flyby). Monsters -> Gargoyle, SRD 5.2 (p. 283, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "gargoyle",
         "query": "v=1"
       }
     ]
@@ -18289,6 +19025,27 @@
       }
     ]
   },
+  "sprites/portraits/manticore/manticore_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "manticore",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Dragon Mountain (1902/1309) Ridge Manticore combatant (CR 3, 2x2). Monsters -> Manticore, SRD 5.2 (p. 303, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait; temporary griffon sprite binding pending quota reset.",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "manticore",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/monk/monk_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -18305,6 +19062,27 @@
       {
         "group": "PORTRAITS",
         "id": "monk",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/naomi/naomi_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "naomi",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Dragon Mountain (1307) Sorceress Naomi combatant (CR 8 X1 Mu9 bridged on SRD 5.2 Mage/Archmage, pp. 302-303, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait; temporary sapphire_enchantress sprite binding pending quota reset.",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "naomi",
         "query": "v=1"
       }
     ]
@@ -18573,6 +19351,27 @@
         "group": "PORTRAITS",
         "id": "rat_swarm",
         "query": "v=2"
+      }
+    ]
+  },
+  "sprites/portraits/red_dragon/red_dragon_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "red_dragon",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Dragon Mountain (2105) Dragonbone Red Dragon combatant (Young CR 10 / Adult CR 17 / Ancient CR 24). Monsters -> Red Dragons, SRD 5.2 (pp. 315-316, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "red_dragon",
+        "query": "v=1"
       }
     ]
   },
@@ -19120,6 +19919,27 @@
       }
     ]
   },
+  "sprites/portraits/wizard_of_the_isle/wizard_of_the_isle_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "wizard_of_the_isle",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Dragon Mountain (1309) Wizard of the Isle combatant (Archmage CR 12). Monsters -> Archmage, SRD 5.2 (p. 302, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "wizard_of_the_isle",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/woodland_druid/woodland_druid_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -19176,6 +19996,27 @@
       {
         "group": "NPC_PORTRAITS",
         "id": "Wren Halloway",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/wyvern/wyvern_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "wyvern",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Dragon Mountain (1902/1309) Dragonbone Wyvern combatant (CR 6, 2x2). Monsters -> Wyvern, SRD 5.2 (p. 340, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait; temporary draconic_spirit sprite binding pending quota reset.",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "wyvern",
         "query": "v=1"
       }
     ]
@@ -19392,6 +20233,12 @@
         "id": "draconic_spirit",
         "pose": "attack",
         "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "wyvern",
+        "pose": "attack",
+        "query": "v=1"
       }
     ]
   },
@@ -19424,6 +20271,12 @@
         "id": "draconic_spirit",
         "pose": "defend",
         "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "wyvern",
+        "pose": "defend",
+        "query": "v=1"
       }
     ]
   },
@@ -19454,6 +20307,12 @@
       {
         "group": "POSES",
         "id": "draconic_spirit",
+        "pose": "hit",
+        "query": "v=1"
+      },
+      {
+        "group": "POSES",
+        "id": "wyvern",
         "pose": "hit",
         "query": "v=1"
       }
@@ -19492,6 +20351,11 @@
       {
         "group": "IDLE",
         "id": "draconic_spirit",
+        "query": "v=1"
+      },
+      {
+        "group": "IDLE",
+        "id": "wyvern",
         "query": "v=1"
       }
     ]

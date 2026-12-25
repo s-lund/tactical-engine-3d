@@ -1,0 +1,155 @@
+schema_version: 1
+id: blackmarsh_dragon_mountain_slice2
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes Naomi's forested sanctuary, the beachless volcanic slopes of 1309, and the brass observatory of the Wizard of the Isle in restrained present tense.
+  voice:
+    register: Clear, evocative low fantasy.
+    cadence: Concrete maritime and volcanic details followed by clear diplomatic or traversal stakes.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmdm.naomi
+  role: character
+  characterization: Sorceress Naomi (Mu9, 1307), centuries-old former lover spurned by the Wizard of the Isle who guards her unspoiled island with dryad allies.
+  voice:
+    register: Cool, incisive, fiercely self-possessed.
+    cadence: Sharp appraisals of visitors, cutting dryness regarding the Wizard of 1309, fair bargains when shown genuine respect.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmdm.wizard
+  role: character
+  characterization: The Wizard of the Isle (Mu18 / Archmage CR 12, 1309), ancient self-appointed guardian of The Mountain That Fell.
+  voice:
+    register: Calm, remote, uncompromising scholar-warden.
+    cadence: Brief warnings, absolute refusal of riddles or viz-poachers, quiet pragmatism toward informed envoys.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmdm.cee_three
+  role: character
+  characterization: Cee-Three (1309), golden mechanical Shield Guardian who politely escorts apprehended explorers back to their vessels and warns against meddling with the Mountain.
+  voice:
+    register: Formal, courteous, unhurried mechanical steward.
+    cadence: Measured etiquette, precise safety warnings, calm insistence on departure.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmdm2.title
+  kind: label
+  text: The Mountain That Fell — Slopes & Wizard's Isle
+  context: Slice 2 arc title.
+  source: docs/adventures/blackmarsh/dragon_mountain/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: bcd491359ae86c2c2e8abb2b097de6bdb925f2b68b7d5150fb4bb7c5fcc7b9e9
+- id: bmdm2.site.naomis_island
+  kind: label
+  text: Naomi's Island (Unspoiled Forest Sanctuary)
+  context: Site title for hex 1307.
+  source: Blackmarsh 1307 (RTF L310-311).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 833d9a9c993fa34287ba5196918244c85c1c32806adfe08fc727a595c6d45774
+- id: bmdm2.site.mountain_slopes
+  kind: label
+  text: The Mountain That Fell — Cliff Perimeter & Flyer Slopes
+  context: Site title for hex 1309 larger island.
+  source: Blackmarsh 1309 (RTF L38-42, L312-313).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 58eb12c01a8503ae8862f3c906d2489dcf604b73d51693a1b268c345b3ea6b34
+- id: bmdm2.site.wizards_isle
+  kind: label
+  text: Wizard's Southwest Isle & Brass Observatory
+  context: Site title for hex 1309 smaller southwest island.
+  source: Blackmarsh 1309 & Rumor 6 (RTF L132, L314-317).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 10da498c92b034d68d36002f9b386af1a467909f7b131a54d0399be680b59e86
+- id: bmdm2.loc.naomis_island_1307
+  kind: narration
+  speaker: narrator
+  text: Unbroken oak and silver-birch boughs overhang a quiet cove in the middle of Smoking Bay. Soft green light filters across untouched moss where dryads step silently between trunks, and Sorceress Naomi watches your skiff from a stone jetty with cool appraisal and a warded staff at hand.
+  context: Location description for 1307 Naomi's Island.
+  source: Blackmarsh 1307 (RTF L310-311).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: cf0afda7a811acb9d1bd1277033fba9efef655f094d6cfbc3cfbecc1dd5de56a
+- id: bmdm2.loc.mountain_slopes_1309
+  kind: narration
+  speaker: narrator
+  text: Sheer black basalt walls rise straight from boiling surf with no strip of beach anywhere along the shore. Iridescent viz veins glitter across narrow ledges while gargoyles, manticores, wyverns, and a chimera wheel above the crags, pegasi skim the clean windward ridge, and giant rocs circle the broken summit.
+  context: Location description for 1309 Mountain That Fell slopes.
+  source: Blackmarsh 1309 (RTF L38-42, L312-313).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: a7aadb282d0a64bdf01b6ac5688a6272a5240ed4659a14371e8aa41415d835a2
+- id: bmdm2.loc.wizards_isle_1309
+  kind: narration
+  speaker: narrator
+  text: Across a surging basalt channel southwest of the crater-peak stands a smaller, austere island crowned by a weathered observatory tower. The Wizard of the Isle awaits on the landing terrace beside his gleaming golden mechanical servant Cee-Three, whose articulated brass hands rest folded in polite readiness.
+  context: Location description for 1309 Wizard's Southwest Isle.
+  source: Blackmarsh 1309 (RTF L314-317).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 3ee867668c88700add82fb2dedb5efa77eeed084da824e491bc2f42a17ca27d2
+- id: bmdm2.dlg.naomi_greet
+  kind: dialogue
+  speaker: actor.bmdm.naomi
+  delivery:
+    intention: challenge
+    emotion: guarded
+    direction: Clear, composed voice carrying cleanly across the quiet cove.
+  text: Hold your oars outside the kelp line. Men who trespass here grow very fond of my dryads' company, and women wake adrift past the reefs remembering nothing of my trees. If you seek passage to that stubborn hermit on 1309 instead of poaching my shore, state your business plainly.
+  context: Naomi greeting visitors approaching 1307.
+  source: Blackmarsh 1307 (RTF L310-311).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: c3faee0365dcc0cc9fb59989a5a2282ae09aef960136fb01c5d9c22b7a857b09
+- id: bmdm2.dlg.cee_three_riddle_refute
+  kind: dialogue
+  speaker: actor.bmdm.cee_three
+  delivery:
+    intention: refute
+    emotion: polite
+    direction: Crisp, unhurried mechanical courtesy while gesturing toward the moored skiff.
+  text: Pardon the interruption, honored travelers, but the tavern tale regarding an unsolvable riddle is entirely unfounded. My master neither hosts riddle contests nor grants residency upon The Mountain That Fell. Please allow me to escort you safely back to your vessel—this fallen stone is far too perilous to meddle with.
+  context: Cee-Three refuting false Rumor 6 and initiating the calm escort protocol.
+  source: Blackmarsh Rumor 6 & 1309 (RTF L132, L316).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 0c813870dfeed238b79a64e02aa0ab7afe0f7bfdbcd84bcbdb9bd7345c7b67b3
+- id: bmdm2.dlg.wizard_warning
+  kind: dialogue
+  speaker: actor.bmdm.wizard
+  delivery:
+    intention: warn
+    emotion: austere
+    direction: Quiet, resonant authority over the crash of the Smoking Bay surf.
+  text: You crossed the cliffs and lived through the flyers—more than most viz-hunters manage. Take this single warning and do not return to quarry the core. Seek your viz in the marshes or the reefs; Cee-Three will see you cleanly to your boat while the tide still holds.
+  context: Wizard of the Isle warning apprehended survivors at 1309.
+  source: Blackmarsh 1309 (RTF L314-317).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 94489f871195afacabdb77580af09ecd8a782402b3fabf73a405344d55f810d5
+- id: bmdm2.ending.arc_complete
+  kind: narration
+  speaker: narrator
+  text: Your expedition returns from the Dragonbone ridges and the smoking crags of 1309 with verified records of Scytheback's lair, the Raven alliance, Naomi's cove, and the Wizard's ward over The Mountain That Fell. Blackmarsh's oldest powers endure on their own terms—now measured, charted, and answered with discipline rather than blind ruin.
+  context: Full Dragon Alliances and the Mountain arc closing summary.
+  source: Blackmarsh 2105, 1902, 1307, 1309 & BM24_RECONCILIATION.md.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: c80acbab7ed42b6453f28ccafafa3db323140488aba211616fc98bae985e6d0f

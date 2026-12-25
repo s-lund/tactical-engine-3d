@@ -135,3 +135,145 @@ def test_ostrobard_check_demos_place_all_four_species() -> None:
         assert unit.footprint_w == footprint and unit.footprint_h == footprint
         assert unit.hp_max == hp
         assert unit.facing == "S"
+
+
+def test_griffon_normal_attack_hit_applies_grapple_once_without_vasan_error() -> None:
+    """Normal GameSession attack hit runs _block_on_hit then _vasan_on_hit without crashing."""
+    from srd.creatures_vasan import resolve_giant_crab_claw_grapple
+    from srd.grapple import held_by
+
+    # Direct Vasan helper must also fail safe on non-Vasan ClawGrappleSpec.
+    safe = resolve_giant_crab_claw_grapple(
+        GRIFFON, target_size="medium", currently_grappled_ids=[], target_id="fighter-1"
+    )
+    assert safe.grappled is False and safe.reason == "lacks_claw_grapple"
+
+    hit_seen = False
+    for seed in range(40):
+        game = GameSession(random.Random(seed))
+        game.place_griffon_demo()
+        griff = next(u for u in game.units.values() if u.kind == "griffon")
+        hero = game.units["fighter-1"]
+        hero.hp = hero.hp_max = 80
+        hero.armor_class = 10
+        hero.position = Vec3(x=griff.position.x - 1, y=griff.position.y, z=0)
+        griff.action_available = True
+        game._use_block_attack(griff, "rend")
+        pending = game._try_resolve_combat(griff.id, hero.id)
+        if pending is not None and pending.outcome == "hit":
+            hit_seen = True
+            assert hero.hp < 80
+            assert "grappled" in hero.conditions
+            assert "restrained" not in hero.conditions
+            assert hero.spell_modifiers["ostrobard_grapple"]["escape_dc"] == 14
+            # _vasan_on_hit must not double-apply a Vasan grapple or log a crab claw.
+            assert held_by(griff, game.units.values()) == []
+            grapple_logs = [e for e in game.combat_log if "Grappled" in e.text]
+            assert len(grapple_logs) == 1
+            assert "Rend" in grapple_logs[0].text
+            break
+    assert hit_seen is True
+
+
+def test_roc_normal_attack_hit_applies_talons_grapple_once_without_vasan_error() -> None:
+    """Roc Talons through the normal GameSession attack path must grapple+restrain once without crashing."""
+    from srd.creatures_vasan import resolve_giant_crab_claw_grapple
+    from srd.grapple import held_by
+
+    safe = resolve_giant_crab_claw_grapple(
+        ROC, target_size="medium", currently_grappled_ids=[], target_id="fighter-1"
+    )
+    assert safe.grappled is False and safe.reason == "lacks_claw_grapple"
+
+    hit_seen = False
+    for seed in range(40):
+        game = GameSession(random.Random(seed))
+        game.place_roc_demo()
+        roc = next(u for u in game.units.values() if u.kind == "roc")
+        hero = game.units["fighter-1"]
+        hero.hp = hero.hp_max = 120
+        hero.armor_class = 10
+        hero.position = Vec3(x=roc.position.x - 1, y=roc.position.y, z=0)
+        roc.action_available = True
+        game._use_block_attack(roc, "talons")
+        pending = game._try_resolve_combat(roc.id, hero.id)
+        if pending is not None and pending.outcome == "hit":
+            hit_seen = True
+            assert hero.hp < 120
+            assert "grappled" in hero.conditions
+            assert "restrained" in hero.conditions
+            assert hero.spell_modifiers["ostrobard_grapple"]["escape_dc"] == 19
+            assert held_by(roc, game.units.values()) == []
+            grapple_logs = [e for e in game.combat_log if "Grappled" in e.text]
+            assert len(grapple_logs) == 1
+            assert "Talons" in grapple_logs[0].text
+            break
+    assert hit_seen is True
+
+
+def test_giant_crab_normal_attack_still_applies_vasan_claw_grapple() -> None:
+    """Guarding _vasan_on_hit by VasanClawGrappleSpec must preserve Giant Crab claw grapple."""
+    from srd.creatures_vasan import GIANT_CRAB, apply_vasan_block
+    from srd.grapple import held_by
+
+    hit_seen = False
+    for seed in range(40):
+        game = GameSession(random.Random(seed))
+        hero = game.units["fighter-1"]
+        hero.hp = hero.hp_max = 60
+        hero.armor_class = 10
+        hero.position = Vec3(x=5, y=5, z=0)
+        crab = apply_vasan_block(
+            Unit(id="crab-1", name="Giant Crab", kind="giant_crab", controller="ai", position=Vec3(x=5, y=4, z=0)),
+            GIANT_CRAB,
+        )
+        crab.action_available = True
+        game.units[crab.id] = crab
+        pending = game._try_resolve_combat(crab.id, hero.id)
+        if pending is not None and pending.outcome == "hit":
+            hit_seen = True
+            assert "grappled" in hero.conditions
+            assert [u.id for u in held_by(crab, game.units.values())] == [hero.id]
+            assert any(e["spell"] == "grapple" and e["dc"] == 11 for e in hero.status_sources)
+            break
+    assert hit_seen is True
+
+
+def test_griffon_and_roc_demos_survive_live_http_ai_turns_without_server_error(tmp_path) -> None:
+    """End-to-end HTTP demo check: Griffon & Roc AI turns attack and settle with HTTP 200 (never 500)."""
+    from fastapi.testclient import TestClient
+    import main as backend_main
+    from persist import JsonStore, set_store
+    from test_session_runtime import Tab
+
+    set_store(JsonStore(tmp_path))
+    try:
+        with TestClient(backend_main.app) as client:
+            for demo_param, creature_kind in (("griffon_demo", "griffon"), ("roc_demo", "roc")):
+                tab = Tab(client)
+                resp = tab.post(f"/game/init?{demo_param}=true")
+                assert resp.status_code == 200, resp.text
+                state = resp.json()
+                assert any(u["kind"] == creature_kind for u in state["units"])
+                # Advance turns and settle all animations/decisions through the real HTTP action endpoint.
+                for _ in range(40):
+                    if state.get("winner") is not None:
+                        break
+                    pb = state.get("playback")
+                    dec = state.get("pending_decision")
+                    if pb is not None:
+                        act_type = "settle_move" if pb["kind"] == "move" else "settle_combat"
+                        state = tab.action(
+                            {"type": act_type},
+                            playback_epoch=state["playback_epoch"],
+                            playback_id=pb["id"],
+                        )
+                    elif dec is not None:
+                        opt = next((o["id"] for o in dec["options"] if o["id"] == "skip"), dec["options"][0]["id"])
+                        state = tab.action({"type": "decide", "decision_id": dec["id"], "option": opt})
+                    else:
+                        state = tab.action({"type": "end_turn"})
+                    if any("Grappled" in entry["text"] for entry in state.get("combat_log", [])):
+                        break
+    finally:
+        set_store(None)

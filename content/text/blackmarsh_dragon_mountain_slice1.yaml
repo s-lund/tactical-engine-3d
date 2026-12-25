@@ -1,0 +1,133 @@
+schema_version: 1
+id: blackmarsh_dragon_mountain_slice1
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes Ethanfeld, charred silver ruins, and the sulfur-vented Dragonbone caverns in crisp present tense without dictating player emotions.
+  voice:
+    register: Clear, restrained high-stakes low fantasy.
+    cadence: One grounded sensory landmark, then the concrete hazard or tactical choice.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmdm.ingwold
+  role: character
+  characterization: Lord Ingwold (Ftr6, L), veteran commander of Ethanfeld's twenty-man Dragonbane Company outfitting expeditions into the Dragonbone Peaks.
+  voice:
+    register: Measured, seasoned frontier captain.
+    cadence: Practical gear tallies, sober warnings about dragon heat, clear respect for survivors.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmdm.scytheback
+  role: character
+  characterization: Scytheback, ancient red dragon of 2105 who helped topple the Bright Empire a millennium ago and treats the Brotherhood of the Raven as expendable pawns.
+  voice:
+    register: Imperious, sardonic, volcanic sovereign.
+    cadence: Slow, deliberate declarations framed around tribute, bloodline, and contempt for lesser schemes.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmdm1.title
+  kind: label
+  text: Dragon Alliances — Ashes of the Dragonbone
+  context: Slice 1 arc title.
+  source: docs/adventures/blackmarsh/dragon_mountain/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 6bebe6bf5ed79a2a96e70d6402db0b541c78841efef129ad40e28bfa59861399
+- id: bmdm1.site.ethanfeld
+  kind: label
+  text: Ethanfeld Dragonbone Trailhead
+  context: Site title for hex 1506 staging hub.
+  source: Blackmarsh 1506 (RTF L328-331).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 6d620573be25dec448acc59a78b5bf61bea53893ed52e66e44ee69f7b2ac8111
+- id: bmdm1.site.ruined_settlement
+  kind: label
+  text: Scytheback's Ruined Settlement & Silver Mines
+  context: Site title for hex 1902.
+  source: Blackmarsh 1902 (RTF L357-358).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 68ef709be4e9e4112a34150c857bb8df54ee2cecd8761f0799f4cc44c9f71d43
+- id: bmdm1.site.scytheback_caverns
+  kind: label
+  text: Dragonbone Caverns (Scytheback, Dakack & Brood)
+  context: Site title for hex 2105.
+  source: Blackmarsh 2105 (RTF L367-370).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 2f91df6c67bd1fe29d3c7e20b6ebc85420fd015d4fd0c7126ba1ca56d91e7a0f
+- id: bmdm1.loc.ethanfeld_1506
+  kind: narration
+  speaker: narrator
+  text: Timber longboats rock along Ethanfeld's fish-wharf while Dragonbane sentries wax cold-iron anchor-bolts under the east gate eaves. Lord Ingwold spreads charcoal trail maps of the Dragonbone Peaks across a salt barrel, marking charred timber north at 1902 and sulfur vents climbing toward Scytheback's caverns at 2105.
+  context: Location description for 1506 Ethanfeld Dragonbone staging hub.
+  source: Blackmarsh 1506 (RTF L328-331).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 7cbb4e76661a70369bd70f31ef39b755d67b83e95c5d5604ce63f28d3b3722f4
+- id: bmdm1.loc.ruined_settlement_1902
+  kind: narration
+  speaker: narrator
+  text: Glass-crusted foundations and blackened roof beams mark the Ostrobard silver town Scytheback burned out decades ago. Collapsed mine adits yawn into the ridge behind the slag heaps, where a wyvern and a manticore circle above shattered ore carts and a fresh Raven courier satchel lies wedged beside a timber post.
+  context: Location description for 1902 Scytheback's ruined settlement.
+  source: Blackmarsh 1902 (RTF L357-358).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: d351e79fec750700ea810ea9eb1886616d598fe71a71fbd0c83efe3f3442306f
+- id: bmdm1.loc.scytheback_caverns_2105
+  kind: narration
+  speaker: narrator
+  text: Debris blasted from the ancient fall of The Mountain That Fell arches over miles of cavernous basalt vents in the Dragonbone Peaks. Red-gold heat shimmers from an inner vault draped in Bright Empire standards, while Raven banner-poles mark the outer watch-ledge where Scytheback's sub-adult young prowl above Dakack's roost.
+  context: Location description for 2105 Scytheback's Dragonbone Caverns.
+  source: Blackmarsh 2105 & Dragonbone Peaks (RTF L76-77, L367-370).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: edc31780496572b072246d95bd23a4869c442e36d4d6989fb26a9079e28c2c25
+- id: bmdm1.dlg.ingwold_brief
+  kind: dialogue
+  speaker: actor.bmdm.ingwold
+  delivery:
+    intention: warn
+    emotion: sober
+    direction: Low, steady counsel beside the eastern trailhead fire.
+  text: Keep your heads up past 1902. Scytheback burned that whole silver valley in one night, and her brood still hunts the western ledges. Pack fire-salve draughts, piton iron, and honest terms—nobody sane charges an ancient wyrm's vault without knowing what pact holds the Ravens on her doorstep.
+  context: Lord Ingwold briefing explorers heading toward 1902 and 2105.
+  source: Blackmarsh 1506, 1902 & 2105 (RTF L328-331, L357-358, L367-370).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: d94818c3bb7d840193125fb300a25d396a7637aca6bf5fab951a3f825cf319ef
+- id: bmdm1.dlg.scytheback_parley
+  kind: dialogue
+  speaker: actor.bmdm.scytheback
+  delivery:
+    intention: intimidate
+    emotion: imperious
+    direction: Resonant rumbling voice echoing from the upper basalt shelf.
+  text: Little iron-clad specks carrying Raven ciphers and tidings of my missing hatchling. Speak swiftly—tell me why those forest elves failed to keep the hills quiet, lay down your silver, and I may let you carry my warning back to the smoking sea instead of feeding Dakack's ridge.
+  context: Scytheback addressing negotiators at the 2105 outer gallery.
+  source: Blackmarsh 2105, 1807 & 1706 (RTF L347-348, L351-354, L367-370).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: 83b9ff045dbbc2aa5b424353b70bcd0d5a9c804428b17bd5e8492fd1c7a0fcb3
+- id: bmdm1.ending.slice1_complete
+  kind: narration
+  speaker: narrator
+  text: Word of the broken Raven-dragon ledger and the reclaimed 1902 silver assays reaches Ethanfeld ahead of winter storms. Lord Ingwold seals the eastern trailhead dispatch for Castle Blackmarsh and hands over sea-charts pointing southwest across Smoking Bay toward Naomi's island and the smoking peak of 1309.
+  context: Slice 1 completion summary.
+  source: Blackmarsh 1506, 1902, 2105 & 1309 (RTF L312-317, L357-370).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-dragon-mountain.md
+    digest: faad9ba69150e6303733b26ac4255914f5f0124fd1cd2e698c14d71f0dc36ec5
