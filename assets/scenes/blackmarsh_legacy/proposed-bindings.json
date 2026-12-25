@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "status": "integrated",
+  "package": "blackmarsh_legacy_slice1@1",
+  "namespace": "bml",
+  "runtime_integrated": true,
+  "public_assets_created": true,
+  "source_pixel_review": "PASS: all 6 scene PNGs personally inspected via read_file and verified as opaque 1536x1024 RGB PNGs.",
+  "source_attribution": "Original Blackmarsh text/cartography: Robert S. Conley / Bat in the Attic Games, 2011, CC BY 4.0; generated paintings are original visual adaptations.",
+  "assets": [
+    {
+      "brief": "L1-SCENE-BLUFF",
+      "role": "scene_background",
+      "proposed_consumer_location_id": "loc.bml.bluff_overlook",
+      "source_path": "assets/scenes/blackmarsh_legacy/bluff_overlook-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "04eeaf173b6d479174e79ed99a208e6e619f6504fc69003da754c94d9c8b67f6",
+      "state_limits": [
+        "Exterior bright daylight limestone lake bluff; safe Short Rest & retreat boundary",
+        "No painted enemies, labels, or UI"
+      ]
+    },
+    {
+      "brief": "L1-SCENE-GATEHOUSE",
+      "role": "scene_background",
+      "proposed_consumer_location_id": "loc.bml.gatehouse",
+      "source_path": "assets/scenes/blackmarsh_legacy/conclave_gatehouse-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "36438b2f935d1d988a9e8584ccee5bf43f60541dd153b28a9428b878c98a0488",
+      "state_limits": [
+        "Shattered gatehouse courtyard with jammed bronze storm-grate shutter and two inner corridors",
+        "No painted undead or loot closeups"
+      ]
+    },
+    {
+      "brief": "L1-SCENE-SCRIPTORIUM",
+      "role": "scene_background",
+      "proposed_consumer_location_id": "loc.bml.scriptorium",
+      "source_path": "assets/scenes/blackmarsh_legacy/ruined_scriptorium-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "be192750f8bac9ececa05dbb065062c24fb1362431acfd271707f7de6ae3daf8",
+      "state_limits": [
+        "Vaulted scriptorium with stone lecterns and east-wall counterweight chains to roof shutter",
+        "Readable interior for owned light or opened shutter; no painted enemies or ledger closeup"
+      ]
+    },
+    {
+      "brief": "L1-SCENE-SANCTUM",
+      "role": "scene_background",
+      "proposed_consumer_location_id": "loc.bml.sanctum",
+      "source_path": "assets/scenes/blackmarsh_legacy/darkheart_sanctum-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "566bfd74017e61206cc9d2c561cf2a873f3e8f282c99674b7ace9247ef975f60",
+      "state_limits": [
+        "Domed war-sanctum with carved Smoking Bay relief war-table, tattered banners, and doorway chain-winch to oculus shutter",
+        "No painted Darkheart, undead, orders, or war-chest closeups"
+      ]
+    },
+    {
+      "brief": "L1-SCENE-CONCLAVE-MAP",
+      "role": "site_map",
+      "proposed_consumer_location_id": "site.bml.conclave",
+      "source_path": "assets/scenes/blackmarsh_legacy/conclave_map-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "7dcc30e3db871eed88ab9965c86e587846b22978b644c7dc1cd056be39d5d554",
+      "state_limits": [
+        "Exterior-first painted schematic of 0918 bluff headland and conclave silhouette",
+        "Zero painted text, labels, markers, or revealed interior rooms"
+      ]
+    },
+    {
+      "brief": "L1-SCENE-COVEN",
+      "role": "scene_background",
+      "proposed_consumer_location_id": "loc.bml.coven_shrine",
+      "source_path": "assets/scenes/blackmarsh_legacy/coven_island_shrine-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "65c445a21d4362bff3ed1193cf3e9ac1ffe54302db5d957b6ae1c601abad48d1",
+      "state_limits": [
+        "1214 marsh island with listing timber jetty, willow-and-bone ward chimes, and turf-roofed stone sanctuary",
+        "No painted Coven elders, glowing magic, or text"
+      ]
+    }
+  ]
+}

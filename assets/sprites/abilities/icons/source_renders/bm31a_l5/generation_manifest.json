@@ -1,0 +1,152 @@
+[
+  {
+    "id": "fireball",
+    "prompt": "Use case: stylized-concept. Asset type: single dedicated tactical-engine HUD ability icon, not a sprite sheet or screenshot. Square image, pure solid #000000 void background. Grimdark photoreal painted/PBR CRPG style: weathered tactile materials, restrained ochre/ivory/charcoal palette, camera approximately 40 degrees down, centered compact motif, full silhouette inside image with a clear safe margin. Strong silhouette readable when reduced to 40 pixels. No words, letters, numbers, UI frame, border, logo, watermark, floor, cast shadow, surrounding scenery, bloom or outer glow. No glowing outline or fuzzy halo. Opaque painted subject, careful dark detail that survives black ground. Depict Fireball: a compact round explosive blossom of burnt-orange and ochre flames around a charcoal center, curled fiery lobes expanding radially in several directions, a few short ash fragments close to the ball. It must read as a spherical fiery explosion, distinct from a long diagonal projectile or fire bolt. Physical flame coloration and textured ash, no neon light, no blue flame, no floating runes, no character, no spell effects outside the compact round motif.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-c69daf49-fbb2-40c3-82b8-c3f5078894af.png",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-c69daf49-fbb2-40c3-82b8-c3f5078894af.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "transparent_background": false,
+    "references": [],
+    "disposition": "selected for source review; native output personally read",
+    "destination": "assets/sprites/abilities/icons/source_renders/bm31a_l5/fireball_original.png",
+    "source_sha256": "72be604f1ca0260aaa1c5f63c73666e269b1e3572479af1f03185ac353e1d991",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_mode": "RGB",
+    "final": "assets/sprites/abilities/icons/fireball.png",
+    "final_size": [
+      256,
+      256
+    ],
+    "derivation": "uniform centered square Lanczos thumbnail; original bytes unchanged; no creative edits/alpha/key/glow/filter",
+    "final_sha256": "0331b19bd19912e0c46367c4ed4cc4d77b0939f2e38bdaa39077c09c6e5339df",
+    "original_unchanged": true
+  },
+  {
+    "id": "mass_healing_word",
+    "prompt": "Use case: stylized-concept. Asset type: single dedicated tactical-engine HUD ability icon, not a sprite sheet or screenshot. Square image, pure solid #000000 void background. Grimdark photoreal painted/PBR CRPG style: weathered tactile materials, restrained ochre/ivory/charcoal palette, camera approximately 40 degrees down, centered compact motif, full silhouette inside image with a clear safe margin. Strong silhouette readable when reduced to 40 pixels. No words, letters, numbers, UI frame, border, logo, watermark, floor, cast shadow, surrounding scenery, bloom or outer glow. No glowing outline or fuzzy halo. Opaque painted subject, careful dark detail that survives black ground. Depict Mass Healing Word: one small weathered stone face profile with visibly open speaking mouth on the left, three upturned human hands arranged as a compact fan to the right, thin pale ivory-gold painted threads of restorative breath connecting the mouth to all three hands. Keep each hand and the speaking source clearly separate with readable fingers, no extra fingers, warm muted flesh/stone tones and frayed cloth cuffs. This is a symbolic voiced healing icon, not a literal target-count diagram. No diamond, corpse, skull, weapon, red medical cross, religious logo, large flare or spark cloud. The threads are fine solid painted strokes, not luminous bloom.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-6d7ef52a-52b6-4a5f-a80a-338618ae58cb.png",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-6d7ef52a-52b6-4a5f-a80a-338618ae58cb.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "transparent_background": false,
+    "references": [],
+    "disposition": "selected for source review; native output personally read",
+    "destination": "assets/sprites/abilities/icons/source_renders/bm31a_l5/mass_healing_word_original.png",
+    "source_sha256": "f3b34c6867b5dcab48c259276affe391e8d638a48aad57b116b3764397118d7d",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_mode": "RGB",
+    "final": "assets/sprites/abilities/icons/mass_healing_word.png",
+    "final_size": [
+      256,
+      256
+    ],
+    "derivation": "uniform centered square Lanczos thumbnail; original bytes unchanged; no creative edits/alpha/key/glow/filter",
+    "final_sha256": "4a1bfec818bba95da1115b667ec913199c56f1d684a8d071e3148e86748bfb78",
+    "original_unchanged": true
+  },
+  {
+    "id": "revivify",
+    "prompt": "Use case: stylized-concept. Asset type: single dedicated tactical-engine HUD ability icon, not a sprite sheet or screenshot. Square image, pure solid #000000 void background. Grimdark photoreal painted/PBR CRPG style: weathered tactile materials, restrained ochre/ivory/charcoal palette, camera approximately 40 degrees down, centered compact motif, full silhouette inside image with a clear safe margin. Strong silhouette readable when reduced to 40 pixels. No words, letters, numbers, UI frame, border, logo, watermark, floor, cast shadow, surrounding scenery, bloom or outer glow. No glowing outline or fuzzy halo. Opaque painted subject, careful dark detail that survives black ground. Depict Revivify: a weathered living hand gently touching the back of a pale limp humanoid hand, beside one clearly faceted small white diamond. A tiny restrained warm amber ember is visible at the touch, symbolizing a frail return to life. Compact diagonal composition; tactile aged skin and frayed dark cloth sleeves, natural five-finger anatomy, the diamond is a solid cut gemstone with ivory highlights, not a luminous crystal. No restored body parts, full-health symbol, skeleton, coffin, coins, resurrection angel, religious logo, blood, giant light burst or glow. The image must read as touch plus diamond and delicate revival, distinct from voiced multi-recipient healing.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-94be8b3a-ef70-4a4d-a585-b60fab5f9a86.png",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-94be8b3a-ef70-4a4d-a585-b60fab5f9a86.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "transparent_background": false,
+    "references": [],
+    "disposition": "selected for source review; native output personally read",
+    "destination": "assets/sprites/abilities/icons/source_renders/bm31a_l5/revivify_original.png",
+    "source_sha256": "76a82de61a73d97dd6a1bed9fa90d274a076dc1197251c198d8ec76cb96ebc41",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_mode": "RGB",
+    "final": "assets/sprites/abilities/icons/revivify.png",
+    "final_size": [
+      256,
+      256
+    ],
+    "derivation": "uniform centered square Lanczos thumbnail; original bytes unchanged; no creative edits/alpha/key/glow/filter",
+    "final_sha256": "c46e3f53c2a3509af1be2b6055fc50c79b0d23da250c3ebc996dd23ae5a25c75",
+    "original_unchanged": true
+  },
+  {
+    "id": "fear",
+    "prompt": "Use case: stylized-concept. Asset type: single dedicated tactical-engine HUD ability icon, not a sprite sheet or screenshot. Square image, pure solid #000000 void background. Grimdark photoreal painted/PBR CRPG style: weathered tactile materials, restrained ochre/ivory/charcoal palette, camera approximately 40 degrees down, centered compact motif, full silhouette inside image with a clear safe margin. Strong silhouette readable when reduced to 40 pixels. No words, letters, numbers, UI frame, border, logo, watermark, floor, cast shadow, surrounding scenery, bloom or outer glow. No glowing outline or fuzzy halo. Opaque painted subject, careful dark detail that survives black ground. Depict Fear: one panicked adult human face and a raised defensive hand recoiling backward from a looming, dark, distorted nightmare-mask silhouette. Tactile weathered skin, frightened wide eyes without glow, tense brows, open mouth, charcoal-violet illusion shape with a subtle curved clawlike edge, frayed dark collar. Compact clear two-shape composition with ample black negative space between victim and illusion. The shadow is a symbolic nightmare, not an actual summoned monster or skull projectile. No damage wound, flames, blue light, poison cloud, mind-control chains, weapon, text, multiple faces, extra fingers or theatrical halo. Preserve a readable fear expression at thumbnail scale.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-e71195d6-45f4-4f9d-b71e-3b1d23050820.png",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-e71195d6-45f4-4f9d-b71e-3b1d23050820.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "transparent_background": false,
+    "references": [],
+    "disposition": "selected for source review; native output personally read",
+    "destination": "assets/sprites/abilities/icons/source_renders/bm31a_l5/fear_original.png",
+    "source_sha256": "c4eb4d480e426f3b00a652f821fc383a3dc9a9dc91245a82dde888ed2b8cdc33",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_mode": "RGB",
+    "final": "assets/sprites/abilities/icons/fear.png",
+    "final_size": [
+      256,
+      256
+    ],
+    "derivation": "uniform centered square Lanczos thumbnail; original bytes unchanged; no creative edits/alpha/key/glow/filter",
+    "final_sha256": "19236816b79e1748e2d04d59a4068e8885ffdda1f971f24a958ecd11fd2bbef8",
+    "original_unchanged": true
+  },
+  {
+    "id": "fly",
+    "prompt": "Use case: stylized-concept. Asset type: single dedicated tactical-engine HUD ability icon, not a sprite sheet or screenshot. Square image, pure solid #000000 void background. Grimdark photoreal painted/PBR CRPG style: weathered tactile materials, restrained ochre/ivory/charcoal palette, camera approximately 40 degrees down, centered compact motif, full silhouette inside image with a clear safe margin. Strong silhouette readable when reduced to 40 pixels. No words, letters, numbers, UI frame, border, logo, watermark, floor, cast shadow, surrounding scenery, bloom or outer glow. No glowing outline or fuzzy halo. Opaque painted subject, careful dark detail that survives black ground. Depict Fly: one worn dark leather boot suspended and gently angled upward, beside a single curved ivory feather. The boot is an ordinary scuffed adventurer's boot with a visible sole and small straps, not winged footwear. Clear empty black space beneath the sole conveys hover; the separate feather is a quiet symbolic component. Compact oblique isometric arrangement, strong complete boot silhouette, readable at small size. No ground, platform, cast shadow, speed trail, feathered bodily wings, flying character, cliff, route diagram, halo, wind cloud, arrows, numbers or height label. This is an identity thumbnail and must not imply unlimited movement or a particular flight adaptation.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-ded54cc1-1823-49de-8d88-ef5728e8db27.png",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-ded54cc1-1823-49de-8d88-ef5728e8db27.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "transparent_background": false,
+    "references": [],
+    "disposition": "selected for source review; native output personally read",
+    "destination": "assets/sprites/abilities/icons/source_renders/bm31a_l5/fly_original.png",
+    "source_sha256": "e7f9bbe0e15b26cd9214cd699bf5499aca8fd2c9738c60bf78d3aeca2546aa86",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_mode": "RGB",
+    "final": "assets/sprites/abilities/icons/fly.png",
+    "final_size": [
+      256,
+      256
+    ],
+    "derivation": "uniform centered square Lanczos thumbnail; original bytes unchanged; no creative edits/alpha/key/glow/filter",
+    "final_sha256": "d475bb80fcd13930c9acaadf5c37cd995870e82f5480d056fc8c2d9905df564f",
+    "original_unchanged": true
+  },
+  {
+    "id": "sear_undead",
+    "prompt": "Use case: stylized-concept. Asset type: single dedicated tactical-engine HUD ability icon, not a sprite sheet or screenshot. Square image, pure solid #000000 void background. Grimdark photoreal painted/PBR CRPG style: weathered tactile materials, restrained ochre/ivory/charcoal palette, camera approximately 40 degrees down, centered compact motif, full silhouette inside image with a clear safe margin. Strong silhouette readable when reduced to 40 pixels. No words, letters, numbers, UI frame, border, logo, watermark, floor, cast shadow, surrounding scenery, bloom or outer glow. No glowing outline or fuzzy halo. Opaque painted subject, careful dark detail that survives black ground. Depict Sear Undead: one clearly skeletal bone hand recoils from a short, solid painted ivory-gold band of Radiant force issuing from a small weathered circular sun token. Readable pale bone finger joints and open skeletal palm, dark cracked patina, compact diagonal composition, the token has a simple abstract sun relief with no text or real-world religious logo. Pale gold force strokes are sharply bounded painted ribbons, no outer glow, bloom or flare. Must read as Radiant pressure against Undead, distinct from orange Fireball. No orange/red flames, Fire damage implication, vaporized entire skeleton, poison, blood, phantom cast button, lettering or numbers. Strong shapes at thumbnail size; no actual gameplay UI.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-ea506fcf-8391-45c8-b1f2-bc0c7553c4d3.png",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-ea506fcf-8391-45c8-b1f2-bc0c7553c4d3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "transparent_background": false,
+    "references": [],
+    "disposition": "selected for source review; native output personally read",
+    "destination": "assets/sprites/abilities/icons/source_renders/bm31a_l5/sear_undead_original.png",
+    "source_sha256": "2d3d466b1d65e4f586bb73d3efffbea2ba9e3a2aecb1d9a3abbc003b62573ade",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_mode": "RGB",
+    "final": "assets/sprites/abilities/icons/sear_undead.png",
+    "final_size": [
+      256,
+      256
+    ],
+    "derivation": "uniform centered square Lanczos thumbnail; original bytes unchanged; no creative edits/alpha/key/glow/filter",
+    "final_sha256": "3c01e21b4a8a7277be4e974ea5dcb8e2f1a9e9791ce6a080c0aa2594e4f01408",
+    "original_unchanged": true
+  }
+]

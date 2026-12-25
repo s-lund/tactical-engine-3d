@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "status": "proposal_source_only",
+  "package": "blackmarsh_vasan_slice1_and_slice2@1",
+  "namespace": "bmv",
+  "prepared_by": "feat/blackmarsh-vasan parallel thread (Phase 1)",
+  "source_pixel_review": "PASS: all 10 PNGs (1x 1536x1024 3:2 coast map + 9x 1344x756 opaque RGB scene stills) visually inspected via read_file. Source-only staging; assets_index.json and map-visualizer/public/ untouched pending sequential merge.",
+  "runtime_integrated": false,
+  "public_assets_created": false,
+  "common_constraints": [
+    "1536x1024 (3:2) painted Vasan coast chart matching aspect_ratio 1.5 and 1344x756 (16:9) opaque RGB CRPG exploration stills",
+    "No painted text labels, UI pins, baked combatant actors, or outcome states",
+    "Backend Adventure/K1/K3 state remains authority; zero edits to assets_index.json or map-visualizer/public/ until sequential integration"
+  ],
+  "assets": [
+    {
+      "brief": "BMV1-SCENE-COAST-MAP",
+      "role": "site_map",
+      "proposed_consumer_location_ids": [
+        "loc.bmv.ysby_harbor",
+        "loc.bmv.tavis_shrine",
+        "loc.bmv.kostbera_hut",
+        "loc.bmv.crab_shoals",
+        "loc.bmv.supply_cove",
+        "loc.bmv.egil_anchorage",
+        "loc.bmv.taldane_hall",
+        "loc.bmv.gamla_thingstead",
+        "loc.bmv.daretop_hall"
+      ],
+      "site_id": "site.bmv.ysby",
+      "hex": "2411",
+      "source_path": "assets/scenes/blackmarsh_vasan/vasan_coast_map-v1.png",
+      "proposed_public_path": "map-visualizer/public/assets/scenes/blackmarsh_vasan/vasan_coast_map-v1.png",
+      "state_limits": [
+        "3:2 painted northern chart of Vasan Coast hexes 1406, 1515, 2015, 2411, 2505, 2509, 2704, 2706, 2707",
+        "Zero baked text labels, clickable pins, grid lines, or spoiler overlays"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "bytes": 2694219,
+      "sha256": "980c7c429f8be70d96f896a88922beed45fbf6686ecca6ec159d7507bec10312"
+    },
+    {
+      "brief": "BMV1-SCENE-YSBY",
+      "role": "scene_background",
+      "proposed_consumer_location_ids": [
+        "loc.bmv.ysby_harbor"
+      ],
+      "site_id": "site.bmv.ysby",
+      "hex": "2411",
+      "source_path": "assets/scenes/blackmarsh_vasan/ysby_harbor-v1.png",
+      "proposed_public_path": "map-visualizer/public/assets/scenes/blackmarsh_vasan/ysby_harbor-v1.png",
+      "state_limits": [
+        "Turf-roofed coastal timber longhouse, cedar cod racks, hauled oak skiffs on misty shingle bay",
+        "No painted Chief Bjarni, crew, or raid warning state"
+      ],
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "bytes": 1701144,
+      "sha256": "5d33dbf95356da8dbbed1d21aac5dac1a2b24de8e8497b872425c08dd32d98da"
+    },
+    {
+      "brief": "BMV1-SCENE-TAVIS",
+      "role": "scene_background",
+      "proposed_consumer_location_ids": [
+        "loc.bmv.tavis_shrine"
+      ],
+      "site_id": "site.bmv.tavis_shrine",
+      "hex": "1515",
+      "source_path": "assets/scenes/blackmarsh_vasan/tavis_shrine-v1.png",
+      "proposed_public_path": "map-visualizer/public/assets/scenes/blackmarsh_vasan/tavis_shrine-v1.png",
+      "state_limits": [
+        "Basalt sea-stack stone chapel of Mannann with spiral runestones, whalebone lanterns, moored rescue boat",
+        "No painted Tavis cleric, magic glow, or ritual state"
+      ],
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "bytes": 1437323,
+      "sha256": "7144a550d03258d0d35bcebb63eedab6bc4b62de8f257690da51cb65481d19cc"
+    },
+    {
+      "brief": "BMV1-SCENE-KOSTBERA",
+      "role": "scene_background",
+      "proposed_consumer_location_ids": [
+        "loc.bmv.kostbera_hut"
+      ],
+      "site_id": "site.bmv.kostbera_hut",
+      "hex": "2707",
+      "source_path": "assets/scenes/blackmarsh_vasan/kostbera_hut-v1.png",
+      "proposed_public_path": "map-visualizer/public/assets/scenes/blackmarsh_vasan/kostbera_hut-v1.png",
+      "state_limits": [
+        "Low driftwood-plank seeress hut amid marram grass, stone fire-ring, bleached whale ribs on gravel spit",
+        "No painted Kostbera, prophecy runes, or omen outcome baked in"
+      ],
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "bytes": 1488324,
+      "sha256": "21d58ad3d121d8401cf433cab4fad92e464977872a96e35312d53c15ad7d6929"
+    },
+    {
+      "brief": "BMV1-SCENE-CRAB-SHOALS",
+      "role": "scene_background",
+      "proposed_consumer_location_ids": [
+        "loc.bmv.crab_shoals"
+      ],
+      "site_id": "site.bmv.crab_island",
+      "hex": "2706",
+      "source_path": "assets/scenes/blackmarsh_vasan/crab_shoals-v1.png",
+      "proposed_public_path": "map-visualizer/public/assets/scenes/blackmarsh_vasan/crab_shoals-v1.png",
+      "state_limits": [
+        "Jagged black-slate tidal pools, shattered wicker traps, half-buried longship ribs, distant anchored longships",
+        "No painted giant crabs, combat actors, or salvage cache state"
+      ],
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "bytes": 1602979,
+      "sha256": "0803a41ae82fdb698442eed304c5b9552ac12b42d413b0b705c08181f194a3f1"
+    },
+    {
+      "brief": "BMV1-SCENE-SUPPLY-COVE",
+      "role": "scene_background",
+      "proposed_consumer_location_ids": [
+        "loc.bmv.supply_cove"
+      ],
+      "site_id": "site.bmv.supply_cove",
+      "hex": "2015",
+      "source_path": "assets/scenes/blackmarsh_vasan/supply_cove-v1.png",
+      "proposed_public_path": "map-visualizer/public/assets/scenes/blackmarsh_vasan/supply_cove-v1.png",
+      "state_limits": [
+        "Foggy northern shingle cove with driftwood windbreak, stacked tarred water barrels, lashed spare ash oars",
+        "No painted Viking supply guards or sabotage state"
+      ],
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "bytes": 1804389,
+      "sha256": "f3b9d2b10ef0e2418f361cd766092b7ccef2fc1a0bdd6c08a9f0833743f4eb87"
+    },
+    {
+      "brief": "BMV1-SCENE-EGIL-ANCHORAGE",
+      "role": "scene_background",
+      "proposed_consumer_location_ids": [
+        "loc.bmv.egil_anchorage"
+      ],
+      "site_id": "site.bmv.egil_anchorage",
+      "hex": "1406",
+      "source_path": "assets/scenes/blackmarsh_vasan/egil_anchorage-v1.png",
+      "proposed_public_path": "map-visualizer/public/assets/scenes/blackmarsh_vasan/egil_anchorage-v1.png",
+      "state_limits": [
+        "Empty wet basalt foreground ledge overlooking two anchored dragon-prowed longships in grey reef swells",
+        "No painted Egil raiders or sunrise-raid clock outcome"
+      ],
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "bytes": 1543173,
+      "sha256": "b2516b709bd766f0923b37bbd4d6f47f3dc783d536fe5dd604b076e4212d4792"
+    },
+    {
+      "brief": "BMV1-SCENE-TALDANE",
+      "role": "scene_background",
+      "proposed_consumer_location_ids": [
+        "loc.bmv.taldane_hall"
+      ],
+      "site_id": "site.bmv.taldane",
+      "hex": "2505",
+      "source_path": "assets/scenes/blackmarsh_vasan/taldane_hall-v1.png",
+      "proposed_public_path": "map-visualizer/public/assets/scenes/blackmarsh_vasan/taldane_hall-v1.png",
+      "state_limits": [
+        "Slate-walled timber mead-hall with shields along beams, ash-and-ember hearth, two lean grey hunting hounds",
+        "No painted King Ragnar, drunken stupor, or signet-ring state"
+      ],
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "bytes": 1538706,
+      "sha256": "ee712690573c64f62c124c3eaa003dc6fc2bd4d9c5089d2086b531dd86860e42"
+    },
+    {
+      "brief": "BMV1-SCENE-GAMLA",
+      "role": "scene_background",
+      "proposed_consumer_location_ids": [
+        "loc.bmv.gamla_thingstead"
+      ],
+      "site_id": "site.bmv.gamla",
+      "hex": "2509",
+      "source_path": "assets/scenes/blackmarsh_vasan/gamla_thingstead-v1.png",
+      "proposed_public_path": "map-visualizer/public/assets/scenes/blackmarsh_vasan/gamla_thingstead-v1.png",
+      "state_limits": [
+        "Split-log causeway across peat-bog pools into open-gated palisade farmstead and ash-pillared Thingstead",
+        "No painted Chief Yngvar, huscarls, or succession verdict"
+      ],
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "bytes": 1677758,
+      "sha256": "c9f1e754c20e813801d3234a21f861ff0787b1a94adc36453fb01728edc73a2d"
+    },
+    {
+      "brief": "BMV1-SCENE-DARETOP",
+      "role": "scene_background",
+      "proposed_consumer_location_ids": [
+        "loc.bmv.daretop_hall"
+      ],
+      "site_id": "site.bmv.daretop",
+      "hex": "2704",
+      "source_path": "assets/scenes/blackmarsh_vasan/daretop_hall-v1.png",
+      "proposed_public_path": "map-visualizer/public/assets/scenes/blackmarsh_vasan/daretop_hall-v1.png",
+      "state_limits": [
+        "Louvered timber grain-drying barns, river-barge wharf, stacked grain sacks, slate-foundation hall over salt meadows",
+        "No painted Chief Kalfvald, Hamdir, or succession outcome"
+      ],
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "bytes": 1648841,
+      "sha256": "b039342ebbf688531ad91d1b3abf9083d46d662234d14e24a1a31996f09820a1"
+    }
+  ],
+  "proposed_assets_index_entries": {
+    "scenes/blackmarsh_vasan/vasan_coast_map-v1.png": {
+      "type": "image",
+      "status": "indexed",
+      "role": "site_map",
+      "category": "scenes",
+      "package": "blackmarsh_vasan",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "980c7c429f8be70d96f896a88922beed45fbf6686ecca6ec159d7507bec10312"
+    },
+    "scenes/blackmarsh_vasan/ysby_harbor-v1.png": {
+      "type": "image",
+      "status": "indexed",
+      "role": "scene_background",
+      "category": "scenes",
+      "package": "blackmarsh_vasan",
+      "size": [
+        1344,
+        756
+      ],
+      "sha256": "5d33dbf95356da8dbbed1d21aac5dac1a2b24de8e8497b872425c08dd32d98da"
+    },
+    "scenes/blackmarsh_vasan/tavis_shrine-v1.png": {
+      "type": "image",
+      "status": "indexed",
+      "role": "scene_background",
+      "category": "scenes",
+      "package": "blackmarsh_vasan",
+      "size": [
+        1344,
+        756
+      ],
+      "sha256": "7144a550d03258d0d35bcebb63eedab6bc4b62de8f257690da51cb65481d19cc"
+    },
+    "scenes/blackmarsh_vasan/kostbera_hut-v1.png": {
+      "type": "image",
+      "status": "indexed",
+      "role": "scene_background",
+      "category": "scenes",
+      "package": "blackmarsh_vasan",
+      "size": [
+        1344,
+        756
+      ],
+      "sha256": "21d58ad3d121d8401cf433cab4fad92e464977872a96e35312d53c15ad7d6929"
+    },
+    "scenes/blackmarsh_vasan/crab_shoals-v1.png": {
+      "type": "image",
+      "status": "indexed",
+      "role": "scene_background",
+      "category": "scenes",
+      "package": "blackmarsh_vasan",
+      "size": [
+        1344,
+        756
+      ],
+      "sha256": "0803a41ae82fdb698442eed304c5b9552ac12b42d413b0b705c08181f194a3f1"
+    },
+    "scenes/blackmarsh_vasan/supply_cove-v1.png": {
+      "type": "image",
+      "status": "indexed",
+      "role": "scene_background",
+      "category": "scenes",
+      "package": "blackmarsh_vasan",
+      "size": [
+        1344,
+        756
+      ],
+      "sha256": "f3b9d2b10ef0e2418f361cd766092b7ccef2fc1a0bdd6c08a9f0833743f4eb87"
+    },
+    "scenes/blackmarsh_vasan/egil_anchorage-v1.png": {
+      "type": "image",
+      "status": "indexed",
+      "role": "scene_background",
+      "category": "scenes",
+      "package": "blackmarsh_vasan",
+      "size": [
+        1344,
+        756
+      ],
+      "sha256": "b2516b709bd766f0923b37bbd4d6f47f3dc783d536fe5dd604b076e4212d4792"
+    },
+    "scenes/blackmarsh_vasan/taldane_hall-v1.png": {
+      "type": "image",
+      "status": "indexed",
+      "role": "scene_background",
+      "category": "scenes",
+      "package": "blackmarsh_vasan",
+      "size": [
+        1344,
+        756
+      ],
+      "sha256": "ee712690573c64f62c124c3eaa003dc6fc2bd4d9c5089d2086b531dd86860e42"
+    },
+    "scenes/blackmarsh_vasan/gamla_thingstead-v1.png": {
+      "type": "image",
+      "status": "indexed",
+      "role": "scene_background",
+      "category": "scenes",
+      "package": "blackmarsh_vasan",
+      "size": [
+        1344,
+        756
+      ],
+      "sha256": "c9f1e754c20e813801d3234a21f861ff0787b1a94adc36453fb01728edc73a2d"
+    },
+    "scenes/blackmarsh_vasan/daretop_hall-v1.png": {
+      "type": "image",
+      "status": "indexed",
+      "role": "scene_background",
+      "category": "scenes",
+      "package": "blackmarsh_vasan",
+      "size": [
+        1344,
+        756
+      ],
+      "sha256": "b039342ebbf688531ad91d1b3abf9083d46d662234d14e24a1a31996f09820a1"
+    }
+  },
+  "source_attribution": "Original Blackmarsh text/cartography: Robert S. Conley / Bat in the Attic Games, 2011, CC BY 4.0; generated paintings are original visual adaptations for Blackmarsh - Vasan Succession & Coastal Conflict (L6-10).",
+  "source_authority": "docs/adventures/blackmarsh/intake/extracted/Blackmarsh_Ver_11.rtf.txt",
+  "source_pixel_reviewer": "feat/blackmarsh-vasan agent (read_file visual audit)",
+  "source_pixel_review_date": "2026-12-11"
+}

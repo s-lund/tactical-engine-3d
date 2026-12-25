@@ -1,0 +1,79 @@
+{
+  "draconic_spirit_0_S.png": [
+    [0.5576, 0.3359]
+  ],
+  "draconic_spirit_3_NW.png": [
+    [0.6719, 0.7529]
+  ],
+  "draconic_spirit_4_N.png": [
+    [0.4414, 0.7646]
+  ],
+  "draconic_spirit_5_NE.png": [
+    [0.2178, 0.6934],
+    [0.7129, 0.3555]
+  ],
+  "draconic_spirit_attack_1_SW.png": [
+    [0.3203, 0.3955]
+  ],
+  "draconic_spirit_attack_2_W.png": [
+    [0.7568, 0.458],
+    [0.5049, 0.3408]
+  ],
+  "draconic_spirit_attack_3_NW.png": [
+    [0.6719, 0.7539]
+  ],
+  "draconic_spirit_attack_4_N.png": [
+    [0.4414, 0.7646]
+  ],
+  "draconic_spirit_attack_5_NE.png": [
+    [0.2178, 0.6924]
+  ],
+  "draconic_spirit_attack_6_E.png": [
+    [0.2461, 0.458],
+    [0.4961, 0.3438]
+  ],
+  "draconic_spirit_attack_7_SE.png": [
+    [0.6904, 0.4189]
+  ],
+  "draconic_spirit_defend_0_S.png": [
+    [0.5625, 0.3389]
+  ],
+  "draconic_spirit_defend_1_SW.png": [
+    [0.626, 0.3193]
+  ],
+  "draconic_spirit_defend_2_W.png": [
+    [0.2363, 0.6934]
+  ],
+  "draconic_spirit_defend_3_NW.png": [
+    [0.6729, 0.7539]
+  ],
+  "draconic_spirit_defend_4_N.png": [
+    [0.4414, 0.7646]
+  ],
+  "draconic_spirit_defend_5_NE.png": [
+    [0.2178, 0.6924]
+  ],
+  "draconic_spirit_defend_6_E.png": [
+    [0.7656, 0.6934]
+  ],
+  "draconic_spirit_hit_0_S.png": [
+    [0.5674, 0.3379]
+  ],
+  "draconic_spirit_hit_2_W.png": [
+    [0.7568, 0.458],
+    [0.5049, 0.3418]
+  ],
+  "draconic_spirit_hit_3_NW.png": [
+    [0.6719, 0.7529]
+  ],
+  "draconic_spirit_hit_4_N.png": [
+    [0.4395, 0.7637]
+  ],
+  "draconic_spirit_hit_5_NE.png": [
+    [0.2178, 0.6934]
+  ],
+  "draconic_spirit_hit_6_E.png": [
+    [0.2461, 0.458],
+    [0.4961, 0.3438]
+  ]
+}

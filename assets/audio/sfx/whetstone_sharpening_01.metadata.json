@@ -1,0 +1,19 @@
+{
+  "provider": "ElevenLabs",
+  "status": "approved_for_library",
+  "created_utc": "2026-09-07T19:49:11.9513825Z",
+  "request": {
+    "text": "Single close-up Foley impact: a sharp blade slicing through thick fabric and soft flesh, followed by a dense damp thud. Short dry fabric tear with a subdued wet crunch. Low, dull body resonance; no bright ringing or metallic tones. No bones breaking, voices, music or ambience. One isolated damaging cut, immediate onset, decay under one second.",
+    "duration_seconds": 0.9,
+    "model_id": "eleven_text_to_sound_v2",
+    "loop": false,
+    "prompt_influence": 0.3
+  },
+  "bytes": 15090,
+  "content_type": "audio/mpeg",
+  "sha256": "FD33E99267CD239AD86324A12D6F5644749FA24B286BED48E23700FD617C319B",
+  "sound_id": "whetstone_sharpening_01",
+  "category": "weapon_sharpening_whetstone",
+  "review_note": "User hears a sword or knife being sharpened with a wet stone; preserve for possible later use, not as a damaging hit.",
+  "runtime_mapping": "unassigned"
+}

@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "status": "proposal_source_only",
+  "asset_key": "woodland_druid",
+  "package": "m5_player_classes@1",
+  "prepared_by": "Model 5 parallel asset pipeline",
+  "runtime_integrated": false,
+  "public_assets_created": false,
+  "check_a_pixel_and_contact_review": {
+    "status": "PASS",
+    "date": "2026-12-17",
+    "script": ".agents/skills/asset-creation/scripts/check_sheet.py",
+    "target_height": 176,
+    "downed_target_height": 96,
+    "poses_verified": [
+      "idle",
+      "attack",
+      "defend",
+      "hit",
+      "downed"
+    ],
+    "portrait_verified": true,
+    "void_seeds_used": [
+      "assets/sprites/characters/player/woodland_druid/idle_void_seeds.json",
+      "assets/sprites/characters/player/woodland_druid/hit_void_seeds.json"
+    ],
+    "visual_inspection": "All 5 gray/checker contact sheets (idle, attack, defend, hit, downed), all 10 SW & SE diagonal raw frames across all 5 poses, scale_comparison.png (vs fighter 210, cleric 210, dwarf_paladin 186), and woodland_druid_portrait.png (384x512 RGB) personally inspected via read_file. idle_void_seeds.json (2_W and 6_E staff-to-leg pockets) and hit_void_seeds.json (0_S, 1_SW, 2_W, 4_N staff-to-arm pockets) cleanly removed all enclosed black voids; attack, defend, and downed needed zero void seeds. Compact Small Halfling proportions, strict right-hand antler-topped oak quarterstaff handedness, zero glow, and strict facing verified across all 40 frames."
+  },
+  "pending_sequential_gates": [
+    "Merge proposed_assets_index_entries below into assets_index.json and run `uv run --project engine-backend --locked python scripts/sync_assets.py --write`.",
+    "Apply proposed_backend_wiring: add `woodland_druid` to UnitKind in engine-backend/models.py and map-visualizer/lib/types.ts, KIND_TO_KIT['woodland_druid'] = 'druid' in engine-backend/srd/classes.py, CLASS_KIND['druid'] = 'woodland_druid' in engine-backend/srd/character.py, and IDLE/POSES/PORTRAITS in map-visualizer/lib/assets.ts.",
+    "Verify engine-backend/character_art.py::appearance_options() automatically surfaces Woodland Druid in the Character Creator appearance picker.",
+    "Run Check B (live 4 isometric yaws + 4 combat/downed poses via ?check=woodland_druid) and Check C (Character Creator picker + HUD party bar portrait) via Playwright MCP and visually inspect every captured PNG."
+  ],
+  "proposed_backend_wiring": {
+    "UnitKind": "woodland_druid",
+    "srd_classes_KIND_TO_KIT": {
+      "woodland_druid": "druid"
+    },
+    "srd_character_CLASS_KIND": {
+      "druid": "woodland_druid"
+    },
+    "srd_character_suggest_kind_note": "CLASS_KIND['druid'] = 'woodland_druid' replaces Druid's fallback to 'cleric' and adds a playable Halfling (Small) species appearance to character_art.py::appearance_options().",
+    "size": "Small",
+    "target_height": 176
+  },
+  "proposed_assets_index_entries": {
+    "sprites/characters/player/woodland_druid/woodland_druid_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "woodland_druid",
+      "role": "billboard",
+      "target_height": 176,
+      "poses": {
+        "idle": "sprites/characters/player/woodland_druid/woodland_druid_spritesheet_2048x256.png",
+        "attack": "sprites/characters/player/woodland_druid/woodland_druid_attack_spritesheet_2048x256.png",
+        "defend": "sprites/characters/player/woodland_druid/woodland_druid_defend_spritesheet_2048x256.png",
+        "hit": "sprites/characters/player/woodland_druid/woodland_druid_hit_spritesheet_2048x256.png",
+        "downed": "sprites/characters/player/woodland_druid/woodland_druid_downed_spritesheet_2048x256.png"
+      },
+      "frontend_bindings": [
+        {
+          "group": "IDLE",
+          "id": "woodland_druid",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/characters/player/woodland_druid/woodland_druid_attack_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "woodland_druid",
+      "role": "billboard",
+      "pose": "attack",
+      "target_height": 176,
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "woodland_druid",
+          "pose": "attack",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/characters/player/woodland_druid/woodland_druid_defend_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "woodland_druid",
+      "role": "billboard",
+      "pose": "defend",
+      "target_height": 176,
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "woodland_druid",
+          "pose": "defend",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/characters/player/woodland_druid/woodland_druid_hit_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "woodland_druid",
+      "role": "billboard",
+      "pose": "hit",
+      "target_height": 176,
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "woodland_druid",
+          "pose": "hit",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/characters/player/woodland_druid/woodland_druid_downed_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "woodland_druid",
+      "role": "billboard",
+      "pose": "downed",
+      "target_height": 96,
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "woodland_druid",
+          "pose": "downed",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/portraits/woodland_druid/woodland_druid_portrait.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 1,
+      "frame_size": [
+        384,
+        512
+      ],
+      "kind": "woodland_druid",
+      "category": "portraits",
+      "role": "portrait",
+      "aspect": "3:4",
+      "frontend_bindings": [
+        {
+          "group": "PORTRAITS",
+          "id": "woodland_druid",
+          "query": "v=1"
+        }
+      ]
+    }
+  },
+  "checksums": {
+    "assets/sprites/characters/player/woodland_druid/woodland_druid_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/characters/player/woodland_druid/woodland_druid_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 185996,
+      "sha256": "f875b9bbab0c1d2fcfa210c4e7870de0d95745f694e759587dcac442dc89143b",
+      "binary_alpha": true,
+      "check_sheet": "PASS",
+      "void_seeds": "assets/sprites/characters/player/woodland_druid/idle_void_seeds.json"
+    },
+    "assets/sprites/characters/player/woodland_druid/woodland_druid_attack_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/characters/player/woodland_druid/woodland_druid_attack_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 246042,
+      "sha256": "cb11b18239b6046236d58af9513f33911ea1cf438e4c8ab7dde460ae3bf20aaa",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/characters/player/woodland_druid/woodland_druid_defend_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/characters/player/woodland_druid/woodland_druid_defend_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 214515,
+      "sha256": "6070adf2c674eb277e45a6f9e829e8a467c0685435fac3bea9abcfde12c74893",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/characters/player/woodland_druid/woodland_druid_hit_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/characters/player/woodland_druid/woodland_druid_hit_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 229999,
+      "sha256": "2871403b0bfc49c5972b7fa55fc874916f98df8b9b9a3dc5ba375559ed773884",
+      "binary_alpha": true,
+      "check_sheet": "PASS",
+      "void_seeds": "assets/sprites/characters/player/woodland_druid/hit_void_seeds.json"
+    },
+    "assets/sprites/characters/player/woodland_druid/woodland_druid_downed_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/characters/player/woodland_druid/woodland_druid_downed_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 127041,
+      "sha256": "4110e87a04e426c3f122c2d44cae2ef3392a04e8a9f0887e70a672cf2ba9b216",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/portraits/woodland_druid/woodland_druid_portrait.png": {
+      "source_path": "assets/sprites/portraits/woodland_druid/woodland_druid_portrait.png",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 353731,
+      "sha256": "044d6237fb8f75fd70c4d91aa55e3feb4e00124f06eba63402019ea5ff4f006f",
+      "fully_opaque": true
+    }
+  }
+}

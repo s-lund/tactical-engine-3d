@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "status": "proposal_source_only",
+  "asset_key": "dwarf_paladin",
+  "package": "m5_player_classes@1",
+  "prepared_by": "Model 5 parallel asset pipeline",
+  "runtime_integrated": false,
+  "public_assets_created": false,
+  "check_a_pixel_and_contact_review": {
+    "status": "PASS",
+    "date": "2026-12-17",
+    "script": ".agents/skills/asset-creation/scripts/check_sheet.py",
+    "target_height": 186,
+    "downed_target_height": 96,
+    "poses_verified": [
+      "idle",
+      "attack",
+      "defend",
+      "hit",
+      "downed"
+    ],
+    "portrait_verified": true,
+    "void_seeds_used": [],
+    "visual_inspection": "All 5 gray/checker contact sheets (idle, attack, defend, hit, downed), all 10 SW & SE diagonal raw frames across all 5 poses, scale_comparison.png (vs fighter 210, cleric 210, woodland_druid 176), and dwarf_paladin_portrait.png (384x512 RGB) personally inspected via read_file. Zero enclosed black pockets (no void_seeds needed), strict facing with zero head-twist (regenerated defend 0_S/1_SW and attack 1_SW/2_W/6_E for compact foot alignment, and regenerated hit 1_SW from left-only refs for strict bottom-left facing), strict handedness (warhammer right, bronze-sunburst kite shield left, parchment-cream right / dark iron-blue left tabard), and seamless 8-dir supine downed rotation."
+  },
+  "pending_sequential_gates": [
+    "Merge proposed_assets_index_entries below into assets_index.json and run `uv run --project engine-backend --locked python scripts/sync_assets.py --write`.",
+    "Apply proposed_backend_wiring: add `dwarf_paladin` to UnitKind in engine-backend/models.py and map-visualizer/lib/types.ts, KIND_TO_KIT['dwarf_paladin'] = 'paladin' in engine-backend/srd/classes.py, CLASS_KIND['paladin'] = 'dwarf_paladin' in engine-backend/srd/character.py, and IDLE/POSES/PORTRAITS in map-visualizer/lib/assets.ts.",
+    "Verify engine-backend/character_art.py::appearance_options() automatically surfaces Dwarf Paladin in the Character Creator appearance picker.",
+    "Run Check B (live 4 isometric yaws + 4 combat/downed poses via ?check=dwarf_paladin) and Check C (Character Creator picker + HUD party bar portrait) via Playwright MCP and visually inspect every captured PNG."
+  ],
+  "proposed_backend_wiring": {
+    "UnitKind": "dwarf_paladin",
+    "srd_classes_KIND_TO_KIT": {
+      "dwarf_paladin": "paladin"
+    },
+    "srd_character_CLASS_KIND": {
+      "paladin": "dwarf_paladin"
+    },
+    "srd_character_suggest_kind_note": "CLASS_KIND['paladin'] = 'dwarf_paladin' replaces Paladin's fallback to 'fighter' and adds a playable Dwarf species appearance to character_art.py::appearance_options().",
+    "size": "Medium",
+    "target_height": 186
+  },
+  "proposed_assets_index_entries": {
+    "sprites/characters/player/dwarf_paladin/dwarf_paladin_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "dwarf_paladin",
+      "role": "billboard",
+      "target_height": 186,
+      "poses": {
+        "idle": "sprites/characters/player/dwarf_paladin/dwarf_paladin_spritesheet_2048x256.png",
+        "attack": "sprites/characters/player/dwarf_paladin/dwarf_paladin_attack_spritesheet_2048x256.png",
+        "defend": "sprites/characters/player/dwarf_paladin/dwarf_paladin_defend_spritesheet_2048x256.png",
+        "hit": "sprites/characters/player/dwarf_paladin/dwarf_paladin_hit_spritesheet_2048x256.png",
+        "downed": "sprites/characters/player/dwarf_paladin/dwarf_paladin_downed_spritesheet_2048x256.png"
+      },
+      "frontend_bindings": [
+        {
+          "group": "IDLE",
+          "id": "dwarf_paladin",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/characters/player/dwarf_paladin/dwarf_paladin_attack_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "dwarf_paladin",
+      "role": "billboard",
+      "pose": "attack",
+      "target_height": 186,
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "dwarf_paladin",
+          "pose": "attack",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/characters/player/dwarf_paladin/dwarf_paladin_defend_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "dwarf_paladin",
+      "role": "billboard",
+      "pose": "defend",
+      "target_height": 186,
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "dwarf_paladin",
+          "pose": "defend",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/characters/player/dwarf_paladin/dwarf_paladin_hit_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "dwarf_paladin",
+      "role": "billboard",
+      "pose": "hit",
+      "target_height": 186,
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "dwarf_paladin",
+          "pose": "hit",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/characters/player/dwarf_paladin/dwarf_paladin_downed_spritesheet_2048x256.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 8,
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "kind": "dwarf_paladin",
+      "role": "billboard",
+      "pose": "downed",
+      "target_height": 96,
+      "frontend_bindings": [
+        {
+          "group": "POSES",
+          "id": "dwarf_paladin",
+          "pose": "downed",
+          "query": "v=1"
+        }
+      ]
+    },
+    "sprites/portraits/dwarf_paladin/dwarf_paladin_portrait.png": {
+      "type": "image",
+      "status": "indexed",
+      "frames": 1,
+      "frame_size": [
+        384,
+        512
+      ],
+      "kind": "dwarf_paladin",
+      "category": "portraits",
+      "role": "portrait",
+      "aspect": "3:4",
+      "frontend_bindings": [
+        {
+          "group": "PORTRAITS",
+          "id": "dwarf_paladin",
+          "query": "v=1"
+        }
+      ]
+    }
+  },
+  "checksums": {
+    "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 269013,
+      "sha256": "7a4fde4d46ef18a7380e43d7c7f2beb768b913b16b639f118811e1c05c13c7af",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_attack_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_attack_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 287122,
+      "sha256": "c4d8055eb6aee6f2f736b627f1a50308fba8e334e639badfe890b34fb6ee3715",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_defend_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_defend_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 288122,
+      "sha256": "64b51f99ad50761e1af840cd4064bee6f3efd460d1fe632884e2469e58bea312",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_hit_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_hit_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 293850,
+      "sha256": "6148bdc80f4c3b2040e378fb227245f584d39468bc1a458df3d627ca8ee7abd0",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_downed_spritesheet_2048x256.png": {
+      "source_path": "assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_downed_spritesheet_2048x256.png",
+      "width": 2048,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 139282,
+      "sha256": "c0a95b37abd0d1c79da0032653da32dd65beff800ceb086df7f17f01607d3a74",
+      "binary_alpha": true,
+      "check_sheet": "PASS"
+    },
+    "assets/sprites/portraits/dwarf_paladin/dwarf_paladin_portrait.png": {
+      "source_path": "assets/sprites/portraits/dwarf_paladin/dwarf_paladin_portrait.png",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 370948,
+      "sha256": "a644c7e131f9822698c35c3bff8080c2f6b028aac3b828e5fbcde47b36650060",
+      "fully_opaque": true
+    }
+  }
+}

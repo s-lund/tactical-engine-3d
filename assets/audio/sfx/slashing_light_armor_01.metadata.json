@@ -1,0 +1,19 @@
+{
+  "provider": "ElevenLabs",
+  "status": "approved_for_library",
+  "created_utc": "2026-09-07T19:47:08.5298949Z",
+  "request": {
+    "text": "Single close-up Foley impact: a sharp blade slicing through thick fabric and soft flesh, followed by a dense damp thud. Short dry fabric tear with a subdued wet crunch. Low, dull body resonance; no bright ringing or metallic tones. No bones breaking, voices, music or ambience. One isolated damaging cut, immediate onset, decay under one second.",
+    "duration_seconds": 0.9,
+    "model_id": "eleven_text_to_sound_v2",
+    "loop": false,
+    "prompt_influence": 0.3
+  },
+  "bytes": 15090,
+  "content_type": "audio/mpeg",
+  "sound_id": "slashing_light_armor_01",
+  "category": "slashing_flesh_light_protection",
+  "review_note": "User approved as a damaging cutting-weapon hit through cloth, leather, padding, or unarmored parts.",
+  "runtime_mapping": "unassigned; requires slashing and suitable target routing, not a universal hit replacement",
+  "sha256": "DB3B5AE0E542AF9161E4C3B170ED71A2858AB73C9DEF327AC893352E68CE6448"
+}

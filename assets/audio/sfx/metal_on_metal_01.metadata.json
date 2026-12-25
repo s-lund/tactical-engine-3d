@@ -1,0 +1,20 @@
+{
+  "provider": "ElevenLabs",
+  "status": "approved_for_library",
+  "created_utc": "2026-09-07T19:42:54.6086632Z",
+  "request": {
+    "text": "Single sword slash cutting flesh through light clothing. Sharp slicing texture, immediately followed by a weighty muted body impact and subtle soft crunch. Grounded fantasy combat Foley; a damaging cut, not an air swing. Restrained wet detail, no exaggerated gore or bone breaking. No metal, shield, voices, music or ambience. One isolated impact, immediate onset, short natural decay, under one second.",
+    "duration_seconds": 0.9,
+    "model_id": "eleven_text_to_sound_v2",
+    "loop": false,
+    "prompt_influence": 0.3
+  },
+  "bytes": 15090,
+  "content_type": "audio/mpeg",
+  "sound_id": "metal_on_metal_01",
+  "category": "metal_on_metal",
+  "review_note": "User identifies the audition as metal hitting metal and approves preservation in that category. Original prompt was intended for slashing flesh.",
+  "runtime_mapping": "unassigned",
+  "license_note": "Generated through the user ElevenLabs account. Subscription/commercial license status has not been verified.",
+  "sha256": "2AF0687F4DC11322BCCD160F22EED3439F525A20EFE3F36F2209BE6E2B739300"
+}

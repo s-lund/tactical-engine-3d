@@ -1,0 +1,31 @@
+{
+  "ability": "sorcerous_restoration",
+  "source": "Sorcerous Restoration p66, rules/SRD_CC_v5.2.pdf; NOTICE",
+  "actual_creator_and_reviewer": "/root",
+  "tool": "image_gen.imagegen",
+  "model": "not exposed",
+  "prompt": "Create one original square 1024x1024 raster ability icon for Sorcerous Restoration in a grimdark tactical fantasy game. Classic painted CRPG inventory-icon craftsmanship, tactile worn surfaces and restrained color on a deep near-black void. A relaxed weathered human hand cupped beside a worn dark leather resting cushion, holding a small faceted violet stone; two faint violet wisps curl inward back into that stone, evoking a quiet recovery of innate magical reserve during rest. Strong central silhouette and clear legibility at 32 pixels. Purple/violet reserve motif, restrained ivory edge highlights, subtle warm hand tones, painterly brush texture. It should feel calm, spent magic recovering, never a projectile, attack, healing recipients, spell-book slot, wings or glowing rune diagram. No text, letters, numbers, caption, UI frame, watermark, logos or trade dress. Fill the central 75 percent with the hand-and-stone motif and preserve generous black edge space. Opaque black background.",
+  "tool_output_path": "C:/Users/big10/.codex/generated_images/01a0fe2b-25aa-7033-9c23-f7754c8b18c5/exec-b0662dde-d5a1-4803-a4cf-fb8a4688538d.png",
+  "original_dimensions": [
+    1254,
+    1254
+  ],
+  "derivation": "Uniform Lanczos reduction to256x256 only; unchanged original retained, no creative raster edit.",
+  "files": [
+    {
+      "path": "assets/sprites/abilities/icons/source_renders/bm31_restoration/sorcerous_restoration_original.png",
+      "bytes": 1488439,
+      "sha256_raw": "5915ae8ebef1045a568fa6b345269016cf3784150ba4bb7743087618be466079"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/sorcerous_restoration.png",
+      "bytes": 69872,
+      "sha256_raw": "6ccb0a0da59bda896a752577e26549c42caacf36af60940f6719d3c05987b931"
+    },
+    {
+      "path": "map-visualizer/public/assets/sprites/abilities/icons/sorcerous_restoration.png",
+      "bytes": 69872,
+      "sha256_raw": "6ccb0a0da59bda896a752577e26549c42caacf36af60940f6719d3c05987b931"
+    }
+  ]
+}

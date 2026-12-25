@@ -1,0 +1,26 @@
+[
+  {
+    "frame": "giant_spider_natural_portrait_source.png",
+    "pose": "portrait",
+    "direction": null,
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png"
+    ],
+    "prompt": "Use case: identity-preserve / painted CRPG monster portrait. ONE portrait composition with exact3:4aspect ratio, painted classic soberfantasy CRPG head-and-forebody bust of SAME natural GiantSpider showninreference. Preserve exact broadbrown hairy cephalothorax/car apace texture and markings, sober darkbeadeyecluster (eight naturaleyes), naturalpairedchelicerae/fangs, two smallseparate frontpedipalps; eightwalkinglegs onlytheirbases/joints croppedatframeedges, neverfullbody/silhouette standingontile. Face nearcenter slightthreequarterleftturn with legbasesframing lowercorners and smallrearabdomenhint behind shoulders. Head/forebodyfills2/3portraitheight. Darkmutedgreen-brown paintedbackground fadingsoftly,warmneutral side light, restrained brushtexture, readable eyesfangsandhair atsmallHUD size, natural animalimpassive notevilcartoon. Allbodypartsopaque; no armor/equipment/glowingeyes/humanoidfeatures/web/poisoncloud/blood/frame/border/labels/text/UI/collage/sprite sheet. Keepreferenceanimalidentity instead of a generic different spider. Portrait only, nophotofloor/groundshadow, no full8-legged mapfigure; naturalforebody bustis a HUDinspectportrait separatefrombillboard assets. Paintedfinished3:4portrait canvas.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-6845de40-dac5-44d0-88ac-92d2ee82f2f6.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "destination": "assets/sprites/portraits/giant_spider_natural/source_renders/giant_spider_natural_portrait_source.png",
+    "inspection": "Personally read native painted 3:4portrait and identity; final384x512preparation/read pending.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-6845de40-dac5-44d0-88ac-92d2ee82f2f6.png",
+    "source_sha256": "6e4d38d91cb198cd87fbb6b78c42a1dbc5a79c6e5cbded22cabd0a82f6c5b346",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "sha256": "52e8c3d4fd64e6401115d3f8f58a8ff8a23ea7e5878edd8c99417428d63a86c8",
+        "preserved_original": "assets/sprites/enemies/giant_spider/natural/source_renders/giant_spider_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  }
+]

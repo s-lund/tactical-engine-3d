@@ -1,0 +1,50 @@
+{
+  "elf_mage_1_SW.png": [
+    [
+      0.58594,
+      0.51953
+    ]
+  ],
+  "elf_mage_attack_1_SW.png": [
+    [
+      0.62109,
+      0.46094
+    ]
+  ],
+  "elf_mage_attack_2_W.png": [
+    [
+      0.47656,
+      0.35938
+    ]
+  ],
+  "elf_mage_defend_3_NW.png": [
+    [
+      0.42969,
+      0.53516
+    ]
+  ],
+  "elf_mage_defend_5_NE.png": [
+    [
+      0.57812,
+      0.25
+    ]
+  ],
+  "elf_mage_defend_6_E.png": [
+    [
+      0.54688,
+      0.46875
+    ]
+  ],
+  "elf_mage_hit_0_S.png": [
+    [
+      0.61328,
+      0.50391
+    ]
+  ],
+  "elf_mage_hit_1_SW.png": [
+    [
+      0.60156,
+      0.51953
+    ]
+  ]
+}

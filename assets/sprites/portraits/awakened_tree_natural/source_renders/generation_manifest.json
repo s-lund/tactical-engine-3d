@@ -1,0 +1,26 @@
+[
+  {
+    "frame": "awakened_tree_natural_portrait_source.png",
+    "pose": "portrait",
+    "direction": "front-three-quarter",
+    "references": [
+      "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png"
+    ],
+    "destination": "assets/sprites/portraits/awakened_tree_natural/source_renders/awakened_tree_natural_portrait_source.png",
+    "prompt": "Use case: identity-preserve. Create one classic painted CRPG HUD portrait, upright 3:4 head-and-shoulders bust composition, intended final384x512. Reference image is accepted awakened marsh alder creature identity: keep exact sober intelligent bark face, weathered grey-brown alder trunk, asymmetric crown of sparse muted grey-green leaves and thick branch shoulders. Crop as face/upper trunk/shoulders bust only, bark face large and readable near upper middle with both shoulder roots of arms visible below, crown twigs framing face inside picture; do not depict full root feet or whole body. Face looks slightly toward viewer's left, restrained neutral watchfulness, no human skin, hat, armor, equipment or glow. Painterly grounded late-classic fantasy CRPG oil-brush finish with realistic bark, soft directional face light and good small-size contrast; muted dark warm-grey/brown painted atmospheric backdrop with subtle brush texture, no pure-black cutout void. No scene event, scenery landmark, text, icons, UI border, frame, watermark, letterbox, extra faces or theatrical expression. Preserve exact reference identity and alder material; one portrait, no sprite sheet or multiple views.",
+    "output_hint": "Generated images are saved to C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19 as C:\\Users\\big10\\.codex\\generated_images\\01a0fe2e-977a-7783-8f24-b03dfb2a4b19\\exec-12093e3e-71ca-4bbe-b67f-012525df6f9f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "original": "C:/Users/big10/.codex/generated_images/01a0fe2e-977a-7783-8f24-b03dfb2a4b19/exec-12093e3e-71ca-4bbe-b67f-012525df6f9f.png",
+    "inspection": "Personally read generated original and canonical384x512 portrait: same sober alder bark face/branch shoulders/muted leaves; no UI border/glow/gear; dark painted backdrop, face readable. Local source inspection only; actual HUD gate pending.",
+    "source_sha256": "2d6c138ac96cfeedf2e35ee136a3090a23300324676faef21f58c66de4495326",
+    "reference_pins": [
+      {
+        "path_at_generation": "C:/Users/big10/projects/tactical-engine/tmp/blackmarsh-parallel/bm25b/assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "sha256": "e7250ca4f14c6442a71f686a63528a6241e72cdcba5a37ab36365c87681b5c3f",
+        "preserved_original": "assets/sprites/enemies/awakened_tree/natural/source_renders/awakened_tree_natural_0_S.png",
+        "method": "resolved against prior chronological generation record; original bytes preserved"
+      }
+    ],
+    "tool": "built-in image_gen.imagegen; model identifier not exposed",
+    "original_unchanged": true
+  }
+]

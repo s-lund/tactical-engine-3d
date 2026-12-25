@@ -1,0 +1,95 @@
+{
+  "format": "asset-proposed-bindings",
+  "version": 1,
+  "kind": "otherworldly_steed",
+  "status": "ready_for_wiring",
+  "target_height": 190,
+  "size": "large",
+  "footprint": [2, 2],
+  "note": "Otherworldly Steed (Find Steed, SRD 5.2 pp. 130-131, Large 2x2, target_height=190). All 4 combat poses (idle, attack, defend, hit; 32/32 frames Check A PASS, void-seeded via void_seeds.json, contact sheets and 1_SW/7_SE raw frames visually verified) and 384x512 CRPG portrait complete and ready for Check B/C wiring.",
+  "portrait": "/assets/sprites/portraits/otherworldly_steed/otherworldly_steed_portrait.png",
+  "portrait_asset_path": "assets/sprites/portraits/otherworldly_steed/otherworldly_steed_portrait.png",
+  "portrait_status": "completed_verified_384x512",
+  "void_seeds": "assets/sprites/summons/otherworldly_steed/void_seeds.json",
+  "completed_sheets": {
+    "idle": {
+      "path": "assets/sprites/summons/otherworldly_steed/otherworldly_steed_spritesheet_2048x256.png",
+      "check_sheet": "PASS",
+      "void_seeds": "assets/sprites/summons/otherworldly_steed/void_seeds.json",
+      "contact_sheet": "tmp/visual-checks/m4-spell-summons/otherworldly_steed_idle_contact.png"
+    },
+    "attack": {
+      "path": "assets/sprites/summons/otherworldly_steed/otherworldly_steed_attack_spritesheet_2048x256.png",
+      "check_sheet": "PASS",
+      "void_seeds": "assets/sprites/summons/otherworldly_steed/void_seeds.json",
+      "contact_sheet": "tmp/visual-checks/m4-spell-summons/otherworldly_steed_attack_contact.png"
+    },
+    "defend": {
+      "path": "assets/sprites/summons/otherworldly_steed/otherworldly_steed_defend_spritesheet_2048x256.png",
+      "check_sheet": "PASS",
+      "void_seeds": "assets/sprites/summons/otherworldly_steed/void_seeds.json",
+      "contact_sheet": "tmp/visual-checks/m4-spell-summons/otherworldly_steed_defend_contact.png"
+    },
+    "hit": {
+      "path": "assets/sprites/summons/otherworldly_steed/otherworldly_steed_hit_spritesheet_2048x256.png",
+      "check_sheet": "PASS",
+      "void_seeds": "assets/sprites/summons/otherworldly_steed/void_seeds.json",
+      "contact_sheet": "tmp/visual-checks/m4-spell-summons/otherworldly_steed_hit_contact.png"
+    }
+  },
+  "pending_poses": [],
+  "proposed_wiring": {
+    "IDLE": {
+      "otherworldly_steed": "/assets/sprites/summons/otherworldly_steed/otherworldly_steed_spritesheet_2048x256.png?v=1"
+    },
+    "POSES": {
+      "otherworldly_steed": {
+        "attack": "/assets/sprites/summons/otherworldly_steed/otherworldly_steed_attack_spritesheet_2048x256.png?v=1",
+        "defend": "/assets/sprites/summons/otherworldly_steed/otherworldly_steed_defend_spritesheet_2048x256.png?v=1",
+        "hit": "/assets/sprites/summons/otherworldly_steed/otherworldly_steed_hit_spritesheet_2048x256.png?v=1"
+      }
+    },
+    "PORTRAITS": {
+      "otherworldly_steed": "/assets/sprites/portraits/otherworldly_steed/otherworldly_steed_portrait.png?v=1"
+    },
+    "assets_index_entries": {
+      "sprite": {
+        "kind": "otherworldly_steed",
+        "path": "assets/sprites/summons/otherworldly_steed/otherworldly_steed_spritesheet_2048x256.png",
+        "poses": {
+          "idle": "assets/sprites/summons/otherworldly_steed/otherworldly_steed_spritesheet_2048x256.png",
+          "attack": "assets/sprites/summons/otherworldly_steed/otherworldly_steed_attack_spritesheet_2048x256.png",
+          "defend": "assets/sprites/summons/otherworldly_steed/otherworldly_steed_defend_spritesheet_2048x256.png",
+          "hit": "assets/sprites/summons/otherworldly_steed/otherworldly_steed_hit_spritesheet_2048x256.png"
+        }
+      },
+      "portrait": {
+        "kind": "otherworldly_steed",
+        "role": "portrait",
+        "aspect": "3:4",
+        "path": "assets/sprites/portraits/otherworldly_steed/otherworldly_steed_portrait.png"
+      }
+    },
+    "debug_check": "?check=otherworldly_steed",
+    "unit_kind_files": [
+      "engine-backend/models.py",
+      "map-visualizer/lib/types.ts"
+    ],
+    "backend_replacement_targets": [
+      {
+        "file": "engine-backend/srd/c5_classes.py",
+        "symbol": "make_steed_unit",
+        "line": 186,
+        "replace": "kind=\"wild_shape_wolf\"",
+        "with": "kind=\"otherworldly_steed\""
+      },
+      {
+        "file": "engine-backend/game_district_summons.py",
+        "symbol": "_SUMMON_SPECS[\"steed\"]",
+        "line": 32,
+        "replace": "\"steed\": (\"steed:\", \"wild_shape_wolf\", \"large\", 2, 2, 10)",
+        "with": "\"steed\": (\"steed:\", \"otherworldly_steed\", \"large\", 2, 2, 10)"
+      }
+    ]
+  }
+}

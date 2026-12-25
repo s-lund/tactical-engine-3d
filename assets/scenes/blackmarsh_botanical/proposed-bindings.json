@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "status": "proposal_source_only",
+  "package": "blackmarsh_botanical@1",
+  "namespace": "bmb",
+  "prepared_by": "Codex worker /root/botanical_environment_assets",
+  "source_pixel_review": "PASS: coordinator /root independently and personally inspected the six original proposed PNGs/metadata, requested a cabinet correction and repaired-span variant, then personally inspected and accepted both edits on 4 October 2026. Seven-file set accepted for source/pixel preparation only; live runtime/HUD binding remains Root acceptance.",
+  "binding_owner": "coordinator /root",
+  "runtime_integrated": false,
+  "public_assets_created": false,
+  "common_constraints": [
+    "1536x1024 opaque PNG, painted CRPG exploration still",
+    "No painted labels, permanent occupants, collectible closeups or annex disclosure on core images",
+    "Painted perspective does not establish grid dimensions, reach, terrain, route legality or an owned light source",
+    "Backend selects actual known/admitted/visited/light/operation state; Root owns all consumer bindings and live acceptance"
+  ],
+  "assets": [
+    {
+      "brief": "G1-ASSET-APRON",
+      "proposed_consumer_location_id": "loc.bmb.apron",
+      "source_path": "assets/scenes/blackmarsh_botanical/apron_fork-v1.png",
+      "generated_output_path": "C:/Users/big10/.codex/generated_images/01a105e5-2b50-7fc3-ab56-e1a1f6951672/exec-51f25459-95c4-45f6-bb1a-70664400ac77.png",
+      "state_limits": [
+        "Unrepaired west span only; switch to the reviewed repaired variant only after actual span phase repaired",
+        "loc.bmb.fork reuse requires separate Root binding review",
+        "Exterior bright; four distant dwelling roofs only, no annex or interior"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "707fa8358431b8fcde915b6a36135423f22bfbd199e73fb867c7a28ba9292a90",
+      "required_backend_state": {
+        "object_id": "span.bmb.west",
+        "phase_must_not_equal": "repaired"
+      }
+    },
+    {
+      "brief": "G1-ASSET-HERBARIUM",
+      "proposed_consumer_location_id": "loc.bmb.herbarium",
+      "source_path": "assets/scenes/blackmarsh_botanical/herbarium-v1.png",
+      "generated_output_path": "C:/Users/big10/.codex/generated_images/01a105e5-2b50-7fc3-ab56-e1a1f6951672/exec-854ff464-c4b6-4ed6-b89d-923e5ea360a0.png",
+      "state_limits": [
+        "Readable interior for actual owned-light display only; no baked light source",
+        "Empty desk and unmistakable cabinet side with no door front; ledger, key, cache contents and open/closed/damaged state remain separately selected",
+        "Shutter edge is peripheral; no braced isolation state or painted occupants",
+        "Solid north gallery support with two handhold strips; measured 10ft support/20ft ceiling remain G1 authority"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "eb19c67d796732a2343f26c6bd978f660e311d913862c61b5886bed4ad1a0b82"
+    },
+    {
+      "brief": "G1-ASSET-GLASS",
+      "proposed_consumer_location_id": "loc.bmb.glasshouse",
+      "source_path": "assets/scenes/blackmarsh_botanical/glasshouse-v1.png",
+      "generated_output_path": "C:/Users/big10/.codex/generated_images/01a105e5-2b50-7fc3-ab56-e1a1f6951672/exec-72385766-1b19-4a65-9935-b2b94b24e172.png",
+      "state_limits": [
+        "Actual small residence beside beds/glazing, broad dry outdoor passage",
+        "No painted guardians, castle sightline, annex, water shortcut or outcome state",
+        "Huge footprints/open-sky clearance and passage gate belong to actual arena/encounter state"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "3cf5837ecbced84b2d19048c65196ba5d4869390188bd609315440a447641229"
+    },
+    {
+      "brief": "G1-ASSET-CISTERN",
+      "proposed_consumer_location_id": "loc.bmb.cistern",
+      "source_path": "assets/scenes/blackmarsh_botanical/cistern-v1.png",
+      "generated_output_path": "C:/Users/big10/.codex/generated_images/01a105e5-2b50-7fc3-ab56-e1a1f6951672/exec-482fca2b-1167-4804-ad93-c1ceaf8dd1cf.png",
+      "state_limits": [
+        "Readable interior for actual owned-light display only; no baked light source",
+        "Mineral cistern, blank specimen holders, bare writing shelf and level service passage",
+        "No sample label content, created record, collectible item, potion power or underwater route",
+        "Generic manual wheel/lever depicts infrastructure and grants no operation stage"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "3e57dc240864ecc2aa9a594b9b9a216f604a8448f99fdc148c5537cdcef0e866"
+    },
+    {
+      "brief": "G1-ASSET-COURT",
+      "proposed_consumer_location_id": "loc.bmb.court",
+      "source_path": "assets/scenes/blackmarsh_botanical/cottage_court-v1.png",
+      "generated_output_path": "C:/Users/big10/.codex/generated_images/01a105e5-2b50-7fc3-ab56-e1a1f6951672/exec-faa3de32-87b9-44df-a001-f851ba175463.png",
+      "state_limits": [
+        "Actual cottage beside dry root court/test frame",
+        "Only fixed housings/guides/frame casing; mutable vent/shutter/release positions withheld",
+        "No isolation completion, painted guardian, annex entrance or extra route",
+        "Actual ordered controls/outcomes remain backend text/operations and later consumer presentation"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "7dec057da572f7f14a905e0bfc1afc69be3d25dc6baeba898f6a2819d6890c7e"
+    },
+    {
+      "brief": "G1-ASSET-ANNEX",
+      "proposed_consumer_location_id": "loc.bmb.annex",
+      "source_path": "assets/scenes/blackmarsh_botanical/reserve_annex-v1.png",
+      "generated_output_path": "C:/Users/big10/.codex/generated_images/01a105e5-2b50-7fc3-ab56-e1a1f6951672/exec-25f28164-e0d1-48df-ae2e-9d258dbfd6f6.png",
+      "state_limits": [
+        "Show only at actual follow-up disclosure/admission and actual annex location; no core reuse",
+        "Low retaining wall, peripheral outlet/guide posts and roots beside broad dry approach",
+        "Movable shutter surface/handle occluded; no crooked/reset or completed intervention state",
+        "No painted two-tree actors, respawn, flowing success water or hidden route"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "cf058d5f01476cf0e8dd3fb64b5d9da1edc0623ce383c593d5c127f4604a8105"
+    },
+    {
+      "brief": "G1-ASSET-APRON",
+      "variant": "repaired_span",
+      "proposed_consumer_location_id": "loc.bmb.apron",
+      "source_path": "assets/scenes/blackmarsh_botanical/apron_fork-repaired-v1.png",
+      "generated_output_path": "C:/Users/big10/.codex/generated_images/01a105e5-2b50-7fc3-ab56-e1a1f6951672/exec-64d26294-8a50-4664-a881-67b50085c6ce.png",
+      "required_backend_state": {
+        "object_id": "span.bmb.west",
+        "phase": "repaired"
+      },
+      "state_limits": [
+        "Only actual successful persistent repair phase, never merely the shared safe_access reward/detour claim",
+        "Preserves original four distant roofs, eastern circuit and no annex/interior disclosure",
+        "loc.bmb.fork reuse remains separate Root binding review; no frontend inferred repair state"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "fully_opaque": true,
+      "sha256": "863171d75c527ecb8e6096242099484e440afbf2648b6c14a74b1c1de8342d09"
+    }
+  ],
+  "source_attribution": "Original Blackmarsh text/cartography: Robert S. Conley / Bat in the Attic Games, 2011, CC BY 4.0; generated paintings are original visual adaptations of reviewed authored additions.",
+  "source_authority": "story/Blackmarsh/Blackmarsh_Ver_11.rtf",
+  "source_authority_sha256": "852316ea8141f6f935ea3fba168fcffb3d544ee7b229874a3afb9c3e84274d5b",
+  "source_pixel_reviewer": "coordinator /root",
+  "source_pixel_review_date": "2026-10-04"
+}

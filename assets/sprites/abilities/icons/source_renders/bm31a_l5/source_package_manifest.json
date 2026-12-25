@@ -1,0 +1,226 @@
+{
+  "source_only": true,
+  "writer": "/root/bm25b",
+  "separate_pixel_reviewer": "/root",
+  "review_status": "Source pixel/integrity accepted by separate coordinator /root, 3 October 2026; actual HUD binding/size/contrast remains pending.",
+  "review_history": [
+    {
+      "manifest_sha256": "5de8b761d63ebe8b6fae0c29b0b46bbb86b0a06e35a7115ffdb70c1d291cc2c9",
+      "reviewer": "/root",
+      "evidence": "Personally read entire six-icon source contact at256/32/40/64px: distinct source-appropriate motifs, no clipped contents. Independently checked all14 working hashes/byte lengths/PNG headers/modes and actualPDF/G0/style pins. Bounded source pixel acceptance; final HUD size/contrast/binding pending."
+    }
+  ],
+  "actual_HUD_binding_gate": "Pending sole visualizer owner /root; no active/optional trigger binding is claimed.",
+  "source_pdf": {
+    "path": "rules/SRD_CC_v5.2.pdf",
+    "sha256": "cf18e1f88a360646940b6fada63fd1bd04c1c02581ca668a9115c2f4577bf8aa",
+    "identity_entries": [
+      {
+        "id": "fireball",
+        "label": "Fireball",
+        "printed_page": 131
+      },
+      {
+        "id": "mass_healing_word",
+        "label": "Mass Healing Word",
+        "printed_page": 148
+      },
+      {
+        "id": "revivify",
+        "label": "Revivify",
+        "printed_page": 159
+      },
+      {
+        "id": "fear",
+        "label": "Fear",
+        "printed_page": 130
+      },
+      {
+        "id": "fly",
+        "label": "Fly",
+        "printed_page": 133
+      },
+      {
+        "id": "sear_undead",
+        "label": "Sear Undead",
+        "printed_page": 37
+      }
+    ]
+  },
+  "reviewed_contract": {
+    "path": "docs/adventures/blackmarsh/C5_L5_CONTRACTS.md",
+    "sha256": "87dd772de06ecf7942820e0630b4243c279f43772984247e79e7c5a80991a8a6",
+    "revision": "bm25a-g0-v1; Fly consumer held, icon identity independent"
+  },
+  "style_reading": [
+    {
+      "path": "assets/sprites/abilities/icons/fire_bolt.png",
+      "sha256": "84f01c4648e15fed3d5d3ae516cef93cc173dc8e1d5b85bc36921eddf73d40e4",
+      "method": "Existing source pixels personally read for style; not supplied as tool-edit references."
+    },
+    {
+      "path": "assets/sprites/abilities/icons/healing_word.png",
+      "sha256": "fa7bb3f4396ef8d3d37e3e5a954b9c5ad3ec772ec0fd8b9d8fb4c0ac3dee64d5",
+      "method": "Existing source pixels personally read for style; not supplied as tool-edit references."
+    },
+    {
+      "path": "assets/sprites/abilities/icons/spare_the_dying.png",
+      "sha256": "57625044c4aca4555ee5c9b14d874228f017d39cfa1090747db60d26c06a480d",
+      "method": "Existing source pixels personally read for style; not supplied as tool-edit references."
+    }
+  ],
+  "derivation": "Uniform256x256 square Lanczos thumbnails; original images byte-identical, no creative editing/alpha key/glow/filter.",
+  "source_pixel_checks": {
+    "native_images_read": 6,
+    "complete_source_contact_read": true,
+    "thumbnail_sizes_read": [
+      256,
+      32,
+      40,
+      64
+    ],
+    "placeholder_or_shared_art_substitution": false
+  },
+  "files": [
+    {
+      "path": "assets/sprites/abilities/icons/fear.png",
+      "sha256": "19236816b79e1748e2d04d59a4068e8885ffdda1f971f24a958ecd11fd2bbef8",
+      "bytes": 80236,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/fireball.png",
+      "sha256": "0331b19bd19912e0c46367c4ed4cc4d77b0939f2e38bdaa39077c09c6e5339df",
+      "bytes": 84030,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/fly.png",
+      "sha256": "d475bb80fcd13930c9acaadf5c37cd995870e82f5480d056fc8c2d9905df564f",
+      "bytes": 53126,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/mass_healing_word.png",
+      "sha256": "4a1bfec818bba95da1115b667ec913199c56f1d684a8d071e3148e86748bfb78",
+      "bytes": 69597,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/revivify.png",
+      "sha256": "c46e3f53c2a3509af1be2b6055fc50c79b0d23da250c3ebc996dd23ae5a25c75",
+      "bytes": 62132,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/sear_undead.png",
+      "sha256": "3c01e21b4a8a7277be4e974ea5dcb8e2f1a9e9791ce6a080c0aa2594e4f01408",
+      "bytes": 74001,
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/source_renders/bm31a_l5/.gitattributes",
+      "sha256": "52aa6ee83155b75f631aca53d8bd09b4701c7944f374f453cff3cad89dba7a2c",
+      "bytes": 34
+    },
+    {
+      "path": "assets/sprites/abilities/icons/source_renders/bm31a_l5/fear_original.png",
+      "sha256": "c4eb4d480e426f3b00a652f821fc383a3dc9a9dc91245a82dde888ed2b8cdc33",
+      "bytes": 1655905,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/source_renders/bm31a_l5/fireball_original.png",
+      "sha256": "72be604f1ca0260aaa1c5f63c73666e269b1e3572479af1f03185ac353e1d991",
+      "bytes": 1650133,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/source_renders/bm31a_l5/fly_original.png",
+      "sha256": "e7f9bbe0e15b26cd9214cd699bf5499aca8fd2c9738c60bf78d3aeca2546aa86",
+      "bytes": 1276969,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/source_renders/bm31a_l5/generation_manifest.json",
+      "sha256": "eabd268594a94d35b8dfa5eb0c8519447313993a41fb1c632c667aac27d77a2b",
+      "bytes": 17591
+    },
+    {
+      "path": "assets/sprites/abilities/icons/source_renders/bm31a_l5/mass_healing_word_original.png",
+      "sha256": "f3b34c6867b5dcab48c259276affe391e8d638a48aad57b116b3764397118d7d",
+      "bytes": 1512299,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/source_renders/bm31a_l5/revivify_original.png",
+      "sha256": "76a82de61a73d97dd6a1bed9fa90d274a076dc1197251c198d8ec76cb96ebc41",
+      "bytes": 1436277,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/sprites/abilities/icons/source_renders/bm31a_l5/sear_undead_original.png",
+      "sha256": "2d3d466b1d65e4f586bb73d3efffbea2ba9e3a2aecb1d9a3abbc003b62573ade",
+      "bytes": 1564773,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB"
+    }
+  ],
+  "ignored_contact": {
+    "path": "tmp/bm25b/l5-ability-icons-contact.png",
+    "sha256": "21a72143167b37cb51dbf6b7bb9b3d5aa6ebd9701c39e15a2ec6c5247095bbde"
+  },
+  "proposed_icon_role": "hud_icon",
+  "proposed_frame_count": 1,
+  "proposed_frame_size": [
+    256,
+    256
+  ]
+}

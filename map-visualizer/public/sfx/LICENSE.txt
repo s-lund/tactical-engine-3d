@@ -1,0 +1,54 @@
+Combat, Spell, Defense, and Footstep Foley SFX
+Converted to 16-bit mono 44.1 kHz PCM WAV, trimmed, faded, and peak-normalized for the visualizer.
+
+========================================================================
+1. Mixkit (Sound Effects Free License — https://mixkit.co/license/#sfxFree)
+========================================================================
+  weapon_unsheathe.wav    — Sword blade swish (Mixkit #1506, https://assets.mixkit.co/active_storage/sfx/1506/1506.wav)
+  hit.wav                 — Fast sword hit in medieval battle (Mixkit #2764, https://assets.mixkit.co/active_storage/sfx/2764/2764.wav)
+  hit_2.wav               — Heavy sword hit (Mixkit #2794, https://assets.mixkit.co/active_storage/sfx/2794/2794.wav)
+  miss.wav                — Sword strikes armor (Mixkit #2765, https://assets.mixkit.co/active_storage/sfx/2765/2765.wav)
+  miss_2.wav              — Metallic sword scrape (Mixkit #2799, https://assets.mixkit.co/active_storage/sfx/2799/2799.wav)
+  blunt_shield_impact.wav — Wood hard hit (Mixkit #2182, https://assets.mixkit.co/active_storage/sfx/2182/2182.wav)
+  miss_whoosh.wav         — Fast sword whoosh (Mixkit #2792, https://assets.mixkit.co/active_storage/sfx/2792/2792.wav)
+  bow_release.wav         — Arrow shot through air (Mixkit #2771, https://assets.mixkit.co/active_storage/sfx/2771/2771.wav)
+  hit_blunt_1.wav         — Impact of a blow (Mixkit #2150, https://assets.mixkit.co/active_storage/sfx/2150/2150.wav)
+  hit_blunt_2.wav         — Body punch quick hit (Mixkit #2153, https://assets.mixkit.co/active_storage/sfx/2153/2153.wav)
+  hit_blunt_heavy.wav     — Fast impact blow (Mixkit #2655, https://assets.mixkit.co/active_storage/sfx/2655/2655.wav)
+  hit_pierce_1.wav        — Knife fast hit (Mixkit #2184, https://assets.mixkit.co/active_storage/sfx/2184/2184.wav)
+  hit_pierce_armor.wav    — Sword pierces armor (Mixkit #2761, https://assets.mixkit.co/active_storage/sfx/2761/2761.wav)
+  hit_slash_1.wav         — Sword cutting flesh (Mixkit #2788, https://assets.mixkit.co/active_storage/sfx/2788/2788.wav)
+  hit_slash_2.wav         — Sword slides a body (Mixkit #2791, https://assets.mixkit.co/active_storage/sfx/2791/2791.wav)
+  hit_slash_armor.wav     — Sword cuts a chainmail (Mixkit #2790, https://assets.mixkit.co/active_storage/sfx/2790/2790.wav)
+  hit_bone.wav            — Bone breaking with echo (Mixkit #2937, https://assets.mixkit.co/active_storage/sfx/2937/2937.wav)
+  shield_block_1.wav      — Wood hard hit (Mixkit #2182, https://assets.mixkit.co/active_storage/sfx/2182/2182.wav)
+  shield_block_2.wav      — Fight with wooden weapons single strike (Mixkit #2169, https://assets.mixkit.co/active_storage/sfx/2169/2169.wav)
+  shield_metal.wav        — Hitting metal armor (Mixkit #2775, https://assets.mixkit.co/active_storage/sfx/2775/2775.wav)
+  armor_deflect.wav       — Sword blade lashes chainmail armor (Mixkit #2776, https://assets.mixkit.co/active_storage/sfx/2776/2776.wav)
+  shield_arcane.wav       — Glass hitting a metal (Mixkit #2183, https://assets.mixkit.co/active_storage/sfx/2183/2183.wav)
+  spell_fire_cast.wav     — Wizard fire woosh (Mixkit #1326, https://assets.mixkit.co/active_storage/sfx/1326/1326.wav)
+  spell_fire_hit.wav      — Fireball spell (Mixkit #1347, https://assets.mixkit.co/active_storage/sfx/1347/1347.wav)
+  spell_fireball_boom.wav — Fire spell with explosion (Mixkit #1338, https://assets.mixkit.co/active_storage/sfx/1338/1338.wav)
+  spell_arcane_cast.wav   — Fast magic game spell (Mixkit #883, https://assets.mixkit.co/active_storage/sfx/883/883.wav)
+  spell_radiant.wav       — Light spell (Mixkit #873, https://assets.mixkit.co/active_storage/sfx/873/873.wav)
+  spell_cold.wav          — Icicles spell whoosh (Mixkit #881, https://assets.mixkit.co/active_storage/sfx/881/881.wav)
+  spell_cold_shard.wav    — Thin icicles spell (Mixkit #882, https://assets.mixkit.co/active_storage/sfx/882/882.wav)
+  spell_lightning.wav     — Heavy electric shockwave impact (Mixkit #2599, https://assets.mixkit.co/active_storage/sfx/2599/2599.wav)
+  spell_heal.wav          — Medium healing spell (Mixkit #880, https://assets.mixkit.co/active_storage/sfx/880/880.wav)
+  spell_buff.wav          — Fairy bell bless (Mixkit #864, https://assets.mixkit.co/active_storage/sfx/864/864.wav)
+  spell_necrotic.wav      — Ghostly whoosh passing (Mixkit #2623, https://assets.mixkit.co/active_storage/sfx/2623/2623.wav)
+  collapse_body.wav       — Body impact falling into the sand (Mixkit #2498, https://assets.mixkit.co/active_storage/sfx/2498/2498.wav)
+  step_mud_1.wav          — Footsteps in a muddy puddle slice 1 (Mixkit #536, https://assets.mixkit.co/active_storage/sfx/536/536.wav)
+  step_mud_2.wav          — Footsteps in a muddy puddle slice 2 (Mixkit #536, https://assets.mixkit.co/active_storage/sfx/536/536.wav)
+  step_earth_1.wav        — Grass step (Mixkit #1920, https://assets.mixkit.co/active_storage/sfx/1920/1920.wav)
+  step_earth_2.wav        — Heavy grass step (Mixkit #1922, https://assets.mixkit.co/active_storage/sfx/1922/1922.wav)
+  step_stone_1.wav        — Walking on stones loop slice 1 (Mixkit #1269, https://assets.mixkit.co/active_storage/sfx/1269/1269.wav)
+  step_stone_2.wav        — Walking on stones loop slice 2 (Mixkit #1269, https://assets.mixkit.co/active_storage/sfx/1269/1269.wav)
+
+========================================================================
+2. OpenGameArt "RPG Sound Pack" by artisticdude (CC0 1.0 Public Domain)
+   https://opengameart.org/content/rpg-sound-pack
+========================================================================
+  hit_bite.wav            — RPG Sound Pack / NPC / beetle / bite-small.wav
+  spell_acid.wav          — RPG Sound Pack / NPC / slime / slime1.wav
+  chainmail_step.wav      — RPG Sound Pack / inventory / chainmail1.wav

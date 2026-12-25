@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "producer": "Model 2 (6-model parallel asset pipeline)",
+  "generated_on": "2026-12-16",
+  "scope": "6 Smoking Bay scene/map plates + 9 bespoke 3:4 CRPG NPC portraits (5 Smoking Bay + 4 earlier Blackmarsh/Hollowbeck districts)",
+  "notes": [
+    "All 6 scene plates are exact 1344x756 (16:9) opaque RGB PNGs with valid PNG IHDR headers and zero embedded text.",
+    "All 9 portraits are exact 384x512 (3:4) opaque RGB PNGs with dark painted backgrounds (never #000000 void) and head-and-shoulders CRPG bust framing.",
+    "None of the 6 existing Smoking Bay -v1.png scene plates, assets_index.json, engine-backend/**, map-visualizer/**, PLAN.md, or Model 3 assets (azure_king, sapphire_enchantress) were modified.",
+    "Integrator should merge proposed assets_index.json entries, run scripts/sync_assets.py --write, update the listed backend/fixture targets, and remove the shared river_bandit binding from sprites/portraits/bandit_short_sword/bandit_short_sword_portrait.png."
+  ],
+  "assets": [
+    {
+      "path": "assets/scenes/blackmarsh_smoking_bay/smoking_bay_chart-v1.png",
+      "index_key": "scenes/blackmarsh_smoking_bay/smoking_bay_chart-v1.png",
+      "url": "/assets/scenes/blackmarsh_smoking_bay/smoking_bay_chart-v1.png",
+      "role": "background",
+      "assets_index_role": "scene_background",
+      "aspect": "16:9",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "bytes": 1738452,
+      "sha256": "b38c2ad8a67a91200d4e416b0992828b025cacd2a582e90548f948886d945241",
+      "proposed_wiring": {
+        "campaign_arcs_smoking_bay": {
+          "target": "SMOKING_BAY_MAP_URL",
+          "replaces": "/assets/scenes/blackmarsh_vasan/vasan_coast_map-v1.png",
+          "value": "/assets/scenes/blackmarsh_smoking_bay/smoking_bay_chart-v1.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "role": "scene_background",
+          "size": [1344, 756],
+          "frontend_bindings": [],
+          "description": "Blackmarsh Smoking Bay regional hand-painted nautical chart (0913 harbor, maelstrom, wrecks, mermaid isle, six pillars, azure seamount, foaming trench, sheltered cove).",
+          "provenance": "docs/adventures/blackmarsh/smoking_bay/ART_SPECS.md"
+        }
+      }
+    },
+    {
+      "path": "assets/scenes/blackmarsh_smoking_bay/harbor_viz_club_0913-v1.png",
+      "index_key": "scenes/blackmarsh_smoking_bay/harbor_viz_club_0913-v1.png",
+      "url": "/assets/scenes/blackmarsh_smoking_bay/harbor_viz_club_0913-v1.png",
+      "role": "background",
+      "assets_index_role": "scene_background",
+      "aspect": "16:9",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "bytes": 1596739,
+      "sha256": "7f1ecebe11517c0638acc16dd1bc027969d8296579dae376fff4a354b43a4bdd",
+      "proposed_wiring": {
+        "campaign_arcs_smoking_bay": {
+          "target": "SMOKING_BAY_SCENES[\"loc.bmsb.harbor_viz_club\"]",
+          "replaces": "/assets/scenes/blackmarsh_vasan/ysby_harbor-v1.png",
+          "value": "/assets/scenes/blackmarsh_smoking_bay/harbor_viz_club_0913-v1.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "role": "scene_background",
+          "size": [1344, 756],
+          "frontend_bindings": [],
+          "description": "Blackmarsh Smoking Bay (0913) Castle Blackmarsh rain-slick stone harbor quay and Viz Club & Emporium waterfront facade illustration.",
+          "provenance": "docs/adventures/blackmarsh/smoking_bay/ART_SPECS.md"
+        }
+      }
+    },
+    {
+      "path": "assets/scenes/blackmarsh_smoking_bay/neptar_grotto_1107-v1.png",
+      "index_key": "scenes/blackmarsh_smoking_bay/neptar_grotto_1107-v1.png",
+      "url": "/assets/scenes/blackmarsh_smoking_bay/neptar_grotto_1107-v1.png",
+      "role": "background",
+      "assets_index_role": "scene_background",
+      "aspect": "16:9",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "bytes": 1582781,
+      "sha256": "0d78ac601ccdbe28d58cf7630eb94f4d27e33d8a25687d2600121a562bcf3569",
+      "proposed_wiring": {
+        "campaign_arcs_smoking_bay": {
+          "target": "SMOKING_BAY_SCENES[\"loc.bmsb.neptar_grotto\"]",
+          "replaces": "/assets/scenes/blackmarsh_raven/hydra_cave-v1.png",
+          "value": "/assets/scenes/blackmarsh_smoking_bay/neptar_grotto_1107-v1.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "role": "scene_background",
+          "size": [1344, 756],
+          "frontend_bindings": [],
+          "description": "Blackmarsh Smoking Bay (1107) King Neptar's submerged kelp-draped limestone funeral grotto illustration.",
+          "provenance": "docs/adventures/blackmarsh/smoking_bay/ART_SPECS.md"
+        }
+      }
+    },
+    {
+      "path": "assets/scenes/blackmarsh_smoking_bay/ochre_lagoon_1816-v1.png",
+      "index_key": "scenes/blackmarsh_smoking_bay/ochre_lagoon_1816-v1.png",
+      "url": "/assets/scenes/blackmarsh_smoking_bay/ochre_lagoon_1816-v1.png",
+      "role": "background",
+      "assets_index_role": "scene_background",
+      "aspect": "16:9",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "bytes": 1553937,
+      "sha256": "4bdb401fa102736cf231d36daa3ab6e860943ad218f1343a6fafa1d76d59dbd9",
+      "proposed_wiring": {
+        "campaign_arcs_smoking_bay": {
+          "target": "SMOKING_BAY_SCENES[\"loc.bmsb.ochre_lagoon_1816\"]",
+          "replaces": "/assets/scenes/blackmarsh_raven/hydra_approach-v1.png",
+          "value": "/assets/scenes/blackmarsh_smoking_bay/ochre_lagoon_1816-v1.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "role": "scene_background",
+          "size": [1344, 756],
+          "frontend_bindings": [],
+          "description": "Blackmarsh Smoking Bay (1816) murky submerged lagoon floor and wrecked Ochre Empire expedition caravel illustration.",
+          "provenance": "docs/adventures/blackmarsh/smoking_bay/ART_SPECS.md"
+        }
+      }
+    },
+    {
+      "path": "assets/scenes/blackmarsh_smoking_bay/ochre_ship_2618-v1.png",
+      "index_key": "scenes/blackmarsh_smoking_bay/ochre_ship_2618-v1.png",
+      "url": "/assets/scenes/blackmarsh_smoking_bay/ochre_ship_2618-v1.png",
+      "role": "background",
+      "assets_index_role": "scene_background",
+      "aspect": "16:9",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "bytes": 1652913,
+      "sha256": "c8860de2c841c0025186385845de887ac4adca1f28e81f81d73a6326b94d1dbd",
+      "proposed_wiring": {
+        "campaign_arcs_smoking_bay": {
+          "target": "SMOKING_BAY_SCENES[\"loc.bmsb.ochre_ship_2618\"]",
+          "replaces": "/assets/scenes/blackmarsh_vasan/egil_anchorage-v1.png",
+          "value": "/assets/scenes/blackmarsh_smoking_bay/ochre_ship_2618-v1.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "role": "scene_background",
+          "size": [1344, 756],
+          "frontend_bindings": [],
+          "description": "Blackmarsh Smoking Bay (2618) Ochre Empire search galley deck riding choppy bay swells under ochre sails and dragon-crest pennants.",
+          "provenance": "docs/adventures/blackmarsh/smoking_bay/ART_SPECS.md"
+        }
+      }
+    },
+    {
+      "path": "assets/scenes/blackmarsh_smoking_bay/crystalline_trench_2714-v1.png",
+      "index_key": "scenes/blackmarsh_smoking_bay/crystalline_trench_2714-v1.png",
+      "url": "/assets/scenes/blackmarsh_smoking_bay/crystalline_trench_2714-v1.png",
+      "role": "background",
+      "assets_index_role": "scene_background",
+      "aspect": "16:9",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGB",
+      "bytes": 1596609,
+      "sha256": "fc941824878cb9b63c9293c86d42cc31a4195ced7dd3c96806e4f1cb5c5e1934",
+      "proposed_wiring": {
+        "campaign_arcs_smoking_bay": {
+          "target": "SMOKING_BAY_SCENES[\"loc.bmsb.crystalline_2714\"]",
+          "replaces": "/assets/scenes/blackmarsh_botanical/cistern-v1.png",
+          "value": "/assets/scenes/blackmarsh_smoking_bay/crystalline_trench_2714-v1.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "role": "scene_background",
+          "size": [1344, 756],
+          "frontend_bindings": [],
+          "description": "Blackmarsh Smoking Bay (2714) 100-ft foaming abyssal trench with smoky-quartz and glacier-teal crystalline skeletal remains.",
+          "provenance": "docs/adventures/blackmarsh/smoking_bay/ART_SPECS.md"
+        }
+      }
+    },
+    {
+      "path": "assets/sprites/portraits/lord_travvarn/lord_travvarn_portrait.png",
+      "index_key": "sprites/portraits/lord_travvarn/lord_travvarn_portrait.png",
+      "url": "/assets/sprites/portraits/lord_travvarn/lord_travvarn_portrait.png",
+      "role": "portrait",
+      "aspect": "3:4",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 309184,
+      "sha256": "daf059ab1b605d42ab1f9c57ea530a7700d7562ddb574fb308fa6ae6fd7ca7d3",
+      "proposed_wiring": {
+        "campaign_arcs_smoking_bay": {
+          "target": "SMOKING_BAY_PORTRAITS[\"travvarn\"][2]",
+          "replaces": "/assets/sprites/portraits/vasan_berserker/vasan_berserker_portrait.png",
+          "value": "/assets/sprites/portraits/lord_travvarn/lord_travvarn_portrait.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "frames": 1,
+          "frame_size": [384, 512],
+          "kind": "lord_travvarn",
+          "category": "portraits",
+          "role": "portrait",
+          "aspect": "3:4",
+          "note": "Blackmarsh Smoking Bay (2618) Lord Travvarn (Ochre Empire Myrmidon Ftr7) HUD/dialogue portrait (384x512, 3:4).",
+          "frontend_bindings": [
+            {"group": "NPC_PORTRAITS", "id": "Lord Travvarn", "query": "v=1"}
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/sprites/portraits/archon_devers/archon_devers_portrait.png",
+      "index_key": "sprites/portraits/archon_devers/archon_devers_portrait.png",
+      "url": "/assets/sprites/portraits/archon_devers/archon_devers_portrait.png",
+      "role": "portrait",
+      "aspect": "3:4",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 319374,
+      "sha256": "f2e16ed200971c12309d96e6549f4d73aa749ffb959090ff51c3816edf4310c9",
+      "proposed_wiring": {
+        "campaign_arcs_smoking_bay": {
+          "target": "SMOKING_BAY_PORTRAITS[\"devers\"]",
+          "replaces": null,
+          "value": [
+            "Archon Devers",
+            "2618 Church of Sarrath (Clr5)",
+            "/assets/sprites/portraits/archon_devers/archon_devers_portrait.png"
+          ]
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "frames": 1,
+          "frame_size": [384, 512],
+          "kind": "archon_devers",
+          "category": "portraits",
+          "role": "portrait",
+          "aspect": "3:4",
+          "note": "Blackmarsh Smoking Bay (2618) Archon Devers (Church of Sarrath Clr5) HUD/dialogue portrait (384x512, 3:4).",
+          "frontend_bindings": [
+            {"group": "NPC_PORTRAITS", "id": "Archon Devers", "query": "v=1"}
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/sprites/portraits/king_neptar/king_neptar_portrait.png",
+      "index_key": "sprites/portraits/king_neptar/king_neptar_portrait.png",
+      "url": "/assets/sprites/portraits/king_neptar/king_neptar_portrait.png",
+      "role": "portrait",
+      "aspect": "3:4",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 344739,
+      "sha256": "e6ae08fbc66879c927b5249507fbfdb3f7bc92597d61be7e2f3955a4f74a45bd",
+      "proposed_wiring": {
+        "campaign_arcs_smoking_bay": {
+          "target": "SMOKING_BAY_PORTRAITS[\"neptar\"][2]",
+          "replaces": "/assets/sprites/portraits/vasan_huscarl/vasan_huscarl_portrait.png",
+          "value": "/assets/sprites/portraits/king_neptar/king_neptar_portrait.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "frames": 1,
+          "frame_size": [384, 512],
+          "kind": "king_neptar",
+          "category": "portraits",
+          "role": "portrait",
+          "aspect": "3:4",
+          "note": "Blackmarsh Smoking Bay (1107) King Neptar (grieving merman monarch Ftr4) HUD/dialogue portrait (384x512, 3:4).",
+          "frontend_bindings": [
+            {"group": "NPC_PORTRAITS", "id": "King Neptar", "query": "v=1"}
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/sprites/portraits/smoking_bay_mermaid/smoking_bay_mermaid_portrait.png",
+      "index_key": "sprites/portraits/smoking_bay_mermaid/smoking_bay_mermaid_portrait.png",
+      "url": "/assets/sprites/portraits/smoking_bay_mermaid/smoking_bay_mermaid_portrait.png",
+      "role": "portrait",
+      "aspect": "3:4",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 355268,
+      "sha256": "7a6f3699b4cdc89fe94f051a11d3a3646b7d4382ba005cbb5c65a06ee11fe859",
+      "proposed_wiring": {
+        "campaign_arcs_smoking_bay": {
+          "target": "SMOKING_BAY_PORTRAITS[\"mermaid\"][2]",
+          "replaces": "/assets/sprites/portraits/coven_warlock/coven_warlock_portrait.png",
+          "value": "/assets/sprites/portraits/smoking_bay_mermaid/smoking_bay_mermaid_portrait.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "frames": 1,
+          "frame_size": [384, 512],
+          "kind": "smoking_bay_mermaid",
+          "category": "portraits",
+          "role": "portrait",
+          "aspect": "3:4",
+          "note": "Blackmarsh Smoking Bay (2114) Moonlit Mermaid HUD/dialogue portrait (384x512, 3:4).",
+          "frontend_bindings": [
+            {"group": "NPC_PORTRAITS", "id": "Moonlit Mermaid", "query": "v=1"},
+            {"group": "NPC_PORTRAITS", "id": "Moonlit Mermaids", "query": "v=1"}
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/sprites/portraits/thil_cowled/thil_cowled_portrait.png",
+      "index_key": "sprites/portraits/thil_cowled/thil_cowled_portrait.png",
+      "url": "/assets/sprites/portraits/thil_cowled/thil_cowled_portrait.png",
+      "role": "portrait",
+      "aspect": "3:4",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 312386,
+      "sha256": "d08394421d24b6368ad55f9f571e748c7f8ec8e7a9b960da21fe8106816a5fb7",
+      "proposed_wiring": {
+        "campaign_arcs_smoking_bay": {
+          "target": "SMOKING_BAY_PORTRAITS[\"thil\"][2]",
+          "replaces": "/assets/sprites/portraits/elf_mage/elf_mage_portrait.png",
+          "value": "/assets/sprites/portraits/thil_cowled/thil_cowled_portrait.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "frames": 1,
+          "frame_size": [384, 512],
+          "kind": "thil_cowled",
+          "category": "portraits",
+          "role": "portrait",
+          "aspect": "3:4",
+          "note": "Blackmarsh Smoking Bay (0913) Thil the Cowled (Viz Club & Emporium arcane broker) HUD/dialogue portrait (384x512, 3:4).",
+          "frontend_bindings": [
+            {"group": "NPC_PORTRAITS", "id": "Thil the Cowled", "query": "v=1"}
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/sprites/portraits/river_bandit/river_bandit_portrait.png",
+      "index_key": "sprites/portraits/river_bandit/river_bandit_portrait.png",
+      "url": "/assets/sprites/portraits/river_bandit/river_bandit_portrait.png",
+      "role": "portrait",
+      "aspect": "3:4",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 302199,
+      "sha256": "88d7a50575ebcd7dcb9081168cee8ead9fe436aebfaab1bc6454c9af1a73c894",
+      "proposed_wiring": {
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "frames": 1,
+          "frame_size": [384, 512],
+          "kind": "river_bandit",
+          "category": "portraits",
+          "role": "portrait",
+          "aspect": "3:4",
+          "note": "Dedicated crossbow river bandit HUD bust matching river_bandit_crossbow_0_S.png (replaces shared bandit_short_sword_portrait.png binding).",
+          "frontend_bindings": [
+            {"group": "PORTRAITS", "id": "river_bandit", "query": "v=3"}
+          ]
+        },
+        "assets_index_removal": {
+          "index_key": "sprites/portraits/bandit_short_sword/bandit_short_sword_portrait.png",
+          "remove_binding": {"group": "PORTRAITS", "id": "river_bandit"}
+        }
+      }
+    },
+    {
+      "path": "assets/blackmarsh/tavin.png",
+      "index_key": "blackmarsh/tavin.png",
+      "url": "/assets/blackmarsh/tavin.png",
+      "role": "portrait",
+      "aspect": "3:4",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 324169,
+      "sha256": "9ecd3695620b4fd70628975f3379d4e4f78ca48c5dd2d267c282b0f8d5919774",
+      "proposed_wiring": {
+        "blackmarsh_opening_presentation": {
+          "file": "engine-backend/adventure/fixtures/blackmarsh_opening.presentation.json",
+          "request": "asset.bm.tavin_portrait",
+          "replaces": "/assets/sprites/portraits/bandit_short_sword/bandit_short_sword_portrait.png",
+          "value": "/assets/blackmarsh/tavin.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "role": "portrait",
+          "aspect": "3:4",
+          "size": [384, 512],
+          "frontend_bindings": [
+            {"group": "NPC_PORTRAITS", "id": "Tavin", "query": "v=1"}
+          ],
+          "presentation_package": "engine-backend/adventure/fixtures/blackmarsh_opening.presentation.json",
+          "description": "Blackmarsh Opening (Lanis Lighthouse) Tavin bespoke CRPG bust portrait (384x512, 3:4).",
+          "provenance": "assets/blackmarsh/ATTRIBUTION.md"
+        }
+      }
+    },
+    {
+      "path": "assets/blackmarsh/bera.png",
+      "index_key": "blackmarsh/bera.png",
+      "url": "/assets/blackmarsh/bera.png",
+      "role": "portrait",
+      "aspect": "3:4",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 311119,
+      "sha256": "97b735d5e125222ff99dd0dd91576d9a894e3a2e1eeb12e441ce277e229ab473",
+      "proposed_wiring": {
+        "blackmarsh_opening_presentation": {
+          "file": "engine-backend/adventure/fixtures/blackmarsh_opening.presentation.json",
+          "request": "asset.bm.bera_portrait",
+          "replaces": "/assets/sprites/portraits/bandit_short_sword/bandit_short_sword_portrait.png",
+          "value": "/assets/blackmarsh/bera.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "role": "portrait",
+          "aspect": "3:4",
+          "size": [384, 512],
+          "frontend_bindings": [
+            {"group": "NPC_PORTRAITS", "id": "Bera", "query": "v=1"}
+          ],
+          "presentation_package": "engine-backend/adventure/fixtures/blackmarsh_opening.presentation.json",
+          "description": "Blackmarsh Opening (Lanis Lighthouse) Bera bespoke CRPG bust portrait (384x512, 3:4).",
+          "provenance": "assets/blackmarsh/ATTRIBUTION.md"
+        }
+      }
+    },
+    {
+      "path": "assets/blackmarsh/undercastle/sefton.png",
+      "index_key": "blackmarsh/undercastle/sefton.png",
+      "url": "/assets/blackmarsh/undercastle/sefton.png",
+      "role": "portrait",
+      "aspect": "3:4",
+      "width": 384,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 320709,
+      "sha256": "b5b353672a212c7ede43a742b576e71ae18d6d87e9ae275a48063492f1243644",
+      "proposed_wiring": {
+        "blackmarsh_undercastle_presentation": {
+          "file": "engine-backend/adventure/fixtures/blackmarsh_undercastle.presentation.json",
+          "request": "art.bmu.sefton",
+          "replaces": "/assets/sprites/portraits/cultist_fanatic/cultist_fanatic_portrait.png",
+          "value": "/assets/blackmarsh/undercastle/sefton.png"
+        },
+        "assets_index": {
+          "type": "image",
+          "status": "indexed",
+          "role": "portrait",
+          "aspect": "3:4",
+          "size": [384, 512],
+          "frontend_bindings": [
+            {"group": "NPC_PORTRAITS", "id": "Sefton", "query": "v=1"}
+          ],
+          "presentation_package": "engine-backend/adventure/fixtures/blackmarsh_undercastle.presentation.json",
+          "description": "Blackmarsh Undercastle L1 Sefton bespoke CRPG bust portrait (384x512, 3:4).",
+          "provenance": "assets/blackmarsh/ATTRIBUTION.md"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "format": "asset-proposed-bindings",
+  "version": 1,
+  "kind": "draconic_spirit",
+  "status": "ready_for_wiring",
+  "target_height": 195,
+  "size": "large",
+  "footprint": [2, 2],
+  "note": "Draconic Spirit (Summon Dragon, SRD 5.2 p. 166, Large 2x2, target_height=195). All 4 combat poses (idle, attack, defend, hit; 32/32 frames Check A PASS, void-seeded via void_seeds.json, contact sheets and 1_SW/7_SE raw frames visually verified) and 384x512 CRPG portrait complete and ready for Check B/C wiring.",
+  "portrait": "/assets/sprites/portraits/draconic_spirit/draconic_spirit_portrait.png",
+  "portrait_asset_path": "assets/sprites/portraits/draconic_spirit/draconic_spirit_portrait.png",
+  "portrait_status": "completed_verified_384x512",
+  "void_seeds": "assets/sprites/summons/draconic_spirit/void_seeds.json",
+  "completed_sheets": {
+    "idle": {
+      "path": "assets/sprites/summons/draconic_spirit/draconic_spirit_spritesheet_2048x256.png",
+      "check_sheet": "PASS",
+      "void_seeds": "assets/sprites/summons/draconic_spirit/void_seeds.json",
+      "contact_sheet": "tmp/visual-checks/m4-spell-summons/draconic_spirit_idle_contact.png"
+    },
+    "attack": {
+      "path": "assets/sprites/summons/draconic_spirit/draconic_spirit_attack_spritesheet_2048x256.png",
+      "check_sheet": "PASS",
+      "void_seeds": "assets/sprites/summons/draconic_spirit/void_seeds.json",
+      "contact_sheet": "tmp/visual-checks/m4-spell-summons/draconic_spirit_attack_contact.png"
+    },
+    "defend": {
+      "path": "assets/sprites/summons/draconic_spirit/draconic_spirit_defend_spritesheet_2048x256.png",
+      "check_sheet": "PASS",
+      "void_seeds": "assets/sprites/summons/draconic_spirit/void_seeds.json",
+      "contact_sheet": "tmp/visual-checks/m4-spell-summons/draconic_spirit_defend_contact.png"
+    },
+    "hit": {
+      "path": "assets/sprites/summons/draconic_spirit/draconic_spirit_hit_spritesheet_2048x256.png",
+      "check_sheet": "PASS",
+      "void_seeds": "assets/sprites/summons/draconic_spirit/void_seeds.json",
+      "contact_sheet": "tmp/visual-checks/m4-spell-summons/draconic_spirit_hit_contact.png"
+    }
+  },
+  "pending_poses": [],
+  "proposed_wiring": {
+    "IDLE": {
+      "draconic_spirit": "/assets/sprites/summons/draconic_spirit/draconic_spirit_spritesheet_2048x256.png?v=1"
+    },
+    "POSES": {
+      "draconic_spirit": {
+        "attack": "/assets/sprites/summons/draconic_spirit/draconic_spirit_attack_spritesheet_2048x256.png?v=1",
+        "defend": "/assets/sprites/summons/draconic_spirit/draconic_spirit_defend_spritesheet_2048x256.png?v=1",
+        "hit": "/assets/sprites/summons/draconic_spirit/draconic_spirit_hit_spritesheet_2048x256.png?v=1"
+      }
+    },
+    "PORTRAITS": {
+      "draconic_spirit": "/assets/sprites/portraits/draconic_spirit/draconic_spirit_portrait.png?v=1"
+    },
+    "assets_index_entries": {
+      "sprite": {
+        "kind": "draconic_spirit",
+        "path": "assets/sprites/summons/draconic_spirit/draconic_spirit_spritesheet_2048x256.png",
+        "poses": {
+          "idle": "assets/sprites/summons/draconic_spirit/draconic_spirit_spritesheet_2048x256.png",
+          "attack": "assets/sprites/summons/draconic_spirit/draconic_spirit_attack_spritesheet_2048x256.png",
+          "defend": "assets/sprites/summons/draconic_spirit/draconic_spirit_defend_spritesheet_2048x256.png",
+          "hit": "assets/sprites/summons/draconic_spirit/draconic_spirit_hit_spritesheet_2048x256.png"
+        }
+      },
+      "portrait": {
+        "kind": "draconic_spirit",
+        "role": "portrait",
+        "aspect": "3:4",
+        "path": "assets/sprites/portraits/draconic_spirit/draconic_spirit_portrait.png"
+      }
+    },
+    "debug_check": "?check=draconic_spirit",
+    "unit_kind_files": [
+      "engine-backend/models.py",
+      "map-visualizer/lib/types.ts"
+    ],
+    "backend_replacement_targets": [
+      {
+        "file": "engine-backend/srd/c5_l4_l6_spells.py",
+        "symbol": "make_draconic_spirit_unit",
+        "line": 854,
+        "replace": "kind=\"familiar_owl\"",
+        "with": "kind=\"draconic_spirit\""
+      }
+    ]
+  }
+}

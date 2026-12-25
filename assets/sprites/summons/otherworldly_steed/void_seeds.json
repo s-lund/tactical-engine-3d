@@ -1,0 +1,116 @@
+{
+  "otherworldly_steed_0_S.png": [
+    [0.3477, 0.5703],
+    [0.6514, 0.5703]
+  ],
+  "otherworldly_steed_2_W.png": [
+    [0.2188, 0.4805],
+    [0.2031, 0.4355]
+  ],
+  "otherworldly_steed_3_NW.png": [
+    [0.2617, 0.3438],
+    [0.2754, 0.2979]
+  ],
+  "otherworldly_steed_4_N.png": [
+    [0.3398, 0.5498],
+    [0.6592, 0.5498]
+  ],
+  "otherworldly_steed_5_NE.png": [
+    [0.7598, 0.3262],
+    [0.7451, 0.2783]
+  ],
+  "otherworldly_steed_6_E.png": [
+    [0.7812, 0.4805],
+    [0.7969, 0.4355],
+    [0.127, 0.4082]
+  ],
+  "otherworldly_steed_attack_0_S.png": [
+    [0.3271, 0.5625],
+    [0.6719, 0.5615]
+  ],
+  "otherworldly_steed_attack_2_W.png": [
+    [0.2393, 0.3311],
+    [0.2461, 0.3682],
+    [0.2061, 0.585]
+  ],
+  "otherworldly_steed_attack_3_NW.png": [
+    [0.2852, 0.3047],
+    [0.3018, 0.2646]
+  ],
+  "otherworldly_steed_attack_4_N.png": [
+    [0.3398, 0.5469],
+    [0.6592, 0.5469]
+  ],
+  "otherworldly_steed_attack_5_NE.png": [
+    [0.7393, 0.2969],
+    [0.7246, 0.2598]
+  ],
+  "otherworldly_steed_attack_6_E.png": [
+    [0.7451, 0.3008],
+    [0.7334, 0.3379],
+    [0.7939, 0.5459]
+  ],
+  "otherworldly_steed_defend_0_S.png": [
+    [0.3457, 0.5732],
+    [0.6533, 0.5732]
+  ],
+  "otherworldly_steed_defend_1_SW.png": [
+    [0.2871, 0.6182]
+  ],
+  "otherworldly_steed_defend_2_W.png": [
+    [0.2314, 0.5283],
+    [0.2227, 0.4863]
+  ],
+  "otherworldly_steed_defend_3_NW.png": [
+    [0.2773, 0.3789],
+    [0.2559, 0.4131]
+  ],
+  "otherworldly_steed_defend_4_N.png": [
+    [0.3398, 0.5508],
+    [0.6592, 0.5508]
+  ],
+  "otherworldly_steed_defend_5_NE.png": [
+    [0.7656, 0.3496],
+    [0.752, 0.3076]
+  ],
+  "otherworldly_steed_defend_6_E.png": [
+    [0.7686, 0.5283],
+    [0.7773, 0.4863],
+    [0.127, 0.4102]
+  ],
+  "otherworldly_steed_defend_7_SE.png": [
+    [0.7246, 0.624]
+  ],
+  "otherworldly_steed_hit_0_S.png": [
+    [0.333, 0.5693],
+    [0.667, 0.5693]
+  ],
+  "otherworldly_steed_hit_1_SW.png": [
+    [0.2812, 0.4473],
+    [0.3037, 0.4756]
+  ],
+  "otherworldly_steed_hit_2_W.png": [
+    [0.1924, 0.3838],
+    [0.2197, 0.4326]
+  ],
+  "otherworldly_steed_hit_3_NW.png": [
+    [0.2529, 0.3115],
+    [0.2695, 0.2744]
+  ],
+  "otherworldly_steed_hit_4_N.png": [
+    [0.335, 0.5498],
+    [0.6641, 0.5498]
+  ],
+  "otherworldly_steed_hit_5_NE.png": [
+    [0.75, 0.3115],
+    [0.7334, 0.2744]
+  ],
+  "otherworldly_steed_hit_6_E.png": [
+    [0.8086, 0.3848],
+    [0.7812, 0.4326]
+  ],
+  "otherworldly_steed_hit_7_SE.png": [
+    [0.7256, 0.5215],
+    [0.7412, 0.4971]
+  ]
+}
