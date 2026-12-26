@@ -117,6 +117,14 @@ class C5L4L6Mixin:
             self._status_break_invisibility(caster)
         if hasattr(self, "_break_sanctuary_if_active"):
             self._break_sanctuary_if_active(caster, reason=f"casting {ability.label}", exclude_spell=ability.id)
+        if ability.resource and ability.resource.startswith("block:"):
+            left = caster.feature_uses.get(ability.resource, 0)
+            if left < ability.resource_cost:
+                raise ValueError("No uses remaining.")
+            caster.feature_uses[ability.resource] = left - ability.resource_cost
+            if min_rank >= 1:
+                caster.leveled_spell_this_turn = True
+            return max(1, min_rank)
         if min_rank >= 1:
             if hasattr(self, "_commit_scroll_if_active") and self._commit_scroll_if_active(caster, ability):
                 return min_rank

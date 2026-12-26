@@ -440,6 +440,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         self._sneak_used_this_turn: set[str] = set()
         self._savage_used_this_turn: set[str] = set()
         self._resistance_used_this_turn: set[str] = set()
+        self._pending_ai_bonus_hide: set[str] = set()
         from game_spell_slot_turn import SpellSlotTurn
         self._spell_slot_turn: SpellSlotTurn = SpellSlotTurn()
         self.armed_action_id: str | None = None
@@ -658,6 +659,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         self._decision_queue = []
         self.pending_decision = None
         self._decision_data = {}
+        self._pending_ai_bonus_hide = set()
         self._reset_initiative()
         self.deployment_pending = False
         self.ai_policy = "chase"
@@ -1647,6 +1649,11 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             from game_spells_l4_l6.wind_walk import finish_climbs
             finish_climbs(self)
             self._check_combat_over()
+            if not self.combat_over and self._pending_ai_bonus_hide:
+                pending_hides = sorted(self._pending_ai_bonus_hide)
+                self._pending_ai_bonus_hide.clear()
+                for uid in pending_hides:
+                    self._resolve_ai_nimble_hide(uid)
         if self.pending_decision is not None:
             return self.to_state()
         if self._pending is None and self.initiative_order:
@@ -1908,6 +1915,71 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             disadvantage=has_heat_metal_disadv(unit) or unit_untrained_armor(unit) or unit_stealth_disadvantage(unit),
             extra_bonus=pass_without_trace_bonus(unit, roster),
         )
+        self._push_check(
+            unit,
+            skill="stealth",
+            d20=result.d20,
+            modifier=result.modifier,
+            total=result.total,
+            dc=HIDE_DC,
+            success=result.success,
+            extra_bonus=result.extra_bonus,
+        )
+        if result.success:
+            apply_hide_success(unit, result.total)
+            self._notice_hidden_units()
+
+    def _resolve_ai_nimble_hide(self, unit_id: str) -> None:
+        """Resolve deferred Bonus Action Hide (Goblin Nimble Escape p. 287 / Cunning Action)."""
+        unit = self.units.get(unit_id)
+        if unit is None or unit.hp <= 0 or unit.dead or unit.surrendered:
+            return
+        if not unit.bonus_available:
+            return
+        ok, _reason = can_attempt_hide(
+            unit, self.units.values(), botanical_context=self.botanical_context
+        )
+        if not ok:
+            return
+        from ai_tactical import goblin_stealth_extra_bonus, has_nimble_escape
+        from srd.wave_b import enhance_ability_adv, pass_without_trace_bonus
+        from srd.wave_d import has_heat_metal_disadv
+        from srd.w7_equipment import unit_stealth_disadvantage, unit_untrained_armor
+
+        label = "Nimble Escape" if has_nimble_escape(unit) else "Cunning Action"
+        unit.bonus_available = False
+        roster = list(self.units.values())
+        dice = Dice(self.rng)
+        # Monsters -> Goblins -> Goblin Warrior (p. 287, rules/SRD_CC_v5.2.pdf): printed
+        # Stealth +6 (DEX +2, PB +2, Expertise +2). Reflect natively in the Stealth modifier
+        # rather than extra_bonus so combat log never labels it as "Guidance".
+        check_unit = unit
+        if goblin_stealth_extra_bonus(unit) > 0:
+            skills = list(unit.skills)
+            if "stealth" not in skills:
+                skills.append("stealth")
+            expertise = list(unit.expertise_skills)
+            if "stealth" not in expertise:
+                expertise.append("stealth")
+            check_unit = unit.model_copy(
+                update={"skills": skills, "expertise_skills": expertise}
+            )
+        extra = pass_without_trace_bonus(unit, roster)
+        result = resolve_skill_check(
+            dice,
+            check_unit,
+            "stealth",
+            dc=HIDE_DC,
+            roster=roster,
+            advantage=enhance_ability_adv(unit, "dexterity"),
+            disadvantage=(
+                has_heat_metal_disadv(unit)
+                or unit_untrained_armor(unit)
+                or unit_stealth_disadvantage(unit)
+            ),
+            extra_bonus=extra,
+        )
+        self._push_log("buff", actor=unit.name, text=f"{unit.name} uses {label} (Hide).")
         self._push_check(
             unit,
             skill="stealth",
@@ -2205,6 +2277,16 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         heroes = self._living("player")
         events: list[PendingPlayback] = []
         planned: list[tuple[Unit, PathResult, Facing, float]] = []
+        tactical_mode = self.ai_policy == "tactical"
+        tactical_ctx = None
+        if tactical_mode:
+            from ai_tactical import TacticalPlanContext, plan_tactical_enemy_turn
+
+            tactical_ctx = TacticalPlanContext(
+                events=events,
+                planned_rollbacks={},
+                target_pressure={},
+            )
 
         for hunter in enemies:
             if self._obey_command(hunter):
@@ -2239,6 +2321,32 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             if hunter.dropped_weapon and not set(hunter.conditions) & {"unconscious", "incapacitated"} and (hunter.dropped_weapon_at is None or (hunter.dropped_weapon_at.x, hunter.dropped_weapon_at.y) == (hunter.position.x, hunter.position.y)):
                 hunter.dropped_weapon = False
                 hunter.dropped_weapon_at = None
+
+            if tactical_mode and tactical_ctx is not None:
+                source = (
+                    self.units.get(hunter.frightened_of) if hunter.frightened_of else None
+                )
+                if source is not None:
+                    best = plan_frightened_ai_route(self, hunter, source)
+                    if best is not None and len(best.path) >= 2:
+                        tactical_ctx.planned_rollbacks.setdefault(
+                            hunter.id,
+                            (hunter, best.path[0], hunter.facing, hunter.movement_remaining),
+                        )
+                        self._apply_walk(
+                            hunter, best.path, best.facings, len(best.path) - 1, planning=True
+                        )
+                        events.extend(
+                            self._walk_events_with_oa(
+                                hunter, best.path, best.facings, cancellable=False
+                            )
+                        )
+                    continue
+                if "incapacitated" in hunter.conditions:
+                    continue
+                plan_tactical_enemy_turn(self, hunter, heroes, tactical_ctx)
+                continue
+
             prey = nearest_unit(hunter, [u for u in heroes if not charmed_by(hunter, u)])
             if prey is None:
                 continue
@@ -2340,10 +2448,24 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             hunter.facing = start_facing
             hunter.movement_remaining = start_mp
 
+        if tactical_ctx is not None:
+            for hunter, start, start_facing, start_mp in tactical_ctx.planned_rollbacks.values():
+                hunter.position = Vec3(
+                    x=start[0], y=start[1], z=hunter.position.z
+                )
+                hunter.facing = start_facing
+                hunter.movement_remaining = start_mp
+
         for event in events:
             if isinstance(event, PendingMove):
                 event.id = self._next_playback_id()
             self._enqueue(event)
+
+        if self._pending is None and self.pending_decision is None and self._pending_ai_bonus_hide:
+            pending_hides = sorted(self._pending_ai_bonus_hide)
+            self._pending_ai_bonus_hide.clear()
+            for uid in pending_hides:
+                self._resolve_ai_nimble_hide(uid)
 
         if self._pending is None and self.pending_decision is None and not self.initiative_order:
             return self._begin_player_turn()

@@ -1278,14 +1278,14 @@ class MonsterMixin:
             return True
         return False
 
-    def _block_turn_plan(self, hunter, heroes, prey):
+    def _block_turn_plan(self, hunter, heroes, prey, *, skip_spells: bool = False):
         """Choose this turn's listed action for a stat-block creature.
 
         Returns the number of attacks to make with the chosen weapon profile
         (0: the action was spent on a spell or nothing else to do).
         """
         block = block_for(hunter)
-        if block.spellcasting and self._block_spells(hunter, block, heroes):
+        if not skip_spells and block.spellcasting and self._block_spells(hunter, block, heroes):
             return 0
         if block.id == 'skeleton':
             melee = self._reaches_melee(hunter, prey)
@@ -1467,12 +1467,25 @@ class MonsterMixin:
 
             # 2. Live SRD 5.2 Fire Breath Cone (pp. 270, 315-316) if 1+ living heroes in cone range.
             if breath_ready and block.fire_breath is not None and hunter.action_available:
-                cone_steps = max(2, block.fire_breath.cone_feet // 5)
-                in_cone = [
-                    h for h in heroes
-                    if h.hp > 0 and not h.dead
-                    and min(chebyshev_distance(a, b) for a in hunter.occupied_cells() for b in h.occupied_cells()) <= cone_steps
-                ]
+                in_cone: list = []
+                if self.ai_policy == "tactical":
+                    from ai_tactical import choose_best_breath_cone
+                    cone_choice = choose_best_breath_cone(
+                        self, hunter, block.fire_breath.cone_feet, heroes, damage_type="fire"
+                    )
+                    if cone_choice is not None:
+                        aim_xy, hit_heroes, hit_allies = cone_choice
+                        hunter.facing = facing_toward(
+                            (hunter.position.x, hunter.position.y), aim_xy
+                        )
+                        in_cone = sorted([*hit_heroes, *hit_allies], key=lambda u: u.id)
+                else:
+                    cone_steps = max(2, block.fire_breath.cone_feet // 5)
+                    in_cone = [
+                        h for h in heroes
+                        if h.hp > 0 and not h.dead
+                        and min(chebyshev_distance(a, b) for a in hunter.occupied_cells() for b in h.occupied_cells()) <= cone_steps
+                    ]
                 if in_cone:
                     if block.fly_feet > 0:
                         compute_flyer_altitude_step(
@@ -1844,13 +1857,21 @@ class MonsterMixin:
                 continue
             meta = dict(getattr(dragon, 'spell_modifiers', None) or {})
             dm_meta = dict(meta.get('dragon_mountain_traits') or {})
-            nearest = min(
-                heroes,
-                key=lambda h: (
-                    min(chebyshev_distance(a, b) for a in dragon.occupied_cells() for b in h.occupied_cells()),
-                    h.id,
-                ),
-            )
+            if self.ai_policy == "tactical":
+                from ai_tactical import choose_tactical_target
+                nearest = choose_tactical_target(
+                    self, dragon, heroes, archetype="boss_flyer", block=block
+                )
+            else:
+                nearest = None
+            if nearest is None:
+                nearest = min(
+                    heroes,
+                    key=lambda h: (
+                        min(chebyshev_distance(a, b) for a in dragon.occupied_cells() for b in h.occupied_cells()),
+                        h.id,
+                    ),
+                )
             dist_ft = min(
                 chebyshev_distance(a, b) * 5
                 for a in dragon.occupied_cells()

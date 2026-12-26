@@ -146,8 +146,14 @@ def test_duplicate_settlement_does_not_settle_next_walk(client, monkeypatch):
     tab.action({'type': 'confirm_deployment'})
     tab.until_turn('fighter-1')
     state = tab.action({'type': 'select', 'unit_id': 'fighter-1'})
-    fighter = next(unit for unit in state['units'] if unit['id'] == 'fighter-1')
-    target = min(state['reachable_tiles'], key=lambda tile: abs(tile['x'] - fighter['position']['x']) + abs(tile['y'] - fighter['position']['y']))
+    # Disengage so an enemy that Dashed into melee cannot interleave an OA before the walk.
+    state = tab.action({'type': 'disengage', 'unit_id': 'fighter-1'})
+    # Pick the shortest actual walked route (not Manhattan distance, which can detour around foes).
+    best_route = min(
+        state['reachable_routes'].values(),
+        key=lambda route: (route['cost'], len(route['path']), route['path'][-1]['x'], route['path'][-1]['y']),
+    )
+    target = best_route['path'][-1]
     state = tab.action({'type': 'move', 'unit_id': 'fighter-1', 'target': target})
     assert Tab(client, tab.session_id).read() == state  # Reload during pending movement.
     headers = tab.headers()

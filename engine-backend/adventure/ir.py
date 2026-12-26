@@ -450,7 +450,7 @@ class Encounter(StrictIRModel):
     stats: dict[str, CreatureStats] = Field(default_factory=dict)
     terrain: EncounterTerrain = Field(default_factory=EncounterTerrain)
     behaviour: str = ""
-    ai_policy: Literal["chase", "hold_and_shoot", "stay_in_water"] | None = None
+    ai_policy: Literal["chase", "hold_and_shoot", "stay_in_water", "tactical"] | None = None
     leash: str | None = None
     approach: Literal["N", "S", "E", "W"] | None = None
     flank_flag: IdStr | None = None

@@ -485,18 +485,21 @@ class C5L3Mixin:
     # ------------------------------------------------------------------
 
     def _resolve_spirit_guardians(self: GameSession, caster: Unit, ability) -> GameState:
-        choice, _ = choose(
-            caster, "spirit_guardians", "Spirit Guardians",
-            "Choose damage type for your protective spirits (Skip cancels before spending).",
-            [
-                DecisionOption(id="radiant", label="Radiant (Angelic / Fey spirits)"),
-                DecisionOption(id="necrotic", label="Necrotic (Fiendish spirits)"),
-            ],
-        )
-        if choice == "skip":
-            self._disarm()
-            return self.to_state()
-        dmg_type = choice if choice in SPIRIT_GUARDIANS_TYPES else "radiant"
+        if caster.controller == "ai":
+            dmg_type = "radiant" if caster.stat_block in {"archon_devers", "tavis_mannann"} else "necrotic"
+        else:
+            choice, _ = choose(
+                caster, "spirit_guardians", "Spirit Guardians",
+                "Choose damage type for your protective spirits (Skip cancels before spending).",
+                [
+                    DecisionOption(id="radiant", label="Radiant (Angelic / Fey spirits)"),
+                    DecisionOption(id="necrotic", label="Necrotic (Fiendish spirits)"),
+                ],
+            )
+            if choice == "skip":
+                self._disarm()
+                return self.to_state()
+            dmg_type = choice if choice in SPIRIT_GUARDIANS_TYPES else "radiant"
         self._begin_concentration(caster, ability, [caster])
         self._spend_cast(caster, ability)
         rank = max(3, ability.slot_level)

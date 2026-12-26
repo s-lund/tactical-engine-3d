@@ -1391,6 +1391,7 @@ def _build_arc_arena(
     game = GameSession(random.Random(0))
     width, height = 14, 12
     game.reset_arena(width, height)
+    game.ai_policy = "tactical"
     game.rng = rng
     game.campaign_round_origin = state.elapsed_rounds
     origin = deployment_origin(width, height, "attacking", "S")

@@ -782,6 +782,8 @@ def _run_district_combat_encounter(seed: int) -> dict[str, Any]:
     district.execute("fight", expected_revision=district.state.revision, confirmed=True)
     game = district._work.game
     assert game is not None, "DistrictSession did not start live combat GameSession"
+    # Pin legacy chase policy for the C1 golden regression trace baseline.
+    game.ai_policy = "chase"
     rec = TraceRecorder(
         scenario_id="district_combat_encounter",
         mode="district",

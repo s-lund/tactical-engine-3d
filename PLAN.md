@@ -1,5 +1,39 @@
 # Tactical game and engine roadmap
 
+- [x] **Tactical Enemy AI Overhaul (`engine-backend/ai_tactical.py`, 26 December 2026)** —
+  Added a standalone archetype-driven deterministic planner (`melee_brute`, `skirmisher`,
+  `ranged_kiter`, `spellcaster`, `boss_flyer`) in `engine-backend/ai_tactical.py` alongside
+  `ai.py` with zero `GameSession.__mro__` overrides and zero frontend/Godot UI changes
+  (both Browser and Godot clients inherit smarter fights automatically). Implemented
+  Pareto-bounded hazard-aware pathfinding (routing around `Wall of Fire` + `hot_tiles`,
+  hostile `Spirit Guardians`, `Spike Growth`, `Cloudkill`, `Web`, `Grease`, `Blade Barrier`,
+  `Black Tentacles`, `Insect Plague`, `Wall of Thorns`, `Flaming Sphere`, `Moonbeam`,
+  `Stinking Cloud`, `Sleet Storm`, `Entangle`, `Wall of Ice` frigid air, and `Daylight`/
+  `Sunbeam` for `Sunlight Sensitivity`, respecting damage/condition immunities, resistances,
+  ally-safe auras, `Web Walker`, and aerial altitude), Action `Dash` to close distance,
+  `Disengage` + kiting + `los.cover_between` cover-seeking + Bonus `Misty Step` escape for
+  ranged/casters, SRD 5.2 Goblin `Nimble Escape` (p. 287) Bonus Action `Disengage` / deferred
+  post-move `Hide` at printed `Stealth +6` (plus `Cunning Action` for Assassin/Spy), `Dodge`
+  when truly bottlenecked (respecting SRD 5.2 Speed > 0 guard and unseen-heroes guard),
+  smart Concentration-breaker / wounded-target / boxed-in-accessibility scoring, friendly-fire-aware
+  AoE spell placement (`Cone of Cold`, `Fireball`, `Lightning Bolt`, `Burning Hands`,
+  `Thunderwave`, `Web`, `Entangle`, `Moonbeam`, `Spirit Guardians`) + directional Red Dragon /
+  Chimera `Fire Breath` cones, `Flyby` swoop-and-retreat, and smart Legendary Action targeting.
+  Activated `ai_policy = "tactical"` on live Sandbox (`/game/init`, `/game/start`), Hollowbeck /
+  W3 arenas (`adventure/arena.py`), Blackmarsh districts & Botanical Dwellings
+  (`adventure/district_combat.py`, `adventure/botanical_arena.py`), and all Regional Arcs
+  (`campaign_arcs.py`) while keeping legacy `"chase"`, `"hold_and_shoot"`, `"stay_in_water"`
+  policies and all 8 C1 golden combat traces (`tests/fixtures/combat_traces/*.json`) intact.
+  Fixed `block:*` monster spell casting in `game_c5_fireball.py`, `game_c5_l3.py` (AI `Spirit
+  Guardians`), and `game_c5_l4_l6.py` (`_spend_l4_l6_cast`). Verified locally via `8/8` C1
+  golden traces, `28/28` tactical AI unit/integration tests (`tests/test_ai_tactical.py`),
+  seeded Monte Carlo L1 balance checks (`tests/test_ai_tactical_balance.py` + 20-seed
+  benchmark confirming balanced L1 win rates with rich Dash/Disengage/Hide/Dodge variety),
+  `scripts/verify.py --without-backend` (`17/17` freezes, OpenAPI parity, invariants, TS/lint),
+  and isolated live multi-turn Playwright playtesting (`:8097` proxied from `:3000`, `4/4`
+  post-fix PNGs inspected via `read_file`, `0` console/page/HTTP errors).
+  [Learnings](learnings/2026-12-26-tactical-enemy-ai-overhaul.md).
+
 - [x] **Blackmarsh L4–L6 Exploration Spells & 1-Action Combat Divination / Secret Chest (`TKT-145` & `TKT-147`, 25 December 2026)** —
   Enabled all **52/52** Level 4–6 exploration spells in Blackmarsh districts via
   `engine-backend/adventure/district_w5_spells.py` alongside `district_w4.py` with
@@ -662,7 +696,7 @@ Use [CAPABILITIES.md](CAPABILITIES.md), the [level-four delivery ledger](docs/le
 - Formation confirmation rolls individual Initiative. Players order tied heroes; identical monsters share rolls but act individually. Backend turn order/round/active actor drive the HUD and sequential enemy playback. Surprise requires explicit encounter data. See [E1 delivery](docs/initiative-work.md).
 - REST remains the contract: /game/init for debug/demo setup; /game/start, /game/state, /game/action, character/meta/save and party routes. Frontend presentation does not create game authority.
 - Cover mechanics use explicit obstacle/terrain declarations, including half-cover grain sacks. Normal combat shares hero sight, remembers discovered terrain, hides unseen enemies and stops movement on discovery while preserving unused movement. Purple/blue tints alone imply no rule; adventure map knowledge remains separate.
-- Startup Credits still quote NOTICE. Explore labels/log headings remain backend-authored, and combat uses compact common controls with expandable Actions / Abilities / Spells panels and direct owned weapon-set switches. Current chase AI does not choose every supported action (for example Dash/Hide); an engine capability is not proof of AI use.
+- Startup Credits still quote NOTICE. Explore labels/log headings remain backend-authored, and combat uses compact common controls with expandable Actions / Abilities / Spells panels and direct owned weapon-set switches. Live Sandbox, Hollowbeck, Blackmarsh district, and Regional Arc fights now use archetype-driven `"tactical"` enemy AI (`ai_tactical.py`: hazard-aware routing, Dash, Disengage/kiting/cover, Goblin Nimble Escape Disengage/Hide, Dodge when bottlenecked, Concentration-breaker scoring, and friendly-fire-aware AoE), while legacy `"chase"` / `"hold_and_shoot"` / `"stay_in_water"` policies remain intact where pinned; an engine capability is still not by itself proof of AI use for every niche spell.
 - Preserve locked billboard pivot/nudge, world-XZ overlays, backend hover/picking lists, portrait mappings and action-bar behavior in [AGENTS.md](AGENTS.md). Some poses/art still use documented fallbacks.
 
 ## Order and dependencies

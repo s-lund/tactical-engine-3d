@@ -449,7 +449,7 @@ def _load_spec(
 ) -> None:
     width, height = parse_grid(encounter.terrain.approx_grid)
     session.reset_arena(width, height)
-    session.ai_policy = encounter.ai_policy or "chase"
+    session.ai_policy = encounter.ai_policy or "tactical"
     session.cover_tiles = _cover_from_terrain(encounter, width, height) | set(encounter.terrain.cover_tiles)
     declarations = encounter.terrain.cover
     if isinstance(declarations, list):

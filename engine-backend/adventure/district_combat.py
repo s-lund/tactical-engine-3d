@@ -74,6 +74,7 @@ def build_arena(ir: Candidate, state: State, rng: random.Random,
     # discarded setup, so entering an authored arena cannot consume hidden rolls.
     game = GameSession(random.Random(0))
     game.reset_arena(encounter.width, encounter.height)
+    game.ai_policy = "tactical"
     game.rng = rng
     game.campaign_round_origin = state.elapsed_rounds
     origin = deployment_origin(encounter.width, encounter.height,

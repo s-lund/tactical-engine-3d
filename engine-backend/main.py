@@ -279,6 +279,7 @@ def game_init(
             return decorate(current_runtime().session.to_state())
         if current_runtime().session.place_ability_demo(stem):
             return decorate(current_runtime().session.to_state())
+    current_runtime().session.ai_policy = "tactical"
     current_runtime().session.begin_deployment()
     return decorate(current_runtime().session.to_state())
 
@@ -539,6 +540,7 @@ def game_start(body: GameStartRequest) -> GameState:
         current_runtime().active_scenario_id = "sandbox"
         current_runtime().active_save_id = None
         current_runtime().session.reset(party=party)
+        current_runtime().session.ai_policy = "tactical"
         current_runtime().session.begin_deployment()
         current_runtime().session.consumable_stock = ConsumableStock({}, party, _persist_character_stash)
         return decorate(current_runtime().session.to_state())

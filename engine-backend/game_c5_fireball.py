@@ -405,8 +405,11 @@ class C5FireballMixin:
         # old preview or durable packet. Optional decisions replay this same cast.
         volume = self._fireball_volume(caster, ability, volume.aim)
         self._fireball_validate_volume(volume)
-        context = slot_context(ability)
-        count = fireball_dice(context.effective_rank)
+        if ability.resource and ability.resource.startswith('block:') and ability.paid_slot_level == 0:
+            count = fireball_dice(max(3, ability.slot_level))
+        else:
+            context = slot_context(ability)
+            count = fireball_dice(context.effective_rank)
         targets = [self.units[hit.unit_id] for hit in volume.creatures]
         if any(charmed_by(caster, target) for target in targets):
             raise ValueError('Charmed creatures cannot harm their charmer.')

@@ -125,6 +125,7 @@ def build_botanical_arena(program: Program, state: State, rng: random.Random,
     # construction/deployment cannot consume the campaign's gameplay rolls.
     game = GameSession(random.Random(0))
     game.reset_arena(encounter.width, encounter.height)
+    game.ai_policy = "tactical"
     game.rng = rng
     game.campaign_round_origin = state.elapsed_rounds
     game.grid = replace(game.grid, heights=tuple(sorted(
