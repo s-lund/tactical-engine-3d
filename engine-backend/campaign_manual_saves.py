@@ -13,11 +13,17 @@ from pathlib import Path
 import shutil
 import sqlite3
 import tempfile
-from functools import lru_cache
 from typing import Annotated, Literal
 from uuid import uuid4
 
 from pydantic import Field, ValidationError, field_validator, model_validator
+from combat_rules_version import (
+    COMBAT_RULES_VERSION,
+    DISTRICT_MECHANICAL_DIGEST_KIND,
+    combat_rules_fingerprint,
+    mechanical_combat_snapshot_for_work,
+    mechanical_pending_revival_snapshot,
+)
 from models import SCHEMA5_UNIT_DEFAULTS
 
 from adventure.campaign_regions import (
@@ -89,6 +95,10 @@ class SaveRequest(m.Strict):
         return value
 
 
+class LoadRequest(m.Strict):
+    recovery: Literal['default', 'precombat'] = 'default'
+
+
 class Summary(m.Strict):
     id: str
     name: str
@@ -97,6 +107,20 @@ class Summary(m.Strict):
     location: str
     mode: str
     unavailable_reason: str | None = None
+    can_load: bool = True
+    can_load_precombat: bool = False
+    rules_version: int | None = None
+
+
+INCOMPATIBLE_MANUAL_SAVE_PRECOMBAT_REASON = (
+    'This saved fight or decision needs an earlier rules version of the engine. '
+    'You can still load from before it started.'
+)
+INCOMPATIBLE_MANUAL_SAVE_REASON = (
+    'This saved fight or decision needs an earlier rules version of the engine. '
+    'The original save was preserved.'
+)
+ManualDigestKind = Literal['legacy-view-v1', 'district-mechanical-v1']
 
 
 class ManualSave(m.Strict):
@@ -106,8 +130,9 @@ class ManualSave(m.Strict):
     5: before the four botanical State tables; 8: before object Burning and
     measured area-origin fields; 9: before the two area shapes were combined;
     10: before the critical-hit flag moved into the usage ledger).
-    Origins upgrade explicitly via CampaignRecord; combat/pending replays stay
-    engine-version-bound.
+    Origins upgrade explicitly via CampaignRecord; combat/pending replays are
+    pinned to `COMBAT_RULES_VERSION` (`engine_fingerprint`) and verified by a
+    mechanical-only digest (`district-mechanical-v1`).
 
     `format_version`:
     - `1` (legacy pre-P3 saves, default when absent): no embedded regional snapshot;
@@ -122,7 +147,9 @@ class ManualSave(m.Strict):
     events: list[Event]
     regional_snapshot: RegionalSnapshot | None = None
     digest: str = Field(pattern=r'^[0-9a-f]{64}$')
+    digest_kind: ManualDigestKind = 'legacy-view-v1'
     engine_fingerprint: str = Field(pattern=r'^[0-9a-f]{64}$')
+    rules_version: Annotated[int, Field(strict=True, ge=1)] | None = None
 
     @field_validator('version', mode='before')
     @classmethod
@@ -136,6 +163,13 @@ class ManualSave(m.Strict):
     def format_version_is_integer(cls, value):
         if type(value) is not int:
             raise ValueError('invalid_manual_save_format_version')
+        return value
+
+    @field_validator('rules_version', mode='before')
+    @classmethod
+    def rules_version_is_integer(cls, value):
+        if value is not None and type(value) is not int:
+            raise ValueError('invalid_manual_save_rules_version')
         return value
 
     @model_validator(mode='before')
@@ -152,7 +186,11 @@ class ManualSave(m.Strict):
         if self.format_version == LEGACY_MANUAL_SAVE_FORMAT:
             if self.regional_snapshot is not None:
                 raise ValueError('legacy_manual_save_cannot_embed_regional_snapshot')
+            if self.rules_version is not None or self.digest_kind != 'legacy-view-v1':
+                raise ValueError('legacy_manual_save_cannot_embed_rules_metadata')
             return self
+        if self.rules_version is not None and self.engine_fingerprint != combat_rules_fingerprint(self.rules_version):
+            raise ValueError('manual_save_rules_version_mismatch')
         if self.regional_snapshot is not None:
             validated = validate_regional_snapshot(self.regional_snapshot)
             if validated.campaign_id != self.origin.id:
@@ -167,16 +205,9 @@ class ManualSave(m.Strict):
         return self
 
 
-@lru_cache(maxsize=1)
 def engine_fingerprint():
-    """Combat replay fails closed across engine changes until migrated explicitly."""
-    root = Path(__file__).resolve().parent
-    paths = [*root.glob('*.py'), *(root / 'adventure').rglob('*.py'), *(root / 'srd').rglob('*.py')]
-    digest = hashlib.sha256()
-    for path in sorted(paths):
-        digest.update(path.relative_to(root).as_posix().encode())
-        digest.update(path.read_bytes().replace(b'\r\n', b'\n'))
-    return digest.hexdigest()
+    """Explicit combat rules fingerprint (compiled constant; works without `.py` files)."""
+    return combat_rules_fingerprint()
 
 
 def _validate_manual_save_json(raw: str) -> ManualSave:
@@ -355,10 +386,12 @@ class ManualStore:
                 unavailable_reason=str(exc),
             )]
         has_legacy_sidecar = (self.root / LEGACY_ARC_SIDECAR_FILENAME).exists()
+        current_fp = engine_fingerprint()
         rows = []
         for save_id in ids:
             try:
                 save = self.get(save_id)
+                legacy_region = None
                 if save.format_version == LEGACY_MANUAL_SAVE_FORMAT and has_legacy_sidecar:
                     legacy_region = read_legacy_arc_sidecar_snapshot(
                         self.root,
@@ -369,7 +402,25 @@ class ManualStore:
                     )
                     if legacy_region is not None and not save.events:
                         validate_legacy_sidecar_consistency(save.origin, legacy_region)
-                rows.append(save.summary)
+                if save.events and save.engine_fingerprint != current_fp:
+                    precombat_ok = _can_offer_precombat_fallback(save, legacy_region=legacy_region)
+                    reason = (
+                        INCOMPATIBLE_MANUAL_SAVE_PRECOMBAT_REASON
+                        if precombat_ok
+                        else INCOMPATIBLE_MANUAL_SAVE_REASON
+                    )
+                    rows.append(save.summary.model_copy(update={
+                        'unavailable_reason': reason,
+                        'can_load': False,
+                        'can_load_precombat': precombat_ok,
+                        'rules_version': save.rules_version,
+                    }))
+                else:
+                    rows.append(save.summary.model_copy(update={
+                        'can_load': True,
+                        'can_load_precombat': False,
+                        'rules_version': save.rules_version,
+                    }))
             except ValueError as exc:
                 reason = (
                     str(exc)
@@ -377,7 +428,8 @@ class ManualStore:
                     else 'This save is damaged or incompatible. Its original record was preserved.'
                 )
                 rows.append(Summary(id=save_id, name='Unavailable save', created_at='',
-                    party_name='', location='', mode='', unavailable_reason=reason))
+                    party_name='', location='', mode='', unavailable_reason=reason,
+                    can_load=False, can_load_precombat=False))
         return rows
 
 
@@ -433,7 +485,7 @@ class ReplayStore:
 
 def prepare(session):
     """Keep only the current encounter/pending check's action history."""
-    if (session.state.mode != 'combat' and session._pending_check is None
+    if (session._work.state.mode != 'combat' and session._pending_check is None
             and getattr(session,'_pending_object_round',None) is None
             and getattr(session,'_pending_quiet_movement',None) is None
             and session._work.revival_game is None):
@@ -533,6 +585,35 @@ def _legacy_shape(state, version, *, c2_shape='feature_latch'):
     return state
 
 
+def _can_offer_precombat_fallback(
+    save: ManualSave,
+    *,
+    legacy_region: RegionalSnapshot | None = None,
+) -> bool:
+    """True when an incompatible event-bearing save holds a valid quiet origin to load before combat."""
+    if not save.events:
+        return False
+    origin = save.origin
+    if origin.interrupted_combat or origin.snapshot.state.mode != 'explore':
+        return False
+    try:
+        if save.format_version == CURRENT_MANUAL_SAVE_FORMAT:
+            if save.regional_snapshot is not None:
+                if save.regional_snapshot.active_arc != 'none':
+                    return False
+                aligned = save.regional_snapshot.with_revision(origin.revision)
+                validate_legacy_sidecar_consistency(origin, aligned)
+                validate_owner_region_ledger_completeness(origin, aligned)
+        elif legacy_region is not None:
+            if legacy_region.active_arc != 'none':
+                return False
+            validate_legacy_sidecar_consistency(origin, legacy_region)
+            validate_owner_region_ledger_completeness(origin, legacy_region)
+    except ValueError:
+        return False
+    return True
+
+
 def digest_for_work(
     session,
     work,
@@ -542,29 +623,43 @@ def digest_for_work(
     regional: RegionalSnapshot | None = None,
     region_shape: RegionDigestShape = 'v3',
     pending_check=None,
+    digest_kind: ManualDigestKind | None = None,
 ):
     game = work.game
-    # to_state refreshes visibility/discovery. Use the existing copy-based read
-    # so taking a save cannot alter the next action or require a replayed read.
-    combat = (
-        session._combat_state_for_work(work).model_dump(mode='python', exclude={'playback_epoch'})
-        if game
-        else None
-    )
-    pending = pending_check.view.model_dump(mode='python', exclude={'id'}) if pending_check else None
+    revival = work.revival_game
     state = _legacy_shape(work.state.model_dump(mode='python'), version,
                           c2_shape=c2_shape)
-    revival = work.revival_game
-    if revival is not None:
-        pending = {'revivify': revival._decision_data['attempt'].model_dump(),
-                   'decision': revival.pending_decision.model_dump()}
-        frame=getattr(revival,'_quiet_revival_frame',None)
-        if frame is not None:
-            from game_c5_revivify_quiet_scene import QuietSceneRevivalFrame
-            if type(frame) is not QuietSceneRevivalFrame:
-                raise ValueError('quiet_revival_typed_server_offer_required')
-            pending['quiet_scene']=frame.model_dump()
-    data = [state, RandomState.capture(work.rng.getstate()).model_dump(), combat, pending]
+    rng_dump = RandomState.capture(work.rng.getstate()).model_dump()
+    if game is None and pending_check is None and revival is None:
+        data = [state, rng_dump, None, None]
+    else:
+        effective_kind: ManualDigestKind = (
+            DISTRICT_MECHANICAL_DIGEST_KIND if digest_kind is None else digest_kind
+        )
+        if effective_kind == DISTRICT_MECHANICAL_DIGEST_KIND:
+            combat = mechanical_combat_snapshot_for_work(session, work) if game else None
+            pending = pending_check.view.model_dump(mode='python', exclude={'id'}) if pending_check else None
+            if revival is not None:
+                pending = mechanical_pending_revival_snapshot(revival)
+            data = [DISTRICT_MECHANICAL_DIGEST_KIND, state, rng_dump, combat, pending]
+        else:
+            # Legacy UI-projection digest retained for backwards verification / v1 export.
+            combat = (
+                session._combat_state_for_work(work).model_dump(mode='python', exclude={'playback_epoch'})
+                if game
+                else None
+            )
+            pending = pending_check.view.model_dump(mode='python', exclude={'id'}) if pending_check else None
+            if revival is not None:
+                pending = {'revivify': revival._decision_data['attempt'].model_dump(),
+                           'decision': revival.pending_decision.model_dump()}
+                frame = getattr(revival, '_quiet_revival_frame', None)
+                if frame is not None:
+                    from game_c5_revivify_quiet_scene import QuietSceneRevivalFrame
+                    if type(frame) is not QuietSceneRevivalFrame:
+                        raise ValueError('quiet_revival_typed_server_offer_required')
+                    pending['quiet_scene'] = frame.model_dump()
+            data = [state, rng_dump, combat, pending]
     if regional is not None:
         validated_region = validate_regional_snapshot(regional)
         data.append({'regional_snapshot_v1': validated_region.canonical_json_for_shape(region_shape)})
@@ -579,6 +674,7 @@ def digest(
     c2_shape='feature_latch',
     regional: RegionalSnapshot | None = None,
     region_shape: RegionDigestShape = 'v3',
+    digest_kind: ManualDigestKind | None = None,
 ):
     return digest_for_work(
         session,
@@ -588,6 +684,7 @@ def digest(
         regional=regional,
         region_shape=region_shape,
         pending_check=session._pending_check,
+        digest_kind=digest_kind,
     )
 
 
@@ -705,17 +802,32 @@ def write(session, body: SaveRequest, root: Path):
         if not session._manual_events:
             _validate_quiet_session_against_origin(session, session._manual_origin, region=region)
         view = session.view()
-        summary = Summary(id=str(uuid4()), name=body.name,
-            created_at=datetime.now(timezone.utc).isoformat(), party_name=session.saved_record().party_name,
-            location=session.texts[session.locations[session.state.location].name.text_id].text, mode=view.mode)
+        current_fp = engine_fingerprint()
+        rules_ver = COMBAT_RULES_VERSION if current_fp == combat_rules_fingerprint() else None
+        digest_kind: ManualDigestKind = (
+            DISTRICT_MECHANICAL_DIGEST_KIND if session._manual_events else 'legacy-view-v1'
+        )
+        summary = Summary(
+            id=str(uuid4()),
+            name=body.name,
+            created_at=datetime.now(timezone.utc).isoformat(),
+            party_name=session.saved_record().party_name,
+            location=session.texts[session.locations[session.state.location].name.text_id].text,
+            mode=view.mode,
+            can_load=True,
+            can_load_precombat=False,
+            rules_version=rules_ver,
+        )
         save = ManualSave(
             format_version=CURRENT_MANUAL_SAVE_FORMAT,
             summary=summary,
             origin=session._manual_origin,
             events=session._manual_events,
             regional_snapshot=region,
-            digest=digest(session, regional=region),
-            engine_fingerprint=engine_fingerprint(),
+            digest=digest(session, regional=region, digest_kind=digest_kind),
+            digest_kind=digest_kind,
+            engine_fingerprint=current_fp,
+            rules_version=rules_ver,
         )
         validated_save = _validate_manual_save_json(save.model_dump_json())
         if not validated_save.events:
@@ -782,7 +894,10 @@ def _verify_manual_save_source(
             dispatch(session, event.request)
     embedded_region = save.regional_snapshot
     matched_c2_shape = 'feature_latch'
-    matches = digest(session, save.version, regional=embedded_region) == save.digest
+    matches = (
+        digest(session, save.version, regional=embedded_region, digest_kind=save.digest_kind)
+        == save.digest
+    )
     # Earlier lineages omit C2-only fields. Only exact migration defaults
     # may be omitted, and only for historical quiet saves.
     if not matches and save.version < 10 and not save.events and embedded_region is None:
@@ -847,23 +962,115 @@ def _verify_manual_save_source(
     return session, record_before_fork, resolved_region, branch_provenance, matched_c2_shape
 
 
-def load_branch(save_id, root, campaign_store, dispatch, *, join_registered=None):
+def _verify_manual_save_precombat_origin(
+    save_id: str,
+    save: ManualSave,
+    root_path: Path,
+) -> tuple[PlayerCampaignSession, CampaignRecord, RegionalSnapshot | None, RegionMigrationProvenance | None]:
+    """Validate and reconstruct the quiet pre-fight origin of an event-bearing manual save."""
+    if not save.events:
+        raise ValueError('This save is not a mid-fight or pending-decision save.')
+    origin = save.origin
+    if origin.interrupted_combat or origin.snapshot.state.mode != 'explore':
+        raise ValueError(
+            'This save has no quiet before-combat origin available. The original save was preserved.'
+        )
+    from session_runtime import current_runtime
+    current_runtime()
+    ir, catalog, bindings, _ = package()
+    import campaign_packages
+    session = PlayerCampaignSession.resume(
+        ReplayStore(origin),
+        origin.id,
+        ir,
+        catalog=catalog,
+        bindings=bindings,
+        districts=campaign_packages.readable_districts(),
+    )
+    record_before_fork = session.saved_record()
+    resolved_region: RegionalSnapshot | None = None
+    branch_provenance: RegionMigrationProvenance | None = None
+    if save.format_version == CURRENT_MANUAL_SAVE_FORMAT:
+        if save.regional_snapshot is not None:
+            validated_embedded = validate_regional_snapshot(save.regional_snapshot)
+            if validated_embedded.campaign_id != record_before_fork.id:
+                raise RecordUnavailable(
+                    'campaign_manual_saves.sqlite3: embedded regional campaign_id disagrees with save origin; records were preserved.'
+                )
+            if validated_embedded.active_arc != 'none':
+                raise ValueError(
+                    'This save cannot fall back before combat while a regional arc is active. '
+                    'The original save was preserved.'
+                )
+            aligned = validated_embedded.with_revision(record_before_fork.revision)
+            validate_legacy_sidecar_consistency(record_before_fork, aligned)
+            validate_owner_region_ledger_completeness(record_before_fork, aligned)
+            resolved_region = aligned
+            branch_provenance = RegionMigrationProvenance(
+                source='manual_save_branch',
+                source_owner_id=save_id,
+                source_file='campaign_manual_saves.sqlite3',
+                imported_at_revision=record_before_fork.revision,
+            )
+    else:
+        legacy_region = read_legacy_arc_sidecar_snapshot(
+            root_path,
+            save_id,
+            campaign_id=record_before_fork.id,
+            revision=record_before_fork.revision,
+            source='manual_save_branch',
+        )
+        if legacy_region is not None:
+            if legacy_region.active_arc != 'none':
+                raise ValueError(
+                    'This save cannot fall back before combat while a regional arc is active. '
+                    'The original save was preserved.'
+                )
+            validate_legacy_sidecar_consistency(record_before_fork, legacy_region)
+            validate_owner_region_ledger_completeness(record_before_fork, legacy_region)
+            resolved_region = legacy_region
+            branch_provenance = legacy_region.provenance
+    return session, record_before_fork, resolved_region, branch_provenance
+
+
+def load_branch(
+    save_id,
+    root,
+    campaign_store,
+    dispatch,
+    *,
+    join_registered=None,
+    recovery: Literal['default', 'precombat'] = 'default',
+):
     """Prepare one complete outgoing branch and its view before publishing."""
     root_path = Path(root)
     save = ManualStore(root_path).get(save_id)
-    session, record_before_fork, resolved_region, branch_provenance, _ = _verify_manual_save_source(
-        save_id,
-        save,
-        root_path,
-        dispatch=dispatch,
-    )
+    branch_notice: str | None = None
+    if recovery == 'precombat':
+        session, record_before_fork, resolved_region, branch_provenance = (
+            _verify_manual_save_precombat_origin(save_id, save, root_path)
+        )
+        branch_events: list[Event] = []
+        branch_notice = 'Loaded from before this fight. The original save was preserved.'
+    else:
+        session, record_before_fork, resolved_region, branch_provenance, _ = _verify_manual_save_source(
+            save_id,
+            save,
+            root_path,
+            dispatch=dispatch,
+        )
+        branch_events = save.events
     ir, catalog, bindings, _ = package()
     import campaign_packages
 
     # Fork only after validation. No current expedition or named save is rewound.
     new_id, party_id = str(uuid4()), str(uuid4())
     record = record_before_fork
-    origin = save.origin.model_copy(deep=True)
+    origin = (
+        record.model_copy(deep=True)
+        if recovery == 'precombat' or not branch_events
+        else save.origin.model_copy(deep=True)
+    )
     for row in (record, origin):
         row.id, row.party_id = new_id, party_id
         row.snapshot.state.instance_id = new_id
@@ -872,7 +1079,7 @@ def load_branch(save_id, root, campaign_store, dispatch, *, join_registered=None
     session._work.state.instance_id = new_id
     if session._work.checkpoint:
         session._work.checkpoint[0].instance_id = new_id
-    session._manual_origin, session._manual_events = origin, save.events
+    session._manual_origin, session._manual_events = origin, branch_events
 
     rebound_region: RegionalSnapshot | None = None
     if resolved_region is not None:
@@ -905,7 +1112,13 @@ def load_branch(save_id, root, campaign_store, dispatch, *, join_registered=None
     # Validate outgoing CampaignView on a disposable probe and publish campaign + region
     # in ONE single atomic SQLite transaction (zero writes to campaign_arcs.sqlite3).
     from campaign_player import publish_campaign_branch
-    session, result = publish_campaign_branch(session, campaign_store, record, rebound_region)
+    session, result = publish_campaign_branch(
+        session,
+        campaign_store,
+        record,
+        rebound_region,
+        notice=branch_notice,
+    )
     return session, result
 
 
@@ -975,6 +1188,7 @@ def export_to_legacy_v1_layout(
                 save.version,
                 c2_shape=matched_c2_shape,
                 regional=None,
+                digest_kind='legacy-view-v1',
             )
             if src_region is not None:
                 # Confirm lossless baseline-19d20985 representation BEFORE writing any output.
@@ -984,11 +1198,19 @@ def export_to_legacy_v1_layout(
             if save.format_version == LEGACY_MANUAL_SAVE_FORMAT:
                 exported_manual_rows.append((save_id, raw_payload))
             else:
-                legacy_digest = save.digest if save.regional_snapshot is None else legacy_no_region_digest
+                legacy_digest = (
+                    save.digest
+                    if save.regional_snapshot is None and save.digest_kind == 'legacy-view-v1'
+                    else legacy_no_region_digest
+                )
                 dumped = save.model_dump(mode='json')
+                legacy_summary = {
+                    k: dumped['summary'][k]
+                    for k in ('id', 'name', 'created_at', 'party_name', 'location', 'mode', 'unavailable_reason')
+                }
                 legacy_payload = {
                     'version': dumped['version'],
-                    'summary': dumped['summary'],
+                    'summary': legacy_summary,
                     'origin': dumped['origin'],
                     'events': dumped['events'],
                     'digest': legacy_digest,
@@ -1086,7 +1308,13 @@ def export_to_legacy_v1_layout(
                     raise RecordUnavailable(
                         f'reverse_export_verification_failed: exported manual save failed integrity check ({exc})'
                     ) from exc
-                exp_digest = digest(exp_session, loaded.version, c2_shape=matched_c2_shape, regional=None)
+                exp_digest = digest(
+                    exp_session,
+                    loaded.version,
+                    c2_shape=matched_c2_shape,
+                    regional=None,
+                    digest_kind='legacy-view-v1',
+                )
                 if (
                     exp_rec != orig_rec
                     or exp_session.rng_state() != expected_rng_state

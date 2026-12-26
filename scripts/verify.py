@@ -1356,6 +1356,11 @@ def main(argv=None):
         if "contracts" in scopes:
             add_cmd_task("Strict standalone AdventureIR contract", [sys.executable, ROOT / "scripts/ir_contract.py"])
             add_cmd_task("Strict adventure candidate schema", [sys.executable, ROOT / "scripts/adventure_candidates.py", "schema", "--check"])
+            add_cmd_task(
+                "Combat rules replay fixtures",
+                [sys.executable, ROOT / "scripts/check_combat_rules_replay.py"],
+                weight=12,
+            )
 
         if "contracts" in scopes or "frontend" in scopes:
             add_cmd_task(

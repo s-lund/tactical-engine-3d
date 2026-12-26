@@ -204,6 +204,7 @@ _DOMAIN_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "blackmarsh_campaign",
         (
+            "test_b6_",
             "test_bm15_",
             "test_bm17_",
             "test_bm18_",
@@ -1167,6 +1168,13 @@ def plan_changed_targets(
                 backend_non_test_changed = True
             elif name in {"capabilities.py", "c2_inventory.py", "import_capabilities.py", "sync_agent_config.py"}:
                 add(("catalogs",), reason="catalog script changed -> catalogs")
+            elif name == "check_combat_rules_replay.py":
+                add(
+                    ("contracts", "backend"),
+                    ("blackmarsh_campaign", "combat"),
+                    reason="combat rules replay checker changed -> contracts + blackmarsh_campaign + combat",
+                )
+                backend_non_test_changed = True
             elif name == "check_invariants.py":
                 add(("catalogs", "backend"), ("infra",), reason="invariant script changed -> catalogs + infra tests")
                 backend_non_test_changed = True
@@ -1417,6 +1425,14 @@ def plan_changed_targets(
 
             if name.startswith(("campaign_arcs", "campaign_arc_")):
                 add(("backend",), ("blackmarsh_campaign",), reason=f"regional arc module {name} changed -> blackmarsh_campaign")
+                continue
+
+            if name == "combat_rules_version.py":
+                add(
+                    ("backend", "contracts"),
+                    ("blackmarsh_campaign", "combat"),
+                    reason="combat_rules_version.py changed -> blackmarsh_campaign + combat + contracts",
+                )
                 continue
 
             if name.startswith("campaign_") or name == "game_district_summons.py":

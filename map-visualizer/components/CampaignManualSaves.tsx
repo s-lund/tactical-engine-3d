@@ -29,20 +29,33 @@ export function CampaignSaveGame({ busy, error, onBack, onSave }: {
   </FrameShell>;
 }
 
-export function CampaignManualSaves({ rows, busy, onLoad }: {
-  rows: CampaignManualSave[]; busy: boolean; onLoad: (id: string) => void;
+export function CampaignManualSaves({ rows, busy, onLoad, onLoadPrecombat }: {
+  rows: CampaignManualSave[];
+  busy: boolean;
+  onLoad: (id: string) => void;
+  onLoadPrecombat?: (id: string) => void;
 }) {
   if (!rows.length) return null;
   return <section aria-label="Blackmarsh manual saves" className="mb-6 space-y-3">
     <h2 className="text-lg text-amber-100">Blackmarsh manual saves</h2>
     <p className="text-sm text-zinc-400">Loading opens a separate expedition at the saved point. This save and your other expeditions stay available.</p>
-    {rows.map(row => <article key={row.id} className="rounded border border-amber-900 bg-stone-950 p-3">
-      <h3 className="break-words font-semibold text-amber-100">{row.name}</h3>
-      {row.unavailable_reason ? <p role="alert" className="text-sm text-amber-200">{row.unavailable_reason}</p> : <>
-        <p className="my-2 text-sm text-stone-300">{row.party_name} · {row.location} · {row.mode === "combat" ? "Combat" : row.mode === "defeated" ? "Defeat" : "Exploration"}</p>
-        <p className="mb-2 text-xs text-stone-400">{new Date(row.created_at).toLocaleString()}</p>
-        <FrameButton disabled={busy} onClick={() => onLoad(row.id)}>Load {row.name}</FrameButton>
-      </>}
-    </article>)}
+    {rows.map(row => {
+      const hasMeta = Boolean(row.party_name || row.location || row.created_at);
+      const canLoad = row.can_load !== false && !row.unavailable_reason;
+      const canLoadPrecombat = Boolean(row.can_load_precombat && onLoadPrecombat);
+      return <article key={row.id} className="rounded border border-amber-900 bg-stone-950 p-3">
+        <h3 className="break-words font-semibold text-amber-100">{row.name}</h3>
+        {row.unavailable_reason && <p role="alert" className="mt-1 text-sm text-amber-200">{row.unavailable_reason}</p>}
+        {hasMeta && (!row.unavailable_reason || canLoadPrecombat) && <>
+          <p className="my-2 text-sm text-stone-300">{row.party_name} · {row.location} · {row.mode === "combat" ? "Combat" : row.mode === "defeated" ? "Defeat" : "Exploration"}</p>
+          <p className="mb-2 text-xs text-stone-400">{new Date(row.created_at).toLocaleString()}</p>
+        </>}
+        {canLoad && <FrameButton disabled={busy} onClick={() => onLoad(row.id)}>Load {row.name}</FrameButton>}
+        {canLoadPrecombat && <div className="mt-2">
+          <p className="mb-2 text-sm text-stone-300">Return to the moment before this fight. The original save stays available.</p>
+          <FrameButton disabled={busy} onClick={() => onLoadPrecombat?.(row.id)}>Load before this fight</FrameButton>
+        </div>}
+      </article>;
+    })}
   </section>;
 }

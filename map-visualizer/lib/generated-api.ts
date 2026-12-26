@@ -1221,6 +1221,10 @@ export interface LiveCombatAutosaveRequest {
   enabled: boolean;
 }
 
+export interface LoadRequest {
+  recovery?: "default" | "precombat";
+}
+
 export interface MagicInitiateGrant {
   ability: "charisma" | "intelligence" | "wisdom";
   cantrips: string[];
@@ -2060,12 +2064,15 @@ export interface StudyDocument {
 }
 
 export interface Summary {
+  can_load?: boolean;
+  can_load_precombat?: boolean;
   created_at: string;
   id: string;
   location: string;
   mode: string;
   name: string;
   party_name: string;
+  rules_version?: number | null;
   unavailable_reason?: string | null;
 }
 
@@ -2641,6 +2648,7 @@ export interface ApiRoutes {
       pathParams: {
         save_id: string;
       };
+      request?: LoadRequest | null;
       responses: {
         200: CampaignView;
         422: HTTPValidationError;

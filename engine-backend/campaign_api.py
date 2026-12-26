@@ -168,7 +168,6 @@ def summarize(record, region, preferences, live, *, fingerprint=None):
 @router.get('/campaigns', response_model=list[m.CampaignSummary])
 def list_campaigns():
     entries = store().list_entries()
-    # The fingerprint hashes the engine source, so compute it once and only if needed.
     needed = any(entry.live_checkpoint is not None and entry.live_checkpoint.row_present for entry in entries)
     fingerprint = manual.engine_fingerprint() if needed else None
     return [
@@ -381,7 +380,7 @@ def save_campaign(instance_id: str, body: manual.SaveRequest):
 
 
 @router.post('/campaign-saves/{save_id}/load', response_model=m.CampaignView)
-def load_manual_save(save_id: str):
+def load_manual_save(save_id: str, body: manual.LoadRequest | None = None):
     with current_runtime()._action_lock:
         try:
             if active() is not None:
@@ -390,8 +389,9 @@ def load_manual_save(save_id: str):
             # branch; the former expedition keeps its existing recovery record.
             if current_runtime().world_session is not None and current_runtime().world_session.mode == 'combat':
                 raise HTTPException(409, 'Finish this adventure combat before loading a campaign save.')
+            recovery = body.recovery if body is not None else 'default'
             session, result = manual.load_branch(save_id, get_store().root, store(), dispatch,
-                                                 join_registered=join_registered)
+                                                 join_registered=join_registered, recovery=recovery)
             activate(session)
             return result
         except (KeyError, ValueError) as exc:

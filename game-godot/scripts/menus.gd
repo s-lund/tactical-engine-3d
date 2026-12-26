@@ -308,7 +308,9 @@ func _with(id: String, what: Callable) -> void:
 		if why: _wrong = {id = id, text = why}
 		return "", Callable())
 
-func load_manual(id: String) -> void: _do(func() -> String: return await _enters("/campaign-saves/%s/load" % id, {}, "Could not load save"), load_manual.bind(id))
+func load_manual(id: String, recovery := "default") -> void:
+	var body := {recovery = recovery} if recovery != "default" else {}
+	_do(func() -> String: return await _enters("/campaign-saves/%s/load" % id, body, "Could not load save"), load_manual.bind(id, recovery))
 
 func save_campaign() -> void:
 	var called := _save_name.strip_edges()
@@ -695,7 +697,19 @@ func _draw_load() -> void:
 		v.add_child(Ui.label("Blackmarsh manual saves", 22, Ui.ACCENT, Ui.display()))
 		v.add_child(_quiet("Loading opens a separate expedition at the saved point. This save and your other expeditions stay available.", WIDE, 16, Color("#B0A287")))
 	for r: Dictionary in manual:
-		if r.get("unavailable_reason"): v.add_child(_listed("Manual_" + r.id).head(r.name).say(r.unavailable_reason, 16, AMBER))
+		if r.get("unavailable_reason") and r.get("can_load_precombat"):
+			var c := Ui.column(9)
+			c.add_child(Ui.words(r.name, WIDE - 40, 21, Ui.TEXT))
+			(c.get_child(0) as Label).add_theme_font_override("font", Ui.strong())
+			c.add_child(_quiet(r.unavailable_reason, WIDE - 40, 17, AMBER))
+			c.add_child(_quiet("%s · %s · %s" % [r.party_name, r.location, {combat = "Combat", defeated = "Defeat"}.get(r.mode, "Exploration")], WIDE - 40, 17))
+			c.add_child(_quiet(_when(r.created_at), WIDE - 40, 16))
+			c.add_child(_quiet("Return to the moment before this fight. The original save stays available.", WIDE - 40, 17))
+			var b := _button("Load before this fight", "ManualBefore_" + r.id, load_manual.bind(r.id, "precombat"), "gold")
+			b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			c.add_child(b)
+			v.add_child(_inset(c))
+		elif r.get("unavailable_reason"): v.add_child(_listed("Manual_" + r.id).head(r.name).say(r.unavailable_reason, 16, AMBER))
 		else: v.add_child(Entry.new("Manual_" + r.id, WIDE, load_manual.bind(r.id), false, busy).head(r.name).say("%s · %s · %s" % [r.party_name, r.location, {combat = "Combat", defeated = "Defeat"}.get(r.mode, "Exploration")]).say(_when(r.created_at), 16))
 	if expeditions: v.add_child(Ui.label("Blackmarsh expeditions", 22, Ui.ACCENT, Ui.display()))
 	for r: Dictionary in expeditions: v.add_child(_inset(_expedition(r, WIDE - 40)))

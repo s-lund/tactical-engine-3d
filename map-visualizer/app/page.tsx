@@ -398,6 +398,9 @@ function HomeClient() {
                   onLoad={(id) => {
                     void handleLoadManualSave(id);
                   }}
+                  onLoadPrecombat={(id) => {
+                    void handleLoadManualSave(id, "precombat");
+                  }}
                 />
                 {campaignSaves.length ? (
                   <CampaignSaves

@@ -504,11 +504,22 @@ export async function saveCampaignGame(campaign: CampaignView, name: string): Pr
   );
 }
 
-export async function loadCampaignManualSave(id: string): Promise<CampaignView> {
+export async function loadCampaignManualSave(
+  id: string,
+  recovery: "default" | "precombat" = "default",
+): Promise<CampaignView> {
+  const init: RequestInit =
+    recovery === "precombat"
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ recovery: "precombat" }),
+        }
+      : { method: "POST" };
   return parseCampaignMutation(
     await sessionFetch(
       `${API_BASE}/campaign-saves/${id}/load`,
-      { method: "POST" },
+      init,
       CAMPAIGN_ACTION_TIMEOUT_MS,
     ),
   );

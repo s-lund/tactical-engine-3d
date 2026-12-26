@@ -118,7 +118,7 @@ def main() -> None:
     (out / "server").mkdir()
     names = copy_python(out / "server/python")
     copy_server(out / "server")
-    subprocess.run([str(out / "server/python/python.exe"), "-I", "-m", "compileall", "-q", "-j", "4", "--invalidation-mode", "unchecked-hash", str(out / "server")], check=False)      # the folder may be write-protected later; the .py files stay, because the server reads them itself (engine_fingerprint)
+    subprocess.run([str(out / "server/python/python.exe"), "-I", "-m", "compileall", "-q", "-j", "4", "--invalidation-mode", "unchecked-hash", str(out / "server")], check=False)      # the folder may be write-protected later; engine_fingerprint now uses compiled COMBAT_RULES_VERSION rather than scanning .py files, and .py files remain only until bytecode-only packaging switches over
     (out / "licences").mkdir()
     for f in ("NOTICE", "ASSETS.md"):
         if (PROJECT / f).exists():

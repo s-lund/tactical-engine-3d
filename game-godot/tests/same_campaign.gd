@@ -28,7 +28,7 @@ class Kept extends Menus:
 	var told: Array = []
 	func resume_expedition(id: String, how: Dictionary) -> void: told.append({resume = id, how = how})
 	func keep_fights(id: String, on: bool) -> void: told.append({autosave = id, on = on})
-	func load_manual(id: String) -> void: told.append({load = id})
+	func load_manual(id: String, recovery := "default") -> void: told.append({load = id, recovery = recovery} if recovery != "default" else {load = id})
 	func resume() -> void: told.append("continue")
 	func save_campaign() -> void: told.append({save = _save_name.strip_edges()})
 
@@ -479,9 +479,13 @@ func _saves(c: Dictionary) -> void:
 	for r: Dictionary in c.manual:
 		var w: Dictionary = want.articles[i]
 		i += 1
-		var b := menus.root.find_child(("Manual_" + r.id).validate_node_name(), true, false) as Entry
 		var may: bool = not w.buttons.is_empty()
-		same("saves", "%s can be loaded" % r.name, [may, w.buttons[0].off if may else false, w.buttons[0].sends if may else []], [b != null and not r.get("unavailable_reason"), b.disabled if may else false, _asked(b) if may else []])
+		if r.get("unavailable_reason") and r.get("can_load_precombat"):
+			var b := menus.root.find_child(("ManualBefore_" + r.id).validate_node_name(), true, false) as Button
+			same("saves", "%s precombat fallback" % r.name, [may, w.buttons[0].name if may else "", w.buttons[0].off if may else false, w.buttons[0].sends if may else []], [b != null, b.text if b else "", b.disabled if b else false, _asked(b) if b else []])
+		else:
+			var b := menus.root.find_child(("Manual_" + r.id).validate_node_name(), true, false) as Entry
+			same("saves", "%s can be loaded" % r.name, [may, w.buttons[0].off if may else false, w.buttons[0].sends if may else []], [b != null and not r.get("unavailable_reason"), b.disabled if may else false, _asked(b) if may else []])
 	for r: Dictionary in c.rows:
 		var w: Dictionary = want.articles[i]
 		i += 1

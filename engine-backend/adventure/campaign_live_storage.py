@@ -7,9 +7,10 @@ revision and its paired live checkpoint together (docs/live-combat-checkpoints.m
 * `campaign_preferences` holds the per-campaign `live_combat_autosave` setting.
   A missing table, missing row or damaged row means OFF.
 * `campaign_live_checkpoints` holds at most one live checkpoint per campaign.
-  Indexed columns (owner, revision, event count, build) are readable without
-  decoding the payload, so stale, foreign or damaged rows are classified and
-  replaced without ever touching the independent precombat record.
+  Indexed columns (owner, revision, event count, rules-version fingerprint in
+  `engine_fingerprint`) are readable without decoding the payload, so stale,
+  foreign or damaged rows are classified and replaced without ever touching
+  the independent precombat record.
 
 `PRAGMA user_version` deliberately stays 2: a rolled-back build that predates
 these tables still opens the database and simply ignores them. The payload is

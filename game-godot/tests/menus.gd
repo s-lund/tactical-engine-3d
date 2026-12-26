@@ -419,6 +419,19 @@ func _old(data: String) -> void:
 		b.pressed.emit()
 		await quiet()
 		print("%s, %s, %s: %s" % [s.title, ", ".join(s.party_names), s.updated_at, s.unavailable_reason if s.get("unavailable_reason") else "%s, %s, \"%s\"" % [link.state.world.location_name if link.state.world.get("location_name") else link.state.world.location_id, ", ".join(link.state.party.map(func(h: Dictionary) -> String: return "%s %d/%d" % [h.name, h.hp, h.hp_max])), link.state.get("party_notice")] if entered[0] > was else menus.error if menus.error else ", ".join(b.says.slice(-1))])
+	for s: Dictionary in menus.manual.duplicate():
+		var pre: bool = (true if s.get("unavailable_reason") else false) and (true if s.get("can_load_precombat") else false)
+		var b := find(("ManualBefore_" if pre else "Manual_") + s.id) as BaseButton
+		if b == null or b.disabled:
+			print("manual %s: %s" % [s.name, s.get("unavailable_reason", "disabled")])
+			continue
+		var was: int = entered[0]
+		b.pressed.emit()
+		await quiet()
+		print("manual %s (%s): %s" % [s.name, "precombat" if pre else "load", "%s, %s, \"%s\"" % [link.campaign.view.location, link.campaign.view.mode, link.campaign.get("notice")] if entered[0] > was and link.campaign else menus.error])
+		menus.go("load")
+		menus.refresh()
+		await quiet()
 	OS.kill(host.pid)
 	host.set_process(false)
 	get_tree().quit()

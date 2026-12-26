@@ -34,8 +34,10 @@ async function test() {
     id ? { id, state_revision: revision, session_instance: incarnation } : null), {
     headers: { "X-Game-Incarnation": incarnation, "X-State-Revision": String(revision) },
   });
-  globalThis.fetch = async input => {
+  const seenInits: (RequestInit | undefined)[] = [];
+  globalThis.fetch = async (input, init) => {
     if (String(input).endsWith("/game/state")) return response(null, 0);
+    seenInits.push(init);
     return new Promise<Response>(resolve => pending.push(resolve));
   };
   const dispatch = async () => {
@@ -76,16 +78,23 @@ async function test() {
       assert.equal((await loadReq).state_revision, 7);
       assert.equal(quietTimeoutMs, 120_000, "Manual campaign save load must use the 120s campaign action timeout");
       quietTimeoutMs = null;
+      const precombatReq = loadCampaignManualSave("save-1", "precombat");
+      while (pending.length < 7) await new Promise(resolve => setTimeout(resolve, 0));
+      assert.equal(seenInits[6]?.body, JSON.stringify({ recovery: "precombat" }));
+      pending[6](response("expedition", 8, "restarted"));
+      assert.equal((await precombatReq).state_revision, 8);
+      assert.equal(quietTimeoutMs, 120_000, "Manual precombat fallback load must use the 120s campaign action timeout");
+      quietTimeoutMs = null;
       const arcIntent: CampaignIntent = {
         type: "regional_arc",
         arc: "borders",
         method: "travel_regional",
         params: { leg_id: "leg.bm.0913_to_0912" },
       };
-      const arcReq = sendCampaignIntent({ id: "expedition", revision: 7 } as CampaignView, arcIntent);
-      while (pending.length < 7) await new Promise(resolve => setTimeout(resolve, 0));
-      pending[6](response("expedition", 8, "restarted"));
-      assert.equal((await arcReq).state_revision, 8);
+      const arcReq = sendCampaignIntent({ id: "expedition", revision: 8 } as CampaignView, arcIntent);
+      while (pending.length < 8) await new Promise(resolve => setTimeout(resolve, 0));
+      pending[7](response("expedition", 9, "restarted"));
+      assert.equal((await arcReq).state_revision, 9);
       assert.equal(quietTimeoutMs, 120_000, "Regional arc intents must use the 120s campaign action timeout");
     } finally {
       AbortSignal.timeout = originalTimeout;

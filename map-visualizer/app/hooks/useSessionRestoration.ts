@@ -107,7 +107,7 @@ export interface SessionRestoration {
   handleStartGame: () => Promise<void>;
   handleSaveGame: () => Promise<void>;
   handleSaveCampaignGame: (campaign: CampaignView, name: string) => Promise<boolean>;
-  handleLoadManualSave: (saveId: string) => Promise<void>;
+  handleLoadManualSave: (saveId: string, recovery?: "default" | "precombat") => Promise<void>;
   handleDepartParty: (party: SavedParty, scenario: string) => Promise<void>;
   handleRenameParty: (party: SavedParty, name: string) => Promise<void>;
   handleContinueFromMenu: (campaign: CampaignView | null, state: GameState | null) => void;
@@ -537,12 +537,12 @@ export function useSessionRestoration(
   );
 
   const handleLoadManualSave = useCallback(
-    async (saveId: string) => {
+    async (saveId: string, recovery: "default" | "precombat" = "default") => {
       if (frameBusy) return;
       setFrameMutating(true);
       setFrameError(null);
       try {
-        enterCampaignPlay(await loadCampaignManualSave(saveId));
+        enterCampaignPlay(await loadCampaignManualSave(saveId, recovery));
       } catch (err) {
         setFrameError(err instanceof Error ? err.message : "Could not load save");
       } finally {

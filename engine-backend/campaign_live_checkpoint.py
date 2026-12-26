@@ -45,10 +45,24 @@ from adventure.campaign_regions import (
 )
 from adventure.campaign_state import CampaignRecord, PackagePin, RandomState
 from campaign_manual_saves import CombatEvent, Event, IntentEvent
+from combat_rules_version import (
+    COMBAT_RULES_VERSION,
+    DISTRICT_LEGACY_DIGEST_KIND,
+    DISTRICT_MECHANICAL_DIGEST_KIND,
+    REGIONAL_LEGACY_DIGEST_KIND,
+    REGIONAL_MECHANICAL_DIGEST_KIND,
+    combat_rules_fingerprint,
+    mechanical_regional_snapshot,
+)
 
 Hex64 = Annotated[str, Field(pattern=r'^[0-9a-f]{64}$')]
 Nat = Annotated[int, Field(strict=True, ge=0)]
-DigestKind = Literal['district-manual-v1', 'regional-arena-v1']
+DigestKind = Literal[
+    'district-manual-v1',
+    'regional-arena-v1',
+    'district-mechanical-v1',
+    'regional-mechanical-v1',
+]
 ArcId = Literal['borders', 'legacy', 'raven', 'vasan', 'smoking_bay', 'ostrobard', 'dragon_mountain']
 
 
@@ -110,6 +124,7 @@ class LiveCombatCheckpoint(m.Strict):
     digest: Hex64
     digest_kind: DigestKind
     engine_fingerprint: Hex64
+    rules_version: Annotated[int, Field(strict=True, ge=1)] | None = None
     created_at: str = Field(min_length=1)
 
     @model_validator(mode='before')
@@ -124,6 +139,13 @@ class LiveCombatCheckpoint(m.Strict):
     def _integer_schema(cls, value):
         if type(value) is not int:
             raise ValueError('invalid_live_checkpoint_schema_version')
+        return value
+
+    @field_validator('rules_version', mode='before')
+    @classmethod
+    def _integer_rules_version(cls, value):
+        if value is not None and type(value) is not int:
+            raise ValueError('invalid_live_checkpoint_rules_version')
         return value
 
     @field_validator('checkpoint_id', 'parent_checkpoint_id', 'campaign_id', 'party_id')
@@ -146,13 +168,15 @@ class LiveCombatCheckpoint(m.Strict):
             region = validate_regional_snapshot(self.origin_region)
             if region.campaign_id != self.campaign_id or region.revision != origin.revision:
                 raise ValueError('live_checkpoint_origin_region_binding')
+        if self.rules_version is not None and self.engine_fingerprint != combat_rules_fingerprint(self.rules_version):
+            raise ValueError('live_checkpoint_rules_version_mismatch')
         if self.owner == 'district':
-            if self.arc is not None or self.digest_kind != 'district-manual-v1':
+            if self.arc is not None or self.digest_kind not in (DISTRICT_LEGACY_DIGEST_KIND, DISTRICT_MECHANICAL_DIGEST_KIND):
                 raise ValueError('live_checkpoint_district_shape')
             if not origin.revision < self.revision:
                 raise ValueError('live_checkpoint_district_revision')
         else:
-            if self.arc is None or self.digest_kind != 'regional-arena-v1':
+            if self.arc is None or self.digest_kind not in (REGIONAL_LEGACY_DIGEST_KIND, REGIONAL_MECHANICAL_DIGEST_KIND):
                 raise ValueError('live_checkpoint_regional_shape')
             if origin.revision + 1 != self.revision or self.origin_region is None:
                 raise ValueError('live_checkpoint_regional_launch_revision')
@@ -346,31 +370,41 @@ def _regional_combat_digest_for(
     ctx: Any,
     *,
     region: RegionalSnapshot,
+    digest_kind: Literal['regional-arena-v1', 'regional-mechanical-v1'] = REGIONAL_MECHANICAL_DIGEST_KIND,
 ) -> str:
-    """Pure canonical `'regional-arena-v1'` digest over staged or live regional state."""
+    """Pure canonical regional digest over staged or live regional state."""
     if ctx is None or getattr(ctx, 'game', None) is None:
         raise ValueError('live_checkpoint_requires_active_regional_combat')
     validated_region = validate_regional_snapshot(region)
-    arena = deepcopy(ctx.game).to_state().model_dump(mode='python', exclude={'playback_epoch'})
-    arc_combat = {
-        'arc': ctx.arc,
-        'encounter_id': ctx.encounter_id,
-        'title': ctx.title,
-        'can_retreat_bluff': bool(ctx.can_retreat_bluff),
-        'can_withdraw': bool(ctx.can_withdraw),
-        'sunlight_active': bool(ctx.sunlight_active),
-        'coven_ward_active': bool(ctx.coven_ward_active),
-        'mode': ctx.mode,
-        'holmgang_leader_id': ctx.holmgang_leader_id,
-        'arena': arena,
-        'arena_rng': RandomState.capture(ctx.game.rng.getstate()).model_dump(mode='python'),
-    }
-    data = [
-        state.model_dump(mode='python'),
-        RandomState.capture(work_rng.getstate()).model_dump(mode='python'),
-        arc_combat,
-        {'regional_snapshot_v1': validated_region.canonical_json()},
-    ]
+    if digest_kind == REGIONAL_MECHANICAL_DIGEST_KIND:
+        data = [
+            REGIONAL_MECHANICAL_DIGEST_KIND,
+            state.model_dump(mode='python'),
+            RandomState.capture(work_rng.getstate()).model_dump(mode='python'),
+            mechanical_regional_snapshot(ctx),
+            {'regional_snapshot_v1': validated_region.canonical_json()},
+        ]
+    else:
+        arena = deepcopy(ctx.game).to_state().model_dump(mode='python', exclude={'playback_epoch'})
+        arc_combat = {
+            'arc': ctx.arc,
+            'encounter_id': ctx.encounter_id,
+            'title': ctx.title,
+            'can_retreat_bluff': bool(ctx.can_retreat_bluff),
+            'can_withdraw': bool(ctx.can_withdraw),
+            'sunlight_active': bool(ctx.sunlight_active),
+            'coven_ward_active': bool(ctx.coven_ward_active),
+            'mode': ctx.mode,
+            'holmgang_leader_id': ctx.holmgang_leader_id,
+            'arena': arena,
+            'arena_rng': RandomState.capture(ctx.game.rng.getstate()).model_dump(mode='python'),
+        }
+        data = [
+            state.model_dump(mode='python'),
+            RandomState.capture(work_rng.getstate()).model_dump(mode='python'),
+            arc_combat,
+            {'regional_snapshot_v1': validated_region.canonical_json()},
+        ]
     return hashlib.sha256(
         json.dumps(_canonicalize(data), sort_keys=True, separators=(',', ':'),
                    ensure_ascii=False, allow_nan=False).encode('utf-8')
@@ -408,6 +442,8 @@ def build_district_checkpoint_from_work(
         region = validate_regional_snapshot(region)
         if region.campaign_id != record.id or region.revision != record.revision:
             raise ValueError('live_checkpoint_region_binding')
+    current_fp = manual.engine_fingerprint()
+    rules_ver = COMBAT_RULES_VERSION if current_fp == combat_rules_fingerprint() else None
     return LiveCombatCheckpoint(
         checkpoint_id=str(uuid4()),
         parent_checkpoint_id=parent_checkpoint_id,
@@ -423,23 +459,40 @@ def build_district_checkpoint_from_work(
         origin_region=region.with_revision(origin.revision) if region is not None else None,
         events=[event.model_copy(deep=True) for event in event_list],
         rng=RandomState.capture(work.rng.getstate()),
-        digest=manual.digest_for_work(session, work, regional=region, pending_check=None),
-        digest_kind='district-manual-v1',
-        engine_fingerprint=manual.engine_fingerprint(),
+        digest=manual.digest_for_work(
+            session,
+            work,
+            regional=region,
+            pending_check=None,
+            digest_kind=DISTRICT_MECHANICAL_DIGEST_KIND,
+        ),
+        digest_kind=DISTRICT_MECHANICAL_DIGEST_KIND,
+        engine_fingerprint=current_fp,
+        rules_version=rules_ver,
         created_at=datetime.now(timezone.utc).isoformat(),
     )
 
 
-def regional_combat_digest(session, *, region: RegionalSnapshot) -> str:
-    """Canonical `'regional-arena-v1'` digest over campaign state, region and staged arena.
+def regional_combat_digest(
+    session,
+    *,
+    region: RegionalSnapshot,
+    digest_kind: Literal['regional-arena-v1', 'regional-mechanical-v1'] = REGIONAL_MECHANICAL_DIGEST_KIND,
+) -> str:
+    """Canonical regional digest over campaign state, region and staged arena.
 
-    Uses a deep-copied arena (`deepcopy(ctx.game).to_state()`) so taking or
-    verifying a checkpoint never refreshes visibility/discovery on the live game
-    or alters the next roll. `playback_epoch` is excluded because each live
-    resume rotates it after verified replay.
+    Uses a deep-copied arena so taking or verifying a checkpoint never refreshes
+    visibility/discovery on the live game or alters the next roll. `playback_epoch`
+    is excluded because each live resume rotates it after verified replay.
     """
     ctx = getattr(session, '_arc_combat', None)
-    return _regional_combat_digest_for(session.state, session._work.rng, ctx, region=region)
+    return _regional_combat_digest_for(
+        session.state,
+        session._work.rng,
+        ctx,
+        region=region,
+        digest_kind=digest_kind,
+    )
 
 
 def build_district_checkpoint(session, *, parent_checkpoint_id: str | None = None) -> LiveCombatCheckpoint:
@@ -584,6 +637,11 @@ def restore_district_live_checkpoint(
     replayed_record = replayed.saved_record()
     replayed_region = replayed.saved_region()
     replayed_region_sha = canonical_sha256(replayed_region) if replayed_region is not None else None
+    expected_digest_kind = (
+        DISTRICT_MECHANICAL_DIGEST_KIND
+        if checkpoint.digest_kind == DISTRICT_MECHANICAL_DIGEST_KIND
+        else 'legacy-view-v1'
+    )
     if (
         replayed.state.mode != 'combat'
         or replayed._work.game is None
@@ -593,7 +651,7 @@ def restore_district_live_checkpoint(
         or replayed_region != region
         or replayed_region_sha != checkpoint.region_sha256
         or RandomState.capture(replayed._work.rng.getstate()) != checkpoint.rng
-        or manual.digest(replayed, regional=region) != checkpoint.digest
+        or manual.digest(replayed, regional=region, digest_kind=expected_digest_kind) != checkpoint.digest
     ):
         raise RecordUnavailable(
             'Live combat replay state did not match the saved checkpoint. '
@@ -683,6 +741,8 @@ def build_staged_regional_checkpoint(
     ):
         raise ValueError('live_checkpoint_region_binding')
     validated_origin_region = validate_regional_snapshot(origin_region)
+    current_fp = manual.engine_fingerprint()
+    rules_ver = COMBAT_RULES_VERSION if current_fp == combat_rules_fingerprint() else None
     return LiveCombatCheckpoint(
         checkpoint_id=str(uuid4()),
         parent_checkpoint_id=parent_checkpoint_id,
@@ -699,9 +759,16 @@ def build_staged_regional_checkpoint(
         origin_region=validated_origin_region.model_copy(deep=True),
         events=[event.model_copy(deep=True) for event in events],
         rng=RandomState.capture(ctx.game.rng.getstate()),
-        digest=_regional_combat_digest_for(work_state, work_rng, ctx, region=validated_region),
-        digest_kind='regional-arena-v1',
-        engine_fingerprint=manual.engine_fingerprint(),
+        digest=_regional_combat_digest_for(
+            work_state,
+            work_rng,
+            ctx,
+            region=validated_region,
+            digest_kind=REGIONAL_MECHANICAL_DIGEST_KIND,
+        ),
+        digest_kind=REGIONAL_MECHANICAL_DIGEST_KIND,
+        engine_fingerprint=current_fp,
+        rules_version=rules_ver,
         created_at=datetime.now(timezone.utc).isoformat(),
     )
 
@@ -745,6 +812,8 @@ def build_regional_checkpoint(
                 or region.active_arc != ctx.arc):
             raise ValueError('live_checkpoint_region_binding')
         validated_origin_region = validate_regional_snapshot(origin_region)
+        current_fp = manual.engine_fingerprint()
+        rules_ver = COMBAT_RULES_VERSION if current_fp == combat_rules_fingerprint() else None
         return LiveCombatCheckpoint(
             checkpoint_id=str(uuid4()),
             parent_checkpoint_id=parent_checkpoint_id,
@@ -761,9 +830,14 @@ def build_regional_checkpoint(
             origin_region=validated_origin_region.model_copy(deep=True),
             events=[event.model_copy(deep=True) for event in events],
             rng=RandomState.capture(ctx.game.rng.getstate()),
-            digest=regional_combat_digest(session, region=region),
-            digest_kind='regional-arena-v1',
-            engine_fingerprint=manual.engine_fingerprint(),
+            digest=regional_combat_digest(
+                session,
+                region=region,
+                digest_kind=REGIONAL_MECHANICAL_DIGEST_KIND,
+            ),
+            digest_kind=REGIONAL_MECHANICAL_DIGEST_KIND,
+            engine_fingerprint=current_fp,
+            rules_version=rules_ver,
             created_at=datetime.now(timezone.utc).isoformat(),
         )
 

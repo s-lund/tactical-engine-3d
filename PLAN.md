@@ -1,5 +1,37 @@
 # Tactical game and engine roadmap
 
+- [x] **B6 · Saves That Survive an Update (`engine-backend/combat_rules_version.py`, 26 December 2026)** —
+  Replaced `campaign_manual_saves.engine_fingerprint()`'s full-source `*.py` file hash with a
+  compiled, hand-bumped combat rules version (`COMBAT_RULES_VERSION = 1` →
+  `combat_rules_fingerprint(COMBAT_RULES_VERSION)`) that works in bytecode-only (`.pyc`) builds
+  and lets mid-fight manual saves, pending-decision saves, and live combat checkpoints survive
+  UI, prose, art, Godot, packaging, and other non-rules updates without changing `PRAGMA
+  user_version = 2` or `CURRENT_SCHEMA = 13`. Introduced mechanical-only replay digests
+  (`district-mechanical-v1`, `regional-mechanical-v1`) covering unseen enemies, full initiative,
+  queued playback/decisions, `_decision_data`, `_tactical_resume`, and measured areas while
+  excluding cosmetic copy, action labels/icons, `combat_log`, `ArcCombatContext.title`, and
+  `playback_epoch` (keeping backward-compatible read/verify for legacy `legacy-view-v1` /
+  `district-manual-v1` / `regional-arena-v1` rows and byte-identical preservation of historical
+  fixtures). Surfaced upfront `can_load`, `can_load_precombat`, `rules_version`, and
+  `unavailable_reason` on `GET /campaign-saves` and added optional `{"recovery": "precombat"}`
+  on `POST /campaign-saves/{save_id}/load` (default `{}` still refuses superseded event-bearing
+  saves with HTTP 400 and preserves bytes) across both Browser (`CampaignManualSaves.tsx`,
+  `lib/generated-api.ts`) and Godot (`game-godot/scripts/menus.gd`, `tests/same_campaign.*`).
+  Added 5 frozen `combat_rules_v1` fixtures (`tests/fixtures/combat_rules_v1/`) and wired
+  `scripts/check_combat_rules_replay.py` into `scripts/verify.py` (`contracts` scope). Verified
+  locally via `7/7` B6 tests (`tests/test_b6_save_update_survival.py`, including zero-`.py` `.pyc`
+  subprocess, cosmetic-update fresh subprocess, rules-bump fallback, legacy pre-B6 fallback +
+  resave, and unbumped-drift fail-closed), `313/313` targeted save/checkpoint/restart/targeting
+  tests, full `scripts/verify.py` (`7,687` backend tests passed across `443` files with 1
+  unrelated failure in untracked `test_campaign_l1_to_l12_continuity_replay.py`; all static,
+  `Combat rules replay fixtures`, `17/17` freezes, `2,064/2,064` image decodes, invariants, and
+  frontend TS/lint/assertion scopes passed), Godot-vs-browser saves parity (`same_campaign.mjs`,
+  `164/164` saves comparisons identical), and isolated live visual playtesting in both Godot
+  4.7.2 (`menus.tscn --old`, real Vulkan window) and Playwright Chromium (`:3098`/`:8098`, `8/8`
+  PNGs/JPGs inspected via `read_file`, `0` console/page/HTTP errors, `0` horizontal overflow).
+  [Contract](docs/live-combat-checkpoints.md) ·
+  [Learnings](learnings/2026-12-26-b6-save-update-survival.md).
+
 - [x] **Tactical Enemy AI Overhaul (`engine-backend/ai_tactical.py`, 26 December 2026)** —
   Added a standalone archetype-driven deterministic planner (`melee_brute`, `skirmisher`,
   `ranged_kiter`, `spellcaster`, `boss_flyer`) in `engine-backend/ai_tactical.py` alongside
