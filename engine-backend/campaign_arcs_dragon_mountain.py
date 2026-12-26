@@ -1266,9 +1266,6 @@ class DragonMountainArcAdapter:
                 note = dmsess.long_rest()
                 rest_recovery = "long"
                 update_last_rest_round = True
-                for hid, u in res.party_units.items():
-                    if not u.dead and u.hp == 0:
-                        hero_updates[hid] = ArcHeroDelta(hp=u.hp_max)
             elif method == "buy_supply":
                 note = dmsess.buy_supply(str(params["item_id"]))
             elif method == "arm_fire_resistance":

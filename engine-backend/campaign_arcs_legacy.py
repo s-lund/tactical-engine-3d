@@ -932,6 +932,10 @@ class LegacyArcAdapter:
             lsess.state.location = resources.location
 
         gp_before = lsess.state.gold_gp
+        heroes_before = {
+            lhero.id: (lhero.hp, lhero.hp_max, lhero.hp_max_reduction, lhero.dead)
+            for lhero in lsess.state.heroes
+        }
         try:
             res = getattr(lsess, validated.canonical_method)(**validated.params)
         except ValueError as exc:
@@ -941,16 +945,21 @@ class LegacyArcAdapter:
                 method=request.method,
             ) from exc
 
-        hero_updates = {
-            lhero.id: ArcHeroDelta(
-                hp=lhero.hp,
-                hp_max=lhero.hp_max,
-                hp_max_reduction=lhero.hp_max_reduction,
-                dead=lhero.dead,
-            )
-            for lhero in lsess.state.heroes
-            if lhero.id in resources.party_units and lhero.id in resources.party_records
-        }
+        hero_updates: dict[str, ArcHeroDelta] = {}
+        for lhero in lsess.state.heroes:
+            if lhero.id not in resources.party_units or lhero.id not in resources.party_records:
+                continue
+            prev = heroes_before.get(lhero.id)
+            after = (lhero.hp, lhero.hp_max, lhero.hp_max_reduction, lhero.dead)
+            if prev != after:
+                hero_updates[lhero.id] = ArcHeroDelta(
+                    hp=lhero.hp if prev is None or lhero.hp != prev[0] else None,
+                    hp_max=lhero.hp_max if prev is None or lhero.hp_max != prev[1] else None,
+                    hp_max_reduction=(
+                        lhero.hp_max_reduction if prev is None or lhero.hp_max_reduction != prev[2] else None
+                    ),
+                    dead=lhero.dead if prev is None or lhero.dead != prev[3] else None,
+                )
 
         rest_recovery: ArcRestRecoveryKind = "none"
         update_last_rest_round = False

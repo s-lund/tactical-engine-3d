@@ -1049,6 +1049,42 @@ def _shared_resources_from_state(
     )
 
 
+def _restore_conscious_state(unit: Unit) -> None:
+    """Clear zero-HP dying/Unconscious conditions and stand up outside combat.
+
+    SRD 5.2 Playing the Game -> Dropping to 0 Hit Points (pp. 17-18) and
+    Rules Glossary -> Unconscious (p. 191), Prone (p. 186), rules/SRD_CC_v5.2.pdf;
+    exploration standing boundary per learnings/2026-09-30-prone-after-recovery.md.
+    """
+    if unit.hp <= 0 or unit.dead:
+        return
+    from srd.dying import recover_consciousness
+
+    recover_consciousness(unit)
+    stand_outside_combat(unit)
+
+
+def _stabilize_downed_party_on_victory(state, rng: random.Random) -> None:
+    """Stabilize surviving 0-HP heroes once a regional battle is won.
+
+    SRD 5.2 Playing the Game -> Dropping to 0 Hit Points -> Falling Unconscious &
+    Stabilizing a Character (pp. 17-18, rules/SRD_CC_v5.2.pdf): a fallen hero stays
+    at 0 HP and Unconscious after combat, and a Stable creature stops making Death
+    Saving Throws and regains 1 Hit Point after 1d4 hours. Because regional arcs
+    disallow ordinary exploration healing intents and have no out-of-combat Medicine
+    action, conscious victors stabilize surviving 0-HP allies on the field so later
+    travel or camp time cannot silently kill them via unassisted death saves.
+    """
+    from srd.dice import Dice
+    from srd.dying import stabilize
+
+    dice = Dice(rng)
+    for hid in sorted(state.party.units):
+        unit = state.party.units[hid]
+        if not unit.dead and unit.hp <= 0 and not unit.stable:
+            stabilize(unit, dice)
+
+
 def _apply_resource_delta(
     session,
     work,
@@ -1079,20 +1115,40 @@ def _apply_resource_delta(
         _award_party_xp_to_state(st, delta.xp_delta)
     if delta.gold_gp_delta != 0 or delta.sync_gold:
         _sync_gold_to_state(st, st.party.currency_gp + delta.gold_gp_delta)
+    # SRD 5.2 Rules Glossary -> Short Rest (p. 187) & Long Rest (p. 185),
+    # rules/SRD_CC_v5.2.pdf: "To start a Short/Long Rest, you must have at least
+    # 1 Hit Point." Snapshot eligible participants BEFORE elapsed time ticks
+    # natural 1d4-hour stable recovery, matching district_services.rest().
+    rest_participants = (
+        {hid for hid, u in st.party.units.items() if u.hp > 0 and not u.dead}
+        if delta.rest_recovery in {"short", "long"}
+        else set()
+    )
+    # Regroup recovery (defeat/concede/retreat) applies BEFORE any withdrawal
+    # elapse (e.g. Raven Hydra Cave 1-round retreat) so regrouped heroes clear
+    # zero-HP conditions before time advances and cannot roll bogus death saves.
     if delta.recover_all_downed_to_1hp:
         for hid, u in st.party.units.items():
             if u.dead or u.hp <= 0:
                 u.dead = False
+                u.death_round = None
+                u.death_cause = "unknown"
+                st.native_corpse_stamps.pop(hid, None)
+                if u.hp_max <= 0:
+                    if u.hp_max_reduction > 0:
+                        u.hp_max_reduction = max(0, u.hp_max_reduction - 1)
+                    u.hp_max = 1
+                    st.party.records[hid].hp_max = u.hp_max
+                    st.party.records[hid].hp_max_reduction = u.hp_max_reduction
                 u.hp = max(1, min(u.hp_max, 1))
                 st.party.records[hid].hp = u.hp
-                if hasattr(u, "death_save_failures"):
-                    u.death_save_failures = 0
-                if hasattr(u, "death_save_successes"):
-                    u.death_save_successes = 0
+                _restore_conscious_state(u)
             if hasattr(st, "native_corpse_stamps") and not u.dead:
                 st.native_corpse_stamps.pop(hid, None)
     if delta.elapsed_rounds_delta > 0:
         services.elapse(st, delta.elapsed_rounds_delta, work.rng, program=session.program, work=work, advance_k3=False)
+        for u in st.party.units.values():
+            stand_outside_combat(u)
     for hid, hdelta in delta.hero_updates.items():
         if hid in st.party.units and hid in st.party.records:
             u = st.party.units[hid]
@@ -1108,11 +1164,17 @@ def _apply_resource_delta(
                 r.hp_max_reduction = hdelta.hp_max_reduction
             if hdelta.dead is not None:
                 u.dead = hdelta.dead
+                if not u.dead:
+                    u.death_round = None
+                    u.death_cause = "unknown"
+                    st.native_corpse_stamps.pop(hid, None)
+            if u.hp > 0 and not u.dead:
+                _restore_conscious_state(u)
     if delta.rest_recovery == "long":
         from adventure.resources import recover
 
         for hid, u in st.party.units.items():
-            if u.hp > 0 and not u.dead:
+            if hid in rest_participants and u.hp > 0 and not u.dead:
                 recover(u, u.model_copy(deep=True))
                 st.party.records[hid].hp, st.party.records[hid].hp_max = u.hp, u.hp_max
                 st.party.records[hid].hp_max_reduction = u.hp_max_reduction
@@ -1121,17 +1183,9 @@ def _apply_resource_delta(
     elif delta.rest_recovery == "short":
         from adventure.resources import recover_short_rest
 
-        for u in st.party.units.values():
-            if u.hp > 0 and not u.dead:
-                recover_short_rest(u)
-    if delta.recover_all_downed_to_1hp:
         for hid, u in st.party.units.items():
-            if u.dead or u.hp <= 0:
-                u.dead = False
-                u.hp = max(1, min(u.hp_max, 1))
-                st.party.records[hid].hp = u.hp
-            if hasattr(st, "native_corpse_stamps") and not u.dead:
-                st.native_corpse_stamps.pop(hid, None)
+            if hid in rest_participants and u.hp > 0 and not u.dead:
+                recover_short_rest(u)
     if delta.k1_factions is not None:
         st.k1_factions = delta.k1_factions.model_copy(deep=True)
     if delta.k3_travel is not None:
@@ -1562,6 +1616,8 @@ def _apply_combat_settlement_via_adapter(
     st = work.state
     adapter = REGIONAL_ARC_REGISTRY.get(ctx.arc)
     _reconcile_arena_party_to_state(st, ctx.game, stored)
+    if won:
+        _stabilize_downed_party_on_victory(st, work.rng)
     snap = _slice_snapshot_from_stored(stored, ctx.arc)
     resources = _shared_resources_from_state(session, st, rng=work.rng)
     result_input = _combat_result_input_from_ctx(ctx, won=won)

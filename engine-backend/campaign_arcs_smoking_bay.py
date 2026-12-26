@@ -2221,9 +2221,6 @@ class SmokingBayArcAdapter:
                 note = sbsess.long_rest()
                 rest_recovery = "long"
                 update_last_rest_round = True
-                for hid, u in res.party_units.items():
-                    if not u.dead and u.hp == 0:
-                        hero_updates[hid] = ArcHeroDelta(hp=u.hp_max)
             elif method == "wait_for_full_moon":
                 note = sbsess.wait_for_full_moon()
             elif method == "activate_water_breathing":

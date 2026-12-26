@@ -456,6 +456,10 @@ def take_rest(state: LegacySlice1State, kind: Literal["short", "long"]) -> Legac
         nxt.clock_rounds += 600  # 1 hour
         nxt.shutter_cooldowns.clear()
         for h in _living_heroes(nxt):
+            # SRD 5.2 Rules Glossary -> Short Rest (p. 187), rules/SRD_CC_v5.2.pdf:
+            # To start a Short Rest, you must have at least 1 Hit Point.
+            if h.hp <= 0:
+                continue
             # Recover up to half missing HP (bounded by reduced hp_max — Short Rest NEVER clears hp_max_reduction!)
             missing = max(0, h.hp_max - h.hp)
             h.hp = min(h.hp_max, h.hp + (missing + 1) // 2)
@@ -472,7 +476,10 @@ def take_rest(state: LegacySlice1State, kind: Literal["short", "long"]) -> Legac
     nxt.shutter_cooldowns.clear()
     restored_total = 0
     for h in _living_heroes(nxt):
-        # SRD 5.2 Rules Glossary -> Long Rest: reduced Hit Point maximum returns to normal!
+        # SRD 5.2 Rules Glossary -> Long Rest (p. 185), rules/SRD_CC_v5.2.pdf:
+        # To start a Long Rest, you must have at least 1 Hit Point; reduced Hit Point maximum returns to normal.
+        if h.hp <= 0:
+            continue
         if h.hp_max_reduction > 0:
             h.hp_max += h.hp_max_reduction
             restored_total += h.hp_max_reduction
