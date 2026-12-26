@@ -1014,7 +1014,8 @@ class _DistrictSessionBase:
 
         def mutate(work):
             self._exploring(work.state)
-            lighting = self.locations[work.state.location].lighting
+            in_region = bool(hasattr(self, "active_regional_arc") and self.active_regional_arc() != "none")
+            lighting = "bright" if in_region else self.locations[work.state.location].lighting
             outcome = healing.heal(work.state, lighting, hero, ability, target, work.rng, program=self.program, work=work,
                                     slot_level=slot_level)
             work.notes = [outcome.line]

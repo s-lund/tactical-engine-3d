@@ -108,13 +108,13 @@ assets:
     intention: challenge
     emotion: guarded
     direction: Clear, composed voice carrying cleanly across the quiet cove.
-  text: Hold your oars outside the kelp line. Men who trespass here grow very fond of my dryads' company, and women wake adrift past the reefs remembering nothing of my trees. If you seek passage to that stubborn hermit on 1309 instead of poaching my shore, state your business plainly.
+  text: Hold your oars outside the kelp line. Men who trespass here grow very fond of my dryads' company, and women wake adrift past the reefs remembering nothing of my trees. If you seek passage to that stubborn hermit by The Mountain That Fell instead of poaching my shore, state your business plainly.
   context: Naomi greeting visitors approaching 1307.
   source: Blackmarsh 1307 (RTF L310-311).
   review:
     status: approved
     record: docs/writing/blackmarsh-dragon-mountain.md
-    digest: c3faee0365dcc0cc9fb59989a5a2282ae09aef960136fb01c5d9c22b7a857b09
+    digest: f9f1ed0fe2a2a22cd4c426c471aec98bf34b562c2813a9a95ac08d58d0af5760
 - id: bmdm2.dlg.cee_three_riddle_refute
   kind: dialogue
   speaker: actor.bmdm.cee_three
@@ -146,10 +146,10 @@ assets:
 - id: bmdm2.ending.arc_complete
   kind: narration
   speaker: narrator
-  text: Your expedition returns from the Dragonbone ridges and the smoking crags of 1309 with verified records of Scytheback's lair, the Raven alliance, Naomi's cove, and the Wizard's ward over The Mountain That Fell. Blackmarsh's oldest powers endure on their own terms—now measured, charted, and answered with discipline rather than blind ruin.
+  text: Your expedition returns from the Dragonbone ridges and the smoking crags of Smoking Bay with verified records of Scytheback's lair, the Raven alliance, Naomi's cove, and the Wizard's ward over The Mountain That Fell. Blackmarsh's oldest powers endure on their own terms—now measured, charted, and answered with discipline rather than blind ruin.
   context: Full Dragon Alliances and the Mountain arc closing summary.
   source: Blackmarsh 2105, 1902, 1307, 1309 & BM24_RECONCILIATION.md.
   review:
     status: approved
     record: docs/writing/blackmarsh-dragon-mountain.md
-    digest: c80acbab7ed42b6453f28ccafafa3db323140488aba211616fc98bae985e6d0f
+    digest: 8c544f08d2a2e8efbcd9b772789ed36bd02bf32838c62e8c4b033936381c368d

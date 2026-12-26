@@ -115,24 +115,24 @@ LEGACY_SCENES: dict[str, str] = {
 }
 
 LEGACY_PORTRAITS: dict[str, tuple[str, str, str]] = {
-    "mara": ("Mara Venn", "Temple of Thor (0913)", "/assets/blackmarsh/mara.png"),
-    "ilvaren": ("Warden Ilvaren Sael", "Castle Blackmarsh Gate (0913)", "/assets/blackmarsh/undercastle/ilvaren.png"),
-    "maren": ("Elder Maren Vael", "Atacyl's Surviving Coven (1214)", "/assets/sprites/portraits/coven_warlock/coven_warlock_portrait.png"),
-    "wraith": ("Conclave Wraith", "0918 Undead Garrison", "/assets/sprites/portraits/wraith/wraith_portrait.png"),
-    "darkheart": ("Sir Autse Darkheart", "0918 Wraith Commander (CR 8)", "/assets/sprites/portraits/darkheart_wraith/darkheart_wraith_portrait.png"),
+    "mara": ("Mara Venn", "Temple of Thor", "/assets/blackmarsh/mara.png"),
+    "ilvaren": ("Warden Ilvaren Sael", "Castle Blackmarsh Gate", "/assets/blackmarsh/undercastle/ilvaren.png"),
+    "maren": ("Elder Maren Vael", "Atacyl's Surviving Coven", "/assets/sprites/portraits/coven_warlock/coven_warlock_portrait.png"),
+    "wraith": ("Conclave Wraith", "Conclave Undead Garrison", "/assets/sprites/portraits/wraith/wraith_portrait.png"),
+    "darkheart": ("Sir Autse Darkheart", "Conclave Wraith Commander", "/assets/sprites/portraits/darkheart_wraith/darkheart_wraith_portrait.png"),
 }
 
 LEGACY_LOCATION_NAMES: dict[str, str] = {
     "loc.bm.temple": "Temple of Thor (Castle Blackmarsh)",
     "loc.bmu.gate": "Castle Blackmarsh Gate",
     "loc.bm.inn": "The Scholar's Inn (Castle Blackmarsh)",
-    "loc.bml.bluff_overlook": "0918 — Bluff Overlook (Sunlit Retreat)",
-    "loc.bml.gatehouse": "0918 — Conclave Gatehouse",
-    "loc.bml.scriptorium": "0918 — Ruined Scriptorium",
-    "loc.bml.barracks": "0918 — Vaulted Barracks",
-    "loc.bml.sanctum": "0918 — Darkheart's War-Sanctum",
-    "loc.bml.coven_landing": "1214 — Marsh Island Jetty",
-    "loc.bml.coven_shrine": "1214 — Coven Reed-Sanctuary",
+    "loc.bml.bluff_overlook": "Bluff Overlook (Sunlit Retreat)",
+    "loc.bml.gatehouse": "Conclave Gatehouse",
+    "loc.bml.scriptorium": "Ruined Scriptorium",
+    "loc.bml.barracks": "Vaulted Barracks",
+    "loc.bml.sanctum": "Darkheart's War-Sanctum",
+    "loc.bml.coven_landing": "Marsh Island Jetty",
+    "loc.bml.coven_shrine": "Coven Reed-Sanctuary",
 }
 
 _PORTRAIT_KEYS_BY_LOC: dict[str, list[str]] = {
@@ -461,7 +461,8 @@ def _action_dict(
 def _build_legacy_view_dict(lsess: LegacySlice1Session, messages: list[str]) -> dict[str, Any]:
     ls = lsess.state
     loc_id = ls.location
-    hero_ids = [h.id for h in ls.heroes if h.is_living()]
+    living = [h for h in ls.heroes if h.is_living()]
+    hero_ids = [h.id for h in living]
     lead_hero = hero_ids[0] if hero_ids else ls.heroes[0].id
 
     shutters: list[dict[str, Any]] = []
@@ -532,12 +533,27 @@ def _build_legacy_view_dict(lsess: LegacySlice1Session, messages: list[str]) -> 
     actions: list[dict[str, Any]] = []
     if loc_id == "loc.bm.temple":
         if ls.quest_conclave == "unavailable":
-            actions.append(_action_dict(id="l1:offer", label="Speak with Mara Venn about 0918 Darkheart's Conclave", arc="legacy", method="offer_commission", variant="primary"))
+            actions.append(_action_dict(id="l1:offer", label="Speak with Mara Venn about Darkheart's Conclave", arc="legacy", method="offer_commission", variant="primary"))
         elif ls.quest_conclave == "offered":
-            actions.append(_action_dict(id="l1:accept", label="Accept Mara Venn's 0918 & 1214 Commission", arc="legacy", method="accept_commission", variant="primary"))
+            actions.append(_action_dict(id="l1:accept", label="Accept Mara Venn's Bluff Conclave & Marsh Coven Commission", arc="legacy", method="accept_commission", variant="primary"))
         elif ls.quest_conclave == "active" and "encounter.bml.darkheart" in ls.resolved_encounters:
-            actions.append(_action_dict(id="l1:settle_full", label="Settle Full 0918 Commission with Mara Venn (+4,000 XP, 500 gp)", arc="legacy", method="settle_commission", params={"mode": "full"}, variant="primary"))
-        elif ls.quest_conclave == "active" and ("encounter.bml.gatehouse" in ls.resolved_encounters or "loc.bml.bluff_overlook" in ls.observations):
+            actions.append(_action_dict(id="l1:settle_full", label="Settle Conclave Commission with Mara Venn (+4,000 XP, 450 gp)", arc="legacy", method="settle_commission", params={"mode": "full"}, variant="primary"))
+        elif (
+            ls.quest_conclave == "active"
+            and "observation.bml.bluff_overlook" in ls.observations
+            and (
+                bool(
+                    ls.observations
+                    & {
+                        "observation.bml.gatehouse",
+                        "observation.bml.scriptorium",
+                        "observation.bml.barracks",
+                        "observation.bml.sanctum",
+                    }
+                )
+                or ls.fact_coven_intel
+            )
+        ):
             actions.append(_action_dict(id="l1:settle_partial", label="File Partial Reconnaissance Report with Mara Venn", arc="legacy", method="settle_commission", params={"mode": "partial"}))
         for row in restoration_needed:
             actions.append(
@@ -562,7 +578,7 @@ def _build_legacy_view_dict(lsess: LegacySlice1Session, messages: list[str]) -> 
                 _action_dict(
                     id=f"l1:scroll:{srow['spell_id']}",
                     label=f"Buy Spell Scroll ({srow['label']}) — {srow['price_gp']} gp ({srow['stock']} left)",
-                    detail=(f"Legal casters: {', '.join(srow['eligible_heroes'])}" if srow["eligible_heroes"] else "No party member has this spell on their SRD 5.2 class list (scroll cannot be cast by this roster)."),
+                    detail=(f"Eligible casters: {', '.join(srow['eligible_heroes'])}" if srow["eligible_heroes"] else "No party member can cast this spell from a scroll."),
                     arc="legacy",
                     method="buy_temple_counter_scroll",
                     params={"spell_id": srow["spell_id"], "buyer_hero_id": buyer_id},
@@ -586,20 +602,28 @@ def _build_legacy_view_dict(lsess: LegacySlice1Session, messages: list[str]) -> 
             )
         )
     if loc_id == "loc.bmu.gate":
-        if "item.bml.conclave_ledger" in ls.collected_items and ls.quest_ledger != "delivered":
+        if (
+            "item.bml.conclave_ledger" in ls.collected_items
+            and ls.quest_ledger != "delivered"
+            and any("item.bml.conclave_ledger" in h.carried_items for h in living)
+        ):
             actions.append(_action_dict(id="l1:deliver_ledger", label="Deliver Bright Empire Ledger to Warden Ilvaren (+1,200 XP)", arc="legacy", method="deliver_document", params={"item_id": "item.bml.conclave_ledger"}, variant="primary"))
-        if "item.bml.darkheart_orders" in ls.collected_items and ls.quest_orders != "delivered":
+        if (
+            "item.bml.darkheart_orders" in ls.collected_items
+            and ls.quest_orders != "delivered"
+            and any("item.bml.darkheart_orders" in h.carried_items for h in living)
+        ):
             actions.append(_action_dict(id="l1:deliver_orders", label="Deliver Darkheart's War-Orders & Refute Rumor 13 (+1,600 XP)", arc="legacy", method="deliver_document", params={"item_id": "item.bml.darkheart_orders"}, variant="primary"))
 
     if loc_id == "loc.bml.bluff_overlook":
-        if loc_id not in ls.observations:
+        if "observation.bml.bluff_overlook" not in ls.observations:
             actions.append(_action_dict(id="l1:observe", label="Scout the Conclave Bluff & Sun-Shutter Rooflines", arc="legacy", method="observe_location", variant="primary"))
         actions.append(_action_dict(id="l1:bluff_short_rest", label="Sunlit Short Rest at Bluff Overlook (Resets Sun-Shutter Cooldowns)", arc="legacy", method="take_rest", params={"kind": "short"}, category="rest", variant="primary"))
 
     if loc_id == "loc.bml.coven_shrine":
         if ls.quest_coven not in {"allied", "hostile_resolved"}:
             actions.append(_action_dict(id="l1:parley", label="Parley with Elder Maren Vael — Coven Pact & Marsh-Ward Charm (+2,000 XP)", arc="legacy", method="coven_parley_pact", variant="primary"))
-            actions.append(_action_dict(id="l1:combat_coven", label="Confront the Surviving Coven (Live 3D Battle · 2,000 XP)", arc="legacy", method="start_tactical_combat", params={"encounter_id": "encounter.bml.coven_shrine"}, variant="combat"))
+            actions.append(_action_dict(id="l1:combat_coven", label="Confront the Surviving Coven (2,000 XP)", arc="legacy", method="start_tactical_combat", params={"encounter_id": "encounter.bml.coven_shrine"}, variant="combat"))
         elif ls.quest_coven == "allied":
             for row in restoration_needed:
                 actions.append(
@@ -640,7 +664,12 @@ def _build_legacy_view_dict(lsess: LegacySlice1Session, messages: list[str]) -> 
 
     for eid, (eloc, bkey, _) in ENCOUNTER_SPECS.items():
         if eloc == loc_id and eid != "encounter.bml.coven_shrine" and eid not in ls.resolved_encounters:
-            if ls.fact_coven_ward_boon and not ls.fact_coven_ward_consumed and ls.active_ward_encounter is None:
+            if (
+                eid in {"encounter.bml.scriptorium", "encounter.bml.barracks", "encounter.bml.darkheart"}
+                and ls.fact_coven_ward_boon
+                and not ls.fact_coven_ward_consumed
+                and ls.active_ward_encounter is None
+            ):
                 actions.append(
                     _action_dict(
                         id=f"l1:ward:{eid}",
@@ -655,8 +684,8 @@ def _build_legacy_view_dict(lsess: LegacySlice1Session, messages: list[str]) -> 
             actions.append(
                 _action_dict(
                     id=f"l1:combat:{eid}",
-                    label=f"Engage {bkey.replace('_', ' ').title()} (Live 3D Tactical Battle)",
-                    detail="Full SRD 5.2 Life Drain & Sunlight Sensitivity rules apply — no creature downscaling.",
+                    label=f"Engage {bkey.replace('_', ' ').title()}",
+                    detail="Life Drain reduces maximum Hit Points; open roof shutters or bring sunlight to weaken the undead.",
                     arc="legacy",
                     method="start_tactical_combat",
                     params={"encounter_id": eid},
@@ -975,7 +1004,7 @@ class LegacyArcAdapter:
                 id="blackmarsh_legacy_slice1",
                 arc="legacy",
                 slice="slice1",
-                title="Atacyl's Legacy (0918 Conclave & 1214 Coven)",
+                title="Atacyl's Legacy — Darkheart's Conclave & Marsh Coven",
                 subtitle="Sun-Shutter Tactics, Undead Garrison, Coven Pact & Rumor 13",
                 level_band=[5, 8],
                 map_url=LEGACY_MAP_URL,
@@ -997,8 +1026,8 @@ class LegacyArcAdapter:
                     hub_hooks.append(
                         ArcProjectedAction(
                             id="hub:legacy:offer",
-                            label="Mara Venn — Atacyl's Legacy (0918 Conclave Commission, L5–8)",
-                            detail="Optional L5+ fork: investigate Sir Autse Darkheart's bluff conclave and 1214 Coven.",
+                            label="Mara Venn — Atacyl's Legacy (Bluff Conclave Commission, Levels 5–8)",
+                            detail="Investigate Sir Autse Darkheart's bluff conclave and the marsh island coven.",
                             arc="legacy",
                             method="offer_commission",
                             params={"_hub_hook": True},
@@ -1009,7 +1038,7 @@ class LegacyArcAdapter:
                     hub_hooks.append(
                         ArcProjectedAction(
                             id="hub:legacy:accept",
-                            label="Mara Venn — Accept 0918 Conclave & 1214 Coven Commission",
+                            label="Mara Venn — Accept Bluff Conclave & Marsh Coven Commission",
                             arc="legacy",
                             method="accept_commission",
                             params={"_hub_hook": True},
@@ -1020,7 +1049,7 @@ class LegacyArcAdapter:
                     hub_hooks.append(
                         ArcProjectedAction(
                             id="hub:legacy:open",
-                            label="Open Atacyl's Legacy (0918 / 1214 & Temple Counter-Undead Services)",
+                            label="Open Atacyl's Legacy (Bluff Conclave, Marsh Coven & Temple Services)",
                             arc="hub",
                             method="enter_legacy",
                             variant="primary",
@@ -1061,7 +1090,7 @@ class LegacyArcAdapter:
                     hub_hooks.append(
                         ArcProjectedAction(
                             id="hub:legacy:gate_enter",
-                            label="Atacyl's Legacy (0918 Conclave & 1214 Coven, Optional L5–8)",
+                            label="Atacyl's Legacy (Bluff Conclave & Marsh Coven, Levels 5–8)",
                             arc="hub",
                             method="enter_legacy",
                         )
@@ -1242,16 +1271,29 @@ class LegacyArcAdapter:
                 arc="legacy",
                 method="retreat",
             )
-        try:
-            res = lsess.retreat_to_bluff_overlook()
-        except ValueError as exc:
-            raise ArcTransitionRejectedError(
-                str(exc),
-                arc="legacy",
-                method="retreat",
-            ) from exc
+        if result.can_retreat_bluff:
+            try:
+                res = lsess.retreat_to_bluff_overlook()
+            except ValueError as exc:
+                raise ArcTransitionRejectedError(
+                    str(exc),
+                    arc="legacy",
+                    method="retreat",
+                ) from exc
+            messages = [row["text"] for row in lsess.resolve_texts(res.text_ids)]
+            clock_delta = max(0, int(res.clock_delta))
+            recover_downed = False
+        else:
+            lsess.state.location = "loc.bml.coven_landing"
+            lsess.state.clock_rounds += 10
+            lsess.state.active_ward_encounter = None
+            clock_delta = 10
+            recover_downed = True
+            messages = [
+                f"Withdrew from {result.title} and regrouped at the Coven Landing.",
+                lsess.current_description(),
+            ]
 
-        messages = [row["text"] for row in lsess.resolve_texts(res.text_ids)]
         staged = ArcSliceSnapshot(
             arc="legacy",
             slice="slice1",
@@ -1263,7 +1305,8 @@ class LegacyArcAdapter:
             outcome_kind="retreat",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
-                elapsed_rounds_delta=max(0, int(res.clock_delta)),
+                elapsed_rounds_delta=clock_delta,
+                recover_all_downed_to_1hp=recover_downed,
             ),
             messages=list(messages),
         )

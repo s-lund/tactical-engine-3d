@@ -15,6 +15,8 @@ from uuid import uuid4
 
 from adventure.campaign_regions import (
     RegionalSnapshot,
+    active_regional_location as _active_regional_location,
+    sync_active_region_from_state,
     validate_legacy_sidecar_consistency,
     validate_regional_snapshot,
 )
@@ -390,6 +392,38 @@ class CampaignSession(DistrictSession):
         finally:
             self._allow_active_arc_ordinary = previous
 
+    @contextmanager
+    def _allow_active_arc_field_service(self):
+        prev_ordinary = getattr(self, '_allow_active_arc_ordinary', False)
+        prev_field = getattr(self, '_allow_active_arc_field', False)
+        self._allow_active_arc_ordinary = True
+        self._allow_active_arc_field = True
+        try:
+            yield
+        finally:
+            self._allow_active_arc_ordinary = prev_ordinary
+            self._allow_active_arc_field = prev_field
+
+    def _current_region_for_projection(self) -> RegionalSnapshot | None:
+        if not hasattr(self, '_record'):
+            return None
+        try:
+            from campaign_arcs import read_authoritative_region
+            return read_authoritative_region(
+                self,
+                allow_legacy_fallback=True,
+                include_provenance=False,
+            )
+        except KeyError:
+            return None
+
+    def active_regional_arc(self) -> str:
+        region = self._current_region_for_projection()
+        return region.active_arc if region is not None else 'none'
+
+    def active_regional_location(self) -> str | None:
+        return _active_regional_location(self._current_region_for_projection())
+
     def _resolve_ordinary_region(self, *, include_provenance: bool = False) -> RegionalSnapshot | None:
         """Resolve validated regional state governing an ordinary (non-regional) transaction."""
         if getattr(self, '_active_region_stage', None) is not None or not hasattr(self, '_record'):
@@ -444,9 +478,21 @@ class CampaignSession(DistrictSession):
         candidate_region = current_region.with_revision(work.state.revision)
         if candidate_region.active_arc != 'none':
             allow_hero = bool(getattr(self, '_allow_active_arc_ordinary', False))
+            allow_field = bool(getattr(self, '_allow_active_arc_field', False))
             before = self._work.state
             after = work.state
-            if (
+            if allow_field:
+                if (
+                    after.location != before.location
+                    or after.mode != before.mode
+                    or after.k1_factions != before.k1_factions
+                ):
+                    raise IntentError(
+                        f'Return to Castle Blackmarsh from the active {candidate_region.active_arc} regional arc '
+                        'before performing this action.'
+                    )
+                candidate_region = sync_active_region_from_state(after, candidate_region)
+            elif (
                 not allow_hero
                 or after.location != before.location
                 or after.elapsed_rounds != before.elapsed_rounds
@@ -508,8 +554,43 @@ class CampaignSession(DistrictSession):
             return super().transfer_gear(sender, recipient, item, expected_revision=expected_revision, quality=quality)
 
     def light(self, operation: str, hero: str, item: str, *, expected_revision: int):
-        with self._allow_active_arc_hero_management():
+        with self._allow_active_arc_field_service():
             return super().light(operation, hero, item, expected_revision=expected_revision)
+
+    def heal(self, hero: str, ability: str, target: str, *, expected_revision: int,
+             slot_level: int | None = None):
+        with self._allow_active_arc_field_service():
+            return super().heal(hero, ability, target, expected_revision=expected_revision, slot_level=slot_level)
+
+    def cast_utility(
+        self,
+        hero: str,
+        spell: str,
+        *,
+        mode: str = "slot",
+        target: str | None = None,
+        confirmed: bool = False,
+        expected_revision: int,
+    ):
+        from adventure.district_w4 import is_regional_utility_spell
+        if is_regional_utility_spell(spell, mode):
+            with self._allow_active_arc_field_service():
+                return super().cast_utility(
+                    hero,
+                    spell,
+                    mode=mode,
+                    target=target,
+                    confirmed=confirmed,
+                    expected_revision=expected_revision,
+                )
+        return super().cast_utility(
+            hero,
+            spell,
+            mode=mode,
+            target=target,
+            confirmed=confirmed,
+            expected_revision=expected_revision,
+        )
 
     def begin_quiet_cast(self, intent, *, expected_revision: int):
         self._guard_no_active_regional_arc(expected_revision)
@@ -706,6 +787,11 @@ class CampaignSession(DistrictSession):
                 self._store.put(record, expected_revision=previous.revision)
                 self._store._staged_region = stage.resolved_region
         else:
+            sync_ordinary_region = (
+                ordinary_region is not None
+                and ordinary_region.active_arc != 'none'
+                and bool(getattr(self, '_allow_active_arc_field', False))
+            )
             if ordinary_region is not None:
                 published_region = ordinary_region
             elif (
@@ -714,7 +800,13 @@ class CampaignSession(DistrictSession):
             ):
                 published_region = self._region_snapshot.with_revision(record.revision)
             district_live_cp, parent_cp_id = self._stage_district_live_checkpoint(work, record, published_region)
-            if district_live_cp is not None:
+            if sync_ordinary_region and hasattr(self._store, 'put_with_region'):
+                self._store.put_with_region(
+                    record,
+                    ordinary_region,
+                    expected_revision=previous.revision,
+                )
+            elif district_live_cp is not None:
                 self._store.put(
                     record,
                     expected_revision=previous.revision,
@@ -723,14 +815,17 @@ class CampaignSession(DistrictSession):
                 )
             else:
                 self._store.put(record, expected_revision=previous.revision)
-            existing_in_mem = getattr(self._store, '_staged_region', None)
-            if (
-                not hasattr(self._store, 'put_with_region')
-                and isinstance(existing_in_mem, RegionalSnapshot)
-                and existing_in_mem.campaign_id == record.id
-            ):
-                published_region = existing_in_mem.with_revision(record.revision)
-                self._store._staged_region = published_region
+            if not hasattr(self._store, 'put_with_region'):
+                if sync_ordinary_region:
+                    self._store._staged_region = ordinary_region
+                else:
+                    existing_in_mem = getattr(self._store, '_staged_region', None)
+                    if (
+                        isinstance(existing_in_mem, RegionalSnapshot)
+                        and existing_in_mem.campaign_id == record.id
+                    ):
+                        published_region = existing_in_mem.with_revision(record.revision)
+                        self._store._staged_region = published_region
         # Nothing fallible follows the durable commit before the Work publication.
         self._record = record
         self._region_snapshot = (

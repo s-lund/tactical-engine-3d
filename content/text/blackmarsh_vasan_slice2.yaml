@@ -132,13 +132,13 @@ assets:
     digest: 31c7a697763e386d6d99815728b5170a4afb8eaf3191c4d50b814022a6fa0835
 - id: bmv2.choice.inquire_signet
   kind: label
-  text: Trace Ragnar's lost signet ring at Castle Blackmarsh (0913 hook)
+  text: Trace Ragnar's lost signet ring at Castle Blackmarsh
   context: Choice label invoking additive 0913 jeweler inquiry.
   source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1; GRILL_DECISIONS.md Q2.
   review:
     status: approved
     record: docs/writing/blackmarsh-vasan.md
-    digest: 086acc4bb85033361409d7bb046afb89aeb5d1252d69cbdb0521b30c4b716ebe
+    digest: b5621ba4bef050b54f768bf329afc3842660be5b5d3948f48bbad6a0b0ad573b
 - id: bmv2.choice.redeem_signet
   kind: label
   text: Redeem Ragnar's royal signet ring from the jeweler (250 gp, or 125 gp Persuasion DC 15)
@@ -186,13 +186,13 @@ assets:
     digest: 48337e018b0f37ad0fa8e5437c69ad207f9c30f8fbc0a11a8a48d77b58772231
 - id: bmv2.choice.yngvar_holmgang
   kind: label
-  text: Challenge Chief Yngvar (Ftr12) to formal Thingstead holmgang
+  text: Challenge Chief Yngvar to formal Thingstead holmgang
   context: Choice label at 2509 Gamla Thingstead.
   source: docs/adventures/blackmarsh/vasan/CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-vasan.md
-    digest: f0b8e9de0a3ac62c6c92f3eba277d097f20040b93ad945f1740f8f064bc0d3dc
+    digest: 8625e97e084a78b3358678862fdc9149dabe910382b75a1e8ed98e5c976051d5
 - id: bmv2.choice.yngvar_parley
   kind: label
   text: Press Daretop leverage and negotiate with Chief Yngvar
@@ -319,27 +319,27 @@ assets:
     digest: 790b0f114e00fb39230990fdf846e91754a07ac28779d65bf2d1ce06d0d89e97
 - id: bmv2.daretop.warning
   kind: message
-  text: Daretop yard clash — Hamdir (CR 5, HP 90, Parry +3, Shield Bash DC 15) and two Berserkers (Bloodied Frenzy).
-    Non-lethal holmgang yield at 25% HP and diplomatic settlement remain available.
+  text: Daretop yard clash — Hamdir (HP 90, Parry +3, Shield Bash DC 15) and two Berserkers (Bloodied Frenzy).
+    Holmgang yield at 25% HP and diplomatic settlement remain available.
   context: Pre-combat disclosure at 2704 Daretop.
   source: docs/adventures/blackmarsh/vasan/X2_BALANCE_REVIEW.md v1; CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-vasan.md
-    digest: 1c5ca46bcf1d01aff6e3b2eaed81d697f3829055d7e7feaee7f9c4e9bbedcdb7
+    digest: 6f36f5fbb87cb34ba14a0b862b0c7053975207352877c02a8b7023f0cd50ca83
 - id: bmv2.taldane.warning
   kind: message
-  text: Castle Taldane challenge — King Ragnar the Ringless (Ftr9, CR 7, HP 136, AC 18, 3x Greatsword, Parry +3,
+  text: Castle Taldane challenge — King Ragnar the Ringless (HP 136, AC 18, 3x Greatsword, Parry +3,
     Indomitable) plus huscarls. Formal holmgang (yield at 25% HP) prevents a 200-man garrison battle.
   context: Pre-combat disclosure at 2505 Castle Taldane.
   source: docs/adventures/blackmarsh/vasan/X2_BALANCE_REVIEW.md v1; CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-vasan.md
-    digest: bd10445ad2eb34a2bacaabb6472749ba2e4faa5ba366d39043d0c5ce5882f948
+    digest: a96fe62d2e1c581ceb23d7ed04b1472600d65680f53fc8c658158bd355dbd53f
 - id: bmv2.gamla.warning
   kind: message
-  text: Severe high-tier danger — Chief Yngvar (Ftr12, CR 9, HP 170, AC 18, 3x Greataxe +9, Parry +4, Indomitable)
+  text: Severe danger — Chief Yngvar (HP 170, AC 18, 3x Greataxe +9, Parry +4, Indomitable)
     causes heavy casualties in an unprepared hall brawl. Formal holmgang (yield <=42 HP), Daretop leverage, and
     withdrawal stay open.
   context: Pre-combat disclosure at 2509 Gamla Thingstead.
@@ -347,7 +347,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-vasan.md
-    digest: 91bcde70120316bb1ebda535669abfb064c2ebd6d11e9e56767def162d797174
+    digest: 61e02e315fa7bc34915957f1b3c84e99b6bbc230aee18ef088295e815ab56fdc
 - id: bmv2.ragnar.drunk
   kind: dialogue
   speaker: actor.bmv.ragnar

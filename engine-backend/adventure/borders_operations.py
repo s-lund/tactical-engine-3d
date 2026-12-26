@@ -482,12 +482,16 @@ class BordersSlice1Session:
             raise ValueError("must_be_at_fishing_dock")
         if self.state.quests["quest.bmb1.signal_watch"] != "offered":
             raise ValueError("signal_watch_not_offered")
+        clk = self.state.k3_travel.clocks.get("clock.bm.0912.raider_watch")
+        if clk is not None and clk.status == "expired":
+            raise ValueError("clock_already_expired:clock.bm.0912.raider_watch")
         self.state.quests["quest.bmb1.signal_watch"] = "active"
-        activate_clock(
-            self.state.k3_travel,
-            "clock.bm.0912.raider_watch",
-            current_round=self.state.elapsed_rounds,
-        )
+        if clk is None or clk.status == "dormant":
+            activate_clock(
+                self.state.k3_travel,
+                "clock.bm.0912.raider_watch",
+                current_round=self.state.elapsed_rounds,
+            )
         return self.texts["bmb1.halvor.offer"]
 
     def light_south_signal_tower(self, *, wait_for_relay: bool = True) -> list[str]:

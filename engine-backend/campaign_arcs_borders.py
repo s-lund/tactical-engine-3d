@@ -115,42 +115,42 @@ BORDERS_SCENES: dict[str, str] = {
 BORDERS_PORTRAITS: dict[str, tuple[str, str, str]] = {
     "halvor": (
         "Harbormaster Halvor",
-        "0912 Signal Watch Captain",
+        "Fishing Island Watch-Captain",
         "/assets/sprites/portraits/harbormaster_halvor/harbormaster_halvor_portrait.png",
     ),
     "causari": (
         "Sir Causari",
-        "1113 Inuacus Keep Commander",
+        "Inuacus Keep Commander",
         "/assets/sprites/portraits/sir_causari/sir_causari_portrait.png",
     ),
     "sinerian": (
         "High Captain Sinerian",
-        "0407 Blackmarsh Rangers",
+        "Blackmarsh Rangers",
         "/assets/sprites/portraits/high_captain_sinerian/high_captain_sinerian_portrait.png",
     ),
     "sigrun": (
         "Sigrun the Boneless",
-        "0107 Brigand Warlord",
+        "Brigand Warleader",
         "/assets/sprites/portraits/sigrun_the_boneless/sigrun_the_boneless_portrait.png",
     ),
     "maracan": (
         "Lord Maracan",
-        "1316 Lord of Jorvik",
+        "Lord of Jorvik",
         "/assets/sprites/portraits/lord_maracan/lord_maracan_portrait.png",
     ),
     "troll": (
         "Caravan Troll",
-        "0702 Muncaester Caravan",
+        "Muncaester Caravan Site",
         "/assets/sprites/portraits/troll/troll_portrait.png",
     ),
     "ochre_jelly": (
         "Ochre Jelly",
-        "0309 Alembic Wing",
+        "Shattered Alembic Wing",
         "/assets/sprites/portraits/ochre_jelly/ochre_jelly_portrait.png",
     ),
     "black_pudding": (
         "Black Pudding",
-        "0309 Ruined Great Hall",
+        "Ruined Great Hall",
         "/assets/sprites/portraits/black_pudding/black_pudding_portrait.png",
     ),
 }
@@ -206,21 +206,21 @@ BORDERS_METHOD_ALIASES: dict[str, str] = {
 }
 
 BORDERS_PRESERVED_SLICE2_NOTE = (
-    "Borders has already advanced to Slice 2; resumed your existing Slice 2 expedition "
-    "instead of resetting to Slice 1."
+    "Your Borders expedition has already moved on to Bright Ruins, Brigand March & Jorvik; "
+    "resumed your current campaign instead of restarting the earlier watch."
 )
 
 BORDERS_ENCOUNTER_TITLES: dict[str, str] = {
-    "encounter.bmb1.shore_scouts": "0912 — Raider Shore Scouts",
-    "encounter.bmb1.troll_wagon_pack": "0702 — Muncaester Caravan Trolls",
-    "encounter.bmb1.troll_prowlers": "0702 — Perimeter Prowler Trolls",
-    "encounter.bmb1.troll_carrion_pair": "0702 — Carrion-Pit Trolls",
-    "encounter.bmb2.ochre_jellies": "0309 — Alembic Wing Ochre Jellies",
-    "encounter.bmb2.black_pudding": "0309 — Great Hall Black Pudding",
-    "encounter.bm.0107.vanguard": "0107 — Sigrun's Vanguard Outriders",
-    "encounter.bm.0107.supply_train": "0107 — Brigand Supply Train",
-    "encounter.bm.0107.sigrun_command": "0107 — Sigrun's Command Tent",
-    "encounter.bmb2.maracan_court": "1316 — Lord Maracan's Retainers",
+    "encounter.bmb1.shore_scouts": "Raider Shore Scouts",
+    "encounter.bmb1.troll_wagon_pack": "Muncaester Caravan Trolls",
+    "encounter.bmb1.troll_prowlers": "Perimeter Prowler Trolls",
+    "encounter.bmb1.troll_carrion_pair": "Carrion-Pit Trolls",
+    "encounter.bmb2.ochre_jellies": "Alembic Wing Ochre Jellies",
+    "encounter.bmb2.black_pudding": "Great Hall Black Pudding",
+    "encounter.bm.0107.vanguard": "Sigrun's Vanguard Outriders",
+    "encounter.bm.0107.supply_train": "Brigand Supply Train",
+    "encounter.bm.0107.sigrun_command": "Sigrun's Command Tent",
+    "encounter.bmb2.maracan_court": "Lord Maracan's Retainers",
 }
 
 _PORTRAIT_KEYS_BY_LOC: dict[str, list[str]] = {
@@ -549,8 +549,9 @@ def _format_command_messages(
                 + "."
             ]
         if actual_method == "travel_regional":
+            miles = int(dumped["hexes"]) * 5
             return [
-                f"Traveled {dumped['hexes']} hexes ({dumped['mode'].replace('_', ' ')}, provisions: {dumped['provision_source']}).",
+                f"Traveled {miles} miles ({dumped['mode'].replace('_', ' ')}, provisions: {dumped['provision_source']}).",
                 bsess.current_description(),
             ]
         return [bsess.current_description()]
@@ -627,13 +628,6 @@ def _build_borders_view_dict(
     loc_desc = bsess.current_description()
     if loc_id == "loc.bm.harbor" and resources.harbor_text is not None:
         loc_name, loc_desc = resources.harbor_text
-    elif not is_s1 and loc_id in {"loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_hall"}:
-        s1_fix, s1_cat = load_slice1_fixture()
-        s1_texts = {a.id: a.text for a in s1_cat.assets}
-        s1_loc = next((row for row in s1_fix.locations if row.id == loc_id), None)
-        if s1_loc is not None:
-            loc_name = s1_texts.get(s1_loc.name.text_id, loc_name)
-            loc_desc = s1_texts.get(s1_loc.description.text_id, loc_desc)
 
     factions: list[dict[str, Any]] = []
     for fid, fdef in BLACKMARSH_FACTIONS.items():
@@ -684,7 +678,7 @@ def _build_borders_view_dict(
     clocks = [
         {
             "clock_id": cid,
-            "label": BLACKMARSH_BORDERS_CLOCKS[cid].label if cid in BLACKMARSH_BORDERS_CLOCKS else cid,
+            "label": BLACKMARSH_BORDERS_CLOCKS[cid].label,
             "status": c.status,
             "elapsed_rounds": c.elapsed_rounds,
             "deadline_rounds": c.deadline_rounds,
@@ -693,6 +687,7 @@ def _build_borders_view_dict(
             "stages_fired": list(c.stages_fired),
         }
         for cid, c in bsess.state.k3_travel.clocks.items()
+        if cid in BLACKMARSH_BORDERS_CLOCKS
     ]
 
     signals = [
@@ -752,12 +747,23 @@ def _build_borders_view_dict(
     local_exits: list[dict[str, Any]] = []
     for dest in loc.local_exits:
         dest_loc = loc_map[dest]
+        exit_enabled = True
+        exit_reason: str | None = None
+        if (
+            is_s1
+            and dest == "loc.bmb1.caravan_hollow"
+            and bsess.state.encounters.get("encounter.bmb1.troll_wagon_pack") == "unresolved"
+        ):
+            exit_enabled = False
+            exit_reason = "Clear the caravan trolls before entering Carrion Hollow."
         local_exits.append(
             _action_dict(
                 id=f"local:{dest}",
                 label=f"Move to {bsess.texts.get(dest_loc.name.text_id, dest)}",
                 method="move_local",
                 params={"destination" if is_s1 else "target_location": dest},
+                enabled=exit_enabled,
+                reason=exit_reason,
                 category="local_exit",
                 variant="travel",
             )
@@ -772,16 +778,15 @@ def _build_borders_view_dict(
     travel_legs: list[dict[str, Any]] = []
     for leg_id, spec in legs_dict.items():
         if spec.origin == loc_id:
-            dest_name = (
-                bsess.texts.get(loc_map[spec.destination].name.text_id, spec.destination)
-                if spec.destination in loc_map
-                else spec.destination
-            )
+            if spec.destination not in loc_map:
+                continue
+            dest_name = bsess.texts.get(loc_map[spec.destination].name.text_id, spec.destination)
+            miles = spec.hexes * 5
             cost_note = f" · {spec.charter_cost_gp} gp charter" if spec.charter_cost_gp else ""
             travel_legs.append(
                 _action_dict(
                     id=f"leg:{leg_id}:fwd",
-                    label=f"Travel to {dest_name} ({spec.hexes} hex · {spec.mode.replace('_', ' ')}{cost_note})",
+                    label=f"Travel to {dest_name} ({miles} mi · {spec.mode.replace('_', ' ')}{cost_note})",
                     detail=spec.distant_warning_note,
                     method="travel_regional",
                     params={
@@ -796,16 +801,15 @@ def _build_borders_view_dict(
                 )
             )
         elif spec.destination == loc_id:
-            orig_name = (
-                bsess.texts.get(loc_map[spec.origin].name.text_id, spec.origin)
-                if spec.origin in loc_map
-                else spec.origin
-            )
+            if spec.origin not in loc_map:
+                continue
+            orig_name = bsess.texts.get(loc_map[spec.origin].name.text_id, spec.origin)
+            miles = spec.hexes * 5
             cost_note = f" · {spec.charter_cost_gp} gp charter" if spec.charter_cost_gp else ""
             travel_legs.append(
                 _action_dict(
                     id=f"leg:{leg_id}:rev",
-                    label=f"Return to {orig_name} ({spec.hexes} hex{cost_note})",
+                    label=f"Return to {orig_name} ({miles} mi{cost_note})",
                     method="travel_regional",
                     params={"leg_id": leg_id, "reverse": True},
                     enabled=bsess.state.party_gp >= spec.charter_cost_gp,
@@ -818,8 +822,10 @@ def _build_borders_view_dict(
     actions: list[dict[str, Any]] = []
     if is_s1:
         s1 = bsess.state
+        raider_clk = s1.k3_travel.clocks.get("clock.bm.0912.raider_watch")
+        raider_open = raider_clk is None or raider_clk.status != "expired"
         if loc_id == "loc.bmb1.fishing_dock":
-            if s1.quests.get("quest.bmb1.signal_watch") == "offered":
+            if raider_open and s1.quests.get("quest.bmb1.signal_watch") == "offered":
                 actions.append(
                     _action_dict(
                         id="b1:accept_signal",
@@ -829,7 +835,8 @@ def _build_borders_view_dict(
                     )
                 )
             elif (
-                s1.quests.get("quest.bmb1.signal_watch") == "active"
+                raider_open
+                and s1.quests.get("quest.bmb1.signal_watch") == "active"
                 and s1.k3_travel.signals["signal.bm.0912.south_tower"].status == "relayed"
                 and s1.encounters["encounter.bmb1.shore_scouts"] != "unresolved"
             ):
@@ -846,7 +853,7 @@ def _build_borders_view_dict(
                 actions.append(
                     _action_dict(
                         id="b1:light_signal",
-                        label="Light South Watchtower Signal Fire (Relays to 0913 & 1113)",
+                        label="Light South Watchtower Signal Fire (Relays to Castle Blackmarsh & Inuacus Keep)",
                         method="light_south_signal_tower",
                         params={"wait_for_relay": True},
                         variant="primary",
@@ -856,7 +863,7 @@ def _build_borders_view_dict(
                 actions.append(
                     _action_dict(
                         id="b1:combat_shore",
-                        label="Engage Raider Shore Scouts (Tactical Battle)",
+                        label="Engage Raider Shore Scouts",
                         method="start_tactical_combat",
                         params={"encounter_id": "encounter.bmb1.shore_scouts"},
                         variant="combat",
@@ -957,8 +964,8 @@ def _build_borders_view_dict(
                 actions.append(
                     _action_dict(
                         id="b1:combat_troll_wagons",
-                        label="Engage 2 Caravan Trolls (Live 3D Tactical Battle)",
-                        detail="SRD 5.2 Trolls regenerate 15 HP/turn unless hit by Acid or Fire; 15+ Slashing while Bloodied triggers Loathsome Limbs.",
+                        label="Engage the Two Caravan Trolls",
+                        detail="Trolls regenerate 15 HP per turn unless hit by Acid or Fire; heavy Slashing wounds can sever limbs.",
                         method="start_tactical_combat",
                         params={"encounter_id": "encounter.bmb1.troll_wagon_pack"},
                         variant="combat",
@@ -1000,7 +1007,7 @@ def _build_borders_view_dict(
                 actions.append(
                     _action_dict(
                         id="b1:combat_prowlers",
-                        label="Engage 2 Perimeter Prowler Trolls (Live 3D Battle)",
+                        label="Engage the Two Perimeter Prowler Trolls",
                         method="start_tactical_combat",
                         params={"encounter_id": "encounter.bmb1.troll_prowlers"},
                         variant="combat",
@@ -1022,7 +1029,7 @@ def _build_borders_view_dict(
                 actions.append(
                     _action_dict(
                         id="b1:combat_carrion",
-                        label="Engage 2 Carrion-Pit Trolls (Live 3D Battle)",
+                        label="Engage the Two Carrion-Pit Trolls",
                         method="start_tactical_combat",
                         params={"encounter_id": "encounter.bmb1.troll_carrion_pair"},
                         variant="combat",
@@ -1045,7 +1052,7 @@ def _build_borders_view_dict(
         actions.append(
             _action_dict(
                 id="b1:rest_short",
-                label="Camp Short Rest (1 hour · K3 Camp Rules)",
+                label="Camp Short Rest (1 hour)",
                 method="camp_rest",
                 params={"rest_kind": "short", "interrupt_chance_pct": 25},
                 category="camp",
@@ -1054,7 +1061,7 @@ def _build_borders_view_dict(
         actions.append(
             _action_dict(
                 id="b1:rest_long",
-                label="Camp Long Rest (8 hours · Honors Tiny Hut/Alarm/Goodberry)",
+                label="Camp Long Rest (8 hours · Honors Tiny Hut, Alarm & Goodberry)",
                 method="camp_rest",
                 params={"rest_kind": "long", "interrupt_chance_pct": 25},
                 category="camp",
@@ -1062,8 +1069,10 @@ def _build_borders_view_dict(
         )
     else:
         s2 = bsess.state
+        sig_clk = s2.k3_travel.clocks.get("clock.bm.0107.sigrun_march")
+        sigrun_expired = bool(sig_clk and sig_clk.status == "expired")
         if loc_id == "loc.bmb1.blackoak_hall":
-            if not s2.sigrun_dispatch_accepted:
+            if not s2.sigrun_dispatch_accepted and not sigrun_expired:
                 actions.append(
                     _action_dict(
                         id="b2:accept_sigrun",
@@ -1076,7 +1085,7 @@ def _build_borders_view_dict(
                 actions.append(
                     _action_dict(
                         id="b2:settle_ooze",
-                        label="Report 0309 Ooze Keep Cleared to Sinerian (+2,000 XP, 150 gp)",
+                        label="Report Ruined Keep Cleared to Sinerian (+2,000 XP, 150 gp)",
                         method="settle_ooze_bounty",
                         variant="primary",
                     )
@@ -1096,7 +1105,7 @@ def _build_borders_view_dict(
                 actions.append(
                     _action_dict(
                         id="b2:palisade",
-                        label="Defend Blackoak Palisade (Fail-Forward Climax)",
+                        label="Defend Blackoak Palisade Against Sigrun's Assault",
                         method="resolve_blackoak_palisade_defense",
                         variant="combat",
                     )
@@ -1114,8 +1123,8 @@ def _build_borders_view_dict(
             actions.append(
                 _action_dict(
                     id="b2:combat_jellies",
-                    label="Engage 2 Ochre Jellies (Live 3D Tactical Battle)",
-                    detail="Avoid Slashing and Lightning damage — both trigger Reaction Split!",
+                    label="Engage the Two Ochre Jellies",
+                    detail="Avoid Slashing and Lightning damage — both split an ochre jelly in two.",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bmb2.ochre_jellies"},
                     variant="combat",
@@ -1133,7 +1142,7 @@ def _build_borders_view_dict(
             actions.append(
                 _action_dict(
                     id="b2:combat_pudding",
-                    label="Engage Great Hall Black Pudding (Live 3D Tactical Battle)",
+                    label="Engage the Great Hall Black Pudding",
                     detail="Corrosive Form degrades nonmagical weapons; Dissolving Pseudopod corrodes nonmagical armor.",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bmb2.black_pudding"},
@@ -1174,11 +1183,11 @@ def _build_borders_view_dict(
                         variant="primary",
                     )
                 )
-        if loc_id == "loc.bmb2.march_ridge" and s2.encounters.get("encounter.bm.0107.vanguard") == "unresolved":
+        if loc_id == "loc.bmb2.march_ridge" and not sigrun_expired and s2.encounters.get("encounter.bm.0107.vanguard") == "unresolved":
             actions.append(
                 _action_dict(
                     id="b2:combat_s1",
-                    label="Stage 1: Ambush Sigrun's Vanguard Outriders (Live 3D Battle)",
+                    label="Ambush Sigrun's Vanguard Outriders",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bm.0107.vanguard"},
                     variant="combat",
@@ -1187,56 +1196,56 @@ def _build_borders_view_dict(
             actions.append(
                 _action_dict(
                     id="b2:quick_s1",
-                    label="Stage 1: Resolve Vanguard Outriders",
+                    label="Break Vanguard Outriders Without Pitched Battle",
                     method="resolve_sigrun_stage1_vanguard",
                     variant="primary",
                 )
             )
-        if loc_id == "loc.bmb2.march_baggage" and s2.encounters.get("encounter.bm.0107.supply_train") == "unresolved":
+        if loc_id == "loc.bmb2.march_baggage" and not sigrun_expired and s2.encounters.get("encounter.bm.0107.supply_train") == "unresolved":
             s1_done = s2.encounters.get("encounter.bm.0107.vanguard") != "unresolved"
             actions.append(
                 _action_dict(
                     id="b2:combat_s2",
-                    label="Stage 2: Raid Brigand Supply Train (Live 3D Battle)",
+                    label="Raid the Brigand Supply Train",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bm.0107.supply_train"},
                     enabled=s1_done,
-                    reason=None if s1_done else "Resolve Stage 1 Vanguard Outriders first.",
+                    reason=None if s1_done else "Clear Sigrun's Vanguard Outriders first.",
                     variant="combat",
                 )
             )
             actions.append(
                 _action_dict(
                     id="b2:sabotage_s2",
-                    label="Stage 2: Sabotage Baggage Wagons (Non-Lethal Disruption)",
+                    label="Sabotage the Brigand Baggage Wagons",
                     method="resolve_sigrun_stage2_baggage",
                     params={"method": "sabotage", "use_oil_or_fire": True},
                     enabled=s1_done,
-                    reason=None if s1_done else "Resolve Stage 1 Vanguard Outriders first.",
+                    reason=None if s1_done else "Clear Sigrun's Vanguard Outriders first.",
                     variant="primary",
                 )
             )
-        if loc_id == "loc.bmb2.march_command" and s2.encounters.get("encounter.bm.0107.sigrun_command") == "unresolved":
+        if loc_id == "loc.bmb2.march_command" and not sigrun_expired and s2.encounters.get("encounter.bm.0107.sigrun_command") == "unresolved":
             s2_done = s2.encounters.get("encounter.bm.0107.supply_train") != "unresolved"
             actions.append(
                 _action_dict(
                     id="b2:combat_s3",
-                    label="Stage 3: Strike Sigrun's Command Tent (Live 3D Battle)",
+                    label="Strike Sigrun's Command Tent",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bm.0107.sigrun_command"},
                     enabled=s2_done,
-                    reason=None if s2_done else "Resolve Stage 2 Baggage Train first.",
+                    reason=None if s2_done else "Disrupt the Brigand Supply Train first.",
                     variant="combat",
                 )
             )
             actions.append(
                 _action_dict(
                     id="b2:parley_s3",
-                    label="Stage 3: Force Sigrun's Withdrawal via Disruption & Parley",
+                    label="Force Sigrun's Withdrawal by Parley",
                     method="resolve_sigrun_stage3_command",
                     params={"method": "parley_surrender"},
                     enabled=s2_done,
-                    reason=None if s2_done else "Resolve Stage 2 Baggage Train first.",
+                    reason=None if s2_done else "Disrupt the Brigand Supply Train first.",
                     variant="primary",
                 )
             )
@@ -1298,7 +1307,7 @@ def _build_borders_view_dict(
             actions.append(
                 _action_dict(
                     id="b2:combat_maracan",
-                    label="Confront Lord Maracan's Retainers (Live 3D Battle)",
+                    label="Confront Lord Maracan's Retainers",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bmb2.maracan_court"},
                     variant="combat",
@@ -1695,7 +1704,7 @@ class BordersArcAdapter:
                     id="blackmarsh_borders_slice1",
                     arc="borders",
                     slice="slice1",
-                    title="Rangers & Disputed Borders — Slice 1 (0407 / 0702 / 0912 / 1113)",
+                    title="Rangers & Disputed Borders — Northern Watch & Trolls",
                     subtitle="Blackoak Castle, Muncaester Troll Caravan, Fishing Island Signals & Inuacus Keep",
                     level_band=[5, 7],
                     map_url=BORDERS_MAP_URL,
@@ -1713,8 +1722,8 @@ class BordersArcAdapter:
                 id="blackmarsh_borders_slice2",
                 arc="borders",
                 slice="slice2",
-                title="Rangers & Disputed Borders — Slice 2 (0309 / 0107 / 1316)",
-                subtitle="Ruined Wizard's Keep (Oozes), Sigrun's 3-Stage March & Jorvik Politics",
+                title="Rangers & Disputed Borders — Bright Ruins, Brigand March & Jorvik",
+                subtitle="Ruined Wizard's Keep, Sigrun's Brigand March & Jorvik Court",
                 level_band=[6, 7],
                 map_url=BORDERS_SLICE2_MAP_URL,
                 started=borders_in_slice2,
@@ -1730,16 +1739,18 @@ class BordersArcAdapter:
         hub_hooks: list[ArcProjectedAction] = []
         if request.campaign_mode == "explore" and request.active_arc == "none" and request.at_castle_hub:
             b_slice: ArcSlice = snapshot.slice if snapshot.slice in VALID_BORDERS_SLICES else "slice1"
+            resume_part = "Northern Watch" if b_slice == "slice1" else "Brigand March & Jorvik"
             hub_hooks.append(
                 ArcProjectedAction(
                     id="hub:borders:enter",
                     label=(
-                        f"Rangers & Disputed Borders ("
-                        f"{'Resume ' + b_slice.upper() if snapshot.snapshot_json else 'Optional L5–7 Frontier Arc'})"
+                        f"Rangers & Disputed Borders (Resume — {resume_part})"
+                        if snapshot.snapshot_json
+                        else "Rangers & Disputed Borders (Levels 5–7)"
                     ),
                     detail=(
-                        "Optional L5+ frontier fork: 0407 Blackoak Castle, 0702 Trolls, 0912 Signals, "
-                        "1113 Inuacus, 0309 Oozes, 0107 Sigrun, 1316 Jorvik."
+                        "Blackoak Castle, Muncaester Caravan, Fishing Island Signals, "
+                        "Inuacus Keep, Ruined Wizard's Keep, Sigrun's March & Jorvik."
                     ),
                     arc="hub",
                     method="enter_borders",
@@ -1796,6 +1807,47 @@ class BordersArcAdapter:
                 arc="borders",
                 method="start_tactical_combat",
             )
+        if isinstance(bsess, BordersSlice2Session):
+            if enc_id in {
+                "encounter.bm.0107.vanguard",
+                "encounter.bm.0107.supply_train",
+                "encounter.bm.0107.sigrun_command",
+            }:
+                sig_clk = bsess.state.k3_travel.clocks.get("clock.bm.0107.sigrun_march")
+                if sig_clk is not None and sig_clk.status == "expired":
+                    raise ArcTransitionRejectedError(
+                        "sigrun_clock_expired_defend_blackoak_palisade",
+                        code="sigrun_clock_expired_defend_blackoak_palisade",
+                        arc="borders",
+                        method="start_tactical_combat",
+                    )
+                if (
+                    enc_id == "encounter.bm.0107.supply_train"
+                    and bsess.state.encounters.get("encounter.bm.0107.vanguard") == "unresolved"
+                ):
+                    raise ArcTransitionRejectedError(
+                        "sigrun_stage1_required_first",
+                        code="sigrun_stage1_required_first",
+                        arc="borders",
+                        method="start_tactical_combat",
+                    )
+                if (
+                    enc_id == "encounter.bm.0107.sigrun_command"
+                    and bsess.state.encounters.get("encounter.bm.0107.supply_train") == "unresolved"
+                ):
+                    raise ArcTransitionRejectedError(
+                        "sigrun_stage2_required_first",
+                        code="sigrun_stage2_required_first",
+                        arc="borders",
+                        method="start_tactical_combat",
+                    )
+            if enc_id == "encounter.bmb2.maracan_court" and bsess.state.jorvik_resolution is not None:
+                raise ArcTransitionRejectedError(
+                    f"jorvik_already_resolved:{bsess.state.jorvik_resolution}",
+                    code="jorvik_already_resolved",
+                    arc="borders",
+                    method="start_tactical_combat",
+                )
 
         combatant_specs = [
             ArcCombatantSpec(actor_id=c.actor, name=f"{c.srd_ref} {i + 1}", creature_ref=c.srd_ref)

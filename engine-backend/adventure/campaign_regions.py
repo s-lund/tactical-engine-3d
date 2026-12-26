@@ -1678,6 +1678,169 @@ _RAVEN_CLOCK_STATUS_TO_K3: dict[str, str] = {
     "defused": "resolved",
 }
 
+_K3_TO_RAVEN_CLOCK_STATUS: dict[str, str] = {v: k for k, v in _RAVEN_CLOCK_STATUS_TO_K3.items()}
+
+
+def active_regional_location(region: RegionalSnapshot | None) -> str | None:
+    """Return the active regional location id for `region`, or None when at Castle Blackmarsh."""
+    if region is None or region.active_arc == "none":
+        return None
+    arc = region.active_arc
+    if arc == "borders" and region.borders is not None:
+        return region.borders.state.location
+    if arc == "legacy" and region.legacy is not None:
+        return region.legacy.payload.legacy_state.location
+    if arc == "raven" and region.raven is not None:
+        return region.raven.payload.raven_state.location
+    if arc == "vasan" and region.vasan is not None:
+        return region.vasan.payload.vasan_state.location
+    if arc == "smoking_bay" and region.smoking_bay is not None:
+        return region.smoking_bay.state.location_id
+    if arc == "ostrobard" and region.ostrobard is not None:
+        return region.ostrobard.state.location_id
+    if arc == "dragon_mountain" and region.dragon_mountain is not None:
+        return region.dragon_mountain.state.location_id
+    return None
+
+
+def _sync_local_clocks_and_supplies(
+    state: State,
+    target_travel: dict[str, Any],
+    clock_keys: Iterable[str],
+) -> None:
+    """Mirror owning campaign K3 clocks (for `clock_keys`) and supplies into a regional K3 dict."""
+    if state.k3_travel is None:
+        return
+    owner_travel = _canonicalize(state.k3_travel.model_dump(mode="python"))
+    target_travel["supplies"] = owner_travel["supplies"]
+    target_clocks = target_travel.setdefault("clocks", {})
+    owner_clocks = owner_travel.get("clocks", {})
+    for key in clock_keys:
+        if key in owner_clocks:
+            target_clocks[key] = owner_clocks[key]
+
+
+def _max_party_spell_rounds(state: State, spell_id: str) -> int:
+    best = 0
+    for unit in state.party.units.values():
+        if unit.dead:
+            continue
+        for eff in unit.status_sources:
+            if eff.get("spell") == spell_id:
+                best = max(best, int(eff.get("rounds", 0)))
+    return best
+
+
+def sync_active_region_from_state(state: State, region: RegionalSnapshot) -> RegionalSnapshot:
+    """Synchronize the active regional arc snapshot from an updated campaign `State`.
+
+    Used when an approved in-region field service (mundane light, exploration healing,
+    or a region-compatible party/camp utility spell) advances `elapsed_rounds`, spends
+    `currency_gp`, updates `k3_travel` clocks/supplies, or changes hero vitality.
+    """
+    data = region.canonical_dump()
+    data["revision"] = state.revision
+    arc = region.active_arc
+    if arc == "none":
+        return validate_regional_snapshot(RegionalSnapshot.model_validate(data))
+
+    owner_k1 = (
+        _canonicalize(state.k1_factions.model_dump(mode="python"))
+        if state.k1_factions is not None
+        else None
+    )
+    owner_k3 = (
+        _canonicalize(state.k3_travel.model_dump(mode="python"))
+        if state.k3_travel is not None
+        else None
+    )
+
+    if arc == "borders" and isinstance(data.get("borders"), dict):
+        bstate = data["borders"]["state"]
+        bstate["elapsed_rounds"] = state.elapsed_rounds
+        bstate["party_gp"] = state.party.currency_gp
+        if owner_k1 is not None:
+            bstate["k1_factions"] = owner_k1
+        if owner_k3 is not None:
+            bstate["k3_travel"] = owner_k3
+    elif arc == "legacy" and isinstance(data.get("legacy"), dict):
+        payload = data["legacy"]["payload"]
+        lstate = payload["legacy_state"]
+        lstate["clock_rounds"] = state.elapsed_rounds
+        lstate["gold_gp"] = state.party.currency_gp
+        for hero in lstate.get("heroes", []):
+            unit = state.party.units.get(hero.get("id"))
+            if unit is not None:
+                hero["hp"] = unit.hp
+                hero["hp_max"] = unit.hp_max
+                hero["hp_max_reduction"] = unit.hp_max_reduction
+                hero["dead"] = unit.dead
+        if owner_k1 is not None:
+            payload["k1_factions"] = owner_k1
+        if owner_k3 is not None:
+            payload["k3_travel"] = owner_k3
+    elif arc == "raven" and isinstance(data.get("raven"), dict):
+        rstate = data["raven"]["payload"]["raven_state"]
+        rstate["clock_rounds"] = state.elapsed_rounds
+        rstate["gold_gp"] = state.party.currency_gp
+        for hero in rstate.get("heroes", []):
+            unit = state.party.units.get(hero.get("id"))
+            if unit is not None:
+                hero["hp"] = unit.hp
+                hero["hp_max"] = unit.hp_max
+        if state.k3_travel is not None and "clock.bmr.hydra_drive" in state.k3_travel.clocks:
+            hydra_status = state.k3_travel.clocks["clock.bmr.hydra_drive"].status
+            mapped = _K3_TO_RAVEN_CLOCK_STATUS.get(hydra_status)
+            if mapped is not None:
+                rstate["hydra_drive_clock_status"] = mapped
+    elif arc == "vasan" and isinstance(data.get("vasan"), dict):
+        vstate = data["vasan"]["payload"]["vasan_state"]
+        vstate["elapsed_rounds"] = state.elapsed_rounds
+        vstate["party_gp"] = state.party.currency_gp
+        _sync_local_clocks_and_supplies(state, vstate["k3_travel"], VASAN_K3_CLOCKS)
+        daretop = (
+            state.k3_travel.clocks.get("clock.bm.2704.daretop_succession")
+            if state.k3_travel is not None
+            else None
+        )
+        if daretop is not None and daretop.status == "expired":
+            if vstate.get("kalfvald_alive") and not vstate.get("kalfvald_stabilized"):
+                vstate["kalfvald_alive"] = False
+                vstate["hamdir_loyal_to_ragnar"] = False
+                if vstate.get("grain_pledge") == "undecided":
+                    vstate["grain_pledge"] = "neutral"
+                facts = list(vstate.get("facts") or [])
+                if "fact.bmv.kalfvald_passed" not in facts:
+                    facts.append("fact.bmv.kalfvald_passed")
+                    vstate["facts"] = sorted(facts)
+    elif arc == "smoking_bay" and isinstance(data.get("smoking_bay"), dict):
+        sbstate = data["smoking_bay"]["state"]
+        sbstate["elapsed_rounds"] = state.elapsed_rounds
+        sbstate["party_gp"] = state.party.currency_gp
+        _sync_local_clocks_and_supplies(state, sbstate["k3"], SMOKING_BAY_K3_CLOCKS)
+        for spell_id, field_name in (
+            ("water_breathing", "water_breathing_until_round"),
+            ("water_walk", "water_walk_until_round"),
+            ("freedom_of_movement", "freedom_of_movement_until_round"),
+        ):
+            rem = _max_party_spell_rounds(state, spell_id)
+            if rem > 0:
+                sbstate[field_name] = max(int(sbstate.get(field_name, 0)), state.elapsed_rounds + rem)
+    elif arc == "ostrobard" and isinstance(data.get("ostrobard"), dict):
+        ostate = data["ostrobard"]["state"]
+        ostate["elapsed_rounds"] = state.elapsed_rounds
+        ostate["party_gp"] = state.party.currency_gp
+        _sync_local_clocks_and_supplies(state, ostate["k3"], OSTROBARD_K3_CLOCKS)
+    elif arc == "dragon_mountain" and isinstance(data.get("dragon_mountain"), dict):
+        dmstate = data["dragon_mountain"]["state"]
+        dmstate["elapsed_rounds"] = state.elapsed_rounds
+        dmstate["party_gp"] = state.party.currency_gp
+        _sync_local_clocks_and_supplies(state, dmstate["k3_travel"], DRAGON_MOUNTAIN_K3_CLOCKS)
+
+    synced = validate_regional_snapshot(RegionalSnapshot.model_validate(data))
+    validate_shared_ledgers(state, synced)
+    return synced
+
 
 def _require_campaign_ledgers(
     factions: FactionLedgerState | None,

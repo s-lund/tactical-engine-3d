@@ -159,35 +159,35 @@ SMOKING_BAY_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
         id="fact.bmsb.neptar_son_slain",
         source_anchor="blackmarsh.hex.1107 (RTF L284)",
         canonical_truth="true",
-        summary="King Neptar's son was slain by the 16-HD Water Elemental at the 0909 Maelstrom.",
+        summary="King Neptar's son was slain by the great Water Elemental at the Western Bay Maelstrom.",
         related_factions=("faction.bm.azure_court",),
     ),
     "fact.bmsb.ochre_single_search_ship": KnowledgeDeclaration(
         id="fact.bmsb.ochre_single_search_ship",
         source_anchor="blackmarsh.hex.1816 / 2618 (RTF L355, L404)",
         canonical_truth="true",
-        summary="Lord Travvarn commands a single Ochre Empire search vessel seeking the wrecked 1816 scout ship, not an invasion.",
+        summary="Lord Travvarn commands a single Ochre Empire search vessel seeking the wrecked lagoon scout ship, not an invasion.",
         related_factions=("faction.bm.ochre_empire", "faction.bm.rangers"),
     ),
     "fact.bmsb.sapphire_wizard_bond": KnowledgeDeclaration(
         id="fact.bmsb.sapphire_wizard_bond",
         source_anchor="blackmarsh.hex.2416 (RTF L392)",
         canonical_truth="true",
-        summary="The Sapphire Enchantress advises the Azure King and is the current lover of the Wizard of the Isle (1309).",
+        summary="The Sapphire Enchantress advises the Azure King and is the current lover of the Wizard of the Isle.",
         related_factions=("faction.bm.azure_court", "faction.bm.viz_club"),
     ),
     "fact.bmsb.skeleton_rebuilding": KnowledgeDeclaration(
         id="fact.bmsb.skeleton_rebuilding",
         source_anchor="blackmarsh.hex.2714 (RTF L414)",
         canonical_truth="true",
-        summary="A giant crystalline skeleton 100 ft beneath foaming waters at 2714 is assembling itself more completely each lunar cycle.",
+        summary="A giant crystalline skeleton 100 ft beneath the foaming eastern trench is assembling itself more completely each lunar cycle.",
         related_factions=("faction.bm.azure_court", "faction.bm.viz_club"),
     ),
     "fact.bmsb.dragon_turtle_sleeping": KnowledgeDeclaration(
         id="fact.bmsb.dragon_turtle_sleeping",
         source_anchor="blackmarsh.hex.1914 (RTF L363)",
         canonical_truth="true",
-        summary="An unmodified CR 17 Dragon Turtle sleeps in Sheltered Bay (1914); waking it recklessly is lethal.",
+        summary="A colossal Dragon Turtle sleeps in Sheltered Bay; waking it recklessly is deadly.",
         related_factions=("faction.bm.azure_court", "faction.bm.viz_club"),
     ),
 }
@@ -344,7 +344,7 @@ SMOKING_BAY_K3_LEGS: dict[str, TravelLegSpec] = {
 SMOKING_BAY_K3_CLOCKS: dict[str, AwayClockSpec] = {
     "clock.bm.2714.crystalline_rebuild": AwayClockSpec(
         clock_id="clock.bm.2714.crystalline_rebuild",
-        label="2714 Crystalline Skeleton Reconstruction",
+        label="Crystalline Skeleton Reconstruction",
         source_anchor="blackmarsh.hex.2714 (RTF L414)",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 28,  # 1 full lunar cycle after discovery
@@ -353,7 +353,7 @@ SMOKING_BAY_K3_CLOCKS: dict[str, AwayClockSpec] = {
     ),
     "clock.bm.2618.ochre_search": AwayClockSpec(
         clock_id="clock.bm.2618.ochre_search",
-        label="2618 Ochre Search Ship Patrol",
+        label="Ochre Search Ship Patrol",
         source_anchor="blackmarsh.hex.2618 (RTF L404)",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 14,
@@ -429,6 +429,20 @@ LOCATIONS_HEX: dict[str, str] = {
     "loc.bmsb.azure_grottos_2416": "2416",
     "loc.bmsb.crystalline_2714": "2714",
     "loc.bmsb.dragon_turtle_1914": "1914",
+}
+
+LOCATIONS_NAME: dict[str, str] = {
+    "loc.bmsb.harbor_viz_club": "Castle Blackmarsh Harbor & Viz Club",
+    "loc.bmsb.neptar_grotto": "King Neptar's Funeral Reef",
+    "loc.bmsb.maelstrom_0909": "Western Smoking Bay Maelstrom",
+    "loc.bmsb.imperial_fleet_1112": "Sunken Imperial Treasure Fleet",
+    "loc.bmsb.ochre_lagoon_1816": "Ochre Empire Lagoon Wreck",
+    "loc.bmsb.ochre_ship_2618": "Ochre Empire Search Ship",
+    "loc.bmsb.mermaid_isle_2114": "Moonlit Mermaid Isle",
+    "loc.bmsb.viz_pillars_2410": "Six Submerged Viz Pillars",
+    "loc.bmsb.azure_grottos_2416": "Azure King's Seamount Grottos",
+    "loc.bmsb.crystalline_2714": "Foaming Trench",
+    "loc.bmsb.dragon_turtle_1914": "Sheltered Bay",
 }
 
 LOCATION_DEPTH_FEET: dict[str, int] = {
@@ -614,7 +628,7 @@ class SmokingBaySession:
             moons = count_full_moons_crossed(before, after, offset_days=self.state.lunar_offset_days)
             if moons > 0:
                 self._note(
-                    f"Full Moon tidal surge ({moons} cycle) accelerates the 2714 Crystalline Skeleton!"
+                    f"Full Moon tidal surge ({moons} cycle) accelerates the Crystalline Skeleton in the foaming trench!"
                 )
             if c2714.stage >= 2 or moons >= 2:
                 self.state.crystalline_stage = "complete"
@@ -649,14 +663,17 @@ class SmokingBaySession:
             self.state.visited_locations.append(dest)
         self._advance_rounds(rounds)
         hrs = rounds // ROUNDS_PER_HOUR
-        hex_code = LOCATIONS_HEX[dest]
-        msg = f"Sailed to hex {hex_code} ({hrs} hr" + (f", {cost_gp} gp charter" if cost_gp else "") + ")."
+        dest_name = LOCATIONS_NAME.get(dest, dest)
+        msg = f"Sailed to {dest_name} ({hrs} hr" + (f", {cost_gp} gp charter" if cost_gp else "") + ")."
         self._note(msg)
         return msg
 
     def unlock_slice2(self) -> str:
         self.state.slice_unlocked = 2
-        msg = "Deep Smoking Bay charts unlocked (Slice 2: 2114, 2410, 2416, 2714, 1914)."
+        msg = (
+            "Deep Smoking Bay charts unlocked: Moonlit Mermaid Isle, the Submerged Viz Pillars, "
+            "the Azure King's Grottos, the Foaming Trench, and Sheltered Bay."
+        )
         self._note(msg)
         return msg
 
@@ -839,10 +856,10 @@ class SmokingBaySession:
             )
         self._award_xp_once("xp.bmsb.1107_funeral", 16_000, "Attended King Neptar's funeral (1107)")
         msg = (
-            "King Neptar accepts your pledge against the 0909 Maelstrom, gifting 3 Azure-Pearl Viz, "
+            "King Neptar accepts your pledge against the western maelstrom, gifting 3 Azure-Pearl Viz, "
             "a 24-hour Water Breathing reef-charm, and safe approach bearings."
             if pledge_vengeance
-            else "You observe King Neptar's funeral in respectful silence and learn of the 0909 Water Elemental."
+            else "You observe King Neptar's funeral in respectful silence and learn of the maelstrom Water Elemental."
         )
         self._note(msg)
         return msg
@@ -888,12 +905,12 @@ class SmokingBaySession:
             )
             self.state.viz = self.state.viz.model_copy(update={"viz_club_invited": True})
             msg = (
-                f"Salvaged the 0909 Maelstrom seabed: +900 gp and +{gained} Viz "
+                f"Salvaged the maelstrom seabed: +900 gp and +{gained} Viz "
                 "(earned a Viz Club Explorer Invitation!)."
             )
             self._note(msg)
             return msg
-        return "0909 Maelstrom resolved."
+        return "Maelstrom resolved."
 
     def salvage_imperial_fleet_1112(self, *, mode: Literal["cleared_combat", "stealth_hull_dive"]) -> str:
         """1112 Sunken Imperial Treasure Fleet (RTF L286)."""
@@ -919,27 +936,28 @@ class SmokingBaySession:
             self.state.viz = self.state.viz.model_copy(update={"viz_club_invited": True})
             msg = (
                 f"Recovered Bright Empire adamant, +{gold:,} gp, and +{gained} sealed Imperial Viz crates "
-                "from the sunken galleys at 1112."
+                "from the sunken Imperial galleys."
             )
             self._note(msg)
             return msg
-        return "The 1112 Imperial Fleet galleys have already been salvaged."
+        return "The sunken Imperial Fleet galleys have already been salvaged."
 
     def salvage_ochre_lagoon_1816(self) -> str:
         """1816 Sunken Ochre Empire Expedition (RTF L355)."""
         if self.state.location_id != "loc.bmsb.ochre_lagoon_1816":
             raise ValueError("must_be_at_1816_ochre_lagoon")
         if self.state.ochre_wreck_salvaged:
-            return "The 1816 Ochre lagoon wreck has already been salvaged."
+            return "The Ochre lagoon wreck has already been salvaged."
         self.state.ochre_wreck_salvaged = True
         self.state.ochre_logs_recovered = True
         self.state.party_gp += 750
         restock_supplies(self.state.k3, rations_days=8, water_days=8)
-        activate_clock(
-            self.state.k3,
-            "clock.bm.2618.ochre_search",
-            current_round=self.state.elapsed_rounds,
-        )
+        if self.state.k3.clocks["clock.bm.2618.ochre_search"].status == "dormant":
+            activate_clock(
+                self.state.k3,
+                "clock.bm.2618.ochre_search",
+                current_round=self.state.elapsed_rounds,
+            )
         verify_knowledge(
             self.state.k1,
             knowledge_id="fact.bmsb.ochre_single_search_ship",
@@ -971,7 +989,7 @@ class SmokingBaySession:
         if self.state.location_id != "loc.bmsb.ochre_ship_2618":
             raise ValueError("must_be_at_2618_ochre_ship")
         if self.state.ochre_ship_outcome != "unresolved":
-            return f"2618 Ochre Search Ship already resolved ({self.state.ochre_ship_outcome})."
+            return f"Ochre Search Ship already resolved ({self.state.ochre_ship_outcome.replace('_', ' ')})."
         if mode == "diplomatic_accord" and not self.state.ochre_logs_recovered:
             raise ValueError("diplomatic_accord_requires_1816_ochre_logs")
         self.state.ochre_ship_outcome = mode
@@ -982,7 +1000,8 @@ class SmokingBaySession:
             evidence_note="Confirmed 2618 is a lone search ship under Lord Travvarn, not an invasion.",
             current_round=self.state.elapsed_rounds,
         )
-        resolve_clock(self.state.k3, "clock.bm.2618.ochre_search", outcome=mode)
+        if self.state.k3.clocks["clock.bm.2618.ochre_search"].status in {"dormant", "active"}:
+            resolve_clock(self.state.k3, "clock.bm.2618.ochre_search", outcome=mode)
         if mode == "diplomatic_accord":
             self.state.party_gp += 600
             apply_standing_delta(
@@ -995,7 +1014,7 @@ class SmokingBaySession:
                 factions=SMOKING_BAY_FACTIONS,
                 witness_actors=("Lord Travvarn", "Archon Devers"),
             )
-            msg = "Lord Travvarn honors your delivery of the 1816 ledger (+600 gp reward) and withdraws peacefully."
+            msg = "Lord Travvarn honors your delivery of the lagoon scout ledger (+600 gp reward) and withdraws peacefully."
         elif mode == "misdirected":
             msg = "You feed Archon Devers plausible false bearings, steering the Ochre ship away from Blackmarsh."
         else:
@@ -1041,7 +1060,7 @@ class SmokingBaySession:
                 f"full_moon_required_at_2114:phase={snap.phase},days_until={snap.days_until_full_moon}"
             )
         if cycle_key in self.state.viz.claimed_sources:
-            return "This Full Moon's seashell transformation at 2114 has already concluded."
+            return "This Full Moon's seashell transformation at Moonlit Mermaid Isle has already concluded."
 
         # Exact RTF L374: 4d6 seashells turn into Viz on the night of the full moon.
         total_transformed = sum(self.rng.randint(1, 6) for _ in range(4))
@@ -1066,7 +1085,7 @@ class SmokingBaySession:
             self._award_xp_once("xp.bmsb.2114_full_moon", 24_000, "Escorted 2114 Full Moon Viz pilgrimage")
             msg = (
                 f"Under the Full Moon, {total_transformed} seashells crystallize into glowing Viz! "
-                f"Escorting the five mermaids to 2416 earns +{gained} Moonlit-Seashell Viz and Azure Court favor."
+                f"Escorting the five mermaids to the Azure Grottos earns +{gained} Moonlit-Seashell Viz and Azure Court favor."
             )
         else:
             self.state.mermaids_hostile = True
@@ -1088,7 +1107,7 @@ class SmokingBaySession:
             self._award_xp_once("xp.bmsb.2114_full_moon", 20_000, "Seized 2114 Full Moon Viz pool")
             msg = (
                 f"Seized all {gained} Full-Moon Viz shells from the crystal pool, earning the enmity "
-                "of the Azure King's Court (2416)."
+                "of the Azure King's Court."
             )
         self._note(msg)
         return msg
@@ -1111,11 +1130,12 @@ class SmokingBaySession:
             self.state.maelstrom_calmed = True
         if tier is not None and tier.disrupts_skeleton_lattice_2714 and not self.state.crystalline_resolved:
             self.state.crystalline_stage = "disrupted_by_pillars"
-            resolve_clock(
-                self.state.k3,
-                "clock.bm.2714.crystalline_rebuild",
-                outcome="disrupted_by_2410_pillars",
-            )
+            if self.state.k3.clocks["clock.bm.2714.crystalline_rebuild"].status in {"dormant", "active"}:
+                resolve_clock(
+                    self.state.k3,
+                    "clock.bm.2714.crystalline_rebuild",
+                    outcome="disrupted_by_2410_pillars",
+                )
         if tier is not None:
             for t_idx in range(1, tier.tier + 1):
                 self._award_xp_once(
@@ -1139,7 +1159,7 @@ class SmokingBaySession:
         if self.state.location_id != "loc.bmsb.azure_grottos_2416":
             raise ValueError("must_be_at_2416_azure_grottos")
         if self.state.azure_audience_outcome != "unresolved":
-            return f"2416 Azure King's Grottos already resolved ({self.state.azure_audience_outcome})."
+            return f"Azure King's Grottos already resolved ({self.state.azure_audience_outcome.replace('_', ' ')})."
 
         azure_rep = self.state.k1.standings["faction.bm.azure_court"].reputation
         if mode == "allied_treaty" and azure_rep < 15:
@@ -1165,7 +1185,7 @@ class SmokingBaySession:
             self.state.viz = self.state.viz.model_copy(update={"viz_club_invited": True})
             msg = (
                 f"The Azure King and Sapphire Enchantress seal a maritime Viz treaty (+{gained} Azure-Pearl Viz) "
-                "and share counsel concerning the Wizard of the Isle (1309)."
+                "and share counsel concerning the Wizard of the Isle."
             )
         elif mode == "champion_trial_won":
             self.state.viz, gained = grant_viz(
@@ -1218,15 +1238,19 @@ class SmokingBaySession:
             evidence_note="100 ft below foaming bubbles, a giant crystalline skeleton knits together.",
             current_round=self.state.elapsed_rounds,
         )
-        if not self.state.crystalline_resolved and not self.has_pillar_tier(3):
+        if (
+            not self.state.crystalline_resolved
+            and not self.has_pillar_tier(3)
+            and self.state.k3.clocks["clock.bm.2714.crystalline_rebuild"].status == "dormant"
+        ):
             activate_clock(
                 self.state.k3,
                 "clock.bm.2714.crystalline_rebuild",
                 current_round=self.state.elapsed_rounds,
             )
         msg = (
-            f"Surveyed the 100-ft foaming trench at 2714: crystalline skeleton stage is "
-            f"'{self.state.crystalline_stage}' (vulnerable to Bludgeoning & 2410 six-pillar disruption)."
+            f"Surveyed the 100-ft foaming trench: crystalline skeleton stage is "
+            f"'{self.state.crystalline_stage}' (vulnerable to Bludgeoning and six-pillar harmonic disruption)."
         )
         self._note(msg)
         return msg
@@ -1236,16 +1260,17 @@ class SmokingBaySession:
         if self.state.location_id != "loc.bmsb.crystalline_2714":
             raise ValueError("must_be_at_2714_crystalline")
         if self.state.crystalline_resolved:
-            return "The 2714 Crystalline Skeleton has already been neutralized."
+            return "The Crystalline Skeleton in the foaming trench has already been neutralized."
         if outcome == "sealed_with_pillars" and not self.has_pillar_tier(3):
             raise ValueError("sealing_2714_requires_all_six_2410_pillars")
         self.state.crystalline_resolved = True
         self.state.crystalline_stage = "shattered" if outcome == "shattered_combat" else "disrupted_by_pillars"
-        resolve_clock(
-            self.state.k3,
-            "clock.bm.2714.crystalline_rebuild",
-            outcome=outcome,
-        )
+        if self.state.k3.clocks["clock.bm.2714.crystalline_rebuild"].status in {"dormant", "active"}:
+            resolve_clock(
+                self.state.k3,
+                "clock.bm.2714.crystalline_rebuild",
+                outcome=outcome,
+            )
         self.state.viz, gained = grant_viz(
             self.state.viz,
             source_id="src.bmsb.2714_crystalline_shards",
@@ -1253,7 +1278,7 @@ class SmokingBaySession:
             form="crystalline_shard",
         )
         self._award_xp_once("xp.bmsb.2714_crystalline", 36_000, f"Neutralized 2714 Crystalline Skeleton ({outcome})")
-        msg = f"2714 Crystalline Skeleton neutralized ({outcome}): harvested +{gained} Crystalline-Shard Viz."
+        msg = f"Crystalline Skeleton neutralized ({outcome.replace('_', ' ')}): harvested +{gained} Crystalline-Shard Viz."
         self._note(msg)
         return msg
 
@@ -1275,11 +1300,11 @@ class SmokingBaySession:
         )
         if mode == "withdrew":
             self.state.dragon_turtle_outcome = "withdrew"
-            msg = "Withdrew quietly from Sheltered Bay without waking the sleeping CR 17 Dragon Turtle."
+            msg = "Withdrew quietly from Sheltered Bay without waking the sleeping Dragon Turtle."
             self._note(msg)
             return msg
         if self.state.dragon_turtle_outcome in {"surveyed_harvested", "tribute_accord", "defeated"}:
-            return f"1914 Sleeping Dragon Turtle already resolved ({self.state.dragon_turtle_outcome})."
+            return f"Sleeping Dragon Turtle already resolved ({self.state.dragon_turtle_outcome.replace('_', ' ')})."
 
         self.state.dragon_turtle_outcome = mode
         if mode == "surveyed_harvested":
@@ -1315,6 +1340,6 @@ class SmokingBaySession:
                 form="barnacle_crystal",
             )
             self._award_xp_once("xp.bmsb.1914_dragon_turtle", 36_000, "Slain the unmodified CR 17 Dragon Turtle at 1914")
-            msg = f"Defeated the unmodified CR 17 Dragon Turtle! Claimed +3,000 gp sunken hoard and +{gained} Viz."
+            msg = f"Defeated the Dragon Turtle! Claimed +3,000 gp sunken hoard and +{gained} Viz."
         self._note(msg)
         return msg

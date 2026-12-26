@@ -34,6 +34,7 @@ Authoring & Review Disclosure: Written in a dedicated prose-authoring pass by th
   - Verified every gold amount (`450 / 150 / 120 / 180 / 120 / 60 gp`), shutter action, and rest policy matches `CONTRACTS.md` and `adventure/legacy_operations.py` 1:1.
   - Verified reused speaker blocks (`actor.bm.mara`, `actor.bmu.ilvaren`, `narrator`) are byte-for-byte identical to `blackmarsh_opening.yaml` and `blackmarsh_undercastle.yaml` so `scripts/text_assets.py` cross-catalog speaker check passes cleanly.
   - Inspected exact fingerprints via `uv run --project engine-backend --locked python scripts/text_assets.py --inspect blackmarsh_legacy` before marking all 47 assets `review.status: approved`.
+- **Pass 3 (26 December 2026 — B3 Copy Cleanup):** Removed planning/statblock notation (`CR`, `X1`, `(Hex 0918)`) from `bml.scriptorium.warning`, `bml.barracks.warning`, `bml.sanctum.warning`, and `bml.doc.conclave_ledger` while preserving exact tactical hazards and source facts. Revised and continuity-reviewed aloud by the same agent (no independent second model claimed); digests refreshed via `scripts/text_assets.py --inspect blackmarsh_legacy`.
 
 ---
 

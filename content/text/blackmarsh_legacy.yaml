@@ -390,7 +390,7 @@ assets:
     digest: 682928677785c7101744c1932ab73ee3ccfeb20e863773ab6e94233b2f738099
 - id: bml.scriptorium.warning
   kind: message
-  text: Wraith Outpost (one CR 5 Wraith, two Specters, two Skeletons). Wraith Life Drain deals 4d8 + 3
+  text: Wraith Outpost (one Wraith, two Specters, two Skeletons). Wraith Life Drain deals 4d8 + 3
     Necrotic damage and reduces Hit Point maximum by the damage taken with no saving throw; maximum 0
     kills instantly. Within 1 minute, a Wraith can spend its Action to raise a dead Humanoid within 10
     feet as a Specter. Opening the skylight or casting Daylight imposes Disadvantage on their attacks.
@@ -401,7 +401,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-legacy.md
-    digest: 87d6432d32d8b3be170ab098be3cb6330ae1395682f7afd84b7ddb9166e73914
+    digest: 76fc53a40cd99b8995648901e91f43cdca4ce7428ed84fb59c3a66622355d4d2
 - id: bml.barracks.guarded
   kind: narration
   text: Tattered wool banners hang over empty iron weapon racks before double bronze doors. Two wights
@@ -424,7 +424,7 @@ assets:
     digest: fefad0ceb3010a77de8aa79f3390de7a8deeb5bd80adef9441bf073456110a1b
 - id: bml.barracks.warning
   kind: message
-  text: Darkheart's Honor Guard (one CR 5 Wraith, two CR 3 Wights). Expect combined on-hit Wraith Life
+  text: Darkheart's Honor Guard (one Wraith, two Wights). Expect combined on-hit Wraith Life
     Drain (no save) and Wight CON-save Life Drain. Bring sunlight or Aura of Life, or withdraw to the
     Bluff Overlook to regroup.
   context: Pre-combat confirmation warning before encounter.bml.barracks.
@@ -432,7 +432,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-legacy.md
-    digest: 0eec0e13766f7c15e006349b278307472c98cfa8d1d151130ff68b9b5e24437c
+    digest: 1adf11580007bafc2125ad13ba2d65c5c187141c8a05790d84b75192eaf283fb
 - id: bml.sanctum.guarded
   kind: narration
   text: Beneath a darkened stone dome, a carved map of the Smoking Bay spans a long war-table. Behind
@@ -475,7 +475,7 @@ assets:
     digest: 3f1404a53bdd9a483424c34a85c34d7c7865eaffd6c600926341c78c9b3b1c88
 - id: bml.sanctum.warning
   kind: message
-  text: Sir Autse Darkheart's Command (X1 CR 8 Wraith Martial Commander, one Wight, two Specters). Darkheart
+  text: Sir Autse Darkheart's Command (Wraith Martial Commander, one Wight, two Specters). Darkheart
     combines Spectral Greatsword strikes with no-save Life Drain (max once per turn), Parry (+3 AC), Commander's
     Order, and Create Specter. Unprepared assaults carry severe wipe risk; use Daylight, Sunbeam, Aura
     of Life, the ceiling oculus shutter, or the Coven's Marsh-Ward Charm. You may withdraw safely to the
@@ -485,7 +485,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-legacy.md
-    digest: 50e9cbdf717b1dda41299076e2e3e6e0daaca3a525c8af73ba337762372606e1
+    digest: 5545f226d01920437826d0ecbc67373619e1319598ba2946b598dfada72d9c76
 - id: bml.coven_landing.description
   kind: narration
   text: Black marsh water laps against a listing timber jetty. Pale willow-and-bone chimes rattle lightly
@@ -587,7 +587,7 @@ assets:
     digest: d2fa6a944be732c311713c7cd37c6e7538f7fb50fdc755caab845cebd3b79da6
 - id: bml.doc.conclave_ledger
   kind: document
-  text: Bright Empire Conclave Ledger (Hex 0918). Slate-ink tallies of roof-shutter maintenance, optical
+  text: Bright Empire Conclave Ledger. Slate-ink tallies of roof-shutter maintenance, optical
     mirrors, and arcane storehouse receipts drafted eight centuries before the Shattering. Marginal clerk
     notes trace stone shipments between the southern bluffs and Castle Blackmarsh's old guild halls.
   context: Readable document text for item.bml.conclave_ledger found in the Collapsed Scriptorium.
@@ -595,7 +595,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-legacy.md
-    digest: e5d8563b202510f2af18f04496b4da200d069541e2eb44773f0350ff787c9c29
+    digest: 76ef2c2e0015d61de8ca5c7170926b7fa9ac7b82c8b554e0c76d8194dc5720cb
 - id: bml.doc.darkheart_orders
   kind: document
   text: Sir Autse Darkheart's Campaign Orders & Seal. Forty years of stark garrison logs written in corroded

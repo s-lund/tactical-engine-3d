@@ -29,20 +29,20 @@ sites:
 locations:
   - id: loc.bmb1.blackoak_gate
     site: site.bmb2.hub
-    name: {text_id: bmb2.title}
-    description: {text_id: bmb2.title}
+    name: {text_id: bmb2.name.blackoak_gate}
+    description: {text_id: bmb2.blackoak_gate.description}
     fortified: true
     local_exits: [loc.bmb1.blackoak_hall]
   - id: loc.bmb1.blackoak_hall
     site: site.bmb2.hub
-    name: {text_id: bmb2.title}
-    description: {text_id: bmb2.title}
+    name: {text_id: bmb2.name.blackoak_hall}
+    description: {text_id: bmb2.blackoak_hall.description}
     fortified: true
     local_exits: [loc.bmb1.blackoak_gate]
   - id: loc.bm.harbor
     site: site.bmb2.hub
-    name: {text_id: bmb2.title}
-    description: {text_id: bmb2.title}
+    name: {text_id: bmb2.name.harbor}
+    description: {text_id: bmb2.harbor.description}
     fortified: true
     local_exits: []
   - id: loc.bmb2.keep_portico

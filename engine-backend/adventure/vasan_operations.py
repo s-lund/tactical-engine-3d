@@ -581,11 +581,12 @@ class VasanSlice1Session(_BaseVasanSession):
             raise ValueError("must_be_at_tavis_shrine")
 
         if action == "briefing":
-            activate_clock(
-                self.state.k3_travel,
-                "clock.bm.1406.sunrise_raid",
-                current_round=self.state.elapsed_rounds,
-            )
+            if self.state.k3_travel.clocks["clock.bm.1406.sunrise_raid"].status == "dormant":
+                activate_clock(
+                    self.state.k3_travel,
+                    "clock.bm.1406.sunrise_raid",
+                    current_round=self.state.elapsed_rounds,
+                )
             verify_knowledge(
                 self.state.k1_factions,
                 knowledge_id="fact.bm.1406.egil_dawn_raid",
@@ -662,19 +663,21 @@ class VasanSlice1Session(_BaseVasanSession):
             raise ValueError(f"invalid_payment_kind:{pay_with}")
 
         if omen_kind == "red_tide_1406":
-            activate_clock(
-                self.state.k3_travel,
-                "clock.bm.1406.sunrise_raid",
-                current_round=self.state.elapsed_rounds,
-            )
+            if self.state.k3_travel.clocks["clock.bm.1406.sunrise_raid"].status == "dormant":
+                activate_clock(
+                    self.state.k3_travel,
+                    "clock.bm.1406.sunrise_raid",
+                    current_round=self.state.elapsed_rounds,
+                )
             self.state.facts.add("fact.bmv.egil_fleet_sighted")
             text_id = "bmv1.kostbera.omen_red_tide"
         elif omen_kind == "failing_heart_2704":
-            activate_clock(
-                self.state.k3_travel,
-                "clock.bm.2704.daretop_succession",
-                current_round=self.state.elapsed_rounds,
-            )
+            if self.state.k3_travel.clocks["clock.bm.2704.daretop_succession"].status == "dormant":
+                activate_clock(
+                    self.state.k3_travel,
+                    "clock.bm.2704.daretop_succession",
+                    current_round=self.state.elapsed_rounds,
+                )
             self.state.facts.add("fact.bmv.omen_kalfvald")
             text_id = "bmv1.kostbera.omen_failing_heart"
         else:

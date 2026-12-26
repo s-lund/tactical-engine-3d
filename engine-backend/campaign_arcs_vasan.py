@@ -156,15 +156,15 @@ VASAN_LOCATION_TEXT: dict[str, str] = {
 }
 
 VASAN_PORTRAITS: dict[str, tuple[str, str, str]] = {
-    "bjarni": ("Chief Bjarni", "2411 Ysby Chief", "/assets/sprites/portraits/chief_bjarni/chief_bjarni_portrait.png"),
-    "tavis": ("Tavis of Mannann", "1515 Sea-Priest", "/assets/sprites/portraits/tavis_mannann/tavis_mannann_portrait.png"),
-    "kostbera": ("Kostbera the Seeress", "2707 Driftwood Hut", "/assets/sprites/portraits/kostbera_seeress/kostbera_seeress_portrait.png"),
-    "giant_crab": ("Giant Crab", "2706 Reef Shoals (CR 1/8)", "/assets/sprites/portraits/giant_crab/giant_crab_portrait.png"),
-    "egil": ("Egil Longhair", "1406 Raiding Fleet (X1 CR 6)", "/assets/sprites/portraits/egil_longhair/egil_longhair_portrait.png"),
-    "ragnar": ("King Ragnar the Ringless", "2505 Castle Taldane (X1 CR 7)", "/assets/sprites/portraits/king_ragnar/king_ragnar_portrait.png"),
-    "yngvar": ("Chief Yngvar", "2509 Gamla (X1 CR 9)", "/assets/sprites/portraits/chief_yngvar/chief_yngvar_portrait.png"),
-    "kalfvald": ("Chief Kalfvald", "2704 Daretop", "/assets/sprites/portraits/chief_kalfvald/chief_kalfvald_portrait.png"),
-    "hamdir": ("Hamdir", "2704 Daretop Heir (X1 CR 5)", "/assets/sprites/portraits/hamdir/hamdir_portrait.png"),
+    "bjarni": ("Chief Bjarni", "Ysby Harbor Chief", "/assets/sprites/portraits/chief_bjarni/chief_bjarni_portrait.png"),
+    "tavis": ("Tavis of Mannann", "Sea-Priest of Mannann", "/assets/sprites/portraits/tavis_mannann/tavis_mannann_portrait.png"),
+    "kostbera": ("Kostbera the Seeress", "Driftwood Hut Seeress", "/assets/sprites/portraits/kostbera_seeress/kostbera_seeress_portrait.png"),
+    "giant_crab": ("Giant Crab", "Reef Shoals", "/assets/sprites/portraits/giant_crab/giant_crab_portrait.png"),
+    "egil": ("Egil Longhair", "Vasan Raiding Captain", "/assets/sprites/portraits/egil_longhair/egil_longhair_portrait.png"),
+    "ragnar": ("King Ragnar the Ringless", "King of Castle Taldane", "/assets/sprites/portraits/king_ragnar/king_ragnar_portrait.png"),
+    "yngvar": ("Chief Yngvar", "Chief of Gamla", "/assets/sprites/portraits/chief_yngvar/chief_yngvar_portrait.png"),
+    "kalfvald": ("Chief Kalfvald", "Chief of Daretop", "/assets/sprites/portraits/chief_kalfvald/chief_kalfvald_portrait.png"),
+    "hamdir": ("Hamdir", "Daretop Heir", "/assets/sprites/portraits/hamdir/hamdir_portrait.png"),
 }
 
 # Native Vasan combatant sprites (giant_crab, vasan_berserker, vasan_huscarl);
@@ -198,13 +198,13 @@ LEADER_NAMES: dict[str, str] = {
 }
 
 ENCOUNTER_TITLES: dict[str, str] = {
-    "encounter.bmv.crab_shoals": "2706 — Giant-Crab Reef Shoals",
-    "encounter.bmv.supply_guards": "2015 — Vasan Supply-Cove Picket",
-    "encounter.bmv.egil_vanguard": "1406 — Egil's Landing Vanguard",
-    "encounter.bmv.egil_command": "1406 — Egil Longhair's Command Strand",
-    "encounter.bmv.daretop_hamdir": "2704 — Daretop Yard (Hamdir)",
-    "encounter.bmv.taldane_ragnar": "2505 — Castle Taldane High Seat (King Ragnar)",
-    "encounter.bmv.gamla_yngvar": "2509 — Gamla Thingstead (Chief Yngvar)",
+    "encounter.bmv.crab_shoals": "Giant-Crab Reef Shoals",
+    "encounter.bmv.supply_guards": "Vasan Supply-Cove Picket",
+    "encounter.bmv.egil_vanguard": "Egil's Landing Vanguard",
+    "encounter.bmv.egil_command": "Egil Longhair's Command Strand",
+    "encounter.bmv.daretop_hamdir": "Daretop Yard (Hamdir)",
+    "encounter.bmv.taldane_ragnar": "Castle Taldane High Seat (King Ragnar)",
+    "encounter.bmv.gamla_yngvar": "Gamla Thingstead (Chief Yngvar)",
 }
 
 ENCOUNTER_LOCATIONS: dict[str, str] = {
@@ -244,9 +244,9 @@ SIGNET_HOOK_LOCATION = "loc.bm.harbor"  # additive 0913 jeweler lead (CASTLE_BLA
 SLICE1_DONE = frozenset({"broken", "raid_weathered"})
 
 OMEN_LABELS: dict[str, str] = {
-    "red_tide_1406": "Red Tide over 1406",
-    "failing_heart_2704": "Failing Heart at 2704",
-    "severed_seal_2505": "Severed Seal of 2505",
+    "red_tide_1406": "Red Tide over the Leeward Reefs",
+    "failing_heart_2704": "Failing Heart at Daretop",
+    "severed_seal_2505": "Severed Seal of Castle Taldane",
 }
 
 # ---------------------------------------------------------------------------
@@ -369,20 +369,25 @@ def can_advance_slice2(sess: VasanSession) -> bool:
 
 
 def location_name(sess: VasanSession, loc_id: str) -> str:
+    if loc_id == "loc.bm.harbor":
+        return "Castle Blackmarsh Harbor"
     tid = VASAN_LOCATION_TEXT.get(loc_id)
-    label = loc_id
     if tid is not None:
         try:
-            label = sess.text(tid)
+            return sess.text(tid)
         except KeyError:
-            label = loc_id.split(".")[-1].replace("_", " ").title()
-    hx = VASAN_HEX.get(loc_id)
-    return f"{hx} — {label}" if hx else label
+            pass
+    return loc_id.split(".")[-1].replace("_", " ").title()
 
 
 def current_description(sess: VasanSession) -> str:
     vs = sess.state
     loc = vs.location
+    if loc == "loc.bm.harbor":
+        return (
+            "Tarred timber quays crowd Castle Blackmarsh's anchorage where coastal cogs unload salt fish "
+            "and charter skiffs wait for fair wind toward the Vasan islands."
+        )
     facts = vs.facts
     tid = {
         "loc.bmv.ysby_harbor": "bmv1.ysby.desc",
@@ -655,7 +660,7 @@ def apply_vasan_intent(session, work, stored, method: str, params: dict[str, Any
         total, hid, sk, d20, bonus = roll_check(st, rng, ("perception", "survival"))
         receipt = sess.travel_to(leg_id, scouting_succeeded=total >= 13, seed=rng.randint(0, 10**6))
         notes.append(
-            f"Sailed {receipt.hexes} hexes by {receipt.mode.replace('_', ' ')} to {location_name(sess, receipt.destination)}"
+            f"Sailed {receipt.hexes * 5} miles by {receipt.mode.replace('_', ' ')} to {location_name(sess, receipt.destination)}"
             f" ({receipt.rounds_elapsed // 600} hr, {receipt.charter_gp_spent} gp, provisions: {receipt.provision_source})."
         )
         if spec.distant_warning_note and total >= 13:
@@ -913,7 +918,7 @@ def _combat_buttons(sess: VasanSession, enc_id: str, *, holmgang_label: str | No
     if holmgang_label and encounter_available(sess, enc_id, "holmgang") is None:
         rows.append(_btn(f"vs:holmgang:{enc_id}", holmgang_label, "start_tactical_combat",
                          {"encounter_id": enc_id, "mode": "holmgang"},
-                         detail="Live 3D duel: the challenger yields at 25% Hit Points (no lethal blow required).",
+                         detail="Formal duel: the challenger yields at a quarter of their Hit Points.",
                          category="combat", variant="combat"))
     return rows
 
@@ -961,7 +966,7 @@ def vasan_actions(state, sess: VasanSession):
                 ]
                 buyer_cls = eligible[0][1] if eligible else ""
                 ok = bool(eligible) and gp >= price
-                why = None if ok else ("No party hero has this spell on their SRD class list." if not eligible else f"Requires {price} gp.")
+                why = None if ok else ("No party hero can cast this spell from a scroll." if not eligible else f"Requires {price} gp.")
                 rows.append(_btn(
                     f"vs:tavis_scroll:{spell_id}",
                     f"Buy Spell Scroll of {spell_id.replace('_', ' ').title()} — {price} gp ({stock} left)",
@@ -983,14 +988,14 @@ def vasan_actions(state, sess: VasanSession):
         if loc == "loc.bmv.crab_shoals":
             if vs.quests.get("quest.bmv.crab_hunt") != "completed":
                 rows.extend(_combat_buttons(sess, "encounter.bmv.crab_shoals",
-                                            combat_label="Fight the crab pack (Live 3D · Matriarch + 4 Giant Crabs)"))
+                                            combat_label="Fight the Crab Pack (Matriarch & Giant Crabs)"))
                 rows.append(_btn("vs:crab_sport", _text(sess, "bmv1.choice.crab_sport", "Drive the crab pack seaward (Athletics DC 14)"),
                                  "crab_sport", detail=f"Best: {_bonus_label(state, ('athletics',))}", variant="primary"))
             else:
                 rows.extend(_cache_buttons(state, sess, "cache.bmv.crab_wreck"))
         if loc == "loc.bmv.supply_cove" and "fact.bmv.supply_cove_resolved" not in vs.facts:
             rows.extend(_combat_buttons(sess, "encounter.bmv.supply_guards",
-                                        combat_label="Storm the supply picket (Live 3D · Berserker + 4 Warrior Infantry)"))
+                                        combat_label="Storm the Supply Picket"))
             rows.append(_btn("vs:cove_sabotage", _text(sess, "bmv1.choice.sabotage_cove", "Sabotage the casks (Stealth DC 14)"),
                              "cove_sabotage", detail=f"Best: {_bonus_label(state, ('stealth',))}", variant="primary"))
             rows.append(_btn("vs:cove_bluff", _text(sess, "bmv1.choice.bluff_guards", "Bluff the shore picket (DC 14)"),
@@ -998,19 +1003,19 @@ def vasan_actions(state, sess: VasanSession):
         if loc == "loc.bmv.egil_anchorage":
             if encounter_available(sess, "encounter.bmv.egil_vanguard", "combat") is None:
                 rows.extend(_combat_buttons(sess, "encounter.bmv.egil_vanguard",
-                                            combat_label="Break Egil's landing vanguard (Live 3D · bounded stage 2 of 3)"))
+                                            combat_label="Break Egil's Landing Vanguard"))
                 rows.append(_btn("vs:egil_evade", "Slip past the vanguard pickets (Stealth DC 15)", "egil_evade",
                                  detail=f"Best: {_bonus_label(state, ('stealth',))}", variant="primary"))
             elif encounter_available(sess, "encounter.bmv.egil_command", "combat") is None:
                 rows.extend(_combat_buttons(
                     sess, "encounter.bmv.egil_command",
-                    combat_label="Strike Egil Longhair's command strand (Live 3D · lethal)",
-                    holmgang_label=_text(sess, "bmv1.choice.egil_holmgang", "Challenge Egil Longhair to holmgang") + " (Live 3D)",
+                    combat_label="Strike Egil Longhair's Command Strand",
+                    holmgang_label=_text(sess, "bmv1.choice.egil_holmgang", "Challenge Egil Longhair to holmgang"),
                 ))
                 truce_ok = vs.supply_guards_broken and vs.signal_warned
                 rows.append(_btn("vs:egil_truce", _text(sess, "bmv1.choice.egil_truce", "Demand Egil's truce"), "egil_truce",
                                  enabled=truce_ok, variant="primary",
-                                 reason=None if truce_ok else "Requires the 2015 stores ruined and Tavis's coastal warning."))
+                                 reason=None if truce_ok else "Requires the supply-cove stores ruined and Tavis's coastal warning."))
     else:
         if loc == "loc.bmv.taldane_hall":
             if "item.bmv.ragnar_signet_ring" in vs.items and not vs.signet_ring_delivered and vs.ragnar_alive:
@@ -1020,10 +1025,10 @@ def vasan_actions(state, sess: VasanSession):
                 rows.append(_btn("vs:ragnar_parley", "Seek an audience with King Ragnar", "ragnar_parley", variant="primary"))
             if vs.quests.get("quest.bmv.signet_ring") in {"rumored", "located_0913"} and "reward.bmv.signet_inquiry" not in vs.claimed_rewards:
                 rows.append(_btn("vs:archive", "Hear the skalds on the lost signet instead of chasing it", "taldane_archive",
-                                 detail="Optional: the 0913 jeweler lead stays open at Castle Blackmarsh Harbor."))
+                                 detail="Optional: the jeweler lead stays open at Castle Blackmarsh Harbor."))
             rows.extend(_combat_buttons(sess, "encounter.bmv.taldane_ragnar",
-                                        holmgang_label="Challenge King Ragnar to holmgang for the high seat (Live 3D)",
-                                        combat_label="Seize Castle Taldane's high seat by force (Live 3D · lethal)"))
+                                        holmgang_label="Challenge King Ragnar to holmgang for the high seat",
+                                        combat_label="Seize Castle Taldane's High Seat by Force"))
             rows.extend(_cache_buttons(state, sess, "cache.bmv.taldane_armory"))
         if loc == "loc.bmv.daretop_hall" and "fact.bmv.daretop_settled" not in vs.facts:
             if vs.kalfvald_alive:
@@ -1033,8 +1038,8 @@ def vasan_actions(state, sess: VasanSession):
                              detail=f"Best: {_bonus_label(state, ('persuasion',))}", variant="primary"))
             rows.append(_btn("vs:back_hamdir", _text(sess, "bmv2.choice.back_hamdir", "Back Hamdir"), "daretop_back_hamdir"))
             rows.extend(_combat_buttons(sess, "encounter.bmv.daretop_hamdir",
-                                        holmgang_label=_text(sess, "bmv2.choice.duel_hamdir", "Challenge Hamdir") + " (Live 3D holmgang)",
-                                        combat_label="Fight Hamdir and his berserkers (Live 3D · lethal)"))
+                                        holmgang_label=_text(sess, "bmv2.choice.duel_hamdir", "Challenge Hamdir in the Daretop yard"),
+                                        combat_label="Fight Hamdir and His Berserkers"))
         if loc == "loc.bmv.gamla_thingstead" and "fact.bmv.gamla_reckoned" not in vs.facts and vs.yngvar_alive:
             leverage = vs.grain_pledge in {"taldane", "accord", "gamla"} or "fact.bmv.egil_fleet_broken" in vs.facts or vs.ragnar_sober
             rows.append(_btn("vs:gamla_parley", _text(sess, "bmv2.choice.yngvar_parley", "Negotiate with Chief Yngvar") + " (Persuasion DC 15)",
@@ -1042,8 +1047,8 @@ def vasan_actions(state, sess: VasanSession):
                              detail=f"Best: {_bonus_label(state, ('persuasion',))}",
                              reason=None if leverage else "Requires Daretop's grain pledge, Egil's fleet broken, or a sober King Ragnar."))
             rows.extend(_combat_buttons(sess, "encounter.bmv.gamla_yngvar",
-                                        holmgang_label=_text(sess, "bmv2.choice.yngvar_holmgang", "Challenge Chief Yngvar") + " (Live 3D)",
-                                        combat_label="Assault Gamla's Thingstead guard (Live 3D · lethal)"))
+                                        holmgang_label=_text(sess, "bmv2.choice.yngvar_holmgang", "Challenge Chief Yngvar to formal Thingstead holmgang"),
+                                        combat_label="Assault Gamla's Thingstead Guard"))
         if loc == "loc.bmv.thingstead_council" and vs.succession_outcome == "unresolved":
             for outcome, tid, ok, why in (
                 ("ragnar_retained", "bmv2.choice.settle_ragnar", vs.ragnar_alive, "King Ragnar is dead."),
@@ -1057,7 +1062,7 @@ def vasan_actions(state, sess: VasanSession):
                                  {"outcome": outcome, "report_to_rangers": True}, enabled=bool(ok),
                                  reason=None if ok else why, variant="primary"))
     if can_advance_slice2(sess):
-        rows.append(_btn("vs:enter_s2", "Advance to Slice 2: The Throne of Castle Taldane (L8–10)", "advance_vasan_slice2",
+        rows.append(_btn("vs:enter_s2", "Sail On: The Throne of Castle Taldane (Levels 8–10)", "advance_vasan_slice2",
                          arc="hub", variant="primary"))
     return rows
 
@@ -1208,12 +1213,13 @@ def vasan_hub_hooks(state, stored, at_hub: bool):
     rows = []
     if at_hub:
         v_slice = stored.vasan_slice or "slice1"
+        resume_part = "Coastal Raiders" if v_slice == "slice1" else "Vasan Succession"
         rows.append(_btn(
             "hub:vasan:enter",
-            f"Vasan Coast & Succession ({'Resume ' + v_slice.upper() if stored.vasan_json else 'Optional L6–10 Coastal Arc'})",
+            f"Vasan Coast & Succession (Resume — {resume_part})" if stored.vasan_json else "Vasan Coast & Succession (Levels 6–10)",
             "enter_vasan",
             {"slice": v_slice},
-            detail="2411 Ysby, 1515 Tavis, 2707 Kostbera, 2706 Giant Crabs, 2015 / 1406 Egil's fleet, 2505 / 2509 / 2704 succession.",
+            detail="Ysby Harbor, Tavis's Shrine, Kostbera's Hut, Giant-Crab Shoals, Egil's Fleet, Castle Taldane, Gamla & Daretop.",
             arc="hub",
             variant="travel",
         ))
@@ -1243,8 +1249,8 @@ def vasan_hub_hooks(state, stored, at_hub: bool):
 VALID_VASAN_SLICES: frozenset[str] = frozenset({"slice1", "slice2"})
 
 VASAN_PRESERVED_SLICE2_NOTE = (
-    "Vasan has already advanced to Slice 2; resumed your existing Slice 2 expedition "
-    "instead of resetting to Slice 1."
+    "Your Vasan expedition has already moved on to the Succession chapter; "
+    "resumed your current campaign instead of restarting the coastal raids."
 )
 
 VASAN_COMMON_ALLOWED_METHODS: frozenset[str] = frozenset({
@@ -1954,7 +1960,7 @@ class VasanArcAdapter:
                 total, _hid, _sk, _d20, _bonus = roll_check(st_shim, rng, ("perception", "survival"))
                 receipt = vsess.travel_to(leg_id, scouting_succeeded=total >= 13, seed=rng.randint(0, 10**6))
                 notes.append(
-                    f"Sailed {receipt.hexes} hexes by {receipt.mode.replace('_', ' ')} to {location_name(vsess, receipt.destination)}"
+                    f"Sailed {receipt.hexes * 5} miles by {receipt.mode.replace('_', ' ')} to {location_name(vsess, receipt.destination)}"
                     f" ({receipt.rounds_elapsed // 600} hr, {receipt.charter_gp_spent} gp, provisions: {receipt.provision_source})."
                 )
                 if spec.distant_warning_note and total >= 13:
@@ -2145,7 +2151,7 @@ class VasanArcAdapter:
                     id="blackmarsh_vasan_slice1",
                     arc="vasan",
                     slice="slice1",
-                    title="Vasan Coast — Slice 1 (2411 / 1515 / 2707 / 2706 / 2015 / 1406)",
+                    title="Vasan Coast — Coastal Raiders & Egil's Fleet",
                     subtitle="Ysby, Tavis's Shrine, Kostbera's Omens, the Giant-Crab Shoals & Egil Longhair's Sunrise Raid",
                     level_band=[6, 8],
                     map_url="/assets/scenes/blackmarsh_vasan/vasan_coast_map-v1.png",
@@ -2163,7 +2169,7 @@ class VasanArcAdapter:
                 id="blackmarsh_vasan_slice2",
                 arc="vasan",
                 slice="slice2",
-                title="Vasan Succession — Slice 2 (2505 / 2509 / 2704 / 0913)",
+                title="Vasan Succession — The Throne of Castle Taldane",
                 subtitle="King Ragnar's Lost Signet, Daretop's Failing Chief, Chief Yngvar's Holmgang & the Thingstead",
                 level_band=[8, 10],
                 map_url="/assets/scenes/blackmarsh_vasan/taldane_hall-v1.png",
@@ -2181,11 +2187,12 @@ class VasanArcAdapter:
         if request.campaign_mode == "explore" and request.active_arc == "none":
             if request.at_castle_hub:
                 v_slice: ArcSlice = snapshot.slice if snapshot.slice in VALID_VASAN_SLICES else "slice1"
+                resume_part = "Coastal Raiders" if v_slice == "slice1" else "Vasan Succession"
                 hub_hooks.append(
                     ArcProjectedAction(
                         id="hub:vasan:enter",
-                        label=f"Vasan Coast & Succession ({'Resume ' + v_slice.upper() if snapshot.snapshot_json else 'Optional L6–10 Coastal Arc'})",
-                        detail="2411 Ysby, 1515 Tavis, 2707 Kostbera, 2706 Giant Crabs, 2015 / 1406 Egil's fleet, 2505 / 2509 / 2704 succession.",
+                        label=f"Vasan Coast & Succession (Resume — {resume_part})" if snapshot.snapshot_json else "Vasan Coast & Succession (Levels 6–10)",
+                        detail="Ysby Harbor, Tavis's Shrine, Kostbera's Hut, Giant-Crab Shoals, Egil's Fleet, Castle Taldane, Gamla & Daretop.",
                         arc="hub",
                         method="enter_vasan",
                         params={"slice": v_slice},

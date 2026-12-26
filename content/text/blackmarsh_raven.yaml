@@ -211,13 +211,13 @@ assets:
     digest: 1fe87163628b758a9bb480cee1cd0e61286c4426b70b24660e3ecd84c6263557
 - id: bmr.name.hydra_approach
   kind: label
-  text: Stony Shelf Above 1701
+  text: Stony Shelf Above the Tide-Cave
   context: Exterior rocky bluff mouth and safe withdrawal ledge at 1701.
   source: CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: e1c81d9e5ed93982f0ecaab4586b64d96762a09abd00cc69eb1c84a13611e98a
+    digest: 107b7e7791279e894d6dc1b6e4f4202e880c0ba3643f8b5a445f8f62f3a94108
 - id: bmr.name.hydra_cave
   kind: label
   text: Hydra Tide-Cave
@@ -310,13 +310,13 @@ assets:
     digest: f84e0e64a6c2010949825498d31cf1c797317a34f8425cffe8f8a60607a0915e
 - id: bmr.quest.hydra_crisis.summary
   kind: label
-  text: Break Rinisar's 1905 hunting camp and stop the 1701 coastal hydra.
+  text: Break Rinisar's hunting camp and stop the coastal tide-hydra.
   context: Quest journal objective summary for Slice 1.
   source: CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: 869b770b7773424752d7129d92789853dc0a3754d7d6e546eca4d04fe948045d
+    digest: 3998c007a65a30ac1d89290293592c4f6ed7240a8bb090d2ba3bfb7b1ef77f7a
 - id: bmr.quest.rinisar_dispatch.title
   kind: label
   text: Rinisar's Drive Dispatch
@@ -328,13 +328,13 @@ assets:
     digest: 8769f67800610f733300737205b60588e17b0f0519e770b60882c5e8bc445521
 - id: bmr.quest.rinisar_dispatch.summary
   kind: label
-  text: Return Rinisar's captured hydra-drive orders to Bedewald at 1602.
+  text: Return Rinisar's captured hydra-drive orders to Bedewald at Wessex Keep.
   context: Quest journal objective summary for dispatch delivery.
   source: CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: d51b96be5836a3a33edc2ad010640c84d9c07550e742b616efdfb473680d3adc
+    digest: f5e562d66e1e165a3d85d8c7cccf4ada5b74cfec5eea1fd758ed1a2e148fec99
 - id: bmr.quest.raven_resistance.title
   kind: label
   text: Break the Raven Yoke
@@ -346,13 +346,13 @@ assets:
     digest: 665f8802e39ae47e5ba87caeae60d46ccf26b8e8946d812c711b83ee2bdb7c73
 - id: bmr.quest.raven_resistance.summary
   kind: label
-  text: Sever orc tribute, raise the 1807 captives, and break Autarch Elana's hold.
+  text: Sever orc tribute, raise the ravine stockade captives, and break Autarch Elana's hold.
   context: Quest journal objective summary for Slice 2.
   source: CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: 171b8b5a998b95081a8fffeadc62a108963e5c0b15ff46e262c85c634be465e4
+    digest: 5ed55c945f5cd3ad1f25f737f4e4e5d93abca594018f1dadb5d2cfe5b46d17d2
 - id: bmr.quest.scytheback_intel.title
   kind: label
   text: The Scytheback Cipher
@@ -364,13 +364,13 @@ assets:
     digest: 4b72a60c81f2dd4825f1f5f7787b6d1c3169e073bfe2849337c21163243792fe
 - id: bmr.quest.scytheback_intel.summary
   kind: label
-  text: Carry the Brotherhood's 2105 alliance cipher safely to Ostrobard command.
+  text: Carry the Brotherhood's Dragonbone alliance cipher safely to Ostrobard command.
   context: Quest journal objective summary for Scytheback intelligence.
   source: CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: 699952d178114104ea0f00c53621f0ccf7e16396e9b2b342be20ce67d09476ba
+    digest: 9ac42364a2f8c721befd73759c468e4e44b185fe30f5f1231fb888b52e840b12
 - id: bmr.harbor_origin.description
   kind: narration
   speaker: narrator
@@ -716,7 +716,7 @@ assets:
     intensity: moderate
     direction: Direct eye contact over coastal map, hand resting cleanly on map weights.
     addressee: party
-  text: Raven elves under black wings pitched camp at 1905 and mean to drive the 1701
+  text: Raven elves under black wings pitched camp along the pine ridge and mean to drive the coastal
     tide-hydra across our steadings. Break their camp, stop the beast, and keep fifty
     Ostrobard spears free for the coast.
   context: Bedewald offering the Slice 1 Hydra Crisis commission at 1602.
@@ -724,7 +724,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: 23b49a691cc23b50d64b77f5e50673fa9e1faa216e08837ba905dfced89c667b
+    digest: fb6c75f376a09e40db6c7d76a66e66e531d3bd9423eb66293077e3d7a91a095b
 - id: bmr.bedewald.fire_warning
   kind: dialogue
   speaker: actor.bmr.bedewald
@@ -736,7 +736,7 @@ assets:
     direction: Point plainly toward stacked pitch crates and alchemical bottles beside
       the store counter.
     addressee: party
-  text: Do not march into 1701 with cold iron alone. Hack off a neck and two grow
+  text: Do not march into the tide-cave with cold iron alone. Hack off a neck and two grow
     back unless fire sears the stump—take oil flasks, torches, or Wessex alchemist's
     fire from the quartermaster table.
   context: Pre-combat SRD Hydra Fire-suppression warning from Bedewald.
@@ -744,7 +744,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: 6fa237cee183bafeae7eda1402912bd4b12e53fb3665feadee982fed0e31f074
+    digest: f77260c8b86b2fb6c631269abb3a70a19fe171c86a98450c7e85e790846516c4
 - id: bmr.bedewald.greywood_distinction
   kind: dialogue
   speaker: actor.bmr.bedewald
@@ -809,14 +809,14 @@ assets:
     direction: Unlatch the dispatch box and slide the hill map forward.
     addressee: party
   text: Our pastures breathe easy and Wessex Keep's hearth is yours free of charge.
-    Yet Rinisar took orders from 1807—their tribute web still feeds the Brotherhood
-    deeper east.
+    Yet Rinisar took orders from the eastern ravines—their tribute web still feeds the Brotherhood
+    deeper inland.
   context: Bedewald settling Slice 1 full and introducing Slice 2.
   source: MANUSCRIPT.md v1; CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: 61b8611a72357b181dbbc63abed18f84dbf0959eb16de2084ac92c931f455445
+    digest: 340ae369d89c7b1d8957df70ecb62f7ad0e480f9f35129bc9a031feb890695dc
 - id: bmr.bedewald.slice2_offer
   kind: dialogue
   speaker: actor.bmr.bedewald
@@ -826,15 +826,15 @@ assets:
     intensity: moderate
     direction: Trace lines from Bateater and Bloodcrusher caves to Kinkaris's cairn.
     addressee: party
-  text: Two hundred captives labor inside 1807 while orc tribes bleed tribute under
-    Kinkaris at 2109. Sever their supply line, free the stockades, and break Autarch
+  text: Two hundred captives labor inside the Raven ravines while orc tribes bleed tribute under
+    Kinkaris at the Tribute Place. Sever their supply line, free the stockades, and break Autarch
     Elana's hold before she rallies east.
   context: Bedewald offering Slice 2 resistance contract at 1602.
   source: MANUSCRIPT.md v1; CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: e2c93b2a7aa5824d520af7e26e59820769b6a3356290c0e5e14bde1bc8131180
+    digest: 3f298d63aa30be83e8f72f579e63f9c1fc30f03dbd8ebb91c4a845dd1f539c69
 - id: bmr.bedewald.scytheback_received
   kind: dialogue
   speaker: actor.bmr.bedewald
@@ -845,7 +845,7 @@ assets:
     intensity: strong
     direction: Fold the red-wax parchment inside an iron cylinder at once.
     addressee: party
-  text: So the red dragon at 2105 merely sharpened elves as disposable shields. Nobody
+  text: So the red dragon of the Dragonbone Caverns merely sharpened elves as disposable shields. Nobody
     at Wessex Keep rides blind into Scytheback's hills—this cipher goes straight to
     Castle Blackmarsh by cutter.
   context: Bedewald receiving item.bmr.scytheback_cipher (2105 background intel only).
@@ -853,7 +853,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: e76e9c069d92c888d3ba93d12b184d9876d72ed39d1a8d877d1e8243f5f9518a
+    digest: 27039ab6d7e31a674ef29b090d4fc2b7b1a6eab8eee98d9e4e3a196564a51ad4
 - id: bmr.bedewald.slice2_settled
   kind: dialogue
   speaker: actor.bmr.bedewald
@@ -900,14 +900,14 @@ assets:
     intensity: strong
     direction: Kick past soaked musk jars while barking retreating signals.
     addressee: Raven pickets
-  text: Who flooded the musk-pots and cut the east horn lines? Pull back to 1807 trails
+  text: Who flooded the musk-pots and cut the east horn lines? Pull back to the eastern ravine trails
     now—we yield no more elves to this broken ridge.
   context: Rinisar retreating after stealth sabotage breaks 1905 camp.
   source: MANUSCRIPT.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: ac78b17b5533bebfffc2201dc2c75a11ae64de08a293dbc243de59a6d2b2d67b
+    digest: 1899902e3f983b65a25a2d8057e8164d4217685511c4693c0f91200afae01613
 - id: bmr.kinkaris.gate_lawful
   kind: dialogue
   speaker: actor.bmr.kinkaris
@@ -917,7 +917,7 @@ assets:
     intensity: moderate
     direction: Flourish waxed collector parchment behind armored Orc sentries.
     addressee: party
-  text: Halt beneath the Raven seal. By lawful collector commission of 1807, no wagon
+  text: Halt beneath the Raven seal. By lawful collector commission of the Raven ravines, no wagon
     crosses the Tribute Place without weight-tallies, coin stamp, and proper escort
     tribute paid in full.
   context: Kinkaris's public L371 Lawful collector facade at 2109 gate.
@@ -925,7 +925,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: 40d07bfa982c3a05c3315b70273d8b6b9fba69d5b98f8c9b6a436ab47f36c079
+    digest: a64afa8150778fbd560b00c4dc3c669e40d02501ae4b8d00fd0a60d36a71654f
 - id: bmr.kinkaris.exposed_chaotic
   kind: dialogue
   speaker: actor.bmr.kinkaris
@@ -975,14 +975,14 @@ assets:
     direction: Tap a notched ox-goad on limestone ledges above crowded cave mouths.
     addressee: party
   text: Hundred and five mouths eat thin porridge while Kinkaris weighs our salt beef
-    for sharp-eared masters at 1807. Show us Raven horns broken or the cairn road
+    for sharp-eared masters in the Raven ravines. Show us Raven horns broken or the cairn road
     cut, and no Bateater cart rolls.
   context: Elder Grak explaining Bateater stance at 1911.
   source: MANUSCRIPT.md v1; Blackmarsh_Ver_11.rtf.txt L361-362.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: c9eeb3f889d44829f9d738a198eee987a0fe21009a2591575ff5a1fa8fe45e3d
+    digest: a6ed055618407a2dad4f3ac66fec067f35ee529aa2e3bbc84a99520ab9e79cc3
 - id: bmr.bateater_elder.halted
   kind: dialogue
   speaker: actor.bmr.bateater_elder
@@ -1029,14 +1029,14 @@ assets:
     direction: Crush stamped Raven receipt under iron-shod boot and raise war-horn.
     addressee: party
   text: Ha! That lying dog skimmed Bloodcrusher ore for three winters. From this hour
-    no wagon passes 2109, and our warbands will keep Raven pickets chasing shadows
+    no wagon passes the Tribute Place, and our warbands will keep Raven pickets chasing shadows
     along every ridge!
   context: King Suduk sealing the anti-Raven alliance at 2207.
   source: MANUSCRIPT.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: e7474b00657067844eaa4f993b07f765061b486abb985dd6fd8010e435df2cf9
+    digest: 7027b9d91b59e1b85977db033d53bd2b2cce95ad0ad814453c22138dcb24a37e
 - id: bmr.gmung.omens
   kind: dialogue
   speaker: actor.bmr.gmung
@@ -1047,7 +1047,7 @@ assets:
     intensity: restrained
     direction: Roll charred willow twigs cleanly between stained fingers.
     addressee: party
-  text: Steel alone cannot untangle 1807 ravines, strangers. Strike Kinkaris's tallies,
+  text: Steel alone cannot untangle the Raven ravines, strangers. Strike Kinkaris's tallies,
     break the captive locks inside Elana's stockade, and watch her arrogant captains
     tear each other apart.
   context: Shaman G'mung advising leverage before hitting 1807 HQ.
@@ -1055,7 +1055,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: 72cc68525035d4aecf2d5d87ba79f6880261eeb1c57cfc59ca5709a356931884
+    digest: 33eba3806790ddc4c97ef6c7ddbd2aa956f1b9a0607ef1342c5e4a40cc0a9f0d
 - id: bmr.tarn.stockade
   kind: dialogue
   speaker: actor.bmr.tarn
@@ -1131,9 +1131,9 @@ assets:
     digest: 323a3488b9ba2e17dcbf30a36580354852a996f0c00f186973273a300803aedd
 - id: bmr.doc.rinisar_dispatch
   kind: document
-  text: Bearing the black Raven wing-stamp of 1807, Rinisar's sealed dispatch lists
-    patrol intervals along the pine ridge, drake-musk mixtures meant to bait the 1701
-    hydra inland, and orders to drive the beast across Wessex Keep farms while avoiding
+  text: Bearing the black Raven wing-stamp of the eastern ravines, Rinisar's sealed dispatch lists
+    patrol intervals along the pine ridge, drake-musk mixtures meant to bait the coastal
+    tide-hydra inland, and orders to drive the beast across Wessex Keep farms while avoiding
     Greywood borders. Margin notes warn recruits to expect no aid from Castle Blackmarsh
     Elves.
   context: Recoverable dispatch document at 1905 proving rumor.bm.12 true.
@@ -1141,23 +1141,23 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: bfa942c849d1392e993119e97fdbdf3a60bc4ea30f7752f16b7403bd337c3dc6
+    digest: ab917ccf6b391936c36928bd9ceabac4077aafc966e51565cc51d01b387f5643
 - id: bmr.doc.kinkaris_double_ledger
   kind: document
   text: Bound inside mismatched calfskin, two parallel tallies compare stamped Raven
     tribute receipts against Kinkaris's private coffers. A third of every Bloodcrusher
     iron bar and Bateater salt-beef barrel vanishes into hidden mule-packs marked
-    with his personal axe-notch before any wagon rolls toward 1807.
+    with his personal axe-notch before any wagon rolls toward the Raven ravines.
   context: Confidential evidence recovered at 2109 exposing Kinkaris's skimming.
   source: MANUSCRIPT.md v1; GRILL_DECISIONS.md Q2.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: ad598875454aaa2416be2288a6e340b59d7503f372f14fec0ef3a9e1cd05f091
+    digest: 1bf0df5ad655944684bdbbdd22d0328fec53c9ae105104f7919cfae416218e15
 - id: bmr.doc.scytheback_cipher
   kind: document
-  text: Decoded parchment sealed in red wax warns Autarch Elana that Scytheback at
-    2105 expects the Brotherhood to absorb every western human strike along Blackmarsh
+  text: Decoded parchment sealed in red wax warns Autarch Elana that Scytheback in the
+    Dragonbone Caverns expects the Brotherhood to absorb every western human strike along Blackmarsh
     ridges without red dragon flight support until coastal patrols lie exhausted.
     Scytheback names the Raven enclave useful vanguard pawns rather than equal allies.
   context: Intelligence document recovered at 1807 Sanctum (regional dragon backdrop
@@ -1166,7 +1166,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: fa3aabb3d37547057ef10bdd320ff574de7a15d299df4422ca31e0199a0c7288
+    digest: f9d1c56fd4b8e8177bc04b4982ce1def952c320b6683333baaf6957102684140
 - id: bmr.act.offer_commission
   kind: label
   text: Speak with Bedewald
@@ -1205,13 +1205,13 @@ assets:
     digest: 38b878e55753f9736b3a652297617461f656aba99674e133a0bfecf01c0e018c
 - id: bmr.act.fight_hydra
   kind: label
-  text: Confront the 1701 Hydra
+  text: Confront the Tide-Cave Hydra
   context: Engage unmodified SRD Hydra in 1701 Tide-Cave.
   source: CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: 3df36223a40a946063deefbb6c17301781d346629585247a92e20bef01f6b7b8
+    digest: 2614468934ab5dfdabf552e2810a6e1c45c80f1350fd4109ab7a97fc8d886715
 - id: bmr.act.seal_hydra_cave
   kind: label
   text: Scorch and seal sea-chimney
@@ -1295,14 +1295,14 @@ assets:
     digest: afe6d07b724cd47c4522a962a72eab2211a54380943035811b48ef797b66ec79
 - id: bmr.msg.clock_escalated
   kind: message
-  text: Four days slipped past without breaking 1905—signal smoke rises above the
+  text: Four days slipped past without breaking Rinisar's camp—signal smoke rises above the
     coastal shelf as Rinisar drives the hydra closer to open pastures.
   context: Notification if hook-triggered 4-day drive clock completes before resolution.
   source: CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: c3a8f4b1f61c0c6eea11d3d29426ffddf4dd99bb82f2b4bdd538f5924fd35528
+    digest: 7c3341e5dc5fed91c8ab465c26d8f2b92b3fab2216581133b3440450fe26d47f
 - id: bmr.msg.fire_suppression_note
   kind: message
   text: Flame bites the severed neck stump, keeping twin heads from sprouting back
@@ -1316,7 +1316,7 @@ assets:
 - id: bmr.ending.slice1_complete
   kind: ending
   text: Wessex bells ring steady over quiet salt marshes. With Rinisar's camp broken
-    and the 1701 tide-hydra neutralized, Bedewald's farms stand clear of flame and
+    and the coastal tide-hydra neutralized, Bedewald's farms stand clear of flame and
     teeth, while captured dispatches trace Raven tribute chains deeper into the eastern
     hills.
   context: Slice 1 Full settlement ending banner.
@@ -1324,7 +1324,7 @@ assets:
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: baa53bb6bb7dc8b00c9ada18850edb6569b27c00f7ee8c5f52df8668c1430a64
+    digest: 03ad32145babc8d0725deed5e889303f5ace83efa8bade23ee653b4d6c5884a6
 - id: bmr.ending.slice2_victory
   kind: ending
   text: Two hundred former captives stream west along quiet spruce trails as Bloodcrusher
@@ -1456,14 +1456,14 @@ assets:
     digest: 75dbb6a25aa047ce59779b4f9469925714b14501e0b94559d5238509d16b8417
 - id: bmr.msg.rumor12_verified
   kind: message
-  text: Intercepted 1905 orders verify the black-wing tavern warning; Brotherhood
+  text: Intercepted orders from Rinisar's camp verify the black-wing tavern warning; Brotherhood
     ravens truly march against Ostrobard steadings.
   context: Confirmation message when rumor.bm.12 transitions to verified_true.
   source: Blackmarsh_Ver_11.rtf.txt L138; CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-raven.md
-    digest: 3a9135d035399956f4ced1564888519eacad162d6ac822ffabe057073ceb8952
+    digest: 348ccaefbc88e767001cdad39735cf5d7c82bd8da500ecf09996ded66780efc9
 - id: bmr.msg.hydra_observed
   kind: message
   text: Yard-wide claw grooves and scorched driftwood along the Stony Shelf show a

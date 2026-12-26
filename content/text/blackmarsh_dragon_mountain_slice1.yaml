@@ -66,13 +66,13 @@ assets:
 - id: bmdm1.loc.ethanfeld_1506
   kind: narration
   speaker: narrator
-  text: Timber longboats rock along Ethanfeld's fish-wharf while Dragonbane sentries wax cold-iron anchor-bolts under the east gate eaves. Lord Ingwold spreads charcoal trail maps of the Dragonbone Peaks across a salt barrel, marking charred timber north at 1902 and sulfur vents climbing toward Scytheback's caverns at 2105.
+  text: Timber longboats rock along Ethanfeld's fish-wharf while Dragonbane sentries wax cold-iron anchor-bolts under the east gate eaves. Lord Ingwold spreads charcoal trail maps of the Dragonbone Peaks across a salt barrel, marking the burned silver settlement to the north and sulfur vents climbing toward Scytheback's caverns in the Dragonbone Peaks.
   context: Location description for 1506 Ethanfeld Dragonbone staging hub.
   source: Blackmarsh 1506 (RTF L328-331).
   review:
     status: approved
     record: docs/writing/blackmarsh-dragon-mountain.md
-    digest: 7cbb4e76661a70369bd70f31ef39b755d67b83e95c5d5604ce63f28d3b3722f4
+    digest: c212332d379d0fa8aff8a860b3746029f274e81db98bb7a3353d5a2a9ef9e27d
 - id: bmdm1.loc.ruined_settlement_1902
   kind: narration
   speaker: narrator
@@ -100,13 +100,13 @@ assets:
     intention: warn
     emotion: sober
     direction: Low, steady counsel beside the eastern trailhead fire.
-  text: Keep your heads up past 1902. Scytheback burned that whole silver valley in one night, and her brood still hunts the western ledges. Pack fire-salve draughts, piton iron, and honest terms—nobody sane charges an ancient wyrm's vault without knowing what pact holds the Ravens on her doorstep.
+  text: Keep your heads up past the ruined silver settlement. Scytheback burned that whole valley in one night, and her brood still hunts the western ledges. Pack fire-salve draughts, piton iron, and honest terms—nobody sane charges an ancient wyrm's vault without knowing what pact holds the Ravens on her doorstep.
   context: Lord Ingwold briefing explorers heading toward 1902 and 2105.
   source: Blackmarsh 1506, 1902 & 2105 (RTF L328-331, L357-358, L367-370).
   review:
     status: approved
     record: docs/writing/blackmarsh-dragon-mountain.md
-    digest: d94818c3bb7d840193125fb300a25d396a7637aca6bf5fab951a3f825cf319ef
+    digest: 5eaacd6ff5293e551f42df48f920358a9a6bb097a1bf870bc02f1d9f12c068f8
 - id: bmdm1.dlg.scytheback_parley
   kind: dialogue
   speaker: actor.bmdm.scytheback
@@ -124,10 +124,10 @@ assets:
 - id: bmdm1.ending.slice1_complete
   kind: narration
   speaker: narrator
-  text: Word of the broken Raven-dragon ledger and the reclaimed 1902 silver assays reaches Ethanfeld ahead of winter storms. Lord Ingwold seals the eastern trailhead dispatch for Castle Blackmarsh and hands over sea-charts pointing southwest across Smoking Bay toward Naomi's island and the smoking peak of 1309.
+  text: Word of the broken Raven-dragon ledger and the reclaimed silver-mine assays reaches Ethanfeld ahead of winter storms. Lord Ingwold seals the eastern trailhead dispatch for Castle Blackmarsh and hands over sea-charts pointing southwest across Smoking Bay toward Naomi's island and the smoking peak of The Mountain That Fell.
   context: Slice 1 completion summary.
   source: Blackmarsh 1506, 1902, 2105 & 1309 (RTF L312-317, L357-370).
   review:
     status: approved
     record: docs/writing/blackmarsh-dragon-mountain.md
-    digest: faad9ba69150e6303733b26ac4255914f5f0124fd1cd2e698c14d71f0dc36ec5
+    digest: b4001bb41743fa30c72ce89bd57d4770c58580620850654add13f1444d332e94

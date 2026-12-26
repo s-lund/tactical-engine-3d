@@ -97,6 +97,64 @@ from srd.wave_d2 import (
     UNSEEN_SERVANT_DURATION_ROUNDS,
 )
 
+# Party, camp, survival, restoration, buff, companion & magical light spells
+# that work while inside an active Blackmarsh regional arc (independent of the
+# parked Castle Blackmarsh district location).
+REGIONAL_UTILITY_SPELLS: frozenset[str] = frozenset({
+    # Camp & survival
+    "tiny_hut",
+    "rope_trick",
+    "alarm",
+    "goodberry",
+    "create_food_and_water",
+    "purify_food_and_drink",
+    "create_or_destroy_water",
+    "water_breathing",
+    "water_walk",
+    # Healing, curing & restoration
+    "prayer_of_healing",
+    "mass_cure_wounds",
+    "heal",
+    "lesser_restoration",
+    "greater_restoration",
+    "remove_curse",
+    "gentle_repose",
+    "raise_dead",
+    # Party buffs, companions & magical light
+    "aid",
+    "mage_armor",
+    "false_life",
+    "longstrider",
+    "darkvision",
+    "protection_from_poison",
+    "death_ward",
+    "freedom_of_movement",
+    "heroes_feast",
+    "pass_without_trace",
+    "enhance_ability",
+    "nondetection",
+    "true_seeing",
+    "find_familiar",
+    "wild_companion",
+    "find_steed",
+    "aura_of_life",
+    "light",
+    "dancing_lights",
+    "continual_flame",
+    "daylight",
+    "produce_flame",
+})
+
+
+def is_regional_utility_spell(spell: str, mode: str = "slot") -> bool:
+    """Return True when `(spell, mode)` is safe and supported inside a regional arc."""
+    if spell not in REGIONAL_UTILITY_SPELLS:
+        return False
+    if mode == "w5" and spell != "aura_of_life":
+        return False
+    return True
+
+
 # Magical light durations & permanent sentinel.
 PERMANENT_LIGHT_ROUNDS = 999_999
 O1_STATUS_SPELLS: frozenset[str] = frozenset({
@@ -606,14 +664,14 @@ def _total_goodberries(state: State) -> int:
 # ------------------------------------------------------------------
 
 
-def options(session, state: State) -> list[dict[str, Any]]:
+def options(session, state: State, *, regional_only: bool = False) -> list[dict[str, Any]]:
     """Build backend-authoritative W4 utility & ritual service rows for `CampaignView.services`."""
     if state.mode != "explore":
         return []
     program = session.program
     rows: list[dict[str, Any]] = []
     names = {k: r.name for k, r in state.party.records.items()}
-    here_unresolved = _has_unresolved_encounter_here(state, program)
+    here_unresolved = False if regional_only else _has_unresolved_encounter_here(state, program)
 
     def add(
         *,
@@ -1390,7 +1448,11 @@ def options(session, state: State) -> list[dict[str, Any]]:
             )
 
     from adventure import district_w5_spells
-    rows.extend(district_w5_spells.options(session, state))
+    if regional_only:
+        rows = [row for row in rows if is_regional_utility_spell(row["spell"], row["mode"])]
+        rows.extend(district_w5_spells.options(session, state, only_spells=frozenset({"aura_of_life"})))
+    else:
+        rows.extend(district_w5_spells.options(session, state))
     return rows
 
 
@@ -1436,7 +1498,13 @@ def cast(
     state: State = work.state
     program = session.program
     rng = work.rng
-    here_unresolved = _has_unresolved_encounter_here(state, program)
+    in_region = bool(hasattr(session, "active_regional_arc") and session.active_regional_arc() != "none")
+    active_location = (
+        session.active_regional_location()
+        if in_region and hasattr(session, "active_regional_location")
+        else None
+    ) or state.location
+    here_unresolved = False if in_region else _has_unresolved_encounter_here(state, program)
 
     if state.mode != "explore":
         raise IntentError("utility_spell_requires_exploration")
@@ -1909,7 +1977,7 @@ def cast(
         services.elapse(state, 1, rng, program=program, work=work)
         caster.spell_modifiers["district_shelter"] = {
             "kind": "rope_trick",
-            "location": state.location,
+            "location": active_location,
             "expires_round": state.elapsed_rounds + ONE_HOUR_ROUNDS,
         }
         return f"{caster.name} casts Rope Trick ({note}): a 1-hour extradimensional shelter opens here (Short Rest unlocked)."
@@ -1921,7 +1989,7 @@ def cast(
         services.elapse(state, rounds, rng, program=program, work=work)
         caster.spell_modifiers["district_shelter"] = {
             "kind": "tiny_hut",
-            "location": state.location,
+            "location": active_location,
             "expires_round": state.elapsed_rounds + EIGHT_HOURS_ROUNDS,
         }
         return f"{caster.name} raises a Tiny Hut ({note}): a protective 8-hour dome unlocks Short and Long Rest here."
@@ -2461,11 +2529,12 @@ def cast(
         services.elapse(state, rounds, rng, program=program, work=work)
         alert_mode = "audible" if target == "audible" else "mental"
         caster.spell_modifiers["district_alarm"] = {
-            "location": state.location,
+            "location": active_location,
             "mode": alert_mode,
             "expires_round": state.elapsed_rounds + EIGHT_HOURS_ROUNDS,
         }
-        return f"{caster.name} sets a {alert_mode} Alarm ({note}) guarding this room for 8 hours (prevents party Surprise)."
+        place_word = "camp" if in_region else "room"
+        return f"{caster.name} sets a {alert_mode} Alarm ({note}) guarding this {place_word} for 8 hours (prevents party Surprise)."
 
     if spell == "arcane_lock":
         _require_spell(caster, record, "arcane_lock", "slot")

@@ -1356,22 +1356,32 @@ def _icon_for_spell(spell_id: str) -> str:
 # ------------------------------------------------------------------
 
 
-def options(session: Any, state: State) -> list[dict[str, Any]]:
-    """Build backend-authoritative service rows for all 44 bridged L4–L6 exploration spells."""
+def options(
+    session: Any,
+    state: State,
+    *,
+    only_spells: frozenset[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Build backend-authoritative service rows for bridged L4–L6 exploration spells."""
     if state.mode != "explore" or not state.party.units:
+        return []
+    if only_spells is not None and not only_spells:
         return []
     # Do not mutate the caller's state during read-only projection.
     work_state = state.model_copy(deep=True)
     _sync_corpse_death_rounds(work_state)
     bridge = DistrictW5Bridge(session, work_state, rng=random.Random(0))
-    # Ensure living-tree landmarks at the current location are observed for Transport via Plants.
-    import game_ability_dispatch  # noqa: F401 - avoid world/game circular import
-    from adventure.world_spells_l4_l6 import transport_via_plants
-    transport_via_plants.observe(bridge, work_state.party.units)
+    need_world_modules = only_spells is None or not (only_spells <= CORE_W5_BRIDGE_SPELLS)
+    if need_world_modules:
+        # Ensure living-tree landmarks at the current location are observed for Transport via Plants.
+        import game_ability_dispatch  # noqa: F401 - avoid world/game circular import
+        from adventure.world_spells_l4_l6 import transport_via_plants
+        transport_via_plants.observe(bridge, work_state.party.units)
 
     raw_rows: list[WorldActionView] = []
     raw_rows.extend(_core_w5_actions(bridge))
-    raw_rows.extend(collect_utility_actions(bridge, work_state.party.units))
+    if need_world_modules:
+        raw_rows.extend(collect_utility_actions(bridge, work_state.party.units))
 
     seen: set[str] = set()
     rows: list[dict[str, Any]] = []
@@ -1382,6 +1392,8 @@ def options(session: Any, state: State) -> list[dict[str, Any]]:
         seen.add(action_id)
         spell_id, hero_id = _infer_spell_and_hero(action_id, work_state)
         if spell_id in NATIVE_DISTRICT_L4_L6:
+            continue
+        if only_spells is not None and spell_id not in only_spells:
             continue
         category = (
             "utility:active"

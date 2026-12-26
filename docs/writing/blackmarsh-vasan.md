@@ -44,6 +44,7 @@ Authoring & Review Disclosure: Written in a dedicated prose-authoring pass by th
   - Verified exact prices, XP values, and rest rules match `CONTRACTS.md` and `vasan_operations.py` 1:1.
   - Verified `narrator` profile matches existing catalogs verbatim so `scripts/text_assets.py` cross-catalog speaker check passes cleanly.
   - Computed and verified exact SHA-256 `review.digest` values via `scripts/text_assets.py --inspect` before marking every asset `review.status: approved`.
+- **Pass 3 (26 December 2026 — B3 Diegetic Place Names & Warning Cleanup):** Replaced raw hex numbers (`1406`, `2015`, `0913 hook`) and statblock/planning labels (`Ftr9`, `Ftr12`, `CR 5/7/9`, `Non-lethal`, `high-tier`) across 10 assets in `blackmarsh_vasan_slice1.yaml` and `blackmarsh_vasan_slice2.yaml` with natural coastal landmarks and plain tactical stakes. Same-agent edit and read-aloud continuity review (no independent second model claimed); digests refreshed via `scripts/text_assets.py --inspect`.
 
 ---
 

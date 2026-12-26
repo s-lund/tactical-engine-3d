@@ -1079,6 +1079,18 @@ def _apply_resource_delta(
         _award_party_xp_to_state(st, delta.xp_delta)
     if delta.gold_gp_delta != 0 or delta.sync_gold:
         _sync_gold_to_state(st, st.party.currency_gp + delta.gold_gp_delta)
+    if delta.recover_all_downed_to_1hp:
+        for hid, u in st.party.units.items():
+            if u.dead or u.hp <= 0:
+                u.dead = False
+                u.hp = max(1, min(u.hp_max, 1))
+                st.party.records[hid].hp = u.hp
+                if hasattr(u, "death_save_failures"):
+                    u.death_save_failures = 0
+                if hasattr(u, "death_save_successes"):
+                    u.death_save_successes = 0
+            if hasattr(st, "native_corpse_stamps") and not u.dead:
+                st.native_corpse_stamps.pop(hid, None)
     if delta.elapsed_rounds_delta > 0:
         services.elapse(st, delta.elapsed_rounds_delta, work.rng, program=session.program, work=work, advance_k3=False)
     for hid, hdelta in delta.hero_updates.items():
@@ -1118,6 +1130,8 @@ def _apply_resource_delta(
                 u.dead = False
                 u.hp = max(1, min(u.hp_max, 1))
                 st.party.records[hid].hp = u.hp
+            if hasattr(st, "native_corpse_stamps") and not u.dead:
+                st.native_corpse_stamps.pop(hid, None)
     if delta.k1_factions is not None:
         st.k1_factions = delta.k1_factions.model_copy(deep=True)
     if delta.k3_travel is not None:

@@ -150,6 +150,25 @@ assets:
     status: approved
     record: docs/writing/blackmarsh-borders-slice1.md
     digest: 6d01c652298a254660e4f82eafa76a6dd18d3e2b9d8ba089cbee36030099e358
+- id: bmb1.name.harbor
+  kind: label
+  text: Castle Blackmarsh Harbor
+  context: Location label for Castle Blackmarsh harbor departure and return staging dock.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0913 (RTF L220-259).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 0ced276bebfe4a82e151cc9c067f6dd4b6bc5b99f4609b2af3c6545e091bd454
+- id: bmb1.harbor.description
+  kind: narration
+  text: Tarred pilings and herring skiffs line Castle Blackmarsh's harbor quay below the stone seawall.
+    Charter boats pull out past the outer rocks toward Fishing Island and the northern coast roads.
+  context: Castle Blackmarsh harbor arrival and return staging description.
+  source: docs/adventures/blackmarsh/borders/SLICE1_MANUSCRIPT.md v1; Blackmarsh 0913 (RTF L220-259).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice1.md
+    digest: 611f2de9a470277273828b9776bca7f5217df1f0eb26b526a5f03ed0af90ed5d
 - id: bmb1.fishing_dock.description
   kind: narration
   text: Salt-bleached drying racks line the shingle cove where skiffs ride the bay chop. Smoke curls

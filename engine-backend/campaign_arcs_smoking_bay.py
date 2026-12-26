@@ -132,17 +132,17 @@ SMOKING_BAY_SCENES: dict[str, str] = {
 }
 
 SMOKING_BAY_LOCATION_TITLES: dict[str, str] = {
-    "loc.bmsb.harbor_viz_club": "0913 — Castle Blackmarsh Harbor & Viz Club",
-    "loc.bmsb.neptar_grotto": "1107 — King Neptar's Funeral Grotto",
-    "loc.bmsb.maelstrom_0909": "0909 — Western Bay Maelstrom",
-    "loc.bmsb.imperial_fleet_1112": "1112 — Sunken Imperial Treasure Fleet",
-    "loc.bmsb.ochre_lagoon_1816": "1816 — Sunken Ochre Expedition Lagoon",
-    "loc.bmsb.ochre_ship_2618": "2618 — Ochre Empire Search Ship",
-    "loc.bmsb.mermaid_isle_2114": "2114 — Moonlit Mermaid Isle",
-    "loc.bmsb.viz_pillars_2410": "2410 — Six Submerged Viz Pillars",
-    "loc.bmsb.azure_grottos_2416": "2416 — Azure King's Seamount Grottos",
-    "loc.bmsb.crystalline_2714": "2714 — Foaming Trench & Crystalline Skeleton",
-    "loc.bmsb.dragon_turtle_1914": "1914 — Sheltered Bay (Sleeping Dragon Turtle)",
+    "loc.bmsb.harbor_viz_club": "Castle Blackmarsh Harbor & Viz Club",
+    "loc.bmsb.neptar_grotto": "King Neptar's Funeral Grotto",
+    "loc.bmsb.maelstrom_0909": "Western Bay Maelstrom",
+    "loc.bmsb.imperial_fleet_1112": "Sunken Imperial Treasure Fleet",
+    "loc.bmsb.ochre_lagoon_1816": "Sunken Ochre Expedition Lagoon",
+    "loc.bmsb.ochre_ship_2618": "Ochre Empire Search Ship",
+    "loc.bmsb.mermaid_isle_2114": "Moonlit Mermaid Isle",
+    "loc.bmsb.viz_pillars_2410": "Six Submerged Viz Pillars",
+    "loc.bmsb.azure_grottos_2416": "Azure King's Seamount Grottos",
+    "loc.bmsb.crystalline_2714": "Foaming Trench & Crystalline Skeleton",
+    "loc.bmsb.dragon_turtle_1914": "Sheltered Bay (Sleeping Dragon Turtle)",
 }
 
 SMOKING_BAY_LOCATION_TEXT: dict[str, tuple[str, str]] = {
@@ -160,22 +160,22 @@ SMOKING_BAY_LOCATION_TEXT: dict[str, tuple[str, str]] = {
 }
 
 SMOKING_BAY_PORTRAITS: dict[str, tuple[str, str, str]] = {
-    "thil": ("Thil the Cowled", "0913 Viz Club & Emporium", "/assets/sprites/portraits/thil_cowled/thil_cowled_portrait.png"),
-    "neptar": ("King Neptar", "1107 Funeral Grotto (Ftr4)", "/assets/sprites/portraits/king_neptar/king_neptar_portrait.png"),
-    "maelstrom": ("Maelstrom Water Elemental", "0909 Vortex (16 HD / CR 9)", "/assets/sprites/portraits/water_elemental/water_elemental_portrait.png"),
-    "serpent": ("Giant Sea Serpent", "1112 Imperial Fleet (12 HD / CR 8)", "/assets/sprites/portraits/giant_sea_serpent/giant_sea_serpent_portrait.png"),
-    "travvarn": ("Lord Travvarn", "2618 Ochre Search Ship (Ftr7)", "/assets/sprites/portraits/lord_travvarn/lord_travvarn_portrait.png"),
-    "devers": ("Archon Devers", "2618 Church of Sarrath (Clr5)", "/assets/sprites/portraits/archon_devers/archon_devers_portrait.png"),
-    "mermaid": ("Moonlit Mermaids", "2114 Crystal Pool (Full Moon Viz)", "/assets/sprites/portraits/smoking_bay_mermaid/smoking_bay_mermaid_portrait.png"),
-    "azure_king": ("The Azure King", "2416 Seamount Grottos (Ftr12)", "/assets/sprites/portraits/azure_king/azure_king_portrait.png"),
-    "sapphire": ("Sapphire Enchantress", "2416 Advisor (Mu12)", "/assets/sprites/portraits/sapphire_enchantress/sapphire_enchantress_portrait.png"),
-    "crystalline": ("Crystalline Skeleton", "2714 Foaming Trench (CR 8 / CR 11)", "/assets/sprites/portraits/crystalline_skeleton/crystalline_skeleton_portrait.png"),
-    "dragon_turtle": ("Sleeping Dragon Turtle", "1914 Sheltered Bay (CR 17)", "/assets/sprites/portraits/dragon_turtle/dragon_turtle_portrait.png"),
+    "thil": ("Thil the Cowled", "Viz Club & Arcane Emporium", "/assets/sprites/portraits/thil_cowled/thil_cowled_portrait.png"),
+    "neptar": ("King Neptar", "Merfolk Lord of the Kelp Grotto", "/assets/sprites/portraits/king_neptar/king_neptar_portrait.png"),
+    "maelstrom": ("Maelstrom Water Elemental", "Western Bay Vortex", "/assets/sprites/portraits/water_elemental/water_elemental_portrait.png"),
+    "serpent": ("Giant Sea Serpent", "Sunken Imperial Fleet", "/assets/sprites/portraits/giant_sea_serpent/giant_sea_serpent_portrait.png"),
+    "travvarn": ("Lord Travvarn", "Ochre Empire Search Captain", "/assets/sprites/portraits/lord_travvarn/lord_travvarn_portrait.png"),
+    "devers": ("Archon Devers", "Church of Sarrath", "/assets/sprites/portraits/archon_devers/archon_devers_portrait.png"),
+    "mermaid": ("Moonlit Mermaids", "Crystal Pool Keepers", "/assets/sprites/portraits/smoking_bay_mermaid/smoking_bay_mermaid_portrait.png"),
+    "azure_king": ("The Azure King", "Sovereign of the Seamount Grottos", "/assets/sprites/portraits/azure_king/azure_king_portrait.png"),
+    "sapphire": ("Sapphire Enchantress", "Court Advisor of the Seamount Grottos", "/assets/sprites/portraits/sapphire_enchantress/sapphire_enchantress_portrait.png"),
+    "crystalline": ("Crystalline Skeleton", "Foaming Abyssal Trench", "/assets/sprites/portraits/crystalline_skeleton/crystalline_skeleton_portrait.png"),
+    "dragon_turtle": ("Sleeping Dragon Turtle", "Sheltered Bay Leviathan", "/assets/sprites/portraits/dragon_turtle/dragon_turtle_portrait.png"),
 }
 
 ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
     "encounter.bmsb.0909_maelstrom": {
-        "title": "0909 — Maelstrom & 16-HD Water Elemental",
+        "title": "Western Bay Maelstrom",
         "location": "loc.bmsb.maelstrom_0909",
         "underwater": True,
         "depth_feet": 50,
@@ -186,7 +186,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmsb.1112_wreck": {
-        "title": "1112 — Sunken Imperial Fleet (Sea Serpent & Sharks)",
+        "title": "Sunken Imperial Fleet (Sea Serpent & Sharks)",
         "location": "loc.bmsb.imperial_fleet_1112",
         "underwater": True,
         "depth_feet": 60,
@@ -198,7 +198,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmsb.1816_lagoon": {
-        "title": "1816 — Sunken Ochre Lagoon Scavengers",
+        "title": "Sunken Ochre Lagoon Scavengers",
         "location": "loc.bmsb.ochre_lagoon_1816",
         "underwater": True,
         "depth_feet": 40,
@@ -210,7 +210,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmsb.2618_ochre_ship": {
-        "title": "2618 — Ochre Empire Search Ship Deck",
+        "title": "Ochre Empire Search Ship Deck",
         "location": "loc.bmsb.ochre_ship_2618",
         "underwater": False,
         "depth_feet": 0,
@@ -222,7 +222,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmsb.2416_azure_trial": {
-        "title": "2416 — Azure King's Deep Arena Trial",
+        "title": "Azure King's Deep Arena Trial",
         "location": "loc.bmsb.azure_grottos_2416",
         "underwater": True,
         "depth_feet": 80,
@@ -234,7 +234,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmsb.2714_skeleton": {
-        "title": "2714 — Rebuilding Crystalline Skeleton",
+        "title": "Rebuilding Crystalline Skeleton",
         "location": "loc.bmsb.crystalline_2714",
         "underwater": True,
         "depth_feet": 100,
@@ -245,7 +245,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmsb.1914_dragon_turtle": {
-        "title": "1914 — Dragon Turtle (Unmodified CR 17)",
+        "title": "Sheltered Bay Dragon Turtle",
         "location": "loc.bmsb.dragon_turtle_1914",
         "underwater": True,
         "depth_feet": 30,
@@ -628,7 +628,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             ArcActionButton(
                 id="sb:prep:wb_ritual",
                 label="Cast Water Breathing Ritual (24 hr, +10 min)",
-                detail="SRD 5.2 p. 173: up to 10 willing creatures breathe underwater for 24 hours.",
+                detail="Allows up to 10 willing creatures to breathe underwater for 24 hours.",
                 arc="smoking_bay",
                 method="activate_water_breathing",
                 params={"via": "ritual"},
@@ -641,7 +641,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                 ArcActionButton(
                     id="sb:prep:wb_viz",
                     label="Spend 3 Viz — Slotless Water Breathing (24 hr)",
-                    detail="Blackmarsh RTF L46: consumes 3 Viz to cast L3 Water Breathing without a slot.",
+                    detail="Consumes 3 Viz to cast Water Breathing without expending a spell slot.",
                     arc="smoking_bay",
                     method="cast_spell_with_viz",
                     params={"spell_level": 3, "spell_id": "water_breathing"},
@@ -669,8 +669,8 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             actions.append(
                 ArcActionButton(
                     id="sb:unlock_slice2",
-                    label="Chart Deep Smoking Bay Waters (Unlock Slice 2: 2114 / 2410 / 2416 / 2714 / 1914)",
-                    detail="Optional L10–12 deep-bay chart opening the Mermaid Isle, Pillars, Azure Grottos, Trench & Dragon Turtle.",
+                    label="Chart Deep Smoking Bay Waters (Mermaid Isle, Pillars, Azure Grottos, Trench & Dragon Turtle)",
+                    detail="Opens deep-bay sea routes for Levels 10–12.",
                     arc="smoking_bay",
                     method="unlock_slice2",
                     variant="primary",
@@ -705,7 +705,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                     ArcActionButton(
                         id="sb:viz:join_club_fee",
                         label=f"Pay Viz Club Entrance Fee ({VIZ_CLUB_ENTRY_FEE_GP:,} gp)",
-                        detail="RTF L259: non-member auction entry fee for items above 1,000 gp.",
+                        detail="Non-member auction entry fee for high-value items above 1,000 gp.",
                         arc="smoking_bay",
                         method="join_viz_club",
                         params={"by_invitation": False},
@@ -743,7 +743,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             actions.append(
                 ArcActionButton(
                     id="sb:1107:pledge",
-                    label="Attend Funeral & Pledge Vengeance on the 0909 Maelstrom",
+                    label="Attend Funeral & Pledge Vengeance on the Western Bay Maelstrom",
                     detail="Earns King Neptar's gratitude (+20 Azure Court standing), +3 Azure-Pearl Viz & 24-hr Water Breathing.",
                     arc="smoking_bay",
                     method="attend_neptar_funeral",
@@ -755,7 +755,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                 ArcActionButton(
                     id="sb:1107:observe",
                     label="Pay Respects in Silence (No Oath)",
-                    detail="Learns of the 0909 Water Elemental (+10 Azure Court standing).",
+                    detail="Learns of the Maelstrom Water Elemental (+10 Azure Court standing).",
                     arc="smoking_bay",
                     method="attend_neptar_funeral",
                     params={"pledge_vengeance": False},
@@ -767,8 +767,8 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             actions.append(
                 ArcActionButton(
                     id="sb:0909:fight",
-                    label="Dive into the 0909 Maelstrom — Battle 16-HD Water Elemental (Underwater 3D Combat)",
-                    detail="Live SRD 5.2 Underwater Combat: Whelm, Freeze (-20 ft on Cold), Fire Resistance & Impeded Weapons.",
+                    label="Dive into the Western Bay Maelstrom",
+                    detail="Underwater battle against the great Water Elemental: Whelm, Cold slows it, Fire Resistance & impeded melee weapons.",
                     arc="smoking_bay",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bmsb.0909_maelstrom"},
@@ -781,11 +781,11 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                 ArcActionButton(
                     id="sb:0909:stealth",
                     label="Ride Calmed Bearings to Salvage Seabed Basin (+900 gp, +6 Viz)",
-                    detail="Requires King Neptar's bearings (1107) or 2410 Tier 2 Pillar calming (4/6 Viz).",
+                    detail="Requires King Neptar's bearings or the Submerged Pillars calmed at 4/6 Viz.",
                     arc="smoking_bay",
                     method="resolve_maelstrom_stealth",
                     enabled=can_stealth,
-                    reason="Requires 1107 Neptar bearings or 2410 Tier 2 Pillar calming." if not can_stealth else None,
+                    reason="Requires King Neptar's bearings or 4/6 Submerged Pillars infused." if not can_stealth else None,
                     variant="primary",
                 )
             )
@@ -795,8 +795,8 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             actions.append(
                 ArcActionButton(
                     id="sb:1112:fight",
-                    label="Engage Giant Sea Serpent & Hunter Sharks (Underwater 3D Combat)",
-                    detail="Live underwater battle at 60 ft depth: Blood Frenzy sharks + 12-HD Sea Serpent (+1,400 gp, +10 Viz).",
+                    label="Engage Giant Sea Serpent & Hunter Sharks",
+                    detail="Underwater battle at 60 ft depth: Blood Frenzy sharks and the Giant Sea Serpent (+1,400 gp, +10 Viz).",
                     arc="smoking_bay",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bmsb.1112_wreck"},
@@ -820,8 +820,8 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             actions.append(
                 ArcActionButton(
                     id="sb:1816:fight",
-                    label="Clear Lagoon Chuuls & Giant Octopus (Underwater 3D Combat)",
-                    detail="Live 40-ft lagoon combat; yields bribery gold (+750 gp), supplies & Ochre scout ledger.",
+                    label="Clear Lagoon Chuuls & Giant Octopus",
+                    detail="Underwater lagoon battle at 40 ft depth; yields bribery gold (+750 gp), supplies & Ochre scout ledger.",
                     arc="smoking_bay",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bmsb.1816_lagoon"},
@@ -832,7 +832,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                 ArcActionButton(
                     id="sb:1816:salvage",
                     label="Quietly Recover Ochre Bribery Chests & Scout Ledger (+750 gp)",
-                    detail="Retrieves the 5-year-old scout manifest refuting Rumor 17 and unlocking 2618 parley.",
+                    detail="Retrieves the five-year-old scout manifest refuting Rumor 17 and opening parley with Lord Travvarn.",
                     arc="smoking_bay",
                     method="salvage_ochre_lagoon",
                     variant="primary",
@@ -844,13 +844,13 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             actions.append(
                 ArcActionButton(
                     id="sb:2618:accord",
-                    label="Deliver 1816 Scout Ledger to Lord Travvarn (+600 gp & Peaceful Accord)",
+                    label="Deliver Recovered Scout Ledger to Lord Travvarn (+600 gp & Peaceful Accord)",
                     detail="Honors Sarrath discipline, refutes Rumor 17, and earns +30 Ochre Empire standing.",
                     arc="smoking_bay",
                     method="resolve_ochre_ship",
                     params={"mode": "diplomatic_accord"},
                     enabled=sess.state.ochre_logs_recovered,
-                    reason="Requires recovering the Ochre scout ledger at hex 1816 first." if not sess.state.ochre_logs_recovered else None,
+                    reason="Recover the Ochre scout ledger at the Sunken Ochre Expedition Lagoon first." if not sess.state.ochre_logs_recovered else None,
                     variant="primary",
                 )
             )
@@ -867,8 +867,8 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             actions.append(
                 ArcActionButton(
                     id="sb:2618:fight",
-                    label="Board the Search Ship — Battle Lord Travvarn & Archon Devers (3D Combat)",
-                    detail="Surface quarterdeck skirmish against Ftr7 Myrmidon + Clr5 Archon (+500 gp).",
+                    label="Board the Search Ship — Battle Lord Travvarn & Archon Devers",
+                    detail="Quarterdeck battle against Lord Travvarn, Archon Devers, and their marines (+500 gp).",
                     arc="smoking_bay",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bmsb.2618_ochre_ship"},
@@ -903,7 +903,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             actions.append(
                 ArcActionButton(
                     id="sb:2114:escort",
-                    label="Witness Full Moon Pool (4d6 Viz) & Escort Mermaids to 2416",
+                    label="Witness Full Moon Pool (4d6 Viz) & Escort Mermaids to the Azure Grottos",
                     detail="Earns half of the Moonlit-Seashell Viz plus +20 Azure Court standing.",
                     arc="smoking_bay",
                     method="harvest_mermaid_full_moon",
@@ -917,7 +917,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                 ArcActionButton(
                     id="sb:2114:raid",
                     label="Seize All Full-Moon Viz Shells by Force (-35 Azure Court)",
-                    detail="Claims full 4d6 Viz transformation at severe diplomatic cost to 2416.",
+                    detail="Claims full 4d6 Viz transformation at severe diplomatic cost to the Azure Court.",
                     arc="smoking_bay",
                     method="harvest_mermaid_full_moon",
                     params={"mode": "raid_shells"},
@@ -935,7 +935,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                 ArcActionButton(
                     id="sb:2410:infuse2",
                     label=f"Insert {batch} Viz into Submerged Pillars ({sess.state.viz.pillars_infused}/6 -> {sess.state.viz.pillars_infused + batch}/6)",
-                    detail="Tier 1 (2): Tide Blessing · Tier 2 (4): Calm 0909 · Tier 3 (6): Disrupt 2714 Crystalline Skeleton.",
+                    detail="2 Viz: Tide Blessing · 4 Viz: Calm Western Maelstrom · 6 Viz: Disrupt Crystalline Skeleton.",
                     arc="smoking_bay",
                     method="infuse_pillars_2410",
                     params={"count": batch},
@@ -952,7 +952,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                 ArcActionButton(
                     id="sb:2416:treaty",
                     label="Seal Maritime Viz Treaty with Azure King & Sapphire Enchantress",
-                    detail="Requires Azure Court standing >= +15 (via 1107, 0909, or 2114). Grants +8 Viz & Wizard of the Isle intel.",
+                    detail="Requires Azure Court standing >= +15 (via King Neptar, the Maelstrom, or the Mermaid Isle). Grants +8 Viz & Wizard of the Isle counsel.",
                     arc="smoking_bay",
                     method="resolve_azure_grottos",
                     params={"mode": "allied_treaty"},
@@ -964,8 +964,8 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             actions.append(
                 ArcActionButton(
                     id="sb:2416:trial",
-                    label="Enter the Azure King's Underwater Champion Trial (Underwater 3D Combat)",
-                    detail="Test steel against Azure King (Ftr12 / CR 10) & Grotto Champions at 80 ft depth.",
+                    label="Enter the Azure King's Underwater Champion Trial",
+                    detail="Test steel against the Azure King and his Grotto Champions at 80 ft depth.",
                     arc="smoking_bay",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bmsb.2416_azure_trial"},
@@ -979,7 +979,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                 ArcActionButton(
                     id="sb:2714:survey",
                     label="Dive 100 ft to Survey the Foaming Crystalline Trench",
-                    detail="Activates the hook-triggered lunar reconstruction clock and gauges Bludgeoning vulnerability.",
+                    detail="Charts the lunar reconstruction timetable and reveals vulnerability to Bludgeoning strikes.",
                     arc="smoking_bay",
                     method="survey_crystalline_2714",
                     variant="primary",
@@ -990,8 +990,8 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                 actions.append(
                     ArcActionButton(
                         id="sb:2714:seal_pillars",
-                        label="Channel 2410 Six-Pillar Harmonic to Fracture & Seal Skeleton (+8 Viz)",
-                        detail="Uses full 6/6 Viz Pillar resonance to neutralize 2714 without fighting the Colossus.",
+                        label="Channel Six-Pillar Harmonic to Fracture & Seal Skeleton (+8 Viz)",
+                        detail="Uses full 6/6 Viz Pillar resonance to shatter the skeleton without direct combat.",
                         arc="smoking_bay",
                         method="seal_crystalline_2714",
                         variant="primary",
@@ -1000,8 +1000,8 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             actions.append(
                 ArcActionButton(
                     id="sb:2714:fight",
-                    label=f"Shatter the Crystalline Skeleton ({sess.state.crystalline_stage.upper()} — Underwater 3D Combat)",
-                    detail="Live 100-ft underwater battle (Bludgeoning vulnerable; CR 8 partial vs CR 11 complete).",
+                    label=f"Shatter the Crystalline Skeleton ({sess.state.crystalline_stage.replace('_', ' ').title()})",
+                    detail="Underwater battle at 100 ft depth (vulnerable to Bludgeoning; grows stronger if left to finish rebuilding).",
                     arc="smoking_bay",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bmsb.2714_skeleton"},
@@ -1015,7 +1015,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                 ArcActionButton(
                     id="sb:1914:stealth",
                     label="Quietly Harvest Barnacle-Crystal Viz While Asleep (+5 Viz)",
-                    detail="Safe stealth survey and shell harvest without waking the unmodified CR 17 Dragon Turtle.",
+                    detail="Safe stealth survey and shell harvest without waking the sleeping Dragon Turtle.",
                     arc="smoking_bay",
                     method="resolve_dragon_turtle",
                     params={"mode": "surveyed_harvested"},
@@ -1039,7 +1039,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
                 ArcActionButton(
                     id="sb:1914:withdraw",
                     label="Withdraw Quietly from Sheltered Bay",
-                    detail="Leave the sleeping CR 17 Dragon Turtle undisturbed.",
+                    detail="Leave the sleeping Dragon Turtle undisturbed.",
                     arc="smoking_bay",
                     method="resolve_dragon_turtle",
                     params={"mode": "withdrew"},
@@ -1048,8 +1048,8 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             actions.append(
                 ArcActionButton(
                     id="sb:1914:fight",
-                    label="Wake & Battle Unmodified CR 17 Dragon Turtle (EXTREME LETHALITY — 3D Combat)",
-                    detail="SRD 5.2 p. 278: 356 HP, AC 20, Steam Breath DC 19 (16d6 Fire bypassing underwater Resistance)!",
+                    label="Wake & Battle the Dragon Turtle (Extreme Danger)",
+                    detail="Colossal sea leviathan whose scalding steam breath burns even underwater.",
                     arc="smoking_bay",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bmsb.1914_dragon_turtle"},
@@ -1120,7 +1120,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
 
     return SmokingBayArcView(
         slice="slice2" if sess.state.slice_unlocked >= 2 else "slice1",
-        title="Smoking Bay Exploration & Viz (L8–12)",
+        title="Smoking Bay Exploration & Viz",
         location_id=loc,
         location_name=SMOKING_BAY_LOCATION_TITLES[loc],
         hex_code=LOCATIONS_HEX[loc],
@@ -1173,8 +1173,8 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
 VALID_SMOKING_BAY_SLICES: frozenset[str] = frozenset({"slice1", "slice2"})
 
 SMOKING_BAY_PRESERVED_SLICE2_NOTE = (
-    "Smoking Bay has already unlocked Slice 2; resumed your existing Slice 2 expedition "
-    "instead of resetting to Slice 1."
+    "Your Smoking Bay voyage has already opened the deep-bay charts; "
+    "resumed your current expedition instead of restarting near the harbor."
 )
 
 SMOKING_BAY_SLICE1_ALLOWED_METHODS: frozenset[str] = frozenset({
@@ -1438,7 +1438,7 @@ def _build_smoking_bay_view_dict(
                 "Cast Water Breathing Ritual (24 hr, +10 min)",
                 "activate_water_breathing",
                 {"via": "ritual"},
-                detail="SRD 5.2 p. 173: up to 10 willing creatures breathe underwater for 24 hours.",
+                detail="Allows up to 10 willing creatures to breathe underwater for 24 hours.",
                 category="prep",
                 variant="primary",
             )
@@ -1450,7 +1450,7 @@ def _build_smoking_bay_view_dict(
                     "Spend 3 Viz — Slotless Water Breathing (24 hr)",
                     "cast_spell_with_viz",
                     {"spell_level": 3, "spell_id": "water_breathing"},
-                    detail="Blackmarsh RTF L46: consumes 3 Viz to cast L3 Water Breathing without a slot.",
+                    detail="Consumes 3 Viz to cast Water Breathing without expending a spell slot.",
                     category="prep",
                     variant="primary",
                 )
@@ -1473,9 +1473,9 @@ def _build_smoking_bay_view_dict(
             actions.append(
                 _act(
                     "sb:unlock_slice2",
-                    "Chart Deep Smoking Bay Waters (Unlock Slice 2: 2114 / 2410 / 2416 / 2714 / 1914)",
+                    "Chart Deep Smoking Bay Waters (Mermaid Isle, Pillars, Azure Grottos, Trench & Dragon Turtle)",
                     "unlock_slice2",
-                    detail="Optional L10–12 deep-bay chart opening the Mermaid Isle, Pillars, Azure Grottos, Trench & Dragon Turtle.",
+                    detail="Opens deep-bay sea routes for Levels 10–12.",
                     variant="primary",
                 )
             )
@@ -1508,7 +1508,7 @@ def _build_smoking_bay_view_dict(
                         f"Pay Viz Club Entrance Fee ({VIZ_CLUB_ENTRY_FEE_GP:,} gp)",
                         "join_viz_club",
                         {"by_invitation": False},
-                        detail="RTF L259: non-member auction entry fee for items above 1,000 gp.",
+                        detail="Non-member auction entry fee for high-value items above 1,000 gp.",
                         enabled=sess.state.party_gp >= VIZ_CLUB_ENTRY_FEE_GP,
                         reason=f"Requires {VIZ_CLUB_ENTRY_FEE_GP:,} gp or explorer invitation." if sess.state.party_gp < VIZ_CLUB_ENTRY_FEE_GP else None,
                     )
@@ -1541,7 +1541,7 @@ def _build_smoking_bay_view_dict(
             actions.append(
                 _act(
                     "sb:1107:pledge",
-                    "Attend Funeral & Pledge Vengeance on the 0909 Maelstrom",
+                    "Attend Funeral & Pledge Vengeance on the Western Bay Maelstrom",
                     "attend_neptar_funeral",
                     {"pledge_vengeance": True},
                     detail="Earns King Neptar's gratitude (+20 Azure Court standing), +3 Azure-Pearl Viz & 24-hr Water Breathing.",
@@ -1554,7 +1554,7 @@ def _build_smoking_bay_view_dict(
                     "Pay Respects in Silence (No Oath)",
                     "attend_neptar_funeral",
                     {"pledge_vengeance": False},
-                    detail="Learns of the 0909 Water Elemental (+10 Azure Court standing).",
+                    detail="Learns of the Maelstrom Water Elemental (+10 Azure Court standing).",
                 )
             )
     elif loc == "loc.bmsb.maelstrom_0909":
@@ -1562,10 +1562,10 @@ def _build_smoking_bay_view_dict(
             actions.append(
                 _act(
                     "sb:0909:fight",
-                    "Dive into the 0909 Maelstrom — Battle 16-HD Water Elemental (Underwater 3D Combat)",
+                    "Dive into the Western Bay Maelstrom",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmsb.0909_maelstrom"},
-                    detail="Live SRD 5.2 Underwater Combat: Whelm, Freeze (-20 ft on Cold), Fire Resistance & Impeded Weapons.",
+                    detail="Underwater battle against the great Water Elemental: Whelm, Cold slows it, Fire Resistance & impeded melee weapons.",
                     variant="combat",
                 )
             )
@@ -1576,9 +1576,9 @@ def _build_smoking_bay_view_dict(
                     "sb:0909:stealth",
                     "Ride Calmed Bearings to Salvage Seabed Basin (+900 gp, +6 Viz)",
                     "resolve_maelstrom_stealth",
-                    detail="Requires King Neptar's bearings (1107) or 2410 Tier 2 Pillar calming (4/6 Viz).",
+                    detail="Requires King Neptar's bearings or the Submerged Pillars calmed at 4/6 Viz.",
                     enabled=can_stealth,
-                    reason="Requires 1107 Neptar bearings or 2410 Tier 2 Pillar calming." if not can_stealth else None,
+                    reason="Requires King Neptar's bearings or 4/6 Submerged Pillars infused." if not can_stealth else None,
                     variant="primary",
                 )
             )
@@ -1587,10 +1587,10 @@ def _build_smoking_bay_view_dict(
             actions.append(
                 _act(
                     "sb:1112:fight",
-                    "Engage Giant Sea Serpent & Hunter Sharks (Underwater 3D Combat)",
+                    "Engage Giant Sea Serpent & Hunter Sharks",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmsb.1112_wreck"},
-                    detail="Live underwater battle at 60 ft depth: Blood Frenzy sharks + 12-HD Sea Serpent (+1,400 gp, +10 Viz).",
+                    detail="Underwater battle at 60 ft depth: Blood Frenzy sharks and the Giant Sea Serpent (+1,400 gp, +10 Viz).",
                     variant="combat",
                 )
             )
@@ -1609,10 +1609,10 @@ def _build_smoking_bay_view_dict(
             actions.append(
                 _act(
                     "sb:1816:fight",
-                    "Clear Lagoon Chuuls & Giant Octopus (Underwater 3D Combat)",
+                    "Clear Lagoon Chuuls & Giant Octopus",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmsb.1816_lagoon"},
-                    detail="Live 40-ft lagoon combat; yields bribery gold (+750 gp), supplies & Ochre scout ledger.",
+                    detail="Underwater lagoon battle at 40 ft depth; yields bribery gold (+750 gp), supplies & Ochre scout ledger.",
                     variant="combat",
                 )
             )
@@ -1621,7 +1621,7 @@ def _build_smoking_bay_view_dict(
                     "sb:1816:salvage",
                     "Quietly Recover Ochre Bribery Chests & Scout Ledger (+750 gp)",
                     "salvage_ochre_lagoon",
-                    detail="Retrieves the 5-year-old scout manifest refuting Rumor 17 and unlocking 2618 parley.",
+                    detail="Retrieves the five-year-old scout manifest refuting Rumor 17 and opening parley with Lord Travvarn.",
                     variant="primary",
                 )
             )
@@ -1630,12 +1630,12 @@ def _build_smoking_bay_view_dict(
             actions.append(
                 _act(
                     "sb:2618:accord",
-                    "Deliver 1816 Scout Ledger to Lord Travvarn (+600 gp & Peaceful Accord)",
+                    "Deliver Recovered Scout Ledger to Lord Travvarn (+600 gp & Peaceful Accord)",
                     "resolve_ochre_ship",
                     {"mode": "diplomatic_accord"},
                     detail="Honors Sarrath discipline, refutes Rumor 17, and earns +30 Ochre Empire standing.",
                     enabled=sess.state.ochre_logs_recovered,
-                    reason="Requires recovering the Ochre scout ledger at hex 1816 first." if not sess.state.ochre_logs_recovered else None,
+                    reason="Recover the Ochre scout ledger at the Sunken Ochre Expedition Lagoon first." if not sess.state.ochre_logs_recovered else None,
                     variant="primary",
                 )
             )
@@ -1651,10 +1651,10 @@ def _build_smoking_bay_view_dict(
             actions.append(
                 _act(
                     "sb:2618:fight",
-                    "Board the Search Ship — Battle Lord Travvarn & Archon Devers (3D Combat)",
+                    "Board the Search Ship — Battle Lord Travvarn & Archon Devers",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmsb.2618_ochre_ship"},
-                    detail="Surface quarterdeck skirmish against Ftr7 Myrmidon + Clr5 Archon (+500 gp).",
+                    detail="Quarterdeck battle against Lord Travvarn, Archon Devers, and their marines (+500 gp).",
                     variant="combat",
                 )
             )
@@ -1684,7 +1684,7 @@ def _build_smoking_bay_view_dict(
             actions.append(
                 _act(
                     "sb:2114:escort",
-                    "Witness Full Moon Pool (4d6 Viz) & Escort Mermaids to 2416",
+                    "Witness Full Moon Pool (4d6 Viz) & Escort Mermaids to the Azure Grottos",
                     "harvest_mermaid_full_moon",
                     {"mode": "escort_pilgrimage"},
                     detail="Earns half of the Moonlit-Seashell Viz plus +20 Azure Court standing.",
@@ -1699,7 +1699,7 @@ def _build_smoking_bay_view_dict(
                     "Seize All Full-Moon Viz Shells by Force (-35 Azure Court)",
                     "harvest_mermaid_full_moon",
                     {"mode": "raid_shells"},
-                    detail="Claims full 4d6 Viz transformation at severe diplomatic cost to 2416.",
+                    detail="Claims full 4d6 Viz transformation at severe diplomatic cost to the Azure Court.",
                     enabled=not already_harvested,
                     reason=harvest_reason,
                     variant="warning",
@@ -1715,7 +1715,7 @@ def _build_smoking_bay_view_dict(
                     f"Insert {batch} Viz into Submerged Pillars ({sess.state.viz.pillars_infused}/6 -> {sess.state.viz.pillars_infused + batch}/6)",
                     "infuse_pillars_2410",
                     {"count": batch},
-                    detail="Tier 1 (2): Tide Blessing · Tier 2 (4): Calm 0909 · Tier 3 (6): Disrupt 2714 Crystalline Skeleton.",
+                    detail="2 Viz: Tide Blessing · 4 Viz: Calm Western Maelstrom · 6 Viz: Disrupt Crystalline Skeleton.",
                     enabled=sess.state.viz.total_viz >= batch,
                     reason=f"Requires {batch} Viz in ledger." if sess.state.viz.total_viz < batch else None,
                     variant="primary",
@@ -1730,7 +1730,7 @@ def _build_smoking_bay_view_dict(
                     "Seal Maritime Viz Treaty with Azure King & Sapphire Enchantress",
                     "resolve_azure_grottos",
                     {"mode": "allied_treaty"},
-                    detail="Requires Azure Court standing >= +15 (via 1107, 0909, or 2114). Grants +8 Viz & Wizard of the Isle intel.",
+                    detail="Requires Azure Court standing >= +15 (via King Neptar, the Maelstrom, or the Mermaid Isle). Grants +8 Viz & Wizard of the Isle counsel.",
                     enabled=rep >= 15,
                     reason=f"Azure Court standing is {rep} (need +15)." if rep < 15 else None,
                     variant="primary",
@@ -1739,10 +1739,10 @@ def _build_smoking_bay_view_dict(
             actions.append(
                 _act(
                     "sb:2416:trial",
-                    "Enter the Azure King's Underwater Champion Trial (Underwater 3D Combat)",
+                    "Enter the Azure King's Underwater Champion Trial",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmsb.2416_azure_trial"},
-                    detail="Test steel against Azure King (Ftr12 / CR 10) & Grotto Champions at 80 ft depth.",
+                    detail="Test steel against the Azure King and his Grotto Champions at 80 ft depth.",
                     variant="combat",
                 )
             )
@@ -1753,7 +1753,7 @@ def _build_smoking_bay_view_dict(
                     "sb:2714:survey",
                     "Dive 100 ft to Survey the Foaming Crystalline Trench",
                     "survey_crystalline_2714",
-                    detail="Activates the hook-triggered lunar reconstruction clock and gauges Bludgeoning vulnerability.",
+                    detail="Charts the lunar reconstruction timetable and reveals vulnerability to Bludgeoning strikes.",
                     variant="primary",
                 )
             )
@@ -1762,19 +1762,19 @@ def _build_smoking_bay_view_dict(
                 actions.append(
                     _act(
                         "sb:2714:seal_pillars",
-                        "Channel 2410 Six-Pillar Harmonic to Fracture & Seal Skeleton (+8 Viz)",
+                        "Channel Six-Pillar Harmonic to Fracture & Seal Skeleton (+8 Viz)",
                         "seal_crystalline_2714",
-                        detail="Uses full 6/6 Viz Pillar resonance to neutralize 2714 without fighting the Colossus.",
+                        detail="Uses full 6/6 Viz Pillar resonance to shatter the skeleton without direct combat.",
                         variant="primary",
                     )
                 )
             actions.append(
                 _act(
                     "sb:2714:fight",
-                    f"Shatter the Crystalline Skeleton ({sess.state.crystalline_stage.upper()} — Underwater 3D Combat)",
+                    f"Shatter the Crystalline Skeleton ({sess.state.crystalline_stage.replace('_', ' ').title()})",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmsb.2714_skeleton"},
-                    detail="Live 100-ft underwater battle (Bludgeoning vulnerable; CR 8 partial vs CR 11 complete).",
+                    detail="Underwater battle at 100 ft depth (vulnerable to Bludgeoning; grows stronger if left to finish rebuilding).",
                     variant="combat",
                 )
             )
@@ -1786,7 +1786,7 @@ def _build_smoking_bay_view_dict(
                     "Quietly Harvest Barnacle-Crystal Viz While Asleep (+5 Viz)",
                     "resolve_dragon_turtle",
                     {"mode": "surveyed_harvested"},
-                    detail="Safe stealth survey and shell harvest without waking the unmodified CR 17 Dragon Turtle.",
+                    detail="Safe stealth survey and shell harvest without waking the sleeping Dragon Turtle.",
                     variant="primary",
                 )
             )
@@ -1808,16 +1808,16 @@ def _build_smoking_bay_view_dict(
                     "Withdraw Quietly from Sheltered Bay",
                     "resolve_dragon_turtle",
                     {"mode": "withdrew"},
-                    detail="Leave the sleeping CR 17 Dragon Turtle undisturbed.",
+                    detail="Leave the sleeping Dragon Turtle undisturbed.",
                 )
             )
             actions.append(
                 _act(
                     "sb:1914:fight",
-                    "Wake & Battle Unmodified CR 17 Dragon Turtle (EXTREME LETHALITY — 3D Combat)",
+                    "Wake & Battle the Dragon Turtle (Extreme Danger)",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmsb.1914_dragon_turtle"},
-                    detail="SRD 5.2 p. 278: 356 HP, AC 20, Steam Breath DC 19 (16d6 Fire bypassing underwater Resistance)!",
+                    detail="Colossal sea leviathan whose scalding steam breath burns even underwater.",
                     variant="warning",
                 )
             )
@@ -1887,7 +1887,7 @@ def _build_smoking_bay_view_dict(
     ]
     return {
         "slice": "slice2" if sess.state.slice_unlocked >= 2 else "slice1",
-        "title": "Smoking Bay Exploration & Viz (L8–12)",
+        "title": "Smoking Bay Exploration & Viz",
         "location_id": loc,
         "location_name": SMOKING_BAY_LOCATION_TITLES[loc],
         "hex_code": LOCATIONS_HEX[loc],
@@ -2319,7 +2319,7 @@ class SmokingBayArcAdapter:
                     id="blackmarsh_smoking_bay_slice1",
                     arc="smoking_bay",
                     slice="slice1",
-                    title="Smoking Bay — Slice 1 (0909 / 1107 / 1112 / 1816 / 2618)",
+                    title="Smoking Bay — Maelstrom, Wrecks & Search Ship",
                     subtitle="Maelstrom Water Elemental, King Neptar's Funeral, Imperial Wreck Fleet & Ochre Search Ship",
                     level_band=[8, 10],
                     map_url=SMOKING_BAY_MAP_URL,
@@ -2337,7 +2337,7 @@ class SmokingBayArcAdapter:
                 id="blackmarsh_smoking_bay_slice2",
                 arc="smoking_bay",
                 slice="slice2",
-                title="Smoking Bay — Slice 2 (2114 / 2410 / 2416 / 2714 / 1914)",
+                title="Smoking Bay — Azure Court & Abyssal Viz",
                 subtitle="Moonlit Mermaid Viz, Six Submerged Pillars, Azure King's Grottos, Crystalline Skeleton & Dragon Turtle",
                 level_band=[10, 12],
                 map_url=SMOKING_BAY_SLICE2_MAP_URL,
@@ -2354,13 +2354,14 @@ class SmokingBayArcAdapter:
         hub_hooks: list[ArcProjectedAction] = []
         if request.campaign_mode == "explore" and request.active_arc == "none" and request.at_castle_hub:
             sb_slice: ArcSlice = snapshot.slice if snapshot.slice in VALID_SMOKING_BAY_SLICES else "slice1"
+            resume_part = "Outer Bay" if sb_slice == "slice1" else "Deep Bay"
             hub_hooks.append(
                 ArcProjectedAction(
                     id="hub:smoking_bay:enter",
-                    label=f"Smoking Bay Exploration & Viz ({'Resume ' + sb_slice.upper() if snapshot.snapshot_json else 'Optional L8–12 Maritime Arc'})",
+                    label=f"Smoking Bay Exploration & Viz (Resume — {resume_part})" if snapshot.snapshot_json else "Smoking Bay Exploration & Viz (Levels 8–12)",
                     detail=(
-                        "0909 Maelstrom, 1107 Neptar's Funeral, 1112 Sunken Imperial Fleet, 1816/2618 Ochre Ship, "
-                        "2114 Moonlit Viz, 2410 Submerged Pillars, 2416 Azure Grottos, 2714 Crystalline Skeleton & 1914 Dragon Turtle."
+                        "Western Maelstrom, King Neptar's Funeral, Sunken Imperial Fleet, Ochre Search Ship, "
+                        "Moonlit Mermaid Isle, Submerged Pillars, Azure Grottos, Crystalline Trench & Dragon Turtle."
                     ),
                     arc="hub",
                     method="enter_smoking_bay",

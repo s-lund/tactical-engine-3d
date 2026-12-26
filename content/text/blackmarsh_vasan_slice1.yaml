@@ -360,25 +360,25 @@ assets:
     digest: 5cce46cb655cfb004201c5743cc12161d13c05d1e56311c79b3eec09ab034ea6
 - id: bmv1.egil.warning_unweakened
   kind: message
-  text: Severe beachhead danger — Egil Longhair (HP 119, 3x Greataxe, Bloodied Frenzy, Parry +3) holds intact 2015
-    return stores. Frontal assault risks overwhelming defeat; sabotaging 2015, requesting holmgang, or withdrawing
+  text: Severe beachhead danger — Egil Longhair (HP 119, 3x Greataxe, Bloodied Frenzy, Parry +3) holds intact supply-cove
+    return stores. Frontal assault risks overwhelming defeat; sabotaging the supply cove, requesting holmgang, or withdrawing
     remains open.
   context: Pre-combat warning at 1406 when 2015 has not been sabotaged.
   source: docs/adventures/blackmarsh/vasan/X2_BALANCE_REVIEW.md v1; CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-vasan.md
-    digest: 11acef1c89e3eb836bf38044fe5fc33e3dfe9b81e7bb5312073353c947c0cd85
+    digest: 1faed3cbf53fb81da6a72209f6e8de54beaf84acf3507c15fe6e0454570684a2
 - id: bmv1.egil.warning_sabotaged
   kind: message
-  text: Sabotaged vanguard — Ruined 2015 stores and coastal warnings thinned Egil's landing guard and stripped his
+  text: Sabotaged vanguard — Ruined supply-cove stores and coastal warnings thinned Egil's landing guard and stripped his
     opening frenzy. Formal holmgang (yield at 25% HP) or truce demands remain available.
   context: Pre-combat disclosure at 1406 after 2015 sabotage.
   source: docs/adventures/blackmarsh/vasan/X2_BALANCE_REVIEW.md v1; CONTRACTS.md v1.
   review:
     status: approved
     record: docs/writing/blackmarsh-vasan.md
-    digest: c516355933c5397ef6a10e3295775cf174ee440bf290670624c70afb9df93400
+    digest: d52c5b0dafe92a6721046c674c3b2d81630a8cf232966702a644fb51e3d7b0df
 - id: bmv1.bjarni.intro
   kind: dialogue
   speaker: actor.bmv.bjarni
@@ -389,14 +389,14 @@ assets:
     direction: Hands busy coiling tarred net-rope; glances north toward Taldane without lowering his voice.
     addressee: Party
   text: King Ragnar's grip on Castle Taldane is weak, and every oathed blade on this coast says civil war is near.
-    Leave the noble quarrels for later—Egil Longhair's two longships are resting north at 1406, and Tavis at Mannann's
+    Leave the noble quarrels for later—Egil Longhair's two longships are resting north off the leeward reefs, and Tavis at Mannann's
     shrine has seen their oars.
   context: Chief Bjarni's harbor briefing at 2411 introducing Rumor 8 and Tavis/Kostbera hooks.
   source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh Rumor 8 (RTF L134), 2411 (L388-391).
   review:
     status: approved
     record: docs/writing/blackmarsh-vasan.md
-    digest: 944689bcc12df5494a5450ed67a6376ff2d6e4db7213868b6d6902dbb7bed811
+    digest: 5fdb1f4a6ea8f498d387fff8e8e84bf0694445c71c5c28b0aa3f1894b0850729
 - id: bmv1.tavis.briefing
   kind: dialogue
   speaker: actor.bmv.tavis
@@ -407,15 +407,15 @@ assets:
     direction: Speaks beside dry sea-cloaks while pointing along a slate-chalk bay chart.
     addressee: Party
   text: Two fishers I pulled off the reef last night counted seventy-five oarsmen aboard each of Egil's hulls at
-    1406. They mean to strike at sunrise. Better yet—they stashed return-voyage water and salt pork under ten guards
-    in cove 2015.
+    the leeward anchorage. They mean to strike at sunrise. Better yet—they stashed return-voyage water and salt pork under ten guards
+    in the shingle supply cove.
   context: Tavis's rescue briefing at 1515 activating clock.bm.1406.sunrise_raid.
   source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 1515 (RTF L332-333), 1406 (L324-325), 2015
     (L365-366).
   review:
     status: approved
     record: docs/writing/blackmarsh-vasan.md
-    digest: 3c797b614df2adf36b03b10a45dfe816a4a9800cba59496fafe2ff85747cef59
+    digest: 17f0e768fcca6b79449dd86c0ebaaa4aa29f044f90fc7210fe201e13ca7d45bf
 - id: bmv1.kostbera.omen_red_tide
   kind: dialogue
   speaker: actor.bmv.kostbera
@@ -426,13 +426,13 @@ assets:
     direction: Tosses salted bladderwrack onto white driftwood ash and watches the wind bend the plume.
     addressee: Party
   text: Two red hulls drift before the dawn tide, hungry for shore-meat, yet their back-casks sit poorly watched
-    on grey shingle. Cut their water at 2015 before first light, and their oars will turn heavy.
+    on grey shingle. Cut their water in the shingle cove before first light, and their oars will turn heavy.
   context: Kostbera's first omen at 2707 uncovering 1406 dawn clock and 2015 weakness.
   source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; Blackmarsh 2707 (RTF L412-413).
   review:
     status: approved
     record: docs/writing/blackmarsh-vasan.md
-    digest: 8aba67be6728c238b22ac20177e99fa19d7c938cdae16d4ed1d3310b780ad25d
+    digest: dfb527676abc15cc42c6a9eb78c9734ec0197569a5bb602811f90c2df07b2bc3
 - id: bmv1.kostbera.omen_failing_heart
   kind: dialogue
   speaker: actor.bmv.kostbera

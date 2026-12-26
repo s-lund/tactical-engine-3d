@@ -78,6 +78,15 @@ LOCATIONS_HEX: dict[str, str] = {
     "loc.bmdm.wizards_isle_1309": "1309",
 }
 
+LOCATIONS_NAME: dict[str, str] = {
+    "loc.bmdm.ethanfeld_1506": "Ethanfeld Trailhead",
+    "loc.bmdm.ruined_settlement_1902": "Scytheback's Ruined Settlement & Silver Mines",
+    "loc.bmdm.scytheback_caverns_2105": "Dragonbone Caverns",
+    "loc.bmdm.naomis_island_1307": "Naomi's Island",
+    "loc.bmdm.mountain_slopes_1309": "The Mountain That Fell — Slopes",
+    "loc.bmdm.wizards_isle_1309": "Wizard's Southwest Isle",
+}
+
 SLICE1_LOCATIONS: frozenset[str] = frozenset(
     {
         "loc.bmdm.ethanfeld_1506",
@@ -125,28 +134,28 @@ DRAGON_MOUNTAIN_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="fact.bmdm.1902_silver_veins",
             source_anchor="1902 Scytheback's Ruined Settlement (RTF L357–358); SOURCE_REVIEW.md L67",
             canonical_truth="true",
-            summary="Scytheback (2105) burned out the Ostrobard settlement at 1902 decades ago, leaving abandoned silver mines and a Raven courier drop.",
+            summary="Scytheback burned out the northern Ostrobard silver settlement decades ago, leaving abandoned mines and a Raven courier drop.",
             related_factions=("faction.bm.ostrobards", "faction.bm.raven"),
         ),
         KnowledgeDeclaration(
             id="fact.bmdm.2105_brood_ledger",
             source_anchor="2105 Scytheback, Dakack & Their Young (RTF L367–370); 1807 (L351); 1706 (L347)",
             canonical_truth="true",
-            summary="Ancient red dragon Scytheback, adult mate Dakack, and their remaining sub-adult young lair at 2105, using the 1807 Brotherhood of the Raven as expendable pawns.",
+            summary="Ancient red dragon Scytheback, adult mate Dakack, and their remaining sub-adult young lair in Dragonbone Caverns, using the Brotherhood of the Raven as expendable pawns.",
             related_factions=("faction.bm.ostrobards", "faction.bm.raven", "faction.bm.rangers"),
         ),
         KnowledgeDeclaration(
             id="fact.bmdm.1307_naomi_history",
             source_anchor="1307 Naomi's Island (RTF L310–311)",
             canonical_truth="true",
-            summary="Sorceress Naomi guards an unspoiled Smoking Bay island with dryads after being spurned centuries ago by the Wizard of the Isle (1309).",
+            summary="Sorceress Naomi guards an unspoiled Smoking Bay island with dryads after being spurned centuries ago by the Wizard of the Isle.",
             related_factions=("faction.bm.viz_club", "faction.bm.azure_court"),
         ),
         KnowledgeDeclaration(
             id="fact.bmdm.1309_mountain_viz_and_ward",
             source_anchor="1309 The Mountain That Fell & Wizard of the Isle (RTF L38–42, L312–317, L349)",
             canonical_truth="true",
-            summary="The beachless viz-rich slopes of 1309 teem with flyers and volcanic stone matching 1709; the Wizard and his golden construct Cee-Three apprehend survivors and escort them off the isle.",
+            summary="The beachless viz-rich slopes of The Mountain That Fell teem with flyers and volcanic stone; the Wizard and his golden construct Cee-Three apprehend intruders and escort them off the isle.",
             related_factions=("faction.bm.viz_club", "faction.bm.rangers", "faction.bm.azure_court"),
         ),
     )
@@ -155,7 +164,7 @@ DRAGON_MOUNTAIN_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
 DRAGON_MOUNTAIN_K3_CLOCKS: dict[str, AwayClockSpec] = {
     "clock.bm.2105.raven_tribute_envoy": AwayClockSpec(
         clock_id="clock.bm.2105.raven_tribute_envoy",
-        label="2105 Raven Envoy Tribute March",
+        label="Raven Envoy Tribute March",
         source_anchor="2105 / 1807 Raven-Dragon Alliance (RTF L351–354, L367–370)",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 4,
@@ -164,7 +173,7 @@ DRAGON_MOUNTAIN_K3_CLOCKS: dict[str, AwayClockSpec] = {
     ),
     "clock.bm.1309.summit_roc_patrol": AwayClockSpec(
         clock_id="clock.bm.1309.summit_roc_patrol",
-        label="1309 Summit Roc & Flyer Sweep",
+        label="Summit Roc & Flyer Sweep",
         source_anchor="1309 Mountain That Fell Flyers (RTF L312–313)",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 2,
@@ -209,12 +218,12 @@ DRAGON_MOUNTAIN_SUPPLY_CATALOG: dict[str, dict[str, Any]] = {
     "cliff_piton_kit": {
         "label": "Cliff Piton & Anchor-Rope Kit",
         "base_gp": 45,
-        "summary": "Iron pitons & hemp rope granting +4 on 1309 beachless basalt cliff ascents.",
+        "summary": "Iron pitons and hemp rope granting +4 on beachless basalt cliff ascents.",
     },
     "smoke_ward_incense": {
         "label": "Smoke-Ward Incense",
         "base_gp": 60,
-        "summary": "Herbal ward aiding composure against 1307 Dryad charm & glade glamour.",
+        "summary": "Herbal ward aiding composure against dryad charm and glade glamour on Naomi's Island.",
     },
     "dragonbane_rations": {
         "label": "Dragonbane Trail Rations (4 days)",
@@ -430,7 +439,7 @@ class DragonMountainSession:
             self.state.slice2_unlocked = True
             self.state.slice_id = "slice2"
             return self._note(
-                "Smoking Bay sea-charts unlocked: Naomi's Island (1307) and The Mountain That Fell (1309) are now charted."
+                "Smoking Bay sea-charts unlocked: Naomi's Island and The Mountain That Fell are now charted."
             )
         return self._note("The Mountain That Fell charts are already open.")
 
@@ -438,7 +447,7 @@ class DragonMountainSession:
         if destination not in LOCATIONS_HEX:
             raise ValueError(f"unknown_dragon_mountain_location:{destination}")
         if destination == self.state.location_id:
-            return self._note(f"Already at {destination}.")
+            return self._note(f"Already at {LOCATIONS_NAME.get(destination, destination)}.")
         if destination in SLICE2_LOCATIONS and not self.state.slice2_unlocked:
             self.state.slice2_unlocked = True
             self.state.slice_id = "slice2"
@@ -459,7 +468,7 @@ class DragonMountainSession:
         self._advance_time(rounds)
         self.state.location_id = destination
         cost_note = f" ({charter_gp} gp skiff charter)" if charter_gp else ""
-        return self._note(f"Traveled to hex {LOCATIONS_HEX[destination]} ({destination}){cost_note}.")
+        return self._note(f"Traveled to {LOCATIONS_NAME.get(destination, destination)}{cost_note}.")
 
     def short_rest(self) -> str:
         self._advance_time(ROUNDS_PER_SHORT_REST)
@@ -472,7 +481,7 @@ class DragonMountainSession:
             raise ValueError("naomi_island_not_yet_peaceful")
         self._advance_time(ROUNDS_PER_LONG_REST)
         return self._note(
-            f"Long Rest completed at hex {LOCATIONS_HEX[self.state.location_id]} (8 hours); HP and slots restored."
+            f"Long Rest completed at {LOCATIONS_NAME.get(self.state.location_id, 'camp')} (8 hours); HP and slots restored."
         )
 
     # -- 1506 Ethanfeld Staging & Supplies ----------------------------------
@@ -527,13 +536,13 @@ class DragonMountainSession:
         if self.state.location_id != "loc.bmdm.ethanfeld_1506":
             raise ValueError("requires_ethanfeld_1506")
         if self.state.ingwold_briefed:
-            return self._note("Lord Ingwold reviews the Dragonbone markers again: 1902 silver ruins north, 2105 vents east.")
+            return self._note("Lord Ingwold reviews the Dragonbone markers again: burned silver ruins north, sulfur vents east.")
         self.state.ingwold_briefed = True
         hooks = []
         if self.state.fallen_dragon_known:
-            hooks.append("your 1706 fallen sub-adult red dragon survey")
+            hooks.append("your foothills fallen-dragon survey")
         if self.state.raven_cipher_known:
-            hooks.append("your 1807 Raven-Scytheback cipher")
+            hooks.append("your Raven-Scytheback cipher")
         bonus_note = (
             f" Recognizing {' and '.join(hooks)}, Ingwold adds a complimentary Fire-Resistance Draught."
             if hooks
@@ -544,7 +553,7 @@ class DragonMountainSession:
                 int(self.state.supply_stock.get("fire_resistance_draught", 0)) + 1
             )
         return self._note(
-            f"Lord Ingwold briefs the expedition on 1902's burned silver mines and Scytheback's 2105 caverns.{bonus_note}"
+            f"Lord Ingwold briefs the expedition on the burned silver mines and Scytheback's Dragonbone caverns.{bonus_note}"
         )
 
     # -- 1902 Scytheback's Ruined Settlement & Silver Mines -----------------
@@ -553,7 +562,7 @@ class DragonMountainSession:
         if self.state.location_id != "loc.bmdm.ruined_settlement_1902":
             raise ValueError("requires_ruined_settlement_1902")
         if self.state.ruins_1902_surveyed:
-            return self._note("The 1902 ash ruins and Raven courier satchel have already been cataloged.")
+            return self._note("The ash ruins and Raven courier satchel have already been cataloged.")
         self.state.ruins_1902_surveyed = True
         self._claim_once("reward.bmdm.1902_survey", xp=10_000)
         verify_knowledge(
@@ -572,15 +581,15 @@ class DragonMountainSession:
                 current_round=self.state.elapsed_rounds,
             )
         return self._note(
-            "Surveyed 1902's charred ruins (+10,000 party XP): confirmed intact silver veins and seized a fresh "
-            "Raven courier dispatch bound for Scytheback's caverns at 2105 (activated K3 envoy clock)."
+            "Surveyed the charred silver ruins (+10,000 party XP): confirmed intact silver veins and seized a fresh "
+            "Raven courier dispatch bound for Scytheback's Dragonbone caverns."
         )
 
     def reclaim_silver_mines_1902(self, *, approach: Literal["stealth_piton", "combat_victory"]) -> str:
         if self.state.location_id != "loc.bmdm.ruined_settlement_1902":
             raise ValueError("requires_ruined_settlement_1902")
         if self.state.silver_mines_1902_outcome != "unresolved":
-            return self._note("The 1902 abandoned silver shafts are already secured.")
+            return self._note("The abandoned silver shafts are already secured.")
         if approach == "stealth_piton":
             pitons = int(self.state.supply_stock.get("cliff_piton_kit", 0))
             if pitons <= 0 and not self.state.ruins_1902_surveyed:
@@ -596,7 +605,7 @@ class DragonMountainSession:
         self._claim_once("reward.bmdm.1902_silver_shaft", xp=22_000, gp=600)
         self._standing_delta("faction.bm.ostrobards", 15, "evt.bmdm.1902_silver", "Cleared 1902 Wyvern and Manticore nest")
         return self._note(
-            "Drove off the Wyvern and Manticore over 1902's slag heaps, reclaiming the silver vaults "
+            "Drove off the Wyvern and Manticore over the slag heaps, reclaiming the silver vaults "
             "(+22,000 party XP, +600 gp bullion, +15 Ostrobard standing)."
         )
 
@@ -606,7 +615,7 @@ class DragonMountainSession:
         if self.state.location_id != "loc.bmdm.scytheback_caverns_2105":
             raise ValueError("requires_scytheback_caverns_2105")
         if self.state.caverns_2105_scouted:
-            return self._note("The 2105 Dragonbone outer gallery and Raven watch-banners are already mapped.")
+            return self._note("The Dragonbone outer gallery and Raven watch-banners are already mapped.")
         self.state.caverns_2105_scouted = True
         self._claim_once("reward.bmdm.2105_perimeter", xp=12_000)
         verify_knowledge(
@@ -618,8 +627,8 @@ class DragonMountainSession:
             witnessed=True,
         )
         return self._note(
-            "Mapped 2105's outer basalt vents (+12,000 party XP): confirmed Scytheback (Ancient Red), Dakack (Adult Red), "
-            "and two sub-adult young (a third missing at 1706), screened by Brotherhood of the Raven pickets."
+            "Mapped the Dragonbone outer basalt vents (+12,000 party XP): confirmed Scytheback (Ancient Red), Dakack (Adult Red), "
+            "and two sub-adult young (a third missing in the foothills), screened by Brotherhood of the Raven pickets."
         )
 
     def resolve_dragon_alliance_2105(
@@ -636,7 +645,7 @@ class DragonMountainSession:
         if self.state.location_id != "loc.bmdm.scytheback_caverns_2105":
             raise ValueError("requires_scytheback_caverns_2105")
         if approach in {"disrupt_raven_pact", "tribute_parley"} and self.state.alliance_2105_outcome != "unresolved":
-            return self._note(f"The 2105 dragon alliance is already resolved ({self.state.alliance_2105_outcome}).")
+            return self._note(f"The Dragonbone alliance is already resolved ({self.state.alliance_2105_outcome.replace('_', ' ')}).")
 
         if approach == "disrupt_raven_pact":
             if not (self.state.raven_cipher_known or self.state.fallen_dragon_known or self.state.caverns_2105_scouted):
@@ -650,13 +659,13 @@ class DragonMountainSession:
             self._standing_delta("faction.bm.rangers", 15, "evt.bmdm.2105_rangers", "Mapped 2105 dragon lair and broke Raven pawn pact")
             self._standing_delta("faction.bm.raven", -25, "evt.bmdm.2105_raven_enmity", "Exposed Raven failures to Scytheback")
             proof_note = (
-                "Presenting proof of her slain sub-adult at 1706 and the 1807 Raven dispatches, "
+                "Presenting proof of her slain sub-adult in the foothills and the Raven dispatches, "
                 if self.state.fallen_dragon_known
-                else "Exposing the 1807 Raven envoy's skimming and failed hillside watch, "
+                else "Exposing the Raven envoy's skimming and failed hillside watch, "
             )
             return self._note(
                 f"{proof_note}you provoke Scytheback into incinerating the Raven banner-poles and severing her alliance "
-                "with 1807. In scornful dismissal she lets you depart with an outer Bright Empire strongbox (+30,000 party XP, "
+                "with the Brotherhood. In scornful dismissal she lets you depart with an outer Bright Empire strongbox (+30,000 party XP, "
                 "+1,200 gp, Dragon-Scale Ward charm)."
             )
 
@@ -672,7 +681,7 @@ class DragonMountainSession:
                 resolve_clock(self.state.k3_travel, clock_id="clock.bm.2105.raven_tribute_envoy", outcome="parley_accord")
             self._standing_delta("faction.bm.ostrobards", 15, "evt.bmdm.2105_pact", "Negotiated northern ridge truce with Scytheback")
             return self._note(
-                "Laying 300 gp of 1902 silver before the outer ledge and speaking Draconic terms, you secure a "
+                "Laying 300 gp of reclaimed silver before the outer ledge and speaking Draconic terms, you secure a "
                 "non-aggression border compact sparing Ethanfeld and claim a cast-off Bright Empire relic chest "
                 "(+30,000 party XP, +1,200 gp net salvage, Dragon-Scale Ward charm)."
             )
@@ -687,7 +696,7 @@ class DragonMountainSession:
                 self.state.alliance_2105_outcome = "young_dragon_slain"
             self._standing_delta("faction.bm.ostrobards", 20, "evt.bmdm.2105_pact", "Defeated 2105 Young Red Dragon")
             return self._note(
-                "Brought down Scytheback's sub-adult Young Red Dragon (CR 10) in the outer gallery before withdrawing "
+                "Brought down Scytheback's sub-adult Young Red Dragon in the outer gallery before withdrawing "
                 "with Bright Empire treasure (+30,000 party XP, +1,200 gp, Dragon-Scale Ward charm)."
             )
         if approach == "dakack_victory":
@@ -695,14 +704,14 @@ class DragonMountainSession:
             self._claim_once("reward.bmdm.2105_dakack_prestige", xp=10_000, gp=800)
             self._standing_delta("faction.bm.ostrobards", 25, "evt.bmdm.2105_pact", "Slew Adult Red Dragon Dakack")
             return self._note(
-                "Against ferocious Legendary Actions and Fire Breath, you slew unmodified Adult Red Dragon Dakack (CR 17) "
+                "Against ferocious Fire Breath and lair strikes, you slew Adult Red Dragon Dakack "
                 "and seized his roost hoard (+40,000 total party XP, +2,000 gp total, Dragon-Scale Ward charm)!"
             )
         self.state.alliance_2105_outcome = "scytheback_slain"
         self._claim_once("reward.bmdm.2105_scytheback_prestige", xp=20_000, gp=2000)
         self._standing_delta("faction.bm.ostrobards", 30, "evt.bmdm.2105_pact", "Slew Ancient Red Dragon Scytheback")
         return self._note(
-            "In a legendary feat of arms, you brought down unmodified Ancient Red Dragon Scytheback (CR 24) and claimed "
+            "In a legendary feat of arms, you brought down Ancient Red Dragon Scytheback and claimed "
             "the Bright Empire vault (+50,000 total party XP, +3,200 gp total, Dragon-Scale Ward charm)!"
         )
 
@@ -712,7 +721,7 @@ class DragonMountainSession:
         if self.state.alliance_2105_outcome == "unresolved" and self.state.silver_mines_1902_outcome == "unresolved":
             raise ValueError("slice1_unresolved_nothing_to_report")
         if self.state.slice1_debriefed:
-            return self._note("Slice 1 Dragonbone report already sealed with Lord Ingwold.")
+            return self._note("Dragonbone report already sealed with Lord Ingwold.")
         self.state.slice1_debriefed = True
         self.state.slice2_unlocked = True
         self.state.slice_id = "slice2"
@@ -720,7 +729,7 @@ class DragonMountainSession:
         self._claim_once("reward.bmdm.slice1_debrief", xp=10_000, gp=bonus_gp)
         return self._note(
             f"Lord Ingwold seals your Dragonbone dossier (+10,000 party XP, +{bonus_gp} gp bounty) and unlocks "
-            "Smoking Bay passage to Naomi's Island (1307) and The Mountain That Fell (1309)."
+            "Smoking Bay passage to Naomi's Island and The Mountain That Fell."
         )
 
     # -- 1307 Naomi's Island ------------------------------------------------
@@ -734,7 +743,7 @@ class DragonMountainSession:
         if self.state.location_id != "loc.bmdm.naomis_island_1307":
             raise ValueError("requires_naomis_island_1307")
         if self.state.naomi_1307_outcome != "unresolved":
-            return self._note("Naomi's Island (1307) is already settled; her tide-chart is in your pack.")
+            return self._note("Naomi's Island is already settled; her tide-chart is in your pack.")
         verify_knowledge(
             self.state.k1_factions,
             knowledge_id="fact.bmdm.1307_naomi_history",
@@ -754,10 +763,10 @@ class DragonMountainSession:
             self.state.naomi_tide_chart_owned = True
             self._claim_once("reward.bmdm.1307_naomi", xp=18_000, gp=200)
             sapphire_note = (
-                " Hearing news of the Wizard's current bond with the Sapphire Enchantress at 2416, Naomi smiles sharply "
-                "and marks the hidden leeward cleft on 1309's basalt cliffs."
+                " Hearing news of the Wizard's current bond with the Sapphire Enchantress in the Azure Grottos, Naomi smiles sharply "
+                "and marks the hidden leeward cleft on The Mountain That Fell's basalt cliffs."
                 if self.state.sapphire_bond_known
-                else " Respecting your restraint at the kelp line, Naomi trades her centuries-old leeward tide chart of 1309."
+                else " Respecting your restraint at the kelp line, Naomi trades her centuries-old leeward tide chart for The Mountain That Fell."
             )
             return self._note(
                 f"Parleyed respectfully outside Naomi's grove, resisting the Dryads' charm.{sapphire_note} "
@@ -768,7 +777,7 @@ class DragonMountainSession:
         self._claim_once("reward.bmdm.1307_naomi", xp=18_000, gp=200)
         return self._note(
             "Overcame Sorceress Naomi and her Dryad guardians in the glade, recovering her sea-chest containing "
-            "the leeward tide chart for 1309 (+18,000 party XP, +200 gp, Naomi's Tide-Chart acquired)."
+            "the leeward tide chart for The Mountain That Fell (+18,000 party XP, +200 gp, Naomi's Tide-Chart acquired)."
         )
 
     # -- 1309 The Mountain That Fell — Slopes & Perimeter -------------------
@@ -787,7 +796,7 @@ class DragonMountainSession:
         if self.state.location_id != "loc.bmdm.mountain_slopes_1309":
             raise ValueError("requires_mountain_slopes_1309")
         if self.state.slopes_1309_ascended:
-            return self._note("Your anchor-line and perimeter route up 1309's basalt cliffs are already established."), 0
+            return self._note("Your anchor-line and perimeter route up the volcanic basalt cliffs are already established."), 0
         has_pitons = int(self.state.supply_stock.get("cliff_piton_kit", 0)) > 0
         outcome = resolve_perimeter_ascent(
             has_flight_magic=has_flight_magic,
@@ -826,23 +835,23 @@ class DragonMountainSession:
         if not self.state.slopes_1309_ascended:
             raise ValueError("must_ascend_1309_perimeter_first")
         if self.state.viz_ledge_1309_outcome != "unresolved":
-            return self._note("The 1309 lower viz-ledge seam has already been harvested.")
+            return self._note("The lower viz-ledge seam has already been harvested.")
         if self.state.k3_travel.clocks["clock.bm.1309.summit_roc_patrol"].status == "active":
             resolve_clock(self.state.k3_travel, clock_id="clock.bm.1309.summit_roc_patrol", outcome=approach)
         if approach == "stealth_harvest":
             self.state.viz_ledge_1309_outcome = "stealth_harvested"
             self._claim_once("reward.bmdm.1309_viz_ledge", xp=16_000, viz=6)
-            self._standing_delta("faction.bm.viz_club", 15, "evt.bmdm.1309_viz", "Charted and harvested 1309 viz-seam")
+            self._standing_delta("faction.bm.viz_club", 15, "evt.bmdm.1309_viz", "Charted and harvested mountain viz-seam")
             return self._note(
                 "Timed the Chimera's patrol shadow and pried 6 iridescent raw Viz crystals plus a volcanic monolith sample "
-                "matching hex 1709 from the basalt shelf (+16,000 party XP, +6 Viz, +15 Viz Club standing)."
+                "from the basalt shelf (+16,000 party XP, +6 Viz, +15 Viz Club standing)."
             )
         self.state.viz_ledge_1309_outcome = "combat_cleared"
         self._claim_once("reward.bmdm.1309_viz_ledge", xp=16_000, viz=6)
-        self._standing_delta("faction.bm.viz_club", 15, "evt.bmdm.1309_viz", "Cleared 1309 Chimera & Gargoyle viz-ledge")
+        self._standing_delta("faction.bm.viz_club", 15, "evt.bmdm.1309_viz", "Cleared Chimera & Gargoyle viz-ledge")
         return self._note(
-            "Defeated the Chimera and Gargoyles guarding 1309's basalt shelf, recovering 6 raw Viz crystals and "
-            "a volcanic stone shard matching hex 1709 (+16,000 party XP, +6 Viz, +15 Viz Club standing)."
+            "Defeated the Chimera and Gargoyles guarding the volcanic basalt shelf, recovering 6 raw Viz crystals and "
+            "a volcanic stone shard (+16,000 party XP, +6 Viz, +15 Viz Club standing)."
         )
 
     # -- 1309 Wizard's Southwest Isle & Cee-Three ---------------------------
@@ -884,7 +893,7 @@ class DragonMountainSession:
             self._standing_delta("faction.bm.rangers", 15, "evt.bmdm.1309_accord", "Honored Wizard of the Isle's containment warning")
             self._standing_delta("faction.bm.azure_court", 10, "evt.bmdm.1309_azure", "Respected the Wizard's Smoking Bay ward")
             tie_note = (
-                " Mentioning the Sapphire Enchantress of 2416 softens the Wizard's stare; he hands Cee-Three two "
+                " Mentioning the Sapphire Enchantress of the Azure Grottos softens the Wizard's stare; he hands Cee-Three two "
                 "stabilized Viz prisms and a Guardian's Safe-Conduct scroll before escorting you calmly back to your skiff."
                 if self.state.sapphire_bond_known
                 else " Accepting the warning not to quarry the core, Cee-Three calmly escorts you back to your skiff "
@@ -901,7 +910,7 @@ class DragonMountainSession:
         self._claim_once("reward.bmdm.1309_archmage_prestige", xp=10_000, gp=600)
         self._standing_delta("faction.bm.viz_club", 20, "evt.bmdm.1309_accord", "Besting the Wizard of the Isle & Cee-Three")
         return self._note(
-            "Defying expulsion, you overcame the unmodified Archmage Wizard of the Isle (CR 12) and Cee-Three (CR 7), "
+            "Defying expulsion, you overcame the Wizard of the Isle and Cee-Three, "
             "forcing a wary truce and claiming 4 stabilized Viz prisms plus his observatory seal (+22,000 party XP, +600 gp)!"
         )
 
@@ -914,8 +923,8 @@ class DragonMountainSession:
             return self._note("Full Dragon Alliances & the Mountain chronicle already sealed.")
         self.state.arc_debriefed = True
         return self._note(
-            "Sealed the full Dragon Alliances & the Mountain dossier at Ethanfeld — both 2105 Scytheback's lair "
-            "and 1309 The Mountain That Fell are now charted for Blackmarsh."
+            "Sealed the full Dragon Alliances & the Mountain dossier at Ethanfeld — both Scytheback's caverns "
+            "and The Mountain That Fell are now charted for Blackmarsh."
         )
 
     def ending_summary(self) -> str | None:
@@ -923,10 +932,10 @@ class DragonMountainSession:
             self.state.alliance_2105_outcome != "unresolved" or self.state.silver_mines_1902_outcome != "unresolved"
         ):
             return (
-                f"Dragonbone & Mountain Chronicle Sealed — 1902 Mines: {self.state.silver_mines_1902_outcome.replace('_', ' ')} · "
-                f"2105 Scytheback: {self.state.alliance_2105_outcome.replace('_', ' ')} · "
-                f"1307 Naomi: {self.state.naomi_1307_outcome.replace('_', ' ')} · "
-                f"1309 Wizard's Isle: {self.state.wizard_1309_outcome.replace('_', ' ')} "
+                f"Dragonbone & Mountain Chronicle Sealed — Silver Mines: {self.state.silver_mines_1902_outcome.replace('_', ' ')} · "
+                f"Scytheback: {self.state.alliance_2105_outcome.replace('_', ' ')} · "
+                f"Naomi's Island: {self.state.naomi_1307_outcome.replace('_', ' ')} · "
+                f"Wizard's Isle: {self.state.wizard_1309_outcome.replace('_', ' ')} "
                 f"(Total Viz harvested: {self.state.viz_collected})."
             )
         return None

@@ -16,20 +16,22 @@ from models import LevelUpAction, LevelUpView, SpellChoiceView, SpellChoicesActi
 from srd.spell_access import apply_choices, pending_view
 
 
-def _preview(state, unit) -> LevelUpView:
+def _preview(state, unit, *, allow_confirm: bool | None = None) -> LevelUpView:
     xp = state.party.records[unit.id].xp
-    return preview(unit, level_for_xp(xp, 1), xp, 1, state.mode == 'explore')
+    can_confirm = (state.mode == 'explore') if allow_confirm is None else allow_confirm
+    return preview(unit, level_for_xp(xp, 1), xp, 1, can_confirm)
 
 
 def advancement_views(session, state=None) -> list[LevelUpView]:
     """Each hero spends only their own earned XP; no legacy quest-level gate."""
     state = session.state if state is None else state
-    return [_preview(state, unit) for unit in state.party.units.values()]
+    allow_confirm = state.mode == 'explore' and getattr(session, '_arc_combat', None) is None
+    return [_preview(state, unit, allow_confirm=allow_confirm) for unit in state.party.units.values()]
 
 
 def spell_choice_views(session, state=None) -> list[SpellChoiceView]:
     state = session.state if state is None else state
-    if state.mode != 'explore':
+    if state.mode != 'explore' or getattr(session, '_arc_combat', None) is not None:
         return []
     return [view for unit in state.party.units.values()
             if (view := pending_view(unit)) is not None]

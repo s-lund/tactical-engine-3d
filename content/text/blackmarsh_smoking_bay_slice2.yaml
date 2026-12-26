@@ -134,14 +134,14 @@ assets:
   kind: narration
   speaker: narrator
   text: Warm vapor curls above Sheltered Bay where a gargantuan moss-and-barnacle shell rises slowly with each deep breath.
-    A sleeping CR 17 Dragon Turtle has drifted into the cove; quiet survey, barnacle-Viz harvesting, Draconic tribute, or
+    A sleeping Dragon Turtle has drifted into the cove; quiet survey, barnacle-Viz harvesting, Draconic tribute, or
     withdrawal are far safer than waking its scalding steam breath.
   context: Exploration scene for 1914 Sleeping Dragon Turtle.
   source: Blackmarsh 1914 (RTF L363); SRD 5.2 Dragon Turtle p. 278.
   review:
     status: approved
     record: docs/writing/blackmarsh-smoking-bay.md
-    digest: e9e331eb793dc30dc09f7e388da3b5491f9ec1e050fcdabd33661d885957e53d
+    digest: ca02b1689d444c76a937c2500fcec8ae1e01e3ab9ca2c6b1c2f26f8df6e7f7db
 - id: bmsb2.dlg.azure_king_audience
   kind: dialogue
   speaker: actor.bmsb.azure_king
@@ -164,11 +164,11 @@ assets:
     intention: warn
     emotion: calm
     direction: Precise arcane counsel regarding Viz and The Mountain That Fell.
-  text: The pillars at 2410 and the crystal bones in the eastern trench both answer the Mountain's ancient wake. Take what
+  text: The six submerged pillars and the crystal bones in the eastern trench both answer the Mountain's ancient wake. Take what
     Viz the bay grants fairly, and leave the Wizard of the Isle undisturbed unless you are ready for his judgment.
   context: Sapphire Enchantress sharing Wizard of the Isle (1309) and Viz counsel at 2416.
   source: Blackmarsh 2416 & 1309 (RTF L312-316, L392).
   review:
     status: approved
     record: docs/writing/blackmarsh-smoking-bay.md
-    digest: 306277122744dc01a3c7267033c6162cb0167431301c19527f916dd2792fc8a9
+    digest: e6dcd24a6387a0a3e245d88be83a040312a002d797eb6911a822af156c7791f2

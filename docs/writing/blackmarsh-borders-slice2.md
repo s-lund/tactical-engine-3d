@@ -43,3 +43,7 @@ Performed as a dedicated review pass after drafting all 36 Slice 2 text assets:
    - Read-aloud pass tightened two over-long manor sentences (`bmb2.maracan.pitch`, `bmb2.corin.verdict`) for brisk CRPG dialogue cadence.
 
 **Status:** All 36 text assets in `content/text/blackmarsh_borders_slice2.yaml` **approved** with exact SHA-256 digests verified by `scripts/text_assets.py`.
+
+### Revision Pass (26 December 2026 — B3 Location Naming)
+
+Added dedicated labels and narrations for `loc.bmb1.blackoak_gate`, `loc.bmb1.blackoak_hall`, and `loc.bm.harbor` (`bmb2.name.*`, `bmb2.*.description`) so Borders Slice 2 never displays the region title in place of location names or exit destinations. Authored and continuity-reviewed in a separate read-aloud check by the same agent (no independent second model or external reviewer claimed). Re-inspected via `scripts/text_assets.py --inspect blackmarsh_borders_slice2`.

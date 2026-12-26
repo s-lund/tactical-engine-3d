@@ -1161,7 +1161,7 @@ BLACKMARSH_RAVEN_CLOCKS: dict[str, AwayClockSpec] = {
     for c in (
         AwayClockSpec(
             clock_id="clock.bmr.hydra_drive",
-            label="Rinisar's 1905 Hydra Drive",
+            label="Rinisar's Hydra Drive",
             source_anchor="1905 / 1701 Hydra Drive (RTF L345–346, L359–360)",
             trigger_mode="hook_triggered",
             deadline_rounds=ROUNDS_PER_DAY * 4,
@@ -1341,7 +1341,7 @@ BLACKMARSH_VASAN_LEGS: dict[str, TravelLegSpec] = {
             rations_per_day=1,
             interrupt_chance_pct=0,
             interrupt_encounter_id="encounter.bmv.supply_guards",
-            distant_warning_note="Smoke from a driftwood kettle marks ten Vasan supply guards at cove 2015.",
+            distant_warning_note="Smoke from a driftwood kettle marks ten Vasan supply guards in the shingle cove.",
         ),
         TravelLegSpec(
             leg_id="leg.bmv.2015_to_1406",
@@ -1354,7 +1354,7 @@ BLACKMARSH_VASAN_LEGS: dict[str, TravelLegSpec] = {
             rations_per_day=1,
             interrupt_chance_pct=0,
             interrupt_encounter_id="encounter.bmv.egil_vanguard",
-            distant_warning_note="Dragon-prowed longships hold lee current off reef 1406.",
+            distant_warning_note="Dragon-prowed longships hold lee current off the outer reefs.",
         ),
         TravelLegSpec(
             leg_id="leg.bmv.2411_to_2509",
@@ -1506,7 +1506,7 @@ BLACKMARSH_VASAN_CLOCKS: dict[str, AwayClockSpec] = {
 BLACKMARSH_SMOKING_BAY_CLOCKS: dict[str, AwayClockSpec] = {
     "clock.bm.2714.crystalline_rebuild": AwayClockSpec(
         clock_id="clock.bm.2714.crystalline_rebuild",
-        label="2714 Crystalline Skeleton Reconstruction",
+        label="Crystalline Skeleton Reconstruction",
         source_anchor="2714 (RTF L414): crystalline skeleton growing more complete",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 28,
@@ -1515,7 +1515,7 @@ BLACKMARSH_SMOKING_BAY_CLOCKS: dict[str, AwayClockSpec] = {
     ),
     "clock.bm.2618.ochre_search": AwayClockSpec(
         clock_id="clock.bm.2618.ochre_search",
-        label="2618 Ochre Search Ship Patrol",
+        label="Ochre Search Ship Patrol",
         source_anchor="2618 (RTF L404): Lord Travvarn searching for 1816 expedition",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 14,
@@ -1528,7 +1528,7 @@ BLACKMARSH_SMOKING_BAY_CLOCKS: dict[str, AwayClockSpec] = {
 BLACKMARSH_OSTROBARD_CLOCKS: dict[str, AwayClockSpec] = {
     "clock.bm.1103.centaur_rustlers": AwayClockSpec(
         clock_id="clock.bm.1103.centaur_rustlers",
-        label="1103 Centaur Cattle Rustling Drive",
+        label="Centaur Cattle Rustling Drive",
         source_anchor="1103 (RTF L282–283): two herders galloping back to Wedmor for help",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 3,
@@ -1537,7 +1537,7 @@ BLACKMARSH_OSTROBARD_CLOCKS: dict[str, AwayClockSpec] = {
     ),
     "clock.bm.1503.hippogriff_flock": AwayClockSpec(
         clock_id="clock.bm.1503.hippogriff_flock",
-        label="1503 Hippogriff Flock at Egbert's Farm",
+        label="Hippogriff Flock at Egbert's Farm",
         source_anchor="1503 (RTF L326–327): nine hippogriffs devouring pigs and chickens",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 2,
@@ -1546,7 +1546,7 @@ BLACKMARSH_OSTROBARD_CLOCKS: dict[str, AwayClockSpec] = {
     ),
     "clock.bm.1706.roc_feast": AwayClockSpec(
         clock_id="clock.bm.1706.roc_feast",
-        label="1706 Rocs Feasting on Fallen Young Dragon",
+        label="Rocs Feasting on Fallen Young Dragon",
         source_anchor="1706 (RTF L347–348): four rocs feasting on sub-adult red dragon carcass",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 5,
@@ -1559,7 +1559,7 @@ BLACKMARSH_OSTROBARD_CLOCKS: dict[str, AwayClockSpec] = {
 BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS: dict[str, AwayClockSpec] = {
     "clock.bm.2105.raven_tribute_envoy": AwayClockSpec(
         clock_id="clock.bm.2105.raven_tribute_envoy",
-        label="2105 Raven Envoy Tribute March",
+        label="Raven Envoy Tribute March",
         source_anchor="2105 / 1807 Raven-Dragon Alliance (RTF L351–354, L367–370)",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 4,
@@ -1568,7 +1568,7 @@ BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS: dict[str, AwayClockSpec] = {
     ),
     "clock.bm.1309.summit_roc_patrol": AwayClockSpec(
         clock_id="clock.bm.1309.summit_roc_patrol",
-        label="1309 Summit Roc & Flyer Sweep",
+        label="Summit Roc & Flyer Sweep",
         source_anchor="1309 Mountain That Fell Flyers (RTF L312–313)",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 2,

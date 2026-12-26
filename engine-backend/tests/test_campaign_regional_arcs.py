@@ -160,7 +160,7 @@ def test_borders_slice1_to_slice2_live_troll_combat_restart_and_manual_save(tmp_
     v_combat = _send_arc(session, "borders", "start_tactical_combat", {"encounter_id": "encounter.bmb1.troll_wagon_pack"})
     assert v_combat.combat is not None
     assert v_combat.regional_arcs.active_combat.can_withdraw is True
-    assert v_combat.regional_arcs.active_combat.title == "0702 — Muncaester Caravan Trolls"
+    assert v_combat.regional_arcs.active_combat.title == "Muncaester Caravan Trolls"
     trolls = [u for u in v_combat.combat.units if u.controller == "ai"]
     assert len(trolls) == 2
     assert all(u.kind == "troll" and u.hp_max == 94 and u.armor_class == 15 for u in trolls)

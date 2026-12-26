@@ -364,9 +364,22 @@ def project(session, *, notice=None, presentation=None):
         object_round = session.object_round_view()
         quiet_cast = session.quiet_cast_view()
         quiet_movement = session.quiet_movement_view(include_idle=False)
+        arc_combat = getattr(session, '_arc_combat', None)
+        in_arc_combat = arc_combat is not None
+        in_regional_arc = bool(hasattr(session, 'active_regional_arc') and session.active_regional_arc() != 'none')
+        if in_regional_arc:
+            # Parked Castle Blackmarsh room controls, shops, documents and containers are
+            # unavailable inside a regional arc; keep only shared expedition state on `view`.
+            view.documents = []
+            view.document = None
+            view.shop = None
+            view.containers = []
+            view.speakers = []
+            view.actions = []
+            view.exits = []
         pending = (view.pending_check is not None or object_round is not None or quiet_cast is not None
                    or quiet_movement is not None and quiet_movement.pending is not None)
-        exploring = state.mode == 'explore' and not pending
+        exploring = state.mode == 'explore' and not pending and not in_arc_combat
         game = session._work.game
         units = game.units if game else state.party.units
         host = GearHost(state, session.program, game)
@@ -417,7 +430,8 @@ def project(session, *, notice=None, presentation=None):
                 val = 'permanent' if rem >= w4.PERMANENT_LIGHT_ROUNDS else f'{rem} rounds'
                 resources.append(m.Resource(label=magic_light, value=val))
             party.append(m.PartyHero(record=record, unit=unit.model_copy(deep=True), resources=resources))
-            switch_reason = ('Finish the pending decision first.' if pending else
+            switch_reason = ('Finish the active battle first.' if in_arc_combat else
+                             'Finish the pending decision first.' if pending else
                              'Recover the expedition before changing equipment.' if state.mode == 'defeated' else
                              host._switch_reason(key) if game else None)
             equipment.append(m.Equipment(id=key, name=record.name, weight=services.source_load(state, session.program, key),
@@ -427,7 +441,7 @@ def project(session, *, notice=None, presentation=None):
                 options={slot: [m.Choice(id=item, name=gear.name(item)) for item in gear.options(record, slot)]
                          for slot in (*gear.BODY_SLOTS, 'main_hand', 'off_hand')},
                 can_manage=exploring, can_switch=switch_reason is None, switch_reason=switch_reason))
-            if state.mode not in {'explore', 'combat'}:
+            if in_arc_combat or state.mode not in {'explore', 'combat'}:
                 continue
             slot = next(s for s in host.party_slots if s.id == key)
             operations = [('unpack', p) for p in sorted(PACK_LIGHTS) if quantity(record, p)] if not game else []
@@ -446,61 +460,63 @@ def project(session, *, notice=None, presentation=None):
                         host._light_reason(slot, operation, item))
 
         sources, caches, salvage = [], [], []
-        # Actual source/carrier/light eligibility is derived in the backend.
-        # The client groups these controls with their declared document only.
-        study_reasons = {
-            'selected_reader_must_carry_bound_document': 'Carry this document before studying it.',
-            'living_visual_reader_required': 'The reader must be conscious and able to see.',
-            'document_method_already_learned': 'Already learned.',
-            'insufficient_carried_light': 'Light enough for the full minute is required.',
-            'eligible_exploration_party_required': 'Study in a quiet location.',
-            'document_unavailable': 'This document is unavailable for study here.',
-        }
-        for doc in view.documents:
-            definition = session.documents[doc.id]
-            if getattr(definition, 'study', None) is None:
-                continue
-            source = state.sources.get(definition.source)
-            carrier = source.carrier if source is not None and source.status == 'carried' else None
-            readers = ([carrier] if carrier in state.party.records else list(state.party.records)[:1])
-            for reader in readers:
-                reason = None
-                try:
-                    session._study_context(doc.id, state, reader)
-                except IntentError as exc:
-                    reason = study_reasons.get(str(exc), 'This document cannot be studied now.')
-                control(f'study:{doc.id}:{reader}',
-                        f'Study for 1 minute — {state.party.records[reader].name}',
-                        m.StudyDocument(type='study_document', document=doc.id, hero=reader), reason)
-        for key, source in state.sources.items():
-            definition = session.item_sources[key]
-            if source.status == 'carried' or (source.status == 'available' and definition.location == state.location
-                    and (not hasattr(definition, 'visible_when') or condition(definition.visible_when, state, session.program))):
-                item = session.items[definition.item]
-                sources.append(m.Source(id=key, name=session._text(item.name).text, weight=item.weight_lb,
-                                        status=source.status, carrier=source.carrier))
-        for key, cache in state.caches.items():
-            if cache.revealed and cache.item and session.caches[key].location == state.location and cache_container_open(session.caches[key], state):
-                reason = ('Finish the pending decision first.' if pending else
-                          'Collect this cache in a quiet location.' if state.mode != 'explore' else
-                          'Light is required to collect this cache.' if not cache_collection_lighted(session.caches[key], state, session.program) else
-                          'Already collected.' if cache.collected else None)
-                if reason is None:
+        if not in_regional_arc and not in_arc_combat:
+            # Actual source/carrier/light eligibility is derived in the backend.
+            # The client groups these controls with their declared document only.
+            study_reasons = {
+                'selected_reader_must_carry_bound_document': 'Carry this document before studying it.',
+                'living_visual_reader_required': 'The reader must be conscious and able to see.',
+                'document_method_already_learned': 'Already learned.',
+                'insufficient_carried_light': 'Light enough for the full minute is required.',
+                'eligible_exploration_party_required': 'Study in a quiet location.',
+                'document_unavailable': 'This document is unavailable for study here.',
+            }
+            for doc in view.documents:
+                definition = session.documents[doc.id]
+                if getattr(definition, 'study', None) is None:
+                    continue
+                source = state.sources.get(definition.source)
+                carrier = source.carrier if source is not None and source.status == 'carried' else None
+                readers = ([carrier] if carrier in state.party.records else list(state.party.records)[:1])
+                for reader in readers:
+                    reason = None
                     try:
-                        services._carrier(state, session.program, gear.WEIGHTS[cache.item], None)
-                    except ValueError:
-                        reason = 'A conscious hero with enough carrying capacity is required.'
-                caches.append(m.Cache(id=key, item=cache.item, name=gear.name(cache.item), collected=cache.collected,
-                    can_collect=reason is None, reason=reason))
-        for key, stock in state.salvage.items():
-            if session.encounters[key].location == state.location:
-                items = [m.Carried(id=item, name=gear.name(item), qty=qty, weight=gear.WEIGHTS[item])
-                         for item, qty in stock.items() if qty > 0]
-                if items:
-                    salvage.append(m.SalvageView(encounter=key, items=items))
-        profile = session.rest_profile(state)  # BM20: v5 rest conditions apply.
+                        session._study_context(doc.id, state, reader)
+                    except IntentError as exc:
+                        reason = study_reasons.get(str(exc), 'This document cannot be studied now.')
+                    control(f'study:{doc.id}:{reader}',
+                            f'Study for 1 minute — {state.party.records[reader].name}',
+                            m.StudyDocument(type='study_document', document=doc.id, hero=reader), reason)
+            for key, source in state.sources.items():
+                definition = session.item_sources[key]
+                if source.status == 'carried' or (source.status == 'available' and definition.location == state.location
+                        and (not hasattr(definition, 'visible_when') or condition(definition.visible_when, state, session.program))):
+                    item = session.items[definition.item]
+                    sources.append(m.Source(id=key, name=session._text(item.name).text, weight=item.weight_lb,
+                                            status=source.status, carrier=source.carrier))
+            for key, cache in state.caches.items():
+                if cache.revealed and cache.item and session.caches[key].location == state.location and cache_container_open(session.caches[key], state):
+                    reason = ('Finish the pending decision first.' if pending else
+                              'Collect this cache in a quiet location.' if state.mode != 'explore' else
+                              'Light is required to collect this cache.' if not cache_collection_lighted(session.caches[key], state, session.program) else
+                              'Already collected.' if cache.collected else None)
+                    if reason is None:
+                        try:
+                            services._carrier(state, session.program, gear.WEIGHTS[cache.item], None)
+                        except ValueError:
+                            reason = 'A conscious hero with enough carrying capacity is required.'
+                    caches.append(m.Cache(id=key, item=cache.item, name=gear.name(cache.item), collected=cache.collected,
+                        can_collect=reason is None, reason=reason))
+            for key, stock in state.salvage.items():
+                if session.encounters[key].location == state.location:
+                    items = [m.Carried(id=item, name=gear.name(item), qty=qty, weight=gear.WEIGHTS[item])
+                             for item, qty in stock.items() if qty > 0]
+                    if items:
+                        salvage.append(m.SalvageView(encounter=key, items=items))
+        profile = None if (in_regional_arc or in_arc_combat) else session.rest_profile(state)  # BM20: v5 rest conditions apply.
         wait = 0 if state.last_rest_round is None else max(0, state.last_rest_round + 16 * ROUNDS_PER_HOUR - state.elapsed_rounds)
-        rest = m.RestView(available=profile is not None and exploring, short_rest_heroes=state.short_rest_heroes,
+        rest = m.RestView(available=profile is not None and exploring,
+                          short_rest_heroes=[] if (in_regional_arc or in_arc_combat) else state.short_rest_heroes,
                           long_rest_gp=profile.long_rest_gp if profile else None,
                           last_rest_round=state.last_rest_round, wait_rounds=wait)
         if exploring and profile:
@@ -513,7 +529,7 @@ def project(session, *, notice=None, presentation=None):
             if profile.long_rest_gp is not None:  # v2 places may allow no Long Rest.
                 control('rest:long', f'Long Rest — {profile.long_rest_gp} gp', m.Rest(type='rest', kind='long'),
                         common or ('Not enough gold.' if state.party.currency_gp < profile.long_rest_gp else None))
-        if exploring and state.short_rest_heroes:
+        if exploring and not in_regional_arc and state.short_rest_heroes:
             from srd.spells_l4_l6.magic_jar import other_body
             for key in state.short_rest_heroes:
                 unit = units[key]
@@ -544,7 +560,8 @@ def project(session, *, notice=None, presentation=None):
             # BM18 / TKT-62: every legal or refused heal (including paid higher slots) comes from the backend.
             from srd.magic_initiate import free_cast_available
             names = {key: row.name for key, row in state.party.records.items()}
-            heal_rows = healing.rank_options(state, session.locations[state.location].lighting)
+            heal_lighting = 'bright' if in_regional_arc else session.locations[state.location].lighting
+            heal_rows = healing.rank_options(state, heal_lighting)
             counts: dict[tuple[str, str, str], int] = {}
             for healer, ability, target, _slot_level, _reason in heal_rows:
                 key = (healer, ability, target)
@@ -574,7 +591,7 @@ def project(session, *, notice=None, presentation=None):
                     intent = m.Heal(type='heal', hero=healer, ability=ability, target=target)
                 control(cid, label, intent, reason, icon=ability)
             from adventure import district_w4
-            for row in district_w4.options(session, state):
+            for row in district_w4.options(session, state, regional_only=in_regional_arc):
                 control(
                     row['id'],
                     row['label'],
@@ -590,17 +607,18 @@ def project(session, *, notice=None, presentation=None):
                     category=row['category'],
                     confirmation=row['confirmation'],
                 )
-            from adventure import district_temple_supply as temple_supply
-            for row in temple_supply.options(state, session.program):
-                control(
-                    row['id'],
-                    row['label'],
-                    m.TempleSupply(type='temple_supply', item=row['item'], hero=row['hero']),
-                    row['reason'],
-                    icon=row['icon'],
-                    category='temple_supply',
-                )
-        if exploring:
+            if not in_regional_arc:
+                from adventure import district_temple_supply as temple_supply
+                for row in temple_supply.options(state, session.program):
+                    control(
+                        row['id'],
+                        row['label'],
+                        m.TempleSupply(type='temple_supply', item=row['item'], hero=row['hero']),
+                        row['reason'],
+                        icon=row['icon'],
+                        category='temple_supply',
+                    )
+        if exploring and not in_regional_arc:
             measured = any(scene.location == state.location for scene in session.program.measured_scenes)
             for hero, caster in state.party.units.items():
                 for ability in ('fly', 'mass_healing_word'):
@@ -631,7 +649,6 @@ def project(session, *, notice=None, presentation=None):
                     intent=m.QuietCastCancel(type='quiet_cast_cancel', **token),
                     enabled=True, icon=ability.icon))
         runtime = current_runtime()
-        arc_combat = getattr(session, '_arc_combat', None)
         combat = arc_combat.game.to_state() if arc_combat is not None else session.combat_state()
         if combat:
             combat_game = arc_combat.game if arc_combat is not None else game
@@ -679,5 +696,5 @@ def project(session, *, notice=None, presentation=None):
             spell_choices=spell_choice_views(session, state), combat=combat, object_round=object_round,
             quiet_movement=quiet_movement, quiet_cast=quiet_cast,
             regional_arcs=regional_arcs,
-            room_map_available=session.quiet_room_map_available() and not pending,
+            room_map_available=False if (in_regional_arc or in_arc_combat) else (session.quiet_room_map_available() and not pending),
             can_recover=state.mode == 'defeated' and session._work.checkpoint is not None, notice=notice)

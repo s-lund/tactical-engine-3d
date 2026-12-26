@@ -440,7 +440,7 @@ def test_p5_exact_sequence_slice2_to_slice1_to_slice2_restart_and_manual_save_br
     assert v_after_s1_req.regional_arcs.borders.slice == "slice2"
     assert v_after_s1_req.regional_arcs.borders.location_id == "loc.bmb1.blackoak_hall"
     assert v_after_s1_req.regional_arcs.borders.quests["quest.bmb2.sigrun_march"] == "active"
-    assert any("Slice 2" in msg and "Slice 1" in msg for msg in v_after_s1_req.regional_arcs.borders.messages)
+    assert any("Bright Ruins, Brigand March & Jorvik" in msg and "earlier watch" in msg for msg in v_after_s1_req.regional_arcs.borders.messages)
     assert _capture_borders_state(session) == expected
 
     # Reopen Slice 2 & repeat advance_borders_slice2: strictly idempotent!
@@ -537,7 +537,7 @@ def test_p5_deep_slice2_progress_stage_clock_inventory_discoveries_and_rewards_p
     _send_arc(session, "hub", "return_to_castle")
     v_s1 = _send_arc(session, "hub", "enter_borders", {"slice": "slice1"})
     assert v_s1.regional_arcs.borders.slice == "slice2"
-    assert any("Slice 2" in msg for msg in v_s1.regional_arcs.borders.messages)
+    assert any("Bright Ruins, Brigand March & Jorvik" in msg for msg in v_s1.regional_arcs.borders.messages)
     assert _capture_borders_state(session) == expected
 
     _send_arc(session, "hub", "enter_borders", {"slice": "slice2"})
@@ -758,7 +758,7 @@ def test_safe_launcher_options_fresh_vs_slice1_vs_slice2(tmp_path: Path):
     ]
     hub_b_s1 = next(h for h in v_s1_hub.hub_hooks if h.id == "hub:borders:enter")
     assert hub_b_s1.params == {"slice": "slice1"}
-    assert "Resume SLICE1" in hub_b_s1.label
+    assert "Resume — Northern Watch" in hub_b_s1.label
 
     # 3) Progressed Slice 2 (active and when returned to Castle Hub):
     # Slice 1 card is omitted; launcher offers ONLY safe Slice 2 continue/resume!
@@ -783,7 +783,7 @@ def test_safe_launcher_options_fresh_vs_slice1_vs_slice2(tmp_path: Path):
     ]
     hub_b_s2 = next(h for h in v_s2_hub.hub_hooks if h.id == "hub:borders:enter")
     assert hub_b_s2.method == "enter_borders" and hub_b_s2.params == {"slice": "slice2"}
-    assert "Resume SLICE2" in hub_b_s2.label
+    assert "Resume — Brigand March & Jorvik" in hub_b_s2.label
 
     # Clicking the projected hub resume hook re-enters Slice 2 without losing Sigrun dispatch.
     v_resumed = _send_arc(session, hub_b_s2.arc, hub_b_s2.method, hub_b_s2.params)
@@ -822,7 +822,7 @@ def test_http_borders_slice2_switch_reject_destructive_restart_and_manual_save_b
     assert after_s1["regional_arcs"]["borders"]["slice"] == "slice2"
     assert after_s1["regional_arcs"]["borders"]["location_id"] == "loc.bmb1.blackoak_hall"
     assert after_s1["regional_arcs"]["borders"]["quests"]["quest.bmb2.sigrun_march"] == "active"
-    assert any("Slice 2" in msg for msg in after_s1["regional_arcs"]["borders"]["messages"])
+    assert any("Bright Ruins, Brigand March & Jorvik" in msg for msg in after_s1["regional_arcs"]["borders"]["messages"])
 
     rev_before_bad = after_s1["revision"]
     # Destructive reset and unknown slice are rejected with HTTP 400 and leave revision untouched.

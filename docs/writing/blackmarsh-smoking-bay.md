@@ -34,3 +34,4 @@ Catalogs covered:
 - Verified zero trademark terms (`D&D`, `Dungeons & Dragons`, `Wizards of the Coast` outside `NOTICE`).
 - Verified every asset ID matches `campaign_arcs_smoking_bay.py` and both development YAML fixtures.
 - Approved SHA-256 digests computed via `scripts/text_assets.py --inspect` after full read-through.
+- **Revision Pass (26 December 2026 — B3 Cleanup):** Removed `CR 17` from `bmsb2.loc.dragon_turtle_1914` and replaced `at 2410` with `The six submerged pillars` in `bmsb2.dlg.sapphire_counsel`. Same-agent revision and read-aloud continuity check disclosed; digests refreshed via `scripts/text_assets.py --inspect blackmarsh_smoking_bay_slice2`.

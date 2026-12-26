@@ -59,6 +59,8 @@ from adventure.raven_operations import (
     RavenHeroState,
     RavenSlice1State,
     RavenSlice2State,
+    _hero_has_fire_capability,
+    _wessex_price_gp,
 )
 from srd.creatures_raven import (
     ORC_BERSERKER,
@@ -129,32 +131,32 @@ RAVEN_SCENES: dict[str, str] = {
 }
 
 RAVEN_PORTRAITS: dict[str, tuple[str, str, str]] = {
-    "bedewald": ("Bedewald the Atheling", "1602 Wessex Keep Marshal", "/assets/sprites/portraits/bedewald_atheling/bedewald_atheling_portrait.png"),
-    "rinisar": ("Rinisar Anothil", "1905 Raven Hydra-Driver (CR 4)", "/assets/sprites/portraits/rinisar_anothil/rinisar_anothil_portrait.png"),
-    "hydra": ("Five-Headed Marsh Hydra", "1701 Tide-Cave Threat (CR 8)", "/assets/sprites/portraits/hydra/hydra_portrait.png"),
-    "bateater_elder": ("Elder Grak", "1911 Bateater Hold Chieftain", "/assets/sprites/portraits/bateater_elder/bateater_elder_portrait.png"),
-    "kinkaris": ("Commander Kinkaris", "2109 Tribute Warlord (CR 6)", "/assets/sprites/portraits/kinkaris/kinkaris_portrait.png"),
-    "suduk": ("King Suduk", "2207 Bloodcrusher Orc King (CR 7)", "/assets/sprites/portraits/king_suduk/king_suduk_portrait.png"),
-    "gmung": ("Shaman G'mung", "2207 Bloodcrusher Seer (CR 6)", "/assets/sprites/portraits/shaman_gmung/shaman_gmung_portrait.png"),
-    "tarn": ("Tarn", "1807 Stockade Foundry Smith", "/assets/sprites/portraits/tarn/tarn_portrait.png"),
-    "elana": ("Autarch Elana", "1807 Raven Sanctuary Autarch (CR 9)", "/assets/sprites/portraits/autarch_elana/autarch_elana_portrait.png"),
+    "bedewald": ("Bedewald the Atheling", "Wessex Keep Marshal", "/assets/sprites/portraits/bedewald_atheling/bedewald_atheling_portrait.png"),
+    "rinisar": ("Rinisar Anothil", "Raven Camp Commander", "/assets/sprites/portraits/rinisar_anothil/rinisar_anothil_portrait.png"),
+    "hydra": ("Five-Headed Marsh Hydra", "Coastal Tide-Cave Monster", "/assets/sprites/portraits/hydra/hydra_portrait.png"),
+    "bateater_elder": ("Elder Grak", "Bateater Hold Chieftain", "/assets/sprites/portraits/bateater_elder/bateater_elder_portrait.png"),
+    "kinkaris": ("Commander Kinkaris", "Tribute Hall Warlord", "/assets/sprites/portraits/kinkaris/kinkaris_portrait.png"),
+    "suduk": ("King Suduk", "Bloodcrusher Orc King", "/assets/sprites/portraits/king_suduk/king_suduk_portrait.png"),
+    "gmung": ("Shaman G'mung", "Bloodcrusher Seer", "/assets/sprites/portraits/shaman_gmung/shaman_gmung_portrait.png"),
+    "tarn": ("Tarn", "Stockade Foundry Smith", "/assets/sprites/portraits/tarn/tarn_portrait.png"),
+    "elana": ("Autarch Elana", "Raven Sanctuary Autarch", "/assets/sprites/portraits/autarch_elana/autarch_elana_portrait.png"),
 }
 
 RAVEN_LOCATION_NAMES: dict[str, str] = {
-    "loc.bm.harbor": "Castle Blackmarsh Harbor (0913)",
-    "loc.bmr.wessex_keep": "1602 — Bedewald's Wessex Keep",
-    "loc.bmr.rinisar_ridge": "1905 — Fen-Edge Watch Ridge",
-    "loc.bmr.rinisar_camp": "1905 — Rinisar's Raven Camp",
-    "loc.bmr.hydra_approach": "1701 — Stony Shelf Overlook",
-    "loc.bmr.hydra_cave": "1701 — Flooded Hydra Tide-Cave",
-    "loc.bmr.bateater_hollow": "1911 — Bateater Hollow",
-    "loc.bmr.tribute_gate": "2109 — Tribute Place Outer Gate",
-    "loc.bmr.tribute_hall": "2109 — Kinkaris's Tribute Hall",
-    "loc.bmr.bloodcrusher_ledge": "2207 — Bloodcrusher Crag-Ledge",
-    "loc.bmr.taldane_ridge": "2306 — Taldane Frontier Ridge",
-    "loc.bmr.raven_ravines": "1807 — Raven Ravine Approach",
-    "loc.bmr.raven_stockade": "1807 — Brotherhood Perimeter Stockade",
-    "loc.bmr.elana_sanctum": "1807 — Autarch Elana's Inner Sanctum",
+    "loc.bm.harbor": "Castle Blackmarsh Harbor",
+    "loc.bmr.wessex_keep": "Bedewald's Wessex Keep",
+    "loc.bmr.rinisar_ridge": "Fen-Edge Watch Ridge",
+    "loc.bmr.rinisar_camp": "Rinisar's Raven Camp",
+    "loc.bmr.hydra_approach": "Stony Shelf Overlook",
+    "loc.bmr.hydra_cave": "Flooded Hydra Tide-Cave",
+    "loc.bmr.bateater_hollow": "Bateater Hollow",
+    "loc.bmr.tribute_gate": "Tribute Place Outer Gate",
+    "loc.bmr.tribute_hall": "Kinkaris's Tribute Hall",
+    "loc.bmr.bloodcrusher_ledge": "Bloodcrusher Crag-Ledge",
+    "loc.bmr.taldane_ridge": "Taldane Frontier Ridge",
+    "loc.bmr.raven_ravines": "Raven Ravine Approach",
+    "loc.bmr.raven_stockade": "Brotherhood Perimeter Stockade",
+    "loc.bmr.elana_sanctum": "Autarch Elana's Inner Sanctum",
 }
 
 _FIRE_ABILITY_IDS: frozenset[str] = frozenset({
@@ -671,10 +673,10 @@ def _build_raven_view_dict(
         reason = None
         if gkind == "quest_active" and gkey == "s1" and rs.quest_hydra_crisis in {"unavailable", "offered"}:
             enabled = False
-            reason = "Accept Bedewald's Slice 1 Wessex Charter first."
+            reason = "Accept Bedewald's Wessex Hydra Charter first."
         elif gkind == "quest_active" and gkey == "s2" and (not is_s2 or rs.quest_raven_resistance in {"unavailable", "offered"}):
             enabled = False
-            reason = "Accept Bedewald's Slice 2 Raven Resistance Commission first."
+            reason = "Accept Bedewald's Eastern Resistance Commission first."
         elif rs.gold_gp < gp_cost:
             enabled = False
             reason = f"Requires {gp_cost} gp."
@@ -731,48 +733,57 @@ def _build_raven_view_dict(
 
     if loc_id == "loc.bmr.wessex_keep":
         if rs.quest_hydra_crisis == "unavailable":
-            actions.append(_action_dict(id="rv:s1_offer", label="Brief with Bedewald on the Hydra Crisis (1602)", arc="raven", method="offer_slice1_commission", variant="primary"))
+            actions.append(_action_dict(id="rv:s1_offer", label="Brief with Bedewald on the Hydra Crisis", arc="raven", method="offer_slice1_commission", variant="primary"))
         elif rs.quest_hydra_crisis == "offered":
-            actions.append(_action_dict(id="rv:s1_accept", label="Accept Wessex Hydra-Drive Charter (Rumor 12 & 1905/1701)", arc="raven", method="accept_slice1_commission", variant="primary"))
+            actions.append(_action_dict(id="rv:s1_accept", label="Accept Wessex Hydra-Drive Charter", arc="raven", method="accept_slice1_commission", variant="primary"))
         if "item.bmr.rinisar_dispatch" in rs.documents_collected and "item.bmr.rinisar_dispatch" not in rs.documents_delivered:
             actions.append(_action_dict(id="rv:deliver_rinisar", label="Deliver Rinisar's Field Orders (+1,700 XP, +100 gp)", arc="raven", method="deliver_document", params={"item_id": "item.bmr.rinisar_dispatch"}, variant="primary"))
-        if rs.quest_hydra_crisis == "active":
+        if rs.quest_hydra_crisis in {"active", "partial"}:
             if "encounter.bmr.rinisar_camp" in rs.resolved_encounters and "encounter.bmr.hydra_cave" in rs.resolved_encounters:
-                actions.append(_action_dict(id="rv:s1_settle_full", label="Settle Full Slice 1 Hydra Charter (+8,000 XP, +450 gp)", arc="raven", method="settle_slice1_commission", params={"mode": "full"}, variant="primary"))
-            elif "encounter.bmr.rinisar_camp" in rs.resolved_encounters or "encounter.bmr.hydra_cave" in rs.resolved_encounters:
+                actions.append(_action_dict(id="rv:s1_settle_full", label="Settle Wessex Hydra Charter (+8,000 XP, +450 gp)", arc="raven", method="settle_slice1_commission", params={"mode": "full"}, variant="primary"))
+            elif rs.quest_hydra_crisis == "active" and ("encounter.bmr.rinisar_camp" in rs.resolved_encounters or "encounter.bmr.hydra_cave" in rs.resolved_encounters):
                 actions.append(_action_dict(id="rv:s1_settle_partial", label="File Partial Hydra Charter Report (+3,500 XP, +200 gp)", arc="raven", method="settle_slice1_commission", params={"mode": "partial"}))
 
         if is_s2:
             if rs.quest_raven_resistance == "unavailable":
-                actions.append(_action_dict(id="rv:s2_offer", label="Plan Eastern Resistance with Bedewald (1911 / 2109 / 2207 / 1807)", arc="raven", method="offer_slice2_commission", variant="primary"))
+                actions.append(_action_dict(id="rv:s2_offer", label="Plan Eastern Resistance with Bedewald", arc="raven", method="offer_slice2_commission", variant="primary"))
             elif rs.quest_raven_resistance == "offered":
-                actions.append(_action_dict(id="rv:s2_accept", label="Accept Slice 2 Resistance Commission", arc="raven", method="accept_slice2_commission", variant="primary"))
+                actions.append(_action_dict(id="rv:s2_accept", label="Accept Eastern Resistance Commission", arc="raven", method="accept_slice2_commission", variant="primary"))
             if "item.bmr.scytheback_cipher" in rs.documents_collected and "item.bmr.scytheback_cipher" not in rs.documents_delivered:
                 actions.append(_action_dict(id="rv:deliver_scytheback", label="Deliver Scytheback Pact Cipher (+1,800 XP, +200 gp)", arc="raven", method="deliver_document", params={"item_id": "item.bmr.scytheback_cipher"}, variant="primary"))
-            if rs.quest_raven_resistance == "active":
+            if rs.quest_raven_resistance in {"active", "partial"}:
                 if "encounter.bmr.elana_sanctum" in rs.resolved_encounters:
-                    actions.append(_action_dict(id="rv:s2_settle_full", label="Settle Full 1807 Raven Resistance Charter (+3,000 XP, +650 gp)", arc="raven", method="settle_slice2_commission", params={"mode": "full"}, variant="primary"))
-                elif rs.fact_kinkaris_neutralized or rs.fact_bateaters_halted:
+                    actions.append(_action_dict(id="rv:s2_settle_full", label="Settle Raven Resistance Charter (+3,000 XP, +650 gp)", arc="raven", method="settle_slice2_commission", params={"mode": "full"}, variant="primary"))
+                elif rs.quest_raven_resistance == "active" and rs.active_hq_levers() >= 1:
                     actions.append(_action_dict(id="rv:s2_settle_partial", label="File Partial Eastern Tribute Report (+1,500 XP, +250 gp)", arc="raven", method="settle_slice2_commission", params={"mode": "partial"}))
         elif rs.quest_hydra_crisis in {"partial", "full"}:
-            actions.append(_action_dict(id="rv:enter_s2", label="Advance to Slice 2: Orc Tribute & 1807 Raven Sanctuary (L8–10)", arc="hub", method="advance_raven_slice2", variant="primary"))
+            actions.append(_action_dict(id="rv:enter_s2", label="March East: Orc Tribute & Raven Sanctuary (Levels 8–10)", arc="hub", method="advance_raven_slice2", variant="primary"))
 
         for item_id, spec in WESSEX_SHOP_CATALOG.items():
             stock = rs.shop_stock.get(item_id, 0)
             if stock <= 0:
                 continue
-            price = int(spec["base_price_gp"])
+            price = _wessex_price_gp(rs, int(spec["base_price_gp"]))
+            grant_item = str(spec["grant_item"])
+            grant_qty = int(spec["grant_qty"])
+            carrier = next((h for h in living if h.can_carry_added(grant_item, grant_qty)), None)
+            can_buy = rs.gold_gp >= price and carrier is not None
+            buy_reason = (
+                f"Requires {price} gp."
+                if rs.gold_gp < price
+                else ("Party carrying capacity is full." if carrier is None else None)
+            )
             label_name = item_id.replace("_", " ").title()
             actions.append(
                 _action_dict(
                     id=f"rv:shop:{item_id}",
                     label=f"Buy {label_name} — {price} gp ({stock} left)",
-                    detail="SRD 5.2 exact Fire & healing stores wired directly into 3D combat.",
+                    detail="Fire gear and healing stores stocked for battle against the hydra.",
                     arc="raven",
                     method="buy_wessex_supply",
-                    params={"item_id": item_id, "hero_id": lead_hero},
-                    enabled=rs.gold_gp >= price,
-                    reason=f"Requires {price} gp." if rs.gold_gp < price else None,
+                    params={"item_id": item_id, "hero_id": carrier.id if carrier else lead_hero},
+                    enabled=can_buy,
+                    reason=buy_reason,
                     category="shop",
                 )
             )
@@ -780,32 +791,47 @@ def _build_raven_view_dict(
     if loc_id == "loc.bmr.rinisar_ridge" and "obs.loc.bmr.rinisar_ridge" not in rs.observations:
         actions.append(_action_dict(id="rv:obs_1905", label="Scout Rinisar's Perimeter Ridge (+900 XP)", arc="raven", method="observe_site", variant="primary"))
     if loc_id == "loc.bmr.rinisar_camp" and "encounter.bmr.rinisar_camp" not in rs.resolved_encounters:
-        if not rs.fact_rinisar_split and "sabotage_1905" not in rs.failed_cooldowns:
-            has_oil = any(h.inventory.get("oil_flask", 0) > 0 for h in living)
-            sab_method = "oil_fire" if has_oil else "stealth"
+        ready_heroes = [h for h in living if f"sabotage_1905:{h.id}" not in rs.failed_cooldowns]
+        oil_hero = next((h for h in ready_heroes if h.inventory.get("oil_flask", 0) > 0), None)
+        if oil_hero is not None:
+            sab_hero = oil_hero.id
+            sab_method = "oil_fire"
+            sab_enabled = True
+            sab_reason = None
+        else:
+            stealth_hero = next((h for h in ready_heroes if h.id == rogue_hero), None) or (ready_heroes[0] if ready_heroes else None)
+            sab_hero = stealth_hero.id if stealth_hero is not None else rogue_hero
+            sab_method = "stealth"
+            sab_enabled = stealth_hero is not None
+            sab_reason = None if sab_enabled else "Take a short rest before retrying sabotage."
+        if not rs.fact_rinisar_split:
             actions.append(
                 _action_dict(
                     id="rv:sabotage_split",
-                    label=f"Sabotage 1905 Camp ({'Torch & Oil Fire' if has_oil else 'Stealth Infiltration'} -> Split Force)",
+                    label=f"Sabotage Rinisar's Camp ({'Torch & Oil Fire' if sab_method == 'oil_fire' else 'Stealth Infiltration'} — Split Force)",
                     arc="raven",
                     method="sabotage_1905_camp",
-                    params={"hero_id": rogue_hero, "method": sab_method, "mode": "split_only"},
+                    params={"hero_id": sab_hero, "method": sab_method, "mode": "split_only"},
+                    enabled=sab_enabled,
+                    reason=sab_reason,
                     variant="primary",
-                )
-            )
-            actions.append(
-                _action_dict(
-                    id="rv:sabotage_rout",
-                    label="Full Sabotage Rout: Stampede Raven Camp (No-Kill Rout)",
-                    arc="raven",
-                    method="sabotage_1905_camp",
-                    params={"hero_id": rogue_hero, "method": sab_method, "mode": "full_rout"},
                 )
             )
         actions.append(
             _action_dict(
+                id="rv:sabotage_rout",
+                label="Full Sabotage Rout: Stampede the Raven Camp",
+                arc="raven",
+                method="sabotage_1905_camp",
+                params={"hero_id": sab_hero, "method": sab_method, "mode": "full_rout"},
+                enabled=sab_enabled,
+                reason=sab_reason,
+            )
+        )
+        actions.append(
+            _action_dict(
                 id="rv:combat_1905",
-                label="Engage Rinisar Anothil's Camp (Live 3D Battle)",
+                label="Engage Rinisar Anothil's Camp",
                 arc="raven",
                 method="start_tactical_combat",
                 params={"encounter_id": "encounter.bmr.rinisar_camp"},
@@ -822,8 +848,8 @@ def _build_raven_view_dict(
         actions.append(
             _action_dict(
                 id="rv:combat_hydra",
-                label="Confront the Five-Headed Marsh Hydra (Live 3D Battle · CR 8)",
-                detail="Exact unmodified SRD 5.2 Hydra (184 HP, 25+ dmg head sever, Fire regrowth suppression). Withdraw available.",
+                label="Confront the Five-Headed Marsh Hydra",
+                detail="Severed heads regrow two for one unless seared with Fire damage. Tactical withdrawal remains open.",
                 arc="raven",
                 method="start_tactical_combat",
                 params={"encounter_id": "encounter.bmr.hydra_cave"},
@@ -832,13 +858,16 @@ def _build_raven_view_dict(
             )
         )
         if rs.fact_hydra_drive_broken:
+            fire_hero = next((h for h in living if _hero_has_fire_capability(h)), None)
             actions.append(
                 _action_dict(
                     id="rv:seal_hydra",
-                    label="Ignite & Seal Hydra Tide-Cave With Oil & Fire (After 1905 Drive Broken)",
+                    label="Ignite & Seal the Hydra Tide-Cave with Oil & Fire",
                     arc="raven",
                     method="resolve_1701_hydra",
-                    params={"method": "fire_seal", "hero_id": lead_hero},
+                    params={"method": "fire_seal", "hero_id": fire_hero.id if fire_hero else lead_hero},
+                    enabled=fire_hero is not None,
+                    reason=None if fire_hero is not None else "Requires fire magic, oil, alchemist's fire, or a torch.",
                     variant="primary",
                 )
             )
@@ -875,20 +904,46 @@ def _build_raven_view_dict(
     if is_s2:
         if loc_id == "loc.bmr.bateater_hollow" and "encounter.bmr.bateaters" not in rs.resolved_encounters:
             actions.append(_action_dict(id="rv:parley_1911", label="Parley with Bateater Elders (Persuasion / Intimidation DC 14)", arc="raven", method="resolve_1911_bateaters", params={"method": "parley", "hero_id": face_hero}, variant="primary"))
-            actions.append(_action_dict(id="rv:combat_1911", label="Fight Bounded Bateater Vanguard (Live 3D · 7 Warriors)", arc="raven", method="start_tactical_combat", params={"encounter_id": "encounter.bmr.bateaters"}, category="combat", variant="combat"))
+            actions.append(_action_dict(id="rv:combat_1911", label="Fight the Bateater Vanguard (7 Warriors)", arc="raven", method="start_tactical_combat", params={"encounter_id": "encounter.bmr.bateaters"}, category="combat", variant="combat"))
         if loc_id == "loc.bmr.tribute_hall":
             if "item.bmr.kinkaris_double_ledger" not in rs.documents_collected:
+                ledger_carrier = next(
+                    (h for h in living if h.id == (lead_hero if rs.fact_kinkaris_neutralized else rogue_hero) and h.can_carry_added("item.bmr.kinkaris_double_ledger", 1)),
+                    None,
+                ) or next((h for h in living if h.can_carry_added("item.bmr.kinkaris_double_ledger", 1)), None)
                 if rs.fact_kinkaris_neutralized:
-                    actions.append(_action_dict(id="rv:claim_ledger", label="Claim Kinkaris's Double-Ledger from Vault", arc="raven", method="acquire_kinkaris_ledger", params={"hero_id": lead_hero, "method": "claim_cleared"}, variant="primary"))
-                elif "steal_ledger" not in rs.failed_cooldowns:
-                    actions.append(_action_dict(id="rv:steal_ledger", label="Lift Kinkaris's Secret Double-Ledger (Stealth / Sleight DC 14)", arc="raven", method="acquire_kinkaris_ledger", params={"hero_id": rogue_hero, "method": "steal"}, variant="primary"))
+                    actions.append(
+                        _action_dict(
+                            id="rv:claim_ledger",
+                            label="Claim Kinkaris's Double-Ledger from Vault",
+                            arc="raven",
+                            method="acquire_kinkaris_ledger",
+                            params={"hero_id": ledger_carrier.id if ledger_carrier else lead_hero, "method": "claim_cleared"},
+                            enabled=ledger_carrier is not None,
+                            reason="Party carrying capacity is full." if ledger_carrier is None else None,
+                            variant="primary",
+                        )
+                    )
+                else:
+                    actions.append(
+                        _action_dict(
+                            id="rv:steal_ledger",
+                            label="Lift Kinkaris's Secret Double-Ledger (Stealth / Sleight DC 14)",
+                            arc="raven",
+                            method="acquire_kinkaris_ledger",
+                            params={"hero_id": ledger_carrier.id if ledger_carrier else rogue_hero, "method": "steal"},
+                            enabled=ledger_carrier is not None,
+                            reason="Party carrying capacity is full." if ledger_carrier is None else None,
+                            variant="primary",
+                        )
+                    )
             if "encounter.bmr.tribute_place" not in rs.resolved_encounters:
                 if rs.fact_kinkaris_skimming_known:
-                    actions.append(_action_dict(id="rv:blackmail_kinkaris", label="Expose Double-Ledger & Force Kinkaris Flight (No-Kill Rout)", arc="raven", method="resolve_2109_tribute_place", params={"method": "blackmail_rout"}, variant="primary"))
+                    actions.append(_action_dict(id="rv:blackmail_kinkaris", label="Expose Double-Ledger & Force Kinkaris to Flee", arc="raven", method="resolve_2109_tribute_place", params={"method": "blackmail_rout"}, variant="primary"))
                 actions.append(
                     _action_dict(
                         id="rv:combat_2109",
-                        label=f"Confront Kinkaris (Live 3D · CR 6 {'Leveraged Guard-Split' if rs.fact_kinkaris_skimming_known else 'Direct Garrison'})",
+                        label=f"Confront Kinkaris ({'Divided Guard' if rs.fact_kinkaris_skimming_known else 'Full Garrison'})",
                         arc="raven",
                         method="start_tactical_combat",
                         params={"encounter_id": "encounter.bmr.tribute_place"},
@@ -913,7 +968,7 @@ def _build_raven_view_dict(
             actions.append(
                 _action_dict(
                     id="rv:combat_2207",
-                    label="Challenge King Suduk & Shaman G'mung Honor Guard (Live 3D)",
+                    label="Challenge King Suduk & Shaman G'mung's Honor Guard",
                     arc="raven",
                     method="start_tactical_combat",
                     params={"encounter_id": "encounter.bmr.bloodcrushers"},
@@ -922,12 +977,23 @@ def _build_raven_view_dict(
                 )
             )
         if loc_id == "loc.bmr.taldane_ridge" and not rs.fact_taldane_observed:
-            actions.append(_action_dict(id="rv:obs_2306", label="Scout 2306 Ridge & Trace Scytheback Ash-Scars", arc="raven", method="observe_site", variant="primary"))
+            actions.append(_action_dict(id="rv:obs_2306", label="Scout Taldane Ridge & Trace Scytheback Ash-Scars", arc="raven", method="observe_site", variant="primary"))
+        if loc_id == "loc.bmr.raven_ravines" and not rs.fact_raven_council_split:
+            actions.append(
+                _action_dict(
+                    id="rv:split_council",
+                    label="Sow Mutiny Between Elana's Captains (Deception / Persuasion)",
+                    arc="raven",
+                    method="split_raven_commanders",
+                    params={"hero_id": face_hero},
+                    variant="primary",
+                )
+            )
         if loc_id == "loc.bmr.raven_stockade":
             step_specs = (
-                ("smuggle_iron", "Lever 2a: Smuggle Cold Iron & Crowbars to Work-Gangs", rogue_hero),
-                ("cut_overseer_chains", "Lever 2b: Break Overseer Shackles (Athletics)", ath_hero),
-                ("rig_watch_bell", "Lever 2c: Signal Mass Escape Watch-Bell", rogue_hero),
+                ("smuggle_iron", "Smuggle Cold Iron & Crowbars to Work-Gangs", rogue_hero),
+                ("cut_overseer_chains", "Break Overseer Shackles (Athletics)", ath_hero),
+                ("rig_watch_bell", "Signal Mass Escape on the Watch-Bell", rogue_hero),
             )
             for sid, slabel, hid in step_specs:
                 if sid not in rs.completed_revolt_steps:
@@ -941,24 +1007,13 @@ def _build_raven_view_dict(
                             variant="primary",
                         )
                     )
-            if not rs.fact_raven_council_split:
-                actions.append(
-                    _action_dict(
-                        id="rv:split_council",
-                        label="Lever 3: Sow Mutiny Between Elana's Captains (Deception / Persuasion)",
-                        arc="raven",
-                        method="split_raven_commanders",
-                        params={"hero_id": face_hero},
-                        variant="primary",
-                    )
-                )
         if loc_id == "loc.bmr.elana_sanctum":
             if "encounter.bmr.elana_sanctum" not in rs.resolved_encounters:
                 levers = rs.active_hq_levers()
                 actions.append(
                     _action_dict(
                         id="rv:combat_1807",
-                        label=f"Confront Autarch Elana (Live 3D · CR 9 · {levers}/3 HQ Levers Active)",
+                        label=f"Confront Autarch Elana ({levers}/3 Disruptions Active)",
                         arc="raven",
                         method="start_tactical_combat",
                         params={"encounter_id": "encounter.bmr.elana_sanctum"},
@@ -974,7 +1029,7 @@ def _build_raven_view_dict(
                         method="resolve_1807_elana",
                         params={"method": "forced_truce"},
                         enabled=levers >= 2,
-                        reason=None if levers >= 2 else "Activate at least 2 of 3 HQ levers (Tribute / Slave Revolt / Council Split).",
+                        reason=None if levers >= 2 else "Secure at least 2 of 3 advantages first (Orc Tribute, Captive Revolt, or Council Split).",
                         variant="primary",
                     )
                 )
@@ -982,7 +1037,7 @@ def _build_raven_view_dict(
                 actions.append(
                     _action_dict(
                         id="rv:doc_scytheback",
-                        label="Recover Elana's 2105 Scytheback Cipher",
+                        label="Recover Elana's Scytheback Cipher",
                         arc="raven",
                         method="collect_document",
                         params={"item_id": "item.bmr.scytheback_cipher", "hero_id": lead_hero},
@@ -1026,7 +1081,7 @@ def _build_raven_view_dict(
     clocks = [
         {
             "clock_id": "clock.bmr.hydra_drive",
-            "label": "1905 Hydra-Drive Window",
+            "label": "Rinisar's Hydra Drive",
             "status": c_row.status if c_row else rs.hydra_drive_clock_status,
             "elapsed_rounds": rs.hydra_drive_elapsed_rounds,
             "deadline_rounds": HYDRA_DRIVE_DEADLINE_ROUNDS,
@@ -1477,7 +1532,7 @@ class RavenArcAdapter:
                 id="blackmarsh_raven_slice1",
                 arc="raven",
                 slice="slice1",
-                title="Raven Pressure & Resistance — Slice 1 (1602 / 1905 / 1701)",
+                title="Raven Pressure & Resistance — Wessex Keep & the Marsh Hydra",
                 subtitle="Bedewald's Wessex Keep, Rinisar's Camp & Five-Headed Marsh Hydra",
                 level_band=[6, 8],
                 map_url=RAVEN_MAP_URL,
@@ -1493,7 +1548,7 @@ class RavenArcAdapter:
                 id="blackmarsh_raven_slice2",
                 arc="raven",
                 slice="slice2",
-                title="Raven Pressure & Resistance — Slice 2 (1911 / 2109 / 2207 / 1807)",
+                title="Raven Pressure & Resistance — Orc Tribute & Raven Sanctuary",
                 subtitle="Bateater & Bloodcrusher Orcs, Tribute Place & Autarch Elana's Sanctuary",
                 level_band=[8, 10],
                 map_url=RAVEN_HQ_MAP_URL,
@@ -1510,16 +1565,18 @@ class RavenArcAdapter:
         hub_hooks: list[ArcProjectedAction] = []
         if request.campaign_mode == "explore" and request.active_arc == "none" and request.at_castle_hub:
             r_slice: ArcSlice = snapshot.slice if snapshot.slice in VALID_RAVEN_SLICES else "slice1"
+            resume_part = "Wessex & Hydra" if r_slice == "slice1" else "Raven Sanctuary"
             hub_hooks.append(
                 ArcProjectedAction(
                     id="hub:raven:enter",
                     label=(
-                        f"Raven Pressure & Resistance ("
-                        f"{'Resume ' + r_slice.upper() if snapshot.snapshot_json else 'Optional L6–10 Eastern Arc'})"
+                        f"Raven Pressure & Resistance (Resume — {resume_part})"
+                        if snapshot.snapshot_json
+                        else "Raven Pressure & Resistance (Levels 6–10)"
                     ),
                     detail=(
-                        "1602 Wessex Keep, 1905 Rinisar's Camp, 1701 Marsh Hydra (CR 8), "
-                        "1911/2109/2207 Orc Tribute & 1807 Autarch Elana."
+                        "Wessex Keep, Rinisar's Camp, the Marsh Hydra, "
+                        "Bateater & Bloodcrusher Orcs, Tribute Place & Autarch Elana's Sanctuary."
                     ),
                     arc="hub",
                     method="enter_raven",
@@ -1600,7 +1657,7 @@ class RavenArcAdapter:
                     method="start_tactical_combat",
                 )
             b_blocks = (ORC_BRUISER, ORC_GUARD_VETERAN, ORC_BERSERKER, ORC_BERSERKER, ORC_RAIDER, ORC_RAIDER, ORC_RAIDER)
-            title = "1911 Bateater Border Skirmish (Bounded Vanguard)"
+            title = "Bateater Border Skirmish"
             specs = [
                 ArcCombatantSpec(actor_id=f"bmr1911_{b.id}_{i + 1}", name=f"{b.srd_ref} {i + 1}", creature_ref=b.id)
                 for i, b in enumerate(b_blocks)

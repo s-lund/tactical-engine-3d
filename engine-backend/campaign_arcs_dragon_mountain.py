@@ -109,12 +109,12 @@ DRAGON_MOUNTAIN_SCENES: dict[str, str] = {
 }
 
 DRAGON_MOUNTAIN_LOCATION_TITLES: dict[str, str] = {
-    "loc.bmdm.ethanfeld_1506": "1506 — Ethanfeld Dragonbone Trailhead",
-    "loc.bmdm.ruined_settlement_1902": "1902 — Scytheback's Ruined Settlement & Silver Mines",
-    "loc.bmdm.scytheback_caverns_2105": "2105 — Dragonbone Caverns (Scytheback, Dakack & Brood)",
-    "loc.bmdm.naomis_island_1307": "1307 — Naomi's Island (Unspoiled Forest Sanctuary)",
-    "loc.bmdm.mountain_slopes_1309": "1309 — The Mountain That Fell (Cliff Perimeter & Slopes)",
-    "loc.bmdm.wizards_isle_1309": "1309 — Wizard's Southwest Isle & Brass Observatory",
+    "loc.bmdm.ethanfeld_1506": "Ethanfeld Dragonbone Trailhead",
+    "loc.bmdm.ruined_settlement_1902": "Scytheback's Ruined Settlement & Silver Mines",
+    "loc.bmdm.scytheback_caverns_2105": "Dragonbone Caverns",
+    "loc.bmdm.naomis_island_1307": "Naomi's Island (Unspoiled Forest Sanctuary)",
+    "loc.bmdm.mountain_slopes_1309": "The Mountain That Fell (Cliff Perimeter & Slopes)",
+    "loc.bmdm.wizards_isle_1309": "Wizard's Southwest Isle & Brass Observatory",
 }
 
 DRAGON_MOUNTAIN_LOCATION_TEXT: dict[str, tuple[str, str]] = {
@@ -129,59 +129,59 @@ DRAGON_MOUNTAIN_LOCATION_TEXT: dict[str, tuple[str, str]] = {
 DRAGON_MOUNTAIN_PORTRAITS: dict[str, tuple[str, str, str]] = {
     "ingwold": (
         "Lord Ingwold",
-        "1506 Dragonbane Company Commander (Ftr6)",
+        "Dragonbane Company Commander",
         "/assets/sprites/portraits/lord_ingwold/lord_ingwold_portrait.png",
     ),
     "wyvern": (
         "Dragonbone Wyvern",
-        "1902 / 1309 Crags (CR 6 · Poison Sting)",
+        "Mountain Crag Predator",
         "/assets/sprites/portraits/wyvern/wyvern_portrait.png",
     ),
     "manticore": (
         "Ridge Manticore",
-        "1902 / 1309 Slopes (CR 3 · Tail Spikes)",
+        "Highland Slope Hunter",
         "/assets/sprites/portraits/manticore/manticore_portrait.png",
     ),
     "red_dragon": (
         "Scytheback's Brood",
-        "2105 Dragonbone Caverns (CR 10 / 17 / 24)",
+        "Dragonbone Caverns",
         "/assets/sprites/portraits/red_dragon/red_dragon_portrait.png",
     ),
     "naomi": (
         "Sorceress Naomi",
-        "1307 Unspoiled Island (Mu9 · CR 8)",
+        "Keeper of Naomi's Island",
         "/assets/sprites/portraits/naomi/naomi_portrait.png",
     ),
     "dryad": (
         "Grove Dryad",
-        "1307 Naomi's Sanctuary (CR 1 · Charm Monster)",
+        "Guardian of Naomi's Woods",
         "/assets/sprites/portraits/dryad/dryad_portrait.png",
     ),
     "chimera": (
         "Mountain Chimera",
-        "1309 Viz-Ledge Slope (CR 6 · Fire Breath)",
+        "Viz-Ledge Slope Predator",
         "/assets/sprites/portraits/chimera/chimera_portrait.png",
     ),
     "gargoyle": (
         "Basalt Gargoyle",
-        "1309 Cliff Perimeter (CR 2 · Flyby)",
+        "Cliff Perimeter Sentinel",
         "/assets/sprites/portraits/gargoyle/gargoyle_portrait.png",
     ),
     "wizard_of_the_isle": (
         "Wizard of the Isle",
-        "1309 Southwest Isle (Archmage · CR 12)",
+        "Archmage of the Brass Observatory",
         "/assets/sprites/portraits/wizard_of_the_isle/wizard_of_the_isle_portrait.png",
     ),
     "cee_three": (
         "Cee-Three",
-        "1309 Golden Mechanical Servant (Shield Guardian · CR 7)",
+        "Golden Mechanical Guardian",
         "/assets/sprites/portraits/cee_three/cee_three_portrait.png",
     ),
 }
 
 ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
     "encounter.bmdm.1902_silver_mines": {
-        "title": "1902 — Wyvern & Manticore Over the Silver Mines",
+        "title": "Wyvern & Manticore Over the Silver Mines",
         "location": "loc.bmdm.ruined_settlement_1902",
         "in_lair": False,
         "enemies": [
@@ -190,7 +190,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmdm.2105_young_red_dragon": {
-        "title": "2105 — Scytheback's Sub-Adult Young Red Dragon (CR 10)",
+        "title": "Scytheback's Sub-Adult Young Red Dragon",
         "location": "loc.bmdm.scytheback_caverns_2105",
         "in_lair": False,
         "enemies": [
@@ -198,7 +198,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmdm.2105_dakack_lethal": {
-        "title": "2105 — Adult Red Dragon Dakack in Lair (CR 17 · EXTREME LETHALITY)",
+        "title": "Adult Red Dragon Dakack in Lair",
         "location": "loc.bmdm.scytheback_caverns_2105",
         "in_lair": True,
         "enemies": [
@@ -206,7 +206,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmdm.2105_scytheback_lethal": {
-        "title": "2105 — Ancient Red Dragon Scytheback in Lair (CR 24 · LETHAL)",
+        "title": "Ancient Red Dragon Scytheback in Lair",
         "location": "loc.bmdm.scytheback_caverns_2105",
         "in_lair": True,
         "enemies": [
@@ -214,7 +214,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmdm.1307_naomi_glade": {
-        "title": "1307 — Sorceress Naomi & Her Dryad Sanctuary",
+        "title": "Sorceress Naomi & Her Dryad Sanctuary",
         "location": "loc.bmdm.naomis_island_1307",
         "in_lair": False,
         "enemies": [
@@ -225,7 +225,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmdm.1309_slopes_flyers": {
-        "title": "1309 — Chimera & Gargoyles Over the Viz Ledge",
+        "title": "Chimera & Gargoyles Over the Viz Ledge",
         "location": "loc.bmdm.mountain_slopes_1309",
         "in_lair": False,
         "enemies": [
@@ -235,7 +235,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmdm.1309_wizard_defiance_lethal": {
-        "title": "1309 — Wizard of the Isle & Cee-Three (CR 12 + CR 7 · EXTREME LETHALITY)",
+        "title": "Wizard of the Isle & Cee-Three",
         "location": "loc.bmdm.wizards_isle_1309",
         "in_lair": False,
         "bound_guardian_pair": ("bmdm_cee_three_1", "bmdm_wizard_1"),
@@ -248,8 +248,8 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
 
 VALID_DRAGON_MOUNTAIN_SLICES: frozenset[str] = frozenset({"slice1", "slice2"})
 DRAGON_MOUNTAIN_PRESERVED_SLICE2_NOTE = (
-    "Preserved active Dragon Alliances & the Mountain Slice 2 (1307/1309) progress "
-    "instead of resetting to Slice 1."
+    "Your expedition has already reached Naomi's Island and The Mountain That Fell; "
+    "resumed your current progress instead of restarting in the Dragonbone Peaks."
 )
 
 DRAGON_MOUNTAIN_SLICE1_ALLOWED_METHODS: frozenset[str] = frozenset(
@@ -593,7 +593,7 @@ def _build_dragon_mountain_view_dict(
                 "bmdm:prep:fire_res",
                 label,
                 "arm_fire_resistance",
-                detail="Halves Fire Breath & draconic Fire damage in the next tactical battle (SRD 5.2).",
+                detail="Halves Fire Breath and draconic Fire damage in the next battle.",
                 category="prep",
                 variant="primary",
             )
@@ -616,9 +616,9 @@ def _build_dragon_mountain_view_dict(
             actions.append(
                 _act(
                     "bmdm:1506:brief",
-                    "Consult Lord Ingwold on Dragonbone Routes (1902 & 2105)",
+                    "Consult Lord Ingwold on Dragonbone Routes",
                     "brief_with_ingwold",
-                    detail="Charts 1902 silver ruins and 2105 vents; awards bonus Fire-Resistance Draught if you carry 1706 or 1807 proof.",
+                    detail="Charts the burned silver mines and volcanic vents; awards a Fire-Resistance Draught if you bring Dragonbone Foothills or Raven proof.",
                     variant="primary",
                 )
             )
@@ -626,9 +626,9 @@ def _build_dragon_mountain_view_dict(
             actions.append(
                 _act(
                     "bmdm:unlock_slice2",
-                    "Chart Smoking Bay Islands (Unlock Slice 2: 1307 Naomi & 1309 Mountain That Fell)",
+                    "Chart Smoking Bay Islands (Naomi's Island & The Mountain That Fell)",
                     "unlock_slice2",
-                    detail="Opens Smoking Bay crossings to Naomi's Island (1307) and The Mountain That Fell (1309).",
+                    detail="Opens sea crossings to Naomi's Island and The Mountain That Fell.",
                     variant="primary",
                 )
             )
@@ -641,7 +641,7 @@ def _build_dragon_mountain_view_dict(
                     "bmdm:1506:debrief_slice1",
                     "File Dragonbone Dossier with Lord Ingwold (+10,000 XP, +150–250 gp)",
                     "file_slice1_debrief",
-                    detail="Closes Slice 1 and unlocks sea-charts to 1307 Naomi's Island and 1309.",
+                    detail="Completes the Dragonbone survey and unlocks sea-charts to Naomi's Island and The Mountain That Fell.",
                     variant="primary",
                 )
             )
@@ -651,7 +651,7 @@ def _build_dragon_mountain_view_dict(
                     "bmdm:1506:debrief_arc",
                     "Seal Full Dragon Alliances & Mountain Chronicle",
                     "complete_arc_debrief",
-                    detail="Records the complete 1902 / 2105 / 1307 / 1309 expedition chronicle for Blackmarsh.",
+                    detail="Records the complete expedition chronicle across the Dragonbone Peaks and The Mountain That Fell.",
                     variant="primary",
                 )
             )
@@ -677,7 +677,7 @@ def _build_dragon_mountain_view_dict(
                     "bmdm:1902:survey",
                     "Survey Charred Silver Ruins & Recover Raven Satchel (+10,000 XP)",
                     "survey_ruins_1902",
-                    detail="Verifies 1902 silver veins & 2105 Raven-Scytheback courier link (activates K3 envoy clock).",
+                    detail="Verifies the ruined silver veins and tracks the Raven courier road toward Dragonbone Caverns.",
                     variant="primary",
                 )
             )
@@ -691,17 +691,17 @@ def _build_dragon_mountain_view_dict(
                     {"approach": "stealth_piton"},
                     detail="Hauls out 600 gp of Ostrobard silver bullion beneath the nesting flyers.",
                     enabled=can_stealth,
-                    reason="Survey the 1902 ruins or bring a Cliff Piton Kit first." if not can_stealth else None,
+                    reason="Survey the burned silver ruins or bring a Cliff Piton Kit first." if not can_stealth else None,
                     variant="primary",
                 )
             )
             actions.append(
                 _act(
                     "bmdm:1902:combat_mines",
-                    "Fight the Wyvern (CR 6) & Manticore (CR 3) Over the Slag Heaps",
+                    "Fight the Wyvern & Manticore Over the Slag Heaps",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmdm.1902_silver_mines"},
-                    detail="Live 3D aerial battle: Wyvern Poison Sting (10 ft reach) + Manticore Tail Spike volleys (+15 Ostrobard standing).",
+                    detail="Aerial clash against a venomous Wyvern and spike-hurling Manticore (+15 Ostrobard standing).",
                     variant="combat",
                 )
             )
@@ -713,7 +713,7 @@ def _build_dragon_mountain_view_dict(
                     "bmdm:2105:scout",
                     "Scout Outer Basalt Vents & Raven Pickets (+12,000 XP)",
                     "scout_caverns_2105",
-                    detail="Confirms Scytheback (CR 24), Dakack (CR 17), and two remaining sub-adult young (CR 10).",
+                    detail="Confirms Ancient Red Dragon Scytheback, adult mate Dakack, and two remaining sub-adult young.",
                     variant="primary",
                 )
             )
@@ -727,9 +727,9 @@ def _build_dragon_mountain_view_dict(
                     "Expose Raven Failures & Sever Scytheback's Alliance (+30,000 XP, +1,200 gp)",
                     "resolve_dragon_alliance_2105",
                     {"approach": "disrupt_raven_pact"},
-                    detail="Leverages 1807 Raven cipher / 1706 fallen hatchling intel to break the Raven-dragon pact and earn the Dragon-Scale Ward.",
+                    detail="Uses Raven Sanctuary cipher or Dragonbone Foothills proof to break the Raven-dragon pact and earn the Dragon-Scale Ward.",
                     enabled=can_disrupt,
-                    reason="Scout the 2105 vents or bring 1807 / 1706 intel first." if not can_disrupt else None,
+                    reason="Scout the cavern vents or bring Raven Sanctuary or Dragonbone Foothills proof first." if not can_disrupt else None,
                     variant="primary",
                 )
             )
@@ -747,10 +747,10 @@ def _build_dragon_mountain_view_dict(
             actions.append(
                 _act(
                     "bmdm:2105:combat_young",
-                    "Engage Sub-Adult Young Red Dragon in Outer Gallery (CR 10 · Core L10–12)",
+                    "Engage Sub-Adult Young Red Dragon in Outer Gallery",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmdm.2105_young_red_dragon"},
-                    detail="Unmodified SRD 5.2 Young Red Dragon (178 HP, 30 ft Fire Breath DC 17 — drink Fire-Resistance first!).",
+                    detail="Young Red Dragon with a 30 ft cone of Fire Breath — prepare Fire Resistance first.",
                     variant="combat",
                 )
             )
@@ -759,10 +759,10 @@ def _build_dragon_mountain_view_dict(
             actions.append(
                 _act(
                     "bmdm:2105:combat_dakack",
-                    "Challenge Adult Red Dragon Dakack in Lair (CR 17 · EXTREME LETHALITY)",
+                    "Challenge Adult Red Dragon Dakack in Lair (Extreme Danger)",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmdm.2105_dakack_lethal"},
-                    detail="Zero downscaling: 256 HP, 60 ft Fire Breath DC 21, 4 Legendary Resistances & 4 Legendary Actions!",
+                    detail="Adult Red Dragon in its volcanic lair with devastating 60 ft Fire Breath and Legendary Actions.",
                     variant="warning",
                 )
             )
@@ -770,10 +770,10 @@ def _build_dragon_mountain_view_dict(
             actions.append(
                 _act(
                     "bmdm:2105:combat_scytheback",
-                    "Challenge Ancient Red Dragon Scytheback in Lair (CR 24 · LETHAL)",
+                    "Challenge Ancient Red Dragon Scytheback in Lair (Extreme Danger)",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmdm.2105_scytheback_lethal"},
-                    detail="Zero downscaling: 507 HP, 90 ft Fire Breath (26d6, DC 24), 5 Legendary Resistances — voluntary extreme duel!",
+                    detail="Ancient Red Dragon in her lair with cataclysmic 90 ft Fire Breath — an apex voluntary duel.",
                     variant="warning",
                 )
             )
@@ -786,17 +786,17 @@ def _build_dragon_mountain_view_dict(
                     "Hold Outside the Kelp Line & Parley with Sorceress Naomi (+18,000 XP, Tide-Chart)",
                     "resolve_naomi_1307",
                     {"approach": "diplomatic_parley"},
-                    detail="Resists Dryad glamour (aided by Smoke-Ward Incense or 2416 Sapphire Enchantress news) to win Naomi's 1309 Leeward Tide-Chart.",
+                    detail="Resists dryad glamour (aided by Smoke-Ward Incense or Sapphire Enchantress news) to win Naomi's leeward tide-chart.",
                     variant="primary",
                 )
             )
             actions.append(
                 _act(
                     "bmdm:1307:combat",
-                    "Force Landing Against Sorceress Naomi (CR 8) & Three Dryads (CR 1)",
+                    "Force Landing Against Sorceress Naomi & Three Dryads",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmdm.1307_naomi_glade"},
-                    detail="Live 3D battle: Protective Magic Shield + Dryad Magic Resistance & Charm Monster (DC 14).",
+                    detail="Battle against Sorceress Naomi's protective wards and three magic-resistant Dryads.",
                     variant="combat",
                 )
             )
@@ -806,9 +806,9 @@ def _build_dragon_mountain_view_dict(
             actions.append(
                 _act(
                     "bmdm:1309:ascend",
-                    "Scale the Beachless Basalt Cliff Perimeter of 1309 (+10,000 XP)",
+                    "Scale the Beachless Basalt Cliff Perimeter (+10,000 XP)",
                     "ascend_perimeter_1309",
-                    detail="Uses Fly/Wind Walk, Naomi's Tide-Chart, or Piton Kit + Athletics (SRD 5.2 fall hazard mitigated by Feather Fall). Unlocks Wizard's Isle causeway.",
+                    detail="Uses Fly or Wind Walk, Naomi's Tide-Chart, or a Piton Kit and Athletics to reach the Wizard's Isle causeway.",
                     variant="primary",
                 )
             )
@@ -819,17 +819,17 @@ def _build_dragon_mountain_view_dict(
                     "Time the Chimera's Shadow & Pry the Lower Viz Seam (+16,000 XP, +6 Viz)",
                     "harvest_viz_ledge_1309",
                     {"approach": "stealth_harvest"},
-                    detail="Recovers 6 raw Viz crystals and volcanic stone matching hex 1709 without fighting the flyers.",
+                    detail="Recovers 6 raw Viz crystals from the volcanic seam without fighting the flyers.",
                     variant="primary",
                 )
             )
             actions.append(
                 _act(
                     "bmdm:1309:combat_flyers",
-                    "Battle the Chimera (CR 6) & Two Flyby Gargoyles (CR 2) Over the Viz Ledge",
+                    "Battle the Chimera & Two Gargoyles Over the Viz Ledge",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmdm.1309_slopes_flyers"},
-                    detail="Live 3D aerial battle: Chimera Fire Breath + Ram Prone & Gargoyle Flyby (no Opportunity Attacks).",
+                    detail="Aerial clash against a fire-breathing Chimera and swooping Basalt Gargoyles.",
                     variant="combat",
                 )
             )
@@ -852,17 +852,17 @@ def _build_dragon_mountain_view_dict(
                     "Honor the Wizard's Warning & Accept Cee-Three's Escort (+12,000 XP, +2 Viz)",
                     "resolve_wizard_1309",
                     {"approach": "accept_escort_accord"},
-                    detail="Canonical peaceful resolution (enriched by 2416 Sapphire Enchantress bond); returns safely to Ethanfeld with Safe-Conduct seal.",
+                    detail="Peaceful departure (enriched by news of the Sapphire Enchantress); returns safely to Ethanfeld with a Safe-Conduct seal.",
                     variant="primary",
                 )
             )
             actions.append(
                 _act(
                     "bmdm:1309:combat_defiance",
-                    "Defy Expulsion — Battle Wizard of the Isle (CR 12) & Cee-Three (CR 7 · LETHAL)",
+                    "Defy Expulsion — Battle Wizard of the Isle & Cee-Three (Extreme Danger)",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmdm.1309_wizard_defiance_lethal"},
-                    detail="Zero downscaling: Archmage Magic Resistance + Shield Reaction + Bound Shield Guardian half-damage split & +10 HP regen!",
+                    detail="Archmage with Magic Resistance and Shield, paired with his regenerating bound Shield Guardian.",
                     variant="warning",
                 )
             )
@@ -945,7 +945,7 @@ def _build_dragon_mountain_view_dict(
 
     return {
         "slice": "slice2" if sess.state.slice2_unlocked else "slice1",
-        "title": "Dragon Alliances & the Mountain (L10–12)",
+        "title": "Dragon Alliances & the Mountain",
         "location_id": loc,
         "location_name": DRAGON_MOUNTAIN_LOCATION_TITLES[loc],
         "hex_code": LOCATIONS_HEX[loc],
@@ -1386,8 +1386,8 @@ class DragonMountainArcAdapter:
                     id="blackmarsh_dragon_mountain_slice1",
                     arc="dragon_mountain",
                     slice="slice1",
-                    title="Dragon Alliances — Slice 1 (1506 / 1902 / 2105)",
-                    subtitle="Ethanfeld Trailhead, Scytheback's Burned Silver Mines & the 2105 Dragonbone Caverns",
+                    title="Dragon Alliances — Ethanfeld, Silver Mines & Dragonbone Caverns",
+                    subtitle="Ethanfeld Trailhead, Scytheback's Burned Silver Mines & Dragonbone Caverns",
                     level_band=[10, 11],
                     map_url=DRAGON_MOUNTAIN_MAP_URL,
                     started=(snapshot.slice == "slice1" and bool(snapshot.snapshot_json)),
@@ -1404,7 +1404,7 @@ class DragonMountainArcAdapter:
                 id="blackmarsh_dragon_mountain_slice2",
                 arc="dragon_mountain",
                 slice="slice2",
-                title="The Mountain That Fell — Slice 2 (1307 / 1309)",
+                title="The Mountain That Fell — Naomi's Island & the Wizard's Isle",
                 subtitle="Naomi's Dryad Island, Basalt Cliff Ascent, Viz-Ledge Flyers & Wizard of the Isle / Cee-Three",
                 level_band=[11, 12],
                 map_url=DRAGON_MOUNTAIN_SLICE2_MAP_URL,
@@ -1421,13 +1421,14 @@ class DragonMountainArcAdapter:
         hub_hooks: list[ArcProjectedAction] = []
         if request.campaign_mode == "explore" and request.active_arc == "none" and request.at_castle_hub:
             dm_slice: ArcSlice = snapshot.slice if snapshot.slice in VALID_DRAGON_MOUNTAIN_SLICES else "slice1"
+            resume_part = "Dragonbone Peaks" if dm_slice == "slice1" else "The Mountain That Fell"
             hub_hooks.append(
                 ArcProjectedAction(
                     id="hub:dragon_mountain:enter",
-                    label=f"Dragon Alliances & the Mountain ({'Resume ' + dm_slice.upper() if snapshot.snapshot_json else 'Optional L10–12 High-Tier Arc'})",
+                    label=f"Dragon Alliances & the Mountain (Resume — {resume_part})" if snapshot.snapshot_json else "Dragon Alliances & the Mountain (Levels 10–12)",
                     detail=(
-                        "1506 Ethanfeld Trailhead, 1902 Scytheback's Silver Mines, 2105 Scytheback & Dakack, "
-                        "1307 Naomi's Island, and 1309 The Mountain That Fell & Wizard of the Isle."
+                        "Ethanfeld Trailhead, Scytheback's Silver Mines, Scytheback & Dakack, "
+                        "Naomi's Island, and The Mountain That Fell & Wizard of the Isle."
                     ),
                     arc="hub",
                     method="enter_dragon_mountain",

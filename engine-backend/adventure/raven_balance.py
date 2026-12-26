@@ -257,7 +257,7 @@ def build_party_composition(comp_id: str, level: int) -> list[HeroSpec]:
 
 RAVEN_ENCOUNTERS: dict[str, tuple[tuple[RavenBlock, ...], str]] = {
     # Slice 1
-    "hydra_cave": ((HYDRA,), "1701 Hydra Cave"),
+    "hydra_cave": ((HYDRA,), "Flooded Hydra Tide-Cave"),
     "rinisar_camp_alerted": (
         (
             RINISAR_ANOTHIL,
@@ -268,24 +268,24 @@ RAVEN_ENCOUNTERS: dict[str, tuple[tuple[RavenBlock, ...], str]] = {
             RAVEN_ELF_SCOUT,
             RAVEN_ELF_SCOUT,
         ),
-        "1905 Alerted Raven Camp",
+        "Rinisar's Alerted Raven Camp",
     ),
     "rinisar_camp_split": (
         (RINISAR_ANOTHIL, RAVEN_ELVEN_BLADE, RAVEN_ELVEN_BLADE, RAVEN_ELF_SCOUT),
-        "1905 Sabotaged/Split Command Tent",
+        "Rinisar's Split Command Tent",
     ),
     # Slice 2
     "tribute_place_direct": (
         (KINKARIS, ORC_GUARD_VETERAN, ORC_GUARD_VETERAN, ORC_RAIDER, ORC_RAIDER),
-        "2109 Tribute Place Direct Fight",
+        "Kinkaris's Tribute Hall Garrison",
     ),
     "tribute_place_leveraged": (
         (KINKARIS, ORC_GUARD_VETERAN, ORC_RAIDER),
-        "2109 Tribute Place Guard-Split",
+        "Kinkaris's Divided Tribute Guard",
     ),
     "bloodcrusher_hostile": (
         (KING_SUDUK, SHAMAN_GMUNG, ORC_BERSERKER, ORC_BERSERKER),
-        "2207 Optional Hostile Bloodcrusher Throne",
+        "Bloodcrusher Throne Honor Guard",
     ),
     "raven_hq_unweakened": (
         (
@@ -295,15 +295,15 @@ RAVEN_ENCOUNTERS: dict[str, tuple[tuple[RavenBlock, ...], str]] = {
             RAVEN_ELVEN_BLADE,
             RAVEN_ELVEN_BLADE,
         ),
-        "1807 Raven HQ Full-Alert Rush",
+        "Autarch Elana's Inner Sanctum (Full Garrison)",
     ),
     "raven_hq_two_lever": (
         (AUTARCH_ELANA, RAVEN_ELVEN_BLADE, RAVEN_ELVEN_BLADE),
-        "1807 Raven HQ After 2 Levers (L9 Target)",
+        "Autarch Elana's Inner Sanctum (Weakened Garrison)",
     ),
     "raven_hq_three_lever": (
         (AUTARCH_ELANA, RAVEN_ELVEN_BLADE),
-        "1807 Raven HQ After Full 3-Lever Revolt/Split",
+        "Autarch Elana's Inner Sanctum (Isolated Command)",
     ),
 }
 

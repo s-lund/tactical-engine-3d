@@ -158,6 +158,67 @@ assets:
     status: approved
     record: docs/writing/blackmarsh-borders-slice2.md
     digest: 5e6ebeb7ea1837ba895805fc0d15170ccf6be5f512239e5bb801dfb8177c31ea
+- id: bmb2.name.blackoak_gate
+  kind: label
+  text: Blackoak Castle Courtyard
+  context: Location label for 0407 Ranger headquarters ward in Borders Slice 2.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 01ba4c9d83e7b427c698d4f320438dbfa57fc7f36b0ffa77408bad833fe3958b
+- id: bmb2.name.blackoak_hall
+  kind: label
+  text: High Captain's Hall
+  context: Location label for 0407 Ranger command hall in Borders Slice 2.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 68b5882bcf66fe8e7ecc7f93cae364b2631eb5afae40b3cb7ef06936b878233b
+- id: bmb2.name.harbor
+  kind: label
+  text: Castle Blackmarsh Harbor
+  context: Location label for Castle Blackmarsh harbor staging dock in Borders Slice 2.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; Blackmarsh 0913 (RTF L220-259).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 6af039c1dad1142b5a3c095e72a77b68c9eeec0a6a5ae2bf3ffb52cc9024df35
+- id: bmb2.blackoak_gate.description
+  kind: narration
+  text: Weathered oak beams reinforce the stone curtain wall of Blackoak Castle. Elves, humans, dwarves,
+    and halflings drill together in the mud yard between the High Captain's hall and the quartermaster's
+    sheds.
+  context: Blackoak Castle courtyard arrival and revisits in Borders Slice 2.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: 1a8c502b7f02fccd8a9c43a94dc7c1ce151d5846af79a4128b331de43131339e
+  speaker: narrator
+- id: bmb2.blackoak_hall.description
+  kind: narration
+  text: Carved oak trusses span the Ranger command hall, hung with worn regional maps and circle tallies.
+    High Captain Sinerian works beside a broad table marked with patrol pins along the northern roads.
+  context: Blackoak Castle command hall arrival and revisits in Borders Slice 2.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; Blackmarsh 0407 (RTF L170-179).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: fc66b8e6adc22ac3c126ec732980659f645864044ecf4b3aff5ef76a9170f431
+  speaker: narrator
+- id: bmb2.harbor.description
+  kind: narration
+  text: Tarred pilings and herring skiffs line Castle Blackmarsh's harbor quay below the stone seawall.
+    Charter boats and road wagons gather here for the coast tracks toward Blackoak and Jorvik.
+  context: Castle Blackmarsh harbor arrival and return staging description in Borders Slice 2.
+  source: docs/adventures/blackmarsh/borders/SLICE2_MANUSCRIPT.md v1; Blackmarsh 0913 (RTF L220-259).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-borders-slice2.md
+    digest: a275ffaa8fe4c6029e77d3a1ee90e7db2a565c62497310d847609a749694a834
+  speaker: narrator
 - id: bmb2.keep_portico.description
   kind: narration
   text: Pale arches from the Bright Empire lean beneath marsh pines, their mortar eaten hollow by a thousand

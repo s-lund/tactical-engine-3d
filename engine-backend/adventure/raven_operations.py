@@ -290,7 +290,7 @@ RAVEN_K1_KNOWLEDGE: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "fact.bm.1807.scytheback_cipher",
-        "summary": "Red dragon Scytheback (2105) views the 1807 Raven enclave as expendable western vanguard pawns.",
+        "summary": "Red dragon Scytheback views the Brotherhood of the Raven enclave as expendable western vanguard pawns.",
         "canonical_truth": "true",
         "source_anchor": "blackmarsh.hex.2105 (RTF L367-370)",
         "related_factions": ("faction.bm.raven", "faction.bm.ostrobards", "faction.bm.castle_blackmarsh"),
@@ -331,7 +331,7 @@ RAVEN_K1_WITNESS_REPORTS: dict[str, dict[str, Any]] = {
 RAVEN_K3_CLOCKS: tuple[dict[str, Any], ...] = (
     {
         "clock_id": "clock.bmr.hydra_drive",
-        "label": "Rinisar's 1905 Hydra Drive",
+        "label": "Rinisar's Hydra Drive",
         "source_anchor": "blackmarsh.hex.1905 (RTF L359-360)",
         "trigger_mode": "hook_triggered",
         "deadline_rounds": HYDRA_DRIVE_DEADLINE_ROUNDS,

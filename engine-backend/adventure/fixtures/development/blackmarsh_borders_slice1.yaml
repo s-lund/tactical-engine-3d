@@ -29,8 +29,8 @@ sites:
 locations:
   - id: loc.bm.harbor
     site: site.bmb1.fishing_island
-    name: {text_id: bmb1.title}
-    description: {text_id: bmb1.fishing_dock.description}
+    name: {text_id: bmb1.name.harbor}
+    description: {text_id: bmb1.harbor.description}
     fortified: true
     local_exits: []
   - id: loc.bmb1.fishing_dock

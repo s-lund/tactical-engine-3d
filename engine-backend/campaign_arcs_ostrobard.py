@@ -106,13 +106,13 @@ OSTROBARD_SCENES: dict[str, str] = {
 }
 
 OSTROBARD_LOCATION_TITLES: dict[str, str] = {
-    "loc.bmo.muncaester_1305": "1305 — Muncaester & Duke Caedwine's Hall",
-    "loc.bmo.wedmor_1002": "1002 — Wedmor Cattle Settlement",
-    "loc.bmo.centaur_range_1103": "1103 — Rednut Upland Pastures (Centaur Rustlers)",
-    "loc.bmo.egberts_farm_1503": "1503 — Egbert's Farm (Hippogriff Flock)",
-    "loc.bmo.camden_1302": "1302 — Camden Iron Mines",
-    "loc.bmo.ethanfeld_1506": "1506 — Ethanfeld & Dragonbane Company",
-    "loc.bmo.roc_kill_1706": "1706 — Dragonbone Foothills (Four Rocs & Fallen Dragon)",
+    "loc.bmo.muncaester_1305": "Muncaester & Duke Caedwine's Hall",
+    "loc.bmo.wedmor_1002": "Wedmor Cattle Settlement",
+    "loc.bmo.centaur_range_1103": "Rednut Upland Pastures",
+    "loc.bmo.egberts_farm_1503": "Egbert's Farm",
+    "loc.bmo.camden_1302": "Camden Iron Mines",
+    "loc.bmo.ethanfeld_1506": "Ethanfeld & Dragonbane Company",
+    "loc.bmo.roc_kill_1706": "Dragonbone Foothills",
 }
 
 OSTROBARD_LOCATION_TEXT: dict[str, tuple[str, str]] = {
@@ -128,54 +128,54 @@ OSTROBARD_LOCATION_TEXT: dict[str, tuple[str, str]] = {
 OSTROBARD_PORTRAITS: dict[str, tuple[str, str, str]] = {
     "caedwine": (
         "Duke Caedwine",
-        "1305 Muncaester — Ruler of the Ostrobards (Ftr4)",
+        "Ruler of the Ostrobards",
         "/assets/sprites/portraits/duke_caedwine/duke_caedwine_portrait.png",
     ),
     "octa": (
         "Lord Octa",
-        "1002 Wedmor Cattle Settlement (Ftr5)",
+        "Lord of Wedmor",
         "/assets/sprites/portraits/lord_octa/lord_octa_portrait.png",
     ),
     "centaur": (
         "Centaur Outrider",
-        "1103 Upland Range (CR 2 / CR 4 Captain)",
+        "Rednut Upland Range",
         "/assets/sprites/portraits/centaur_trooper/centaur_trooper_portrait.png",
     ),
     "egbert": (
         "Farmer Egbert",
-        "1503 Rednut River Smallholder",
+        "Rednut River Smallholder",
         "/assets/sprites/portraits/farmer_egbert/farmer_egbert_portrait.png",
     ),
     "hippogriff": (
         "Ostrobard Hippogriff",
-        "1503 Winged Flock (CR 1 · Flyby)",
+        "Rednut River Winged Flock",
         "/assets/sprites/portraits/hippogriff/hippogriff_portrait.png",
     ),
     "varxis": (
         "Lord Varxis",
-        "1302 Camden Iron Mines (Ftr8)",
+        "Lord of Camden Iron Mines",
         "/assets/sprites/portraits/lord_varxis/lord_varxis_portrait.png",
     ),
     "griffon": (
         "Highland Griffon",
-        "1302 Camden Crags (CR 2 · Rend Grapple)",
+        "Camden Iron Crags",
         "/assets/sprites/portraits/griffon/griffon_portrait.png",
     ),
     "ingwold": (
         "Lord Ingwold",
-        "1506 Dragonbane Company Commander (Ftr6)",
+        "Dragonbane Company Commander",
         "/assets/sprites/portraits/lord_ingwold/lord_ingwold_portrait.png",
     ),
     "roc": (
         "Mountain That Fell Roc",
-        "1706 Dragonbone Foothills (CR 11 · Gargantuan)",
+        "Dragonbone Foothills",
         "/assets/sprites/portraits/roc/roc_portrait.png",
     ),
 }
 
 ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
     "encounter.bmo.1103_centaurs": {
-        "title": "1103 — Centaur Cattle Rustler Vanguard",
+        "title": "Centaur Outrider Vanguard",
         "location": "loc.bmo.centaur_range_1103",
         "enemies": [
             ("bmo_centaur_captain", "Centaur Outrider Captain", "centaur_outrider_captain"),
@@ -184,7 +184,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmo.1503_hippogriffs": {
-        "title": "1503 — Hippogriff Flock at Egbert's Farm",
+        "title": "Hippogriff Flock at Egbert's Farm",
         "location": "loc.bmo.egberts_farm_1503",
         "enemies": [
             ("bmo_hippogriff_1", "Hippogriff", "hippogriff"),
@@ -194,7 +194,7 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmo.1302_camden_mines": {
-        "title": "1302 — Camden Western Iron Adit Raiders & Griffons",
+        "title": "Camden Western Iron Adit Raiders & Griffons",
         "location": "loc.bmo.camden_1302",
         "enemies": [
             ("bmo_raider_boss", "Ironhills Raider Boss", "ironhills_raider_boss"),
@@ -204,14 +204,14 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "encounter.bmo.1706_roc_isolated": {
-        "title": "1706 — Isolated Mountain That Fell Roc (CR 11)",
+        "title": "Isolated Mountain That Fell Roc",
         "location": "loc.bmo.roc_kill_1706",
         "enemies": [
             ("bmo_roc_1", "Mountain That Fell Roc", "roc"),
         ],
     },
     "encounter.bmo.1706_roc_unprepared": {
-        "title": "1706 — Unprepared Clash with Two Rocs (EXTREME LETHALITY)",
+        "title": "Two Mountain That Fell Rocs",
         "location": "loc.bmo.roc_kill_1706",
         "enemies": [
             ("bmo_roc_1", "Mountain That Fell Roc", "roc"),
@@ -222,8 +222,8 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
 
 VALID_OSTROBARD_SLICES: frozenset[str] = frozenset({"slice1", "slice2"})
 OSTROBARD_PRESERVED_SLICE2_NOTE = (
-    "Preserved active Ostrobard Slice 2 (Camden & Dragonbone Peaks) progress "
-    "instead of resetting to Slice 1."
+    "Your Ostrobard expedition has already moved on to Camden Iron Mines and the Dragonbone Peaks; "
+    "resumed your current campaign instead of restarting in Muncaester."
 )
 
 OSTROBARD_SLICE1_ALLOWED_METHODS: frozenset[str] = frozenset(
@@ -547,7 +547,7 @@ def _build_ostrobard_view_dict(
                 "bmo:prep:pyrocantha",
                 "Apply Pyrocantha Armor Salve (+1 AC Next Battle)",
                 "arm_pyrocantha_salve",
-                detail="Blackmarsh RTF L74: grants +1 AC for one tactical battle (non-stacking).",
+                detail="Grants +1 AC for one battle.",
                 category="prep",
                 variant="primary",
             )
@@ -558,7 +558,7 @@ def _build_ostrobard_view_dict(
                 "bmo:prep:feather",
                 "Ready Ethanfeld Feather-Fall Charm (Mitigates Roc Swoop)",
                 "arm_feather_charm",
-                detail="SRD 5.2 Feather Fall p. 129: negates Roc Swoop drop damage for one battle.",
+                detail="Negates falling damage from a roc's talons for one battle.",
                 category="prep",
                 variant="primary",
             )
@@ -570,9 +570,9 @@ def _build_ostrobard_view_dict(
             actions.append(
                 _act(
                     "bmo:unlock_slice2",
-                    "Chart Camden Iron Hills & Dragonbone Trail (Unlock Slice 2: 1302 / 1506 / 1706)",
+                    "Chart Camden Iron Hills & Dragonbone Trail",
                     "unlock_slice2",
-                    detail="Opens Camden Iron Mines (Lord Varxis), Ethanfeld (Dragonbane Company), and the 1706 Roc Basin.",
+                    detail="Opens Camden Iron Mines (Lord Varxis), Ethanfeld (Dragonbane Company), and the Dragonbone Foothills.",
                     variant="primary",
                 )
             )
@@ -600,10 +600,10 @@ def _build_ostrobard_view_dict(
             actions.append(
                 _act(
                     "bmo:1305:present_0702_ledger",
-                    "Present Recovered 0702 Muncaester Caravan Ledger (+250 gp, +3,000 XP)",
+                    "Present Recovered Muncaester Caravan Ledger (+250 gp, +3,000 XP)",
                     "attend_duke_banquet",
                     {"tale_style": "muncaester_ledger"},
-                    detail="Cross-arc Borders proof: lets Duke Caedwine compensate slain merchants' families (+10 Ostrobard standing).",
+                    detail="Lets Duke Caedwine compensate the slain merchants' families (+10 Ostrobard standing).",
                     variant="primary",
                 )
             )
@@ -655,9 +655,9 @@ def _build_ostrobard_view_dict(
             actions.append(
                 _act(
                     "bmo:1002:herders",
-                    "Hear Wedmor Herders' Report on the 1103 Centaurs (+2,000 XP)",
+                    "Hear Wedmor Herders' Report on the Centaur Raid (+2,000 XP)",
                     "hear_wedmor_herders",
-                    detail="Activates the 1103 Centaur Rustlers clock and verifies the raid on the eastern ridge.",
+                    detail="Verifies the cattle raid on the eastern ridge and marks the herd's trail.",
                     variant="primary",
                 )
             )
@@ -677,7 +677,7 @@ def _build_ostrobard_view_dict(
                     "bmo:1002:settle_herd",
                     "Claim Lord Octa's Recovered Herd Bounty (+250 gp, +4,000 XP)",
                     "settle_wedmor_herd",
-                    detail="Tallies the saved cattle returned from hex 1103.",
+                    detail="Tallies the saved cattle returned from the Rednut upland pastures.",
                     variant="primary",
                 )
             )
@@ -704,7 +704,7 @@ def _build_ostrobard_view_dict(
                     "Parley Grazing Accord with the Centaur Outrider Captain (+200 gp, +14,000 XP)",
                     "resolve_centaurs_1103",
                     {"mode": "parley_grazing_accord"},
-                    detail="Peaceful resolution honoring the SRD Neutral Good Centaurs (+12 Ostrobard, +10 Ranger standing).",
+                    detail="Peaceful grazing settlement with the upland centaurs (+12 Ostrobard, +10 Ranger standing).",
                     variant="primary",
                 )
             )
@@ -714,16 +714,16 @@ def _build_ostrobard_view_dict(
                     "Outflank the Ridge & Turn Wedmor's Herd Home (+200 gp, +14,000 XP)",
                     "resolve_centaurs_1103",
                     {"mode": "cattle_scattered"},
-                    detail="Non-lethal flanking maneuver to recover the cattle without pitched battle.",
+                    detail="Flanking maneuver to recover the cattle without pitched battle.",
                 )
             )
             actions.append(
                 _act(
                     "bmo:1103:combat",
-                    "Engage Centaur Outrider Vanguard (Live 3D Tactical Combat)",
+                    "Engage Centaur Outrider Vanguard",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmo.1103_centaurs"},
-                    detail="SRD 5.2 Centaur Troopers (p. 269, Trampling Charge + 10 ft Pike) + Outrider Captain.",
+                    detail="Centaur Troopers (Trampling Charge and 10 ft reach pikes) led by their Outrider Captain.",
                     variant="combat",
                 )
             )
@@ -747,19 +747,19 @@ def _build_ostrobard_view_dict(
                     "Draw Flock Downriver with Rednut Lure Basket (+180 gp, +10,000 XP)",
                     "resolve_egberts_farm_1503",
                     {"mode": "lured_with_rednuts"},
-                    detail="Uses autumn rednuts from Muncaester (RTF L89) to lure all nine hippogriffs away safely.",
+                    detail="Uses autumn rednuts from Muncaester to lure all nine hippogriffs away safely.",
                     enabled=has_lure,
-                    reason="Buy a Rednut River-Lure Basket in Muncaester (1305) first." if not has_lure else None,
+                    reason="Buy a Rednut River-Lure Basket in Muncaester first." if not has_lure else None,
                     variant="primary",
                 )
             )
             actions.append(
                 _act(
                     "bmo:1503:combat",
-                    "Drive Off the Hippogriff Vanguard (Live 3D Tactical Combat)",
+                    "Drive Off the Hippogriff Vanguard",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmo.1503_hippogriffs"},
-                    detail="4 unmodified SRD 5.2 Hippogriffs (p. 295, Flyby — no OA on departure, 2x Rend).",
+                    detail="Four swooping hippogriffs that strike and wheel away without provoking opportunity attacks.",
                     variant="combat",
                 )
             )
@@ -789,10 +789,10 @@ def _build_ostrobard_view_dict(
             actions.append(
                 _act(
                     "bmo:1302:combat",
-                    "Clear Western Adit Raiders & Highland Griffons (Live 3D Tactical Combat)",
+                    "Clear Western Adit Raiders & Highland Griffons",
                     "start_tactical_combat",
                     {"encounter_id": "encounter.bmo.1302_camden_mines"},
-                    detail="Ironhills Raider Boss, Camden Iron Raider & 2 SRD 5.2 Griffons (p. 292, Rend Grapple DC 14).",
+                    detail="Ironhills Raider Boss, Camden Iron Raider, and two Highland Griffons with grappling talons.",
                     variant="combat",
                 )
             )
@@ -814,7 +814,7 @@ def _build_ostrobard_view_dict(
                     "bmo:1506:brief",
                     "Consult Lord Ingwold & the Dragonbane Company (+6,000 XP)",
                     "consult_dragonbane_company",
-                    detail="Charts the four rocs and fallen young red dragon at hex 1706 (activates 1706 clock).",
+                    detail="Charts the four rocs and fallen young red dragon in the Dragonbone Foothills.",
                     variant="primary",
                 )
             )
@@ -824,7 +824,7 @@ def _build_ostrobard_view_dict(
                     "bmo:1506:volley",
                     "Enlist Dragonbane Company Ridge-Volley Support (+6,000 XP)",
                     "enlist_dragonbane_volley",
-                    detail="Stages 20 Ethanfeld scouts on the eastern ridge to draw 3 rocs aloft at hex 1706.",
+                    detail="Stages 20 Ethanfeld scouts on the eastern ridge to draw three rocs aloft.",
                     variant="primary",
                 )
             )
@@ -851,7 +851,7 @@ def _build_ostrobard_view_dict(
                     "bmo:1706:recon",
                     "Inspect the Charred 5th Roc 300 yd East (+300 gp, +12,000 XP)",
                     "recon_charred_roc_1706",
-                    detail="Safe eastern ridge survey proving the fallen dragon belongs to Scytheback's 2105 brood.",
+                    detail="Safe eastern ridge survey proving the fallen dragon belongs to Scytheback's brood.",
                     variant="primary",
                 )
             )
@@ -861,11 +861,11 @@ def _build_ostrobard_view_dict(
                 actions.append(
                     _act(
                         "bmo:1706:flare",
-                        "Fire Dragonbane Ridge Signal Flare (Draw 3 Rocs Aloft — Isolate 1 Roc)",
+                        "Fire Dragonbane Ridge Signal Flare (Draw Three Rocs Aloft)",
                         "trigger_ridge_flare_1706",
-                        detail="Coordinates Lord Ingwold's 20 scouts so only ONE unmodified CR 11 Roc remains by the dragon carcass.",
+                        detail="Coordinates Lord Ingwold's twenty scouts so only one roc remains beside the dragon carcass.",
                         enabled=can_flare,
-                        reason="Enlist the Dragonbane volley or buy Signal Flares in Ethanfeld (1506) first." if not can_flare else None,
+                        reason="Enlist the Dragonbane volley or buy Signal Flares in Ethanfeld first." if not can_flare else None,
                         variant="primary",
                     )
                 )
@@ -886,10 +886,10 @@ def _build_ostrobard_view_dict(
                 actions.append(
                     _act(
                         "bmo:1706:fight_isolated",
-                        "Battle Isolated CR 11 Roc (Live 3D Tactical Combat — Gargantuan 4×4)",
+                        "Battle the Isolated Roc",
                         "start_tactical_combat",
                         {"encounter_id": "encounter.bmo.1706_roc_isolated"},
-                        detail="Unmodified SRD 5.2 Roc (p. 317): 248 HP, AC 15, Talons DC 19 Grapple/Restrained + Swoop drop!",
+                        detail="Gargantuan bird of prey with grappling talons and devastating swoop drops.",
                         variant="combat",
                     )
                 )
@@ -897,10 +897,10 @@ def _build_ostrobard_view_dict(
                 actions.append(
                     _act(
                         "bmo:1706:fight_unprepared",
-                        "Rush the Basin Unprepared — Fight Two CR 11 Rocs (EXTREME LETHALITY)",
+                        "Rush the Basin Unprepared — Fight Two Rocs (Extreme Danger)",
                         "start_tactical_combat",
                         {"encounter_id": "encounter.bmo.1706_roc_unprepared"},
-                        detail="Zero downscaling: two CR 11 Rocs (248 HP each) — use Ethanfeld's ridge flare first to isolate one!",
+                        detail="Two colossal rocs together — fire Ethanfeld's ridge flare first to isolate one.",
                         variant="warning",
                     )
                 )
@@ -972,7 +972,7 @@ def _build_ostrobard_view_dict(
 
     return {
         "slice": "slice2" if sess.state.slice_unlocked >= 2 else "slice1",
-        "title": "Ostrobard Heartland & Dragonbane (L5–10)",
+        "title": "Ostrobard Heartland & Dragonbane",
         "location_id": loc,
         "location_name": OSTROBARD_LOCATION_TITLES[loc],
         "hex_code": LOCATIONS_HEX[loc],
@@ -1390,7 +1390,7 @@ class OstrobardArcAdapter:
                     id="blackmarsh_ostrobard_slice1",
                     arc="ostrobard",
                     slice="slice1",
-                    title="Ostrobard Heartland — Slice 1 (1305 / 1002 / 1103 / 1503)",
+                    title="Ostrobard Heartland — Muncaester, Wedmor & Rednut River",
                     subtitle="Muncaester & Duke Caedwine, Wedmor Cattle Settlement, Centaur Rustlers & Egbert's Hippogriffs",
                     level_band=[5, 7],
                     map_url=OSTROBARD_MAP_URL,
@@ -1408,7 +1408,7 @@ class OstrobardArcAdapter:
                 id="blackmarsh_ostrobard_slice2",
                 arc="ostrobard",
                 slice="slice2",
-                title="Ostrobard & Dragonbane — Slice 2 (1302 / 1506 / 1706)",
+                title="Ostrobard & Dragonbane — Camden Mines & Dragonbone Foothills",
                 subtitle="Camden Iron Mines (Lord Varxis), Ethanfeld Dragonbane Company & Four Rocs Over a Fallen Red Dragon",
                 level_band=[7, 10],
                 map_url=OSTROBARD_SLICE2_MAP_URL,
@@ -1425,13 +1425,14 @@ class OstrobardArcAdapter:
         hub_hooks: list[ArcProjectedAction] = []
         if request.campaign_mode == "explore" and request.active_arc == "none" and request.at_castle_hub:
             ost_slice: ArcSlice = snapshot.slice if snapshot.slice in VALID_OSTROBARD_SLICES else "slice1"
+            resume_part = "Heartland" if ost_slice == "slice1" else "Camden & Dragonbone"
             hub_hooks.append(
                 ArcProjectedAction(
                     id="hub:ostrobard:enter",
-                    label=f"Ostrobard Heartland & Dragonbane ({'Resume ' + ost_slice.upper() if snapshot.snapshot_json else 'Optional L5–10 Frontier Arc'})",
+                    label=f"Ostrobard Heartland & Dragonbane (Resume — {resume_part})" if snapshot.snapshot_json else "Ostrobard Heartland & Dragonbane (Levels 5–10)",
                     detail=(
-                        "1305 Muncaester & Duke Caedwine, 1002 Wedmor, 1103 Centaur Rustlers, "
-                        "1503 Egbert's Hippogriffs, 1302 Camden Iron Mines, 1506 Ethanfeld & 1706 Rocs."
+                        "Muncaester & Duke Caedwine, Wedmor, Centaur Rustlers, "
+                        "Egbert's Hippogriffs, Camden Iron Mines, Ethanfeld & the Dragonbone Foothills."
                     ),
                     arc="hub",
                     method="enter_ostrobard",

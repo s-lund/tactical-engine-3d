@@ -50,6 +50,10 @@ Completed after full draft generation and before approving SHA-256 digests:
 
 Editorial status: **Approved v1** after `scripts/text_assets.py --inspect blackmarsh_borders` fingerprint binding and whole-catalog verification.
 
+### Revision Pass (26 December 2026 — B3 Harbor Naming)
+
+Added dedicated label (`bmb1.name.harbor`) and narration (`bmb1.harbor.description`) assets for `loc.bm.harbor` so Borders Slice 1 no longer reuses the region title or Fishing Island copy for Castle Blackmarsh Harbor. Authored and continuity-reviewed in a separate read-aloud check by the same agent (no independent second model or external reviewer claimed). Re-inspected via `scripts/text_assets.py --inspect blackmarsh_borders`.
+
 ---
 
 Adapted Blackmarsh: Robert S. Conley (2011), Bat in the Attic Games, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); new dialogue, contacts, interiors and consequences authored here.

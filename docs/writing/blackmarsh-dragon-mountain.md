@@ -24,3 +24,4 @@ Author & Reviewer: Primary agent (dedicated writing pass followed by separate co
 
 - Read every site description, dialogue beat, and ending paragraph aloud for natural cadence (25–65 words per beat, zero stacked modifiers, zero unsupported mechanics implied in prose).
 - Verified all SHA-256 digests with `scripts/text_assets.py --inspect` after completing editorial edits and passed `scripts/text_assets.py`.
+- **Revision Pass (26 December 2026 — B3 Diegetic Place Names):** Replaced raw hex numbers (`1902`, `2105`, `1309`) in `bmdm1.loc.ethanfeld_1506`, `bmdm1.dlg.ingwold_brief`, `bmdm1.ending.slice1_complete`, `bmdm2.dlg.naomi_greet`, and `bmdm2.ending.arc_complete` with in-world landmarks (`the ruined silver settlement`, `the Dragonbone Peaks`, `The Mountain That Fell`, `Smoking Bay`). Same-agent edit and read-aloud continuity review disclosed; digests refreshed via `scripts/text_assets.py --inspect`.

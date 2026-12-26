@@ -76,6 +76,16 @@ LOCATIONS_HEX: dict[str, str] = {
     "loc.bmo.roc_kill_1706": "1706",
 }
 
+LOCATIONS_NAME: dict[str, str] = {
+    "loc.bmo.muncaester_1305": "Muncaester Island Keep",
+    "loc.bmo.wedmor_1002": "Wedmor Cattle-Town",
+    "loc.bmo.centaur_range_1103": "Upland Cattle Range",
+    "loc.bmo.egberts_farm_1503": "Egbert's Farm",
+    "loc.bmo.camden_1302": "Camden Iron Mines",
+    "loc.bmo.ethanfeld_1506": "Ethanfeld Outfitter Docks",
+    "loc.bmo.roc_kill_1706": "Dragonbone Foothills",
+}
+
 SLICE1_LOCATIONS: frozenset[str] = frozenset(
     {
         "loc.bmo.muncaester_1305",
@@ -161,7 +171,7 @@ OSTROBARD_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
 OSTROBARD_K3_CLOCKS: dict[str, AwayClockSpec] = {
     "clock.bm.1103.centaur_rustlers": AwayClockSpec(
         clock_id="clock.bm.1103.centaur_rustlers",
-        label="1103 Centaur Cattle Rustling Drive",
+        label="Centaur Cattle Rustling Drive",
         source_anchor="1103 (RTF L282–283): two herders galloping back to Wedmor for help",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 3,
@@ -170,7 +180,7 @@ OSTROBARD_K3_CLOCKS: dict[str, AwayClockSpec] = {
     ),
     "clock.bm.1503.hippogriff_flock": AwayClockSpec(
         clock_id="clock.bm.1503.hippogriff_flock",
-        label="1503 Hippogriff Flock at Egbert's Farm",
+        label="Hippogriff Flock at Egbert's Farm",
         source_anchor="1503 (RTF L326–327): nine hippogriffs devouring pigs and chickens",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 2,
@@ -179,7 +189,7 @@ OSTROBARD_K3_CLOCKS: dict[str, AwayClockSpec] = {
     ),
     "clock.bm.1706.roc_feast": AwayClockSpec(
         clock_id="clock.bm.1706.roc_feast",
-        label="1706 Rocs Feasting on Fallen Young Dragon",
+        label="Rocs Feasting on Fallen Young Dragon",
         source_anchor="1706 (RTF L347–348): four rocs feasting on sub-adult red dragon carcass",
         trigger_mode="hook_triggered",
         deadline_rounds=ROUNDS_PER_DAY * 5,
@@ -249,14 +259,14 @@ OSTROBARD_SUPPLY_CATALOG: dict[str, OstrobardSupplySpec] = {
             item_id="rednut_lure_basket",
             name="Rednut River-Lure Basket",
             base_gp=15,
-            summary="Fresh autumn rednuts (RTF L89) that peacefully draw 1503 hippogriffs away from Egbert's pens.",
+            summary="Fresh autumn rednuts that draw hippogriffs safely away from Egbert's pens.",
             site_only="loc.bmo.muncaester_1305",
         ),
         OstrobardSupplySpec(
             item_id="pyrocantha_salve",
             name="Pyrocantha Armor Salve (+1 AC)",
             base_gp=40,
-            summary="Blackmarsh RTF L74: rubbed onto armor for +1 AC across one tactical battle (non-stacking).",
+            summary="Rubbed onto armor for +1 AC across one battle.",
             site_only="loc.bmo.muncaester_1305",
         ),
         OstrobardSupplySpec(
@@ -269,14 +279,14 @@ OSTROBARD_SUPPLY_CATALOG: dict[str, OstrobardSupplySpec] = {
             item_id="dragonbane_signal_flares",
             name="Dragonbane Ridge Signal Flares",
             base_gp=50,
-            summary="Ethanfeld iron-phosphor flares coordinating Lord Ingwold's Dragonbane volley at 1706.",
+            summary="Ethanfeld iron-phosphor flares coordinating Lord Ingwold's ridge volley in the Dragonbone Foothills.",
             site_only="loc.bmo.ethanfeld_1506",
         ),
         OstrobardSupplySpec(
             item_id="feather_fall_token",
             name="Ethanfeld Feather-Fall Charm",
             base_gp=75,
-            summary="Single-battle safety charm mitigating Roc Swoop drops (SRD 5.2 Feather Fall p. 129).",
+            summary="Single-battle safety charm mitigating falling damage from a roc's talons.",
             site_only="loc.bmo.ethanfeld_1506",
         ),
     )
@@ -466,8 +476,8 @@ class OstrobardSession:
             return "Camden iron-hill routes and the Ethanfeld Dragonbone trail are already charted."
         self.state.slice_unlocked = 2
         return (
-            "Charted the upriver roads to Camden Iron Mines (1302), Ethanfeld & the Dragonbane "
-            "Company (1506), and the Dragonbone Foothills (1706)."
+            "Charted the upriver roads to Camden Iron Mines, Ethanfeld and the Dragonbane "
+            "Company, and the Dragonbone Foothills."
         )
 
     def travel_to(self, destination: str) -> str:
@@ -488,14 +498,24 @@ class OstrobardSession:
         transitions = self._advance_time(rounds)
         hrs = max(1, rounds // ROUNDS_PER_HOUR)
         fee_note = f" ({gp} gp river charter)" if gp > 0 else ""
-        clock_note = f" Clocks updated: {', '.join(transitions)}." if transitions else ""
-        return f"Traveled to hex {LOCATIONS_HEX[destination]} in {hrs} hr{fee_note}.{clock_note}"
+        clock_note = self._format_clock_note(transitions)
+        return f"Traveled to {LOCATIONS_NAME.get(destination, destination)} in {hrs} hr{fee_note}.{clock_note}"
+
+    def _format_clock_note(self, transitions: list[str]) -> str:
+        if not transitions:
+            return ""
+        parts: list[str] = []
+        for entry in transitions:
+            cid, _, status = entry.partition(":")
+            spec = OSTROBARD_K3_CLOCKS.get(cid)
+            label = spec.label if spec is not None else cid
+            parts.append(f"{label} ({status})" if status else label)
+        return f" Events updated: {', '.join(parts)}."
 
     def short_rest(self) -> str:
         transitions = self._advance_time(ROUNDS_PER_SHORT_REST)
         note = "Completed a 1-hour Short Rest."
-        if transitions:
-            note += f" Clocks updated: {', '.join(transitions)}."
+        note += self._format_clock_note(transitions)
         return note
 
     def long_rest(self) -> str:
@@ -506,8 +526,7 @@ class OstrobardSession:
         transitions = self._advance_time(ROUNDS_PER_LONG_REST)
         place = "behind Ostrobard settlement walls" if fortified else "at a watched upland camp"
         note = f"Completed an 8-hour Long Rest {place}."
-        if transitions:
-            note += f" Clocks updated: {', '.join(transitions)}."
+        note += self._format_clock_note(transitions)
         return note
 
     # ------------------------------------------------------------------
@@ -537,7 +556,7 @@ class OstrobardSession:
             raise ValueError("no_pyrocantha_salve_in_stock")
         self.state.supply_stock["pyrocantha_salve"] -= 1
         self.state.pyrocantha_armed = True
-        return "Applied Pyrocantha Armor Salve (RTF L74): +1 AC across the next tactical battle (non-stacking)."
+        return "Applied Pyrocantha Armor Salve: +1 AC across the next battle."
 
     def arm_feather_charm(self) -> str:
         if self.state.feather_charm_armed:
@@ -597,7 +616,7 @@ class OstrobardSession:
                 "Delivered the recovered 0702 Muncaester caravan ledger to Duke Caedwine",
             )
             notes.append(
-                "Presenting the recovered 0702 caravan manifest lets Muncaester compensate the slain merchants' "
+                "Presenting the recovered Muncaester caravan manifest lets Muncaester compensate the slain merchants' "
                 "kin (+250 gp, +3,000 party XP, +10 Ostrobard standing)."
             )
         return " ".join(notes)
@@ -677,9 +696,9 @@ class OstrobardSession:
             self._claim_once("reward.bmo.1002.herders", xp=2_000, gp=0)
             return (
                 "Two lathered riders gallop through Wedmor's gate: sixteen centaurs are driving the autumn herd "
-                "east at hex 1103. Lord Octa begs swift aid (clock active; +2,000 party XP)."
+                "east on the upland cattle range. Lord Octa begs swift aid (+2,000 party XP)."
             )
-        return "Lord Octa's riders have already pointed out the centaur trail toward hex 1103."
+        return "Lord Octa's riders have already pointed out the centaur trail toward the upland cattle range."
 
     def aid_wedmor_roundup(self) -> str:
         self._require_location("loc.bmo.wedmor_1002")
@@ -715,7 +734,7 @@ class OstrobardSession:
             witnessed=True,
         )
         if self.state.centaurs_1103_outcome != "unresolved":
-            return f"The 1103 cattle range is already resolved ({self.state.centaurs_1103_outcome})."
+            return f"The upland cattle range is already resolved ({self.state.centaurs_1103_outcome.replace('_', ' ')})."
         self.state.centaurs_1103_outcome = mode
         clk = self.state.k3.clocks["clock.bm.1103.centaur_rustlers"]
         if clk.status in {"dormant", "active"}:
@@ -725,7 +744,7 @@ class OstrobardSession:
             self._add_standing("faction.bm.ostrobards", 12, "evt.bmo.1103.resolved", "Brokered upland grazing truce with 1103 centaurs")
             self._add_standing("faction.bm.rangers", 10, "evt.bmo.1103.rangers_peace", "Prevented bloodshed between Ostrobard herders and Fey centaurs")
             return (
-                "Speaking plainly with the Neutral Good centaur outrider captain, you broker an autumn grazing "
+                "Speaking plainly with the centaur outrider captain, you broker an autumn grazing "
                 "accord separating upland range from Wedmor's cattle drive. The herd returns intact (+200 gp, +14,000 party XP)."
             )
         if mode == "cattle_scattered":
@@ -772,7 +791,7 @@ class OstrobardSession:
         self.state.egbert_surveyed = True
         return (
             "Nine hippogriffs tear through Egbert's muddy pens two miles off the Rednut River—Rumor 15 is "
-            "verified true. You can lure them riverward with autumn rednuts or drive the bounded vanguard off in steel."
+            "verified true. You can lure them riverward with autumn rednuts or drive the vanguard off in steel."
         )
 
     def resolve_egberts_farm_1503(
@@ -870,7 +889,7 @@ class OstrobardSession:
         self._claim_once("reward.bmo.1302.cold_iron", xp=4_000, gp=0)
         return (
             "Camden's smelters hammer fresh hill iron into weighted anti-flyer bolts and cold-iron javelins "
-            "(+1 attack & +1d6 opening volley preparation against 1706 Rocs; +4,000 party XP)."
+            "(+1 attack & +1d6 opening volley preparation against foothills rocs; +4,000 party XP)."
         )
 
     # ------------------------------------------------------------------
@@ -887,22 +906,22 @@ class OstrobardSession:
             self._claim_once("reward.bmo.1506.briefing", xp=6_000, gp=0)
             return (
                 "Lord Ingwold spreads Dragonbone Peaks charts across the outfitter table: four colossal rocs "
-                "feast on a dead young red dragon at hex 1706, with a fifth roc charred black 300 yards east "
-                "(clock active; +6,000 party XP)."
+                "feast on a dead young red dragon in the Dragonbone foothills, with a fifth roc charred black 300 yards east "
+                "(+6,000 party XP)."
             )
-        return "Lord Ingwold's twenty-man Dragonbane Company stands ready to support your approach to hex 1706."
+        return "Lord Ingwold's twenty-man Dragonbane Company stands ready to support your approach to the Dragonbone foothills."
 
     def enlist_dragonbane_volley(self) -> str:
         self._require_location("loc.bmo.ethanfeld_1506")
         if not self.state.ethanfeld_briefed:
             self.consult_dragonbane_company()
         if self.state.dragonbane_volley_enlisted:
-            return "Lord Ingwold's Dragonbane scouts are already staged on the eastern ridge above hex 1706."
+            return "Lord Ingwold's Dragonbane scouts are already staged on the eastern ridge above the foothills basin."
         self.state.dragonbane_volley_enlisted = True
         self._claim_once("reward.bmo.1506.volley", xp=6_000, gp=0)
         self._add_standing("faction.bm.ostrobards", 10, "evt.bmo.1506.volley", "Coordinated Dragonbane Company ridge-volley plan with Lord Ingwold")
         return (
-            "Lord Ingwold assigns his twenty Dragonbane scouts to high eastern scree above hex 1706: "
+            "Lord Ingwold assigns his twenty Dragonbane scouts to high eastern scree above the foothills basin: "
             "on your flare mark they will drive three feeding rocs aloft so only one guards the dragon carcass (+6,000 party XP)."
         )
 
@@ -927,7 +946,7 @@ class OstrobardSession:
         return (
             "From the safe eastern ridge 300 yards off, you examine the scorched fifth roc and recover "
             "dragonfire-blackened plumes worth 300 gp, proving the fallen wyrm is one of Scytheback's missing "
-            "sub-adults from hex 2105 (+12,000 party XP)."
+            "sub-adults from the Dragonbone Caverns (+12,000 party XP)."
         )
 
     def trigger_ridge_flare_1706(self) -> str:
@@ -942,7 +961,7 @@ class OstrobardSession:
         self.state.roc_distraction_active = True
         return (
             "A scarlet iron-phosphor flare arcs over the basin. Lord Ingwold's Dragonbane scouts loose whistling "
-            "volleys from the eastern scree, scattering three gorging rocs skyward while ONE unmodified CR 11 Roc "
+            "volleys from the eastern scree, scattering three gorging rocs skyward while one lone Roc "
             "snarls over the dragon carcass!"
         )
 
@@ -961,7 +980,7 @@ class OstrobardSession:
             witnessed=True,
         )
         if self.state.roc_1706_outcome != "unresolved":
-            return f"The 1706 roc basin is already resolved ({self.state.roc_1706_outcome})."
+            return f"The foothills roc basin is already resolved ({self.state.roc_1706_outcome.replace('_', ' ')})."
         if mode == "stealth_salvage" and not (self.state.roc_distraction_active or self.state.charred_roc_recon_done):
             raise ValueError("requires_recon_or_distraction_for_stealth_salvage")
         self.state.roc_1706_outcome = mode
