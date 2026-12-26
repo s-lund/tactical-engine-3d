@@ -211,3 +211,47 @@ Recorded by `TKT-132`. Sections 1 to 6 are the results of 19 December 2026 and a
   restart tests made their folders inside threads (`7bed88f0`).
 - **Limits:** the three spell limits above, and those [listed here](../../learnings/2026-12-24-ms3-integration.md). Hosted CI and Linux were
   not run for this revision.
+
+---
+
+## 8. Verify Speedup (<5 min) & Cross-Client Debt Sweep (26 December 2026)
+
+Completed to cut full `scripts/verify.py` wall time from `10m 47s` (`647s`) to `<5 min` (`<300s`), close every cross-client bug and browser UI layout issue tracked in §5.3 and `game-godot/PROGRESS.md`, live-verify Raven's 4 continuity variant scenes, and add an automated earned L1→L12 multi-arc continuity replay test — with **0 dropped tests**, **`17/17` freezes intact**, **`8/8` C1 golden combat traces intact**, and fail-closed validation preserved throughout.
+
+### 8.1 Full-Suite Performance & Suite Splits (`647s` → `275.41s`, `2.35×` Faster)
+
+- **Measured-scene, campaign, & loader optimizations (fail-closed, zero skipped validation):**
+  - `engine-backend/adventure/district.py`: fixed the nested-tuple cache key in `_compose_session_packages` (raising multi-district `create`/`resume` cache hit rate from `0%` to `~99%`) and hoisted `runtime_bindings` outside scene/action/quest loops.
+  - `engine-backend/adventure/equipment.py`: replaced the coin-by-coin `gear.capacity()` loop in `_cargo_loads_with_disk` with exact $O(k^2)$ water-fill (eliminating `9.33M` redundant capacity recomputations in `test_spell_closeout_l5.py`).
+  - `engine-backend/adventure/loader.py`, `adventure/legacy_operations.py`, `adventure/raven_operations.py`: added `CSafeLoader` fast paths (`read_yaml_fast`, `load_catalog_fast`, `load_supplemented_fast`, `_resolve_text_assets_fast`).
+  - `engine-backend/adventure/botanical_navigation.py`, `botanical_flight.py`, `botanical_volume_navigation.py`, `botanical_sight.py`, `botanical_runtime_bodies.py`, `botanical_scene_positions.py`, `botanical_spell_volumes.py`, `game_botanical_quiet_movement.py`, `game_botanical_support_actions.py`, `game_botanical_object_support.py`, `game_botanical_scene_elapsed.py`, `game.py`: guarded `_GEOM_CACHE`/`_arena_geometry_equal` (`_b_verified=True`), AABB perimeter-wall visibility pruning, direct byte-streaming SHA-256 `_pin_encode`, single outer `_actual_frame_observation` in `_build_projected_game_state()`, scoped mid-txn `_program_pin`, and $O(\text{units})$ `_ReactionStartedSet`.
+  - `engine-backend/adventure/campaign_store.py`, `campaign_state.py`, `campaign.py`, `campaign_player.py`, `campaign_packages.py`, `campaign_arcs.py`, `campaign_regions.py`, `district_presentation.py`, `district_services.py`, `district_w5_spells.py`, `district_temple_supply.py`, `program_identity.py`, `game_c5_revivify_inventory_delta.py`, `session_runtime.py`: byte-exact validated payload LRU cache with Rust JSON roundtrip, `get_revision_verified` / `get_revision_and_region`, direct `validate_presentation`, `_prepare_ordinary_region_with_record`, `has_light` / `district_w5_spells` / `withdrawal_route` early exits, `verified_pins` fast path (preserving monkeypatched test hooks), and non-deepcopying idle session references on `/campaigns*` routes.
+- **Single-file critical-path splits (`0` dropped tests) & verifier scheduling:**
+  - Split `test_bm29_quiet_movement.py` (`606.52s` → `5` files), `test_bm28_support_flight.py` (`377.74s` → `3` files), `test_bm29_native_scene_elapsed.py` (`248.23s` → `2` files, `123/123` tests preserved), and `test_campaign_arc_migration.py` (`5` files).
+  - `scripts/verify.py` & `scripts/backend_test_timings.json`: overlapped independent read-only static/frontend scopes onto freed backend tail cores (`0.9s` net wall overhead), raised `resolve_backend_workers("auto")` cap from `16` to `min(cpu_count, 24)` (`<=16`-thread hosts unchanged), and refreshed timing weights for all `444` test files.
+
+| Metric | §6.1 Follow-Up (16w, `348` files) | **Current (24w auto, `444` files)** | Change | Target |
+| --- | ---: | ---: | ---: | --- |
+| Full `scripts/verify.py` (non-browser) | `647s` (`10m 47s`) | **`275.41s` (`4m 35s`)** | **`2.35×` (`-57.4%`)** | **`<5 min` (MET)** |
+| Backend pytest wall | `618.72s` (`6,290` tests) | **`274.5s` (`7,641` tests)** | **`2.25×` (`+1,351` tests)** | Worker idle `5.8%` |
+| Static + frontend wall overhead | `~28s` | **`0.9s` (tail-overlapped)** | **`-96.8%`** | All `7/7` scopes PASS |
+| 16-worker pure CPU sum (`-j 16` ref) | `7,829s` (pre-sweep 444w baseline) | **`4,836.2s` (`327.13s` wall)** | **`-38.2%` CPU** | Zero skipped checks |
+| Freeze checks / C1 golden traces | `17/17` / `8/8` | **`17/17` (`127` files) / `8/8`** | **Intact** | Fail-closed preserved |
+
+### 8.2 Cross-Client Bugs & Browser UI Layout Debt Closed
+
+1. **`visual_f6` "End Turn" failure (`botanical_flight_encounter_mismatch`):** Fixed in `engine-backend/game_visual_fixtures.py` by constructing a self-contained 12×12 measured botanical fixture (`encounter.visual_f6`) with genuine `candidate_v8` / `DistrictSession` / `MeasuredObjectProjection` / `MonsterWebObject` records; added `5` regression tests in `engine-backend/tests/test_visual_fixtures.py` and verified End Turn live via Playwright (`HTTP 200`, `0` errors, screenshots inspected).
+2. **Fresh-clone failure in `test_campaign_arc_migration.py` (missing git commit `19d20985`):** Replaced live `git archive 19d20985` lookup with checked-in verified baseline fixture `engine-backend/tests/fixtures/restructuring/baseline_19d20985_contract.json` while preserving `BASELINE_19D20985_COMMIT` and all `22` immutable SQLite baseline fixtures.
+3. **Additional server/test defects closed:** Fixed `ai_tactical.py` `magic_jar_soul` body lookup (`test_c5_magic_jar.py` `5/5` passing) and `test_campaign_district_live_checkpoint.py` unseeded Opportunity Attack playback settle flake.
+4. **All 3 §5.3 browser UI layout bugs + `useSessionRestoration.ts`:**
+   - Resolved `quiet_cast` / `object_round` top-right overlay collision with `BattleHUD`'s `LOG` box (`map-visualizer/app/page.tsx`, `app/globals.css`, `lib/arena-selection.ts`).
+   - Replaced stacked `SmokingBayArcWorkspace` layout with above-the-fold responsive grid (`components/regions/SmokingBayArcWorkspace.tsx`, `components/regions/shared.tsx`).
+   - Fixed 3rd+ L5+ hub hook clipping at `1366×768` (`components/CampaignHUD.tsx`) and updated `useSessionRestoration.ts` `handleStartGame` to call `navigateScreen("parties")`.
+   - Verified via `frontend` scope (`tsc`, `eslint --max-warnings 0`, `23/23` TS tests) and live Playwright screenshots across `1280×720`, `1366×768`, `1920×1080`, and `3440×1440` (`0` console/HTTP/image/overflow errors, `overlaps: false` on both measured overlays, `6/6` harbor hooks visible, `4` Smoking Bay actions above fold).
+
+### 8.3 Live Raven Continuity Scenes & Earned L1→L12 Multi-Arc Replay
+
+- **Raven 4 continuity variant scenes live-verified (`1366×768` & `1920×1080`, `8` PNGs inspected, `0` errors):** Triggered `rinisar_camp_split-v1.png`, `rinisar_camp_cleared-v1.png`, `hydra_cave_sealed-v1.png`, and `hydra_cave_cleared-v1.png` via live browser clicks on isolated non-default ports (`:3097`/`:8097`). Live playtesting uncovered and closed 2 Raven gameplay bugs: `sabotage_1905_camp` now draws `oil_flask` from shared party stores (`adventure/raven_operations.py`, `campaign_arcs_raven.py`), and `rv:seal_hydra` now binds & persists `rsess.rng` across retries (`campaign_arcs_raven.py`), both covered by new regression tests in `engine-backend/tests/test_raven_integrated_api_and_combat.py`.
+- **Automated full earned L1→L12 multi-arc continuity replay:** Added `engine-backend/tests/test_campaign_l1_to_l12_continuity_replay.py` playing a fresh L1 quartet (`0 XP`, `seed=2027`, zero synthetic XP/fact seeding) through Opening → Undercastle → Undercastle L2 → Botanical → Borders S1+S2 → Raven S1+S2 → Vasan S1 → Ostrobard S1+S2 → Smoking Bay S1+S2 → Dragon Mountain S1+S2 → L12 (`>=100,000 XP`), verifying all 4 organic K1 cross-arc ties, all 4 rumor verdicts, K3 clocks, shared gold/items, and mid-campaign + final SQLite `resume` & `manual.load_branch` parity.
+- **Honest verification scope:** Full local `scripts/verify.py` (`7,638 passed, 3 POSIX skipped, 0 failed`), `8/8` golden combat traces, and live Playwright visual checks (`visual_f6`, all 3 UI layout fixes, all 4 Raven continuity scenes) all passed. Hosted GitHub Actions CI remains paused until `2027-01-01`; the `3` POSIX-only tests remain skipped on Windows; Godot client tests were not re-run in this sweep (concurrent Godot work in `game-godot/` left untouched).
+- **Root-cause record:** [learnings/2026-12-26-verify-speedup-and-debt-sweep.md](../../learnings/2026-12-26-verify-speedup-and-debt-sweep.md).

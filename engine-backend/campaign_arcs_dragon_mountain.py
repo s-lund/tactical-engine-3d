@@ -51,7 +51,7 @@ from adventure.k3_travel import (
     TravelLedgerState,
     initialize_travel_ledger,
 )
-from adventure.text_assets import load_catalog
+from adventure.loader import load_catalog_fast as load_catalog
 from campaign_arc_contract import (
     ArcAdapterDescriptor,
     ArcCombatResultInput,
@@ -1370,7 +1370,7 @@ class DragonMountainArcAdapter:
         resources: ArcSharedResources,
         request: ArcProjectionRequest,
     ) -> ArcProjectionOutcome:
-        res = resources.clone()
+        res = resources.clone() if snapshot.snapshot_json else resources
         dmsess = _load_dragon_mountain_from_resources(snapshot, res) if snapshot.snapshot_json else None
         in_slice2 = (
             snapshot.slice == "slice2" or (dmsess is not None and dmsess.state.slice2_unlocked)

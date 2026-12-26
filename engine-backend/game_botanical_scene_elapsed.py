@@ -248,6 +248,69 @@ def _source_birth_factory(program, state):
         _FACTORY_SCOPE.reset(token)
 
 
+class _ReactionStartedSet:
+    """Compact interval-backed set of ``(round_number, unit_id)`` reservations.
+
+    Preserves exact ``set[tuple[int, str]]`` semantics for iteration, membership,
+    equality, ``frozenset(...)``, ``clear()``, and ``_replay_fingerprint()``, while
+    keeping multi-day regional travel intervals O(units) instead of O(rounds * units).
+    """
+
+    def __init__(self) -> None:
+        self._ranges: dict[str, list[tuple[int, int]]] = {}
+
+    def reserve_interval(self, start: int, end: int, unit_ids: tuple[str, ...]) -> bool:
+        if start > end or not unit_ids:
+            return True
+        for uid in unit_ids:
+            for lo, hi in self._ranges.get(uid, ()):
+                if not (end < lo or start > hi):
+                    return False
+        for uid in unit_ids:
+            bucket = self._ranges.get(uid)
+            if bucket is None:
+                self._ranges[uid] = [(start, end)]
+            elif bucket[-1][1] + 1 == start:
+                bucket[-1] = (bucket[-1][0], end)
+            else:
+                bucket.append((start, end))
+        return True
+
+    def clear(self) -> None:
+        self._ranges.clear()
+
+    def __bool__(self) -> bool:
+        return bool(self._ranges)
+
+    def __len__(self) -> int:
+        return sum(hi - lo + 1 for rows in self._ranges.values() for lo, hi in rows)
+
+    def __contains__(self, item: object) -> bool:
+        if not (isinstance(item, tuple) and len(item) == 2):
+            return False
+        rnd, uid = item
+        if type(rnd) is not int or type(uid) is not str:
+            return False
+        return any(lo <= rnd <= hi for lo, hi in self._ranges.get(uid, ()))
+
+    def __iter__(self):
+        for uid, rows in self._ranges.items():
+            for lo, hi in rows:
+                for rnd in range(lo, hi + 1):
+                    yield (rnd, uid)
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, _ReactionStartedSet):
+            return self._ranges == other._ranges
+        if isinstance(other, (set, frozenset)):
+            if not other and not self._ranges:
+                return True
+            if len(self) != len(other):
+                return False
+            return all(item in other for item in self)
+        return NotImplemented
+
+
 class NativeElapsedOwner:
     """One real speculative Work owns every retained native and one clock.
 
@@ -279,6 +342,7 @@ class NativeElapsedOwner:
         self.state, self.rng = work.state, work.rng
         self.program_pin = _program_pin(self.program)
         self._has_retained_scenes = bool(self.program.measured_scenes)
+        self._measured_locations = frozenset(row.location for row in self.program.measured_scenes)
         self.table = work.state.native_scene_receipts
         self.receipts = dict(self.table)
         self.spatial_table = work.state.scene_positions
@@ -291,7 +355,7 @@ class NativeElapsedOwner:
         self._round_party = dict(self.party)
         self._round_records = dict(self.records)
         self._round_natives = {key: (*row.units, *row.dead_bodies) for key, row in self.receipts.items()}
-        self._reaction_started: set[tuple[int, str]] = set()
+        self._reaction_started = _ReactionStartedSet()
         self.clock = work.state.elapsed_rounds
         self.start_clock = self.clock
         self.timer_frames: dict[str, NativeTimerAuthority] = {}
@@ -315,8 +379,18 @@ class NativeElapsedOwner:
         self.checkpoint = work.checkpoint
         self._preflight_sources()
 
+    def _needs_mid_txn_source_pin(self) -> bool:
+        return self._has_retained_scenes and (
+            bool(self.table)
+            or bool(self.spatial_table)
+            or bool(self._source_births)
+            or self.current_game is not None
+            or self.combat is not None
+            or self.state.location in self._measured_locations
+        )
+
     def _identity(self, *, source=None):
-        check_source = self._has_retained_scenes if source is None else source
+        check_source = self._needs_mid_txn_source_pin() if source is None else source
         if (_ACTIVE.get() is not self or self.work is not self._original_work
                 or self.work.state is not self.state
                 or self.work.rng is not self.rng or self.session.program is not self.program
@@ -853,13 +927,11 @@ class NativeElapsedOwner:
             raise ValueError('native_elapsed_genuine_round_start_required')
         self._validate_round_frames(frames)
         partition = self._actual_round_partition(frames)
-        starts = {(origin + offset + 1, unit.id) for offset in range(rounds)
-                  for _, units in partition for unit in units if not unit.dead}
-        if starts.intersection(self._reaction_started):
-            raise ValueError('native_elapsed_reaction_start_already_consumed')
+        living_ids = tuple(unit.id for _, units in partition for unit in units if not unit.dead)
         # Private consumed-phase proof, never a caller permission or durable
         # resource counter. Reserve the whole genuine interval before any roll.
-        self._reaction_started.update(starts)
+        if not self._reaction_started.reserve_interval(origin + 1, origin + rounds, living_ids):
+            raise ValueError('native_elapsed_reaction_start_already_consumed')
         self.processing = True
         try:
             from srd.barbarian import start_turn, end_turn

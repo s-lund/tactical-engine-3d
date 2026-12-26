@@ -7,6 +7,7 @@ and one `BEGIN IMMEDIATE` transaction per commit).
 """
 from __future__ import annotations
 
+from collections import OrderedDict
 from contextlib import closing, contextmanager
 import hashlib
 import json
@@ -16,6 +17,7 @@ import re
 import shutil
 import sqlite3
 import tempfile
+from threading import RLock
 from typing import Any, Iterator, Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError
@@ -48,6 +50,12 @@ from adventure.campaign_regions import (
 )
 from adventure.campaign_state import CampaignRecord, CURRENT_SCHEMA, upgrade_migration
 from storage_records import RecordUnavailable
+
+
+_DECODE_CACHE_LOCK = RLock()
+_DECODED_RECORD_CACHE: OrderedDict[str, CampaignRecord] = OrderedDict()
+_DECODED_REGION_CACHE: OrderedDict[str, RegionalSnapshot] = OrderedDict()
+_DECODE_CACHE_MAX = 64
 
 
 class CampaignConflict(ValueError):
@@ -326,19 +334,43 @@ class CampaignStore:
             raise self._unavailable("regional database ownership constraints are missing")
         return DB_VERSION_CURRENT
 
-    def _decode(self, row: sqlite3.Row) -> CampaignRecord:
+    def _decode(self, row: sqlite3.Row, *, copy: bool = True) -> CampaignRecord:
         try:
-            data = _strict_json_loads(row["payload"])
+            raw_payload = row["payload"]
+            if isinstance(raw_payload, str):
+                with _DECODE_CACHE_LOCK:
+                    cached = _DECODED_RECORD_CACHE.get(raw_payload)
+                    if cached is not None:
+                        _DECODED_RECORD_CACHE.move_to_end(raw_payload)
+                if cached is not None:
+                    if (cached.id != row["id"] or cached.party_id != row["party_id"]
+                            or cached.revision != row["revision"]):
+                        raise ValueError("Indexed identity/revision differs from record")
+                    if not copy:
+                        return cached
+                    return CampaignRecord.model_validate_json(
+                        raw_payload, context={"_verified_complete_json": True}
+                    )
+            data = _strict_json_loads(raw_payload)
             if not isinstance(data, dict):
                 raise ValueError("Expected an object")
             if type(data.get("schema_version")) is not int or data["schema_version"] not in _READABLE:
                 raise ValueError("Unsupported record version")
             if type(data.get("revision")) is not int:
                 raise ValueError("Invalid revision")
-            record = CampaignRecord.model_validate_json(row["payload"])
+            record = CampaignRecord.model_validate_json(raw_payload)
             if (record.id != row["id"] or record.party_id != row["party_id"]
                     or record.revision != row["revision"]):
                 raise ValueError("Indexed identity/revision differs from record")
+            if isinstance(raw_payload, str) and data["schema_version"] == _CURRENT:
+                cached_copy = CampaignRecord.model_validate_json(
+                    raw_payload, context={"_verified_complete_json": True}
+                )
+                with _DECODE_CACHE_LOCK:
+                    _DECODED_RECORD_CACHE[raw_payload] = cached_copy
+                    _DECODED_RECORD_CACHE.move_to_end(raw_payload)
+                    while len(_DECODED_RECORD_CACHE) > _DECODE_CACHE_MAX:
+                        _DECODED_RECORD_CACHE.popitem(last=False)
             return record
         except (ValueError, TypeError, UnicodeError, ValidationError) as exc:
             raise self._unavailable("record is damaged or incompatible") from exc
@@ -364,7 +396,13 @@ class CampaignStore:
         if result.rowcount != 1:
             raise CampaignConflict("Campaign revision changed; reload before retrying.")
 
-    def _decode_region(self, row: sqlite3.Row | dict[str, Any], record: CampaignRecord) -> RegionalSnapshot:
+    def _decode_region(
+        self,
+        row: sqlite3.Row | dict[str, Any],
+        record: CampaignRecord,
+        *,
+        copy: bool = True,
+    ) -> RegionalSnapshot:
         try:
             row_campaign_id = row["campaign_id"]
             row_revision = row["revision"]
@@ -373,12 +411,28 @@ class CampaignStore:
                 raise ValueError("Invalid indexed regional identity or revision")
             if not isinstance(raw_payload, str):
                 raise ValueError("Regional payload must be JSON text")
+            with _DECODE_CACHE_LOCK:
+                cached = _DECODED_REGION_CACHE.get(raw_payload)
+                if cached is not None:
+                    _DECODED_REGION_CACHE.move_to_end(raw_payload)
+            if cached is not None:
+                if cached.campaign_id != row_campaign_id or cached.revision != row_revision:
+                    raise ValueError("Indexed regional identity/revision differs from payload")
+                if cached.campaign_id != record.id or cached.revision != record.revision:
+                    raise ValueError("Regional snapshot identity/revision differs from campaign record")
+                validate_owner_region_ledger_completeness(record, cached)
+                return cached.model_copy(deep=True) if copy else cached
             snapshot = decode_regional_snapshot_json(raw_payload)
             if snapshot.campaign_id != row_campaign_id or snapshot.revision != row_revision:
                 raise ValueError("Indexed regional identity/revision differs from payload")
             if snapshot.campaign_id != record.id or snapshot.revision != record.revision:
                 raise ValueError("Regional snapshot identity/revision differs from campaign record")
             validate_owner_region_ledger_completeness(record, snapshot)
+            with _DECODE_CACHE_LOCK:
+                _DECODED_REGION_CACHE[raw_payload] = snapshot.model_copy(deep=True)
+                _DECODED_REGION_CACHE.move_to_end(raw_payload)
+                while len(_DECODED_REGION_CACHE) > _DECODE_CACHE_MAX:
+                    _DECODED_REGION_CACHE.popitem(last=False)
             return snapshot
         except (ValueError, TypeError, UnicodeError, ValidationError) as exc:
             raise self._unavailable("regional record is damaged or incompatible") from exc
@@ -390,6 +444,7 @@ class CampaignStore:
         record: CampaignRecord,
         *,
         region_required: bool,
+        copy: bool = True,
     ) -> RegionalSnapshot | None:
         if version == DB_VERSION_V1:
             self._validate_unimported_legacy_sidecar(record)
@@ -409,6 +464,7 @@ class CampaignStore:
                 "payload": row["region_payload"],
             },
             record,
+            copy=copy,
         )
 
     def _validate_unimported_legacy_sidecar(self, record: CampaignRecord) -> RegionalSnapshot | None:
@@ -482,12 +538,29 @@ class CampaignStore:
     @staticmethod
     def _validated(record: CampaignRecord) -> CampaignRecord:
         # Revalidate even model_copy/model_construct inputs before storing them.
-        data = record.model_dump(mode="json")
-        if type(data.get("schema_version")) is not int or data["schema_version"] != _CURRENT:
+        if type(getattr(record, "schema_version", None)) is not int or record.schema_version != _CURRENT:
             raise ValueError("Unsupported campaign record version")
-        if type(data.get("revision")) is not int:
+        if type(getattr(record, "revision", None)) is not int:
             raise ValueError("Invalid campaign record revision")
-        return CampaignRecord.model_validate_json(record.model_dump_json())
+        raw = record.model_dump_json()
+        with _DECODE_CACHE_LOCK:
+            cached = _DECODED_RECORD_CACHE.get(raw)
+            if cached is not None:
+                _DECODED_RECORD_CACHE.move_to_end(raw)
+        if cached is not None:
+            return CampaignRecord.model_validate_json(
+                raw, context={"_verified_complete_json": True}
+            )
+        validated = CampaignRecord.model_validate_json(raw)
+        cached_copy = CampaignRecord.model_validate_json(
+            raw, context={"_verified_complete_json": True}
+        )
+        with _DECODE_CACHE_LOCK:
+            _DECODED_RECORD_CACHE[raw] = cached_copy
+            _DECODED_RECORD_CACHE.move_to_end(raw)
+            while len(_DECODED_RECORD_CACHE) > _DECODE_CACHE_MAX:
+                _DECODED_RECORD_CACHE.popitem(last=False)
+        return validated
 
     @staticmethod
     def _validated_region_for(
@@ -536,6 +609,11 @@ class CampaignStore:
     ) -> None:
         """Transaction-local regional write seam; failures roll back both tables."""
         payload = region.canonical_json()
+        with _DECODE_CACHE_LOCK:
+            _DECODED_REGION_CACHE[payload] = region.model_copy(deep=True)
+            _DECODED_REGION_CACHE.move_to_end(payload)
+            while len(_DECODED_REGION_CACHE) > _DECODE_CACHE_MAX:
+                _DECODED_REGION_CACHE.popitem(last=False)
         if expected_revision is None:
             connection.execute(
                 "INSERT INTO campaign_regions (campaign_id, revision, payload) VALUES (?, ?, ?)",
@@ -726,6 +804,60 @@ class CampaignStore:
                 self._write_region(connection, validated_region, None)
                 self._mark_region_required(connection, record.id, record.revision)
             self._commit(connection)
+
+    def get_revision_and_region(self, record_id: str) -> tuple[int, RegionalSnapshot | None]:
+        """Strictly validate campaign + regional rows and return `(revision, region)` without deep-copying `record`."""
+        with self._connection() as connection:
+            with self._read_snapshot(connection) as version:
+                if version == DB_VERSION_V1:
+                    row = connection.execute("SELECT * FROM campaigns WHERE id=?", (record_id,)).fetchone()
+                    orphan = None
+                else:
+                    row = connection.execute(
+                        f"{self._JOINED_SELECT} WHERE c.id=?", (record_id,)
+                    ).fetchone()
+                    orphan = (
+                        connection.execute(
+                            "SELECT 1 FROM campaign_regions WHERE campaign_id=?", (record_id,)
+                        ).fetchone()
+                        if row is None
+                        else None
+                    )
+        if row is None:
+            if orphan is not None:
+                raise self._unavailable("orphaned regional record")
+            raise KeyError(record_id)
+        record = self._decode(row, copy=False)
+        region_required = self._row_region_required(row, version)
+        region = self._decode_joined_region_for_record(row, version, record, region_required=region_required, copy=True)
+        return record.revision, region
+
+    def get_revision_verified(self, record_id: str) -> int:
+        """Strictly validate stored campaign + regional rows and return the current revision without deep-copying."""
+        with self._connection() as connection:
+            with self._read_snapshot(connection) as version:
+                if version == DB_VERSION_V1:
+                    row = connection.execute("SELECT * FROM campaigns WHERE id=?", (record_id,)).fetchone()
+                    orphan = None
+                else:
+                    row = connection.execute(
+                        f"{self._JOINED_SELECT} WHERE c.id=?", (record_id,)
+                    ).fetchone()
+                    orphan = (
+                        connection.execute(
+                            "SELECT 1 FROM campaign_regions WHERE campaign_id=?", (record_id,)
+                        ).fetchone()
+                        if row is None
+                        else None
+                    )
+        if row is None:
+            if orphan is not None:
+                raise self._unavailable("orphaned regional record")
+            raise KeyError(record_id)
+        record = self._decode(row, copy=False)
+        region_required = self._row_region_required(row, version)
+        self._decode_joined_region_for_record(row, version, record, region_required=region_required, copy=False)
+        return record.revision
 
     def get(self, record_id: str) -> CampaignRecord:
         record, _ = self.get_with_region(record_id)

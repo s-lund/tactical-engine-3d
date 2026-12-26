@@ -211,7 +211,7 @@ Speed at 2560x1440 with 13 figures or with every panel full: scripts 1 ms, graph
 
 ## Known faults
 
-- **Server, in both versions:** in the demonstration `visual_f6` "End Turn" is refused with `botanical_flight_encounter_mismatch` (`engine-backend/adventure/botanical_flight.py`). Not changed; the message appears above the controls.
+- **Server, in both versions (fixed on server 26 December 2026):** in the demonstration `visual_f6` "End Turn" was refused with `botanical_flight_encounter_mismatch` (`engine-backend/adventure/botanical_flight.py`). Fixed in `engine-backend/game_visual_fixtures.py` (`encounter.visual_f6` now builds a self-contained 12×12 measured botanical fixture; `engine-backend/tests/test_visual_fixtures.py` `5/5` pass and live browser End Turn verified `HTTP 200`; Godot demo re-run pending).
 - Models, for the other job: hems of the fallen mage (up to 29 cm), coat of the ranger (19 cm) and strips of the barbarian (12 cm) go through the ground when they lie; shoes sink in 2–3 cm. Nothing was changed on them.
 - `skeleton` `idle` has no full drawing, only the small sheet; its green edges are taken out while cutting.
 - A fallen monk shows a tiny speck of skin at the left and right edge of the collar, a barbarian and a cleric a light spot there at most.

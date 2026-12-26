@@ -2140,7 +2140,7 @@ class VasanArcAdapter:
         resources: ArcSharedResources,
         request: ArcProjectionRequest,
     ) -> ArcProjectionOutcome:
-        res = resources.clone()
+        res = resources.clone() if snapshot.snapshot_json else resources
         vsess = _load_vasan_from_resources(snapshot, res) if snapshot.snapshot_json else None
         vasan_in_slice2 = snapshot.slice == "slice2" and bool(snapshot.snapshot_json)
 

@@ -312,8 +312,8 @@ def load_candidate_v6(path, *, text_root=None, operation_handlers=None, runtime_
     """Load and validate, refusing unbound new operations before runtime admission."""
     from pathlib import Path
     from adventure.candidate_v6_validation import validate_candidate_v6, admit_candidate_v6
-    from adventure.text_assets import TEXT_ROOT, read_yaml
-    from adventure.text_supplements import load_supplemented
+    from adventure.text_assets import TEXT_ROOT
+    from adventure.loader import read_yaml_fast as read_yaml, load_supplemented_fast as load_supplemented
     ir = Candidate.model_validate(read_yaml(Path(path)))
     catalog = load_supplemented(ir.text_catalog, ir.text_supplements,
                                text_root if text_root is not None else TEXT_ROOT)

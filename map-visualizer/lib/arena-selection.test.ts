@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import {
   autoSkipTurnKey,
   buildCampaignActionDispatch,
@@ -14,6 +16,7 @@ import {
   shouldAcceptGameState,
   shouldAcceptPlaybackAck,
   shouldCommitReloadRestore,
+  shouldInvalidateReloadRestoreOnNavigate,
   type ArenaSelectionTrigger,
 } from "./arena-selection";
 import {
@@ -645,6 +648,34 @@ const ALL_TRIGGERS: ArenaSelectionTrigger[] = [
     }),
     false,
   );
+
+  // Navigating to "parties" (and other sub-screens) invalidates reload-restore generation
+  for (const sub of ["parties", "load", "create", "scenario", "party", "save"]) {
+    assert.equal(
+      shouldInvalidateReloadRestoreOnNavigate(sub),
+      true,
+      `Navigating to ${sub} must invalidate reload-restore generation`,
+    );
+    assert.equal(
+      shouldCommitReloadRestore({
+        cancelled: false,
+        restoreGeneration: 0,
+        currentRestoreGeneration: 0,
+        currentScreen: sub,
+      }),
+      false,
+    );
+  }
+  assert.equal(shouldInvalidateReloadRestoreOnNavigate("menu"), false);
+  assert.equal(shouldInvalidateReloadRestoreOnNavigate("play"), false);
+
+  // Verify useSessionRestoration.ts handleStartGame uses navigateScreen("parties")
+  const hookSrc = fs.readFileSync(
+    path.resolve(process.cwd(), "app/hooks/useSessionRestoration.ts"),
+    "utf8",
+  );
+  assert.match(hookSrc, /navigateScreen\("parties"\)/);
+  assert.doesNotMatch(hookSrc, /setScreen\("parties"\)/);
 }
 
 console.log("Arena selection, playback envelope, and stale-revision assertions passed");

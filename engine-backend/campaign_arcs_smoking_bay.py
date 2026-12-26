@@ -59,7 +59,7 @@ from adventure.smoking_bay_operations import (
     SMOKING_BAY_KNOWLEDGE,
     SmokingBaySession,
 )
-from adventure.text_assets import load_catalog
+from adventure.loader import load_catalog_fast as load_catalog
 from adventure.viz_economy import (
     MAZARDAN_OFFER_GP,
     VIZ_CLUB_ENTRY_FEE_GP,
@@ -2305,7 +2305,7 @@ class SmokingBayArcAdapter:
         resources: ArcSharedResources,
         request: ArcProjectionRequest,
     ) -> ArcProjectionOutcome:
-        res = resources.clone()
+        res = resources.clone() if snapshot.snapshot_json else resources
         sbsess = _load_smoking_bay_from_resources(snapshot, res) if snapshot.snapshot_json else None
         sb_in_slice2 = (snapshot.slice == "slice2" or (sbsess is not None and sbsess.state.slice_unlocked >= 2)) and bool(snapshot.snapshot_json)
 

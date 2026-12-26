@@ -223,7 +223,7 @@ class StatusAbilityMixin:
         fog = {(t.x,t.y) for _,area in local_areas
                if area.ability_id in {'fog_cloud', 'sleet_storm', 'stinking_cloud', 'wall_of_fire', 'wall_of_stone', 'wall_of_thorns', 'cloudkill'} for t in area.tiles}
         lightly_obscured = (
-            {(t.x, t.y) for _, area in self._web_areas() for t in area.tiles}
+            {(t.x, t.y) for _, area in local_areas if area.ability_id == 'web' for t in area.tiles}
             | {(t.x, t.y) for _, area in local_areas if area.ability_id == 'insect_plague' for t in area.tiles}
         )
         for unit in self.units.values():

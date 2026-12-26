@@ -48,6 +48,21 @@ def packages():
     return [*dependencies,Package.of(c7.Candidate.model_validate(raw),catalog())]
 
 
+_L5_PARTY_TEMPLATE = None
+
+
+def _get_l5_party_template():
+    global _L5_PARTY_TEMPLATE
+    if _L5_PARTY_TEMPLATE is None:
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix='obj_round_confirmed_') as td:
+            confirmed=attained_four(Path(td)/'confirmed')
+            for hero in ('fighter','sorcerer','cleric','rogue'):
+                confirmed.level_up(level_five_action(confirmed,hero),expected_revision=confirmed.state.revision)
+            _L5_PARTY_TEMPLATE = confirmed.state.party.model_copy(deep=True)
+    return _L5_PARTY_TEMPLATE.model_copy(deep=True)
+
+
 @pytest.fixture
 def client(tmp_path,monkeypatch):
     import main,campaign_packages
@@ -75,10 +90,7 @@ def client(tmp_path,monkeypatch):
     pins=[p.fingerprint() for p in rows[:3]]
     monkeypatch.setattr(campaign_packages,'registered_districts',lambda:rows[1:])
     monkeypatch.setattr(campaign_packages,'readable_districts',lambda:rows[1:])
-    confirmed=attained_four(tmp_path/'confirmed')
-    for hero in ('fighter','sorcerer','cleric','rogue'):
-        confirmed.level_up(level_five_action(confirmed,hero),expected_revision=confirmed.state.revision)
-    party=confirmed.state.party
+    party=_get_l5_party_template()
     set_store(JsonStore(tmp_path/'api'))
     saved=get_store().put_party(SavedParty(id=str(uuid4()),updated_at='2026-10-04T00:00:00+00:00',
         name='Object action diagnostic',members=list(party.records.values()),combatants=party.units,

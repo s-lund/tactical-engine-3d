@@ -14,7 +14,7 @@ from adventure.botanical_flight import FlightBody
 from adventure.botanical_runtime_bodies import runtime_body_facts
 from adventure.botanical_navigation import (NavigationBody, NavigationEdge,
     BotanicalNavigationContext, BotanicalRoute, BotanicalWalkPrefix,
-    _height, _link, _swept, navigation_context)
+    _height, _link, _supports, _swept, navigation_context)
 from game_botanical_creatures import botanical_climb_speed_feet
 from grid import DIAGONAL_COST, NEIGHBOR_STEPS, ORTHO_COST
 from srd.c1_support import thief
@@ -36,6 +36,8 @@ class VolumeGroundFrame:
 
 
 _SIZES = ('tiny', 'small', 'medium', 'large', 'huge', 'gargantuan')
+_SIZE_INDEX = {name: idx for idx, name in enumerate(_SIZES)}
+_FACING_BY_DELTA = {(dx, dy): facing for dx, dy, _, facing in NEIGHBOR_STEPS}
 
 
 def _navigation_body(body):
@@ -90,13 +92,27 @@ def _contacts(frame, cell, *, low=None, high=None, foot=None):
 
 def _passable(frame, other):
     return (frame.actor.side == other.side or other.incapacitated or other.size == 'tiny'
-            or abs(_SIZES.index(frame.actor.size) - _SIZES.index(other.size)) >= 2)
+            or abs(_SIZE_INDEX[frame.actor.size] - _SIZE_INDEX[other.size]) >= 2)
+
+
+def _cell_height(context, actor, cell, supports=None):
+    if supports is None:
+        supports = _supports(context.surfaces)
+    if actor.width == 1 and actor.height == 1:
+        if cell in context.walls:
+            raise ValueError('botanical_unsupported_navigation_body')
+        height = supports.get(cell)
+        if height is None:
+            raise ValueError('botanical_unsupported_navigation_body')
+        return height
+    return _height(context, _navigation_body(actor), cell)
 
 
 def _legal(frame, cell, *, standing):
+    actor = frame.actor
     try:
-        feet = _height(frame.context, _navigation_body(frame.actor), cell)
-        if frame.context.ceiling_feet is not None and feet + frame.actor.body_feet > frame.context.ceiling_feet:
+        feet = _cell_height(frame.context, actor, cell)
+        if frame.context.ceiling_feet is not None and feet + actor.body_feet > frame.context.ceiling_feet:
             return False
         contacts = _contacts(frame, cell, foot=feet)
         if standing:
@@ -112,10 +128,11 @@ def volume_ground_edge(frame, start, end):
     if frame.unavailable or start == end:
         return None
     actor = frame.actor
-    body = _navigation_body(actor)
+    context = frame.context
+    supports = _supports(context.surfaces)
     try:
-        b = _height(frame.context, body, end)
-        if frame.context.ceiling_feet is not None and b + actor.body_feet > frame.context.ceiling_feet:
+        b = _cell_height(context, actor, end, supports)
+        if context.ceiling_feet is not None and b + actor.body_feet > context.ceiling_feet:
             return None
         end_contacts = _contacts(frame, end, foot=b)
         if frame.movement_kind == 'forced':
@@ -123,7 +140,7 @@ def volume_ground_edge(frame, start, end):
                 return None
         elif any(not _passable(frame, other) for other in end_contacts):
             return None
-        a = _height(frame.context, body, start)
+        a = _cell_height(context, actor, start, supports)
         dx, dy = end[0] - start[0], end[1] - start[1]
         link = None
         if a == b:
@@ -135,11 +152,12 @@ def volume_ground_edge(frame, start, end):
         else:
             if frame.prone or frame.movement_kind == 'forced':
                 return None
-            link = _link(frame.context, body, start, end)
+            body = _navigation_body(actor)
+            link = _link(context, body, start, end)
             if link is None:
                 return None
             swept = _swept(body, start, end)
-            if swept & frame.context.walls:
+            if swept & context.walls:
                 return None
             # Keep the released link's conservative full swept-column check,
             # but compare actual vertical solids rather than every planar cell.
@@ -163,8 +181,7 @@ def volume_ground_edge(frame, start, end):
         else:
             base = link.climb_cost_feet if frame.climb_speed else link.normal_cost_feet
             cost = (base + int(hard) * (link.horizontal_feet + link.vertical_feet)) / 5
-        facing = next(f for sx, sy, _, f in NEIGHBOR_STEPS
-            if (sx, sy) == ((dx > 0) - (dx < 0), (dy > 0) - (dy < 0)))
+        facing = _FACING_BY_DELTA[((dx > 0) - (dx < 0), (dy > 0) - (dy < 0))]
         return NavigationEdge(start, end, facing, 'climb' if link else 'walk',
                               link.id if link else None, cost)
     except ValueError:
@@ -202,20 +219,147 @@ def volume_ground_reachable(frame, allowance):
     allowance = _budget(allowance)
     if frame.unavailable:
         return {}
-    start = frame.actor.x, frame.actor.y
+    actor = frame.actor
+    aw, ah, abody = actor.width, actor.height, actor.body_feet
+    actor_side = actor.side
+    actor_size_idx = _SIZE_INDEX[actor.size]
+    context = frame.context
+    walls = context.walls
+    ceiling = context.ceiling_feet
+    supports = _supports(context.surfaces)
+    floor_difficult = frame.floor_difficult
+    forced = frame.movement_kind == 'forced'
+    prone = frame.prone
+    climb_speed = frame.climb_speed
+    unit_1x1 = aw == 1 and ah == 1
+    body_obj = _navigation_body(actor)
+
+    # Index matching climb links by start cell for O(1) lookup.
+    links_by_cell: dict[tuple[int, int], list[tuple[tuple[int, int], object]]] = {}
+    if aw == ah and not prone and not forced:
+        for link in context.links:
+            if link.footprint == aw:
+                links_by_cell.setdefault(link.start, []).append((link.end, link))
+                links_by_cell.setdefault(link.end, []).append((link.start, link))
+
+    body_rows = tuple(
+        (
+            b.x, b.y, b.x + b.width, b.y + b.height,
+            b.foot_feet, b.foot_feet + b.body_feet,
+            b.side == actor_side or b.incapacitated or b.size == 'tiny'
+            or abs(actor_size_idx - _SIZE_INDEX[b.size]) >= 2,
+            b.side != actor_side and b.size != 'tiny',
+        )
+        for b in frame.bodies
+    )
+
+    # Per-call cache: cell -> (height, standing, creature_hard) or None if impassable/invalid.
+    cell_cache: dict[tuple[int, int], tuple[int, bool, bool] | None] = {}
+
+    def eval_cell(cell):
+        hit = cell_cache.get(cell, False)
+        if hit is not False:
+            return hit
+        cx, cy = cell
+        if cx < 0 or cy < 0:
+            cell_cache[cell] = None
+            return None
+        if unit_1x1:
+            if cell in walls:
+                cell_cache[cell] = None
+                return None
+            h = supports.get(cell)
+            if h is None:
+                cell_cache[cell] = None
+                return None
+        else:
+            try:
+                h = _height(context, body_obj, cell)
+            except ValueError:
+                cell_cache[cell] = None
+                return None
+        high = h + abody
+        if ceiling is not None and high > ceiling:
+            cell_cache[cell] = None
+            return None
+        px2, py2 = cx + aw, cy + ah
+        standing = True
+        creature_hard = False
+        for bx, by, bx2, by2, bfoot, btop, can_pass, is_hard in body_rows:
+            if cx < bx2 and bx < px2 and cy < by2 and by < py2 and (h if h > bfoot else bfoot) < (high if high < btop else btop):
+                standing = False
+                if forced or not can_pass:
+                    cell_cache[cell] = None
+                    return None
+                if is_hard:
+                    creature_hard = True
+        entry = (h, standing, creature_hard)
+        cell_cache[cell] = entry
+        return entry
+
+    start = actor.x, actor.y
+    try:
+        start_h = _cell_height(context, actor, start, supports)
+    except ValueError:
+        return {}
     best, parents, queue = {start: 0.}, {}, [(0., start)]
     while queue:
         cost, cell = heapq.heappop(queue)
         if cost > best[cell] + 1e-9:
             continue
-        for edge in _neighbors(frame, cell):
-            value = cost + edge.cost
-            if value <= allowance + 1e-9 and value < best.get(edge.end, math.inf) - 1e-9:
-                best[edge.end], parents[edge.end] = value, edge
-                heapq.heappush(queue, (value, edge.end))
+        cx, cy = cell
+        cur_info = eval_cell(cell)
+        ah_cur = cur_info[0] if cur_info is not None else start_h
+        seen_dests = None
+        cell_links = links_by_cell.get(cell)
+        if cell_links:
+            seen_dests = set()
+        for dx, dy, _, facing in NEIGHBOR_STEPS:
+            nc = (cx + dx, cy + dy)
+            if seen_dests is not None:
+                seen_dests.add(nc)
+            dest = eval_cell(nc)
+            if dest is None:
+                continue
+            bh, _, creature_hard = dest
+            if bh == ah_cur:
+                if dx and dy:
+                    if eval_cell((cx + dx, cy)) is None or eval_cell((cx, cy + dy)) is None:
+                        continue
+                floor_hard = nc in floor_difficult if unit_1x1 else bool(_cells(actor, nc) & floor_difficult)
+                hard = floor_hard or creature_hard
+                if forced:
+                    ec = 1.
+                else:
+                    step = DIAGONAL_COST if (dx and dy) else ORTHO_COST
+                    ec = float(step * (1 + int(hard) + int(prone)))
+                value = cost + ec
+                if value <= allowance + 1e-9 and value < best.get(nc, math.inf) - 1e-9:
+                    best[nc], parents[nc] = value, NavigationEdge(cell, nc, facing, 'walk', None, ec)
+                    heapq.heappush(queue, (value, nc))
+            elif cell_links:
+                # Handled by link check below (keep exact deduplicated order)
+                edge = volume_ground_edge(frame, cell, nc)
+                if edge is not None:
+                    value = cost + edge.cost
+                    if value <= allowance + 1e-9 and value < best.get(nc, math.inf) - 1e-9:
+                        best[nc], parents[nc] = value, edge
+                        heapq.heappush(queue, (value, nc))
+        if cell_links:
+            for nc, _ in cell_links:
+                if nc in seen_dests or nc[0] < 0 or nc[1] < 0:
+                    continue
+                seen_dests.add(nc)
+                edge = volume_ground_edge(frame, cell, nc)
+                if edge is not None:
+                    value = cost + edge.cost
+                    if value <= allowance + 1e-9 and value < best.get(nc, math.inf) - 1e-9:
+                        best[nc], parents[nc] = value, edge
+                        heapq.heappush(queue, (value, nc))
     result = {}
     for cell in sorted(best):
-        if not _legal(frame, cell, standing=True):
+        info = eval_cell(cell)
+        if info is None or not info[1]:
             continue
         points, edges = [cell], []
         while points[-1] in parents:

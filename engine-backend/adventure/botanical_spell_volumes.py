@@ -199,57 +199,87 @@ def _fog_volume(game_context, source_id, area):
 
 def _fog_ray_query(volume, blocks):
     """Pure existing ray/energy-shadow kernel, given actual room solids."""
-    origin = volume.origin
+    ox, oy, oz = volume.origin
     r = volume.extent_feet
-    bounds = (origin[0]-r, origin[1]-r, origin[2]-r,
-              origin[0]+r, origin[1]+r, origin[2]+r)
-
+    bx0, by0, bz0 = ox - r, oy - r, oz - r
+    bx1, by1, bz1 = ox + r, oy + r, oz + r
+    bounds = (bx0, by0, bz0, bx1, by1, bz1)
+    ex, ey, ez = ox, oy, oz + _EPS
+    emitter = (ex, ey, ez)
+    base_planes = (
+        frozenset((bx0, bx1, *(box[0] for box in blocks), *(box[3] for box in blocks))),
+        frozenset((by0, by1, *(box[1] for box in blocks), *(box[4] for box in blocks))),
+        frozenset((bz0, bz1, *(box[2] for box in blocks), *(box[5] for box in blocks))),
+    )
+    normals_set = set()
+    for box in blocks:
+        x0, y0, z0, x1, y1, z1 = box
+        corners = (
+            (x0, y0, z0), (x1, y0, z0), (x0, y1, z0), (x1, y1, z0),
+            (x0, y0, z1), (x1, y0, z1), (x0, y1, z1), (x1, y1, z1),
+        )
+        for bits in range(8):
+            cx, cy, cz = corners[bits]
+            ux, uy, uz = cx - ex, cy - ey, cz - ez
+            for axis in range(3):
+                if bits & (1 << axis):
+                    continue
+                ox2, oy2, oz2 = corners[bits | (1 << axis)]
+                vx, vy, vz = ox2 - ex, oy2 - ey, oz2 - ez
+                nx = uy * vz - uz * vy
+                ny = uz * vx - ux * vz
+                nz = ux * vy - uy * vx
+                if nx or ny or nz:
+                    normals_set.add((nx, ny, nz))
+    edge_normals = tuple(normals_set)
 
     def obscured(a, b):
         if not _hits(a, b, bounds):
             return False
-        cuts = {0., 1.}
+        ax, ay, az = a
+        bx, by, bz = b
+        dx, dy, dz = bx - ax, by - ay, bz - az
+        cuts = {0.0, 1.0}
         # Partition at cloud/solid boundaries and projected solid edges. A
         # shadow changes at the plane through the real emitter and a box edge;
         # box/voxel planes alone miss narrow admitted intervals above solids.
-        for axis, (start, end) in enumerate(zip(a, b)):
-            if abs(end-start) < 1e-12:
+        for axis, start, end, delta_axis in ((0, ax, bx, dx), (1, ay, by, dy), (2, az, bz, dz)):
+            if -1e-12 < delta_axis < 1e-12:
                 continue
-            planes = {bounds[axis], bounds[axis+3]}
-            planes.update(box[axis] for box in blocks)
-            planes.update(box[axis+3] for box in blocks)
-            planes.update(range(math.floor(min(start,end)/5)*5,
-                                math.ceil(max(start,end)/5)*5+1, 5))
-            cuts.update(t for plane in planes if 0 < (t := (plane-start)/(end-start)) < 1)
-        emitter = (*volume.origin[:2], volume.origin[2]+_EPS)
-        sample_start = (*a[:2], a[2]+_EPS)
-        delta = tuple(end-start for start,end in zip(a,b))
-        for box in blocks:
-            corners = [tuple(box[i+3] if bits & (1 << i) else box[i]
-                             for i in range(3)) for bits in range(8)]
-            for bits, corner in enumerate(corners):
-                for axis in range(3):
-                    if bits & (1 << axis):
-                        continue
-                    other = corners[bits | (1 << axis)]
-                    u = tuple(p-q for p,q in zip(corner,emitter))
-                    v = tuple(p-q for p,q in zip(other,emitter))
-                    normal = (u[1]*v[2]-u[2]*v[1],
-                              u[2]*v[0]-u[0]*v[2],
-                              u[0]*v[1]-u[1]*v[0])
-                    denominator = sum(n*d for n,d in zip(normal,delta))
-                    if abs(denominator) < 1e-12:
-                        continue
-                    numerator = sum(n*(p-q) for n,p,q in zip(normal,sample_start,emitter))
-                    t = -numerator/denominator
-                    if 0 < t < 1:
-                        cuts.add(t)
+            inv = 1.0 / delta_axis
+            for plane in base_planes[axis]:
+                t = (plane - start) * inv
+                if 0.0 < t < 1.0:
+                    cuts.add(t)
+            lo_val, hi_val = (start, end) if start < end else (end, start)
+            for plane in range(math.floor(lo_val / 5) * 5, math.ceil(hi_val / 5) * 5 + 1, 5):
+                t = (plane - start) * inv
+                if 0.0 < t < 1.0:
+                    cuts.add(t)
+        sx, sy, sz = ax - ex, ay - ey, az + _EPS - ez
+        for nx, ny, nz in edge_normals:
+            denom = nx * dx + ny * dy + nz * dz
+            if denom >= 1e-12 or denom <= -1e-12:
+                t = -(nx * sx + ny * sy + nz * sz) / denom
+                if 0.0 < t < 1.0:
+                    cuts.add(t)
         ordered = sorted(cuts)
-        for left, right in zip(ordered, ordered[1:]):
-            t = (left+right)/2
-            point = tuple(start+(end-start)*t for start,end in zip(a,b))
-            if all(bounds[i] < point[i] < bounds[i+3] for i in range(3)) and energy_reaches(volume, point, blocks):
-                return True
+        prev = ordered[0]
+        for curr in ordered[1:]:
+            t = (prev + curr) * 0.5
+            prev = curr
+            px = ax + dx * t
+            py = ay + dy * t
+            pz = az + dz * t
+            if bx0 < px < bx1 and by0 < py < by1 and bz0 < pz < bz1:
+                target = (px, py, pz + _EPS)
+                blocked = False
+                for box in blocks:
+                    if _hits(emitter, target, box):
+                        blocked = True
+                        break
+                if not blocked:
+                    return True
         return False
 
     return obscured

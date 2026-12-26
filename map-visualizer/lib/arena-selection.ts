@@ -399,6 +399,16 @@ export function nextScreenAfterCreditsDismiss<S extends string>(current: S): S |
 }
 
 /**
+ * True when navigating to `target` should invalidate any in-flight background
+ * tab-reload session restoration (every sub-screen such as `parties`, `load`,
+ * `create`, `scenario`, `party`, and `save`, while leaving `menu` / `play`
+ * eligible to finish restoration).
+ */
+export function shouldInvalidateReloadRestoreOnNavigate(target: string): boolean {
+  return target !== "menu" && target !== "play";
+}
+
+/**
  * Guard background tab-reload session restoration against explicit user
  * navigation (e.g. `returnToMenu`, `enterPlay`, or opening a menu sub-screen),
  * while allowing StartupCredits dismissal to complete restoration cleanly.

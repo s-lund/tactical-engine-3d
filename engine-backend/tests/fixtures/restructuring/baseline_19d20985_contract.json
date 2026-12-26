@@ -1,0 +1,93 @@
+{
+  "baseline_commit": "19d20985bc20fab1172a63313df64621e35ce6df",
+  "baseline_engine_fingerprint": "871ce1e5f30363feb4a6f93284bec0f6d08c043f724bd051cea9eed0872e9288",
+  "captured_at_schema": 13,
+  "description": "Verified checked-in baseline 19d20985 SQLite & Borders Slice 2 wire-format contract so rollback compatibility tests run deterministically on fresh clones without live git history.",
+  "campaigns_db": {
+    "user_version": 1,
+    "tables": ["campaigns"],
+    "record_keys": [
+      "campaign_id",
+      "format",
+      "id",
+      "interrupted_combat",
+      "migrations",
+      "packages",
+      "party_id",
+      "party_name",
+      "precombat",
+      "revision",
+      "schema_version",
+      "snapshot"
+    ]
+  },
+  "campaign_arcs_db": {
+    "user_version": 0,
+    "tables": ["arc_states"],
+    "stored_arc_keys": [
+      "active_arc",
+      "borders_json",
+      "borders_messages",
+      "borders_slice",
+      "legacy_json",
+      "legacy_messages",
+      "raven_json",
+      "raven_messages",
+      "raven_shared_consumables",
+      "raven_slice",
+      "smoking_bay_json",
+      "smoking_bay_messages",
+      "smoking_bay_slice",
+      "vasan_json",
+      "vasan_messages",
+      "vasan_slice"
+    ],
+    "borders_slice2_state_keys": [
+      "claimed_rewards",
+      "corroded_armors",
+      "corroded_weapons",
+      "elapsed_rounds",
+      "encounters",
+      "inventory",
+      "jorvik_intel_verified",
+      "jorvik_resolution",
+      "k1_factions",
+      "k3_travel",
+      "keep_plaque_inspected",
+      "location",
+      "ooze_bounty_settled",
+      "party_gp",
+      "party_xp",
+      "salvage_pool",
+      "sigrun_bounty_settled",
+      "sigrun_dispatch_accepted"
+    ],
+    "forbidden_post_baseline_borders_slice2_keys": [
+      "slice1_quests",
+      "slice1_flags",
+      "slice1_cache_attempted",
+      "slice1_cache_revealed",
+      "slice1_cache_collected"
+    ],
+    "borders_slice2_encounter_keys": [
+      "encounter.bm.0107.sigrun_command",
+      "encounter.bm.0107.supply_train",
+      "encounter.bm.0107.vanguard",
+      "encounter.bmb2.black_pudding",
+      "encounter.bmb2.maracan_court",
+      "encounter.bmb2.ochre_jellies"
+    ]
+  },
+  "campaign_manual_saves_db": {
+    "user_version": 0,
+    "tables": ["saves"],
+    "format_v1_keys": [
+      "digest",
+      "engine_fingerprint",
+      "events",
+      "origin",
+      "summary",
+      "version"
+    ]
+  }
+}

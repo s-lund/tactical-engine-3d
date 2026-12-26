@@ -265,6 +265,20 @@ def reconcile_revival_debits(game):
         binding.acknowledgements[debit.attempt_id] = debit
 
 
+_FP_INT_TOKENS = {i: f'I{i};'.encode('ascii') for i in range(-64, 1024)}
+_FP_S_LEN = tuple(f'S{i}:'.encode('ascii') for i in range(256))
+_FP_O_TOK = tuple(f'O{i}:'.encode('ascii') for i in range(4096))
+_FP_R_TOK = tuple(f'R{i};'.encode('ascii') for i in range(4096))
+_FP_D_LEN = tuple(f'D{i}:'.encode('ascii') for i in range(256))
+_FP_L_LEN = tuple(f'L{i}:'.encode('ascii') for i in range(256))
+_FP_T_LEN = tuple(f'T{i}:'.encode('ascii') for i in range(256))
+_FP_U_LEN = tuple(f'{i}:'.encode('ascii') for i in range(256))
+_FP_LABELS: dict[type, bytes] = {}
+_FP_KIND_CACHE: dict[type, int] = {}
+_FP_STR_CACHE: dict[str, bytes] = {}
+_FP_MODEL_META_CACHE: dict[tuple[type, tuple[str, ...]], tuple] = {}
+
+
 def _replay_fingerprint(snapshot):
     """Pin the complete actual arena graph, including aliases/excluded fields.
 
@@ -275,184 +289,379 @@ def _replay_fingerprint(snapshot):
     """
     from adventure.district import Work
     memo = {}
-    labels: dict[type, bytes] = {}
-    hasher = hashlib.sha256()
-    update = hasher.update
+    labels = _FP_LABELS
+    kind_cache = _FP_KIND_CACHE
+    str_cache = _FP_STR_CACHE
+    model_meta_cache = _FP_MODEL_META_CACHE
+    chunks: list[bytes] = []
+    append = chunks.append
+    int_tokens = _FP_INT_TOKENS
+    s_len = _FP_S_LEN
+    o_tok = _FP_O_TOK
+    r_tok = _FP_R_TOK
+    d_len = _FP_D_LEN
+    l_len = _FP_L_LEN
+    t_len = _FP_T_LEN
+    u_len = _FP_U_LEN
+    _type = type
+    _len = len
+    _id = id
+
+    def encode_str_token(text: str) -> bytes:
+        cached = str_cache.get(text)
+        if cached is not None:
+            return cached
+        raw = text.encode('utf-8', 'surrogatepass')
+        n = _len(raw)
+        tok = (s_len[n] if n < 256 else f'S{n}:'.encode('ascii')) + raw
+        if n <= 128 and _len(str_cache) < 32768:
+            str_cache[text] = tok
+        return tok
 
     def put_label(cls):
         encoded = labels.get(cls)
         if encoded is None:
             raw = (cls.__module__ + '.' + cls.__qualname__).encode('utf-8')
-            encoded = f'{len(raw)}:'.encode('ascii') + raw
-            labels[cls] = encoded
-        update(encoded)
+            encoded = f'{_len(raw)}:'.encode('ascii') + raw
+            if _len(labels) < 4096:
+                labels[cls] = encoded
+        append(encoded)
 
     def put_str(text: str):
-        raw = text.encode('utf-8', 'surrogatepass')
-        update(f'S{len(raw)}:'.encode('ascii'))
-        update(raw)
+        append(encode_str_token(text))
+
+    def get_model_meta(cls):
+        mf = cls.__pydantic_fields__ if ('model_fields' not in cls.__dict__ and hasattr(cls, '__pydantic_fields__')) else cls.model_fields
+        meta_key = (cls, tuple(mf))
+        meta = model_meta_cache.get(meta_key)
+        if meta is not None:
+            return meta[0], mf, meta[1], meta[2], meta[3], meta[4], meta[5]
+        encoded_label = labels.get(cls)
+        if encoded_label is None:
+            raw = (cls.__module__ + '.' + cls.__qualname__).encode('utf-8')
+            encoded_label = f'{_len(raw)}:'.encode('ascii') + raw
+            if _len(labels) < 4096:
+                labels[cls] = encoded_label
+        pm_header = b'PM' + encoded_label
+        n_mf = _len(mf)
+        d_hdr = d_len[n_mf] if n_mf < 256 else f'D{n_mf}:'.encode('ascii')
+        sorted_keys = sorted(mf)
+        key_pairs = tuple((k, encode_str_token(k)) for k in sorted_keys)
+        mf_frozenset = frozenset(sorted_keys)
+        if n_mf == 0:
+            full_fset_blob = b'U0:;'
+        else:
+            u_hdr = u_len[n_mf] if n_mf < 256 else f'{n_mf}:'.encode('ascii')
+            full_fset_blob = b'U' + u_hdr + b''.join(kb for _, kb in key_pairs) + b';'
+        if _len(model_meta_cache) < 2048:
+            model_meta_cache[meta_key] = (pm_header, n_mf, d_hdr, key_pairs, mf_frozenset, full_fset_blob)
+        return pm_header, mf, n_mf, d_hdr, key_pairs, mf_frozenset, full_fset_blob
+
+    def _classify(t):
+        if issubclass(t, Enum):
+            k = 1
+        elif issubclass(t, PurePath):
+            k = 2
+        elif issubclass(t, bytes):
+            k = 3
+        elif issubclass(t, (FunctionType, BuiltinFunctionType, type)):
+            k = 4
+        elif issubclass(t, BaseModel):
+            k = 5
+        elif issubclass(t, MethodType):
+            k = 6
+        elif issubclass(t, random.Random):
+            k = 7
+        elif issubclass(t, dict):
+            k = 8
+        elif issubclass(t, (list, tuple)):
+            k = 9
+        elif issubclass(t, (set, frozenset)):
+            k = 10
+        else:
+            k = 0
+        kind_cache[t] = k
+        return k
 
     def walk(value):
         if value is None:
-            update(b'N;')
+            append(b'N;')
             return
-        t = type(value)
+        t = _type(value)
         if t is str:
-            put_str(value)
+            cached = str_cache.get(value)
+            if cached is not None:
+                append(cached)
+                return
+            raw = value.encode('utf-8', 'surrogatepass')
+            n = _len(raw)
+            tok = (s_len[n] if n < 256 else f'S{n}:'.encode('ascii')) + raw
+            if n <= 128:
+                str_cache[value] = tok
+            append(tok)
             return
         if t is int:
-            update(f'I{value};'.encode('ascii'))
+            tok = int_tokens.get(value)
+            append(tok if tok is not None else f'I{value};'.encode('ascii'))
             return
         if t is bool:
-            update(b'B1;' if value else b'B0;')
+            append(b'B1;' if value else b'B0;')
             return
         if t is float:
             if not math.isfinite(value):
                 raise ValueError('finite_revival_replay_value_required')
-            update(f'F{value!r};'.encode('ascii'))
+            append(f'F{value!r};'.encode('ascii'))
             return
-        if isinstance(value, Enum):
-            update(b'E')
+        if t is dict:
+            identity = _id(value)
+            existing = memo.get(identity)
+            if existing is not None:
+                idx = existing[0]
+                append(r_tok[idx] if idx < 4096 else f'R{idx};'.encode('ascii'))
+                return
+            number = _len(memo)
+            memo[identity] = (number, value)
+            append(o_tok[number] if number < 4096 else f'O{number}:'.encode('ascii'))
+            n = _len(value)
+            if n == 0:
+                append(b'D0:;')
+                return
+            if n == 1:
+                k, v = next(iter(value.items()))
+                append(b'D1:')
+                walk(k)
+                walk(v)
+                append(b';')
+                return
+            all_str = True
+            for k in value:
+                if _type(k) is not str:
+                    all_str = False
+                    break
+            if all_str:
+                keys = sorted(value)
+                append(d_len[n] if n < 256 else f'D{n}:'.encode('ascii'))
+                for key in keys:
+                    append(encode_str_token(key))
+                    walk(value[key])
+            else:
+                keys = sorted(value, key=lambda key: (_type(key).__name__, repr(key)))
+                append(d_len[n] if n < 256 else f'D{n}:'.encode('ascii'))
+                for key in keys:
+                    walk(key)
+                    walk(value[key])
+            append(b';')
+            return
+        if t is list:
+            identity = _id(value)
+            existing = memo.get(identity)
+            if existing is not None:
+                idx = existing[0]
+                append(r_tok[idx] if idx < 4096 else f'R{idx};'.encode('ascii'))
+                return
+            number = _len(memo)
+            memo[identity] = (number, value)
+            append(o_tok[number] if number < 4096 else f'O{number}:'.encode('ascii'))
+            n = _len(value)
+            append(l_len[n] if n < 256 else f'L{n}:'.encode('ascii'))
+            for item in value:
+                walk(item)
+            append(b';')
+            return
+        if t is tuple:
+            identity = _id(value)
+            existing = memo.get(identity)
+            if existing is not None:
+                idx = existing[0]
+                append(r_tok[idx] if idx < 4096 else f'R{idx};'.encode('ascii'))
+                return
+            number = _len(memo)
+            memo[identity] = (number, value)
+            append(o_tok[number] if number < 4096 else f'O{number}:'.encode('ascii'))
+            n = _len(value)
+            append(t_len[n] if n < 256 else f'T{n}:'.encode('ascii'))
+            for item in value:
+                walk(item)
+            append(b';')
+            return
+        if t is set or t is frozenset:
+            identity = _id(value)
+            existing = memo.get(identity)
+            if existing is not None:
+                idx = existing[0]
+                append(r_tok[idx] if idx < 4096 else f'R{idx};'.encode('ascii'))
+                return
+            number = _len(memo)
+            memo[identity] = (number, value)
+            append(o_tok[number] if number < 4096 else f'O{number}:'.encode('ascii'))
+            append(b'U' if t is set else b'V')
+            n = _len(value)
+            if n == 0:
+                append(b'0:;')
+                return
+            all_str = True
+            for item in value:
+                if _type(item) is not str:
+                    all_str = False
+                    break
+            if all_str:
+                items = sorted(value)
+                append(u_len[n] if n < 256 else f'{n}:'.encode('ascii'))
+                for item in items:
+                    append(encode_str_token(item))
+            else:
+                items = sorted(value, key=lambda item: (_type(item).__name__, repr(item)))
+                append(u_len[n] if n < 256 else f'{n}:'.encode('ascii'))
+                for item in items:
+                    walk(item)
+            append(b';')
+            return
+        kind = kind_cache.get(t)
+        if kind is None:
+            kind = _classify(t)
+        if kind == 1:
+            append(b'E')
             put_label(t)
             walk(value.value)
-            update(b';')
+            append(b';')
             return
-        if isinstance(value, PurePath):
-            update(b'P')
+        if kind == 2:
+            append(b'P')
             put_label(t)
             put_str(str(value))
             return
-        if isinstance(value, bytes):
-            update(f'Y{len(value)}:'.encode('ascii'))
-            update(value)
+        if kind == 3:
+            append(f'Y{_len(value)}:'.encode('ascii'))
+            append(value)
             return
-        if isinstance(value, (FunctionType, BuiltinFunctionType, type)):
-            update(b'C')
+        if kind == 4:
+            append(b'C')
             put_label(t)
-            update(f'{id(value)};'.encode('ascii'))
+            append(f'{_id(value)};'.encode('ascii'))
             return
-        identity = id(value)
+        identity = _id(value)
         existing = memo.get(identity)
         if existing is not None:
-            update(f'R{existing[0]};'.encode('ascii'))
+            idx = existing[0]
+            append(r_tok[idx] if idx < 4096 else f'R{idx};'.encode('ascii'))
             return
-        number = len(memo)
+        number = _len(memo)
         memo[identity] = (number, value)  # Keep transient dict/state values alive.
-        update(f'O{number}:'.encode('ascii'))
-        if t is dict:
-            if not value:
-                update(b'D0:;')
-                return
-            if all(type(k) is str for k in value):
-                keys = sorted(value)
-            else:
-                keys = sorted(value, key=lambda key: (type(key).__name__, repr(key)))
-            update(f'D{len(keys)}:'.encode('ascii'))
-            for key in keys:
-                walk(key)
-                walk(value[key])
-            update(b';')
-            return
-        if t is list:
-            update(f'L{len(value)}:'.encode('ascii'))
-            for item in value:
-                walk(item)
-            update(b';')
-            return
-        if t is tuple:
-            update(f'T{len(value)}:'.encode('ascii'))
-            for item in value:
-                walk(item)
-            update(b';')
-            return
-        if t is set or t is frozenset:
-            update(b'U' if t is set else b'V')
-            if not value:
-                update(b'0:;')
-                return
-            if all(type(item) is str for item in value):
-                items = sorted(value)
-            else:
-                items = sorted(value, key=lambda item: (type(item).__name__, repr(item)))
-            update(f'{len(items)}:'.encode('ascii'))
-            for item in items:
-                walk(item)
-            update(b';')
-            return
-        if isinstance(value, BaseModel):
+        append(o_tok[number] if number < 4096 else f'O{number}:'.encode('ascii'))
+        if kind == 5:
             raw_dict = value.__dict__
-            model_fields = t.model_fields
-            if (value.__pydantic_extra__ or len(raw_dict) != len(model_fields)
+            pm_header, model_fields, n_mf, d_hdr, key_pairs, mf_frozenset, full_fset_blob = get_model_meta(t)
+            if (value.__pydantic_extra__ or _len(raw_dict) != n_mf
                     or not (model_fields.keys() >= raw_dict.keys())):
                 raise ValueError('checked_revival_replay_model_storage_required')
-            update(b'PM')
-            put_label(t)
-            walk(raw_dict)
-            walk(value.__pydantic_private__)
-            walk(value.__pydantic_fields_set__)
-            update(b';')
+            append(pm_header)
+            # Inline raw_dict traversal using pre-sorted, pre-encoded model field keys
+            # when raw_dict is an exact dict not yet in memo.
+            if _type(raw_dict) is dict:
+                rd_id = _id(raw_dict)
+                rd_existing = memo.get(rd_id)
+                if rd_existing is not None:
+                    ridx = rd_existing[0]
+                    append(r_tok[ridx] if ridx < 4096 else f'R{ridx};'.encode('ascii'))
+                else:
+                    rd_num = _len(memo)
+                    memo[rd_id] = (rd_num, raw_dict)
+                    append(o_tok[rd_num] if rd_num < 4096 else f'O{rd_num}:'.encode('ascii'))
+                    if n_mf == 0:
+                        append(b'D0:;')
+                    else:
+                        append(d_hdr)
+                        for fk, fkb in key_pairs:
+                            append(fkb)
+                            walk(raw_dict[fk])
+                        append(b';')
+            else:
+                walk(raw_dict)
+            priv = value.__pydantic_private__
+            if priv is None:
+                append(b'N;')
+            else:
+                walk(priv)
+            fset = value.__pydantic_fields_set__
+            if _type(fset) is set and fset == mf_frozenset:
+                fs_id = _id(fset)
+                fs_existing = memo.get(fs_id)
+                if fs_existing is not None:
+                    fidx = fs_existing[0]
+                    append(r_tok[fidx] if fidx < 4096 else f'R{fidx};'.encode('ascii'))
+                else:
+                    fs_num = _len(memo)
+                    memo[fs_id] = (fs_num, fset)
+                    append(o_tok[fs_num] if fs_num < 4096 else f'O{fs_num}:'.encode('ascii'))
+                    append(full_fset_blob)
+            else:
+                walk(fset)
+            append(b';')
             return
-        if isinstance(value, MethodType):
-            update(b'M')
+        if kind == 6:
+            append(b'M')
             walk(value.__func__)
             walk(value.__self__)
-            update(b';')
+            append(b';')
             return
-        if isinstance(value, random.Random):
-            update(b'G')
+        if kind == 7:
+            append(b'G')
             put_label(t)
             walk(value.getstate())
-            update(b';')
+            append(b';')
             return
-        if isinstance(value, dict):
-            keys = (sorted(value) if all(type(k) is str for k in value)
-                    else sorted(value, key=lambda key: (type(key).__name__, repr(key))))
-            update(b'DS')
+        if kind == 8:
+            keys = (sorted(value) if all(_type(k) is str for k in value)
+                    else sorted(value, key=lambda key: (_type(key).__name__, repr(key))))
+            append(b'DS')
             put_label(t)
-            update(f'{len(keys)}:'.encode('ascii'))
+            n = _len(keys)
+            append(u_len[n] if n < 256 else f'{n}:'.encode('ascii'))
             for key in keys:
                 walk(key)
                 walk(value[key])
-            update(b';')
+            append(b';')
             return
-        if isinstance(value, (list, tuple)):
-            update(b'Q')
+        if kind == 9:
+            append(b'Q')
             put_label(t)
-            update(f'{len(value)}:'.encode('ascii'))
+            n = _len(value)
+            append(u_len[n] if n < 256 else f'{n}:'.encode('ascii'))
             for item in value:
                 walk(item)
-            update(b';')
+            append(b';')
             return
-        if isinstance(value, (set, frozenset)):
-            update(b'US')
+        if kind == 10:
+            append(b'US')
             put_label(t)
-            items = (sorted(value) if all(type(item) is str for item in value)
-                     else sorted(value, key=lambda item: (type(item).__name__, repr(item))))
-            update(f'{len(items)}:'.encode('ascii'))
+            items = (sorted(value) if all(_type(item) is str for item in value)
+                     else sorted(value, key=lambda item: (_type(item).__name__, repr(item))))
+            n = _len(items)
+            append(u_len[n] if n < 256 else f'{n}:'.encode('ascii'))
             for item in items:
                 walk(item)
-            update(b';')
+            append(b';')
             return
         if hasattr(value, '__dict__'):
             values = dict(value.__dict__)
             if isinstance(value, Work):
                 values.pop('revival_replay_proofs', None)
                 values.pop('revival_replay_baselines', None)
-            update(b'A')
+            append(b'A')
             put_label(t)
             walk(values)
-            update(b';')
+            append(b';')
             return
         if is_dataclass(value):
-            update(b'K')
+            append(b'K')
             put_label(t)
             walk({field.name: getattr(value, field.name) for field in fields(value)})
-            update(b';')
+            append(b';')
             return
         raise ValueError('supported_actual_revival_replay_value_required')
 
     walk(snapshot)
-    return hasher.hexdigest()
+    return hashlib.sha256(b''.join(chunks)).hexdigest()
 
 
 def _mutable_replay_pin(value):

@@ -81,8 +81,15 @@ def talk(session, actor):
     return session.talk(actor, expected_revision=session.state.revision)
 
 
+_DEV_FIXTURE_RAW = None
+
+
 def fixture_data():
-    return yaml.safe_load(UNDERCASTLE_DEV.read_text(encoding='utf-8'))
+    global _DEV_FIXTURE_RAW
+    if _DEV_FIXTURE_RAW is None:
+        from adventure.loader import read_yaml_fast
+        _DEV_FIXTURE_RAW = read_yaml_fast(UNDERCASTLE_DEV)
+    return deepcopy(_DEV_FIXTURE_RAW)
 
 
 def variant(mutate):

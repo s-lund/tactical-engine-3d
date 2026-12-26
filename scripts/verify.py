@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 from threading import Lock
 import time
 
@@ -249,7 +250,7 @@ def resolve_backend_workers(workers_arg, *, file_count=None):
     if raw == "auto":
         if file_count is not None and file_count <= 2:
             return 1
-        cap = min(os.cpu_count() or 1, 16)
+        cap = min(os.cpu_count() or 1, 24)
         if file_count is not None:
             cap = min(cap, file_count)
         return max(1, cap)
@@ -741,6 +742,8 @@ def run_parallel_backend_pytest(
     root=ROOT,
     weights_path=_UNSET,
     timing_report=None,
+    on_worker_finished=None,
+    print_lock=None,
 ):
     """Run backend pytest across 1 or more isolated parallel worker processes."""
     timings = _load_test_timings()
@@ -927,13 +930,22 @@ def run_parallel_backend_pytest(
         except (OSError, subprocess.TimeoutExpired) as exc:
             return index, len(files), 1, time.monotonic() - started, "", str(exc), str(exc)
 
+    def _emit(msg):
+        if print_lock is not None:
+            with print_lock:
+                print(msg, flush=True)
+        else:
+            print(msg, flush=True)
+
     failed_outputs = []
     worker_results = []
     any_ran = False
+    completed_workers = 0
     with ThreadPoolExecutor(max_workers=total_workers) as pool:
         futures = [pool.submit(_run_bucket, idx, bucket) for idx, bucket in enumerate(buckets, start=1)]
         for future in as_completed(futures):
             idx, file_count, rc, elapsed, out, err, run_err = future.result()
+            completed_workers += 1
             worker_results.append(
                 {
                     "worker_index": idx,
@@ -949,13 +961,15 @@ def run_parallel_backend_pytest(
             lines = [line.strip() for line in out.splitlines() if line.strip()]
             summary = lines[-1] if lines else f"exit {rc}"
             if rc == 5:
-                print(f"  [worker {idx}/{total_workers}] SKIP ({file_count} files, {elapsed:.1f}s): {summary}", flush=True)
-                continue
-            any_ran = True
-            status = "PASS" if rc == 0 else "FAIL"
-            print(f"  [worker {idx}/{total_workers}] {status} ({file_count} files, {elapsed:.1f}s): {summary}", flush=True)
-            if rc != 0:
-                failed_outputs.append((idx, out, err))
+                _emit(f"  [worker {idx}/{total_workers}] SKIP ({file_count} files, {elapsed:.1f}s): {summary}")
+            else:
+                any_ran = True
+                status = "PASS" if rc == 0 else "FAIL"
+                _emit(f"  [worker {idx}/{total_workers}] {status} ({file_count} files, {elapsed:.1f}s): {summary}")
+                if rc != 0:
+                    failed_outputs.append((idx, out, err))
+            if on_worker_finished is not None:
+                on_worker_finished(completed_workers, total_workers)
 
     balance_summary = format_parallel_worker_summary(
         worker_results,
@@ -963,20 +977,21 @@ def run_parallel_backend_pytest(
         timing_enabled=timing_layout is not None,
     )
     if balance_summary:
-        print(balance_summary, flush=True)
+        _emit(balance_summary)
 
     for idx, out, err in sorted(failed_outputs):
-        print(f"\n=== Worker {idx} failure output ===", flush=True)
+        parts = [f"\n=== Worker {idx} failure output ==="]
         if out:
-            print(out.rstrip(), flush=True)
+            parts.append(out.rstrip())
         if err:
-            print(err.rstrip(), flush=True)
+            parts.append(err.rstrip())
+        _emit("\n".join(parts))
 
     if timing_layout is not None:
         _finalize_timings([worker_specs_by_idx[i] for i in sorted(worker_specs_by_idx)])
 
     if not any_ran and not failed_outputs:
-        print("FAIL: 0 backend tests collected across all workers", flush=True)
+        _emit("FAIL: 0 backend tests collected across all workers")
         return False
     return not failed_outputs
 
@@ -1317,22 +1332,9 @@ def main(argv=None):
                         flush=True,
                     )
             else:
-                print(f"\n--- {label} ---", flush=True)
-                started = time.monotonic()
-                success = run_parallel_backend_pytest(
-                    plan["target_files"],
-                    marker_expr=plan["marker_expr"],
-                    keyword_expr=plan["keyword_expr"],
-                    workers=plan["workers"],
-                    scratch=scratch,
-                    base_env=env,
-                    timeout=2700,
-                    timing_layout=timing_layout,
-                    weights_path=plan.get("timings_weights"),
-                )
-                print(f"{'PASS' if success else 'FAIL'}: {label} ({time.monotonic() - started:.1f}s)", flush=True)
-                if not success:
-                    record_failure(label)
+                backend_run_args = (label, timing_layout)
+        else:
+            backend_run_args = None
 
         static_tasks = []
         task_counter = [0]
@@ -1556,8 +1558,10 @@ def main(argv=None):
 
                 static_tasks.extend(((16, _frontend_types), (20, _frontend_lint), (5, _frontend_assertions)))
 
-        if static_tasks and not args.dry_run:
-            static_workers = min(plan["static_workers"], len(static_tasks))
+        def _run_static_tasks(worker_cap):
+            if not static_tasks:
+                return
+            static_workers = min(worker_cap, len(static_tasks))
             if static_workers <= 1:
                 for _weight, task in static_tasks:
                     task(False)
@@ -1569,6 +1573,64 @@ def main(argv=None):
                     futures = [pool.submit(task, True) for _idx, (_weight, task) in ordered]
                     for future in as_completed(futures):
                         future.result()
+
+        if not args.dry_run:
+            static_thread = None
+            static_exc = []
+            static_started = False
+
+            def _launch_static_in_background(worker_cap):
+                nonlocal static_thread, static_started
+                if static_started or not static_tasks:
+                    return
+                static_started = True
+
+                def _runner():
+                    try:
+                        _run_static_tasks(worker_cap)
+                    except BaseException as exc:  # pragma: no cover - re-raised on join
+                        static_exc.append(exc)
+
+                static_thread = threading.Thread(target=_runner, daemon=True)
+                static_thread.start()
+
+            if backend_run_args is not None:
+                label, timing_layout = backend_run_args
+                overlap_static = bool(static_tasks and plan["workers"] >= 4 and plan["static_workers"] > 1)
+
+                def _on_worker_finished(done_count, total_count):
+                    if overlap_static and not static_started and done_count >= 1:
+                        # Start independent read-only static/frontend checks once backend tail
+                        # workers begin freeing cores, avoiding peak-body CPU contention.
+                        _launch_static_in_background(min(plan["static_workers"], 4))
+
+                with print_lock:
+                    print(f"\n--- {label} ---", flush=True)
+                started = time.monotonic()
+                success = run_parallel_backend_pytest(
+                    plan["target_files"],
+                    marker_expr=plan["marker_expr"],
+                    keyword_expr=plan["keyword_expr"],
+                    workers=plan["workers"],
+                    scratch=scratch,
+                    base_env=env,
+                    timeout=2700,
+                    timing_layout=timing_layout,
+                    weights_path=plan.get("timings_weights"),
+                    on_worker_finished=_on_worker_finished if overlap_static else None,
+                    print_lock=print_lock,
+                )
+                with print_lock:
+                    print(f"{'PASS' if success else 'FAIL'}: {label} ({time.monotonic() - started:.1f}s)", flush=True)
+                if not success:
+                    record_failure(label)
+
+            if static_thread is not None:
+                static_thread.join()
+                if static_exc:
+                    raise static_exc[0]
+            elif static_tasks and not static_started:
+                _run_static_tasks(plan["static_workers"])
 
     if "browser" in scopes:
         run(

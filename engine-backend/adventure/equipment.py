@@ -370,6 +370,7 @@ class EquipmentWorld:
         disk_used = 0.0
         if not records:
             return loads, cargo, max(0.0, disk_cap)
+        caps = {r.id: gear.capacity(r) for r in records}
         # Shared quest/consumable ownership is assigned deterministically without
         # duplicating the stock that existing consumable resolvers consume.
         # Active Floating Disk (SRD 5.2 p. 133) bears up to 500 lb before burdening heroes.
@@ -381,7 +382,7 @@ class EquipmentWorld:
                     disk_used += w
                     disk_items += w
                 else:
-                    r = max(records, key=lambda r: gear.capacity(r) - loads[r.id])
+                    r = max(records, key=lambda r: caps[r.id] - loads[r.id])
                     loads[r.id] += w
                     cargo[r.id].append(self.item_names.get(item, item))
         # Coin Values / Coins: fifty coins weigh one pound, pinned SRD Equipment.
@@ -389,20 +390,77 @@ class EquipmentWorld:
         gold, rest = divmod(money_cp, 100)
         silver, copper = divmod(rest, 10)
         coin_load = {r.id: 0 for r in records}
-        for _ in range(gold + silver + copper):
-            if disk_cap > 0 and disk_used + .02 <= disk_cap:
-                disk_used += .02
-                disk_items += .02
+        rem_coins = gold + silver + copper
+        if disk_cap > 0 and rem_coins > 0 and disk_used + .02 <= disk_cap:
+            n_disk = min(rem_coins, int((disk_cap - disk_used) / .02))
+            while n_disk > 0 and disk_used + n_disk * .02 > disk_cap:
+                n_disk -= 1
+            while n_disk < rem_coins and disk_used + (n_disk + 1) * .02 <= disk_cap:
+                n_disk += 1
+            if n_disk > 0:
+                disk_used += n_disk * .02
+                disk_items += n_disk * .02
+                rem_coins -= n_disk
+        if rem_coins > 0:
+            k = len(records)
+            if k == 1:
+                rid = records[0].id
+                loads[rid] += rem_coins * .02
+                coin_load[rid] += rem_coins
             else:
-                r = max(records, key=lambda r: gear.capacity(r) - loads[r.id])
-                loads[r.id] += .02
-                coin_load[r.id] += 1
+                slacks = [caps[r.id] - loads[r.id] for r in records]
+                added = [0] * k
+                while rem_coins > 0:
+                    if rem_coins <= 32:
+                        for _ in range(rem_coins):
+                            best = 0
+                            best_s = slacks[0]
+                            for idx in range(1, k):
+                                if slacks[idx] > best_s:
+                                    best_s = slacks[idx]
+                                    best = idx
+                            slacks[best] -= .02
+                            added[best] += 1
+                        rem_coins = 0
+                        break
+                    top = max(slacks)
+                    active = [idx for idx in range(k) if top - slacks[idx] < .02 - 1e-12]
+                    inactive = [idx for idx in range(k) if idx not in active]
+                    if inactive:
+                        min_active = min(slacks[idx] for idx in active)
+                        max_inactive = max(slacks[idx] for idx in inactive)
+                        gap = min_active - max_inactive
+                        rounds = int(gap / .02) - 1
+                    else:
+                        rounds = rem_coins // k
+                    if rounds > 0:
+                        rounds = min(rounds, rem_coins // len(active))
+                    if rounds > 0:
+                        delta = rounds * .02
+                        for idx in active:
+                            slacks[idx] -= delta
+                            added[idx] += rounds
+                        rem_coins -= rounds * len(active)
+                    else:
+                        best = 0
+                        best_s = slacks[0]
+                        for idx in range(1, k):
+                            if slacks[idx] > best_s:
+                                best_s = slacks[idx]
+                                best = idx
+                        slacks[best] -= .02
+                        added[best] += 1
+                        rem_coins -= 1
+                for idx, r in enumerate(records):
+                    if added[idx]:
+                        loads[r.id] += added[idx] * .02
+                        coin_load[r.id] += added[idx]
         for r in records:
             if coin_load[r.id]:
                 cargo[r.id].append(f'Shared coins ({coin_load[r.id] / 50:g} lb)')
         if disk_cap > 0:
             for r in records:
-                over = loads[r.id] - gear.capacity(r)
+                over = loads[r.id] - caps[r.id]
                 if over > 0 and disk_used < disk_cap:
                     offload = min(over, disk_cap - disk_used)
                     loads[r.id] = round(loads[r.id] - offload, 4)

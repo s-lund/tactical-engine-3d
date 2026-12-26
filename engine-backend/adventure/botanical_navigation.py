@@ -31,6 +31,9 @@ if TYPE_CHECKING:
 Origin = tuple[int, int]
 MovementKind = Literal['ordinary', 'feature', 'forced']
 _EPS = 1e-9
+_FACING_BY_DELTA: dict[tuple[int, int], Facing] = {
+    (dx, dy): facing for dx, dy, _, facing in NEIGHBOR_STEPS
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -124,19 +127,59 @@ def _cells(body: NavigationBody, origin: Origin) -> frozenset[Origin]:
                      for x in range(body.width) for y in range(body.height))
 
 
+from collections import OrderedDict as _OrderedDict
+from threading import RLock as _RLock
+
+_SUPPORTS_CACHE_LOCK = _RLock()
+_SUPPORTS_BY_ID: _OrderedDict[int, tuple[tuple, MappingProxyType]] = _OrderedDict()
+_SUPPORTS_BY_ID_MAX = 64
+
+
 @lru_cache(maxsize=128)
-def _supports(rows):
+def _supports_by_value(rows):
     return MappingProxyType({(x, y): feet for x, y, feet in rows})
 
 
-from collections import OrderedDict as _OrderedDict
-from threading import RLock as _RLock
+def _supports(rows):
+    """Strong-ref identity fast path over immutable surface tuples (avoids hashing 225-tuples per lookup)."""
+    key = id(rows)
+    cached = _SUPPORTS_BY_ID.get(key)
+    if cached is not None and cached[0] is rows:
+        return cached[1]
+    mapping = _supports_by_value(rows)
+    with _SUPPORTS_CACHE_LOCK:
+        _SUPPORTS_BY_ID[key] = (rows, mapping)
+        _SUPPORTS_BY_ID.move_to_end(key)
+        while len(_SUPPORTS_BY_ID) > _SUPPORTS_BY_ID_MAX:
+            _SUPPORTS_BY_ID.popitem(last=False)
+    return mapping
+
 
 _GEOM_CACHE_LOCK = _RLock()
 _GEOM_CACHE: _OrderedDict[int, tuple] = _OrderedDict()
 _GEOM_CACHE_MAX = 64
 _GEOM_EQ_CACHE: _OrderedDict[tuple[int, int], tuple] = _OrderedDict()
 _GEOM_EQ_CACHE_MAX = 128
+
+
+def _get_cached_arena_geometry_guard(raw_geometry):
+    """Return verified cached ``GraphStorageGuard`` for ``raw_geometry`` if warm, else ``None``."""
+    if type(raw_geometry) is not ArenaGeometry:
+        return None
+    key = id(raw_geometry)
+    with _GEOM_CACHE_LOCK:
+        cached = _GEOM_CACHE.get(key)
+        if cached is not None and cached[0] is raw_geometry:
+            guard = cached[1]
+            try:
+                ok = guard.unchanged()
+            except (AttributeError, RuntimeError, TypeError):
+                ok = False
+            if ok:
+                _GEOM_CACHE.move_to_end(key)
+                return guard
+            _GEOM_CACHE.pop(key, None)
+    return None
 
 
 def _validated_arena_geometry_with_guard(raw_geometry):
@@ -170,7 +213,15 @@ def _validated_arena_geometry_with_guard(raw_geometry):
     links = tuple(NavigationLink(r.id, r.footprint, (r.start.x, r.start.y),
         (r.end.x, r.end.y), tuple(r.swept_columns), r.horizontal_feet,
         r.vertical_feet, r.normal_cost_feet, r.climb_cost_feet) for r in geometry.climb_links)
-    payload = (surfaces, walls, keys, len(geometry.blocked_cells), geometry.ceiling_feet, links)
+    all_pts = keys | walls
+    if all_pts:
+        xs = [x for x, _ in all_pts]
+        ys = [y for _, y in all_pts]
+        bounds = (min(xs), max(xs), min(ys), max(ys))
+    else:
+        bounds = (0, -1, 0, -1)
+    max_surface_height = max((h for _, _, h in surfaces), default=-1)
+    payload = (surfaces, walls, keys, len(geometry.blocked_cells), geometry.ceiling_feet, links, bounds, max_surface_height)
     if guard is not None:
         try:
             clean = guard.unchanged()
@@ -186,13 +237,19 @@ def _validated_arena_geometry_with_guard(raw_geometry):
     return payload, None
 
 
-def _validated_arena_geometry(raw_geometry):
-    """Return validated ``(surfaces, walls, surface_keys, ceiling_feet, links)`` with fail-closed guard."""
+def _validated_arena_geometry_full(raw_geometry):
+    """Return validated 8-tuple including precomputed bounds and max surface height."""
     payload, _ = _validated_arena_geometry_with_guard(raw_geometry)
     return payload
 
 
-def _arena_geometry_equal(a, b) -> bool:
+def _validated_arena_geometry(raw_geometry):
+    """Return validated ``(surfaces, walls, surface_keys, raw_wall_count, ceiling_feet, links)`` with fail-closed guard."""
+    payload, _ = _validated_arena_geometry_with_guard(raw_geometry)
+    return payload[:6]
+
+
+def _arena_geometry_equal(a, b, *, _b_verified: bool = False) -> bool:
     """Fail-closed guarded equality check for two ``ArenaGeometry`` instances."""
     if a is b:
         return type(a) is ArenaGeometry and type(a.ceiling_feet) in (int, type(None))
@@ -204,7 +261,7 @@ def _arena_geometry_equal(a, b) -> bool:
         if cached is not None and cached[0] is a and cached[1] is b:
             ga, gb, equal = cached[2], cached[3], cached[4]
             try:
-                ok = ga.unchanged() and gb.unchanged()
+                ok = ga.unchanged() and (_b_verified or gb.unchanged())
             except (AttributeError, RuntimeError, TypeError):
                 ok = False
             if ok:
@@ -255,17 +312,17 @@ def navigation_context(arena: BotanicalArenaContext, grid: Grid) -> BotanicalNav
         raise ValueError('botanical_actual_navigation_context_required')
     if type(grid.width) is not int or type(grid.height) is not int or min(grid.width, grid.height) < 3:
         raise ValueError('botanical_invalid_navigation_grid')
-    surfaces, walls, keys, raw_wall_count, ceiling_feet, links = _validated_arena_geometry(arena.geometry)
+    surfaces, walls, keys, raw_wall_count, ceiling_feet, links, bounds, max_h = _validated_arena_geometry_full(arena.geometry)
+    min_x, max_x, min_y, max_y = bounds
     grid_heights = grid.heights
     heights_match = (grid_heights == surfaces) or (tuple(sorted(grid_heights)) == surfaces)
     if (len(keys) != len(surfaces) or len(walls) != raw_wall_count
             or keys & walls
             or len(keys) + len(walls) != grid.width * grid.height
-            or any(x < 0 or x >= grid.width or y < 0 or y >= grid.height for x, y in keys)
-            or any(x < 0 or x >= grid.width or y < 0 or y >= grid.height for x, y in walls)
+            or min_x < 0 or max_x >= grid.width or min_y < 0 or max_y >= grid.height
             or not heights_match):
         raise ValueError('botanical_navigation_grid_geometry_mismatch')
-    if ceiling_feet is not None and any(h >= ceiling_feet for _, _, h in surfaces):
+    if ceiling_feet is not None and max_h >= ceiling_feet:
         raise ValueError('botanical_navigation_ceiling')
     context = BotanicalNavigationContext(arena.encounter_id, grid.width, grid.height,
         surfaces, walls, ceiling_feet, links)
@@ -361,6 +418,12 @@ def _positions(frame, origin):
 
 
 def _legal_origin(frame, origin, *, standing):
+    if not frame.companions and frame.actor.width == 1 and frame.actor.height == 1:
+        if origin in frame.blocked or origin in frame.context.walls:
+            return False
+        if standing and origin in frame.no_stand:
+            return False
+        return origin in _supports(frame.context.surfaces)
     occupied = set()
     try:
         for index, (body, position) in enumerate(_positions(frame, origin)):
@@ -421,7 +484,8 @@ def _edge(frame, a, b):
                     or not _legal_origin(frame, (a[0], a[1] + dy), standing=False)):
                 return None
         link = parts[0]
-        hard = bool(_cells(frame.actor, b) & frame.difficult)
+        hard = (b in frame.difficult if frame.actor.width == 1 and frame.actor.height == 1
+                else bool(_cells(frame.actor, b) & frame.difficult))
         if frame.movement_kind == 'forced':
             cost = 1.0  # Physical forced allowance; caller spends zero movement.
         elif link is None:
@@ -431,8 +495,7 @@ def _edge(frame, a, b):
             physical = link.horizontal_feet + link.vertical_feet
             base = link.climb_cost_feet if frame.climb_speed_feet > 0 else link.normal_cost_feet
             cost = (base + int(hard) * physical) * frame.drag_multiplier / 5
-        facing = next(f for sx, sy, _, f in NEIGHBOR_STEPS
-                      if (sx, sy) == ((dx > 0) - (dx < 0), (dy > 0) - (dy < 0)))
+        facing = _FACING_BY_DELTA[((dx > 0) - (dx < 0), (dy > 0) - (dy < 0))]
         return NavigationEdge(a, b, facing, 'climb' if link is not None else 'walk',
                               link.id if link is not None else None, float(cost))
     except ValueError:

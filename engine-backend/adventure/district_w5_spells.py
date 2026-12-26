@@ -1367,6 +1367,14 @@ def options(
         return []
     if only_spells is not None and not only_spells:
         return []
+    if not any(
+        any(k != "magic_initiate" for k in u.spell_modifiers)
+        or any(sp in BRIDGED_L4_L6_SPELLS for sp in (u.granted_abilities or ()))
+        or (u.spell_selection is not None and any(sp in BRIDGED_L4_L6_SPELLS for sp in (u.spell_selection.prepared or ())))
+        or any(s.get("spell") in BRIDGED_L4_L6_SPELLS for s in (u.status_sources or ()))
+        for u in state.party.units.values()
+    ):
+        return []
     # Do not mutate the caller's state during read-only projection.
     work_state = state.model_copy(deep=True)
     _sync_corpse_death_rounds(work_state)

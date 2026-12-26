@@ -927,7 +927,7 @@ def _melee_threats_at(
     for hero in heroes:
         if hero.hp <= 0 or hero.dead or hero.surrendered or hero.bystander:
             continue
-        if set(hero.conditions) & {"incapacitated", "paralyzed", "stunned", "unconscious"}:
+        if set(hero.conditions) & {"incapacitated", "paralyzed", "stunned", "unconscious", "magic_jar_soul"}:
             continue
         if charmed_by(hero, probe):
             continue
@@ -1056,7 +1056,9 @@ def _visible_hostile_targets(
     visible = [
         h for h in eligible if observer_can_see(hunter, h, all_units, botanical_context=bctx)
     ]
-    return visible
+    # Prefer active armed foes over catatonic Magic Jar shells (SRD 5.2 p. 146) when any are visible.
+    active_visible = [h for h in visible if "magic_jar_soul" not in h.conditions]
+    return active_visible or visible
 
 
 def score_target(
@@ -1149,6 +1151,9 @@ def score_target(
             score -= 4.0
         if not ranged and "paralyzed" in hero.conditions:
             score += 12.0  # Auto-crit within 5 ft (SRD p. 185)
+    if "magic_jar_soul" in hero.conditions:
+        # Catatonic Magic Jar shell (SRD 5.2 p. 146) poses no active threat while armed heroes fight.
+        score -= 30.0
 
     # 3. Concentration-breaker scoring (SRD 5.2 Concentration)
     conc = getattr(hero, "concentrating_ability", None)
@@ -2781,8 +2786,9 @@ def _plan_melee_turn(
                     ctx.events.extend(session._attack_events(hunter, prey, attacks))
                 return
 
-    # Case D: Cannot attack prey this turn — check fallback targets before Dashing
-    for alt in heroes:
+    # Case D: Cannot attack prey this turn — check fallback targets before Dashing.
+    # Prefer active combatants over catatonic Magic Jar shells (SRD 5.2 p. 146).
+    for alt in sorted(heroes, key=lambda h: 1 if "magic_jar_soul" in h.conditions else 0):
         if alt.id == prey.id:
             continue
         if can_attack_target(session.grid, hunter, alt, occupied_except_hunter, all_units, botanical_context=bctx):

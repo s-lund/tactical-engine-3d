@@ -47,7 +47,7 @@ from adventure.ostrobard_operations import (
     OSTROBARD_SUPPLY_CATALOG,
     OstrobardSession,
 )
-from adventure.text_assets import load_catalog
+from adventure.loader import load_catalog_fast as load_catalog
 from campaign_arc_contract import (
     ArcAdapterDescriptor,
     ArcCombatResultInput,
@@ -1374,7 +1374,7 @@ class OstrobardArcAdapter:
         resources: ArcSharedResources,
         request: ArcProjectionRequest,
     ) -> ArcProjectionOutcome:
-        res = resources.clone()
+        res = resources.clone() if snapshot.snapshot_json else resources
         osess = _load_ostrobard_from_resources(snapshot, res) if snapshot.snapshot_json else None
         in_slice2 = (
             snapshot.slice == "slice2" or (osess is not None and osess.state.slice_unlocked >= 2)

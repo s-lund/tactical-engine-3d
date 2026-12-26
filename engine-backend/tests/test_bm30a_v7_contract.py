@@ -21,7 +21,7 @@ from adventure.candidate_validation import CandidateError
 from adventure.candidate_v6_validation import validate_candidate_v6
 from adventure.candidate_v5_validation import validate_candidate_v5
 from adventure.candidate_v7_validation import validate_candidate_v7
-from adventure.text_supplements import load_supplemented
+from adventure.loader import load_supplemented_fast as load_supplemented, read_yaml_fast
 from test_bm20_contract import MUTATIONS as V5_NEGATIVES, data as v5_data
 from test_bm26b_contract import cabinet_package, geometry, own_state_package, raw_package
 from test_candidate import action, catalog, entity, text, transition
@@ -324,9 +324,15 @@ def test_checker_never_calls_a_legacy_full_validator_or_projection():
     # Purity/differential probes above also assert no actual candidate mutation.
 
 
+_LEGACY_MIRROR_RAW = None
+
+
 def legacy_mirror_package():
-    from campaign_packages import UNDERCASTLE
-    return yaml.safe_load(UNDERCASTLE.read_text(encoding='utf-8'))
+    global _LEGACY_MIRROR_RAW
+    if _LEGACY_MIRROR_RAW is None:
+        from campaign_packages import UNDERCASTLE
+        _LEGACY_MIRROR_RAW = read_yaml_fast(UNDERCASTLE)
+    return deepcopy(_LEGACY_MIRROR_RAW)
 
 
 def row(raw, table, key):

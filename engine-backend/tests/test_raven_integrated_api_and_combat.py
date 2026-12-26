@@ -375,3 +375,46 @@ def test_raven_bespoke_scenes_variants_and_portraits_wired(tmp_path):
     assert v_stockade.regional_arcs.raven.scene_url == "/assets/scenes/blackmarsh_raven/raven_stockade-v1.png"
     assert any(p.id == "tarn" and p.url.endswith("tarn_portrait.png") for p in v_stockade.regional_arcs.raven.portraits)
 
+
+def test_raven_1905_sabotage_button_uses_party_oil_stores(tmp_path):
+    """Regression: buying oil as lead_hero lets rogue execute rv:sabotage_split from shared Wessex stores."""
+    sess, _ = _make_l6_campaign(tmp_path / "oil_sabotage", seed=6)
+    _send_arc(sess, "hub", "enter_raven", {"slice": "slice1"})
+    _send_arc(sess, "raven", "offer_slice1_commission")
+    _send_arc(sess, "raven", "accept_slice1_commission")
+    v_shop = _send_arc(sess, "raven", "buy_wessex_supply", {"item_id": "oil_bundle_10", "hero_id": "hero-fighter"})
+    assert v_shop.regional_arcs.raven.shared_consumables["item.oil_flask"] == 10
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.rinisar_ridge"})
+    v_camp = _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.rinisar_camp"})
+    btn = next(a for a in v_camp.regional_arcs.raven.actions if a.id == "rv:sabotage_split")
+    assert btn.params["method"] == "oil_fire"
+    assert btn.params["hero_id"] == "hero-rogue"
+    v_split = _send_arc(sess, btn.arc, btn.method, dict(btn.params))
+    assert v_split.regional_arcs.raven.scene_url == "/assets/scenes/blackmarsh_raven/rinisar_camp_split-v1.png"
+    assert v_split.regional_arcs.raven.shared_consumables["item.oil_flask"] == 9
+
+
+def test_raven_1701_fire_seal_advances_rng_and_seals_hydra_cave(tmp_path):
+    """Regression: Raven apply_command must use & return campaign rng_state so DC 15 Athletics retries advance RNG."""
+    sess, _ = _make_l6_campaign(tmp_path / "fire_seal_rng", seed=6)
+    _send_arc(sess, "hub", "enter_raven", {"slice": "slice1"})
+    _send_arc(sess, "raven", "offer_slice1_commission")
+    _send_arc(sess, "raven", "accept_slice1_commission")
+    _send_arc(sess, "raven", "buy_wessex_supply", {"item_id": "oil_bundle_10", "hero_id": "hero-fighter"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.rinisar_ridge"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.rinisar_camp"})
+    _send_arc(sess, "raven", "sabotage_1905_camp", {"hero_id": "hero-rogue", "method": "oil_fire", "mode": "full_rout"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.rinisar_ridge"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.wessex_keep"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.hydra_approach"})
+    v_cave = _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.hydra_cave"})
+    v_cur = v_cave
+    for _ in range(10):
+        seal_btn = next((a for a in v_cur.regional_arcs.raven.actions if a.id == "rv:seal_hydra"), None)
+        if seal_btn is None:
+            break
+        v_cur = _send_arc(sess, seal_btn.arc, seal_btn.method, dict(seal_btn.params))
+    assert v_cur.regional_arcs.raven.scene_url == "/assets/scenes/blackmarsh_raven/hydra_cave_sealed-v1.png"
+    assert v_cur.regional_arcs.raven.shared_consumables["item.oil_flask"] < 9
+
+

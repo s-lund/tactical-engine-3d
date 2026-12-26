@@ -34,6 +34,9 @@ def has_light(state: State, minimum_rounds: int) -> bool:
         return True
     for hero_id, record in state.party.records.items():
         # projection normalizes presets; a condition query must not mutate state.
+        lit = record.light_state.get('lit')
+        if not lit or record.light_state.get('fuel', {}).get(lit, 0) < minimum_rounds:
+            continue
         if not eligible(state, hero_id) or state.party.units[hero_id].wild_shape_backup:
             continue
         light = projection(record.model_copy(deep=True))

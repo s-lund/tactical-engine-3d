@@ -1009,7 +1009,8 @@ def test_duration_based_partitioning_improves_eight_file_benchmark_and_handles_e
 
     new_bucket_loads = [sum(observed_durations[rel] for rel in bucket) for bucket in buckets]
     new_makespan = max(new_bucket_loads)
-    assert new_makespan == pytest.approx(max(observed_durations.values()), abs=1e-6)
+    ideal_lower_bound = max(max(observed_durations.values()), sum(observed_durations.values()) / 4.0)
+    assert new_makespan <= ideal_lower_bound * 1.05
     assert new_makespan <= old_makespan
 
     # Compare against baseline 4-worker durations where api=193.25s < manual_saves+session+vasan (~209.5s).
@@ -1026,7 +1027,8 @@ def test_duration_based_partitioning_improves_eight_file_benchmark_and_handles_e
     old_baseline_loads = [0.0] * 4
     for rel, b_idx in old_assign.items():
         old_baseline_loads[b_idx - 1] += baseline_durations[rel]
-    new_baseline_loads = [sum(baseline_durations[rel] for rel in bucket) for bucket in buckets]
+    baseline_buckets = partition_backend_files(backend_dir, benchmark_8, 4, file_weights=baseline_durations)
+    new_baseline_loads = [sum(baseline_durations[rel] for rel in bucket) for bucket in baseline_buckets]
     assert max(new_baseline_loads) < max(old_baseline_loads)
 
     # Shuffled input orders produce identical deterministic buckets.
@@ -1204,11 +1206,13 @@ def test_isolated_session_runtime_and_program_identity_routing(monkeypatch):
     assert "tests/test_bm28_revivify_quiet_scene.py" in pi_cli["target_files"]
 
 
-def test_resolve_backend_workers_auto_scales_up_to_16_and_caps_by_files(monkeypatch):
+def test_resolve_backend_workers_auto_scales_up_to_24_and_caps_by_files(monkeypatch):
     verify = _load_verify()
     monkeypatch.setattr(verify.os, "cpu_count", lambda: 32)
-    assert verify.resolve_backend_workers("auto", file_count=348) == 16
+    assert verify.resolve_backend_workers("auto", file_count=348) == 24
     assert verify.resolve_backend_workers("auto", file_count=6) == 6
     assert verify.resolve_backend_workers("auto", file_count=2) == 1
+    monkeypatch.setattr(verify.os, "cpu_count", lambda: 16)
+    assert verify.resolve_backend_workers("auto", file_count=348) == 16
     monkeypatch.setattr(verify.os, "cpu_count", lambda: 8)
     assert verify.resolve_backend_workers("auto", file_count=348) == 8

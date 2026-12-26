@@ -163,13 +163,21 @@ def _party():
 
 # ------------------------------------------------------------- contract v4
 
+_R3_RAW = None
+
+
 def r3_data():
-    return yaml.safe_load(campaign_packages.UNDERCASTLE.read_text(encoding='utf-8'))
+    global _R3_RAW
+    if _R3_RAW is None:
+        from adventure.loader import read_yaml_fast
+        _R3_RAW = read_yaml_fast(campaign_packages.UNDERCASTLE)
+    return deepcopy(_R3_RAW)
 
 
 def validate(data):
+    from adventure.loader import load_supplemented_fast
     ir = c4.Candidate.model_validate(data)
-    validate_candidate_v4(ir, load_supplemented(ir.text_catalog, ir.text_supplements))
+    validate_candidate_v4(ir, load_supplemented_fast(ir.text_catalog, ir.text_supplements))
 
 
 def _row(data, table, key):

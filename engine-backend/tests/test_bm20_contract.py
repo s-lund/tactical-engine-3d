@@ -4,6 +4,7 @@ The fixture is the hand-authored level-two development package, not a BM21
 import. Rules: Gameplay Toolbox → Traps → Poisoned Darts; Monsters → Specter,
 Wight; rules/SRD_CC_v5.2.pdf; see NOTICE.
 """
+from copy import deepcopy
 import pytest
 import yaml
 
@@ -13,13 +14,19 @@ from adventure.candidate_validation import CandidateError
 from adventure.candidate_v4_validation import validate_candidate_v4
 from adventure.candidate_v5_validation import V5_TRAPS, v4_projection, validate_candidate_v5
 from adventure.composition_current import CompositionError, Package, compose
-from adventure.text_supplements import load_supplemented
+from adventure.loader import load_supplemented_fast as load_supplemented, read_yaml_fast
 from campaign_packages import (UNDERCASTLE_L2_DEV, primary_package, retired_undercastle_package,
                                undercastle_l2_development_package, undercastle_package)
 
 
+_L2_DEV_RAW = None
+
+
 def data():
-    return yaml.safe_load(UNDERCASTLE_L2_DEV.read_text(encoding='utf-8'))
+    global _L2_DEV_RAW
+    if _L2_DEV_RAW is None:
+        _L2_DEV_RAW = read_yaml_fast(UNDERCASTLE_L2_DEV)
+    return deepcopy(_L2_DEV_RAW)
 
 
 def validate(raw):

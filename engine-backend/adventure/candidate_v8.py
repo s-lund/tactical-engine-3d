@@ -196,10 +196,11 @@ class Candidate(v7.Candidate):
 def load_candidate_v8_static(path, *, text_root=None) -> Candidate:
     from pathlib import Path
     from adventure.candidate_v8_validation import validate_candidate_v8
-    from adventure.text_assets import TEXT_ROOT, read_yaml
+    from adventure.loader import read_yaml_fast
+    from adventure.text_assets import TEXT_ROOT
     from adventure.text_supplements import load_supplemented
 
-    ir = Candidate.model_validate(read_yaml(Path(path)))
+    ir = Candidate.model_validate(read_yaml_fast(Path(path)))
     catalog = load_supplemented(ir.text_catalog, ir.text_supplements,
         TEXT_ROOT if text_root is None else text_root)
     validate_candidate_v8(ir, catalog)

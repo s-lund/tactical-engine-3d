@@ -470,11 +470,11 @@ class CampaignSession(DistrictSession):
             interrupted_combat=work.state.mode == 'combat',
         )
 
-    def _prepare_ordinary_region_for_publish(self, work: Work) -> RegionalSnapshot | None:
-        """Resolve and validate the carried-over/imported regional snapshot for an ordinary commit."""
+    def _prepare_ordinary_region_with_record(self, work: Work) -> tuple[RegionalSnapshot | None, CampaignRecord | None]:
+        """Resolve and validate the carried-over/imported regional snapshot plus candidate record."""
         current_region = self._resolve_ordinary_region(include_provenance=True)
         if current_region is None:
-            return None
+            return None, None
         candidate_region = current_region.with_revision(work.state.revision)
         if candidate_region.active_arc != 'none':
             allow_hero = bool(getattr(self, '_allow_active_arc_ordinary', False))
@@ -513,6 +513,11 @@ class CampaignSession(DistrictSession):
                 f'Return to Castle Blackmarsh from the active {candidate_region.active_arc} regional arc '
                 f'before performing this action ({exc}).'
             ) from exc
+        return candidate_region, candidate_record
+
+    def _prepare_ordinary_region_for_publish(self, work: Work) -> RegionalSnapshot | None:
+        """Resolve and validate the carried-over/imported regional snapshot for an ordinary commit."""
+        candidate_region, _ = self._prepare_ordinary_region_with_record(work)
         return candidate_region
 
     def _guard_no_active_regional_arc(self, expected_revision: int) -> None:
@@ -524,10 +529,12 @@ class CampaignSession(DistrictSession):
 
     def _transaction(self, revision: int, mutate: Callable[[Work], None], **kwargs):
         with self._lock:
+            checked_before_intent = False
             if getattr(self, '_active_region_stage', None) is None and hasattr(self, '_record'):
                 if type(revision) is not int or revision != self._work.state.revision:
                     raise IntentError('stale_revision')
                 self._before_intent()
+                checked_before_intent = True
                 if getattr(self, '_arc_combat', None) is not None:
                     raise IntentError('finish_active_arc_combat_first')
                 region = self._resolve_ordinary_region(include_provenance=False)
@@ -535,7 +542,13 @@ class CampaignSession(DistrictSession):
                     region,
                     allow_hero_management=bool(getattr(self, '_allow_active_arc_ordinary', False)),
                 )
-        return super()._transaction(revision, mutate, **kwargs)
+            if checked_before_intent:
+                self._skip_next_before_intent = True
+            try:
+                return super()._transaction(revision, mutate, **kwargs)
+            finally:
+                if checked_before_intent:
+                    self._skip_next_before_intent = False
 
     def level_up(self, action, *, expected_revision: int):
         with self._allow_active_arc_hero_management():
@@ -743,14 +756,21 @@ class CampaignSession(DistrictSession):
         stage = self._resolve_region_stage(work)
         if stage is None and getattr(self, '_arc_combat', None) is not None:
             raise IntentError('finish_active_arc_combat_first')
-        ordinary_region = self._prepare_ordinary_region_for_publish(work) if stage is None else None
+        prepared = getattr(self, '_prepared_ordinary_publish', None)
+        if stage is None:
+            if prepared is not None and prepared[0] is work:
+                ordinary_region, prebuilt_record = prepared[1], prepared[2]
+            else:
+                ordinary_region, prebuilt_record = self._prepare_ordinary_region_with_record(work)
+        else:
+            ordinary_region, prebuilt_record = None, None
         if stage is not None and stage.pre_commit is not None and not stage.pre_commit_ran:
             stage.pre_commit(work, stage.resolved_region)
             stage.pre_commit_ran = True
         previous = self._record
         if work.state.mode == 'explore':
             work.checkpoint = None  # Victory/explicit recovery retires the old rewind.
-        record = self._build_candidate_record(work)
+        record = prebuilt_record if prebuilt_record is not None else self._build_candidate_record(work)
         validate_snapshot(record.snapshot, self)
         if record.precombat:
             validate_snapshot(record.precombat, self)
@@ -839,9 +859,16 @@ class CampaignSession(DistrictSession):
         )
 
     def _before_intent(self) -> None:
+        if getattr(self, '_skip_next_before_intent', False):
+            self._skip_next_before_intent = False
+            return
         if not hasattr(self, '_record'):
             raise IntentError('campaign_requires_create_or_resume')
-        if self._store.get(self.instance_id).revision != self._record.revision:
+        if hasattr(self._store, 'get_revision_verified'):
+            stored_revision = self._store.get_revision_verified(self.instance_id)
+        else:
+            stored_revision = self._store.get(self.instance_id).revision
+        if stored_revision != self._record.revision:
             raise CampaignConflict('Campaign revision changed; reload before retrying.')
         self._require_definition()
 

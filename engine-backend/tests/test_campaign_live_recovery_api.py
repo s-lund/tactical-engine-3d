@@ -77,11 +77,23 @@ def fight(client):
     return tab, combat_action(tab, {'type': 'confirm_deployment'})
 
 
+@pytest.fixture(scope='module')
+def _regional_template(tmp_path_factory):
+    template_root = tmp_path_factory.mktemp('regional_maelstrom_template')
+    _, _, cid = _launch_smoking_bay_maelstrom(template_root)
+    return template_root, cid
+
+
 @pytest.fixture
-def regional(client):
+def regional(client, _regional_template):
     """A regional fight held only by the store, as after a restart."""
-    _, store, cid = _launch_smoking_bay_maelstrom(get_store().root)
-    return store, cid
+    import shutil
+    template_root, cid = _regional_template
+    dest = get_store().root
+    for item in template_root.iterdir():
+        if item.is_file():
+            shutil.copy2(item, dest / item.name)
+    return CampaignStore(dest), cid
 
 
 def test_preference_persists_and_reopened_campaign_lists_only_its_valid_choices(client):

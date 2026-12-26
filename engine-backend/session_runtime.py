@@ -223,7 +223,12 @@ class SessionMiddleware:
                     elif hasattr(campaign_before,name):
                         delattr(campaign_before,name)
         if mutation:
-            snapshot = deepcopy((runtime.session, runtime.world_session, runtime.active_save_id, runtime.active_scenario_id))
+            if scope['path'].startswith('/campaigns'):
+                # Campaign routes never mutate runtime.session or runtime.world_session in-place;
+                # preserving references avoids deepcopying an idle GameSession arena on every request.
+                snapshot = (runtime.session, runtime.world_session, runtime.active_save_id, runtime.active_scenario_id)
+            else:
+                snapshot = deepcopy((runtime.session, runtime.world_session, runtime.active_save_id, runtime.active_scenario_id))
             runtime.revision += 1
         try:
             await self.app(scope, replay_receive, capture)

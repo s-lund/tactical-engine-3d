@@ -175,6 +175,9 @@ def test_restart_during_deployment_pending_decision_action_and_playback_parity(c
     assert at_move["combat"]["playback"] is not None
     old_playback_id = at_move["combat"]["playback"]["id"]
     old_epoch = at_move["combat"]["playback_epoch"]
+    settle_action_type = (
+        "settle_move" if at_move["combat"]["playback"]["kind"] == "move" else "settle_combat"
+    )
 
     rec_move, _, _, live_move = store.get_with_live_state(cid)
     assert live_move.row_present and live_move.index is not None
@@ -194,7 +197,7 @@ def test_restart_during_deployment_pending_decision_action_and_playback_parity(c
     # Pre-restart tab sending old playback_epoch is rejected (cannot settle with stale epoch).
     stale_ack = m.CombatRequest(
         revision=at_move["revision"],
-        action={"type": "settle_move"},
+        action={"type": settle_action_type},
         playback_id=old_playback_id,
         playback_epoch=old_epoch,
     )
@@ -206,7 +209,7 @@ def test_restart_during_deployment_pending_decision_action_and_playback_parity(c
     _tab_runtime(client, tab).campaign_session = restored_move_session
     valid_ack = m.CombatRequest(
         revision=at_move["revision"],
-        action={"type": "settle_move"},
+        action={"type": settle_action_type},
         playback_id=old_playback_id,
         playback_epoch=new_epoch,
     )
@@ -219,12 +222,18 @@ def test_restart_during_deployment_pending_decision_action_and_playback_parity(c
     # Playback acknowledgment cannot settle twice (even with the new epoch).
     duplicate_ack = m.CombatRequest(
         revision=settled_view["revision"],
-        action={"type": "settle_move"},
+        action={"type": settle_action_type},
         playback_id=old_playback_id,
         playback_epoch=new_epoch,
     )
     with pytest.raises(ArcPlaybackConflict):
         execute_campaign_combat(restored_move_session, duplicate_ack, dispatch=dispatch, project_view=project)
+
+    # Drain any remaining queued playback or reaction decision (e.g. movement continuing after an
+    # opportunity attack) so the session is ready for end_turn parity.
+    if settled_view["combat"]["playback"] or settled_view["combat"]["pending_decision"]:
+        ready_turn(tab, view=settled_view)
+        settled_view = current(tab)
 
     # 4. Verify next-action parity (end_turn) against uninterrupted play after another restart.
     rec_settled, _, _, live_settled = store.get_with_live_state(cid)

@@ -61,7 +61,8 @@ from adventure.k3_travel import (
     restock_supplies,
     validate_travel_ledger,
 )
-from adventure.text_assets import TEXT_ROOT, TextCatalog, load_catalog, read_yaml
+from adventure.loader import load_catalog_fast as load_catalog, read_yaml_fast as read_yaml
+from adventure.text_assets import TEXT_ROOT, TextCatalog
 from srd.creatures_borders import (
     BLACK_PUDDING,
     OCHRE_JELLY,

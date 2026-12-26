@@ -31,7 +31,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_serializer
 import yaml
 
 from adventure.legacy_balance import SLICE1_ENCOUNTERS, encounter_srd_xp, scroll_legal_for_class
-from adventure.text_assets import load_catalog
+from adventure.loader import load_catalog_fast as load_catalog
 from srd.creatures_legacy import resolve_legacy_creature
 from srd.dice import Dice, ability_modifier
 from srd.spell_access import SPELLS
@@ -879,12 +879,13 @@ def emit_k1_faction_hooks(state: LegacySlice1State) -> list[LegacyK1FactionHook]
 
 def validate_legacy_development_fixture(fixture_path: Path, text_root: Path) -> dict[str, Any]:
     """Validate the Slice 1 development YAML against the approved text catalog and creature blocks."""
-    raw = yaml.safe_load(fixture_path.read_text(encoding="utf-8"))
+    from adventure.loader import load_catalog_fast, read_yaml_fast
+    raw = read_yaml_fast(fixture_path)
     if raw.get("id") != "blackmarsh_legacy_slice1":
         raise ValueError("unexpected_fixture_id")
     if raw.get("strict_locks", {}).get("rumor_13_stays_false") is not True:
         raise ValueError("rumor_13_lock_missing")
-    catalog = load_catalog(raw["text_catalog"], text_root, approved=True)
+    catalog = load_catalog_fast(raw["text_catalog"], text_root, approved=True)
     known_ids = {a.id for a in catalog.assets}
 
     def _walk_text_ids(node: Any) -> None:

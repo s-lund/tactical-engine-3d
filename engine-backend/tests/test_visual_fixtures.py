@@ -163,3 +163,58 @@ def test_combat_playback_damage_type_and_target_results():
     assert len(atk_state.playback.target_results) == 1
     assert atk_state.playback.target_results[0].unit_id == foe.id
     assert atk_state.playback.target_results[0].damage == atk_state.playback.damage
+
+
+def test_visual_f6_end_turn_and_full_round_ai_resolution():
+    """Regression: ?check=visual_f6 End Turn must not fail with botanical_flight_encounter_mismatch.
+
+    SRD 5.2 Giant Spider pp350-351, Breaking Objects pp177-178, Size/Space p16,
+    rules/SRD_CC_v5.2.pdf; see NOTICE.
+    """
+    from models import (
+        DecideAction,
+        EndTurnAction,
+        MoveAction,
+        SettleCombatAction,
+        SettleMoveAction,
+    )
+
+    session = GameSession(random.Random(0))
+    session.place_visual_f6_demo()
+    assert session.botanical_context is not None
+    assert session.arena_encounter_id == session.botanical_context.encounter_id
+
+    st = session.to_state()
+    assert st.reachable_tiles
+    session.apply(MoveAction(unit_id="fighter-1", target=st.reachable_tiles[0]))
+    while session.to_state().move_playback is not None:
+        session.apply(SettleMoveAction())
+
+    # Play through at least 2 full rounds (all 4 heroes + both AI Giant Spiders).
+    turns_ended = 0
+    for _ in range(10):
+        for _ in range(32):
+            cur = session.to_state()
+            if cur.pending_decision is not None:
+                session.apply(
+                    DecideAction(
+                        decision_id=cur.pending_decision.id,
+                        option_id=cur.pending_decision.options[-1].id,
+                    )
+                )
+            elif cur.move_playback is not None:
+                session.apply(SettleMoveAction())
+            elif cur.playback is not None:
+                session.apply(SettleCombatAction())
+            else:
+                break
+        if session.combat_over:
+            break
+        session.apply(EndTurnAction())
+        turns_ended += 1
+        if session.round_number >= 3:
+            break
+
+    assert turns_ended >= 4
+    assert session.round_number >= 2 or session.combat_over
+

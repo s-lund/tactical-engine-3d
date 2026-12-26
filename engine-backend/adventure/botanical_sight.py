@@ -30,21 +30,77 @@ def sight_points(context, unit):
 
 def _hits(start, end, box):
     """Intersect open solid interiors; touching a support top is legal."""
-    low, high = 0., 1.
-    for a, b, lo, hi in zip(start, end, box[:3], box[3:]):
-        lo, hi = lo + 1e-7, hi - 1e-7
-        if hi <= lo:
+    sx, sy, sz = start
+    ex, ey, ez = end
+    x0, y0, z0, x1, y1, z1 = box
+    # Fast conservative AABB reject (strictly outside open interior [lo, hi]).
+    if ((sx <= x0 and ex <= x0) or (sx >= x1 and ex >= x1)
+            or (sy <= y0 and ey <= y0) or (sy >= y1 and ey >= y1)
+            or (sz <= z0 and ez <= z0) or (sz >= z1 and ez >= z1)):
+        return False
+    # X slab
+    lo = x0 + 1e-7
+    hi = x1 - 1e-7
+    if hi <= lo:
+        return False
+    dx = ex - sx
+    if -1e-12 < dx < 1e-12:
+        if not (lo < sx < hi):
             return False
-        delta = b - a
-        if abs(delta) < 1e-12:
-            if not lo < a < hi:
-                return False
-            continue
-        t0, t1 = sorted(((lo - a) / delta, (hi - a) / delta))
-        low, high = max(low, t0), min(high, t1)
+        low, high = 0.0, 1.0
+    else:
+        inv = 1.0 / dx
+        t0 = (lo - sx) * inv
+        t1 = (hi - sx) * inv
+        if t0 > t1:
+            t0, t1 = t1, t0
+        low = t0 if t0 > 0.0 else 0.0
+        high = t1 if t1 < 1.0 else 1.0
         if high <= low:
             return False
-    return high > max(low, 1e-7) and low < 1 - 1e-7
+    # Y slab
+    lo = y0 + 1e-7
+    hi = y1 - 1e-7
+    if hi <= lo:
+        return False
+    dy = ey - sy
+    if -1e-12 < dy < 1e-12:
+        if not (lo < sy < hi):
+            return False
+    else:
+        inv = 1.0 / dy
+        t0 = (lo - sy) * inv
+        t1 = (hi - sy) * inv
+        if t0 > t1:
+            t0, t1 = t1, t0
+        if t0 > low:
+            low = t0
+        if t1 < high:
+            high = t1
+        if high <= low:
+            return False
+    # Z slab
+    lo = z0 + 1e-7
+    hi = z1 - 1e-7
+    if hi <= lo:
+        return False
+    dz = ez - sz
+    if -1e-12 < dz < 1e-12:
+        if not (lo < sz < hi):
+            return False
+    else:
+        inv = 1.0 / dz
+        t0 = (lo - sz) * inv
+        t1 = (hi - sz) * inv
+        if t0 > t1:
+            t0, t1 = t1, t0
+        if t0 > low:
+            low = t0
+        if t1 < high:
+            high = t1
+        if high <= low:
+            return False
+    return high > (low if low > 1e-7 else 1e-7) and low < 1.0 - 1e-7
 
 
 def _boxes(cells, low, high):
@@ -133,10 +189,15 @@ def floor_point(context, cell):
     x, y = cell
     if type(x) is not int or type(y) is not int:
         raise ValueError('A measured spell point requires integer tile coordinates.')
-    supports = {(p.x, p.y): p.height_feet for p in context.geometry.surfaces}
-    if cell not in supports or any((p.x, p.y) == cell for p in context.geometry.blocked_cells):
+    from adventure.botanical_navigation import _supports, _validated_arena_geometry
+    surfaces, walls, _, _, _, _ = _validated_arena_geometry(context.geometry)
+    supports = _supports(surfaces)
+    if cell in walls:
         raise ValueError('A measured spell point requires declared support.')
-    return ((x + .5) * 5, (y + .5) * 5, supports[cell])
+    height = supports.get(cell)
+    if height is None:
+        raise ValueError('A measured spell point requires declared support.')
+    return ((x + .5) * 5, (y + .5) * 5, height)
 
 
 def floor_point_distance_feet(context, observer, cell):

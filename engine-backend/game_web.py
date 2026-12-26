@@ -20,19 +20,21 @@ class WebMixin:
         return [(source,area) for source,area in local_source_areas(self)
             if area.ability_id=='web']
 
-    def _web_cleanup(self):
-        areas = {source.id:area for source,area in self._web_areas()}
+    def _web_cleanup(self, *, _web_areas=None):
+        web_areas = self._web_areas() if _web_areas is None else _web_areas
+        areas = {source.id:area for source,area in web_areas}
         for unit in self.units.values():
             for effect in list(unit.status_sources):
                 if effect['spell']=='web' and (effect['source'] not in areas
                         or not self._web_contact(unit, areas[effect['source']])):
                     remove_status(unit,spell='web',source=effect['source'])
 
-    def _web_enter(self, unit, previous_cells=(), *, previous_height_feet=None):
+    def _web_enter(self, unit, previous_cells=(), *, previous_height_feet=None, _web_areas=None):
         if unit.controller=='scenery' or unit.dead:
             return
-        self._web_cleanup()
-        for source,area in self._web_areas():
+        web_areas = self._web_areas() if _web_areas is None else _web_areas
+        self._web_cleanup(_web_areas=web_areas)
+        for source,area in web_areas:
             cells={(t.x,t.y) for t in area.tiles}
             if (not self._web_contact(unit, area)
                     or self._web_contact(unit, area, previous_cells, height_feet=previous_height_feet)
@@ -66,7 +68,8 @@ class WebMixin:
 
     def _web_turn_start(self, side, unit_id=None):
         self.web_turn_serial += 1
-        for source,area in self._web_areas():
+        web_areas = self._web_areas()
+        for source,area in web_areas:
             expired=[]
             for key,fire in area.burning_tiles.items():
                 from game_botanical_scene_elapsed import source_unit
@@ -79,19 +82,22 @@ class WebMixin:
                 area.tiles=[t for t in area.tiles if f'{t.x},{t.y}' not in expired]
                 for key in expired:
                     del area.burning_tiles[key]
-        self._web_cleanup()
+        self._web_cleanup(_web_areas=web_areas)
         self._refresh_area_projection()
+        if not web_areas:
+            return
         for unit in list(self.units.values()):
             if not (unit.id==unit_id if unit_id is not None else unit.controller==side):
                 continue
-            burning = [(source,area) for source,area in self._web_areas()
+            burning = [(source,area) for source,area in web_areas
                 if self._web_contact(unit, area) and any(f'{x},{y}' in area.burning_tiles for x,y in unit.occupied_cells())]
             if burning:
                 source,_area=max(burning,key=lambda pair:pair[1].slot_level)
                 damage=self._hurt(unit,self._cut_damage_roll(source,Dice(self.rng),Dice(self.rng).roll(2,4),'burning Web'),Dice(self.rng),damage_type='fire',source=source)
                 self._push_log('damage',actor=source.name,target=unit.name,
                     text=f'Burning Web deals {damage} Fire damage to {unit.name}.',damage=damage)
-            self._web_enter(unit)
+                web_areas = self._web_areas()
+            self._web_enter(unit, _web_areas=web_areas)
 
     def _split_web_moves(self, events, unit):
         support_split = getattr(self, '_support_split_web_moves', None)

@@ -664,21 +664,39 @@ def _actual_scene_visibility(game: GameSession, *, include_units=False):
     query closure or ready receipt escapes or survives another observation.
     The caller's existing real projection pass supplies current light masks.
     """
-    from adventure.botanical_sight import floor_point, _hits
+    from adventure.botanical_navigation import _supports
+    from adventure.botanical_sight import _hits
     from game_botanical_foreign_fog import fog_ray_tests
     from game_botanical_scene_elapsed import refuse_unjoined_foreign_fog_forecast
     refuse_unjoined_foreign_fog_forecast(game)
-    with _actual_frame_observation(game, 'support_actions_current_floor_observation_changed') as (_, bodies):
-        arena, units = game.botanical_context, game.units
+    with _actual_frame_observation(game, 'support_actions_current_floor_observation_changed') as (context, bodies):
+        units = game.units
         heroes = [unit for unit in units.values() if unit.controller == 'player'
                   and unit.hp > 0 and not unit.dead
                   and not set(unit.conditions) & {'blinded', 'unconscious'}]
         floors = tuple((x, y) for x, y, _ in game.grid.heights)
         observers = []
+        floor_points = {}
+        supports = None
+        walls = context.walls
         for hero in heroes:
-            lit = tuple(cell for cell in floors if cell not in hero.unlit_cells)
+            unlit = hero.unlit_cells
+            lit = tuple(cell for cell in floors if cell not in unlit)
             if not lit:
                 continue
+            if supports is None:
+                supports = _supports(context.surfaces)
+            for cell in lit:
+                if cell not in floor_points:
+                    x, y = cell
+                    if type(x) is not int or type(y) is not int:
+                        raise ValueError('A measured spell point requires integer tile coordinates.')
+                    if cell in walls:
+                        raise ValueError('A measured spell point requires declared support.')
+                    height = supports.get(cell)
+                    if height is None:
+                        raise ValueError('A measured spell point requires declared support.')
+                    floor_points[cell] = ((x + .5) * 5, (y + .5) * 5, height)
             total = tuple(box for degree, boxes in _obstacles(game, hero, None, bodies)
                           if degree == 'total' for box in boxes)
             observers.append((hero, _points(game, hero, bodies[hero.id]), total, lit))
@@ -689,17 +707,64 @@ def _actual_scene_visibility(game: GameSession, *, include_units=False):
         visible = set()
         for hero, starts, total, lit in observers:
             clouds = () if 'blindsight' in hero.senses else fog
+            if not starts:
+                continue
+            if total and lit:
+                # Prune boxes strictly outside the global AABB of all observer starts and lit targets
+                # (for example perimeter wall cells surrounding an interior floor).
+                min_x = min(s[0] for s in starts)
+                max_x = max(s[0] for s in starts)
+                min_y = min(s[1] for s in starts)
+                max_y = max(s[1] for s in starts)
+                min_z = min(s[2] for s in starts)
+                max_z = max(s[2] for s in starts)
+                for cell in lit:
+                    px, py, pz = floor_points[cell]
+                    if px < min_x: min_x = px
+                    elif px > max_x: max_x = px
+                    if py < min_y: min_y = py
+                    elif py > max_y: max_y = py
+                    if pz < min_z: min_z = pz
+                    elif pz > max_z: max_z = pz
+                total = tuple(
+                    box for box in total
+                    if box[3] > min_x and box[0] < max_x
+                    and box[4] > min_y and box[1] < max_y
+                    and box[5] > min_z and box[2] < max_z
+                )
+            if not total and not clouds:
+                visible.update(lit)
+                continue
             for cell in lit:
-                point = floor_point(arena, cell)
-                if any(not any(_hits(start, point, box) for box in total)
-                       and not any(query(start, point) for query in clouds)
-                       for start in starts):
+                if cell in visible:
+                    continue
+                point = floor_points[cell]
+                for start in starts:
+                    if total:
+                        blocked = False
+                        for box in total:
+                            if _hits(start, point, box):
+                                blocked = True
+                                break
+                        if blocked:
+                            continue
+                    if clouds:
+                        obscured = False
+                        for query in clouds:
+                            if query(start, point):
+                                obscured = True
+                                break
+                        if obscured:
+                            continue
                     visible.add(cell)
+                    break
         seen = {unit.id for unit in units.values() if unit.controller == 'player'}
         if include_units:
             for hero in heroes:
-                seen.update(unit.id for unit in units.values() if unit.id in bodies
-                            and _visible_observed(game, hero, unit, bodies, fog))
+                for unit in units.values():
+                    uid = unit.id
+                    if uid not in seen and uid in bodies and _visible_observed(game, hero, unit, bodies, fog):
+                        seen.add(uid)
     return visible, seen
 
 

@@ -326,12 +326,55 @@ def _validate_persisted_tree(
     Prevents Pydantic default factories from silently inventing missing quests, flags,
     encounters, ledgers, or nested submodel fields, and blocks bool/int/str coercions.
     """
+    if parsed is None:
+        if raw is not None:
+            raise ValueError(f"{context}_expected_null")
+        return
+    tp = type(parsed)
+    if tp is str:
+        if type(raw) is not str:
+            raise ValueError(f"{context}_expected_str")
+        return
+    if tp is int:
+        if type(raw) is not int:
+            raise ValueError(f"{context}_expected_int")
+        return
+    if tp is bool:
+        if type(raw) is not bool:
+            raise ValueError(f"{context}_expected_bool")
+        return
+    if tp is float:
+        if type(raw) not in (int, float) or not math.isfinite(raw):
+            raise ValueError(f"{context}_expected_finite_number")
+        return
+    if tp is dict:
+        if not isinstance(raw, dict) or raw.keys() != parsed.keys():
+            raise ValueError(f"{context}_dict_shape_mismatch")
+        for key, parsed_val in parsed.items():
+            _validate_persisted_tree(
+                raw[key],
+                parsed_val,
+                context=f"{context}[{key}]",
+                allow_historical_sidecar=allow_historical_sidecar,
+            )
+        return
+    if tp is list or tp is tuple:
+        if not isinstance(raw, (list, tuple)) or len(raw) != len(parsed):
+            raise ValueError(f"{context}_sequence_shape_mismatch")
+        for idx, (raw_item, parsed_item) in enumerate(zip(raw, parsed)):
+            _validate_persisted_tree(
+                raw_item,
+                parsed_item,
+                context=f"{context}[{idx}]",
+                allow_historical_sidecar=allow_historical_sidecar,
+            )
+        return
     if isinstance(parsed, BaseModel):
         if isinstance(raw, BaseModel):
             return
         _check_persisted_model_keys(
             raw,
-            type(parsed),
+            tp,
             context=context,
             allow_historical_sidecar=allow_historical_sidecar,
         )
@@ -374,26 +417,6 @@ def _validate_persisted_tree(
                 if type(item) not in elem_types:
                     raise ValueError(f"{context}_set_element_type_mismatch")
         return
-    if parsed is None:
-        if raw is not None:
-            raise ValueError(f"{context}_expected_null")
-        return
-    if type(parsed) is bool:
-        if type(raw) is not bool:
-            raise ValueError(f"{context}_expected_bool")
-        return
-    if type(parsed) is int:
-        if type(raw) is not int:
-            raise ValueError(f"{context}_expected_int")
-        return
-    if type(parsed) is float:
-        if type(raw) not in (int, float) or not math.isfinite(raw):
-            raise ValueError(f"{context}_expected_finite_number")
-        return
-    if type(parsed) is str:
-        if type(raw) is not str:
-            raise ValueError(f"{context}_expected_str")
-        return
 
 
 def _validate_persisted_model(
@@ -425,6 +448,25 @@ def _validate_persisted_model(
 
 def _canonicalize(value: Any) -> Any:
     """Produce a JSON-safe, hash-seed-independent canonical Python structure."""
+    t = type(value)
+    if t is str or t is int or t is bool or value is None or t is float:
+        return value
+    if t is dict:
+        if not value:
+            return {}
+        all_str = True
+        for k in value:
+            if type(k) is not str:
+                all_str = False
+                break
+        if all_str:
+            return {key: _canonicalize(value[key]) for key in sorted(value)}
+        return {str(key): _canonicalize(val) for key, val in sorted(value.items(), key=lambda item: str(item[0]))}
+    if t is list or t is tuple:
+        return [_canonicalize(item) for item in value]
+    if t is set or t is frozenset:
+        items = [_canonicalize(item) for item in value]
+        return sorted(items, key=lambda item: json.dumps(item, sort_keys=True, ensure_ascii=False, allow_nan=False))
     if isinstance(value, dict):
         return {str(key): _canonicalize(val) for key, val in sorted(value.items(), key=lambda item: str(item[0]))}
     if isinstance(value, (set, frozenset)):

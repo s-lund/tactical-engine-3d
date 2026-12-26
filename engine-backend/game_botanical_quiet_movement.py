@@ -26,6 +26,9 @@ from game_botanical_quiet_flight_movement import QuietFlightExecution, _PendingQ
 from game_playback import PendingCombat, PendingMove
 from models import (CancelMoveAction, DecideAction, FlightCancelAction, FlightMoveTarget, GameState,
                     SettleCombatAction, SettleMoveAction, Unit, Vec2, Vec3)
+from srd.dice import Dice
+
+_DICE_KEYS = frozenset(('_rng',))
 
 
 class _Strict(BaseModel):
@@ -216,42 +219,235 @@ _EPS = 1e-9
 
 def _closed(value):
     """Complete replay values; equality detects divergence, never grants identity."""
-    if isinstance(value, BaseModel):
-        if (set(value.__dict__) != set(type(value).model_fields)
-                or value.__pydantic_extra__ or value.__pydantic_private__):
-            raise ValueError('quiet_move_closed_model_storage_required')
-        return ['model', type(value).__module__, type(value).__qualname__, _closed(value.__dict__)]
-    from srd.dice import Dice
-    if type(value) is Dice:
+    if value is None:
+        return None
+    t = type(value)
+    if t is str or t is int or t is bool:
+        return value
+    if t is dict:
+        if not value:
+            return []
+        return [[_closed(key), _closed(value[key])] for key in sorted(value, key=repr)]
+    if t is list or t is tuple:
+        return [t.__name__, [_closed(row) for row in value]]
+    if t is float:
+        if not math.isfinite(value):
+            raise ValueError('quiet_move_finite_replay_value_required')
+        return value
+    if t is set or t is frozenset:
+        return sorted((_closed(row) for row in value), key=lambda row: json.dumps(row, sort_keys=True))
+    if t is Dice:
         current = _CURRENT.get()
-        if current is None or set(vars(value)) != {'_rng'} or value._rng is not current.rng:
+        if current is None or value.__dict__.keys() != _DICE_KEYS or value._rng is not current.rng:
             raise ValueError('quiet_move_actual_retained_dice_rng_required')
         # Shield/Uncanny Dodge retain this actual wrapper in their continuation.
         # Its original mechanical RNG is independently part of the replay pin.
         return ['actual_work_dice']
+    if isinstance(value, BaseModel):
+        if (value.__dict__.keys() != t.model_fields.keys()
+                or value.__pydantic_extra__ or value.__pydantic_private__):
+            raise ValueError('quiet_move_closed_model_storage_required')
+        return ['model', t.__module__, t.__qualname__, _closed(value.__dict__)]
     if is_dataclass(value) and not isinstance(value, type):
-        return ['dataclass', type(value).__module__, type(value).__qualname__,
+        return ['dataclass', t.__module__, t.__qualname__,
                 [[field.name, _closed(getattr(value, field.name))] for field in fields(value)]]
     if isinstance(value, Enum):
-        return ['enum', type(value).__qualname__, _closed(value.value)]
-    if value is None or type(value) in (str, bool, int):
-        return value
-    if type(value) is float:
-        if not math.isfinite(value):
-            raise ValueError('quiet_move_finite_replay_value_required')
-        return value
-    if type(value) in (list, tuple):
-        return [type(value).__name__, [_closed(row) for row in value]]
-    if type(value) in (set, frozenset):
-        return sorted((_closed(row) for row in value), key=lambda row: json.dumps(row, sort_keys=True))
-    if type(value) is dict:
-        return [[_closed(key), _closed(value[key])] for key in sorted(value, key=repr)]
+        return ['enum', t.__qualname__, _closed(value.value)]
     raise ValueError('quiet_move_closed_pending_value_required')
 
 
+_PIN_STR_CACHE: dict[str, bytes] = {}
+_PIN_INT_CACHE: dict[int, bytes] = {i: f'I{i};'.encode('ascii') for i in range(-128, 2048)}
+_PIN_S_LEN: tuple[bytes, ...] = tuple(f'S{i}:'.encode('ascii') for i in range(256))
+_PIN_D_LEN: tuple[bytes, ...] = tuple(f'D{i}:'.encode('ascii') for i in range(256))
+_PIN_L_LEN: tuple[bytes, ...] = tuple(f'L{i}:'.encode('ascii') for i in range(256))
+_PIN_T_LEN: tuple[bytes, ...] = tuple(f'T{i}:'.encode('ascii') for i in range(256))
+_PIN_MODEL_META: dict[type, tuple[bytes, dict, tuple[tuple[str, bytes], ...]]] = {}
+_PIN_DC_META: dict[type, tuple[bytes, tuple[tuple[str, bytes], ...]]] = {}
+
+
+def _pin_str_token(text: str) -> bytes:
+    cached = _PIN_STR_CACHE.get(text)
+    if cached is not None:
+        return cached
+    raw = text.encode('utf-8', 'surrogatepass')
+    n = len(raw)
+    tok = (_PIN_S_LEN[n] if n < 256 else f'S{n}:'.encode('ascii')) + raw
+    if n <= 128 and len(_PIN_STR_CACHE) < 32768:
+        _PIN_STR_CACHE[text] = tok
+    return tok
+
+
+def _pin_encode(value, out: list[bytes]) -> None:
+    _append = out.append
+    _type = type
+    _len = len
+    _str_cache = _PIN_STR_CACHE
+    _int_cache = _PIN_INT_CACHE
+    _s_len = _PIN_S_LEN
+    _d_len = _PIN_D_LEN
+    _l_len = _PIN_L_LEN
+    _t_len = _PIN_T_LEN
+    _model_meta = _PIN_MODEL_META
+    _dc_meta = _PIN_DC_META
+    _isfinite = math.isfinite
+
+    def walk(v):
+        if v is None:
+            _append(b'N;')
+            return
+        t = _type(v)
+        if t is str:
+            cached = _str_cache.get(v)
+            if cached is not None:
+                _append(cached)
+            else:
+                _append(_pin_str_token(v))
+            return
+        if t is int:
+            tok = _int_cache.get(v)
+            _append(tok if tok is not None else f'I{v};'.encode('ascii'))
+            return
+        if t is bool:
+            _append(b'B1;' if v else b'B0;')
+            return
+        if t is dict:
+            n = _len(v)
+            if n == 0:
+                _append(b'D0:;')
+                return
+            _append(_d_len[n] if n < 256 else f'D{n}:'.encode('ascii'))
+            if n == 1:
+                k, item = next(iter(v.items()))
+                if _type(k) is str:
+                    cached = _str_cache.get(k)
+                    _append(cached if cached is not None else _pin_str_token(k))
+                else:
+                    walk(k)
+                walk(item)
+                _append(b';')
+                return
+            all_str = True
+            for k in v:
+                if _type(k) is not str:
+                    all_str = False
+                    break
+            if all_str:
+                for k in sorted(v):
+                    cached = _str_cache.get(k)
+                    _append(cached if cached is not None else _pin_str_token(k))
+                    walk(v[k])
+            else:
+                for k in sorted(v, key=repr):
+                    walk(k)
+                    walk(v[k])
+            _append(b';')
+            return
+        if t is list:
+            n = _len(v)
+            _append(_l_len[n] if n < 256 else f'L{n}:'.encode('ascii'))
+            for row in v:
+                walk(row)
+            _append(b';')
+            return
+        if t is tuple:
+            n = _len(v)
+            _append(_t_len[n] if n < 256 else f'T{n}:'.encode('ascii'))
+            for row in v:
+                walk(row)
+            _append(b';')
+            return
+        if t is float:
+            if not _isfinite(v):
+                raise ValueError('quiet_move_finite_replay_value_required')
+            _append(f'F{v!r};'.encode('ascii'))
+            return
+        if t is set or t is frozenset:
+            n = _len(v)
+            if n == 0:
+                _append(b'U0:;')
+                return
+            encoded_rows = []
+            for row in v:
+                sub: list[bytes] = []
+                _pin_encode(row, sub)
+                encoded_rows.append(b''.join(sub))
+            encoded_rows.sort()
+            _append(f'U{n}:'.encode('ascii'))
+            for blob in encoded_rows:
+                _append(f'{_len(blob)}:'.encode('ascii'))
+                _append(blob)
+            _append(b';')
+            return
+        if t is Dice:
+            current = _CURRENT.get()
+            if current is None or v.__dict__.keys() != _DICE_KEYS or v._rng is not current.rng:
+                raise ValueError('quiet_move_actual_retained_dice_rng_required')
+            _append(b'DICE;')
+            return
+        meta = _model_meta.get(t)
+        if meta is not None:
+            hdr, mf, key_pairs = meta
+            vdict = v.__dict__
+            if vdict.keys() != mf.keys() or v.__pydantic_extra__ or v.__pydantic_private__:
+                raise ValueError('quiet_move_closed_model_storage_required')
+            _append(hdr)
+            for k, kb in key_pairs:
+                _append(kb)
+                walk(vdict[k])
+            _append(b';')
+            return
+        if isinstance(v, BaseModel):
+            mf = t.model_fields
+            vdict = v.__dict__
+            if vdict.keys() != mf.keys() or v.__pydantic_extra__ or v.__pydantic_private__:
+                raise ValueError('quiet_move_closed_model_storage_required')
+            label = f'{t.__module__}.{t.__qualname__}'.encode('utf-8')
+            hdr = f'PM{_len(label)}:'.encode('ascii') + label + b':'
+            key_pairs = tuple((k, _pin_str_token(k)) for k in sorted(mf))
+            if 'model_fields' not in t.__dict__:
+                _model_meta[t] = (hdr, mf, key_pairs)
+            _append(hdr)
+            for k, kb in key_pairs:
+                _append(kb)
+                walk(vdict[k])
+            _append(b';')
+            return
+        dc_meta = _dc_meta.get(t)
+        if dc_meta is not None:
+            hdr, key_pairs = dc_meta
+            _append(hdr)
+            for k, kb in key_pairs:
+                _append(kb)
+                walk(getattr(v, k))
+            _append(b';')
+            return
+        if is_dataclass(v) and not isinstance(v, type):
+            label = f'{t.__module__}.{t.__qualname__}'.encode('utf-8')
+            hdr = f'DC{_len(label)}:'.encode('ascii') + label + b':'
+            key_pairs = tuple((f.name, _pin_str_token(f.name)) for f in fields(t))
+            _dc_meta[t] = (hdr, key_pairs)
+            _append(hdr)
+            for k, kb in key_pairs:
+                _append(kb)
+                walk(getattr(v, k))
+            _append(b';')
+            return
+        if isinstance(v, Enum):
+            label = t.__qualname__.encode('utf-8')
+            _append(f'EN{_len(label)}:'.encode('ascii') + label + b':')
+            walk(v.value)
+            _append(b';')
+            return
+        raise ValueError('quiet_move_closed_pending_value_required')
+
+    walk(value)
+
+
 def _pin(value):
-    return hashlib.sha256(json.dumps(_closed(value), sort_keys=True,
-                                    separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+    parts: list[bytes] = []
+    _pin_encode(value, parts)
+    return hashlib.sha256(b''.join(parts)).hexdigest()
 
 
 def _context(game, *, native=False):

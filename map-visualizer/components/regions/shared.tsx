@@ -57,11 +57,13 @@ export function ArcActionRow({
   busy,
   onIntent,
   compact = false,
+  showDetail = true,
 }: {
   action: ArcActionButton;
   busy: boolean;
   onIntent: (intent: CampaignIntent) => void;
   compact?: boolean;
+  showDetail?: boolean;
 }) {
   return (
     <div>
@@ -69,7 +71,7 @@ export function ArcActionRow({
         type="button"
         data-arc-action={action.id}
         disabled={busy || !action.enabled}
-        title={compact && action.detail ? action.detail : undefined}
+        title={action.detail ? action.detail : undefined}
         className={`${compact ? `${btnChrome} px-2.5 py-1.5 text-xs` : btnBase} ${variantClasses(action.variant)} w-full`}
         onClick={() =>
           onIntent({
@@ -83,7 +85,7 @@ export function ArcActionRow({
         <span className={`block font-medium ${compact ? "leading-4" : "leading-5"}`}>
           {action.label}
         </span>
-        {action.detail && (
+        {showDetail && action.detail && (
           <span
             className={`mt-0.5 leading-4 text-stone-300/90 ${
               compact ? "line-clamp-2 text-[11px]" : "block text-xs"
@@ -369,7 +371,7 @@ export function RegionalHubHooksSection({
             : ""}
         </span>
       </div>
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-1">
         {regional.hub_hooks.map((hook) => (
           <ArcActionRow
             key={hook.id}
@@ -377,6 +379,7 @@ export function RegionalHubHooksSection({
             busy={busy}
             onIntent={onIntent}
             compact
+            showDetail={false}
           />
         ))}
       </div>

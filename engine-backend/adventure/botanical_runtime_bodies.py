@@ -120,10 +120,12 @@ def runtime_body_facts(game, actor, *, require_hero=False):
     )
     validated_object_rows = validate_measured_object_records(game) if uses_measured_objects(game) else None
     from game_monster_web import MonsterWebObject
+    validated_native_webs = False
     if (any(isinstance(unit,MonsterWebObject) for unit in game.units.values())
             or getattr(game,'_monster_web_context',None) is not None and game._native_web_rows()):
         from game_monster_web_measured import validate_measured_native_records
-        validate_measured_native_records(game)
+        validate_measured_native_records(game, _validated_objects=validated_object_rows)
+        validated_native_webs = True
     if require_hero:
         _runtime_hero_body_height(game,actor)
     bodies=[]
@@ -142,9 +144,12 @@ def runtime_body_facts(game, actor, *, require_hero=False):
             continue
         if unit.kind!='monster_web':
             raise ValueError('botanical_runtime_scenery_geometry_not_released')
-        from game_monster_web import MonsterWebObject
         if not isinstance(unit,MonsterWebObject):
             raise ValueError('botanical_runtime_native_projection_type')
+        if validated_native_webs:
+            # validate_measured_native_records above already validated every
+            # MonsterWebObject's projection fields and live contact cells.
+            continue
         row=game._native_web_row(unit.id)
         expected=game._native_web_projection(unit.id,row)
         fields=('kind','controller','creature_type','position','footprint_w','footprint_h',

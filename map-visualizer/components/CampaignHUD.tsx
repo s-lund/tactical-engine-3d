@@ -258,7 +258,7 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
       detail: lifeDrainGuidance[action.confirmation.id], intent: { ...intent, confirmed: true } });
     else onIntent(intent);
   };
-  const controls = <div className={`${box} space-y-4`} aria-label="Scene controls">
+  const controls = <div className="rounded-lg border border-stone-700 bg-stone-950/90 p-3 space-y-2.5" aria-label="Scene controls">
       {data.view.mode === "defeated" && <section className={`${box} border-red-800`}>
         <h2 className="mb-2 text-lg text-red-200">Expedition defeated</h2>
         <p className="mb-3 text-sm">{data.can_recover ? "Restore the checkpoint from before the encounter. Combat progress will be discarded." : "There is no precombat checkpoint for this defeat."}</p>

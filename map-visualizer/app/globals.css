@@ -33,9 +33,9 @@ body {
 .campaign-scene-art { min-height: 160px; flex: 1; }
 .campaign-scene-copy { flex-shrink: 0; max-height: 44%; overflow-y: auto; padding-top: 16px; }
 .campaign-scene-sidebar { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-.campaign-scene-controls { min-height: 0; max-height: 56%; flex-shrink: 0; overflow-y: auto; }
+.campaign-scene-controls { min-height: 0; max-height: 62%; flex-shrink: 0; overflow-y: auto; }
 .campaign-map-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
-.campaign-map-panel .site-map-bounded { min-height: 240px; flex-shrink: 0; }
+.campaign-map-panel .site-map-bounded { min-height: 200px; flex-shrink: 0; }
 .site-map-bounded { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .site-map-fit { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; background: #0d0c09; }
 .site-map-expanded[open] { display: flex; flex-direction: column; }

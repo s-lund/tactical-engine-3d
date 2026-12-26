@@ -72,7 +72,7 @@ def _load_approved_text_map(catalog_name: str) -> dict[str, str]:
     cached = _TEXT_CATALOG_CACHE.get(catalog_name)
     if cached is not None:
         return cached
-    from adventure.text_assets import load_catalog
+    from adventure.loader import load_catalog_fast as load_catalog
 
     catalog = load_catalog(catalog_name, approved=True)
     mapping = {asset.id: asset.text for asset in catalog.assets}

@@ -731,12 +731,24 @@ function HomeClient() {
         } as CSSProperties
       }
     >
-      {(state?.deployment_pending || !!state?.initiative_ties?.length || exploring) && roundControls && (
-        <div className="absolute right-3 top-3 z-30 flex flex-col items-end gap-2">{roundControls}</div>
-      )}
-      {(state?.deployment_pending || !!state?.initiative_ties?.length) && battleSupplies && (
-        <div className="absolute right-3 top-3 z-20">{battleSupplies}</div>
-      )}
+      {(() => {
+        const showFloatingRound = Boolean(
+          (state?.deployment_pending || state?.initiative_ties?.length || exploring) && roundControls,
+        );
+        const showFloatingSupplies = Boolean(
+          (state?.deployment_pending || state?.initiative_ties?.length) && battleSupplies,
+        );
+        if (!showFloatingRound && !showFloatingSupplies) return null;
+        return (
+          <div
+            data-testid="floating-top-right-controls"
+            className="pointer-events-auto absolute right-3 top-3 z-30 flex flex-col items-end gap-2"
+          >
+            {showFloatingRound ? roundControls : null}
+            {showFloatingSupplies ? battleSupplies : null}
+          </div>
+        );
+      })()}
       {defeatLabel && (
         <section
           aria-label="Defeat"

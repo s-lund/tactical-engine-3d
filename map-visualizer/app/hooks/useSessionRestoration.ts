@@ -27,6 +27,7 @@ import {
 import {
   nextScreenAfterCreditsDismiss,
   shouldCommitReloadRestore,
+  shouldInvalidateReloadRestoreOnNavigate,
   type DisplayedArenaSelection,
 } from "@/lib/arena-selection";
 import type { CampaignManualSave, CampaignSummary, CampaignView } from "@/lib/campaign";
@@ -180,7 +181,7 @@ export function useSessionRestoration(
   const navigateScreen = useCallback(
     (next: FrameScreen | ((current: FrameScreen) => FrameScreen)) => {
       const resolved = typeof next === "function" ? next(screenRef.current) : next;
-      if (resolved !== "menu" && resolved !== "play") {
+      if (shouldInvalidateReloadRestoreOnNavigate(resolved)) {
         restoreGenerationRef.current += 1;
       }
       screenRef.current = resolved;

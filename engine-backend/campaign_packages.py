@@ -10,10 +10,9 @@ from functools import lru_cache
 from pathlib import Path
 
 from adventure.composition_current import Package
-from adventure.loader import load_candidate
+from adventure.loader import load_candidate, load_catalog_fast as load_catalog, read_yaml_fast as read_yaml
 from adventure.district_state import Bindings
 from adventure.district_presentation import load_presentation
-from adventure.text_assets import load_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIO_ID = 'blackmarsh_opening'
@@ -112,7 +111,7 @@ def upgrade_notes(steps, state) -> list[str]:
     return notes
 
 
-def presentation_for(session):
+def presentation_for(session, *, verified_pins=None):
     """The reviewed art manifest for exactly this session's pinned package set.
 
     An opening-only campaign keeps the BM07 manifest. The BM14 companion is
@@ -122,35 +121,58 @@ def presentation_for(session):
     (including test fixtures) receive the opening manifest without district art.
     """
     _, _, _, opening = package()
-    pins = {(p.id, p.fingerprint()) for p in session.packages[1:]}
-    if not pins:
+    if len(session.packages) <= 1:
         return opening
+    pkg_fps = (
+        tuple(row.fingerprint for row in verified_pins)
+        if verified_pins is not None and len(verified_pins) == len(session.packages)
+        else tuple(p.fingerprint() for p in session.packages)
+    )
+    cached = _composed.get(pkg_fps)
+    if cached is not None:
+        return cached
+    districts = session.packages[1:]
     from campaign_presentation_l2 import level_two_package, level_two_presentation
-    if any(package_id == 'blackmarsh_botanical' for package_id, _ in pins):
+    uc = undercastle_package()
+    l2 = level_two_package()
+    if any(p.id == 'blackmarsh_botanical' for p in districts):
         from campaign_presentation_botanical import botanical_package, botanical_presentation
-        expected = (undercastle_package(), level_two_package(), botanical_package())
+        expected = (uc, l2, botanical_package())
+        if (len(districts) == 3 and districts[0] is expected[0]
+                and districts[1] is expected[1] and districts[2] is expected[2]):
+            if pkg_fps not in _composed:
+                _composed[pkg_fps] = botanical_presentation(session)
+            return _composed[pkg_fps]
+        pins = {(p.id, fp) for p, fp in zip(districts, pkg_fps[1:])}
         if pins == {(district.id, district.fingerprint()) for district in expected}:
-            key = tuple(p.fingerprint() for p in session.packages)
-            if key not in _composed:
-                _composed[key] = botanical_presentation(session)
-            return _composed[key]
-    if pins == {(d.id, d.fingerprint()) for d in (undercastle_package(), level_two_package())}:
-        key = tuple(p.fingerprint() for p in session.packages)
-        if key not in _composed:
-            _composed[key] = level_two_presentation(session)
-        return _composed[key]
-    if not any(pins == {(d.id, d.fingerprint())} for d in (undercastle_package(), retired_undercastle_package())):
+            if pkg_fps not in _composed:
+                _composed[pkg_fps] = botanical_presentation(session)
+            return _composed[pkg_fps]
+    else:
+        if len(districts) == 2 and districts[0] is uc and districts[1] is l2:
+            if pkg_fps not in _composed:
+                _composed[pkg_fps] = level_two_presentation(session)
+            return _composed[pkg_fps]
+        if len(districts) == 1 and (districts[0] is uc or districts[0] is retired_undercastle_package()):
+            return _composed_presentation(session, key=pkg_fps)
+        pins = {(p.id, fp) for p, fp in zip(districts, pkg_fps[1:])}
+    if pins == {(d.id, d.fingerprint()) for d in (uc, l2)}:
+        if pkg_fps not in _composed:
+            _composed[pkg_fps] = level_two_presentation(session)
+        return _composed[pkg_fps]
+    if not any(pins == {(d.id, d.fingerprint())} for d in (uc, retired_undercastle_package())):
         return opening
-    return _composed_presentation(session)
+    return _composed_presentation(session, key=pkg_fps)
 
 
 _composed = {}
 
 
-def _composed_presentation(session):
+def _composed_presentation(session, *, key=None):
     # An exact pin fixes the composed program, so one validated copy per pin serves
     # all sessions; build_maps/build_scene still revalidate on every projection.
-    key = tuple(p.fingerprint() for p in session.packages)
+    if key is None:
+        key = tuple(p.fingerprint() for p in session.packages)
     if key not in _composed:
         catalog = session.catalog.model_copy(update={'assets': list(session.texts.values())})
         _composed[key] = load_presentation(COMPOSED_PRESENTATION, session.program, catalog, require_complete=True)
@@ -185,7 +207,6 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     """
     from adventure.borders_operations import load_slice1_fixture, load_slice2_fixture
     from adventure.district_presentation import Presentation
-    from adventure.text_assets import load_catalog, read_yaml
     from campaign_arcs_dragon_mountain import DRAGON_MOUNTAIN_MAP_URL, DRAGON_MOUNTAIN_SLICE2_MAP_URL
     from campaign_arcs_ostrobard import OSTROBARD_MAP_URL, OSTROBARD_SLICE2_MAP_URL
     from campaign_arcs_smoking_bay import SMOKING_BAY_MAP_URL, SMOKING_BAY_SLICE2_MAP_URL

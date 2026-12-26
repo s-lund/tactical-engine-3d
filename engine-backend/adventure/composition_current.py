@@ -14,8 +14,8 @@ from adventure.candidate_v6_validation import validate_candidate_v6
 from adventure.candidate_v7_validation import validate_candidate_v7
 from adventure.candidate_v8_validation import validate_candidate_v8, check_measured_declarations_v8
 from adventure.district_state import Bindings
-from adventure.text_assets import load_catalog
-from adventure.text_supplements import load_supplemented
+from adventure.loader import load_catalog_fast as load_catalog
+from adventure.loader import load_supplemented_fast as load_supplemented
 from adventure.composition_v6 import extend_program as extend_program_v6, initial_entries
 from adventure.composition_v8 import Program, extend_program
 

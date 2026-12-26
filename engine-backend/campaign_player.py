@@ -96,11 +96,18 @@ class PlayerCampaignSession(CampaignSession):
         # publication, including visual packages, regional arcs, and resource/advancement views.
         if not hasattr(self, '_record'):
             raise IntentError('campaign_requires_create_or_resume')
+        self._require_definition()
         stage = self._resolve_region_stage(work)
-        ordinary_region = self._prepare_ordinary_region_for_publish(work) if stage is None else None
+        ordinary_region, prebuilt_record = self._prepare_ordinary_region_with_record(work) if stage is None else (None, None)
         staged_record = self._record.model_copy(update={'revision': work.state.revision})
         notes = (work.state.revision, [*work.notes, *player_notes(self, self._work.state, work.state)])
-        proj_kwargs = dict(staged_work=work, staged_record=staged_record, staged_player_notes=notes)
+        from campaign_packages import presentation_for as _default_presentation_for
+        if presentation_for is _default_presentation_for:
+            verified_presentation = presentation_for(self, verified_pins=self._record.packages)
+        else:
+            verified_presentation = presentation_for(self)
+        proj_kwargs = dict(staged_work=work, staged_record=staged_record, staged_player_notes=notes,
+                           presentation=verified_presentation)
         if stage is not None:
             proj_kwargs['staged_region'] = stage.resolved_region
             if stage.arc_combat_specified and stage.resolved_arc_combat is not REGION_ARC_COMBAT_UNCHANGED:
@@ -111,7 +118,11 @@ class PlayerCampaignSession(CampaignSession):
         if stage is not None and stage.pre_commit is not None and not stage.pre_commit_ran:
             stage.pre_commit(work, stage.resolved_region)
             stage.pre_commit_ran = True
-        super()._before_publish(work)
+        self._prepared_ordinary_publish = (work, ordinary_region, prebuilt_record) if stage is None else None
+        try:
+            super()._before_publish(work)
+        finally:
+            self._prepared_ordinary_publish = None
         # Durable commit succeeded; self._work is still the previous state here.
         self._player_notes = notes
 
@@ -178,12 +189,14 @@ class PlayerCampaignSession(CampaignSession):
         another site. Trap-armed or unavailable routes are never chosen.
         """
         from adventure import candidate as c
-        state = state or self.state
         action = self.actions.get(action_id)
-        if (action is None or state.mode != 'explore' or state.location != action.location
+        if (action is None
                 or not isinstance(self.runtime_bindings.navigation.get(action_id), d.Dismiss)
                 or not isinstance(action.resolution, c.Fixed) or action.resolution.result.effects
                 or action.confirmation is not None):
+            return None
+        state = state or self.state
+        if state.mode != 'explore' or state.location != action.location:
             return None
         guards = (action.requires.conditions if isinstance(action.requires, c.All) else [action.requires])
         if not any(isinstance(g, c.EncounterStatus) and g.state == 'unresolved'
@@ -354,7 +367,7 @@ def project(session, *, notice=None, presentation=None):
     from adventure.district_progression import advancement_views, spell_choice_views
     with session._lock:
         state = session.state
-        view = session.view()
+        view = session.view(_state=state)
         notes = getattr(session, '_player_notes', None)
         if notes and notes[0] == state.revision and view.pending_check is None:
             view.messages = [*view.messages, *(d.Text(id=f'player.note.{index}', text=text)
@@ -685,12 +698,13 @@ def project(session, *, notice=None, presentation=None):
             arena.state_revision = getattr(runtime, 'revision', 0)
             arena.session_instance = getattr(runtime, 'incarnation', None)
         from campaign_arcs import project_regional_arcs
-        regional_arcs = _ensure_regional_launch_intents(project_regional_arcs(session))
+        regional_arcs = _ensure_regional_launch_intents(project_regional_arcs(session, _state=state))
         return m.CampaignView(id=session.instance_id, party_id=session.party_id,
             party_name=session._record.party_name or ', '.join(r.name for r in state.party.records.values()),
             revision=state.revision, state_revision=getattr(runtime, 'revision', 0),
             session_instance=getattr(runtime, 'incarnation', None), view=view,
-            maps=build_maps(session, presentation), scene=build_scene(session, presentation),
+            maps=build_maps(session, presentation, _state=state, _district=view),
+            scene=build_scene(session, presentation, _state=state, _district=view, _validated=True),
             party=party, eligible_heroes=eligible, equipment=equipment, sources=sources, caches=caches,
             salvage=salvage, services=controls, rest=rest, advancement=advancement_views(session, state),
             spell_choices=spell_choice_views(session, state), combat=combat, object_round=object_round,

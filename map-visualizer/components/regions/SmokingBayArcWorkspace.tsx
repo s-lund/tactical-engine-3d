@@ -115,45 +115,50 @@ export function SmokingBayArcWorkspace({
 
       <aside className="campaign-scene-sidebar">
         <div
-          className="campaign-scene-controls crpg-scroll space-y-3 rounded-lg border border-stone-700 bg-stone-950/90 p-3.5"
+          className="campaign-scene-controls crpg-scroll space-y-2 rounded-lg border border-stone-700 bg-stone-950/90 p-2.5"
           aria-label="Smoking Bay controls"
         >
-          <div className="flex flex-wrap gap-2">
-            <ArcReturnButton label="← Castle Blackmarsh" busy={busy} onIntent={onIntent} />
+          <div className="flex flex-wrap gap-1.5">
+            <ArcReturnButton
+              label="← Castle Blackmarsh"
+              busy={busy}
+              onIntent={onIntent}
+              className="flex-1 !px-2.5 !py-1.5 text-xs"
+            />
           </div>
 
           {prepActions.length > 0 && (
-            <section aria-label="Underwater preparation" className="space-y-2">
-              <h2 className="text-xs uppercase tracking-wide text-teal-200">Underwater Prep &amp; Viz Casting</h2>
+            <section aria-label="Underwater preparation" className="space-y-1.5">
+              <h2 className="text-[11px] uppercase tracking-wide text-teal-200">Underwater Prep &amp; Viz Casting</h2>
               {prepActions.map((act) => (
-                <ArcActionRow key={act.id} action={act} busy={busy} onIntent={onIntent} />
+                <ArcActionRow key={act.id} action={act} busy={busy} onIntent={onIntent} compact />
               ))}
             </section>
           )}
 
           {mainActions.length > 0 && (
-            <section aria-label="Smoking Bay site actions" className="space-y-2 border-t border-stone-800 pt-2.5">
-              <h2 className="text-xs uppercase tracking-wide text-amber-200">Actions</h2>
+            <section aria-label="Smoking Bay site actions" className="space-y-1.5 border-t border-stone-800 pt-2">
+              <h2 className="text-[11px] uppercase tracking-wide text-amber-200">Actions</h2>
               {mainActions.map((act) => (
-                <ArcActionRow key={act.id} action={act} busy={busy} onIntent={onIntent} />
+                <ArcActionRow key={act.id} action={act} busy={busy} onIntent={onIntent} compact />
               ))}
             </section>
           )}
 
           {sb.travel_legs.length > 0 && (
-            <section aria-label="Smoking Bay charters" className="space-y-2 border-t border-stone-800 pt-2.5">
-              <h2 className="text-xs uppercase tracking-wide text-amber-200">Maritime Charters (K3)</h2>
+            <section aria-label="Smoking Bay charters" className="space-y-1.5 border-t border-stone-800 pt-2">
+              <h2 className="text-[11px] uppercase tracking-wide text-amber-200">Maritime Charters (K3)</h2>
               {sb.travel_legs.map((leg) => (
-                <ArcActionRow key={leg.id} action={leg} busy={busy} onIntent={onIntent} />
+                <ArcActionRow key={leg.id} action={leg} busy={busy} onIntent={onIntent} compact />
               ))}
             </section>
           )}
 
           {restActions.length > 0 && (
-            <section aria-label="Rest aboard vessel" className="space-y-2 border-t border-stone-800 pt-2.5">
-              <h2 className="text-xs uppercase tracking-wide text-amber-200">Rest</h2>
+            <section aria-label="Rest aboard vessel" className="space-y-1.5 border-t border-stone-800 pt-2">
+              <h2 className="text-[11px] uppercase tracking-wide text-amber-200">Rest</h2>
               {restActions.map((act) => (
-                <ArcActionRow key={act.id} action={act} busy={busy} onIntent={onIntent} />
+                <ArcActionRow key={act.id} action={act} busy={busy} onIntent={onIntent} compact />
               ))}
             </section>
           )}

@@ -6,6 +6,7 @@ Transactions publish state, arena and RNG together; disk durability is BM06.
 """
 from __future__ import annotations
 
+from collections import OrderedDict
 from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -25,9 +26,9 @@ from adventure import district_services as services
 from adventure import district_devices as devices
 from adventure.candidate_validation import walk
 from adventure.composition_current import Package, compose, initial_entries
-from adventure.loader import load_candidate
+from adventure.loader import load_candidate, load_catalog_fast as load_catalog
 from adventure.resources import stand_outside_combat
-from adventure.text_assets import TextCatalog, load_catalog
+from adventure.text_assets import TextCatalog
 from game import GameSession
 from models import CharacterRecord, GameAction, LevelUpAction, SpellChoicesAction
 from game_c5_revivify_inventory_delta import RevivalDiamondDebit, RevivalReplayBaseline
@@ -121,6 +122,88 @@ TABLES = ("locations", "actions", "quests", "routes", "actors", "facts", "flags"
           "containers", "shops", "services", "personal_supplies", "authored_spans", "authored_objects")
 
 
+_COMPOSED_SESSION_LOCK = RLock()
+_COMPOSED_SESSION_SEEN: OrderedDict[tuple, None] = OrderedDict()
+_COMPOSED_SESSION_SEEN_MAX = 128
+_COMPOSED_SESSION_CACHE: OrderedDict[tuple, tuple] = OrderedDict()
+_COMPOSED_SESSION_MAX = 8
+
+
+def _compose_session_packages(ir, catalog, bindings, districts):
+    """Fail-closed 2-hit guarded cache for repeated immutable `(packages, program)` inputs.
+
+    One-off synthetic test packages bypass guard compilation completely (zero miss penalty).
+    Repeatedly reused package graphs (such as the registered Blackmarsh campaign singletons)
+    are verified on BOTH inputs and outputs via fail-closed `GraphStorageGuard.unchanged()`;
+    any mutation anywhere in the input or output graph evicts the entry and rebuilds fresh.
+    """
+    if (
+        catalog is None
+        or bindings is None
+        or any(not isinstance(p, Package) or p.catalog is None or p.bindings is None for p in districts)
+    ):
+        primary = Package.of(ir, catalog, bindings)
+        packages = [primary, *(Package.of(p.ir, p.catalog, p.bindings) for p in districts)]
+        return packages, compose(packages)
+    inputs = (ir, catalog, bindings, *(item for p in districts for item in (p.ir, p.catalog, p.bindings)))
+    key = tuple(id(obj) for obj in inputs)
+    with _COMPOSED_SESSION_LOCK:
+        cached = _COMPOSED_SESSION_CACHE.get(key)
+        if cached is not None and all(a is b for a, b in zip(cached[0], inputs)):
+            in_guard, out_guard = cached[1], cached[2]
+            try:
+                ok = in_guard.unchanged() and out_guard.unchanged()
+            except (AttributeError, RuntimeError, TypeError):
+                ok = False
+            if ok:
+                _COMPOSED_SESSION_CACHE.move_to_end(key)
+                return list(cached[3]), cached[4]
+            _COMPOSED_SESSION_CACHE.pop(key, None)
+        seen_before = key in _COMPOSED_SESSION_SEEN
+        if not seen_before:
+            _COMPOSED_SESSION_SEEN[key] = None
+            while len(_COMPOSED_SESSION_SEEN) > _COMPOSED_SESSION_SEEN_MAX:
+                _COMPOSED_SESSION_SEEN.popitem(last=False)
+        else:
+            _COMPOSED_SESSION_SEEN.move_to_end(key)
+    primary = Package.of(ir, catalog, bindings)
+    packages = [primary, *(Package.of(p.ir, p.catalog, p.bindings) for p in districts)]
+    program = compose(packages)
+    if seen_before:
+        from adventure.program_identity import compile_graph_storage_guard
+        in_guard = compile_graph_storage_guard(
+            inputs,
+            node_limit=120_000,
+            max_node_limit=120_000,
+            strict_models=False,
+            allow_enums_and_paths=True,
+        )
+        out_guard = (
+            compile_graph_storage_guard(
+                (tuple(packages), program),
+                node_limit=120_000,
+                max_node_limit=120_000,
+                reuse_program_guard=True,
+                strict_models=False,
+                allow_enums_and_paths=True,
+            )
+            if in_guard is not None
+            else None
+        )
+        if in_guard is not None and out_guard is not None:
+            try:
+                clean = in_guard.unchanged() and out_guard.unchanged()
+            except (AttributeError, RuntimeError, TypeError):
+                clean = False
+            if clean:
+                with _COMPOSED_SESSION_LOCK:
+                    _COMPOSED_SESSION_CACHE[key] = (inputs, in_guard, out_guard, tuple(packages), program)
+                    _COMPOSED_SESSION_CACHE.move_to_end(key)
+                    while len(_COMPOSED_SESSION_CACHE) > _COMPOSED_SESSION_MAX:
+                        _COMPOSED_SESSION_CACHE.popitem(last=False)
+    return packages, program
+
+
 class _DistrictSessionBase:
     def __init__(self, ir, party: list[CharacterRecord] | d.Party, *,
                  catalog: TextCatalog | None = None, bindings: d.Bindings | None = None,
@@ -129,10 +212,9 @@ class _DistrictSessionBase:
                  _restore_state: d.State | None = None):
         # The primary package keeps the historical single-package surface
         # (ir/catalog/bindings); districts join through the composed program.
-        primary = Package.of(ir, catalog, bindings)
-        self.packages = [primary, *(Package.of(p.ir, p.catalog, p.bindings) for p in districts)]
+        self.packages, self.program = _compose_session_packages(ir, catalog, bindings, districts)
+        primary = self.packages[0]
         self.ir, self.catalog, self.bindings = primary.ir, primary.catalog, primary.bindings
-        self.program = compose(self.packages)
         self.texts = {row.id: row for p in self.packages for row in p.catalog.assets}
         for name in TABLES:
             setattr(self, name, {row.id: row for row in getattr(self.program, name)})
@@ -1160,9 +1242,10 @@ class _DistrictSessionBase:
             devices.sell(work.state, self.program, shop, hero, item, quality)
         return self._transaction(expected_revision, mutate)
 
-    def view(self) -> d.View:
+    def view(self, *, _state: d.State | None = None) -> d.View:
         with self._lock:
-            view = self._view(self._work.state.model_copy(deep=True), self._work.game)
+            state = self._work.state.model_copy(deep=True) if _state is None else _state
+            view = self._view(state, self._work.game)
             if self._pending_check:
                 view.pending_check = self._pending_check.view.model_copy(deep=True)
                 view.actions, view.exits, view.speakers = [], [], []
@@ -1173,6 +1256,8 @@ class _DistrictSessionBase:
         description = self.description(state)
         paragraphs, choices, speakers = [], [], []
         text_ids, action_ids = {description.text_id}, set()
+        rb = self.runtime_bindings
+        rb_nav = rb.navigation
         for scene in self.program.scenes:
             if scene.location != state.location or not self._condition(scene.requires, state):
                 continue
@@ -1194,7 +1279,7 @@ class _DistrictSessionBase:
                 action = self.actions[key]
                 try:
                     self._guard(action, state)
-                    nav = self.runtime_bindings.navigation.get(key)
+                    nav = rb_nav.get(key)
                     if isinstance(nav, d.OpenDocument) and not self.document_available(nav.document, state):
                         continue
                     if isinstance(action.resolution, c.Fixed):
@@ -1237,8 +1322,8 @@ class _DistrictSessionBase:
             quests=[d.QuestView(id=q.id, title=self._text(q.title), objective=self._text(q.objective),
                 status=state.quests[q.id], terminal=state.quests[q.id] in q.terminal,
                 progress=[d.ObjectiveView(id=o.id, text=self._text(o.text), done=self._condition(o.done, state))
-                          for o in self.runtime_bindings.objectives.get(q.id, [])]) for q in self.program.quests
-                    if q.id not in self.runtime_bindings.quest_visibility or self._condition(self.runtime_bindings.quest_visibility[q.id], state)],
+                          for o in rb.objectives.get(q.id, [])]) for q in self.program.quests
+                    if q.id not in rb.quest_visibility or self._condition(rb.quest_visibility[q.id], state)],
             messages=[self._text(ref) for ref in state.messages], dialogue_actor=state.dialogue_actor,
             document=self._text(self.documents[state.open_document].text) if state.open_document else None,
             documents=[d.DocumentView(id=doc.id, text=self._text(doc.text)) for doc in self.program.documents

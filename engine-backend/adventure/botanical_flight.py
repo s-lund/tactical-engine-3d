@@ -32,6 +32,10 @@ _QUARTET = {'fighter': 'champion', 'sorcerer': 'draconic_sorcery',
             'cleric': 'life_domain', 'rogue': 'thief'}
 _EPS = 1e-9
 _SIZES = ('tiny', 'small', 'medium', 'large', 'huge', 'gargantuan')
+_SIZE_INDEX = {name: idx for idx, name in enumerate(_SIZES)}
+_FACING_BY_DELTA: dict[tuple[int, int], Facing] = {
+    (dx, dy): facing for dx, dy, _, facing in NEIGHBOR_STEPS
+}
 
 
 @dataclass(frozen=True, slots=True, order=True)
@@ -128,9 +132,32 @@ def _budget(value) -> float:
     return float(value)
 
 
+from collections import OrderedDict as _OrderedDict
+from threading import RLock as _RLock
+
+_SUPPORTS_CACHE_LOCK = _RLock()
+_SUPPORTS_BY_ID: _OrderedDict[int, tuple[tuple, MappingProxyType]] = _OrderedDict()
+_SUPPORTS_BY_ID_MAX = 64
+
+
 @lru_cache(maxsize=128)
-def _supports(rows):
+def _supports_by_value(rows):
     return MappingProxyType({(x, y): feet for x, y, feet in rows})
+
+
+def _supports(rows):
+    """Strong-ref identity fast path over immutable surface tuples (avoids hashing 225-tuples per lookup)."""
+    key = id(rows)
+    cached = _SUPPORTS_BY_ID.get(key)
+    if cached is not None and cached[0] is rows:
+        return cached[1]
+    mapping = _supports_by_value(rows)
+    with _SUPPORTS_CACHE_LOCK:
+        _SUPPORTS_BY_ID[key] = (rows, mapping)
+        _SUPPORTS_BY_ID.move_to_end(key)
+        while len(_SUPPORTS_BY_ID) > _SUPPORTS_BY_ID_MAX:
+            _SUPPORTS_BY_ID.popitem(last=False)
+    return mapping
 
 
 def _cells(body: FlightBody, x: int, y: int):
@@ -165,16 +192,16 @@ def _context(game) -> FlightContext:
         raise ValueError('botanical_flight_actual_context_required')
     if game.arena_encounter_id != arena.encounter_id:
         raise ValueError('botanical_flight_encounter_mismatch')
-    from adventure.botanical_navigation import _validated_arena_geometry
-    surfaces, walls, keys, raw_wall_count, ceiling_feet, _ = _validated_arena_geometry(arena.geometry)
+    from adventure.botanical_navigation import _validated_arena_geometry_full
+    surfaces, walls, keys, raw_wall_count, ceiling_feet, _, bounds, _ = _validated_arena_geometry_full(arena.geometry)
+    min_x, max_x, min_y, max_y = bounds
     grid_heights = grid.heights
     heights_match = (grid_heights == surfaces) or (tuple(sorted(grid_heights)) == surfaces)
     if (type(grid.width) is not int or type(grid.height) is not int
             or min(grid.width, grid.height) < 3 or len(keys) != len(surfaces)
             or len(walls) != raw_wall_count or keys & walls
             or len(keys) + len(walls) != grid.width * grid.height
-            or any(x < 0 or x >= grid.width or y < 0 or y >= grid.height for x, y in keys)
-            or any(x < 0 or x >= grid.width or y < 0 or y >= grid.height for x, y in walls)
+            or min_x < 0 or max_x >= grid.width or min_y < 0 or max_y >= grid.height
             or not heights_match):
         raise ValueError('botanical_flight_grid_geometry_mismatch')
     if game.void_tiles or game.water_tiles or grid.swimming_tiles:
@@ -308,7 +335,7 @@ def _can_pass(actor, other):
     # Moving around Other Creatures, PDF14. Actual body overlap can be transit,
     # but never a willing endpoint; ally/Tiny transit has no creature DT.
     return (actor.side == other.side or other.incapacitated or other.size == 'tiny'
-            or abs(_SIZES.index(actor.size) - _SIZES.index(other.size)) >= 2)
+            or abs(_SIZE_INDEX[actor.size] - _SIZE_INDEX[other.size]) >= 2)
 
 
 
@@ -629,7 +656,7 @@ def _pure_edge(frame, a, b, *, tops):
             if any((not _pure_clear(frame, corner, standing=False, tops=tops) for corner in corners)):
                 return None
         kind = 'planar'
-        facing = next((f for sx, sy, _, f in NEIGHBOR_STEPS if (sx, sy) == (dx, dy)))
+        facing = _FACING_BY_DELTA[(dx, dy)]
     creature_hard = any((other.side != frame.actor.side and other.size != 'tiny' for other in _contacts(frame, b, b.height_feet, b.height_feet + frame.actor.body_feet)))
     cost = 1.0 + int(creature_hard or (b.mode == 'ground' and (b.x, b.y) in frame.floor_difficult and (b.height_feet == _support(frame.context, frame.actor, b.x, b.y))))
     return FlightEdge(a, b, kind, facing, cost)
@@ -663,26 +690,158 @@ def _pure_flight_reachable(frame: BotanicalFlightFrame, budget_squares: float, *
         return {}
     if not _pure_clear(frame, frame.start, standing=False, tops=tops):
         return {}
+
+    actor = frame.actor
+    aw, ah, abody = actor.width, actor.height, actor.body_feet
+    actor_side = actor.side
+    actor_size_idx = _SIZE_INDEX[actor.size]
+    context = frame.context
+    walls = context.walls
+    ceiling = context.ceiling_feet
+    supports = _supports(context.surfaces)
+    floor_difficult = frame.floor_difficult
+    # Pre-unpack static body tuples for fast C-level inner-loop intersection.
+    body_rows = tuple(
+        (
+            b.x, b.y, b.x + b.width, b.y + b.height,
+            b.foot_feet, b.foot_feet + b.body_feet,
+            b.side == 'scenery',
+            b.side == actor_side or b.incapacitated or b.size == 'tiny'
+            or abs(actor_size_idx - _SIZE_INDEX[b.size]) >= 2,
+            b.side != actor_side and b.size != 'tiny',
+        )
+        for b in frame.bodies
+    )
+
+    unit_1x1 = aw == 1 and ah == 1
+    support_cache: dict[tuple[int, int], int | None] = {}
+
+    def get_support(x: int, y: int) -> int | None:
+        pt = (x, y)
+        res = support_cache.get(pt, -1)
+        if res != -1:
+            return res
+        if unit_1x1:
+            val = None if pt in walls else supports.get(pt)
+            support_cache[pt] = val
+            return val
+        cells = _cells(actor, x, y)
+        if cells & walls or not cells <= supports.keys():
+            support_cache[pt] = None
+            return None
+        heights = {supports[c] for c in cells}
+        val = heights.pop() if len(heights) == 1 else None
+        support_cache[pt] = val
+        return val
+
+    # Per-call cache for (x, y, feet) -> (waypoint, passable_clear, standing_clear, creature_hard) or None if invalid/blocked.
+    cell_cache: dict[tuple[int, int, int], tuple | None] = {}
+
+    def eval_cell(x: int, y: int, feet: int):
+        key = (x, y, feet)
+        hit = cell_cache.get(key, False)
+        if hit is not False:
+            return hit
+        if x < 0 or y < 0 or feet < 0 or feet % 5:
+            cell_cache[key] = None
+            return None
+        sup = get_support(x, y)
+        if sup is None:
+            cell_cache[key] = None
+            return None
+        if feet < sup:
+            cell_cache[key] = None
+            return None
+        high = feet + abody
+        if ceiling is not None and high > ceiling:
+            cell_cache[key] = None
+            return None
+        is_ground = feet == sup or key in tops
+        mode = 'ground' if is_ground else 'flight'
+        px2, py2 = x + aw, y + ah
+        passable = True
+        standing = True
+        creature_hard = False
+        for bx, by, bx2, by2, bfoot, btop, is_scenery, can_pass, is_hard in body_rows:
+            if x < bx2 and bx < px2 and y < by2 and by < py2 and (feet if feet > bfoot else bfoot) < (high if high < btop else btop):
+                standing = False
+                if is_scenery or not can_pass:
+                    passable = False
+                    break
+                if is_hard:
+                    creature_hard = True
+        if not passable:
+            cell_cache[key] = None
+            return None
+        wp = FlightWaypoint(x, y, feet, mode)
+        entry = (wp, standing, creature_hard, sup)
+        cell_cache[key] = entry
+        return entry
+
+    def vertical_clear(x: int, y: int, low: int, high: int) -> bool:
+        if ceiling is not None and high > ceiling:
+            return False
+        px2, py2 = x + aw, y + ah
+        for bx, by, bx2, by2, bfoot, btop, is_scenery, can_pass, _ in body_rows:
+            if x < bx2 and bx < px2 and y < by2 and by < py2 and (low if low > bfoot else bfoot) < (high if high < btop else btop):
+                if is_scenery or not can_pass:
+                    return False
+        return True
+
     start, best, parent = (frame.start, {frame.start: 0.0}, {})
     heap = [(0.0, start)]
     while heap:
         cost, point = heapq.heappop(heap)
         if cost > best[point] + _EPS:
             continue
-        for edge in _pure_neighbors(frame, point, tops=tops):
-            value = cost + edge.cost
-            if value <= _allowance(edge, budget, ground) + _EPS and value < best.get(edge.end, math.inf) - _EPS:
-                best[edge.end], parent[edge.end] = (value, edge)
-                heapq.heappush(heap, (value, edge.end))
+        ax, ay, afeet, amode = point.x, point.y, point.height_feet, point.mode
+        # Planar neighbors
+        for dx, dy, _, facing in NEIGHBOR_STEPS:
+            nx, ny = ax + dx, ay + dy
+            dest = eval_cell(nx, ny, afeet)
+            if dest is None:
+                continue
+            if dx and dy:
+                if eval_cell(ax + dx, ay, afeet) is None or eval_cell(ax, ay + dy, afeet) is None:
+                    continue
+            wp, _, creature_hard, sup = dest
+            ec = 1.0 + int(creature_hard or (wp.mode == 'ground' and (nx, ny) in floor_difficult and afeet == sup))
+            limit = ground if (ground is not None and amode == 'ground' and wp.mode == 'ground') else budget
+            value = cost + ec
+            if value <= limit + _EPS and value < best.get(wp, math.inf) - _EPS:
+                best[wp] = value
+                parent[wp] = FlightEdge(point, wp, 'planar', facing, ec)
+                heapq.heappush(heap, (value, wp))
+        # Vertical neighbors
+        for dz in (-5, 5):
+            nfeet = afeet + dz
+            if nfeet < 0:
+                continue
+            dest = eval_cell(ax, ay, nfeet)
+            if dest is None:
+                continue
+            vlow = afeet if afeet < nfeet else nfeet
+            vhigh = (afeet if afeet > nfeet else nfeet) + abody
+            if not vertical_clear(ax, ay, vlow, vhigh):
+                continue
+            wp, _, creature_hard, sup = dest
+            ec = 1.0 + int(creature_hard or (wp.mode == 'ground' and (ax, ay) in floor_difficult and nfeet == sup))
+            value = cost + ec
+            if value <= budget + _EPS and value < best.get(wp, math.inf) - _EPS:
+                best[wp] = value
+                parent[wp] = FlightEdge(point, wp, 'vertical', None, ec)
+                heapq.heappush(heap, (value, wp))
     routes = {}
     for point in sorted(best):
+        entry = eval_cell(point.x, point.y, point.height_feet)
+        if entry is None or not entry[1]:
+            continue
         path, edges = ([point], [])
         while path[-1] in parent:
             edge = parent[path[-1]]
             path.append(edge.start)
             edges.append(edge)
-        if _pure_clear(frame, point, tops=tops):
-            routes[point] = _route(frame, reversed(path), reversed(edges))
+        routes[point] = _route(frame, reversed(path), reversed(edges))
     return routes
 
 def _pure_flight_legal_prefix(frame: BotanicalFlightFrame, route: FlightRoute, budget_squares: float, *, ground_allowance_squares: float | None=None, tops) -> FlightPrefix:

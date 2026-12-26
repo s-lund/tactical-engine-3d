@@ -19,7 +19,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_serializer
 
 from adventure.raven_balance import encounter_srd_xp
-from adventure.text_assets import load_catalog
+from adventure.loader import load_catalog_fast as load_catalog
 from srd.creatures_raven import (
     AUTARCH_ELANA,
     KING_SUDUK,
@@ -966,7 +966,16 @@ def sabotage_1905_camp(
     nxt = state.model_copy(deep=True)
     hero = _require_living_hero(nxt, hero_id)
     if method == "oil_fire":
-        hero.consume_item("oil_flask", 1)
+        if hero.inventory.get("oil_flask", 0) > 0:
+            hero.consume_item("oil_flask", 1)
+        else:
+            donor = next(
+                (h for h in nxt.heroes if not h.dead and h.inventory.get("oil_flask", 0) > 0),
+                None,
+            )
+            if donor is None:
+                raise ValueError(f"missing_item:{hero_id}:oil_flask")
+            donor.consume_item("oil_flask", 1)
         bonus = hero.skill_bonus("stealth") + 3
     else:
         bonus = hero.skill_bonus(method)
@@ -2049,10 +2058,10 @@ class RavenCampaignSession:
 
 def validate_raven_development_fixture(fixture_path: Path, text_root: Path) -> dict[str, Any]:
     """Validate Slice 1 or Slice 2 development fixture against approved text, creatures, & locks."""
-    import yaml
+    from adventure.loader import load_catalog_fast, read_yaml_fast
 
-    raw = yaml.safe_load(fixture_path.read_text(encoding="utf-8"))
-    catalog = load_catalog(raw["text_catalog"], text_root, approved=True)
+    raw = read_yaml_fast(fixture_path)
+    catalog = load_catalog_fast(raw["text_catalog"], text_root, approved=True)
     approved_ids = {a.id for a in catalog.assets}
 
     locks = raw["strict_locks"]

@@ -14,8 +14,9 @@ from srd.feature_rules import incapacitated
 from srd.monsters_v6 import GIANT_SPIDER, block_for
 
 
-def _facts(game):
+def _facts(game, *, _validated_objects=None):
     """Use the real initialized owner and unchanged measured body primitives."""
+    from adventure.botanical_navigation import _arena_geometry_equal
     from game import GameSession
     from game_monster_web import MonsterWebObject
 
@@ -34,7 +35,7 @@ def _facts(game):
     if (encounter is None or owner.state.package_id != owner.program.id
             or game.arena_encounter_id != owner.encounter
             or location not in {encounter.location, *encounter.noise_locations}
-            or arena.location != location or arena.geometry != encounter.geometry
+            or arena.location != location or not _arena_geometry_equal(arena.geometry, encounter.geometry)
             or owner.program.owner.get(arena.location) != owner.program.owner.get(encounter.id)
             or owner.state.mode not in {'combat', 'explore'}
             or (detached is None and owner.state.mode == 'combat' and
@@ -51,7 +52,8 @@ def _facts(game):
         if unit.controller == 'scenery':
             from game_authored_object_measured import _projection_type, validate_measured_object_projection
             if type(unit) is _projection_type():
-                validate_measured_object_projection(game,unit)
+                if _validated_objects is None or unit.id not in _validated_objects:
+                    validate_measured_object_projection(game, unit)
                 continue  # Object body is not a Web recipient or creature.
             if not isinstance(unit, MonsterWebObject):
                 raise ValueError('native_web_measured_scenery_geometry_not_released')
@@ -87,8 +89,8 @@ def measured_native_geometry(game):
     return context, tuple(bodies.values())
 
 
-def measured_native_cells(game, target: Unit) -> list[WebContactCell]:
-    _, _, bodies = _facts(game)
+def measured_native_cells(game, target: Unit, *, _facts_tuple=None) -> list[WebContactCell]:
+    _, _, bodies = _facts(game) if _facts_tuple is None else _facts_tuple
     if game.units.get(target.id) is not target or target.id not in bodies:
         raise ValueError('native_web_measured_actual_contact_body_required')
     feet = bodies[target.id].foot_feet
@@ -104,15 +106,17 @@ def measured_native_sight_points(game, target: Unit):
                  for x, y in tile_samples((cell.x, cell.y)))
 
 
-def measured_native_distance(game, actor: Unit, target: Unit) -> int:
+def measured_native_distance(game, actor: Unit, target: Unit, *, _facts_tuple=None) -> int:
     """Actual full-footprint max-axis XYZ metric; no XY flattening."""
-    a, b = measured_native_cells(game, actor), measured_native_cells(game, target)
+    facts = _facts(game) if _facts_tuple is None else _facts_tuple
+    a = measured_native_cells(game, actor, _facts_tuple=facts)
+    b = measured_native_cells(game, target, _facts_tuple=facts)
     return min(max(5*abs(x.x-y.x), 5*abs(x.y-y.y), abs(x.height_feet-y.height_feet))
                for x in a for y in b)
 
 
-def _actual_row(game, key: str):
-    owner, context, bodies = _facts(game)
+def _actual_row(game, key: str, *, _facts_tuple=None):
+    owner, context, bodies = _facts(game) if _facts_tuple is None else _facts_tuple
     row = game._native_web_row(key)
     if not isinstance(row, MonsterWebState):
         raise ValueError('native_web_measured_actual_record_required')
@@ -150,13 +154,9 @@ def _actual_row(game, key: str):
     return row, support
 
 
-def measured_native_projection(game, key: str, row: MonsterWebState):
-    """Derive one disposable projection with actual absolute object height."""
+def _projection_for_row(key: str, row: MonsterWebState, support: int):
     from game_monster_web import _projection
 
-    actual, support = _actual_row(game, key)
-    if actual is not row:
-        raise ValueError('native_web_measured_actual_row_identity_required')
     unit = _projection(key, row)
     feet = row.contact_cells[0].height_feet
     # These existing fields encode the object's physical projection. They grant
@@ -166,34 +166,49 @@ def measured_native_projection(game, key: str, row: MonsterWebState):
     return unit
 
 
-def validate_measured_native_projection(game, unit: Unit) -> None:
+def measured_native_projection(game, key: str, row: MonsterWebState, *, _facts_tuple=None):
+    """Derive one disposable projection with actual absolute object height."""
+    actual, support = _actual_row(game, key, _facts_tuple=_facts_tuple)
+    if actual is not row:
+        raise ValueError('native_web_measured_actual_row_identity_required')
+    return _projection_for_row(key, row, support)
+
+
+_NATIVE_PROJECTION_FIELDS = (
+    'kind', 'controller', 'creature_type', 'position', 'footprint_w',
+    'footprint_h', 'hp', 'hp_max', 'armor_class', 'damage_immunities',
+    'damage_vulnerabilities', 'damage_resistances', 'cover_degree',
+    'object_damageable', 'object_magical', 'object_unsecured',
+    'object_flammable', 'object_burning', 'movement_mode', 'flight_altitude_feet',
+    'dead', 'speed_feet', 'movement_max', 'movement_remaining', 'action_available',
+    'bonus_available', 'reaction_available', 'recoverable_gear',
+)
+
+
+def validate_measured_native_projection(game, unit: Unit, *, _facts_tuple=None, _row_support=None) -> None:
     """Validate live and pending-HP0 projections before excluding non-solids."""
     from game_monster_web import MonsterWebObject
 
     if not isinstance(unit, MonsterWebObject) or game.units.get(unit.id) is not unit:
         raise ValueError('native_web_measured_actual_projection_required')
-    row, _ = _actual_row(game, unit.id)
-    expected = measured_native_projection(game, unit.id, row)
-    fields = ('kind', 'controller', 'creature_type', 'position', 'footprint_w',
-        'footprint_h', 'hp', 'hp_max', 'armor_class', 'damage_immunities',
-        'damage_vulnerabilities', 'damage_resistances', 'cover_degree',
-        'object_damageable', 'object_magical', 'object_unsecured',
-        'object_flammable', 'object_burning', 'movement_mode', 'flight_altitude_feet',
-        'dead', 'speed_feet', 'movement_max', 'movement_remaining', 'action_available',
-        'bonus_available', 'reaction_available', 'recoverable_gear')
-    if any(getattr(unit, field) != getattr(expected, field) for field in fields):
+    if _row_support is None:
+        row, support = _actual_row(game, unit.id, _facts_tuple=_facts_tuple)
+    else:
+        row, support = _row_support
+    expected = _projection_for_row(unit.id, row, support)
+    if any(getattr(unit, field) != getattr(expected, field) for field in _NATIVE_PROJECTION_FIELDS):
         raise ValueError('native_web_measured_stale_projection')
 
 
-def validate_measured_native_records(game) -> None:
+def validate_measured_native_records(game, *, _facts_tuple=None, _validated_objects=None) -> None:
     """Fail before spending on corrupt existing contact/source projections."""
     from game_monster_web import MonsterWebObject
     from game_botanical_creatures import is_web_walker
 
-    _facts(game)
+    facts = _facts(game, _validated_objects=_validated_objects) if _facts_tuple is None else _facts_tuple
     rows = dict(game._native_web_rows())
     for key, row in rows.items():
-        _actual_row(game, key)
+        actual, support = _actual_row(game, key, _facts_tuple=facts)
         target = game.units[row.target_hero]
         effects = [effect for effect in target.status_sources
                    if effect.get('spell') == 'monster_web' and effect.get('source') == key]
@@ -207,7 +222,7 @@ def validate_measured_native_records(game) -> None:
         if row.hp and projection is None:
             raise ValueError('native_web_measured_live_projection_required')
         if projection is not None:
-            validate_measured_native_projection(game, projection)
+            validate_measured_native_projection(game, projection, _facts_tuple=facts, _row_support=(actual, support))
     for unit in game.units.values():
         if isinstance(unit, MonsterWebObject) and unit.id not in rows:
             raise ValueError('native_web_measured_dangling_projection')
@@ -222,8 +237,9 @@ def measured_native_target_legal(game, actor: Unit, target: Unit) -> bool:
     """
     from game_monster_web import monster_web_available
 
-    owner, _, _ = _facts(game)
-    validate_measured_native_records(game)
+    facts = _facts(game)
+    owner = facts[0]
+    validate_measured_native_records(game, _facts_tuple=facts)
     encounter = next(e for e in owner.program.encounters if e.id == owner.encounter)
     if (game.units.get(actor.id) is not actor or block_for(actor) is not GIANT_SPIDER
             or actor.kind != 'giant_spider_natural'
@@ -237,7 +253,7 @@ def measured_native_target_legal(game, actor: Unit, target: Unit) -> bool:
             or target.id not in owner.state.party.units or target.controller != 'player'
             or target.dead or target.hp <= 0 or 'restrained' in target.condition_immunities):
         return False
-    if measured_native_distance(game, actor, target) > GIANT_SPIDER.web.range_feet:
+    if measured_native_distance(game, actor, target, _facts_tuple=facts) > GIANT_SPIDER.web.range_feet:
         return False
     try:
         from adventure.botanical_sight import clear_path, measured_cover

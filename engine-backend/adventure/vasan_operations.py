@@ -68,7 +68,8 @@ from adventure.k3_travel import (
     validate_travel_ledger,
 )
 from adventure.progression import level_for_xp, xp_each
-from adventure.text_assets import TEXT_ROOT, TextCatalog, load_catalog, read_yaml
+from adventure.loader import load_catalog_fast as load_catalog, read_yaml_fast as read_yaml
+from adventure.text_assets import TEXT_ROOT, TextCatalog
 from srd.creatures_vasan import (
     CHIEF_YNGVAR,
     EGIL_LONGHAIR,

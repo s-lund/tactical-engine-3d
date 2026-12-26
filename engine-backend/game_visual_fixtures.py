@@ -6,7 +6,9 @@ SRD-derived creatures/spells: rules/SRD_CC_v5.2.pdf; see NOTICE.
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import replace
+from functools import lru_cache
 import math
 import random
 
@@ -83,6 +85,328 @@ def _install_fixed_initiative(session, ordered_ids: list[str], active_id: str) -
     actor = session.units.get(active_id)
     if actor is not None:
         session.active_side = "player" if actor.controller == "player" else "enemy"
+
+
+@lru_cache(maxsize=1)
+def _visual_f6_template():
+    """Build a self-contained measured botanical room template for ?check=visual_f6.
+
+    SRD 5.2 Giant Spider pp350-351, Breaking Objects pp177-178, Size/Space p16,
+    rules/SRD_CC_v5.2.pdf; see NOTICE. Keeps genuine Program/State/object/web
+    owners so measured room hooks (End Turn, flight/shared-space checks, AI Web,
+    and authored-object attacks) resolve through production validation.
+    """
+    import gear
+    from adventure import candidate_v8 as v8
+    from adventure.botanical_geometry import stand_height
+    from adventure.botanical_scene_positions import initialize_scene_positions
+    from adventure.botanical_state import MonsterWebState, WebContactCell
+    from adventure.candidate_v6 import ArenaGeometry, Surface
+    from adventure.district import DistrictSession
+    from adventure.progression import apply_class_level
+    from adventure.text_assets import TextCatalog
+    from game_authored_object_measured import MeasuredObjectPlacement
+    from models import CharacterDraft
+    from srd.carried_light import projection
+    from srd.character import finalize_character
+
+    enc_id = "encounter.visual_f6"
+    loc_id = "location.botanical_room"
+    surfaces: list[Surface] = []
+    for y in range(12):
+        for x in range(12):
+            h = 10 if (y <= 1 or x <= 1) else 0
+            surfaces.append(Surface(x=x, y=y, height_feet=h))
+    geometry = ArenaGeometry(
+        profile="uniform-stand-surfaces-v1",
+        surfaces=surfaces,
+        blocked_cells=[],
+        ceiling_feet=20,
+        climb_links=[],
+    )
+
+    def _entity(entity_id: str, **fields):
+        return {
+            "id": entity_id,
+            "evidence": [
+                {
+                    "source": "visual_f6",
+                    "anchor": "visual_f6 diagnostic fixture",
+                    "derivation": "authored",
+                }
+            ],
+            **fields,
+        }
+
+    text_entries = [
+        ("vf6.label", "label", "Botanical Measured Room"),
+        ("vf6.cabinet", "label", "Specimen Cabinet"),
+        ("vf6.desc", "narration", "A masonry conservatory with raised 10-ft stone galleries."),
+        ("vf6.msg", "message", "Breaking the cabinet alerts the room's spiders."),
+    ]
+    catalog = TextCatalog.model_validate(
+        {
+            "schema_version": 1,
+            "id": "visual_f6",
+            "source_locale": "en",
+            "assets": [
+                {
+                    "id": tid,
+                    "kind": kind,
+                    "text": text,
+                    "context": "Visual F6 diagnostic fixture.",
+                    "source": "engine-backend/game_visual_fixtures.py",
+                    "review": {"status": "draft", "record": "game_visual_fixtures.py"},
+                }
+                for tid, kind, text in text_entries
+            ],
+        }
+    )
+    for asset in catalog.assets:
+        asset.review.status = "approved"
+        asset.review.digest = catalog.digest(asset)
+
+    raw = {
+        "format": "adventure-candidate",
+        "schema_version": 8,
+        "profile": "authored-district-v8",
+        "id": "visual_f6_room",
+        "campaign": "visual_f6_fixture",
+        "package_version": 1,
+        "title": {"text_id": "vf6.label"},
+        "text_catalog": "visual_f6",
+        "rules_pdf": "rules/SRD_CC_v5.2.pdf",
+        "sources": [{"id": "visual_f6", "path": "engine-backend/game_visual_fixtures.py", "sha256_lf": "a" * 64}],
+        "entry": loc_id,
+        "party_size": 4,
+        "entry_level": 3,
+        "reward_review": "Diagnostic visual fixture only.",
+        "sites": [_entity("site.vf6", name={"text_id": "vf6.label"}, source_key="visual_f6", map_asset="map.vf6")],
+        "assets": [
+            _entity(
+                "map.vf6",
+                role="site_map",
+                status="pending_visual_review",
+                subjects=["site.vf6"],
+                visibility="exterior",
+            )
+        ],
+        "locations": [
+            _entity(
+                loc_id,
+                site="site.vf6",
+                name={"text_id": "vf6.label"},
+                description={"fallback": {"text_id": "vf6.desc"}},
+                lighting="bright",
+                map_layer="interior",
+            )
+        ],
+        "routes": [],
+        "actors": [
+            _entity("spider-1", name=None, location=loc_id),
+            _entity("spider-2", name=None, location=loc_id),
+        ],
+        "quests": [],
+        "flags": [],
+        "facts": [],
+        "items": [_entity("item.vf6_key", name={"text_id": "vf6.label"}, weight_lb=0.1, kind="quest_bundle")],
+        "item_sources": [
+            _entity(
+                "source.vf6_key",
+                location=loc_id,
+                item="item.vf6_key",
+                initially_revealed=True,
+                visible_when={"op": "always"},
+            )
+        ],
+        "containers": [
+            _entity(
+                "container.cabinet",
+                location=loc_id,
+                name={"text_id": "vf6.cabinet"},
+                lock={"tool": "thieves_tools", "ability": "dexterity", "skill": "sleight_of_hand", "dc": 15},
+                requires_light=False,
+                force={
+                    "method": "no_roll",
+                    "noise": {"encounter": enc_id, "warning": {"text_id": "vf6.msg"}},
+                    "adaptation": "Visual F6 cabinet fixture.",
+                },
+                contents={"gp": 0, "items": []},
+                contents_policy="take_action",
+            )
+        ],
+        "authored_objects": [
+            _entity(
+                "object-cabinet",
+                location=loc_id,
+                container="container.cabinet",
+                key_item="item.vf6_key",
+                key_source="source.vf6_key",
+                noise_encounter=enc_id,
+                material="wood",
+                armor_class=15,
+                hp_max=10,
+                immunities=["poison", "psychic"],
+                unlock_rounds=10,
+            )
+        ],
+        "rewards": [_entity("reward.vf6", variants=[{"id": "won", "gp": 0, "party_xp": 400}])],
+        "encounters": [
+            _entity(
+                enc_id,
+                location=loc_id,
+                width=12,
+                height=12,
+                deployment="attacking",
+                approach="S",
+                geometry=geometry.model_dump(mode="python"),
+                combatants=[
+                    {
+                        "actor": "spider-1",
+                        "creature": {"kind": "srd", "srd_ref": "Giant Spider"},
+                        "x": 4,
+                        "y": 3,
+                        "facing": "S",
+                        "recoverable_gear": [],
+                        "second_language": None,
+                    },
+                    {
+                        "actor": "spider-2",
+                        "creature": {"kind": "srd", "srd_ref": "Giant Spider"},
+                        "x": 8,
+                        "y": 4,
+                        "facing": "SW",
+                        "recoverable_gear": [],
+                        "second_language": None,
+                    },
+                ],
+                trigger="explicit_confirmed_action",
+                salvage="dead_actors_declared_gear_only",
+                reward_event="reward.vf6",
+                reward_variant="won",
+                resolution_reward_variants={"combat": "won"},
+                recovery="explicit_precombat_campaign_and_party_checkpoint",
+            )
+        ],
+        "actions": [
+            _entity(
+                "finish.visual_f6",
+                location=loc_id,
+                label={"text_id": "vf6.label"},
+                requires={"op": "always"},
+                duration_rounds=0,
+                trigger="combat_resolved",
+                encounter=enc_id,
+                resolution={
+                    "kind": "fixed",
+                    "result": {"effects": [{"op": "resolve_encounter", "encounter": enc_id, "method": "combat"}]},
+                },
+            )
+        ],
+        "measured_scenes": [
+            {
+                "location": loc_id,
+                "encounter": enc_id,
+                "initial_deployment": {
+                    "kind": "existing_southern_formation",
+                    "origin": {"x": 4, "y": 9},
+                    "support_feet": 0,
+                },
+            }
+        ],
+        "object_placements": [
+            {
+                "object": "object-cabinet",
+                "location": loc_id,
+                "encounter": enc_id,
+                "position": {"x": 3, "y": 6},
+                "footprint_w": 2,
+                "footprint_h": 1,
+                "support_feet": 0,
+                "foot_feet": 0,
+                "body_feet": 5,
+                "solid": True,
+                "cover_degree": "half",
+                "target_sample_offset_feet": 5,
+            }
+        ],
+    }
+
+    ir = v8.Candidate.model_validate(raw)
+    specs = [
+        ("fighter-1", "Fighter", "human", None, "soldier", "fighter", (4, 10)),
+        ("mage-1", "Mage", "human", None, "sage", "sorcerer", (5, 10)),
+        ("cleric-1", "Cleric", "human", None, "acolyte", "cleric", (6, 10)),
+        ("rogue-1", "Elf Rogue", "elf", "high_elf", "criminal", "rogue", (7, 10)),
+    ]
+    records = []
+    pos_by_id: dict[str, tuple[int, int]] = {}
+    for uid, name, species, lineage, bg, cls_id, pos in specs:
+        kwargs = dict(name=name, species_id=species, background_id=bg, class_id=cls_id)
+        if lineage:
+            kwargs["lineage"] = lineage
+        records.append(finalize_character(CharacterDraft(**kwargs), character_id=uid))
+        pos_by_id[uid] = pos
+
+    district = DistrictSession(ir, records, catalog=catalog, rng=random.Random(1006))
+    program = district.program
+    state = district._work.state
+    encounter = program.encounters[0]
+    for uid, unit in state.party.units.items():
+        apply_class_level(unit, 3)
+        rec = state.party.records[uid]
+        rec.class_level, rec.subclass = unit.class_level, unit.subclass
+        rec.hp = rec.hp_max = unit.hp_max
+        px, py = pos_by_id[uid]
+        unit.position = Vec3(x=px, y=py, z=0)
+        unit.facing = "N"
+        gear.apply_stats(rec, unit, rec)
+        unit.carried_light = projection(rec)
+        unit.species_id = rec.species_id
+
+    state.location = loc_id
+    state.known_locations.add(loc_id)
+    state.visited_locations.discard(loc_id)
+    initialize_scene_positions(
+        program,
+        state,
+        {},
+        location=loc_id,
+        encounter_id=enc_id,
+        geometry=encounter.geometry,
+        deployment="attacking",
+        approach=encounter.approach,
+    )
+    state.visited_locations.add(loc_id)
+    state.mode = "combat"
+    state.active_encounter = enc_id
+    rogue_pos = state.party.units["rogue-1"].position
+    rogue_h = stand_height(encounter.geometry, state.party.units["rogue-1"])
+    state.monster_webs["web.bmb.visual_f6.1"] = MonsterWebState(
+        owner_actor="spider-1",
+        encounter=enc_id,
+        location=loc_id,
+        target_hero="rogue-1",
+        contact_cells=[WebContactCell(x=rogue_pos.x, y=rogue_pos.y, height_feet=rogue_h)],
+        hp=5,
+        created_round=0,
+        destroyed_round=None,
+    )
+    placement = MeasuredObjectPlacement(
+        object_id="object-cabinet",
+        location_id=loc_id,
+        encounter_id=enc_id,
+        position=(3, 6),
+        footprint_w=2,
+        footprint_h=1,
+        support_feet=0,
+        foot_feet=0,
+        body_feet=5,
+        solid=True,
+        cover_degree="half",
+        target_sample_offset_feet=5,
+    )
+    return program, encounter, state, placement
 
 
 class VisualFixturesMixin:
@@ -304,44 +628,31 @@ class VisualFixturesMixin:
 
     def place_visual_f6_demo(self) -> None:
         """F6: Botanical measured room, 2×2 Giant Spiders, cabinet & raised 3D ledges."""
-        from adventure.botanical_geometry import BotanicalArenaContext
-        from adventure.candidate_v6 import ArenaGeometry, Surface
+        from adventure.botanical_geometry import BotanicalArenaContext, stand_height
+        from adventure.botanical_object_burning import bind_authored_object_burning
+        from adventure.district import Work
+        from consumables import ConsumableStock
+        from game_botanical_scene_runtime import bind_scene_runtime
         from srd.monsters_v6 import apply_v6_block, resolve
 
+        program, encounter, base_state, placement = _visual_f6_template()
+        state = deepcopy(base_state)
+        loc_id = encounter.location
+
         self.rng = random.Random(1006)
-        self.reset_arena(12, 12)
+        self.reset_arena(encounter.width, encounter.height)
+        self.rng = random.Random(1006)
         self.show_deployment_zone = False
-        self.arena_encounter_id = "botanical.measured_room"
-
-        surfaces: list[Surface] = []
-        heights: list[tuple[int, int, int]] = []
-        for y in range(12):
-            for x in range(12):
-                # Raised 10-ft masonry gallery along the north and west room walls.
-                h = 10 if (y <= 1 or x <= 1) else 0
-                surfaces.append(Surface(x=x, y=y, height_feet=h))
-                heights.append((x, y, h))
-
-        geometry = ArenaGeometry(
-            profile="uniform-stand-surfaces-v1",
-            surfaces=surfaces,
-            blocked_cells=[],
-            ceiling_feet=20,
-            climb_links=[],
+        self.arena_encounter_id = encounter.id
+        self.grid = replace(
+            self.grid,
+            heights=tuple(sorted((s.x, s.y, s.height_feet) for s in encounter.geometry.surfaces)),
         )
-        self.grid = replace(self.grid, heights=tuple(sorted(heights)))
         self.botanical_context = BotanicalArenaContext(
-            encounter_id="encounter.visual_f6",
-            location="location.botanical_room",
-            geometry=geometry,
+            encounter_id=encounter.id,
+            location=loc_id,
+            geometry=encounter.geometry,
         )
-
-        heroes = [
-            _hero("fighter-1", "Fighter", "fighter", (4, 10), "N"),
-            _hero("mage-1", "Mage", "mage", (5, 10), "N"),
-            _hero("cleric-1", "Cleric", "cleric", (6, 10), "N"),
-            _hero("rogue-1", "Elf Rogue", "elf_rogue", (7, 10), "N"),
-        ]
 
         spider_block = resolve("Giant Spider")
         spider_a = Unit(
@@ -353,6 +664,7 @@ class VisualFixturesMixin:
             facing="S",
         )
         apply_v6_block(spider_a, spider_block)
+        stand_height(encounter.geometry, spider_a)
         spider_b = Unit(
             id="spider-2",
             name="Brood Spider",
@@ -362,45 +674,23 @@ class VisualFixturesMixin:
             facing="SW",
         )
         apply_v6_block(spider_b, spider_block)
+        stand_height(encounter.geometry, spider_b)
 
-        cabinet = Unit(
-            id="object-cabinet",
-            name="Specimen Cabinet",
-            kind="authored_object",
-            controller="scenery",
-            creature_type="object",
-            position=Vec3(x=3, y=6, z=0),
-            facing="S",
-            footprint_w=2,
-            footprint_h=1,
-            hp=18,
-            hp_max=18,
-            armor_class=15,
-            object_damageable=True,
-            object_flammable=True,
+        self.units = {u.id: u for u in (*state.party.units.values(), spider_a, spider_b)}
+        self.consumable_stock = ConsumableStock(
+            {}, [rec.model_copy(deep=True) for rec in state.party.records.values()]
         )
-        web = Unit(
-            id="monster-web-1",
-            name="Spider Web",
-            kind="monster_web",
-            controller="scenery",
-            creature_type="object",
-            position=Vec3(x=6, y=6, z=0),
-            facing="S",
-            footprint_w=2,
-            footprint_h=2,
-            hp=5,
-            hp_max=5,
-            armor_class=10,
-            object_damageable=True,
-            object_flammable=True,
-        )
+        self._refresh_consumables()
 
-        self.units = {
-            u.id: u for u in (*heroes, spider_a, spider_b, cabinet, web)
-        }
         order = ["fighter-1", "mage-1", "cleric-1", "rogue-1", "spider-1", "spider-2"]
         _install_fixed_initiative(self, order, "fighter-1")
+
+        work = Work(state=state, rng=self.rng, game=self)
+        self.bind_authored_objects(program, state, {placement.object_id: placement})
+        bind_authored_object_burning(self, program, work)
+        self.bind_monster_web_state(program, state)
+        bind_scene_runtime(self, program, work)
+
         self.discovered_cells = {
             (x, y) for x in range(self.grid.width) for y in range(self.grid.height)
         }

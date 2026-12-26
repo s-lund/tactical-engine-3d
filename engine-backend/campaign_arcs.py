@@ -393,7 +393,20 @@ def read_authoritative_region(
 
     store = getattr(session, "_store", None)
     if store is not None:
-        if hasattr(store, "get_with_region"):
+        if hasattr(store, "get_revision_and_region"):
+            durable_rev, durable_region = store.get_revision_and_region(instance_id)
+            if durable_rev != session_rev:
+                if getattr(session, "_region_snapshot_revision", None) == session_rev:
+                    cached = getattr(session, "_region_snapshot", None)
+                    if cached is None:
+                        return None
+                    if not include_provenance and cached.provenance is not None:
+                        return cached.model_copy(deep=True, update={"provenance": None})
+                    return cached.model_copy(deep=True)
+                raise CampaignConflict("Campaign revision changed; reload before retrying.")
+            if durable_region is not None:
+                return durable_region
+        elif hasattr(store, "get_with_region"):
             durable_record, durable_region = store.get_with_region(instance_id)
             if durable_record.revision != session_rev:
                 if getattr(session, "_region_snapshot_revision", None) == session_rev:
@@ -1897,6 +1910,7 @@ def execute_regional_arc_intent(
     new_combat: list[ArcCombatContext] = []
     launch_identities: list[str] = []
     launch_cp_holder: list[Any] = [None]
+    origin_holder: list[Any] = [None, None]
     raw_params = dict(params)
 
     def _apply_intent(work, stored: StoredArcRecord, params: dict[str, Any]):
@@ -1930,9 +1944,26 @@ def execute_regional_arc_intent(
         stored, provenance = _load_working_arc_record(session)
         new_combat.clear()
         launch_identities.clear()
+        origin_holder[0] = None
+        origin_holder[1] = None
         with _capture_identities() as generated:
             _apply_intent(work, stored, dict(raw_params))
         launch_identities.extend(generated)
+        if new_combat:
+            origin_record = session.saved_record()
+            existing_origin_region = read_authoritative_region(
+                session, allow_legacy_fallback=True, include_provenance=True
+            )
+            if existing_origin_region is not None and existing_origin_region.revision == origin_record.revision:
+                origin_region = existing_origin_region.model_copy(deep=True)
+            else:
+                origin_region = RegionalSnapshot.from_stored_arc(
+                    StoredArcRecord(),
+                    campaign_id=session.instance_id,
+                    revision=origin_record.revision,
+                )
+            origin_holder[0] = origin_record
+            origin_holder[1] = origin_region
         staged_holder[0] = (stored, provenance)
 
     def resolve_region(work) -> RegionalSnapshot:
@@ -1954,22 +1985,10 @@ def execute_regional_arc_intent(
                 return
             session.validate_revision_and_owner(expected_revision)
             raise ValueError("finish_active_arc_combat_first")
-        origin_record = session.saved_record()
-        existing_origin_region = read_authoritative_region(
-            session, allow_legacy_fallback=True, include_provenance=True
-        )
-        if existing_origin_region is not None and existing_origin_region.revision == origin_record.revision:
-            origin_region = existing_origin_region.model_copy(deep=True)
-        else:
-            origin_region = RegionalSnapshot.from_stored_arc(
-                StoredArcRecord(),
-                campaign_id=session.instance_id,
-                revision=origin_record.revision,
-            )
 
         def _build_launch_event() -> IntentEvent:
             req = api_models.IntentRequest(
-                revision=origin_record.revision,
+                revision=origin_holder[0].revision,
                 intent=api_models.RegionalArcIntent(
                     type="regional_arc", arc=arc, method=method, params=dict(raw_params)
                 ),
@@ -1986,8 +2005,8 @@ def execute_regional_arc_intent(
                 record=record,
                 region=region,
                 ctx=new_combat[0],
-                origin=origin_record,
-                origin_region=origin_region,
+                origin=origin_holder[0],
+                origin_region=origin_holder[1],
                 events=[_build_launch_event()],
                 parent_checkpoint_id=None,
             )
@@ -2013,8 +2032,8 @@ def execute_regional_arc_intent(
                 ):
                     published_id = launch_cp_holder[0].checkpoint_id
             session._arc_combat_live = RegionalLiveStream(
-                origin=origin_record,
-                origin_region=origin_region,
+                origin=origin_holder[0],
+                origin_region=origin_holder[1],
                 events=[_build_launch_event()],
                 parent_checkpoint_id=published_id,
             )
@@ -2025,9 +2044,9 @@ def execute_regional_arc_intent(
 # ---------------------------------------------------------------------------
 
 
-def project_regional_arcs(session) -> RegionalArcsView:
+def project_regional_arcs(session, *, _state=None) -> RegionalArcsView:
     """Build the backend-authoritative 5-arc regional view embedded in CampaignView."""
-    state = session.state
+    state = session.state if _state is None else _state
     stored = _read_stored_arc_for_projection(session)
     levels = [u.class_level for u in state.party.units.values()] or [1]
     at_hub = state.location in CASTLE_HUB_LOCATIONS

@@ -764,6 +764,14 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         self._refresh_consumables()
         for unit in self.units.values():
             sync_status(unit)
+        if getattr(self, '_botanical_scene_owner', None) is not None:
+            from game_botanical_support_actions import _OBSERVATION, _actual_frame_observation
+            if _OBSERVATION.get() is None:
+                with _actual_frame_observation(self, 'support_actions_projection_observation_changed'):
+                    return self._build_projected_game_state()
+        return self._build_projected_game_state()
+
+    def _build_projected_game_state(self) -> GameState:
         selected_pos = self._selected_position()
         selected = (
             self.units.get(self.selected_unit_id)

@@ -377,7 +377,10 @@ class _SourceScopeGuard:
                     or _len(ir_dict) != _len(ir_keys)
                     or not _all(_map(_is, ir_dict, ir_keys))):
                 return False
-            cur_mf = ir_type.model_fields
+            if 'model_fields' not in ir_type.__dict__ and hasattr(ir_type, '__pydantic_fields__'):
+                cur_mf = ir_type.__pydantic_fields__
+            else:
+                cur_mf = ir_type.model_fields
             if (cur_mf is not mf or _type(cur_mf) is not dict
                     or _len(cur_mf) != _len(mf_keys)
                     or not _all(_map(_is, cur_mf, mf_keys))):
@@ -565,7 +568,7 @@ def _source_checked(program, state, location, encounter_id, geometry, *, current
                 from adventure.botanical_navigation import _arena_geometry_equal
                 if (type(geometry) is c.ArenaGeometry
                         and type(geometry.ceiling_feet) in (int, type(None))
-                        and _arena_geometry_equal(geometry, entry.encounter.geometry)):
+                        and _arena_geometry_equal(geometry, entry.encounter.geometry, _b_verified=True)):
                     return entry.encounter, entry.scene, entry.objects, entry.geometry_digest, entry.source_digest
                 raise ValueError('scene_position_invalid_source_geometry')
             _SOURCE_CACHE.pop(key, None)

@@ -119,13 +119,16 @@ def _facts(game, *, require_live=True):
             or owner.state.location != context.location):
         raise ValueError('object_support_actual_source_owner_required')
     encounter = next((r for r in owner.program.encounters if r.id == context.encounter_id), None)
-    from adventure.botanical_navigation import _arena_geometry_equal
-    if (encounter is None or context.location not in {encounter.location, *encounter.noise_locations}
-            or not _arena_geometry_equal(encounter.geometry, game.botanical_context.geometry)):
+    if encounter is None or context.location not in {encounter.location, *encounter.noise_locations}:
         raise ValueError('object_support_current_source_geometry_required')
     from adventure.botanical_scene_positions import _source
-    _,_,declarations=_source(owner.program,owner.state,context.location,
-                            context.encounter_id,game.botanical_context.geometry)
+    try:
+        _,_,declarations=_source(owner.program,owner.state,context.location,
+                                context.encounter_id,game.botanical_context.geometry)
+    except ValueError as exc:
+        if str(exc) == 'scene_position_invalid_source_geometry':
+            raise ValueError('object_support_current_source_geometry_required') from exc
+        raise
     declared={row.object:row for row in declarations}
     rows = {r.id: r for r in owner.program.authored_objects if r.location == context.location}
     if type(owner.placements) is not dict or set(owner.placements) != set(rows):

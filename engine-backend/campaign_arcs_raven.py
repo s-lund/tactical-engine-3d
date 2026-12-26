@@ -556,6 +556,7 @@ def _create_fresh_session(resources: ArcSharedResources, slice_name: ArcSlice = 
         party_gp=resources.party_gp,
         seed=1905 if slice_name == "slice1" else 1807,
     )
+    rsess.rng = resources.rng
     rsess.state.heroes = _build_raven_heroes(resources)
     rsess.state.clock_rounds = resources.elapsed_rounds
     if "faction.bm.ostrobards" in k1.standings:
@@ -577,6 +578,7 @@ def _load_session(snapshot: ArcSliceSnapshot, resources: ArcSharedResources) -> 
             arc="raven",
         ) from exc
     prev_inv = {h.id: dict(h.inventory) for h in rsess.state.heroes}
+    rsess.rng = resources.rng
     rsess.state.gold_gp = resources.party_gp
     rsess.state.clock_rounds = max(rsess.state.clock_rounds, resources.elapsed_rounds)
     rsess.state.heroes = _build_raven_heroes(resources, prev_inv)
@@ -792,18 +794,14 @@ def _build_raven_view_dict(
         actions.append(_action_dict(id="rv:obs_1905", label="Scout Rinisar's Perimeter Ridge (+900 XP)", arc="raven", method="observe_site", variant="primary"))
     if loc_id == "loc.bmr.rinisar_camp" and "encounter.bmr.rinisar_camp" not in rs.resolved_encounters:
         ready_heroes = [h for h in living if f"sabotage_1905:{h.id}" not in rs.failed_cooldowns]
-        oil_hero = next((h for h in ready_heroes if h.inventory.get("oil_flask", 0) > 0), None)
-        if oil_hero is not None:
-            sab_hero = oil_hero.id
-            sab_method = "oil_fire"
-            sab_enabled = True
-            sab_reason = None
-        else:
-            stealth_hero = next((h for h in ready_heroes if h.id == rogue_hero), None) or (ready_heroes[0] if ready_heroes else None)
-            sab_hero = stealth_hero.id if stealth_hero is not None else rogue_hero
-            sab_method = "stealth"
-            sab_enabled = stealth_hero is not None
-            sab_reason = None if sab_enabled else "Take a short rest before retrying sabotage."
+        preferred_saboteur = next((h for h in ready_heroes if h.id == rogue_hero), None) or (
+            ready_heroes[0] if ready_heroes else None
+        )
+        has_party_oil = any(h.inventory.get("oil_flask", 0) > 0 for h in living)
+        sab_hero = preferred_saboteur.id if preferred_saboteur is not None else rogue_hero
+        sab_method = "oil_fire" if has_party_oil else "stealth"
+        sab_enabled = preferred_saboteur is not None
+        sab_reason = None if sab_enabled else "Take a short rest before retrying sabotage."
         if not rs.fact_rinisar_split:
             actions.append(
                 _action_dict(
@@ -1290,6 +1288,7 @@ class RavenArcAdapter:
                 k3_travel=k3,
             ),
             messages=list(messages),
+            rng_state=rsess.rng.getstate(),
         )
 
     def resume(
@@ -1449,6 +1448,8 @@ class RavenArcAdapter:
             rsess = _create_fresh_session(resources, init_slice)
 
         gp_before = rsess.state.gold_gp
+        oil_before = sum(h.inventory.get("oil_flask", 0) for h in rsess.state.heroes)
+        alch_before = sum(h.inventory.get("alchemists_fire", 0) for h in rsess.state.heroes)
         call_params = dict(validated.params)
         try:
             res = getattr(rsess, validated.canonical_method)(**call_params)
@@ -1474,6 +1475,13 @@ class RavenArcAdapter:
                 if g_item in combat_map:
                     cid, cqty = combat_map[g_item]
                     shared_consumables[cid] = shared_consumables.get(cid, 0) + cqty
+        elif validated.canonical_method in {"sabotage_1905_camp", "resolve_1701_hydra"}:
+            oil_spent = max(0, oil_before - sum(h.inventory.get("oil_flask", 0) for h in rsess.state.heroes))
+            alch_spent = max(0, alch_before - sum(h.inventory.get("alchemists_fire", 0) for h in rsess.state.heroes))
+            if oil_spent > 0 and shared_consumables.get("item.oil_flask", 0) > 0:
+                shared_consumables["item.oil_flask"] = max(0, shared_consumables["item.oil_flask"] - oil_spent)
+            if alch_spent > 0 and shared_consumables.get("item.alchemists_fire", 0) > 0:
+                shared_consumables["item.alchemists_fire"] = max(0, shared_consumables["item.alchemists_fire"] - alch_spent)
 
         rest_recovery: ArcRestRecoveryKind = "none"
         update_last_rest_round = False
@@ -1510,6 +1518,7 @@ class RavenArcAdapter:
                 k3_travel=k3,
             ),
             messages=list(messages),
+            rng_state=rsess.rng.getstate(),
         )
 
     def project_view(
@@ -1849,6 +1858,7 @@ class RavenArcAdapter:
                 k3_travel=k3,
             ),
             messages=list(messages),
+            rng_state=rsess.rng.getstate(),
         )
 
     def retreat_combat(

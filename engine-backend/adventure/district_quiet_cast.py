@@ -149,10 +149,12 @@ class QuietCastRound:
         from game_botanical_scene_elapsed import native_elapsed_transaction
         from runtime_ids import new_id
         baseline = session._work
-        work = deepcopy(baseline)
-        if (work.state.mode != 'explore' or work.game is not None
-                or work.revival_game is not None or not services.eligible(work.state, hero)):
+        if (baseline.state.mode != 'explore' or baseline.game is not None
+                or baseline.revival_game is not None or not services.eligible(baseline.state, hero)):
             raise ValueError('actual_quiet_cast_hero_required')
+        if not any(scene.location == baseline.state.location for scene in session.program.measured_scenes):
+            raise ValueError('measured_quiet_current_source_frame_required')
+        work = deepcopy(baseline)
         with native_elapsed_transaction(session, work) as native:
             with quiet_cast_geometry_owner(work, session.program,
                     session=session, retain=True) as owner:

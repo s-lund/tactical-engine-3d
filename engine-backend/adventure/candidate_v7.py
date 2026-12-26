@@ -41,8 +41,8 @@ def load_candidate_v7_static(path, *, text_root=None) -> Candidate:
     """Read/validate authoring only; never compose, bind consumers or start play."""
     from pathlib import Path
     from adventure.candidate_v7_validation import validate_candidate_v7
-    from adventure.text_assets import TEXT_ROOT, read_yaml
-    from adventure.text_supplements import load_supplemented
+    from adventure.text_assets import TEXT_ROOT
+    from adventure.loader import read_yaml_fast as read_yaml, load_supplemented_fast as load_supplemented
 
     ir = Candidate.model_validate(read_yaml(Path(path)))
     catalog = load_supplemented(ir.text_catalog, ir.text_supplements,

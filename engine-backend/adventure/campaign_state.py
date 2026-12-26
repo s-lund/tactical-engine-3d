@@ -5,10 +5,12 @@ point, never a second live owner. SRD-derived resources retain repository NOTICE
 """
 from __future__ import annotations
 
+from collections import OrderedDict
 import hashlib
 import json
 import random
 from copy import deepcopy
+from threading import RLock
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -60,12 +62,27 @@ class Snapshot(d.Model):
     def complete_snapshot(cls, value, info: ValidationInfo):
         # A missing ledger/resource field is damage, not permission to refill
         # defaults. Version one writes complete snapshots; migration is explicit.
+        if info.context and info.context.get('_verified_complete_json'):
+            return value
         if isinstance(value, dict) and isinstance(value.get('state'), dict):
             state = value['state']
             from game_botanical_scene_elapsed import validate_complete_area_origin_shape
             validate_complete_area_origin_shape(state,json_mode=info.mode=='json')
             def complete(data, normalized):
-                if isinstance(normalized, dict):
+                t = type(normalized)
+                if t is dict:
+                    if type(data) is not dict or data.keys() != normalized.keys():
+                        if not isinstance(data, dict) or data.keys() != normalized.keys():
+                            raise ValueError('incomplete_campaign_snapshot')
+                    for key in normalized:
+                        complete(data[key], normalized[key])
+                elif t is list:
+                    if type(data) is not list or len(data) != len(normalized):
+                        if not isinstance(data, list) or len(data) != len(normalized):
+                            raise ValueError('incomplete_campaign_snapshot')
+                    for original, parsed in zip(data, normalized):
+                        complete(original, parsed)
+                elif isinstance(normalized, dict):
                     if not isinstance(data, dict) or data.keys() != normalized.keys():
                         raise ValueError('incomplete_campaign_snapshot')
                     for key in normalized:
@@ -559,10 +576,60 @@ class SiteHistory(d.Model):
     caches: dict[str, d.Cache]
 
 
+_FP_CACHE_LOCK = RLock()
+_FP_SEEN: OrderedDict[tuple[int, int, int], None] = OrderedDict()
+_FP_SEEN_MAX = 256
+_FP_CACHE: OrderedDict[tuple[int, int, int], tuple] = OrderedDict()
+_FP_CACHE_MAX = 64
+
+
 def fingerprint(ir, catalog, bindings) -> str:
+    key = (id(ir), id(catalog), id(bindings))
+    with _FP_CACHE_LOCK:
+        cached = _FP_CACHE.get(key)
+        if cached is not None and cached[0] is ir and cached[1] is catalog and cached[2] is bindings:
+            guard = cached[3]
+            try:
+                ok = guard.unchanged()
+            except (AttributeError, RuntimeError, TypeError):
+                ok = False
+            if ok:
+                _FP_CACHE.move_to_end(key)
+                return cached[4]
+            _FP_CACHE.pop(key, None)
+        seen_before = key in _FP_SEEN
+        if not seen_before:
+            _FP_SEEN[key] = None
+            while len(_FP_SEEN) > _FP_SEEN_MAX:
+                _FP_SEEN.popitem(last=False)
+        else:
+            _FP_SEEN.move_to_end(key)
+    guard = None
+    if seen_before:
+        from adventure.program_identity import compile_graph_storage_guard
+        guard = compile_graph_storage_guard(
+            (ir, catalog, bindings),
+            node_limit=100_000,
+            max_node_limit=100_000,
+            reuse_program_guard=False,
+            strict_models=False,
+            allow_enums_and_paths=True,
+        )
     payload = [obj.model_dump(mode='json') for obj in (ir, catalog, bindings)]
-    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':'),
-                                     ensure_ascii=False, allow_nan=False).encode('utf-8')).hexdigest()
+    digest = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':'),
+                                       ensure_ascii=False, allow_nan=False).encode('utf-8')).hexdigest()
+    if guard is not None:
+        try:
+            clean = guard.unchanged()
+        except (AttributeError, RuntimeError, TypeError):
+            clean = False
+        if clean:
+            with _FP_CACHE_LOCK:
+                _FP_CACHE[key] = (ir, catalog, bindings, guard, digest)
+                _FP_CACHE.move_to_end(key)
+                while len(_FP_CACHE) > _FP_CACHE_MAX:
+                    _FP_CACHE.popitem(last=False)
+    return digest
 
 
 def validate_snapshot(snapshot: Snapshot, session) -> None:

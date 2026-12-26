@@ -44,6 +44,9 @@ def reason(state: State, program, item: str, hero_id: str | None) -> str | None:
     price = spec['price_gp']
     if state.party.currency_gp < price:
         return f'Requires {price} gp (party has {state.party.currency_gp} gp).'
+    # Fast path: if the hero already fits the item before coin-weight relief, paying can only lighten load.
+    if devices._fits(state, program, hero_id, spec['weight_lb']):
+        return None
     # Preview with actual currency payment first: spending 300 gp frees coin weight.
     preview = state.model_copy(deep=True)
     devices.pay(preview, price)
