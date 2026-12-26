@@ -17,6 +17,7 @@ var sounds: Sounds
 var figures := {}      ## id -> Figure
 var state := {}
 var acting := false      ## a movement is being played, or the server is thinking
+var stuck := false      ## the server refuses for good to go on with what is being played: the way to the menu stays open
 var may_stop := false
 var outcome := ""      ## "won", "lost" or ""; only for fights without a story around them
 var telling := false      ## between two fights of an adventure: no map, only the story
@@ -95,6 +96,7 @@ class Waiter: signal over
 
 # ---------------------------------------------------------------- the state of the server
 func show_state(s: Dictionary) -> void:
+	if Walk.on(s): s = hud.walk.prepared(s)
 	state = s
 	telling = s.get("mode") == "explore"
 	visible = not telling
@@ -107,7 +109,7 @@ func show_state(s: Dictionary) -> void:
 		inspected = ""
 		height = null
 	focus = Keys.still(focus, Keys.stops(s, height))
-	var map := "%s %dx%d" % [s.session_instance, s.width, s.height]
+	var map := "%s %s %dx%d" % [s.session_instance, _place_of(s), s.width, s.height]
 	if map != _map: _new_map(s, map)
 	land.show_state(s)
 	var pb := Link.playback_of(s)
@@ -144,7 +146,7 @@ func show_state(s: Dictionary) -> void:
 		if pb.kind == "move": _walk(pb, key)
 		else: _fight(pb, key)
 	elif key == "":
-		acting = false
+		acting = Link.loads(s)
 		may_stop = false
 	_skip_at = -1.0
 	if s.get("auto_end_turn") and key == "" and (outcome == "" or stay) and not s.get("pending_decision") and not s.get("accept_defeat"):
@@ -155,13 +157,16 @@ func show_state(s: Dictionary) -> void:
 	if pb.get("kind") != "combat": _saves(s)
 	_paint()
 
+## In the campaign one session goes on through many maps.
+static func _place_of(s: Dictionary) -> String: return "%s %s %s" % [s.arena, s.campaign.view.location, s.get("encounter", "")] if s.has("campaign") else ""
+
 ## The map of the last fight is cleared away, and the controls show the story.
 func _tell(s: Dictionary) -> void:
 	if _map or figures:      # figures without a map: another game was loaded; whoever stays here would keep the hit points of the fight before
 		_sweep()
 		_map = ""
 		hud.rest()
-	acting = false
+	acting = Link.loads(s)
 	may_stop = false
 	_skip_at = -1.0
 	inspected = ""
@@ -264,7 +269,7 @@ func _struck_in(pb: Dictionary) -> bool: return pb.get("kind") == "combat"
 
 ## The server never says that a sandbox fight is over (it goes on taking turns).  So this only reads its lists: is one of our own still up, is an enemy still up in sight?
 func _judge(s: Dictionary) -> void:
-	if s.get("world") is Dictionary:      # in an adventure the story says how it ended
+	if s.get("world") is Dictionary or s.has("campaign"):      # in an adventure the story says how it ended
 		outcome = ""
 		return
 	if Link.playback_of(s): return      # while somebody acts, what was found before stays
@@ -567,11 +572,11 @@ func _point() -> void:
 	if hovered and not hovered.scenery: hovered.actor.rim(Color(.5, .09, .04) if foes.has(hovered.id) else Color(.045, .038, .022))
 	hud.look_at_unit(hovered, foes.get(hovered.id, {}) if hovered else {})
 	var what := {} if quiet or hover_tile.x < 0 else Clicks.tile(state, hover_tile.x, hover_tile.y, height)
-	Input.set_default_cursor_shape(Input.CURSOR_ARROW if by_key else Input.CURSOR_CROSS if hovered and foes.has(hovered.id) else Input.CURSOR_POINTING_HAND if what.get("action") else Input.CURSOR_ARROW)
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW if by_key else Input.CURSOR_CROSS if hovered and foes.has(hovered.id) else Input.CURSOR_POINTING_HAND if what.get("action") or what.has("walk") else Input.CURSOR_ARROW)
 	marks.focus(by_key)
 	if by_key: marks.point(Vector2i(-9, -9))
 	elif hovered and not hovered.scenery: marks.point(Vector2i(int(on.position.x), int(on.position.y)), hovered.span, Marks.RED if foes.has(hovered.id) else Color("#E6D9B4"))
-	else: marks.point(hover_tile if what.get("action") or hover_tile.x < 0 else Vector2i(-9, -9))
+	else: marks.point(hover_tile if what.get("action") or what.has("walk") or hover_tile.x < 0 else Vector2i(-9, -9))
 	var mode: String = Keys.stops(state, height).mode if by_key else ""
 	hud.tell_focus(Keys.told(state, focus, mode) if by_key else "", Keys.hint(mode) if by_key else "")
 	var way: Variant = null
@@ -604,6 +609,7 @@ func choose(r: Dictionary) -> void:
 	var was := inspected
 	if r.has("inspect"): inspected = r.inspect if r.inspect else ""
 	if r.get("say"): hud.say(r.say)
+	if r.has("walk"): hud.walk.pick(r.walk)
 	if r.get("first"): wish.emit(r.first, {})
 	if r.get("action"): wish.emit(r.action, {})
 	elif inspected != was: hud.show_state(state)
@@ -642,6 +648,7 @@ func escape() -> void:
 	focus = {}
 	if acting:
 		if may_stop: stop_walk()
+	elif Walk.on(state) and hud.walk.tile: hud.walk.pick({})
 	elif not asks() and state.get("armed_action_id") and state.get("selected_unit_id"): wish.emit(Clicks.disarm(state), {})
 	_point()
 

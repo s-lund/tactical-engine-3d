@@ -30,6 +30,9 @@ func _init(hud_: Hud, name_: String, says: String) -> void:
 func open() -> void:
 	if visible: return
 	visible = true
+	var top := get_index()      # what opens last lies on top: spells to choose after a rest came up below the sheet it was taken from
+	for l: Sheet in hud.sheets: if l != self and l.visible and l.get_parent() == get_parent(): top = maxi(top, l.get_index())
+	if top > get_index(): get_parent().move_child(self, top)
 	show_state(hud.battle.state)
 	hud.modal(self)
 
@@ -48,7 +51,7 @@ func hear(_why: String) -> bool: return false
 ## Shows the state, if it is open.
 func show_state(s: Dictionary) -> void:
 	if not visible: return
-	if not s.get("world") is Dictionary:
+	if not s.get("world") is Dictionary and not s.has("campaign"):
 		close()
 		return
 	_show(s)

@@ -11,7 +11,8 @@ func show_state(s: Dictionary) -> void:
 		if u.get("concealed", false): u = {}
 		return [e, u.get("kind"), f.hp if f else int(u.get("hp", 0)), u.get("hp_max", 0), e.unit_id == s.active_unit_id])
 	var key: Variant = null
-	if rows: key = [rows, s.round_number, s.get("initiative_ties"), roundi(hud.root.size.x)]
+	if Walk.on(s): pass      # nobody takes turns there
+	elif rows: key = [rows, s.round_number, s.get("initiative_ties"), roundi(hud.root.size.x)]
 	elif s.get("mode") != "explore" and not s.deployment_pending and s.get("active_side"): key = s.active_side
 	build(key, func() -> void:
 		var p := PanelContainer.new()

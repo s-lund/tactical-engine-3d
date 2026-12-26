@@ -37,6 +37,8 @@ func _ready() -> void:
 	battle.hud.again.connect(begin)
 	battle.hud.menu.connect(_to_menu)
 	battle.hud.save.connect(_save)
+	battle.hud.room.connect(_room)
+	battle.hud.waits = link.waits
 	link.fresh.connect(battle.forget)
 	link.changed.connect(func(s: Dictionary) -> void:
 		if menus and menus.visible: return      # shown when the menus close
@@ -70,7 +72,7 @@ func _ready() -> void:
 		else:
 			await Roster.ask(link)
 			begin())
-	host.died.connect(func() -> void: _lost("The rules server stopped. It is being started again" + (". Load the adventure to go on." if link.state.get("world") is Dictionary else "; this fight is lost." if battle.visible or link.state.get("scenario_id") else ".")))
+	host.died.connect(func() -> void: _lost("The rules server stopped. It is being started again" + (". Load the adventure to go on." if link.state.get("world") is Dictionary else ". Load the expedition to go on." if link.campaign else "; this fight is lost." if battle.visible or link.state.get("scenario_id") else ".")))
 	host.failed.connect(func(why: String) -> void:
 		if menus: _lost(why, true)
 		else: say(why)
@@ -104,13 +106,17 @@ func _listen() -> void:
 	menus.server_wanted.connect(host.again)
 
 func _to_menu() -> void:
-	if battle.acting or _sent > 0: return
+	if battle.acting and not battle.stuck or _sent > 0: return
 	if menus == null:      # began without them
 		menus = Menus.new(link)
 		_listen()
 		add_child(menus)
 		menus.ready_ = true
-	menus.left_fight = link.state.get("scenario_id") == null
+	menus.left_fight = link.state.get("scenario_id") == null and not link.campaign
+	if battle.stuck:
+		battle.hud.say("")
+		if link.campaign: link.forget()      # that fight is over; the list of the server says how the expedition can go on
+	battle.stuck = false
 	_fight(false)
 	menus.open()
 
@@ -119,6 +125,7 @@ func _enter() -> void:
 	_fight(true)
 	battle.hud.story.saved = link.state.party_notice if link.state.get("party_notice") else ""
 	battle.show_state(link.state)
+	battle.hud.story.greet()
 	(battle.hud.story.home() if battle.telling else battle.hud.map).grab_focus(not battle.hud.by_keyboard)
 
 ## Writes the adventure down by hand; after every step the server does so by itself.
@@ -134,6 +141,26 @@ func _save() -> void:
 	tell.call(false, "Saved." if a.ok else "")
 	if not a.ok: battle.hud.say(a.error if a.error else "Could not save")
 
+var _rooms := 0
+## The room map of the campaign: another hero is to walk, the map opens, or closes with null.
+func _room(hero: Variant, action: Variant, again: bool) -> void:
+	if _sent > 0: return
+	_rooms += 1
+	var mine := _rooms
+	if hero == null:      # also while it still loads
+		battle.acting = false
+		await link.open_room(null)
+		battle.show_state(link.state)
+		return
+	if battle.acting: return
+	battle.acting = hero != null
+	battle.hud.show_state(battle.state)
+	if again: await link.walker(hero)
+	else: await link.open_room(hero, action)
+	if mine != _rooms: return
+	battle.acting = false
+	battle.show_state(link.state)
+
 func _lost(why: String, final := false) -> void:
 	if menus == null:
 		say(why)
@@ -143,7 +170,7 @@ func _lost(why: String, final := false) -> void:
 		battle.forget()
 		menus.visible = true
 		menus.go("menu")
-	link.state = {}
+	link.forget()
 	menus.server_gone(why, final)
 
 func begin() -> void:
@@ -161,7 +188,10 @@ func send(action: Dictionary, playback: Dictionary) -> void:
 	battle.acting = true
 	var good := await link.act(action, playback)
 	_sent -= 1
-	if good: _tries = 0
+	if good:
+		_tries = 0
+		battle.stuck = false
+	if good and link.campaign and _sent == 0: battle.hud.story.greet()
 	if good and action.type == "level_up": battle.hud.levelled(action)
 	if good or link.state.is_empty(): return
 	var still := Link.playback_of(link.state)
@@ -175,4 +205,6 @@ func send(action: Dictionary, playback: Dictionary) -> void:
 		send({type = "settle_move"}, playback)
 		return
 	battle.acting = still.size() > 0      # refused: go on with what is there
+	battle.stuck = confirm and still.size() > 0 and still.id == playback.id
+	if battle.stuck: battle.hud.say("The server cannot finish this action. Open Menu to restore or reload your game.")
 	battle.show_state(link.state)

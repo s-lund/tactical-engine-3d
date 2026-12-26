@@ -7,11 +7,14 @@ func show_state(s: Dictionary) -> void:
 		var f: Figure = battle.figures.get(m.id)
 		var u := Clicks.unit(s, m.id)
 		return [m, f.hp if f else int(m.hp), m.id == s.get("selected_unit_id"), m.id == s.get("active_unit_id"), u.get("concentrating_ability"), Clicks.list(u, "effects"), Level.of(s, m.id)])
-	var fights: bool = s.get("mode") != "explore"      # between fights nobody has to be chosen
-	build([rows, fights] if rows else null, func() -> void:
+	var fights: bool = s.get("mode") != "explore"      # between fights nobody has to be chosen; in the campaign one looks at a hero then
+	var camp: bool = s.has("campaign") and not fights
+	build([rows, fights, camp] if rows and s.get("arena") != "room" else null, func() -> void:
 		var v := Ui.column(6)
 		for r: Array in rows:
-			v.add_child(waits(Portrait.new(r, rows.size() > 4, func() -> void: battle.choose(Clicks.portrait(battle.state, r[0].id))), fights))
+			v.add_child(waits(Portrait.new(r, rows.size() > 4, func() -> void:
+				if camp: hud.camp.who.show_hero(r[0].id)
+				else: battle.choose(Clicks.portrait(battle.state, r[0].id))), fights or camp))
 			if r[0].get("hp_max_reduction"): v.add_child(Vitals.loss(r[0].hp_max_reduction, true))
 			if r[6]: v.add_child(waits(_level(r[6])))
 		add_child(v)
@@ -62,8 +65,9 @@ class Portrait extends Button:
 		_picture = Ui.picture("portraits", m.kind)
 		pressed.connect(press)
 		for k: String in ["normal", "hover", "pressed", "disabled"]: add_theme_stylebox_override(k, Ui.box(Color("#14110E"), Color("#4A3D2F"), 0, 6))
+	func is_down() -> bool: return m.downed and (hp <= 0 or m.hp > 0)      # while a blow is still being shown, the hero stands
 	func _draw() -> void:
-		var down: bool = m.downed and (hp <= 0 or m.hp > 0)      # while a blow is still being shown, the hero stands
+		var down := is_down()
 		var w := size.x
 		var h := size.y
 		if _picture:      # the upper part of the picture, as wide as the frame

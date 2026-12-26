@@ -15,7 +15,7 @@ const temp = mkdtempSync(join(tmpdir(), "godot-story-")), sleep = (ms) => new Pr
 const python = [join(project, "engine-backend/.venv/Scripts/python.exe"), join(project, "engine-backend/.venv/bin/python")].find(existsSync), servers = [];
 async function serve(i) {
   const tell = join(temp, `tell${i}.json`);
-  servers.push(spawn(python, [join(game, "server/serve.py"), "--backend", join(project, "engine-backend"), "--data", join(temp, `data${i}`), "--tell", tell, "--parent", String(process.pid), "--log", join(temp, `log${i}.txt`)], { stdio: "ignore" }));
+  servers.push(spawn(python, [join(game, "server/serve.py"), "--backend", process.env.BACKEND ?? join(project, "engine-backend"), "--data", join(temp, `data${i}`), "--tell", tell, "--parent", String(process.pid), "--log", join(temp, `log${i}.txt`)], { stdio: "ignore" }));
   for (let n = 0; n < 600 && !existsSync(tell); n++) await sleep(100);
   await sleep(100);
   return `http://127.0.0.1:${JSON.parse(readFileSync(tell, "utf8")).port}`;
@@ -32,12 +32,13 @@ function note(from, state) {
   return want;
 }
 async function play(base, i, { name, scenario, goals = [], loses = false, aside = 0.25 }) {
-  let seed = 7919 * (i + 1), incarnation = "", revision = "0", state = null, steps = 0, fell = 0, risen = 0;
+  let seed = 7919 * (i + 1), incarnation = "", revision = "0", state = null, steps = 0, fell = 0, risen = 0, why = "";
   const session = randomUUID(), chance = () => (seed = (seed * 48271) % 2147483647) / 2147483647, one = (l) => l[Math.floor(chance() * l.length)];
   async function ask(path, body) {
     const r = await fetch(base + path, { method: "POST", headers: { "X-Game-Session": session, "Content-Type": "application/json", "X-Request-Id": randomUUID(), "X-Game-Incarnation": incarnation, "If-Match": revision }, body: JSON.stringify(body ?? {}) }), j = await r.json();
     incarnation = r.headers.get("X-Game-Incarnation") ?? incarnation; revision = r.headers.get("X-State-Revision") ?? revision;
     if (r.ok && j.state_revision !== undefined) state = j;
+    if (!r.ok) why = `${r.status} ${JSON.stringify(j).slice(0, 300)}`;
     return r.ok ? j : null;
   }
   const act = (action, pb) => ask("/game/action", { action, ...(pb && { playback_id: pb.id, playback_epoch: state.playback_epoch }) });
@@ -60,7 +61,7 @@ async function play(base, i, { name, scenario, goals = [], loses = false, aside 
       steps++;
       // spells after a night and new levels as they are recommended; tests/same_levels.mjs looks at the choices themselves
       if (waits) { if (!await act({ type: "spell_choices", unit_id: waits.unit_id, revision: waits.revision, selection: waits.recommended })) { faults.push(`${name}: the recommended spells are refused`); return; } continue; }
-      if (rises && goals.length && !w.dialogue) { risen++; if (!await act({ type: "level_up", unit_id: rises.unit_id, target_level: rises.target_level, revision: rises.revision, choices: Object.fromEntries((rises.choices ?? []).map((g) => [g.id, g.recommended])), ...(rises.spell_choices && { selection: rises.spell_choices.recommended }) })) { faults.push(`${name}: the recommended level is refused`); return; } continue; }
+      if (rises && goals.length && !w.dialogue) { risen++; if (!await act({ type: "level_up", unit_id: rises.unit_id, target_level: rises.target_level, revision: rises.revision, choices: Object.fromEntries((rises.choices ?? []).map((g) => [g.id, g.recommended])), ...(rises.spells && { selection: rises.spells.recommended }) })) { faults.push(`${name}: the recommended level is refused: ${why}`); return; } continue; }
       if (w.quests[0]?.complete || w.quests[0]?.failed) { ends.push(`${name}: ${w.quests[0].complete ? "complete" : "failed"} after ${steps} steps${risen ? `, ${risen} new levels` : ""}`); return; }
       const can = w.actions.filter((a) => a.enabled).map((a) => a.id), menu = w.utility_prompt ? [...w.utility_prompt.options.filter((o) => o.enabled).map((o) => o.id), w.utility_prompt.cancel_action_id] : null;
       if (menu) { if (!await act({ type: "world", action_id: one(menu) }) && !await act({ type: "world", action_id: w.utility_prompt.cancel_action_id })) break; continue; }

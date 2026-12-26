@@ -8,6 +8,7 @@ FLAT = '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\
 
 # The pictures of the story: places, people, items and pages to read, and how wide they are kept.
 STORY = {"LOCATION_ART": ("places", None), "NPC_PORTRAITS": ("people", 384), "ITEM_ICONS": ("items", 128), "DOCUMENT_PAGES": ("pages", None)}
+CAMPAIGN = ("blackmarsh", "scenes")
 
 
 def new(src, dst):
@@ -116,6 +117,7 @@ def traces(folder):
 if __name__ == "__main__":
     n = 0; index = json.load(open(J(PROJECT, "assets_index.json"), encoding="utf8"))
     for k in ("albedo", "normal", "rough_height"): picture(J(PUBLIC, "textures", "terrain", f"terrain_{k}_atlas.webp"), J(OUT, "ground", k + ".png"), 0); n += 1
+    creatures = {b["id"] for e in index.values() if isinstance(e, dict) for b in e.get("frontend_bindings", []) if b["group"] == "PORTRAITS"}
     for path, e in index.items():
         if not isinstance(e, dict): continue
         for b in e.get("frontend_bindings", []):
@@ -123,7 +125,14 @@ if __name__ == "__main__":
             if b["group"] == "PROJECTILES": picture(J(PROJECT, "assets", path), J(OUT, "projectiles", b["id"] + ".png"), 0); n += 1
             if b["group"] == "ABILITY_ICONS": picture(J(PROJECT, "assets", path), J(OUT, "icons", b["id"] + ".webp"), 1, 128); n += 1
             if b["group"] in STORY: folder, size = STORY[b["group"]]; picture(J(PROJECT, "assets", path), J(OUT, folder, b["id"] + ".webp"), 1, size, 92); n += 1
+            if b["group"] == "NPC_PORTRAITS" and path.startswith("sprites/portraits/"):      # the regions of the campaign name them by their folder
+                who = path.split("/")[2]
+                if who not in creatures: picture(J(PROJECT, "assets", path), J(OUT, "portraits", who + ".webp"), 1, 384); n += 1
     for f in os.listdir(J(PUBLIC, "assets", "site-maps")): picture(J(PUBLIC, "assets", "site-maps", f), J(OUT, "maps", f[:-4] + ".webp"), 1, None, 92); n += 1
+    for top in CAMPAIGN:      # the server names these pictures by their address: /assets/blackmarsh/inn.png lies in art/campaign/blackmarsh/inn.webp
+        for d, _, files in os.walk(J(PROJECT, "assets", top)):
+            for f in sorted(files):
+                if f.endswith((".png", ".webp", ".jpg")): picture(J(d, f), J(OUT, "campaign", os.path.relpath(d, J(PROJECT, "assets")), os.path.splitext(f)[0] + ".webp"), 1, None, 92); n += 1
     for room in sorted(os.listdir(J(PROJECT, "assets", "sprites", "terrain", "ground"))): picture(J(PROJECT, "assets", "sprites", "terrain", "ground", room, room + "_tile.png"), J(OUT, "floors", room + ".png"), 0); n += 1
     picture(J(PROJECT, "assets", "sprites", "abilities", "areas", "wall_of_ice.png"), J(OUT, "areas", "wall_of_ice.png"), 0); n += 1
     blades(J(OUT, "ground", "blades.png")); traces(J(OUT, "effects")); n += 9

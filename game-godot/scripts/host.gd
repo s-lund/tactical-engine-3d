@@ -52,7 +52,9 @@ func _run() -> void:
 	if not FileAccess.file_exists(python):
 		failed.emit("The rules server cannot start: " + python + " is missing." + ("" if installed() else " start.cmd makes it."))
 		return
-	pid = OS.create_process(python, ["-I", script, "--backend", home.path_join("engine-backend"), "--data", data, "--tell", _tell, "--parent", str(OS.get_process_id()), "--log", own.path_join("server.log")])
+	var code := home.path_join("engine-backend")
+	if not installed() and OS.has_environment("BACKEND"): code = OS.get_environment("BACKEND")      # tests: a clean copy, while others work on the server
+	pid = OS.create_process(python, ["-I", script, "--backend", code, "--data", data, "--tell", _tell, "--parent", str(OS.get_process_id()), "--log", own.path_join("server.log")])
 	if pid <= 0:
 		failed.emit("The rules server cannot start.")
 		return

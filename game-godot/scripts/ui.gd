@@ -254,6 +254,25 @@ static func blood(part: float) -> Color: return Color("#D0503A") if part <= .35 
 ## All controls are laid out for a window 1080 high and grow with it.
 static func fit(w: Window) -> void: w.content_scale_factor = clampf(w.size.y / 1080.0, .7, 4)
 
+## A picture the server names by its address in the browser version: /assets/blackmarsh/inn.png.
+static func asset(url: Variant) -> Texture2D:
+	if not url is String or not url.begins_with("/assets/"): return null
+	var id: String = url.trim_prefix("/assets/").get_slice("?", 0).get_basename()
+	return picture("portraits", id.trim_prefix("sprites/portraits/").get_slice("/", 0)) if id.begins_with("sprites/portraits/") else picture("campaign", id)      # one person: halvor.png or halvor/halvor_portrait.png
+
+## The same picture, made small once and well: a large one drawn on a few pixels would only be noise.
+static var _small := {}
+static func thumbnail(p: Texture2D, wide: float) -> Texture2D:
+	if p == null or p.get_width() < wide * 2.5: return p
+	var to := ceili(wide * 2)
+	var key := "%s %d" % [p.resource_path, to]
+	if not _small.has(key):
+		var i := p.get_image()
+		if i.is_compressed(): i.decompress()
+		i.resize(to, maxi(1, roundi(to * p.get_height() / float(p.get_width()))), Image.INTERPOLATE_LANCZOS)
+		_small[key] = ImageTexture.create_from_image(i)
+	return _small[key]
+
 static func picture(folder: String, id: Variant) -> Texture2D:
 	var p := "res://art/%s/%s.webp" % [folder, id]
 	return load(p) if id and ResourceLoader.exists(p) else null

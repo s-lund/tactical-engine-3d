@@ -1,5 +1,5 @@
 class_name Gear extends Sheet
-## Equipment and what lies around to be taken (EquipmentPanel.tsx).  There it is a long list on the side; here everything of one hero is in sight at once.
+## Equipment and what lies around to be taken (EquipmentPanel.tsx; in the campaign CampaignEquipment in CampaignHUD.tsx).  There it is a long list on the side; here everything of one hero is in sight at once.
 const SLOTS := ["head", "neck", "cloak", "armor", "hands", "belt", "boots", "ring_left", "ring_right"]
 const HALF := 560.0
 var who := ""      ## the hero who is shown
@@ -8,7 +8,11 @@ var _open := ""      ## the choice that is unfolded
 
 func _init(hud_: Hud) -> void: super(hud_, "Gear", "Equipment & loot")
 
+## Where the equipment is listed.
+static func _of(s: Dictionary) -> Dictionary: return s.campaign if s.has("campaign") else s.world
+
 static func title(world: Dictionary) -> String:
+	if world.has("services"): return "Equipment & carried items"
 	var n := Clicks.list(world, "loot_sources").size()
 	return "Equipment & loot" + (" · %d source(s)" % n if n else "")
 
@@ -19,26 +23,44 @@ func close() -> void:
 	super()
 
 func _show(s: Dictionary) -> void:
-	var rows := Clicks.list(s.world, "equipment")
+	if s.has("campaign") and s.mode != "explore":
+		close()
+		return
+	var rows := Clicks.list(_of(s), "equipment")
 	if rows and not rows.any(func(r: Dictionary) -> bool: return r.id == who): who = s.selected_unit_id if rows.any(func(r: Dictionary) -> bool: return r.id == s.get("selected_unit_id")) else rows[0].id
-	part.build([rows, Clicks.list(s.world, "loot_sources"), who, _open, all_open, roundi(hud.root.size.y)], _build.bind(s, rows))
+	part.build([rows, Clicks.list(_of(s), "loot_sources"), not s.has("campaign") or District.open(s.campaign), who, _open, all_open, roundi(hud.root.size.y)], _build.bind(s, rows))
 	part.busy(hud.battle.acting)
 
 func _again() -> void: hud.keep_focus(show_state.bind(hud.battle.state))
 
 func _do(id: String) -> void:
 	_open = ""
-	hud.act.emit(Clicks.world(id))
+	if hud.battle.state.has("campaign"): hud.story.sends(intent(id))
+	else: hud.act.emit(Clicks.world(id))
+
+## The same choice in the words of the campaign.
+static func intent(id: String) -> Dictionary:
+	var p := id.split(":")
+	var of := func(from: int, to: int) -> String: return ":".join(p.slice(from, to))
+	match p[1]:
+		"switch": return {type = "switch_weapons", hero = p[2], preset = int(p[3])}
+		"transfer": return {type = "transfer_gear", sender = p[2], item = of.call(3, p.size() - 2), recipient = p[-2], quality = p[-1] if p[-1] else null}
+	var hand := p[3] in ["main_hand", "off_hand"]
+	var item: String = of.call(4, p.size() - (1 if hand else 0))
+	var r := {type = "equip", hero = p[2], slot = p[3], item = null if item == "-" else item}
+	if hand: r.preset = int(p[-1])
+	return r
 
 func _button(text: String, name_: String, id: String, may: bool, says := "") -> Button: return part.waits(Ui.button(text, name_, _do.bind(id), "small", says), may)
 
 func _build(s: Dictionary, rows: Array) -> void:
 	var v := Ui.column(12)
 	part.add_child(v)
-	head(v, title(s.world))
+	head(v, title(_of(s)))
 	var all := roll(v, "GearBody", HALF * 2 + 24, 150)
+	if s.has("campaign") and not District.open(s.campaign): rows = rows.map(func(r: Dictionary) -> Dictionary: return r.merged({can_manage = false, can_switch = false}, true))
 	var may: bool = rows.any(func(r: Dictionary) -> bool: return r.can_manage)
-	for l: Dictionary in Clicks.list(s.world, "loot_sources"): all.add_child(_loot(l, may))
+	for l: Dictionary in Clicks.list(_of(s), "loot_sources"): all.add_child(_loot(l, may))
 	if rows.is_empty(): all.add_child(Ui.words("Create a saved party to manage personal equipment.", HALF * 2, 18))
 	else:
 		var tabs := Ui.row(8, true)
@@ -98,6 +120,7 @@ func _hero(r: Dictionary, rows: Array) -> Control:
 	for k: String in ["h_separation", "v_separation"]: grid.add_theme_constant_override(k, 8)
 	for slot: String in SLOTS: grid.add_child(_pick(slot, r.equipped.get(slot), r.options.get(slot), r, (HALF - 16) / 3, "%s %s" % [r.name, slot.replace("_", " ")], "gear:equip:%s:%s:" % [r.id, slot]))
 	left.add_child(grid)
+	var s_camp := hud.battle.state.has("campaign")
 	var sets := Ui.row(10)
 	for i: int in r.equipped.weapon_sets.size():
 		var w: Dictionary = r.equipped.weapon_sets[i]
@@ -113,7 +136,7 @@ func _hero(r: Dictionary, rows: Array) -> Control:
 		t.custom_minimum_size.y = 34
 		t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		line.add_child(t)
-		if not on: line.add_child(_button("Switch", "Switch_%d" % i, "gear:switch:%s:%d" % [r.id, i], r.can_switch))
+		if not on: line.add_child(_button("Switch to set %d" % (i + 1) if s_camp else "Switch", "Switch_%d" % i, "gear:switch:%s:%d" % [r.id, i], r.can_switch))
 		v.add_child(line)
 		for hand: String in ["main_hand", "off_hand"]: v.add_child(_pick(hand, w.get(hand), r.options.get(hand), r, HALF / 2 - 29, "%s set %d %s" % [r.name, i + 1, hand.replace("_", " ")], "gear:equip:%s:%s:" % [r.id, hand], ":%d" % i))
 		sets.add_child(p)
@@ -127,21 +150,22 @@ func _hero(r: Dictionary, rows: Array) -> Control:
 func _carried(r: Dictionary, item: Dictionary, at: int, rows: Array) -> Control:
 	var v := Ui.column(4)
 	var line := Ui.row(8)
-	var t := Ui.words("%s ×%d · %s lb" % [item.name, item.qty, number(item.weight * item.qty)], HALF - 270, 17)
+	var camp := hud.battle.state.has("campaign")
+	var t := Ui.words("%s%s ×%d · %s lb" % [item.name, District.quality(item.get("quality")), item.qty, number(item.weight * item.qty)], HALF - 270, 17)
 	t.size_flags_horizontal = SIZE_EXPAND_FILL
 	t.size_flags_vertical = SIZE_SHRINK_CENTER
 	line.add_child(t)
-	line.add_child(_button("Leave one here", "Drop_%d" % at, "gear:drop:%s:%s" % [r.id, item.id], r.can_manage, "Leave one %s here" % item.name))
+	if not camp: line.add_child(_button("Leave one here", "Drop_%d" % at, "gear:drop:%s:%s" % [r.id, item.id], r.can_manage, "Leave one %s here" % item.name))
 	var others := rows.filter(func(x: Dictionary) -> bool: return x.id != r.id)
 	var key := "give %d" % at
 	if others:
-		var b := _unfold("Give one to…", "Give_%d" % at, key, r.can_manage, "Transfer %s from %s" % [item.name, r.name])
+		var b := _unfold("Give one to…", "Give_%d" % at, key, r.can_manage, "Transfer %s%s from %s" % [item.name, District.quality(item.get("quality")) if camp else "", r.name])
 		line.add_child(b)
 	v.add_child(line)
 	if _open == key or all_open:
 		var to := Ui.row(6, true)
 		to.alignment = FlowContainer.ALIGNMENT_END
-		for x: Dictionary in others: to.add_child(_option(x.name, "Give_%d_%s" % [at, x.id], "gear:transfer:%s:%s:%s" % [r.id, item.id, x.id], r.can_manage, false, "Transfer %s from %s" % [item.name, r.name]))
+		for x: Dictionary in others: to.add_child(_option(x.name, "Give_%d_%s" % [at, x.id], "gear:transfer:%s:%s:%s%s" % [r.id, item.id, x.id, ":%s" % (item.quality if item.get("quality") else "") if camp else ""], r.can_manage, false, "Transfer %s from %s" % [item.name, r.name]))
 		v.add_child(to)
 	return v
 

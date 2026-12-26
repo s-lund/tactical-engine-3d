@@ -15,6 +15,8 @@ func go() -> void:
 	link.move_to(await host.ready_at)
 	var battle: Node = load("res://scripts/battle.gd").new()
 	root.add_child(battle)
+	var why := [""]
+	link.refused.connect(func(text: String) -> void: why[0] = text)
 	link.fresh.connect(battle.forget)
 	link.changed.connect(battle.show_state)
 	var text := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://../engine-backend/demo_catalog.py"))
@@ -26,7 +28,7 @@ func go() -> void:
 		n += 1
 		if not await link.begin(name_ + "_demo=true"):
 			bad += 1
-			print("FAULT refused: ", name_)
+			print("FAULT refused: ", name_, ": ", why[0])
 			continue
 		for i in 3: await process_frame
 		for u: Dictionary in link.state.units:

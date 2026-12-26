@@ -8,6 +8,7 @@ signal turn(way: int)
 signal cancel
 signal menu      ## back to the main menu; the fight stays where it is
 signal save      ## the adventure is saved by hand
+signal room(hero: Variant, action: Variant, again: bool)      ## the room map of the campaign: opens with this hero, closes with null; again: another hero walks
 
 var battle: Battle
 var parts: Array[Part] = []
@@ -22,7 +23,10 @@ var dock: Dock
 var questions: Questions
 var help: Help
 var place := Place.new()
-var story: Story
+var story: Story      ## of the adventure or of the campaign, whichever is played
+var tale: Story
+var district: District
+var camp: Camp
 var defeat: Defeat
 var gear: Gear
 var large_map: Story.LargeMap
@@ -30,8 +34,12 @@ var level: Level
 var prepare: Level.Prepare
 var risen: Part      ## says that a new level is done, until it is sent away
 var sheets: Array[Sheet] = []
+var walk: Walk      ## the room map of the campaign
+var round_: Part      ## the end of a cast or of a round against an object, outside a fight
 var card: Hover
 var note := Label.new()
+var waits := Callable()      ## for how long the server has been asked
+var slow := PanelContainer.new()      ## says so when that takes long
 var cue := PanelContainer.new()      ## what the keyboard is on
 var numbers: Numbers
 var signs: Signs
@@ -104,6 +112,14 @@ func _init(battle_: Battle) -> void:
 	note.accessibility_live = AccessibilityServer.LIVE_ASSERTIVE
 	note.visible = false
 	top.add_child(note)
+	slow.add_theme_stylebox_override("panel", Ui.box(Color(.086, .075, .06, .94), Ui.BORDER, 14, 8))
+	slow.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	slow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slow.visible = false
+	var wait := Ui.label("The game server is still working…", 17, Color("#D9CDB1"))
+	wait.accessibility_live = AccessibilityServer.LIVE_POLITE
+	slow.add_child(wait)
+	top.add_child(slow)
 	root.add_child(top)
 	banner.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	banner.anchor_top = .2
@@ -114,13 +130,17 @@ func _init(battle_: Battle) -> void:
 	banner.draw.connect(_draw_banner)
 	banner.visible = false
 	root.add_child(banner)
-	story = Story.new(self)
-	story.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_place(story, Control.PRESET_TOP_RIGHT, Vector2(-8, 10))
-	story.anchor_bottom = 1
-	story.below.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	story.below.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_place(story.below, Control.PRESET_BOTTOM_LEFT, Vector2(0, -14))
+	tale = Story.new(self)
+	district = District.new(self)
+	for t: Story in [tale, district]:
+		t.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		_place(t, Control.PRESET_TOP_RIGHT, Vector2(-8, 10))
+		t.anchor_bottom = 1
+		t.below.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		t.below.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_place(t.below, Control.PRESET_BOTTOM_LEFT, Vector2(0, -14))
+	district.below.resized.connect(place.queue_redraw)
+	story = tale
 	log_box = Record.new(self, "Record")
 	log_box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_place(log_box, Control.PRESET_TOP_RIGHT, Vector2(-14, 14))
@@ -131,6 +151,11 @@ func _init(battle_: Battle) -> void:
 	questions.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	questions.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_place(questions, Control.PRESET_CENTER_BOTTOM, Vector2(0, -150))
+	walk = Walk.new(self, "Walk", "Room map")
+	_place(walk, Control.PRESET_TOP_LEFT, Vector2(14, 14))
+	round_ = Part.new(self, "Round", "Action round")
+	round_.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_place(round_, Control.PRESET_TOP_RIGHT, Vector2(-14, 14))
 	card = Hover.new(self)
 	root.add_child(card)
 	large_map = Story.LargeMap.new(self)
@@ -140,7 +165,9 @@ func _init(battle_: Battle) -> void:
 	prepare = Level.Prepare.new(self)
 	root.add_child(prepare)
 	level = Level.new(self)
+	camp = Camp.new(self)
 	root.add_child(level)
+	root.add_child(camp.sure)
 	help = Help.new(self)
 	root.add_child(help)
 
@@ -165,6 +192,7 @@ func say(text: String) -> void:
 # ---------------------------------------------------------------- the turn that begins
 ## Says whose turn begins, never while heroes are placed and never when a fight is shown for the first time.
 func _announce(s: Dictionary) -> void:
+	if s.get("arena", "combat") != "combat": return      # no turns there
 	var now := {fight = "%s %s" % [s.session_instance, battle._map], round = int(s.round_number), side = s.get("active_side", "player")}
 	var was := _turn
 	_turn = now
@@ -210,19 +238,23 @@ func step(dt: float) -> void:
 		if _banner_age > 1.05: banner.visible = false
 	numbers.step(dt)
 	signs.step(dt)
+	slow.visible = waits.is_valid() and waits.call() > 2.0
 	if note.visible:
 		_note_left -= dt
 		if _note_left <= 0: note.visible = false
 	if story.visible:      # beside the picture as high as the window, in a fight down to what lies below
 		story.offset_bottom = -(dock.size.y + 22) if story.fights else -10.0
 		place.step(dt)
-	if questions.visible: questions.offset_bottom = -(dock.size.y + 22 if dock.row.visible else 14.0)
+	if questions.visible: questions.offset_bottom = -(dock.size.y + 22 if dock.visible and dock.row.visible else 14.0)
+	if log_box.get_parent() == root: log_box.offset_top = 14 + (round_.size.y + 8 if round_.visible else 0.0)
 	corner.step()
 	card.step()
 
 # ---------------------------------------------------------------- the state of the game
 func show_state(s: Dictionary) -> void:
 	var explores: bool = s.get("mode") == "explore"
+	story = district if s.has("campaign") else tale
+	(tale if s.has("campaign") else district).show_state({})
 	place.visible = explores
 	place.right = Story.WIDE + 40
 	if explores:
@@ -231,6 +263,7 @@ func show_state(s: Dictionary) -> void:
 		story.below.offset_right = place.size.x - place.right - Place.EDGE
 	else: _announce(s)
 	for c: Control in [map, order, dock, signs, numbers]: c.visible = not explores
+	if Walk.on(s): for c: Control in [order, dock]: c.visible = false
 	if explores: for c: Control in [banner, card]: c.visible = false
 	keep_focus(func() -> void:
 		questions.show_state(s)
@@ -240,7 +273,9 @@ func show_state(s: Dictionary) -> void:
 		party.show_state(s)
 		corner.show_state(s)
 		log_box.show_state(s)
-		if not explores: dock.show_state(s)
+		walk.show_state(s)
+		_show_round(s)
+		if not explores and not Walk.on(s): dock.show_state(s)
 		for l in sheets: l.show_state(s)
 		prepare.offer(s)
 		for p in parts: p.busy(battle.acting or (questions.open() and not questions.is_ancestor_of(p) and p != questions)))
@@ -249,6 +284,27 @@ func show_state(s: Dictionary) -> void:
 	elif not _modals.any(func(m: Dictionary) -> bool: return m.who == questions): modal(questions)
 	elif now != _asked and is_inside_tree(): questions.panel.grab_focus(true)
 	_asked = now
+
+## A cast or a round against an object outside a fight ends when the player says so (roundControls in app/page.tsx).
+func _show_round(s: Dictionary) -> void:
+	var kind: String = s.get("arena", "") if s.get("arena", "") in ["quiet_cast", "object_round"] else ""
+	var of: Dictionary = s.campaign[kind] if kind else {}
+	round_.build([kind, of.transaction_id, of.round_revision, of.can_finish, of.get("can_cancel"), of.get("remaining_strikes"), Clicks.option(s, of.get("ability_id"))] if kind else null, func() -> void:
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", Ui.box(Color(Ui.PANEL, .96), Ui.BORDER, 12, 8))
+		round_.add_child(p)
+		var v := Ui.column(8)
+		p.add_child(v)
+		var end := func(how: String) -> void: act.emit({type = "intent", intent = {type = kind + how, transaction_id = of.transaction_id, round_revision = of.round_revision}})
+		if kind == "quiet_cast":
+			v.add_child(Ui.label(Clicks.option(s, of.ability_id).get("label", "Spell casting"), 19, Ui.ACCENT, Ui.display()))
+			var line := Ui.row(8)
+			line.add_child(round_.waits(Ui.button("Finish cast", "RoundFinish", end.bind("_finish"), "gold"), of.can_finish))
+			line.add_child(round_.waits(Ui.button("Cancel cast", "RoundCancel", end.bind("_cancel")), of.can_cancel))
+			v.add_child(line)
+			return
+		v.add_child(Ui.label("%d attack remains." % of.remaining_strikes if of.remaining_strikes > 0 else "Action spent.", 17, Color("#E2D6BC")))
+		v.add_child(round_.waits(Ui.button("Skip remaining attack and finish" if of.remaining_strikes > 0 else "Finish action round", "RoundFinish", end.bind("_finish"), "gold"), of.can_finish)))
 
 ## Another fight: nothing stays open from the one before.
 func forget() -> void:
@@ -341,7 +397,7 @@ func covered() -> bool: return not _modals.is_empty()
 ## A place of the screen that lies below a panel.
 func over_controls(p: Vector2) -> bool:
 	if sheets.any(func(l: Sheet) -> bool: return l.visible): return true
-	for c: Control in [story.scroll, defeat, risen, dock.drawer, dock.flight, dock.notice, dock.strip, dock.row, log_box, order, party, corner._tools, corner._more, corner._who, questions]: if c.is_visible_in_tree() and c.get_global_rect().has_point(p): return true
+	for c: Control in [story.scroll, defeat, risen, dock.drawer, dock.flight, dock.notice, dock.strip, dock.row, log_box, order, party, corner._tools, corner._more, corner._region, corner._goods, corner._who, questions, walk, round_]: if c.is_visible_in_tree() and c.get_global_rect().has_point(p): return true
 	return false
 
 ## Everything Tab stops at, in order: the map, what is ready, the hero, the open drawer, flying, portraits, sound and help, the log.  Inside a question only its own.  The cards of a drawer are one stop: arrows move between them.
@@ -354,6 +410,10 @@ func stops() -> Array[Control]:
 		for n: Node in [risen, story, story.below, party]: _gather(n, r)
 		return r
 	r.append(map)
+	if walk.visible:
+		_gather(walk, r)
+		return r
+	_gather(round_, r)
 	_gather(defeat, r)
 	_gather(risen, r)
 	_gather(dock.strip, r)
@@ -392,6 +452,34 @@ func tab(way: int) -> void:
 	by_keyboard = true
 	all[i].grab_focus()
 
+const ARROWS := {KEY_LEFT: Vector2.LEFT, KEY_RIGHT: Vector2.RIGHT, KEY_UP: Vector2.UP, KEY_DOWN: Vector2.DOWN}
+## The arrows between buttons.  Godot looks for whatever is nearest on the whole screen: it leaves a row for the list below it, and an open sheet for what lies behind it.
+## Here they stay in the group of the button, or else among what Tab can reach; at the end of a line they go on with the next one.
+func arrow(way: Vector2) -> bool:
+	var had := get_viewport().gui_get_focus_owner()
+	if not had is BaseButton or had is SiteMap.Mark or not root.is_ancestor_of(had): return false      # the map, sliders and fields have arrows of their own
+	if had.get_focus_neighbor(SIDE_LEFT if way.x < 0 else SIDE_RIGHT if way.x > 0 else SIDE_TOP if way.y < 0 else SIDE_BOTTOM): return false
+	var inside := _group(had)
+	var all := stops().filter(func(c: Control) -> bool: return not inside or _group(c) == inside)
+	var i := all.find(had)
+	if i < 0:
+		tab(1)
+		return true
+	var from := had.get_global_rect()
+	var best: Control = null
+	var least := INF
+	for c: Control in all:
+		var to := c.get_global_rect()
+		var ahead := (to.get_center() - from.get_center()).dot(way)
+		var aside := maxf(0, maxf(to.position.y - from.end.y, from.position.y - to.end.y) if way.x else maxf(to.position.x - from.end.x, from.position.x - to.end.x))
+		if c == had or ahead < 2 or way.x and aside > 0: continue
+		if ahead + aside * 3 < least:
+			least = ahead + aside * 3
+			best = c
+	if best == null and inside and way.x: best = all[clampi(i + int(way.x), 0, all.size() - 1)]
+	if best and best != had: best.grab_focus()
+	return true
+
 func _input(e: InputEvent) -> void:
 	if not visible: return
 	if e is InputEventMouseButton and e.pressed: by_keyboard = false
@@ -400,10 +488,11 @@ func _input(e: InputEvent) -> void:
 	if e.keycode in [KEY_TAB, KEY_BACKTAB] and not e.ctrl_pressed and not e.alt_pressed:
 		tab(-1 if e.shift_pressed or e.keycode == KEY_BACKTAB else 1)
 		get_viewport().set_input_as_handled()
+	elif ARROWS.has(e.keycode) and not (e.shift_pressed or e.ctrl_pressed or e.alt_pressed):
+		if arrow(ARROWS[e.keycode]): get_viewport().set_input_as_handled()
 	elif e.keycode == KEY_ESCAPE and not e.echo:
 		get_viewport().set_input_as_handled()
 		if help.visible: help.close()
-		elif sheets.any(func(l: Sheet) -> bool: return l.visible):
-			for l in sheets: if l.visible: l.leave()
+		elif _modals and _modals[-1].who is Sheet: _modals[-1].who.leave()
 		elif corner.open: corner.volumes(false)
 		else: battle.escape()

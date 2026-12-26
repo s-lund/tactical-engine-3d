@@ -43,6 +43,7 @@ static func armed(s: Dictionary) -> Dictionary: return option(s, s.get("armed_ac
 # ---------------------------------------------------------------- places
 ## height: the height in feet chosen for flying, or null.
 static func tile(s: Dictionary, x: int, y: int, height: Variant = null) -> Dictionary:
+	if s.get("arena") == "room": return {walk = {x = x, y = y}} if has(s.reachable_tiles, x, y) else {}
 	var foes := targets(s)
 	var ready_: Variant = s.get("armed_action_id")
 	var placing: bool = s.deployment_pending
@@ -64,6 +65,7 @@ static func tile(s: Dictionary, x: int, y: int, height: Variant = null) -> Dicti
 		if how.get("group") == "attack": return {inspect = null, action = {type = "attack", unit_id = who, target_id = id, attack_id = ready_}}
 		return {inspect = null, action = {type = "cast", unit_id = who, ability_id = ready_, target_id = id}}
 	var let_go := {action = disarm(s)} if who and ready_ else {}
+	if s.get("arena") == "quiet_cast" and not (ready_ and on and foes.has(on.id)): return let_go if on.is_empty() else {}      # outside a fight only the spell counts
 	if on and who and on.id == who:
 		if ready_ and foes.has(who): return use.call(who)
 		return {inspect = null, first = let_go.get("action"), action = {type = "deselect"}}
@@ -85,7 +87,7 @@ static func tile(s: Dictionary, x: int, y: int, height: Variant = null) -> Dicti
 
 ## The right button: look at somebody, put the weapon or spell away.
 static func right(s: Dictionary, x: int, y: int) -> Dictionary:
-	if s.deployment_pending: return {}
+	if s.deployment_pending or s.get("arena") == "room": return {}
 	var on := unit_on(s, x, y)
 	var let_go := disarm(s) if s.get("armed_action_id") and s.get("selected_unit_id") else {}
 	if on and not on.get("concealed", false) and on.controller in ["ai", "player"]:
@@ -94,9 +96,10 @@ static func right(s: Dictionary, x: int, y: int) -> Dictionary:
 	return {action = let_go} if let_go else {inspect = null}
 
 static func portrait(s: Dictionary, id: String) -> Dictionary:
-	if unit(s, id).get("controller") != "player": return {}
+	if unit(s, id).get("controller") != "player" or s.get("arena") == "object_round": return {}
 	var who: Variant = s.get("selected_unit_id")
 	if s.get("armed_action_id") and targets(s).has(id) and who and armed(s).get("group") == "spell": return {inspect = null, action = {type = "cast", unit_id = who, ability_id = s.armed_action_id, target_id = id}}
+	if s.get("arena") == "quiet_cast": return {inspect = null}
 	if s.get("initiative_order") and id != s.get("active_unit_id"): return {inspect = id}
 	return {inspect = null, action = {type = "deselect"} if who == id else {type = "select", unit_id = id}}
 
@@ -134,7 +137,9 @@ static func skill(s: Dictionary, which: String) -> Dictionary: return _cast(s, {
 
 static func fly(s: Dictionary, m: Dictionary) -> Dictionary: return {type = "flight_move", unit_id = s.selected_unit_id, target = {x = m.x, y = m.y, height_feet = m.height_feet}}
 
-static func weapons(s: Dictionary, set_: int) -> Dictionary: return {type = "world", action_id = "gear:switch:%s:%d" % [s.selected_unit_id, set_]} if s.get("selected_unit_id") else {}
+static func weapons(s: Dictionary, set_: int) -> Dictionary:
+	if s.get("selected_unit_id") and s.has("campaign"): return {type = "intent", intent = {type = "switch_weapons", hero = s.selected_unit_id, preset = set_}}
+	return {type = "world", action_id = "gear:switch:%s:%d" % [s.selected_unit_id, set_]} if s.get("selected_unit_id") else {}
 
 static func decide(d: Dictionary, option_: Dictionary, shares: Dictionary) -> Dictionary: return {type = "decide", decision_id = d.id, option_id = option_.id, allocations = shares}
 

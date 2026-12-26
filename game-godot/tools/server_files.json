@@ -739,7 +739,6 @@
   "open adventure/text_assets.py"
  ],
  "engine-backend/adventure/world_spells_l4_l6": [
-  "list adventure/world.py",
   "list adventure/world_spells_l4_l6/__init__.py",
   "list campaign_manual_saves.py"
  ],
@@ -1093,10 +1092,7 @@
  "rules/SRD_CC_v5.2.pdf": [
   "open srd/spell_matrix/extract.py"
  ],
- "scripts": [
-  "list adventure/source_intake.py"
- ],
- "tmp/bm22-preview-sq8yvcbz/campaign_arcs.sqlite3": [
+ "tmp/bm22-preview-pvjakfj1/campaign_arcs.sqlite3": [
   "look adventure/campaign_regions.py",
   "look adventure/campaign_store.py"
  ]

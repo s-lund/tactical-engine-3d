@@ -1,0 +1,219 @@
+// Does Godot show, offer and send the same in the Blackmarsh campaign as the browser version, at every step of the way?
+//   node game-godot/tests/same_campaign.mjs <Godot program> [seconds] [files with the steps of games that were played, from --record, with commas] [file to keep the states in]
+// Starts ten players, each with a rules server of its own (folders for saves: temporary): a new party goes the way of the first commission, one goes by chance, one loses the fights, one takes them up, a party of level 5 goes to the undercastle and to the room map of the herbarium, and four go through the regions that Godot can play: each part once along its errands and once by chance.
+// WAYS=6,7 plays only those.
+// The browser's own components (tests/browser_campaign.mjs) and the real controls of the Godot version (tests/same_campaign.gd) get every state that comes up, and all of it is compared: buttons, whether they are locked, what is asked before, what they send, lists, pictures, tiles, what is said; and the lists of saves in every shape they can have.
+import { execFileSync, fork, spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { ask_server, look, saves } from "./browser_campaign.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url)), game = resolve(here, ".."), project = resolve(game, ".."), godot = process.argv[2], limit = Number(process.argv[3] ?? 45) * 1000;
+const temp = mkdtempSync(join(tmpdir(), "godot-campaign-")), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const backend = process.env.BACKEND ?? join(project, "engine-backend"), python = [join(project, "engine-backend/.venv/Scripts/python.exe"), join(project, "engine-backend/.venv/bin/python")].find(existsSync), servers = [];
+async function serve(i, level) {
+  const tell = join(temp, `tell${i}.json`), data = join(temp, `data${i}`);
+  if (level) execFileSync(python, [join(here, "campaign_party.py"), data, String(level), "sorcerer", backend]);
+  servers.push(spawn(python, [join(game, "server/serve.py"), "--backend", backend, "--data", data, "--tell", tell, "--parent", String(process.pid), "--log", join(temp, `log${i}.txt`)], { stdio: "ignore" }));
+  for (let n = 0; n < 900 && !existsSync(tell); n++) await sleep(100);
+  await sleep(100);
+  return `http://127.0.0.1:${JSON.parse(readFileSync(tell, "utf8")).port}`;
+}
+
+const READY = JSON.parse(readFileSync(join(game, "scripts/region.gd"), "utf8").match(/^const READY[^=]*= (\[.*?\])/m)[1]), land = (c) => (READY.includes(c.regional_arcs?.active_arc) ? c.regional_arcs[c.regional_arcs.active_arc] : null);
+const cases = [], seen = new Set(), ends = [], faults = [], refused = [];
+const same = (c, of) => JSON.stringify([{ ...c.view, revision: 0 }, c.services, c.equipment, c.party.map((p) => [p.record.xp, p.unit.hp, p.unit.conditions]), c.spell_choices?.length, c.combat && [c.combat.round_number, c.combat.active_unit_id, !!c.combat.pending_decision], c.quiet_movement && [c.quiet_movement.hero, c.quiet_movement.pending], c.quiet_cast?.round_revision, c.object_round?.round_revision, land(c), c.regional_arcs?.active_combat, of.hero, !!of.view, of.action]);
+function note(from, campaign, of = {}) {
+  if (campaign.regional_arcs?.active_arc && campaign.regional_arcs.active_arc !== "none" && !land(campaign)) return null;      // a region that Godot cannot play yet
+  const arena = campaign.quiet_cast?.game ?? campaign.object_round?.game ?? campaign.combat;
+  if (arena?.playback || arena?.move_playback) return null;
+  const key = same(campaign, of);
+  if (seen.has(key)) return null;
+  seen.add(key);
+  const want = look({ campaign, room: of });
+  cases.push({ from, campaign, room: of, want });
+  return want;
+}
+
+const rows = [], manual = [];
+/** goals: ids of actions, people and exits; "?" before one: only if it is offered.  chance: how often something else is tried.  fights: "lose" or "win". */
+async function play(base, i, { name, level, goals = [], chance: aside = 0.2, fights = "lose", rooms = false, region = null, part = null }) {
+  let seed = 7919 * (i + 3), inc = "", rev = "0", v = null, at = 0, steps = 0, nights = 0;
+  const session = randomUUID(), chance = () => (seed = (seed * 48271) % 2147483647) / 2147483647, one = (l) => l[Math.floor(chance() * l.length)], start = Date.now(), left = () => Date.now() - start < limit;
+  const head = () => ({ "X-Game-Session": session, "Content-Type": "application/json", "X-Request-Id": randomUUID(), "X-Game-Incarnation": inc, "If-Match": rev });
+  const heard = (r) => { inc = r.headers.get("X-Game-Incarnation") ?? inc; rev = r.headers.get("X-State-Revision") ?? rev; };
+  const get = async (path) => { const r = await ask_server(base + path, { headers: { "X-Game-Session": session }, signal: AbortSignal.timeout(120000) }); heard(r); return r.ok ? r.json() : null; };
+  let why = null;
+  const ask = async (path, body, method = "POST") => { const r = await ask_server(base + path, { method, headers: head(), body: JSON.stringify(body ?? {}), signal: AbortSignal.timeout(120000) }), j = await r.json(); heard(r); if (!r.ok) { why = j.detail; return null; } if (j.view && j.maps) v = j; return j; };
+  const intend = async (intent, id = intent.type) => { const r = await ask(`/campaigns/${v.id}/intent`, { revision: v.revision, intent }); if (!r) refused.push(`${id}: ${typeof why === "string" ? why : "invalid"}`); return r; };
+  const fight = (action, pb, epoch) => ask(`/campaigns/${v.id}/combat`, { revision: v.revision, action, ...(pb && { playback_id: pb.id, playback_epoch: epoch }) });
+  await get("/game/state");
+  if (level) await ask(`/campaigns/${(await get("/campaigns"))[0].id}/resume`, {});
+  else {
+    const ids = [];
+    for (const [n, class_id, species_id, background_id] of [["Ada", "fighter", "dwarf", "soldier"], ["Dawn", "cleric", "human", "acolyte"], ["Ember", "sorcerer", "human", "sage"], ["Shade", "rogue", "human", "criminal"]]) { const h = await ask("/characters", { name: n, class_id, species_id, background_id }); if (h) ids.push(h.id); else faults.push(`${name}: no ${class_id}: ${JSON.stringify(why)}`); }
+    const party = await ask("/parties", { name: "The Wayfarers", character_ids: ids });
+    await ask("/campaigns", { party_id: party.id, party_revision: party.revision, scenario_id: "blackmarsh_opening" });
+  }
+  if (!v) { faults.push(`${name}: the campaign does not begin: ${JSON.stringify(why)}`); return; }
+  const tried = {}, spent = {};
+  const may_go = (i) => i.type !== "regional_arc" || i.arc !== "hub" || !/^enter_/.test(i.method) || region && i.method === `enter_${region}` && i.params?.slice === part;      // into its own region, and not into the other part of it
+  const fought = async () => {
+    const shown = new Set();
+    while (v.combat && left()) {
+      const g = v.combat, pb = g.playback ?? (g.move_playback && { ...g.move_playback, kind: "move" });
+      if (pb) { if (!await fight({ type: `settle_${pb.kind}` }, pb, g.playback_epoch)) return false; continue; }
+      const k = `${g.deployment_pending} ${g.round_number} ${g.active_unit_id} ${!!g.pending_decision}`;
+      if (!shown.has(k) && (shown.size < 8 || v.view.accept_defeat)) { shown.add(k); note(`${name}, fight`, v); }
+      if (v.view.accept_defeat) return intend({ type: "accept_defeat", confirmed: true });
+      if (g.deployment_pending) { await fight({ type: "confirm_deployment" }); continue; }
+      if (g.initiative_ties?.length) { await fight({ type: "initiative_order", unit_ids: g.initiative_ties[0] }); continue; }
+      const d = g.pending_decision;
+      if (d) { await fight({ type: "decide", decision_id: d.id, option_id: d.options.at(-1).id, ...(d.allocations && { allocations: Object.fromEntries(d.allocations.map((a) => [a.unit_id, a.recommended])) }) }); continue; }
+      if (v.regional_arcs?.active_combat?.can_withdraw && shown.size > 3 && chance() < 0.12) return intend({ type: "regional_arc", arc: v.regional_arcs.active_combat.arc, method: "retreat_active_combat", params: {} });
+      const me = g.units.find((u) => u.id === g.active_unit_id && u.controller === "player" && u.hp > 0);
+      if (!me || fights === "lose") { if (!await fight({ type: "end_turn" })) return false; continue; }
+      if (g.selected_unit_id !== me.id) { await fight({ type: "select", unit_id: me.id }); continue; }
+      const t = `${g.round_number} ${me.id}`, apart = (p, f) => Math.max(Math.abs(p.x - f.position.x), Math.abs(p.y - f.position.y));
+      if ((spent[t] = (spent[t] ?? 0) + 1) > 6) { await fight({ type: "end_turn" }); continue; }
+      const help = v.services.find((x) => x.enabled && !spent[x.id + t]);      // a service in the middle of a fight
+      if (help && chance() < 0.3) { spent[help.id + t] = 1; await intend(help.intent, help.id); continue; }
+      const foes = g.units.filter((u) => u.controller === "ai" && u.hp > 0 && !u.concealed), hits = g.combat_actions?.some((a) => a.group === "attack" && a.enabled), foe = hits && (g.attackable_unit_ids ?? []).find((x) => foes.some((f) => f.id === x.unit_id));
+      if (foe && await fight({ type: "attack", unit_id: me.id, target_id: foe.unit_id })) continue;
+      const far = (p) => Math.min(99, ...foes.map((f) => apart(p, f))), step = [...(g.reachable_tiles ?? [])].sort((a, b) => far(a) - far(b))[0];
+      if (hits && foes.length && step && far(step) < far(me.position) && await fight({ type: "move", unit_id: me.id, target: { x: step.x, y: step.y } })) continue;
+      await fight({ type: "end_turn" });
+    }
+    return true;
+  };
+  const walked = async () => {      // the room map: another hero, and a way as far as its first step (the server needs long for each)
+    for (const hero of [v.party[0].unit.id, v.party[3].unit.id]) {
+      note(`${name}, loading`, v, { hero, action: null });
+      const view = await get(`/campaigns/${v.id}/quiet-movement?hero=${hero}`);
+      if (!view) { faults.push(`${name}: no room map`); return; }
+      note(`${name}, room`, v, { hero, action: null, view });
+      const near = view.destinations.filter((d) => d.cost_squares <= 2 && d.duration_rounds === 1)[0];
+      if (!near || hero === v.party[0].unit.id) continue;
+      await intend({ type: "quiet_move_begin", hero, target: near.target });
+      for (let n = 0; v.quiet_movement?.pending && n < 2; n++) {
+        note(`${name}, walking`, v, { hero, action: null });
+        const m = v.quiet_movement, pb = m.game.playback ?? m.game.move_playback;
+        if (!await intend({ type: "quiet_move_continue", transaction_id: m.pending.transaction_id, movement_revision: m.pending.movement_revision, action: pb ? { type: pb.kind === "combat" ? "settle_combat" : "settle_move" } : { type: "decide", decision_id: m.game.pending_decision.id, option_id: m.game.pending_decision.options[0].id }, ...(pb && { playback_id: pb.id }), playback_epoch: m.game.playback_epoch })) return;
+      }
+    }
+  };
+  const casts = async () => {
+    const x = v.services.find((s) => s.intent.type === "quiet_cast_begin" && s.enabled);
+    if (!x) return;
+    await intend(x.intent, x.id);
+    if (!v.quiet_cast) return;
+    note(`${name}, casting`, v);
+    await intend({ type: "quiet_cast_cancel", transaction_id: v.quiet_cast.transaction_id, round_revision: v.quiet_cast.round_revision });
+  };
+  while (left()) {
+    if (v.combat) { if (!await fought()) { faults.push(`${name}: the fight does not go on: ${JSON.stringify(why)}`); break; } continue; }
+    const w = v.view, want = note(name, v);
+    steps++;
+    if (w.mode === "defeated") { if (!v.can_recover || !await intend({ type: "recover" })) break; continue; }
+    if (v.spell_choices[0]) { const c = v.spell_choices[0]; if (!await intend({ type: "spell_choices", action: { type: "spell_choices", unit_id: c.unit_id, revision: c.revision, selection: c.recommended } })) break; continue; }
+    if (w.document && chance() < 0.8) { await intend({ type: "close_document" }); continue; }
+    if (w.pending_check) { await intend(chance() < 0.2 ? { type: "cancel" } : { type: "decide_check", decision: w.pending_check.id, option: one(w.pending_check.options) }); continue; }
+    if (rooms && v.room_map_available && !tried.room) { tried.room = 1; await casts(); await walked(); break; }
+    const offers = [...w.speakers.map((a) => [a, { type: "talk", actor: a }]), ...w.actions.filter((a) => !a.room_map).map((a) => [a.id, { type: "execute", action: a.id, ...(a.confirmation && { confirmed: true }), ...(a.hero_required && { hero: one(v.eligible_heroes)?.id }) }]), ...w.exits.map((e) => [e.id, { type: "travel", route: e.id, ...(e.confirmation && { confirmed: true }) }])], by = new Map(offers), far = land(v), arc = (a) => [a.id, { type: "regional_arc", arc: a.arc, method: a.method, params: a.params }];
+    if (far) { by.clear(); for (const a of [...far.actions, ...far.local_exits, ...far.travel_legs]) if (a.enabled) by.set(...arc(a)); by.set("home", { type: "regional_arc", arc: "hub", method: "return_to_castle", params: {} }); }
+    else for (const a of v.regional_arcs?.available_arcs ?? []) if (a.launch_intent) by.set(a.id, a.launch_intent);
+    const goal = goals[at]?.replace(/^\?/, "");
+    if (goal && (region && at === 0 || chance() >= aside)) {
+      const to = by.get(goal) ?? by.get(w.exits.find((e) => e.destination === goal)?.id);
+      if (to || goals[at][0] === "?" || w.location === goal) { at++; if (to && !await intend(to, goal)) continue; continue; }
+    }
+    // something the browser version offers, whatever was tried least of all
+    const all = want ?? look({ campaign: v, room: {} }), many = [...all.buttons, ...Object.values(all.panels).flatMap((p) => p.buttons ?? Object.values(p.heroes).flatMap((h) => [...h.buttons, ...h.lists.flatMap((l) => l.options.map((o) => ({ off: l.off, sends: o.value === l.now ? [] : o.sends })))]))].filter((b) => !b.off && b.sends?.[0]?.type && may_go(b.sends[0]) && !(b.sends[0].type === "rest" && b.sends[0].kind === "long" && nights > 2) && !/abandon|attack/.test(b.sends[0].action ?? "")), kind = (b) => [b.sends[0].type, b.sends[0].action ?? b.sends[0].operation ?? b.sends[0].ability ?? b.sends[0].route ?? "", b.sends[0].method ? b.sends[0].method + JSON.stringify(b.sends[0].params ?? {}) : ""].join(" ").trim();
+    const away = goal ? many.filter((b) => b.sends[0].type !== "travel") : many, from = away.length ? away : many;
+    if (!from.length) { faults.push(`${name}: nothing to do at ${w.location}`); break; }
+    const least = Math.min(...from.map((b) => tried[kind(b)] ?? 0)), next = one(from.filter((b) => (tried[kind(b)] ?? 0) <= least));
+    tried[kind(next)] = (tried[kind(next)] ?? 0) + 1;
+    if (next.sends[0].kind === "long") nights++;
+    await intend(next.sends[0], kind(next));
+  }
+  if (rooms && !tried.room && v.room_map_available) { await casts(); await walked(); }
+  ends.push(`${name}: as far as ${v.view.location} in ${steps} steps, goal ${at} of ${goals.length}`);
+  await ask(`/campaigns/${v.id}/saves`, { name: `Before ${name}`, revision: v.revision });
+  rows.push(...(await get("/campaigns")) ?? []);
+  manual.push(...(await get("/campaign-saves")) ?? []);
+}
+
+const talk = ["loc.bm.temple", "?actor.bm.mara", "action.bm.accept_survey", "action.bm.accept_supplies", "?action.bm.history", "action.bm.leave_temple", "loc.bm.harbor", "loc.bm.inn", "?actor.bm.oren", "action.bm.read_note", "?action.bm.leave_inn", "loc.bm.harbor", "loc.bm.landing"];
+const straight = ["loc.bm.temple", "?actor.bm.mara", "action.bm.accept_survey", "action.bm.leave_temple", "loc.bm.harbor", "loc.bm.landing", "action.bm.attack_scavengers"];
+const ways = [{ name: "the first commission", goals: [...talk, "?actor.bm.tavin", "action.bm.agree_scavengers", "loc.bm.tower", "loc.bm.beacon"], chance: 0.25 }, { name: "by chance", chance: 1 }, { name: "a lost fight", goals: [...straight, "?action.bm.attack_scavengers"], chance: 0 },
+  { name: "a fight", goals: straight, chance: 0, fights: "win" }, { name: "level 5, town", level: 5, goals: ["loc.bmu.dax", "?actor.bmu.wenna"], chance: 0.8 }, { name: "level 5, herbarium", level: 5, goals: ["loc.bmu.gate", "?actor.bmu.ilvaren", "action.bmb.survey.accept", "?action.bmu.leave_gate", "loc.bmb.apron", "loc.bmb.fork", "loc.bmb.herbarium"], chance: 0.05, rooms: true },
+  ...regions()];
+/** The errands of a region, each fight settled the short way. */
+function regions() {
+  const enter = (id) => [`blackmarsh_borders_${id}`], b1 = (...l) => l.map((x) => (/^(leg|local):|^home$/.test(x) ? "?" + x : "?b1:" + x)), b2 = (...l) => l.map((x) => (/^(leg|local):|^home$/.test(x) ? "?" + x : "?b2:" + x));
+  const isle = ["leg:leg.bm.0913_to_0912:fwd", "accept_signal", "local:loc.bmb1.signal_tower", "light_signal", "deter_shore", "local:loc.bmb1.fishing_dock", "settle_signal", "leg:leg.bm.0913_to_0912:rev"], keep = ["leg:leg.bm.0913_to_1113:fwd", "hear_r10", "muster", "local:loc.bmb1.inuacus_hall", "question_causari", "report_slant", "local:loc.bmb1.inuacus_gate", "leg:leg.bm.0913_to_1113:rev"];
+  const caravan = ["leg:leg.bm.0913_to_0407:fwd", "local:loc.bmb1.blackoak_hall", "accept_caravan", "local:loc.bmb1.blackoak_gate", "home"], hollow = ["leg:leg.bm.0407_to_0702:fwd", "local:loc.bmb1.caravan_wagons", "quick_troll_wagons", "ledger", "strongbox", "local:loc.bmb1.caravan_hollow", "quick_prowlers", "drive_carrion", "local:loc.bmb1.caravan_wagons", "local:loc.bmb1.caravan_ridge", "leg:leg.bm.0407_to_0702:rev", "local:loc.bmb1.blackoak_hall", "settle_caravan"];
+  const march = ["leg:leg.bm.0913_to_0407:fwd", "local:loc.bmb1.blackoak_hall", "accept_sigrun", "local:loc.bmb1.blackoak_gate", "leg:leg.bm.0407_to_0107:fwd", "quick_s1", "local:loc.bmb2.march_baggage", "sabotage_s2", "local:loc.bmb2.march_command", "parley_s3", "local:loc.bmb2.march_baggage", "local:loc.bmb2.march_ridge", "leg:leg.bm.0407_to_0107:rev", "local:loc.bmb1.blackoak_hall", "settle_sigrun", "local:loc.bmb1.blackoak_gate"];
+  const ruin = ["leg:leg.bm.0407_to_0309:fwd", "plaque", "local:loc.bmb2.keep_alembic_wing", "quick_jellies", "local:loc.bmb2.keep_great_hall", "quick_pudding", "local:loc.bmb2.keep_alembic_wing", "local:loc.bmb2.keep_portico", "leg:leg.bm.0407_to_0309:rev"], court = ["leg:leg.bm.0913_to_0407:rev", "leg:leg.bm.0913_to_1316:fwd", "local:loc.bmb2.jorvik_market", "inspect_market", "envoy", "local:loc.bmb2.jorvik_manor", "accord", "combat_maracan"];
+  const all = { "errands of Borders, part 1": ["slice1", 6, [...b1(...isle, ...keep, ...caravan), ...enter("slice1"), ...b1(...hollow)]], "errands of Borders, part 2": ["slice2", 7, [...b2(...march), "?home", ...enter("slice2"), ...b2(...ruin, ...court)]], "Borders by chance, part 1": ["slice1", 6, []], "Borders by chance, part 2": ["slice2", 7, []] };
+  return Object.entries(all).map(([name, [part, level, goals]]) => ({ name, level, region: "borders", part, goals: [...enter(part), ...goals], chance: goals.length ? 0.1 : 0.9, fights: "win" }));
+}
+const alone = process.argv.indexOf("--way");
+if (alone > 0) {      // one player in a process of its own
+  const way = ways[process.argv[alone + 1]];
+  await play(await serve(0, way.level), Number(process.argv[alone + 1]), way);
+  for (const s of servers) s.kill();
+  writeFileSync(process.argv[alone + 2], JSON.stringify({ cases, ends, faults, refused, rows, manual }));
+  await sleep(400);
+  rmSync(temp, { recursive: true, force: true, maxRetries: 8 });
+  process.exit(0);
+}
+const start = Date.now();
+const only = process.env.WAYS?.split(",").map(Number);
+await Promise.all(ways.map((way, i) => new Promise((done) => {
+  if (only && !only.includes(i)) return done();
+  const file = join(temp, `way${i}.json`);
+  let said = "";
+  const f = fork(fileURLToPath(import.meta.url), [godot, String(limit / 1000), "--way", String(i), file], { silent: true });
+  for (const s of [f.stdout, f.stderr]) s.on("data", (d) => (said += d));
+  f.on("close", () => {
+    if (!existsSync(file)) faults.push(`${way.name}: broke off: ${said.slice(-600)}`);
+    else { const r = JSON.parse(readFileSync(file, "utf8")); for (const [to, from] of [[ends, r.ends], [faults, r.faults], [refused, r.refused], [rows, r.rows], [manual, r.manual], [cases, r.cases]]) for (const x of from) to.push(x); console.log(`${((Date.now() - start) / 1000).toFixed(0)} s: ${r.ends.join(", ")}, ${r.cases.length} states`); }
+    done();
+  });
+})));
+const walked = cases.length;
+for (const file of (process.argv[4] ?? "-").split(",")) if (file && file !== "-") for (const l of readFileSync(file, "utf8").split("\n")) if (l) { let c; try { c = JSON.parse(l); } catch { continue; } note("a game that was played", c.campaign, c.room ?? {}); }
+// the lists of saves: as the server gave them, and in every shape they can have
+const live = { kind: "live_checkpoint", available: true, revision: 7, checkpoint_id: "check-1", reason: null }, before = { kind: "precombat", available: true, revision: 7, checkpoint_id: null, reason: null };
+const shapes = rows.length ? [[], [live], [before], [live, before], [{ ...live, available: false, reason: "The server has changed since this fight was saved." }, before], [{ ...live, available: false, reason: null }], [{ ...before, available: false, reason: "No checkpoint." }]].flatMap((o, i) => [true, false].map((on) => ({ ...rows[0], id: `row-${i}-${on}`, interrupted_combat: o.length > 0, recovery_options: o, live_combat_autosave: on }))).concat([{ ...rows[0], id: "row-x", party_name: "", unavailable_reason: "This expedition needs a newer version." }]) : [];
+if (!rows.length || !manual.length) faults.push("no expedition and no save was listed");
+const lists = [...rows, ...shapes], names = [...manual, ...(manual[0] ? [{ ...manual[0], id: "save-x", name: "An old one", unavailable_reason: "This save was made by another version." }, ...["combat", "defeated"].map((mode) => ({ ...manual[0], id: "save-" + mode, mode }))] : [])];
+for (const more of [{}, { busy: true, pendingId: lists[0]?.id }, { problem: { id: lists[0]?.id, message: "Could not resume expedition." } }, { active: lists[0]?.id }]) { const c = { rows: lists, manual: names, busy: false, pendingId: null, problem: null, active: null, ...more }; cases.push({ from: `saves ${Object.keys(more)}`, ...c, want: saves(c) }); }
+console.log(`${cases.length} states${walked < cases.length - 4 ? `, ${cases.length - 4 - walked} of them from games that were played` : ""}, ${((Date.now() - start) / 1000).toFixed(0)} s${refused.length ? `; refused by the server: ${[...new Set(refused)].slice(0, 12).join(", ")}` : ""}${faults.length ? "\nFAULT " + faults.join("\nFAULT ") : ""}`);
+if (process.argv[5]) writeFileSync(process.argv[5], JSON.stringify(cases));      // to look at single ones: Godot --headless --path game-godot res://tests/same_campaign.tscn -- --cases <file>
+const at_once = 12, sums = {};
+let bad = 0;
+await Promise.all([...Array(at_once).keys()].map((i) => new Promise((done) => {
+  const file = join(temp, `cases${i}.json`);
+  writeFileSync(file, JSON.stringify(cases.filter((_, n) => n % at_once === i)));
+  const r = spawn(godot, ["--headless", "--path", game, "res://tests/same_campaign.tscn", "--", "--cases", file]);
+  let out = "";
+  for (const s of [r.stdout, r.stderr]) s.on("data", (d) => { out += d; if (/Failed to load script/.test(out)) r.kill(); });
+  r.on("close", (code) => {
+    const sum = out.match(/^SUM (.*)$/m);
+    if (code || !sum) bad++;
+    for (const [k, v] of Object.entries(sum ? JSON.parse(sum[1]) : {})) sums[k] = (sums[k] ?? 0) + v;
+    const lines = out.split("\n").filter((l) => /FAULT|ERROR|^      |at: /.test(l) && !/leaked|cleanup|_free_rids|still in use|core.io.resource/.test(l)).slice(0, 40).join("\n");
+    if (lines) console.log(lines);
+    if (!sum) console.log(`FAULT part ${i} broke off with ${code}:\n${out.split("\n").slice(-12).join("\n")}`);
+    done();
+  });
+})));
+console.log(`compared: ${Object.entries(sums).map(([k, v]) => `${k} ${v}`).join(", ")}${bad ? "; NOT THE SAME" : "; all the same"}`);
+await sleep(400);
+rmSync(temp, { recursive: true, force: true, maxRetries: 8 });
+process.exit(bad || faults.length ? 1 : 0);

@@ -113,14 +113,25 @@
   - [x] Step 6, part B: Hollowbeck with its four endings, with mouse and with keyboard alone; new
     levels and choosing spells, compared with the browser's own components for all 12 classes; a
     party goes from one adventure to the other, in both orders, with everything it has.
-  - [ ] Steps 7–10: campaign, equipment in 3D, last gaps, installer.
+  - [x] Step 7, part A: the districts of the Blackmarsh campaign from the harbor to the end of the
+    lower works, trade, temple supplies, rest, healing, utility spells, the room map, rounds against
+    objects, fights with services, and saves (automatic, with a name, in the middle of a fight), with
+    mouse and with keyboard alone; compared with the browser's own components.
+  - [x] Step 7, part B: the region Borders with both parts and all ten fights, leaving for the castle
+    and coming back, saving in the middle of it and of a fight, with mouse and with keyboard alone;
+    the common pieces of all regions; compared with the browser's own components.
+  - [ ] Step 7, parts C–H: the other six regions, one after the other (Legacy, Ostrobard, Raven, Vasan,
+    Smoking Bay, Dragon Mountain).
+  - [ ] Steps 8–10: equipment in 3D, last gaps, installer.
   [State and tests](game-godot/PROGRESS.md) · [Gaps](game-godot/PARITY.md) ·
   Findings: [fight](learnings/2026-12-25-godot-battle.md),
   [battle map](learnings/2026-12-25-godot-battle-map.md),
   [controls](learnings/2026-12-25-godot-controls.md),
   [menus](learnings/2026-12-25-godot-menus.md),
   [heroes](learnings/2026-12-25-godot-heroes.md),
-  [story](learnings/2026-12-25-godot-story.md).
+  [story](learnings/2026-12-25-godot-story.md),
+  [campaign](learnings/2026-12-26-godot-campaign.md),
+  [regions](learnings/2026-12-26-godot-regions.md).
 
 - [x] **MS-3 · TKT-132 · Integrated milestone check (24 December 2026)** — Every
   spell of levels 0–6 and every feat below level 19 was compared with the rules PDF,

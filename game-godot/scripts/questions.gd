@@ -75,6 +75,7 @@ func _ask(s: Dictionary, d: Dictionary) -> void:
 	var line := Ui.row(12, true)
 	line.custom_minimum_size.x = WIDE - 70
 	line.add_child(_title(d.label))
+	if s.get("arena", "") in ["combat", "quiet_cast"]: head.add_child(_out())
 	if "reaction" in d.detail.to_lower(): line.add_child(Ui.chip("▲ Reaction Interrupt", ["#657982", "#1B2226", "#A9C2CC"]))
 	elif "initiative swap" in low or low.begins_with("alert:"): line.add_child(Ui.chip("Initiative", ["#8D6B33", "#2D2212", "#E8C57B"]))
 	names.add_child(line)
@@ -120,6 +121,12 @@ func _ask(s: Dictionary, d: Dictionary) -> void:
 	many.minimum_size_changed.connect(func() -> void: scroll.custom_minimum_size.y = minf(many.get_combined_minimum_size().y + 8, 330))
 	many.sort_children.connect(func() -> void: scroll.custom_minimum_size.y = minf(many.get_combined_minimum_size().y + 8, 330))
 	_count(d)
+
+## In the campaign one can go to the menu while a question is open; it waits.
+func _out() -> Button:
+	var b := waits(Ui.button("Menu", "AskMenu", func() -> void: hud.menu.emit(), "small"))
+	b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	return b
 
 ## How much of a pool somebody gets: buttons, or typed.
 func _share(d: Dictionary, a: Dictionary, of: String) -> Control:

@@ -16,7 +16,7 @@ let seed = Number(process.argv[3] ?? 1);
 const chance = () => { seed = (seed * 48271 + 11) % 2147483647; return seed / 2147483647; }, one = (list) => list[Math.floor(chance() * list.length)];
 const temp = mkdtempSync(join(tmpdir(), "godot-levels-")), data = join(temp, "data"), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), tell = join(temp, "tell.json");
 const python = [join(project, "engine-backend/.venv/Scripts/python.exe"), join(project, "engine-backend/.venv/bin/python")].find(existsSync);
-const server = spawn(python, [join(game, "server/serve.py"), "--backend", join(project, "engine-backend"), "--data", data, "--tell", tell, "--parent", String(process.pid), "--log", join(temp, "log.txt")], { stdio: "ignore" });
+const server = spawn(python, [join(game, "server/serve.py"), "--backend", process.env.BACKEND ?? join(project, "engine-backend"), "--data", data, "--tell", tell, "--parent", String(process.pid), "--log", join(temp, "log.txt")], { stdio: "ignore" });
 for (let n = 0; n < 600 && !existsSync(tell); n++) await sleep(100);
 await sleep(100);
 const url = `http://127.0.0.1:${JSON.parse(readFileSync(tell, "utf8")).port}`;

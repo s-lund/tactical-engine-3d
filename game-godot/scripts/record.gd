@@ -71,6 +71,9 @@ func _lay() -> void:
 	reset_size.call_deferred()
 
 func show_state(s: Dictionary) -> void:
+	if s.get("arena") in ["", "room"]:      # a place of the campaign, or its room map
+		visible = false
+		return
 	visible = not s.deployment_pending and not Clicks.list(s, "initiative_ties")
 	var told: bool = s.get("world") is Dictionary
 	text.custom_minimum_size.x = hud.story.wide - 20 if told else 390.0

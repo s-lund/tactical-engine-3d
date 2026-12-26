@@ -2,7 +2,7 @@
 
 Every component of `map-visualizer/components` and every function of `map-visualizer/lib/api.ts`.
 **done**: does the same · **partly**: what is missing is named · **open**: not begun · **not needed**.
-"Step" is the step of `prompts/1-game-to-godot.md` that brings the rest. As of step 6, part A (25 December 2026).
+"Step" is the step of `prompts/1-game-to-godot.md` that brings the rest. As of step 7, part B (26 December 2026).
 
 ## Components
 
@@ -35,7 +35,7 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `PersistentAreas`, `NativeWebObject`, `AuthoredObject` | `scripts/areas.gd`, `scripts/thing.gd` | done | spells for which the browser version has no picture of their own (it draws vines for them) get a quiet glow in their colour |
 | `WeatherRain`, `AmbientParticles`, `AmbientMist` | `scripts/weather.gd` | done | rain, as in the browser version, only when it is asked for: `--time rain` |
 | `HitPointMaximumLoss` | `scripts/vitals.gd` (`loss`) | done | |
-| `BattleHUD` | `scripts/hud.gd`, `dock.gd`, `corner.gd` | partly | the fight is complete, in an adventure too; what belongs to a campaign comes with step 7 |
+| `BattleHUD` | `scripts/hud.gd`, `dock.gd`, `corner.gd` | done | in an adventure and in the campaign too; "Light & supplies" and "Finish cast"/"Finish action round" are `scripts/camp.gd` (`Supplies`) and `scripts/hud.gd` (`_show_round`) |
 | `CombatActionBrowser` | `scripts/dock.gd` (`Drawer`), `card.gd` | done | |
 | `CombatDecision` | `scripts/questions.gd` | done | |
 | `CombatWeaponSets` | `scripts/dock.gd` (`_weapons`) | done | |
@@ -48,10 +48,10 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `AudioControls` | `scripts/corner.gd`, `scripts/settings.gd`, `scripts/sounds.gd` | done | |
 | `SceneReadiness` | `scripts/autoplay.gd` | not needed | evidence for tests in the browser; the scripted player does this here |
 | `StartupCredits`, `MainMenu`, `FrameShell` | `scripts/menus.gd` | done | "Quit" is new |
-| `ScenarioSelect` | `scripts/menus.gd` | partly | the sandbox and both adventures start; the campaign is listed and starts with step 7 |
+| `ScenarioSelect` | `scripts/menus.gd` | done | |
 | `PartySelect` | `scripts/menus.gd` | done | |
 | `SavedParties` | `scripts/menus.gd` | done | the next adventure is chosen with buttons instead of a list to unfold |
-| `LoadGame` | `scripts/menus.gd` | partly | loading, importing old saves, older saves as a copy of the party; saves of the campaign come with step 7 |
+| `LoadGame` | `scripts/menus.gd` | done | |
 | `CharacterCreator`, `ScoreAllocation`, `SpellPicker` | `scripts/creator.gd`, `hero_draft.gd` | done | the step "Appearance" (`look_page.gd`) with body and head of the hero's own does not exist in the browser version; it shows such a hero with the portrait |
 | `AppearancePicker` | `scripts/creator.gd` (`_confirm`) | done | choice of a portrait; "Request custom art" is left out by the owner's decision |
 | `CharacterSummary`, `CharacterPortrait` | `scripts/hero_sheet.gd`, `entry.gd` | done | |
@@ -60,9 +60,18 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `WorldHUD` | `scripts/story.gd`, `scripts/defeat.gd` | done | for both adventures, also during a fight. The small picture of the place is left out, because the large one is behind it |
 | `SiteMap` | `scripts/site_map.gd` | done | |
 | `EquipmentPanel` | `scripts/gear.gd` | done | a large sheet over the picture instead of a long list in the column |
-| `CampaignSaves`, `CampaignManualSaves` | | open | step 7 |
-| `CampaignHUD`, `DistrictScene`, `QuietRoom` | | open | step 7 |
-| `RegionalArcPanels`, `regions/BordersArcWorkspace`, `regions/LegacyArcWorkspace`, `regions/RavenArcWorkspace`, `regions/SmokingBayArcWorkspace`, `regions/VasanArcWorkspace`, `regions/shared`, `regions/index` | | open | step 7 |
+| `CampaignSaves`, `CampaignManualSaves`, `CampaignSaveGame` | `scripts/menus.gd` | done | automatic, with a name, in the middle of a fight, going on with an interrupted fight or back to the moment before it |
+| `CampaignHUD`, `DistrictScene`, `CampaignSiteMap` | `scripts/district.gd`, `camp.gd`, `place.gd`, `site_map.gd`, `gear.gd` | done | commissions, supplies, spells, trade and regions are sheets over the picture, as the dialogs of the browser version; lists to unfold are rows of buttons |
+| `QuietRoom` | `scripts/walk.gd` | done | the room stays visible while the server works out the next one, with a note; walls the party has not seen yet are not drawn, because the server does not list them |
+| `RegionalArcsLauncher` | `scripts/camp.gd` (`Regions`) | partly | all regions are listed with picture, levels and text; Borders can be entered, the others with their part of step 7 |
+| `RegionalArcPanels`, `regions/shared`, `regions/index`, `lib/regional-launch.ts`, `ArcCombatOverlayBanner` | `scripts/region.gd`, `district.gd`, `corner.gd` (`_region`) | done | once for all regions; the ledger is a row of pages instead of a long list |
+| `regions/BordersArcWorkspace` | `scripts/borders.gd` | done | asks before the way to part 2, which cannot be taken back |
+| `regions/LegacyArcWorkspace` | | open | step 7 C |
+| `regions/OstrobardArcWorkspace` | | open | step 7 D |
+| `regions/RavenArcWorkspace` | | open | step 7 E |
+| `regions/VasanArcWorkspace` | | open | step 7 F |
+| `regions/SmokingBayArcWorkspace` | | open | step 7 G |
+| `regions/DragonMountainArcWorkspace` | | open | step 7 H |
 | `LookTuningPanel`, `SoundTestDrawer` | | not needed | tools for developers |
 
 ## Functions of `lib/api.ts`
@@ -72,13 +81,15 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `initGame` | `begin` | done |
 | `fetchGameState` | `fetch` | done |
 | `sendAction` | `act` | done |
-| `formatApiErrorDetail` | `_why` | done |
+| `formatApiErrorDetail` | `_why`, `_said` | done; bare codes are put into sentences |
 | `queryValuesFromSearch`, `normalizeAdventureId`, `adventureIdFromSearch`, `checkIdFromSearch` | `--start` on the command line | not needed (address line of the browser) |
 | `fetchParties`, `createParty`, `renameParty` | `ask` in `scripts/menus.gd` | done |
 | `startPartyAdventure`, `importPartySave` | `ask` in `scripts/menus.gd` | done |
 | `fetchCharacterOptions`, `fetchSpellOptions`, `previewCharacter`, `fetchAppearances`, `fetchCharacters`, `createCharacter` | `ask` in `scripts/creator.gd`, `menus.gd` | done |
 | `fetchScenarios`, `startGame`, `fetchSaves` | `start`, and `ask` in `scripts/menus.gd` | done |
 | `loadSave`, `writeSave` | `ask` in `scripts/menus.gd`, `scripts/game.gd` | done |
-| `fetchCampaigns`, `fetchActiveCampaign`, `createCampaign`, `resumeCampaign`, `setLiveCombatAutosave`, `sendCampaignIntent`, `sendCampaignCombat`, `fetchQuietMovement`, `fetchCampaignManualSaves`, `saveCampaignGame`, `loadCampaignManualSave` | | open (step 7) |
+| `fetchCampaigns`, `createCampaign`, `resumeCampaign`, `setLiveCombatAutosave`, `fetchCampaignManualSaves`, `saveCampaignGame`, `loadCampaignManualSave` | `ask` in `scripts/menus.gd` | done |
+| `sendCampaignIntent`, `sendCampaignCombat`, `fetchQuietMovement` | `intend`, `act`, `open_room` | done |
+| `fetchActiveCampaign` | | not needed: every window of the Godot version has a session of its own, which ends with it |
 
 The way of talking to the server (`lib/sessionTransport.ts`: headers, one request at a time, repeating, 409) is in `scripts/link.gd`, what a click means (`lib/arena-pointer.ts`, `app/hooks/useArenaInput.ts`) in `scripts/clicks.gd`, the keyboard on the map (`lib/arena-focus.ts`) in `scripts/keys.gd`, the parts of a chance (`lib/targetPreview.ts`) in `scripts/preview.gd`. `tests/same_choices.mjs` compares these and every button with the browser's own code; `tests/same_sounds.mjs` does the same for the sounds of blows, shots and steps.

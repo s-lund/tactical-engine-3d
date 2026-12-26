@@ -70,6 +70,7 @@ func show_state(s: Dictionary, quiet: bool, height: Variant = null) -> void:
 		else: put.call(s.get("ability_tiles"), 1, 1)
 		put.call(s.get("strike_tiles"), 2, 1)
 		put.call(s.get("area_aim_tiles"), 2, 1)
+		put.call(s.get("chosen_tiles"), 0, 2)
 		var ids := {}
 		for a: Dictionary in s.attackable_unit_ids: ids[a.unit_id] = true
 		for u: Dictionary in s.units:

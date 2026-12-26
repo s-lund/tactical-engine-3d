@@ -17,7 +17,7 @@ const python = [join(project, "engine-backend/.venv/Scripts/python.exe"), join(p
 const servers = [];
 async function serve(i) {      // a server for each player, because one does one thing at a time
   const tell = join(temp, `tell${i}.json`);
-  servers.push(spawn(python, [join(game, "tests/serve_cases.py"), "--backend", join(project, "engine-backend"), "--data", join(temp, `data${i}`), "--tell", tell, "--parent", String(process.pid), "--log", join(temp, `log${i}.txt`)], { stdio: "ignore" }));
+  servers.push(spawn(python, [join(game, "tests/serve_cases.py"), "--backend", process.env.BACKEND ?? join(project, "engine-backend"), "--data", join(temp, `data${i}`), "--tell", tell, "--parent", String(process.pid), "--log", join(temp, `log${i}.txt`)], { stdio: "ignore" }));
   for (let n = 0; n < 600 && !existsSync(tell); n++) await sleep(100);
   await sleep(100);
   return `http://127.0.0.1:${JSON.parse(readFileSync(tell, "utf8")).port}`;

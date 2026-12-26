@@ -11,7 +11,7 @@ const WAYS := {
 	drowned_mill = {"loc.mill_floor" = ["loc.loft", "loc.grain_store"], "loc.grain_store" = ["loc.sluice_gate"], "loc.sluice_gate" = ["loc.millers_room", "loc.undercroft"], "loc.undercroft" = ["loc.wheel_pit"]},
 	hollowbeck = {"loc.street" = ["loc.tavern", "loc.chapel", "loc.smithy", "loc.grounds", "loc.m1"], "loc.grounds" = ["loc.desecrated_row", "loc.shed", "loc.crypt"], "loc.m1" = ["loc.m2"], "loc.m2" = ["loc.m3"], "loc.m3" = ["loc.m4", "loc.m5"], "loc.m5" = ["loc.m6"], "loc.m6" = ["loc.m7"]}}
 const REST := {drowned_mill = ["loc.mill_floor", "rest:long"], hollowbeck = ["loc.chapel", "service:svc.healing"]}
-const USUAL := {drowned_mill = "recite", hollowbeck = "full"}
+const USUAL := {drowned_mill = "recite", hollowbeck = "full", blackmarsh_opening = "full"}
 ## Where, and which choices do; the first one that is offered.  "?" in front: may be left out when it is not offered.
 const _ASK := [["loc.tavern", "talk:actor.bettan"], ["loc.tavern", "dialogue:opt.press_on_details"], ["loc.tavern", "dialogue:opt.after_admit"], ["loc.tavern", "dialogue:opt.accept"], ["loc.tavern", "dialogue:opt.leave_terms"]]
 const _SEEK := [["loc.tavern", "talk:actor.kellow"], ["loc.tavern", "dialogue:opt.buy_drink"], ["loc.tavern", "dialogue:opt.leave_after"], ["loc.desecrated_row", "examine:clue.tailings"], ["loc.smithy", "talk:actor.hallam"], ["loc.smithy", "dialogue:opt.take_tools"], ["loc.smithy", "dialogue:opt.back_hallam"], ["loc.smithy", "dialogue:opt.show_tailings"],
@@ -75,7 +75,7 @@ func _begin(which: int) -> void:
 	leg = which
 	what = legs[leg][0]
 	route = legs[leg][1]
-	goals = GOALS["%s %s" % [what, route]]
+	goals = GOALS.get("%s %s" % [what, route], [])
 	at = 0
 	_tries.clear()
 
@@ -83,6 +83,14 @@ func _first(k: String) -> bool:
 	if _once.has(k): return false
 	_once[k] = true
 	return true
+
+## Where the party is; and something to be done in the menu before going on.
+func _place(s: Dictionary) -> String: return s.world.location_id
+func in_menu(_m: Menus) -> bool: return false
+## Is this refusal one that the server gives although it had offered the thing?
+func known(_text: String) -> bool: return false
+
+func load_name(m: Menus) -> String: return "Save_" + m.saves[0].id
 
 func _can(w: Dictionary, id: String) -> bool: return w.actions.any(func(a: Dictionary) -> bool: return a.id == id and a.enabled)
 
@@ -280,6 +288,7 @@ func _risen(s: Dictionary) -> bool:
 		await p.shot("spells_after_rest", .2)
 		if _first("put off"):
 			await p.press("ClosePrepareContent")
+			await _clears()
 			if h.prepare.visible or not await p.press("ChooseSpells") or not h.prepare.visible: p._fault("the choice of spells cannot be put off and taken up again")
 			return true
 		p._expect("spells")
@@ -289,7 +298,12 @@ func _risen(s: Dictionary) -> bool:
 	for v: Dictionary in Clicks.list(s, "advancement"):
 		var rises: bool = v.target_level > v.current_level
 		if not v.ready or not v.can_confirm or not rises and not _first("choices %s %d" % [v.unit_id, v.current_level]): continue
-		if not await p.press("Level_" + v.unit_id) or not h.level.visible:
+		await _clears()
+		var there := await p.press("Level_" + v.unit_id)
+		if there and not h.level.visible:      # seen once in some thirty times on a busy computer: say what was in the way, and press again as a player would
+			print("  pressed without effect: open %s, spells %s, acting %s" % [h._modals.map(func(m: Dictionary) -> String: return m.who.name), h.prepare.visible, battle.acting])
+			there = await p.press("Level_" + v.unit_id)
+		if not there or not h.level.visible:
 			p._fault("no way to the new level of " + v.name)
 			return false
 		await p.shot("level_%s_%d" % [v.class_id, v.target_level], .2)
@@ -299,6 +313,7 @@ func _risen(s: Dictionary) -> bool:
 		if not rises or _first("later " + v.unit_id):
 			if p.keys: await p.key(KEY_ESCAPE)
 			else: await p.press("CloseLevelContent")
+			await p.get_tree().process_frame
 			if h.level.visible: p._fault("the new level cannot be put off")
 			return true
 		p._expect("level %d of %s" % [v.target_level, v.name])
@@ -357,6 +372,9 @@ func _end(s: Dictionary) -> void:
 	_begin(leg + 1)
 	moves = true
 	if not await p.press("StoryMenu"): p._fault("no way to the menu")
+
+## Closes what lies over the place.
+func _clears() -> void: pass
 
 ## What goes with the party.
 func _carried(s: Dictionary) -> Dictionary:

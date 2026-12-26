@@ -212,6 +212,7 @@ func _look(from: Node) -> void:
 
 func _words(said: Array, w: Dictionary) -> void:
 	_look(hud.party)
+	if hud.party.find_children("*", "Button", true, false).any(func(b: Button) -> bool: return b is Party.Portrait and b.is_down()): _seen += _plain("DOWN") + "|"      # drawn, not a label
 	var there := _plain("".join(said)) + _plain(hud.log_box.text.get_parsed_text())
 	for t: String in said:
 		if t.length() < 2 or THERE.any(func(x: String) -> bool: return t.begins_with(x)): continue

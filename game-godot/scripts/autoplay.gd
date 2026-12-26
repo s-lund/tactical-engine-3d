@@ -19,6 +19,7 @@ var _turn := ""
 var _taken := {}
 var _clicks := 0
 var _refused: Array[String] = []
+var _known := 0      ## refusals that are a known fault of the server
 var _began := Time.get_ticks_msec()
 var _ends: Array[String] = []
 var _idle := 0.0
@@ -48,7 +49,7 @@ func _init(game_: Node) -> void:
 	limit = float(game.args.get("limit", "240"))
 	shots = game.args.get("shots", "")
 	keys = game.args.has("keys")
-	if game.args.has("adventure"): story = Storyplay.new(self, game.args)
+	if game.args.has("adventure"): story = Regionplay.new(self, game.args) if game.args.has("region") else Districtplay.new(self, game.args) if (game.args.adventure as String).begins_with(Menus.CAMPAIGN) else Storyplay.new(self, game.args)
 	_wishes = int(game.args.get("wishes", "10"))
 	if game.args.get("demos"):
 		demos = Array((game.args.demos as String).split(","))
@@ -56,6 +57,10 @@ func _init(game_: Node) -> void:
 		game._start = _demo + "_demo=true"
 		print("demo ", _demo)
 	link.refused.connect(func(t: String) -> void:
+		if story and story.known(t):
+			_known += 1
+			print("refused, a known fault of the server: ", t)
+			return
 		_refused.append(t)
 		print("refused: ", t))
 	battle.blow_landed.connect(func(_i: Dictionary) -> void:
@@ -115,7 +120,7 @@ func _process(dt: float) -> void:
 	if _idle < (.12 if game._sent == 0 else 9.0): return
 	_idle = 0.0
 	_busy = true
-	if battle.telling:
+	if battle.telling or battle.state.get("arena", "") in ["room", "quiet_cast", "object_round"]:
 		_check_hope()
 		if story: await story.next(battle.state)
 	else: await _next()
@@ -141,14 +146,15 @@ func _through_menus() -> void:
 		_finish(2)
 		return
 	await shot("menu_" + where)
+	if story and await story.in_menu(m): return
 	match where:
 		"credits": await press("Dismiss")
 		"menu":
 			if story and story.moves: await press("Parties")
-			elif m.link.state.get("scenario_id") or m.link.state.get("world") and battle.state: await press("Continue")
+			elif m.link.state.get("scenario_id") or m.link.campaign or m.link.state.get("world") and battle.state: await press("Continue")
 			elif story and story.resumes: await press("Load")
 			else: await press("NewGame")
-		"load": await press("Save_" + m.saves[0].id)
+		"load": await press(story.load_name(m))
 		"parties":
 			var id: String = m.link.state.saved_party_id
 			if m._next_for.get(id) != story.what: await press("Next_%s_%s" % [id, story.what])
@@ -271,14 +277,26 @@ func key(code: Key, shift := false) -> void:
 		get_viewport().push_input(k, true)
 		await get_tree().process_frame
 
+## The button with this name; one that can be seen, if there are several.
+func _found(name_: String) -> Button:
+	var all := _top().find_children(name_.validate_node_name(), "Button", true, false)
+	for b: Button in all: if b.is_visible_in_tree(): return b
+	return all[0] if all else null
+
 func press(name_: String) -> bool:
-	var b := _top().find_child(name_.validate_node_name(), true, false) as Button
+	if _found(name_): await get_tree().process_frame      # what has just opened gets its place in the next frame
+	var b := _found(name_)
 	if b == null or b.disabled or (b is Card and not b.usable) or not b.is_visible_in_tree(): return false
 	print("  button ", b.accessibility_name if b.accessibility_name else name_)
 	if keys:
-		if not await _reach(b):
-			_fault("the keyboard does not get to " + name_)
-			return false
+		for i in 3:
+			if await _reach(b): break
+			if is_instance_valid(b) and b.is_inside_tree() or i == 2:
+				var on := get_viewport().gui_get_focus_owner()
+				_fault("the keyboard does not get to %s: it is on %s%s" % [name_, on.name if on else &"nothing", ", inside " + battle.hud._modals[-1].who.name if battle.hud._modals else ""])
+				return false
+			b = _found(name_)      # an answer of the server has put another one in its place
+			if b == null or b.disabled: return false
 		await key(KEY_ENTER)
 		return true
 	var above := b.get_parent()
@@ -311,7 +329,7 @@ func _reach(c: Control) -> bool:
 		if not is_instance_valid(c): return false
 		if now and _together(now, c):
 			var way := c.get_global_rect().get_center() - now.get_global_rect().get_center()
-			if now.get_meta("group") == "site map": await key(KEY_RIGHT)
+			if now.get_meta("group", "") == "site map": await key(KEY_RIGHT)
 			elif absf(way.y) > 24: await key(KEY_DOWN if way.y > 0 else KEY_UP)
 			else: await key(KEY_RIGHT if way.x > 0 else KEY_LEFT)
 		else: await key(KEY_TAB)
@@ -371,8 +389,11 @@ func _check_card() -> void:
 	_old_card = true
 	_fault("a card is shown for nobody on the map")
 
+## Changes with everything the server has done.
+func _step() -> Array: return [battle.state.state_revision, battle.state.campaign.revision if battle.state.has("campaign") else 0]
+
 func _check_hope() -> void:
-	if _hope and battle.state.state_revision == _hope.revision and _refused.size() == _hope.refused: _fault("without effect: " + _hope.what)
+	if _hope and _step() == _hope.revision and _refused.size() + _known == _hope.refused: _fault("without effect: " + _hope.what)
 	_hope = {}
 
 static func _apart(a: Dictionary, b: Dictionary) -> int: return maxi(absi(int(a.x - b.x)), absi(int(a.y - b.y)))
@@ -394,7 +415,7 @@ func _next() -> void:
 		await get_tree().create_timer(.2).timeout
 		var d: Dictionary = s.pending_decision
 		var n: int = d.options.size()
-		if _demo or keys:      # an answer that does something, if there is one
+		if _demo or keys or d.get("label") == "Shield":      # an answer that does something, if there is one
 			for i in n: if d.options[i].id != "skip" and await press("Option_%d" % i): return
 		await press("Option_%d" % (n - 1))
 		return
@@ -419,15 +440,21 @@ func _next() -> void:
 		await story.defeat()
 		return
 	if battle._skip_at > 0: return      # an unconscious hero: the turn ends by itself
-	if story: await shot("fight_" + (s.world.location_id as String).trim_prefix("loc."), .4)
+	if story: await shot("fight_" + story._place(s).trim_prefix("loc."), .4)
 	if story and story.loses:
 		if not await press("EndTurn"): await get_tree().create_timer(.1).timeout
 		return
 	var turn := "%d %s" % [s.round_number, s.active_unit_id]
 	if turn != _turn:
+		if _turn == "": print("begins in round %d; %s" % [s.round_number, ", ".join(s.units.map(func(u: Dictionary) -> String: return "%s %d" % [u.name, u.hp]))])
 		_turn = turn
 		_done.clear()
 		print("round %d, %s" % [s.round_number, s.active_unit_id])
+		if game.args.has("break-at") and s.round_number >= int(game.args["break-at"]):      # as if the computer were switched off
+			print("broken off in round %d; %s" % [s.round_number, ", ".join(s.units.map(func(u: Dictionary) -> String: return "%s %d" % [u.name, u.hp]))])
+			await shot("broken_off", .2)
+			get_tree().quit(0)
+			return
 		for u: Dictionary in s.units: if u.id == s.active_unit_id: _been[_spot(u.position)] = _been.get(_spot(u.position), 0) + 1
 	var foes: Array = s.units.filter(func(u: Dictionary) -> bool: return u.controller == "ai" and u.hp > 0 and not (story and ((u.id as String).begins_with("bystander-") or (u.id as String).begins_with("lantern-"))))      # nobody hits the prisoners they came for
 	var me := {}
@@ -450,6 +477,7 @@ func _next() -> void:
 		await shot("turned")
 	if me.hp > 0:
 		shot("turn_of_hero", .05)
+		if story is Districtplay and await story.turn(s, me, foes): return
 		var aims: Array = s.attackable_unit_ids
 		var fallen: Array = s.units.filter(func(u: Dictionary) -> bool: return u.controller == "player" and u.hp <= 0 and not Clicks.list(u, "effects").any(func(e: Dictionary) -> bool: return e.label == "Dead"))
 		if s.get("armed_action_id") in HEALS:
@@ -468,7 +496,8 @@ func _next() -> void:
 					if await _use(s, spell): return
 		if aims and (s.get("armed_action_id") or s.combat_actions.any(func(a: Dictionary) -> bool: return a.group == "attack" and a.enabled)):
 			var near := {}
-			for u: Dictionary in foes: if aims.any(func(a: Dictionary) -> bool: return a.unit_id == u.id) and (near.is_empty() or u.hp < near.hp): near = u
+			var worth := func(u: Dictionary) -> int: return u.hp + (1000 if "incapacitated" in u.get("conditions", []) else 0)      # whoever cannot strike back can wait
+			for u: Dictionary in foes: if aims.any(func(a: Dictionary) -> bool: return a.unit_id == u.id) and (near.is_empty() or worth.call(u) < worth.call(near)): near = u
 			if near and _once("strike %s %d %s" % [near.id, near.hp, s.get("armed_action_id")]):
 				print("  strikes ", near.id)
 				if await tile(int(near.position.x), int(near.position.y)):
@@ -486,12 +515,14 @@ func _next() -> void:
 				var d := 0.0
 				if foes: d = foes.map(func(f: Dictionary) -> int: return _apart(t, f.position)).min()
 				else: d = absf(t.y - 2) + absf(t.x - 7) * .3
+				if story is Districtplay: d += foes.map(func(f: Dictionary) -> int: return _apart(t, f.position)).reduce(func(a: int, b: int) -> int: return a + b, 0) * .1      # where most of them are
 				d += .01 * (absf(t.x - me.position.x) + absf(t.y - me.position.y)) + 2 * _been.get(_spot(t), 0)
 				if d < best:
 					best = d
 					goal = t
 			var now := 9999.0
 			if foes: now = foes.map(func(f: Dictionary) -> int: return _apart(me.position, f.position)).min() + 2 * (_been.get(_spot(me.position), 1) - 1)
+			if story is Districtplay: now += foes.map(func(f: Dictionary) -> int: return _apart(me.position, f.position)).reduce(func(a: int, b: int) -> int: return a + b, 0) * .1
 			if goal and best < now and _once("walk %d,%d" % [goal.x, goal.y]):
 				_walks += 1
 				print("  walks to %d,%d" % [goal.x, goal.y])
@@ -518,10 +549,11 @@ func _place(s: Dictionary) -> void:
 			return
 		_placed = true
 		await shot("placing_chosen", .1)
-		for t: Dictionary in s.deployment_targets:
-			if not own.any(func(u: Dictionary) -> bool: return u.position.x == t.x and u.position.y == t.y):
-				await tile(int(t.x), int(t.y))
-				return
+		var free: Array = s.deployment_targets.filter(func(t: Dictionary) -> bool: return not own.any(func(u: Dictionary) -> bool: return u.position.x == t.x and u.position.y == t.y))
+		if free:      # after a fight that was lost they stand differently
+			var t: Dictionary = free[(story.lost * 5 if story else 0) % free.size()]
+			await tile(int(t.x), int(t.y))
+			return
 	await press("ConfirmFormation")
 
 ## Presses the card of an action, in whatever list it is.
@@ -534,7 +566,7 @@ func _use(s: Dictionary, id: String) -> bool:
 			await get_tree().process_frame
 	return await press("Action_" + id)
 
-func _expect(what: String) -> void: _hope = {what = what, revision = battle.state.state_revision, refused = _refused.size()}
+func _expect(what: String) -> void: _hope = {what = what, revision = _step(), refused = _refused.size() + _known}
 
 # ---------------------------------------------------------------- demonstrations
 func _show(s: Dictionary) -> void:

@@ -1,17 +1,18 @@
 class_name Menus extends CanvasLayer
 ## Everything before and between the fights: credits, main menu, choice of adventure, party, saved parties, saved games, and around the creator of heroes (creator.gd).
-## Texts and order as in StartupCredits.tsx, MainMenu.tsx, ScenarioSelect.tsx, PartySelect.tsx, SavedParties.tsx, LoadGame.tsx and FrameShell.tsx; how one screen leads to the next, and what is kept of a half finished party and hero, as in app/page.tsx and app/hooks/useSessionRestoration.ts.
-## The Blackmarsh campaign cannot be played yet; it and its saved games are listed and say so (step 7).
+## Texts and order as in StartupCredits.tsx, MainMenu.tsx, ScenarioSelect.tsx, PartySelect.tsx, SavedParties.tsx, LoadGame.tsx, CampaignSaves.tsx, CampaignManualSaves.tsx and FrameShell.tsx; how one screen leads to the next, and what is kept of a half finished party and hero, as in app/page.tsx and app/hooks/useSessionRestoration.ts.
 signal entered      ## the state in link is the game to show now
 signal began(heroes: Array)      ## a fight with these heroes, before it is shown
 signal server_wanted      ## the rules server could not start; once more
 
 const NOTICE := "This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."      ## word for word the first paragraph of NOTICE; tests/same_heroes.mjs compares it
-const READY := ["sandbox", "drowned_mill", "hollowbeck"]      ## what this version can play
+const CAMPAIGN := "blackmarsh_opening"
+const READY := ["sandbox", "drowned_mill", "hollowbeck", CAMPAIGN]      ## what this version can play
 const LATER := "This adventure cannot be played in this version yet."
 const MOST := 4      ## heroes in a party
 const WIDE := 860.0
 const RED := Color("#F3B6A6")
+const AMBER := Color("#E0A95C")
 
 var link: Link
 var creator: Creator
@@ -50,6 +51,10 @@ var _round := 0
 var _open := {}      ## what is unfolded: id -> true
 var _names := {}      ## id of a party -> the new name that is being typed
 var _next_for := {}      ## id of a party -> the adventure chosen for it
+var _wrong := {}      ## what went wrong with one expedition: {id, text}
+var _works := ""      ## the expedition the server is busy with
+var _save_name := ""
+var _saved := ""      ## the name of the save that was just made
 var _created := {}      ## a new party whose adventure could not be started: it is not created once more
 
 func _init(link_: Link) -> void:
@@ -159,15 +164,14 @@ func refresh() -> void:
 	if not ready_: return
 	_round += 1
 	var mine := _round
-	var first := await link.ask(HTTPClient.METHOD_GET, "/game/state")
+	var first := await link.look()
 	var got := {}
 	var paths := {saves = "/saves", scenarios = "/game/adventures", heroes = "/characters", parties = "/parties", expeditions = "/campaigns", manual = "/campaign-saves"}
-	if first.ok:
-		link.take(first.data)
+	if first == "":
 		for k: String in paths: _read(k, paths[k], got)
 		while got.size() < paths.size(): await get_tree().process_frame
 	if mine != _round or not visible: return
-	var bad: Array = [first] if not first.ok else got.values().filter(func(a: Dictionary) -> bool: return not a.ok or not a.data is Array)
+	var bad: Array = [{error = first}] if first else got.values().filter(func(a: Dictionary) -> bool: return not a.ok or not a.data is Array)
 	if bad:
 		parties = []
 		fail(bad[0].error if bad[0].error else "Failed to load menu", refresh)
@@ -189,6 +193,7 @@ func _dress() -> void:
 	if link.state.get("saved_party_id"):
 		var a := await link.ask(HTTPClient.METHOD_GET, "/parties/" + link.state.saved_party_id)
 		if a.ok: for h: Dictionary in a.data.members: Roster.add(h)
+	for p: Dictionary in Clicks.list(link.campaign, "party"): Roster.add(p.record)
 	for id: String in _fighting(): Roster.prepare(id)
 	var from := Time.get_ticks_msec()
 	while Roster.busy():
@@ -214,9 +219,8 @@ func _do(what: Callable, again: Callable) -> void:
 
 func resume() -> void:
 	_do(func() -> String:
-		var a := await link.ask(HTTPClient.METHOD_GET, "/game/state")
-		if not a.ok: return a.error
-		link.take(a.data)
+		var bad := await link.look()
+		if bad: return bad
 		await _dress()
 		entered.emit()
 		return "", resume)
@@ -252,7 +256,9 @@ func start_party() -> void:
 		await refresh()
 		return "", start_party)
 
-func _departs(p: Dictionary, to: String) -> String: return await _enters("/parties/%s/adventures" % p.id, {scenario_id = to, revision = p.revision}, "Could not start adventure")
+func _departs(p: Dictionary, to: String) -> String:
+	if to == CAMPAIGN: return await _enters("/campaigns", {scenario_id = to, party_id = p.id, party_revision = p.revision}, "Could not start adventure")
+	return await _enters("/parties/%s/adventures" % p.id, {scenario_id = to, revision = p.revision}, "Could not start adventure")
 
 func _enters(path: String, body: Variant, otherwise: String) -> String:
 	var why := await link.enter(path, body, otherwise)
@@ -274,6 +280,47 @@ func load_save(id: String) -> void:
 	_do(func() -> String:
 		var s := HeroDraft.by_id(saves, id)
 		return await _enters("/saves/%s/%s" % [id, "import-party" if s and not s.get("party_id") else "load"], null, "Could not load save"), load_save.bind(id))
+
+# ---------------------------------------------------------------- the campaign
+## An expedition goes on, or a fight that was interrupted, or from before that fight.  What may be chosen is said by the server.
+func resume_expedition(id: String, how: Dictionary) -> void: _with(id, func() -> String:
+	var why := await _enters("/campaigns/%s/resume" % id, how, "Could not resume expedition.")
+	if why: await _read_expeditions()
+	return why)
+
+func keep_fights(id: String, on: bool) -> void: _with(id, func() -> String:
+	var a := await link.ask(HTTPClient.METHOD_PUT, "/campaigns/%s/live-combat-autosave" % id, {enabled = on}, Link.LONG)
+	if a.ok: expeditions = expeditions.map(func(r: Dictionary) -> Dictionary: return a.data if r.id == id else r)
+	return "" if a.ok else a.error if a.error else "Could not change autosave.")
+
+func _read_expeditions() -> void:
+	var a := await link.ask(HTTPClient.METHOD_GET, "/campaigns")
+	if a.ok and a.data is Array: expeditions = a.data
+
+## What goes wrong is said beside the expedition it is about.
+func _with(id: String, what: Callable) -> void:
+	if busy: return
+	_works = id
+	_wrong = {}
+	await _do(func() -> String:
+		var why: String = await what.call()
+		_works = ""
+		if why: _wrong = {id = id, text = why}
+		return "", Callable())
+
+func load_manual(id: String) -> void: _do(func() -> String: return await _enters("/campaign-saves/%s/load" % id, {}, "Could not load save"), load_manual.bind(id))
+
+func save_campaign() -> void:
+	var called := _save_name.strip_edges()
+	if busy or called == "" or not link.campaign: return
+	_saved = ""
+	_do(func() -> String:
+		var a := await link.ask(HTTPClient.METHOD_POST, "/campaigns/%s/saves" % link.campaign.id, {name = called, revision = link.campaign.revision}, Link.LONG)
+		if not a.ok: return a.error if a.error else "Could not save game"
+		_saved = called
+		var list := await link.ask(HTTPClient.METHOD_GET, "/campaign-saves")
+		if list.ok and list.data is Array: manual = list.data
+		return "", Callable())
 
 func rename(p: Dictionary, to: String) -> void:
 	_do(func() -> String:
@@ -485,15 +532,19 @@ func _draw_menu() -> void:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		all.add_child(l)
 	if goes_on: add.call("Continue current adventure", "Continue", resume, true, not ready_)
+	if link.campaign: add.call("Save game", "SaveGame", func() -> void:
+		_saved = ""
+		_save_name = ""
+		go("save"), false, not ready_ or busy)
 	add.call("Saved parties", "Parties", func() -> void:
 		go("parties")
 		refresh(), false, not ready_)
-	add.call("Load game", "Load", go.bind("load"), false, not ready_ or not any, "" if any or not ready_ else "No saved games yet")
+	add.call("Load game", "Load", go.bind("load"), false, not ready_ or not any, "" if any or not loaded else "No saved games yet")
 	add.call("Create character", "Create", func() -> void:
 		create_return = "menu"
 		go("create"), false, not ready_)
 	add.call("Start a new game", "NewGame", go.bind("scenario"), not goes_on, not ready_)
-	add.call("Quit", "Quit", func() -> void: get_tree().quit(), false, false, "" if not goes_on or link.state.get("mode") == "explore" else "The current fight will not be kept.")
+	add.call("Quit", "Quit", func() -> void: get_tree().quit(), false, false, "" if not goes_on or link.state.get("mode") == "explore" or HeroDraft.by_id(expeditions, link.campaign.get("id", "")).get("live_combat_autosave", false) else "The current fight will not be kept.")
 
 func _draw_scenario() -> void:
 	var v := sheet("Start a new game", go.bind("menu"))
@@ -501,7 +552,7 @@ func _draw_scenario() -> void:
 	for s: Dictionary in scenarios:
 		var here: bool = s.id in READY
 		var e := Entry.new("Scenario_" + s.id, WIDE, _new_party.bind(s.id), false, busy or not here or not s.playable)
-		v.add_child(e.head(s.title, 21).say(s.summary).say("" if here else LATER, 16, Color("#E0A95C")))
+		v.add_child(e.head(s.title, 21).say(s.summary).say("" if here else LATER, 16, AMBER))
 
 func _draw_party() -> void:
 	var v := sheet("Party", go.bind("scenario" if scenario else "parties"))
@@ -599,7 +650,7 @@ func _draw_parties() -> void:
 			var of := HeroDraft.by_id(saves, p.active_save_id)
 			var may_go: bool = of.is_empty() or of.scenario_id in READY
 			c.add_child(_button("Resume " + p.name, "Resume_" + p.id, load_save.bind(p.active_save_id), "gold", not may_go))
-			if not may_go: c.add_child(_quiet(LATER, IN, 16, Color("#E0A95C")))
+			if not may_go: c.add_child(_quiet(LATER, IN, 16, AMBER))
 		c.add_child(Ui.label("Next adventure for " + p.name, 17, Ui.SOFT))
 		var to := Ui.row(8, true)
 		to.custom_minimum_size.x = IN
@@ -640,21 +691,82 @@ func _draw_parties() -> void:
 func _draw_load() -> void:
 	var v := sheet("Load game", go.bind("menu"))
 	v.add_child(_quiet("Older adventures resume as independent party branches. Legacy saves are imported into a saved party, leaving their originals intact."))
-	var amber := Color("#E0A95C")
-	if manual or expeditions: v.add_child(_quiet("The Blackmarsh campaign cannot be played in this version yet.", WIDE, 17, amber))
-	if manual: v.add_child(Ui.label("Blackmarsh manual saves", 22, Ui.ACCENT, Ui.display()))
+	if manual:
+		v.add_child(Ui.label("Blackmarsh manual saves", 22, Ui.ACCENT, Ui.display()))
+		v.add_child(_quiet("Loading opens a separate expedition at the saved point. This save and your other expeditions stay available.", WIDE, 16, Color("#B0A287")))
 	for r: Dictionary in manual:
-		var e := _listed("Manual_" + r.id).head(r.name)
-		v.add_child(e.say(r.unavailable_reason, 16, amber) if r.get("unavailable_reason") else e.say("%s · %s · %s" % [r.party_name, r.location, {combat = "Combat", defeated = "Defeat"}.get(r.mode, "Exploration")]).say(_when(r.created_at), 16))
+		if r.get("unavailable_reason"): v.add_child(_listed("Manual_" + r.id).head(r.name).say(r.unavailable_reason, 16, AMBER))
+		else: v.add_child(Entry.new("Manual_" + r.id, WIDE, load_manual.bind(r.id), false, busy).head(r.name).say("%s · %s · %s" % [r.party_name, r.location, {combat = "Combat", defeated = "Defeat"}.get(r.mode, "Exploration")]).say(_when(r.created_at), 16))
 	if expeditions: v.add_child(Ui.label("Blackmarsh expeditions", 22, Ui.ACCENT, Ui.display()))
-	for r: Dictionary in expeditions: v.add_child(_listed("Expedition_" + r.id).head(r.party_name if r.get("party_name") else "Blackmarsh expedition").say(", ".join(HeroDraft.list(r, "hero_names"))).say(r.unavailable_reason if r.get("unavailable_reason") else "Combat was interrupted." if r.get("interrupted_combat") else "", 16, amber))
+	for r: Dictionary in expeditions: v.add_child(_inset(_expedition(r, WIDE - 40)))
 	for s: Dictionary in saves:
 		var may_go: bool = not s.get("unavailable_reason") and s.scenario_id in READY
 		var e := Entry.new("Save_" + s.id, WIDE, load_save.bind(s.id), false, busy) if may_go else _listed("Save_" + s.id)
-		if s.get("unavailable_reason"): e.head("Unavailable save: " + s.title).say(s.unavailable_reason, 17, amber).say("Restore a known-good backup, or use the engine version that created this save.", 16)
-		else: e.head(s.title).say(s.party_name if s.get("party_name") else "", 17, amber).say(" · ".join([s.scenario_title] + ([", ".join(s.party_names)] if s.party_names else []) + ([_when(s.updated_at)] if s.get("updated_at") else [])), 16).say("" if may_go else LATER, 16, amber)
+		if s.get("unavailable_reason"): e.head("Unavailable save: " + s.title).say(s.unavailable_reason, 17, AMBER).say("Restore a known-good backup, or use the engine version that created this save.", 16)
+		else: e.head(s.title).say(s.party_name if s.get("party_name") else "", 17, AMBER).say(" · ".join([s.scenario_title] + ([", ".join(s.party_names)] if s.party_names else []) + ([_when(s.updated_at)] if s.get("updated_at") else [])), 16).say("" if may_go else LATER, 16, AMBER)
 		v.add_child(e)
 	if saves.is_empty() and manual.is_empty() and expeditions.is_empty(): v.add_child(_quiet("No saved games."))
+
+## An expedition and the ways it can go on (lib/campaign-recovery.ts): what is possible, and why something is not, is said by the server; what is sent back names the state the list was made from, so that an old list is refused.
+func _expedition(r: Dictionary, wide: float) -> VBoxContainer:
+	var c := Ui.column(9)
+	c.add_child(Ui.words(r.party_name if r.get("party_name") else "Blackmarsh expedition", wide, 21, Ui.TEXT))
+	(c.get_child(0) as Label).add_theme_font_override("font", Ui.strong())
+	c.add_child(_quiet(", ".join(HeroDraft.list(r, "hero_names")), wide, 17))
+	if r.get("unavailable_reason"):
+		c.add_child(_quiet(r.unavailable_reason, wide, 17, AMBER))
+		return c
+	if _wrong.get("id") == r.id:
+		var l := _quiet(_wrong.text, wide, 17, RED)
+		l.name = "Error"
+		l.accessibility_live = AccessibilityServer.LIVE_ASSERTIVE
+		c.add_child(l)
+	if _works == r.id: c.add_child(_quiet("Working on this expedition…", wide, 17))
+	var way := func(text: String, name_: String, press: Callable, about := "") -> void:
+		if about: c.add_child(_quiet(about, wide, 17))
+		var b := _button(text, name_ + "_" + r.id, press, "gold")
+		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		c.add_child(b)
+	if link.campaign.get("id") == r.id and link.campaign.get("combat") is Dictionary: way.call("Continue combat", "Fight", resume, "This fight is open in the current session.")
+	else:
+		var live := {}
+		var before := {}
+		for o: Dictionary in HeroDraft.list(r, "recovery_options"):
+			if o.kind == "live_checkpoint" and not live: live = o
+			if o.kind == "precombat" and o.available and not before: before = o
+		if r.get("interrupted_combat"): c.add_child(_quiet("Combat was interrupted. Choose how to continue.", wide, 17, AMBER))
+		if live and live.available: way.call("Resume saved fight", "Live", resume_expedition.bind(r.id, {recovery = "live_checkpoint", revision = live.revision, checkpoint_id = live.checkpoint_id}), "The saved fight restarts after its last saved action.")
+		elif live: c.add_child(_quiet("Saved fight unavailable. %s" % (live.reason if live.get("reason") else ""), wide, 17, AMBER))
+		if before: way.call("Restore precombat checkpoint", "Before", resume_expedition.bind(r.id, {recovery = "precombat", revision = before.revision}), "Return to the moment before this fight. All progress in the fight is lost%s." % (", and its saved fight is deleted" if live else ""))
+		else: way.call("Resume expedition", "Expedition", resume_expedition.bind(r.id, {}))
+	var on: bool = r.get("live_combat_autosave") == true
+	var e := Entry.new("Autosave_" + r.id, wide, keep_fights.bind(r.id, not on), on, busy)
+	c.add_child(e.with_box().head("Autosave live combat", 18).say("Saves your fight as you play, so it can be resumed after a restart. Turning this off deletes the saved fight.", 16))
+	return c
+
+func _draw_save() -> void:
+	var v := sheet("Save game", go.bind("menu"))
+	v.add_child(_quiet("Save this point in your Blackmarsh expedition, including combat. Autosaves will not overwrite it."))
+	v.add_child(Ui.label("Save name", 17, Ui.SOFT))
+	var b := _button("Saving…" if busy else "Save", "SaveNow", save_campaign, "gold")
+	var may := func() -> void: b.disabled = busy or _save_name.strip_edges() == "" or not link.campaign
+	var f := field("SaveName", _save_name, "Save name", func(t: String) -> void:
+		_save_name = t
+		_saved = ""
+		var told := root.find_child("Saved", true, false) as Label
+		if told: told.text = ""
+		may.call())
+	f.editable = not busy
+	f.text_submitted.connect(func(_t: String) -> void: save_campaign())
+	v.add_child(f)
+	if _saved:
+		var l := _quiet("Saved “%s”. Find it in Load game → Blackmarsh manual saves." % _saved, WIDE, 18, Ui.HEAL)
+		l.name = "Saved"
+		l.accessibility_live = AccessibilityServer.LIVE_POLITE
+		v.add_child(l)
+	may.call()
+	_to_the_right()
+	foot.add_child(b)
 
 ## Can be read and reached, but not opened yet.
 func _listed(name_: String) -> Entry:

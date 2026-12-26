@@ -3,6 +3,8 @@ class_name Link extends Node
 ##   every request names the session; changing ones also the state they are about, and go out one at a time;
 ##   after a broken connection the same request is sent once more under the same number, so nothing happens twice;
 ##   an answer older than what is known already is dropped.
+## In the Blackmarsh campaign the server answers with the whole campaign.  Which part of it is on the screen, and by which way a choice goes back, is as in lib/arena-selection.ts and lib/campaign.ts;
+##   state is then that part, in the shape every other fight or place has, with the campaign itself under "campaign".
 ## Nothing about the rules is decided here.
 
 signal changed(state: Dictionary)      ## a newer state of the game
@@ -11,7 +13,10 @@ signal refused(text: String)      ## the server says why something cannot be don
 
 var url := ""
 var session := new_id()
+const LONG := 120.0      ## seconds the campaign may think: a fight there can take many turns of the enemies at once
 var state := {}
+var campaign := {}      ## the campaign that is played, as the server gave it, or {}
+var room := {}      ## the room map the player has opened: {hero, action}; or {}
 var incarnation := ""
 var revision := 0
 var latest := 0.0      ## seconds the last answer took
@@ -22,6 +27,11 @@ var _old_games := {}
 var _next := 0
 var _now := 0
 signal _free
+
+var _asks := 0
+var _since := 0
+## For how many seconds an answer has been waited for, 0 if none is.
+func waits() -> float: return (Time.get_ticks_msec() - _since) / 1000.0 if _asks > 0 else 0.0
 
 static func new_id() -> String:
 	var b := Crypto.new().generate_random_bytes(16)
@@ -91,8 +101,11 @@ func ask(method: int, path: String, body: Variant = null, limit := 15.0) -> Dict
 	var lines := PackedStringArray()
 	for k: String in head: lines.append(k + ": " + str(head[k]))
 	var began := Time.get_ticks_usec()
+	if _asks == 0: _since = Time.get_ticks_msec()
+	_asks += 1
 	var a := await _once(method, path, lines, text, limit)
 	if a.code == 0 and changing: a = await _once(method, path, lines, text, limit)
+	_asks -= 1
 	latest = (Time.get_ticks_usec() - began) / 1e6
 	_observe(a)
 	if a.code == 200: _known = true
@@ -103,26 +116,147 @@ func ask(method: int, path: String, body: Variant = null, limit := 15.0) -> Dict
 	if a.code >= 400: return {ok = false, code = a.code, data = a.data, error = _why(a.data)}
 	return {ok = true, code = a.code, data = a.data, error = ""}
 
+## Some refusals of the regions are only a code, "finish_active_arc_combat_first": the ones a player can meet in plain words, any other with spaces.
+const CODES := {finish_active_arc_combat_first = "Finish this fight or withdraw from it first.", clock_already_expired = "It is too late for that.", sigrun_clock_expired_defend_blackoak_palisade = "It is too late for that. Defend the palisade at Blackoak instead.", unsupported_slice2_destination = "The party cannot travel there from here."}
+static func _said(text: String) -> String:
+	if not RegEx.create_from_string("^[a-z0-9]+(_[a-z0-9]+)+(:\\S*)?$").search(text): return text
+	var code := text.get_slice(":", 0)
+	return CODES.get(code, code.left(1).to_upper() + code.substr(1).replace("_", " ") + ".")
+
 static func _why(data: Variant) -> String:
 	var d: Variant = data.get("detail") if data is Dictionary else null
-	if d is String: return d
+	if d is String: return _said(d)
 	if d is Array: return "; ".join(d.map(func(x: Variant) -> String: return x.msg if x is Dictionary and x.get("msg") is String else "Invalid input"))
 	if d is Dictionary and d.get("message") is String: return d.message
 	return "Request failed"
 
 ## Takes a state if it is not older than the one we have.
 func take(s: Dictionary) -> bool:
+	if s.get("view") is Dictionary and s.has("maps"): return _take_campaign(s)
 	var game: String = s.get("session_instance", "")
 	if state:
 		if game != "" and _old_games.has(game): return false
 		if state.session_instance == game and state.get("state_revision", -1) > s.get("state_revision", 0): return false
 		if state.session_instance != game: _old_games[state.session_instance] = true
+	campaign = {}
+	room = {}
+	_show(s)
+	return true
+
+func _show(s: Dictionary) -> void:
 	state = s
 	if _newly:
 		_newly = false
 		fresh.emit()
 	changed.emit(s)
+
+# ---------------------------------------------------------------- the campaign
+func _take_campaign(v: Dictionary) -> bool:
+	var game: String = v.get("session_instance", "")
+	if _old_games.has(game): return false
+	if campaign and campaign.session_instance == game:
+		if campaign.state_revision > v.state_revision: return false
+		if campaign.state_revision == v.state_revision and campaign.id == v.id and campaign.revision > v.revision: return false
+	elif state and state.session_instance != game: _old_games[state.session_instance] = true
+	if arena(v) or v.view.mode != "explore" or not campaign or campaign.id != v.id or campaign.view.location != v.view.location or not may_walk(v): room = {}
+	campaign = v
+	var s := shown(v, room)
+	if room and s.mode == "explore" and not _newly: return true      # where the hero can walk now is asked next; until then the map stays as it is
+	_show(s)
 	return true
+
+## The room map may be open: something is moving there, or the server says there is one.
+static func may_walk(v: Dictionary) -> bool: return v.get("quiet_movement") is Dictionary or v.get("room_map_available", false)
+
+## What is fought or cast on a map now: [which of the three, its state], or [].
+static func arena(v: Dictionary) -> Array:
+	for k: String in ["quiet_cast", "object_round"]: if v.get(k) is Dictionary and v[k].get("game") is Dictionary: return [k, v[k].game]
+	return ["combat", v.combat] if v.get("combat") is Dictionary else []
+
+## The campaign as the rest of the game knows a state.
+static func shown(v: Dictionary, room_: Dictionary) -> Dictionary:
+	var a := arena(v)
+	if a:
+		var s: Dictionary = a[1].duplicate()
+		s.campaign = v
+		s.arena = a[0]
+		s.mode = "combat"
+		var over: Variant = v.view.get("accept_defeat") if a[0] == "combat" else null
+		s.accept_defeat = {label = over.label.text, confirmation = over.confirmation.text if over.get("confirmation") is Dictionary else ""} if over is Dictionary else null
+		return s
+	var walk: Variant = room_.get("view") if room_.get("view") is Dictionary else v.get("quiet_movement")
+	if walk is Dictionary and (walk.get("pending") is Dictionary or room_):
+		var s: Dictionary = walk.game.duplicate()
+		s.merge({campaign = v, arena = "room", walk = walk, room = room_, mode = "combat"}, true)
+		return s
+	if room_.has("last"): return _still(v, room_)
+	var heroes: Array = v.party.map(func(p: Dictionary) -> Dictionary: return {id = p.unit.id, name = p.record.name, kind = p.unit.kind, hp = p.unit.hp, hp_max = p.unit.hp_max, hp_max_reduction = p.unit.get("hp_max_reduction", 0), downed = p.unit.hp <= 0})
+	return {mode = "explore", deployment_pending = false, campaign = v, arena = "", room = room_, party = heroes, units = v.party.map(func(p: Dictionary) -> Dictionary: return p.unit), advancement = v.advancement, spell_choices = v.spell_choices,
+		session_instance = v.session_instance, state_revision = v.state_revision, scenario_id = v.scenario_id, saved_party_id = v.party_id}
+
+## The room as it was seen last, with the hero where the way ended: until the server has said where one can walk from there.
+static func _still(v: Dictionary, room_: Dictionary) -> Dictionary:
+	var s: Dictionary = room_.last.duplicate()
+	var pb := playback_of(s)
+	if pb.get("path"): s.units = s.units.map(func(u: Dictionary) -> Dictionary: return u.merged({position = (u.position as Dictionary).merged(pb.path[-1], true)}, true) if u.id == pb.get("unit_id") else u)
+	s.merge({campaign = v, room = room_, playback = null, move_playback = null, pending_decision = null, walk = {hero = room_.hero, heroes = v.party.map(func(p: Dictionary) -> String: return p.unit.id), destinations = [], object_attacks = [], pending = null, loads = true}}, true)
+	return s
+
+## The room map is open, and the server is still being asked where one can walk.
+static func loads(s: Dictionary) -> bool: return s.get("room", {}) != {} and (s.arena == "" or s.arena == "room" and s.walk.get("loads", false))
+
+## Opens the room map, or closes it with null.  hero: who walks first; action: only attacks for this choice are offered.
+func open_room(hero: Variant, action: Variant = null) -> void:
+	var now: Variant = campaign.get("quiet_movement")
+	room = {hero = now.hero if now is Dictionary else hero, action = action} if hero else {}
+	_show(shown(campaign, room))
+	if hero: await walker(room.hero)
+
+## Asks where another hero can walk.  The server is only asked, nothing changes.
+func walker(hero: String) -> void:
+	room.hero = hero
+	var now: Variant = campaign.get("quiet_movement")
+	if now is Dictionary and now.hero == hero:
+		room.erase("view")
+		_show(shown(campaign, room))
+		return
+	var about := [campaign.id, campaign.revision, hero]
+	var a := await ask(HTTPClient.METHOD_GET, "/campaigns/%s/quiet-movement?hero=%s" % [campaign.id, hero.uri_encode()], null, LONG)
+	if not campaign or not room or about != [campaign.id, campaign.revision, room.hero]: return      # something else is shown by now
+	room.erase("last")
+	if a.ok and a.data is Dictionary: room.view = a.data
+	else: room = {}
+	_show(shown(campaign, room))
+	if not room: refused.emit("The room map is unavailable." if a.ok else a.error if a.error else "Could not open the room map.")
+
+## A choice for the campaign that belongs to no fight.
+func intend(intent: Dictionary) -> bool: return await _of_campaign("intent", {intent = intent})
+
+func _of_campaign(path: String, body: Dictionary) -> bool:
+	body.revision = campaign.revision
+	var hero: Variant = room.get("hero")
+	if room and state.get("arena") == "room" and not state.walk.get("loads", false): room.last = state
+	room.erase("view")
+	var a := await ask(HTTPClient.METHOD_POST, "/campaigns/%s/%s" % [campaign.id, path], body, LONG)
+	if a.ok: take(a.data)
+	else: await fetch()      # look again, do not guess
+	if room and arena(campaign).is_empty() and not campaign.get("quiet_movement") is Dictionary: await walker(hero)      # the same hero goes on walking
+	if not a.ok: refused.emit(a.error)
+	return a.ok
+
+## By which way a choice made on a map goes to the campaign (buildCampaignActionDispatch).
+func _dispatch(action: Dictionary, now: Dictionary) -> Array:
+	var with := {action = action}
+	if now: with.merge({playback_id = now.id, playback_epoch = state.get("playback_epoch")})
+	if action.type == "intent": return ["intent", {intent = action.intent}]
+	match state.get("arena", ""):
+		"quiet_cast", "object_round":
+			var of: Dictionary = campaign[state.arena]
+			return ["intent", {intent = {type = state.arena + "_continue", transaction_id = of.transaction_id, round_revision = of.round_revision}.merged(with)}]
+		"room": return ["intent", {intent = {type = "quiet_move_continue", transaction_id = state.walk.pending.transaction_id, movement_revision = state.walk.pending.movement_revision}.merged(with)}]
+		"": return ["intent", {intent = {type = action.type, action = action}}]      # a new level, spells that were chosen
+	if action.type == "accept_defeat": return ["intent", {intent = action}]
+	return ["combat", with]
 
 func _game(method: int, path: String, body: Variant = null) -> bool:
 	var a := await ask(method, path, body)
@@ -134,9 +268,23 @@ func _game(method: int, path: String, body: Variant = null) -> bool:
 	return false
 
 func fetch() -> bool:
+	if campaign:
+		var c := await ask(HTTPClient.METHOD_GET, "/campaigns/active", null, LONG)
+		if c.ok and c.data is Dictionary: take(c.data)
+		return c.ok
 	var a := await ask(HTTPClient.METHOD_GET, "/game/state")
 	if a.ok: take(a.data)
 	return a.ok
+
+## What this session is playing, whatever it is; for the menus.  Answers why the server does not say, or "".
+func look() -> String:
+	var a := await ask(HTTPClient.METHOD_GET, "/game/state")
+	if not a.ok: return a.error
+	room = {}
+	var c := await ask(HTTPClient.METHOD_GET, "/campaigns/active", null, LONG)
+	if not c.ok: return c.error
+	take(c.data if c.data is Dictionary else a.data)
+	return ""
 
 ## Starts a sandbox fight or a demonstration: "encounter=attacking&approach=S", "troll_demo=true".
 var _newly := false
@@ -151,7 +299,7 @@ func start(scenario: String, heroes: Array) -> String: return await enter("/game
 
 ## Asks for another game than the one that is played: a scenario, the next adventure of a party, a saved game.  Answers why it does not work, or "".
 func enter(path: String, body: Variant, otherwise: String) -> String:
-	var a := await ask(HTTPClient.METHOD_POST, path, body)
+	var a := await ask(HTTPClient.METHOD_POST, path, body, LONG if path.begins_with("/campaign") else 15.0)
 	if not a.ok: return a.error if a.error else otherwise
 	_newly = true
 	take(a.data)
@@ -166,11 +314,20 @@ static func playback_of(s: Dictionary) -> Dictionary:
 ## A choice of the player.  playback: the one it belongs to, if any.
 func act(action: Dictionary, playback := {}) -> bool:
 	var now := playback if playback else playback_of(state)
+	if campaign:
+		var way := _dispatch(action, now)
+		return await _of_campaign(way[0], way[1])
 	var body := {action = action}
 	if now:
 		body.playback_id = now.id
 		body.playback_epoch = state.get("playback_epoch")
 	return await _game(HTTPClient.METHOD_POST, "/game/action", body)
+
+## The game that was played is gone.
+func forget() -> void:
+	state = {}
+	campaign = {}
+	room = {}
 
 ## The server was started again at another address: everything known about the old one is over.
 func move_to(url_: String) -> void:

@@ -17,22 +17,23 @@ var choices: Part
 var blocks := {}      ## name -> Part
 var wide := WIDE
 var fights := false
+const PIECES := ["Prepare", "Gear", "File", "Here", "Witnesses", "Map", "Talk", "Choices", "Light", "Spells", "News", "Log", "Quest", "Page", "Purse"]
 var _all := Ui.column(8)
 var _open := {}      ## what is unfolded
 var _log_at: Control
 
-func _init(hud_: Hud) -> void:
+func _init(hud_: Hud, name_ := "Story", pieces := PIECES) -> void:
 	hud = hud_
 	battle = hud.battle
-	name = "Story"
+	name = name_
 	visible = false
 	mouse_filter = MOUSE_FILTER_IGNORE
 	add_theme_constant_override("separation", 8)
-	prompt = Part.new(hud, "Prompt")
+	prompt = Part.new(hud, "Prompt" if name_ == "Story" else name_ + "Head")
 	prompt.add_theme_constant_override("margin_left", 4)      # as wide as the boxes below it
 	prompt.add_theme_constant_override("margin_right", 24)
 	add_child(prompt)
-	scroll.name = "StoryColumn"
+	scroll.name = name_ + "Column"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = SIZE_EXPAND_FILL
 	scroll.mouse_filter = MOUSE_FILTER_PASS
@@ -43,22 +44,22 @@ func _init(hud_: Hud) -> void:
 	inner.mouse_filter = MOUSE_FILTER_IGNORE
 	inner.add_child(_all)
 	scroll.add_child(inner)
-	below.name = "Told"
+	below.name = "Told" if name_ == "Story" else name_ + "Told"
 	below.visible = false
 	below.alignment = BoxContainer.ALIGNMENT_CENTER
 	below.add_theme_constant_override("separation", 10)
 	below.mouse_filter = MOUSE_FILTER_IGNORE
-	for k: String in ["Prepare", "Gear", "File", "Here", "Witnesses", "Map", "Talk", "Choices", "Light", "Spells", "News", "Log", "Quest", "Page", "Purse"]:
+	for k: String in pieces:
 		if k == "Log":
 			_log_at = MarginContainer.new()
 			_log_at.mouse_filter = MOUSE_FILTER_IGNORE
 			_all.add_child(_log_at)
 			continue
-		var p := Part.new(hud, "Story" + k)
+		var p := Part.new(hud, name + k)
 		blocks[k] = p
 		_all.add_child(p)
-	talk = blocks.Talk
-	news = blocks.News
+	talk = blocks.get("Talk")
+	news = blocks.get("News")
 	choices = blocks.Choices
 
 ## Talk and news lie in the column during a fight, otherwise below the picture.
@@ -121,6 +122,13 @@ func home() -> Control:
 		if p == prompt and all.size() > 1: return all[1]      # not "Cancel"
 		if all: return all[0]
 	return hud.map
+
+## The map of the site the party is at, or {}.
+func site(s: Dictionary) -> Dictionary: return s.world.site_map if s.get("mode") == "explore" and s.get("world") is Dictionary and s.world.get("site_map") is Dictionary else {}
+func travel(id: String) -> void: _do(id)
+## Only in the campaign: what is chosen outside a fight, and who speaks first.
+func sends(_intent: Dictionary) -> void: pass
+func greet() -> void: pass
 
 func _do(id: String) -> void: hud.act.emit(Clicks.world(id))
 
@@ -189,7 +197,7 @@ func _gear(w: Dictionary) -> void:
 func _file(s: Dictionary) -> void:
 	var v := Ui.column(6)
 	var line := Ui.row(8)
-	line.add_child(Ui.button("Menu", "StoryMenu", func() -> void: if not battle.acting: hud.menu.emit()))
+	line.add_child(Ui.button("Menu", "StoryMenu", func() -> void: if not battle.acting or battle.stuck: hud.menu.emit()))
 	var b := Ui.button("Saving…" if saving else "Save", "Save", func() -> void: hud.save.emit())
 	b.tooltip_text = "Cannot save during combat" if fights else "Write this explore checkpoint" if s.get("can_save") else "No active save slot"
 	line.add_child(blocks.File.waits(b, s.get("can_save", false) and not saving))
@@ -243,8 +251,8 @@ func _map(m: Dictionary) -> void:
 	v.add_child(line)
 	v.add_child(_site(blocks.Map, SiteMap.new(m, _inside(), _do)))
 
-static func _site(p: Part, map: SiteMap) -> SiteMap:
-	if map.board.get_child_count(): p.waits(map.board.get_child(0))
+static func _site(p: Part, map: SiteMap, free := true) -> SiteMap:
+	if map.board.get_child_count(): p.waits(map.board.get_child(0), free)
 	return map
 
 func _talk(d: Dictionary) -> void:
@@ -443,12 +451,24 @@ class Face extends Control:
 class LargeMap extends Sheet:
 	func _init(hud_: Hud) -> void: super(hud_, "LargeMap", "Expanded site map")
 	func _show(s: Dictionary) -> void:
-		var m: Variant = s.world.get("site_map") if s.get("mode") == "explore" else null
-		if not m is Dictionary:
+		var r := Region.of(s.campaign) if s.has("campaign") and s.mode == "explore" else {}
+		if r and hud.district.region:      # the painted map of a region
+			part.build([r.map_url, hud.root.size], _chart.bind(r))
+			return
+		var m := hud.story.site(s)
+		if m.is_empty():
 			close()
 			return
-		part.build([m, hud.root.size], _build.bind(m))
-	func _build(m: Dictionary) -> void:
+		part.build([m, hud.root.size], _build.bind(m, s))
+	func _chart(r: Dictionary) -> void:
+		var v := Ui.column(10)
+		part.add_child(v)
+		head(v, hud.district.region.chart(), "", "Close", "Close expanded region map")
+		var pic := Ui.asset(r.map_url)
+		if pic == null: return
+		var k := minf(hud.root.size.x * .86 / pic.get_width(), (hud.root.size.y - 200) / pic.get_height())
+		v.add_child(Camp.Shot.new(pic, pic.get_size() * k))
+	func _build(m: Dictionary, s: Dictionary) -> void:
 		panel.accessibility_name = m.title + " expanded map"
 		var v := Ui.column(10)
 		part.add_child(v)
@@ -457,4 +477,4 @@ class LargeMap extends Sheet:
 		var wide := minf(minf(1200, hud.root.size.x * .94), (hud.root.size.y - 260) * ratio)
 		v.add_child(Story._site(part, SiteMap.new(m, wide, func(id: String) -> void:
 			close()
-			hud.act.emit(Clicks.world(id)), true)))
+			hud.story.travel(id), true), not s.has("campaign") or District.open(s.campaign)))

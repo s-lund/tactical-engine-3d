@@ -2,6 +2,9 @@ class_name Corner extends Part
 ## Top left: what is being played, sound, less movement, help and the way to the menu (AudioControls.tsx, HelpOverlay.tsx), and whom the player is looking at (the inspector); all as in BattleHUD.tsx.
 var _tools: Part
 var _who: Part
+var _goods: Part      ## light and supplies during a fight of the campaign
+var _region: Part      ## a fight that belongs to a region: what it is and the way out of it
+var _unpacked := false
 var _more: Part      ## volumes
 var _below := Control.new()      ## room for a long order of turns
 var open := false
@@ -14,18 +17,26 @@ func _init(hud_: Hud, name_: String) -> void:
 	add_child(v)
 	_tools = Part.new(hud, "Tools")
 	_more = Part.new(hud, "Volumes", "Audio and motion preferences")
+	_goods = Part.new(hud, "BattleSupplies", "Light & supplies")
+	_region = Part.new(hud, "RegionFight", "Regional encounter status")
 	_who = Part.new(hud, "Inspector")
 	_below.mouse_filter = MOUSE_FILTER_IGNORE
-	for p: Part in [_tools, _more, _who]:
+	for p: Part in [_tools, _more, _region, _goods, _who]:
 		p.size_flags_horizontal = SIZE_SHRINK_BEGIN
 		v.add_child(p)
 		if p == _tools: v.add_child(_below)
 	visible = true
 
 func show_state(s: Dictionary) -> void:
-	visible = s.get("mode") != "explore"
-	_tools.build([title(s), s.get("world") is Dictionary], _build_tools.bind(title(s), s.get("world") is Dictionary))
+	visible = s.get("mode") != "explore" and s.get("arena") != "room"
+	var told: bool = s.get("world") is Dictionary or s.get("arena") in ["quiet_cast", "object_round"]      # no way to the menu from here
+	_tools.build([title(s), told], _build_tools.bind(title(s), told))
 	_show_volumes()
+	var goods := Clicks.list(s.campaign, "services") if s.get("arena") == "combat" else []
+	_goods.build([goods, _unpacked, hud.root.size.y] if goods else null, _build_goods.bind(goods))
+	var far: Variant = s.campaign.get("regional_arcs") if s.get("arena") == "combat" else null
+	var duel: Variant = far.get("active_combat") if far is Dictionary else null
+	_region.build([duel, s.get("underwater"), s.get("underwater_depth_feet")] if duel is Dictionary else null, func() -> void: Region.fight(_region, duel, s))
 	var u := Clicks.unit(s, battle.inspected) if battle.inspected else {}
 	var f: Figure = battle.figures.get(u.get("id", ""))
 	_who.build([u, f.hp if f else 0] if u and not s.deployment_pending else null, _inspect.bind(u, f))
@@ -36,8 +47,9 @@ func step() -> void:
 	_below.visible = meets
 	_below.custom_minimum_size.y = maxf(0, hud.top.position.y + hud.order.size.y - position.y - _tools.size.y - 4) if meets else 0.0
 
-## As app/page.tsx names it; the campaign follows with step 7.
+## As app/page.tsx names it.
 static func title(s: Dictionary) -> String:
+	if s.has("campaign"): return "Blackmarsh"
 	if not s.get("world") is Dictionary: return "Player team sandbox"
 	return s.world.title if s.world.get("title") else "Adventure"
 
@@ -67,7 +79,7 @@ func _build_tools(title_: String, told: bool) -> void:
 	help.tooltip_text = "Combat help & shortcuts"
 	help.custom_minimum_size = Vector2(38, 34)
 	row.add_child(help)
-	if told:      # the way to the menu lies in the column of the story
+	if told:      # the way to the menu lies in the column of the story, or there is none in the middle of a cast
 		_tools.add_child(p)
 		_paint_mute()
 		return
@@ -75,11 +87,35 @@ func _build_tools(title_: String, told: bool) -> void:
 	gap.size_flags_horizontal = SIZE_EXPAND_FILL
 	gap.mouse_filter = MOUSE_FILTER_IGNORE
 	row.add_child(gap)
-	var menu := Ui.button("Menu", "Menu", func() -> void: if not battle.acting: hud.menu.emit(), "small")      # like the browser version: not while something moves
+	var menu := Ui.button("Menu", "Menu", func() -> void: if not battle.acting or battle.stuck: hud.menu.emit(), "small")      # like the browser version: not while something moves
 	menu.custom_minimum_size.y = 34
 	row.add_child(menu)
 	_tools.add_child(p)
 	_paint_mute()
+
+func _build_goods(all: Array) -> void:
+	var fold := Ui.fold("Light & supplies", "FoldGoods", _unpacked, func() -> void:
+		_unpacked = not _unpacked
+		hud.keep_focus(show_state.bind(battle.state)))
+	fold.custom_minimum_size.x = 226
+	var v := Ui.column(6)
+	_goods.add_child(v)
+	v.add_child(fold)
+	if not _unpacked: return
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Ui.box(Ui.PANEL, Ui.BORDER, 9, 8))
+	v.add_child(p)
+	var list := ScrollContainer.new()
+	list.name = "GoodsList"
+	list.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	list.follow_focus = hud.by_keyboard
+	var col := Ui.column(5)
+	for x: Dictionary in all: col.add_child(Camp.line(_goods, "Serve_" + x.id, x.label, x.enabled, func() -> void: hud.act.emit({type = "intent", intent = x.intent}), 330, "goods", x.get("reason"), Ui.picture("icons", x.get("icon"))))
+	list.add_child(col)
+	p.add_child(list)
+	var fit := func() -> void: if is_instance_valid(list): list.custom_minimum_size = Vector2(344, minf(col.get_combined_minimum_size().y, hud.root.size.y * .45))
+	col.minimum_size_changed.connect(fit)
+	fit.call_deferred()
 
 func _paint_mute() -> void:
 	_mute.accessibility_name = "Unmute audio" if Settings.muted else "Mute audio"

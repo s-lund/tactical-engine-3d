@@ -13,7 +13,8 @@ var _level := Ui.label("", 15, Color("#D2C5AC"))
 var _about: Label
 var _held := ""
 
-func _init(map_: Dictionary, wide: float, travels_: Callable, large := false) -> void:
+## high: how high the picture may get at most; then it is narrower than the lines below it.
+func _init(map_: Dictionary, wide: float, travels_: Callable, large := false, high := INF) -> void:
 	map = map_
 	travels = travels_
 	_large = large
@@ -23,13 +24,15 @@ func _init(map_: Dictionary, wide: float, travels_: Callable, large := false) ->
 	for n: Dictionary in map.nodes: by[n.id] = n
 	var ratio: float = map.aspect_ratio if map.get("aspect_ratio") else 1.5
 	board.of = self
-	board.custom_minimum_size = Vector2(wide, wide / ratio)
+	var across := minf(wide, high * ratio)
+	board.custom_minimum_size = Vector2(across, across / ratio)
+	board.size_flags_horizontal = SIZE_SHRINK_CENTER
 	board.accessibility_name = "Site map"
 	board.clip_contents = false
 	add_child(board)
 	var part: float = map.marker_size / 100.0 if map.get("marker_size") else .11 if large else .14
 	for n: Dictionary in map.nodes:
-		var m := Mark.new(self, n, maxf(28 if map.get("marker_size") else 44, wide * part))
+		var m := Mark.new(self, n, maxf((28 if large or high == INF else 18) if map.get("marker_size") else 44, across * part))
 		m.position = Vector2(n.x, n.y) / 100 * board.custom_minimum_size - m.size / 2
 		board.add_child(m)
 	var line := Ui.row(10)
@@ -84,12 +87,12 @@ class Board extends Control:
 	func _ready() -> void:
 		mouse_filter = MOUSE_FILTER_IGNORE
 		inside = Ui.picture("maps", of.map.art)
-		outside = Ui.picture("maps", "village" if of.map.art == "village" else of.map.art + "-exterior")
+		outside = Ui.asset(of.map.art_url) if of.map.get("art_url") else Ui.picture("maps", "village" if of.map.art == "village" else of.map.art + "-exterior")
 	func _part(x: float, y: float, w: float, h: float, whole: Vector2) -> Rect2: return Rect2(Vector2(x, y) / 100 * whole, Vector2(w, h) / 100 * whole)
 	func _draw() -> void:
 		var r := Rect2(Vector2.ZERO, size)
 		draw_rect(r, Color("#171510"))
-		if outside: draw_texture_rect(outside, r, false)
+		if outside: draw_texture_rect(Ui.thumbnail(outside, size.x), r, false)
 		if inside: for p: Dictionary in of.map.reveals: draw_texture_rect_region(inside, _part(p.x, p.y, p.width, p.height, size), _part(p.x, p.y, p.width, p.height, inside.get_size()))
 		draw_rect(r, Color(0, 0, 0, .2))
 		for e: Dictionary in of.map.edges:
@@ -99,13 +102,13 @@ class Board extends Control:
 			var way := PackedVector2Array([Vector2(a.x, a.y) / 100 * size])
 			for v: Array in e.via: way.append(Vector2(v[0], v[1]) / 100 * size)
 			way.append(Vector2(b.x, b.y) / 100 * size)
-			var k := size.x / 470
+			var k := size.x / 470 * (.4 if of.map.get("art_url") else 1.0)      # the maps of the campaign are finer
 			draw_polyline(way, Color("#17130E"), 6 * k, true)
 			var colour := Color("#E49C67") if e.blocked else Color("#F8D993") if of.chosen.get("id") in [a.id, b.id] else Color("#D3C3A0")
 			for i in way.size() - 1:
 				if e.blocked: draw_dashed_line(way[i], way[i + 1], colour, 2.4 * k, 7 * k)
 				else: draw_line(way[i], way[i + 1], colour, 2.4 * k, true)
-			for i in range(1, way.size() - 1):
+			if not of.map.get("art_url"): for i in range(1, way.size() - 1):
 				var door := Rect2(way[i] - Vector2(7, 6.5) * k, Vector2(14, 13) * k)
 				draw_rect(door, Color("#211A10"))
 				draw_rect(door, Color("#F8D993"), false, 1.6 * k)
@@ -127,7 +130,7 @@ class Mark extends Button:
 		for k: String in ["normal", "hover", "pressed", "disabled"]: add_theme_stylebox_override(k, StyleBoxEmpty.new())
 		mouse_default_cursor_shape = CURSOR_POINTING_HAND if n.get("travel_action") else CURSOR_ARROW
 		var own: bool = n.get("mapped", false) and of.map.art == "mill"
-		_picture = Ui.picture("maps", "unexplored-hollow") if n.art_source == "unknown" else Ui.picture("places", n.art) if own and n.get("art") else null
+		_picture = Ui.picture("maps", "unexplored-hollow") if n.art_source == "unknown" else Ui.thumbnail(Ui.asset(n.image_url), wide) if n.get("image_url") else Ui.picture("places", n.art) if own and n.get("art") else null
 		mouse_entered.connect(of.hold.bind(n.id))
 		mouse_exited.connect(of.let.bind(n.id))
 		focus_entered.connect(of.hold.bind(n.id))
@@ -152,7 +155,11 @@ class Mark extends Button:
 			draw_texture_rect_region(_picture, r, Rect2((whole - size * k) / 2, size * k), Color.WHITE if n.art_source == "unknown" else bright)
 		else:
 			var t: Texture2D = of.board.inside if n.art_source == "interior" else of.board.outside
-			if t: draw_texture_rect_region(t, r, Rect2(Vector2(n.art_x - n.art_width / 2, n.art_y - n.art_height / 2) / 100 * t.get_size(), Vector2(n.art_width, n.art_height) / 100 * t.get_size()), bright)
+			var cut := Vector2(n.art_width, n.art_height)
+			if of.map.get("art_url"):      # a whole quarter of a town on so few pixels would be noise: only the place itself
+				cut *= minf(1, 10 / cut.x)
+				t = Ui.thumbnail(t, size.x * 100 / cut.x)
+			if t: draw_texture_rect_region(t, r, Rect2((Vector2(n.art_x, n.art_y) - cut / 2) / 100 * t.get_size(), cut / 100 * t.get_size()), bright)
 		draw_rect(r, Color("#FBBF24") if n.current else Color("#FEF3C7") if on else Color("#8DA995") if n.cleared else Color("#A8997D"), false, 2)
 		if not n.level in ["Ground", "Interior unknown"]:
 			draw_rect(Rect2(0, -9, 18, 18), Color(.05, .045, .04, .95))

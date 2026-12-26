@@ -20,8 +20,8 @@ from pathlib import Path
 
 GAME = Path(__file__).resolve().parents[1]
 PROJECT = GAME.parent
-BACKEND = PROJECT / "engine-backend"
-VENV = BACKEND / ".venv"
+VENV = PROJECT / "engine-backend/.venv"
+BACKEND = Path(os.environ.get("BACKEND") or PROJECT / "engine-backend").resolve()      # the variable BACKEND: a clean copy of the project, while others work on the server
 MARK = "packed-by-pack.py.txt"
 PYTHON_WITHOUT = {"test", "tests", "idlelib", "tkinter", "turtledemo", "ensurepip", "venv", "lib2to3", "pydoc_data", "site-packages", "__pycache__", "_pytest", "msilib"}
 DLL_WITHOUT = re.compile(r"_tkinter|tcl|tk8|tk9|_test|zlib1|\.pdb$|\.ico$", re.I)
@@ -81,7 +81,7 @@ def copy_server(to: Path) -> None:
             (to / "engine-backend" / r).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, to / "engine-backend" / r)
     for name, how in needed.items():
-        a, b = PROJECT / name, to / name
+        a, b = BACKEND.parent / name, to / name
         how = [h for h in how if "srd/spell_matrix/" not in h]      # a check of the project (is every spell covered?), not a part of the server
         if not how or name.startswith(("engine-backend/data", "engine-backend/tests", "scripts", "tmp")) or not a.exists():
             continue

@@ -81,14 +81,15 @@ func show_state(s: Dictionary) -> void:
 	if _aside: o.tab = ""
 	var shows: Variant = [me.id, o.tab, o.level, o.groups[o.tab], s.get("armed_action_id"), wide] if usual and o.tab and not hud.questions.open() else null
 	if drawer.build(shows, _drawer.bind(s, o)) and was is Array and shows is Array and was.slice(0, 3) == shows.slice(0, 3): _scroll_to.call_deferred(down)
-	flight.build([me.id, me.get("movement_mode"), Clicks.list(s, "flight_moves"), battle.height, battle.feet(me), s.get("armed_action_id") != null] if usual and Clicks.list(s, "flight_moves") else null, _flight.bind(s, me))
+	var casts: bool = s.get("arena") == "quiet_cast"      # a spell outside a fight: nobody walks or changes weapons
+	flight.build([me.id, me.get("movement_mode"), Clicks.list(s, "flight_moves"), battle.height, battle.feet(me), s.get("armed_action_id") != null] if usual and not casts and Clicks.list(s, "flight_moves") else null, _flight.bind(s, me))
 	var ends: bool = usual and s.get("auto_end_turn", false) and not battle.acting and not s.get("accept_defeat") and battle.outcome == ""
 	notice.build([me.name, s.get("death_save_callout")] if ends else null, _notice.bind(s, me))
 	var a := Clicks.armed(s)
 	strip.build([me.id, a, ["area_target", "selected_target_ids", "cast_slot_choices", "cast_slot_level", "status_aim_height_feet", "cast_target_limit", "cast_requires_confirmation", "condition_choices", "skill_choices", "attackable_unit_ids"].map(func(k: String) -> Variant: return s.get(k)), wide] if usual and a else null, _strip.bind(s, a))
 	var f: Figure = battle.figures.get(me.get("id", ""))
 	var gear := {}
-	for g: Dictionary in Clicks.list(s.world, "equipment") if s.get("world") is Dictionary else []: if g.id == me.get("id"): gear = g
+	for g: Dictionary in Clicks.list(Gear._of(s), "equipment") if not casts and (s.get("world") is Dictionary or s.has("campaign")) else []: if g.id == me.get("id"): gear = g
 	var walks: String = Link.playback_of(s).get("kind", "") if battle.acting else ""
 	if Clicks.list(s, "initiative_ties"): row.build(null, Callable())
 	elif s.deployment_pending: row.build(["place", me.get("name")], _place.bind(me))
@@ -241,7 +242,7 @@ func _utilities(s: Dictionary) -> VBoxContainer:
 		b.size_flags_horizontal = SIZE_EXPAND_FILL
 		line.add_child(b)
 	v.add_child(line)
-	v.add_child(row.waits(Ui.button("End Turn", "EndTurn", func() -> void: hud.act.emit({type = "end_turn"}), "rust"), s.get("active_side") == "player"))
+	if not s.get("arena", "") in ["quiet_cast", "object_round"]: v.add_child(row.waits(Ui.button("End Turn", "EndTurn", func() -> void: hud.act.emit({type = "end_turn"}), "rust"), s.get("active_side") == "player"))
 	return v
 
 func _place(me: Dictionary) -> void:
@@ -315,7 +316,7 @@ func _hero(s: Dictionary, me: Dictionary, hp: int, doing: String) -> VBoxContain
 	var mi: Dictionary = s.move_info if s.get("move_info") is Dictionary else {}
 	var left: Variant = mi.remaining if mi.get("remaining") != null else me.get("movement_remaining")
 	var most: Variant = mi.maximum if mi.get("maximum") != null else me.get("movement_max")
-	if left != null and most != null:
+	if left != null and most != null and s.get("arena") != "quiet_cast":
 		var way := Ui.row(8)
 		if most > 0: way.add_child(Ui.Bar.new(left / most, Ui.MOVE, 160, 7, mini(10, ceili(most))))
 		way.add_child(Ui.label("Move %s/%s" % [_n(left), _n(most)], 16, Ui.SOFT))
@@ -355,7 +356,7 @@ func _weapons(into: Container, gear: Dictionary) -> void:
 		c.name = "Set_%d" % (i + 1)
 		c.accessibility_name = "%s weapon set %d: %s" % ["Active" if on else "Switch to", i + 1, holds]
 		into.add_child(row.waits(c, not on and gear.can_switch))
-	var hands := Clicks.list(gear, "combat_hand_actions")
+	var hands := Clicks.list(gear, "combat_hand_actions") if not battle.state.has("campaign") else []
 	if hands:
 		into.add_child(Ui.choice("Draw / Stow / Shield%s %s" % [" · 1 Free" if gear.get("free_weapon_available") else " · Action", "▾" if _hands_open else "▸"], "Hands", _hands_open, func() -> void:
 			_hands_open = not _hands_open

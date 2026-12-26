@@ -44,7 +44,7 @@ static func set_of(list: Variant) -> Dictionary:
 func forget() -> void: _key = ""
 
 # ---------------------------------------------------------------- which light and landscape (lib/look.config.ts, resolveArenaAmbientProfile)
-const INDOORS := ["crypt", "chapel", "mill_floor", "millers_room", "grain_store", "loft", "undercroft", "wheel_", "tavern", "smithy", "shed", "herbarium", "glasshouse", "annex", "undercastle", "ossuary", "gallery", "stair", "cellar", "dungeon", "chamber"]
+const INDOORS := ["crypt", "chapel", "mill_floor", "millers_room", "grain_store", "loft", "undercroft", "wheel_", "tavern", "smithy", "shed", "herbarium", "glasshouse", "annex", "undercastle", "loc.bmu.pens", "loc.bmu2.", "ossuary", "gallery", "stair", "cellar", "dungeon", "chamber"]
 static var _mine := RegEx.create_from_string("(?:^|[^a-z0-9])m[1-7](?:$|[^a-z0-9])")
 static func _indoors(text: String) -> bool: return INDOORS.any(func(x: String) -> bool: return x in text) or _mine.search(text) != null
 static func time_for(s: Dictionary) -> String:
@@ -52,6 +52,7 @@ static func time_for(s: Dictionary) -> String:
 	if s.get("arena_biome") == "interior": return "room"
 	for f: Variant in (s.get("support_heights_feet") if s.get("support_heights_feet") else {}).values(): if f > 0: return "room"
 	var a: Dictionary = s.world if s.get("world") is Dictionary else {}
+	if s.has("campaign"): a = {location_id = s.campaign.view.location}
 	var place := " ".join([a.get("location_art") if a.get("location_art") else a.get("location_id", ""), a.get("encounter_id") if a.get("encounter_id") else ""]).to_lower()
 	if place.strip_edges() and _indoors(place): return "room"
 	if place.strip_edges() and ["approach", "grounds", "yard", "village", "cemetery", "graveyard", "exterior", "gate", "apron_fork", "cottage_court"].any(func(x: String) -> bool: return x in place): return "dusk"

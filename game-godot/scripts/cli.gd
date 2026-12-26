@@ -14,7 +14,8 @@ static func read() -> Dictionary:
 
 ## Saves what a viewport shows.  .png exact, .jpg small.
 static func save(view: Viewport, path: String) -> void:
-	await RenderingServer.frame_post_draw
+	if DisplayServer.window_can_draw(): await RenderingServer.frame_post_draw
+	else: RenderingServer.force_draw(false)      # a window that somebody has put away draws nothing by itself
 	var im := view.get_texture().get_image()
 	im.convert(Image.FORMAT_RGB8)
 	if path.is_relative_path(): path = ProjectSettings.globalize_path("res://").path_join(path)
