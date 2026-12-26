@@ -26,7 +26,7 @@ from pathlib import Path
 import random
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_serializer
 import yaml
 
 from adventure.k1_factions import (
@@ -276,6 +276,10 @@ class VasanWorldState(_Strict):
     # Embedded Schema-13 Ledgers
     k1_factions: FactionLedgerState = Field(default_factory=FactionLedgerState)
     k3_travel: TravelLedgerState = Field(default_factory=TravelLedgerState)
+
+    @field_serializer("facts", when_used="json")
+    def _serialize_facts(self, value: set[str]) -> list[str]:
+        return sorted(value)
 
     def current_party_level(self) -> int:
         return level_for_xp(self.party_xp, self.party_size)

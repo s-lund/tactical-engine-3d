@@ -16,7 +16,7 @@ from pathlib import Path
 import random
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_serializer
 
 from adventure.raven_balance import encounter_srd_xp
 from adventure.text_assets import load_catalog
@@ -510,6 +510,19 @@ class RavenSlice1State(StrictRavenModel):
     witness_reports_filed: set[str] = Field(default_factory=set)
     last_text_ids: list[str] = Field(default_factory=list)
 
+    @field_serializer(
+        "observations",
+        "documents_collected",
+        "documents_delivered",
+        "caches_collected",
+        "salvage_claimed",
+        "failed_cooldowns",
+        "witness_reports_filed",
+        when_used="json",
+    )
+    def _serialize_sorted_set(self, value: set[str]) -> list[str]:
+        return sorted(value)
+
 
 class RavenSlice2State(RavenSlice1State):
     """Seamless Slice 2 state (1911/2109/2207/2306/1807) accepting from_slice1_snapshot() or L8+ entry."""
@@ -533,6 +546,10 @@ class RavenSlice2State(RavenSlice1State):
     fact_raven_council_split: bool = False
     fact_scytheback_whisper: bool = False
     fact_taldane_observed: bool = False
+
+    @field_serializer("completed_revolt_steps", when_used="json")
+    def _serialize_revolt_steps(self, value: set[str]) -> list[str]:
+        return sorted(value)
 
     def lever_tribute_disrupted(self) -> bool:
         return self.fact_kinkaris_neutralized and (self.fact_bateaters_halted or self.fact_bloodcrushers_halted)

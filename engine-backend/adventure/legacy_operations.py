@@ -27,7 +27,7 @@ from pathlib import Path
 import random
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_serializer
 import yaml
 
 from adventure.legacy_balance import SLICE1_ENCOUNTERS, encounter_srd_xp, scroll_legal_for_class
@@ -216,6 +216,19 @@ class LegacySlice1State(_Strict):
     # Optional K1 signal received from Borders thread when integrated
     k1_rangers_allied: bool = False
     last_text_ids: list[str] = Field(default_factory=list)
+
+    @field_serializer(
+        "observations",
+        "resolved_encounters",
+        "open_shutters",
+        "shutter_cooldowns",
+        "claimed_rewards",
+        "collected_items",
+        "collected_caches",
+        when_used="json",
+    )
+    def _serialize_sorted_set(self, value: set[str]) -> list[str]:
+        return sorted(value)
 
 
 class LegacyActionResult(_Strict):

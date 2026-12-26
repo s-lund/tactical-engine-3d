@@ -507,7 +507,7 @@ def _sync_raven_to_ledgers(resources: ArcSharedResources, rs: RavenSlice1State) 
             k1.knowledge["fact.bm.1807.scytheback_cipher"] = KnowledgeEntry(
                 knowledge_id="fact.bm.1807.scytheback_cipher", status="verified_true", recorded_round=rs.clock_rounds
             )
-    for rid in rs.witness_reports_filed:
+    for rid in sorted(rs.witness_reports_filed):
         if rid in RAVEN_WITNESS_REPORTS and rid not in k1.witness_reports:
             spec = RAVEN_WITNESS_REPORTS[rid]
             k1.witness_reports[rid] = WitnessReport(
