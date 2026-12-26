@@ -194,6 +194,7 @@ func _dress() -> void:
 		var a := await link.ask(HTTPClient.METHOD_GET, "/parties/" + link.state.saved_party_id)
 		if a.ok: for h: Dictionary in a.data.members: Roster.add(h)
 	for p: Dictionary in Clicks.list(link.campaign, "party"): Roster.add(p.record)
+	Roster.sync(link.state)
 	for id: String in _fighting(): Roster.prepare(id)
 	var from := Time.get_ticks_msec()
 	while Roster.busy():

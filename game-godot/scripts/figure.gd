@@ -26,10 +26,10 @@ var _since := 0.0      ## metres since the last foot was set down
 const WAYS := {S = 0, SE = 1, E = 2, NE = 3, N = 4, NW = 5, W = 6, SW = 7}
 static func angle(way: String) -> float: return WAYS.get(way, 0) * PI / 4
 
-func _init(u: Dictionary, stage: Stage) -> void:
+func _init(u: Dictionary, stage: Stage, state: Dictionary = {}) -> void:
 	id = u.id
 	name = id.validate_node_name()
-	actor = Roster.actor(u)
+	actor = Roster.actor(u, state)
 	if actor == null: actor = Kinds.make(u.kind)
 	scenery = u.controller == "scenery"
 	span = Vector2i(u.get("footprint_w", 1), u.get("footprint_h", 1))
@@ -74,6 +74,39 @@ func take(u: Dictionary) -> void:
 	var grown := maxi(span.x, span.y) > maxi(_servers_span.x, 1)
 	size = (1.6 if grown else 1.25) if "enlarged" in c else .75 if "reduced" in c else 1.0
 	actor.see(.45 if "invisible" in c and Look.effect(u, "faerie_fire").is_empty() else 1.0)
+
+## Updates a hero's 3D weapons, shield, armor, and carried light glow when the server state changes.
+func sync_hero(u: Dictionary, state: Dictionary) -> void:
+	if scenery or not Roster.has(u): return
+	var next := Roster.actor_if_changed(u, state, actor)
+	if next == null: return
+	_swap_actor(next)
+
+func _swap_actor(next: Actor) -> void:
+	var old := actor
+	var was_heading := old.heading
+	var was_y := old.position.y
+	var was_scale := old.scale
+	var was_seen := old.seen
+	var was_walk := old.walking
+	var was_stride: float = old.stride if old is Model else 1.0
+	remove_child(old)
+	if not Roster.keeps(id, old): old.queue_free()
+	actor = next
+	add_child(actor)
+	actor.heading = was_heading
+	actor.position.y = was_y
+	actor.scale = was_scale
+	actor.see(was_seen)
+	if down:
+		actor.lie()
+	else:
+		actor.walking = false
+		actor.stand()
+		if was_walk:
+			actor.walk(true)
+			if actor is Model: actor.stride = was_stride
+	actor.update(0)
 
 ## A ring for every spell the server names on it, thin and with different corners.
 func show_signs(aim: Dictionary) -> void:

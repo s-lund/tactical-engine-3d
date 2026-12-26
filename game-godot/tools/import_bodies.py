@@ -20,9 +20,12 @@ import import_models as IM, moves as M
 from import_models import GAME, HIDDEN, J, SHOP
 
 OUT = J(GAME, "heroes"); BODIES = J(SHOP, "bodies", "out"); HEADS = J(SHOP, "library", "heads"); TYPES = ("male", "female", "dwarf"); HEIGHTS = ("small", "normal", "tall")
-# What a class wears and holds until its equipment is shown piece by piece (step 8).  Names from workshop-3d/bodies/out: gear.json and holds.json.
-CLASSES = dict(barbarian=("as_barbarian", "axe"), bard=("studded", "rapier_dagger"), cleric=("mail_gambeson", "mace_heater"), druid=("hide", "staff"), fighter=("as_fighter", "sword_shield"), monk=("tunic", "quarterstaff"), paladin=("half_plate", "sword_kite"),
-               ranger=("as_ranger", "bow"), rogue=("as_elf_rogue", "daggers"), sorcerer=("bandit", "daggers"), warlock=("as_mage", "staff"), wizard=("as_mage", "staff"))
+# Armors, unarmored class clothes, 18 complete 9/9 holds, and held meshes for step 8.  Names from workshop-3d/bodies/out: gear.json and holds.json.
+ARMORS = dict(leather="as_elf_rogue", studded_leather="studded", chain_shirt="tunic_mail", chain_mail="mail_gambeson")
+CLASSES = dict(barbarian=("as_barbarian", "axe"), bard=("bard", "daggers"), cleric=("tunic", "sword_shield"), druid=("woodland_druid", "quarterstaff"), fighter=("tunic", "sword_shield"), monk=("monk", "quarterstaff"), paladin=("tunic", "sword_shield"),
+               ranger=("tunic", "bow"), rogue=("tunic", "daggers"), sorcerer=("sorcerer", "unarmed_cast"), warlock=("coven_warlock", "unarmed_cast"), wizard=("as_mage", "quarterstaff"))
+LOADOUTS = ("axe", "bow", "crossbow", "daggers", "flail_round_shield", "greatsword", "handaxes", "morningstar_shield", "quarterstaff", "scimitar", "spear", "spear_palm", "sword_dagger", "sword_long", "sword_shield", "trident_shield", "unarmed_cast", "unarmed_slam")
+HELD = ("axe_two_handed", "sword_great", "bow_long", "crossbow_light", "sword_long", "sword_arming", "sword_short", "scimitar", "dagger_long", "dagger_parrying", "axe_hand", "mace_flanged", "flail", "spear_winged", "staff_quarter", "club", "javelin", "sickle", "shield_round", "arrow", "bolt", "goat_lever", "goat_claw", "flail_ball")
 OFF = ("head", "head_under")      # nothing on the head: hair does not lie under hoods and helmets here
 PLAIN = dict(shirt="shirt_olive", hose="hose_wool"); CLOTH = dict(shirt=("Linen", 0x857b68), hose=("Wool", 0x4d4036))      # who has no clothes yet stands in these two, in plain linen and wool
 SHAPES = ("small", "tall", "thin", "strong", "small_thin", "small_strong", "tall_thin", "tall_strong")
@@ -57,9 +60,14 @@ def picture(data, most=1024):
     name = hashlib.md5(data).hexdigest()[:12]; there = glob.glob(J(OUT, "pictures", name + ".*"))
     if there: return os.path.basename(there[0])
     im = Image.open(io.BytesIO(data)); ext = "png" if im.format == "PNG" else "jpg"; path = J(OUT, "pictures", f"{name}.{ext}"); os.makedirs(J(OUT, "pictures"), exist_ok=True); part = J(OUT, "pictures", f"part{os.getpid()}_{name}")      # a name that another process does not take for the finished picture
-    if max(im.size) <= most: open(part, "wb").write(data)
+    if max(im.size) <= most:
+        with open(part, "wb") as f: f.write(data)
     else: im = im.resize([max(4, round(x * most / max(im.size))) for x in im.size], Image.LANCZOS); im.save(part, "PNG" if ext == "png" else "JPEG", **({} if ext == "png" else dict(quality=95, subsampling=0)))
-    os.replace(part, path); return os.path.basename(path)
+    try: os.replace(part, path)
+    except PermissionError:
+        if os.path.exists(path): os.remove(part)
+        else: raise
+    return os.path.basename(path)
 
 def material(g, folder, i, most=1024):
     """What a surface looks like: pictures by name, factors as they are (linear)."""
@@ -263,17 +271,25 @@ def moves(job):
         nodes.append(dict(name="Hero", children=[*root, len(nodes) - 1])); g.g["scenes"] = [dict(nodes=[len(nodes) - 1])]; g.g["scene"] = 0
         does = sorted(k.split("/")[1] for k in rec["clips"] if k.split("/")[0] == l and k.split("/")[1] not in ("defend", "hit", "down", "rise")); card = dict(type=t, height=h, weapons=l, attacks=does, fps=rec["fps"], held=holds[l]["held"], clips={k: rec["clips"][f"{l}/{k}"] for k in [*does, "defend", "hit", "down", "rise"] if f"{l}/{k}" in rec["clips"]})
         fig = M.Figure(nodes, card); first = fig.first; slots = []
-        for item, bone, hold in [(x["item"], x["bone"], x) for x in card["held"]] + ([("arrow", first["items"][1]["bone"], None)] if l == "bow" else []):
-            moving = ["drawn"] if item == "bow_long" else []; g.g["meshes"].append(dust(False, moving)); nodes.append(dict(name=item, mesh=len(g.g["meshes"]) - 1)); nodes.append(dict(name=f"slot_{item}", children=[len(nodes) - 1], **(IM.place(hold["rotation_xyzw"], hold["position"]) if hold else dict(scale=[HIDDEN] * 3))))
-            nodes[fig.ix[bone]]["children"].append(len(nodes) - 1); slots.append(dict(item=item, bone=bone, h=hold, node=len(nodes) - 1, mesh=len(nodes) - 2, moving=moving))
+        base = [(x["item"], x["bone"], x) for x in card["held"]]; seen_keys = {(item, bone) for item, bone, _ in base}; extras = []
+        for c in fig.clips.values():
+            for e in c["items"]:
+                if e and (e["item"], e["bone"]) not in seen_keys:
+                    seen_keys.add((e["item"], e["bone"])); extras.append((e["item"], e["bone"], None))
+        for item, bone, hold in base + extras:
+            moving = sorted({sk for c in fig.clips.values() for e in c["items"] if e and e["item"] == item and e["bone"] == bone for sk in e.get("shape", {})})
+            node_name = f"hold_{bone}" if hold else item; slot_name = f"slot_{bone}" if hold else f"slot_{item}"
+            g.g["meshes"].append(dust(False, moving)); nodes.append(dict(name=node_name, mesh=len(g.g["meshes"]) - 1)); nodes.append(dict(name=slot_name, children=[len(nodes) - 1], **(IM.place(hold["rotation_xyzw"], hold["position"]) if hold else dict(scale=[HIDDEN] * 3))))
+            nodes[fig.ix[bone]]["children"].append(len(nodes) - 1); slots.append(dict(item=item, bone=bone, h=hold, node=len(nodes) - 1, mesh=len(nodes) - 2, moving=moving, node_name=node_name, slot_name=slot_name))
         for n in nodes:
             if not n.get("children", 1): del n["children"]
         said, checks, idle = IM.movements(g, fig, card, range(len(names)), slots)
         for i in range(len(names)): nodes[i] |= IM.place(idle.rot[i][0], idle.pos[i][0])
         points = dict(shoot=dict(bone="hand_l", at=[0, 0, 0])) if l == "bow" else {}
-        if l == "staff": e = first["items"][0]; r = round(first["hit"][0] * first["fps"]); points["shoot"] = dict(bone="hand_r", at=[round(float(x), 4) for x in M.rot(e["place"][r, 3:], np.array([0, .75, 0])) + e["place"][r, :3]])
+        if l == "crossbow": e = next(x for x in first["items"] if x and x["item"] == "crossbow_light"); r = round(first["hit"][0] * first["fps"]); points["shoot"] = dict(bone="hand_r", at=[round(float(x), 4) for x in M.rot(e["place"][r, 3:], np.array([0, .54, 0])) + e["place"][r, :3]])
+        elif l in ("staff", "quarterstaff"): e = first["items"][0]; r = round(first["hit"][0] * first["fps"]); points["shoot"] = dict(bone="hand_r", at=[round(float(x), 4) for x in M.rot(e["place"][r, 3:], np.array([0, .72, 0])) + e["place"][r, :3]])
         name = f"{t}_{h}_{l}"; size = g.save(J(OUT, "moves", name, name + ".glb"))
-        with open(J(OUT, "moves", name, name + ".json"), "w", encoding="utf8", newline="\n") as f: json.dump(dict(animations=said, points=points, legs=round(fig.legs, 6), pelvis=np.round(np.asarray(fig_rest(nodes, names, up, at, turn)), 6).tolist(), held=[dict(item=s["item"], shape=(s["h"] or {}).get("shape", {})) for s in slots]), f, indent=1)
+        with open(J(OUT, "moves", name, name + ".json"), "w", encoding="utf8", newline="\n") as f: json.dump(dict(animations=said, points=points, legs=round(fig.legs, 6), pelvis=np.round(np.asarray(fig_rest(nodes, names, up, at, turn)), 6).tolist(), held=[dict(node=s["node_name"], slot=s["slot_name"], item=s["item"], bone=s["bone"], extra=s["h"] is None, moving=s["moving"], shape=(s["h"] or {}).get("shape", {})) for s in slots]), f, indent=1)
         out.append((name, size, checks))
     return out
 
@@ -286,16 +302,25 @@ def matrix(q, p): m = np.eye(4); m[:3, :3] = np.stack([M.rot(q, v) for v in np.e
 
 # ---------------------------------------------------------------- what there is
 def card(G, B, L, W):
-    sets = sorted({s for s, _ in CLASSES.values()}); more = load(BODIES, "attacks", "skin.json"); on = lambda s, t: [k for k in G["sets"][s]["wears"][t] if t in G["pieces"][k]["types"] and G["items"][G["pieces"][k]["item"]]["slot"] not in OFF]
+    sets = sorted({s for s, _ in CLASSES.values()} | set(ARMORS.values())); more = load(BODIES, "attacks", "skin.json"); on = lambda s, t: list(dict.fromkeys(k for k in G["sets"][s]["wears"][t] if t in G["pieces"][k]["types"] and G["items"][G["pieces"][k]["item"]]["slot"] not in OFF))
     outfits = {s: {t: dict(pieces=on(s, t), skin=more[t][s]) for t in TYPES} for s in sets} | {"": {t: dict(pieces=["plain_shirt", "plain_hose"]) for t in TYPES}}; pieces = {}
     for s in sets:
         for t in TYPES:
             for k in outfits[s][t]["pieces"]: x = G["pieces"][k]; y = x["types"][t]; e = pieces.setdefault(k, dict(slot=G["items"][x["item"]]["slot"], types={})); e["types"][t] = dict(hides=y["hides"], covers={a: b for a, b in y.get("covers", {}).items()})
     for part, k in PLAIN.items(): x = G["pieces"][k]; pieces["plain_" + part] = dict(slot=G["items"][x["item"]]["slot"], types={t: dict(hides=x["types"][t]["hides"], covers={}) for t in TYPES})
+    fit = {}      # body_height -> held item -> canonical grip/bar shape keys from holds.json
+    for t in TYPES:
+        for h in HEIGHTS:
+            got = {}
+            for hd in W["holds"][t][h].values():
+                for x in hd["held"]:
+                    if x["item"] in HELD and x.get("shape"):
+                        for k, v in x["shape"].items(): got.setdefault(x["item"], {}).setdefault(k, []).append(v)
+            fit[f"{t}_{h}"] = {i: {k: round(float(np.median(vs)), 3) for k, vs in sks.items()} for i, sks in sorted(got.items())}
     turns = {t: {n["name"]: n["rotation"] for n in Glb(J(BODIES, t + ".glb")).g["nodes"] if "mesh" not in n and "rotation" in n} for t in TYPES}
     return dict(version=1, bones=B["bones"], parent=B["parent"], types={t: dict(joints=B["types"][t]["joints"], shapes=B["types"][t]["shapes"], sizes=B["types"][t]["sizes"], turns=[turns[t][b] for b in B["bones"]]) for t in TYPES},
                 faces={k: {a: f[a] for a in ("name", "beards", "size", "centre", "chin", "eyes")} for k, f in L["faces"].items()}, sliders=L["sliders"], hair={k: dict(name=x["name"], faces=list(x["files"])) for k, x in L["hair"].items()}, beards={k: dict(name=x["name"], faces=list(x["files"])) for k, x in L["beards"].items()}, colours=L["colours"],
-                classes={k: dict(outfit=o, weapons=w) for k, (o, w) in CLASSES.items()}, outfits=outfits, pieces=pieces)
+                armors=ARMORS, classes={k: dict(outfit=o, weapons=w) for k, (o, w) in CLASSES.items()}, holds=list(LOADOUTS), held=list(HELD), fit=fit, outfits=outfits, pieces=pieces)
 
 
 def main():
@@ -303,7 +328,7 @@ def main():
     if not os.path.isdir(BODIES): sys.exit("workshop-3d/ is not here.  It is too large for Git; see workshop-3d/MOVED.md or ask for a copy.")
     G, B, L, W = load(BODIES, "gear.json"), load(BODIES, "bodies.json"), load(HEADS, "heads.json"), load(BODIES, "holds.json"); names = B["bones"]; os.makedirs(OUT, exist_ok=True); c = card(G, B, L, W)
     for d in [d for d in ("shapes", "heads", "held", "pictures", "styles") if only != "moves"] + (["moves"] if only != "shapes" else []): shutil.rmtree(J(OUT, d), ignore_errors=True)
-    loadouts = sorted({w for _, w in CLASSES.values()}); items = sorted({i for l in loadouts for i in W["loadouts"][l]["items"]} | {"arrow"}); MB = lambda x: f"{sum(x) / 1e6:.0f} MB"
+    loadouts = sorted(LOADOUTS); items = sorted(HELD); MB = lambda x: f"{sum(x) / 1e6:.0f} MB"
     with cf.ProcessPoolExecutor(max(2, min(20, (os.cpu_count() or 4) * 3 // 4))) as pool:
         if only != "moves":
             jobs = sorted({(t, k) for o in c["outfits"].values() for t, x in o.items() for k in x["pieces"] if not k.startswith("plain_")}); r = [pool.map(cloth, [(t, k, names) for t, k in jobs], chunksize=2), pool.map(plain, [(t, names, B["types"][t]["joints"][names.index("neck_01")]) for t in TYPES]), pool.map(body, [(t, names) for t in TYPES]), pool.map(weapon, items), pool.map(face, [(f, names) for f in L["faces"]]), pool.map(style, [(kind, k, f) for kind in ("hair", "beards") for k, x in L[kind].items() for f in x["files"]])]

@@ -47,7 +47,8 @@ func show_state(s: Dictionary) -> void:
 		if u.get("concealed", false) or not see.call(Vector2i(int(u.position.x), int(u.position.y))): continue
 		if u.kind == "hanging_lantern": fire = true
 		if Look.lit(u):
-			put.call(70, Vector3.ZERO, Look.TORCH, TORCH, REACH, true, u.id)
+			var hooded: bool = u.carried_light is Dictionary and int(u.carried_light.get("bright", 1)) == 0
+			put.call(70, Vector3.ZERO, Look.TORCH, TORCH * (.25 if hooded else 1.0), 2.0 if hooded else REACH, true, u.id)
 			fire = true
 		var f := Look.effect(u, "faerie_fire")
 		if f: put.call(55, Vector3(0, -.6, 0), Color(Look.DAMAGE[{green = "acid", blue = "cold"}.get(f.get("color"), "psychic")]), 3.5, 3.5, false, u.id)

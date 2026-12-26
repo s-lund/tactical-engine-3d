@@ -1,0 +1,233 @@
+extends Node
+## Headless Step 8 verification: all 277 hand combinations, 4 armors, 12 unarmored classes x 3 bodies,
+## 162 movement packs, sandbox/story/campaign equipment reading, <1ms set switching, weapon drop, Fear, torch burnout, and Wild Shape.
+##   godot --headless --path game-godot res://tests/equipment.tscn
+
+const WEAPONS := ["greataxe", "greatsword", "longbow", "shortbow", "light_crossbow", "longsword", "shortsword", "scimitar", "dagger", "handaxe", "mace", "club", "flail", "spear", "javelin", "quarterstaff", "sickle"]
+const ONE_HAND := ["longsword", "shortsword", "scimitar", "dagger", "handaxe", "mace", "club", "flail", "spear", "javelin", "quarterstaff", "sickle"]
+const LIGHTS := ["torch", "hooded_lantern", "lamp"]
+const ARMORS := ["leather", "studded_leather", "chain_shirt", "chain_mail"]
+const CLASSES := ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"]
+const BODIES := ["male", "female", "dwarf"]
+const HEIGHTS := ["small", "normal", "tall"]
+
+var _faults := 0
+
+func _fault(msg: String) -> void:
+	_faults += 1
+	print("FAULT: " + msg)
+
+func _check(cond: bool, msg: String) -> void:
+	if not cond: _fault(msg)
+
+func _ready() -> void:
+	HeroShape.folder = "user://figures_of_tests"
+	var card := HeroLook.card()
+	_check(not card.is_empty(), "heroes.json missing")
+	if _faults > 0:
+		get_tree().quit(1)
+		return
+
+	# 1. All 18 holds x 9 variants = 162 move packs
+	_check(card.holds.size() == 18, "expected 18 holds, got %d" % card.holds.size())
+	var hold_slots := {}      # hold -> {hand_r: bool, hand_l: bool, extras: Array, moving: Dictionary}
+	for h: String in card.holds:
+		for t: String in BODIES:
+			for hi: String in HEIGHTS:
+				var base := "res://heroes/moves/%s_%s_%s/%s_%s_%s" % [t, hi, h, t, hi, h]
+				_check(FileAccess.file_exists(base + ".glb"), "missing move glb: " + base)
+				_check(FileAccess.file_exists(base + ".json"), "missing move json: " + base)
+				var mc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(base + ".json"))
+				for req: String in ["idle", "walk", "attack", "defend", "hit", "down", "rise"]:
+					_check(mc.animations.has(req), "%s_%s_%s missing clip %s" % [t, hi, h, req])
+				if t == "male" and hi == "normal":
+					var info := {hand_r = false, hand_l = false, extras = [], moving = {}}
+					var nodes := {}
+					for s: Dictionary in mc.held:
+						_check(not nodes.has(s.node), "%s duplicate node %s" % [h, s.node])
+						nodes[s.node] = true
+						if s.get("extra", false): info.extras.append(s.item)
+						else:
+							if s.bone == "hand_r": info.hand_r = true
+							if s.bone == "hand_l": info.hand_l = true
+						if s.get("moving", []).size() > 0: info.moving[s.item] = s.moving
+					hold_slots[h] = info
+					if h == "bow":
+						_check("arrow" in info.extras and mc.points.has("shoot"), "bow missing arrow or shoot point")
+					elif h == "crossbow":
+						for ex: String in ["bolt", "goat_lever", "goat_claw"]: _check(ex in info.extras, "crossbow missing extra " + ex)
+						_check(mc.points.has("shoot") and "drawn" in info.moving.get("crossbow_light", []), "crossbow missing shoot point or drawn shape")
+					elif h == "flail_round_shield":
+						_check("flail_ball" in info.extras and "loose" in info.moving.get("flail", []), "flail_round_shield missing flail_ball or loose shape")
+					elif h == "handaxes":
+						_check(info.hand_r and info.hand_l, "handaxes must have distinct hand_r and hand_l slots")
+
+	# 2. All 277 legal (main_hand, off_hand) combinations
+	var mains := [""] + WEAPONS + LIGHTS
+	var offs := [""] + ["shield"] + ONE_HAND + LIGHTS
+	var combos := 0
+	var used_holds := {}
+	for m: String in mains:
+		for o: String in offs:
+			if m in HeroGear.TWO_HANDS and o != "": continue
+			combos += 1
+			for cls: String in ["fighter", "wizard"]:
+				var sp := HeroGear.resolve_hands(m, o, cls, false)
+				used_holds[sp.hold] = true
+				_check(hold_slots.has(sp.hold), "unknown hold %s for (%s, %s)" % [sp.hold, m, o])
+				if sp.right != "":
+					_check(sp.right in card.held and FileAccess.file_exists("res://heroes/held/%s.bin" % sp.right), "missing right mesh %s for (%s, %s)" % [sp.right, m, o])
+					_check(hold_slots[sp.hold].hand_r, "hold %s has no hand_r slot for right mesh %s (%s, %s)" % [sp.hold, sp.right, m, o])
+				if sp.left != "":
+					_check(sp.left in card.held and FileAccess.file_exists("res://heroes/held/%s.bin" % sp.left), "missing left mesh %s for (%s, %s)" % [sp.left, m, o])
+					_check(hold_slots[sp.hold].hand_l, "hold %s has no hand_l slot for left mesh %s (%s, %s)" % [sp.hold, sp.left, m, o])
+				if o in HeroGear.SINGLE_EDGED and sp.hold in ["daggers", "sword_dagger"]:
+					_check(sp.flip_l, "single-edged %s in %s must flip_l" % [o, sp.hold])
+				if sp.hold == "handaxes":
+					_check(not sp.flip_l, "handaxes must not flip_l for (%s, %s)" % [m, o])
+	_check(combos == 277, "expected 277 legal hand combinations, got %d" % combos)
+	_check(used_holds.size() == 18, "expected all 18 holds used, got %d" % used_holds.size())
+	print("277/277 hand combinations checked across %d holds" % used_holds.size())
+
+	# 3. All 4 armors & 12 unarmored classes x 3 bodies
+	for t: String in BODIES:
+		for a: String in ARMORS:
+			var o := HeroGear.outfit(a, "fighter", t)
+			_check(card.outfits.has(o), "missing armor outfit %s for %s" % [o, a])
+			for p: String in card.outfits[o][t].pieces:
+				_check(FileAccess.file_exists("res://heroes/shapes/%s/%s.bin" % [t, p]), "missing cloth %s/%s" % [t, p])
+		for c: String in CLASSES:
+			var o := HeroGear.outfit("", c, t)
+			_check(card.outfits.has(o), "missing class outfit %s for %s/%s" % [o, c, t])
+			var seen := {}
+			for p: String in card.outfits[o][t].pieces:
+				_check(not seen.has(p), "duplicate piece %s in %s/%s" % [p, o, t])
+				seen[p] = true
+				_check(FileAccess.file_exists("res://heroes/shapes/%s/%s.bin" % [t, p]), "missing class cloth %s/%s" % [t, p])
+	_check(HeroGear.outfit("", "druid", "dwarf") == "tunic", "dwarf unarmored druid should fall back to tunic")
+	_check(HeroGear.outfit("", "druid", "female") == "woodland_druid", "female unarmored druid should wear woodland_druid")
+
+	# 4. Sandbox fallback, story/campaign override, weapon switching speed, drops, Fear, torch burnout, Wild Shape, non-body species
+	var fighter_rec := {
+		id = "h_fight", kind = "fighter", species_id = "human", class_id = "fighter",
+		look = HeroLook.start("human", "male"),
+		equipped = {armor = "chain_mail", weapon = "longsword", shield = true, weapon_sets = [], active_set = 0},
+	}
+	var dragon_rec := {
+		id = "h_drag", kind = "paladin", species_id = "dragonborn", class_id = "paladin",
+		look = null,
+		equipped = {armor = "chain_mail", weapon = "greatsword", shield = false},
+	}
+	Roster.learn([fighter_rec, dragon_rec])
+	var u_fight := {id = "h_fight", name = "Aldric", kind = "fighter", controller = "player", position = {x = 2, y = 2}, facing = "S", hp = 12, hp_max = 12, conditions = [], dropped_weapon = false, dropped_held_items = [], carried_light = {}}
+	var u_drag := {id = "h_drag", name = "Rhogar", kind = "paladin", controller = "player", position = {x = 3, y = 2}, facing = "S", hp = 12, hp_max = 12, conditions = []}
+	_check(Roster.has(u_fight), "human fighter should have own body")
+	_check(not Roster.has(u_drag), "dragonborn should keep portrait figure")
+	_check(not Roster.has(u_fight.merged({kind = "wild_shape_wolf"}, true)), "Wild Shaped hero must not use HeroModel")
+
+	# Sandbox reads normalized legacy weapon/shield from saved hero record
+	var sp_sandbox := HeroGear.resolve(fighter_rec, {}, u_fight)
+	_check(sp_sandbox.outfit == "mail_gambeson" and sp_sandbox.hold == "sword_shield" and sp_sandbox.right == "sword_arming" and sp_sandbox.left == "shield_round", "sandbox normalization failed: %s" % [sp_sandbox])
+
+	# Story state overrides record with 2 weapon sets
+	var story_state := {
+		world = {
+			equipment = [{
+				id = "h_fight",
+				equipped = {
+					armor = "chain_mail", active_set = 0,
+					weapon_sets = [
+						{main_hand = "longsword", off_hand = "torch"},
+						{main_hand = "longbow", off_hand = null},
+					],
+				},
+			}],
+		},
+	}
+	Roster.sync(story_state)
+	var a0 := Roster.actor(u_fight, story_state) as HeroModel
+	_check(a0 != null and a0.gear_key.begins_with("scimitar|sword_arming||"), "set 0 longsword+torch should use 1H scimitar hold: %s" % (a0.gear_key if a0 else "null"))
+	add_child(a0)
+
+	# Switch to set 1 (longbow) — must be pre-warmed (< 5 ms) and share exact body/head ArrayMesh
+	story_state.world.equipment[0].equipped.active_set = 1
+	var t0 := Time.get_ticks_usec()
+	var a1 := Roster.actor_if_changed(u_fight, story_state, a0) as HeroModel
+	var swap_ms := (Time.get_ticks_usec() - t0) / 1000.0
+	_check(a1 != null and a1.gear_key.begins_with("bow||bow_long|"), "set 1 switch failed: %s" % (a1.gear_key if a1 else "null"))
+	_check(swap_ms < 5.0, "pre-warmed set swap took %.2f ms (expected < 5 ms)" % swap_ms)
+	_check(a0._skin.mesh == a1._skin.mesh and a0._head.mesh == a1._head.mesh, "pre-warmed rigs must share body and head ArrayMesh")
+	print("Pre-warmed weapon set switch: %.3f ms (shared body/head ArrayMesh)" % swap_ms)
+	remove_child(a0)
+	add_child(a1)
+
+	# Verify actual HeroModel instantiation for flail (loose + flail_ball), crossbow (drawn + bolt/lever/claw + shoot), handaxes (2 distinct axes)
+	var made_f := HeroShape.finished(fighter_rec.look, "mail_gambeson", 4)
+	for test_case: Array in [
+		["flail", "shield", "flail_round_shield", "loose", "flail_ball"],
+		["light_crossbow", "", "crossbow", "drawn", "bolt"],
+		["handaxe", "handaxe", "handaxes", "", ""],
+		["longbow", "", "bow", "drawn", "arrow"],
+	]:
+		var sp := HeroGear.resolve_hands(test_case[0], test_case[1], "fighter", false)
+		sp.outfit = "mail_gambeson"
+		var hm := HeroModel.new(fighter_rec.look, sp, made_f, "fighter")
+		add_child(hm)
+		hm.update(0)
+		if test_case[3] != "":
+			var found_bs := false
+			for mi: MeshInstance3D in hm.meshes:
+				if mi.mesh.get_blend_shape_count() > 0 and mi.find_blend_shape_by_name(test_case[3]) >= 0: found_bs = true
+			_check(found_bs, "%s missing blend shape %s on HeroModel" % [test_case[2], test_case[3]])
+		if test_case[4] != "":
+			_check(hm.find_child(test_case[4], true, false) != null, "%s missing extra prop %s" % [test_case[2], test_case[4]])
+		if test_case[2] == "handaxes":
+			_check(hm.find_child("hold_hand_r", true, false) != null and hm.find_child("hold_hand_l", true, false) != null, "handaxes missing distinct hold_hand_r / hold_hand_l")
+		for clip: String in ["idle", "walk", "attack", "defend", "hit", "down", "rise"]:
+			_check(hm.player.has_animation(clip), "%s missing clip %s in AnimationPlayer" % [test_case[2], clip])
+			hm.player.play(clip)
+			hm.player.seek(hm.player.get_animation(clip).length * 0.5, true)
+			hm.skeleton.force_update_all_bone_transforms()
+		remove_child(hm)
+		hm.free()
+	print("Flail/crossbow/handaxes/bow HeroModel runtime checks passed")
+
+	# Switch back to set 0 + test carried light lit -> hooded -> snuffed -> last torch burned out (longsword becomes 2H versatile!)
+	story_state.world.equipment[0].equipped.active_set = 0
+	var u_lit := u_fight.merged({carried_light = {item = "hooded_lantern", bright = 6, total = 12}}, true)
+	var sp_lit := HeroGear.resolve(fighter_rec, story_state, u_lit)
+	_check(sp_lit.light_bone == "hand_l" and not sp_lit.hooded, "lit light_bone check failed: %s" % [sp_lit])
+	var u_hood := u_fight.merged({carried_light = {item = "hooded_lantern", bright = 0, total = 1}}, true)
+	var sp_hood := HeroGear.resolve(fighter_rec, story_state, u_hood)
+	_check(sp_hood.light_bone == "hand_l" and sp_hood.hooded, "hooded light check failed: %s" % [sp_hood])
+	# Last torch burned out: server clears off_hand -> longsword shifts to 2H versatile sword_long!
+	story_state.world.equipment[0].equipped.weapon_sets[0].off_hand = null
+	var sp_burnout := HeroGear.resolve(fighter_rec, story_state, u_fight)
+	_check(sp_burnout.hold == "sword_long" and sp_burnout.right == "sword_long" and sp_burnout.light_bone == "", "torch burnout versatile shift failed: %s" % [sp_burnout])
+
+	# Dropped weapon while standing vs downed
+	var sp_drop_stand := HeroGear.resolve(fighter_rec, {}, u_fight.merged({dropped_weapon = true}, true))
+	_check(sp_drop_stand.hold == "sword_shield" and sp_drop_stand.right == "" and sp_drop_stand.left == "shield_round", "standing dropped_weapon must keep shield and clear main hand: %s" % [sp_drop_stand])
+	var sp_drop_down := HeroGear.resolve(fighter_rec, {}, u_fight.merged({dropped_weapon = true, hp = 0, conditions = ["unconscious"]}, true))
+	_check(sp_drop_down.right == "sword_arming", "downed dropped_weapon must keep weapon for down clip: %s" % [sp_drop_down])
+
+	# Fear drops both hands even in sandbox
+	var u_fear := u_fight.merged({dropped_held_items = [{item_id = "longsword", held_slot = "main_hand", position = {x = 2, y = 2}}, {item_id = "shield", held_slot = "shield", position = {x = 2, y = 2}}]}, true)
+	var sp_fear := HeroGear.resolve(fighter_rec, {}, u_fear)
+	_check(sp_fear.hold == "unarmed_slam" and sp_fear.right == "" and sp_fear.left == "", "Fear dropped_held_items must empty both hands: %s" % [sp_fear])
+
+	# Regression: toggling armor back to an already-built outfit while a background thread builds another must not overwrite with stale outfit
+	story_state.world.equipment[0].equipped.armor = null
+	Roster.sync(story_state)
+	story_state.world.equipment[0].equipped.armor = "chain_mail"
+	Roster.sync(story_state)
+	var a_after_toggle := Roster.actor(u_fight, story_state) as HeroModel
+	_check(a_after_toggle != null and a_after_toggle.outfit_name == "mail_gambeson" and Roster._made["h_fight"][0] == HeroShape.form(HeroLook.clean(fighter_rec.look), "mail_gambeson"), "armor toggle race left stale outfit in Roster._made")
+	if a_after_toggle and not Roster.keeps("h_fight", a_after_toggle): a_after_toggle.free()
+
+	# Clean up test nodes cleanly
+	remove_child(a1)
+	if not Roster.keeps("h_fight", a1): a1.free()
+	Roster.finish()
+	print("equipment tests: " + ("all passed" if _faults == 0 else "%d FAULTS" % _faults))
+	get_tree().quit(mini(_faults, 1))

@@ -33,13 +33,47 @@ func _ready() -> void:
 			var l := HeroLook.start(species)
 			l.merge({skin = c, eyes = HeroLook.EYES.values()[row.size() % 9], hair_colour = HeroLook.card().colours.values()[row.size() % HeroLook.card().colours.size()]}, true)
 			row.append([l, a.get("class", "")])
+		"armors":
+			for armor: String in ["leather", "studded_leather", "chain_shirt", "chain_mail"]:
+				for b: Array in [["human", "male"], ["elf", "female"], ["dwarf", "dwarf"]]:
+					var l := HeroLook.start(b[0], b[1])
+					var sp := HeroGear.resolve_hands("longsword", "shield", "fighter")
+					sp.outfit = HeroGear.outfit(armor, "fighter", b[1])
+					row.append([l, sp])
+		"weapons":
+			var pairs := [
+				["greataxe", ""], ["greatsword", ""], ["longbow", ""], ["light_crossbow", ""],
+				["longsword", ""], ["longsword", "shield"], ["shortsword", ""], ["scimitar", ""],
+				["dagger", "dagger"], ["handaxe", "handaxe"], ["mace", "shield"], ["club", ""],
+				["flail", "shield"], ["spear", ""], ["javelin", "shield"], ["quarterstaff", ""],
+				["sickle", "shield"], ["scimitar", "handaxe"],
+			]
+			var slice_from := int(a.get("from_idx", "0"))
+			var slice_to := mini(pairs.size(), int(a.get("to_idx", str(pairs.size()))))
+			for idx in range(slice_from, slice_to):
+				var pr: Array = pairs[idx]
+				var b: Array = [["human", "male"], ["elf", "female"], ["dwarf", "dwarf"]][idx % 3]
+				var l := HeroLook.start(b[0], b[1])
+				var sp := HeroGear.resolve_hands(pr[0], pr[1], "fighter")
+				sp.outfit = HeroGear.outfit(["leather", "studded_leather", "chain_shirt", "chain_mail"][idx % 4], "fighter", b[1])
+				row.append([l, sp])
+		"unarmored":
+			var cls_list := ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"]
+			for idx in cls_list.size():
+				var c: String = cls_list[idx]
+				var b: Array = [["human", "male"], ["elf", "female"], ["dwarf", "dwarf"]][idx % 3]
+				var l := HeroLook.start(b[0], b[1])
+				var sp := HeroGear.resolve_hands("", "", c)
+				sp.outfit = HeroGear.outfit("", c, b[1])
+				row.append([l, sp])
 	if a.get("row") == "map": _as_on_the_map()
 	var start := Time.get_ticks_msec()
 	for r: Array in row:
-		var made := HeroShape.finished(r[0], HeroModel.outfit_of(r[1]), 8)
+		var out_name: String = r[1].outfit if r[1] is Dictionary else HeroModel.outfit_of(r[1])
+		var made := HeroShape.finished(r[0], out_name, 8)
 		var t := Time.get_ticks_msec()
 		people.append(HeroModel.new(r[0], r[1], made))
-		print("%s %s: %d ms, put together %d ms" % [r[0].body, r[1], Time.get_ticks_msec() - start, Time.get_ticks_msec() - t])
+		print("%s %s: %d ms, put together %d ms" % [r[0].body, out_name if out_name else str(r[1]), Time.get_ticks_msec() - start, Time.get_ticks_msec() - t])
 		start = Time.get_ticks_msec()
 	if a.has("drawn"): people.append(Kinds.make(a.drawn, "3d"))
 	var apart := float(a.get("apart", "1.3"))

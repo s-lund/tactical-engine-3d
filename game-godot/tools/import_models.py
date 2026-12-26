@@ -101,12 +101,12 @@ def movements(g, fig, card, bones, slots, lids=()):
         for i in sorted(bones): track(an, i, "rotation", t, p.rot[i])
         track(an, fig.top, "translation", t, p.pos[fig.top])
         for s in slots:
-            k = next((e for e in items if e and e["item"] == s["item"]), None); there = np.ones(len(t), bool)
+            k = next((e for e in items if e and e["item"] == s["item"] and e["bone"] == s["bone"]), None) or next((e for e in items if e and e["item"] == s["item"]), None); there = np.ones(len(t), bool)
             if k: q, at = k["place"][rows, 3:], k["place"][rows, :3]
             elif s["h"]: q, at = [s["h"]["rotation_xyzw"]] * len(t), [s["h"]["position"]] * len(t)
             else: q, at, there = [[0, 0, 0, 1.]] * len(t), [[0, 0, 0.]] * len(t), ~there
             if k and k["seen"] and len(rows) == len(t) and rows[-1] > 0: there = (t >= k["seen"][0]) & (t < k["seen"][1])
-            elif k and k["seen"]: there = np.zeros(len(t), bool)
+            elif k and k["seen"]: there = np.full(len(t), k["seen"][0] <= 0, bool)
             track(an, s["node"], "rotation", t, q); track(an, s["node"], "translation", t, at)
             if not s["h"]: track(an, s["node"], "scale", t, np.where(there, 1., HIDDEN)[:, None].repeat(3, 1))
             for shape in s["moving"]: track(an, s["mesh"], "weights", t, (k["shape"][shape][rows] if k and shape in k["shape"] else np.zeros(len(t)))[:, None])
@@ -127,7 +127,7 @@ def movements(g, fig, card, bones, slots, lids=()):
         if a == "down":      # from when on it lies still: the last moment at which a bone still turns by more than half a degree
             off = np.max([2 * np.degrees(np.arccos(np.clip(np.abs((p.rot[i] * p.rot[i][-1:]).sum(1)), 0, 1))) for i in bones], 0); said[name]["lies"] = float(c["lies"][0]) if c.get("lies") else round(float(t[min(len(t) - 1, np.flatnonzero(off > .5)[-1] + 1)]), 3)
         for s in slots:      # a weapon that leaves the hand
-            k = next((e for e in c["items"] if e and e["item"] == s["item"]), None)
+            k = next((e for e in c["items"] if e and e["item"] == s["item"] and e["bone"] == s["bone"]), None) or next((e for e in c["items"] if e and e["item"] == s["item"]), None)
             if k and s["h"] and a not in ("down", "rise"): d = np.linalg.norm(k["place"][rows, :3], axis=1).max(); checks.append(f"{name}/{s['item']} {d:.2f}") if d > .35 else None
     return said, checks, idle
 

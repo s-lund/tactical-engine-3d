@@ -6,23 +6,40 @@ const ROOTS := preload("res://shaders/figure_roots.gdshader")
 static var _clothes := {}      ## surface of clothes or weapons -> material, shared by all heroes
 static var _weapons := {}
 var look: Dictionary
+var gear_key := ""      ## HeroGear spec key this rig was put together for
+var outfit_name := ""      ## outfit baked into made.body
 var _mine := {}      ## the materials that carry this hero's colours
 var _skin: MeshInstance3D
 var _head: MeshInstance3D
+var _light_at: BoneAttachment3D
+var _light_orb: MeshInstance3D
+var _light_hooded := false
+var _light_t := 0.0
 
-## made: {body, head, joints} from HeroShape; dress: a class, or "" for shirt and hose with empty hands.
-func _init(look_: Dictionary, dress: String, made: Dictionary, kind_ := "") -> void:
+## made: {body, head, joints} from HeroShape; dress: HeroGear spec Dictionary, a class String, or "" for shirt and hose with empty hands.
+func _init(look_: Dictionary, dress: Variant, made: Dictionary, kind_ := "") -> void:
 	look = look_
-	var way := HeroModel.moves_of(look, dress)
-	super(kind_, HeroModel._card(look, way), HeroModel._put_together(look, dress, way, made))
+	var spec := HeroModel._spec(dress)
+	gear_key = spec.get("key", "")
+	outfit_name = spec.get("outfit", outfit_of(dress) if dress is String else "")
+	var way := HeroModel.moves_of(look, spec.hold)
+	super(kind_, HeroModel._card(look, way), HeroModel._put_together(look, spec, way, made))
 	for m in meshes: if m.name == "Body": _skin = m
 	for m in meshes: if m.name == "Head": _head = m
 	colour(look)
+	if spec.has("light_bone"): set_hand_light(spec.light_bone, spec.get("hooded", false))
 
 static func outfit_of(dress: String) -> String: return HeroLook.card().classes[dress].outfit if HeroLook.card().classes.has(dress) else ""
-static func moves_of(l: Dictionary, dress: String) -> String:
+static func moves_of(l: Dictionary, hold_: String) -> String:
+	var h := hold_ if HeroLook.card().get("holds", []).is_empty() or hold_ in HeroLook.card().holds else "sword_shield"
+	return "res://heroes/moves/%s_%s_%s/%s_%s_%s" % [l.body, HeroLook.hold(l.height), h, l.body, HeroLook.hold(l.height), h]
+
+static func _spec(dress: Variant) -> Dictionary:
+	if dress is Dictionary: return dress
+	if dress is String and dress == "": return {plain = true, hold = "sword_shield", right = "", left = "", flip_l = false, shift_r = 0.0, shift_l = 0.0, key = ""}
 	var c: Dictionary = HeroLook.card().classes
-	return "res://heroes/moves/%s_%s_%s/%s_%s_%s" % [l.body, HeroLook.hold(l.height), c[dress if c.has(dress) else "fighter"].weapons, l.body, HeroLook.hold(l.height), c[dress if c.has(dress) else "fighter"].weapons]
+	var w: String = c[dress if c.has(dress) else "fighter"].weapons
+	return {use_default = true, hold = w, right = "", left = "", flip_l = false, shift_r = 0.0, shift_l = 0.0, key = w}
 
 static func _legs(at: Callable) -> float: return at.call("thigh_r").distance_to(at.call("calf_r")) + at.call("calf_r").distance_to(at.call("foot_r"))
 
@@ -36,7 +53,7 @@ static func _card(l: Dictionary, way: String) -> Dictionary:
 	c.height_m = HeroLook.centimetres(l) / 100.0
 	return c
 
-static func _put_together(l: Dictionary, dress: String, way: String, made: Dictionary) -> Node3D:
+static func _put_together(l: Dictionary, spec: Dictionary, way: String, made: Dictionary) -> Node3D:
 	var body: Node3D = load(way + ".glb").instantiate()
 	var c := _card(l, way)
 	var card_ := HeroLook.card()
@@ -57,17 +74,32 @@ static func _put_together(l: Dictionary, dress: String, way: String, made: Dicti
 		s.set_bone_pose_position(b, at)
 		skin.add_named_bind(card_.bones[i], Transform3D(Basis(world[i]), joints[i]).affine_inverse())
 	var library := AnimationLibrary.new()
-	if dress == "": library.add_animation("idle", _breathing(_way_to(p, s), world))
+	if spec.get("plain", false): library.add_animation("idle", _breathing(_way_to(p, s), world))
 	else: _move(p, library, s, joints, world, c)
 	p.remove_animation_library("")
 	p.add_animation_library("", library)
-	# weapons in the hands, or empty hands
+	# weapons in the hands, clip extras (arrow, bolt, lever, flail ball), or empty hands
+	var fit: Dictionary = card_.get("fit", {}).get("%s_%s" % [l.body, HeroLook.hold(l.height)], {})
 	for h: Dictionary in c.held:
-		var m: MeshInstance3D = body.find_child(h.item, true, false)
-		if dress == "":
+		var m: MeshInstance3D = body.find_child(h.get("node", h.item), true, false)
+		if m == null: continue
+		if spec.get("plain", false):
 			m.get_parent().remove_child(m)
 			m.free()
-		else: m.mesh = _weapon(h.item, h.shape)
+			continue
+		if h.get("extra", false):
+			m.mesh = _weapon(h.item, {}, h.get("moving", []))
+			continue
+		var want: String = h.item if spec.get("use_default", false) else (spec.right if h.get("bone", "hand_r") == "hand_r" else spec.left)
+		if want == "":
+			m.get_parent().remove_child(m)
+			m.free()
+			continue
+		var shape_: Dictionary = h.shape if want == h.item and not h.shape.is_empty() else fit.get(want, {})
+		m.mesh = _weapon(want, shape_, h.get("moving", []))
+		if h.get("bone") == "hand_l" and spec.get("flip_l", false): m.rotation.y = PI
+		var shift: float = spec.get("shift_r", 0.0) if h.get("bone", "hand_r") == "hand_r" else spec.get("shift_l", 0.0)
+		if shift != 0.0: m.position.y = shift
 	var grain: MeshInstance3D = s.find_children("*", "MeshInstance3D", false, false)[0]
 	s.remove_child(grain)
 	grain.free()
@@ -159,22 +191,26 @@ static func _place(a: Animation, joints: PackedVector3Array, world: Array[Quater
 		x = x * Transform3D(Basis(q), at)
 	return x.origin
 
-static func _weapon(item: String, shape: Dictionary) -> ArrayMesh:
-	var key := item + JSON.stringify(shape)
+static func _weapon(item: String, shape: Dictionary, moving: Array = []) -> ArrayMesh:
+	var key := "%s|%s|%s" % [item, JSON.stringify(shape), ",".join(moving)]
 	if _weapons.has(key): return _weapons[key]
 	var f := Shelf.at("res://heroes/held/%s.bin" % item)
 	var r := ArrayMesh.new()
 	r.blend_shape_mode = Mesh.BLEND_SHAPE_MODE_RELATIVE
-	var bends := false
-	for m: Dictionary in f.meta.meshes: bends = bends or "drawn" in m.shapes
-	if bends: r.add_blend_shape("drawn")      # a bow: moved by the animation
+	var keep: Array[String] = []
+	for bn: String in moving:
+		for m: Dictionary in f.meta.meshes:
+			if bn in m.shapes:
+				keep.append(bn)
+				r.add_blend_shape(bn)      # bow/crossbow drawn, flail loose: moved by the animation
+				break
 	var paints := []
 	for i in f.meta.meshes.size():
 		var m: Dictionary = f.meta.meshes[i]
 		var a := []
 		a.resize(Mesh.ARRAY_MAX)
 		var V := f.points("%d/v" % i).duplicate()
-		for s: String in m.shapes: if shape.get(s):
+		for s: String in m.shapes: if not s in keep and shape.get(s):
 			var d := f.points("%d/%s" % [i, s])
 			for k in V.size(): V[k] += d[k] * shape[s]
 		a[Mesh.ARRAY_VERTEX] = V
@@ -184,12 +220,12 @@ static func _weapon(item: String, shape: Dictionary) -> ArrayMesh:
 		if f.has("%d/c" % i): a[Mesh.ARRAY_COLOR] = f.colours("%d/c" % i)
 		a[Mesh.ARRAY_INDEX] = f.ints("%d/ix" % i)
 		var moved := []
-		if bends:
+		for bn: String in keep:
 			var b := []
 			b.resize(3)
 			var none := PackedVector3Array()
 			none.resize(V.size())
-			b[0] = f.points("%d/drawn" % i) if "drawn" in m.shapes else none
+			b[0] = f.points("%d/%s" % [i, bn]) if bn in m.shapes else none
 			b[1] = none
 			if a[Mesh.ARRAY_TANGENT]:
 				var flat := PackedFloat32Array()
@@ -201,6 +237,53 @@ static func _weapon(item: String, shape: Dictionary) -> ArrayMesh:
 	r.set_meta("paints", paints)
 	_weapons[key] = r
 	return r
+
+## A standalone held mesh (weapon or shield) with its shared PBR materials, for laying dropped gear on a tile.
+static func weapon_prop(item: String) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	m.mesh = _weapon(item, {}, [])
+	var paints: Array = m.mesh.get_meta("paints")
+	for i in paints.size():
+		var key := JSON.stringify(paints[i].look)
+		if not _clothes.has(key): _clothes[key] = _paint(paints[i].look, FIGURE)
+		m.set_surface_override_material(i, _clothes[key])
+	return m
+
+## Warm glow at the hand holding a lit torch, lantern, or lamp until workshop held models exist.
+func set_hand_light(bone: String, hooded := false) -> void:
+	if bone == "" or skeleton == null or skeleton.find_bone(bone) < 0:
+		if _light_at: _light_at.visible = false
+		return
+	if _light_at == null:
+		_light_at = BoneAttachment3D.new()
+		_light_at.name = "HandLight"
+		skeleton.add_child(_light_at)
+		_light_orb = MeshInstance3D.new()
+		var sp := SphereMesh.new()
+		sp.radius = .045
+		sp.height = .09
+		sp.radial_segments = 12
+		sp.rings = 6
+		_light_orb.mesh = sp
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_light_orb.material_override = mat
+		_light_orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_light_orb.position = Vector3(0, .14, 0)
+		_light_at.add_child(_light_orb)
+	_light_at.bone_name = bone
+	_light_at.visible = true
+	_light_hooded = hooded
+	(_light_orb.material_override as StandardMaterial3D).albedo_color = Color(1.0, .62, .24, .45) if hooded else Color(1.0, .72, .32, .92)
+	_light_orb.scale = Vector3.ONE * (.58 if hooded else 1.0)
+
+func update(dt: float) -> void:
+	super(dt)
+	if _light_at and _light_at.visible:
+		_light_t += dt
+		var base := .58 if _light_hooded else 1.0
+		_light_orb.scale = Vector3.ONE * (base * (1.0 + .09 * sin(_light_t * 11.0) + .05 * sin(_light_t * 27.0)))
 
 # ---------------------------------------------------------------- colours
 static func picture(name_: Variant) -> Texture2D: return load("res://heroes/pictures/" + name_) if name_ is String else null

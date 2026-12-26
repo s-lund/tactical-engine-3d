@@ -98,6 +98,7 @@ class Waiter: signal over
 func show_state(s: Dictionary) -> void:
 	if Walk.on(s): s = hud.walk.prepared(s)
 	state = s
+	Roster.sync(s)
 	telling = s.get("mode") == "explore"
 	visible = not telling
 	if telling:
@@ -118,7 +119,7 @@ func show_state(s: Dictionary) -> void:
 		if u.get("concealed", false): continue
 		here[u.id] = true
 		if not figures.has(u.id):
-			var f := Figure.new(u, stage)
+			var f := Figure.new(u, stage, s)
 			figures[u.id] = f
 			f.position = spot(u, u.position.x, u.position.y, feet(u))
 			add_child(f)
@@ -128,6 +129,7 @@ func show_state(s: Dictionary) -> void:
 			continue
 		var f: Figure = figures[u.id]
 		if f.unit.kind != u.kind: _exchange(f, u)
+		else: f.sync_hero(u, s)
 		f.take(u)
 	for id: String in figures.keys():
 		if not here.has(id):
@@ -177,7 +179,7 @@ func _tell(s: Dictionary) -> void:
 
 func _exchange(f: Figure, u: Dictionary) -> void:      # it has turned into something else
 	f.queue_free()
-	var n := Figure.new(u, stage)
+	var n := Figure.new(u, stage, state)
 	n.position = f.position
 	figures[u.id] = n
 	n.stepped.connect(_stepped.bind(n))
@@ -219,8 +221,11 @@ func _new_map(s: Dictionary, map: String) -> void:
 func _sweep() -> void:
 	for f: Figure in figures.values(): f.queue_free()
 	figures.clear()
+	Roster.clear_rigs()
 	for a: Actor in _spirits.values(): a.queue_free()
 	_spirits.clear()
+	for m: MeshInstance3D in _dropped.values(): m.queue_free()
+	_dropped.clear()
 	for b in _bolts: if is_instance_valid(b): b.queue_free()
 	_bolts.clear()
 	for w in _waiting: w.who.over.emit.call_deferred()
@@ -295,6 +300,7 @@ func _paint() -> void:
 	var asks: Variant = state.get("pending_decision")
 	var matters: Array = [asks.unit_id, asks.get("trigger_unit_id")] if asks is Dictionary else []      # while somebody may react, the others step back
 	_show_spirits()
+	_show_dropped()
 	if not _struck_in(Link.playback_of(state)): effects.show_state(state)
 	for f: Figure in figures.values():
 		if f.lamp: f.lamp.visible = marks.sees(Vector2i(int(f.unit.position.x), int(f.unit.position.y)))
@@ -331,6 +337,47 @@ func _move_spirits(dt: float) -> void:
 		var to: Vector3 = a.get_meta("to")
 		a.position = to if dt == 0 else a.position.move_toward(to + Vector3(0, .07 * sin(_clock * 2.2), 0), dt * 6)
 		a.update(dt)
+
+# ---------------------------------------------------------------- dropped weapons and shields on the ground
+var _dropped := {}      ## key -> MeshInstance3D
+func _show_dropped() -> void:
+	var want := {}
+	if not HeroLook.card().is_empty():
+		for u: Dictionary in state.units:
+			if u.get("concealed", false): continue
+			if u.get("dropped_weapon", false) and not Figure.lies(u) and u.get("dropped_weapon_at") is Dictionary:
+				var eq := Roster.equipped_of(state, u.id) if Roster.has(u) else {}
+				var item_id: String = eq.sets[eq.active].main_hand if not eq.is_empty() else str(u.get("equipped_weapon_id", ""))
+				var mesh_name := HeroGear.mesh_of(item_id, "main", false)
+				if mesh_name != "":
+					var pos: Dictionary = u.dropped_weapon_at
+					want["%s:main:%s" % [u.id, mesh_name]] = {mesh = mesh_name, x = int(pos.x), y = int(pos.y), slot = 0}
+			var items: Variant = u.get("dropped_held_items")
+			if items is Array:
+				for i in items.size():
+					var d: Variant = items[i]
+					if not (d is Dictionary and d.get("position") is Dictionary): continue
+					var hand := "off" if d.get("held_slot") == "off_hand" else "main"
+					var mesh_name := HeroGear.mesh_of(str(d.get("item_id", "")), hand, false)
+					if mesh_name != "":
+						var pos: Dictionary = d.position
+						want["%s:held:%d:%s" % [u.id, i, mesh_name]] = {mesh = mesh_name, x = int(pos.x), y = int(pos.y), slot = i}
+	for k: String in _dropped.keys():
+		if not want.has(k):
+			_dropped[k].queue_free()
+			_dropped.erase(k)
+	for k: String in want:
+		var w: Dictionary = want[k]
+		var tile := Vector2i(w.x, w.y)
+		if not _dropped.has(k):
+			var m := HeroModel.weapon_prop(w.mesh)
+			var slot_i := int(w.slot)
+			var spread: float = .22 * (slot_i % 3 - 1) if slot_i > 0 else .16
+			m.rotation = Vector3(-PI / 2, .45 + slot_i * 1.1, 0)
+			m.position = land.on(w.x, w.y) + Vector3(spread, .035, .14)
+			add_child(m)
+			_dropped[k] = m
+		_dropped[k].visible = marks.sees(tile)
 
 # ---------------------------------------------------------------- walking
 func _walk(pb: Dictionary, key: String) -> void:

@@ -39,12 +39,12 @@ const ELF = { ear_point: 1, eye_tilt: .4 };
 const heroes = {
   "Linen, long hair, great beard": hero("male", "male", 0, 0, null, "long", "great", { jaw: .5, face_long: .3, chin_out: .4, cheekbones: .4 }),
   "Dwarf in mail, braids": hero("dwarf", "dwarf", .2, .5, "mail_gambeson", "braids", "great", { jaw: .4, age: 1 }),
-  "Small fighter, shoulder-long hair": hero("female", "female", -.4, -.3, "as_fighter", "shoulder", null, { cheekbones: .3, ...ELF }),
-  "Tall monk, one braid": hero("female", "female", .5, .2, "tunic", "braid", null),
+  "Small fighter in chain shirt, shoulder-long hair": hero("female", "female", -.4, -.3, "tunic_mail", "shoulder", null, { cheekbones: .3, ...ELF }),
+  "Tall monk, one braid": hero("female", "female", .5, .2, "monk", "braid", null),
   "Tall thin elf in robes": hero("male", "male", 1, -1, "as_mage", "long", null, { ...ELF, age: -1, nose_wide: -.4 }),
   "Small strong barbarian, ponytail, stubble": hero("male", "male", -1, 1, "as_barbarian", "ponytail", "stubble", { brow_ridge: 1, lips: -1 }),
-  "Woman with a man's face in half plate": hero("female", "male", .7, .9, "half_plate", "swept", "stubble", { head_wide: 1, face_full: 1 }),
-  "Thin ranger, braids of a dwarf's face": hero("male", "dwarf", .3, -.7, "as_ranger", "braids", "great"),
+  "Woman with a man's face in studded leather": hero("female", "male", .7, .9, "studded", "swept", "stubble", { head_wide: 1, face_full: 1 }),
+  "Thin rogue in leather, braids of a dwarf's face": hero("male", "dwarf", .3, -.7, "as_elf_rogue", "braids", "great"),
 };
 const temp = mkdtempSync(join(tmpdir(), "godot-body-")), chunks = [], told = [];
 let size = 0;
