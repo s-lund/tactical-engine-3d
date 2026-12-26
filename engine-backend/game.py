@@ -738,9 +738,14 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
 
     def to_state(self) -> GameState:
         from game_action_dispatch import dispatch_state_projection
-        from tactical_checks import shown_after_move
-        with shown_after_move(self):
-            return dispatch_state_projection(self, self._project_core_state)
+        from tactical_checks import _checks, shown_after_move
+        # Read-only state projection must never trigger interactive AwaitCheck prompts.
+        token = _checks.set(None)
+        try:
+            with shown_after_move(self):
+                return dispatch_state_projection(self, self._project_core_state)
+        finally:
+            _checks.reset(token)
 
     def _project_core_state(self) -> GameState:
         from srd.feature_rules import incapacitated

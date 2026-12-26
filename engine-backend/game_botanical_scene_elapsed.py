@@ -1571,9 +1571,30 @@ def rebind_native_combat_after_revival_restore(game, receipt):
                 receipt.acknowledgements, receipt.rng_state, receipt.quiet_scene_source)
             or binding.rng.getstate() != receipt.rng_state or game.rng is not binding.rng
             or receipt.state.elapsed_rounds != owner.clock or owner.state.elapsed_rounds != owner.clock
-            or owner.combat_observed or owner.combat_debited or owner.interval is not None
+            or owner.processing or owner.turn is not None or owner.round_end is not None
+            or owner.combat_complete or owner.combat_debited
             or owner.combat_action is None or game.round_number != owner.combat_action[0]):
         raise ValueError('native_elapsed_actual_same_interval_combat_replay_required')
+    if (type(owner.combat_observed) is not int or owner.combat_observed < 0
+            or (owner.combat_observed == 0
+                and (owner.interval is not None or owner.combat_rounds or owner.timer_frames))):
+        raise ValueError('native_elapsed_actual_same_interval_combat_replay_required')
+    if owner.combat_observed:
+        base_round = max(1, owner.combat_action[0])
+        expected_rounds = [base_round + step + 1 for step in range(owner.combat_observed)]
+        if (owner.combat_rounds != expected_rounds
+                or owner.interval != (owner.clock, owner.clock + owner.combat_observed)):
+            raise ValueError('native_elapsed_actual_same_interval_combat_replay_required')
+        # A speculative @optional_checks rollback (e.g. AwaitCheck or exception
+        # after an initiative round wrap) already restored State and RNG to the
+        # pre-wrap baseline; unwind only this action's uncommitted wrap ledger.
+        owner.combat_observed = 0
+        owner.combat_rounds.clear()
+        owner.interval = None
+        owner.timer_frames.clear()
+        owner._reaction_started = {
+            row for row in owner._reaction_started if row[0] <= owner.clock
+        }
     owner.table, owner.receipts = owner.state.native_scene_receipts, dict(owner.state.native_scene_receipts)
     owner.spatial_table, owner.spatial_receipts = owner.state.scene_positions, dict(owner.state.scene_positions)
     owner.party, owner.records = owner.state.party.units, owner.state.party.records

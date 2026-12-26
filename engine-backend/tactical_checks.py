@@ -193,12 +193,15 @@ def optional_checks(method):
             capture_revival_replay_snapshot(_game(host), baseline)
             original, answers = None, []
         token = _checks.set(dict(host=host, answers=answers, index=0))
+        checks_reset = False
         try:
             rebind = getattr(host, '_rebind_burning_replay_rng', None)
             if rebind is not None:
                 rebind()
             return method(host, action)
         except AwaitCheck as awaiting:
+            _checks.reset(token)
+            checks_reset = True
             sequence = _game(host)._decision_seq
             moved = ({u.id: _placement(u) for u in _game(host).units.values()}
                      if action.type == 'settle_move' else {})
@@ -234,5 +237,6 @@ def optional_checks(method):
             _restore(host, original if original is not None else baseline)
             raise
         finally:
-            _checks.reset(token)
+            if not checks_reset:
+                _checks.reset(token)
     return wrapped

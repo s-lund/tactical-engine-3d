@@ -176,7 +176,7 @@ def weapon_target_preview(
     """Build a full XCOM-style AttackableUnit preview for a weapon (or held torch) strike."""
     from game_botanical_support_actions import attack_preview_value
     from srd.barbarian import raging, strength_weapon_attack
-    from srd.hunter_devotion import hit_damage_type
+    from srd.hunter_devotion import sacred_active
     from srd.wave_c import choose_preferred_damage_type, shillelagh_active, shillelagh_die
 
     units = list(session.units.values())
@@ -271,7 +271,11 @@ def weapon_target_preview(
     if preview is not None:
         weapon_type = str(attack_preview_value(attacker, preview, "damage_type") or "").lower()
     else:
-        weapon_type = hit_damage_type(attacker).lower()
+        weapon_type = str(attacker.damage_type or "").lower()
+        if sacred_active(attacker):
+            # Oath of Devotion -> Sacred Weapon, rules/SRD_CC_v5.2.pdf: damage type
+            # choice happens on hit; preview must remain pure and never prompt AwaitCheck.
+            weapon_type = choose_preferred_damage_type(defender, "radiant", weapon_type).lower()
         if shillelagh_on:
             weapon_type = choose_preferred_damage_type(defender, "force", weapon_type).lower()
 
