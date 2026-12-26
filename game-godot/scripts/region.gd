@@ -1,7 +1,7 @@
 class_name Region extends RefCounted
 ## A region around Blackmarsh while the party is there (components/regions/ in the browser version).  Here is what all of them share: what stands over the picture, the groups of choices, the ledger with its tabs, the large map, and what is said about a fight that belongs to a region.
-## Every region fills this frame in a file of its own: borders.gd.  What can be done, what it costs and why something is locked is said by the server; the names of its planning (slices, K1, K3, ids) are left out or put into plain words.
-const READY: Array[String] = ["borders"]      ## those this version can play
+## Every region fills this frame in a file of its own: borders.gd, legacy.gd.  What can be done, what it costs and why something is locked is said by the server; the names of its planning (slices, K1, K3, ids) are left out or put into plain words.
+const READY: Array[String] = ["borders", "legacy"]      ## those this version can play
 ## Ground and border of a choice, by what kind of choice the server calls it (variantClasses).
 const LOOKS := {combat = ["#2D1310", "#A8402E"], primary = ["#2B2011", "#B98A34"], travel = ["#122223", "#2F7274"], warning = ["#2B1A10", "#C2622E"]}
 const GREEN := ["#3F8F6B", "#0F2A1F", "#BFEBD3"]
@@ -12,6 +12,8 @@ var id := ""
 var tab := ""      ## the page of the ledger that is open
 var wide := 400.0      ## of a page
 var part: Part      ## the ledger, while it is built
+## Regions whose first part the server closes for good as soon as the second one begins.
+const ONE_WAY := ["borders"]
 
 # ---------------------------------------------------------------- what a region says of itself
 ## Over the picture: [text, colours].
@@ -27,11 +29,18 @@ func chart() -> String: return ""
 func next_part(_r: Dictionary) -> String: return ""
 ## What has just happened, without the description of the place, which stands beside it.
 func news(r: Dictionary) -> Array: return r.messages.filter(func(t: String) -> bool: return t.strip_edges() != (r.description as String).strip_edges())
-func quests(r: Dictionary) -> Array: return r.quests.keys().map(func(q: String) -> String: return "%s: %s" % [plain(q), HeroDraft.words(r.quests[q]).to_lower()])
+func quests(r: Dictionary) -> Array: return [] if not r.get("quests") is Dictionary else r.quests.keys().map(func(q: String) -> String: return "%s: %s" % [plain(q), HeroDraft.words(r.quests[q]).to_lower()])
+
+## What the party has to know before it chooses anything: [heading, text], or [].
+func warns(_r: Dictionary) -> Array: return []
+## The force on the march that belongs to this region, or "": the server lists those of all regions.
+func force() -> String: return ""
+## Is the party under a roof?  Then a fight there has the light and the floor of a room.
+func indoors(_r: Dictionary) -> bool: return false
 
 # ---------------------------------------------------------------- which one
 static func make(id_: String) -> Region:
-	var r: Region = {borders = Borders}[id_].new()
+	var r: Region = {borders = Borders, legacy = Legacy}[id_].new()
 	r.id = id_
 	r.tab = r.tabs()[0][0]
 	return r
@@ -50,7 +59,7 @@ static func home_way() -> Dictionary: return {type = "regional_arc", arc = "hub"
 const ONWARD := "Go on to part 2? The party cannot return to part 1 of this region."
 ## Would this way into a region end its first part, which has begun?
 static func ends_part(far: Dictionary, way: Dictionary) -> bool:
-	if not way.get("params") is Dictionary or way.params.get("slice") != "slice2": return false
+	if not (way.method as String).trim_prefix("enter_") in ONE_WAY or not way.get("params") is Dictionary or way.params.get("slice") != "slice2": return false
 	return far.available_arcs.any(func(a: Dictionary) -> bool: return a.started and a.get("launch_intent") is Dictionary and a.launch_intent.method == way.method and a.launch_intent.params.get("slice") == "slice1")
 
 ## "quest.bmb1.signal_watch" is Signal watch.

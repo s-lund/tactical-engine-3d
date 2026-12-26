@@ -52,7 +52,10 @@ static func time_for(s: Dictionary) -> String:
 	if s.get("arena_biome") == "interior": return "room"
 	for f: Variant in (s.get("support_heights_feet") if s.get("support_heights_feet") else {}).values(): if f > 0: return "room"
 	var a: Dictionary = s.world if s.get("world") is Dictionary else {}
-	if s.has("campaign"): a = {location_id = s.campaign.view.location}
+	if s.has("campaign"):
+		var far := Region.active(s.campaign)
+		if far and Region.make(far).indoors(Region.of(s.campaign)): return "room"
+		a = {location_id = Region.of(s.campaign).location_id if far else s.campaign.view.location}
 	var place := " ".join([a.get("location_art") if a.get("location_art") else a.get("location_id", ""), a.get("encounter_id") if a.get("encounter_id") else ""]).to_lower()
 	if place.strip_edges() and _indoors(place): return "room"
 	if place.strip_edges() and ["approach", "grounds", "yard", "village", "cemetery", "graveyard", "exterior", "gate", "apron_fork", "cottage_court"].any(func(x: String) -> bool: return x in place): return "dusk"

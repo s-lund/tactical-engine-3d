@@ -117,7 +117,8 @@ func ask(method: int, path: String, body: Variant = null, limit := 15.0) -> Dict
 	return {ok = true, code = a.code, data = a.data, error = ""}
 
 ## Some refusals of the regions are only a code, "finish_active_arc_combat_first": the ones a player can meet in plain words, any other with spaces.
-const CODES := {finish_active_arc_combat_first = "Finish this fight or withdraw from it first.", clock_already_expired = "It is too late for that.", sigrun_clock_expired_defend_blackoak_palisade = "It is too late for that. Defend the palisade at Blackoak instead.", unsupported_slice2_destination = "The party cannot travel there from here."}
+const CODES := {finish_active_arc_combat_first = "Finish this fight or withdraw from it first.", clock_already_expired = "It is too late for that.", sigrun_clock_expired_defend_blackoak_palisade = "It is too late for that. Defend the palisade at Blackoak instead.", unsupported_slice2_destination = "The party cannot travel there from here.",
+	retreat_only_from_0918_conclave = "The party cannot withdraw from this fight.", ward_boon_invalid_encounter = "The charm does not work here. Save it for a fight further inside the conclave.", partial_recon_requires_bluff_and_interior_or_coven_intel = "That is not enough for a report. Mara Venn also needs what the coven knows about the conclave."}
 static func _said(text: String) -> String:
 	if not RegEx.create_from_string("^[a-z0-9]+(_[a-z0-9]+)+(:\\S*)?$").search(text): return text
 	var code := text.get_slice(":", 0)

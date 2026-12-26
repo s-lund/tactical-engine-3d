@@ -13,7 +13,7 @@ var down := false
 var scenery := false
 var span := Vector2i.ONE
 var signs := {}      ## rings for spells that work on it: name -> ring
-var size := 1.0      ## enlarged or reduced
+var size := 1.0      ## enlarged, reduced, or a larger or smaller one of its kind
 var float_to := 0.0      ## how far above its place it hovers, or how deep in the water it is
 var ground := 0.0      ## height of what is below it
 var _contact: MeshInstance3D
@@ -71,8 +71,9 @@ func take(u: Dictionary) -> void:
 		span = now
 		_new_ring(maxi(span.x, span.y))
 	var c: Array = u.get("conditions", []) if u.get("conditions") else []
-	var grown := maxi(span.x, span.y) > maxi(_servers_span.x, 1)
-	size = (1.6 if grown else 1.25) if "enlarged" in c else .75 if "reduced" in c else 1.0
+	var side := maxi(span.x, span.y)
+	var usual := maxi(_servers_span.x, 1)      # the footprint its picture was made for: a young dragon and an old one are one kind
+	size = (1.6 if side > usual else 1.25) if "enlarged" in c else .75 if "reduced" in c else side / float(usual)
 	actor.see(.45 if "invisible" in c and Look.effect(u, "faerie_fire").is_empty() else 1.0)
 
 ## Updates a hero's 3D weapons, shield, armor, and carried light glow when the server state changes.

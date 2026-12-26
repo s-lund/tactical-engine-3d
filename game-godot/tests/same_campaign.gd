@@ -3,9 +3,9 @@ extends Node
 ## A button of the browser version has to be there with the same words, equally locked or not, ask the same before and send the same; nothing may be there that the browser version does not have.  Buttons are pressed even when they are locked, to learn what they would send.
 const PANELS := {"Commissions" = "commissions", "Supplies & rest" = "supplies", "Utility spells" = "spells", "Regional arcs" = "regions", "Trade" = "trade"}
 ## Only in the browser version: headings of what is a list, a tab or a sheet of its own here, and the words about the regions, which speak of the program instead of the game.
-const THERE := ["Give one to…", "Give to…", "Resources", "Carried items", "Scene controls", "Scene description", "Expedition party", "Party supplies and rest", "Quests", "Equipment hero", "Party L", "Optional L5+ Blackmarsh regional arcs", "Sell", "Buy", "Healing", "Just now", "Latest spell result", "Room map", "Movement height", "Moving hero", "Light & supplies", "Action round", "HP:", "XP:", "Optional check resource", "Spell choices for", "Borders scene description", "Latest Borders update", "Borders controls", "Borders ledger", "Site actions", "Local exits", "Wilderness camp", "Frontier ledger", "Regional encounter status"]
+const THERE := ["Give one to…", "Give to…", "Resources", "Carried items", "Scene controls", "Scene description", "Expedition party", "Party supplies and rest", "Quests", "Equipment hero", "Party L", "Optional L5+ Blackmarsh regional arcs", "Sell", "Buy", "Healing", "Just now", "Latest spell result", "Room map", "Movement height", "Moving hero", "Light & supplies", "Action round", "HP:", "XP:", "Optional check resource", "Spell choices for", "Borders scene description", "Latest Borders update", "Borders controls", "Borders ledger", "Site actions", "Local exits", "Wilderness camp", "Frontier ledger", "Regional encounter status", "Legacy scene description", "Latest Legacy update", "Legacy controls", "Legacy actions", "Legacy travel", "Conclave dossier"]
 ## Only in the Godot version.
-const NEW := ["These regions are optional", "This region cannot be played", "Party level", "Weapon set", "L5+ Regional Arcs", "Acting hero", "Receiving hero", "Choose a highlighted tile.", "Moving hero", "Movement height", "No entries yet.", "Shared supplies carried", "Loading destinations", "Switching the complete weapon set", "Blackmarsh"]
+const NEW := ["These regions are optional", "This region cannot be played", "Party level", "Weapon set", "L5+ Regional Arcs", "Acting hero", "Receiving hero", "Choose a highlighted tile.", "Moving hero", "Movement height", "No entries yet.", "Shared supplies carried", "Loading destinations", "Switching the complete weapon set", "Blackmarsh", "REST AND RETREAT", "SUN-SHUTTERS", "FIGHT"]
 const LOCAL := ["StoryMenu", "ExpandMap", "FoldHooks", "RoomMap", "CloseLargeMapContent"]
 var battle := Battle.new()
 var hud: Hud
@@ -20,7 +20,14 @@ var _texts := {}
 var _said := ""
 var _gears := {}
 ## What the server or the browser version calls after its planning, and the plain word for it here.
-const TIDY := {"Advance to Slice 2 →" = "Go on to part 2 →", "Regional travel (K3)" = "Regional travel", "K1 Factions" = "Factions", "K3 Clocks & Signals" = "Clocks & signals", "Signal towers (0912)" = "Signal towers", "0107 Sigrun's March (3-Stage Skirmish)" = "Sigrun’s march", "No SRD 5.2 camp spells active (standard watch)." = "No camp spells active (standard watch).", "Slice 1" = "Part 1", "Slice 2" = "Part 2", "Rangers & Disputed Borders · Slice 1" = "Rangers & Disputed Borders · Part 1", "Rangers & Disputed Borders · Slice 2" = "Rangers & Disputed Borders · Part 2"}
+const TIDY := {"← Return to Castle Blackmarsh Hub" = "← Castle Blackmarsh", "Advance to Slice 2 →" = "Go on to part 2 →", "Regional travel (K3)" = "Regional travel", "K1 Factions" = "Factions", "K3 Clocks & Signals" = "Clocks & signals", "Signal towers (0912)" = "Signal towers", "0107 Sigrun's March (3-Stage Skirmish)" = "Sigrun’s march", "No SRD 5.2 camp spells active (standard watch)." = "No camp spells active (standard watch).", "Slice 1" = "Part 1", "Slice 2" = "Part 2", "Rangers & Disputed Borders · Slice 1" = "Rangers & Disputed Borders · Part 1", "Rangers & Disputed Borders · Slice 2" = "Rangers & Disputed Borders · Part 2"}
+## The same for whole sentences of one region: what the browser version says there, and what stands for it here; "|" cuts it in two.  Two are not only planning: its rule for scrolls is not that of the rules, and it tells what is true about the rumor before the party has found out.
+const SAID := {legacy = [["^Atacyl.s Legacy · Slice 1 .*$", "Atacyl’s Legacy"], ["^0918 Skylight Sun-Shutters$", "Skylight sun-shutters"], ["^1214 (Coven Marsh-Ward Charm)$", "$1"], ["^0918 Bluff Conclave & 1214 Coven", "Bluff Conclave & Coven"], ["^Atacyl.s Legacy 0918 Conclave & 1214 Coven Map$", "Map of the conclave and the coven’s marsh"],
+	["^Rumor 13 Epistemic Status$", "Rumor 13"], ["^(Rumor 13: )?unheard( \\(SRD/Blackmarsh canon.*)?$", "$1not heard yet"], ["^(Rumor 13: )?rumor heard( \\(SRD/Blackmarsh canon.*)?$", "$1heard"], ["^Rumor 13: refuted false$", "Rumor 13: proved false"], ["^refuted false \\(SRD/Blackmarsh canon.*$", "Proved false|Sir Autse Darkheart commands the conclave alone."],
+	["^Coven Ward Used$", "Coven ward: used up"], ["^Coven Ward Active$", "Coven ward: active"], ["^Coven Marsh-Ward Ready$", "Coven ward: ready"], ["^Parley with Elder Maren Vael at 1214 Coven Shrine to earn a one-encounter Aura of Life ward\\.$", "Parley with Elder Maren Vael at the Coven Shrine to earn an Aura of Life ward for one fight."],
+	["^Ready to activate before any 0918 undead battle\\.$", "Ready. It can be activated before a fight in the conclave."], ["^Consumed in sanctified battle\\.$", "Used up."], ["^Active for (.*)$", "Active for the fight: $1"],
+	["^[✓○] (.*) — (.*)$", "$1|$2"], ["^Open \\(Sunlight Active\\)$", "Open · sunlight"], ["^Short-Rest cooldown: ", "Tried already, until a short rest: "], ["^Life Drain Max-HP Loss Active$", "Maximum hit points lost to Life Drain"], ["\\(-(\\d+) Max HP\\)(?=.* — restore at )", "(−$1)"], [" — restore at Temple of Thor \\(120 gp\\), Coven Shrine \\(60 gp\\), or Scholar.s Inn Long Rest\\.$", ". Restored at the Temple of Thor (120 gp), at the Coven Shrine (60 gp), or by a long rest at the Scholar’s Inn."],
+	["^SRD 5\\.2 Spell Scrolls require the spell .*$", "Only a hero with the spell on their class list can read a scroll. If its level is higher than they can cast, they need an ability check, DC 10 + the spell’s level."], ["^Legal casters: ", "Can read it: "], ["^No party caster currently has this spell on their SRD 5\\.2 list\\.$", "Nobody in the party has this spell on their class list."]]}
 var _reasons := {}      ## why something is locked: below the button there, on it here
 
 ## The menus, but what would be asked of the server is only noted down.
@@ -180,9 +187,14 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 	var d := hud.district
 	var all_said: Array = want.said.duplicate()
 	for p: String in want.panels: all_said.append_array(want.panels[p].said)
+	var r := Region.of(c)
+	if r: all_said = "\n".join(all_said.map(func(t: String) -> String:
+		if r.get("active_ward_encounter"): t = {"Coven Ward Used" = "Coven Ward Active", "Consumed in sanctified battle." = "Active for %s." % Region.plain(r.active_ward_encounter)}.get(t, t)      # the browser version calls it used before its fight has begun
+		for x: Array in SAID.get(Region.active(c), []): t = RegEx.create_from_string(x[0]).sub(t, x[1], true)
+		return t.replace("|", "\n") if t != "|" else t)).split("\n")
 	_said = _plain("".join(all_said))
 	_reasons.clear()
-	for x: Dictionary in Clicks.list(c, "services"): if x.get("reason"): _reasons[x.reason] = true
+	for x: Dictionary in Clicks.list(c, "services") + (Clicks.list(r, "actions") + Clicks.list(r, "local_exits") + Clicks.list(r, "travel_legs") if r else []): if x.get("reason"): _reasons[x.reason] = true
 	var waits := Level.Prepare.waits(s)      # tests/same_levels.mjs looks at that choice itself
 	same("spells", "a choice that waits lies over it", not waits.is_empty(), hud.prepare.visible)
 	if waits:
@@ -194,7 +206,6 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 	same("greeting", "on arrival", want.greets, sent.duplicate())
 	sent.clear()
 	for n: Node in [d, d.below]: _look(n)
-	var r := Region.of(c)
 	if r:
 		all_said = _left_out(r, all_said)
 		same("pages", "of the ledger", want.get("pages", []).map(func(t: String) -> String: return t.to_lower()), d.region.tabs().map(func(t: Array) -> String: return (t[1] as String).to_lower()))
@@ -263,11 +274,12 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 func _left_out(r: Dictionary, said: Array) -> Array:
 	var gone := {}
 	var line := func(x: Dictionary) -> String: return "Stage %d/%d · %d/%d hr" % [x.stage, x.max_stages, roundi(x.elapsed_rounds / 600.0), roundi(x.deadline_rounds / 600.0)]
-	for x: Dictionary in r.clocks: if x.label == x.clock_id: gone[x.label] = true
-	for x: Dictionary in r.clocks: if not x in Region.shown_clocks(r.clocks): for t: String in [line.call(x), x.status]: gone[t] = true
-	for x: Dictionary in Region.shown_clocks(r.clocks): for t: String in [line.call(x), x.status]: gone.erase(t)
-	for x: Dictionary in r.get("large_forces", []): if x.force_id != Borders.SIGRUN: gone["%d brigands · %d/3 stages complete" % [x.nominal_force_size, x.completed_stages.size()]] = true
-	for x: Dictionary in r.knowledge: gone[x.knowledge_id] = true
+	var clocks := Clicks.list(r, "clocks")
+	for x: Dictionary in clocks: if x.label == x.clock_id: gone[x.label] = true
+	for x: Dictionary in clocks: if not x in Region.shown_clocks(clocks): for t: String in [line.call(x), x.status]: gone[t] = true
+	for x: Dictionary in Region.shown_clocks(clocks): for t: String in [line.call(x), x.status]: gone.erase(t)
+	for x: Dictionary in r.get("large_forces", []): if x.force_id != hud.district.region.force(): gone["%d brigands · %d/3 stages complete" % [x.nominal_force_size, x.completed_stages.size()]] = true
+	for x: Dictionary in Clicks.list(r, "knowledge"): gone[x.knowledge_id] = true
 	for x: Dictionary in r.get("witness_reports", []): for k: String in ["recipient_faction", "subject_id", "report_id"]: if x.get(k): gone[x[k]] = true
 	return said.filter(func(t: String) -> bool: return not gone.has(t)).map(func(t: String) -> String: return t.get_slice(" (0407 ·", 0) if t.begins_with(hud.district.region.chart()) else t)
 

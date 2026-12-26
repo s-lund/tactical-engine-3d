@@ -157,7 +157,9 @@
   - [x] Step 7, part B: the region Borders with both parts and all ten fights, leaving for the castle
     and coming back, saving in the middle of it and of a fight, with mouse and with keyboard alone;
     the common pieces of all regions; compared with the browser's own components.
-  - [ ] Step 7, parts C–H: the other six regions, one after the other (Legacy, Ostrobard, Raven, Vasan,
+  - [x] Step 7, part C: the region Legacy with its five fights, the way back to the castle and saving in
+    the middle, with mouse and with keyboard alone; compared with the browser's own components.
+  - [ ] Step 7, parts D–H: the other five regions, one after the other (Ostrobard, Raven, Vasan,
     Smoking Bay, Dragon Mountain).
   - [ ] Steps 8–10: equipment in 3D, last gaps, installer.
   [State and tests](game-godot/PROGRESS.md) · [Gaps](game-godot/PARITY.md) ·

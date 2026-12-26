@@ -2,6 +2,7 @@ class_name Signs extends Control
 ## Small signs over the figures: spells and conditions the server lists, a bar for hit points, and what the way to the tile under the mouse costs (UnitStatusIcons.tsx, PathPreview.tsx).
 const ICON := 21.0
 const MOST := 3
+const LIKE := {in_sunlight = "daylight"}      ## conditions without a picture of their own that have the one of a spell
 var battle: Battle
 var _pictures := {}
 
@@ -48,7 +49,7 @@ func _draw() -> void:
 		for i in n:
 			var r := Rect2(x + i * (ICON + 2), at.y - ICON, ICON, ICON)
 			draw_rect(r, Color("#15120F"))
-			var p := _picture(list[i].get("icon"))
+			var p := _picture(list[i].icon if list[i].get("icon") else LIKE.get(list[i].get("id")))
 			if p: draw_texture_rect(p, r.grow(-1), false)
 			else: draw_string(font, r.position + Vector2(0, 15), (list[i].label as String).left(2).to_upper(), HORIZONTAL_ALIGNMENT_CENTER, ICON, 12, Look.TEXT)
 			draw_rect(r, Color("#5A4A38"), false, 1)

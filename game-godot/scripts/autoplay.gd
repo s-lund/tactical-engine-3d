@@ -313,7 +313,9 @@ func press(name_: String) -> bool:
 			get_viewport().push_input(w.duplicate(), true)
 		await get_tree().process_frame
 	if not _top().get_global_rect().has_point(b.get_global_rect().get_center()): _fault("%s is outside the window" % name_)
-	await _mouse(b.get_global_rect().get_center() - (Vector2(20, 0) if b is Card else Vector2.ZERO))
+	var at := b.get_global_rect().get_center() - (Vector2(20, 0) if b is Card else Vector2.ZERO)
+	await _mouse(at)
+	if is_instance_valid(b) and b.is_visible_in_tree() and not b.get_global_rect().has_point(at): print("  %s has moved away under the mouse" % name_)
 	return true
 
 func _top() -> Control: return game.menus.root if game.menus and game.menus.visible else battle.hud.root

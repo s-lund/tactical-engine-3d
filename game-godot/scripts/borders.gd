@@ -4,6 +4,7 @@ const SIGRUN := "force.bm.0107.sigrun"
 
 func tags(r: Dictionary) -> Array: return [["Rangers & Disputed Borders · Part %s" % (r.slice as String).right(1), AMBER], ["Arc XP %d · %s gp" % [r.party_xp, Gear.number(r.party_gp)], ["#5E5245", "#14100D", "#E2D6BC"]]]
 func next_part(r: Dictionary) -> String: return "advance_borders_slice2" if r.can_advance_slice2 else ""
+func force() -> String: return SIGRUN
 func chart() -> String: return "Blackmarsh Disputed Borders"
 func tabs() -> Array: return [["factions", "Factions"], ["clocks", "Clocks & signals"], ["camp", "Camp & map"]]
 

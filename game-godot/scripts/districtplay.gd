@@ -723,6 +723,7 @@ func _compare(s: Dictionary) -> void:
 	choices = int(was.choices)
 	dead = was.dead
 	stop_at = 0 if stop_at <= choices else stop_at
+	if back_in: return      # the note is older than the fight that has just been played to its end
 	var other: Array[String] = []
 	_differ("", was.state, _what_counts(s), other)
 	print("campaign: loaded at %s, %s" % [_place(s), "exactly as it was left" if other.is_empty() else "different: " + "; ".join(other)])

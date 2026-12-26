@@ -12,35 +12,74 @@ Step 7, parts B to H of [prompts/1-game-to-godot.md](../prompts/1-game-to-godot.
   needs a player for each part.
 - Everything a region sends has the same shape: `{type: "regional_arc", arc, method, params}`. The
   launcher, the way home, part 2 and conceding use it too.
+- The second region (Legacy) showed what Borders alone had hidden, and `region.gd` now has a hook for each:
+  `warns` (a box about something that lasts), `indoors` (light of the fight), `force` (whose march is
+  counted) and `ONE_WAY` (only there the game asks before the next part). Lists a region does not have
+  (`clocks`, `witness_reports`, `slice`) are simply missing in its data, so ask for them with a default.
+- A region can use places of the castle as its own. Legacy begins in the temple and also has the gate and
+  the inn. What is remembered for a place therefore needs the name of the region in its key.
+- Our words and the browser's may differ on purpose. Every such pair stands in `SAID` or `TIDY` in
+  `tests/same_campaign.gd`; anything else is a fault.
 
-## Faults of the server, written down and not changed
+## Faults of the server
 
-- **A fallen hero stays unconscious for good after "Accept defeat and regroup" or "Withdraw & Regroup".**
-  `recover_all_downed_to_1hp` in `campaign_arcs.py` (`_apply_resource_delta`) sets the hit points to 1 and
-  leaves the conditions `downed`, `incapacitated`, `prone` and `unconscious`. A long rest then gives back
-  all hit points and not the consciousness. `srd.dying.recover_consciousness` is what a fight calls when
-  somebody is healed (`Game._stand_up`). All seven regions use this path.
-  Seen in Borders with one hero down (level 7) and with the whole party down (level 5): in the next fight
-  those heroes have no action and no tile to go to. When the whole party is unconscious, the castle offers
-  "Long Rest" and refuses it with `eligible_exploration_party_required`, so the expedition cannot go on.
-  After a won fight a fallen hero stays down at 0 hit points too (seen with the fighter after the prowling
-  trolls), and a rest in the camp skips whoever is at 0 (`rest_recovery`, read in the code).
-- Inside a region the server lists the ordinary services (supplies, light, healing, utility spells, rest,
-  changes of equipment) as possible and refuses every one: "Return to Castle Blackmarsh from the active
-  borders regional arc before performing this action." (`_require_ordinary_intent_compatible` in
-  `adventure/campaign.py`). In its fights "Light & supplies" is refused with
-  `finish_active_arc_combat_first`. New levels and choosing spells work.
-- Offered and refused in Borders: settling the signal watch after its time (`clock_already_expired:…`),
-  the sabotage of the baggage after Sigrun's march is over (`sigrun_clock_expired_defend_blackoak_palisade`),
-  the way back from Jorvik to Inuacus Keep (`unsupported_slice2_destination:…`).
-- Names: that way back is called "Return to loc.bmb1.inuacus_gate (3 hex)". In part 2 the way to Blackoak
-  is called "Return to Blackmarsh Borders — Bright Ruins, Brigand March & Jorvik Court", in part 1 the way
-  to the harbor "Return to Blackmarsh Borders — Northern Watch & Trolls".
-- On entering part 1 the party stands at the harbor, and the message describes the landing on the island.
-- Labels contain words of the planning: "Live 3D Tactical Battle", "K3 Camp Rules", hex numbers,
-  "Traveled 1 hexes".
+Found with commit `e8d1023` and written down, not changed by this job. On the same day other jobs repaired
+most of them on the server; what is said here about the new state was checked on commit `498d61e`.
 
-In the browser version only: under Sigrun's march it lists the forces of all regions as brigands, ten clocks
+### Repaired
+
+- A fallen hero stayed unconscious for good after "Accept defeat and regroup" or "Withdraw & Regroup", in all
+  seven regions: `abb0534`, see [2026-12-26-regional-downed-recovery.md](2026-12-26-regional-downed-recovery.md).
+- Light, healing and utility spells were offered inside a region and refused (`f844c23`). In the comparison
+  of 344 states of Borders and Legacy no such refusal came up any more.
+- Choices that were offered and refused (`f844c23`): in Borders the signal watch after its time, the sabotage after
+  the march and the way back from Jorvik; in Legacy withdrawing from the coven (it now leads to the landing), the
+  ward charm at the gatehouse, the partial report, and "Scout" after it has been done.
+- Places with ids or with the name of the region, hex numbers and words of the planning in labels (`f844c23`).
+- The full commission of Legacy said 500 gp and paid 450. It now says 450.
+
+### Still there, in Legacy
+
+- **Every try at a sun-shutter rolls a 15** (read in the code). `_create_fresh_session` starts the dice with the
+  fixed number 918 and `from_snapshot_json` starts them anew at every request, so the first roll comes again and
+  again. With DC 12 to 15 nearly every hero opens every shutter at once; the rule about a second try after a
+  short rest hardly ever applies. In the played games every try opened it.
+- The answer to a shutter does not say what was rolled, nor whether it opened.
+- Whoever fights the coven can never file the partial report: the server asks for a look at a room of the
+  conclave or for what the coven knows, and "Scout" is offered only on the bluff. The button no longer appears.
+- After a won fight the message is the warning from before it ("Expect …", "You may withdraw …"), after the
+  coven the description of the living coven. Withdrawing and healing answer with the label of a choice.
+- `collect_cache` (three hidden caches) exists in the code and is never offered.
+- The shutters of a room are still offered after its fight.
+- Mara speaks of the rumor when she gives the commission, and `rumor13_status` stays `unheard`.
+- After the coven has been beaten, Elder Maren's portrait still stands at the shrine. The fight is called
+  "Coven Shrine Hostile".
+- **Saving with a name was refused once** (on `e8d1023`), in the sanctum after the shutter had been opened, on day 6
+  of a long game: "Quiet manual save origin disagrees with committed campaign record; records were preserved."
+  (`_validate_quiet_session_against_origin` in `campaign_manual_saves.py`). Every further try was refused
+  too. The campaign in memory and the one on disk no longer agreed, although both had the same revision. After
+  closing and opening the game the same expedition was there as it was, and saving worked. The other runs saved
+  at the same place without trouble, and 67 saves after random choices in the region (without fights) all
+  went through; what sets it off was not found out. Commit `acc5732` has changed the saves since.
+
+In the browser version only: the ledger tells what is true about the rumor before the party finds out; it
+says that a scroll can be read by anybody with a check, although the spell must be on the reader's own class
+list and the check is only for a spell of a higher level than the reader can cast ("Spell Scroll",
+rules/SRD_CC_v5.2.pdf); it calls the ward used up while it still waits for its fight.
+
+### New since `d9e337a`: nothing opens after `visual_f6`
+
+As soon as the demonstration `visual_f6` has been opened, every other demonstration and every sandbox fight of
+the same session ends with "Internal Server Error" (`object_support_exact_current_hero_required`, from
+`_has_support` in `game_botanical_support_actions.py`, called by `to_state` in `reset`). Its new room gives the game
+a `_botanical_scene_owner`, and `reset` seems not to take it away. Each of the 77 demonstrations opens in a
+session of its own, and only `visual_f6` spoils the next one. `demos.gd` and `same_choices.mjs` use one
+session for many, so they report faults until this is repaired. Without `visual_f6`, `same_choices` passes;
+in `demos.gd` the only faults are the 14 demonstrations that come after it.
+
+### Borders, in the browser version only
+
+Under Sigrun's march it lists the forces of all regions as brigands, ten clocks
 stand there with their ids, and rumors that nobody has heard are there with their whole text.
 
 ## The client
@@ -48,6 +87,14 @@ stand there with their ids, and rumors that nobody has heard are there with thei
 - **The ledger must not have a fixed height.** With seven choices in the column it was too tall, with two
   it left a hole. It now takes what the choices leave free, between a quarter and just under half of the
   window, and measures again whenever they change (`District._fit`).
+- **The log kept lines of the fight before.** `RichTextLabel.text = x` does nothing when the last `x` was the
+  same, even if `add_text` has added lines since. Two fights that began with the same line ("Round 1: …")
+  therefore showed the end of the old one. `record.gd` now clears and adds. It could happen in every fight
+  since step 4, not only in regions.
+- **Size of a figure:** the server gives a creature its footprint, and it can differ from the usual one of its
+  kind. `figure.gd` now follows the footprint.
+- Fights in the conclave have the light of a room. The browser version goes by the place where the party
+  stood in the castle.
 - **Taking a picture waited forever** when somebody had minimized the test window, because Godot does not
   draw then. `cli.gd` asks for one picture by force in that case.
 
@@ -59,6 +106,9 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   the whole party when somebody is low, throws spells, saves before every fight and loads that save.
 - Trying several times costs hours when one fight after the other runs. Each part has a party and a server
   of its own, so mouse and keyboard, part 1 and part 2 play at the same time.
+- After a fight that was loaded in the middle the script compared the party with a note from before that
+  fight and reported 12 faults that were none. It now leaves the comparison out there; that the fight itself
+  came back as it was can be read from the two lines "broken off" and "begins".
 - **Order matters in Jorvik.** The fight at Lord Maracan's court is offered only while the quest at the
   court is open. Whoever sends the envoy or settles the matter first never sees it, so the script goes
   to the manor before the envoy.
@@ -70,7 +120,8 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   (`rebind_native_combat_after_revival_restore` in `game_botanical_scene_elapsed.py`). Every further
   confirmation got the same answer, and afterwards the server no longer had the fight open. What sets it
   off was not found out; the check compares the clock and the round of a fight that is replayed, so a
-  change of round in between is a likely reason.
+  change of round in between is a likely reason. Commit `6f46676` has repaired it since:
+  [2026-12-26-combat-replay-across-round-wrap.md](2026-12-26-combat-replay-across-round-wrap.md).
 - Both clients keep the way to the menu closed while something is being played. Here that lasted forever,
   and the only way out was to close the game. In Godot the menu now opens as soon as a confirmation has
   been refused six times (`battle.stuck`), and "Restore precombat checkpoint" brings the party back to the

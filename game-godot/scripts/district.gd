@@ -2,7 +2,7 @@ class_name District extends Story
 ## The places of the Blackmarsh campaign (CampaignHUD.tsx, DistrictScene.tsx): in a column on the right who the party is, what can be done here and the maps; below the picture the place itself and what has just happened.
 ## The sheets that open from here are in camp.gd.  Everything chosen here is sent as an intent of the campaign.
 ## While the party is in one of the regions, that region stands here instead of the place (region.gd): its picture, its choices and its ledger.
-const BLOCKS := ["Prepare", "Notice", "Back", "Deeds", "Lost", "Check", "Page", "Away", "Acting", "Choices", "Boxes", "Temple", "Trade", "Hooks", "Ways"]
+const BLOCKS := ["Prepare", "Notice", "Back", "Warns", "Deeds", "Lost", "Check", "Page", "Away", "Acting", "Choices", "Boxes", "Temple", "Trade", "Hooks", "Ways"]
 ## Beside the warnings of two fights in which a hero can lose maximum hit points (lifeDrainGuidance; NOTICE and docs/writing/blackmarsh-life-drain-guidance.md).
 const DRAINS := {"bmu2.warning.attack_ring" = "A hero dies if their maximum HP reaches 0. Keep the specters out of reach or use Turn Undead to interrupt them.",
 	"bmu2.warning.attack_castellan" = "Thale’s Life Drain requires a Constitution save. Stay out of his melee reach to avoid it. A hero dies if their maximum HP reaches 0."}
@@ -45,7 +45,7 @@ func show_state(s: Dictionary) -> void:
 	var v: Dictionary = c.view
 	var at_region := Region.active(c)
 	if at_region != (region.id if region else ""): region = Region.make(at_region) if at_region else null
-	var place: String = Region.of(c).location_id if region else v.location
+	var place: String = region.id + " " + Region.of(c).location_id if region else v.location      # a region can have places of the castle
 	if place != _at:
 		_at = place
 		_turned_to = ""
@@ -95,13 +95,18 @@ func show_state(s: Dictionary) -> void:
 ## A region has its own places, people and maps; what belongs to the castle is not offered there.
 func _show_region(c: Dictionary, free: bool) -> void:
 	if not region:
-		for p: Part in [blocks.Back, blocks.Deeds, ledger]: p.build(null, Callable())
+		for p: Part in [blocks.Back, blocks.Warns, blocks.Deeds, ledger]: p.build(null, Callable())
 		return
 	for k: String in ["Lost", "Check", "Page", "Away", "Acting", "Choices", "Boxes", "Temple", "Trade", "Hooks", "Ways"]: blocks[k].build(null, Callable())
 	maps.build(null, Callable())
 	var r := Region.of(c)
 	var groups := region.groups(r).filter(func(g: Array) -> bool: return not g[1].is_empty())
 	blocks.Back.build([region.next_part(r), free], _back.bind(region.next_part(r), free))
+	var warns := region.warns(r)
+	blocks.Warns.build(warns if warns else null, func() -> void:
+		var w := _box(blocks.Warns, Color("#6E4A8C"), Color("#1E1428", .97))
+		w.add_child(Ui.words(warns[0], _inside(), 18, Color("#D9C2F0")))
+		w.add_child(Ui.words(warns[1], _inside(), 16)))
 	blocks.Deeds.build([groups, free] if groups else null, _deeds.bind(groups, free))
 	ledger.build([region.id, region.tab, r, hud.root.size.y], func() -> void:
 		_pages = region.ledger(ledger, r, _box(ledger, Ui.BORDER, Color("#171510", .98)), _inside(), func(to: String) -> void:
@@ -323,7 +328,10 @@ func _back(next: String, free: bool) -> void:
 	var b := Ui.button("← Castle Blackmarsh", "Return", sends.bind(Region.home_way()), "small")
 	line.add_child(blocks.Back.waits(b, free))
 	if next:
-		var on := Ui.button("Go on to part 2 →", "NextPart", func() -> void: hud.camp.sure.ask(Region.ONWARD, "", sends.bind({type = "regional_arc", arc = "hub", method = next, params = {}})), "small")
+		var on := Ui.button("Go on to part 2 →", "NextPart", func() -> void:
+			var way := {type = "regional_arc", arc = "hub", method = next, params = {}}
+			if region.id in Region.ONE_WAY: hud.camp.sure.ask(Region.ONWARD, "", sends.bind(way))
+			else: sends(way), "small")
 		line.add_child(blocks.Back.waits(on, free))
 	for x: Button in line.get_children(): x.add_theme_font_size_override("font_size", 17)
 	blocks.Back.add_child(line)

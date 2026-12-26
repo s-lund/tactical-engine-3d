@@ -63,10 +63,10 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `CampaignSaves`, `CampaignManualSaves`, `CampaignSaveGame` | `scripts/menus.gd` | done | automatic, with a name, in the middle of a fight, going on with an interrupted fight or back to the moment before it |
 | `CampaignHUD`, `DistrictScene`, `CampaignSiteMap` | `scripts/district.gd`, `camp.gd`, `place.gd`, `site_map.gd`, `gear.gd` | done | commissions, supplies, spells, trade and regions are sheets over the picture, as the dialogs of the browser version; lists to unfold are rows of buttons |
 | `QuietRoom` | `scripts/walk.gd` | done | the room stays visible while the server works out the next one, with a note; walls the party has not seen yet are not drawn, because the server does not list them |
-| `RegionalArcsLauncher` | `scripts/camp.gd` (`Regions`) | partly | all regions are listed with picture, levels and text; Borders can be entered, the others with their part of step 7 |
+| `RegionalArcsLauncher` | `scripts/camp.gd` (`Regions`) | partly | all regions are listed with picture, levels and text; Borders and Legacy can be entered, the others with their part of step 7 |
 | `RegionalArcPanels`, `regions/shared`, `regions/index`, `lib/regional-launch.ts`, `ArcCombatOverlayBanner` | `scripts/region.gd`, `district.gd`, `corner.gd` (`_region`) | done | once for all regions; the ledger is a row of pages instead of a long list |
 | `regions/BordersArcWorkspace` | `scripts/borders.gd` | done | asks before the way to part 2, which cannot be taken back |
-| `regions/LegacyArcWorkspace` | | open | step 7 C |
+| `regions/LegacyArcWorkspace` | `scripts/legacy.gd` | done | says only as much about the rumor as the party knows; the rule for scrolls is given as the rules have it |
 | `regions/OstrobardArcWorkspace` | | open | step 7 D |
 | `regions/RavenArcWorkspace` | | open | step 7 E |
 | `regions/VasanArcWorkspace` | | open | step 7 F |

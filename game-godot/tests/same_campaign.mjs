@@ -1,6 +1,6 @@
 // Does Godot show, offer and send the same in the Blackmarsh campaign as the browser version, at every step of the way?
 //   node game-godot/tests/same_campaign.mjs <Godot program> [seconds] [files with the steps of games that were played, from --record, with commas] [file to keep the states in]
-// Starts ten players, each with a rules server of its own (folders for saves: temporary): a new party goes the way of the first commission, one goes by chance, one loses the fights, one takes them up, a party of level 5 goes to the undercastle and to the room map of the herbarium, and four go through the regions that Godot can play: each part once along its errands and once by chance.
+// Starts fourteen players, each with a rules server of its own (folders for saves: temporary): a new party goes the way of the first commission, one goes by chance, one loses the fights, one takes them up, a party of level 5 goes to the undercastle and to the room map of the herbarium, and eight go through the regions that Godot can play: each part once along its errands and once by chance, Legacy also by way of the castle's commissions and against the coven.
 // WAYS=6,7 plays only those.
 // The browser's own components (tests/browser_campaign.mjs) and the real controls of the Godot version (tests/same_campaign.gd) get every state that comes up, and all of it is compared: buttons, whether they are locked, what is asked before, what they send, lists, pictures, tiles, what is said; and the lists of saves in every shape they can have.
 import { execFileSync, fork, spawn } from "node:child_process";
@@ -39,8 +39,8 @@ function note(from, campaign, of = {}) {
 }
 
 const rows = [], manual = [];
-/** goals: ids of actions, people and exits; "?" before one: only if it is offered.  chance: how often something else is tried.  fights: "lose" or "win". */
-async function play(base, i, { name, level, goals = [], chance: aside = 0.2, fights = "lose", rooms = false, region = null, part = null }) {
+/** goals: ids of actions, people and exits; "?" before one: only if it is offered.  chance: how often something else is tried.  fights: "lose" or "win".  leaves: withdraws in that round, where the server lets the party go. */
+async function play(base, i, { name, level, goals = [], chance: aside = 0.2, fights = "lose", leaves = 0, rooms = false, region = null, part = null }) {
   let seed = 7919 * (i + 3), inc = "", rev = "0", v = null, at = 0, steps = 0, nights = 0;
   const session = randomUUID(), chance = () => (seed = (seed * 48271) % 2147483647) / 2147483647, one = (l) => l[Math.floor(chance() * l.length)], start = Date.now(), left = () => Date.now() - start < limit;
   const head = () => ({ "X-Game-Session": session, "Content-Type": "application/json", "X-Request-Id": randomUUID(), "X-Game-Incarnation": inc, "If-Match": rev });
@@ -60,9 +60,10 @@ async function play(base, i, { name, level, goals = [], chance: aside = 0.2, fig
   }
   if (!v) { faults.push(`${name}: the campaign does not begin: ${JSON.stringify(why)}`); return; }
   const tried = {}, spent = {};
-  const may_go = (i) => i.type !== "regional_arc" || i.arc !== "hub" || !/^enter_/.test(i.method) || region && i.method === `enter_${region}` && i.params?.slice === part;      // into its own region, and not into the other part of it
+  const may_go = (i) => i.type !== "regional_arc" || i.arc !== "hub" || !/^enter_/.test(i.method) || region && i.method === `enter_${region}` && (i.params?.slice ?? null) === part;      // into its own region, and not into the other part of it
   const fought = async () => {
     const shown = new Set();
+    let asked = false;      // the server offers to withdraw from the fight against the coven and refuses it
     while (v.combat && left()) {
       const g = v.combat, pb = g.playback ?? (g.move_playback && { ...g.move_playback, kind: "move" });
       if (pb) { if (!await fight({ type: `settle_${pb.kind}` }, pb, g.playback_epoch)) return false; continue; }
@@ -73,7 +74,7 @@ async function play(base, i, { name, level, goals = [], chance: aside = 0.2, fig
       if (g.initiative_ties?.length) { await fight({ type: "initiative_order", unit_ids: g.initiative_ties[0] }); continue; }
       const d = g.pending_decision;
       if (d) { await fight({ type: "decide", decision_id: d.id, option_id: d.options.at(-1).id, ...(d.allocations && { allocations: Object.fromEntries(d.allocations.map((a) => [a.unit_id, a.recommended])) }) }); continue; }
-      if (v.regional_arcs?.active_combat?.can_withdraw && shown.size > 3 && chance() < 0.12) return intend({ type: "regional_arc", arc: v.regional_arcs.active_combat.arc, method: "retreat_active_combat", params: {} });
+      if (v.regional_arcs?.active_combat?.can_withdraw && !asked && (leaves ? g.round_number >= leaves : shown.size > 3 && chance() < 0.12)) { asked = true; if (await intend({ type: "regional_arc", arc: v.regional_arcs.active_combat.arc, method: "retreat_active_combat", params: {} })) return true; continue; }
       const me = g.units.find((u) => u.id === g.active_unit_id && u.controller === "player" && u.hp > 0);
       if (!me || fights === "lose") { if (!await fight({ type: "end_turn" })) return false; continue; }
       if (g.selected_unit_id !== me.id) { await fight({ type: "select", unit_id: me.id }); continue; }
@@ -123,11 +124,12 @@ async function play(base, i, { name, level, goals = [], chance: aside = 0.2, fig
     if (w.pending_check) { await intend(chance() < 0.2 ? { type: "cancel" } : { type: "decide_check", decision: w.pending_check.id, option: one(w.pending_check.options) }); continue; }
     if (rooms && v.room_map_available && !tried.room) { tried.room = 1; await casts(); await walked(); break; }
     const offers = [...w.speakers.map((a) => [a, { type: "talk", actor: a }]), ...w.actions.filter((a) => !a.room_map).map((a) => [a.id, { type: "execute", action: a.id, ...(a.confirmation && { confirmed: true }), ...(a.hero_required && { hero: one(v.eligible_heroes)?.id }) }]), ...w.exits.map((e) => [e.id, { type: "travel", route: e.id, ...(e.confirmation && { confirmed: true }) }])], by = new Map(offers), far = land(v), arc = (a) => [a.id, { type: "regional_arc", arc: a.arc, method: a.method, params: a.params }];
-    if (far) { by.clear(); for (const a of [...far.actions, ...far.local_exits, ...far.travel_legs]) if (a.enabled) by.set(...arc(a)); by.set("home", { type: "regional_arc", arc: "hub", method: "return_to_castle", params: {} }); }
+    if (far) { by.clear(); for (const a of [...far.actions, ...far.local_exits ?? [], ...far.travel_legs ?? []]) if (a.enabled) by.set(...arc(a)); by.set("home", { type: "regional_arc", arc: "hub", method: "return_to_castle", params: {} }); }
     else for (const a of v.regional_arcs?.available_arcs ?? []) if (a.launch_intent) by.set(a.id, a.launch_intent);
+    if (!far) for (const h of v.regional_arcs?.hub_hooks ?? []) if (h.enabled) by.set(...arc(h));
     const goal = goals[at]?.replace(/^\?/, "");
     if (goal && (region && at === 0 || chance() >= aside)) {
-      const to = by.get(goal) ?? by.get(w.exits.find((e) => e.destination === goal)?.id);
+      const to = by.get(goal) ?? (goal.endsWith(":") ? [...by].find(([id]) => id.startsWith(goal))?.[1] : null) ?? by.get(w.exits.find((e) => e.destination === goal)?.id);
       if (to || goals[at][0] === "?" || w.location === goal) { at++; if (to && !await intend(to, goal)) continue; continue; }
     }
     // something the browser version offers, whatever was tried least of all
@@ -159,7 +161,15 @@ function regions() {
   const march = ["leg:leg.bm.0913_to_0407:fwd", "local:loc.bmb1.blackoak_hall", "accept_sigrun", "local:loc.bmb1.blackoak_gate", "leg:leg.bm.0407_to_0107:fwd", "quick_s1", "local:loc.bmb2.march_baggage", "sabotage_s2", "local:loc.bmb2.march_command", "parley_s3", "local:loc.bmb2.march_baggage", "local:loc.bmb2.march_ridge", "leg:leg.bm.0407_to_0107:rev", "local:loc.bmb1.blackoak_hall", "settle_sigrun", "local:loc.bmb1.blackoak_gate"];
   const ruin = ["leg:leg.bm.0407_to_0309:fwd", "plaque", "local:loc.bmb2.keep_alembic_wing", "quick_jellies", "local:loc.bmb2.keep_great_hall", "quick_pudding", "local:loc.bmb2.keep_alembic_wing", "local:loc.bmb2.keep_portico", "leg:leg.bm.0407_to_0309:rev"], court = ["leg:leg.bm.0913_to_0407:rev", "leg:leg.bm.0913_to_1316:fwd", "local:loc.bmb2.jorvik_market", "inspect_market", "envoy", "local:loc.bmb2.jorvik_manor", "accord", "combat_maracan"];
   const all = { "errands of Borders, part 1": ["slice1", 6, [...b1(...isle, ...keep, ...caravan), ...enter("slice1"), ...b1(...hollow)]], "errands of Borders, part 2": ["slice2", 7, [...b2(...march), "?home", ...enter("slice2"), ...b2(...ruin, ...court)]], "Borders by chance, part 1": ["slice1", 6, []], "Borders by chance, part 2": ["slice2", 7, []] };
-  return Object.entries(all).map(([name, [part, level, goals]]) => ({ name, level, region: "borders", part, goals: [...enter(part), ...goals], chance: goals.length ? 0.1 : 0.9, fights: "win" }));
+  // Legacy begins in the castle, has one part and a chain of its own there
+  const l1 = (...l) => l.map((x) => (/^(hub|leg_travel):|^home$|^blackmarsh_/.test(x) ? "?" + x : "?l1:" + x)), to = (...l) => l.map((x) => "leg_travel:loc." + x), legacy = ["blackmarsh_legacy_slice1"];
+  const pact = [...to("bml.coven_landing", "bml.coven_shrine"), "parley", ...to("bml.coven_landing", "bm.temple", "bmu.gate", "bml.bluff_overlook"), "observe", ...to("bml.gatehouse")];
+  const conclave = {
+    "errands of Legacy": [...legacy, ...l1("offer", "accept", "scroll:daylight", ...pact, "shutter:shutter.bml.gatehouse:", "shutter:shutter.bml.gatehouse:", "ward:encounter.bml.gatehouse", "quick:encounter.bml.gatehouse", "retreat_bluff", "bluff_short_rest", ...to("bml.gatehouse", "bml.scriptorium"), "shutter:shutter.bml.scriptorium:", "quick:encounter.bml.scriptorium", "doc_ledger", "home", ...legacy, ...to("bml.gatehouse", "bml.barracks"), "ward:encounter.bml.barracks", "quick:encounter.bml.barracks", ...to("bml.sanctum"), "shutter:shutter.bml.sanctum:", "quick:encounter.bml.darkheart", "doc_orders", "retreat_bluff", ...to("bmu.gate"), "deliver_ledger", "deliver_orders", ...to("bm.temple"), "settle_full", "temple_restore:", ...to("bm.inn"), "inn_long_rest")],
+    "Legacy by way of the castle": ["?loc.bm.temple", ...l1("hub:legacy:offer", "hub:legacy:accept", "hub:legacy:open", ...pact, "quick:encounter.bml.gatehouse", ...to("bml.scriptorium"), "combat:encounter.bml.scriptorium", ...to("bmu.gate", "bm.temple"), "temple_restore:", ...to("bml.coven_landing", "bml.coven_shrine"), "coven_restore:", ...to("bml.coven_landing", "bm.temple", "bmu.gate", "bml.bluff_overlook", "bml.gatehouse", "bml.barracks"), "ward:encounter.bml.barracks", "combat:encounter.bml.barracks", "home")],
+    "Legacy against the coven": [...legacy, ...l1("offer", "accept", ...to("bml.coven_landing", "bml.coven_shrine"), "combat_coven", ...to("bml.coven_landing", "bm.temple", "bmu.gate", "bml.bluff_overlook"), "observe", ...to("bml.gatehouse"), "quick:encounter.bml.gatehouse", "retreat_bluff", ...to("bmu.gate", "bm.temple"), "settle_partial")],
+    "Legacy by chance": [...legacy] };
+  return [...Object.entries(all).map(([name, [part, level, goals]]) => ({ name, level, region: "borders", part, goals: [...enter(part), ...goals], chance: goals.length ? 0.1 : 0.9, fights: "win" })), ...Object.entries(conclave).map(([name, goals]) => ({ name, level: 8, region: "legacy", goals, chance: goals.length > 1 ? 0.06 : 0.9, ...(name.includes("castle") ? { fights: "lose", leaves: 4 } : { fights: "win" }) }))];      // whoever only ends turns against a wraith comes away with fewer hit points to have
 }
 const alone = process.argv.indexOf("--way");
 if (alone > 0) {      // one player in a process of its own

@@ -6,7 +6,9 @@ class_name Regionplay extends Districtplay
 ##   ... --part 2 --goal accept_sigrun      enters the second part from the castle, without the first one
 ##   ... --part 1      ends before the second part
 ##   ... --route quick      settles by itself what the server offers to settle without a fight
-## Where, and which buttons do: as in Districtplay.  NEXT: on to the second part.  HOME: to the castle and back.
+##   ... --route coven      Legacy: fights the coven instead of making a pact with it;  --route report  only tells Mara Venn what the conclave looks like
+##   ... --lose      loses the first fight, accepts the defeat and stops there
+## Where, and which buttons do: as in Districtplay.  NEXT: on to the second part.  HOME: to the castle and back.  "*" at the end: the first button that begins so.  A route of another name stands under the region and that name.
 const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], ["loc.bmb1.signal_tower", "Arc_b1:light_signal"], ["loc.bmb1.signal_tower", "+Arc_b1:combat_shore"], ["loc.bmb1.fishing_dock", "Arc_b1:settle_signal"],
 	["loc.bmb1.inuacus_gate", "Arc_b1:hear_r10"], ["loc.bmb1.inuacus_gate", "Arc_b1:muster"], ["loc.bmb1.inuacus_hall", "Arc_b1:question_causari"], ["loc.bmb1.inuacus_hall", "Arc_b1:report_truth"],
 	["loc.bmb1.blackoak_hall", "Arc_b1:accept_caravan"], ["loc.bmb1.blackoak_stores", "Arc_b1:buy:offer.alchemists_fire"], ["loc.bmb1.blackoak_gate", "HOME"],
@@ -15,15 +17,29 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 	["loc.bmb1.blackoak_hall", "Arc_b2:accept_sigrun"], ["loc.bmb2.march_ridge", "+Arc_b2:combat_s1", "Arc_b2:quick_s1"], ["loc.bmb2.march_baggage", "+Arc_b2:combat_s2", "Arc_b2:sabotage_s2"], ["loc.bmb2.march_command", "+Arc_b2:combat_s3", "Arc_b2:parley_s3"],
 	["loc.bmb1.blackoak_gate", "Arc_b2:palisade"], ["loc.bmb1.blackoak_hall", "Arc_b2:settle_sigrun"], ["loc.bmb2.keep_portico", "Arc_b2:plaque"], ["loc.bmb2.keep_alembic_wing", "+Arc_b2:combat_jellies", "Arc_b2:quick_jellies"],
 	["loc.bmb2.keep_great_hall", "+Arc_b2:combat_pudding", "Arc_b2:quick_pudding"], ["loc.bmb2.keep_great_hall", "+MEND"], ["loc.bmb1.blackoak_hall", "Arc_b2:settle_ooze"],
-	["loc.bmb2.jorvik_market", "Arc_b2:inspect_market"], ["loc.bmb2.jorvik_market", "Arc_b2:buy:offer.jorvik.oil_flask"], ["loc.bmb2.jorvik_manor", "+Arc_b2:combat_maracan", "+Arc_b2:accord"], ["loc.bmb2.jorvik_market", "Arc_b2:envoy"]]}
+	["loc.bmb2.jorvik_market", "Arc_b2:inspect_market"], ["loc.bmb2.jorvik_market", "Arc_b2:buy:offer.jorvik.oil_flask"], ["loc.bmb2.jorvik_manor", "+Arc_b2:combat_maracan", "+Arc_b2:accord"], ["loc.bmb2.jorvik_market", "Arc_b2:envoy"]],
+	legacy = [["loc.bm.temple", "Arc_l1:offer"], ["loc.bm.temple", "Arc_l1:accept"], ["loc.bm.temple", "Arc_l1:scroll:daylight"], ["loc.bml.coven_shrine", "Arc_l1:parley"], ["loc.bml.coven_landing", "HOME"], ["loc.bml.bluff_overlook", "Arc_l1:observe"],
+		["loc.bml.gatehouse", "+Arc_l1:shutter:*"], ["loc.bml.gatehouse", "+Arc_l1:combat:*", "Arc_l1:quick:*"], ["loc.bml.gatehouse", "Arc_l1:retreat_bluff"], ["loc.bml.bluff_overlook", "Arc_l1:bluff_short_rest"],
+		["loc.bml.scriptorium", "+Arc_l1:shutter:*"], ["loc.bml.scriptorium", "+Arc_l1:combat:*", "Arc_l1:quick:*"], ["loc.bml.scriptorium", "Arc_l1:doc_ledger"], ["loc.bml.barracks", "HOME"],
+		["loc.bml.barracks", "Arc_l1:ward:*"], ["loc.bml.barracks", "+Arc_l1:combat:*", "Arc_l1:quick:*"], ["loc.bml.coven_shrine", "+Arc_l1:coven_restore:*"], ["loc.bml.sanctum", "+Arc_l1:shutter:*"], ["loc.bml.sanctum", "+Arc_l1:combat:*", "Arc_l1:quick:*"], ["loc.bml.sanctum", "Arc_l1:doc_orders"],
+		["loc.bm.temple", "Arc_l1:settle_full"], ["loc.bm.temple", "+Arc_l1:temple_restore:*"], ["loc.bmu.gate", "Arc_l1:deliver_ledger"], ["loc.bmu.gate", "Arc_l1:deliver_orders"], ["loc.bm.inn", "Arc_l1:inn_long_rest"]],
+	"legacy coven" = [["loc.bm.temple", "Arc_l1:offer"], ["loc.bm.temple", "Arc_l1:accept"], ["loc.bml.coven_shrine", "+Arc_l1:combat_coven"], ["loc.bml.bluff_overlook", "Arc_l1:observe"], ["loc.bml.gatehouse", "Arc_l1:quick:*"], ["loc.bm.temple", "Arc_l1:settle_partial"]],
+	"legacy report" = [["loc.bm.temple", "Arc_l1:offer"], ["loc.bm.temple", "Arc_l1:accept"], ["loc.bml.coven_shrine", "Arc_l1:parley"], ["loc.bml.bluff_overlook", "Arc_l1:observe"], ["loc.bml.gatehouse", "Arc_l1:quick:*"], ["loc.bm.temple", "Arc_l1:settle_partial"]]}
 ## Ways of a region: two places, and the journey between them; without one it is a few steps.
 const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.0913_to_0912"], ["loc.bm.harbor", "loc.bmb1.inuacus_gate", "leg.bm.0913_to_1113"], ["loc.bm.harbor", "loc.bmb1.blackoak_gate", "leg.bm.0913_to_0407"], ["loc.bmb1.blackoak_gate", "loc.bmb1.caravan_ridge", "leg.bm.0407_to_0702"],
 	["loc.bmb1.fishing_dock", "loc.bmb1.signal_tower"], ["loc.bmb1.inuacus_gate", "loc.bmb1.inuacus_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_stores"], ["loc.bmb1.caravan_ridge", "loc.bmb1.caravan_wagons"], ["loc.bmb1.caravan_wagons", "loc.bmb1.caravan_hollow"],
 	["loc.bmb1.blackoak_gate", "loc.bmb2.keep_portico", "leg.bm.0407_to_0309"], ["loc.bmb1.blackoak_gate", "loc.bmb2.march_ridge", "leg.bm.0407_to_0107"], ["loc.bm.harbor", "loc.bmb2.jorvik_gate", "leg.bm.0913_to_1316"],
-	["loc.bmb2.keep_portico", "loc.bmb2.keep_alembic_wing"], ["loc.bmb2.keep_alembic_wing", "loc.bmb2.keep_great_hall"], ["loc.bmb2.march_ridge", "loc.bmb2.march_baggage"], ["loc.bmb2.march_baggage", "loc.bmb2.march_command"], ["loc.bmb2.jorvik_gate", "loc.bmb2.jorvik_market"], ["loc.bmb2.jorvik_market", "loc.bmb2.jorvik_manor"]]}
-const NIGHT := {borders = "Arc_b1:rest_long"}
+	["loc.bmb2.keep_portico", "loc.bmb2.keep_alembic_wing"], ["loc.bmb2.keep_alembic_wing", "loc.bmb2.keep_great_hall"], ["loc.bmb2.march_ridge", "loc.bmb2.march_baggage"], ["loc.bmb2.march_baggage", "loc.bmb2.march_command"], ["loc.bmb2.jorvik_gate", "loc.bmb2.jorvik_market"], ["loc.bmb2.jorvik_market", "loc.bmb2.jorvik_manor"]],
+	legacy = [["loc.bm.temple", "loc.bmu.gate"], ["loc.bm.temple", "loc.bm.inn"], ["loc.bmu.gate", "loc.bm.inn"], ["loc.bmu.gate", "loc.bml.bluff_overlook"], ["loc.bml.bluff_overlook", "loc.bml.gatehouse"], ["loc.bml.gatehouse", "loc.bml.scriptorium"], ["loc.bml.gatehouse", "loc.bml.barracks"], ["loc.bml.barracks", "loc.bml.sanctum"], ["loc.bm.temple", "loc.bml.coven_landing"], ["loc.bml.coven_landing", "loc.bml.coven_shrine"]]}
+## What the button of a way is called, before the place it leads to.
+const STEP := {borders = "local:", legacy = "leg_travel:"}
+const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest"}
 ## Every fight of a region.
-const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.troll_prowlers", "bmb1.troll_carrion_pair", "bmb2.ochre_jellies", "bmb2.black_pudding", "bm.0107.vanguard", "bm.0107.supply_train", "bm.0107.sigrun_command", "bmb2.maracan_court"]}
+const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.troll_prowlers", "bmb1.troll_carrion_pair", "bmb2.ochre_jellies", "bmb2.black_pudding", "bm.0107.vanguard", "bm.0107.supply_train", "bm.0107.sigrun_command", "bmb2.maracan_court"],
+	legacy = ["bml.gatehouse", "bml.scriptorium", "bml.barracks", "bml.darkheart"], "legacy coven" = ["bml.coven_shrine"], "legacy report" = []}
+const FIRST_PART := {borders = "bmb1"}      ## how the fights of a first part begin
+## A choice that begins a fight; the names differ from region to region.
+static var _fights := RegEx.create_from_string(":(combat|fight|holmgang)|combat_")
 const TRIES := 2      ## how often a fight is tried before the party settles it in another way, if there is one
 var land := ""
 var land_part := ""
@@ -36,12 +52,12 @@ func _init(p_: Autoplay, args: Dictionary) -> void:
 	super(p_, args)
 	land = args.region
 	land_part = args.get("part", "")
-	goals = ROUTES[land]
+	goals = ROUTES.get(land + " " + route, ROUTES[land])
 	at = 0
 	for i in goals.size(): if args.get("goal", "-") in str(goals[i]) and at == 0: at = i
 
 ## In a region the server lists spells, light and supplies as possible and refuses them all.
-func known(text: String) -> bool: return text.begins_with("Return to Castle Blackmarsh from the active") or text == Link.CODES.finish_active_arc_combat_first
+func known(text: String) -> bool: return text.begins_with("Return to Castle Blackmarsh from the active") or text in [Link.CODES.finish_active_arc_combat_first, Link.CODES.retreat_only_from_0918_conclave, Link.CODES.ward_boon_invalid_encounter, Link.CODES.partial_recon_requires_bluff_and_interior_or_coven_intel]
 
 func _place(s: Dictionary) -> String:
 	var r := Region.of(s.campaign)
@@ -100,16 +116,20 @@ func _in_region(s: Dictionary) -> void:
 		_seen.erase("left")
 		print("region: back in %s, %s" % [land, "as it was left" if other.is_empty() else "; ".join(other)])
 		for o in other: p._fault("the region is not as it was left: " + o)
-	var told := "".join(r.messages)
-	if _seen.get("fighting", "") and ("Victory" in told or "Withdrew" in told or "Conceded" in told or "Defeated" in told):
-		print("  fight %s: %s" % [_seen.fighting, " / ".join(r.messages).left(180)])
-		if "Victory" in told: _seen["won " + _seen.fighting] = true
+	if _seen.get("fighting", ""):      # the fight is over: the party is in the region again
+		var won: bool = "Victory" in "".join(r.messages) or r.get("encounters") is Dictionary and r.encounters.get("encounter." + _seen.fighting) == "resolved"
+		print("  fight %s %s: %s" % [_seen.fighting, "won" if won else "not won", " / ".join(r.messages).left(180)])
+		if won: _seen["won " + _seen.fighting] = true
 		_seen.erase("fighting")
 		await p.shot("after_" + here.trim_prefix("loc."), .3)
 		var down := fallen(c)
-		if down and ("Victory" not in told or goals[_at_before].size() > 2):
-			print("  unconscious for good: ", ", ".join(down))
-			if "Victory" in told: rounds[_fight] = TRIES + 1      # won once is enough
+		if loses:
+			at = goals.size()
+			await _end(s)
+			return
+		if down and (not won or goals[_at_before].size() > 2):
+			print("  down after the fight: ", ", ".join(down))
+			if won: rounds[_fight] = TRIES + 1      # won once is enough
 			await _takes_back("StoryMenu")
 			return
 	if stop_at and choices >= stop_at:
@@ -133,8 +153,9 @@ func _in_region(s: Dictionary) -> void:
 		if id in ["NEXT", "HOME", "MEND"]:
 			if await _special_way(id, r): return
 			continue
-		if not _button(id): continue
-		var is_fight := "combat_" in id
+		if id.ends_with("*"): id = _begins(id.trim_suffix("*"))
+		if not id or not _button(id): continue
+		var is_fight := _fights.search(id) != null
 		if is_fight and route == "quick" and g.size() > 2: continue
 		var k := "%d %s" % [at, id]
 		if is_fight and not rounds.has(k) and _first("saves " + k):
@@ -150,6 +171,11 @@ func _in_region(s: Dictionary) -> void:
 		await _press(id)
 		return
 	at += 1
+
+## The first button that begins so and can be pressed: which hero opens a shutter, for instance, is the server's list.
+func _begins(name_: String) -> String:
+	for b: Button in battle.hud.district.blocks.Deeds.find_children(name_.validate_node_name() + "*", "Button", true, false): if b.is_visible_in_tree() and not b.disabled: return b.name
+	return ""
 
 ## The pages of the ledger and the large map, each once.
 func _reads() -> bool:
@@ -180,7 +206,11 @@ func _rests(s: Dictionary) -> bool:
 	return true
 
 ## What has to be the same when the party comes back.
-static func _stays(r: Dictionary) -> Dictionary: return JSON.parse_string(JSON.stringify({place = r.location_id, slice = r.slice, quests = r.quests, encounters = r.encounters, reputation = r.factions.map(func(f: Dictionary) -> Array: return [f.faction_id, f.reputation]), known = r.knowledge.size(), actions = r.actions.map(func(a: Dictionary) -> String: return a.id)}))
+static func _stays(r: Dictionary) -> Dictionary:
+	var kept := {place = r.location_id, reputation = Clicks.list(r, "factions").map(func(f: Dictionary) -> Array: return [f.faction_id, f.reputation]), known = Clicks.list(r, "knowledge").size(),
+		actions = r.actions.filter(func(a: Dictionary) -> bool: return a.category != "restoration").map(func(a: Dictionary) -> String: return a.id)}      # a night in the castle heals as well
+	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter"]: kept[k] = r.get(k)
+	return JSON.parse_string(JSON.stringify(kept))
 
 func _home(r: Dictionary) -> void:
 	_seen.left = _stays(r)
@@ -201,6 +231,9 @@ func _special_way(id: String, r: Dictionary) -> bool:
 				return true
 			at += 1
 			if not _button("NextPart"): return false
+			if not land in Region.ONE_WAY:
+				await _press("NextPart")
+				return true
 			if not _seen.has("asked"):
 				_seen.asked = true
 				if not await p.press("NextPart"): p._fault("no way to the second part")
@@ -236,7 +269,7 @@ func _goes(to: String) -> bool:
 				line.append(w[1 - i])
 	if not from.has(to): return false
 	while from[to][0] != here: to = from[to][0]
-	var name_: String = "Arc_leg:" + from[to][1] if from[to][1] else "Arc_local:" + to
+	var name_: String = "Arc_leg:" + from[to][1] if from[to][1] else "Arc_" + STEP[land] + to
 	if not _button(name_): return false
 	return await _press(name_)
 
@@ -251,9 +284,16 @@ func fight(s: Dictionary) -> void:
 	_hurt = true
 	_rested = 0
 
-## Whoever has fallen in a fight of a region stays unconscious when it ends, however it ends: the server heals the wounds of a rest and not that, and the castle lets such a party no longer rest at all.  So a fight that went wrong is taken back with the save from before it, as a player would.
+## A fight that went wrong is taken back with the save from before it, as a player would: after a won one the fallen are still down, and whoever has no maximum hit points left is dead.  Until commit abb0534 the server left everybody who had fallen unconscious for good; since then a party that gives up or withdraws is awake again with 1 hit point each.
 func defeat() -> void:
 	await p.shot("defeat", .3)
+	if loses:
+		print("  every hero is down, the party concedes")
+		if not _button("ConcedeConfirm") and not await p.press("Concede"): return
+		await p.shot("defeat_sure", .1)
+		p._expect("ConcedeConfirm")
+		if not await p.press("ConcedeConfirm"): p._fault("the defeat cannot be accepted")
+		return
 	if _first("think again") and await p.press("Concede"):
 		await p.shot("defeat_sure", .1)
 		await p.press("ConcedeCancel")
@@ -288,6 +328,7 @@ static func fallen(c: Dictionary) -> Array: return c.party.filter(func(x: Dictio
 
 ## Once out of a fight by the way the region offers, and once something from the supplies.
 func turn(s: Dictionary, me: Dictionary, foes: Array) -> bool:
+	if loses: return await p.press("EndTurn")
 	if s.round_number >= 2 and not resumes and _first("withdraws"):
 		await p.shot("withdraws", .1)
 		p._expect("Withdraw")
@@ -307,10 +348,10 @@ func _end(s: Dictionary) -> void:
 	var r := Region.of(s.campaign)
 	print("region: %s at %s, day %d, %s gp; %d choices, %d rests, %d fights begun, %d times lost, %d new levels" % [land, r.location_name, District._day(s.campaign.view), r.party_gp, choices, rests, fights, lost, levels])
 	for x: Dictionary in s.campaign.party: print("   %s, level %d, %d XP, %d/%d HP%s" % [x.record.name, x.record.class_level, x.record.xp, x.unit.hp, x.unit.hp_max, ", dead" if x.unit.get("dead", false) else ""])
-	print("   quests ", r.quests, "\n   encounters ", r.encounters)
-	for e: String in FIGHTS[land]:
+	for k: String in ["quests", "encounters", "site_status"]: if r.get(k) is Dictionary: print("   %s %s" % [k, r[k]])
+	for e: String in FIGHTS.get(land + " " + route, FIGHTS[land]):
 		print("   %s: %s" % [e, "won" if _seen.has("won " + e) else "fought" if _seen.has("fought " + e) else "never fought"])
-		if not _seen.has("fought " + e) and route != "quick" and not until and (land_part == "" or land_part == ("1" if e.begins_with("bmb1") else "2")): p._fault("%s was never fought" % e)
+		if not _seen.has("fought " + e) and route != "quick" and not until and not loses and (land_part == "" or not FIRST_PART.has(land) or land_part == ("1" if e.begins_with(FIRST_PART[land]) else "2")): p._fault("%s was never fought" % e)
 	await p.shot("ending", .8)
 	p._ends.append("%s to the end" % land)
 	p._finish(0)
