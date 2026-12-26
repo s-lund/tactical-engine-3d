@@ -527,6 +527,35 @@ raw PDF proving cases follow separately.
 [Trial results](docs/adventures/blackmarsh/imports/botanical-v11/RESULTS.md) ·
 [Reconciliation & v12 gaps](docs/adventures/blackmarsh/imports/botanical-v11/RECONCILIATION.md)
 
+**Botanical v12 source-only acceptance (25 December 2026) — REJECTED (1/5 PASS; `run-03` first end-to-end untouched source-only pass).**
+Implemented all seven locked v12 public preflight clarifications and
+`scripts/audit_blackmarsh_botanical.py` checks (`14/14` passed across all five
+fresh isolated subagent runs `run-01`–`run-05`, `0` forbidden reads/tools/writes,
+byte-identical retention in `retention.json`, historical `botanical-v1`–`v11`
+untouched). Sealed primary (`SHA-256: 36aae6a2ae4ab4e846fc1ce5ff4b4fec175dc9edfbeeeaa85cbd940b97b9a2a9`)
+and fresh read-only independent (`SHA-256: 2e33610f856eca13f2873dbd45013781cf39e6f564aa52b2d64ab3e306aa5baf`,
+`176` reads, `0` forbidden accesses) semantic reviews converged 100% on `run-03`
+PASS and `run-01`/`02`/`04`/`05` REJECT. Untouched **`run-03`** passed strict
+Candidate8 CLI, 3-package composition, 14/14 audit, strict `validate_presentation(..., require_complete=True)`,
+all 5 live backend route suites on the preserved BM23 accepted checkpoint with
+zero shims (`6,525 XP` core / `+360 gp`, earned L5, `6,750 XP` Annex `peaceful` /
+`+40 gp`, `detour_after_repair`, `repair_after_detour`, restarts, interrupted
+combat `409`, passive defeat `400`/restore), and 13/13 isolated normal-UI
+Playwright checkpoints (`:8042`/`:3042`, `1440×900`, `1920×1080`, `1280×720`, all
+13 PNGs inspected, `0` errors). The all-five gate failed because `run-01`, `run-02`,
+`run-04`, and `run-05` set `visibility: revealed_interior` on the Giant Spider
+portrait request (failing `validate_presentation` and live `resume_campaign` with
+`400: presentation_portrait_visibility`), plus `run-04` Ilvaren re-talk lockout
+(`400: quest_transition_rejected` reproduced live), `run-05` vacuous cross-room
+`retained_web` in `loc.bmb.apron.rest.requires`, static cabinet-noise confirmation
+in `run-02`/`04`/`05`, and unlit resolved Herbarium scenes in `run-01`/`02`/`05`.
+All five raw pairs remain untouched and `botanical-authored-v1` stays the
+campaign baseline pending a fresh v13 cycle.
+[Trial results](docs/adventures/blackmarsh/imports/botanical-v12/RESULTS.md) ·
+[Reconciliation & v13 gaps](docs/adventures/blackmarsh/imports/botanical-v12/RECONCILIATION.md) ·
+[Learnings](learnings/2026-12-25-botanical-v12-acceptance.md) ·
+[Prompt](prompts/2026-12-25-botanical-v12-acceptance.md)
+
 **Botanical Dwellings (`0814`, `blackmarsh_botanical@1`) polish (10 December 2026):**
 Added presentation-only supplemental `1536×1024` scene paintings for `loc.bmb.fork`
 (unrepaired + repaired-span variants) and `loc.bmb.east_walk`, bound
@@ -613,7 +642,7 @@ Every previous checkbox is accounted for in the [item audit](docs/plan-audit-202
 | Characters | Creator, stored characters/named parties, portable individual XP, sequential advancement through character level 12 across all 12 SRD classes & 9 species, spell selection/preparation, ASI/feats, personal gear/stashes, playable Spell Scrolls (casting, Wizard transcription, scribing) | Levels 13–20, Level 7–9 spells, non-core subclasses and Epic Boon feats remain later C5 scope |
 | Recent classes | All 12 SRD 5.2 classes (L1–L12): Fighter/Champion, Rogue/Thief, Bard/Lore, Cleric/Life, Sorcerer/Draconic (all 10 Metamagic incl. Subtle Spell), Paladin/Devotion, Ranger/Hunter, Wizard/Evoker, Barbarian/Berserker, Druid/Land (incl. Wolf/Rat/Black Bear Wild Shape), Monk/Open Hand, and Warlock/Fiend; all 9 SRD species traits & innate spells; mastery creator/advancement/rest choices; Alert, Magic Initiate (Cleric/Druid/Wizard, Origin+L4 repeatable), Skilled/Grappler/Savage Attacker; 139/139 eligible L0–L2, 42/42 L3, and all 103 L4–L6 SRD 5.2 spells; all ten feats below level 19; full W4 exploration/Blackmarsh district utility & authored NPC/guard reactions | Levels 13–20, Level 7–9 spells, non-core subclasses, Epic Boon feats, and future district-specific reactions; three L4–L6 spell limits ([Blackmarsh districts, icons, two combat Actions](docs/c5-l4-l6-spell-matrix.md#remaining-limitations), `TKT-145`..`TKT-147`); see C1/C2/C5 audits |
 | Persistence/rest | Party continuity, spent resources, legacy checkpoint journaling/branching, authored rests, all-down stable-party recovery UX (`Accept defeat…` precombat rewind + all-down `Menu → Load game`) for Drowned Mill and Hollowbeck; BM06 atomic campaign owner/site histories, BM08 restart/recovery, named Blackmarsh exploration/combat saves with branch-on-load, campaign-scoped Blackmarsh `Accept defeat`; opt-in Blackmarsh combat autosaves that resume or rewind a fight after a restart ([contract](docs/live-combat-checkpoints.md)) | Combat autosaves are off by default and resume only on the same engine build; general multi-package/engine replay migrations remain open |
-| Adventures | Drowned Mill/Hollowbeck deterministic fixture runtimes and accepted R3 journeys; BM08/BM15/BM23/BM33 Blackmarsh opening, two undercastle levels, and Botanical Dwellings (`0814`, `blackmarsh_botanical@1`), with four exact package pins, Temple of Thor `Revivify` diamond supply, and earned play through level five | General source import (v12 `I3` five-run gate), broader fixture migration, X2 encounter balance, and later campaign districts |
+| Adventures | Drowned Mill/Hollowbeck deterministic fixture runtimes and accepted R3 journeys; BM08/BM15/BM23/BM33 Blackmarsh opening, two undercastle levels, and Botanical Dwellings (`0814`, `blackmarsh_botanical@1`), with four exact package pins, Temple of Thor `Revivify` diamond supply, and earned play through level five | General source import (v13 `I3` five-run gate after v12 1/5 pass on `run-03`), broader fixture migration, X2 encounter balance, and later campaign districts |
 | Presentation | Directional billboards/portraits, ground textures, camera rotation, status icons, location backgrounds, P4 creator-to-art; BM07 package maps/scene art and BM08 visually inspected normal campaign controls with visited/light-filtered disclosure | Documented pose/art stand-ins and additional spell VFX |
 | Quality | Unified verification/CI configuration, isolated browser QA, seeded fixtures, asset generation/decoding, capability/import inventories | Bounded tests/smoke do not prove whole journeys; hosted CI needs evidence for the actual revision |
 

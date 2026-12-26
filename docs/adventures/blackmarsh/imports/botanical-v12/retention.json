@@ -1,0 +1,120 @@
+{
+  "format_version": 1,
+  "trials": [
+    {
+      "run": "run-01",
+      "conversation_id": "7fba1928-eaf6-4238-bf61-a93d704af8ff",
+      "directory": "trials/procedure-v12/run-01",
+      "artifacts": {
+        "candidate.yaml": {
+          "sha256": "238ed6c3c1b3c305f052cd5ae6ca25fe5e29859611dca79dee70459fafa2dc7e",
+          "bytes": 246027
+        },
+        "generation-report.md": {
+          "sha256": "fe79526c3e803cab1fe66c4cd87c3964d6eedb30e43279bcadb90f4ed6e99ecf",
+          "bytes": 16365
+        }
+      },
+      "access_audit": {
+        "read_calls": 53,
+        "unique_files_read": 40,
+        "forbidden_tools": 0,
+        "forbidden_reads": 0,
+        "write_calls": 8,
+        "forbidden_writes": 0
+      }
+    },
+    {
+      "run": "run-02",
+      "conversation_id": "f219fcfc-3022-4af7-8304-2fbabfebde9f",
+      "directory": "trials/procedure-v12/run-02",
+      "artifacts": {
+        "candidate.yaml": {
+          "sha256": "9f9a092c0bccd80968a0d3a62be6be30c1fe8dfcc5f1c90c53642c1bfc93bed3",
+          "bytes": 265451
+        },
+        "generation-report.md": {
+          "sha256": "9449aaba910a01531f48012c5e300fc07764ef7c19030577fe9e22103a297912",
+          "bytes": 17913
+        }
+      },
+      "access_audit": {
+        "read_calls": 53,
+        "unique_files_read": 40,
+        "forbidden_tools": 0,
+        "forbidden_reads": 0,
+        "write_calls": 8,
+        "forbidden_writes": 0
+      }
+    },
+    {
+      "run": "run-03",
+      "conversation_id": "dd4ff14e-0edf-416d-adbc-e5dc4e558038",
+      "directory": "trials/procedure-v12/run-03",
+      "artifacts": {
+        "candidate.yaml": {
+          "sha256": "630410af651c077816e24325b8717a11a7d0ba76118e2acaa3d17bb73f9c0644",
+          "bytes": 240370
+        },
+        "generation-report.md": {
+          "sha256": "d9d64015fced4e04ff458cdc876d99ff7dfab707ccc5b3023146b392c8bce42c",
+          "bytes": 15390
+        }
+      },
+      "access_audit": {
+        "read_calls": 56,
+        "unique_files_read": 42,
+        "forbidden_tools": 0,
+        "forbidden_reads": 0,
+        "write_calls": 8,
+        "forbidden_writes": 0
+      }
+    },
+    {
+      "run": "run-04",
+      "conversation_id": "bba27fd5-1ebc-46b7-b57b-b3fed394106b",
+      "directory": "trials/procedure-v12/run-04",
+      "artifacts": {
+        "candidate.yaml": {
+          "sha256": "cfe438013818118f55a65ef4090a1f7c7cf60286528aabfec5dfa7e89659bd21",
+          "bytes": 239628
+        },
+        "generation-report.md": {
+          "sha256": "18776331141c62ee724d59aff62239b9f1fd2c4fd33330629eac0e80c7d1d6d7",
+          "bytes": 18684
+        }
+      },
+      "access_audit": {
+        "read_calls": 55,
+        "unique_files_read": 42,
+        "forbidden_tools": 0,
+        "forbidden_reads": 0,
+        "write_calls": 7,
+        "forbidden_writes": 0
+      }
+    },
+    {
+      "run": "run-05",
+      "conversation_id": "f14bf3f6-7842-47f0-b5b8-9a6d32a6fba3",
+      "directory": "trials/procedure-v12/run-05",
+      "artifacts": {
+        "candidate.yaml": {
+          "sha256": "25241b54eef55ad0a394386e2369114a5218203fe199df06885345477b899eff",
+          "bytes": 253154
+        },
+        "generation-report.md": {
+          "sha256": "de8cf1e5558bfbb56af1ca7a783e520a46c3f8fecf9319828062e796a988c00c",
+          "bytes": 20021
+        }
+      },
+      "access_audit": {
+        "read_calls": 53,
+        "unique_files_read": 40,
+        "forbidden_tools": 0,
+        "forbidden_reads": 0,
+        "write_calls": 7,
+        "forbidden_writes": 0
+      }
+    }
+  ]
+}

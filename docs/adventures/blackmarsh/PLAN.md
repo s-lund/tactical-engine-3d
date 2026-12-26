@@ -26,6 +26,33 @@ the registered runtime baseline pending a fresh v12 public packet/preflight
 cycle. [Local trial results](imports/botanical-v11/RESULTS.md) ·
 [Reconciliation & v12 requirements](imports/botanical-v11/RECONCILIATION.md)
 
+**Botanical v12 source-only acceptance (25 December 2026) — REJECTED (1/5 PASS; `run-03` first end-to-end untouched source-only pass).**
+Implemented all seven locked v12 public preflight clarifications (`imports/botanical-v12/packet/AUTHORING_PREFLIGHT.md`)
+and `scripts/audit_blackmarsh_botanical.py` checks (`14/14` passed across all five
+fresh isolated runs `run-01`–`run-05` with `0` forbidden reads/tools/writes and
+byte-identical retention in `imports/botanical-v12/retention.json`, leaving
+`botanical-v1`–`botanical-v11` untouched). Sealed primary and fresh read-only
+independent semantic reviews converged 100% (`run-03` PASS; `run-01`, `run-02`,
+`run-04`, `run-05` REJECT). Untouched **`run-03`** passed strict Candidate8 CLI,
+3-package composition, 14/14 public audit, strict `validate_presentation(..., require_complete=True)`,
+all 5 live backend route suites on the preserved BM23 accepted checkpoint with
+zero shims (`detour_after_repair`, `repair_after_detour`, earned L5, Annex `peaceful`,
+restarts, interrupted combat `409`, passive defeat `400`/restore), and 13/13
+isolated normal-UI Playwright checkpoints (`1440×900`, `1920×1080`, `1280×720`,
+all 13 PNGs visually inspected, `0` errors). The all-five gate failed because
+`run-01`, `run-02`, `run-04`, and `run-05` declared `visibility: revealed_interior`
+on the Giant Spider `role: portrait` request (`district_presentation.py:242`
+enforces `visibility: dialogue`, failing live `resume_campaign` with `400: presentation_portrait_visibility`),
+`run-04` additionally crashed Ilvaren re-talk after refusal (`400: quest_transition_rejected`
+on combined `[unavailable, offered]` `on_talk` scenes), `run-05` added a vacuous
+cross-room `retained_web` predicate to `loc.bmb.apron.rest.requires`, `run-02`/`04`/`05`
+hardcoded static cabinet-noise confirmation, and `run-01`/`02`/`05` omitted light
+guards on resolved Herbarium ambient scenes. All five raw pairs stay untouched
+and `botanical-authored-v1` stays the registered runtime baseline pending a fresh
+v13 cycle. [Local trial results](imports/botanical-v12/RESULTS.md) ·
+[Reconciliation & v13 requirements](imports/botanical-v12/RECONCILIATION.md) ·
+[Learnings](../../../learnings/2026-12-25-botanical-v12-acceptance.md)
+
 **Blackmarsh — Atacyl's Legacy (L5–8, Slice 1: `0918` + `1214`) full integration, sprite packages & live playtest (11 December 2026):**
 Merged onto `master`, registered in normal Blackmarsh campaign play (`campaign_packages.optional_arc_packages()`, `campaign_arcs.py`, `loc.bm.temple` & `loc.bmu.gate` hub hooks, SQLite sidecar + Schema-13 `State9` sync), and built the painted-CRPG visualizer workspace (`RegionalArcPanels.tsx`, `CampaignHUD.tsx`) covering `0918`/`1214` travel, sun-shutter controls with Short-Rest cooldowns, `1214` Coven parley & Marsh-Ward Charm (wired into live `_aura_of_life_protects` for Necrotic resistance and max-HP drain immunity), Temple counter-undead scrolls/restoration, Bluff Overlook retreat, and Ilvaren's Rumor 13 refutation (`rumor.bm.13 = false`). All Slice 1 combatant sprite packages (`darkheart_wraith`, `wraith`, `coven_warlock` — 4 poses × 8 dirs + 3:4 HUD portraits) are synced in `assets_index.json`, wired into `UnitKind` / `?check=` demos / live campaign spawns, and visually verified via Check A (`check_sheet.py` + contact sheets) and live isolated Playwright Check B (4 camera yaws + 3 combat poses) & Check C (3:4 HUD portrait card, 0 console/HTTP/broken-image errors) alongside the full earned L5 normal-UI journey (`1440×900` and `1280×720`). **Still missing:** deferred Slice 2 deeper Undercastle (`0913`).
 [Arc plan & Done/Missing checklist](legacy/PLAN.md#7-current-status-snapshot-11-december-2026-done-vs-missing) ·

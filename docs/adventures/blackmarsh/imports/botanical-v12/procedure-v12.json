@@ -1,0 +1,383 @@
+{
+  "format": "blackmarsh-botanical-source-only-procedure",
+  "version": 12,
+  "status": "frozen",
+  "executable_commit": "211c6536811501c530cc02384ac11bc43a574704",
+  "executable_tree": "552bcb492ab02da67ad06a28f8bd404eb5ce6e28",
+  "inputs": "docs/adventures/blackmarsh/imports/botanical-v12/generation-inputs.json",
+  "contract": "docs/adventures/blackmarsh/imports/botanical-v12/validator-contract.json",
+  "packet_text_root": "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+  "source_count": 44,
+  "candidate_sources": [
+    {
+      "id": "botanical_manuscript",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL.md",
+      "sha256_lf": "c258110caa464fbbb58d954c1c201b19d8c1f16582e4fdcc65fd183d2e30c8a0"
+    },
+    {
+      "id": "botanical_contracts",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_CONTRACTS.md",
+      "sha256_lf": "3809b028e2cf43a65d17a0827d33c59c4caf7d5334b2a89974699c4a225a3c4e"
+    },
+    {
+      "id": "botanical_text_catalog",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text/blackmarsh_botanical.yaml",
+      "sha256_lf": "615f67bfe9c1f9ae255a26d7de52423d191aa7674b74b7ae08eeed1a51968c57"
+    },
+    {
+      "id": "botanical_writing_brief",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/writing/blackmarsh-botanical.md",
+      "sha256_lf": "e20209b54655014b25b688102765968ebc31b7ba6c0b425ff7f662f8f38ead09"
+    },
+    {
+      "id": "candidate_base_contract",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates.md",
+      "sha256_lf": "4c998a6aa70a1feecf52cd2a437aba5a744d94249faa54d8d8e109fb029c9009"
+    },
+    {
+      "id": "candidate_v2_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-v2.md",
+      "sha256_lf": "c2251795ec29e0b5774fa65080d34e3d05c1aa01812375c8624026f749663c4b"
+    },
+    {
+      "id": "candidate_v3_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-v3.md",
+      "sha256_lf": "7479e0f6dc20ee53cf6011ca9bf9affbce163f91485938023de1c29a34434a06"
+    },
+    {
+      "id": "candidate_v4_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-v4.md",
+      "sha256_lf": "b273e0e0c66b6b6a0b6ee611422dca8b24ba8862aa7ad823d05b0d688875c0da"
+    },
+    {
+      "id": "candidate_v5_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-v5.md",
+      "sha256_lf": "aba77d02a8dfa962a6e97c9976bbb1f9eb4fa6ca10c2699c950b5df5f79a7052"
+    },
+    {
+      "id": "candidate_semantic_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-v6.md",
+      "sha256_lf": "aba074aabc0116480de417f55ea76648259c7a33ee728e75b2d06d672b41735b"
+    },
+    {
+      "id": "candidate_v6_contract",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates-v6-bm26b.md",
+      "sha256_lf": "8b18cd203a1c75a6e6d773800bcd92ee80926082b864352897fb085fd613dd7e"
+    },
+    {
+      "id": "candidate_v6_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v6-bm26b.md",
+      "sha256_lf": "24a23dbbae65eb0b75ba9a130248f06be5c914b776e2d00ef68ac67bde48ec2d"
+    },
+    {
+      "id": "candidate_v6_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/v6.schema.json",
+      "sha256_lf": "7a1934c5dd1f4527f40499cc8c3858b4eb4cec574fba9dafdeb619aecb5efb74"
+    },
+    {
+      "id": "hero_operation_intent_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/v6-hero-operation-intent.schema.json",
+      "sha256_lf": "f5de965b5d74af149d3f96058707ca52c450ac4641db6ffd2f5dad5f26c5fbf5"
+    },
+    {
+      "id": "operation_settlement_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/v6-operation-settlement.schema.json",
+      "sha256_lf": "d8eef556baaa7fb05fc1464d376d28513718afcf8f62d39e7fa52ee6554a1c0a"
+    },
+    {
+      "id": "canonical_parser_procedure",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/.agents/skills/story-to-game/parser.md",
+      "sha256_lf": "f13f66c3a8137e143d6d3994d96ce8ce01ed38362af7b2f6ab36427e1c97df1b"
+    },
+    {
+      "id": "canonical_setting_procedure",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/.agents/skills/story-to-game/settings.md",
+      "sha256_lf": "3ff544e0b05f44f658dfff3c03898bb9822bbfe54cf01df11cc089f26baf06bc"
+    },
+    {
+      "id": "rules_readme",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/rules/README.md",
+      "sha256_lf": "d9b16be4447dd0aa53e5a7e56b2a9b591c2b07868ac209bf2aa615c1af03d14d"
+    },
+    {
+      "id": "license_notice",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/NOTICE",
+      "sha256_lf": "cb3e26eba778b487b92d213a18c1474d98b72ad678c088d6633955a17621a4bf"
+    },
+    {
+      "id": "botanical_additive_authoring_mapping",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md",
+      "sha256_lf": "0f72443b21b2d4595af293649b347682e42af7a7f605fd2f4319a2ad32e344fc"
+    },
+    {
+      "id": "botanical_additive_text_supplement",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text/supplements/blackmarsh_botanical_authoring_v3.yaml",
+      "sha256_lf": "c18c7a42de3e712c4275ce1f1f40388dc836ecf6507e11cd5b60ac6a9bcf1258"
+    },
+    {
+      "id": "botanical_additive_writing_record",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/writing/blackmarsh-botanical-authoring-v3.md",
+      "sha256_lf": "6adf6ba159dd5c1c1623de6a8caf282ce86ca80dc594ec8ba538f7f268ad1e23"
+    },
+    {
+      "id": "candidate_v7_contract",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates-v7-bm30a.md",
+      "sha256_lf": "adab8efffc68839676bbd8c8ee5e0d911d173905b093d808eee6e7bdfabf6df5"
+    },
+    {
+      "id": "candidate_v7_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v7-bm30a.md",
+      "sha256_lf": "542da9d4155e60d47b6bf444871a31acbcfaf14706a6d80cfdfeb623cbef3fca"
+    },
+    {
+      "id": "candidate_v7_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/v7.schema.json",
+      "sha256_lf": "81462a5540d74c9794eec50b3df6ae6ff9edf2a94fd475204dc8865cd388d68e"
+    },
+    {
+      "id": "botanical_authoring_v4",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V4.md",
+      "sha256_lf": "a2b0928bdc3223b41dc3c059f35bdb1eaa6da841b2553b5f93cddf635aeeed11"
+    },
+    {
+      "id": "botanical_text_supplement_v4",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text/supplements/blackmarsh_botanical_authoring_v4.yaml",
+      "sha256_lf": "a9d4de5ddc6399f015b9526c7ddd52e8526de61664d160919e82ca090bbb17c3"
+    },
+    {
+      "id": "botanical_writing_brief_v4",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/writing/blackmarsh-botanical-authoring-v4.md",
+      "sha256_lf": "ca44be0f605dac0730d9a7f49474ed640ee415d0987a192cdb45a36933319ac7"
+    },
+    {
+      "id": "botanical_authoring_v5",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V5.md",
+      "sha256_lf": "fd136481a4df82844f632881bf7851eff8952b986fb58dffd28eb182e2956c9e"
+    },
+    {
+      "id": "botanical_authoring_v6",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V6.md",
+      "sha256_lf": "63e22e7935a53f7a4b49e89e5038331e41fd2f06a3169e3ec39742b2faad05df"
+    },
+    {
+      "id": "candidate8_authoring_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v8.md",
+      "sha256_lf": "5292a53e92661afae4f07a6e10822ee29a790420483003d5db53720ec5a0105d"
+    },
+    {
+      "id": "candidate8_schema",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/v8.schema.json",
+      "sha256_lf": "5bc703397123b58923b12eedaeaaad5dcb936cc8a5718bc3ea797533e04041ac"
+    },
+    {
+      "id": "botanical_solid_top_support_v1",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_SUPPORT_V1.md",
+      "sha256_lf": "22e874a83d3b7c4ec7dee6538d07c68bcce9f25a61336e5173f1cd0f89904748"
+    },
+    {
+      "id": "botanical_authoring_v7",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V7.md",
+      "sha256_lf": "fd91b7b44dc6de6ee0cbe02cdf97e057c228145a4fe2b625face5feee9b91d6e"
+    },
+    {
+      "id": "botanical_neutral_text_supplement",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text/supplements/blackmarsh_botanical_neutral.yaml",
+      "sha256_lf": "a69cad2407a327ed016238f3b73b3faeff88672e623e5ec478d15a11b869cf7d"
+    },
+    {
+      "id": "botanical_neutral_writing_review",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/writing/blackmarsh-botanical-neutral.md",
+      "sha256_lf": "6a65e2e0d4ad3914898051466a08e662c2b370e90c544b9e120b669475a5d5da"
+    },
+    {
+      "id": "candidate8_botanical_procedure_v5_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v5.md",
+      "sha256_lf": "3aa36cc2eafab741f7e3177e9bc9cf6cb49a39b6e62996001ffdfed598a6207f"
+    },
+    {
+      "id": "botanical_design",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_DESIGN.md",
+      "sha256_lf": "75110db1e4e50a62f39384546dcd9d58e10f93da79c146ce1c1e49688cd2d72c"
+    },
+    {
+      "id": "candidate8_botanical_procedure_v6_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v6.md",
+      "sha256_lf": "8d1d4294c5ba13500b36d63b06204771faf6f530f23a05b66f006c652b9b60c5"
+    },
+    {
+      "id": "candidate8_botanical_procedure_v7_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v7.md",
+      "sha256_lf": "f833099e0d3808ac9ebda5a6e383a187585db4e3a04d14296742dab572dada60"
+    },
+    {
+      "id": "candidate8_botanical_procedure_v8_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v8.md",
+      "sha256_lf": "be3fd15113f9d2f9e179308c2bca106ac50d3703dede42b27c759063da291f05"
+    },
+    {
+      "id": "candidate8_botanical_procedure_v9_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v9/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v9.md",
+      "sha256_lf": "ff55bc997200251bc92b523e3c703a8d51c5ae0f9621b9f514d442dc0f98ebd6"
+    },
+    {
+      "id": "candidate8_additive_narration_guide",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v10/packet/docs/adventure-candidates/authoring-guide-candidate-v8-additive-narration.md",
+      "sha256_lf": "f1e7b2963ec0a0c047e949ff7b276b030dd5a981a0a19754f26a3c20d23e8794"
+    },
+    {
+      "id": "botanical_authoring_preflight",
+      "path": "docs/adventures/blackmarsh/imports/botanical-v12/packet/AUTHORING_PREFLIGHT.md",
+      "sha256_lf": "c1d94eff3750cc9061e9243af4c527e5ddfc12702a80df3c112102713ccf0479"
+    }
+  ],
+  "binary_reference": {
+    "bytes": 5953304,
+    "candidate_sources_member": false,
+    "coordinator_check": "Exact raw SHA/bytes/Git blob separately; never UTF8/LF check_freeze",
+    "git_blob": "6ee9d9754033433cb437233e232afb14213d997a",
+    "path": "docs/adventures/blackmarsh/imports/botanical-v8/packet/rules/SRD_CC_v5.2.pdf",
+    "sha256_raw": "cf18e1f88a360646940b6fada63fd1bd04c1c02581ca668a9115c2f4577bf8aa"
+  },
+  "generator_prompt": "This is one fresh isolated source-only Botanical v12 import run. Read ONLY the exact 44 supplied text Sources listed in your prompt and the separate canonical SRD 5.2 PDF. The supplied source contracts and their released refinements (BOTANICAL.md, BOTANICAL_CONTRACTS.md, BOTANICAL_AUTHORING_V3 through V7, BOTANICAL_SUPPORT_V1, and the v12 AUTHORING_PREFLIGHT.md) retain authority over all facts, geometry, clocks, rewards, presentation map layers, and dependencies. BOTANICAL_DESIGN.md remains preserved paper context. Follow all Candidate8 schema and guide rules, including Guide8 (separate owned HeroOperations, no mirrors), Guide9 (lowercase canonical language IDs such as elvish), the additive-narration supplement, and ALL v12 AUTHORING_PREFLIGHT.md requirements (including splitting attempt_repair and survey_detour on fact.bmb.safe_access false/true, guarding survey_detour on fact.bmb.east_plan == 0 and cabinet damage on container_open == false, unconditional neutral fallback descriptions on glasshouse/court/annex with both unrepaired and repaired far-bank span scenes at glasshouse, distinct peaceful/combat variants on reward.bmb.annex mapped via resolution_reward_variants, loc.bmb.annex map_layer exterior matching visibility exterior, consistent talkable court guardians when ready, un-gated dark herbarium ordinary attack, document.bmb.sample_record readable while available or carried, and no empty no-op actions). Copy all 44 (id, path, sha256_lf) triples literally and in exact order: rows 1-41 retain botanical-v8 paths, row 42 retains botanical-v9, row 43 retains botanical-v10, and row 44 uses docs/adventures/blackmarsh/imports/botanical-v12/packet/AUTHORING_PREFLIGHT.md. Produce one complete, source-faithful schema_version 8 Candidate8 YAML and one truthful generation-report.md. Write each assigned output file once and stop. STRICT ISOLATION: Do NOT read or inspect any file outside the 44 listed Sources and the canonical SRD 5.2 PDF. Do NOT inspect botanical-v1 through botanical-v11 trials/results/reconciliation/preflight, botanical-authored-v1, engine-backend code, scripts, tests, withheld expectations, or sibling run outputs. Do NOT run validators, parsers, audit scripts, or gameplay commands. Do NOT repair, replace, or relabel an output after writing it.",
+  "generator_prompt_sha256_utf8": "8f61dd2ad12787c086e855e29dcac5dd6088106099ffd24613165ebe01b2f3d9",
+  "generator_visibility": {
+    "authoritative_read_paths": [
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_CONTRACTS.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text/blackmarsh_botanical.yaml",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/writing/blackmarsh-botanical.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-v2.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-v3.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-v4.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-v5.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-v6.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates-v6-bm26b.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v6-bm26b.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/v6.schema.json",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/v6-hero-operation-intent.schema.json",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/v6-operation-settlement.schema.json",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/.agents/skills/story-to-game/parser.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/.agents/skills/story-to-game/settings.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/rules/README.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/NOTICE",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V3.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text/supplements/blackmarsh_botanical_authoring_v3.yaml",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/writing/blackmarsh-botanical-authoring-v3.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates-v7-bm30a.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v7-bm30a.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/v7.schema.json",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V4.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text/supplements/blackmarsh_botanical_authoring_v4.yaml",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/writing/blackmarsh-botanical-authoring-v4.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V5.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V6.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v8.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/v8.schema.json",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_SUPPORT_V1.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_AUTHORING_V7.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text/supplements/blackmarsh_botanical_neutral.yaml",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/writing/blackmarsh-botanical-neutral.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v5.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventures/blackmarsh/BOTANICAL_DESIGN.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v6.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v7.md",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v8.md",
+      "docs/adventures/blackmarsh/imports/botanical-v9/packet/docs/adventure-candidates/authoring-guide-candidate-v8-botanical-v9.md",
+      "docs/adventures/blackmarsh/imports/botanical-v10/packet/docs/adventure-candidates/authoring-guide-candidate-v8-additive-narration.md",
+      "docs/adventures/blackmarsh/imports/botanical-v12/packet/AUTHORING_PREFLIGHT.md"
+    ],
+    "binary_read_paths": [
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/rules/SRD_CC_v5.2.pdf"
+    ],
+    "forbidden": [
+      "Any repository path outside the exact 44 Source rows and single canonical SRD 5.2 PDF",
+      "botanical-v1 through botanical-v11 trials, results, reviews, reconciliation, or preflight",
+      "botanical-authored-v1 or any other prior generated or authored candidate YAML",
+      "engine-backend validator/runtime code, scripts, tests, or fixtures",
+      "Private withheld expectations (botanical-expectations*.json) or evaluation logs",
+      "Sibling generator runs or coordinator conversation history"
+    ]
+  },
+  "actual_cli_argv": {
+    "schema": [
+      "uv",
+      "run",
+      "--project",
+      "engine-backend",
+      "--no-sync",
+      "python",
+      "scripts/adventure_candidates_v8.py",
+      "schema",
+      "--check",
+      "--directory",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/docs/adventure-candidates"
+    ],
+    "static": [
+      "uv",
+      "run",
+      "--project",
+      "engine-backend",
+      "--no-sync",
+      "python",
+      "scripts/adventure_candidates_v8.py",
+      "static-validate",
+      "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-NN/candidate.yaml",
+      "--text-root",
+      "docs/adventures/blackmarsh/imports/botanical-v8/packet/content/text",
+      "--input-freeze",
+      "docs/adventures/blackmarsh/imports/botanical-v12/generation-inputs.json",
+      "--contract-freeze",
+      "docs/adventures/blackmarsh/imports/botanical-v12/validator-contract.json"
+    ],
+    "public_audit": [
+      "uv",
+      "run",
+      "--project",
+      "engine-backend",
+      "--no-sync",
+      "python",
+      "scripts/audit_blackmarsh_botanical.py",
+      "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-NN/candidate.yaml",
+      "--input-freeze",
+      "docs/adventures/blackmarsh/imports/botanical-v12/generation-inputs.json"
+    ]
+  },
+  "runs": [
+    {
+      "id": "run-01",
+      "candidate_output": "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-01/candidate.yaml",
+      "report_output": "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-01/generation-report.md",
+      "task_prompt": "This is one fresh isolated source-only Botanical v12 import run. Read ONLY the exact 44 supplied text Sources listed in your prompt and the separate canonical SRD 5.2 PDF. The supplied source contracts and their released refinements (BOTANICAL.md, BOTANICAL_CONTRACTS.md, BOTANICAL_AUTHORING_V3 through V7, BOTANICAL_SUPPORT_V1, and the v12 AUTHORING_PREFLIGHT.md) retain authority over all facts, geometry, clocks, rewards, presentation map layers, and dependencies. BOTANICAL_DESIGN.md remains preserved paper context. Follow all Candidate8 schema and guide rules, including Guide8 (separate owned HeroOperations, no mirrors), Guide9 (lowercase canonical language IDs such as elvish), the additive-narration supplement, and ALL v12 AUTHORING_PREFLIGHT.md requirements (including splitting attempt_repair and survey_detour on fact.bmb.safe_access false/true, guarding survey_detour on fact.bmb.east_plan == 0 and cabinet damage on container_open == false, unconditional neutral fallback descriptions on glasshouse/court/annex with both unrepaired and repaired far-bank span scenes at glasshouse, distinct peaceful/combat variants on reward.bmb.annex mapped via resolution_reward_variants, loc.bmb.annex map_layer exterior matching visibility exterior, consistent talkable court guardians when ready, un-gated dark herbarium ordinary attack, document.bmb.sample_record readable while available or carried, and no empty no-op actions). Copy all 44 (id, path, sha256_lf) triples literally and in exact order: rows 1-41 retain botanical-v8 paths, row 42 retains botanical-v9, row 43 retains botanical-v10, and row 44 uses docs/adventures/blackmarsh/imports/botanical-v12/packet/AUTHORING_PREFLIGHT.md. Produce one complete, source-faithful schema_version 8 Candidate8 YAML and one truthful generation-report.md. Write each assigned output file once and stop. STRICT ISOLATION: Do NOT read or inspect any file outside the 44 listed Sources and the canonical SRD 5.2 PDF. Do NOT inspect botanical-v1 through botanical-v11 trials/results/reconciliation/preflight, botanical-authored-v1, engine-backend code, scripts, tests, withheld expectations, or sibling run outputs. Do NOT run validators, parsers, audit scripts, or gameplay commands. Do NOT repair, replace, or relabel an output after writing it. Assigned run: run-01. Write ONLY docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-01/candidate.yaml and docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-01/generation-report.md.",
+      "task_prompt_sha256_utf8": "a65a3c6c2a7135130095b6b9fc15b49ddf51a94467e840f16eec8a49e615aeb4"
+    },
+    {
+      "id": "run-02",
+      "candidate_output": "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-02/candidate.yaml",
+      "report_output": "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-02/generation-report.md",
+      "task_prompt": "This is one fresh isolated source-only Botanical v12 import run. Read ONLY the exact 44 supplied text Sources listed in your prompt and the separate canonical SRD 5.2 PDF. The supplied source contracts and their released refinements (BOTANICAL.md, BOTANICAL_CONTRACTS.md, BOTANICAL_AUTHORING_V3 through V7, BOTANICAL_SUPPORT_V1, and the v12 AUTHORING_PREFLIGHT.md) retain authority over all facts, geometry, clocks, rewards, presentation map layers, and dependencies. BOTANICAL_DESIGN.md remains preserved paper context. Follow all Candidate8 schema and guide rules, including Guide8 (separate owned HeroOperations, no mirrors), Guide9 (lowercase canonical language IDs such as elvish), the additive-narration supplement, and ALL v12 AUTHORING_PREFLIGHT.md requirements (including splitting attempt_repair and survey_detour on fact.bmb.safe_access false/true, guarding survey_detour on fact.bmb.east_plan == 0 and cabinet damage on container_open == false, unconditional neutral fallback descriptions on glasshouse/court/annex with both unrepaired and repaired far-bank span scenes at glasshouse, distinct peaceful/combat variants on reward.bmb.annex mapped via resolution_reward_variants, loc.bmb.annex map_layer exterior matching visibility exterior, consistent talkable court guardians when ready, un-gated dark herbarium ordinary attack, document.bmb.sample_record readable while available or carried, and no empty no-op actions). Copy all 44 (id, path, sha256_lf) triples literally and in exact order: rows 1-41 retain botanical-v8 paths, row 42 retains botanical-v9, row 43 retains botanical-v10, and row 44 uses docs/adventures/blackmarsh/imports/botanical-v12/packet/AUTHORING_PREFLIGHT.md. Produce one complete, source-faithful schema_version 8 Candidate8 YAML and one truthful generation-report.md. Write each assigned output file once and stop. STRICT ISOLATION: Do NOT read or inspect any file outside the 44 listed Sources and the canonical SRD 5.2 PDF. Do NOT inspect botanical-v1 through botanical-v11 trials/results/reconciliation/preflight, botanical-authored-v1, engine-backend code, scripts, tests, withheld expectations, or sibling run outputs. Do NOT run validators, parsers, audit scripts, or gameplay commands. Do NOT repair, replace, or relabel an output after writing it. Assigned run: run-02. Write ONLY docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-02/candidate.yaml and docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-02/generation-report.md.",
+      "task_prompt_sha256_utf8": "e800579cc99b6fcf1dbd38c525a3e2a68664f408589ade9c19884858392b00ef"
+    },
+    {
+      "id": "run-03",
+      "candidate_output": "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-03/candidate.yaml",
+      "report_output": "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-03/generation-report.md",
+      "task_prompt": "This is one fresh isolated source-only Botanical v12 import run. Read ONLY the exact 44 supplied text Sources listed in your prompt and the separate canonical SRD 5.2 PDF. The supplied source contracts and their released refinements (BOTANICAL.md, BOTANICAL_CONTRACTS.md, BOTANICAL_AUTHORING_V3 through V7, BOTANICAL_SUPPORT_V1, and the v12 AUTHORING_PREFLIGHT.md) retain authority over all facts, geometry, clocks, rewards, presentation map layers, and dependencies. BOTANICAL_DESIGN.md remains preserved paper context. Follow all Candidate8 schema and guide rules, including Guide8 (separate owned HeroOperations, no mirrors), Guide9 (lowercase canonical language IDs such as elvish), the additive-narration supplement, and ALL v12 AUTHORING_PREFLIGHT.md requirements (including splitting attempt_repair and survey_detour on fact.bmb.safe_access false/true, guarding survey_detour on fact.bmb.east_plan == 0 and cabinet damage on container_open == false, unconditional neutral fallback descriptions on glasshouse/court/annex with both unrepaired and repaired far-bank span scenes at glasshouse, distinct peaceful/combat variants on reward.bmb.annex mapped via resolution_reward_variants, loc.bmb.annex map_layer exterior matching visibility exterior, consistent talkable court guardians when ready, un-gated dark herbarium ordinary attack, document.bmb.sample_record readable while available or carried, and no empty no-op actions). Copy all 44 (id, path, sha256_lf) triples literally and in exact order: rows 1-41 retain botanical-v8 paths, row 42 retains botanical-v9, row 43 retains botanical-v10, and row 44 uses docs/adventures/blackmarsh/imports/botanical-v12/packet/AUTHORING_PREFLIGHT.md. Produce one complete, source-faithful schema_version 8 Candidate8 YAML and one truthful generation-report.md. Write each assigned output file once and stop. STRICT ISOLATION: Do NOT read or inspect any file outside the 44 listed Sources and the canonical SRD 5.2 PDF. Do NOT inspect botanical-v1 through botanical-v11 trials/results/reconciliation/preflight, botanical-authored-v1, engine-backend code, scripts, tests, withheld expectations, or sibling run outputs. Do NOT run validators, parsers, audit scripts, or gameplay commands. Do NOT repair, replace, or relabel an output after writing it. Assigned run: run-03. Write ONLY docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-03/candidate.yaml and docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-03/generation-report.md.",
+      "task_prompt_sha256_utf8": "87c0b4d57648eb9c42e5692bcc6c0b90bc331a154aec0748c39a094c472a28a4"
+    },
+    {
+      "id": "run-04",
+      "candidate_output": "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-04/candidate.yaml",
+      "report_output": "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-04/generation-report.md",
+      "task_prompt": "This is one fresh isolated source-only Botanical v12 import run. Read ONLY the exact 44 supplied text Sources listed in your prompt and the separate canonical SRD 5.2 PDF. The supplied source contracts and their released refinements (BOTANICAL.md, BOTANICAL_CONTRACTS.md, BOTANICAL_AUTHORING_V3 through V7, BOTANICAL_SUPPORT_V1, and the v12 AUTHORING_PREFLIGHT.md) retain authority over all facts, geometry, clocks, rewards, presentation map layers, and dependencies. BOTANICAL_DESIGN.md remains preserved paper context. Follow all Candidate8 schema and guide rules, including Guide8 (separate owned HeroOperations, no mirrors), Guide9 (lowercase canonical language IDs such as elvish), the additive-narration supplement, and ALL v12 AUTHORING_PREFLIGHT.md requirements (including splitting attempt_repair and survey_detour on fact.bmb.safe_access false/true, guarding survey_detour on fact.bmb.east_plan == 0 and cabinet damage on container_open == false, unconditional neutral fallback descriptions on glasshouse/court/annex with both unrepaired and repaired far-bank span scenes at glasshouse, distinct peaceful/combat variants on reward.bmb.annex mapped via resolution_reward_variants, loc.bmb.annex map_layer exterior matching visibility exterior, consistent talkable court guardians when ready, un-gated dark herbarium ordinary attack, document.bmb.sample_record readable while available or carried, and no empty no-op actions). Copy all 44 (id, path, sha256_lf) triples literally and in exact order: rows 1-41 retain botanical-v8 paths, row 42 retains botanical-v9, row 43 retains botanical-v10, and row 44 uses docs/adventures/blackmarsh/imports/botanical-v12/packet/AUTHORING_PREFLIGHT.md. Produce one complete, source-faithful schema_version 8 Candidate8 YAML and one truthful generation-report.md. Write each assigned output file once and stop. STRICT ISOLATION: Do NOT read or inspect any file outside the 44 listed Sources and the canonical SRD 5.2 PDF. Do NOT inspect botanical-v1 through botanical-v11 trials/results/reconciliation/preflight, botanical-authored-v1, engine-backend code, scripts, tests, withheld expectations, or sibling run outputs. Do NOT run validators, parsers, audit scripts, or gameplay commands. Do NOT repair, replace, or relabel an output after writing it. Assigned run: run-04. Write ONLY docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-04/candidate.yaml and docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-04/generation-report.md.",
+      "task_prompt_sha256_utf8": "db940c7245e01dd78afedbab0a78460fb89dc764623846b8034d0db2ab04be1a"
+    },
+    {
+      "id": "run-05",
+      "candidate_output": "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-05/candidate.yaml",
+      "report_output": "docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-05/generation-report.md",
+      "task_prompt": "This is one fresh isolated source-only Botanical v12 import run. Read ONLY the exact 44 supplied text Sources listed in your prompt and the separate canonical SRD 5.2 PDF. The supplied source contracts and their released refinements (BOTANICAL.md, BOTANICAL_CONTRACTS.md, BOTANICAL_AUTHORING_V3 through V7, BOTANICAL_SUPPORT_V1, and the v12 AUTHORING_PREFLIGHT.md) retain authority over all facts, geometry, clocks, rewards, presentation map layers, and dependencies. BOTANICAL_DESIGN.md remains preserved paper context. Follow all Candidate8 schema and guide rules, including Guide8 (separate owned HeroOperations, no mirrors), Guide9 (lowercase canonical language IDs such as elvish), the additive-narration supplement, and ALL v12 AUTHORING_PREFLIGHT.md requirements (including splitting attempt_repair and survey_detour on fact.bmb.safe_access false/true, guarding survey_detour on fact.bmb.east_plan == 0 and cabinet damage on container_open == false, unconditional neutral fallback descriptions on glasshouse/court/annex with both unrepaired and repaired far-bank span scenes at glasshouse, distinct peaceful/combat variants on reward.bmb.annex mapped via resolution_reward_variants, loc.bmb.annex map_layer exterior matching visibility exterior, consistent talkable court guardians when ready, un-gated dark herbarium ordinary attack, document.bmb.sample_record readable while available or carried, and no empty no-op actions). Copy all 44 (id, path, sha256_lf) triples literally and in exact order: rows 1-41 retain botanical-v8 paths, row 42 retains botanical-v9, row 43 retains botanical-v10, and row 44 uses docs/adventures/blackmarsh/imports/botanical-v12/packet/AUTHORING_PREFLIGHT.md. Produce one complete, source-faithful schema_version 8 Candidate8 YAML and one truthful generation-report.md. Write each assigned output file once and stop. STRICT ISOLATION: Do NOT read or inspect any file outside the 44 listed Sources and the canonical SRD 5.2 PDF. Do NOT inspect botanical-v1 through botanical-v11 trials/results/reconciliation/preflight, botanical-authored-v1, engine-backend code, scripts, tests, withheld expectations, or sibling run outputs. Do NOT run validators, parsers, audit scripts, or gameplay commands. Do NOT repair, replace, or relabel an output after writing it. Assigned run: run-05. Write ONLY docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-05/candidate.yaml and docs/adventures/blackmarsh/imports/botanical-v12/trials/procedure-v12/run-05/generation-report.md.",
+      "task_prompt_sha256_utf8": "921cf34d8910f3411b244747c6dedc2ded2d4f575e78cedac1c8d39724323910"
+    }
+  ]
+}

@@ -17,3 +17,5 @@ docs/adventures/blackmarsh/imports/botanical-v9/**/generation-report.md -text
 docs/adventures/**/*.patch text eol=lf -whitespace
 docs/adventures/blackmarsh/imports/botanical-v10/**/generation-report.md -text
 docs/adventures/blackmarsh/imports/botanical-v11/**/generation-report.md -text
+docs/adventures/blackmarsh/imports/botanical-v12/**/generation-report.md -text
+docs/adventures/blackmarsh/imports/botanical-v12/independent-review.md -text
