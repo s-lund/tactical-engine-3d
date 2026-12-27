@@ -246,3 +246,79 @@ def test_visual_f6_reset_does_not_poison_subsequent_demos_or_sandbox():
             assert resp.status_code == 200, f"Demo {name} failed after visual_f6: {resp.text}"
 
 
+def _comparable(state) -> dict:
+    payload = state.model_dump(mode="json")
+    payload.pop("playback_epoch", None)  # Random for every session.
+    return payload
+
+
+def _next_fights(session: GameSession, seed: int) -> dict[str, dict]:
+    """The two calls main.game_init makes, each from the same point of the session's own dice."""
+    fights = {}
+    session.rng.seed(seed)
+    session.reset()
+    session.place_troll_demo()
+    fights["troll"] = _comparable(session.to_state())
+    session.rng.seed(seed)
+    session.reset(encounter="attacking", approach="S")
+    session.begin_deployment()
+    fights["sandbox"] = _comparable(session.to_state())
+    return fights
+
+
+def test_fights_after_visual_f6_match_a_session_that_never_opened_it():
+    """Regression: the measured room's owners, props and dice must all end with the next reset."""
+    from models import EndTurnAction, SettleCombatAction, SettleMoveAction
+
+    used = GameSession(random.Random(0))
+    own_dice = used.rng
+    used.place_visual_f6_demo()
+    assert used.rng is not own_dice
+    used.apply(EndTurnAction())
+    while used.to_state().playback is not None:
+        moving = used.to_state().move_playback is not None
+        used.apply(SettleMoveAction() if moving else SettleCombatAction())
+
+    used.reset()
+    assert used.rng is own_dice
+    clean = GameSession(random.Random(0))
+    assert _next_fights(used, 5) == _next_fights(clean, 5)
+
+
+def test_every_visual_fixture_returns_the_dice_of_the_session():
+    """Regression: visual_f7 left a scripted die behind that rolls 3 until it runs out."""
+    session = GameSession(random.Random(0))
+    own_dice = session.rng
+    for idx in range(1, 10):
+        if idx == 3:  # F3 is F2 seen from another side.
+            continue
+        getattr(session, f"place_visual_f{idx}_demo")()
+        assert session.rng is not own_dice, f"F{idx} must roll its own fixed dice"
+        session.reset_arena(4, 4)
+        assert session.rng is own_dice, f"F{idx} kept its dice after a reset"
+
+
+def test_visual_f6_then_troll_demo_and_sandbox_over_the_api():
+    """Regression: HTTP 500 object_support_exact_current_hero_required after visual_f6."""
+    from fastapi.testclient import TestClient
+    from main import app
+    from test_session_runtime import Tab
+
+    room_kinds = {"giant_spider_natural", "authored_object", "monster_web"}
+    with TestClient(app, raise_server_exceptions=False) as client:
+        tab = Tab(client)
+        for query in ("troll_demo=true", "encounter=attacking&approach=S"):
+            room = tab.post("/game/init?visual_f6_demo=true")
+            assert room.status_code == 200, room.text
+            assert room_kinds <= {u["kind"] for u in room.json()["units"]}
+            tab.action({"type": "end_turn"})
+
+            opened = tab.post(f"/game/init?{query}")
+            assert opened.status_code == 200, f"{query}: {opened.text}"
+            state = opened.json()
+            assert state == tab.read()
+            assert not room_kinds & {u["kind"] for u in state["units"]}
+            assert not state["support_heights_feet"]
+            assert state["arena_biome"] != "interior"
+            assert any(u["controller"] == "player" for u in state["units"])
+            assert any(u["controller"] == "ai" for u in state["units"])

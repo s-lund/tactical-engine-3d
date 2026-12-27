@@ -414,15 +414,13 @@ class VisualFixturesMixin:
 
     def place_visual_f1_demo(self) -> None:
         """F1: Pre-combat 3×3 formation deployment overview."""
-        self.rng = random.Random(1001)
-        self.reset(encounter="attacking", approach="S")
+        self.reset(encounter="attacking", approach="S", dice=random.Random(1001))
         self.begin_deployment()
         self.selected_unit_id = "fighter-1"
 
     def place_visual_f2_demo(self) -> None:
         """F2 (& F3 at yaw=1): Spirit Guardians + Sleet Storm, caster ready for Spells drawer."""
-        self.rng = random.Random(1002)
-        self.reset(encounter="attacking", approach="S")
+        self.reset(encounter="attacking", approach="S", dice=random.Random(1002))
         self.place_c5_demo()
 
         cleric = self.units.get("cleric-1")
@@ -483,8 +481,7 @@ class VisualFixturesMixin:
 
     def place_visual_f4_demo(self) -> None:
         """F4: Outdoor marsh with active Fog Cloud persistent field vs ambient mist."""
-        self.rng = random.Random(1004)
-        self.reset(encounter="attacking", approach="S")
+        self.reset(encounter="attacking", approach="S", dice=random.Random(1004))
         self.show_deployment_zone = False
 
         # Keep central cloud pocket free of scenery while preserving perimeter trees/rocks.
@@ -532,8 +529,8 @@ class VisualFixturesMixin:
 
     def place_visual_f5_demo(self) -> None:
         """F5: Shared hero sight with boulder LOS shadows + Hollowbeck no-floor shaft."""
-        self.rng = random.Random(1005)
         self.reset_arena(15, 15)
+        self._lend_dice(random.Random(1005))
         self.show_deployment_zone = False
 
         heroes = [
@@ -639,9 +636,8 @@ class VisualFixturesMixin:
         state = deepcopy(base_state)
         loc_id = encounter.location
 
-        self.rng = random.Random(1006)
         self.reset_arena(encounter.width, encounter.height)
-        self.rng = random.Random(1006)
+        self._lend_dice(random.Random(1006))
         self.show_deployment_zone = False
         self.arena_encounter_id = encounter.id
         self.grid = replace(
@@ -699,8 +695,8 @@ class VisualFixturesMixin:
 
     def place_visual_f7_demo(self) -> None:
         """F7: Shield reaction decision pause mid-attack."""
-        self.rng = ScriptedRng([14] + [3] * 200)
         self.reset_arena(11, 11)
+        self._lend_dice(ScriptedRng([14] + [3] * 200))
         self.show_deployment_zone = False
 
         mage = _hero("mage-1", "Mage", "mage", (5, 6), "N")
@@ -753,8 +749,7 @@ class VisualFixturesMixin:
 
     def place_visual_f8_demo(self) -> None:
         """F8: Active hero selected with open 4+ tile corridor for hover/path preview."""
-        self.rng = random.Random(1008)
-        self.reset(encounter="attacking", approach="S")
+        self.reset(encounter="attacking", approach="S", dice=random.Random(1008))
         self.show_deployment_zone = False
 
         # Clear central lane so (7, 12) -> (7, 8) (4 tiles north) is guaranteed reachable.
@@ -808,8 +803,7 @@ class VisualFixturesMixin:
         """F9: Combat aftermath with downed enemies, wounded survivors, and combat log."""
         from srd.monsters_v6 import apply_v6_block, resolve
 
-        self.rng = random.Random(1009)
-        self.reset(encounter="attacking", approach="S")
+        self.reset(encounter="attacking", approach="S", dice=random.Random(1009))
         self.show_deployment_zone = False
 
         for uid in [

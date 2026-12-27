@@ -488,9 +488,12 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         encounter: EncounterKind = DEFAULT_ENCOUNTER,
         approach: Cardinal = DEFAULT_APPROACH,
         party: list[CharacterRecord] | None = None,
+        dice: random.Random | None = None,
     ) -> GameState:
         self.consumable_stock = None
         self._clear_arena_hooks()
+        if dice is not None:
+            self._lend_dice(dice)
         self.encounter = encounter
         self.approach = approach
         origin = deployment_origin(
@@ -627,7 +630,13 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         self._resistance_used_this_turn = set()
         return self.to_state()
 
+    def _lend_dice(self, dice: random.Random) -> None:
+        """Fixed dice for one demonstration; the next reset gives the session its own back."""
+        self.__dict__.setdefault('_own_dice', self.rng)
+        self.rng = dice
+
     def _clear_arena_hooks(self) -> None:
+        self.rng = self.__dict__.pop('_own_dice', self.rng)
         self.plant_departure: dict | None = None
         self.plant_routes: dict[str, dict] = {}
         self.wind_walk_sky = True  # Adventures lower this under a roof.
