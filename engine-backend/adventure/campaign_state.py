@@ -725,13 +725,13 @@ def validate_snapshot(snapshot: Snapshot, session) -> None:
     validate_snapshot_area_origins(session.program,state)
     if state.k1_factions.standings or state.k1_factions.knowledge or state.k1_factions.witness_reports:
         from adventure.k1_factions import (
+            BLACKMARSH_ALL_FACTIONS,
             BLACKMARSH_ALL_KNOWLEDGE,
-            BLACKMARSH_FACTIONS,
             validate_faction_ledger,
         )
         validate_faction_ledger(
             state.k1_factions,
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
             declarations=BLACKMARSH_ALL_KNOWLEDGE,
         )
     if state.k3_travel.clocks or state.k3_travel.signals:

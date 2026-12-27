@@ -1437,6 +1437,126 @@
     "description": "Blackmarsh Vasan (2411) Ysby timber pier & longhouse illustration. Backend owns disclosure and labels.",
     "provenance": "docs/adventures/blackmarsh/vasan/ART_SPECS.md"
   },
+  "scenes/blackmarsh_western_wilds/black_dragon_fen_0214-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Black Dragon Mother & Child Fen (0214): acid-scarred western swamp meadow strewn with slaughtered deer carcasses.",
+    "provenance": "docs/adventures/blackmarsh/western_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_western_wilds/boar_valley_0318-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "White Mountain Boar Hunting Valley (0318): frosty alpine pine-and-birch valley fold scarred by rooting giant wild boars.",
+    "provenance": "docs/adventures/blackmarsh/western_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_western_wilds/daur_anthar_0105-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Daur Anthar Viz-Forge (0105): collapsed Bolzak dwarven forge-hall with iridescent Viz-metal veins guarded by a basalt Earth Elemental.",
+    "provenance": "docs/adventures/blackmarsh/western_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_western_wilds/kobold_grove_0413-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Cruk's Grove & the Sword of Law (0413): sunlit mossy northern forest glade where kobolds keep vigil around a glowing untouched longsword in stone.",
+    "provenance": "docs/adventures/blackmarsh/western_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_western_wilds/lake_king_court_0515-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "The Lake King's Reed Court (0515): sunken mossy flagstone amphitheater framed by cattails and weeping willows.",
+    "provenance": "docs/adventures/blackmarsh/western_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_western_wilds/nixie_islands_0415-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "The Three Sisters Islets (0415): three misty willow-draped islets on the ink-dark westernmost lake with woven reed pavilions.",
+    "provenance": "docs/adventures/blackmarsh/western_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_western_wilds/oldan_hold_0217-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Oldan Hold & Northern Company Hall (0217): terraced dwarven stone mountain trade town below the White Mountains, Bolzak merchants weighing Viz on brass scales.",
+    "provenance": "docs/adventures/blackmarsh/western_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_western_wilds/pendar_crags_0211-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "King Graptar's Pendar Crags (0211): fortified dark shale ledges with timber palisades, smoky braziers, hobgoblin guards, and goblin raiders.",
+    "provenance": "docs/adventures/blackmarsh/western_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_western_wilds/ruchill_burn_0616-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Ruchill Burn Conclave (0616): fifty-foot sheer limestone canyon honeycombed with Bright Empire wizard vaults linked by narrow bridges.",
+    "provenance": "docs/adventures/blackmarsh/western_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_western_wilds/western_wilds_map-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh Western Wilds & Oldan Hold regional hand-painted parchment map (0217 Oldan Hold, 0318 Boar Valley, 0211 Pendar Crags, 0413 Kobold Grove, 0415 Three Sisters, 0515 Lake King's Court, 0105 Daur Anthar, 0616 Ruchill Burn, 0214 Black Dragon Fen).",
+    "provenance": "docs/adventures/blackmarsh/western_wilds/PLAN.md"
+  },
   "site-maps/cemetery-exterior.png": {
     "type": "image",
     "status": "indexed",
@@ -11402,6 +11522,128 @@
       }
     ]
   },
+  "sprites/enemies/black_dragon/black_dragon_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "black_dragon",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "black_dragon",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/black_dragon/black_dragon_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "black_dragon",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "black_dragon",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/black_dragon/black_dragon_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "black_dragon",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "black_dragon",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/black_dragon/black_dragon_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "black_dragon",
+    "category": "enemies",
+    "note": "Blackmarsh Western Wilds (0214) Black Dragon Mother & Child combatant (Young CR 7 / Adult CR 14). Monsters -> Black Dragons, SRD 5.2 (p. 261, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/black_dragon/black_dragon_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/black_dragon/black_dragon_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/black_dragon/black_dragon_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/black_dragon/black_dragon_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "black_dragon",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/enemies/black_pudding/black_pudding/black_pudding_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -12745,6 +12987,128 @@
       }
     ]
   },
+  "sprites/enemies/earth_elemental/earth_elemental_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "earth_elemental",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "earth_elemental",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/earth_elemental/earth_elemental_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "earth_elemental",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "earth_elemental",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/earth_elemental/earth_elemental_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "earth_elemental",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "earth_elemental",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/earth_elemental/earth_elemental_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "earth_elemental",
+    "category": "enemies",
+    "note": "Blackmarsh Western Wilds (0105 Daur Anthar / 0616 Ruchill Burn) Viz-veined Earth Elemental combatant (CR 5). Monsters -> Earth Elemental, SRD 5.2 (pp. 279-280, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/earth_elemental/earth_elemental_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/earth_elemental/earth_elemental_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/earth_elemental/earth_elemental_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/earth_elemental/earth_elemental_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "earth_elemental",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/enemies/gargoyle/gargoyle_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -12863,6 +13227,128 @@
       {
         "group": "IDLE",
         "id": "gargoyle",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/giant_boar/giant_boar_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "giant_boar",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "giant_boar",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/giant_boar/giant_boar_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "giant_boar",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "giant_boar",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/giant_boar/giant_boar_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "giant_boar",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "giant_boar",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/giant_boar/giant_boar_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "giant_boar",
+    "category": "enemies",
+    "note": "Blackmarsh Western Wilds (0318 Boar Hunting Valley) White Mountain Giant Boar & Alpha Tusker combatant (CR 2). Monsters -> Giant Boar, SRD 5.2 (p. 346, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/giant_boar/giant_boar_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/giant_boar/giant_boar_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/giant_boar/giant_boar_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/giant_boar/giant_boar_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "giant_boar",
         "query": "v=1"
       }
     ]
@@ -14150,6 +14636,128 @@
       }
     ]
   },
+  "sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hobgoblin_warlord",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "hobgoblin_warlord",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hobgoblin_warlord",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "hobgoblin_warlord",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hobgoblin_warlord",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "hobgoblin_warlord",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hobgoblin_warlord",
+    "category": "enemies",
+    "note": "Blackmarsh Western Wilds (0211 Pendar Crags) King Graptar the Stupendous & Hobgoblin Guard combatant. Monsters -> Hobgoblins, SRD 5.2 (pp. 295-296, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "hobgoblin_warlord",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/enemies/hydra/hydra_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -14591,6 +15199,372 @@
       {
         "group": "IDLE",
         "id": "kinkaris",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/kobold_warrior/kobold_warrior_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "kobold_warrior",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "kobold_warrior",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/kobold_warrior/kobold_warrior_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "kobold_warrior",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "kobold_warrior",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/kobold_warrior/kobold_warrior_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "kobold_warrior",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "kobold_warrior",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/kobold_warrior/kobold_warrior_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "kobold_warrior",
+    "category": "enemies",
+    "note": "Blackmarsh Western Wilds (0413 Cruk's Grove) High Chief Cruk & Kobold Warrior combatant (reusable for 1609). Monsters -> Kobold Warrior, SRD 5.2 (p. 299, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/kobold_warrior/kobold_warrior_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/kobold_warrior/kobold_warrior_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/kobold_warrior/kobold_warrior_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/kobold_warrior/kobold_warrior_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "kobold_warrior",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/lake_king/lake_king_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "lake_king",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "lake_king",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/lake_king/lake_king_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "lake_king",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "lake_king",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/lake_king/lake_king_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "lake_king",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "lake_king",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/lake_king/lake_king_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "lake_king",
+    "category": "enemies",
+    "note": "Blackmarsh Western Wilds (0515 Lake King's Reed Court) Antlered-kelp Lake King fey sovereign combatant (X1 transparent adaptation from Mage/Green Hag, rules/SRD_CC_v5.2.pdf pp. 292, 302; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/lake_king/lake_king_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/lake_king/lake_king_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/lake_king/lake_king_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/lake_king/lake_king_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "lake_king",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/nixie/nixie_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "nixie",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "nixie",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/nixie/nixie_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "nixie",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "nixie",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/nixie/nixie_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "nixie",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "nixie",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/nixie/nixie_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "nixie",
+    "category": "enemies",
+    "note": "Blackmarsh Western Wilds (0415 Three Sisters Islets) Nixie Sister aquatic fey combatant (X1 transparent adaptation from Dryad/Sea Hag, rules/SRD_CC_v5.2.pdf pp. 279, 319; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/nixie/nixie_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/nixie/nixie_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/nixie/nixie_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/nixie/nixie_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "nixie",
         "query": "v=1"
       }
     ]
@@ -17936,6 +18910,27 @@
       }
     ]
   },
+  "sprites/portraits/black_dragon/black_dragon_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "black_dragon",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Western Wilds (0214) Black Dragon Mother & Child combatant (Young CR 7 / Adult CR 14). Monsters -> Black Dragons, SRD 5.2 (p. 261, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "black_dragon",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/black_pudding/black_pudding_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -18319,6 +19314,27 @@
       }
     ]
   },
+  "sprites/portraits/earth_elemental/earth_elemental_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "earth_elemental",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Western Wilds (0105 Daur Anthar / 0616 Ruchill Burn) Viz-veined Earth Elemental combatant (CR 5). Monsters -> Earth Elemental, SRD 5.2 (pp. 279-280, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "earth_elemental",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/egil_longhair/egil_longhair_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -18473,6 +19489,27 @@
         "group": "PORTRAITS",
         "id": "ghoul",
         "query": "v=p-20260908"
+      }
+    ]
+  },
+  "sprites/portraits/giant_boar/giant_boar_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "giant_boar",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Western Wilds (0318 Boar Hunting Valley) White Mountain Giant Boar & Alpha Tusker combatant (CR 2). Monsters -> Giant Boar, SRD 5.2 (p. 346, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "giant_boar",
+        "query": "v=1"
       }
     ]
   },
@@ -18708,6 +19745,27 @@
       }
     ]
   },
+  "sprites/portraits/hobgoblin_warlord/hobgoblin_warlord_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "hobgoblin_warlord",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Western Wilds (0211 Pendar Crags) King Graptar the Stupendous & Hobgoblin Guard combatant. Monsters -> Hobgoblins, SRD 5.2 (pp. 295-296, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "hobgoblin_warlord",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/human_female_cleric/human_female_cleric_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -18877,6 +19935,27 @@
       }
     ]
   },
+  "sprites/portraits/kobold_warrior/kobold_warrior_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "kobold_warrior",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Western Wilds (0413 Cruk's Grove) High Chief Cruk & Kobold Warrior combatant (reusable for 1609). Monsters -> Kobold Warrior, SRD 5.2 (p. 299, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "kobold_warrior",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/kostbera_seeress/kostbera_seeress_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -18894,6 +19973,27 @@
       {
         "group": "NPC_PORTRAITS",
         "id": "Kostbera the Seeress",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/lake_king/lake_king_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "lake_king",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Western Wilds (0515 Lake King's Reed Court) Antlered-kelp Lake King fey sovereign combatant (X1 transparent adaptation from Mage/Green Hag, rules/SRD_CC_v5.2.pdf pp. 292, 302; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "lake_king",
         "query": "v=1"
       }
     ]
@@ -18937,6 +20037,27 @@
       {
         "group": "NPC_PORTRAITS",
         "id": "Lord Maracan",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/lord_mazardan/lord_mazardan_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "lord_mazardan",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Western Wilds (0217) Lord Mazardan, Lord of Oldan Hold and High Captain of the Northern Company of Adventurers CRPG bust portrait (384x512, 3:4).",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Lord Mazardan",
         "query": "v=1"
       }
     ]
@@ -19083,6 +20204,27 @@
       {
         "group": "PORTRAITS",
         "id": "naomi",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/nixie/nixie_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "nixie",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Western Wilds (0415 Three Sisters Islets) Nixie Sister aquatic fey combatant (X1 transparent adaptation from Dryad/Sea Hag, rules/SRD_CC_v5.2.pdf pp. 279, 319; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "nixie",
         "query": "v=1"
       }
     ]

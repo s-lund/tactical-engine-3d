@@ -84,6 +84,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=bandit` | `place_bandit_demo` |
 | `?check=bard_art` | `place_bard_art_demo` |
 | `?check=bardic_inspiration` | `place_bardic_inspiration_demo` |
+| `?check=black_dragon` | `place_black_dragon_demo` |
 | `?check=black_pudding` | `place_black_pudding_demo` |
 | `?check=blade_barrier` | `place_c5_high_demo` |
 | `?check=bless` | `place_bless_demo` |
@@ -123,6 +124,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=druidcraft` | `place_produce_flame_demo` |
 | `?check=dryad` | `place_dryad_demo` |
 | `?check=dwarf_paladin` | `place_dwarf_paladin_demo` |
+| `?check=earth_elemental` | `place_earth_elemental_demo` |
 | `?check=eldritch_blast` | `place_c5_expanded_demo` |
 | `?check=elf_mage` | `place_elf_mage_demo` |
 | `?check=ensnaring_strike` | `place_hunters_mark_demo` |
@@ -133,6 +135,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=fire_bolt` | `place_fire_bolt_demo` |
 | `?check=gargoyle` | `place_gargoyle_demo` |
 | `?check=ghoul` | `place_ghoul_demo` |
+| `?check=giant_boar` | `place_giant_boar_demo` |
 | `?check=giant_crab` | `place_giant_crab_demo` |
 | `?check=giant_sea_serpent` | `place_giant_sea_serpent_demo` |
 | `?check=goodberry` | `place_wave_d2_demo` |
@@ -146,6 +149,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=heroism` | `place_heroism_demo` |
 | `?check=hide` | `place_hide_demo` |
 | `?check=hippogriff` | `place_hippogriff_demo` |
+| `?check=hobgoblin_warlord` | `place_hobgoblin_warlord_demo` |
 | `?check=hold_person` | `place_l3_wizard_demo` |
 | `?check=human_female_cleric` | `place_human_female_cleric_demo` |
 | `?check=human_male_fighter_two_handed_sword` | `place_human_male_fighter_two_handed_sword_demo` |
@@ -157,9 +161,11 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=kessel` | `place_kessel_demo` |
 | `?check=king_suduk` | `place_king_suduk_demo` |
 | `?check=kinkaris` | `place_kinkaris_demo` |
+| `?check=kobold_warrior` | `place_kobold_warrior_demo` |
 | `?check=l2_cleric` | `place_l2_cleric_demo` |
 | `?check=l2_wizard` | `place_l2_wizard_demo` |
 | `?check=l3_wizard` | `place_l3_wizard_demo` |
+| `?check=lake_king` | `place_lake_king_demo` |
 | `?check=lands_aid` | `place_wave_d2_demo` |
 | `?check=lay_on_hands` | `place_lay_on_hands_demo` |
 | `?check=light` | `place_mage_armor_demo` |
@@ -173,6 +179,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=monk` | `place_c5_expanded_demo` |
 | `?check=monk_art` | `place_monk_art_demo` |
 | `?check=naomi` | `place_naomi_demo` |
+| `?check=nixie` | `place_nixie_demo` |
 | `?check=npc_hessian` | `place_npc_hessian_demo` |
 | `?check=npc_ned` | `place_npc_ned_demo` |
 | `?check=npc_sela` | `place_npc_sela_demo` |

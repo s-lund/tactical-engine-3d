@@ -278,10 +278,19 @@ def restore_regional_live_checkpoint(
             raise RecordUnavailable("live_checkpoint_replay_record_mismatch")
         if RandomState.capture(ctx.game.rng.getstate()) != checkpoint.rng:
             raise RecordUnavailable("live_checkpoint_replay_rng_mismatch")
-        if region is None or (
-            regional_combat_digest(replay, region=region, digest_kind=checkpoint.digest_kind)
-            != checkpoint.digest
-        ):
+        if region is None:
+            raise RecordUnavailable("live_checkpoint_replay_digest_mismatch")
+        digest_ok = any(
+            regional_combat_digest(
+                replay,
+                region=region,
+                digest_kind=checkpoint.digest_kind,
+                region_shape=shape,
+            )
+            == checkpoint.digest
+            for shape in ("v4", *region.historical_digest_shapes())
+        )
+        if not digest_ok:
             raise RecordUnavailable("live_checkpoint_replay_digest_mismatch")
     except RecordUnavailable:
         raise

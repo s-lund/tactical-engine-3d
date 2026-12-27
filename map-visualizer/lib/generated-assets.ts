@@ -9,6 +9,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "barbarian": "/assets/sprites/characters/player/barbarian/barbarian_spritesheet_2048x256.png?v=2",
   "bard": "/assets/sprites/characters/player/bard/bard_spritesheet_2048x256.png?v=1",
   "birch_tree": "/assets/sprites/terrain/trees/birch_tree/birch_tree_spritesheet_2048x256.png?v=2",
+  "black_dragon": "/assets/sprites/enemies/black_dragon/black_dragon_spritesheet_2048x256.png?v=1",
   "black_pudding": "/assets/sprites/enemies/black_pudding/black_pudding/black_pudding_spritesheet_2048x256.png",
   "burial_skeleton": "/assets/sprites/enemies/undead/skeleton_burial/burial_skeleton_spritesheet_2048x256.png?v=p-20260908",
   "cee_three": "/assets/sprites/enemies/cee_three/cee_three_spritesheet_2048x256.png?v=1",
@@ -26,12 +27,14 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "dragon_turtle": "/assets/sprites/enemies/dragon_turtle/dragon_turtle_spritesheet_2048x256.png?v=1",
   "dryad": "/assets/sprites/characters/player/woodland_druid/woodland_druid_spritesheet_2048x256.png?v=1",
   "dwarf_paladin": "/assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_spritesheet_2048x256.png?v=1",
+  "earth_elemental": "/assets/sprites/enemies/earth_elemental/earth_elemental_spritesheet_2048x256.png?v=1",
   "elf_mage": "/assets/sprites/characters/player/elf_mage/elf_mage_spritesheet_2048x256.png?v=1",
   "elf_rogue": "/assets/sprites/characters/player/elf_rogue/elf_rogue_spritesheet_2048x256.png?v=1",
   "familiar_owl": "/assets/sprites/beasts/owl/familiar_owl_spritesheet_2048x256.png?v=2",
   "fighter": "/assets/sprites/characters/player/fighter/fighter_spritesheet_2048x256.png?v=3",
   "gargoyle": "/assets/sprites/enemies/gargoyle/gargoyle_spritesheet_2048x256.png?v=1",
   "ghoul": "/assets/sprites/enemies/undead/ghoul/ghoul_spritesheet_2048x256.png?v=p-20260908",
+  "giant_boar": "/assets/sprites/enemies/giant_boar/giant_boar_spritesheet_2048x256.png?v=1",
   "giant_crab": "/assets/sprites/enemies/giant_crab/giant_crab/giant_crab_spritesheet_2048x256.png?v=1",
   "giant_sea_serpent": "/assets/sprites/enemies/giant_sea_serpent/giant_sea_serpent_spritesheet_2048x256.png?v=1",
   "giant_spider_natural": "/assets/sprites/enemies/giant_spider/natural/giant_spider_natural_spritesheet_2048x256.png",
@@ -42,6 +45,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "griffon": "/assets/sprites/enemies/griffon/griffon_spritesheet_2048x256.png?v=1",
   "hanging_lantern": "/assets/sprites/terrain/props/hanging_lantern/hanging_lantern_spritesheet_2048x256.png?v=1",
   "hippogriff": "/assets/sprites/enemies/hippogriff/hippogriff_spritesheet_2048x256.png?v=1",
+  "hobgoblin_warlord": "/assets/sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_spritesheet_2048x256.png?v=1",
   "huge_boulder": "/assets/sprites/terrain/stones/huge_boulder/huge_boulder_spritesheet_2048x256.png?v=2",
   "human_female_cleric": "/assets/sprites/characters/player/human_female_cleric/human_female_cleric_spritesheet_2048x256.png?v=1",
   "human_male_fighter_two_handed_sword": "/assets/sprites/characters/player/human_male_fighter_two_handed_sword/human_male_fighter_two_handed_sword_spritesheet_2048x256.png?v=3",
@@ -49,12 +53,15 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "kessel": "/assets/sprites/enemies/kessel/kessel/kessel_spritesheet_2048x256.png?v=p-20260908",
   "king_suduk": "/assets/sprites/enemies/king_suduk/king_suduk_spritesheet_2048x256.png?v=1",
   "kinkaris": "/assets/sprites/enemies/kinkaris/kinkaris_spritesheet_2048x256.png?v=1",
+  "kobold_warrior": "/assets/sprites/enemies/kobold_warrior/kobold_warrior_spritesheet_2048x256.png?v=1",
+  "lake_king": "/assets/sprites/enemies/lake_king/lake_king_spritesheet_2048x256.png?v=1",
   "mage": "/assets/sprites/characters/player/mage/mage_spritesheet_2048x256.png",
   "manticore": "/assets/sprites/enemies/griffon/griffon_spritesheet_2048x256.png?v=1",
   "miller_corpse": "/assets/sprites/characters/npc/miller_corpse/miller_corpse_spritesheet_2048x256.png?v=1",
   "monk": "/assets/sprites/characters/player/monk/monk_spritesheet_2048x256.png?v=2",
   "mossy_cobble": "/assets/sprites/terrain/stones/mossy_cobble/mossy_cobble_spritesheet_2048x256.png?v=2",
   "naomi": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_spritesheet_2048x256.png?v=1",
+  "nixie": "/assets/sprites/enemies/nixie/nixie_spritesheet_2048x256.png?v=1",
   "npc_hessian": "/assets/sprites/characters/npc/hessian/npc_hessian_spritesheet_2048x256.png?v=1",
   "npc_ned": "/assets/sprites/characters/npc/ned/npc_ned_spritesheet_2048x256.png?v=2",
   "npc_sela": "/assets/sprites/characters/npc/sela/npc_sela_spritesheet_2048x256.png?v=1",
@@ -137,6 +144,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "defend": "/assets/sprites/characters/player/bard/bard_defend_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/characters/player/bard/bard_hit_spritesheet_2048x256.png?v=1"
   },
+  "black_dragon": {
+    "attack": "/assets/sprites/enemies/black_dragon/black_dragon_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/black_dragon/black_dragon_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/black_dragon/black_dragon_hit_spritesheet_2048x256.png?v=1"
+  },
   "black_pudding": {
     "attack": "/assets/sprites/enemies/black_pudding/black_pudding/black_pudding_attack_spritesheet_2048x256.png",
     "defend": "/assets/sprites/enemies/black_pudding/black_pudding/black_pudding_defend_spritesheet_2048x256.png",
@@ -217,6 +229,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "downed": "/assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_downed_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_hit_spritesheet_2048x256.png?v=1"
   },
+  "earth_elemental": {
+    "attack": "/assets/sprites/enemies/earth_elemental/earth_elemental_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/earth_elemental/earth_elemental_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/earth_elemental/earth_elemental_hit_spritesheet_2048x256.png?v=1"
+  },
   "elf_mage": {
     "attack": "/assets/sprites/characters/player/elf_mage/elf_mage_attack_spritesheet_2048x256.png?v=1",
     "defend": "/assets/sprites/characters/player/elf_mage/elf_mage_defend_spritesheet_2048x256.png?v=1",
@@ -245,6 +262,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "defend": "/assets/sprites/enemies/undead/ghoul/ghoul_defend_spritesheet_2048x256.png?v=p-20260908",
     "downed": "/assets/sprites/enemies/undead/ghoul/ghoul_downed_spritesheet_2048x256.png?v=p-20260908",
     "hit": "/assets/sprites/enemies/undead/ghoul/ghoul_hit_spritesheet_2048x256.png?v=p-20260908"
+  },
+  "giant_boar": {
+    "attack": "/assets/sprites/enemies/giant_boar/giant_boar_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/giant_boar/giant_boar_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/giant_boar/giant_boar_hit_spritesheet_2048x256.png?v=1"
   },
   "giant_crab": {
     "attack": "/assets/sprites/enemies/giant_crab/giant_crab/giant_crab_attack_spritesheet_2048x256.png?v=1",
@@ -290,6 +312,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "defend": "/assets/sprites/enemies/hippogriff/hippogriff_defend_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/enemies/hippogriff/hippogriff_hit_spritesheet_2048x256.png?v=1"
   },
+  "hobgoblin_warlord": {
+    "attack": "/assets/sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_hit_spritesheet_2048x256.png?v=1"
+  },
   "human_female_cleric": {
     "attack": "/assets/sprites/characters/player/human_female_cleric/human_female_cleric_attack_spritesheet_2048x256.png?v=1",
     "defend": "/assets/sprites/characters/player/human_female_cleric/human_female_cleric_defend_spritesheet_2048x256.png?v=1",
@@ -323,6 +350,16 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "defend": "/assets/sprites/enemies/kinkaris/kinkaris_defend_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/enemies/kinkaris/kinkaris_hit_spritesheet_2048x256.png?v=1"
   },
+  "kobold_warrior": {
+    "attack": "/assets/sprites/enemies/kobold_warrior/kobold_warrior_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/kobold_warrior/kobold_warrior_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/kobold_warrior/kobold_warrior_hit_spritesheet_2048x256.png?v=1"
+  },
+  "lake_king": {
+    "attack": "/assets/sprites/enemies/lake_king/lake_king_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/lake_king/lake_king_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/lake_king/lake_king_hit_spritesheet_2048x256.png?v=1"
+  },
   "mage": {
     "attack": "/assets/sprites/characters/player/mage/mage_attack_spritesheet_2048x256.png?v=1",
     "defend": "/assets/sprites/characters/player/mage/mage_defend_spritesheet_2048x256.png?v=1",
@@ -343,6 +380,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "attack": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_attack_spritesheet_2048x256.png?v=1",
     "defend": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_defend_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_hit_spritesheet_2048x256.png?v=1"
+  },
+  "nixie": {
+    "attack": "/assets/sprites/enemies/nixie/nixie_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/nixie/nixie_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/nixie/nixie_hit_spritesheet_2048x256.png?v=1"
   },
   "ochre_jelly": {
     "attack": "/assets/sprites/enemies/ochre_jelly/ochre_jelly/ochre_jelly_attack_spritesheet_2048x256.png",
@@ -902,6 +944,7 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "bandit_short_sword": "/assets/sprites/portraits/bandit_short_sword/bandit_short_sword_portrait.png?v=1",
   "barbarian": "/assets/sprites/portraits/barbarian/barbarian_portrait.png",
   "bard": "/assets/sprites/portraits/bard/bard_portrait.png?v=1",
+  "black_dragon": "/assets/sprites/portraits/black_dragon/black_dragon_portrait.png?v=1",
   "black_pudding": "/assets/sprites/portraits/black_pudding/black_pudding_portrait.png",
   "burial_skeleton": "/assets/sprites/portraits/burial_skeleton/burial_skeleton_portrait.png?v=p-20260908",
   "cee_three": "/assets/sprites/portraits/cee_three/cee_three_portrait.png?v=1",
@@ -917,12 +960,14 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "dragon_turtle": "/assets/sprites/portraits/dragon_turtle/dragon_turtle_portrait.png?v=1",
   "dryad": "/assets/sprites/portraits/dryad/dryad_portrait.png?v=1",
   "dwarf_paladin": "/assets/sprites/portraits/dwarf_paladin/dwarf_paladin_portrait.png?v=1",
+  "earth_elemental": "/assets/sprites/portraits/earth_elemental/earth_elemental_portrait.png?v=1",
   "elf_mage": "/assets/sprites/portraits/elf_mage/elf_mage_portrait.png?v=1",
   "elf_rogue": "/assets/sprites/portraits/elf_rogue/elf_rogue_portrait.png?v=1",
   "familiar_owl": "/assets/sprites/portraits/familiar_owl/familiar_owl_portrait.png?v=1",
   "fighter": "/assets/sprites/portraits/fighter/fighter_portrait.png?v=1",
   "gargoyle": "/assets/sprites/portraits/gargoyle/gargoyle_portrait.png?v=1",
   "ghoul": "/assets/sprites/portraits/ghoul/ghoul_portrait.png?v=p-20260908",
+  "giant_boar": "/assets/sprites/portraits/giant_boar/giant_boar_portrait.png?v=1",
   "giant_crab": "/assets/sprites/portraits/giant_crab/giant_crab_portrait.png?v=1",
   "giant_sea_serpent": "/assets/sprites/portraits/giant_sea_serpent/giant_sea_serpent_portrait.png?v=1",
   "giant_spider_natural": "/assets/sprites/portraits/giant_spider_natural/giant_spider_natural_portrait.png",
@@ -931,16 +976,20 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "goblin_spear": "/assets/sprites/portraits/goblin_spear/goblin_spear_portrait.png?v=1",
   "griffon": "/assets/sprites/portraits/griffon/griffon_portrait.png?v=1",
   "hippogriff": "/assets/sprites/portraits/hippogriff/hippogriff_portrait.png?v=1",
+  "hobgoblin_warlord": "/assets/sprites/portraits/hobgoblin_warlord/hobgoblin_warlord_portrait.png?v=1",
   "human_female_cleric": "/assets/sprites/portraits/human_female_cleric/human_female_cleric_portrait.png?v=1",
   "human_male_fighter_two_handed_sword": "/assets/sprites/portraits/human_male_fighter_two_handed_sword/human_male_fighter_two_handed_sword_portrait.png?v=1",
   "hydra": "/assets/sprites/portraits/hydra/hydra_portrait.png?v=1",
   "kessel": "/assets/sprites/portraits/kessel/kessel_portrait.png?v=p-20260908",
   "king_suduk": "/assets/sprites/portraits/king_suduk/king_suduk_portrait.png?v=1",
   "kinkaris": "/assets/sprites/portraits/kinkaris/kinkaris_portrait.png?v=1",
+  "kobold_warrior": "/assets/sprites/portraits/kobold_warrior/kobold_warrior_portrait.png?v=1",
+  "lake_king": "/assets/sprites/portraits/lake_king/lake_king_portrait.png?v=1",
   "mage": "/assets/sprites/portraits/mage/mage_portrait.png?v=1",
   "manticore": "/assets/sprites/portraits/manticore/manticore_portrait.png?v=1",
   "monk": "/assets/sprites/portraits/monk/monk_portrait.png?v=1",
   "naomi": "/assets/sprites/portraits/naomi/naomi_portrait.png?v=1",
+  "nixie": "/assets/sprites/portraits/nixie/nixie_portrait.png?v=1",
   "npc_hessian": "/assets/sprites/portraits/npc/hessian_portrait.png?v=2",
   "npc_ned": "/assets/sprites/portraits/npc/ned_portrait.png?v=3",
   "npc_sela": "/assets/sprites/portraits/npc/sela_portrait.png?v=2",
@@ -1003,6 +1052,7 @@ export const NPC_PORTRAITS: Record<string, string> = {
   "Kostbera the Seeress": "/assets/sprites/portraits/kostbera_seeress/kostbera_seeress_portrait.png?v=1",
   "Lord Ingwold": "/assets/sprites/portraits/lord_ingwold/lord_ingwold_portrait.png?v=1",
   "Lord Maracan": "/assets/sprites/portraits/lord_maracan/lord_maracan_portrait.png?v=1",
+  "Lord Mazardan": "/assets/sprites/portraits/lord_mazardan/lord_mazardan_portrait.png?v=1",
   "Lord Octa": "/assets/sprites/portraits/lord_octa/lord_octa_portrait.png?v=1",
   "Lord Travvarn": "/assets/sprites/portraits/lord_travvarn/lord_travvarn_portrait.png?v=1",
   "Lord Varxis": "/assets/sprites/portraits/lord_varxis/lord_varxis_portrait.png?v=1",

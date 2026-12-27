@@ -28,7 +28,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from combat import chebyshev_distance
+from combat import chebyshev_distance, facing_toward
 from srd.abilities import get_ability, legal_targets
 from srd.dice import Dice
 from srd.drain import reduce_hp_max
@@ -163,6 +163,49 @@ class MonsterMixin:
                     text=f"{attacker.name}'s Ram slams {defender.name} Prone!",
                 )
                 self._check_unit_aerial_grounding(defender, dice)
+        # Western Wilds SRD 5.2 on-hit traits: Earth Elemental Rock Launch Prone (p. 280) &
+        # Giant Boar 20-ft Charge Gore +2d6 Piercing + Prone (p. 346).
+        from srd.creatures_western_wilds import WesternWildsBlock
+        if isinstance(block, WesternWildsBlock) and attack is not None and not defender.dead and defender.hp > 0:
+            if (
+                attack.id == "rock_launch"
+                and block.rock_launch_prone_max_sizes
+                and defender.size in block.rock_launch_prone_max_sizes
+                and "prone" not in defender.condition_immunities
+            ):
+                if "prone" not in defender.conditions:
+                    defender.conditions.append("prone")
+                self._push_log(
+                    "buff",
+                    actor=attacker.name,
+                    target=defender.name,
+                    attack_name=attack.name,
+                    text=f"{attacker.name}'s Rock Launch hurls {defender.name} Prone!",
+                )
+                self._check_unit_aerial_grounding(defender, dice)
+            if (
+                block.charge_gore is not None
+                and attack.id == block.charge_gore.attack_id
+                and defender.size in block.charge_gore.max_target_sizes
+            ):
+                moved_feet = max(0, int(round((attacker.movement_max - attacker.movement_remaining) * 5)))
+                if moved_feet >= block.charge_gore.min_move_feet:
+                    extra_raw = dice.roll(block.charge_gore.extra_dice, block.charge_gore.extra_die)
+                    extra_taken = self._hurt(defender, extra_raw, dice, damage_type="piercing", source=attacker)
+                    prone_msg = ""
+                    if "prone" not in defender.condition_immunities and defender.hp > 0 and not defender.dead:
+                        if "prone" not in defender.conditions:
+                            defender.conditions.append("prone")
+                        prone_msg = " and slams them Prone"
+                        self._check_unit_aerial_grounding(defender, dice)
+                    self._push_log(
+                        "damage",
+                        actor=attacker.name,
+                        target=defender.name,
+                        damage=extra_taken,
+                        attack_name="Charge Gore",
+                        text=f"{attacker.name}'s charging Gore deals {extra_taken} extra Piercing damage{prone_msg}!",
+                    )
         effect = attack.on_hit if attack else None
         if effect is None or defender.dead or defender.hp <= 0:
             return
@@ -1577,6 +1620,144 @@ class MonsterMixin:
                 return len(block.multiattack) or 1
             self._use_block_attack(hunter, melee_atk.id)
             return len(block.multiattack) or 1
+        from srd.creatures_western_wilds import (
+            WesternWildsBlock,
+            resolve_line_breath_damage,
+            roll_acid_breath_recharge,
+        )
+        if isinstance(block, WesternWildsBlock):
+            dice = Dice(self.rng)
+            meta = dict(getattr(hunter, 'spell_modifiers', None) or {})
+            ww_meta = dict(meta.get('western_wilds_traits') or {})
+            if block.line_breath is not None:
+                if not ww_meta.get('acid_breath_ready', False):
+                    if roll_acid_breath_recharge(dice, block.line_breath.recharge_min):
+                        ww_meta['acid_breath_ready'] = True
+            breath_ready = bool(block.line_breath is not None and ww_meta.get('acid_breath_ready', False))
+            melee_atk = next((a for a in block.attacks if a.kind == 'melee'), block.attacks[0])
+            ranged_atk = next((a for a in block.attacks if a.kind != 'melee'), None)
+
+            # 1. Live SRD 5.2 Black Dragon Acid Breath Line (p. 261) if 1+ living heroes in line range.
+            if breath_ready and block.line_breath is not None and hunter.action_available:
+                line_steps = max(2, block.line_breath.line_feet // 5)
+                in_range = [
+                    h for h in heroes
+                    if h.hp > 0 and not h.dead
+                    and min(chebyshev_distance(a, b) for a in hunter.occupied_cells() for b in h.occupied_cells()) <= line_steps
+                ]
+                if in_range:
+                    # Pick best cardinal/diagonal 5-ft wide line aligned with a living hero.
+                    origin = (int(hunter.position.x), int(hunter.position.y))
+                    best_targets: list = []
+                    best_aim = (int(in_range[0].position.x), int(in_range[0].position.y))
+                    for primary in sorted(in_range, key=lambda u: u.id):
+                        px, py = int(primary.position.x), int(primary.position.y)
+                        dx, dy = px - origin[0], py - origin[1]
+                        length = max(1.0, (dx * dx + dy * dy) ** 0.5)
+                        ux, uy = dx / length, dy / length
+                        aligned = []
+                        for h in in_range:
+                            hx, hy = int(h.position.x) - origin[0], int(h.position.y) - origin[1]
+                            proj = hx * ux + hy * uy
+                            perp = abs(hx * uy - hy * ux)
+                            if 0 < proj <= line_steps + 0.5 and perp <= 0.75:
+                                aligned.append(h)
+                        if not aligned:
+                            aligned = [primary]
+                        if len(aligned) > len(best_targets):
+                            best_targets = aligned
+                            best_aim = (px, py)
+                    hunter.facing = facing_toward(origin, best_aim)
+                    if block.fly_feet > 0:
+                        compute_flyer_altitude_step(
+                            hunter,
+                            prefer_melee=False,
+                            melee_reach_feet=melee_atk.reach_feet or 5,
+                            breath_or_ranged_ready=True,
+                        )
+                    ww_meta['acid_breath_ready'] = False
+                    meta['western_wilds_traits'] = ww_meta
+                    hunter.spell_modifiers = meta
+                    self._consume_action(hunter, magic=False)
+                    raw_roll = dice.roll(block.line_breath.damage_dice, block.line_breath.damage_die)
+                    for tgt in sorted(best_targets, key=lambda u: u.id):
+                        br = resolve_line_breath_damage(block.line_breath, tgt, dice, raw_roll=raw_roll)
+                        taken = self._hurt(tgt, int(br['damage']), dice, damage_type='acid', source=hunter)
+                        self._push_log(
+                            'damage',
+                            actor=hunter.name,
+                            target=tgt.name,
+                            damage=taken,
+                            attack_name=block.line_breath.name,
+                            save_ability='DEX',
+                            save_dc=int(br['dc']),
+                            save_success=bool(br['saved']),
+                            text=(
+                                f"{hunter.name} blasts a {block.line_breath.line_feet}-ft Acid Breath line "
+                                f"(DC {br['dc']} DEX {'saved' if br['saved'] else 'failed'}) — "
+                                f"{tgt.name} takes {taken} Acid damage!"
+                            ),
+                        )
+                    return 0
+
+            meta['western_wilds_traits'] = ww_meta
+            hunter.spell_modifiers = meta
+
+            # 2. Nixie Sister / Lake King Charm Monster (DC 14/15 WIS) if uncharmed hero in 30 ft.
+            if block.charm_monster_dc > 0 and hunter.action_available:
+                uncharmed = [
+                    h for h in heroes
+                    if h.hp > 0 and not h.dead
+                    and 'charmed' not in h.conditions
+                    and 'charmed' not in h.condition_immunities
+                    and chebyshev_distance((hunter.position.x, hunter.position.y), (h.position.x, h.position.y)) <= 6
+                ]
+                if uncharmed:
+                    tgt = min(
+                        uncharmed,
+                        key=lambda u: (chebyshev_distance((hunter.position.x, hunter.position.y), (u.position.x, u.position.y)), u.id),
+                    )
+                    save = resolve_save(
+                        dice,
+                        score=tgt.wisdom,
+                        dc=block.charm_monster_dc,
+                        ability='WIS',
+                        target=tgt,
+                        condition='charmed',
+                        source=hunter,
+                    )
+                    if not save.success:
+                        self._add_status(hunter, tgt, 'charm_monster', ['charmed'], rounds=10, target_turn_ends=2)
+                    self._push_log(
+                        'save',
+                        actor=tgt.name,
+                        target=hunter.name,
+                        attack_name='Charm Monster',
+                        save_ability='WIS',
+                        save_dc=block.charm_monster_dc,
+                        save_success=save.success,
+                        text=(
+                            f"{tgt.name} shakes off {hunter.name}'s aquatic glamour (DC {block.charm_monster_dc} WIS)."
+                            if save.success
+                            else f"{hunter.name}'s marsh glamour enthralls {tgt.name} — Charmed (DC {block.charm_monster_dc} WIS)!"
+                        ),
+                    )
+
+            # 3. Generalized aerial altitude management for Black Dragons.
+            can_melee = self._reaches_melee(hunter, prey, melee=melee_atk.id)
+            if block.fly_feet > 0:
+                compute_flyer_altitude_step(
+                    hunter,
+                    prefer_melee=can_melee or (ranged_atk is None),
+                    melee_reach_feet=melee_atk.reach_feet or 5,
+                    breath_or_ranged_ready=ranged_atk is not None and not can_melee,
+                )
+
+            if ranged_atk is not None and not can_melee:
+                self._use_block_attack(hunter, ranged_atk.id)
+                return len(block.multiattack) or 1
+            self._use_block_attack(hunter, melee_atk.id)
+            return len(block.multiattack) or 1
         if isinstance(block, RavenBlock) and block.warchief_roar is not None and hunter.bonus_available and hunter.feature_uses.get('warchief_roar', 0) > 0:
             hunter.bonus_available = False
             hunter.feature_uses['warchief_roar'] = 0
@@ -1796,6 +1977,18 @@ class MonsterMixin:
         if not unit.stat_block or unit.dead or unit.hp <= 0 or unit.surrendered:
             return
         block = block_for(unit)
+        from srd.creatures_western_wilds import WesternWildsBlock
+        if isinstance(block, WesternWildsBlock):
+            if block.legendary is not None:
+                max_la = int(unit.feature_uses.get('legendary_actions_max', block.legendary.action_uses))
+                unit.feature_uses['legendary_actions'] = max_la
+                meta = dict(getattr(unit, 'spell_modifiers', None) or {})
+                ww_meta = dict(meta.get('western_wilds_traits') or {})
+                ww_meta['legendary_insects_used'] = False
+                ww_meta['legendary_fear_used'] = False
+                meta['western_wilds_traits'] = ww_meta
+                unit.spell_modifiers = meta
+            return
         if not isinstance(block, DragonMountainBlock):
             return
 
@@ -1850,6 +2043,125 @@ class MonsterMixin:
             ):
                 continue
             block = block_for(dragon)
+            from srd.creatures_western_wilds import WesternWildsBlock
+            if isinstance(block, WesternWildsBlock) and block.legendary is not None:
+                rem = int(dragon.feature_uses.get('legendary_actions', 0) or 0)
+                if rem <= 0:
+                    continue
+                meta = dict(getattr(dragon, 'spell_modifiers', None) or {})
+                ww_meta = dict(meta.get('western_wilds_traits') or {})
+                nearest = min(
+                    heroes,
+                    key=lambda h: (
+                        min(chebyshev_distance(a, b) for a in dragon.occupied_cells() for b in h.occupied_cells()),
+                        h.id,
+                    ),
+                )
+                dist_ft = min(
+                    chebyshev_distance(a, b) * 5
+                    for a in dragon.occupied_cells()
+                    for b in nearest.occupied_cells()
+                )
+                rend_atk = next((a for a in block.attacks if a.id == block.legendary.pounce_attack_id), block.attacks[0])
+                dragon.feature_uses['legendary_actions'] = rem - 1
+                if dist_ft <= (rend_atk.reach_feet or 10):
+                    roll_face = dice.d20()
+                    hit = roll_face == 20 or (roll_face != 1 and (roll_face + rend_atk.bonus) >= nearest.armor_class)
+                    crit = roll_face == 20
+                    taken = 0
+                    if hit:
+                        slash_dmg = dice.roll(rend_atk.dice * (2 if crit else 1), rend_atk.die) + rend_atk.modifier
+                        acid_dmg = (
+                            dice.roll(rend_atk.rider.dice * (2 if crit else 1), rend_atk.rider.die)
+                            if rend_atk.rider is not None
+                            else 0
+                        )
+                        taken = self._hurt(nearest, slash_dmg, dice, damage_type='slashing', source=dragon, critical=crit)
+                        if acid_dmg > 0 and nearest.hp > 0:
+                            taken += self._hurt(nearest, acid_dmg, dice, damage_type='acid', source=dragon, critical=crit)
+                    self._push_log(
+                        'damage' if hit else 'attack',
+                        actor=dragon.name,
+                        target=nearest.name,
+                        damage=taken,
+                        attack_name='Legendary Action: Pounce',
+                        hit=hit,
+                        text=(
+                            f"{dragon.name} spends a Legendary Action ({rem - 1} left) to Pounce on {nearest.name} "
+                            f"with Rend for {taken} damage!"
+                            if hit
+                            else f"{dragon.name} spends a Legendary Action ({rem - 1} left) to Pounce on {nearest.name}, but Rend misses."
+                        ),
+                    )
+                elif not ww_meta.get('legendary_insects_used', False) and dist_ft <= 120:
+                    ww_meta['legendary_insects_used'] = True
+                    meta['western_wilds_traits'] = ww_meta
+                    dragon.spell_modifiers = meta
+                    save = resolve_save(
+                        dice,
+                        score=nearest.dexterity,
+                        dc=block.legendary.cloud_insects_dc,
+                        ability='DEX',
+                        target=nearest,
+                        source=dragon,
+                    )
+                    taken = 0
+                    if not save.success:
+                        raw_p = dice.roll(block.legendary.cloud_insects_dice, block.legendary.cloud_insects_die)
+                        taken = self._hurt(nearest, raw_p, dice, damage_type='poison', source=dragon)
+                    self._push_log(
+                        'damage' if taken > 0 else 'save',
+                        actor=dragon.name,
+                        target=nearest.name,
+                        damage=taken,
+                        attack_name='Legendary Action: Cloud of Insects',
+                        save_ability='DEX',
+                        save_dc=block.legendary.cloud_insects_dc,
+                        save_success=save.success,
+                        text=(
+                            f"{dragon.name} spends a Legendary Action ({rem - 1} left) for Cloud of Insects — "
+                            + (
+                                f"{nearest.name} evades the biting swarm (DC {block.legendary.cloud_insects_dc} DEX)."
+                                if save.success
+                                else f"the stinging swarm deals {taken} Poison damage to {nearest.name}!"
+                            )
+                        ),
+                    )
+                elif not ww_meta.get('legendary_fear_used', False) and dist_ft <= 30:
+                    ww_meta['legendary_fear_used'] = True
+                    meta['western_wilds_traits'] = ww_meta
+                    dragon.spell_modifiers = meta
+                    save = resolve_save(
+                        dice,
+                        score=nearest.wisdom,
+                        dc=block.legendary.fear_dc,
+                        ability='WIS',
+                        target=nearest,
+                        condition='frightened',
+                        source=dragon,
+                    )
+                    if not save.success and 'frightened' not in nearest.condition_immunities:
+                        self._add_status(dragon, nearest, 'frightful_presence', ['frightened'], rounds=10, target_turn_ends=1)
+                    self._push_log(
+                        'save',
+                        actor=nearest.name,
+                        target=dragon.name,
+                        attack_name='Legendary Action: Frightful Presence',
+                        save_ability='WIS',
+                        save_dc=block.legendary.fear_dc,
+                        save_success=save.success,
+                        text=(
+                            f"{dragon.name} spends a Legendary Action ({rem - 1} left) for Frightful Presence — "
+                            + (
+                                f"{nearest.name} stands firm against the dread (DC {block.legendary.fear_dc} WIS)."
+                                if save.success
+                                else f"{nearest.name} is Frightened (DC {block.legendary.fear_dc} WIS)!"
+                            )
+                        ),
+                    )
+                else:
+                    dragon.feature_uses['legendary_actions'] = rem
+                continue
             if not isinstance(block, DragonMountainBlock) or block.legendary is None:
                 continue
             rem = int(dragon.feature_uses.get('legendary_actions', 0) or 0)

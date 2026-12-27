@@ -58,23 +58,39 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     assert region.ostrobard is None and not region.messages.ostrobard
     assert region.dragon_mountain is None and not region.messages.dragon_mountain
 
-    # Fresh saves MUST keep the full v3 checksum (empty fields are not dropped from new checksums).
+    # Fresh saves MUST keep the full v4 checksum (empty fields are not dropped from new checksums).
+    d_v4 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v4')
     d_v3 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v3')
     d_v2 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v2')
     d_v1 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v1')
-    assert len({d_v3, d_v2, d_v1}) == 3
-    assert record_v3.digest == d_v3
+    assert len({d_v4, d_v3, d_v2, d_v1}) == 4
+    assert record_v3.digest == d_v4
 
-    # Shape 3 (current: with ostrobard and with dragon_mountain) loads cleanly.
+    # Shape 4 (current: with ostrobard, dragon_mountain, and western_wilds) loads cleanly.
     loaded_v3 = load(tab, saved_v3)
     assert loaded_v3['regional_arcs']['active_arc'] == 'borders'
 
-    # Shape 2 (since 1a178fd: with ostrobard, without dragon_mountain) loads cleanly when dragon_mountain is empty.
+    # Shape 3 (without western_wilds) loads cleanly when western_wilds is empty.
+    saved_v3_hist = save(tab, 'Borders v3 pre-western-wilds')
+    rec_v3_hist = store.get(saved_v3_hist['id'])
+    raw_v3_hist = rec_v3_hist.model_dump(mode='json')
+    raw_v3_hist['regional_snapshot'].pop('western_wilds')
+    raw_v3_hist['regional_snapshot']['messages'].pop('western_wilds')
+    raw_v3_hist['digest'] = _exploration_origin_digest(
+        rec_v3_hist.origin, rec_v3_hist.version, regional=rec_v3_hist.regional_snapshot, region_shape='v3',
+    )
+    _rewrite_saved_payload(store, saved_v3_hist['id'], raw_v3_hist)
+    loaded_v3_hist = load(tab, saved_v3_hist)
+    assert loaded_v3_hist['regional_arcs']['active_arc'] == 'borders'
+
+    # Shape 2 (since 1a178fd: with ostrobard, without dragon_mountain or western_wilds) loads cleanly when empty.
     saved_v2 = save(tab, 'Borders v2 ostrobard-era')
     rec_v2 = store.get(saved_v2['id'])
     raw_v2 = rec_v2.model_dump(mode='json')
     raw_v2['regional_snapshot'].pop('dragon_mountain')
+    raw_v2['regional_snapshot'].pop('western_wilds')
     raw_v2['regional_snapshot']['messages'].pop('dragon_mountain')
+    raw_v2['regional_snapshot']['messages'].pop('western_wilds')
     raw_v2['digest'] = _exploration_origin_digest(
         rec_v2.origin, rec_v2.version, regional=rec_v2.regional_snapshot, region_shape='v2',
     )
@@ -82,14 +98,16 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     loaded_v2 = load(tab, saved_v2)
     assert loaded_v2['regional_arcs']['active_arc'] == 'borders'
 
-    # Shape 1 (before 1a178fd: without ostrobard and without dragon_mountain) loads cleanly when both are empty.
+    # Shape 1 (before 1a178fd: without ostrobard, dragon_mountain, or western_wilds) loads cleanly when all three are empty.
     saved_v1 = save(tab, 'Borders v1 pre-ostrobard')
     rec_v1 = store.get(saved_v1['id'])
     raw_v1 = rec_v1.model_dump(mode='json')
     raw_v1['regional_snapshot'].pop('ostrobard')
     raw_v1['regional_snapshot'].pop('dragon_mountain')
+    raw_v1['regional_snapshot'].pop('western_wilds')
     raw_v1['regional_snapshot']['messages'].pop('ostrobard')
     raw_v1['regional_snapshot']['messages'].pop('dragon_mountain')
+    raw_v1['regional_snapshot']['messages'].pop('western_wilds')
     raw_v1['digest'] = _exploration_origin_digest(
         rec_v1.origin, rec_v1.version, regional=rec_v1.regional_snapshot, region_shape='v1',
     )
@@ -133,10 +151,12 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_ost = save(tab, 'Ostrobard v2 populated')
     rec_ost = store.get(saved_ost['id'])
     assert rec_ost.regional_snapshot is not None
-    assert rec_ost.regional_snapshot.historical_digest_shapes() == ('v2',)
+    assert rec_ost.regional_snapshot.historical_digest_shapes() == ('v3', 'v2')
     raw_ost_v2 = rec_ost.model_dump(mode='json')
     raw_ost_v2['regional_snapshot'].pop('dragon_mountain')
+    raw_ost_v2['regional_snapshot'].pop('western_wilds')
     raw_ost_v2['regional_snapshot']['messages'].pop('dragon_mountain')
+    raw_ost_v2['regional_snapshot']['messages'].pop('western_wilds')
     raw_ost_v2['digest'] = _exploration_origin_digest(
         rec_ost.origin, rec_ost.version, regional=rec_ost.regional_snapshot, region_shape='v2',
     )
@@ -144,7 +164,7 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     loaded_ost_v2 = load(tab, saved_ost)
     assert loaded_ost_v2['regional_arcs']['active_arc'] == 'ostrobard'
 
-    # Dragon Mountain-populated save: ONLY v3 shape is eligible (both v2 and v1 refused).
+    # Dragon Mountain-populated save: v3 eligible (western_wilds empty), v2 and v1 refused.
     intent(tab, {'type': 'regional_arc', 'arc': 'hub', 'method': 'return_to_castle', 'params': {}})
     dm_view = intent(tab, {
         'type': 'regional_arc',
@@ -156,9 +176,25 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_dm = save(tab, 'Dragon Mountain v3 populated')
     rec_dm = store.get(saved_dm['id'])
     assert rec_dm.regional_snapshot is not None
-    assert rec_dm.regional_snapshot.historical_digest_shapes() == ()
+    assert rec_dm.regional_snapshot.historical_digest_shapes() == ('v3',)
     loaded_dm = load(tab, saved_dm)
     assert loaded_dm['regional_arcs']['active_arc'] == 'dragon_mountain'
+
+    # Western Wilds-populated save: ONLY v4 shape is eligible (v3, v2, v1 all refused).
+    intent(tab, {'type': 'regional_arc', 'arc': 'hub', 'method': 'return_to_castle', 'params': {}})
+    ww_view = intent(tab, {
+        'type': 'regional_arc',
+        'arc': 'hub',
+        'method': 'enter_western_wilds',
+        'params': {'slice': 'slice1'},
+    })
+    assert ww_view['regional_arcs']['active_arc'] == 'western_wilds'
+    saved_ww = save(tab, 'Western Wilds v4 populated')
+    rec_ww = store.get(saved_ww['id'])
+    assert rec_ww.regional_snapshot is not None
+    assert rec_ww.regional_snapshot.historical_digest_shapes() == ()
+    loaded_ww = load(tab, saved_ww)
+    assert loaded_ww['regional_arcs']['active_arc'] == 'western_wilds'
 
 
 def test_live_checkpoint_stays_build_bound_and_decodes_older_origin_region_shapes(client):

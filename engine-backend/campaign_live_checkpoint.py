@@ -37,6 +37,7 @@ from adventure.campaign_live_storage import (
     payload_sha256,
 )
 from adventure.campaign_regions import (
+    RegionDigestShape,
     RegionalSnapshot,
     _canonicalize,
     _strict_json_loads,
@@ -63,7 +64,7 @@ DigestKind = Literal[
     'district-mechanical-v1',
     'regional-mechanical-v1',
 ]
-ArcId = Literal['borders', 'legacy', 'raven', 'vasan', 'smoking_bay', 'ostrobard', 'dragon_mountain']
+ArcId = Literal['borders', 'legacy', 'raven', 'vasan', 'smoking_bay', 'ostrobard', 'dragon_mountain', 'western_wilds']
 
 
 def canonical_sha256(model: Any) -> str:
@@ -72,6 +73,19 @@ def canonical_sha256(model: Any) -> str:
     return hashlib.sha256(json.dumps(
         data, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False,
     ).encode('utf-8')).hexdigest()
+
+
+def region_sha256_matches(region: RegionalSnapshot | None, expected_sha256: str | None) -> bool:
+    """Verify `expected_sha256` against current or lossless historical regional snapshot shapes."""
+    if region is None:
+        return expected_sha256 is None
+    if expected_sha256 is None:
+        return False
+    for shape in ('v4', *region.historical_digest_shapes()):
+        candidate = hashlib.sha256(region.canonical_json_for_shape(shape).encode('utf-8')).hexdigest()
+        if candidate == expected_sha256:
+            return True
+    return False
 
 
 def _uuid(value: str, code: str) -> str:
@@ -307,7 +321,6 @@ def assess_live_checkpoint(
     except (ValueError, TypeError, UnicodeError, ValidationError):
         return LiveAssessment(status='damaged', **base)
     base['encounter_id'] = checkpoint.encounter_id
-    region_sha = canonical_sha256(region) if region is not None else None
     if checkpoint.owner == 'district':
         phase_ok = (record.interrupted_combat and record.precombat is not None
                     and record.snapshot.state.active_encounter in (None, checkpoint.encounter_id))
@@ -317,7 +330,7 @@ def assess_live_checkpoint(
     status = classify(
         row_present=True,
         binding_ok=(phase_ok and checkpoint.record_sha256 == canonical_sha256(record)
-                    and checkpoint.region_sha256 == region_sha),
+                    and region_sha256_matches(region, checkpoint.region_sha256)),
         packages_ok=checkpoint.packages == record.packages,
         setting_on=setting_on,
     )
@@ -371,6 +384,7 @@ def _regional_combat_digest_for(
     *,
     region: RegionalSnapshot,
     digest_kind: Literal['regional-arena-v1', 'regional-mechanical-v1'] = REGIONAL_MECHANICAL_DIGEST_KIND,
+    region_shape: RegionDigestShape = 'v4',
 ) -> str:
     """Pure canonical regional digest over staged or live regional state."""
     if ctx is None or getattr(ctx, 'game', None) is None:
@@ -382,7 +396,7 @@ def _regional_combat_digest_for(
             state.model_dump(mode='python'),
             RandomState.capture(work_rng.getstate()).model_dump(mode='python'),
             mechanical_regional_snapshot(ctx),
-            {'regional_snapshot_v1': validated_region.canonical_json()},
+            {'regional_snapshot_v1': validated_region.canonical_json_for_shape(region_shape)},
         ]
     else:
         arena = deepcopy(ctx.game).to_state().model_dump(mode='python', exclude={'playback_epoch'})
@@ -403,7 +417,7 @@ def _regional_combat_digest_for(
             state.model_dump(mode='python'),
             RandomState.capture(work_rng.getstate()).model_dump(mode='python'),
             arc_combat,
-            {'regional_snapshot_v1': validated_region.canonical_json()},
+            {'regional_snapshot_v1': validated_region.canonical_json_for_shape(region_shape)},
         ]
     return hashlib.sha256(
         json.dumps(_canonicalize(data), sort_keys=True, separators=(',', ':'),
@@ -478,6 +492,7 @@ def regional_combat_digest(
     *,
     region: RegionalSnapshot,
     digest_kind: Literal['regional-arena-v1', 'regional-mechanical-v1'] = REGIONAL_MECHANICAL_DIGEST_KIND,
+    region_shape: RegionDigestShape = 'v4',
 ) -> str:
     """Canonical regional digest over campaign state, region and staged arena.
 
@@ -492,6 +507,7 @@ def regional_combat_digest(
         ctx,
         region=region,
         digest_kind=digest_kind,
+        region_shape=region_shape,
     )
 
 
@@ -636,12 +652,17 @@ def restore_district_live_checkpoint(
 
     replayed_record = replayed.saved_record()
     replayed_region = replayed.saved_region()
-    replayed_region_sha = canonical_sha256(replayed_region) if replayed_region is not None else None
     expected_digest_kind = (
         DISTRICT_MECHANICAL_DIGEST_KIND
         if checkpoint.digest_kind == DISTRICT_MECHANICAL_DIGEST_KIND
         else 'legacy-view-v1'
     )
+    digest_ok = manual.digest(replayed, regional=region, digest_kind=expected_digest_kind) == checkpoint.digest
+    if not digest_ok and region is not None:
+        for shape in region.historical_digest_shapes():
+            if manual.digest(replayed, regional=region, region_shape=shape, digest_kind=expected_digest_kind) == checkpoint.digest:
+                digest_ok = True
+                break
     if (
         replayed.state.mode != 'combat'
         or replayed._work.game is None
@@ -649,9 +670,9 @@ def restore_district_live_checkpoint(
         or replayed_record != record
         or canonical_sha256(replayed_record) != checkpoint.record_sha256
         or replayed_region != region
-        or replayed_region_sha != checkpoint.region_sha256
+        or not region_sha256_matches(replayed_region, checkpoint.region_sha256)
         or RandomState.capture(replayed._work.rng.getstate()) != checkpoint.rng
-        or manual.digest(replayed, regional=region, digest_kind=expected_digest_kind) != checkpoint.digest
+        or not digest_ok
     ):
         raise RecordUnavailable(
             'Live combat replay state did not match the saved checkpoint. '

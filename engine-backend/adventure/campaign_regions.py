@@ -40,6 +40,7 @@ from adventure.dragon_mountain_operations import (
     DragonMountainState,
 )
 from adventure.k1_factions import (
+    BLACKMARSH_ALL_FACTIONS,
     BLACKMARSH_ALL_KNOWLEDGE,
     BLACKMARSH_BASELINE_KNOWLEDGE,
     BLACKMARSH_BORDERS_KNOWLEDGE,
@@ -50,6 +51,8 @@ from adventure.k1_factions import (
     BLACKMARSH_RAVEN_KNOWLEDGE,
     BLACKMARSH_SMOKING_BAY_KNOWLEDGE,
     BLACKMARSH_VASAN_KNOWLEDGE,
+    BLACKMARSH_WESTERN_WILDS_FACTIONS,
+    BLACKMARSH_WESTERN_WILDS_KNOWLEDGE,
     FactionLedgerState,
     validate_faction_ledger,
 )
@@ -57,6 +60,7 @@ from adventure.k3_travel import (
     BLACKMARSH_ALL_CLOCKS,
     BLACKMARSH_ALL_LARGE_FORCES,
     BLACKMARSH_BASELINE_CLOCKS,
+    BLACKMARSH_BASELINE_LARGE_FORCES,
     BLACKMARSH_BORDERS_CLOCKS,
     BLACKMARSH_BORDERS_LARGE_FORCES,
     BLACKMARSH_BORDERS_SIGNALS,
@@ -67,6 +71,8 @@ from adventure.k3_travel import (
     BLACKMARSH_SMOKING_BAY_CLOCKS,
     BLACKMARSH_VASAN_CLOCKS,
     BLACKMARSH_VASAN_LARGE_FORCES,
+    BLACKMARSH_WESTERN_WILDS_CLOCKS,
+    BLACKMARSH_WESTERN_WILDS_LARGE_FORCES,
     TravelLedgerState,
     validate_travel_ledger,
 )
@@ -98,6 +104,14 @@ from adventure.vasan_operations import (
     VASAN_KNOWLEDGE,
     VasanSchema13Envelope,
 )
+from adventure.western_wilds_operations import (
+    LOCATIONS_HEX as WESTERN_WILDS_LOCATIONS_HEX,
+    WESTERN_WILDS_FACTIONS,
+    WESTERN_WILDS_K3_CLOCKS,
+    WESTERN_WILDS_KNOWLEDGE,
+    WESTERN_WILDS_LARGE_FORCES,
+    WesternWildsState,
+)
 from storage_records import RecordUnavailable
 
 if TYPE_CHECKING:
@@ -110,10 +124,10 @@ REGION_FORMAT = "campaign-regional-snapshot"
 LEGACY_ARC_SIDECAR_FILENAME = "campaign_arcs.sqlite3"
 LEGACY_ARC_SIDECAR_DB_VERSION = 0
 
-ArcName = Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain"]
-ActiveArc = Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain"]
+ArcName = Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds"]
+ActiveArc = Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds"]
 ArcSlice = Literal["slice1", "slice2"]
-RegionDigestShape = Literal["v3", "v2", "v1"]
+RegionDigestShape = Literal["v4", "v3", "v2", "v1"]
 
 Nat = Annotated[int, Field(strict=True, ge=0)]
 StrictInt = Annotated[int, Field(strict=True)]
@@ -138,11 +152,13 @@ _REQUIRED_SNAPSHOT_KEYS_V1 = frozenset(
 )
 _REQUIRED_SNAPSHOT_KEYS_V2 = _REQUIRED_SNAPSHOT_KEYS_V1 | frozenset({"ostrobard"})
 _REQUIRED_SNAPSHOT_KEYS_V3 = _REQUIRED_SNAPSHOT_KEYS_V2 | frozenset({"dragon_mountain"})
-_REQUIRED_SNAPSHOT_KEYS = _REQUIRED_SNAPSHOT_KEYS_V3
+_REQUIRED_SNAPSHOT_KEYS_V4 = _REQUIRED_SNAPSHOT_KEYS_V3 | frozenset({"western_wilds"})
+_REQUIRED_SNAPSHOT_KEYS = _REQUIRED_SNAPSHOT_KEYS_V4
 
 _REGIONAL_MESSAGES_KEYS_V1 = frozenset({"borders", "legacy", "raven", "vasan", "smoking_bay"})
 _REGIONAL_MESSAGES_KEYS_V2 = _REGIONAL_MESSAGES_KEYS_V1 | frozenset({"ostrobard"})
 _REGIONAL_MESSAGES_KEYS_V3 = _REGIONAL_MESSAGES_KEYS_V2 | frozenset({"dragon_mountain"})
+_REGIONAL_MESSAGES_KEYS_V4 = _REGIONAL_MESSAGES_KEYS_V3 | frozenset({"western_wilds"})
 
 
 def _reject_json_constant(token: str) -> Any:
@@ -262,6 +278,13 @@ _STORED_ARC_KEYS_V6: frozenset[str] = _STORED_ARC_KEYS_V5 | frozenset(
         "dragon_mountain_messages",
     }
 )
+_STORED_ARC_KEYS_V7: frozenset[str] = _STORED_ARC_KEYS_V6 | frozenset(
+    {
+        "western_wilds_slice",
+        "western_wilds_json",
+        "western_wilds_messages",
+    }
+)
 _STORED_ARC_HISTORICAL_KEY_SETS: tuple[frozenset[str], ...] = (
     _STORED_ARC_KEYS_V1,
     _STORED_ARC_KEYS_V2,
@@ -269,6 +292,7 @@ _STORED_ARC_HISTORICAL_KEY_SETS: tuple[frozenset[str], ...] = (
     _STORED_ARC_KEYS_V4,
     _STORED_ARC_KEYS_V5,
     _STORED_ARC_KEYS_V6,
+    _STORED_ARC_KEYS_V7,
 )
 
 _LEGACY_PAYLOAD_MIN_KEYS: frozenset[str] = frozenset(
@@ -287,9 +311,9 @@ def _allowed_key_sets_for_model(
     allow_historical_sidecar: bool = False,
 ) -> tuple[frozenset[str], ...]:
     if model_cls.__name__ == "RegionalSnapshot":
-        return (_REQUIRED_SNAPSHOT_KEYS_V3, _REQUIRED_SNAPSHOT_KEYS_V2, _REQUIRED_SNAPSHOT_KEYS_V1)
+        return (_REQUIRED_SNAPSHOT_KEYS_V4, _REQUIRED_SNAPSHOT_KEYS_V3, _REQUIRED_SNAPSHOT_KEYS_V2, _REQUIRED_SNAPSHOT_KEYS_V1)
     if model_cls.__name__ == "RegionalMessages":
-        return (_REGIONAL_MESSAGES_KEYS_V3, _REGIONAL_MESSAGES_KEYS_V2, _REGIONAL_MESSAGES_KEYS_V1)
+        return (_REGIONAL_MESSAGES_KEYS_V4, _REGIONAL_MESSAGES_KEYS_V3, _REGIONAL_MESSAGES_KEYS_V2, _REGIONAL_MESSAGES_KEYS_V1)
     if allow_historical_sidecar:
         if model_cls is Slice2State:
             return (_BORDERS_SLICE2_FULL_KEYS, _BORDERS_SLICE2_BASELINE_KEYS)
@@ -504,6 +528,13 @@ def _validate_campaign_k3_group_completeness(ledger: TravelLedgerState) -> None:
     dm_clocks = frozenset(BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS.keys())
     if (clock_keys & dm_clocks) and not (dm_clocks <= clock_keys):
         raise ValueError("k3_dragon_mountain_clocks_incomplete")
+    ww_clocks = frozenset(BLACKMARSH_WESTERN_WILDS_CLOCKS.keys())
+    ww_forces = frozenset(BLACKMARSH_WESTERN_WILDS_LARGE_FORCES.keys())
+    if (clock_keys & ww_clocks) or (force_keys & ww_forces):
+        if not (ww_clocks <= clock_keys):
+            raise ValueError("k3_western_wilds_clocks_incomplete")
+        if not (ww_forces <= force_keys):
+            raise ValueError("k3_western_wilds_large_forces_incomplete")
 
 
 def _validate_borders_k1_knowledge_groups(ledger: FactionLedgerState) -> None:
@@ -516,6 +547,7 @@ def _validate_borders_k1_knowledge_groups(ledger: FactionLedgerState) -> None:
         ("smoking_bay", BLACKMARSH_SMOKING_BAY_KNOWLEDGE),
         ("ostrobard", BLACKMARSH_OSTROBARD_KNOWLEDGE),
         ("dragon_mountain", BLACKMARSH_DRAGON_MOUNTAIN_KNOWLEDGE),
+        ("western_wilds", BLACKMARSH_WESTERN_WILDS_KNOWLEDGE),
     ):
         gkeys = frozenset(group.keys())
         if (knowledge_keys & gkeys) and not (gkeys <= knowledge_keys):
@@ -561,6 +593,7 @@ class RegionalMessages(_Strict):
     smoking_bay: list[StrictStr] = Field(default_factory=list)
     ostrobard: list[StrictStr] = Field(default_factory=list)
     dragon_mountain: list[StrictStr] = Field(default_factory=list)
+    western_wilds: list[StrictStr] = Field(default_factory=list)
 
     def has_any(self) -> bool:
         return bool(
@@ -571,6 +604,7 @@ class RegionalMessages(_Strict):
             or self.smoking_bay
             or self.ostrobard
             or self.dragon_mountain
+            or self.western_wilds
         )
 
 
@@ -644,7 +678,7 @@ class BordersArcSnapshot(_Strict):
                 raise ValueError("borders_slice2_slice1_quests_incomplete_or_unknown")
         validate_faction_ledger(
             self.state.k1_factions,
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
             declarations=BLACKMARSH_ALL_KNOWLEDGE,
             required_factions=BLACKMARSH_FACTIONS.keys(),
             required_knowledge=BLACKMARSH_BORDERS_KNOWLEDGE.keys() if self.slice == "slice1" else None,
@@ -708,7 +742,7 @@ class LegacyArcPayload(_Strict):
         if self.k1_factions is not None:
             validate_faction_ledger(
                 self.k1_factions,
-                factions=BLACKMARSH_FACTIONS,
+                factions=BLACKMARSH_ALL_FACTIONS,
                 declarations=BLACKMARSH_ALL_KNOWLEDGE,
                 required_factions=BLACKMARSH_FACTIONS.keys(),
             )
@@ -1005,7 +1039,7 @@ class SmokingBayArcSnapshot(_Strict):
             raise ValueError("smoking_bay_invalid_counters")
         validate_faction_ledger(
             self.state.k1,
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
             declarations=BLACKMARSH_ALL_KNOWLEDGE,
             required_factions=SMOKING_BAY_FACTIONS.keys(),
             required_knowledge=SMOKING_BAY_KNOWLEDGE.keys(),
@@ -1065,7 +1099,7 @@ class OstrobardArcSnapshot(_Strict):
             raise ValueError("ostrobard_invalid_counters")
         validate_faction_ledger(
             self.state.k1,
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
             declarations=BLACKMARSH_ALL_KNOWLEDGE,
             required_factions=OSTROBARD_FACTIONS.keys(),
             required_knowledge=OSTROBARD_KNOWLEDGE.keys(),
@@ -1120,7 +1154,7 @@ class DragonMountainArcSnapshot(_Strict):
             raise ValueError("dragon_mountain_invalid_counters")
         validate_faction_ledger(
             self.state.k1_factions,
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
             declarations=BLACKMARSH_ALL_KNOWLEDGE,
             required_factions=DRAGON_MOUNTAIN_FACTIONS.keys(),
             required_knowledge=DRAGON_MOUNTAIN_KNOWLEDGE.keys(),
@@ -1129,6 +1163,63 @@ class DragonMountainArcSnapshot(_Strict):
             self.state.k3_travel,
             clock_specs=DRAGON_MOUNTAIN_K3_CLOCKS,
             required_clocks=DRAGON_MOUNTAIN_K3_CLOCKS.keys(),
+        )
+        return self
+
+    def to_legacy_json(self) -> str:
+        data = _canonicalize(self.state.model_dump(mode="python"))
+        return json.dumps(data, sort_keys=True, allow_nan=False)
+
+
+class WesternWildsArcSnapshot(_Strict):
+    """Typed Western Wilds & Oldan Hold (Slice 1 or Slice 2) arc snapshot."""
+
+    slice: ArcSlice
+    state: WesternWildsState
+
+    @model_validator(mode="before")
+    @classmethod
+    def _check_raw_state(cls, value: Any) -> Any:
+        if isinstance(value, dict):
+            raw_state = value.get("state")
+            if isinstance(raw_state, dict):
+                if "schema_version" in raw_state:
+                    _require_strict_int(raw_state["schema_version"], field_name="western_wilds_schema_version")
+                parsed = _validate_persisted_model(raw_state, WesternWildsState, context="western_wilds_state")
+                return {**value, "state": parsed}
+        return value
+
+    @model_validator(mode="after")
+    def _validate_consistency(self) -> WesternWildsArcSnapshot:
+        expected_unlocked = self.slice == "slice2"
+        if self.state.slice_id != self.slice or self.state.slice2_unlocked != expected_unlocked:
+            raise ValueError(
+                f"western_wilds_slice_mismatch:slice={self.slice},slice_id={self.state.slice_id},unlocked={self.state.slice2_unlocked}"
+            )
+        if self.state.location_id not in WESTERN_WILDS_LOCATIONS_HEX:
+            raise ValueError(f"unknown_western_wilds_location:{self.state.location_id}")
+        if (
+            type(self.state.elapsed_rounds) is not int
+            or self.state.elapsed_rounds < 0
+            or type(self.state.party_gp) is not int
+            or self.state.party_gp < 0
+            or type(self.state.party_xp) is not int
+            or self.state.party_xp < 0
+        ):
+            raise ValueError("western_wilds_invalid_counters")
+        validate_faction_ledger(
+            self.state.k1_factions,
+            factions=BLACKMARSH_ALL_FACTIONS,
+            declarations=BLACKMARSH_ALL_KNOWLEDGE,
+            required_factions=WESTERN_WILDS_FACTIONS.keys(),
+            required_knowledge=WESTERN_WILDS_KNOWLEDGE.keys(),
+        )
+        validate_travel_ledger(
+            self.state.k3_travel,
+            clock_specs=WESTERN_WILDS_K3_CLOCKS,
+            force_specs=WESTERN_WILDS_LARGE_FORCES,
+            required_clocks=WESTERN_WILDS_K3_CLOCKS.keys(),
+            required_forces=WESTERN_WILDS_LARGE_FORCES.keys(),
         )
         return self
 
@@ -1162,6 +1253,9 @@ class LegacyArcRecordFields(_Strict):
     dragon_mountain_slice: ArcSlice | None = None
     dragon_mountain_json: StrictStr | None = None
     dragon_mountain_messages: list[StrictStr] = Field(default_factory=list)
+    western_wilds_slice: ArcSlice | None = None
+    western_wilds_json: StrictStr | None = None
+    western_wilds_messages: list[StrictStr] = Field(default_factory=list)
 
     @field_validator("raven_shared_consumables", mode="before")
     @classmethod
@@ -1185,6 +1279,7 @@ def _parse_legacy_arc_components(
     SmokingBayArcSnapshot | None,
     OstrobardArcSnapshot | None,
     DragonMountainArcSnapshot | None,
+    WesternWildsArcSnapshot | None,
 ]:
     """Strictly parse and validate every populated inner arc JSON string."""
     legacy_ctx = {"allow_historical_sidecar": True}
@@ -1257,7 +1352,18 @@ def _parse_legacy_arc_components(
             {"slice": legacy.dragon_mountain_slice, "state": raw_dm}
         )
 
-    return borders, legacy_snap, raven, vasan, smoking_bay, ostrobard, dragon_mountain
+    western_wilds: WesternWildsArcSnapshot | None = None
+    if (legacy.western_wilds_slice is None) != (legacy.western_wilds_json is None):
+        raise ValueError("western_wilds_slice_and_json_must_both_be_present_or_absent")
+    if legacy.western_wilds_json is not None and legacy.western_wilds_slice is not None:
+        raw_ww = _strict_json_loads(legacy.western_wilds_json)
+        if not isinstance(raw_ww, dict):
+            raise ValueError("western_wilds_json_must_be_object")
+        western_wilds = WesternWildsArcSnapshot.model_validate(
+            {"slice": legacy.western_wilds_slice, "state": raw_ww}
+        )
+
+    return borders, legacy_snap, raven, vasan, smoking_bay, ostrobard, dragon_mountain, western_wilds
 
 
 class RegionalSnapshot(_Strict):
@@ -1280,6 +1386,7 @@ class RegionalSnapshot(_Strict):
     smoking_bay: SmokingBayArcSnapshot | None = None
     ostrobard: OstrobardArcSnapshot | None = None
     dragon_mountain: DragonMountainArcSnapshot | None = None
+    western_wilds: WesternWildsArcSnapshot | None = None
     raven_shared_consumables: dict[StrictStr, Nat] = Field(default_factory=dict)
     messages: RegionalMessages = Field(default_factory=RegionalMessages)
     provenance: RegionMigrationProvenance | None = None
@@ -1332,6 +1439,7 @@ class RegionalSnapshot(_Strict):
             or self.smoking_bay is not None
             or self.ostrobard is not None
             or self.dragon_mountain is not None
+            or self.western_wilds is not None
             or bool(self.raven_shared_consumables)
             or self.messages.has_any()
         )
@@ -1364,62 +1472,88 @@ class RegionalSnapshot(_Strict):
         return _canonicalize(self.model_dump(mode="python"))
 
     def historical_digest_shapes(self) -> tuple[RegionDigestShape, ...]:
-        """Return older canonical snapshot shapes eligible for verifying quiet manual saves.
+        """Return older canonical snapshot shapes eligible for verifying quiet saves & checkpoints.
 
         An older shape may only be accepted when every arc omitted by that shape is
         strictly empty (`active_arc` not set to it, arc snapshot `None`, and no messages):
-        - `"v2"`: post-1a178fd shape (with `ostrobard`, without `dragon_mountain`)
-        - `"v1"`: pre-1a178fd shape (without `ostrobard` and without `dragon_mountain`)
+        - `"v3"`: with `ostrobard` + `dragon_mountain`, without `western_wilds`
+        - `"v2"`: post-1a178fd shape (with `ostrobard`, without `dragon_mountain` or `western_wilds`)
+        - `"v1"`: pre-1a178fd shape (without `ostrobard`, `dragon_mountain`, or `western_wilds`)
         """
         shapes: list[RegionDigestShape] = []
-        dm_empty = (
-            self.active_arc != "dragon_mountain"
-            and self.dragon_mountain is None
-            and not self.messages.dragon_mountain
+        ww_empty = (
+            self.active_arc != "western_wilds"
+            and self.western_wilds is None
+            and not self.messages.western_wilds
         )
-        if dm_empty:
-            shapes.append("v2")
-            ost_empty = (
-                self.active_arc != "ostrobard"
-                and self.ostrobard is None
-                and not self.messages.ostrobard
+        if ww_empty:
+            shapes.append("v3")
+            dm_empty = (
+                self.active_arc != "dragon_mountain"
+                and self.dragon_mountain is None
+                and not self.messages.dragon_mountain
             )
-            if ost_empty:
-                shapes.append("v1")
+            if dm_empty:
+                shapes.append("v2")
+                ost_empty = (
+                    self.active_arc != "ostrobard"
+                    and self.ostrobard is None
+                    and not self.messages.ostrobard
+                )
+                if ost_empty:
+                    shapes.append("v1")
         return tuple(shapes)
 
-    def canonical_dump_for_shape(self, shape: RegionDigestShape = "v3") -> dict[str, Any]:
+    def canonical_dump_for_shape(self, shape: RegionDigestShape = "v4") -> dict[str, Any]:
         """Return a deterministic canonical dict in the requested historical or current shape."""
         data = self.canonical_dump()
+        if shape == "v4":
+            return data
         if shape == "v3":
+            if (
+                self.active_arc == "western_wilds"
+                or self.western_wilds is not None
+                or self.messages.western_wilds
+            ):
+                raise ValueError("region_shape_v3_requires_empty_western_wilds")
+            data.pop("western_wilds", None)
+            data["messages"].pop("western_wilds", None)
             return data
         if shape == "v2":
             if (
-                self.active_arc == "dragon_mountain"
+                self.active_arc in ("dragon_mountain", "western_wilds")
                 or self.dragon_mountain is not None
                 or self.messages.dragon_mountain
+                or self.western_wilds is not None
+                or self.messages.western_wilds
             ):
-                raise ValueError("region_shape_v2_requires_empty_dragon_mountain")
+                raise ValueError("region_shape_v2_requires_empty_dragon_mountain_and_western_wilds")
             data.pop("dragon_mountain", None)
+            data.pop("western_wilds", None)
             data["messages"].pop("dragon_mountain", None)
+            data["messages"].pop("western_wilds", None)
             return data
         if shape == "v1":
             if (
-                self.active_arc in ("ostrobard", "dragon_mountain")
+                self.active_arc in ("ostrobard", "dragon_mountain", "western_wilds")
                 or self.ostrobard is not None
                 or self.messages.ostrobard
                 or self.dragon_mountain is not None
                 or self.messages.dragon_mountain
+                or self.western_wilds is not None
+                or self.messages.western_wilds
             ):
-                raise ValueError("region_shape_v1_requires_empty_ostrobard_and_dragon_mountain")
+                raise ValueError("region_shape_v1_requires_empty_ostrobard_dragon_mountain_and_western_wilds")
             data.pop("ostrobard", None)
             data.pop("dragon_mountain", None)
+            data.pop("western_wilds", None)
             data["messages"].pop("ostrobard", None)
             data["messages"].pop("dragon_mountain", None)
+            data["messages"].pop("western_wilds", None)
             return data
         raise ValueError(f"unknown_region_digest_shape:{shape}")
 
-    def canonical_json_for_shape(self, shape: RegionDigestShape = "v3") -> str:
+    def canonical_json_for_shape(self, shape: RegionDigestShape = "v4") -> str:
         """Return deterministic canonical JSON in the requested historical or current shape."""
         return json.dumps(
             self.canonical_dump_for_shape(shape),
@@ -1431,10 +1565,10 @@ class RegionalSnapshot(_Strict):
 
     def canonical_json(self) -> str:
         """Return deterministic canonical JSON suitable for storage and digest hashing."""
-        return self.canonical_json_for_shape("v3")
+        return self.canonical_json_for_shape("v4")
 
     def to_stored_arc_dict(self) -> dict[str, Any]:
-        """Convert back to the exact 16-key `campaign_arcs.StoredArcRecord` dictionary shape."""
+        """Convert back to the `campaign_arcs.StoredArcRecord` dictionary shape."""
         return {
             "active_arc": self.active_arc,
             "borders_slice": self.borders.slice if self.borders is not None else None,
@@ -1458,6 +1592,9 @@ class RegionalSnapshot(_Strict):
             "dragon_mountain_slice": self.dragon_mountain.slice if self.dragon_mountain is not None else None,
             "dragon_mountain_json": self.dragon_mountain.to_legacy_json() if self.dragon_mountain is not None else None,
             "dragon_mountain_messages": list(self.messages.dragon_mountain),
+            "western_wilds_slice": self.western_wilds.slice if self.western_wilds is not None else None,
+            "western_wilds_json": self.western_wilds.to_legacy_json() if self.western_wilds is not None else None,
+            "western_wilds_messages": list(self.messages.western_wilds),
         }
 
     def to_stored_arc_json(self) -> str:
@@ -1470,16 +1607,24 @@ class RegionalSnapshot(_Strict):
             raise ValueError("ostrobard_cannot_downgrade_to_baseline_v1")
         if self.active_arc == "dragon_mountain" or self.dragon_mountain is not None or self.messages.dragon_mountain:
             raise ValueError("dragon_mountain_cannot_downgrade_to_baseline_v1")
+        if self.active_arc == "western_wilds" or self.western_wilds is not None or self.messages.western_wilds:
+            raise ValueError("western_wilds_cannot_downgrade_to_baseline_v1")
         out = {
             **self.to_stored_arc_dict(),
             "borders_json": self.borders.to_baseline_v1_json() if self.borders is not None else None,
         }
-        out.pop("ostrobard_slice", None)
-        out.pop("ostrobard_json", None)
-        out.pop("ostrobard_messages", None)
-        out.pop("dragon_mountain_slice", None)
-        out.pop("dragon_mountain_json", None)
-        out.pop("dragon_mountain_messages", None)
+        for key in (
+            "ostrobard_slice",
+            "ostrobard_json",
+            "ostrobard_messages",
+            "dragon_mountain_slice",
+            "dragon_mountain_json",
+            "dragon_mountain_messages",
+            "western_wilds_slice",
+            "western_wilds_json",
+            "western_wilds_messages",
+        ):
+            out.pop(key, None)
         return out
 
     def to_baseline_v1_stored_arc_json(self) -> str:
@@ -1497,8 +1642,8 @@ class RegionalSnapshot(_Strict):
     ) -> RegionalSnapshot:
         """Convert and strictly validate a legacy `StoredArcRecord` (or dict) into a `RegionalSnapshot`."""
         legacy = validate_stored_arc_payload(stored)
-        borders, legacy_snap, raven, vasan, smoking_bay, ostrobard, dragon_mountain = _parse_legacy_arc_components(
-            legacy
+        borders, legacy_snap, raven, vasan, smoking_bay, ostrobard, dragon_mountain, western_wilds = (
+            _parse_legacy_arc_components(legacy)
         )
         return cls(
             campaign_id=campaign_id,
@@ -1511,6 +1656,7 @@ class RegionalSnapshot(_Strict):
             smoking_bay=smoking_bay,
             ostrobard=ostrobard,
             dragon_mountain=dragon_mountain,
+            western_wilds=western_wilds,
             raven_shared_consumables=dict(legacy.raven_shared_consumables),
             messages=RegionalMessages(
                 borders=list(legacy.borders_messages),
@@ -1520,6 +1666,7 @@ class RegionalSnapshot(_Strict):
                 smoking_bay=list(legacy.smoking_bay_messages),
                 ostrobard=list(legacy.ostrobard_messages),
                 dragon_mountain=list(legacy.dragon_mountain_messages),
+                western_wilds=list(legacy.western_wilds_messages),
             ),
             provenance=provenance,
         )
@@ -1553,7 +1700,9 @@ def validate_stored_arc_payload(data: Any) -> LegacyArcRecordFields:
     else:
         raise ValueError("stored_arc_must_be_mapping_or_model")
     legacy = LegacyArcRecordFields.model_validate(raw_dict)
-    borders, legacy_snap, raven, vasan, smoking_bay, ostrobard, dragon_mountain = _parse_legacy_arc_components(legacy)
+    borders, legacy_snap, raven, vasan, smoking_bay, ostrobard, dragon_mountain, western_wilds = (
+        _parse_legacy_arc_components(legacy)
+    )
     by_arc = {
         "borders": borders,
         "legacy": legacy_snap,
@@ -1562,6 +1711,7 @@ def validate_stored_arc_payload(data: Any) -> LegacyArcRecordFields:
         "smoking_bay": smoking_bay,
         "ostrobard": ostrobard,
         "dragon_mountain": dragon_mountain,
+        "western_wilds": western_wilds,
     }
     if legacy.active_arc != "none" and by_arc[legacy.active_arc] is None:
         raise ValueError(f"active_arc_missing_state:{legacy.active_arc}")
@@ -1596,6 +1746,7 @@ def decode_regional_snapshot_dict(data: Any) -> RegionalSnapshot:
         _REQUIRED_SNAPSHOT_KEYS_V1,
         _REQUIRED_SNAPSHOT_KEYS_V2,
         _REQUIRED_SNAPSHOT_KEYS_V3,
+        _REQUIRED_SNAPSHOT_KEYS_V4,
     ):
         raise ValueError("Regional snapshot payload has missing or unknown top-level fields")
     if type(data["schema_version"]) is not int or data["schema_version"] not in READABLE_REGION_SCHEMAS:
@@ -1742,6 +1893,8 @@ def active_regional_location(region: RegionalSnapshot | None) -> str | None:
         return region.ostrobard.state.location_id
     if arc == "dragon_mountain" and region.dragon_mountain is not None:
         return region.dragon_mountain.state.location_id
+    if arc == "western_wilds" and region.western_wilds is not None:
+        return region.western_wilds.state.location_id
     return None
 
 
@@ -1878,6 +2031,11 @@ def sync_active_region_from_state(state: State, region: RegionalSnapshot) -> Reg
         dmstate["elapsed_rounds"] = state.elapsed_rounds
         dmstate["party_gp"] = state.party.currency_gp
         _sync_local_clocks_and_supplies(state, dmstate["k3_travel"], DRAGON_MOUNTAIN_K3_CLOCKS)
+    elif arc == "western_wilds" and isinstance(data.get("western_wilds"), dict):
+        wwstate = data["western_wilds"]["state"]
+        wwstate["elapsed_rounds"] = state.elapsed_rounds
+        wwstate["party_gp"] = state.party.currency_gp
+        _sync_local_clocks_and_supplies(state, wwstate["k3_travel"], WESTERN_WILDS_K3_CLOCKS)
 
     synced = validate_regional_snapshot(RegionalSnapshot.model_validate(data))
     validate_shared_ledgers(state, synced)
@@ -1890,23 +2048,31 @@ def _require_campaign_ledgers(
     *,
     require_ostrobard: bool = False,
     require_dragon_mountain: bool = False,
+    require_western_wilds: bool = False,
 ) -> None:
     """Check the complete registries seeded together by _ensure_k1_k3_initialized."""
     if factions is None or travel is None:
         raise ValueError("missing_campaign_ledgers")
+    req_factions = dict(BLACKMARSH_FACTIONS)
     req_knowledge = dict(BLACKMARSH_BASELINE_KNOWLEDGE)
     req_clocks = dict(BLACKMARSH_BASELINE_CLOCKS)
+    req_forces = dict(BLACKMARSH_BASELINE_LARGE_FORCES)
     if require_ostrobard:
         req_knowledge.update(BLACKMARSH_OSTROBARD_KNOWLEDGE)
         req_clocks.update(BLACKMARSH_OSTROBARD_CLOCKS)
     if require_dragon_mountain:
         req_knowledge.update(BLACKMARSH_DRAGON_MOUNTAIN_KNOWLEDGE)
         req_clocks.update(BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS)
+    if require_western_wilds:
+        req_factions.update(BLACKMARSH_WESTERN_WILDS_FACTIONS)
+        req_knowledge.update(BLACKMARSH_WESTERN_WILDS_KNOWLEDGE)
+        req_clocks.update(BLACKMARSH_WESTERN_WILDS_CLOCKS)
+        req_forces.update(BLACKMARSH_WESTERN_WILDS_LARGE_FORCES)
     validate_faction_ledger(
         factions,
-        factions=BLACKMARSH_FACTIONS,
+        factions=BLACKMARSH_ALL_FACTIONS,
         declarations=BLACKMARSH_ALL_KNOWLEDGE,
-        required_factions=BLACKMARSH_FACTIONS,
+        required_factions=req_factions,
         required_knowledge=req_knowledge,
     )
     _validate_borders_k1_knowledge_groups(factions)
@@ -1917,7 +2083,7 @@ def _require_campaign_ledgers(
         force_specs=BLACKMARSH_ALL_LARGE_FORCES,
         required_clocks=req_clocks,
         required_signals=BLACKMARSH_BORDERS_SIGNALS,
-        required_forces=BLACKMARSH_ALL_LARGE_FORCES,
+        required_forces=req_forces,
     )
     _validate_campaign_k3_group_completeness(travel)
 
@@ -1975,6 +2141,7 @@ def validate_shared_ledgers(state: State, region: RegionalSnapshot) -> None:
             region.smoking_bay,
             region.ostrobard,
             region.dragon_mountain,
+            region.western_wilds,
         )
     ):
         return
@@ -1983,6 +2150,7 @@ def validate_shared_ledgers(state: State, region: RegionalSnapshot) -> None:
         state.k3_travel,
         require_ostrobard=(region.ostrobard is not None),
         require_dragon_mountain=(region.dragon_mountain is not None),
+        require_western_wilds=(region.western_wilds is not None),
     )
 
     def check_counters(name: ArcName, elapsed: int, gold: int) -> None:
@@ -2020,6 +2188,11 @@ def validate_shared_ledgers(state: State, region: RegionalSnapshot) -> None:
         check_counters("dragon_mountain", dm.elapsed_rounds, dm.party_gp)
         if region.active_arc == "dragon_mountain":
             _check_local_clocks(state, dm.k3_travel, DRAGON_MOUNTAIN_K3_CLOCKS)
+    if region.western_wilds is not None:
+        ww = region.western_wilds.state
+        check_counters("western_wilds", ww.elapsed_rounds, ww.party_gp)
+        if region.active_arc == "western_wilds":
+            _check_local_clocks(state, ww.k3_travel, WESTERN_WILDS_K3_CLOCKS)
     if region.vasan is not None:
         vasan = region.vasan.payload.vasan_state
         check_counters("vasan", vasan.elapsed_rounds, vasan.party_gp)

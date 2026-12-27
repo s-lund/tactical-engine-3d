@@ -1,0 +1,133 @@
+schema_version: 1
+id: blackmarsh_western_wilds_slice2
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes Daur Anthar's abandoned Viz-forge, the fifty-foot bridged gorge of Ruchill Burn, and the acid-stained Black Dragon fen in crisp present tense.
+  voice:
+    register: Grounded, tense high-stakes low fantasy.
+    cadence: Sharp environmental cues and concrete tactical hazards before each decision.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmww.mazardan
+  role: character
+  characterization: Lord Mazardan (Ftr6, L, Dwarf), Lord of Oldan Hold and High Captain of the Northern Company of Adventurers.
+  voice:
+    register: Frank, seasoned dwarven explorer-lord and trade factor.
+    cadence: Brisk tallies of coin, Viz, and proven deeds; warm toward worthy explorers.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmww.black_dragon
+  role: character
+  characterization: The old Black Dragon Mother crouching over a slaughtered deer herd in the western fen alongside her young.
+  voice:
+    register: Sibilant, acid-dripping swamp predator.
+    cadence: Cold territorial ultimatums delivered over the hiss of dissolving peat.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmww2.title
+  kind: label
+  text: Western Wilds — Viz Forges, Gorge Ruins & Black Dragon Fen
+  context: Slice 2 arc title.
+  source: docs/adventures/blackmarsh/western_wilds/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "b2b98ef3b8a2b7894fe2fe0febd0df833676a50a35cf69598392d0f500539c61"
+- id: bmww2.site.daur_anthar
+  kind: label
+  text: Daur Anthar (Gamli Norreshield's Viz-Forge)
+  context: Site title for hex 0105.
+  source: Blackmarsh 0105 (RTF L150-151).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "b56ee99be751c6fb2fc657f4c2c3fff24ed131ae64b74cc4a92e457faa1ab612"
+- id: bmww2.site.ruchill_burn
+  kind: label
+  text: Ruchill Burn Conclave (Bridged Gorge)
+  context: Site title for hex 0616.
+  source: Blackmarsh 0616 (RTF L202-203).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "c02c66d3ed37eb1d37d812da1a7cf457c6cff0fde6d93b6cbdfcc69430d38b79"
+- id: bmww2.site.black_dragon_fen
+  kind: label
+  text: Black Dragon Mother & Child Fen
+  context: Site title for hex 0214.
+  source: Blackmarsh 0214 (RTF L156-157).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "93280324cb5ea08c4eff8e7bdc2edcfe8a1baed5664bb1e6c653b5754c859583"
+- id: bmww2.loc.daur_anthar_0105
+  kind: narration
+  speaker: narrator
+  text: Collapsed Bolzak masonry opens onto the cold forge-hall of Ironmaster Gamli Norreshield. Pale iridescent Viz-metal veins still glimmer along the fractured anvil-pit wall, while a towering basalt Earth Elemental rises silently from the unworked stone floor, bound for centuries to guard the abandoned hold.
+  context: Location description for 0105 Daur Anthar Viz-Forge.
+  source: Blackmarsh 0105 (RTF L150-151).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "bb256b1c86cd06ab22780b432fbffc2c2b3f92859d54c1dc84b178e6502d80a6"
+- id: bmww2.loc.ruchill_burn_0616
+  kind: narration
+  speaker: narrator
+  text: Ruchill Burn foams fifty feet down a sheer limestone gorge honeycombed with tiered Bright Empire wizard chambers. Narrow stone and timber bridges span the half-mile chasm between untouched cliff-vein Viz vaults—some mortared tight, others split by frost and swaying over the rushing dark water.
+  context: Location description for 0616 Ruchill Burn Conclave.
+  source: Blackmarsh 0616 & Rumor 19 (RTF L145, L202-203).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "e9b9eba76eb3092efd752b6b49b41fde2c9a6064f3247f07ea5755ff5ead6b24"
+- id: bmww2.loc.black_dragon_fen_0214
+  kind: narration
+  speaker: narrator
+  text: Sour yellow mist curls across a trampled swamp meadow strewn with the acid-scorched carcasses of a slaughtered deer herd. A gaunt, forward-horned adult black dragon crouches over the fresh kill beside her prowling young, both pairs of sunken green eyes sweeping the leeward reeds.
+  context: Location description for 0214 Black Dragon Mother & Child Fen.
+  source: Blackmarsh 0214 (RTF L156-157).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "59fbf58562e7f140e66af5145e45a5cdf49bafc6380c788d743f43e2e1c47813"
+- id: bmww2.dlg.black_dragon_hiss
+  kind: dialogue
+  speaker: actor.bmww.black_dragon
+  delivery:
+    intention: intimidate
+    emotion: cold
+    direction: Low hissing voice over dripping acid jaws beside the deer carcasses.
+  text: Little iron-smelling scavengers creeping through my reeds. This meadow is our feeding ground. Drop your bright coins on the peat and back into the pines before I teach my hatchling how swiftly armor melts off warm bone.
+  context: Adult Black Dragon warning trespassers at the meadow kill-site (0214).
+  source: Blackmarsh 0214 (RTF L156-157).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "8806399801b884e51b5c1e2093c6bc7ce0ca7c29a9d43121a292948dc7488aff"
+- id: bmww2.dlg.mazardan_debrief
+  kind: dialogue
+  speaker: actor.bmww.mazardan
+  delivery:
+    intention: commend
+    emotion: proud
+    direction: Lifting Gamli Norreshield's Viz-alloy ledger beside the Company Hall hearth.
+  text: Gamli's lost Viz-vein charted, the untouched Ruchill Burn vaults proved beyond doubt, and the black wyrms of the western fen faced with open eyes. The Ironmasters of Bolzak and the Northern Company owe you a debt no tavern rumor can exaggerate.
+  context: Lord Mazardan sealing the Western Wilds chronicle at Oldan Hold (0217).
+  source: Blackmarsh 0105, 0214, 0217, 0616 (RTF L150-163, L202-203).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "5cae69e28361ff1df6898742648212c4f32610b97fb8b3cfe12526c26eb412f7"
+- id: bmww2.ending.arc_complete
+  kind: ending
+  speaker: narrator
+  text: Bells ring above Oldan Hold's stone market as Lord Mazardan seals your expedition scroll in the Northern Company archive. From the Pendar crags and the Lake King's misty reeds to Daur Anthar's Viz-veined anvil, Ruchill Burn's fifty-foot spans, and the acid-scarred fen, the western marches of Blackmarsh stand charted and secured.
+  context: Full Western Wilds & Oldan Hold arc completion chronicle (0217).
+  source: Blackmarsh Western Wilds (RTF L127-203); Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "19c94c66a84d1473c7f015fb242b4d88dc945f33eb27f7dbcb2fd8baa62fbee1"

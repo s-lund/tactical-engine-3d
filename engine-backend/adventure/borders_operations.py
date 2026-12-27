@@ -20,6 +20,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from adventure.k1_factions import (
+    BLACKMARSH_ALL_FACTIONS,
     BLACKMARSH_ALL_KNOWLEDGE,
     BLACKMARSH_BORDERS_KNOWLEDGE,
     BLACKMARSH_FACTIONS,
@@ -327,7 +328,7 @@ class BordersSlice1Session:
         state = BordersSlice1State.model_validate_json(raw)
         validate_faction_ledger(
             state.k1_factions,
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
             declarations=BLACKMARSH_ALL_KNOWLEDGE,
         )
         validate_travel_ledger(
@@ -559,7 +560,7 @@ class BordersSlice1Session:
             event_id=f"evt.signal_watch.greywood.{variant}",
             current_round=self.state.elapsed_rounds,
             reason="Verified Fishing Island signal tower watch.",
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
         )
         apply_standing_delta(
             self.state.k1_factions,
@@ -568,7 +569,7 @@ class BordersSlice1Session:
             event_id=f"evt.signal_watch.inuacus.{variant}",
             current_round=self.state.elapsed_rounds,
             reason="Coastal warning relayed cleanly to Inuacus Keep.",
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
         )
         return dict(row)
 
@@ -645,7 +646,7 @@ class BordersSlice1Session:
         file_witness_report(
             self.state.k1_factions,
             spec,
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
             declarations=BLACKMARSH_BORDERS_KNOWLEDGE,
             current_round=self.state.elapsed_rounds,
         )
@@ -804,7 +805,7 @@ class BordersSlice1Session:
             event_id=f"evt.caravan_settlement.rangers.{variant}",
             current_round=self.state.elapsed_rounds,
             reason=f"Settled Muncaester caravan commission ({variant}).",
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
         )
         return dict(row)
 
@@ -995,7 +996,7 @@ class BordersSlice2Session:
         else:
             validate_faction_ledger(
                 state.k1_factions,
-                factions=BLACKMARSH_FACTIONS,
+                factions=BLACKMARSH_ALL_FACTIONS,
                 declarations=BLACKMARSH_ALL_KNOWLEDGE,
             )
             validate_travel_ledger(
@@ -1308,7 +1309,7 @@ class BordersSlice2Session:
             event_id="evt.bmb2.ooze_bounty.rangers",
             current_round=self.state.elapsed_rounds,
             reason="Scoured Bright Empire ooze keep (0309) and returned containment ledger.",
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
         )
         return {"xp": row["xp"], "gp": row["gp"], "dialogue": self.texts["bmb2.sinerian.ooze_bounty"]}
 
@@ -1454,7 +1455,7 @@ class BordersSlice2Session:
                 event_id="evt.bmb2.sigrun_taken_alive",
                 current_round=self.state.elapsed_rounds,
                 reason="Captured Sigrun the Boneless alive for Blackoak trial.",
-                factions=BLACKMARSH_FACTIONS,
+                factions=BLACKMARSH_ALL_FACTIONS,
             )
         else:
             self.state.encounters[enc_id] = "combat"
@@ -1493,7 +1494,7 @@ class BordersSlice2Session:
             event_id="evt.bmb2.sigrun_bounty.rangers",
             current_round=self.state.elapsed_rounds,
             reason="Broke Sigrun the Boneless's brigand march before it struck Blackoak.",
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
         )
         return {"xp": row["xp"], "gp": row["gp"], "dialogue": self.texts["bmb2.sinerian.sigrun_bounty"]}
 
@@ -1517,7 +1518,7 @@ class BordersSlice2Session:
             event_id="evt.bmb2.palisade_defense.rangers",
             current_round=self.state.elapsed_rounds,
             reason="Repelled Sigrun's assault at Blackoak Castle's outer palisade.",
-            factions=BLACKMARSH_FACTIONS,
+            factions=BLACKMARSH_ALL_FACTIONS,
         )
         return {
             "xp": row["xp"],
@@ -1601,7 +1602,7 @@ class BordersSlice2Session:
                     event_id=f"evt.bmb2.jorvik_evidence.{fid}",
                     current_round=self.state.elapsed_rounds,
                     reason="Countered Maracan's propaganda with verified K1 border facts before Grand Kingdom envoy.",
-                    factions=BLACKMARSH_FACTIONS,
+                    factions=BLACKMARSH_ALL_FACTIONS,
                 )
         return {
             "resolution": "evidence",
@@ -1633,7 +1634,7 @@ class BordersSlice2Session:
                     event_id=f"evt.bmb2.jorvik_accord.{fid}",
                     current_round=self.state.elapsed_rounds,
                     reason="Signed pragmatic cold-peace trade accord with Lord Maracan at Jorvik.",
-                    factions=BLACKMARSH_FACTIONS,
+                    factions=BLACKMARSH_ALL_FACTIONS,
                 )
         return {
             "resolution": "accord",
@@ -1669,7 +1670,7 @@ class BordersSlice2Session:
                     event_id=f"evt.bmb2.jorvik_confrontation.{fid}",
                     current_round=self.state.elapsed_rounds,
                     reason="Defeated Lord Maracan's armed retainers and exposed forged briefs.",
-                    factions=BLACKMARSH_FACTIONS,
+                    factions=BLACKMARSH_ALL_FACTIONS,
                 )
         return {
             "resolution": "confrontation",

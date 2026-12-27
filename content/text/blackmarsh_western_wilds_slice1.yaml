@@ -1,0 +1,256 @@
+schema_version: 1
+id: blackmarsh_western_wilds_slice1
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes Oldan Hold, the White Mountain boar slopes, the Pendar crags, the kobold grove, and the western lake courts in crisp present tense without dictating player emotions.
+  voice:
+    register: Grounded, atmospheric frontier low fantasy.
+    cadence: One concrete physical landmark followed by the active hazard or choice.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmww.mazardan
+  role: character
+  characterization: Lord Mazardan (Ftr6, L, Dwarf), Lord of Oldan Hold and High Captain of the Northern Company of Adventurers.
+  voice:
+    register: Frank, seasoned dwarven explorer-lord and trade factor.
+    cadence: Brisk tallies of coin, Viz, and proven deeds; warm toward worthy explorers.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmww.graptar
+  role: character
+  characterization: King Graptar the Stupendous, iron-helmed Hobgoblin Warlord of the Pendar Mountains wielding a +1 warhammer and surrounded by twelve suspicious guards.
+  voice:
+    register: Boastful, clipped martial tyrant.
+    cadence: Barked commands undercut by sharp paranoia toward usurpers.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmww.cruk
+  role: character
+  characterization: High Chief Cruk, territorial kobold leader guarding the forest grove where his tribe worships a lethal glowing Sword of Law.
+  voice:
+    register: Raspy, suspicious, reverent toward ancient power.
+    cadence: Short rhythmic warnings about trespass and the blade's deadly ward.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmww.nixie
+  role: character
+  characterization: Eldest of the Three Nixie Sisters competing over charmed mortal captives across three misty western-lake islands.
+  voice:
+    register: Cool, teasing, competitive aquatic fey.
+    cadence: Playful bargains aimed at denying her sisters their prized catches.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmww.lake_king
+  role: character
+  characterization: The Lake King, ancient antlered-kelp sovereign of eighty nixies seeking the safe return of his quarreling daughters.
+  voice:
+    register: Regal, weary, scrupulous aquatic fey ruler.
+    cadence: Measured promises bound strictly by fair exchange.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmww1.title
+  kind: label
+  text: Western Wilds — Pendar Rim & the Enchanted Lake
+  context: Slice 1 arc title.
+  source: docs/adventures/blackmarsh/western_wilds/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "216b6f9d7319fd0df5ce4e672475db0efc4b3e356b43e3c8583ff37e31de41bd"
+- id: bmww1.site.oldan_hold
+  kind: label
+  text: Oldan Hold & Northern Company Hall
+  context: Site title for hex 0217 hub.
+  source: Blackmarsh 0217 (RTF L158-163).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "0d38437e4843665cc651b50288e219d44d57756bd13fa58fc89a70ef730efe2d"
+- id: bmww1.site.boar_valley
+  kind: label
+  text: White Mountain Boar Valley
+  context: Site title for hex 0318.
+  source: Blackmarsh 0318 (RTF L168-169).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "fa75eeab9b597a4564b094f5935289e86f31dc81caad8e4622aa89059b6d13f7"
+- id: bmww1.site.pendar_crags
+  kind: label
+  text: King Graptar's Pendar Crags
+  context: Site title for hex 0211.
+  source: Blackmarsh 0211 (RTF L154-155).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "64289a201d86ec951dd6188ed7e17689686237d96c0fbdcafe4b69357b2713f6"
+- id: bmww1.site.kobold_grove
+  kind: label
+  text: Cruk's Grove & the Sword of Law
+  context: Site title for hex 0413.
+  source: Blackmarsh 0413 (RTF L186-187).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "7c346e489a437112c6c599946ab5fac8d06440eae57311a900e0a46b43a95ea3"
+- id: bmww1.site.nixie_islands
+  kind: label
+  text: The Three Sisters Islets
+  context: Site title for hex 0415.
+  source: Blackmarsh 0415 (RTF L188-189).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "8768e3684cf3fcefd9503507b3037f5cc2771002386d4a82f2d1228f1b5dbd5a"
+- id: bmww1.site.lake_king_court
+  kind: label
+  text: The Lake King's Reed Court
+  context: Site title for hex 0515.
+  source: Blackmarsh 0515 (RTF L190-191).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "5a7965102239a8c771893ed53e4a7129463a6a7a120d7bce834c27db08f98e74"
+- id: bmww1.loc.oldan_hold_0217
+  kind: narration
+  speaker: narrator
+  text: Stone-walled terraces of Oldan Hold cling beneath the snow-ribbed White Mountains, where Bolzak dwarves weigh raw Viz on brass scales beside wool-cloaked human, elven, and halfling traders. Timber banners of the Northern Company of Adventurers hang above Lord Mazardan's hall, where lanterns burn for the annual Explorers' Banquet.
+  context: Location description for 0217 Oldan Hold hub.
+  source: Blackmarsh 0217 & Rumor 16 (RTF L142, L158-163).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "7c9ece5d6dbaf7aa12fa2fc10d9e5af0c274448256f8a491344fedcad22cba2f"
+- id: bmww1.loc.boar_valley_0318
+  kind: narration
+  speaker: narrator
+  text: Torn pine roots and tusk-gouged birch trunks scar a steep valley fold below the White Mountain snowline. Even seasoned hunters from Oldan Hold skirt this hollow; deep hoof-tracks churn the frost-crusted loam where a bristling herd of giant tuskers grunts behind the fallen spruce.
+  context: Location description for 0318 Boar Hunting Valley.
+  source: Blackmarsh 0318 (RTF L168-169).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "b027aa39141653c15a0984d45eff4bb831f71338144a775932088b3c9cd7182a"
+- id: bmww1.loc.pendar_crags_0211
+  kind: narration
+  speaker: narrator
+  text: Jagged shale ledges in the Pendar Mountains bristle with staked timber palisades and acrid cook-smoke. Scores of goblin raiders drill along the lower scree while iron-armored hobgoblin guards ring a high stone shelf where King Graptar surveys the eastern trails toward Newcombe's farms.
+  context: Location description for 0211 King Graptar's Pendar Base.
+  source: Blackmarsh 0211 & Rumor 2 (RTF L128, L154-155).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "2fc747ce5fe12e4f70ef31d729f7143b3a6c99f3d22ab7d974c7fbbcfbf9766e"
+- id: bmww1.loc.kobold_grove_0413
+  kind: narration
+  speaker: narrator
+  text: Snare-lines and red-ochre totem skulls ring the dense forest north of the western lake. In a sunlit open glade at the timber's heart stands an untouched pale-glowing longsword wedged upright in mossy stone, ringed by kneeling kobold warriors and High Chief Cruk's six sub-chiefs.
+  context: Location description for 0413 Cruk's Kobold Grove & Sword of Law.
+  source: Blackmarsh 0413 & Rumor 1 (RTF L127, L186-187).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "2d63436950e3225815c90405874a64bfa7c02aa546920c8b2dacc72e14236ba6"
+- id: bmww1.loc.nixie_islands_0415
+  kind: narration
+  speaker: narrator
+  text: Three willow-choked islets rise from the ink-dark westernmost lake of the Black Marshes, linked by drifting silver fog. Soft singing drifts from reed pavilions on each shore, where rival nixie sisters trade barbed glances over glassy-eyed mortal captives rather than sharing any promised treasure.
+  context: Location description for 0415 Three Nixie Sisters Islands.
+  source: Blackmarsh 0415 & Rumor 11 (RTF L137, L188-189).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "06a5ba4e0acd090a3fec77a9151fb782aec89245939b54511ae95b8e0f10ca3b"
+- id: bmww1.loc.lake_king_court_0515
+  kind: narration
+  speaker: narrator
+  text: Tall cattails part around a sunken circle of pale flagstone and draped weeping willows. Dozens of freshwater nixies perch along the wet ledges while the antler-crowned Lake King holds court from a mossy stone dais, watching for envoys bold enough to fetch his quarreling daughters home.
+  context: Location description for 0515 Lake King's Reed Court.
+  source: Blackmarsh 0515 (RTF L190-191); SOURCE_REVIEW.md L73.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "04d8d7ab459711e6548f546901ec1162aa48021f7d9598aa87155daab3e857c4"
+- id: bmww1.dlg.mazardan_greet
+  kind: dialogue
+  speaker: actor.bmww.mazardan
+  delivery:
+    intention: brief
+    emotion: brisk
+    direction: Weighing a vial of spring-water Viz across an oak trestle table.
+  text: Forget the tavern brags—I pay two hundred gold crowns for genuine Viz, not a thousand, and Bolzak steel for those who earn their salt. Clear the boar hollows, break the goblin warlord on Pendar Rim, or bring honest news from the western lake, and you will sit at my banquet table.
+  context: Lord Mazardan briefing explorers at Oldan Hold (0217).
+  source: Blackmarsh 0217, Rumors 7 & 16 (RTF L133, L142, L158-163).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "e09d194b355b2d350112e0fe65052dd48e4d4136d671f9c0081f29bb16b15804"
+- id: bmww1.dlg.graptar_taunt
+  kind: dialogue
+  speaker: actor.bmww.graptar
+  delivery:
+    intention: threaten
+    emotion: pompous
+    direction: Resting a rune-etched steel warhammer over his armored shoulder.
+  text: Kneel before King Graptar the Stupendous! One hundred and fifty blades hold these crags, and twelve iron-clad guards keep usurpers off my back. The plump halflings of Newcombe will pay my tribute before snow falls—unless you came to leave your boots on the shale.
+  context: King Graptar addressing intruders in the Pendar Mountains (0211).
+  source: Blackmarsh 0211 (RTF L154-155).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "e62dc1f6eab84f8c13cb63dd62b55f96d504fb0992dc5049c5f71cbe8a010f2c"
+- id: bmww1.dlg.cruk_warning
+  kind: dialogue
+  speaker: actor.bmww.cruk
+  delivery:
+    intention: warn
+    emotion: guarded
+    direction: Hissing from the edge of the mossy clearing while pointing toward the glowing blade.
+  text: Step no closer to the Pale Blade, tall-folk. A hundred winters back our elders reached for its hilt and fell dead on the moss. No halfling in Strangeholms holds it—it belongs to the grove. Swear peace along our trail or taste six chiefs' steel.
+  context: High Chief Cruk guarding the Sword of Law grove (0413).
+  source: Blackmarsh 0413 & Rumor 1 (RTF L127, L186-187).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "dd627faef9638fddba384ed25c7ab403bd418cf74fb81305d03b94cf7539371e"
+- id: bmww1.dlg.nixie_bargain
+  kind: dialogue
+  speaker: actor.bmww.nixie
+  delivery:
+    intention: bargain
+    emotion: teasing
+    direction: Leaning over a reed-woven skiff with a cool smile.
+  text: Treasure for charming strangers? What a silly tavern tale! My sisters hoard handsome mortals like river pearls. Help me spoil their little contest—or bring our father's reed seal from across the water—and perhaps we will spare your companions a long stay beneath the lilies.
+  context: Eldest Nixie Sister refuting Rumor 11 and inviting intrigue (0415).
+  source: Blackmarsh 0415 & Rumor 11 (RTF L137, L188-189).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "77282e4d0f002bbfeac2452122273edd367f3da2de35a6c5f80f0cb016c3ba4b"
+- id: bmww1.dlg.lake_king_pact
+  kind: dialogue
+  speaker: actor.bmww.lake_king
+  delivery:
+    intention: commission
+    emotion: measured
+    direction: Resting his bronze-and-driftwood trident beside the mossy dais.
+  text: My three daughters turn the western islets into a petty stage over mortal captives. Fetch those quarreling sisters home to my court without spilling fey blood, and I will release every captive in our reeds along with spring-water Viz drawn from the deep vents.
+  context: Lake King offering his bargain at the Reed Court (0515).
+  source: Blackmarsh 0515 (RTF L190-191); SOURCE_REVIEW.md L73.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "6ae046fb5be44553dd40fe0b96824e440a8d829c306c03fb4d540315545ab3a6"
+- id: bmww1.ending.banquet_complete
+  kind: ending
+  speaker: narrator
+  text: Roasted mountain venison, dark Bolzak stout, and tall tales of Pendar Rim and the Enchanted Lake fill Oldan Hold's Company Hall. Lord Mazardan raises his iron tankard to induct your party as honored guests of the Northern Company and unrolls deep-wilds charts marking Daur Anthar's Viz-forge, Ruchill Burn Gorge, and the Black Dragon Fen.
+  context: Slice 1 completion at Lord Mazardan's Annual Explorers' Banquet (0217).
+  source: Blackmarsh 0217 & Rumor 16 (RTF L142, L158-163).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-western-wilds.md
+    digest: "875016088047152f7b5fd794ba8d1d0c38040be15347f50d38ed8efc1339f6a9"

@@ -1947,6 +1947,128 @@ class DemoSetupMixin(VisualFixturesMixin):
             footprint=1,
         )
 
+    def _place_western_wilds_creature_demo(
+        self,
+        *,
+        unit_id: str,
+        name: str,
+        kind: str,
+        block: Any,
+        footprint: int = 1,
+    ) -> None:
+        from srd.creatures_western_wilds import apply_western_wilds_block
+        self.show_deployment_zone = False
+        mage = self.units.get("mage-1")
+        if mage is None:
+            return
+        if footprint >= 2:
+            for sid in [
+                k for k, u in list(self.units.items())
+                if u.controller == "scenery"
+                and abs(u.position.x - mage.position.x) <= 6
+                and abs(u.position.y - mage.position.y) <= 6
+            ]:
+                self.units.pop(sid, None)
+        occupied = self._occupied()
+        max_x = max(1, self.grid.width - footprint + 1)
+        max_y = max(1, self.grid.height - footprint + 1)
+        candidates = sorted(
+            ((x, y) for x in range(max_x) for y in range(max_y)),
+            key=lambda p: abs(p[0] - mage.position.x) + abs(p[1] - mage.position.y),
+        )
+        for x, y in candidates:
+            cells = {(x + ox, y + oy) for ox in range(footprint) for oy in range(footprint)}
+            if all(self.grid.is_walkable(fx, fy, occupied) for fx, fy in cells):
+                unit = Unit(
+                    id=unit_id,
+                    name=name,
+                    kind=kind,  # type: ignore[arg-type]
+                    controller="ai",
+                    position=Vec3(x=x, y=y, z=0),
+                    facing="S",
+                )
+                self.units[unit.id] = apply_western_wilds_block(unit, block)
+                mage.facing = "S"
+                return
+        raise ValueError(f"No walkable {footprint}x{footprint} clearing for {name} demo")
+
+    def place_black_dragon_demo(self) -> None:
+        """Blackmarsh Western Wilds (0214) Black Dragon 2x2 battle-map & pose check (SRD 5.2 p. 261)."""
+        from srd.creatures_western_wilds import YOUNG_BLACK_DRAGON
+        self._place_western_wilds_creature_demo(
+            unit_id="black-dragon-1",
+            name="Black Dragon",
+            kind="black_dragon",
+            block=YOUNG_BLACK_DRAGON,
+            footprint=2,
+        )
+
+    def place_earth_elemental_demo(self) -> None:
+        """Blackmarsh Western Wilds (0105) Earth Elemental 2x2 battle-map & pose check (SRD 5.2 p. 279)."""
+        from srd.creatures_western_wilds import EARTH_ELEMENTAL
+        self._place_western_wilds_creature_demo(
+            unit_id="earth-elemental-1",
+            name="Earth Elemental",
+            kind="earth_elemental",
+            block=EARTH_ELEMENTAL,
+            footprint=2,
+        )
+
+    def place_hobgoblin_warlord_demo(self) -> None:
+        """Blackmarsh Western Wilds (0211) King Graptar battle-map & pose check (SRD 5.2 pp. 295-296)."""
+        from srd.creatures_western_wilds import KING_GRAPTAR
+        self._place_western_wilds_creature_demo(
+            unit_id="hobgoblin-warlord-1",
+            name="King Graptar",
+            kind="hobgoblin_warlord",
+            block=KING_GRAPTAR,
+            footprint=1,
+        )
+
+    def place_kobold_warrior_demo(self) -> None:
+        """Blackmarsh Western Wilds (0413) High Chief Cruk / Kobold Warrior demo (SRD 5.2 p. 299)."""
+        from srd.creatures_western_wilds import HIGH_CHIEF_CRUK
+        self._place_western_wilds_creature_demo(
+            unit_id="kobold-warrior-1",
+            name="High Chief Cruk",
+            kind="kobold_warrior",
+            block=HIGH_CHIEF_CRUK,
+            footprint=1,
+        )
+
+    def place_nixie_demo(self) -> None:
+        """Blackmarsh Western Wilds (0415) Nixie Sister battle-map & pose check."""
+        from srd.creatures_western_wilds import NIXIE_SISTER
+        self._place_western_wilds_creature_demo(
+            unit_id="nixie-1",
+            name="Nixie Sister",
+            kind="nixie",
+            block=NIXIE_SISTER,
+            footprint=1,
+        )
+
+    def place_lake_king_demo(self) -> None:
+        """Blackmarsh Western Wilds (0515) Lake King battle-map & pose check."""
+        from srd.creatures_western_wilds import LAKE_KING
+        self._place_western_wilds_creature_demo(
+            unit_id="lake-king-1",
+            name="The Lake King",
+            kind="lake_king",
+            block=LAKE_KING,
+            footprint=1,
+        )
+
+    def place_giant_boar_demo(self) -> None:
+        """Blackmarsh Western Wilds (0318) Giant Boar 2x2 battle-map & pose check (SRD 5.2 p. 346)."""
+        from srd.creatures_western_wilds import GIANT_BOAR
+        self._place_western_wilds_creature_demo(
+            unit_id="giant-boar-1",
+            name="Giant Boar",
+            kind="giant_boar",
+            block=GIANT_BOAR,
+            footprint=2,
+        )
+
     def place_ability_demo(self, ability_id: str) -> bool:
         """`?check=<ability_id>` → `<ability_id>_demo=1`."""
         known = {key: getattr(self, method) for key, method in ABILITY_DEMOS.items()}

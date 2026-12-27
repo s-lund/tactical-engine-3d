@@ -1578,6 +1578,28 @@ BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS: dict[str, AwayClockSpec] = {
 }
 
 
+BLACKMARSH_WESTERN_WILDS_CLOCKS: dict[str, AwayClockSpec] = {
+    "clock.bm.0211.newcombe_raid": AwayClockSpec(
+        clock_id="clock.bm.0211.newcombe_raid",
+        label="King Graptar's Pendar Raid on Newcombe",
+        source_anchor="0211 King Graptar (RTF L154–155): viewing Newcombe halflings as easy prey",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 4,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 2, ROUNDS_PER_DAY * 3),
+        stage_ids=("stage.0211.goblin_scouts_south", "stage.0211.newcombe_border_probed"),
+    ),
+    "clock.bm.0214.black_dragon_hunt": AwayClockSpec(
+        clock_id="clock.bm.0214.black_dragon_hunt",
+        label="Black Dragon Mother & Child Feeding Window",
+        source_anchor="0214 Black Dragons (RTF L156–157): consuming deer carcasses in fen meadow",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 3,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 2,),
+        stage_ids=("stage.0214.deer_carcasses_stripped",),
+    ),
+}
+
+
 BLACKMARSH_BASELINE_CLOCKS: dict[str, AwayClockSpec] = {
     **BLACKMARSH_BORDERS_CLOCKS,
     **BLACKMARSH_RAVEN_CLOCKS,
@@ -1585,10 +1607,15 @@ BLACKMARSH_BASELINE_CLOCKS: dict[str, AwayClockSpec] = {
     **BLACKMARSH_SMOKING_BAY_CLOCKS,
 }
 
-BLACKMARSH_ALL_CLOCKS: dict[str, AwayClockSpec] = {
+BLACKMARSH_CORE_CLOCKS: dict[str, AwayClockSpec] = {
     **BLACKMARSH_BASELINE_CLOCKS,
     **BLACKMARSH_OSTROBARD_CLOCKS,
     **BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS,
+}
+
+BLACKMARSH_ALL_CLOCKS: dict[str, AwayClockSpec] = {
+    **BLACKMARSH_CORE_CLOCKS,
+    **BLACKMARSH_WESTERN_WILDS_CLOCKS,
 }
 
 BLACKMARSH_BORDERS_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
@@ -1606,10 +1633,21 @@ BLACKMARSH_VASAN_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
     "force.bm.1406.egil_fleet": (150, "clock.bm.1406.sunrise_raid"),
 }
 
-BLACKMARSH_ALL_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
+BLACKMARSH_WESTERN_WILDS_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
+    "force.bm.0211.graptar_horde": (163, "clock.bm.0211.newcombe_raid"),
+    "force.bm.0413.cruk_kobolds": (197, None),
+    "force.bm.0515.lake_king_court": (81, None),
+}
+
+BLACKMARSH_BASELINE_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
     **BLACKMARSH_BORDERS_LARGE_FORCES,
     **BLACKMARSH_RAVEN_LARGE_FORCES,
     **BLACKMARSH_VASAN_LARGE_FORCES,
+}
+
+BLACKMARSH_ALL_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
+    **BLACKMARSH_BASELINE_LARGE_FORCES,
+    **BLACKMARSH_WESTERN_WILDS_LARGE_FORCES,
 }
 
 BLACKMARSH_ALL_LEGS: dict[str, TravelLegSpec] = {

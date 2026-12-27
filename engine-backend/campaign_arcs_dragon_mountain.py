@@ -33,6 +33,7 @@ from adventure.dragon_mountain_operations import (
 )
 from adventure.k1_factions import (
     BLACKMARSH_ALL_KNOWLEDGE,
+    BLACKMARSH_CORE_KNOWLEDGE,
     BLACKMARSH_FACTIONS,
     STANDING_PRICE_MULTIPLIERS,
     FactionLedgerState,
@@ -43,9 +44,9 @@ from adventure.k1_factions import (
     tier_for_reputation,
 )
 from adventure.k3_travel import (
-    BLACKMARSH_ALL_CLOCKS,
-    BLACKMARSH_ALL_LARGE_FORCES,
+    BLACKMARSH_BASELINE_LARGE_FORCES,
     BLACKMARSH_BORDERS_SIGNALS,
+    BLACKMARSH_CORE_CLOCKS,
     ROUNDS_PER_HOUR,
     AwayClockState,
     TravelLedgerState,
@@ -458,7 +459,7 @@ def _merged_dragon_mountain_ledgers(
     if not k1.standings:
         k1 = initialize_faction_ledger(
             BLACKMARSH_FACTIONS,
-            BLACKMARSH_ALL_KNOWLEDGE,
+            BLACKMARSH_CORE_KNOWLEDGE,
             initially_known_factions={
                 "faction.bm.rangers",
                 "faction.bm.greywood_court",
@@ -467,7 +468,7 @@ def _merged_dragon_mountain_ledgers(
             },
         )
     else:
-        for kid in BLACKMARSH_ALL_KNOWLEDGE:
+        for kid in BLACKMARSH_CORE_KNOWLEDGE:
             if kid not in k1.knowledge:
                 k1.knowledge[kid] = KnowledgeEntry(knowledge_id=kid, status="unheard")
 
@@ -487,14 +488,14 @@ def _merged_dragon_mountain_ledgers(
     k3 = resources.k3_travel.model_copy(deep=True)
     if not k3.clocks:
         k3 = initialize_travel_ledger(
-            clocks=BLACKMARSH_ALL_CLOCKS,
+            clocks=BLACKMARSH_CORE_CLOCKS,
             signals=BLACKMARSH_BORDERS_SIGNALS,
-            large_forces=BLACKMARSH_ALL_LARGE_FORCES,
+            large_forces=BLACKMARSH_BASELINE_LARGE_FORCES,
             initial_rations_days=max(6, resources.k3_travel.supplies.rations_days),
             initial_water_days=max(6, resources.k3_travel.supplies.water_days),
         )
     else:
-        for cid, cspec in BLACKMARSH_ALL_CLOCKS.items():
+        for cid, cspec in BLACKMARSH_CORE_CLOCKS.items():
             if cid not in k3.clocks:
                 k3.clocks[cid] = AwayClockState(
                     clock_id=cid,

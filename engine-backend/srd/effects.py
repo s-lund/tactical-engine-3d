@@ -159,6 +159,16 @@ _BUFF_ROWS: dict[str, tuple[str, str, str]] = {
         "Resistance to chosen elemental damage type",
         "protection_from_energy",
     ),
+    "ww_acid_res": (
+        "acid_ward",
+        "Bolzak Acid-Ward / Viz Acid Mantle: Resistance to Acid damage",
+        "protection_from_energy",
+    ),
+    "ww_viz_alloy_edge": (
+        "viz_alloy_edge",
+        "Gamli-Style Viz-Alloy Edge: +1 to weapon attack and damage rolls",
+        "magic_weapon",
+    ),
     "underwater": (
         "water_breathing",
         "Underwater (SRD 5.2 p. 16): Fire Resistance; non-Piercing melee without Swim Speed and ranged weapons have Disadvantage",

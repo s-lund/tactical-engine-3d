@@ -28,6 +28,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from adventure.k1_factions import (
     BLACKMARSH_ALL_KNOWLEDGE,
+    BLACKMARSH_CORE_KNOWLEDGE,
     BLACKMARSH_FACTIONS,
     RAVEN_WITNESS_REPORTS,
     FactionStanding,
@@ -37,7 +38,7 @@ from adventure.k1_factions import (
     tier_for_reputation,
 )
 from adventure.k3_travel import (
-    BLACKMARSH_ALL_LARGE_FORCES,
+    BLACKMARSH_BASELINE_LARGE_FORCES,
     BLACKMARSH_BORDERS_CLOCKS,
     BLACKMARSH_BORDERS_SIGNALS,
     BLACKMARSH_OSTROBARD_CLOCKS,
@@ -356,7 +357,7 @@ def _ensure_ledgers(resources: ArcSharedResources) -> tuple[Any, Any]:
     if not k1.standings:
         k1 = initialize_faction_ledger(
             BLACKMARSH_FACTIONS,
-            BLACKMARSH_ALL_KNOWLEDGE,
+            BLACKMARSH_CORE_KNOWLEDGE,
             initially_known_factions={
                 "faction.bm.rangers",
                 "faction.bm.greywood_court",
@@ -374,7 +375,7 @@ def _ensure_ledgers(resources: ArcSharedResources) -> tuple[Any, Any]:
                     tier=tier_for_reputation(rep),
                     known_to_party=(fid == "faction.bm.ostrobards"),
                 )
-        for kid in BLACKMARSH_ALL_KNOWLEDGE:
+        for kid in BLACKMARSH_CORE_KNOWLEDGE:
             if kid not in k1.knowledge:
                 k1.knowledge[kid] = KnowledgeEntry(knowledge_id=kid, status="unheard")
 
@@ -390,7 +391,7 @@ def _ensure_ledgers(resources: ArcSharedResources) -> tuple[Any, Any]:
         seeded = initialize_travel_ledger(
             clocks=all_clocks,
             signals=BLACKMARSH_BORDERS_SIGNALS,
-            large_forces=BLACKMARSH_ALL_LARGE_FORCES,
+            large_forces=BLACKMARSH_BASELINE_LARGE_FORCES,
             initial_rations_days=6,
             initial_water_days=6,
         )

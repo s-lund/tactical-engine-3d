@@ -210,6 +210,7 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     from campaign_arcs_dragon_mountain import DRAGON_MOUNTAIN_MAP_URL, DRAGON_MOUNTAIN_SLICE2_MAP_URL
     from campaign_arcs_ostrobard import OSTROBARD_MAP_URL, OSTROBARD_SLICE2_MAP_URL
     from campaign_arcs_smoking_bay import SMOKING_BAY_MAP_URL, SMOKING_BAY_SLICE2_MAP_URL
+    from campaign_arcs_western_wilds import WESTERN_WILDS_MAP_URL, WESTERN_WILDS_SLICE2_MAP_URL
 
     b1_fix, b1_cat = load_slice1_fixture()
     b2_fix, b2_cat = load_slice2_fixture()
@@ -249,6 +250,11 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     dm2_raw = read_yaml(FIXTURES / 'development/blackmarsh_dragon_mountain_slice2.yaml')
     dm1_cat = load_catalog(dm1_raw['text_catalog'], approved=True)
     dm2_cat = load_catalog(dm2_raw['text_catalog'], approved=True)
+
+    ww1_raw = read_yaml(FIXTURES / 'development/blackmarsh_western_wilds_slice1.yaml')
+    ww2_raw = read_yaml(FIXTURES / 'development/blackmarsh_western_wilds_slice2.yaml')
+    ww1_cat = load_catalog(ww1_raw['text_catalog'], approved=True)
+    ww2_cat = load_catalog(ww2_raw['text_catalog'], approved=True)
 
     return (
         {
@@ -419,5 +425,31 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
             'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
             'text_catalog': dm2_cat.id,
             'map_url': DRAGON_MOUNTAIN_SLICE2_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_western_wilds_slice1',
+            'arc': 'western_wilds',
+            'slice': 'slice1',
+            'version': int(ww1_raw.get('package_version', 1)),
+            'title': 'Western Wilds — Slice 1 (0217 / 0318 / 0211 / 0413 / 0415 / 0515)',
+            'subtitle': "Oldan Hold & Lord Mazardan, Boar Valley, King Graptar's Crags, Cruk's Sword of Law & Nixie Courts",
+            'level_band': [int(ww1_raw.get('entry_level', 6)), int(ww1_raw.get('target_exit_level', 8))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': ww1_cat.id,
+            'map_url': WESTERN_WILDS_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_western_wilds_slice2',
+            'arc': 'western_wilds',
+            'slice': 'slice2',
+            'version': int(ww2_raw.get('package_version', 1)),
+            'title': 'Western Wilds — Slice 2 (0105 / 0616 / 0214)',
+            'subtitle': "Daur Anthar Viz-Forge & Earth Elemental, 50-ft Ruchill Burn Gorge & Black Dragon Mother and Child",
+            'level_band': [int(ww2_raw.get('entry_level', 8)), int(ww2_raw.get('target_exit_level', 11))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': ww2_cat.id,
+            'map_url': WESTERN_WILDS_SLICE2_MAP_URL,
         },
     )

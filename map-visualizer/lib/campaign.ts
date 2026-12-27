@@ -58,6 +58,7 @@ export type {
   RegionalArcIntent,
   SmokingBayArcView,
   VasanArcView,
+  WesternWildsArcView,
 } from "./generated-api";
 
 // --- Derived Regional Arc Compatibility Types ---

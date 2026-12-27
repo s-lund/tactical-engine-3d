@@ -1,0 +1,39 @@
+schema_version: 1
+id: blackmarsh_western_wilds_slice1
+package_version: 1
+campaign: blackmarsh
+entry_level: 6
+target_exit_level: 8
+title:
+  text_id: bmww1.title
+text_catalog: blackmarsh_western_wilds_slice1
+entry: loc.bmww.oldan_hold_0217
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.0217 (RTF L158-163; Rumors 7 & 16)
+  - blackmarsh.hex.0318 (RTF L168-169)
+  - blackmarsh.hex.0211 (RTF L154-155; Rumor 2)
+  - blackmarsh.hex.0413 (RTF L186-187; Rumor 1)
+  - blackmarsh.hex.0415 (RTF L188-189; Rumor 11)
+  - blackmarsh.hex.0515 (RTF L190-191; SOURCE_REVIEW.md L73 -> 0415)
+strict_locks:
+  rumor_01_false: true
+  rumor_02_true: true
+  rumor_11_false: true
+  rumor_16_true: true
+  lake_king_daughters_hex: "0415"
+  canonical_oldan_hold_spelling: "Oldan Hold"
+  zero_srd_downscaling: true
+sites:
+  - id: site.bmww.oldan_hold_0217
+    name: {text_id: bmww1.site.oldan_hold}
+  - id: site.bmww.boar_valley_0318
+    name: {text_id: bmww1.site.boar_valley}
+  - id: site.bmww.pendar_crags_0211
+    name: {text_id: bmww1.site.pendar_crags}
+  - id: site.bmww.kobold_grove_0413
+    name: {text_id: bmww1.site.kobold_grove}
+  - id: site.bmww.nixie_islands_0415
+    name: {text_id: bmww1.site.nixie_islands}
+  - id: site.bmww.lake_king_court_0515
+    name: {text_id: bmww1.site.lake_king_court}

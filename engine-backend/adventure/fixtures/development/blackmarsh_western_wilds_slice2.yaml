@@ -1,0 +1,26 @@
+schema_version: 1
+id: blackmarsh_western_wilds_slice2
+package_version: 1
+campaign: blackmarsh
+entry_level: 8
+target_exit_level: 11
+title:
+  text_id: bmww2.title
+text_catalog: blackmarsh_western_wilds_slice2
+entry: loc.bmww.daur_anthar_0105
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.0105 (RTF L150-151)
+  - blackmarsh.hex.0616 (RTF L202-203; Rumor 19)
+  - blackmarsh.hex.0214 (RTF L156-157)
+strict_locks:
+  rumor_19_true: true
+  zero_srd_downscaling: true
+  bounded_dragon_encounters: true
+sites:
+  - id: site.bmww.daur_anthar_0105
+    name: {text_id: bmww2.site.daur_anthar}
+  - id: site.bmww.ruchill_burn_0616
+    name: {text_id: bmww2.site.ruchill_burn}
+  - id: site.bmww.black_dragon_fen_0214
+    name: {text_id: bmww2.site.black_dragon_fen}

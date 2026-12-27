@@ -38,7 +38,7 @@ PosInt = Annotated[int, Field(strict=True, gt=0)]
 StrictStr = Annotated[str, Field(strict=True)]
 StrictBool = Annotated[bool, Field(strict=True)]
 
-ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain"]
+ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds"]
 ArcCombatMode = Literal["combat", "holmgang"]
 ArcEntryTransition = Literal[
     "fresh",
@@ -439,6 +439,15 @@ class ArcDragonMountainPrepConfig(_StrictContractModel):
     bound_guardian_pair: tuple[StrictStr, StrictStr] | None = None
 
 
+class ArcWesternWildsPrepConfig(_StrictContractModel):
+    """Typed Western Wilds & Oldan Hold (L6–11) tactical preparation configuration."""
+
+    acid_resistance_active: StrictBool = False
+    thunder_bomb_active: StrictBool = False
+    viz_alloy_edge_active: StrictBool = False
+    in_lair: StrictBool = False
+
+
 class ArcCombatSetup(_StrictContractModel):
     """Declarative staged tactical arena specification produced by an arc adapter."""
 
@@ -458,6 +467,7 @@ class ArcCombatSetup(_StrictContractModel):
     underwater: ArcUnderwaterConfig | None = None
     ostrobard_prep: ArcOstrobardPrepConfig | None = None
     dragon_mountain_prep: ArcDragonMountainPrepConfig | None = None
+    western_wilds_prep: ArcWesternWildsPrepConfig | None = None
     ragnar_sober: StrictBool | None = None
     extra_logs: list[tuple[StrictStr, StrictStr, StrictStr]] = Field(default_factory=list)
 

@@ -139,6 +139,12 @@ def should_fall_from_flight(unit: Any) -> tuple[bool, str]:
     return False, "airborne"
 
 
+def resolve_falling_damage(drop_feet: int, dice: Dice) -> int:
+    """SRD 5.2 Rules Glossary -> Falling (p. 182): 1d6 Bludgeoning per 10 ft fallen (max 20d6)."""
+    fall_dice = min(FALL_DICE_CAP, max(0, int(drop_feet)) // 10)
+    return dice.roll(fall_dice, 6) if fall_dice > 0 else 0
+
+
 def resolve_aerial_grounding(
     unit: Any,
     dice: Dice,

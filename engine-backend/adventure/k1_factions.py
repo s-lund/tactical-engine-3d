@@ -622,6 +622,30 @@ BLACKMARSH_FACTIONS: dict[str, FactionDefinition] = {
     )
 }
 
+# Western Wilds & Oldan Hold faction (L6–11; lazily seeded when entering western_wilds
+# so baseline 12-faction SQLite saves remain byte-compatible).
+BLACKMARSH_WESTERN_WILDS_FACTIONS: dict[str, FactionDefinition] = {
+    f.id: f
+    for f in (
+        FactionDefinition(
+            id="faction.bm.northern_company",
+            name="Northern Company of Adventurers (Oldan Hold)",
+            source_anchor="0217 Oldan Hold (RTF L158–163); Rumor 7 (L133); Rumor 16 (L142)",
+            headquarters_hex="0217",
+            leader_name="Lord Mazardan",
+            initial_reputation=5,
+            allied_factions=("faction.bm.rangers", "faction.bm.viz_club"),
+            opposed_factions=(),
+            distinct_from=("faction.bm.viz_club", "faction.bm.greywood_court"),
+        ),
+    )
+}
+
+BLACKMARSH_ALL_FACTIONS: dict[str, FactionDefinition] = {
+    **BLACKMARSH_FACTIONS,
+    **BLACKMARSH_WESTERN_WILDS_FACTIONS,
+}
+
 BLACKMARSH_BORDERS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     k.id: k
     for k in (
@@ -976,6 +1000,97 @@ BLACKMARSH_DRAGON_MOUNTAIN_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     )
 }
 
+# Western Wilds & Oldan Hold (L6–11; docs/adventures/blackmarsh/western_wilds/PLAN.md).
+BLACKMARSH_WESTERN_WILDS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
+    k.id: k
+    for k in (
+        KnowledgeDeclaration(
+            id="rumor.bm.01",
+            source_anchor="Blackmarsh Rumor 1 (RTF L127, F); 0413 Cruk's Grove (L186–187)",
+            canonical_truth="false",
+            summary="False rumor claiming Strangeholms halflings uncovered a powerful sword of law.",
+            related_factions=("faction.bm.northern_company", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="rumor.bm.02",
+            source_anchor="Blackmarsh Rumor 2 (RTF L128, T); 0211 King Graptar (L154–155)",
+            canonical_truth="true",
+            summary="Goblins roam the Pendar Mountains under King Graptar the Stupendous.",
+            related_factions=("faction.bm.northern_company", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="rumor.bm.11",
+            source_anchor="Blackmarsh Rumor 11 (RTF L137, F); 0415 Three Sisters (L188–189)",
+            canonical_truth="false",
+            summary="False rumor claiming three beautiful maidens on the westernmost lake bestow treasure on those who please them.",
+            related_factions=("faction.bm.northern_company", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="rumor.bm.16",
+            source_anchor="Blackmarsh Rumor 16 (RTF L142, T); 0217 Oldan Hold (L158–163)",
+            canonical_truth="true",
+            summary="Lord Mazardan hosts a lavish annual Explorers' Banquet at Oldan Hold for proven adventurers.",
+            related_factions=("faction.bm.northern_company", "faction.bm.viz_club"),
+        ),
+        KnowledgeDeclaration(
+            id="rumor.bm.19",
+            source_anchor="Blackmarsh Rumor 19 (RTF L145, T); 0616 Ruchill Burn (L202–203)",
+            canonical_truth="true",
+            summary="Bright Empire magic-users built conclaves south of the Black Marshes; dangerous ruins remain untouched.",
+            related_factions=("faction.bm.northern_company", "faction.bm.viz_club"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmww.0217_mazardan_viz_rate",
+            source_anchor="0217 Oldan Hold (RTF L158–163); Rumor 7 (L133, partially False)",
+            canonical_truth="true",
+            summary="Lord Mazardan pays 200 gp per Viz at Oldan Hold (not the rumored 1,000 gp) and commissions Bolzak Viz-alloy craft.",
+            related_factions=("faction.bm.northern_company", "faction.bm.viz_club"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmww.0211_graptar_base",
+            source_anchor="0211 King Graptar (RTF L154–155)",
+            canonical_truth="true",
+            summary="King Graptar moved 150 goblins and twelve hobgoblin guards into the Pendar Mountains to raid Newcombe halflings.",
+            related_factions=("faction.bm.northern_company", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmww.0413_sword_of_law",
+            source_anchor="0413 Cruk's Kobolds (RTF L186–187)",
+            canonical_truth="true",
+            summary="High Chief Cruk's 190 kobolds worship an untouched glowing Sword of Law in the central forest grove north of the lake.",
+            related_factions=("faction.bm.northern_company", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmww.0415_nixie_rivalry",
+            source_anchor="0415 Three Sisters (RTF L188–189); 0515 Lake King (L190–191); SOURCE_REVIEW.md L73",
+            canonical_truth="true",
+            summary="Three rival nixie sisters on the Three Sisters islets are the Lake King's quarreling daughters competing over charmed captives.",
+            related_factions=("faction.bm.northern_company",),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmww.0105_viz_metal_vein",
+            source_anchor="0105 Daur Anthar (RTF L150–151)",
+            canonical_truth="true",
+            summary="Gamli Norreshield's abandoned forge at Daur Anthar holds a Viz-rich metal vein guarded by an ancient Earth Elemental vulnerable to Thunder.",
+            related_factions=("faction.bm.northern_company", "faction.bm.viz_club"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmww.0616_ruchill_bridges",
+            source_anchor="0616 Ruchill Burn Conclave (RTF L202–203)",
+            canonical_truth="true",
+            summary="Fifty-foot limestone cliffs along Ruchill Burn hide tiered Bright Empire Viz vaults linked by treacherous gorge bridges.",
+            related_factions=("faction.bm.northern_company", "faction.bm.viz_club"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmww.0214_black_dragons",
+            source_anchor="0214 Black Dragon Mother & Child (RTF L156–157)",
+            canonical_truth="true",
+            summary="An old black dragon mother and her young child feed on a slaughtered deer herd in an acid-scarred western meadow fen.",
+            related_factions=("faction.bm.northern_company", "faction.bm.rangers"),
+        ),
+    )
+}
+
 BLACKMARSH_BASELINE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     **BLACKMARSH_BORDERS_KNOWLEDGE,
     **BLACKMARSH_LEGACY_KNOWLEDGE,
@@ -984,10 +1099,15 @@ BLACKMARSH_BASELINE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     **BLACKMARSH_SMOKING_BAY_KNOWLEDGE,
 }
 
-BLACKMARSH_ALL_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
+BLACKMARSH_CORE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     **BLACKMARSH_BASELINE_KNOWLEDGE,
     **BLACKMARSH_OSTROBARD_KNOWLEDGE,
     **BLACKMARSH_DRAGON_MOUNTAIN_KNOWLEDGE,
+}
+
+BLACKMARSH_ALL_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
+    **BLACKMARSH_CORE_KNOWLEDGE,
+    **BLACKMARSH_WESTERN_WILDS_KNOWLEDGE,
 }
 
 VASAN_WITNESS_REPORTS: dict[str, WitnessReportSpec] = {

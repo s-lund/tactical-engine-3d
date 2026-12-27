@@ -479,6 +479,11 @@ def block_for_any(unit: Any) -> StatBlock | None:
     dragon_mountain = DRAGON_MOUNTAIN_BY_ID.get(key)
     if dragon_mountain is not None:
         return dragon_mountain
+    from srd.creatures_western_wilds import WESTERN_WILDS_BY_ID
+
+    western_wilds = WESTERN_WILDS_BY_ID.get(key)
+    if western_wilds is not None:
+        return western_wilds
     from srd.monsters_v6 import block_for as v6_block_for
 
     return v6_block_for(unit)

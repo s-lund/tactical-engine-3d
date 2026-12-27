@@ -113,6 +113,10 @@ def compute_move_layers(
     from game_spells_l4_l6.control_water import parted_water_cells
 
     difficult: set[tuple[int, int]] = set(session.difficult_terrain) - parted_water_cells(session)
+    # SRD 5.2 Earth Elemental Earth Glide (p. 279): moves through unworked earth/stone freely.
+    ww_traits = (getattr(unit, "spell_modifiers", None) or {}).get("western_wilds_traits")
+    if isinstance(ww_traits, dict) and ww_traits.get("earth_glide"):
+        difficult = set()
     from game_botanical_scene_elapsed import local_source_areas
 
     for _, area in local_source_areas(session):
