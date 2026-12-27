@@ -32,7 +32,22 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmo.ethanfeld_1506", "Arc_bmo:1506:brief"], ["loc.bmo.ethanfeld_1506", "Arc_bmo:1506:volley"], ["loc.bmo.ethanfeld_1506", "Arc_bmo:buy:dragonbane_signal_flares"], ["loc.bmo.ethanfeld_1506", "Arc_bmo:buy:feather_fall_token"], ["loc.bmo.ethanfeld_1506", "Arc_bmo:prep:feather"], ["loc.bmo.ethanfeld_1506", "HOME"],
 		["loc.bmo.roc_kill_1706", "Arc_bmo:1706:recon"], ["loc.bmo.roc_kill_1706", "Arc_bmo:1706:flare"], ["loc.bmo.roc_kill_1706", "+Arc_bmo:1706:fight_isolated", "Arc_bmo:1706:stealth"],
 		["loc.bmo.muncaester_1305", "Arc_bmo:1305:debrief"], ["loc.bmo.muncaester_1305", "Arc_bmo:rest:short"]],
-	"ostrobard unprepared" = [["loc.bmo.roc_kill_1706", "+Arc_bmo:1706:fight_unprepared"]]}
+	"ostrobard unprepared" = [["loc.bmo.roc_kill_1706", "+Arc_bmo:1706:fight_unprepared"]],
+	raven = [["loc.bmr.wessex_keep", "Arc_rv:s1_offer"], ["loc.bmr.wessex_keep", "Arc_rv:s1_accept"],
+		["loc.bmr.wessex_keep", "Arc_rv:shop:oil_bundle_10"], ["loc.bmr.wessex_keep", "Arc_rv:shop:alchemists_fire"], ["loc.bmr.wessex_keep", "Arc_rv:shop:torch_bundle_10"], ["loc.bmr.wessex_keep", "Arc_rv:shop:potion_of_healing"],
+		["loc.bmr.rinisar_ridge", "Arc_rv:obs_1905"], ["loc.bmr.rinisar_camp", "Arc_rv:sabotage_split"], ["loc.bmr.rinisar_camp", "+Arc_rv:combat_1905", "+Arc_rv:sabotage_rout"],
+		["loc.bmr.rinisar_camp", "Arc_rv:doc_rinisar"], ["loc.bmr.rinisar_camp", "Arc_rv:cache:cache.bmr.rinisar_quarter_chest"],
+		["loc.bmr.hydra_approach", "Arc_rv:obs_1701"], ["loc.bmr.hydra_cave", "Arc_rv:retreat_hydra"], ["loc.bmr.hydra_cave", "+Arc_rv:combat_hydra", "+Arc_rv:seal_hydra"],
+		["loc.bmr.hydra_cave", "Arc_rv:cache:cache.bmr.hydra_bank_salvage"], ["loc.bmr.wessex_keep", "Arc_rv:deliver_rinisar"], ["loc.bmr.wessex_keep", "Arc_rv:s1_settle_full", "Arc_rv:s1_settle_partial"],
+		["loc.bmr.wessex_keep", "HOME"], ["loc.bmr.wessex_keep", "NEXT"],
+		["loc.bmr.wessex_keep", "Arc_rv:s2_offer"], ["loc.bmr.wessex_keep", "Arc_rv:s2_accept"],
+		["loc.bmr.bateater_hollow", "+Arc_rv:combat_1911", "+Arc_rv:parley_1911"],
+		["loc.bmr.tribute_hall", "+Arc_rv:steal_ledger"], ["loc.bmr.tribute_hall", "+Arc_rv:combat_2109", "Arc_rv:blackmail_kinkaris"], ["loc.bmr.tribute_hall", "Arc_rv:claim_ledger"], ["loc.bmr.tribute_hall", "Arc_rv:cache:cache.bmr.tribute_strongbox"],
+		["loc.bmr.bloodcrusher_ledge", "+Arc_rv:combat_2207", "Arc_rv:ally_suduk"], ["loc.bmr.taldane_ridge", "Arc_rv:obs_2306"], ["loc.bmr.taldane_ridge", "HOME"],
+		["loc.bmr.raven_ravines", "+Arc_rv:split_council"],
+		["loc.bmr.raven_stockade", "+Arc_rv:revolt:smuggle_iron"], ["loc.bmr.raven_stockade", "+Arc_rv:revolt:cut_overseer_chains"], ["loc.bmr.raven_stockade", "+Arc_rv:revolt:rig_watch_bell"],
+		["loc.bmr.elana_sanctum", "+Arc_rv:combat_1807", "Arc_rv:truce_1807"], ["loc.bmr.elana_sanctum", "Arc_rv:doc_scytheback"], ["loc.bmr.elana_sanctum", "Arc_rv:cache:cache.bmr.elana_armory_coffer"],
+		["loc.bmr.wessex_keep", "Arc_rv:deliver_scytheback"], ["loc.bmr.wessex_keep", "Arc_rv:s2_settle_full", "Arc_rv:s2_settle_partial"], ["loc.bmr.wessex_keep", "Arc_rv:short_rest"]]}
 ## Ways of a region: two places, and the journey between them; without one it is a few steps.
 const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.0913_to_0912"], ["loc.bm.harbor", "loc.bmb1.inuacus_gate", "leg.bm.0913_to_1113"], ["loc.bm.harbor", "loc.bmb1.blackoak_gate", "leg.bm.0913_to_0407"], ["loc.bmb1.blackoak_gate", "loc.bmb1.caravan_ridge", "leg.bm.0407_to_0702"],
 	["loc.bmb1.fishing_dock", "loc.bmb1.signal_tower"], ["loc.bmb1.inuacus_gate", "loc.bmb1.inuacus_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_stores"], ["loc.bmb1.caravan_ridge", "loc.bmb1.caravan_wagons"], ["loc.bmb1.caravan_wagons", "loc.bmb1.caravan_hollow"],
@@ -40,17 +55,21 @@ const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.
 	["loc.bmb2.keep_portico", "loc.bmb2.keep_alembic_wing"], ["loc.bmb2.keep_alembic_wing", "loc.bmb2.keep_great_hall"], ["loc.bmb2.march_ridge", "loc.bmb2.march_baggage"], ["loc.bmb2.march_baggage", "loc.bmb2.march_command"], ["loc.bmb2.jorvik_gate", "loc.bmb2.jorvik_market"], ["loc.bmb2.jorvik_market", "loc.bmb2.jorvik_manor"]],
 	legacy = [["loc.bm.temple", "loc.bmu.gate"], ["loc.bm.temple", "loc.bm.inn"], ["loc.bmu.gate", "loc.bm.inn"], ["loc.bmu.gate", "loc.bml.bluff_overlook"], ["loc.bml.bluff_overlook", "loc.bml.gatehouse"], ["loc.bml.gatehouse", "loc.bml.scriptorium"], ["loc.bml.gatehouse", "loc.bml.barracks"], ["loc.bml.barracks", "loc.bml.sanctum"], ["loc.bm.temple", "loc.bml.coven_landing"], ["loc.bml.coven_landing", "loc.bml.coven_shrine"]],
 	ostrobard = [["loc.bmo.muncaester_1305", "loc.bmo.wedmor_1002"], ["loc.bmo.muncaester_1305", "loc.bmo.centaur_range_1103"], ["loc.bmo.muncaester_1305", "loc.bmo.egberts_farm_1503"], ["loc.bmo.wedmor_1002", "loc.bmo.centaur_range_1103"], ["loc.bmo.centaur_range_1103", "loc.bmo.egberts_farm_1503"],
-		["loc.bmo.muncaester_1305", "loc.bmo.camden_1302"], ["loc.bmo.wedmor_1002", "loc.bmo.camden_1302"], ["loc.bmo.egberts_farm_1503", "loc.bmo.camden_1302"], ["loc.bmo.muncaester_1305", "loc.bmo.ethanfeld_1506"], ["loc.bmo.egberts_farm_1503", "loc.bmo.ethanfeld_1506"], ["loc.bmo.camden_1302", "loc.bmo.ethanfeld_1506"], ["loc.bmo.ethanfeld_1506", "loc.bmo.roc_kill_1706"]]}
+		["loc.bmo.muncaester_1305", "loc.bmo.camden_1302"], ["loc.bmo.wedmor_1002", "loc.bmo.camden_1302"], ["loc.bmo.egberts_farm_1503", "loc.bmo.camden_1302"], ["loc.bmo.muncaester_1305", "loc.bmo.ethanfeld_1506"], ["loc.bmo.egberts_farm_1503", "loc.bmo.ethanfeld_1506"], ["loc.bmo.camden_1302", "loc.bmo.ethanfeld_1506"], ["loc.bmo.ethanfeld_1506", "loc.bmo.roc_kill_1706"]],
+	raven = [["loc.bm.harbor", "loc.bmr.wessex_keep"], ["loc.bmr.wessex_keep", "loc.bmr.rinisar_ridge"], ["loc.bmr.rinisar_ridge", "loc.bmr.rinisar_camp"], ["loc.bmr.wessex_keep", "loc.bmr.hydra_approach"], ["loc.bmr.rinisar_ridge", "loc.bmr.hydra_approach"], ["loc.bmr.hydra_approach", "loc.bmr.hydra_cave"],
+		["loc.bmr.wessex_keep", "loc.bmr.bateater_hollow"], ["loc.bmr.bateater_hollow", "loc.bmr.tribute_gate"], ["loc.bmr.tribute_gate", "loc.bmr.tribute_hall"], ["loc.bmr.tribute_gate", "loc.bmr.bloodcrusher_ledge"], ["loc.bmr.bloodcrusher_ledge", "loc.bmr.taldane_ridge"],
+		["loc.bmr.tribute_gate", "loc.bmr.raven_ravines"], ["loc.bmr.raven_ravines", "loc.bmr.raven_stockade"], ["loc.bmr.raven_ravines", "loc.bmr.elana_sanctum"]]}
 ## What the button of a way is called, before the place it leads to.
-const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:"}
-const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long"}
+const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:"}
+const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest"}
 ## Action that opens part 2 where there is no NextPart button.
 const UNLOCK := {ostrobard = "bmo:unlock_slice2"}
 ## Every fight of a region.
 const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.troll_prowlers", "bmb1.troll_carrion_pair", "bmb2.ochre_jellies", "bmb2.black_pudding", "bm.0107.vanguard", "bm.0107.supply_train", "bm.0107.sigrun_command", "bmb2.maracan_court"],
 	legacy = ["bml.gatehouse", "bml.scriptorium", "bml.barracks", "bml.darkheart"], "legacy coven" = ["bml.coven_shrine"], "legacy report" = [],
-	ostrobard = ["bmo.1103_centaurs", "bmo.1503_hippogriffs", "bmo.1302_camden_mines", "bmo.1706_roc_isolated"], "ostrobard unprepared" = ["bmo.1706_roc_unprepared"]}
-const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"]}      ## how the fights of a first part begin
+	ostrobard = ["bmo.1103_centaurs", "bmo.1503_hippogriffs", "bmo.1302_camden_mines", "bmo.1706_roc_isolated"], "ostrobard unprepared" = ["bmo.1706_roc_unprepared"],
+	raven = ["bmr.rinisar_camp", "bmr.hydra_cave", "bmr.bateaters", "bmr.tribute_place", "bmr.bloodcrushers", "bmr.elana_sanctum"]}
+const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"]}      ## how the fights of a first part begin
 ## A choice that begins a fight; the names differ from region to region.
 static var _fights := RegEx.create_from_string(":(combat|fight|holmgang)|combat_")
 const TRIES := 2      ## how often a fight is tried before the party settles it in another way, if there is one
@@ -77,6 +96,7 @@ func _place(s: Dictionary) -> String:
 	return r.location_id if r else super(s)
 
 func next(s: Dictionary) -> void:
+	_loads = false
 	var c: Dictionary = s.campaign
 	if p.game.args.has("record"):
 		var f := FileAccess.open(p.game.args.record, FileAccess.READ_WRITE if FileAccess.file_exists(p.game.args.record) else FileAccess.WRITE)
@@ -130,7 +150,8 @@ func _in_region(s: Dictionary) -> void:
 		print("region: back in %s, %s" % [land, "as it was left" if other.is_empty() else "; ".join(other)])
 		for o in other: p._fault("the region is not as it was left: " + o)
 	if _seen.get("fighting", ""):      # the fight is over: the party is in the region again
-		var won: bool = "Victory" in "".join(r.messages) or r.get("encounters") is Dictionary and r.encounters.get("encounter." + _seen.fighting) == "resolved"
+		var enc_status: Variant = r.encounters.get("encounter." + _seen.fighting) if r.get("encounters") is Dictionary else null
+		var won: bool = "Victory" in "".join(r.messages) or enc_status is String and enc_status != "" and enc_status != "unresolved"
 		print("  fight %s %s: %s" % [_seen.fighting, "won" if won else "not won", " / ".join(r.messages).left(180)])
 		if won: _seen["won " + _seen.fighting] = true
 		_seen.erase("fighting")
@@ -222,7 +243,7 @@ func _rests(s: Dictionary) -> bool:
 static func _stays(r: Dictionary) -> Dictionary:
 	var kept := {place = r.location_id, reputation = Clicks.list(r, "factions").map(func(f: Dictionary) -> Array: return [f.faction_id, f.reputation]), known = Clicks.list(r, "knowledge").size(),
 		actions = r.actions.filter(func(a: Dictionary) -> bool: return a.category != "restoration").map(func(a: Dictionary) -> String: return a.id)}      # a night in the castle heals as well
-	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active"]: kept[k] = r.get(k)
+	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables"]: kept[k] = r.get(k)
 	return JSON.parse_string(JSON.stringify(kept))
 
 func _home(r: Dictionary) -> void:
@@ -279,7 +300,9 @@ func _goes(to: String) -> bool:
 		var l: String = line.pop_front()
 		for w: Array in WAYS_OF[land]:
 			for i in 2: if w[i] == l and not from.has(w[1 - i]):
-				from[w[1 - i]] = [l, w[2] + (":fwd" if i == 0 else ":rev") if w.size() > 2 else ""]
+				var leg: String = w[2] + (":fwd" if i == 0 else ":rev") if w.size() > 2 else ""
+				if l == here and not _button("Arc_leg:" + leg if leg else "Arc_" + STEP[land] + w[1 - i]): continue
+				from[w[1 - i]] = [l, leg]
 				line.append(w[1 - i])
 	if not from.has(to): return false
 	while from[to][0] != here: to = from[to][0]
@@ -335,7 +358,7 @@ func in_menu(m: Menus) -> bool:
 	elif m.screen == "load":
 		print("  loads ", m.manual[0].name)
 		await p.shot("menu_takes_back", .1)
-		if await p.press("Manual_" + m.manual[0].id): _loads = false
+		await p.press("Manual_" + m.manual[0].id)
 	return true
 
 static func fallen(c: Dictionary) -> Array: return c.party.filter(func(x: Dictionary) -> bool: return "unconscious" in x.unit.conditions).map(func(x: Dictionary) -> String: return x.record.name)
@@ -355,7 +378,11 @@ func turn(s: Dictionary, me: Dictionary, foes: Array) -> bool:
 		return await p.press("Confirm") or await p.press("CancelAim")
 	if s.get("armed_action_id") == null:
 		if low and may.call("mass_healing_word") and p._once("arm mass"): if await p._use(s, "mass_healing_word"): return true
-		if may.call("sorcerous_burst") and me.action_available and p._once("arm burst"): if await p._use(s, "sorcerous_burst"): return true
+		var hydra: Array = foes.filter(func(f: Dictionary) -> bool: return f.kind == "hydra")
+		if hydra:
+			if may.call("alchemists_fire") and not "burning" in hydra[0].get("conditions", []) and p._once("arm af"): if await p._use(s, "alchemists_fire"): return true
+			if may.call("fire_bolt") and me.action_available and p._once("arm fire_bolt"): if await p._use(s, "fire_bolt"): return true
+		elif may.call("sorcerous_burst") and me.action_available and p._once("arm burst"): if await p._use(s, "sorcerous_burst"): return true
 	return await super(s, me, foes)
 
 func _end(s: Dictionary) -> void:

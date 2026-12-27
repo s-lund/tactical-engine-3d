@@ -134,7 +134,7 @@ var _seen := false
 ## One thing on the screen that is open.
 func _through_menus() -> void:
 	var m: Menus = game.menus
-	if m.busy or not m.ready_ and m.screen != "credits" or m.screen == "parties" and not m.loaded:
+	if m.busy or not m.ready_ and m.screen != "credits" or m.screen in ["parties", "load"] and not m.loaded:
 		await get_tree().process_frame
 		return
 	await get_tree().create_timer(.15).timeout

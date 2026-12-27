@@ -93,6 +93,35 @@ in `demos.gd` the only faults are the 14 demonstrations that come after it.
 - **Rumor 20 spoiler in the server's knowledge summary:** `OSTROBARD_KNOWLEDGE["rumor.bm.20"].summary` begins
   with `"False rumor claiming..."` while its status is still `rumor_heard`, before the party asks Duke Caedwine.
 
+### Found in Raven (27 December 2026, on commit `e820713`)
+
+- **Manual save refused after winning Tribute Hall and resting at Castle Blackmarsh:** `"Quiet manual save origin disagrees with committed campaign record; records were preserved."`
+  (`_validate_quiet_session_against_origin` in `campaign_manual_saves.py`, triggered in `rv_p2_keys` sitting 1
+  at `bloodcrusher_ledge` after winning `encounter.bmr.tribute_place` and returning to Castle Blackmarsh).
+  Reopening the expedition in a second sitting restored everything intact and saving worked again (the same
+  class of failure previously seen in Legacy and Ostrobard).
+- **Rinisar Anothil named `"Warrior Veteran"` in combat (`campaign_arcs_raven.py` line 1641):** uses
+  `b.srd_ref` (`"Warrior Veteran"`) for `RINISAR_ANOTHIL` instead of `"Rinisar Anothil"`.
+- **Defeated boss portraits and pre-combat taunts after clearing sites:** after slaying the Hydra
+  (`hydra_cave`), defeating Autarch Elana (`elana_sanctum`), or routing Rinisar (`rinisar_camp`), the defeated
+  boss's portrait still appears at the cleared location, and Kinkaris's / Elana's post-victory messages begin
+  with their pre-combat taunt.
+- **Faction vendor multiplier hardcoded to `1.0` (`campaign_arcs_raven.py` line 973):** faction view always
+  shows `Vendor price ×1.00` even though Wessex Keep shop prices actually apply Ostrobard standing discounts
+  (`0.90`/`0.85`, e.g. `45 gp` / `42 gp` vs `50 gp` base).
+- **Part 2 standalone dead-end edge (`raven_operations.py` line 121):** `rinisar_ridge <-> raven_ravines` is
+  gated on `s2`, allowing a part-2-only party to travel into `rinisar_ridge` where every other exit
+  (`wessex_keep`, `rinisar_camp`, `hydra_approach`) is locked behind `s1`.
+
+In the browser version only (`RavenArcWorkspace.tsx`): `RavenHQLeversCard` disagrees with the server's
+`active_hq_levers` count (it marks Lever 2 `Ready` at `slave_revolt_tier > 0` instead of `>= 3`, and evaluates
+Lever 1 as `bateaters_halted && (bloodcrushers_halted || suduk_allied)`, omitting `kinkaris_resolution`);
+`Captured Evidence` and `Knowledge & Rumors` display raw IDs (`item.bmr.*`, `knowledge_id`); and `Encounters`
+shows raw underscores, an always-empty `○` circle (because Raven stores `"combat"`/`"parley"` instead of
+`"resolved"`), and an empty `Encounters` heading before any encounter is resolved. Godot follows the server's
+true lever rules, shows canonical document names, hides raw knowledge IDs, formats encounter statuses cleanly,
+and omits `Encounters` until populated.
+
 ### Borders, in the browser version only
 
 Under Sigrun's march it lists the forces of all regions as brigands, ten clocks
@@ -119,6 +148,13 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   at both 1920×1080 and 2560×1440.
 - **Region ending box (`region.gd`, `district.gd`):** `Region.ending(r)` returns `[heading, text]` for regions
   with `ending_text` (starting with Ostrobard's `Heartland Warrant Sealed`), displayed below the scene description.
+- **Indoor fight lighting (`raven.gd`):** Hydra Cave, Tribute Hall, and Elana's Inner Sanctum use stone indoor
+  flooring and room lighting via `indoors()`, while outdoor Raven encounters remain dusk meadow.
+- **Load-screen async refresh race (`autoplay.gd`, `regionplay.gd`):** `menus.open()` starts an async `refresh()`
+  with `loaded = false`, and `autoplay.gd` previously waited for `m.loaded` only on `"parties"` (not `"load"`),
+  so reloading `Before <n>` after a combat defeat could race `refresh()` rebuilding `Manual_` buttons while
+  `regionplay.gd` cleared `_loads` prematurely. `autoplay.gd` now waits for `m.loaded` on `["parties", "load"]`,
+  and `regionplay.gd` clears `_loads` in `next(s)` once gameplay resumes.
 
 ## The scripted player
 
@@ -137,6 +173,12 @@ stand there with their ids, and rumors that nobody has heard are there with thei
 - **Closing open sheets before `--stop-at` (`districtplay.gd`):** `_leave()` now calls `_clears()` before
   pressing `StoryMenu`, so stopping on a choice inside an open sheet (such as `Utility spells`) does not try to
   click `Menu` behind the sheet.
+- **Raven fight detection, Fire priority, and Part 2 routing (`regionplay.gd`):** Raven records specific encounter
+  outcomes (`"combat"`, `"skirmish"`, `"rinisar_camp_split"`, etc.) instead of `"resolved"` and omits `"Victory"`
+  from `r.messages`, so `won` now checks for any non-empty, non-`"unresolved"` encounter status. Against the 3×3
+  Hydra, `turn()` prioritizes `alchemists_fire` (when not burning) and `fire_bolt` so Fire suppresses head
+  regrowth. `_goes()` now skips disabled first-hop travel buttons, and `WAYS_OF.raven` omits `rinisar_ridge <->
+  raven_ravines` so Part 2 standalone routes via `tribute_gate <-> raven_ravines`.
 
 ## A fight the server cannot finish
 
