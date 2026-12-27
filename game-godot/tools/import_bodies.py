@@ -2,6 +2,7 @@
 """Brings bodies, faces, hair, clothes, weapons and movements for heroes made by the player into the Godot version.
 python game-godot/tools/import_bodies.py              everything, then lets Godot read it: about two minutes
       --no-godot   do not start Godot at the end      --only shapes | moves   only that half (both keep heroes.json)
+      --only styles   refresh hair, beards and their cards on already imported bodies
 
 Everything goes to game-godot/heroes/, which is left out of Git; this script brings it back.  workshop-3d/ is only read.
   heroes.json           what there is: types of body, sliders, hair, colours, what each class wears and holds
@@ -323,9 +324,33 @@ def card(G, B, L, W):
                 armors=ARMORS, classes={k: dict(outfit=o, weapons=w) for k, (o, w) in CLASSES.items()}, holds=list(LOADOUTS), held=list(HELD), fit=fit, outfits=outfits, pieces=pieces)
 
 
+def import_styles(L):
+    """Keep the other imported parts intact while fitting new hair or beards."""
+    c = load(OUT, "heroes.json")
+    c["version"] = 1  # same input to the cache digest as a full import
+    jobs = []
+    for kind in ("hair", "beards"):
+        c[kind] = {}
+        for key, entry in L[kind].items():
+            faces = list(entry["files"])
+            if set(faces) != {f for f, face in L["faces"].items() if kind == "hair" or face["beards"]}:
+                sys.exit(f"Incomplete face set for {kind}/{key}")
+            c[kind][key] = dict(name=entry["name"], faces=faces)
+            for f in faces:
+                jobs.append((kind, key, f))
+                if f in entry["img"]:
+                    shutil.copyfile(J(HEADS, entry["img"][f]), J(OUT, "styles", f"{kind}_{key}_{f}.png"))
+    with cf.ProcessPoolExecutor(8) as pool:
+        print(f"Hair and beards: {len(jobs)} files, {sum(pool.map(style, jobs)) / 1e6:.0f} MB")
+    return c
+
+
 def main():
     a = sys.argv[1:]; only = a[a.index("--only") + 1] if "--only" in a else ""
     if not os.path.isdir(BODIES): sys.exit("workshop-3d/ is not here.  It is too large for Git; see workshop-3d/MOVED.md or ask for a copy.")
+    if only == "styles":
+        finish(import_styles(load(HEADS, "heads.json")), a)
+        return
     G, B, L, W = load(BODIES, "gear.json"), load(BODIES, "bodies.json"), load(HEADS, "heads.json"), load(BODIES, "holds.json"); names = B["bones"]; os.makedirs(OUT, exist_ok=True); c = card(G, B, L, W)
     for d in [d for d in ("shapes", "heads", "held", "pictures", "styles") if only != "moves"] + (["moves"] if only != "shapes" else []): shutil.rmtree(J(OUT, d), ignore_errors=True)
     loadouts = sorted(LOADOUTS); items = sorted(HELD); MB = lambda x: f"{sum(x) / 1e6:.0f} MB"
@@ -346,6 +371,10 @@ def main():
             r = [y for x in pool.map(moves, [(t, h, [l]) for t in TYPES for h in HEIGHTS for l in loadouts]) for y in x]; print(f"movements: {len(r)} files, {MB(y[1] for y in r)}"); far = [f"{n}: {', '.join(k)}" for n, _, k in r if k]
             if far: print("CHECK weapons far from the hand:", "; ".join(far))
         for o, t, b in pool.map(covered, [(o, t, x["pieces"]) for o, y in c["outfits"].items() for t, x in y.items()]): c["outfits"][o][t]["press"] = b
+    finish(c, a)
+
+
+def finish(c, a):
     made = hashlib.md5()      # finished heroes in user:// are made anew when anything here has changed
     for f in sorted(glob.glob(J(OUT, "shapes", "*", "*.bin")) + glob.glob(J(OUT, "heads", "*.bin"))): made.update(open(f, "rb").read())
     made.update(json.dumps(c, sort_keys=True).encode())

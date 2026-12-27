@@ -1,5 +1,5 @@
 // Does a hero's figure come out the same in Godot as in the workshop's character creator?
-//   node game-godot/tests/same_body.mjs <Godot program>
+//   node game-godot/tests/same_body.mjs <Godot program> [--styles]
 // The workshop's own figure.js and heads.js (workshop-3d/, not in Git) dress a few heroes here in Node, without pictures.  Every point of skin, clothes, face, eyes, hair, beard and cords goes into a file,
 // with the triangles that are left.  tests/same_body.gd makes the same heroes with scripts/hero_shape.gd and compares: how far apart the points are, which triangles and strands are left out.
 import { registerHooks } from "node:module";
@@ -46,6 +46,19 @@ const heroes = {
   "Woman with a man's face in studded leather": hero("female", "male", .7, .9, "studded", "swept", "stubble", { head_wide: 1, face_full: 1 }),
   "Thin rogue in leather, braids of a dwarf's face": hero("male", "dwarf", .3, -.7, "as_elf_rogue", "braids", "great"),
 };
+// Exercise the entire picker, including styles that are not in a hero preset.
+if (process.argv.includes("--styles")) {
+  const { hair, beards, faces } = F.heads.list;
+  for (const [face, info] of Object.entries(faces)) {
+    const cuts = Object.keys(hair), whiskers = info.beards ? Object.keys(beards) : [];
+    for (let i = 0; i < Math.max(cuts.length, whiskers.length); ++i) {
+      const cut = cuts[i] ?? null, beard = whiskers[i] ?? null;
+      if (cut && !hair[cut].files[face]) throw Error(`Missing hair ${cut} on ${face}`);
+      if (beard && !beards[beard].files[face]) throw Error(`Missing beard ${beard} on ${face}`);
+      heroes[`${face}, ${cut}, ${beard}`] = hero(face, face, 0, 0, null, cut, beard, { jaw: .25, cheekbones: .4 });
+    }
+  }
+}
 const temp = mkdtempSync(join(tmpdir(), "godot-body-")), chunks = [], told = [];
 let size = 0;
 const put = (a, ints = false) => { const b = ints ? Int32Array.from(a) : Float32Array.from(a), at = [size, b.byteLength]; chunks.push(Buffer.from(b.buffer)); size += b.byteLength; return at; };

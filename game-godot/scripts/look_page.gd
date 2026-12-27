@@ -62,6 +62,7 @@ func draw(v: Container) -> void:
 		_show_portrait()
 		return
 	stand.modulate.a = 1
+	stand.frame_hair = tab == "hair"
 	stand.show_look(look())
 	var tabs := Ui.row(8)
 	tabs.accessibility_name = "Part"
@@ -242,7 +243,7 @@ func _hair(v: Container) -> void:
 			v.add_child(Ui.words("There is no beard for this face.", RIGHT, 18, Creator.NOTE))
 			continue
 		var grid := GridContainer.new()
-		grid.columns = 7
+		grid.columns = 8      # 24 cuts including None, three rows above the beards
 		grid.accessibility_name = part[0]
 		for k: String in ["h_separation", "v_separation"]: grid.add_theme_constant_override(k, 6)
 		var now: Variant = look().get(part[1])
@@ -301,7 +302,7 @@ class Style extends Button:
 		on = on_
 		accessibility_name = label
 		tooltip_text = label
-		custom_minimum_size = Vector2(99, 122)
+		custom_minimum_size = Vector2(86, 105)
 		pressed.connect(press)
 		for k: String in ["normal", "hover", "pressed"]: add_theme_stylebox_override(k, Ui.box(Color("#3B2A13") if on else Color("#181410") if k == "normal" else Color("#2A2119"), Ui.ACCENT if on else Color("#4A3D2F") if k == "normal" else Color("#8D7348"), 0))
 	func _draw() -> void:
@@ -316,7 +317,8 @@ class Style extends Button:
 		p.text_overrun_behavior = TextServer.OVERRUN_TRIM_WORD_ELLIPSIS
 		p.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		p.line_spacing = -4
-		p.add_string(label, Ui.strong() if on else Ui.plain(), 14)
+		var short_label := "Shoulder length" if label == "Loose, shoulder-length" else label
+		p.add_string(short_label, Ui.strong() if on else Ui.plain(), 14)
 		p.draw(get_canvas_item(), Vector2(3, size.x - 14 + (36 - minf(p.get_size().y, 36)) / 2), Color("#F4E6C6") if on else Color("#C5B291"))
 
 class Swatch extends Button:

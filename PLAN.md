@@ -160,6 +160,9 @@
   - [x] Step 5, part B: body, face, hair and colours of the hero's own for human, elf and dwarf, from
     the creator to the map, the same after reopening; the server keeps them in one optional field
     (`look`). The other six species keep the figure of their portrait.
+  - [x] [Portrait hairstyles](prompts/2026-12-27-portrait-hairstyles.md) for the Appearance step.
+    Ten cuts fit all three faces. Five more beards fit male and dwarf faces.
+    `game-godot/hairstyles.cmd` opens the fifteen new choices together.
   - [x] Step 6, part A: story screens, saving, loading and importing, conceding a lost fight, and The
     Drowned Mill from beginning to end, with mouse and with keyboard alone; played by a script and
     compared with the browser's own components.

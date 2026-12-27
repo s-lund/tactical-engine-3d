@@ -8,6 +8,7 @@ var actor: Actor
 var yaw := .35
 var near := 0.0      ## 0 = the whole figure, 1 = the head
 var near_to := 0.0
+var frame_hair := false      ## include the ends of braids when trying on hair
 var _view := SubViewport.new()
 var _stage := Stage.new()
 var _cam := Camera3D.new()
@@ -18,6 +19,7 @@ var _want := {}
 var _shown := ""      # what the figure was made for
 var _body: ArrayMesh
 var _eyes := 1.6      # height of the middle of the head
+var _extra := 0.0
 var _drag := false
 
 func _init() -> void:
@@ -95,12 +97,20 @@ func _done(l: Dictionary) -> void:
 		(actor as HeroModel).player.seek(at, true)
 		_body = _shape.body
 	_eyes = _shape.joints[HeroLook.card().bones.find("head")].y
+	# Measure the dressed hair, since the same plait falls differently on
+	# different shoulders. Hidden ties can have vertices at the origin.
+	_extra = 0.0
+	for part: Dictionary in _shape.head_parts:
+		if part.paint.kind != "hair": continue
+		var points: PackedVector3Array = part.arrays[Mesh.ARRAY_VERTEX]
+		for p in points: _extra = maxf(_extra, _eyes - p.y - .18)
 	show_look(_want)
 
 ## The figure of a portrait instead.
 func show_kind(kind: String) -> void:
 	if actor and actor.kind == kind: return
 	_shown = ""
+	_extra = 0.0
 	_put(Kinds.make(kind, "3d"))
 	_eyes = actor.tall * .9
 
@@ -113,8 +123,9 @@ func _process(dt: float) -> void:
 	near = lerpf(near, near_to, 1 - exp(-dt * 9))
 	_turn = lerpf(_turn, yaw, 1 - exp(-dt * 12))
 	var whole := actor.tall if actor else 1.8
-	var at := Vector3(0, lerpf(whole * .5, _eyes, smoothstep(0, 1, near)), 0)
-	var far := lerpf(whole * .56, .24, near) / tan(deg_to_rad(_cam.fov / 2))
+	var room := _extra if frame_hair else 0.0
+	var at := Vector3(0, lerpf(whole * .5, _eyes - room * .45, smoothstep(0, 1, near)), 0)
+	var far := lerpf(whole * .56, .24 + room * .6, near) / tan(deg_to_rad(_cam.fov / 2))
 	_cam.position = at + Vector3(sin(FROM), .06, cos(FROM)) * far
 	_cam.look_at(at)
 	if actor:
