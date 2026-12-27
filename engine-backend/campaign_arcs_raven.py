@@ -31,6 +31,7 @@ from adventure.k1_factions import (
     BLACKMARSH_CORE_KNOWLEDGE,
     BLACKMARSH_FACTIONS,
     RAVEN_WITNESS_REPORTS,
+    STANDING_PRICE_MULTIPLIERS,
     FactionStanding,
     KnowledgeEntry,
     WitnessReport,
@@ -62,6 +63,7 @@ from adventure.raven_operations import (
     RavenSlice2State,
     _hero_has_fire_capability,
     _wessex_price_gp,
+    wessex_price_multiplier,
 )
 from srd.creatures_raven import (
     ORC_BERSERKER,
@@ -648,20 +650,20 @@ def _build_raven_view_dict(
         return {"id": key, "name": name, "role": role, "url": url}
 
     portraits = [_p("bedewald")]
-    if loc_id in {"loc.bmr.rinisar_ridge", "loc.bmr.rinisar_camp"}:
+    if loc_id in {"loc.bmr.rinisar_ridge", "loc.bmr.rinisar_camp"} and "encounter.bmr.rinisar_camp" not in rs.resolved_encounters:
         portraits.append(_p("rinisar"))
-    if loc_id in {"loc.bmr.hydra_approach", "loc.bmr.hydra_cave"}:
+    if loc_id in {"loc.bmr.hydra_approach", "loc.bmr.hydra_cave"} and "encounter.bmr.hydra_cave" not in rs.resolved_encounters:
         portraits.append(_p("hydra"))
     if loc_id == "loc.bmr.bateater_hollow":
         portraits.append(_p("bateater_elder"))
-    if loc_id in {"loc.bmr.tribute_gate", "loc.bmr.tribute_hall"}:
+    if loc_id in {"loc.bmr.tribute_gate", "loc.bmr.tribute_hall"} and "encounter.bmr.tribute_place" not in rs.resolved_encounters:
         portraits.append(_p("kinkaris"))
-    if loc_id == "loc.bmr.bloodcrusher_ledge":
+    if loc_id == "loc.bmr.bloodcrusher_ledge" and rs.resolved_encounters.get("encounter.bmr.bloodcrushers") != "hostile_combat":
         portraits.append(_p("suduk"))
         portraits.append(_p("gmung"))
     if loc_id == "loc.bmr.raven_stockade":
         portraits.append(_p("tarn"))
-    if loc_id in {"loc.bmr.raven_ravines", "loc.bmr.raven_stockade", "loc.bmr.elana_sanctum"}:
+    if loc_id in {"loc.bmr.raven_ravines", "loc.bmr.raven_stockade", "loc.bmr.elana_sanctum"} and "encounter.bmr.elana_sanctum" not in rs.resolved_encounters:
         portraits.append(_p("elana"))
 
     all_edges = {**RAVEN_SLICE1_EDGES, **(RAVEN_SLICE2_EXTRA_EDGES if is_s2 else {})}
@@ -674,10 +676,10 @@ def _build_raven_view_dict(
         seen_dests.add(dest)
         enabled = True
         reason = None
-        if gkind == "quest_active" and gkey == "s1" and rs.quest_hydra_crisis in {"unavailable", "offered"}:
+        if gkind == "quest_active" and gkey in {"s1", "s1_and_s2"} and rs.quest_hydra_crisis in {"unavailable", "offered"}:
             enabled = False
             reason = "Accept Bedewald's Wessex Hydra Charter first."
-        elif gkind == "quest_active" and gkey == "s2" and (not is_s2 or rs.quest_raven_resistance in {"unavailable", "offered"}):
+        elif gkind == "quest_active" and gkey in {"s2", "s1_and_s2"} and (not is_s2 or rs.quest_raven_resistance in {"unavailable", "offered"}):
             enabled = False
             reason = "Accept Bedewald's Eastern Resistance Commission first."
         elif rs.gold_gp < gp_cost:
@@ -1053,7 +1055,11 @@ def _build_raven_view_dict(
             "leader": BLACKMARSH_FACTIONS[fid].leader_name,
             "reputation": k1.standings[fid].reputation,
             "tier": k1.standings[fid].tier,
-            "price_multiplier": 1.0,
+            "price_multiplier": (
+                wessex_price_multiplier(rs.ostrobards_standing)
+                if fid == "faction.bm.ostrobards"
+                else STANDING_PRICE_MULTIPLIERS.get(k1.standings[fid].tier, 1.0)
+            ),
             "known": k1.standings[fid].known_to_party,
         }
         for fid in ("faction.bm.ostrobards", "faction.bm.raven", "faction.bm.greywood_court", "faction.bm.rangers")
@@ -1643,7 +1649,7 @@ class RavenArcAdapter:
             specs = [
                 ArcCombatantSpec(
                     actor_id=f"bmr1905_{b.id}_{i + 1}",
-                    name=b.srd_ref if b.is_x1_adaptation else f"{b.srd_ref} {i + 1}",
+                    name=("Rinisar Anothil" if b.id == "rinisar_anothil" else f"{b.srd_ref} {i + 1}"),
                     creature_ref=b.id,
                 )
                 for i, b in enumerate(blocks)

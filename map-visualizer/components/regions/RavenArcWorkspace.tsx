@@ -25,6 +25,15 @@ const SUPPLY_LABELS: Record<string, string> = {
   "item.potion_healing": "Healing Potions",
 };
 
+const DOCUMENT_LABELS: Record<string, string> = {
+  "item.bmr.rinisar_dispatch": "Rinisar's Hydra-Drive Dispatch",
+  "item.bmr.kinkaris_double_ledger": "Kinkaris's Dual Tribute Ledger",
+  "item.bmr.scytheback_cipher": "Raven-Scytheback Alliance Cipher",
+};
+
+const documentLabel = (id: string) =>
+  DOCUMENT_LABELS[id] ?? formatLabel(id.replace(/^item\.bmr\./, ""));
+
 function RavenSupplyGrid({ supplies }: { supplies: Record<string, number> }) {
   const entries = Object.entries(supplies).filter(([, qty]) => qty > 0);
   return (
@@ -57,12 +66,14 @@ function RavenHQLeversCard({ raven }: { raven: RavenArcView }) {
   const levers = [
     {
       label: "1. Tribute Network (1911 / 2109 / 2207)",
-      done: raven.bateaters_halted && (raven.bloodcrushers_halted || raven.suduk_allied),
+      done:
+        raven.kinkaris_resolution !== "unresolved" &&
+        (raven.bateaters_halted || raven.bloodcrushers_halted || raven.suduk_allied),
       detail: `2109 Kinkaris: ${raven.kinkaris_resolution.replaceAll("_", " ")}${raven.kinkaris_skimming_known ? " · Skimming ledger proven" : ""} · 2207 Suduk: ${raven.suduk_allied ? "allied" : raven.bloodcrushers_halted ? "halted" : "active"}`,
     },
     {
       label: "2. Orc Slave Uprising (1807 Stockade)",
-      done: raven.slave_revolt_tier > 0,
+      done: raven.slave_revolt_tier >= 3,
       detail: `Tier ${raven.slave_revolt_tier}/3 staged revolt readiness`,
     },
     {
@@ -108,6 +119,7 @@ export function RavenArcWorkspace({
   const [tab, setTab] = useState<"operations" | "factions" | "clocks">("operations");
   const mainActions = raven.actions.filter((a) => a.category !== "rest");
   const restActions = raven.actions.filter((a) => a.category === "rest");
+  const encounterEntries = Object.entries(raven.encounters);
 
   return (
     <div className="campaign-scene" data-regional-arc="raven">
@@ -273,9 +285,9 @@ export function RavenArcWorkspace({
                 <div className="rounded border border-stone-800 bg-stone-900/70 p-2 text-[11px]">
                   <p className="font-medium text-amber-100">Captured Evidence</p>
                   <p className="mt-0.5 text-stone-300">
-                    Held: {raven.documents_collected.join(", ")}
+                    Held: {raven.documents_collected.map(documentLabel).join(", ")}
                     {raven.documents_delivered.length
-                      ? ` · Delivered: ${raven.documents_delivered.join(", ")}`
+                      ? ` · Delivered: ${raven.documents_delivered.map(documentLabel).join(", ")}`
                       : ""}
                   </p>
                 </div>
@@ -289,7 +301,6 @@ export function RavenArcWorkspace({
               <ArcKnowledgeList
                 heading="Knowledge & Rumors"
                 items={raven.knowledge}
-                showId
               />
             </div>
           )}
@@ -302,16 +313,19 @@ export function RavenArcWorkspace({
                 alt="Blackmarsh Raven Pressure & Resistance Frontier Map"
                 caption="Blackmarsh Northern Reach (1602 · 1905 · 1701 · 1911 · 2109 · 2207 · 1807)"
               />
-              <div className="space-y-1">
-                <h3 className="text-[11px] uppercase tracking-wide text-amber-200">
-                  Encounters
-                </h3>
-                {Object.entries(raven.encounters).map(([eid, status]) => (
-                  <p key={eid} className="capitalize text-[11px] text-stone-300">
-                    {status === "resolved" ? "✓" : "○"} {formatLabel(eid)} — {status}
-                  </p>
-                ))}
-              </div>
+              {encounterEntries.length > 0 && (
+                <div className="space-y-1">
+                  <h3 className="text-[11px] uppercase tracking-wide text-amber-200">
+                    Encounters
+                  </h3>
+                  {encounterEntries.map(([eid, status]) => (
+                    <p key={eid} className="capitalize text-[11px] text-stone-300">
+                      {status && status !== "unresolved" ? "✓" : "○"} {formatLabel(eid)} —{" "}
+                      {status.replaceAll("_", " ")}
+                    </p>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </section>

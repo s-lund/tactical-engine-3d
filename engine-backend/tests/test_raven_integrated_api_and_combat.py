@@ -167,6 +167,7 @@ def test_raven_slice1_hydra_crisis_fire_shop_3d_combat_and_withdrawal(tmp_path):
     game_1905 = session._arc_combat.game
     _confirm_and_clear_pending(game_1905)
     rinisar = next(u for u in game_1905.units.values() if u.stat_block == "rinisar_anothil")
+    assert rinisar.name == "Rinisar Anothil"
     assert rinisar.hp_max == 58 and rinisar.species_id == "elf"
     for u in game_1905.units.values():
         if u.controller == "ai":
@@ -174,6 +175,9 @@ def test_raven_slice1_hydra_crisis_fire_shop_3d_combat_and_withdrawal(tmp_path):
             u.dead = True
     game_1905._check_combat_over()
     assert settle_active_arc_combat_if_done(session) is True
+    v_cleared_1905 = project(session)
+    assert "rinisar" not in {p.id for p in v_cleared_1905.regional_arcs.raven.portraits}
+    assert not any("mud-booted hirelings" in msg for msg in v_cleared_1905.regional_arcs.raven.messages)
 
     v = _send_arc(session, "raven", "collect_document", {"item_id": "item.bmr.rinisar_dispatch", "hero_id": "hero-fighter"})
     v = _send_arc(session, "raven", "travel", {"destination": "loc.bmr.rinisar_ridge"})
@@ -416,5 +420,78 @@ def test_raven_1701_fire_seal_advances_rng_and_seals_hydra_cave(tmp_path):
         v_cur = _send_arc(sess, seal_btn.arc, seal_btn.method, dict(seal_btn.params))
     assert v_cur.regional_arcs.raven.scene_url == "/assets/scenes/blackmarsh_raven/hydra_cave_sealed-v1.png"
     assert v_cur.regional_arcs.raven.shared_consumables["item.oil_flask"] < 9
+    assert "hydra" not in {p.id for p in v_cur.regional_arcs.raven.portraits}
+
+
+def test_raven_polish_faction_multiplier_portraits_post_victory_text_and_part2_dead_end(tmp_path):
+    """Verify Raven server polish: Ostrobard vendor multiplier, cleared boss portraits, no pre-combat taunts, and Part 2 dead-end gate."""
+    sess, _ = _make_l6_campaign(tmp_path / "raven_polish", seed=19)
+    for hid in sess.state.party.records:
+        sess.state.party.records[hid].class_level = 9
+        sess.state.party.units[hid].class_level = 9
+
+    # Standalone Slice 2 entry starts with Ostrobards at Cordial (+25) -> 0.90 Wessex vendor multiplier
+    v = _send_arc(sess, "hub", "enter_raven", {"slice": "slice2"})
+    rv = v.regional_arcs.raven
+    ostro_row = next(f for f in rv.factions if f.faction_id == "faction.bm.ostrobards")
+    assert ostro_row.tier == "cordial"
+    assert ostro_row.price_multiplier == 0.90
+    raven_row = next(f for f in rv.factions if f.faction_id == "faction.bm.raven")
+    assert raven_row.price_multiplier == 1.30
+
+    _send_arc(sess, "raven", "offer_slice2_commission")
+    _send_arc(sess, "raven", "accept_slice2_commission")
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.bateater_hollow"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.tribute_gate"})
+    v_ravines = _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.raven_ravines"})
+    # Part-2-only party cannot enter dead-end rinisar_ridge whose other exits require s1!
+    ridge_leg = next(leg for leg in v_ravines.regional_arcs.raven.travel_legs if leg.id == "rv_travel:loc.bmr.rinisar_ridge")
+    assert ridge_leg.enabled is False
+    assert "Wessex Hydra Charter" in (ridge_leg.reason or "")
+
+    # Win Tribute Hall combat -> Kinkaris portrait drops & no pre-combat taunt prepended
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.tribute_gate"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.tribute_hall"})
+    _send_arc(sess, "raven", "start_tactical_combat", {"encounter_id": "encounter.bmr.tribute_place"})
+    _confirm_and_clear_pending(sess._arc_combat.game)
+    for u in sess._arc_combat.game.units.values():
+        if u.controller == "ai":
+            u.hp = 0
+            u.dead = True
+    sess._arc_combat.game._check_combat_over()
+    assert settle_active_arc_combat_if_done(sess) is True
+    v_hall = project(sess)
+    assert "kinkaris" not in {p.id for p in v_hall.regional_arcs.raven.portraits}
+    assert not any("Put that red ledger shut" in msg for msg in v_hall.regional_arcs.raven.messages)
+
+    # Claim ledger from cleared vault -> no pre-combat taunt from dead Kinkaris
+    v_ledger = _send_arc(sess, "raven", "acquire_kinkaris_ledger", {"hero_id": "hero-rogue", "method": "claim_cleared"})
+    assert not any("Put that red ledger shut" in msg for msg in v_ledger.regional_arcs.raven.messages)
+
+    # Win Elana Sanctum combat -> Elana portrait drops & no pre-combat taunt prepended
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.tribute_gate"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.raven_ravines"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.elana_sanctum"})
+    _send_arc(sess, "raven", "start_tactical_combat", {"encounter_id": "encounter.bmr.elana_sanctum"})
+    _confirm_and_clear_pending(sess._arc_combat.game)
+    for u in sess._arc_combat.game.units.values():
+        if u.controller == "ai":
+            u.hp = 0
+            u.dead = True
+    sess._arc_combat.game._check_combat_over()
+    assert settle_active_arc_combat_if_done(sess) is True
+    v_sanctum = project(sess)
+    assert "elana" not in {p.id for p in v_sanctum.regional_arcs.raven.portraits}
+    assert not any("Two thousand years of Raven lineage" in msg for msg in v_sanctum.regional_arcs.raven.messages)
+
+    # Return to Wessex Keep and settle Slice 2 Full -> Ostrobards reach Allied (+55) -> 0.85 multiplier!
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.raven_ravines"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.tribute_gate"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.bateater_hollow"})
+    _send_arc(sess, "raven", "travel", {"destination": "loc.bmr.wessex_keep"})
+    v_settled = _send_arc(sess, "raven", "settle_slice2_commission", {"mode": "full"})
+    ostro_allied = next(f for f in v_settled.regional_arcs.raven.factions if f.faction_id == "faction.bm.ostrobards")
+    assert ostro_allied.tier == "allied"
+    assert ostro_allied.price_multiplier == 0.85
 
 

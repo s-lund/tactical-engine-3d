@@ -76,24 +76,24 @@ def advancement_choice(unit, level):
         count=missing, options=pool, recommended=pool[:missing], optional=True)
 
 
-def effective_speed(unit):
+def effective_speed(unit) -> float:
     if unit.aim_speed_locked:
-        return 0
+        return 0.0
     if set(unit.conditions) & {
         'grappled', 'restrained', 'unconscious', 'paralyzed', 'stunned', 'petrified',
         'hypnotic_pattern', 'haste_lethargic',
         'magic_jar_soul',  # Magic Jar p. 146: the soul in the container can't move.
     }:
-        return 0
+        return 0.0
     from srd.c5_classes import fast_movement_bonus_squares
     from srd.c5_l6_12_classes import l6_12_speed_delta_squares
     from srd.c5_monk import monk_speed_bonus_squares
     from srd.c5_species import species_speed_bonus_squares
     if 'wind_walk_descent' in unit.conditions:
-        return 0  # Wind Walk p. 174: the ended spell carries the traveler straight down.
+        return 0.0  # Wind Walk p. 174: the ended spell carries the traveler straight down.
     base = (
         # Wind Walk p. 174: Fly Speed 300 feet in cloud form.
-        (60 if 'wind_walk' in unit.conditions else unit.movement_max)
+        (60.0 if 'wind_walk' in unit.conditions else float(unit.movement_max))
         + fast_movement_bonus_squares(unit)
         + l6_12_speed_delta_squares(unit)
         + monk_speed_bonus_squares(unit)
@@ -103,14 +103,14 @@ def effective_speed(unit):
         - (2 if 'frost_slow' in unit.conditions else 0)
         - (2 if 'frosts_chill' in unit.conditions else 0)
     )
-    speed = max(0, base)
+    speed = max(0.0, float(base))
     # Haste p. 139: Speed is doubled.
     if 'hasted' in unit.conditions:
         speed *= 2
     # Slow p. 163 / Spirit Guardians p. 164 / Monk Stunning Strike (saved) p. 51: Speed is halved.
     if 'slowed' in unit.conditions or 'spirit_guardians_slow' in unit.conditions or 'stunning_strike_grazed' in unit.conditions:
-        speed //= 2
-    return speed
+        speed = float(speed // 2)
+    return float(speed)
 
 
 def attack_marks(attacker, defender):

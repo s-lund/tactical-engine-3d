@@ -115,7 +115,7 @@ SLICE2_EXTRA_EDGES: dict[tuple[str, str], tuple[int, str | None, str | None, int
     ("loc.bmr.tribute_gate", "loc.bmr.tribute_hall"): (10, "quest_active", "s2", 0),
     ("loc.bmr.tribute_gate", "loc.bmr.bloodcrusher_ledge"): (2400, "quest_active", "s2", 0),
     ("loc.bmr.bloodcrusher_ledge", "loc.bmr.taldane_ridge"): (1200, "quest_active", "s2", 0),
-    ("loc.bmr.rinisar_ridge", "loc.bmr.raven_ravines"): (3000, "quest_active", "s2", 0),
+    ("loc.bmr.rinisar_ridge", "loc.bmr.raven_ravines"): (3000, "quest_active", "s1_and_s2", 0),
     ("loc.bmr.tribute_gate", "loc.bmr.raven_ravines"): (3600, "quest_active", "s2", 0),
     ("loc.bmr.raven_ravines", "loc.bmr.raven_stockade"): (10, "quest_active", "s2", 0),
     ("loc.bmr.raven_ravines", "loc.bmr.elana_sanctum"): (10, "quest_active", "s2", 0),
@@ -646,15 +646,18 @@ def _standing_tier(val: int) -> str:
     return "neutral"
 
 
-def _wessex_price_gp(state: RavenSlice1State, base_gp: int) -> int:
-    mult = {
+def wessex_price_multiplier(ostrobards_standing: int) -> float:
+    return {
         "allied": 0.85,
         "cordial": 0.90,
         "neutral": 1.00,
         "wary": 1.15,
         "hostile": 1.30,
-    }[_standing_tier(state.ostrobards_standing)]
-    return max(1, int(round(base_gp * mult)))
+    }[_standing_tier(ostrobards_standing)]
+
+
+def _wessex_price_gp(state: RavenSlice1State, base_gp: int) -> int:
+    return max(1, int(round(base_gp * wessex_price_multiplier(state.ostrobards_standing))))
 
 
 def _valid_locations(state: RavenSlice1State) -> frozenset[str]:
@@ -861,10 +864,10 @@ def travel(state: RavenSlice1State, destination: str) -> RavenActionResult:
     if spec is None:
         raise ValueError(f"no_route:{state.location}->{destination}")
     rounds, gate_kind, gate_key, gp_cost = spec
-    if gate_kind == "quest_active" and gate_key == "s1":
+    if gate_kind == "quest_active" and gate_key in ("s1", "s1_and_s2"):
         if state.quest_hydra_crisis in ("unavailable", "offered"):
             raise ValueError("route_locked:quest.bmr.hydra_crisis")
-    if gate_kind == "quest_active" and gate_key == "s2":
+    if gate_kind == "quest_active" and gate_key in ("s2", "s1_and_s2"):
         if not isinstance(state, RavenSlice2State) or state.quest_raven_resistance in ("unavailable", "offered"):
             raise ValueError("route_locked:quest.bmr.raven_resistance")
     if gp_cost > 0 and state.gold_gp < gp_cost:
@@ -1053,7 +1056,7 @@ def resolve_1905_combat(
             preferred_only=("longsword", "longbow", "arcane_focus", "chain_shirt"),
         )
 
-    texts = ["bmr.rinisar.taunt", "bmr.rinisar_camp.cleared"]
+    texts = ["bmr.rinisar_camp.cleared"]
     _advance_clock(nxt, 10, texts)
     nxt.last_text_ids = texts
     return RavenActionResult(
@@ -1461,7 +1464,7 @@ def acquire_kinkaris_ledger(
     nxt.fact_kinkaris_skimming_known = True
     hero.add_item("item.bmr.kinkaris_double_ledger", 1)
     nxt.documents_collected.add("item.bmr.kinkaris_double_ledger")
-    texts.extend(["bmr.kinkaris.exposed_chaotic", "bmr.doc.kinkaris_double_ledger"])
+    texts.append("bmr.doc.kinkaris_double_ledger")
     nxt.last_text_ids = texts
     return RavenActionResult(state=nxt, text_ids=texts, details={"succeeded": True})
 
@@ -1514,7 +1517,7 @@ def resolve_2109_tribute_place(
             preferred_only=("longsword", "shield", "chain_shirt", "javelin"),
         )
 
-    texts.extend(["bmr.kinkaris.exposed_chaotic", "bmr.tribute_hall.cleared"])
+    texts.append("bmr.tribute_hall.cleared")
     _advance_clock(nxt, 10, texts)
     nxt.last_text_ids = texts
     return RavenActionResult(
@@ -1568,7 +1571,7 @@ def resolve_2207_bloodcrushers(
             (KING_SUDUK, SHAMAN_GMUNG, ORC_BERSERKER),
             preferred_only=("greataxe", "arcane_focus", "javelin"),
         )
-    texts.extend(["bmr.suduk.audience", "bmr.bloodcrusher_ledge.cleared"])
+    texts.append("bmr.bloodcrusher_ledge.cleared")
     _advance_clock(nxt, 10, texts)
     nxt.last_text_ids = texts
     return RavenActionResult(
@@ -1739,7 +1742,7 @@ def resolve_1807_elana(
             preferred_only=("longsword", "arcane_focus", "chain_shirt", "studded_leather", "shortsword"),
         )
 
-    texts.extend(["bmr.elana.greeting", "bmr.elana_sanctum.cleared"])
+    texts.append("bmr.elana_sanctum.cleared")
     _advance_clock(nxt, 10, texts)
     nxt.last_text_ids = texts
     return RavenActionResult(

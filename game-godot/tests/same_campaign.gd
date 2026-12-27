@@ -16,9 +16,14 @@ var bad := 0
 var sums := {}
 var _from := ""
 var _seen := ""
+var _seen_parts := PackedStringArray()
+var _seen_set := {}
+var _seen_dirty := false
 var _texts := {}
 var _said := ""
+var _said_set := {}
 var _gears := {}
+var _pics := {}
 ## What the server or the browser version calls after its planning, and the plain word for it here.
 const TIDY := {"← Return to Castle Blackmarsh Hub" = "← Castle Blackmarsh", "Advance to Slice 2 →" = "Go on to part 2 →", "Regional travel (K3)" = "Regional travel", "K1 Factions" = "Factions", "K3 Clocks & Signals" = "Clocks & signals", "Signal towers (0912)" = "Signal towers", "0107 Sigrun's March (3-Stage Skirmish)" = "Sigrun’s march", "No SRD 5.2 camp spells active (standard watch)." = "No camp spells active (standard watch).", "Slice 1" = "Part 1", "Slice 2" = "Part 2", "Rangers & Disputed Borders · Slice 1" = "Rangers & Disputed Borders · Part 1", "Rangers & Disputed Borders · Slice 2" = "Rangers & Disputed Borders · Part 2", "River & Overland Routes (K3)" = "River & overland routes", "K1 Factions & Lore" = "Factions & lore", "K3 Clocks & Map" = "Clocks & map", "Hook-triggered clocks (K3)" = "Hook-triggered clocks", "Travel routes (K3)" = "Travel routes", "Regional Clocks (K3)" = "Regional clocks"}
 ## The same for whole sentences of one region: what the browser version says there, and what stands for it here; "|" cuts it in two.
@@ -28,8 +33,14 @@ const SAID := {legacy = [["^Atacyl.s Legacy · Slice 1 .*$", "Atacyl’s Legacy"
 	["^[✓○] (.*) — (.*)$", "$1|$2"], ["^Open \\(Sunlight Active\\)$", "Open · sunlight"], ["^Short-Rest cooldown: ", "Tried already, until a short rest: "], ["^Life Drain Max-HP Loss Active$", "Maximum hit points lost to Life Drain"], ["\\(-(\\d+) Max HP\\)(?=.* — restore at )", "(−$1)"], [" — restore at Temple of Thor \\(120 gp\\), Coven Shrine \\(60 gp\\), or Scholar.s Inn Long Rest\\.$", ". Restored at the Temple of Thor (120 gp), at the Coven Shrine (60 gp), or by a long rest at the Scholar’s Inn."],
 	["^Only a hero with the spell on their class spell list .*$", "Only a hero with the spell on their class list can read a scroll. If its level is higher than they can cast, they need an ability check, DC 10 + the spell’s level."], ["^Legal casters: ", "Can read it: "], ["^No party caster currently has this spell on their class spell list\\.$", "Nobody in the party has this spell on their class list."]],
 	ostrobard = [["· SLICE([12]) ·", "· Part $1 ·"], ["^(\\d{4} [^:]+):$", "$1"], ["^1503 egberts farm$", "1503 Egbert’s Farm"]],
-	raven = [["^(Raven Pressure · )Slice ([12] \\(L.+\\))$", "$1Part $2"], ["^Hydra Drive Status:$", "Hydra Drive Status"], ["^[✓○] (.*) — (.*)$", "$1|$2"], ["item\\.bmr\\.rinisar_dispatch", "Rinisar's Hydra-Drive Dispatch"], ["item\\.bmr\\.kinkaris_double_ledger", "Kinkaris's Dual Tribute Ledger"], ["item\\.bmr\\.scytheback_cipher", "Raven-Scytheback Alliance Cipher"]]}
+	raven = [["^(Raven Pressure · )Slice ([12] \\(L.+\\))$", "$1Part $2"], ["^Hydra Drive Status:$", "Hydra Drive Status"], ["^[✓○] (.*) — (.*)$", "$1|$2"]]}
 var _reasons := {}      ## why something is locked: below the button there, on it here
+var _words_cache := {}
+var _plain_cache := {}
+var _said_re := {}
+var _digit_re := RegEx.create_from_string("\\d")
+var _date_re := RegEx.create_from_string("\\d+[/.]\\d+[/.]\\d{4}|\\d{4}-\\d")
+var _iso_date_re := RegEx.create_from_string("\\d{4}-\\d")
 
 ## The menus, but what would be asked of the server is only noted down.
 class Kept extends Menus:
@@ -41,6 +52,10 @@ class Kept extends Menus:
 	func save_campaign() -> void: told.append({save = _save_name.strip_edges()})
 
 func _ready() -> void:
+	for k: String in SAID:
+		var compiled: Array = []
+		for x: Array in SAID[k]: compiled.append([RegEx.create_from_string(x[0]), x[1]])
+		_said_re[k] = compiled
 	get_window().size = Vector2i(1920, 1080)
 	add_child(link)
 	add_child(battle)
@@ -60,6 +75,7 @@ func _ready() -> void:
 		sums["states"] = sums.get("states", 0) + 1
 		if c.has("rows"): await _saves(c)
 		else: await _compare(c)
+	_pics.clear()
 	print("SUM ", JSON.stringify(sums))
 	get_tree().quit(1 if bad else 0)
 
@@ -78,18 +94,59 @@ func same(kind: String, what: String, want: Variant, got: Variant) -> void:
 	sums[kind] = sums.get(kind, 0) + 1
 	if _json(want) != _json(got): fault("%s %s\n      browser %s\n      godot   %s" % [kind, what, _json(want).left(500), _json(got).left(500)])
 
-static func _json(v: Variant) -> String: return JSON.stringify(Link.whole(JSON.parse_string(JSON.stringify(v))), "", true)
+static func _norm(v: Variant) -> Variant:
+	if v is float: return int(v) if v == floorf(v) and absf(v) < 1e15 else v
+	if v is StringName: return String(v)
+	if v is Dictionary:
+		var r := {}
+		for k in v: r[str(k)] = _norm(v[k])
+		return r
+	if v is Array:
+		var r: Array = []
+		r.resize(v.size())
+		for i in v.size(): r[i] = _norm(v[i])
+		return r
+	return v
 
-static func _plain(t: String) -> String:
-	for x: String in [" ", " ", "\n", "\t", "·", "—", "…", "✓", "○", "_"]: t = t.replace(x, "")
-	return t.to_lower()
+static func _json(v: Variant) -> String: return JSON.stringify(_norm(v), "", true)
+
+func _plain(t: String) -> String:
+	if _plain_cache.has(t): return _plain_cache[t]
+	var p := t
+	for x: String in [" ", " ", "\n", "\t", "·", "—", "…", "✓", "○", "_"]: p = p.replace(x, "")
+	p = p.to_lower()
+	_plain_cache[t] = p
+	return p
+
+func _clear_seen() -> void:
+	_seen = ""
+	_seen_parts.clear()
+	_seen_set.clear()
+	_seen_dirty = false
+
+func _add_seen(p: String) -> void:
+	if p.is_empty(): return
+	_seen_parts.append(p)
+	_seen_set[p] = true
+	_seen_dirty = true
+
+func _has_seen(p: String) -> bool:
+	if _seen_set.has(p): return true
+	if _seen_dirty:
+		_seen = "|".join(_seen_parts) + "|"
+		_seen_dirty = false
+	return p in _seen
 
 ## The same words, in whatever order they stand on the button.
-static func _words_of(t: String) -> String:
-	for x: String in ["·", "—", "…", "\n", " "]: t = t.replace(x, " ")
-	var all := Array(t.to_lower().split(" ", false))
+func _words_of(t: String) -> String:
+	if _words_cache.has(t): return _words_cache[t]
+	var s := t
+	for x: String in ["·", "—", "…", "\n", " "]: s = s.replace(x, " ")
+	var all := Array(s.to_lower().split(" ", false))
 	all.sort()
-	return " ".join(all)
+	var res := " ".join(all)
+	_words_cache[t] = res
+	return res
 
 ## What would go to the server: the intent, or the action of a fight.
 func _as_sent(a: Dictionary, p := {}) -> Variant:
@@ -98,6 +155,8 @@ func _as_sent(a: Dictionary, p := {}) -> Variant:
 
 func _show(c: Dictionary, room: Dictionary) -> Dictionary:
 	battle.forget()
+	Ui.clear(hud.numbers)
+	hud.numbers._all.clear()
 	battle.acting = false
 	link.campaign = c
 	link.room = room
@@ -110,8 +169,9 @@ func _show(c: Dictionary, room: Dictionary) -> Dictionary:
 
 func _compare(c: Dictionary) -> void:
 	_from = "%s, %s" % [c.from, c.campaign.view.location]
-	_seen = ""
+	_clear_seen()
 	_said = ""
+	_said_set.clear()
 	_texts.clear()
 	sent.clear()
 	hud.camp.trade.buyer = ""      # the browser's half starts anew with every state
@@ -124,11 +184,12 @@ func _compare(c: Dictionary) -> void:
 
 # ---------------------------------------------------------------- pressing
 ## Every button below a node, with what it would send and what is asked before.  again() brings the node back when pressing has closed it.
-func _pressed(from: Callable, skip := Callable()) -> Array:
+func _pressed(from: Callable, skip := Callable(), only_open := false) -> Array:
 	var r: Array = []
 	var names: Array = []
 	for b: Button in _buttons(from.call()):
 		if b.name in LOCAL.map(func(x: String) -> StringName: return StringName(x)) or (b.name as String).begins_with("Close") and b.name != &"CloseDocument" or skip.is_valid() and skip.call(b): continue
+		if only_open and b.disabled and not (b is SiteMap.Mark): continue
 		names.append([b.get_path(), b.name])
 	for n: Array in names:
 		var b := get_node_or_null(n[0]) as Button
@@ -151,10 +212,17 @@ func _one(b: Button) -> Dictionary:
 	sent.clear()
 	var acts := battle.acting
 	battle.acting = false
+	var hold: Sheet = null
+	for sh: Sheet in [hud.camp.regions, hud.camp.commissions, hud.camp.spells]:
+		if sh.visible and sh.is_ancestor_of(b):
+			hold = sh
+			sh.visible = false
+			break
 	b.pressed.emit()
 	if sent.is_empty() and hud.camp.sure.visible:
 		one.asks = hud.camp.sure.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 		(hud.camp.sure.find_child("SureYes", true, false) as Button).pressed.emit()
+	if hold: hold.visible = true
 	battle.acting = acts
 	if acts: for p: Part in hud.parts: p.busy(true)      # a sheet that was built anew by this press was built as if nobody acted
 	one.sends = sent.duplicate()
@@ -162,22 +230,53 @@ func _one(b: Button) -> Dictionary:
 	return one
 
 func _match(kind: String, want: Array, mine: Array) -> void:
-	var left := mine.duplicate()
+	var count := mine.size()
+	var m_json: Array[String] = []
+	var m_words: Array = []
+	var used: Array[bool] = []
+	var by_sends := {}
+	m_json.resize(count)
+	m_words.resize(count)
+	used.resize(count)
+	for i in count:
+		var mj := _json(mine[i].sends)
+		m_json[i] = mj
+		var ws := {}
+		for n: String in mine[i].names: ws[_words_of(n)] = true
+		m_words[i] = ws
+		used[i] = false
+		if not by_sends.has(mj): by_sends[mj] = []
+		by_sends[mj].append(i)
 	for b: Dictionary in want:
 		sums["buttons"] = sums.get("buttons", 0) + 1
+		var bj := _json(b.sends)
+		var bw := _words_of(b.name)
 		var at := -1
-		for i in left.size(): if at < 0 and _json(left[i].sends) == _json(b.sends) and left[i].names.any(func(n: String) -> bool: return _words_of(n) == _words_of(b.name)): at = i
+		for i: int in by_sends.get(bj, []):
+			if not used[i] and m_words[i].has(bw):
+				at = i
+				break
 		if at < 0:
-			var near: Array = left.filter(func(m: Dictionary) -> bool: return _json(m.sends) == _json(b.sends) and b.sends or m.names.any(func(n: String) -> bool: return _words_of(n) == _words_of(b.name)))
-			fault("%s \"%s\" (sends %s, locked %s) is missing; nearest: %s" % [kind, b.name, _json(b.sends).left(220), b.off, _json(near.slice(0, 2)).left(420)])
+			var near: Array = []
+			var has_sends: bool = not b.sends.is_empty()
+			for i in count:
+				if used[i]: continue
+				if (has_sends and m_json[i] == bj) or m_words[i].has(bw):
+					near.append(mine[i])
+					if near.size() >= 2: break
+			fault("%s \"%s\" (sends %s, locked %s) is missing; nearest: %s" % [kind, b.name, bj.left(220), b.off, _json(near).left(420)])
 			continue
+		var hit: Dictionary = mine[at]
 		var off: bool = b.off or _far(b.sends)
-		if left[at].off != off: fault("%s \"%s\": locked %s in the browser, %s in Godot" % [kind, b.name, off, left[at].off])
-		if b.has("asks"): same("questions", b.name, b.asks, left[at].get("asks"))
-		elif left[at].has("asks") and Region.ONWARD in left[at].asks: sums["asks before part 2"] = sums.get("asks before part 2", 0) + 1      # there is no way back, and the browser version does not say so
-		elif left[at].has("asks"): fault("%s \"%s\" asks something only in Godot: %s" % [kind, b.name, left[at].asks])
-		left.remove_at(at)
-	for m: Dictionary in left: if m.sends or not m.names.any(func(n: String) -> bool: return _plain(n) in _said): fault("%s %s %s (sends %s) is only in Godot" % [kind, m.key, m.names, _json(m.sends).left(200)])
+		if hit.off != off: fault("%s \"%s\": locked %s in the browser, %s in Godot" % [kind, b.name, off, hit.off])
+		if b.has("asks"): same("questions", b.name, b.asks, hit.get("asks"))
+		elif hit.has("asks") and Region.ONWARD in hit.asks: sums["asks before part 2"] = sums.get("asks before part 2", 0) + 1      # there is no way back, and the browser version does not say so
+		elif hit.has("asks"): fault("%s \"%s\" asks something only in Godot: %s" % [kind, b.name, hit.asks])
+		used[at] = true
+	for i in count:
+		if used[i]: continue
+		var m: Dictionary = mine[i]
+		if m.sends or not m.names.any(func(n: String) -> bool: return _plain(n) in _said): fault("%s %s %s (sends %s) is only in Godot" % [kind, m.key, m.names, m_json[i].left(200)])
 
 ## The way into a region this version cannot play yet: listed, but locked.
 static func _far(sends: Array) -> bool: return sends.size() == 1 and sends[0] is Dictionary and sends[0].get("type") == "regional_arc" and (sends[0].arc != "hub" or (sends[0].method as String).begins_with("enter_")) and not Region.can_go(sends[0])
@@ -189,14 +288,14 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 	var all_said: Array = want.said.duplicate()
 	for p: String in want.panels: all_said.append_array(want.panels[p].said)
 	var r := Region.of(c)
-	if r: all_said = "\n".join(all_said.map(func(t: String) -> String:
-		for x: Array in SAID.get(Region.active(c), []): t = RegEx.create_from_string(x[0]).sub(t, x[1], true)
-		return t.replace("|", "\n") if t != "|" else t)).split("\n")
-	var extra_said := ""
-	if r and Region.active(c) == "raven" and r.get("slice") == "slice2":      # the browser's lever badges disagree with active_hq_levers
-		if int(r.get("active_hq_levers", 0)) > 0: extra_said += "Ready"
-		if int(r.get("active_hq_levers", 0)) < 3: extra_said += "Pending"
-	_said = _plain("".join(all_said) + extra_said)
+	if r:
+		var rules: Array = _said_re.get(Region.active(c), [])
+		all_said = "\n".join(all_said.map(func(t: String) -> String:
+			for x: Array in rules: t = (x[0] as RegEx).sub(t, x[1], true)
+			return t.replace("|", "\n") if t != "|" else t)).split("\n")
+	_said = _plain("".join(all_said))
+	_said_set.clear()
+	for t: String in all_said: _said_set[_plain(t)] = true
 	_reasons.clear()
 	for x: Dictionary in Clicks.list(c, "services") + Clicks.list(c.view, "exits") + (Clicks.list(r, "actions") + Clicks.list(r, "local_exits") + Clicks.list(r, "travel_legs") if r else []):
 		var why: Variant = x.get("reason") if x.get("reason") else x.get("blocked_reason")
@@ -215,7 +314,7 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 	if r:
 		all_said = _left_out(r, all_said)
 		same("pages", "of the ledger", want.get("pages", []).map(func(t: String) -> String: return t.to_lower()), d.region.tabs().map(func(t: Array) -> String: return (t[1] as String).to_lower()))
-		for x: Dictionary in hud.place._people: _seen += _plain(x.name) + "|"      # drawn into the picture
+		for x: Dictionary in hud.place._people: _add_seen(_plain(x.name))      # drawn into the picture
 		_look(hud.place)
 		for t: Array in d.region.tabs():
 			d.region.tab = t[0]
@@ -227,7 +326,7 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 		hud.large_map.open()
 		_look(hud.large_map)
 		hud.large_map.close()
-	var main := func() -> Array: return _pressed(func() -> Node: return d, func(b: Button) -> bool: return (b.name as String).begins_with("Open") or (b.name as String).begins_with("Acting_") or b.name == &"ChooseSpells" or (b.name as String).begins_with("Map_") or (b.name as String).begins_with("Tab_"))
+	var main := func(only_open := false) -> Array: return _pressed(func() -> Node: return d, func(b: Button) -> bool: return (b.name as String).begins_with("Open") or (b.name as String).begins_with("Acting_") or b.name == &"ChooseSpells" or (b.name as String).begins_with("Map_") or (b.name as String).begins_with("Tab_"), only_open)
 	var expects := func(list: Array) -> Array: return list.filter(func(b: Dictionary) -> bool: return b.sends and b.sends[0] is Dictionary and not (b.sends[0].has("room") and b.sends[0].action == null))
 	_match("button", expects.call(want.buttons), main.call())
 	var walk := _button("RoomMap")
@@ -264,7 +363,7 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 	# while the server is asked
 	battle.acting = true
 	hud.show_state(s)
-	_locked("place", want.busy.buttons, main.call())
+	_locked("place", want.busy.buttons, main.call(true))
 	for title: String in want.busy.panels: if PANELS.has(title):
 		var sheet: Sheet = hud.camp.get(PANELS[title])
 		sheet.open()
@@ -272,7 +371,7 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 		_locked(title, want.busy.panels[title].buttons, _pressed(func() -> Node:
 			if not sheet.visible: sheet.open()
 			hud.show_state(s)
-			return sheet))
+			return sheet, Callable(), true))
 		sheet.close()
 	battle.acting = false
 
@@ -288,9 +387,6 @@ func _left_out(r: Dictionary, said: Array) -> Array:
 	for x: Dictionary in Clicks.list(r, "knowledge"): gone[x.knowledge_id] = true
 	for x: Dictionary in r.get("witness_reports", []): for k: String in ["recipient_faction", "subject_id", "report_id"]: if x.get(k): gone[x[k]] = true
 	if r.get("encounters") is Dictionary and r.encounters.is_empty(): gone["Encounters"] = true
-	if r.has("active_hq_levers") and r.get("slice") == "slice2":
-		if int(r.active_hq_levers) == 0: gone["Ready"] = true
-		if int(r.active_hq_levers) == 3: gone["Pending"] = true
 	return said.filter(func(t: String) -> bool: return not gone.has(t)).map(func(t: String) -> String: return t.get_slice(" (", 0) if t.begins_with(hud.district.region.chart() + " (") else t)
 
 func _button(name_: String) -> Button:
@@ -363,9 +459,9 @@ func _gear(s: Dictionary, want: Dictionary) -> void:
 		var row: Dictionary = s.campaign.equipment.filter(func(r: Dictionary) -> bool: return r.id == id)[0]
 		var key := _json([row, s.campaign.equipment.map(func(x: Dictionary) -> String: return x.name), District.open(s.campaign)])
 		if _gears.has(key):
-			_seen += _gears[key]
+			for p: String in _gears[key]: _add_seen(p)
 			continue
-		var before := _seen.length()
+		var before := _seen_parts.size()
 		sums["equipment"] = sums.get("equipment", 0) + 1
 		g.who = id
 		g._open = ""
@@ -379,14 +475,16 @@ func _gear(s: Dictionary, want: Dictionary) -> void:
 		for l: Dictionary in w.lists: for o: Dictionary in l.options: if o.value != l.now: theirs.append({name = "%s: %s" % [(l.name as String).split(" · Dax quality from ")[0] + (" from " + (l.name as String).split(" · Dax quality from ")[1] if " · Dax quality from " in l.name else ""), o.name], off = l.off, sends = o.sends})
 		_match("equipment, " + row.name + ",", theirs, mine)
 		await get_tree().process_frame
-		_gears[key] = _seen.substr(before)
+		_gears[key] = _seen_parts.slice(before)
 	g.close()
 
 ## Whatever the browser version locks while the server is asked has to be locked here too.
 func _locked(kind: String, want: Array, mine: Array) -> void:
+	var open_sends := {}
+	for m: Dictionary in mine: if not m.off: open_sends[_json(m.sends)] = true
 	for b: Dictionary in want: if b.sends and b.off:
 		sums["while busy"] = sums.get("while busy", 0) + 1
-		if mine.any(func(m: Dictionary) -> bool: return _json(m.sends) == _json(b.sends) and not m.off): fault("%s: \"%s\" can be pressed while the server is asked" % [kind, b.name])
+		if not open_sends.is_empty() and open_sends.has(_json(b.sends)): fault("%s: \"%s\" can be pressed while the server is asked" % [kind, b.name])
 
 # ---------------------------------------------------------------- the room map
 func _room(s: Dictionary, want: Dictionary) -> void:
@@ -463,7 +561,7 @@ func _round(s: Dictionary, want: Dictionary) -> void:
 	_look(hud.corner)
 	var goods := hud.corner._goods
 	var waits: bool = s.get("pending_decision") != null or not Link.playback_of(s).is_empty()
-	var of := func(p: Node) -> Array: return _pressed(func() -> Node: return p, func(b: Button) -> bool: return b.name == &"FoldGoods")
+	var of := func(p: Node, only_open := false) -> Array: return _pressed(func() -> Node: return p, func(b: Button) -> bool: return b.name == &"FoldGoods", only_open)
 	var theirs := func(list: Array) -> Array: return list.map(func(b: Dictionary) -> Dictionary: return b.merged({off = b.off or waits}, true))      # something has to be answered or seen first
 	var mine := func(list: Array) -> Array: return list.map(func(b: Dictionary) -> Dictionary: return b.merged({off = b.off or waits}, true))
 	_match("services, button", theirs.call(want.supplies), mine.call(of.call(goods) + of.call(hud.corner._region)))
@@ -475,13 +573,13 @@ func _round(s: Dictionary, want: Dictionary) -> void:
 	_words(want.said)
 	battle.acting = true
 	hud.show_state(s)
-	_locked("services", want.busy.supplies, of.call(goods) + of.call(hud.corner._region))
-	_locked("round", want.busy.controls, of.call(hud.round_))
+	_locked("services", want.busy.supplies, of.call(goods, true) + of.call(hud.corner._region, true))
+	_locked("round", want.busy.controls, of.call(hud.round_, true))
 	battle.acting = false
 
 # ---------------------------------------------------------------- the lists of saves
 func _saves(c: Dictionary) -> void:
-	_seen = ""
+	_clear_seen()
 	_texts.clear()
 	menus.visible = true
 	menus.loaded = true
@@ -520,11 +618,11 @@ func _saves(c: Dictionary) -> void:
 		same("saves", "autosave of fights", [w.box.off, w.box.sends] if w.box else null, [box.disabled, _asked(box)] if box else null)
 	var there := _plain("".join(want.said))
 	for t: String in want.said:
-		if t.length() < 2 or t.begins_with("Load ") or RegEx.create_from_string("\\d+[/.]\\d+[/.]\\d{4}|\\d{4}-\\d").search(t): continue      # the date is written another way here
+		if t.length() < 2 or t.begins_with("Load ") or _date_re.search(t): continue      # the date is written another way here
 		sums["texts"] = sums.get("texts", 0) + 1
-		if not _plain(t) in _seen: fault("text only in the browser: \"%s\"" % t.left(160))
+		if not _has_seen(_plain(t)): fault("text only in the browser: \"%s\"" % t.left(160))
 	for t: String in _texts:
-		if t in ["Load game", "Back", "Loading…", "No saved games."] or t.begins_with("Older adventures") or RegEx.create_from_string("\\d{4}-\\d").search(t): continue
+		if t in ["Load game", "Back", "Loading…", "No saved games."] or t.begins_with("Older adventures") or _iso_date_re.search(t): continue
 		sums["texts"] = sums.get("texts", 0) + 1
 		if not _plain(t) in there: fault("text only in Godot: \"%s\"" % t.left(160))
 	# the save with a name
@@ -539,9 +637,9 @@ func _saves(c: Dictionary) -> void:
 		var b := menus.root.find_child("SaveNow", true, false) as Button
 		var theirs: Dictionary = f.buttons.filter(func(x: Dictionary) -> bool: return x.name in ["Save", "Saving…"])[0]
 		same("saves", "with a name, %s" % k, [theirs.name, theirs.off, theirs.sends if not theirs.off else []], [b.text, b.disabled, _asked(b) if not b.disabled else []])
-		_seen = ""
+		_clear_seen()
 		_look(menus.root)
-		for t: String in f.said: if t.length() > 1 and not _plain(t) in _seen: fault("saving, %s: text only in the browser: \"%s\"" % [k, t.left(160)])
+		for t: String in f.said: if t.length() > 1 and not _has_seen(_plain(t)): fault("saving, %s: text only in the browser: \"%s\"" % [k, t.left(160)])
 	menus.busy = false
 	menus.error = ""
 	menus._save_name = ""
@@ -559,23 +657,27 @@ func _asked(b: Button) -> Array:
 func _look(from: Node) -> void:
 	for c: Control in from.find_children("*", "Control", true, false):
 		if not c.is_visible_in_tree(): continue
+		if c is Camp.Shot and c.picture: _pics[c.picture] = true
 		var all: Array = [c.get("text") if c.get("text") is String else "", c.get_meta("original_text", c.get_parsed_text()) if c is RichTextLabel else "", c.accessibility_name, c.tooltip_text]
 		if c is Entry: all.append_array(c.says)
-		for t: String in all: _seen += _plain(t) + "|"
+		for t: String in all: _add_seen(_plain(t))
 		if c is Label and c.text.strip_edges().length() > 1: _texts[c.text] = true
 
 func _words(said: Array) -> void:
 	for t: String in said:
-		t = t.replace(" · ", " ") if t.contains(" · ") and not _plain(t) in _seen else t
+		t = t.replace(" · ", " ") if t.contains(" · ") and not _has_seen(_plain(t)) else t
 		if t.length() < 2 or THERE.any(func(x: String) -> bool: return t.begins_with(x)): continue
 		sums["texts"] = sums.get("texts", 0) + 1
-		if _plain(t) in _seen: continue
-		if Array(t.split(" ", false)).all(func(x: String) -> bool: return _plain(x) in _seen) and RegEx.create_from_string("\\d").search(t): continue      # the same numbers, put together another way
+		if _has_seen(_plain(t)): continue
+		if Array(t.split(" ", false)).all(func(x: String) -> bool: return _has_seen(_plain(x))) and _digit_re.search(t): continue      # the same numbers, put together another way
 		fault("text only in the browser: \"%s\"" % t.left(160))
 	for t: String in _texts:
 		if NEW.any(func(x: String) -> bool: return t.begins_with(x)) or t.ends_with(" cannot move anywhere from here."): continue
 		if t.begins_with("−") and t.ends_with(" max HP"): continue      # the browser version says so on a portrait during a fight and here only when the hero is opened
 		sums["texts"] = sums.get("texts", 0) + 1
-		if _plain(t) in _said: continue
-		if Array(t.split(" ", false)).all(func(x: String) -> bool: return _plain(x) in _said) and RegEx.create_from_string("\\d").search(t): continue
+		var pt := _plain(t)
+		if _said_set.has(pt) or pt in _said: continue
+		if Array(t.split(" ", false)).all(func(x: String) -> bool:
+			var px := _plain(x)
+			return _said_set.has(px) or px in _said) and _digit_re.search(t): continue
 		fault("text only in Godot: \"%s\"" % t.left(160))

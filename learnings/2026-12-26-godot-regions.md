@@ -38,6 +38,7 @@ most of them on the server; what is said here about the new state was checked on
   ward charm at the gatehouse, the partial report, and "Scout" after it has been done.
 - Places with ids or with the name of the region, hex numbers and words of the planning in labels (`f844c23`).
 - The full commission of Legacy said 500 gp and paid 450. It now says 450.
+- Cross-region manual save refusal after regional combat (`campaign_manual_saves.py` origin disagreement from `movement_remaining` `int(0)` vs JSON `float(0.0)`), post-combat `grappled`/`restrained` persistence in Ostrobard (`campaign_arcs.py`), Raven server polish (Rinisar's combat name, defeated boss portraits, post-victory taunts, Wessex Keep vendor multiplier, standalone Part 2 `rinisar_ridge` dead-end), and Raven browser UI parity (`RavenArcWorkspace.tsx`): see [2026-12-27-manual-save-origin-and-raven-polish.md](2026-12-27-manual-save-origin-and-raven-polish.md).
 
 ### Still there, in Legacy
 
@@ -80,12 +81,12 @@ in `demos.gd` the only faults are the 14 demonstrations that come after it.
 
 ### Found in Ostrobard (27 December 2026, on commit `45b2ae4`)
 
-- **Post-combat `grappled` and `restrained` conditions never clear (`campaign_arcs.py` lines 1576–1603).**
+- **Post-combat `grappled` and `restrained` conditions never clear (`campaign_arcs.py` lines 1576–1603) — repaired (see [2026-12-27-manual-save-origin-and-raven-polish.md](2026-12-27-manual-save-origin-and-raven-polish.md)).**
   `_sync_party_from_arena` clears `dodge`, `disengage`, `burning`, `oil_coated`, and temporary regional prep
   buffs and calls `stand_outside_combat`, but leaves `grappled` (from Camden Highland Griffons' `Rend`) and
   `grappled`/`restrained` (from the Roc's `Talons`) on heroes permanently after combat ends, even across a
   long rest in Castle Blackmarsh. Affected heroes enter later battles with Speed 0 (and Restrained disadvantage).
-- **Manual save refused after winning Camden Mines:** `"Quiet manual save origin disagrees with committed campaign record; records were preserved."`
+- **Manual save refused after winning Camden Mines — repaired (see [2026-12-27-manual-save-origin-and-raven-polish.md](2026-12-27-manual-save-origin-and-raven-polish.md)):** `"Quiet manual save origin disagrees with committed campaign record; records were preserved."`
   (`_validate_quiet_session_against_origin` in `campaign_manual_saves.py` line 747). Reproduced deterministically
   in three runs after winning `encounter.bmo.1302_camden_mines`, while runs that settled Camden via patrol saved
   without error. Reopening the game in a second sitting restored the expedition intact and saving worked again
@@ -93,7 +94,7 @@ in `demos.gd` the only faults are the 14 demonstrations that come after it.
 - **Rumor 20 spoiler in the server's knowledge summary:** `OSTROBARD_KNOWLEDGE["rumor.bm.20"].summary` begins
   with `"False rumor claiming..."` while its status is still `rumor_heard`, before the party asks Duke Caedwine.
 
-### Found in Raven (27 December 2026, on commit `e820713`)
+### Found in Raven (27 December 2026, on commit `e820713` — all repaired, see [2026-12-27-manual-save-origin-and-raven-polish.md](2026-12-27-manual-save-origin-and-raven-polish.md))
 
 - **Manual save refused after winning Tribute Hall and resting at Castle Blackmarsh:** `"Quiet manual save origin disagrees with committed campaign record; records were preserved."`
   (`_validate_quiet_session_against_origin` in `campaign_manual_saves.py`, triggered in `rv_p2_keys` sitting 1

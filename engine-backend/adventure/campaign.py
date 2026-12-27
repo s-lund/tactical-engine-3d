@@ -278,6 +278,12 @@ class CampaignSession(DistrictSession):
         validate_snapshot(snapshot, session)
         record = CampaignRecord(id=session.state.instance_id, party_id=str(uuid4()), party_name=party_name,
             campaign_id=ir.campaign, packages=session.pins(), snapshot=snapshot)
+        record = CampaignStore._validated(record)
+        for u in session._work.state.party.units.values():
+            if type(u.movement_max) is int:
+                u.movement_max = float(u.movement_max)
+            if type(u.movement_remaining) is int:
+                u.movement_remaining = float(u.movement_remaining)
         validated_region: RegionalSnapshot | None = None
         if region is not None:
             aligned = (
@@ -784,6 +790,16 @@ class CampaignSession(DistrictSession):
         validate_snapshot(record.snapshot, self)
         if record.precombat:
             validate_snapshot(record.precombat, self)
+        # Canonicalize the durable record through the same JSON schema validation the store applies
+        # so `self._record` never diverges from `self._store.get(...)`, and normalize `int` movement
+        # fields in-place on `work.state` without replacing `work.state` or string identities.
+        record = CampaignStore._validated(record)
+        if work.state.mode != 'combat':
+            for u in work.state.party.units.values():
+                if type(u.movement_max) is int:
+                    u.movement_max = float(u.movement_max)
+                if type(u.movement_remaining) is int:
+                    u.movement_remaining = float(u.movement_remaining)
         published_region: RegionalSnapshot | None = None
         district_live_cp = None
         regional_cp = None

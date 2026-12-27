@@ -70,7 +70,7 @@ func _stores(r: Dictionary, to: VBoxContainer) -> void:
 		pair(v, SUPPLIES.get(k, plain(k)), "×%d" % qty)
 	if not had: small(v, "No extra Fire gear requisitioned — commission Bedewald at 1602 Wessex Keep to unlock half-price oil, torches, and Alchemist's Fire.")
 
-## Server truth for the three 1807 levers (raven_operations.py): matches active_hq_levers, unlike the browser view which checks tier > 0 and omits Kinkaris.
+## Server truth for the three 1807 levers (raven_operations.py), matching active_hq_levers and RavenArcWorkspace.tsx.
 func _levers(r: Dictionary, to: VBoxContainer) -> void:
 	heading(to, "1807 HQ Bounded Levers (%d/3)" % r.active_hq_levers)
 	small(to, "Bounded tactical ops")

@@ -298,3 +298,16 @@ def test_atomic_refusals_across_slice1_and_slice2():
     with pytest.raises(ValueError, match="forced_truce_requires_at_least_two_active_levers"):
         resolve_1807_elana(s2_sanctum, "forced_truce")
     assert s2_sanctum.model_dump() == snap2
+
+    # Standalone Slice 2 cannot walk from raven_ravines into dead-end rinisar_ridge without s1 charter!
+    s2_ravines = travel(travel(travel(s2, "loc.bmr.bateater_hollow").state, "loc.bmr.tribute_gate").state, "loc.bmr.raven_ravines").state
+    snap_rav = s2_ravines.model_dump()
+    with pytest.raises(ValueError, match="route_locked:quest.bmr.hydra_crisis"):
+        travel(s2_ravines, "loc.bmr.rinisar_ridge")
+    assert s2_ravines.model_dump() == snap_rav
+
+    # With both s1 and s2 active, rinisar_ridge <-> raven_ravines shortcut works cleanly.
+    s2_both = s2_ravines.model_copy(update={"quest_hydra_crisis": "full"})
+    s2_at_ridge = travel(s2_both, "loc.bmr.rinisar_ridge").state
+    assert s2_at_ridge.location == "loc.bmr.rinisar_ridge"
+    assert travel(s2_at_ridge, "loc.bmr.raven_ravines").state.location == "loc.bmr.raven_ravines"

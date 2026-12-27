@@ -183,3 +183,126 @@ def test_engine_change_preserves_incompatible_combat_save(client, monkeypatch):
     assert 'engine version' in response.json()['detail']
     assert current(tab)['id'] == before['id']
     assert arena(current(tab)) == arena(before)
+
+
+def test_manual_save_after_regional_combat_clears_grapple_and_preserves_canonical_origin(tmp_path):
+    """Regression: speed-0/grappled heroes in regional combat never break quiet manual saves or stay grappled.
+
+    SRD 5.2 Rules Glossary -> Grappled (p. 182), Restrained (p. 187), rules/SRD_CC_v5.2.pdf.
+    """
+    import random
+    import campaign_api
+    import campaign_api_models as m
+    import campaign_manual_saves as manual
+    import campaign_packages
+    from adventure import district_state as d
+    from campaign_arcs import settle_active_arc_combat_if_done
+    from campaign_player import PlayerCampaignSession, project
+    from models import CharacterDraft
+    from srd.character import finalize_character, unit_from_character
+    from srd.magic_initiate import owned_spell_ids
+    from srd.mastery import effective_speed
+    from srd.spell_access import recommended
+
+    records, units = {}, {}
+    specs = [
+        ("hero-fighter", "Bram", "fighter", "champion", "soldier"),
+        ("hero-cleric", "Sera", "cleric", "life_domain", "acolyte"),
+        ("hero-sorcerer", "Tamsin", "sorcerer", "draconic_sorcery", "sage"),
+        ("hero-rogue", "Corin", "rogue", "thief", "criminal"),
+    ]
+    for idx, (hid, name, cid, sub, bg) in enumerate(specs):
+        rec = finalize_character(
+            CharacterDraft(name=name, species_id="human", background_id=bg, class_id=cid),
+            character_id=hid,
+        )
+        rec.class_level, rec.xp = 9, 48000
+        rec.subclass = sub
+        rec.hp = rec.hp_max = 100 if cid == "fighter" else 80
+        rec.gold_gp = 650 if idx == 0 else 0
+        if cid in {"cleric", "sorcerer"}:
+            probe = unit_from_character(rec, (0, 0), "N", unit_id=hid)
+            rec.spell_selection = recommended(
+                cid,
+                level=9,
+                divine_order=rec.divine_order,
+                primal_order=rec.primal_order,
+                excluded_spells=owned_spell_ids(probe),
+            )
+            rec.spell_selection_level = 9
+        records[hid] = rec
+        u = unit_from_character(rec, (0, 0), "N", unit_id=hid)
+        u.hp = u.hp_max = rec.hp_max
+        units[hid] = u
+
+    store = CampaignStore(tmp_path)
+    ir, catalog, bindings, _ = campaign_packages.package()
+    sess = PlayerCampaignSession.create(
+        store,
+        ir,
+        d.Party(records=records, units=units, currency_gp=650, xp_remainder=0),
+        catalog=catalog,
+        bindings=bindings,
+        party_name="Ostrobard Vanguard",
+        districts=campaign_packages.registered_districts(),
+        rng=random.Random(616),
+    )
+
+    def send(intent_obj):
+        req = m.IntentRequest(revision=sess.state.revision, intent=intent_obj)
+        manual.record_event(sess, req, campaign_api.dispatch)
+        return project(sess)
+
+    send(m.RegionalArcIntent(type="regional_arc", arc="hub", method="enter_ostrobard", params={"slice": "slice2"}))
+    send(m.RegionalArcIntent(type="regional_arc", arc="ostrobard", method="brief_camden_mines", params={}))
+    send(
+        m.RegionalArcIntent(
+            type="regional_arc",
+            arc="ostrobard",
+            method="start_tactical_combat",
+            params={"encounter_id": "encounter.bmo.1302_camden_mines"},
+        )
+    )
+    game = sess._arc_combat.game
+    game.confirm_deployment()
+    # Simulate Ostrobard Griffon Rend (grappled) & Roc Talons (grappled + restrained)
+    # plus raw int 0 assignment on movement_remaining inside the live arena.
+    fighter = game.units["hero-fighter"]
+    rogue = game.units["hero-rogue"]
+    fighter.conditions.extend(["grappled", "restrained", "prone"])
+    fighter.spell_modifiers["ostrobard_grapple"] = {"grappler_id": "roc", "escape_dc": 19, "restrained": True}
+    fighter.movement_remaining = 0  # int 0 must not diverge from JSON float 0.0
+    rogue.conditions.append("grappled")
+    rogue.spell_modifiers["ostrobard_grapple"] = {"grappler_id": "griffon", "escape_dc": 14, "restrained": False}
+    assert type(effective_speed(rogue)) is float and effective_speed(rogue) == 0.0
+    rogue.movement_remaining = effective_speed(rogue)
+
+    game._pending = None
+    game._playback_queue.clear()
+    game.pending_decision = None
+    game._decision_queue.clear()
+    for u in game.units.values():
+        if u.controller == "ai":
+            u.hp = 0
+            u.dead = True
+    game._check_combat_over()
+    assert settle_active_arc_combat_if_done(sess) is True
+
+    # Grappled/restrained (and prone once freed) clear cleanly and movement_remaining stays canonical float.
+    for uid in ("hero-fighter", "hero-rogue"):
+        u = sess.state.party.units[uid]
+        assert "grappled" not in u.conditions
+        assert "restrained" not in u.conditions
+        assert "prone" not in u.conditions
+        assert "ostrobard_grapple" not in u.spell_modifiers
+        assert type(u.movement_remaining) is float
+
+    # Quiet manual save immediately after regional combat succeeds and round-trips cleanly.
+    saved = manual.write(sess, manual.SaveRequest(name="After Camden", revision=sess.state.revision), tmp_path)
+    branched, _ = manual.load_branch(saved.id, tmp_path, store, campaign_api.dispatch)
+    assert branched.instance_id != sess.instance_id
+
+    # Returning to Castle Blackmarsh and resting still permits manual saves cleanly.
+    send(m.RegionalArcIntent(type="regional_arc", arc="hub", method="return_to_castle", params={}))
+    saved_hub = manual.write(sess, manual.SaveRequest(name="Back at Harbor", revision=sess.state.revision), tmp_path)
+    assert saved_hub.name == "Back at Harbor"

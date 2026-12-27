@@ -62,6 +62,8 @@ def durable_copy(unit: Unit) -> Unit:
     if isinstance(chest, dict):
         chest.pop("arena_spot", None)
     saved.position = Vec3(x=0, y=0, z=0)
+    saved.movement_max = float(saved.movement_max)
+    saved.movement_remaining = float(saved.movement_remaining)
     # A dropped owned weapon still needs retrieval, but its old arena's tile
     # cannot constrain the retrieval control in a different encounter.
     saved.dropped_weapon_at = None
