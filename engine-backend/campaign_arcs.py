@@ -1867,6 +1867,12 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
     for uid in party_ids:
         unit = game.units[uid].model_copy(deep=True)
         remove_status(unit, spell="grapple")
+        # Clear arena-bound Grappled/Restrained conditions (e.g. Ostrobard Griffon Rend
+        # and Roc Talons; Rules Glossary -> Grappled p. 182, Restrained p. 187,
+        # rules/SRD_CC_v5.2.pdf) so defeated/escaped grapples cannot persist past combat.
+        remove_status(unit, condition="grappled")
+        remove_status(unit, condition="restrained")
+        unit.dragging = False
         # Clear temporary Coven ward aura copy after the single sanctified encounter.
         unit.status_sources = [e for e in unit.status_sources if not (e.get("spell") == "aura_of_life" and e.get("source") == "coven_marsh_ward")]
         had_anchor_bolts = "dragon_anchor_bolts" in unit.conditions
