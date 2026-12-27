@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monster studies · 3D Workshop</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">
+{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 42 46" width="38" height="42" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true">
+      <path d="M21 2 39 12 39 33 21 44 3 33 3 12Z M3 12 21 23 39 12 M21 44V23 M3 33 21 2 39 33Z"/>
+    </svg>
+    <div><small>3D Workshop</small><span>Monster studies</span></div>
+  </div>
+  <div class="subject">
+    <button id="prev" title="Previous monster (←)" aria-label="Previous monster">‹</button>
+    <div><small id="count"></small><h1 id="title"></h1></div>
+    <button id="next" title="Next monster (→)" aria-label="Next monster">›</button>
+  </div>
+  <div class="switch" aria-label="Revision">
+    <button id="pass1" aria-pressed="false">01 &nbsp;Shape</button>
+    <button id="pass2" aria-pressed="true">02 &nbsp;Finish</button>
+    <button id="pass3" aria-pressed="false" hidden>03 &nbsp;Sculpt</button>
+  </div>
+</header>
+<main>
+  <div class="panes">
+    <article><h2><span id="before">Before</span> <button id="swap" hidden></button></h2><a id="source" download></a></article>
+    <article class="revised"><h2 id="revision">Revised</h2><a id="export" download></a></article>
+    <article><h2>Original sprite</h2><a id="png" target="_blank" rel="noopener"></a></article>
+  </div>
+  <div id="stage">
+    <canvas id="gl"></canvas><div id="paper"><canvas id="sprite"></canvas></div>
+    <div id="status" role="status">Loading studies…</div>
+  </div>
+  <div class="notes"><p id="issue"></p><p id="change"></p><p id="gap"></p></div>
+</main>
+<footer>
+  <div class="bar">
+    <div class="transport">
+      <button id="play" aria-label="Play or pause" title="Play or pause (Space)">▶</button>
+      <select id="move" aria-label="Animation"></select>
+      <input id="time" type="range" min="0" max="1" value="0" step="0.001" aria-label="Animation position">
+      <output id="seconds"></output>
+    </div>
+    <div class="directions" aria-label="Sprite directions"></div>
+    <div class="tools">
+      <button id="clay" aria-pressed="false" title="See the unpainted shapes">Clay</button>
+      <button id="light" aria-pressed="false" title="Switch between studio and warm dusk lighting">Dusk</button>
+      <button id="reset" title="Restore camera (R)">Reset view</button>
+    </div>
+  </div>
+  <nav aria-label="Monster index"></nav>
+  <div class="guide"><span id="label"></span><a id="group" hidden></a><span>← → &nbsp; Browse &nbsp; · &nbsp; Q E &nbsp; Turn &nbsp; · &nbsp; Drag &nbsp; Orbit &nbsp; · &nbsp; Shift + drag &nbsp; Pan &nbsp; · &nbsp; Wheel &nbsp; Zoom</span></div>
+</footer>
+<script type="module" src="/viewer.js"></script>
+</body></html>

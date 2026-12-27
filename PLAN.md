@@ -1006,6 +1006,10 @@ Golden fixtures already execute deterministically. Generalize without redesignin
 
 ## P — Controls, readability and art
 
+- [x] **Workshop monster studies (26 December 2026)** — Two rigged revisions of each of the 16 Workshop monsters, reviewed against the original models and directional sprite templates. [Viewer and reproduction instructions](scripts/monster_studies/README.md).
+- [x] **Four animal sculpts (27 December 2026)** — A third rigged study for the Celestial Steed, black bear and both scavenger dogs. The [animal viewer](http://127.0.0.1:8166/?group=animals#otherworldly_steed) compares each sculpt with its previous finish or original model and its directional sprite.
+- [x] **Group C approval (27 December 2026)** — The Workshop and Godot use the third pass for the four animals and the second for the other 12. The comparison viewer retains all 16 originals and 36 revisions. All 120 clips passed Godot movement checks in both the isolated review copy and the game project.
+
 **BM07 bounded W3/P delivery:** [presentation package and evidence](docs/adventures/blackmarsh/BM07_PRESENTATION.md).
 Strict asset/subject/route/anchor bindings, backend-only discovery filtering,
 independent concealed-room images, owned-light gating, explicit map URLs/aspects
