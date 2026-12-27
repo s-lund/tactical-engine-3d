@@ -1,0 +1,152 @@
+schema_version: 1
+id: blackmarsh_greywoods_shire_slice2
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes Stardell Falls, the rock-carved Temple of Silvanus behind the cataract, the blazing Greywoods Planar Fire Breach, and the Rednut River Snake Dens in crisp present tense.
+  voice:
+    register: Reverent yet unsentimental low fantasy.
+    cadence: Architectural and natural landmarks anchored in light, sound, and active hazards.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmgw.nilal
+  role: character
+  characterization: King Nilal of Stardell Falls, lawful elven monarch and battle-mage ruling from the West King's Tower beside Lady Aerindel.
+  voice:
+    register: Regal, measured elven sovereign.
+    cadence: Formal cadence tempering ancient memory of the wasteland with urgent defense of the Greywoods.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmgw.aerindel
+  role: character
+  characterization: Queen Lady Aerindel of Stardell Falls, co-ruler and accomplished spell-blade presiding from the East Queen's Tower and safeguarding the Viz waters and Grey Ash groves.
+  voice:
+    register: Sharp, luminous elven queen and arcanist.
+    cadence: Crisp observations cutting straight through tavern slander to planar realities.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmgw2.title
+  kind: label
+  text: Greywoods & Stardell Falls — Twin Towers, Planar Fire Breach & Rednut Dens
+  context: Greywoods and Stardell Falls chapter title.
+  source: docs/adventures/blackmarsh/greywoods_shire/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "59f23ed69391b78b56f7cdefd96394d8d82b27ebc0e3eeed10d6f7441f468b14"
+- id: bmgw2.site.stardell_falls
+  kind: label
+  text: Stardell Falls & the Twin Towers
+  context: Site title for Stardell Falls exterior.
+  source: Blackmarsh 0804 (RTF L208-213).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "e80a4e692dd26324ff784a1bdda157fcd715cc0d0623ebf6388e3d79d99c9013"
+- id: bmgw2.site.silvanus_temple
+  kind: label
+  text: Rock-Carved Temple of Silvanus Behind the Falls
+  context: Sub-location label for the temple carved behind Stardell Falls.
+  source: Blackmarsh 0804 (RTF L211-213).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "9cf33585ba749824c293c4d34df55a04b39abd32bc7e92e295c2746eae7189c2"
+- id: bmgw2.site.planar_fire_breach
+  kind: label
+  text: Greywoods Planar Fire Breach
+  context: Site title for the torn planar wall in the Greywoods.
+  source: Blackmarsh 0605 (RTF L192-193); Rumor 03 (L129).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "df2f3a5a0ef433215cbfaaf1043aee0324e0acc1f558b94c1b24977aac91b69e"
+- id: bmgw2.site.rednut_snake_dens
+  kind: label
+  text: Rednut River Snake Dens
+  context: Site title for the giant-serpent bend on the Rednut River.
+  source: Blackmarsh 0302 (RTF L164-165); Rednut River (L88-90).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "e84fd35ddad3c2e403ea08f8314e2fefca7f60fc1037fb85c7f9509a7baf8e59"
+- id: bmgw2.loc.stardell_falls_0804
+  kind: narration
+  speaker: narrator
+  text: Semicircular rings of elven steadings frame a roaring forty-foot waterfall plunging into a mist-hung crystal lynn at the heart of the Greywoods. On either cliff rise two slender towers of shimmering grey stone—the King's Tower to the west and the Queen's Tower to the east—joined above the spray by an arched stone bridge, while dried grey ash seeds glitter like pure Viz beneath the ancient forest boughs.
+  context: Arrival description at Stardell Falls exterior.
+  source: Blackmarsh 0804 (RTF L208-213); Greywoods (L109-111).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "1aa90d7bf986f238c55ed3637c827e8853f702caba9236a481c877159e93f87f"
+- id: bmgw2.loc.silvanus_temple_0804
+  kind: narration
+  speaker: narrator
+  text: A wet stone stair winds down behind the thunderous veil into a vaulted temple of Silvanus hewn straight out of the living cliff. Refracted zenith light pours down through forty feet of falling Viz-rich water, bathing moss-carved pillars and antler-crowned altars in cool silver-green shimmer while quiet elven priests fill chilled spring flasks for the wardens of the forest.
+  context: Description when entering the rock-carved Temple of Silvanus behind Stardell Falls.
+  source: Blackmarsh 0804 (RTF L211-213).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "10a6b9c089c90667d29fb7bf60c41412a96c44957b7d3937266d4570d835424b"
+- id: bmgw2.loc.planar_fire_breach_0605
+  kind: narration
+  speaker: narrator
+  text: Pale Grey Ash trunks stand charred around a jagged vertical tear hanging open in the forest air—proof that the boundary between worlds truly thins within the Greywoods. Forty-eight elven warriors and spell-wardens clash desperately against a dozen roaring flame elementals and salamanders spilling through the rift, while dozens more elves encircle the blaze felling timber firebreaks through choking smoke.
+  context: Arrival description at the Greywoods Planar Fire Breach (closes Rumor 03).
+  source: Blackmarsh 0605 (RTF L192-193); Rumor 03 (L129).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "cb671f9a9b47758ee483102dc268d1ce65962414be11726ef8d9834338a80bac"
+- id: bmgw2.loc.rednut_snake_dens_0302
+  kind: narration
+  speaker: narrator
+  text: Crimson-leaved Rednut groves overhang a wide sweeping bend of the Rednut River, dropping autumn nuts across the amber current where distant griffons wheel and dive for a meal. Along the inside clay bank, shadowed burrow mouths honeycomb the mud every hundred yards, wide enough for huge river constrictors and coiled nests of venomous snakes to strike unwary raft crews.
+  context: Arrival description at the Rednut River Snake Dens.
+  source: Blackmarsh 0302 (RTF L164-165); Rednut River (L88-90).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "105362f7cfe7600090b661ee21b3845a177b1e7b85197034b543cc73a437618e"
+- id: bmgw2.nilal.audience
+  kind: dialogue
+  speaker: actor.bmgw.nilal
+  delivery:
+    intention: welcome
+    emotion: solemn
+    direction: Standing midway across the grey-stone bridge above the mist of Stardell Falls beside Lady Aerindel.
+  text: You stand where our kin healed a shattered wasteland two millennia past. The ash-colored seeds underfoot remind us what fire once did to this bay—and now a planar wall has torn open west of our lynn, loosing flame demons upon our wardens. Aid our containment line or step beneath the falls for Silvanus's cold waters, and the Greywood Court will share its waterfall Viz.
+  context: King Nilal's audience on the Twin-Tower Bridge.
+  source: Blackmarsh 0804 (RTF L208-213); 0605 (L192-193); Greywoods (L109-111).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "b6a00fbfa294973352f4f10b68c33517a21f93344b37606faf213b00faec9294"
+- id: bmgw2.aerindel.refute_rumor04
+  kind: dialogue
+  speaker: actor.bmgw.aerindel
+  delivery:
+    intention: clarify
+    emotion: incisive
+    direction: Glancing down the misty cascade toward the distant Castle Blackmarsh road.
+  text: Harbor gossips claim our garrison throws wild feasts of debauchery behind Castle Blackmarsh's walls—an absurd slander spread by those who resent elven wardens sealing Atacyl's vaults. Our folk stand cold watches over crumbling dungeons and burning rifts, not revels. Carry that truth south, and take our Viz blessing against the breach's flame.
+  context: Lady Aerindel refuting Rumor 04 at Stardell Falls.
+  source: Blackmarsh Rumor 04 (RTF L130, F); 0804 (L208-213); 0913 (L235-237).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "a84a98b022bed042908439705e46ac4dbabbec9f9667a704dc8c821251537980"
+- id: bmgw2.ending.chronicle
+  kind: ending
+  speaker: narrator
+  text: Beneath the twin shimmering towers of Stardell Falls and across the green hills of Newcombe Shire, the Greywoods breathe safely once more. The planar fire breach is sealed, the Rednut River bend runs open for autumn barges, Ashdown's Ranger kin and Greenton's woolsack traders prosper in accord, and Stardell's waterfall Viz stands recorded beside Mayor Holbein's finished canvas.
+  context: Final Greywoods, Stardell Falls, and Halfling Shire arc ending.
+  source: Blackmarsh 0804, 0605, 0608, 0610, 0409, 0302 (RTF L164-213).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "907583c54f6a6d2df167e7b7ccbc8bbcd1d06f626ca17dc4cb586c6d6f2e4946"

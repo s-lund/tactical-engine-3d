@@ -144,11 +144,13 @@ def estimated_save_fail_chance(
     from srd.creatures_dragon_mountain import DRAGON_MOUNTAIN_BY_ID
     from srd.creatures_western_wilds import WESTERN_WILDS_BY_ID, has_hobgoblin_aura_of_authority
     from srd.creatures_southern_frontier import SOUTHERN_FRONTIER_BY_ID
+    from srd.creatures_greywoods_shire import GREYWOODS_SHIRE_BY_ID
     block = block_for(target) if target is not None else None
     dm_block = DRAGON_MOUNTAIN_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     ww_block = WESTERN_WILDS_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     sf_block = SOUTHERN_FRONTIER_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
-    save_block = block or dm_block or ww_block or sf_block
+    gw_block = GREYWOODS_SHIRE_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
+    save_block = block or dm_block or ww_block or sf_block or gw_block
     if save_block is not None and ability in save_block.saves:
         modifier = save_block.saves[ability]
     elif target is not None:
@@ -265,10 +267,12 @@ def resolve_save(
     from srd.creatures_dragon_mountain import DRAGON_MOUNTAIN_BY_ID
     from srd.creatures_western_wilds import WESTERN_WILDS_BY_ID, has_hobgoblin_aura_of_authority
     from srd.creatures_southern_frontier import SOUTHERN_FRONTIER_BY_ID
+    from srd.creatures_greywoods_shire import GREYWOODS_SHIRE_BY_ID
     block = block_for(target) if target is not None else None
     dm_block = DRAGON_MOUNTAIN_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     ww_block = WESTERN_WILDS_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     sf_block = SOUTHERN_FRONTIER_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
+    gw_block = GREYWOODS_SHIRE_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     if ((dm_block is not None and getattr(dm_block, "magic_resistance", False))
             or (ww_block is not None and getattr(ww_block, "magic_resistance", False))) and source is not None:
         advantage = True
@@ -289,7 +293,7 @@ def resolve_save(
         from srd.c5_species import halfling_luck_reroll
         face, _ = halfling_luck_reroll(target, face, dice)
     modifier = ability_modifier(score)
-    save_block = block or dm_block or ww_block or sf_block
+    save_block = block or dm_block or ww_block or sf_block or gw_block
     if save_block is not None and ability in save_block.saves:
         # Exact SRD 5.2 stat block: printed SAVE column.
         modifier = save_block.saves[ability]

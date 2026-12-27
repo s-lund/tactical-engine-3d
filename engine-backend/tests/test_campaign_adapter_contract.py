@@ -317,7 +317,7 @@ def assert_adapter_protocol_and_registry(adapter: RegionalArcAdapter) -> None:
     assert isinstance(adapter, RegionalArcAdapter)
     desc = adapter.descriptor
     assert isinstance(desc, ArcAdapterDescriptor)
-    assert desc.arc in {"borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier"}
+    assert desc.arc in {"borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire"}
     assert desc.supported_slices
     assert desc.entry_methods
 
@@ -1463,10 +1463,11 @@ def test_borders_pilot_registry_boundary_and_a2_a3_zero_edit_extensibility() -> 
     import campaign_arcs_dragon_mountain as cadm
     import campaign_arcs_western_wilds as caww
     import campaign_arcs_southern_frontier as casf
+    import campaign_arcs_greywoods_shire as cagw
 
     # Adapter modules have zero top-level imports from coordinator/API/visualizer.
     forbidden_roots = {"campaign_arcs", "campaign_api", "campaign_api_models", "campaign_player"}
-    for mod in (cab, cal, car, cav, casb, cao, cadm, caww, casf):
+    for mod in (cab, cal, car, cav, casb, cao, cadm, caww, casf, cagw):
         src_path = Path(inspect.getfile(mod))
         tree = ast.parse(src_path.read_text(encoding="utf-8"), filename=str(src_path))
         for node in tree.body:
@@ -1489,6 +1490,7 @@ def test_borders_pilot_registry_boundary_and_a2_a3_zero_edit_extensibility() -> 
         "dragon_mountain",
         "western_wilds",
         "southern_frontier",
+        "greywoods_shire",
     )
     assert isinstance(live_reg.get("borders"), cab.BordersArcAdapter)
     assert isinstance(live_reg.get("legacy"), cal.LegacyArcAdapter)
@@ -1499,6 +1501,7 @@ def test_borders_pilot_registry_boundary_and_a2_a3_zero_edit_extensibility() -> 
     assert isinstance(live_reg.get("dragon_mountain"), cadm.DragonMountainArcAdapter)
     assert isinstance(live_reg.get("western_wilds"), caww.WesternWildsArcAdapter)
     assert isinstance(live_reg.get("southern_frontier"), casf.SouthernFrontierArcAdapter)
+    assert isinstance(live_reg.get("greywoods_shire"), cagw.GreywoodsShireArcAdapter)
     for em, expected_arc in (
         ("enter_borders", "borders"),
         ("advance_borders_slice2", "borders"),
@@ -1517,6 +1520,8 @@ def test_borders_pilot_registry_boundary_and_a2_a3_zero_edit_extensibility() -> 
         ("advance_western_wilds_slice2", "western_wilds"),
         ("enter_southern_frontier", "southern_frontier"),
         ("advance_southern_frontier_slice2", "southern_frontier"),
+        ("enter_greywoods_shire", "greywoods_shire"),
+        ("advance_greywoods_shire_slice2", "greywoods_shire"),
     ):
         assert live_reg.resolve_entry_method(em) is live_reg.get(expected_arc)
 
@@ -2177,6 +2182,7 @@ def test_a4a_registry_rejects_duplicates_and_retires_5way_branching(tmp_path: Pa
     import campaign_arcs_dragon_mountain as cadm
     import campaign_arcs_western_wilds as caww
     import campaign_arcs_southern_frontier as casf
+    import campaign_arcs_greywoods_shire as cagw
     import campaign_arcs_smoking_bay as casb
     import campaign_arcs_vasan as cav
     from adventure.campaign_store import CampaignStore
@@ -2192,6 +2198,7 @@ def test_a4a_registry_rejects_duplicates_and_retires_5way_branching(tmp_path: Pa
         "dragon_mountain",
         "western_wilds",
         "southern_frontier",
+        "greywoods_shire",
     )
     for builder, arc_name in (
         (cab.build_borders_adapter, "borders"),
@@ -2203,6 +2210,7 @@ def test_a4a_registry_rejects_duplicates_and_retires_5way_branching(tmp_path: Pa
         (cadm.build_dragon_mountain_adapter, "dragon_mountain"),
         (caww.build_western_wilds_adapter, "western_wilds"),
         (casf.build_southern_frontier_adapter, "southern_frontier"),
+        (cagw.build_greywoods_shire_adapter, "greywoods_shire"),
     ):
         with pytest.raises(ValueError, match=f"duplicate_arc_adapter_registration:{arc_name}"):
             reg.register(builder())
@@ -2519,7 +2527,7 @@ def test_a4b_every_registered_launch_option_and_5arc_save_load_roundtrip_and_arc
             available = view["regional_arcs"]["available_arcs"]
             expected_ids = [str(pkg["id"]) for pkg in campaign_packages.optional_arc_packages()]
             assert [opt["id"] for opt in available] == expected_ids
-            assert len(available) == 17
+            assert len(available) == 19
 
             # 1. Every registered launch option carries a valid backend launch_intent and launches cleanly.
             for opt in available:

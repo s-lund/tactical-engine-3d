@@ -298,6 +298,46 @@ class MonsterMixin:
                                     f"{attacker.name}'s Bite and contracts the Weretiger Lycanthrope Curse!"
                                 ),
                             )
+        # Greywoods & Halfling Shire SRD 5.2 on-hit traits: Fire Elemental Burn -> burning (pp. 281-282)
+        # & Water Susceptibility splash when attacking with Stardell Waterfall Mist-Flask (p. 282).
+        from srd.creatures_greywoods_shire import GreywoodsShireBlock, is_water_susceptible_fire_elemental
+        if (
+            isinstance(block, GreywoodsShireBlock)
+            and attack is not None
+            and block.burn_applies_burning
+            and attack.id == "burn"
+            and not defender.dead
+            and defender.hp > 0
+            and "fire" not in defender.damage_immunities
+        ):
+            if "burning" not in defender.conditions:
+                defender.conditions.append("burning")
+            self._push_log(
+                "buff",
+                actor=attacker.name,
+                target=defender.name,
+                attack_name="Burn",
+                text=f"{attacker.name}'s searing touch ignites {defender.name} — Burning (1d4 Fire at start of turn)!",
+            )
+        if (
+            not defender.dead
+            and defender.hp > 0
+            and "gw_viz_flask" in getattr(attacker, "conditions", ())
+            and is_water_susceptible_fire_elemental(defender)
+        ):
+            cold_raw = dice.roll(1, 6)
+            cold_taken = self._hurt(defender, cold_raw, dice, damage_type="cold", source=attacker)
+            self._push_log(
+                "damage",
+                actor=attacker.name,
+                target=defender.name,
+                damage=cold_taken,
+                attack_name="Water Susceptibility",
+                text=(
+                    f"{attacker.name}'s Stardell Waterfall Mist-Flask splashes cold spring Viz onto {defender.name} "
+                    f"— Water Susceptibility deals {cold_taken} Cold damage!"
+                ),
+            )
         effect = attack.on_hit if attack else None
         if effect is None or defender.dead or defender.hp <= 0:
             return
@@ -352,9 +392,135 @@ class MonsterMixin:
         if drain is not None and pending.block_attack == drain.id:
             return self._resolve_save_drain(attacker, self.units.get(pending.defender_id), drain,
                                             multiattack=pending.multiattack)
+        from srd.creatures_greywoods_shire import GreywoodsShireBlock
+        if (
+            isinstance(block, GreywoodsShireBlock)
+            and block.constrict is not None
+            and pending.block_attack == block.constrict.id
+        ):
+            return self._resolve_gw_constrict(
+                attacker,
+                self.units.get(pending.defender_id),
+                block.constrict,
+                multiattack=pending.multiattack,
+            )
         self._use_block_attack(attacker, pending.block_attack)
+        if isinstance(block, GreywoodsShireBlock) and block.is_swarm and block.swarm_bloodied_die > 0:
+            if attacker is not None and attacker.hp <= (attacker.hp_max // 2):
+                attacker.attack_die = block.swarm_bloodied_die
         return self._try_resolve_combat(pending.attacker_id, pending.defender_id,
                                         opportunity=pending.opportunity, multiattack=pending.multiattack)
+
+    def _resolve_gw_constrict(self, attacker, defender, constrict, *, multiattack):
+        """SRD 5.2 Constrict save-grapple (Giant Constrictor Snake p. 347 / Salamander p. 318)."""
+        from game_playback import PendingCombat
+        from models import CombatTargetResult
+
+        if (
+            attacker is None
+            or defender is None
+            or attacker.hp <= 0
+            or defender.dead
+            or defender.hp <= 0
+            or set(attacker.conditions) & {'incapacitated', 'paralyzed', 'unconscious'}
+        ):
+            return None
+        dist_ft = min(
+            chebyshev_distance(a, b) * 5
+            for a in attacker.occupied_cells()
+            for b in defender.occupied_cells()
+        )
+        if dist_ft > constrict.reach_feet or defender.size not in constrict.max_target_sizes:
+            return None
+        if not multiattack:
+            if not attacker.action_available:
+                return None
+            self._consume_action(attacker, magic=False)
+        dice = Dice(self.rng)
+        adv_vs_beast = (
+            attacker.creature_type == 'beast'
+            and 'gw_antivenom' in getattr(defender, 'conditions', ())
+        )
+        save = resolve_save(
+            dice,
+            score=defender.strength,
+            dc=constrict.save_dc,
+            ability='STR',
+            target=defender,
+            source=attacker,
+            advantage=adv_vs_beast,
+            botanical_context=self.botanical_context,
+        )
+        taken = 0
+        if not save.success:
+            bludg = dice.roll(constrict.bludgeoning_dice, constrict.bludgeoning_die) + constrict.bludgeoning_modifier
+            taken = self._hurt(defender, bludg, dice, damage_type='bludgeoning', source=attacker)
+            if constrict.fire_dice > 0 and defender.hp > 0 and not defender.dead:
+                fire_raw = dice.roll(constrict.fire_dice, constrict.fire_die)
+                taken += self._hurt(defender, fire_raw, dice, damage_type='fire', source=attacker)
+            if defender.hp > 0 and not defender.dead:
+                if 'grappled' not in defender.condition_immunities and 'grappled' not in defender.conditions:
+                    defender.conditions.append('grappled')
+                if (
+                    constrict.applies_restrained
+                    and 'restrained' not in defender.condition_immunities
+                    and 'restrained' not in defender.conditions
+                ):
+                    defender.conditions.append('restrained')
+                meta = dict(getattr(defender, 'spell_modifiers', None) or {})
+                meta['gw_constrict_grapple'] = {
+                    'grappler_id': attacker.id,
+                    'escape_dc': int(constrict.escape_dc),
+                    'restrained': bool(constrict.applies_restrained),
+                }
+                defender.spell_modifiers = meta
+        extra_cond = ' and Restrained' if constrict.applies_restrained else ''
+        self._push_log(
+            'save',
+            actor=defender.name,
+            target=attacker.name,
+            damage=taken,
+            attack_name=constrict.name,
+            save_ability='STR',
+            save_dc=constrict.save_dc,
+            save_success=save.success,
+            text=(
+                f"{defender.name} wriggles free of {attacker.name}'s {constrict.name} (DC {constrict.save_dc} STR)."
+                if save.success
+                else f"{attacker.name}'s {constrict.name} coils around {defender.name} for {taken} damage — Grappled{extra_cond} (escape DC {constrict.escape_dc})!"
+            ),
+        )
+        origin = (attacker.position.x, attacker.position.y)
+        target = (defender.position.x, defender.position.y)
+        attacker.facing, defender.facing = facing_toward(origin, target), facing_toward(target, origin)
+        outcome = 'miss' if save.success else 'hit'
+        return PendingCombat(
+            id=self._next_playback_id(),
+            attacker_id=attacker.id,
+            defender_id=defender.id,
+            attacker_facing=attacker.facing,
+            defender_facing=defender.facing,
+            outcome=outcome,
+            damage=taken,
+            damage_type='bludgeoning',
+            resolved=True,
+            delivery='melee',
+            attack_name=constrict.name,
+            save_ability='STR',
+            save_dc=constrict.save_dc,
+            save_success=save.success,
+            multiattack=multiattack,
+            target_results=[
+                CombatTargetResult(
+                    unit_id=defender.id,
+                    damage=taken,
+                    damage_type='bludgeoning',
+                    outcome=outcome,
+                    save_success=save.success,
+                    downed=defender.hp <= 0,
+                )
+            ],
+        )
 
     def _resolve_save_drain(self, attacker, defender, drain, *, multiattack):
         """Wight Life Drain: DC 13 Constitution save by one creature within 5 ft;
@@ -1850,6 +2016,32 @@ class MonsterMixin:
                 return len(block.multiattack) or 1
             self._use_block_attack(hunter, melee_atk.id)
             return len(block.multiattack) or 1
+        from srd.creatures_greywoods_shire import GreywoodsShireBlock
+        if isinstance(block, GreywoodsShireBlock):
+            melee_atk = next((a for a in block.attacks if a.kind == 'melee'), block.attacks[0])
+            ranged_atk = next((a for a in block.attacks if a.kind != 'melee'), None)
+            can_melee = self._reaches_melee(hunter, prey, melee=melee_atk.id)
+            if block.id == 'salamander':
+                if can_melee:
+                    self._use_block_attack(hunter, 'flame_spear')
+                    if 'grappled' in prey.conditions:
+                        return ['flame_spear', 'flame_spear']
+                    return ['flame_spear', 'constrict']
+                self._use_block_attack(hunter, 'flame_spear_thrown')
+                return ['flame_spear_thrown', 'flame_spear_thrown']
+            if block.id == 'giant_constrictor_snake':
+                self._use_block_attack(hunter, 'bite')
+                return ['bite', 'constrict']
+            if block.is_swarm and block.swarm_bloodied_die > 0:
+                self._use_block_attack(hunter, melee_atk.id)
+                if hunter.hp <= (hunter.hp_max // 2):
+                    hunter.attack_die = block.swarm_bloodied_die
+                return 1
+            if ranged_atk is not None and not can_melee:
+                self._use_block_attack(hunter, ranged_atk.id)
+                return len(block.multiattack) or 1
+            self._use_block_attack(hunter, melee_atk.id)
+            return len(block.multiattack) or 1
         from srd.creatures_southern_frontier import SouthernFrontierBlock, set_pirate_rapier_advantage
         if isinstance(block, SouthernFrontierBlock):
             dice = Dice(self.rng)
@@ -1932,6 +2124,32 @@ class MonsterMixin:
                 self._use_block_attack(hunter, 'longbow')
                 return ['longbow', 'longbow']
 
+            if ranged_atk is not None and not can_melee:
+                self._use_block_attack(hunter, ranged_atk.id)
+                return len(block.multiattack) or 1
+            self._use_block_attack(hunter, melee_atk.id)
+            return len(block.multiattack) or 1
+        from srd.creatures_greywoods_shire import GreywoodsShireBlock
+        if isinstance(block, GreywoodsShireBlock):
+            melee_atk = next((a for a in block.attacks if a.kind == 'melee'), block.attacks[0])
+            ranged_atk = next((a for a in block.attacks if a.kind != 'melee'), None)
+            can_melee = self._reaches_melee(hunter, prey, melee=melee_atk.id)
+            if block.id == 'salamander':
+                if can_melee:
+                    self._use_block_attack(hunter, 'flame_spear')
+                    if 'grappled' in prey.conditions:
+                        return ['flame_spear', 'flame_spear']
+                    return ['flame_spear', 'constrict']
+                self._use_block_attack(hunter, 'flame_spear_thrown')
+                return ['flame_spear_thrown', 'flame_spear_thrown']
+            if block.id == 'giant_constrictor_snake':
+                self._use_block_attack(hunter, 'bite')
+                return ['bite', 'constrict']
+            if block.is_swarm and block.swarm_bloodied_die > 0:
+                self._use_block_attack(hunter, melee_atk.id)
+                if hunter.hp <= (hunter.hp_max // 2):
+                    hunter.attack_die = block.swarm_bloodied_die
+                return 1
             if ranged_atk is not None and not can_melee:
                 self._use_block_attack(hunter, ranged_atk.id)
                 return len(block.multiattack) or 1
@@ -2206,6 +2424,54 @@ class MonsterMixin:
                 self._check_unit_aerial_grounding(u, dice)
 
         ending = self.units.get(ending_unit_id)
+        # SRD 5.2 Fire Elemental (p. 281, 10-ft 1d10 Fire + burning) & Salamander (p. 318, 5-ft 2d6 Fire) Fire Aura.
+        if (
+            ending is not None
+            and ending.stat_block
+            and not ending.dead
+            and ending.hp > 0
+            and not ending.surrendered
+        ):
+            from srd.creatures_greywoods_shire import GreywoodsShireBlock
+
+            end_block = block_for(ending)
+            if isinstance(end_block, GreywoodsShireBlock) and end_block.fire_aura is not None:
+                aura = end_block.fire_aura
+                for other in sorted(self.units.values(), key=lambda x: x.id):
+                    if other.id == ending.id or other.dead or other.hp <= 0 or other.controller == 'scenery':
+                        continue
+                    if aura.friendly_selective and other.controller == ending.controller:
+                        continue
+                    dist_ft = min(
+                        chebyshev_distance(a, b) * 5
+                        for a in ending.occupied_cells()
+                        for b in other.occupied_cells()
+                    )
+                    if dist_ft <= aura.radius_feet:
+                        raw_fire = dice.roll(aura.damage_dice, aura.damage_die)
+                        taken = self._hurt(other, raw_fire, dice, damage_type='fire', source=ending)
+                        burn_note = ''
+                        if (
+                            aura.applies_burning
+                            and other.hp > 0
+                            and not other.dead
+                            and 'fire' not in other.damage_immunities
+                        ):
+                            if 'burning' not in other.conditions:
+                                other.conditions.append('burning')
+                            burn_note = ' and catches fire (Burning)'
+                        self._push_log(
+                            'damage',
+                            actor=ending.name,
+                            target=other.name,
+                            damage=taken,
+                            attack_name='Fire Aura',
+                            text=(
+                                f"{ending.name}'s {aura.radius_feet}-ft Fire Aura sears {other.name} "
+                                f"for {taken} Fire damage{burn_note}!"
+                            ),
+                        )
+
         if ending is None or ending.controller != 'player':
             return
         incap = {'incapacitated', 'paralyzed', 'stunned', 'unconscious'}

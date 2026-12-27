@@ -1,0 +1,27 @@
+schema_version: 1
+id: blackmarsh_greywoods_shire_slice2
+package_version: 1
+campaign: blackmarsh
+entry_level: 7
+target_exit_level: 9
+title:
+  text_id: bmgw2.title
+text_catalog: blackmarsh_greywoods_shire_slice2
+entry: loc.bmgw.stardell_falls_0804
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.0804 (RTF L208-213; Greywoods L109-111; Rumor 04 L130)
+  - blackmarsh.hex.0605 (RTF L192-193; Rumor 03 L129)
+  - blackmarsh.hex.0302 (RTF L164-165; Rednut River L88-90)
+strict_locks:
+  closes_rumor_03_true: true
+  refutes_rumor_04_false: true
+  shares_viz_ledger: true
+  zero_srd_downscaling: true
+sites:
+  - id: site.bmgw.stardell_falls_0804
+    name: {text_id: bmgw2.site.stardell_falls}
+  - id: site.bmgw.planar_fire_breach_0605
+    name: {text_id: bmgw2.site.planar_fire_breach}
+  - id: site.bmgw.rednut_snake_dens_0302
+    name: {text_id: bmgw2.site.rednut_snake_dens}

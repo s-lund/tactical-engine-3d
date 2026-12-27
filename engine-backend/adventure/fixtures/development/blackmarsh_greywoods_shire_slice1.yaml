@@ -1,0 +1,26 @@
+schema_version: 1
+id: blackmarsh_greywoods_shire_slice1
+package_version: 1
+campaign: blackmarsh
+entry_level: 5
+target_exit_level: 7
+title:
+  text_id: bmgw1.title
+text_catalog: blackmarsh_greywoods_shire_slice1
+entry: loc.bmgw.greenton_sack_0610
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.0610 (RTF L198-201; 0211 L154)
+  - blackmarsh.hex.0409 (RTF L180-185; 0309 L166-167; Rumor 01 L127)
+  - blackmarsh.hex.0608 (RTF L194-197; 0407 L170-179)
+strict_locks:
+  links_0309_ooze_keep: true
+  links_0407_blackoak_rangers: true
+  zero_srd_downscaling: true
+sites:
+  - id: site.bmgw.greenton_sack_0610
+    name: {text_id: bmgw1.site.greenton_sack}
+  - id: site.bmgw.strangeholms_0409
+    name: {text_id: bmgw1.site.strangeholms}
+  - id: site.bmgw.ashdown_0608
+    name: {text_id: bmgw1.site.ashdown}

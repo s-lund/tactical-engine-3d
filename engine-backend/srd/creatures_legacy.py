@@ -489,6 +489,11 @@ def block_for_any(unit: Any) -> StatBlock | None:
     southern_frontier = SOUTHERN_FRONTIER_BY_ID.get(key)
     if southern_frontier is not None:
         return southern_frontier
+    from srd.creatures_greywoods_shire import GREYWOODS_SHIRE_BY_ID
+
+    greywoods_shire = GREYWOODS_SHIRE_BY_ID.get(key)
+    if greywoods_shire is not None:
+        return greywoods_shire
     from srd.monsters_v6 import block_for as v6_block_for
 
     return v6_block_for(unit)

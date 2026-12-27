@@ -641,9 +641,29 @@ BLACKMARSH_WESTERN_WILDS_FACTIONS: dict[str, FactionDefinition] = {
     )
 }
 
+# Greywoods, Stardell Falls & Halfling Shire faction (L5–9; lazily seeded when entering
+# greywoods_shire so baseline 12-faction SQLite saves remain byte-compatible).
+BLACKMARSH_GREYWOODS_SHIRE_FACTIONS: dict[str, FactionDefinition] = {
+    f.id: f
+    for f in (
+        FactionDefinition(
+            id="faction.bm.newcombe_shire",
+            name="Newcombe Halfling Shire (Greenton & Strangeholms)",
+            source_anchor="0610 Greenton & Sack (RTF L198–201); 0409 Strangeholms (L180–185)",
+            headquarters_hex="0610",
+            leader_name="Ealdorman Paddock Ryburn & Mayor Holbein Redleaf",
+            initial_reputation=5,
+            allied_factions=("faction.bm.rangers", "faction.bm.greywood_court"),
+            opposed_factions=(),
+            distinct_from=("faction.bm.rangers", "faction.bm.greywood_court"),
+        ),
+    )
+}
+
 BLACKMARSH_ALL_FACTIONS: dict[str, FactionDefinition] = {
     **BLACKMARSH_FACTIONS,
     **BLACKMARSH_WESTERN_WILDS_FACTIONS,
+    **BLACKMARSH_GREYWOODS_SHIRE_FACTIONS,
 }
 
 BLACKMARSH_BORDERS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
@@ -1160,10 +1180,73 @@ BLACKMARSH_SOUTHERN_FRONTIER_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     )
 }
 
+BLACKMARSH_GREYWOODS_SHIRE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
+    k.id: k
+    for k in (
+        KnowledgeDeclaration(
+            id="rumor.bm.03",
+            source_anchor="Blackmarsh Rumor 3 (RTF L129, T); 0605 Planar Fire Breach (L192–193)",
+            canonical_truth="true",
+            summary="The boundary between worlds runs thin inside the Greywoods, tearing open into a fiery planar breach.",
+            related_factions=("faction.bm.greywood_court", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="rumor.bm.04",
+            source_anchor="Blackmarsh Rumor 4 (RTF L130, F); 0804 Stardell Falls (L208–213)",
+            canonical_truth="false",
+            summary="False tavern slander claiming the Greywood elves hold wild parties of debauchery in Castle Blackmarsh.",
+            related_factions=("faction.bm.greywood_court",),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmgw.0610_sack_market_accord",
+            source_anchor="0610 Greenton & Sack Market (RTF L198–201)",
+            canonical_truth="true",
+            summary="Greenton leads the Newcombe Halfling farms while outside merchants bid atop stuffed woolsacks in Sack under Sheriff Barris Ironoak's twenty constables.",
+            related_factions=("faction.bm.newcombe_shire",),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmgw.0409_holbein_keep_spillover",
+            source_anchor="0409 Strangeholms (RTF L180–185); 0309 Wizard's Keep (L166–167)",
+            canonical_truth="true",
+            summary="Mayor Holbein Redleaf's Strangeholms farms supply Castle Blackoak while struggling against oozes creeping southeast from the ruined wizard's keep.",
+            related_factions=("faction.bm.newcombe_shire", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmgw.0608_ashdown_ranger_kin",
+            source_anchor="0608 Ashdown (RTF L194–197); 0407 Blackoak Castle (L170–179)",
+            canonical_truth="true",
+            summary="Retired Rangers and active patrol families across halflings, humans, dwarves, and elves hold Ashdown under Councilor Neera Dane and High Captain Sinerian.",
+            related_factions=("faction.bm.rangers", "faction.bm.newcombe_shire"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmgw.0804_stardell_viz_and_temple",
+            source_anchor="0804 Stardell Falls (RTF L208–213); Greywoods (L109–111)",
+            canonical_truth="true",
+            summary="King Nilal and Lady Aerindel rule Stardell Falls from twin grey-stone towers straddling a forty-foot Viz waterfall that hides a rock-carved Temple of Silvanus behind the falls.",
+            related_factions=("faction.bm.greywood_court", "faction.bm.viz_club"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmgw.0605_planar_fire_breach",
+            source_anchor="0605 Planar Fire Breach (RTF L192–193); Rumor 03 (L129)",
+            canonical_truth="true",
+            summary="Forty-eight Greywood elves battle twelve flame elementals pouring from a torn planar wall while elven wardens ring the wildfire to save the Grey Ash canopy.",
+            related_factions=("faction.bm.greywood_court", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmgw.0302_rednut_snake_dens",
+            source_anchor="0302 Rednut River Snake Dens (RTF L164–165); Rednut River (L88–90)",
+            canonical_truth="true",
+            summary="Honeycombed giant snake burrows line the inner Rednut River bend where floating autumn rednuts draw swooping griffons and hippogriffs.",
+            related_factions=("faction.bm.rangers", "faction.bm.ostrobards", "faction.bm.newcombe_shire"),
+        ),
+    )
+}
+
 BLACKMARSH_ALL_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     **BLACKMARSH_CORE_KNOWLEDGE,
     **BLACKMARSH_WESTERN_WILDS_KNOWLEDGE,
     **BLACKMARSH_SOUTHERN_FRONTIER_KNOWLEDGE,
+    **BLACKMARSH_GREYWOODS_SHIRE_KNOWLEDGE,
 }
 
 VASAN_WITNESS_REPORTS: dict[str, WitnessReportSpec] = {

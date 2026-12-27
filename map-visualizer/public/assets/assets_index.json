@@ -777,6 +777,102 @@
     "description": "Blackmarsh 1309 Wizard's Southwest Isle stone-and-brass astronomical observatory overlooking the smoking peak.",
     "provenance": "docs/adventures/blackmarsh/dragon_mountain/PLAN.md"
   },
+  "scenes/blackmarsh_greywoods_shire/ashdown_0608-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Ashdown (0608): retired-Ranger village green bordered by cedar-shingle cottages, drying green cloaks, archery butts, bowyer benches, and mixed-race villagers beneath oak-leaf council pennants.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "scenes/blackmarsh_greywoods_shire/greenton_sack_0610-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Greenton & Sack Market (0610): round-doored Newcombe Halfling hillside town opening past a stone toll-gate onto Sack hamlet where merchants bargain atop stuffed burlap woolsacks watched by halfling constables.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "scenes/blackmarsh_greywoods_shire/greywoods_shire_map-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Greywoods, Stardell Falls & Halfling Shire hand-painted regional parchment map showing Stardell Falls (0804), Planar Fire Breach (0605), Rednut Snake Dens (0302), Ashdown (0608), Strangeholms (0409), Greenton & Sack (0610), and the ruined keep (0309).",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "scenes/blackmarsh_greywoods_shire/planar_fire_breach_0605-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Greywoods Planar Fire Breach (0605): jagged vertical planar rift pouring flame elementals into charred silver-barked ash woods ringed by elven spearmen, wardens, archers, and firebreak crews.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "scenes/blackmarsh_greywoods_shire/rednut_snake_dens_0302-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Rednut River Snake Dens (0302): autumn bend of the Rednut River under crimson trees with floating rednuts, honeycombed clay snake burrows, a giant emerging constrictor, and a swooping griffon.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "scenes/blackmarsh_greywoods_shire/silvanus_temple_falls_0804-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Rock-Carved Temple of Silvanus Behind Stardell Falls (0804): vaulted cliff sanctuary with antler-and-ash carved pillars, circular pool, and stone altar backlit by zenith daylight through the waterfall curtain.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "scenes/blackmarsh_greywoods_shire/stardell_falls_0804-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Stardell Falls (0804): forty-foot Viz waterfall framed by twin shimmering grey-stone elven towers joined by an arched bridge amid pale silver-barked Greywoods ash trees.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "scenes/blackmarsh_greywoods_shire/strangeholms_0409-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Strangeholms (0409): halfling hill-village south of Holms Water with Mayor Holbein Redleafs orchard painter easel and the distant ruined wizards keep (0309) silhouetted on the misty ridge.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
   "scenes/blackmarsh_legacy/bluff_overlook-v1.png": {
     "type": "image",
     "status": "indexed",
@@ -13327,6 +13423,127 @@
       }
     ]
   },
+  "sprites/enemies/fire_elemental/fire_elemental_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "fire_elemental",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "fire_elemental 8-direction attack spritesheet: Large living elemental of cracked dark basalt-cinder plates and sharp-edged orange-amber flame.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "sprites/enemies/fire_elemental/fire_elemental_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "fire_elemental",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "fire_elemental 8-direction defend spritesheet: Large living elemental of cracked dark basalt-cinder plates and sharp-edged orange-amber flame.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "sprites/enemies/fire_elemental/fire_elemental_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "fire_elemental",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "fire_elemental 8-direction hit spritesheet: Large living elemental of cracked dark basalt-cinder plates and sharp-edged orange-amber flame.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "sprites/enemies/fire_elemental/fire_elemental_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/fire_elemental/fire_elemental_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/fire_elemental/fire_elemental_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/fire_elemental/fire_elemental_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/fire_elemental/fire_elemental_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "fire_elemental",
+        "query": "v=2"
+      }
+    ],
+    "description": "fire_elemental 8-direction idle spritesheet: Large living elemental of cracked dark basalt-cinder plates and sharp-edged orange-amber flame.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
   "sprites/enemies/gargoyle/gargoyle_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -13570,6 +13787,127 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/enemies/giant_constrictor_snake/giant_constrictor_snake_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "giant_constrictor_snake",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "giant_constrictor_snake 8-direction attack spritesheet: Huge olive-brown and dark bronze diamond-saddled Rednut River constrictor snake coiled upright.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "sprites/enemies/giant_constrictor_snake/giant_constrictor_snake_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "giant_constrictor_snake",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "giant_constrictor_snake 8-direction defend spritesheet: Huge olive-brown and dark bronze diamond-saddled Rednut River constrictor snake coiled upright.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "sprites/enemies/giant_constrictor_snake/giant_constrictor_snake_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "giant_constrictor_snake",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "giant_constrictor_snake 8-direction hit spritesheet: Huge olive-brown and dark bronze diamond-saddled Rednut River constrictor snake coiled upright.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "sprites/enemies/giant_constrictor_snake/giant_constrictor_snake_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/giant_constrictor_snake/giant_constrictor_snake_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/giant_constrictor_snake/giant_constrictor_snake_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/giant_constrictor_snake/giant_constrictor_snake_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/giant_constrictor_snake/giant_constrictor_snake_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "giant_constrictor_snake",
+        "query": "v=2"
+      }
+    ],
+    "description": "giant_constrictor_snake 8-direction idle spritesheet: Huge olive-brown and dark bronze diamond-saddled Rednut River constrictor snake coiled upright.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
   },
   "sprites/enemies/giant_crab/giant_crab/giant_crab_attack_spritesheet_2048x256.png": {
     "type": "image",
@@ -16369,6 +16707,127 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/enemies/salamander/salamander_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "salamander",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "salamander 8-direction attack spritesheet: Large wingless crimson-bronze scaled Salamander elemental warrior with coiled serpent tail wielding a heated Flame Spear.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "sprites/enemies/salamander/salamander_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "salamander",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "salamander 8-direction defend spritesheet: Large wingless crimson-bronze scaled Salamander elemental warrior with coiled serpent tail wielding a heated Flame Spear.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "sprites/enemies/salamander/salamander_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "salamander",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "salamander 8-direction hit spritesheet: Large wingless crimson-bronze scaled Salamander elemental warrior with coiled serpent tail wielding a heated Flame Spear.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "sprites/enemies/salamander/salamander_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/salamander/salamander_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/salamander/salamander_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/salamander/salamander_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/salamander/salamander_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "salamander",
+        "query": "v=2"
+      }
+    ],
+    "description": "salamander 8-direction idle spritesheet: Large wingless crimson-bronze scaled Salamander elemental warrior with coiled serpent tail wielding a heated Flame Spear.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
   },
   "sprites/enemies/sapphire_enchantress/sapphire_enchantress_attack_spritesheet_2048x256.png": {
     "type": "image",
@@ -19673,6 +20132,25 @@
       }
     ]
   },
+  "sprites/portraits/councilor_neera_dane/councilor_neera_dane_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Councilor Neera Dane",
+        "query": "v=1"
+      }
+    ],
+    "description": "Councilor Neera Dane, veteran retired Ranger Captain of Ashdown in faded forest-green cloak with silver oak-leaf clasp and studded leather.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
   "sprites/portraits/coven_warlock/coven_warlock_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -19875,6 +20353,25 @@
       }
     ]
   },
+  "sprites/portraits/ealdorman_paddock/ealdorman_paddock_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Ealdorman Paddock Ryburn",
+        "query": "v=1"
+      }
+    ],
+    "description": "Ealdorman Paddock Ryburn, halfling ruler of Greenton & Newcombe Shire in moss-green waistcoat, russet tweed coat, and brass chain of office.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
   "sprites/portraits/earth_elemental/earth_elemental_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -20018,6 +20515,25 @@
       }
     ]
   },
+  "sprites/portraits/fire_elemental/fire_elemental_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "fire_elemental",
+        "query": "v=2"
+      }
+    ],
+    "description": "fire_elemental 3:4 CRPG combatant portrait: Large living elemental of cracked dark basalt-cinder plates and sharp-edged orange-amber flame.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
   "sprites/portraits/gargoyle/gargoyle_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -20073,6 +20589,25 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/portraits/giant_constrictor_snake/giant_constrictor_snake_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "giant_constrictor_snake",
+        "query": "v=2"
+      }
+    ],
+    "description": "giant_constrictor_snake 3:4 CRPG combatant portrait: Huge olive-brown and dark bronze diamond-saddled Rednut River constrictor snake coiled upright.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
   },
   "sprites/portraits/giant_crab/giant_crab_portrait.png": {
     "type": "image",
@@ -20444,6 +20979,25 @@
       }
     ]
   },
+  "sprites/portraits/king_nilal/king_nilal_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "King Nilal",
+        "query": "v=1"
+      }
+    ],
+    "description": "King Nilal, Elven King of Stardell Falls in slate surcoat, dark mail, forest cloak, waterfall brooch, and silver ash-leaf circlet.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
   "sprites/portraits/king_ragnar/king_ragnar_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -20558,6 +21112,25 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/portraits/lady_aerindel/lady_aerindel_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Lady Aerindel",
+        "query": "v=1"
+      }
+    ],
+    "description": "Lady Aerindel, Elven Queen of Stardell Falls with braided ash-seed hair, wrought-silver circlet, steel gorget, and dark moss mantle before the falls.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
   },
   "sprites/portraits/lake_king/lake_king_portrait.png": {
     "type": "image",
@@ -20748,6 +21321,25 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/portraits/mayor_holbein_redleaf/mayor_holbein_redleaf_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Mayor Holbein Redleaf",
+        "query": "v=1"
+      }
+    ],
+    "description": "Mayor Holbein Redleaf, Strangeholms mayor and commissioned oil painter in dark wool cap and paint-smudged smock holding a fine brush.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
   },
   "sprites/portraits/monk/monk_portrait.png": {
     "type": "image",
@@ -21183,6 +21775,25 @@
       }
     ]
   },
+  "sprites/portraits/salamander/salamander_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "salamander",
+        "query": "v=2"
+      }
+    ],
+    "description": "salamander 3:4 CRPG combatant portrait: Large wingless crimson-bronze scaled Salamander elemental warrior with coiled serpent tail wielding a heated Flame Spear.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
   "sprites/portraits/sapphire_enchantress/sapphire_enchantress_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -21298,6 +21909,25 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/portraits/sheriff_barris_ironoak/sheriff_barris_ironoak_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Sheriff Barris Ironoak",
+        "query": "v=1"
+      }
+    ],
+    "description": "Sheriff Barris Ironoak, Captain of Sack Market constables in scarred boiled leather with pewter acorn badge and iron-bound oak truncheon.",
+    "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
   },
   "sprites/portraits/sigrun_the_boneless/sigrun_the_boneless_portrait.png": {
     "type": "image",

@@ -60,6 +60,7 @@ export type {
   VasanArcView,
   WesternWildsArcView,
   SouthernFrontierArcView,
+  GreywoodsShireArcView,
 } from "./generated-api";
 
 // --- Derived Regional Arc Compatibility Types ---

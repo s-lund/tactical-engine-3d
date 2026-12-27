@@ -1,0 +1,177 @@
+schema_version: 1
+id: blackmarsh_greywoods_shire_slice1
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes Greenton and the Sack woolsack market, Strangeholms hill-farms and Mayor Holbein's easel, and retired-Ranger Ashdown in crisp present tense without dictating player emotions.
+  voice:
+    register: Grounded, warm yet weathered low fantasy.
+    cadence: One concrete physical landmark followed by the immediate civic or frontier pressure.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmgw.paddock
+  role: character
+  characterization: Ealdorman Paddock Ryburn, shrewd lawful halfling head of Greenton and the Newcombe Shire grain market.
+  voice:
+    register: Cordial, practical Shire magistrate.
+    cadence: Measured trade figures paired with plainspoken concern for Newcombe farms.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmgw.barris
+  role: character
+  characterization: Sheriff Barris Ironoak, steady captain of Greenton's twenty halfling constables keeping Sack Market's visiting merchants in line.
+  voice:
+    register: Brisk, no-nonsense constable captain.
+    cadence: Short sentences anchored in weights, law, and oak truncheons.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmgw.holbein
+  role: character
+  characterization: Mayor Holbein Redleaf of Strangeholms, halfling village head and skilled landscape painter commissioned by Blackmarsh nobles, plagued by monsters creeping from the ruined wizard's keep to the northwest.
+  voice:
+    register: Thoughtful, quietly humorous artisan-mayor.
+    cadence: Notices light, stone, and horizon lines before turning to practical village defense.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmgw.neera
+  role: character
+  characterization: Councilor Neera Dane, retired Ranger Captain leading mixed-race Ashdown under the authority of High Captain Sinerian at Blackoak Castle.
+  voice:
+    register: Seasoned, hospitable frontier veteran.
+    cadence: Direct field briefings offered freely to friends and allies of the Rangers.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmgw1.title
+  kind: label
+  text: Halfling Shire & Ashdown — Greenton, Strangeholms & Retired Rangers
+  context: Shire and Ashdown chapter title.
+  source: docs/adventures/blackmarsh/greywoods_shire/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "a10e2cb5ea3d4aad658271963510d5c6482b10069042a200c7ee7cb5d168a1eb"
+- id: bmgw1.site.greenton_sack
+  kind: label
+  text: Greenton & Sack Market
+  context: Site title for Greenton and Sack hamlet hub.
+  source: Blackmarsh 0610 (RTF L198-201).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "1c40deb2b86649d5d834570e3bcc9cd40ebd9e7ea289604b72afc3fa7b11be24"
+- id: bmgw1.site.strangeholms
+  kind: label
+  text: Strangeholms & Mayor Holbein's Studio
+  context: Site title for Strangeholms village.
+  source: Blackmarsh 0409 (RTF L180-185).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "2392361871f3ecb9ae184965a6963763e96c4b39426a7206fe50652527ca786b"
+- id: bmgw1.site.ashdown
+  kind: label
+  text: Ashdown & the Retired Rangers
+  context: Site title for Ashdown village.
+  source: Blackmarsh 0608 (RTF L194-197).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "fa98304d771e93fa7e3071ea8a767ce9e213f4478cf44e24dca8698d21dc6b59"
+- id: bmgw1.loc.greenton_sack_0610
+  kind: narration
+  speaker: narrator
+  text: Round-doored timber halls and fragrant granaries climb the green slopes of Greenton, chief town of the Newcombe Halflings. Just beyond the toll-gate lies the hamlet of Sack, where traveling merchants from across Blackmarsh perch atop bulging stuffed woolsacks bidding on barley carts while Sheriff Barris Ironoak and twenty halfling constables watch every scale.
+  context: Arrival and revisit description at Greenton and Sack Market.
+  source: Blackmarsh 0610 (RTF L198-201).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "f629c1341589371d6dec57d0a9407fb6472a8efeff27d56d6abd213d02cc0c3c"
+- id: bmgw1.loc.strangeholms_0409
+  kind: narration
+  speaker: narrator
+  text: Strangeholms rings a broad terraced hill south of the Holms Water, its deep loam fields carting grain northward to Blackoak Castle. Beneath an orchard arbor, Mayor Holbein Redleaf wipes linseed oil from a fine brush beside drying commissions of Blackmarsh spires while his constable watches the misty ridge toward the ruined wizard's keep to the northwest.
+  context: Arrival description at Strangeholms.
+  source: Blackmarsh 0409 (RTF L180-185); 0309 (L166-167).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "56ac3f33a6e4aa1460993d90fc80f4478df517e5666c00b0b4752ea68fceba33"
+- id: bmgw1.loc.ashdown_0608
+  kind: narration
+  speaker: narrator
+  text: Green Ranger cloaks dry on cedar fences around Ashdown's mossy village green, where retired scouts and the spouses and children of active patrols live side by side—halflings, humans, dwarves, and elves mending yew bows and salting trail venison. Councilor Neera Dane holds council beneath an ash-wood porch draped with Blackoak pennants.
+  context: Arrival description at Ashdown.
+  source: Blackmarsh 0608 (RTF L194-197).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "3e92f09063f538e6b14385b28a2f6fc00f5604b39b98748117ace3ea239f71ba"
+- id: bmgw1.paddock.briefing
+  kind: dialogue
+  speaker: actor.bmgw.paddock
+  delivery:
+    intention: brief
+    emotion: cordial
+    direction: Tapping a brass harvest tally beside the woolsack lane outside Greenton.
+  text: Welcome to Newcombe Shire, travelers—pull up a stool by the hearth before you step into Sack. Our farmers feed half the marsh, and Sheriff Barris keeps the visiting factors civil, yet sharp-dealing brokers are leaning on our grain wagons while Mayor Holbein reports foul seepage from the ruined keep up by Strangeholms.
+  context: Ealdorman Paddock Ryburn's opening Shire briefing.
+  source: Blackmarsh 0610 (RTF L198-201); 0409 (L180-185).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "30e236507bd3c1d3a39ebd75e56291e1e77a19104294b3ed9bb405985415b3b2"
+- id: bmgw1.barris.warning
+  kind: dialogue
+  speaker: actor.bmgw.barris
+  delivery:
+    intention: warn
+    emotion: stern
+    direction: Resting one hand on an iron-shod oak truncheon between stacked woolsacks.
+  text: Twenty constables keep honest buyers sitting square on their woolsacks, not cornering wagon-drivers in the lanes. Help me audit these crooked factors peacefully—or back my deputies if their hired bruisers draw steel—and the Shire will stamp your road-pass straight up through Ashdown into the Greywoods.
+  context: Sheriff Barris Ironoak on the Sack Market dispute.
+  source: Blackmarsh 0610 (RTF L198-201).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "1d38795cafd06b7f9c2c334c2273bd5c8ad2aec9ce99c280c7e90d9a948fd023"
+- id: bmgw1.holbein.studio
+  kind: dialogue
+  speaker: actor.bmgw.holbein
+  delivery:
+    intention: appeal
+    emotion: wry
+    direction: Setting a charcoal sketch of Stardell's cliffs beside a jar of ochre pigment.
+  text: "Tavern gossip swears we halflings dug up some glowing sword of law in our turnip rows—pure nonsense, unless a rusted plowshare counts. What truly crawls out of the northwest is far uglier: creeping acidic oozes spilling from the ruined wizard's keep above our fields. Clear that seepage, and if you ever reach Stardell Falls, bring me notes on its twin towers at high sun."
+  context: Mayor Holbein Redleaf's consultation in Strangeholms.
+  source: Blackmarsh 0409 (RTF L180-185); 0309 (L166-167); Rumor 01 (L127).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "0203a271a7c66f49235c108a4b9a9eb33c592be65021bf02fe91dbc399afca74"
+- id: bmgw1.neera.muster
+  kind: dialogue
+  speaker: actor.bmgw.neera
+  delivery:
+    intention: rally
+    emotion: steady
+    direction: Tracing the Rednut bend and Greywoods border on a weathered ash-wood table.
+  text: Every friend of Blackoak Castle has a warm loft and a full kettle in Ashdown. My retired scouts report two dark signs northward—giant constrictors honeycombing the Rednut River bend, and an unnatural red glare deep in the Greywoods where old talk says the wall between worlds wears thin. Stand a watch with us, and take our antivenom north.
+  context: Councilor Neera Dane's briefing at Ashdown.
+  source: Blackmarsh 0608 (RTF L194-197); 0605 (L192-193); Rumor 03 (L129).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "e2a0122051035b987192812582b2d3bab941df3535eb52363862192bf5d8c22f"
+- id: bmgw1.ending.warrant
+  kind: ending
+  speaker: narrator
+  text: With Sack Market's woolsack bargains restored, Strangeholms' fields shielded from keep seepage, and Ashdown's retired Rangers standing watch, Ealdorman Paddock and Councilor Neera seal a joint Shire-and-Ranger warrant. Northward rise the pale Grey Ash canopies of the Greywoods, the roaring forty-foot cataract of Stardell Falls, and the rednut-strewn bends of the Rednut River.
+  context: Halfling Shire chapter completion unlocking the Greywoods and Stardell Falls routes.
+  source: Blackmarsh 0610, 0409, 0608 (RTF L180-201).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-greywoods-shire.md
+    digest: "decc0f4c6f3b9be3f722a9d014903df3cc1647bae7e096d4543147c4ff048880"

@@ -16,6 +16,7 @@ import {
   VasanArcWorkspace,
   WesternWildsArcWorkspace,
   SouthernFrontierArcWorkspace,
+  GreywoodsShireArcWorkspace,
   RegionalArcsLauncher,
   RegionalHubHooksSection,
 } from "./regions";
@@ -373,6 +374,8 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
         <WesternWildsArcWorkspace ww={data.regional_arcs.western_wilds} busy={blocked} onIntent={onIntent} />
       ) : data.regional_arcs?.active_arc === "southern_frontier" && data.regional_arcs.southern_frontier ? (
         <SouthernFrontierArcWorkspace sf={data.regional_arcs.southern_frontier} busy={blocked} onIntent={onIntent} />
+      ) : data.regional_arcs?.active_arc === "greywoods_shire" && data.regional_arcs.greywoods_shire ? (
+        <GreywoodsShireArcWorkspace gw={data.regional_arcs.greywoods_shire} busy={blocked} onIntent={onIntent} />
       ) : (
         <DistrictScene key={data.view.location} data={data} busy={blocked} onTravel={travel} controls={controls} desktop />
       )}

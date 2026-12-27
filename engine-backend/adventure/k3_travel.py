@@ -1635,10 +1635,33 @@ BLACKMARSH_SOUTHERN_FRONTIER_CLOCKS: dict[str, AwayClockSpec] = {
 }
 
 
+BLACKMARSH_GREYWOODS_SHIRE_CLOCKS: dict[str, AwayClockSpec] = {
+    "clock.bm.0605.greywood_wildfire": AwayClockSpec(
+        clock_id="clock.bm.0605.greywood_wildfire",
+        label="Greywoods Planar Wildfire Containment",
+        source_anchor="0605 Planar Fire Breach (RTF L192–193): elves surrounding the blaze to contain it",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 4,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 2, ROUNDS_PER_DAY * 3),
+        stage_ids=("stage.0605.ash_canopy_ignited", "stage.0605.lynnside_threatened"),
+    ),
+    "clock.bm.0302.rednut_harvest_swoop": AwayClockSpec(
+        clock_id="clock.bm.0302.rednut_harvest_swoop",
+        label="Autumn Rednut River Barge Window",
+        source_anchor="0302 Rednut River Snake Dens (RTF L164–165); Rednut River (L88–90)",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 5,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 3,),
+        stage_ids=("stage.0302.rednut_drift_peak",),
+    ),
+}
+
+
 BLACKMARSH_ALL_CLOCKS: dict[str, AwayClockSpec] = {
     **BLACKMARSH_CORE_CLOCKS,
     **BLACKMARSH_WESTERN_WILDS_CLOCKS,
     **BLACKMARSH_SOUTHERN_FRONTIER_CLOCKS,
+    **BLACKMARSH_GREYWOODS_SHIRE_CLOCKS,
 }
 
 BLACKMARSH_BORDERS_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
@@ -1674,10 +1697,15 @@ BLACKMARSH_SOUTHERN_FRONTIER_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
     "force.bm.1609.shelleater_clans": (325, None),
 }
 
+BLACKMARSH_GREYWOODS_SHIRE_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
+    "force.bm.0605.planar_flame_host": (12, "clock.bm.0605.greywood_wildfire"),
+}
+
 BLACKMARSH_ALL_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
     **BLACKMARSH_BASELINE_LARGE_FORCES,
     **BLACKMARSH_WESTERN_WILDS_LARGE_FORCES,
     **BLACKMARSH_SOUTHERN_FRONTIER_LARGE_FORCES,
+    **BLACKMARSH_GREYWOODS_SHIRE_LARGE_FORCES,
 }
 
 BLACKMARSH_ALL_LEGS: dict[str, TravelLegSpec] = {

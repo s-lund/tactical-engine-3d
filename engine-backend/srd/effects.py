@@ -194,6 +194,26 @@ _BUFF_ROWS: dict[str, tuple[str, str, str]] = {
         "Weretiger Lycanthrope Curse (SRD 5.2 p. 336): removable by Remove Curse or temple cleansing",
         "bestow_curse",
     ),
+    "gw_viz_flask": (
+        "stardell_mist_ward",
+        "Stardell Waterfall Mist-Flask: Fire Resistance and +1d6 Cold water splash vs Fire Elementals",
+        "protection_from_energy",
+    ),
+    "gw_antivenom": (
+        "ashdown_antivenom",
+        "Ashdown Snake-Bane Antivenom: +1 AC and Advantage vs Poisoned and Beast Constrict saves",
+        "protection_from_poison",
+    ),
+    "gw_ash_ward": (
+        "grey_ash_ward",
+        "Grey Ash-Seed Ward Charm: Fire Resistance and +1 to weapon attack and damage rolls",
+        "magic_weapon",
+    ),
+    "gw_alkali_lime": (
+        "alkali_ooze_ward",
+        "Holbein Quicklime Ooze-Kit: +1 weapon attack vs oozes and shields gear from acid corrosion",
+        "shield_of_faith",
+    ),
     "underwater": (
         "water_breathing",
         "Underwater (SRD 5.2 p. 16): Fire Resistance; non-Piercing melee without Swim Speed and ranged weapons have Disadvantage",

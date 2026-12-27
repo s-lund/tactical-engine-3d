@@ -133,9 +133,11 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=find_familiar` | `place_wave_d2_demo` |
 | `?check=find_steed` | `place_c5_demo` |
 | `?check=fire_bolt` | `place_fire_bolt_demo` |
+| `?check=fire_elemental` | `place_fire_elemental_demo` |
 | `?check=gargoyle` | `place_gargoyle_demo` |
 | `?check=ghoul` | `place_ghoul_demo` |
 | `?check=giant_boar` | `place_giant_boar_demo` |
+| `?check=giant_constrictor_snake` | `place_giant_constrictor_snake_demo` |
 | `?check=giant_crab` | `place_giant_crab_demo` |
 | `?check=giant_sea_serpent` | `place_giant_sea_serpent_demo` |
 | `?check=goodberry` | `place_wave_d2_demo` |
@@ -199,6 +201,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=river_bandit` | `place_river_bandit_demo` |
 | `?check=roc` | `place_roc_demo` |
 | `?check=sacred_flame` | `place_sacred_flame_demo` |
+| `?check=salamander` | `place_salamander_demo` |
 | `?check=sapphire_enchantress` | `place_sapphire_enchantress_demo` |
 | `?check=scavenger_dog_brindle` | `place_scavenger_dog_brindle_demo` |
 | `?check=scavenger_dog_lean` | `place_scavenger_dog_lean_demo` |

@@ -212,6 +212,7 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     from campaign_arcs_smoking_bay import SMOKING_BAY_MAP_URL, SMOKING_BAY_SLICE2_MAP_URL
     from campaign_arcs_western_wilds import WESTERN_WILDS_MAP_URL, WESTERN_WILDS_SLICE2_MAP_URL
     from campaign_arcs_southern_frontier import SOUTHERN_FRONTIER_MAP_URL, SOUTHERN_FRONTIER_SLICE2_MAP_URL
+    from campaign_arcs_greywoods_shire import GREYWOODS_SHIRE_MAP_URL, GREYWOODS_SHIRE_SLICE2_MAP_URL
 
     b1_fix, b1_cat = load_slice1_fixture()
     b2_fix, b2_cat = load_slice2_fixture()
@@ -261,6 +262,11 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     sf2_raw = read_yaml(FIXTURES / 'development/blackmarsh_southern_frontier_slice2.yaml')
     sf1_cat = load_catalog(sf1_raw['text_catalog'], approved=True)
     sf2_cat = load_catalog(sf2_raw['text_catalog'], approved=True)
+
+    gw1_raw = read_yaml(FIXTURES / 'development/blackmarsh_greywoods_shire_slice1.yaml')
+    gw2_raw = read_yaml(FIXTURES / 'development/blackmarsh_greywoods_shire_slice2.yaml')
+    gw1_cat = load_catalog(gw1_raw['text_catalog'], approved=True)
+    gw2_cat = load_catalog(gw2_raw['text_catalog'], approved=True)
 
     return (
         {
@@ -483,5 +489,31 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
             'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
             'text_catalog': sf2_cat.id,
             'map_url': SOUTHERN_FRONTIER_SLICE2_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_greywoods_shire_slice1',
+            'arc': 'greywoods_shire',
+            'slice': 'slice1',
+            'version': int(gw1_raw.get('package_version', 1)),
+            'title': 'Halfling Shire & Ashdown — Greenton, Strangeholms & Retired Rangers',
+            'subtitle': "Greenton & Sack woolsack market, Mayor Holbein's Strangeholms studio & Ashdown's retired Rangers",
+            'level_band': [int(gw1_raw.get('entry_level', 5)), int(gw1_raw.get('target_exit_level', 7))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': gw1_cat.id,
+            'map_url': GREYWOODS_SHIRE_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_greywoods_shire_slice2',
+            'arc': 'greywoods_shire',
+            'slice': 'slice2',
+            'version': int(gw2_raw.get('package_version', 1)),
+            'title': 'Greywoods & Stardell Falls — Twin Towers, Planar Fire Breach & Rednut Dens',
+            'subtitle': "King Nilal & Lady Aerindel's forty-foot Viz falls, Silvanus's rock-carved temple, planar fire breach & Rednut constrictors",
+            'level_band': [int(gw2_raw.get('entry_level', 7)), int(gw2_raw.get('target_exit_level', 9))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': gw2_cat.id,
+            'map_url': GREYWOODS_SHIRE_SLICE2_MAP_URL,
         },
     )
