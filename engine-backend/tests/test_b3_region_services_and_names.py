@@ -102,6 +102,8 @@ ALL_REGION_SLICES: tuple[tuple[str, str, int], ...] = (
     ("dragon_mountain", "slice2", 12),
     ("western_wilds", "slice1", 7),
     ("western_wilds", "slice2", 9),
+    ("southern_frontier", "slice1", 7),
+    ("southern_frontier", "slice2", 9),
 )
 
 ENTER_METHOD_BY_ARC: dict[str, str] = {
@@ -113,6 +115,7 @@ ENTER_METHOD_BY_ARC: dict[str, str] = {
     "ostrobard": "enter_ostrobard",
     "dragon_mountain": "enter_dragon_mountain",
     "western_wilds": "enter_western_wilds",
+    "southern_frontier": "enter_southern_frontier",
 }
 
 XP_BY_LEVEL: dict[int, int] = {

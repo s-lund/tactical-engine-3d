@@ -1,0 +1,147 @@
+schema_version: 1
+id: blackmarsh_southern_frontier_slice1
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes Norbury Castle, the Westwall hill giant foothills, and the five mist-bound smuggler islets off Muncaester in crisp present tense without dictating player emotions.
+  voice:
+    register: Grounded, atmospheric frontier low fantasy.
+    cadence: One concrete physical landmark followed by the active hazard or choice.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmsf.dennis
+  role: character
+  characterization: Sir Dennis Langre (Ftr9, L), veteran commander of Norbury Castle who served on the Ochre Empire frontier and New World colonies and suspects Lord Maracan of Jorvik has an ulterior agenda.
+  voice:
+    register: Disciplined, observant Grand Kingdom knight-commander.
+    cadence: Measured frontier assessments pairing courtesy with sharp distrust of half-truths.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmsf.smuggler
+  role: character
+  characterization: Captain Halvar Reed, sharp-eyed spokesperson of the fishing and smuggling clans working the five rocky islets southwest of Muncaester.
+  voice:
+    register: Brisk, salty coastal pragmatist.
+    cadence: Short bargains framed around tides, tax cutters, and safe coves.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmsf1.title
+  kind: label
+  text: Southern Frontier — Norbury Castle, Westwall & Smuggler Isles
+  context: Slice 1 arc title.
+  source: docs/adventures/blackmarsh/southern_frontier/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "1798e7db890523e3056635c01fcc73b8285f34391b02915b5e35602b140f7675"
+- id: bmsf1.site.norbury_castle
+  kind: label
+  text: Norbury Castle & Frontier Garrison
+  context: Site title for hex 1518 hub.
+  source: Blackmarsh 1518 (RTF L334-339).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "cc1390c66e969836cc0e7f943ea5937296b0e05bc1ab64172ea714536ea0ad6e"
+- id: bmsf1.site.hill_giant_steading
+  kind: label
+  text: Westwall Hill Giant Steading
+  context: Site title for hex 1217.
+  source: Blackmarsh 1217 (RTF L296-297).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "ebd64cee68fa6708ad0f7120a875790741361a392c5501d2ee766f0a84c62815"
+- id: bmsf1.site.smuggler_isles
+  kind: label
+  text: Smuggler Fishing Isles
+  context: Site title for hex 1306.
+  source: Blackmarsh 1306 (RTF L308-309).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "3b660c8caf7dc09a4d610e309a0ac6ef4fdefc91acb457e371abe0ea37c44e2f"
+- id: bmsf1.loc.norbury_castle_1518
+  kind: narration
+  speaker: narrator
+  text: Fresh limestone blocks crown Norbury Castle where the Vasa road meets the northern marsh marches. Grand Kingdom banners snap over a hundred and twenty garrison soldiers, supply wagons creak through the iron gatehouse, and dispatch riders wait outside Sir Dennis Langre's war-room.
+  context: Arrival and revisit description at Norbury Castle (1518).
+  source: Blackmarsh 1518 (RTF L334-339).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "e14f7e31c73059af45045c85d2dda148c45e505d9a61ec277711e5b47d536fa1"
+- id: bmsf1.loc.hill_giant_steading_1217
+  kind: narration
+  speaker: narrator
+  text: Beneath the last jagged shoulders of the Westwall, felled oaks and stacked boulders form a sprawling timber steading. Greasy cookfire smoke drifts above penned farm oxen stolen from Jorvik and Norbury holdings, while uprooted tree clubs lean beside the split-log gate.
+  context: Arrival description at the Westwall Hill Giant Steading (1217).
+  source: Blackmarsh 1217 (RTF L296-297); Westwall (RTF L123-125).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "4c8456ea9c9e1bd0df13ff23a923b3a9e0016c26aea418db0855fb9a9f63f002"
+- id: bmsf1.loc.smuggler_isles_1306
+  kind: narration
+  speaker: narrator
+  text: Five low granite islets stretch southwest of Muncaester through Grey Sea spray, ringed by drying herring nets and cedar boathouses. Behind kelp-draped sea arches, hooded signal lanterns blink to shallow-draft skiffs slipping past Duke Caedwine's excise cutters.
+  context: Arrival description at the Smuggler Fishing Isles (1306).
+  source: Blackmarsh 1306 (RTF L308-309).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "09ce827bfad738f9f9ca32c59788b715a827839278de37ef512296cb81100a3b"
+- id: bmsf1.dennis.briefing
+  kind: dialogue
+  speaker: actor.bmsf.dennis
+  delivery:
+    intention: brief
+    emotion: measured
+    direction: Leaning over a frontier map table pinned with steel daggers at Norbury Castle.
+  text: Five years of stonework bought the Grand Kingdom a northern gate, not clarity. Lord Maracan of Jorvik sends polite scouts and slick charts, yet I served long enough on the Ochre border to smell a hidden hand. Check his dispatches, break the hill giants raiding our farms, and trace the contraband slipping past Muncaester.
+  context: Sir Dennis Langre's opening frontier briefing at Norbury Castle.
+  source: Blackmarsh 1518 (RTF L334-339); 1316 (L318-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "f9f657e56a9db210a162b36e3268189d4fdbaec1d177ffb4bafc8061c2dfd5ac"
+- id: bmsf1.dennis.maracan_audit
+  kind: dialogue
+  speaker: actor.bmsf.dennis
+  delivery:
+    intention: resolve
+    emotion: stern
+    direction: Sealing a fresh wax warrant beside Lord Maracan's marked Jorvik dispatches.
+  text: Cross-checked margins never lie. Maracan's scribes steered our patrols away from Blackoak's Rangers while painting the elven court as tyrants and hiding his own Jorvik tribute debts. That ends today—my riders will carry the real ledger south to Vasa Province, and you have Norbury's full warrant into the marshes.
+  context: Sir Dennis Langre's reaction after auditing Lord Maracan's Jorvik dispatches.
+  source: Blackmarsh 1518 (RTF L338-339); 1316 (L322-323).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "f4527fb692f65506526e0249eab183684d64b3655db3930015eac989e6139d38"
+- id: bmsf1.smuggler.parley
+  kind: dialogue
+  speaker: actor.bmsf.smuggler
+  delivery:
+    intention: bargain
+    emotion: wry
+    direction: Resting one boot on a salt-crusted cask beside a hooded cove lantern.
+  text: Half these coves haul honest cod and the other half keep Muncaester's vaults a bit lighter than Duke Caedwine prefers. Give us a wide channel and we will trade you tide-soundings for the Shelleater mudflats and silvered blades for the Tave swamp. Push excise warrants on my pier, and we settle it with steel.
+  context: Smuggler Captain parley at the Five Fishing Isles (1306).
+  source: Blackmarsh 1306 (RTF L308-309).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "0e4a319d926fa118035c0aa5413a9ef9dbe5a4c43078917cd979ae7209c12dcd"
+- id: bmsf1.ending.charter
+  kind: ending
+  speaker: narrator
+  text: With Maracan's slanted frontier charts exposed, the Westwall giant raids broken, and the Muncaester smuggler channels accounted for, Sir Dennis Langre stamps a deep-marsh survey charter. Eastward lie the chimera crags, the six Shelleater kobold clans, and the moon-watched stone of the Tave Marshes.
+  context: Slice 1 completion and Slice 2 unlock charter at Norbury Castle.
+  source: Blackmarsh 1518, 1217, 1306 (RTF L296-339).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "dba4f206478a59004560983dcc6cf7cde1140d37190773c3690053a3cd4b8987"

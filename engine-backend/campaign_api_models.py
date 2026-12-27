@@ -227,9 +227,9 @@ class ObjectRoundFinish(Strict):
     round_revision: Annotated[int,Field(strict=True,ge=0)]
 
 class RegionalArcIntent(Strict):
-    """Backend-authoritative Blackmarsh regional arc intent (Borders, Legacy, Raven, Vasan, Smoking Bay, Ostrobard, Dragon Mountain, Western Wilds)."""
+    """Backend-authoritative Blackmarsh regional arc intent (Borders, Legacy, Raven, Vasan, Smoking Bay, Ostrobard, Dragon Mountain, Western Wilds, Southern Frontier)."""
     type: Literal['regional_arc']
-    arc: Literal['hub', 'borders', 'legacy', 'raven', 'vasan', 'smoking_bay', 'ostrobard', 'dragon_mountain', 'western_wilds']
+    arc: Literal['hub', 'borders', 'legacy', 'raven', 'vasan', 'smoking_bay', 'ostrobard', 'dragon_mountain', 'western_wilds', 'southern_frontier']
     method: str = Field(min_length=1)
     params: dict[str, Any] = Field(default_factory=dict)
 

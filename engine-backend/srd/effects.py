@@ -169,6 +169,31 @@ _BUFF_ROWS: dict[str, tuple[str, str, str]] = {
         "Gamli-Style Viz-Alloy Edge: +1 to weapon attack and damage rolls",
         "magic_weapon",
     ),
+    "sf_fire_ward": (
+        "fire_ward",
+        "Norbury Fire-Ward Oil: Resistance to Fire damage (Chimera Flame Breath)",
+        "protection_from_energy",
+    ),
+    "sf_silver_edge": (
+        "silver_moon_edge",
+        "Silvered Moon-Oil Coating: +1 to weapon attack and damage rolls",
+        "magic_weapon",
+    ),
+    "sf_giant_bane": (
+        "giant_bane_footing",
+        "Norbury Giant-Bane Kit: +1 AC and Advantage on saves against Poisoned",
+        "shield_of_faith",
+    ),
+    "sf_bog_waders": (
+        "marsh_waders",
+        "Shelleater Bog-Wader Stakes: Safe footing over coastal snares & shell-pits",
+        "longstrider",
+    ),
+    "weretiger_curse": (
+        "bestow_curse",
+        "Weretiger Lycanthrope Curse (SRD 5.2 p. 336): removable by Remove Curse or temple cleansing",
+        "bestow_curse",
+    ),
     "underwater": (
         "water_breathing",
         "Underwater (SRD 5.2 p. 16): Fire Resistance; non-Piercing melee without Swim Speed and ranged weapons have Disadvantage",

@@ -14,7 +14,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "burial_skeleton": "/assets/sprites/enemies/undead/skeleton_burial/burial_skeleton_spritesheet_2048x256.png?v=p-20260908",
   "cee_three": "/assets/sprites/enemies/cee_three/cee_three_spritesheet_2048x256.png?v=1",
   "centaur_trooper": "/assets/sprites/enemies/centaur_trooper/centaur_trooper_spritesheet_2048x256.png?v=1",
-  "chimera": "/assets/sprites/enemies/griffon/griffon_spritesheet_2048x256.png?v=1",
+  "chimera": "/assets/sprites/enemies/chimera/chimera_spritesheet_2048x256.png?v=2",
   "cleric": "/assets/sprites/characters/player/cleric/cleric_spritesheet_2048x256.png?v=1",
   "coven_warlock": "/assets/sprites/enemies/coven_warlock/coven_warlock_spritesheet_2048x256.png",
   "cracked_menhir": "/assets/sprites/terrain/stones/cracked_menhir/cracked_menhir_spritesheet_2048x256.png?v=1",
@@ -44,6 +44,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "grain_sacks": "/assets/sprites/terrain/props/grain_sacks/grain_sacks_spritesheet_2048x256.png?v=1",
   "griffon": "/assets/sprites/enemies/griffon/griffon_spritesheet_2048x256.png?v=1",
   "hanging_lantern": "/assets/sprites/terrain/props/hanging_lantern/hanging_lantern_spritesheet_2048x256.png?v=1",
+  "hill_giant": "/assets/sprites/enemies/hill_giant/hill_giant_spritesheet_2048x256.png?v=1",
   "hippogriff": "/assets/sprites/enemies/hippogriff/hippogriff_spritesheet_2048x256.png?v=1",
   "hobgoblin_warlord": "/assets/sprites/enemies/hobgoblin_warlord/hobgoblin_warlord_spritesheet_2048x256.png?v=1",
   "huge_boulder": "/assets/sprites/terrain/stones/huge_boulder/huge_boulder_spritesheet_2048x256.png?v=2",
@@ -82,6 +83,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "scavenger_dog": "/assets/sprites/enemies/dogs/scavenger/scavenger_dog_spritesheet_2048x256.png?v=2",
   "scavenger_dog_brindle": "/assets/sprites/enemies/dogs/brindle/scavenger_dog_brindle_spritesheet_2048x256.png?v=p-20260908",
   "scavenger_dog_lean": "/assets/sprites/enemies/dogs/lean/scavenger_dog_lean_spritesheet_2048x256.png?v=p-20260908",
+  "shelleater_chief": "/assets/sprites/enemies/shelleater_chief/shelleater_chief_spritesheet_2048x256.png?v=1",
   "skeleton": "/assets/sprites/enemies/skeletons/no_armor_sword/skeleton_spritesheet_2048x256.png",
   "sorcerer": "/assets/sprites/characters/player/sorcerer/sorcerer_spritesheet_2048x256.png?v=2",
   "specter": "/assets/sprites/enemies/undead/specter/specter_spritesheet_2048x256.png?v=p-20260908",
@@ -92,6 +94,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "vasan_berserker": "/assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_spritesheet_2048x256.png?v=1",
   "vasan_huscarl": "/assets/sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_spritesheet_2048x256.png?v=1",
   "water_elemental": "/assets/sprites/enemies/water_elemental/water_elemental_spritesheet_2048x256.png?v=1",
+  "weretiger": "/assets/sprites/enemies/weretiger/weretiger_spritesheet_2048x256.png?v=1",
   "wight": "/assets/sprites/enemies/undead/wight/wight_spritesheet_2048x256.png?v=bm22-20261001",
   "wild_shape_black_bear": "/assets/sprites/beasts/black_bear/wild_shape_black_bear_spritesheet_2048x256.png?v=1",
   "wild_shape_rat": "/assets/sprites/beasts/rat/wild_shape_rat_spritesheet_2048x256.png?v=1",
@@ -171,9 +174,9 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "hit": "/assets/sprites/enemies/centaur_trooper/centaur_trooper_hit_spritesheet_2048x256.png?v=1"
   },
   "chimera": {
-    "attack": "/assets/sprites/enemies/griffon/griffon_attack_spritesheet_2048x256.png?v=1",
-    "defend": "/assets/sprites/enemies/griffon/griffon_defend_spritesheet_2048x256.png?v=1",
-    "hit": "/assets/sprites/enemies/griffon/griffon_hit_spritesheet_2048x256.png?v=1"
+    "attack": "/assets/sprites/enemies/chimera/chimera_attack_spritesheet_2048x256.png?v=2",
+    "defend": "/assets/sprites/enemies/chimera/chimera_defend_spritesheet_2048x256.png?v=2",
+    "hit": "/assets/sprites/enemies/chimera/chimera_hit_spritesheet_2048x256.png?v=2"
   },
   "cleric": {
     "attack": "/assets/sprites/characters/player/cleric/cleric_attack_spritesheet_2048x256.png?v=1",
@@ -306,6 +309,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "attack": "/assets/sprites/enemies/griffon/griffon_attack_spritesheet_2048x256.png?v=1",
     "defend": "/assets/sprites/enemies/griffon/griffon_defend_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/enemies/griffon/griffon_hit_spritesheet_2048x256.png?v=1"
+  },
+  "hill_giant": {
+    "attack": "/assets/sprites/enemies/hill_giant/hill_giant_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/hill_giant/hill_giant_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/hill_giant/hill_giant_hit_spritesheet_2048x256.png?v=1"
   },
   "hippogriff": {
     "attack": "/assets/sprites/enemies/hippogriff/hippogriff_attack_spritesheet_2048x256.png?v=1",
@@ -457,6 +465,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "downed": "/assets/sprites/enemies/dogs/lean/scavenger_dog_lean_downed_spritesheet_2048x256.png?v=p-20260908",
     "hit": "/assets/sprites/enemies/dogs/lean/scavenger_dog_lean_hit_spritesheet_2048x256.png?v=p-20260908"
   },
+  "shelleater_chief": {
+    "attack": "/assets/sprites/enemies/shelleater_chief/shelleater_chief_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/shelleater_chief/shelleater_chief_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/shelleater_chief/shelleater_chief_hit_spritesheet_2048x256.png?v=1"
+  },
   "skeleton": {
     "attack": "/assets/sprites/enemies/skeletons/no_armor_sword/skeleton_attack_spritesheet_2048x256.png?v=1",
     "defend": "/assets/sprites/enemies/skeletons/no_armor_sword/skeleton_defend_spritesheet_2048x256.png?v=1",
@@ -493,6 +506,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "attack": "/assets/sprites/enemies/water_elemental/water_elemental_attack_spritesheet_2048x256.png?v=1",
     "defend": "/assets/sprites/enemies/water_elemental/water_elemental_defend_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/enemies/water_elemental/water_elemental_hit_spritesheet_2048x256.png?v=1"
+  },
+  "weretiger": {
+    "attack": "/assets/sprites/enemies/weretiger/weretiger_attack_spritesheet_2048x256.png?v=1",
+    "defend": "/assets/sprites/enemies/weretiger/weretiger_defend_spritesheet_2048x256.png?v=1",
+    "hit": "/assets/sprites/enemies/weretiger/weretiger_hit_spritesheet_2048x256.png?v=1"
   },
   "wight": {
     "attack": "/assets/sprites/enemies/undead/wight/wight_attack_spritesheet_2048x256.png?v=bm22-20261001",
@@ -975,6 +993,7 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "goblin_shaman": "/assets/sprites/portraits/goblin_shaman/goblin_shaman_portrait.png?v=1",
   "goblin_spear": "/assets/sprites/portraits/goblin_spear/goblin_spear_portrait.png?v=1",
   "griffon": "/assets/sprites/portraits/griffon/griffon_portrait.png?v=1",
+  "hill_giant": "/assets/sprites/portraits/hill_giant/hill_giant_portrait.png?v=1",
   "hippogriff": "/assets/sprites/portraits/hippogriff/hippogriff_portrait.png?v=1",
   "hobgoblin_warlord": "/assets/sprites/portraits/hobgoblin_warlord/hobgoblin_warlord_portrait.png?v=1",
   "human_female_cleric": "/assets/sprites/portraits/human_female_cleric/human_female_cleric_portrait.png?v=1",
@@ -1007,6 +1026,7 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "scavenger_dog": "/assets/sprites/portraits/scavenger_dog/scavenger_dog_portrait.png?v=1",
   "scavenger_dog_brindle": "/assets/sprites/portraits/scavenger_dog_brindle/scavenger_dog_brindle_portrait.png?v=1",
   "scavenger_dog_lean": "/assets/sprites/portraits/scavenger_dog_lean/scavenger_dog_lean_portrait.png?v=1",
+  "shelleater_chief": "/assets/sprites/portraits/shelleater_chief/shelleater_chief_portrait.png?v=1",
   "skeleton": "/assets/sprites/portraits/skeleton/skeleton_portrait.png?v=1",
   "sorcerer": "/assets/sprites/portraits/sorcerer/sorcerer_portrait.png?v=1",
   "specter": "/assets/sprites/portraits/specter/specter_portrait.png?v=p-20260908",
@@ -1015,6 +1035,7 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "vasan_berserker": "/assets/sprites/portraits/vasan_berserker/vasan_berserker_portrait.png?v=1",
   "vasan_huscarl": "/assets/sprites/portraits/vasan_huscarl/vasan_huscarl_portrait.png?v=1",
   "water_elemental": "/assets/sprites/portraits/water_elemental/water_elemental_portrait.png?v=1",
+  "weretiger": "/assets/sprites/portraits/weretiger/weretiger_portrait.png?v=1",
   "wight": "/assets/sprites/portraits/wight/wight_portrait.png?v=bm22-20261001",
   "wild_shape_black_bear": "/assets/sprites/portraits/wild_shape_black_bear/wild_shape_black_bear_portrait.png?v=1",
   "wild_shape_rat": "/assets/sprites/portraits/wild_shape_rat/wild_shape_rat_portrait.png?v=1",
@@ -1032,6 +1053,7 @@ export const NPC_PORTRAITS: Record<string, string> = {
   "Bedewald the Atheling": "/assets/sprites/portraits/bedewald_atheling/bedewald_atheling_portrait.png?v=1",
   "Bera": "/assets/blackmarsh/bera.png?v=1",
   "Bettan Rus": "/assets/sprites/portraits/npc/bettan_portrait.png?v=2",
+  "Captain Halvar Reed": "/assets/sprites/portraits/smuggler_captain/smuggler_captain_portrait.png?v=1",
   "Chief Bjarni": "/assets/sprites/portraits/chief_bjarni/chief_bjarni_portrait.png?v=1",
   "Chief Kalfvald": "/assets/sprites/portraits/chief_kalfvald/chief_kalfvald_portrait.png?v=1",
   "Chief Yngvar": "/assets/sprites/portraits/chief_yngvar/chief_yngvar_portrait.png?v=1",
@@ -1067,9 +1089,11 @@ export const NPC_PORTRAITS: Record<string, string> = {
   "Shaman G'mung": "/assets/sprites/portraits/shaman_gmung/shaman_gmung_portrait.png?v=1",
   "Sigrun the Boneless": "/assets/sprites/portraits/sigrun_the_boneless/sigrun_the_boneless_portrait.png?v=1",
   "Sir Causari": "/assets/sprites/portraits/sir_causari/sir_causari_portrait.png?v=1",
+  "Sir Dennis Langre": "/assets/sprites/portraits/sir_dennis_langre/sir_dennis_langre_portrait.png?v=1",
   "Sister Ilve": "/assets/sprites/portraits/npc/ilve_portrait.png?v=2",
   "Tam Vetch": "/assets/sprites/portraits/npc/tam_portrait.png?v=2",
   "Tarn": "/assets/sprites/portraits/tarn/tarn_portrait.png?v=1",
+  "Tave Rite-Keeper": "/assets/sprites/portraits/tave_ritekeeper/tave_ritekeeper_portrait.png?v=1",
   "Tavin": "/assets/blackmarsh/tavin.png?v=1",
   "Tavis of Mannann": "/assets/sprites/portraits/tavis_mannann/tavis_mannann_portrait.png?v=1",
   "The Azure King": "/assets/sprites/portraits/azure_king/azure_king_portrait.png?v=1",

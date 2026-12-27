@@ -211,6 +211,7 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     from campaign_arcs_ostrobard import OSTROBARD_MAP_URL, OSTROBARD_SLICE2_MAP_URL
     from campaign_arcs_smoking_bay import SMOKING_BAY_MAP_URL, SMOKING_BAY_SLICE2_MAP_URL
     from campaign_arcs_western_wilds import WESTERN_WILDS_MAP_URL, WESTERN_WILDS_SLICE2_MAP_URL
+    from campaign_arcs_southern_frontier import SOUTHERN_FRONTIER_MAP_URL, SOUTHERN_FRONTIER_SLICE2_MAP_URL
 
     b1_fix, b1_cat = load_slice1_fixture()
     b2_fix, b2_cat = load_slice2_fixture()
@@ -255,6 +256,11 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     ww2_raw = read_yaml(FIXTURES / 'development/blackmarsh_western_wilds_slice2.yaml')
     ww1_cat = load_catalog(ww1_raw['text_catalog'], approved=True)
     ww2_cat = load_catalog(ww2_raw['text_catalog'], approved=True)
+
+    sf1_raw = read_yaml(FIXTURES / 'development/blackmarsh_southern_frontier_slice1.yaml')
+    sf2_raw = read_yaml(FIXTURES / 'development/blackmarsh_southern_frontier_slice2.yaml')
+    sf1_cat = load_catalog(sf1_raw['text_catalog'], approved=True)
+    sf2_cat = load_catalog(sf2_raw['text_catalog'], approved=True)
 
     return (
         {
@@ -451,5 +457,31 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
             'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
             'text_catalog': ww2_cat.id,
             'map_url': WESTERN_WILDS_SLICE2_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_southern_frontier_slice1',
+            'arc': 'southern_frontier',
+            'slice': 'slice1',
+            'version': int(sf1_raw.get('package_version', 1)),
+            'title': 'Southern Frontier — Slice 1 (1518 / 1217 / 1306)',
+            'subtitle': "Norbury Castle & Sir Dennis Langre, Westwall Hill Giant Steading & Smuggler Fishing Isles",
+            'level_band': [int(sf1_raw.get('entry_level', 6)), int(sf1_raw.get('target_exit_level', 8))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': sf1_cat.id,
+            'map_url': SOUTHERN_FRONTIER_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_southern_frontier_slice2',
+            'arc': 'southern_frontier',
+            'slice': 'slice2',
+            'version': int(sf2_raw.get('package_version', 1)),
+            'title': 'Swamp Monolith — Slice 2 (1014 / 1609 / 1709)',
+            'subtitle': "Chimera Nesting Island, Six Shelleater Kobold Clans & Full-Moon Weretiger Monolith (Fallen-Mountain Stone)",
+            'level_band': [int(sf2_raw.get('entry_level', 8)), int(sf2_raw.get('target_exit_level', 10))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': sf2_cat.id,
+            'map_url': SOUTHERN_FRONTIER_SLICE2_MAP_URL,
         },
     )

@@ -1,0 +1,143 @@
+schema_version: 1
+id: blackmarsh_southern_frontier_slice2
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes the Black Marshes chimera rookery, the Shelleater kobold salt-marshes, and the Tave Marshes Full-Moon monolith in crisp present tense without dictating player emotions.
+  voice:
+    register: Atmospheric, taut low fantasy.
+    cadence: Sharp environmental detail paired with unmistakable natural or lunar warning.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmsf.shelleater
+  role: character
+  characterization: Chief Skrak of Clan Oysterfang, crab-shell-armored Shelleater Kobold clan chief guarding the tidal causeways between coast and swamp.
+  voice:
+    register: Clipped, rattling, suspicious marsh territorialism.
+    cadence: Short taunts balancing clan feuds against hatred of outside trespassers.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmsf.ritekeeper
+  role: character
+  characterization: A calm mixed-race Weretiger Rite-Keeper speaking for the Full-Moon gathering atop the Tave Marshes black stone monolith.
+  voice:
+    register: Quiet, grave, otherworldly yet lucid.
+    cadence: Measured sentences tying moonlit blood, many kindreds, and fallen star-stone together.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmsf2.title
+  kind: label
+  text: Swamp Monolith — Chimera Crags, Shelleater Coast & Tave Marshes
+  context: Slice 2 arc title.
+  source: docs/adventures/blackmarsh/southern_frontier/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "8434752e2d99e27b3b3dc548552df3a72814031f08018e399a68906b07a2de56"
+- id: bmsf2.site.chimera_island
+  kind: label
+  text: Chimera Nesting Island
+  context: Site title for hex 1014.
+  source: Blackmarsh 1014 (RTF L280-281).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "6a5ac66449829fddf3ebcf1c588a7986ef874789f77c92827cc2ebf0dfc2f3e6"
+- id: bmsf2.site.shelleater_clans
+  kind: label
+  text: Shelleater Kobold Coast
+  context: Site title for hex 1609.
+  source: Blackmarsh 1609 (RTF L343-344).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "c9dd6a109d8621c85732ab354ee7043e36e2d3214e8786297bacdcfd9b572470"
+- id: bmsf2.site.weretiger_monolith
+  kind: label
+  text: Tave Marshes Black Monolith
+  context: Site title for hex 1709.
+  source: Blackmarsh 1709 (RTF L349-350); Tave Marshes (RTF L112-114).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "50563ab691734a4fb60ef5abf9939802b71b1aaf7daac52d46f6c2eb0b6c7282"
+- id: bmsf2.loc.chimera_island_1014
+  kind: narration
+  speaker: narrator
+  text: Mineral-black water laps a scarred limestone island rising from the heart of the Black Marshes. Charred timber and bleached bones litter terraced cliff-nests where winged shapes with lion manes, curved goat horns, and smoke-curling dragon jaws circle on hot updrafts.
+  context: Arrival description at Chimera Nesting Island (1014).
+  source: Blackmarsh 1014 (RTF L280-281); Black Marshes (RTF L100-102).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "a81359fced94b18f6c498af51f7e242d9a738fd712f8c76e4aa4a877c7b2ee4b"
+- id: bmsf2.loc.shelleater_clans_1609
+  kind: narration
+  speaker: narrator
+  text: Between salt-marsh breakers and black peat bog, bleached oyster mounds rise around six rival clusters of stilted kobold huts. Clashing clan banners snap over snare-rigged plank causeways, yet every watch-post turns its barbed spears outward the moment tall-folk boots strike the mud.
+  context: Arrival description at the Shelleater Kobold Clans coast (1609).
+  source: Blackmarsh 1609 (RTF L343-344).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "5df34320f3c01eb9ac592f3685e79246ac49a4d433807c1f3f15a64773cce2ed"
+- id: bmsf2.loc.weretiger_monolith_1709
+  kind: narration
+  speaker: narrator
+  text: Winding estuaries of the Tave Marshes ring a steep rocky knoll crowned by a seamless monolith of matte black stone. By quiet tides the outcrop stands deserted save for clawed tracks in the silt and mineral flecks identical to the fallen mountain out in Smoking Bay.
+  context: Non-full-moon arrival description at the Tave Marshes Monolith (1709).
+  source: Blackmarsh 1709 (RTF L349-350); 1309 (L312-313).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "923eaa720b63561c3578e8c8bd69b9d9a3de5324666bd0db8f8c02a7f21b4a59"
+- id: bmsf2.loc.weretiger_monolith_fullmoon_1709
+  kind: narration
+  speaker: narrator
+  text: Full moonlight turns the Tave Marshes silver as striped tiger-hybrids rise silently from every bog channel onto the rocky crest. Around the black monolith stand figures of every stature and blood—elves, humans, halflings, dwarves, orcs, goblins, and kobolds—bound in wordless lunar cadence.
+  context: Full-Moon active scene description at the Tave Marshes Monolith (1709).
+  source: Blackmarsh 1709 (RTF L349-350).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "fe10870ec73f0a44e257d7e40a347e207490c1fd7ae144cc210023ddc107843c"
+- id: bmsf2.shelleater.parley
+  kind: dialogue
+  speaker: actor.bmsf.shelleater
+  delivery:
+    intention: bargain
+    emotion: guarded
+    direction: Tapping a barbed marsh spear against a lashed crab-shell buckler atop a tidal causeway.
+  text: Razorclam steals our tide-traps and Saltback poisons our reed-wells, yet all six Shelleater clans sharpen spears together when big-folk tramp the spit. Bring honest iron hooks and swear our mudflats stay ours, and I will point you across the Tave bar without waking three hundred burrows.
+  context: Shelleater Clan Chief parley exploiting six-clan rivalry for safe passage (1609).
+  source: Blackmarsh 1609 (RTF L343-344).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "3b06b52e20f6e3334d8040282b7c6728348b69ca3039c62c2546c3df5525b449"
+- id: bmsf2.monolith.ritekeeper
+  kind: dialogue
+  speaker: actor.bmsf.ritekeeper
+  delivery:
+    intention: caution
+    emotion: solemn
+    direction: Standing bare-handed before the moonlit black monolith as mixed-race hybrid shapes watch silently from the reeds.
+  text: Look closely before you draw silver. Elf, human, dwarf, halfling, orc, goblin, and kobold share this stone when the moon rounds full—for the rock broke from the same sky-fallen mountain that shattered the bay. Leave the Tave rites in peace, and take these moon-charged shards back to Norbury's ledger.
+  context: Full-Moon Weretiger Rite-Keeper parley at the Tave Monolith (1709).
+  source: Blackmarsh 1709 (RTF L349-350); 1309 (L312-313).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "63bd6c4f9f7d54b74bf14b9a774624f8ac101aad6e50475293983fc278af442f"
+- id: bmsf2.ending.chronicle
+  kind: ending
+  speaker: narrator
+  text: Sir Dennis Langre seals the Southern Frontier and Swamp Monolith dossier for Vasa Province—recording Jorvik's exposed schemes, the pacified Westwall foothills, Muncaester's coastal lanes, the chimera rookery, the six Shelleater clans, and the fallen-mountain monolith where all Blackmarsh kindreds gather under the Full Moon.
+  context: Full L6-10 Southern Frontier and Swamp Monolith completion chronicle.
+  source: Blackmarsh 1518, 1217, 1306, 1014, 1609, 1709 (RTF L280-350).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-southern-frontier.md
+    digest: "6887c8734a3f5a2c5521c114f3936812743f2e980254eda2eb961aa0cffc25c1"

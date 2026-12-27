@@ -1,0 +1,26 @@
+schema_version: 1
+id: blackmarsh_southern_frontier_slice1
+package_version: 1
+campaign: blackmarsh
+entry_level: 6
+target_exit_level: 8
+title:
+  text_id: bmsf1.title
+text_catalog: blackmarsh_southern_frontier_slice1
+entry: loc.bmsf.norbury_castle_1518
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.1518 (RTF L334-339; 1316 L318-323)
+  - blackmarsh.hex.1217 (RTF L296-297; Westwall L123-125)
+  - blackmarsh.hex.1306 (RTF L308-309; 1305 L302-307)
+strict_locks:
+  links_maracan_1316_propaganda: true
+  zero_srd_downscaling: true
+  bounded_giant_steading: true
+sites:
+  - id: site.bmsf.norbury_castle_1518
+    name: {text_id: bmsf1.site.norbury_castle}
+  - id: site.bmsf.hill_giant_steading_1217
+    name: {text_id: bmsf1.site.hill_giant_steading}
+  - id: site.bmsf.smuggler_isles_1306
+    name: {text_id: bmsf1.site.smuggler_isles}

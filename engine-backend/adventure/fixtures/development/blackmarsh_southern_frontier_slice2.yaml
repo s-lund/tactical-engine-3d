@@ -1,0 +1,27 @@
+schema_version: 1
+id: blackmarsh_southern_frontier_slice2
+package_version: 1
+campaign: blackmarsh
+entry_level: 8
+target_exit_level: 10
+title:
+  text_id: bmsf2.title
+text_catalog: blackmarsh_southern_frontier_slice2
+entry: loc.bmsf.chimera_island_1014
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.1014 (RTF L280-281)
+  - blackmarsh.hex.1609 (RTF L343-344)
+  - blackmarsh.hex.1709 (RTF L349-350; 1309 L312-313)
+strict_locks:
+  reuses_28day_lunar_calendar: true
+  links_1309_mountain_stone: true
+  reveals_all_races_weretigers: true
+  zero_srd_downscaling: true
+sites:
+  - id: site.bmsf.chimera_island_1014
+    name: {text_id: bmsf2.site.chimera_island}
+  - id: site.bmsf.shelleater_clans_1609
+    name: {text_id: bmsf2.site.shelleater_clans}
+  - id: site.bmsf.weretiger_monolith_1709
+    name: {text_id: bmsf2.site.weretiger_monolith}

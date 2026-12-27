@@ -621,7 +621,7 @@ def digest_for_work(
     *,
     c2_shape='feature_latch',
     regional: RegionalSnapshot | None = None,
-    region_shape: RegionDigestShape = 'v4',
+    region_shape: RegionDigestShape = 'v5',
     pending_check=None,
     digest_kind: ManualDigestKind | None = None,
 ):
@@ -673,7 +673,7 @@ def digest(
     *,
     c2_shape='feature_latch',
     regional: RegionalSnapshot | None = None,
-    region_shape: RegionDigestShape = 'v4',
+    region_shape: RegionDigestShape = 'v5',
     digest_kind: ManualDigestKind | None = None,
 ):
     return digest_for_work(
@@ -693,7 +693,7 @@ def _exploration_origin_digest(
     version: int = CURRENT_SCHEMA,
     *,
     regional: RegionalSnapshot | None = None,
-    region_shape: RegionDigestShape = 'v4',
+    region_shape: RegionDigestShape = 'v5',
 ) -> str:
     """Compute the canonical quiet-save digest directly from a quiet save origin."""
     state = _legacy_shape(origin.snapshot.state.model_dump(mode='python'), version)

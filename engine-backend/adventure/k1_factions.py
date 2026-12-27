@@ -1105,9 +1105,65 @@ BLACKMARSH_CORE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     **BLACKMARSH_DRAGON_MOUNTAIN_KNOWLEDGE,
 }
 
+BLACKMARSH_SOUTHERN_FRONTIER_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
+    k.id: k
+    for k in (
+        KnowledgeDeclaration(
+            id="fact.bmsf.1518_maracan_ulterior_agenda",
+            source_anchor="1518 Norbury Castle (RTF L334–339); 1316 Jorvik (L318–323)",
+            canonical_truth="true",
+            summary="Audited Norbury dispatches confirm Lord Maracan of Jorvik feeds slanted intelligence to Grand Kingdom frontier scouts to inflame anti-elf and anti-Ranger hostility.",
+            related_factions=("faction.bm.grand_kingdom", "faction.bm.jorvik", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmsf.1217_giant_steading",
+            source_anchor="1217 Hill Giant Steading (RTF L296–297); Westwall (L123–125)",
+            canonical_truth="true",
+            summary="Eight hill giants hold a timber steading in the northern Westwall foothills, raiding farms around Jorvik and Norbury Castle.",
+            related_factions=("faction.bm.grand_kingdom", "faction.bm.jorvik"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmsf.1306_smuggler_channels",
+            source_anchor="1306 Smuggler Fishing Isles (RTF L308–309); 1305 Muncaester (L302–307)",
+            canonical_truth="true",
+            summary="Five fishing islets southwest of Muncaester harbor smuggler clans moving contraband past Duke Caedwine's taxmen and charting hidden coastal lanes.",
+            related_factions=("faction.bm.ostrobards", "faction.bm.grand_kingdom"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmsf.1014_chimera_rookery",
+            source_anchor="1014 Chimera Nesting Island (RTF L280–281)",
+            canonical_truth="true",
+            summary="A mist-ringed island in the central Black Marshes is a fiery nesting ground for a herd of winged chimerae.",
+            related_factions=("faction.bm.grand_kingdom", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmsf.1609_shelleater_feud",
+            source_anchor="1609 Shelleater Kobold Clans (RTF L343–344)",
+            canonical_truth="true",
+            summary="Three hundred twenty-five Shelleater kobolds occupy the coast-swamp strip in six feuding clans that unite only when outsiders invade.",
+            related_factions=("faction.bm.grand_kingdom", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmsf.1709_mountain_stone_link",
+            source_anchor="1709 Weretiger Monolith (RTF L349–350); 1309 Mountain That Fell (L312–313)",
+            canonical_truth="true",
+            summary="The matte-black monolith crowning the Tave Marshes outcrop is composed of the exact same star-fallen stone as The Mountain That Fell in Smoking Bay.",
+            related_factions=("faction.bm.grand_kingdom", "faction.bm.viz_club"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmsf.1709_all_races_weretigers",
+            source_anchor="1709 Weretiger Monolith (RTF L349–350)",
+            canonical_truth="true",
+            summary="Under every Full Moon, weretigers of every race—elves, humans, halflings, dwarves, orcs, goblins, and kobolds—emerge from the Tave bogs for solemn rites at the black monolith.",
+            related_factions=("faction.bm.grand_kingdom", "faction.bm.rangers", "faction.bm.viz_club"),
+        ),
+    )
+}
+
 BLACKMARSH_ALL_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     **BLACKMARSH_CORE_KNOWLEDGE,
     **BLACKMARSH_WESTERN_WILDS_KNOWLEDGE,
+    **BLACKMARSH_SOUTHERN_FRONTIER_KNOWLEDGE,
 }
 
 VASAN_WITNESS_REPORTS: dict[str, WitnessReportSpec] = {

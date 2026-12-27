@@ -27,3 +27,4 @@ export { SmokingBayArcWorkspace } from "./SmokingBayArcWorkspace";
 export { OstrobardArcWorkspace } from "./OstrobardArcWorkspace";
 export { DragonMountainArcWorkspace } from "./DragonMountainArcWorkspace";
 export { WesternWildsArcWorkspace } from "./WesternWildsArcWorkspace";
+export { SouthernFrontierArcWorkspace } from "./SouthernFrontierArcWorkspace";

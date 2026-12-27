@@ -206,6 +206,98 @@ class MonsterMixin:
                         attack_name="Charge Gore",
                         text=f"{attacker.name}'s charging Gore deals {extra_taken} extra Piercing damage{prone_msg}!",
                     )
+        # Southern Frontier SRD 5.2 on-hit traits: Hill Giant Tree Club Prone & Trash Lob Poisoned (p. 295),
+        # Weretiger Bite Lycanthrope Curse (p. 336), Pirate Captain Rapier next-attack Advantage (p. 311).
+        from srd.creatures_southern_frontier import SouthernFrontierBlock, set_pirate_rapier_advantage
+        if isinstance(block, SouthernFrontierBlock) and attack is not None:
+            if block.rapier_grants_next_adv:
+                set_pirate_rapier_advantage(attacker, attack.id == "rapier")
+            if not defender.dead and defender.hp > 0:
+                if (
+                    attack.id == "tree_club"
+                    and block.tree_club_prone_max_sizes
+                    and defender.size in block.tree_club_prone_max_sizes
+                    and "prone" not in defender.condition_immunities
+                ):
+                    if "prone" not in defender.conditions:
+                        defender.conditions.append("prone")
+                    self._push_log(
+                        "buff",
+                        actor=attacker.name,
+                        target=defender.name,
+                        attack_name=attack.name,
+                        text=f"{attacker.name}'s Tree Club slams {defender.name} Prone!",
+                    )
+                    self._check_unit_aerial_grounding(defender, dice)
+                if (
+                    attack.id == "trash_lob"
+                    and block.trash_lob_poisoned
+                    and "poisoned" not in defender.condition_immunities
+                ):
+                    ends = 2 if self._is_own_turn(defender) else 1
+                    self._add_status(
+                        attacker,
+                        defender,
+                        "hill_giant_trash_lob",
+                        ["poisoned"],
+                        rounds=10,
+                        target_turn_ends=ends,
+                    )
+                    self._push_log(
+                        "buff",
+                        actor=attacker.name,
+                        target=defender.name,
+                        attack_name=attack.name,
+                        text=f"{attacker.name}'s Trash Lob leaves {defender.name} Poisoned until the end of their next turn!",
+                    )
+                if (
+                    attack.id == "bite"
+                    and block.lycanthrope_curse_dc > 0
+                    and defender.creature_type == "humanoid"
+                ):
+                    meta_def = dict(getattr(defender, "spell_modifiers", None) or {})
+                    immune_ids = list(meta_def.get("weretiger_curse_immune") or [])
+                    if attacker.id not in immune_ids and "weretiger_curse" not in defender.conditions:
+                        save = resolve_save(
+                            dice,
+                            score=defender.constitution,
+                            dc=block.lycanthrope_curse_dc,
+                            ability="CON",
+                            target=defender,
+                            source=attacker,
+                        )
+                        if save.success:
+                            immune_ids.append(attacker.id)
+                            meta_def["weretiger_curse_immune"] = immune_ids
+                            defender.spell_modifiers = meta_def
+                            self._push_log(
+                                "save",
+                                actor=defender.name,
+                                target=attacker.name,
+                                attack_name="Weretiger Bite Curse",
+                                save_ability="CON",
+                                save_dc=block.lycanthrope_curse_dc,
+                                save_success=True,
+                                text=(
+                                    f"{defender.name} resists {attacker.name}'s lycanthropic bite "
+                                    f"(DC {block.lycanthrope_curse_dc} CON) and is immune for 24 hours."
+                                ),
+                            )
+                        else:
+                            defender.conditions.append("weretiger_curse")
+                            self._push_log(
+                                "save",
+                                actor=defender.name,
+                                target=attacker.name,
+                                attack_name="Weretiger Bite Curse",
+                                save_ability="CON",
+                                save_dc=block.lycanthrope_curse_dc,
+                                save_success=False,
+                                text=(
+                                    f"{defender.name} fails a DC {block.lycanthrope_curse_dc} CON save against "
+                                    f"{attacker.name}'s Bite and contracts the Weretiger Lycanthrope Curse!"
+                                ),
+                            )
         effect = attack.on_hit if attack else None
         if effect is None or defender.dead or defender.hp <= 0:
             return
@@ -1758,6 +1850,93 @@ class MonsterMixin:
                 return len(block.multiattack) or 1
             self._use_block_attack(hunter, melee_atk.id)
             return len(block.multiattack) or 1
+        from srd.creatures_southern_frontier import SouthernFrontierBlock, set_pirate_rapier_advantage
+        if isinstance(block, SouthernFrontierBlock):
+            dice = Dice(self.rng)
+            set_pirate_rapier_advantage(hunter, False)
+            melee_atk = next((a for a in block.attacks if a.kind == 'melee'), block.attacks[0])
+            ranged_atk = next((a for a in block.attacks if a.kind != 'melee'), None)
+            can_melee = self._reaches_melee(hunter, prey, melee=melee_atk.id)
+
+            # Pirate Captain Bonus Action Captain's Charm (DC 14 WIS) / Pirate Enthralling Panache (DC 12 WIS, p. 311).
+            if block.charm_dc > 0 and ((block.charm_is_bonus and hunter.bonus_available) or (not block.charm_is_bonus and hunter.action_available)):
+                uncharmed = [
+                    h for h in heroes
+                    if h.hp > 0 and not h.dead
+                    and 'charmed' not in h.conditions
+                    and 'charmed' not in h.condition_immunities
+                    and chebyshev_distance((hunter.position.x, hunter.position.y), (h.position.x, h.position.y)) <= 6
+                ]
+                if uncharmed:
+                    tgt = min(
+                        uncharmed,
+                        key=lambda u: (chebyshev_distance((hunter.position.x, hunter.position.y), (u.position.x, u.position.y)), u.id),
+                    )
+                    if block.charm_is_bonus:
+                        hunter.bonus_available = False
+                    save = resolve_save(
+                        dice,
+                        score=tgt.wisdom,
+                        dc=block.charm_dc,
+                        ability='WIS',
+                        target=tgt,
+                        condition='charmed',
+                        source=hunter,
+                    )
+                    if not save.success:
+                        self._add_status(hunter, tgt, 'pirate_charm', ['charmed'], rounds=10, target_turn_ends=1)
+                    self._push_log(
+                        'save',
+                        actor=tgt.name,
+                        target=hunter.name,
+                        attack_name=block.charm_name or "Captain's Charm",
+                        save_ability='WIS',
+                        save_dc=block.charm_dc,
+                        save_success=save.success,
+                        text=(
+                            f"{tgt.name} shrugs off {hunter.name}'s {block.charm_name} (DC {block.charm_dc} WIS)."
+                            if save.success
+                            else f"{hunter.name}'s {block.charm_name} rattles {tgt.name} — Charmed until the start of {hunter.name}'s next turn (DC {block.charm_dc} WIS)!"
+                        ),
+                    )
+                    if not block.charm_is_bonus:
+                        # SRD 5.2 Pirate p. 311: replaces one Dagger attack with Enthralling Panache.
+                        self._use_block_attack(hunter, melee_atk.id if can_melee else (ranged_atk.id if ranged_atk else melee_atk.id))
+                        return 1
+
+            # Weretiger Hybrid Bonus Action Prowl (SRD 5.2 p. 336): move without OAs + Hide.
+            if block.prowl_bonus_action and hunter.bonus_available:
+                hunter.bonus_available = False
+                if 'disengage' not in hunter.conditions:
+                    hunter.conditions.append('disengage')
+                stealth_bonus = int(block.skills.get('stealth', 4))
+                roll = dice.d20() + stealth_bonus
+                self._push_log(
+                    'buff',
+                    actor=hunter.name,
+                    attack_name='Prowl',
+                    text=(
+                        f"{hunter.name} uses Bonus Action Prowl — glides without provoking Opportunity Attacks"
+                        + (f" and slips into marsh cover (Stealth {roll})." if roll >= 15 else ".")
+                    ),
+                )
+                if roll >= 15 and 'invisible' not in hunter.conditions:
+                    hunter.conditions.append('invisible')
+                    hunter.stealth_dc = roll
+
+            # Weretiger Hybrid Multiattack (p. 336): Bite + Scratch in melee, else 2× Longbow.
+            if block.id in {'weretiger', 'weretiger_rite_elder'}:
+                if can_melee:
+                    self._use_block_attack(hunter, 'bite')
+                    return ['bite', 'scratch']
+                self._use_block_attack(hunter, 'longbow')
+                return ['longbow', 'longbow']
+
+            if ranged_atk is not None and not can_melee:
+                self._use_block_attack(hunter, ranged_atk.id)
+                return len(block.multiattack) or 1
+            self._use_block_attack(hunter, melee_atk.id)
+            return len(block.multiattack) or 1
         if isinstance(block, RavenBlock) and block.warchief_roar is not None and hunter.bonus_available and hunter.feature_uses.get('warchief_roar', 0) > 0:
             hunter.bonus_available = False
             hunter.feature_uses['warchief_roar'] = 0
@@ -1988,6 +2167,10 @@ class MonsterMixin:
                 ww_meta['legendary_fear_used'] = False
                 meta['western_wilds_traits'] = ww_meta
                 unit.spell_modifiers = meta
+            return
+        from srd.creatures_southern_frontier import SouthernFrontierBlock, set_pirate_rapier_advantage
+        if isinstance(block, SouthernFrontierBlock):
+            set_pirate_rapier_advantage(unit, False)
             return
         if not isinstance(block, DragonMountainBlock):
             return

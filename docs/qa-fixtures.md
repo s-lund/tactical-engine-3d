@@ -148,6 +148,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=healing_word` | `place_healing_word_demo` |
 | `?check=heroism` | `place_heroism_demo` |
 | `?check=hide` | `place_hide_demo` |
+| `?check=hill_giant` | `place_hill_giant_demo` |
 | `?check=hippogriff` | `place_hippogriff_demo` |
 | `?check=hobgoblin_warlord` | `place_hobgoblin_warlord_demo` |
 | `?check=hold_person` | `place_l3_wizard_demo` |
@@ -205,6 +206,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=search` | `place_hide_demo` |
 | `?check=searing_smite` | `place_searing_smite_demo` |
 | `?check=second_wind` | `place_second_wind_demo` |
+| `?check=shelleater_chief` | `place_shelleater_chief_demo` |
 | `?check=shield_of_faith` | `place_shield_of_faith_demo` |
 | `?check=shocking_grasp` | `place_shocking_grasp_demo` |
 | `?check=sleep` | `place_mage_armor_demo` |
@@ -239,6 +241,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=warlock` | `place_c5_expanded_demo` |
 | `?check=water_elemental` | `place_water_elemental_demo` |
 | `?check=wave_d2` | `place_wave_d2_demo` |
+| `?check=weretiger` | `place_weretiger_demo` |
 | `?check=wight` | `place_wight_demo` |
 | `?check=wild_companion` | `place_wave_d2_demo` |
 | `?check=wild_shape` | `place_wild_shape_demo` |

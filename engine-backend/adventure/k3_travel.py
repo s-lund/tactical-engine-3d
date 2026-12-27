@@ -1613,9 +1613,32 @@ BLACKMARSH_CORE_CLOCKS: dict[str, AwayClockSpec] = {
     **BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS,
 }
 
+BLACKMARSH_SOUTHERN_FRONTIER_CLOCKS: dict[str, AwayClockSpec] = {
+    "clock.bm.1217.giant_farm_raids": AwayClockSpec(
+        clock_id="clock.bm.1217.giant_farm_raids",
+        label="Westwall Hill Giant Farm Raids",
+        source_anchor="1217 Hill Giant Steading (RTF L296–297): raiding farms around Jorvik and Norbury Castle",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 4,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 2, ROUNDS_PER_DAY * 3),
+        stage_ids=("stage.1217.norbury_barns_burned", "stage.1217.jorvik_herds_driven"),
+    ),
+    "clock.bm.1014.chimera_brood_flight": AwayClockSpec(
+        clock_id="clock.bm.1014.chimera_brood_flight",
+        label="Black Marshes Chimera Brood Foraging",
+        source_anchor="1014 Chimera Nesting Island (RTF L280–281): nesting herd of chimerae",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 5,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 3,),
+        stage_ids=("stage.1014.marsh_skiffs_scorched",),
+    ),
+}
+
+
 BLACKMARSH_ALL_CLOCKS: dict[str, AwayClockSpec] = {
     **BLACKMARSH_CORE_CLOCKS,
     **BLACKMARSH_WESTERN_WILDS_CLOCKS,
+    **BLACKMARSH_SOUTHERN_FRONTIER_CLOCKS,
 }
 
 BLACKMARSH_BORDERS_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
@@ -1645,9 +1668,16 @@ BLACKMARSH_BASELINE_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
     **BLACKMARSH_VASAN_LARGE_FORCES,
 }
 
+BLACKMARSH_SOUTHERN_FRONTIER_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
+    "force.bm.1217.hill_giant_steading": (8, "clock.bm.1217.giant_farm_raids"),
+    "force.bm.1014.chimera_herd": (10, "clock.bm.1014.chimera_brood_flight"),
+    "force.bm.1609.shelleater_clans": (325, None),
+}
+
 BLACKMARSH_ALL_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
     **BLACKMARSH_BASELINE_LARGE_FORCES,
     **BLACKMARSH_WESTERN_WILDS_LARGE_FORCES,
+    **BLACKMARSH_SOUTHERN_FRONTIER_LARGE_FORCES,
 }
 
 BLACKMARSH_ALL_LEGS: dict[str, TravelLegSpec] = {

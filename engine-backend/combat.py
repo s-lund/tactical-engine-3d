@@ -319,6 +319,9 @@ def _attack_roll_flags(
     from srd.creatures_western_wilds import has_hobgoblin_aura_of_authority, is_bloodied_fury_active
     boar_fury_adv = kind == 'melee' and is_bloodied_fury_active(attacker)
     hobgoblin_aura_adv = has_hobgoblin_aura_of_authority(attacker, units)
+    # Monsters -> Pirate Captain Rapier next-attack Advantage (p. 311, rules/SRD_CC_v5.2.pdf).
+    from srd.creatures_southern_frontier import has_pirate_rapier_advantage
+    pirate_rapier_adv = has_pirate_rapier_advantage(attacker)
     # Animals -> Hunter Shark (p. 353) / Giant Shark (p. 350): Blood Frenzy.
     from srd.creatures_smoking_bay import blood_frenzy_active
     blood_frenzy_adv = blood_frenzy_active(attacker, defender)
@@ -376,7 +379,7 @@ def _attack_roll_flags(
             )
     return (
         advantage or condition_adv or attacker.steady_aim or unseen_adv or pack_tactics or frenzy_adv
-        or boar_fury_adv or hobgoblin_aura_adv or blood_frenzy_adv
+        or boar_fury_adv or hobgoblin_aura_adv or pirate_rapier_adv or blood_frenzy_adv
         or bool({'paralyzed', 'shining_smite', 'reckless_attack'}.intersection(defender.conditions))
         or ('reckless_attack' in attacker.conditions and strength_attack),
         extra_disadvantage or condition_dis or unseen_dis or dodge_dis

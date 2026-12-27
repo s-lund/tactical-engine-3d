@@ -59,6 +59,7 @@ export type {
   SmokingBayArcView,
   VasanArcView,
   WesternWildsArcView,
+  SouthernFrontierArcView,
 } from "./generated-api";
 
 // --- Derived Regional Arc Compatibility Types ---

@@ -38,7 +38,7 @@ PosInt = Annotated[int, Field(strict=True, gt=0)]
 StrictStr = Annotated[str, Field(strict=True)]
 StrictBool = Annotated[bool, Field(strict=True)]
 
-ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds"]
+ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier"]
 ArcCombatMode = Literal["combat", "holmgang"]
 ArcEntryTransition = Literal[
     "fresh",
@@ -448,6 +448,15 @@ class ArcWesternWildsPrepConfig(_StrictContractModel):
     in_lair: StrictBool = False
 
 
+class ArcSouthernFrontierPrepConfig(_StrictContractModel):
+    """Typed Southern Frontier & Swamp Monolith (L6–10) tactical preparation configuration."""
+
+    fire_ward_active: StrictBool = False
+    silver_edge_active: StrictBool = False
+    giant_bane_active: StrictBool = False
+    bog_waders_active: StrictBool = False
+
+
 class ArcCombatSetup(_StrictContractModel):
     """Declarative staged tactical arena specification produced by an arc adapter."""
 
@@ -468,6 +477,7 @@ class ArcCombatSetup(_StrictContractModel):
     ostrobard_prep: ArcOstrobardPrepConfig | None = None
     dragon_mountain_prep: ArcDragonMountainPrepConfig | None = None
     western_wilds_prep: ArcWesternWildsPrepConfig | None = None
+    southern_frontier_prep: ArcSouthernFrontierPrepConfig | None = None
     ragnar_sober: StrictBool | None = None
     extra_logs: list[tuple[StrictStr, StrictStr, StrictStr]] = Field(default_factory=list)
 

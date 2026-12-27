@@ -1317,6 +1317,102 @@
     "description": "Blackmarsh Smoking Bay (2410) Six Submerged Viz Pillars illustration.",
     "provenance": "docs/adventures/blackmarsh/smoking_bay/ART_SPECS.md"
   },
+  "scenes/blackmarsh_southern_frontier/chimera_island_1014-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Chimera Nesting Island (1014): mist-ringed scorched crag island in the central Black Marshes with bone-strewn ledges, sulfur smoke, and a ruined surveyor skiff.",
+    "provenance": "docs/adventures/blackmarsh/southern_frontier/PLAN.md"
+  },
+  "scenes/blackmarsh_southern_frontier/hill_giant_steading_1217-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Westwall Hill Giant Steading (1217): cyclopean uprooted-pine palisade fortress of eight hill giants with plundered Jorvik and Norbury cattle pens in the Westwall foothills.",
+    "provenance": "docs/adventures/blackmarsh/southern_frontier/PLAN.md"
+  },
+  "scenes/blackmarsh_southern_frontier/norbury_castle_1518-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Norbury Castle (1518): five-year-old Grand Kingdom of Vasa Province frontier limestone keep commanded by Sir Dennis Langre overlooking southern marshlands and the Westwall.",
+    "provenance": "docs/adventures/blackmarsh/southern_frontier/PLAN.md"
+  },
+  "scenes/blackmarsh_southern_frontier/shelleater_clans_1609-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Shelleater Kobold Clans Coast (1609): brackish tidal mudflats lined with bleached oyster-shell middens, driftwood stilt huts, rickety causeways, and six rival clan totems.",
+    "provenance": "docs/adventures/blackmarsh/southern_frontier/PLAN.md"
+  },
+  "scenes/blackmarsh_southern_frontier/smuggler_isles_1306-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Smuggler Fishing Isles (1306): five fog-shrouded rocky Grey Sea islets southwest of Muncaester hiding smuggler sloops, contraband casks, and hooded signal lanterns.",
+    "provenance": "docs/adventures/blackmarsh/southern_frontier/PLAN.md"
+  },
+  "scenes/blackmarsh_southern_frontier/southern_frontier_map-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Blackmarsh Southern Frontier & Swamp Monolith hand-painted parchment map (1518 Norbury Castle, 1217 Hill Giant Steading, 1306 Smuggler Fishing Isles, 1014 Chimera Nesting Island, 1609 Shelleater Kobold Clans, 1709 Weretiger Monolith).",
+    "provenance": "docs/adventures/blackmarsh/southern_frontier/PLAN.md"
+  },
+  "scenes/blackmarsh_southern_frontier/weretiger_monolith_1709-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Tave Marshes Monolith by Daylight (1709): flooded cypress-and-willow rock shelf crowned by a towering matte-black obsidian-flecked star-fallen basalt monolith matching The Mountain That Fell (1309).",
+    "provenance": "docs/adventures/blackmarsh/southern_frontier/PLAN.md"
+  },
+  "scenes/blackmarsh_southern_frontier/weretiger_monolith_fullmoon_1709-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Full-Moon Weretiger Monolith (1709): nocturnal Full-Moon variant bathed in blazing silver moonlight as hybrid weretigers and mixed-race marsh-dwellers gather silently around the black monolith.",
+    "provenance": "docs/adventures/blackmarsh/southern_frontier/PLAN.md"
+  },
   "scenes/blackmarsh_vasan/crab_shoals-v1.png": {
     "type": "image",
     "status": "indexed",
@@ -12006,6 +12102,128 @@
       }
     ]
   },
+  "sprites/enemies/chimera/chimera_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "chimera",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "chimera",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/chimera/chimera_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "chimera",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "chimera",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/chimera/chimera_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "chimera",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "chimera",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/chimera/chimera_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "chimera",
+    "category": "enemies",
+    "note": "Blackmarsh Southern Frontier (1014 Chimera Nesting Island) & Dragon Mountain (1309 The Mountain That Fell) Chimera combatant (replaces temporary griffon stand-in). Large (2x2) footprint, target height 168. Monsters -> Chimera, SRD 5.2 (p. 270, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/chimera/chimera_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/chimera/chimera_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/chimera/chimera_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/chimera/chimera_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "chimera",
+        "query": "v=2"
+      }
+    ]
+  },
   "sprites/enemies/coven_warlock/coven_warlock_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -14375,12 +14593,6 @@
       },
       {
         "group": "POSES",
-        "id": "chimera",
-        "pose": "attack",
-        "query": "v=1"
-      },
-      {
-        "group": "POSES",
         "id": "manticore",
         "pose": "attack",
         "query": "v=1"
@@ -14416,12 +14628,6 @@
       },
       {
         "group": "POSES",
-        "id": "chimera",
-        "pose": "defend",
-        "query": "v=1"
-      },
-      {
-        "group": "POSES",
         "id": "manticore",
         "pose": "defend",
         "query": "v=1"
@@ -14452,12 +14658,6 @@
       {
         "group": "POSES",
         "id": "griffon",
-        "pose": "hit",
-        "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "chimera",
         "pose": "hit",
         "query": "v=1"
       },
@@ -14504,12 +14704,129 @@
       },
       {
         "group": "IDLE",
-        "id": "chimera",
+        "id": "manticore",
         "query": "v=1"
-      },
+      }
+    ]
+  },
+  "sprites/enemies/hill_giant/hill_giant_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hill_giant",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "hill_giant",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/hill_giant/hill_giant_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hill_giant",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "hill_giant",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/hill_giant/hill_giant_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hill_giant",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "hill_giant",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/hill_giant/hill_giant_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "hill_giant",
+    "category": "enemies",
+    "note": "Blackmarsh Southern Frontier (1217 Hill Giant Steading) Westwall Hill Giant combatant. Huge (3x3) footprint, target height 210. Monsters -> Hill Giant, SRD 5.2 (p. 295, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/hill_giant/hill_giant_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/hill_giant/hill_giant_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/hill_giant/hill_giant_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/hill_giant/hill_giant_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
       {
         "group": "IDLE",
-        "id": "manticore",
+        "id": "hill_giant",
         "query": "v=1"
       }
     ]
@@ -16210,6 +16527,128 @@
       }
     ]
   },
+  "sprites/enemies/shelleater_chief/shelleater_chief_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "shelleater_chief",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "shelleater_chief",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/shelleater_chief/shelleater_chief_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "shelleater_chief",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "shelleater_chief",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/shelleater_chief/shelleater_chief_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "shelleater_chief",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "shelleater_chief",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/shelleater_chief/shelleater_chief_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "shelleater_chief",
+    "category": "enemies",
+    "note": "Blackmarsh Southern Frontier (1609 Shelleater Kobold Clans) Chief Skrak Oysterfang combatant. Small (1x1) footprint, target height 168 (matching kobold_warrior). Adapted from Monsters -> Kobold Warrior, SRD 5.2 (p. 299, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/shelleater_chief/shelleater_chief_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/shelleater_chief/shelleater_chief_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/shelleater_chief/shelleater_chief_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/shelleater_chief/shelleater_chief_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "shelleater_chief",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/enemies/skeletons/no_armor_sword/skeleton_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -17377,6 +17816,128 @@
       {
         "group": "IDLE",
         "id": "water_elemental",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/weretiger/weretiger_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "weretiger",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "weretiger",
+        "pose": "attack",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/weretiger/weretiger_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "weretiger",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "weretiger",
+        "pose": "defend",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/weretiger/weretiger_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "weretiger",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "weretiger",
+        "pose": "hit",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/enemies/weretiger/weretiger_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "weretiger",
+    "category": "enemies",
+    "note": "Blackmarsh Southern Frontier (1709 Full-Moon Weretiger Monolith) Tave Marshes Weretiger hybrid combatant. Large (2x2) footprint, target height 210. Monsters -> Weretiger, SRD 5.2 (p. 336, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/weretiger/weretiger_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/weretiger/weretiger_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/weretiger/weretiger_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/weretiger/weretiger_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "weretiger",
         "query": "v=1"
       }
     ]
@@ -19082,7 +19643,7 @@
     "category": "portraits",
     "role": "portrait",
     "aspect": "3:4",
-    "note": "Blackmarsh Dragon Mountain (1309) Mountain Chimera combatant (CR 6, 2x2). Monsters -> Chimera, SRD 5.2 (p. 270, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait; temporary griffon sprite binding pending quota reset.",
+    "note": "Blackmarsh Dragon Mountain (1309) & Southern Frontier (1014 Chimera Nesting Island) Chimera combatant (CR 6, Large 2x2). Monsters -> Chimera, SRD 5.2 (p. 270, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait paired with bespoke 4-pose 8-direction chimera sprite suite.",
     "frontend_bindings": [
       {
         "group": "PORTRAITS",
@@ -19720,6 +20281,27 @@
       {
         "group": "NPC_PORTRAITS",
         "id": "High Captain Sinerian",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/hill_giant/hill_giant_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "hill_giant",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Southern Frontier (1217 Hill Giant Steading) Westwall Hill Giant combatant (Huge 3x3, CR 5). Monsters -> Hill Giant, SRD 5.2 (p. 295, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "hill_giant",
         "query": "v=1"
       }
     ]
@@ -20696,6 +21278,27 @@
       }
     ]
   },
+  "sprites/portraits/shelleater_chief/shelleater_chief_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "shelleater_chief",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Southern Frontier (1609 Shelleater Kobold Clans) Chief Skrak Oysterfang combatant (Small 1x1, CR 3). Adapted from Monsters -> Kobold Warrior, SRD 5.2 (p. 299, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "shelleater_chief",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/sigrun_the_boneless/sigrun_the_boneless_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -20736,6 +21339,27 @@
       {
         "group": "NPC_PORTRAITS",
         "id": "Sir Causari",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/sir_dennis_langre/sir_dennis_langre_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "sir_dennis_langre",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Southern Frontier (1518 Norbury Castle) Sir Dennis Langre, Grand Kingdom Commander of Norbury Castle CRPG bust portrait (384x512, 3:4).",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Sir Dennis Langre",
         "query": "v=1"
       }
     ]
@@ -20783,6 +21407,27 @@
       {
         "group": "NPC_PORTRAITS",
         "id": "Moonlit Mermaids",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/smuggler_captain/smuggler_captain_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "smuggler_captain",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Southern Frontier (1306 Smuggler Fishing Isles) Captain Halvar Reed CRPG bust portrait (384x512, 3:4).",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Captain Halvar Reed",
         "query": "v=1"
       }
     ]
@@ -20838,6 +21483,27 @@
       {
         "group": "NPC_PORTRAITS",
         "id": "Tarn",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/tave_ritekeeper/tave_ritekeeper_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "tave_ritekeeper",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Southern Frontier (1709 Full-Moon Weretiger Monolith) Tave Rite-Keeper CRPG bust portrait (384x512, 3:4).",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Tave Rite-Keeper",
         "query": "v=1"
       }
     ]
@@ -20981,6 +21647,27 @@
       {
         "group": "PORTRAITS",
         "id": "water_elemental",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/weretiger/weretiger_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "weretiger",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "note": "Blackmarsh Southern Frontier (1709 Full-Moon Weretiger Monolith) Tave Marshes Weretiger hybrid combatant (Large 2x2, CR 4). Monsters -> Weretiger, SRD 5.2 (p. 336, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "weretiger",
         "query": "v=1"
       }
     ]

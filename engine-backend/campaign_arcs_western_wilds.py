@@ -562,7 +562,7 @@ def _merged_western_wilds_ledgers(
             initial_water_days=max(10, resources.k3_travel.supplies.water_days),
         )
     else:
-        for cid, cspec in BLACKMARSH_ALL_CLOCKS.items():
+        for cid, cspec in WESTERN_WILDS_K3_CLOCKS.items():
             if cid not in k3.clocks:
                 k3.clocks[cid] = AwayClockState(
                     clock_id=cid,

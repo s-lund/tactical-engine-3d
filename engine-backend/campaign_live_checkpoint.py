@@ -64,7 +64,7 @@ DigestKind = Literal[
     'district-mechanical-v1',
     'regional-mechanical-v1',
 ]
-ArcId = Literal['borders', 'legacy', 'raven', 'vasan', 'smoking_bay', 'ostrobard', 'dragon_mountain', 'western_wilds']
+ArcId = Literal['borders', 'legacy', 'raven', 'vasan', 'smoking_bay', 'ostrobard', 'dragon_mountain', 'western_wilds', 'southern_frontier']
 
 
 def canonical_sha256(model: Any) -> str:
@@ -81,7 +81,7 @@ def region_sha256_matches(region: RegionalSnapshot | None, expected_sha256: str 
         return expected_sha256 is None
     if expected_sha256 is None:
         return False
-    for shape in ('v4', *region.historical_digest_shapes()):
+    for shape in ('v5', *region.historical_digest_shapes()):
         candidate = hashlib.sha256(region.canonical_json_for_shape(shape).encode('utf-8')).hexdigest()
         if candidate == expected_sha256:
             return True
@@ -384,7 +384,7 @@ def _regional_combat_digest_for(
     *,
     region: RegionalSnapshot,
     digest_kind: Literal['regional-arena-v1', 'regional-mechanical-v1'] = REGIONAL_MECHANICAL_DIGEST_KIND,
-    region_shape: RegionDigestShape = 'v4',
+    region_shape: RegionDigestShape = 'v5',
 ) -> str:
     """Pure canonical regional digest over staged or live regional state."""
     if ctx is None or getattr(ctx, 'game', None) is None:
@@ -492,7 +492,7 @@ def regional_combat_digest(
     *,
     region: RegionalSnapshot,
     digest_kind: Literal['regional-arena-v1', 'regional-mechanical-v1'] = REGIONAL_MECHANICAL_DIGEST_KIND,
-    region_shape: RegionDigestShape = 'v4',
+    region_shape: RegionDigestShape = 'v5',
 ) -> str:
     """Canonical regional digest over campaign state, region and staged arena.
 
