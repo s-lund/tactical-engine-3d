@@ -8761,7 +8761,7 @@
       {
         "group": "IDLE",
         "id": "npc_ned",
-        "query": "v=1"
+        "query": "v=2"
       }
     ]
   },
@@ -19184,12 +19184,12 @@
       {
         "group": "PORTRAITS",
         "id": "npc_ned",
-        "query": "v=2"
+        "query": "v=3"
       },
       {
         "group": "NPC_PORTRAITS",
         "id": "Ned",
-        "query": "v=2"
+        "query": "v=3"
       }
     ]
   },
