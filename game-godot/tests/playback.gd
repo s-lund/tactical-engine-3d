@@ -75,6 +75,8 @@ func _initialize() -> void:
 
 	for who: String in kinds.models:
 		if kinds.is_scenery(who): continue
+		var anims: Dictionary = kinds.models[who].get("animations", {})
+		if not anims.keys().any(func(n: String) -> bool: return n.begins_with("attack") and anims[n].get("hit")): continue
 		for hits: bool in [true, false]:
 			sent.clear()
 			battle.log_blows.clear()

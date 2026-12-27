@@ -26,6 +26,10 @@ func _init() -> void:
 	if root.atr("30 ft") != "9 m" or root.atr("Bless") != "Bless":
 		bad += 1
 		print("  FAULT: Godot does not ask for the text")
+	var log_line := "Red Dragon unleashes a 30-ft Fire Breath cone (DC 17 DEX failed) — Fighter takes 53 Fire damage!"
+	if Metric.of(log_line) != "Red Dragon unleashes a 9-m Fire Breath cone (DC 17 DEX failed) — Fighter takes 53 Fire damage!":
+		bad += 1
+		print("  FAULT: combat log metric conversion failed: " + Metric.of(log_line))
 	Metric.end()
 	var args := OS.get_cmdline_user_args()
 	if args:

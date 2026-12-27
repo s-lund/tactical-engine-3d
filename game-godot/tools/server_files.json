@@ -522,73 +522,95 @@
   "open character_art.py"
  ],
  "content/text/blackmarsh_borders.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_borders_slice2.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_botanical.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_dragon_mountain_slice1.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_dragon_mountain_slice2.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_legacy.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_opening.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_ostrobard_slice1.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_ostrobard_slice2.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_raven.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_smoking_bay_slice1.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_smoking_bay_slice2.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_undercastle.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_undercastle_l2.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_vasan_slice1.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/blackmarsh_vasan_slice2.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/drowned_mill.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/hollowbeck.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/supplements/blackmarsh_botanical_authoring_v3.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/supplements/blackmarsh_botanical_authoring_v4.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/supplements/blackmarsh_botanical_neutral.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "content/text/supplements/blackmarsh_undercastle-r3.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "docs/adventures/blackmarsh/imports/botanical-authored-v1/candidate.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "docs/adventures/blackmarsh/imports/undercastle-l2-v2/run-01/candidate.yaml": [
   "open adventure/text_assets.py"
@@ -597,19 +619,19 @@
   "open adventure/text_assets.py"
  ],
  "docs/adventures/blackmarsh/imports/v2/run-01/candidate.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "docs/adventures/blackmarsh/imports/v2/run-02/candidate.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "docs/adventures/blackmarsh/imports/v2/run-03/candidate.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "docs/adventures/blackmarsh/imports/v2/run-04/candidate.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "docs/adventures/blackmarsh/imports/v2/run-05/candidate.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "docs/adventures/blackmarsh/legacy/proposed_bindings.json": [
   "open campaign_packages.py",
@@ -626,6 +648,7 @@
   "open campaign_packages.py"
  ],
  "docs/adventures/blackmarsh/undercastle-r3/candidate.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "docs/adventures/blackmarsh/vasan/proposed_bindings.json": [
@@ -634,17 +657,10 @@
  "docs/adventures/blackmarsh/vasan/proposed_presentation.json": [
   "open campaign_packages.py"
  ],
- "engine-backend": [
-  "list campaign_manual_saves.py"
- ],
  "engine-backend/adventure": [
   "list campaign_api_models.py",
-  "list campaign_manual_saves.py",
   "list campaign_packages.py",
   "list game_botanical_scene_elapsed.py"
- ],
- "engine-backend/adventure/fixtures": [
-  "list campaign_manual_saves.py"
  ],
  "engine-backend/adventure/fixtures/blackmarsh_botanical.bindings.json": [
   "open campaign_presentation_botanical.py"
@@ -671,76 +687,77 @@
   "open adventure/district_presentation.py",
   "open campaign_presentation_botanical.py"
  ],
- "engine-backend/adventure/fixtures/development": [
-  "list campaign_manual_saves.py"
- ],
  "engine-backend/adventure/fixtures/development/blackmarsh_borders_slice1.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_borders_slice2.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_dragon_mountain_slice1.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_dragon_mountain_slice2.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_legacy_slice1.yaml": [
-  "open adventure/legacy_operations.py",
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_ostrobard_slice1.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_ostrobard_slice2.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_raven_slice1.yaml": [
-  "open adventure/raven_operations.py",
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_raven_slice2.yaml": [
-  "open adventure/raven_operations.py",
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_smoking_bay_slice1.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_smoking_bay_slice2.yaml": [
-  "open adventure/text_assets.py"
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_undercastle.bindings.json": [
   "open campaign_packages.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_undercastle.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_undercastle_l2.bindings.json": [
   "open campaign_packages.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_undercastle_l2.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_vasan_slice1.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_vasan_slice2.yaml": [
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "engine-backend/adventure/fixtures/drowned_mill.yaml": [
   "look adventure/catalog.py",
   "open adventure/catalog.py",
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "engine-backend/adventure/fixtures/hollowbeck.yaml": [
   "look adventure/catalog.py",
   "open adventure/catalog.py",
+  "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
  "engine-backend/adventure/world_spells_l4_l6": [
-  "list adventure/world_spells_l4_l6/__init__.py",
-  "list campaign_manual_saves.py"
+  "list adventure/district_w5_spells.py",
+  "list adventure/world.py",
+  "list adventure/world_spells_l4_l6/__init__.py"
  ],
  "engine-backend/game_spells_l4_l6": [
   "list game_spells_l4_l6/__init__.py"
@@ -748,7 +765,6 @@
  "engine-backend/srd": [
   "list adventure/candidate_validation.py",
   "list adventure/progression.py",
-  "list campaign_manual_saves.py",
   "list combat.py",
   "list game.py",
   "list gear.py",
@@ -758,14 +774,10 @@
   "open srd/spell_access.py",
   "open srd/spell_matrix/__init__.py"
  ],
- "engine-backend/srd/spell_matrix": [
-  "list campaign_manual_saves.py"
- ],
  "engine-backend/srd/spell_matrix/facts.json": [
   "open srd/spell_matrix/__init__.py"
  ],
  "engine-backend/srd/spell_matrix/rows": [
-  "list campaign_manual_saves.py",
   "list srd/spell_matrix/__init__.py"
  ],
  "engine-backend/srd/spell_matrix/rows/animate_objects.json": [
@@ -1078,7 +1090,6 @@
   "open srd/spell_matrix/__init__.py"
  ],
  "engine-backend/srd/spells_l4_l6": [
-  "list campaign_manual_saves.py",
   "list srd/spells_l4_l6/__init__.py"
  ],
  "engine-backend/tests": [
@@ -1092,7 +1103,10 @@
  "rules/SRD_CC_v5.2.pdf": [
   "open srd/spell_matrix/extract.py"
  ],
- "tmp/bm22-preview-pvjakfj1/campaign_arcs.sqlite3": [
+ "scripts": [
+  "list adventure/source_intake.py"
+ ],
+ "tmp/bm22-preview-fnj3qeby/campaign_arcs.sqlite3": [
   "look adventure/campaign_regions.py",
   "look adventure/campaign_store.py"
  ]

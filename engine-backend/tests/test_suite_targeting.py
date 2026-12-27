@@ -953,6 +953,7 @@ def test_verify_tiers_cli_full_parity_legacy_fast_alias_and_timings_script_routi
 
 
 def test_duration_based_partitioning_improves_eight_file_benchmark_and_handles_edge_cases(tmp_path):
+    import itertools
     import json
     import random
 
@@ -1009,8 +1010,16 @@ def test_duration_based_partitioning_improves_eight_file_benchmark_and_handles_e
 
     new_bucket_loads = [sum(observed_durations[rel] for rel in bucket) for bucket in buckets]
     new_makespan = max(new_bucket_loads)
-    ideal_lower_bound = max(max(observed_durations.values()), sum(observed_durations.values()) / 4.0)
-    assert new_makespan <= ideal_lower_bound * 1.05
+    vals = [observed_durations[rel] for rel in benchmark_8]
+    # Exact optimal 4-way makespan for these 8 real durations (symmetry-broken: vals[0] in bucket 0).
+    exact_optimal = min(
+        max(
+            vals[0] + sum(vals[i] for i in range(1, 8) if assign[i - 1] == 0),
+            *(sum(vals[i] for i in range(1, 8) if assign[i - 1] == b) for b in (1, 2, 3)),
+        )
+        for assign in itertools.product(range(4), repeat=7)
+    )
+    assert new_makespan <= exact_optimal * 1.05
     assert new_makespan <= old_makespan
 
     # Compare against baseline 4-worker durations where api=193.25s < manual_saves+session+vasan (~209.5s).

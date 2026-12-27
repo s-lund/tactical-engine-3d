@@ -205,7 +205,7 @@ func _defeat(s: Dictionary, want: Variant) -> void:
 func _look(from: Node) -> void:
 	for c: Control in from.find_children("*", "Control", true, false):
 		if not _shown(c): continue
-		var all: Array = [c.get("text") if c.get("text") is String else "", c.get_parsed_text() if c is RichTextLabel else "", c.accessibility_name, c.tooltip_text]
+		var all: Array = [c.get("text") if c.get("text") is String else "", c.get_meta("original_text", c.get_parsed_text()) if c is RichTextLabel else "", c.accessibility_name, c.tooltip_text]
 		if c is Entry: all.append("".join(c.says))
 		for t: String in all: _seen += _plain(t) + "|"
 		if c is Label and c.text.strip_edges().length() > 1: _texts[c.text] = true
@@ -213,7 +213,7 @@ func _look(from: Node) -> void:
 func _words(said: Array, w: Dictionary) -> void:
 	_look(hud.party)
 	if hud.party.find_children("*", "Button", true, false).any(func(b: Button) -> bool: return b is Party.Portrait and b.is_down()): _seen += _plain("DOWN") + "|"      # drawn, not a label
-	var there := _plain("".join(said)) + _plain(hud.log_box.text.get_parsed_text())
+	var there := _plain("".join(said)) + _plain(hud.log_box.text.get_meta("original_text", hud.log_box.text.get_parsed_text()))
 	for t: String in said:
 		if t.length() < 2 or THERE.any(func(x: String) -> bool: return t.begins_with(x)): continue
 		sums["texts"] = sums.get("texts", 0) + 1

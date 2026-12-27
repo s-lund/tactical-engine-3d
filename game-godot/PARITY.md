@@ -2,7 +2,7 @@
 
 Every component of `map-visualizer/components` and every function of `map-visualizer/lib/api.ts`.
 **done**: does the same · **partly**: what is missing is named · **open**: not begun · **not needed**.
-"Step" is the step of `prompts/1-game-to-godot.md` that brings the rest. As of step 7, part B (26 December 2026).
+"Step" is the step of `prompts/1-game-to-godot.md` that brings the rest. As of step 7, part C and step 8 (27 December 2026).
 
 ## Components
 

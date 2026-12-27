@@ -88,8 +88,9 @@ func _write() -> void:
 	_head.text = "Log (%d)" % lines.size() if lines else "Log"
 	var now := lines.map(func(e: Dictionary) -> String: return e.text)
 	if _written and now.size() >= _written.size() and now.slice(0, _written.size()) == _written:      # only what is new: a long story has hundreds of lines
-		if now.size() > _written.size(): text.add_text("\n" + "\n".join(now.slice(_written.size())))
+		if now.size() > _written.size(): text.add_text("\n" + "\n".join(now.slice(_written.size()).map(Metric.of)))
 	else:      # not text.text = …: that does nothing if the fight before began with the same line, and its other lines would stay
 		text.clear()
-		text.add_text("\n".join(now) if now else "No entries yet.")
+		text.add_text("\n".join(now.map(Metric.of)) if now else "No entries yet.")
+	text.set_meta("original_text", "\n".join(now) if now else "No entries yet.")
 	_written = now

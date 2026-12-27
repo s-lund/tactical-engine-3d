@@ -29,11 +29,25 @@ func _ready() -> void:
 		await _old(data)
 		return
 	await _first_start(data)
-	for part: String in (args.get("only", "creator,look,chance,lists,saves") as String).split(","): match part:
+	var saves_data := data + "_saves"
+	var parts: PackedStringArray = (args.get("only", "creator,look,chance,lists,saves") as String).split(",")
+	for part: String in parts: match part:
 		"creator": await _creator()
 		"look": await _look()
 		"chance": await _chance()
-		"saves": await _saves(data)
+		"saves":
+			if parts.size() > 1:
+				host.set_process(false)
+				OS.kill(host.pid)
+				await get_tree().create_timer(.2).timeout
+				link.state = {}
+				menus.ready_ = false
+				menus.screen = "menu"
+				host.start({data = saves_data})
+				while not menus.ready_: await get_tree().process_frame
+				await quiet()
+				await _saves(saves_data)
+			else: await _saves(data)
 		"lists":
 			await _heroes()
 			await _keyboard()
@@ -45,6 +59,7 @@ func _ready() -> void:
 	host.set_process(false)
 	await get_tree().create_timer(.5).timeout
 	OS.move_to_trash(data)
+	if DirAccess.dir_exists_absolute(saves_data): OS.move_to_trash(saves_data)
 	if FileAccess.file_exists(file): DirAccess.remove_absolute(file)
 	print("menus: %d checks good, %d faults, %d pictures" % [good, bad, shots])
 	get_tree().quit(1 if bad else 0)

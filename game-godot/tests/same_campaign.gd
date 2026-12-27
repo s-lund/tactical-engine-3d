@@ -549,7 +549,7 @@ func _asked(b: Button) -> Array:
 func _look(from: Node) -> void:
 	for c: Control in from.find_children("*", "Control", true, false):
 		if not c.is_visible_in_tree(): continue
-		var all: Array = [c.get("text") if c.get("text") is String else "", c.get_parsed_text() if c is RichTextLabel else "", c.accessibility_name, c.tooltip_text]
+		var all: Array = [c.get("text") if c.get("text") is String else "", c.get_meta("original_text", c.get_parsed_text()) if c is RichTextLabel else "", c.accessibility_name, c.tooltip_text]
 		if c is Entry: all.append_array(c.says)
 		for t: String in all: _seen += _plain(t) + "|"
 		if c is Label and c.text.strip_edges().length() > 1: _texts[c.text] = true

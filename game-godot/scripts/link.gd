@@ -137,8 +137,9 @@ func take(s: Dictionary) -> bool:
 	var game: String = s.get("session_instance", "")
 	if state:
 		if game != "" and _old_games.has(game): return false
-		if state.session_instance == game and state.get("state_revision", -1) > s.get("state_revision", 0): return false
-		if state.session_instance != game: _old_games[state.session_instance] = true
+		var cur: String = state.get("session_instance", "")
+		if cur == game and state.get("state_revision", -1) > s.get("state_revision", 0): return false
+		if cur != "" and cur != game: _old_games[cur] = true
 	campaign = {}
 	room = {}
 	_show(s)
@@ -158,7 +159,7 @@ func _take_campaign(v: Dictionary) -> bool:
 	if campaign and campaign.session_instance == game:
 		if campaign.state_revision > v.state_revision: return false
 		if campaign.state_revision == v.state_revision and campaign.id == v.id and campaign.revision > v.revision: return false
-	elif state and state.session_instance != game: _old_games[state.session_instance] = true
+	elif state and state.get("session_instance", "") != "" and state.get("session_instance", "") != game: _old_games[state.session_instance] = true
 	if arena(v) or v.view.mode != "explore" or not campaign or campaign.id != v.id or campaign.view.location != v.view.location or not may_walk(v): room = {}
 	campaign = v
 	var s := shown(v, room)

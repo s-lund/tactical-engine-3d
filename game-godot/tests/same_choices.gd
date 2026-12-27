@@ -189,4 +189,4 @@ func _look() -> void:
 func _read(from: Node) -> void:
 	for c: Control in from.find_children("*", "Control", true, false):
 		if not c.is_visible_in_tree(): continue
-		for t: String in [c.get("text") if c.get("text") is String else "", c.get("placeholder_text") if c is LineEdit else "", c.get_parsed_text() if c is RichTextLabel else "", c.accessibility_name, c.accessibility_description, c.tooltip_text]: _seen += _plain(t)
+		for t: String in [c.get("text") if c.get("text") is String else "", c.get("placeholder_text") if c is LineEdit else "", c.get_meta("original_text", c.get_parsed_text()) if c is RichTextLabel else "", c.accessibility_name, c.accessibility_description, c.tooltip_text]: _seen += _plain(t)
