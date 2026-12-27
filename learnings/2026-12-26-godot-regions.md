@@ -123,6 +123,26 @@ shows raw underscores, an always-empty `○` circle (because Raven stores `"comb
 true lever rules, shows canonical document names, hides raw knowledge IDs, formats encounter statuses cleanly,
 and omits `Encounters` until populated.
 
+### Found in Vasan (27 December 2026, on commit `e7b6ae5`)
+
+- **In-region field services fail with `vasan_outer_nested_k3_mismatch` (`engine-backend/adventure/campaign_regions.py` lines 2132–2136):**
+  `sync_active_region_from_state` updates `data["vasan"]["payload"]["vasan_state"]["k3_travel"]` via
+  `_sync_local_clocks_and_supplies` when an in-region field service (`light`, `heal`, `utility_spell`) runs,
+  but never updates outer `data["vasan"]["payload"]["k3_travel"]`. Whenever the service mutates supplies or
+  advances an active Vasan clock (`sunrise_raid` or `daretop_succession`), `VasanArcSnapshot._validate_consistency`
+  (lines 1021–1022) rejects the snapshot with Pydantic `ValueError: vasan_outer_nested_k3_mismatch`.
+- **Egil Longhair's portrait remains at `loc.bmv.egil_anchorage` after truce/yield (`campaign_arcs_vasan.py`):**
+  `vasan_portraits` checks only `vs.egil_alive`, so after Egil's fleet sails away via truce or holmgang yield
+  (with cleared narration describing quiet gulls on an empty gravel bar), his portrait still appears on the shore.
+- **Post-victory dialogue after slaying King Ragnar (`vasan_operations.py`):** `taldane_ragnar_audience(action="combat")`
+  returns `bmv2.ragnar.drunk` (living drunken dialogue) as the victory message after setting `ragnar_alive = False`.
+- **Static `contested_standoff` ending text (`content/text/blackmarsh_vasan_slice2.yaml`):**
+  `bmv2.ending.contested_standoff` states that Ragnar holds Taldane and Yngvar fortifies Gamla even when both
+  claimants have been slain in combat.
+- **Unheard knowledge summaries exposed & Huscarl combat naming:** `build_vasan_view` sends full summaries for
+  all `VASAN_KNOWLEDGE` entries even while `status == "unheard"`, and `vasan_huscarl` spawns use `blk.srd_ref`
+  (`"Warrior Veteran"`) as their combat name.
+
 ### Borders, in the browser version only
 
 Under Sigrun's march it lists the forces of all regions as brigands, ten clocks
@@ -149,8 +169,14 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   at both 1920×1080 and 2560×1440.
 - **Region ending box (`region.gd`, `district.gd`):** `Region.ending(r)` returns `[heading, text]` for regions
   with `ending_text` (starting with Ostrobard's `Heartland Warrant Sealed`), displayed below the scene description.
-- **Indoor fight lighting (`raven.gd`):** Hydra Cave, Tribute Hall, and Elana's Inner Sanctum use stone indoor
-  flooring and room lighting via `indoors()`, while outdoor Raven encounters remain dusk meadow.
+- **Indoor fight lighting (`raven.gd`, `vasan.gd`):** Hydra Cave, Tribute Hall, and Elana's Inner Sanctum in Raven,
+  plus Castle Taldane Mead-Hall (`loc.bmv.taldane_hall`) in Vasan, use stone indoor flooring and room lighting via
+  `indoors()`, while outdoor encounters (including Daretop yard and Gamla Thingstead) remain dusk meadow.
+- **Vasan ending box and `Link.CODES` (`vasan.gd`, `link.gd`):** `Vasan.ending(r)` returns `["", r.ending_text]`
+  when `ending_text` is non-empty and differs from `description`, matching `VasanArcWorkspace.tsx` without
+  inventing a heading; 14 bare Vasan server error codes (including `vasan_slice1_coastal_raiders_unresolved`,
+  `signet_haggle_already_failed`, and `truce_requires_sabotaged_2015_and_coastal_warning`) are mapped to plain
+  sentences in `Link.CODES`.
 - **Load-screen async refresh race (`autoplay.gd`, `regionplay.gd`):** `menus.open()` starts an async `refresh()`
   with `loaded = false`, and `autoplay.gd` previously waited for `m.loaded` only on `"parties"` (not `"load"`),
   so reloading `Before <n>` after a combat defeat could race `refresh()` rebuilding `Manual_` buttons while
@@ -180,6 +206,13 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   Hydra, `turn()` prioritizes `alchemists_fire` (when not burning) and `fire_bolt` so Fire suppresses head
   regrowth. `_goes()` now skips disabled first-hop travel buttons, and `WAYS_OF.raven` omits `rinisar_ridge <->
   raven_ravines` so Part 2 standalone routes via `tribute_gate <-> raven_ravines`.
+- **Vasan directed travel legs and `0913` harbor signet round-trip (`regionplay.gd`):** Vasan's coastal charters
+  include one-way legs (`tavis_shrine → supply_cove → egil_anchorage → ysby_harbor`, the Slice 2
+  `taldane → daretop → gamla → taldane` cycle, and the one-way Thingstead moot sink) keyed by leg ID
+  (`vs_travel:leg.bmv.*`). `_goes()` now supports directed 4-tuple edges `[origin, dest, leg_id, true]` so BFS
+  never plans nonexistent reverse hops. A dedicated `SIGNET` goal exercises the Castle Blackmarsh `0913` harbor
+  signet hook (`FoldHooks` → `signet_inquire` → `signet_haggle` / `signet_redeem`) and verifies signet recovery +
+  intact Vasan state upon return, alongside pure unchanged `HOME` round-trips in both parts.
 
 ## A fight the server cannot finish
 

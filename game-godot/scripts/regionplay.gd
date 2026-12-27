@@ -47,7 +47,34 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmr.raven_ravines", "+Arc_rv:split_council"],
 		["loc.bmr.raven_stockade", "+Arc_rv:revolt:smuggle_iron"], ["loc.bmr.raven_stockade", "+Arc_rv:revolt:cut_overseer_chains"], ["loc.bmr.raven_stockade", "+Arc_rv:revolt:rig_watch_bell"],
 		["loc.bmr.elana_sanctum", "+Arc_rv:combat_1807", "Arc_rv:truce_1807"], ["loc.bmr.elana_sanctum", "Arc_rv:doc_scytheback"], ["loc.bmr.elana_sanctum", "Arc_rv:cache:cache.bmr.elana_armory_coffer"],
-		["loc.bmr.wessex_keep", "Arc_rv:deliver_scytheback"], ["loc.bmr.wessex_keep", "Arc_rv:s2_settle_full", "Arc_rv:s2_settle_partial"], ["loc.bmr.wessex_keep", "Arc_rv:short_rest"]]}
+		["loc.bmr.wessex_keep", "Arc_rv:deliver_scytheback"], ["loc.bmr.wessex_keep", "Arc_rv:s2_settle_full", "Arc_rv:s2_settle_partial"], ["loc.bmr.wessex_keep", "Arc_rv:short_rest"]],
+	vasan = [["loc.bmv.ysby_harbor", "Arc_vs:bjarni"], ["loc.bmv.ysby_harbor", "Arc_vs:provisions"],
+		["loc.bmv.crab_shoals", "+Arc_vs:combat:encounter.bmv.crab_shoals", "Arc_vs:crab_sport"], ["loc.bmv.crab_shoals", "Arc_vs:cache:cache.bmv.crab_wreck"],
+		["loc.bmv.ysby_harbor", "HOME"],
+		["loc.bmv.kostbera_hut", "Arc_vs:omen:severed_seal_2505"], ["loc.bmv.kostbera_hut", "Arc_vs:omen:red_tide_1406"],
+		["loc.bmv.tavis_shrine", "Arc_vs:tavis"], ["loc.bmv.tavis_shrine", "Arc_vs:tavis_restore"], ["loc.bmv.tavis_shrine", "Arc_vs:tavis_scroll:lesser_restoration"], ["loc.bmv.tavis_shrine", "Arc_vs:tavis_scroll:daylight"],
+		["loc.bmv.supply_cove", "+Arc_vs:combat:encounter.bmv.supply_guards", "Arc_vs:cove_sabotage", "Arc_vs:cove_bluff"],
+		["loc.bmv.egil_anchorage", "+Arc_vs:combat:encounter.bmv.egil_vanguard", "Arc_vs:egil_evade"],
+		["loc.bmv.egil_anchorage", "+Arc_vs:holmgang:encounter.bmv.egil_command", "+Arc_vs:combat:encounter.bmv.egil_command", "Arc_vs:egil_truce"],
+		["loc.bmv.kostbera_hut", "Arc_vs:omen:failing_heart_2704"],
+		["loc.bmv.ysby_harbor", "NEXT"],
+		["loc.bmv.taldane_hall", "Arc_vs:ragnar_parley"], ["loc.bmv.taldane_hall", "SIGNET"], ["loc.bmv.taldane_hall", "Arc_vs:deliver_signet"],
+		["loc.bmv.taldane_hall", "Arc_vs:cache:cache.bmv.taldane_armory"],
+		["loc.bmv.taldane_hall", "+Arc_vs:holmgang:encounter.bmv.taldane_ragnar", "Arc_vs:short_rest"],
+		["loc.bmv.daretop_hall", "+Arc_vs:holmgang:encounter.bmv.daretop_hamdir", "Arc_vs:broker", "Arc_vs:stabilize"],
+		["loc.bmv.daretop_hall", "HOME"],
+		["loc.bmv.gamla_thingstead", "+Arc_vs:holmgang:encounter.bmv.gamla_yngvar", "Arc_vs:gamla_parley"],
+		["loc.bmv.thingstead_council", "Arc_vs:settle:daretop_accord", "Arc_vs:settle:ragnar_retained", "Arc_vs:settle:yngvar_ascendant", "Arc_vs:settle:contested_standoff"],
+		["loc.bmv.thingstead_council", "Arc_vs:short_rest"]],
+	"vasan force" = [["loc.bmv.ysby_harbor", "Arc_vs:bjarni"], ["loc.bmv.tavis_shrine", "Arc_vs:tavis"],
+		["loc.bmv.supply_cove", "+Arc_vs:cove_sabotage", "+Arc_vs:combat:encounter.bmv.supply_guards"],
+		["loc.bmv.egil_anchorage", "+Arc_vs:egil_evade", "+Arc_vs:combat:encounter.bmv.egil_vanguard"],
+		["loc.bmv.egil_anchorage", "+Arc_vs:combat:encounter.bmv.egil_command", "Arc_vs:egil_truce"],
+		["loc.bmv.egil_anchorage", "NEXT"],
+		["loc.bmv.taldane_hall", "Arc_vs:ragnar_parley"], ["loc.bmv.taldane_hall", "+Arc_vs:combat:encounter.bmv.taldane_ragnar", "Arc_vs:short_rest"],
+		["loc.bmv.daretop_hall", "+Arc_vs:combat:encounter.bmv.daretop_hamdir", "+Arc_vs:broker"],
+		["loc.bmv.gamla_thingstead", "+Arc_vs:combat:encounter.bmv.gamla_yngvar", "+Arc_vs:gamla_parley"],
+		["loc.bmv.thingstead_council", "Arc_vs:settle:contested_standoff"]]}
 ## Ways of a region: two places, and the journey between them; without one it is a few steps.
 const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.0913_to_0912"], ["loc.bm.harbor", "loc.bmb1.inuacus_gate", "leg.bm.0913_to_1113"], ["loc.bm.harbor", "loc.bmb1.blackoak_gate", "leg.bm.0913_to_0407"], ["loc.bmb1.blackoak_gate", "loc.bmb1.caravan_ridge", "leg.bm.0407_to_0702"],
 	["loc.bmb1.fishing_dock", "loc.bmb1.signal_tower"], ["loc.bmb1.inuacus_gate", "loc.bmb1.inuacus_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_stores"], ["loc.bmb1.caravan_ridge", "loc.bmb1.caravan_wagons"], ["loc.bmb1.caravan_wagons", "loc.bmb1.caravan_hollow"],
@@ -58,18 +85,29 @@ const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.
 		["loc.bmo.muncaester_1305", "loc.bmo.camden_1302"], ["loc.bmo.wedmor_1002", "loc.bmo.camden_1302"], ["loc.bmo.egberts_farm_1503", "loc.bmo.camden_1302"], ["loc.bmo.muncaester_1305", "loc.bmo.ethanfeld_1506"], ["loc.bmo.egberts_farm_1503", "loc.bmo.ethanfeld_1506"], ["loc.bmo.camden_1302", "loc.bmo.ethanfeld_1506"], ["loc.bmo.ethanfeld_1506", "loc.bmo.roc_kill_1706"]],
 	raven = [["loc.bm.harbor", "loc.bmr.wessex_keep"], ["loc.bmr.wessex_keep", "loc.bmr.rinisar_ridge"], ["loc.bmr.rinisar_ridge", "loc.bmr.rinisar_camp"], ["loc.bmr.wessex_keep", "loc.bmr.hydra_approach"], ["loc.bmr.rinisar_ridge", "loc.bmr.hydra_approach"], ["loc.bmr.hydra_approach", "loc.bmr.hydra_cave"],
 		["loc.bmr.wessex_keep", "loc.bmr.bateater_hollow"], ["loc.bmr.bateater_hollow", "loc.bmr.tribute_gate"], ["loc.bmr.tribute_gate", "loc.bmr.tribute_hall"], ["loc.bmr.tribute_gate", "loc.bmr.bloodcrusher_ledge"], ["loc.bmr.bloodcrusher_ledge", "loc.bmr.taldane_ridge"],
-		["loc.bmr.tribute_gate", "loc.bmr.raven_ravines"], ["loc.bmr.raven_ravines", "loc.bmr.raven_stockade"], ["loc.bmr.raven_ravines", "loc.bmr.elana_sanctum"]]}
+		["loc.bmr.tribute_gate", "loc.bmr.raven_ravines"], ["loc.bmr.raven_ravines", "loc.bmr.raven_stockade"], ["loc.bmr.raven_ravines", "loc.bmr.elana_sanctum"]],
+	vasan = [["loc.bmv.ysby_harbor", "loc.bmv.tavis_shrine", "leg.bmv.2411_to_1515", true], ["loc.bmv.tavis_shrine", "loc.bmv.ysby_harbor", "leg.bmv.1515_to_2411", true],
+		["loc.bmv.ysby_harbor", "loc.bmv.kostbera_hut", "leg.bmv.2411_to_2707", true], ["loc.bmv.kostbera_hut", "loc.bmv.ysby_harbor", "leg.bmv.2707_to_2411", true],
+		["loc.bmv.ysby_harbor", "loc.bmv.crab_shoals", "leg.bmv.2411_to_2706", true], ["loc.bmv.crab_shoals", "loc.bmv.ysby_harbor", "leg.bmv.2706_to_2411", true],
+		["loc.bmv.tavis_shrine", "loc.bmv.supply_cove", "leg.bmv.1515_to_2015", true], ["loc.bmv.supply_cove", "loc.bmv.egil_anchorage", "leg.bmv.2015_to_1406", true],
+		["loc.bmv.egil_anchorage", "loc.bmv.ysby_harbor", "leg.bmv.1406_to_2411", true],
+		["loc.bmv.gamla_thingstead", "loc.bmv.taldane_hall", "leg.bmv.2509_to_2505", true], ["loc.bmv.taldane_hall", "loc.bmv.daretop_hall", "leg.bmv.2505_to_2704", true],
+		["loc.bmv.daretop_hall", "loc.bmv.gamla_thingstead", "leg.bmv.2704_to_2509", true],
+		["loc.bmv.taldane_hall", "loc.bmv.thingstead_council", "leg.bmv.taldane_to_moot", true], ["loc.bmv.daretop_hall", "loc.bmv.thingstead_council", "leg.bmv.2704_to_moot", true],
+		["loc.bmv.gamla_thingstead", "loc.bmv.thingstead_council", "leg.bmv.2509_to_moot", true]]}
 ## What the button of a way is called, before the place it leads to.
-const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:"}
-const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest"}
+const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:", vasan = "vs_travel:"}
+const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest", vasan = "Arc_vs:long_rest"}
 ## Action that opens part 2 where there is no NextPart button.
-const UNLOCK := {ostrobard = "bmo:unlock_slice2"}
+const UNLOCK := {ostrobard = "bmo:unlock_slice2", vasan = "vs:enter_s2"}
 ## Every fight of a region.
 const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.troll_prowlers", "bmb1.troll_carrion_pair", "bmb2.ochre_jellies", "bmb2.black_pudding", "bm.0107.vanguard", "bm.0107.supply_train", "bm.0107.sigrun_command", "bmb2.maracan_court"],
 	legacy = ["bml.gatehouse", "bml.scriptorium", "bml.barracks", "bml.darkheart"], "legacy coven" = ["bml.coven_shrine"], "legacy report" = [],
 	ostrobard = ["bmo.1103_centaurs", "bmo.1503_hippogriffs", "bmo.1302_camden_mines", "bmo.1706_roc_isolated"], "ostrobard unprepared" = ["bmo.1706_roc_unprepared"],
-	raven = ["bmr.rinisar_camp", "bmr.hydra_cave", "bmr.bateaters", "bmr.tribute_place", "bmr.bloodcrushers", "bmr.elana_sanctum"]}
-const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"]}      ## how the fights of a first part begin
+	raven = ["bmr.rinisar_camp", "bmr.hydra_cave", "bmr.bateaters", "bmr.tribute_place", "bmr.bloodcrushers", "bmr.elana_sanctum"],
+	vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command", "bmv.taldane_ragnar", "bmv.daretop_hamdir", "bmv.gamla_yngvar"],
+	"vasan force" = ["bmv.egil_command", "bmv.taldane_ragnar", "bmv.daretop_hamdir", "bmv.gamla_yngvar"]}
+const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"]}      ## how the fights of a first part begin
 ## A choice that begins a fight; the names differ from region to region.
 static var _fights := RegEx.create_from_string(":(combat|fight|holmgang)|combat_")
 const TRIES := 2      ## how often a fight is tried before the party settles it in another way, if there is one
@@ -88,8 +126,8 @@ func _init(p_: Autoplay, args: Dictionary) -> void:
 	at = 0
 	for i in goals.size(): if args.get("goal", "-") in str(goals[i]) and at == 0: at = i
 
-## In a region the server lists spells, light and supplies as possible and refuses them all.
-func known(text: String) -> bool: return text.begins_with("Return to Castle Blackmarsh from the active") or text in [Link.CODES.finish_active_arc_combat_first, Link.CODES.retreat_only_from_0918_conclave, Link.CODES.ward_boon_invalid_encounter, Link.CODES.partial_recon_requires_bluff_and_interior_or_coven_intel]
+## In a region the server lists spells, light and supplies as possible and refuses them all (and in Vasan, sync_active_region_from_state fails with vasan_outer_nested_k3_mismatch when an active clock ticks on a field service).
+func known(text: String) -> bool: return text.begins_with("Return to Castle Blackmarsh from the active") or "vasan_outer_nested_k3_mismatch" in text or text in [Link.CODES.finish_active_arc_combat_first, Link.CODES.retreat_only_from_0918_conclave, Link.CODES.ward_boon_invalid_encounter, Link.CODES.partial_recon_requires_bluff_and_interior_or_coven_intel]
 
 func _place(s: Dictionary) -> String:
 	var r := Region.of(s.campaign)
@@ -131,6 +169,20 @@ func _in_castle(s: Dictionary) -> void:
 		for a: Dictionary in c.view.actions: if "leave" in a.id:
 			await _press("Do_" + a.id)
 			return
+	if _seen.get("signet_trip", false):
+		if here != "loc.bm.harbor" and await _go(c, "loc.bm.harbor"): return
+		var hooks: Array = Clicks.list(c.regional_arcs, "hub_hooks")
+		var signet: Array = hooks.filter(func(h: Dictionary) -> bool: return (h.id as String).begins_with("hub:vasan:signet_") and h.enabled)
+		if signet:
+			if not battle.hud.district._open.has("Hooks"):
+				if not await p.press("FoldHooks"): p._fault("L5+ Regional Arcs hooks do not unfold")
+				await p.shot("harbor_signet_hooks", .2)
+				return
+			var pick: String = "Hook_" + str(signet[0].id)
+			for h: Dictionary in signet: if h.id == "hub:vasan:signet_haggle": pick = "Hook_" + str(h.id)
+			await p.shot("harbor_signet_hook", .2)
+			await _press(pick)
+			return
 	var way := ""
 	for a: Dictionary in c.regional_arcs.available_arcs: if (a.launch_intent.method as String).trim_prefix("enter_") == land and (way == "" or a.started or land_part) and (land_part == "" or a.started or a.id.ends_with("slice" + land_part)): way = a.id
 	if not battle.hud.camp.regions.visible:
@@ -145,9 +197,16 @@ func _in_region(s: Dictionary) -> void:
 	var r := Region.of(c)
 	if _seen.has("left"):
 		var other: Array[String] = []
-		_differ("", _seen.left, _stays(r), other)
+		if _seen.get("signet_trip", false):
+			_seen.erase("signet_trip")
+			for k: String in ["place", "slice", "reputation", "npc_status", "grain_pledge", "omens_read"]: _differ(k, _seen.left.get(k), _stays(r).get(k), other)
+			if r.get("signet_status") != "recovered": other.append("signet_status is %s instead of recovered" % str(r.get("signet_status")))
+			if not Clicks.list(r, "actions").any(func(a: Dictionary) -> bool: return a.id == "vs:deliver_signet"): other.append("vs:deliver_signet is not offered after signet recovery")
+			print("region: back in %s with signet, %s" % [land, "state intact" if other.is_empty() else "; ".join(other)])
+		else:
+			_differ("", _seen.left, _stays(r), other)
+			print("region: back in %s, %s" % [land, "as it was left" if other.is_empty() else "; ".join(other)])
 		_seen.erase("left")
-		print("region: back in %s, %s" % [land, "as it was left" if other.is_empty() else "; ".join(other)])
 		for o in other: p._fault("the region is not as it was left: " + o)
 	if _seen.get("fighting", ""):      # the fight is over: the party is in the region again
 		var enc_status: Variant = r.encounters.get("encounter." + _seen.fighting) if r.get("encounters") is Dictionary else null
@@ -184,7 +243,7 @@ func _in_region(s: Dictionary) -> void:
 	for id: String in g.slice(1):
 		var again := id.begins_with("+")
 		id = id.trim_prefix("+")
-		if id in ["NEXT", "HOME", "MEND"]:
+		if id in ["NEXT", "HOME", "SIGNET", "MEND"]:
 			if await _special_way(id, r): return
 			continue
 		if id.ends_with("*"): id = _begins(id.trim_suffix("*"))
@@ -243,7 +302,7 @@ func _rests(s: Dictionary) -> bool:
 static func _stays(r: Dictionary) -> Dictionary:
 	var kept := {place = r.location_id, reputation = Clicks.list(r, "factions").map(func(f: Dictionary) -> Array: return [f.faction_id, f.reputation]), known = Clicks.list(r, "knowledge").size(),
 		actions = r.actions.filter(func(a: Dictionary) -> bool: return a.category != "restoration").map(func(a: Dictionary) -> String: return a.id)}      # a night in the castle heals as well
-	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables"]: kept[k] = r.get(k)
+	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables", "succession_outcome", "grain_pledge", "npc_status", "signet_status", "omens_read"]: kept[k] = r.get(k)
 	return JSON.parse_string(JSON.stringify(kept))
 
 func _home(r: Dictionary) -> void:
@@ -257,6 +316,12 @@ func _special_way(id: String, r: Dictionary) -> bool:
 	match id:
 		"HOME":
 			at += 1
+			await _home(r)
+			return true
+		"SIGNET":
+			at += 1
+			if r.get("signet_status") in ["recovered", "delivered"]: return false
+			_seen.signet_trip = true
 			await _home(r)
 			return true
 		"NEXT":
@@ -299,14 +364,15 @@ func _goes(to: String) -> bool:
 	while line:
 		var l: String = line.pop_front()
 		for w: Array in WAYS_OF[land]:
-			for i in 2: if w[i] == l and not from.has(w[1 - i]):
-				var leg: String = w[2] + (":fwd" if i == 0 else ":rev") if w.size() > 2 else ""
-				if l == here and not _button("Arc_leg:" + leg if leg else "Arc_" + STEP[land] + w[1 - i]): continue
-				from[w[1 - i]] = [l, leg]
+			var directed := w.size() > 3 and bool(w[3])
+			for i in (1 if directed else 2): if w[i] == l and not from.has(w[1 - i]):
+				var btn: String = "Arc_" + STEP[land] + w[2] if directed else ("Arc_leg:" + w[2] + (":fwd" if i == 0 else ":rev") if w.size() > 2 else "Arc_" + STEP[land] + w[1 - i])
+				if l == here and not _button(btn): continue
+				from[w[1 - i]] = [l, btn]
 				line.append(w[1 - i])
 	if not from.has(to): return false
 	while from[to][0] != here: to = from[to][0]
-	var name_: String = "Arc_leg:" + from[to][1] if from[to][1] else "Arc_" + STEP[land] + to
+	var name_: String = from[to][1]
 	if not _button(name_): return false
 	return await _press(name_)
 

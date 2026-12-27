@@ -186,7 +186,13 @@
     locations and 4 continuity scene variants, all 6 encounters, shared fire stores, server-accurate
     1807 HQ levers, leaving for the castle and coming back, and saving in the middle of it and of a
     fight, with mouse and with keyboard alone; compared with the browser's own components.
-  - [ ] Step 7, parts F–H: the other three regions, one after the other (Vasan, Smoking Bay, Dragon
+  - [x] Step 7, part F: the region Vasan (Vasan Raiders & Thingstead) with both parts, all 10
+    locations, all 7 encounters (including 2×2 Reef Crab Matriarch, Honor Holmgang yields, full-force
+    clashes, and Vasan Parry reactions), Tavis's shrine restoration and scrolls, Kostbera's omens,
+    Castle Blackmarsh `0913` harbor signet hook, leaving for the castle and coming back, and saving
+    in the middle of it and of a fight, with mouse and with keyboard alone; compared with the
+    browser's own components.
+  - [ ] Step 7, parts G–H: the other two regions, one after the other (Smoking Bay, Dragon
     Mountain).
   - [x] Step 8: hero equipment in 3D (`498d61e` — all 277 legal hand combinations across 18 holds,
     4 armors, 12 unarmored class outfits × 3 bodies, live set switching, lit torches, dropped weapon
