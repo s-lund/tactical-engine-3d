@@ -287,7 +287,7 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
       </select>
     </label>}
     {(data.view.speakers.length > 0 || data.view.actions.length > 0) && <div className="flex flex-col gap-2">
-      {data.view.speakers.map(actor => <button key={actor} className={button} disabled={blocked} onClick={() => onIntent({ type: "talk", actor })}>Talk to {data.scene.portrait_names[actor] ?? label(actor)}</button>)}
+      {data.view.speakers.map(actor => <button key={actor} className={button} disabled={blocked} onClick={() => onIntent({ type: "talk", actor })}>Talk to {data.scene.speaker_names?.[actor] ?? data.scene.portrait_names[actor] ?? label(actor)}</button>)}
       {data.view.actions.map(action => <button key={action.id} className={button} disabled={blocked || (action.hero_required && !selected) || (action.room_map && !onRoomMap)} onClick={() => execute(action)}>{actionLabel(action)}</button>)}
     </div>}
     {data.view.containers.map(box => <section key={box.id} aria-label={box.name.text} className="space-y-2 border-t border-stone-700 pt-3">
@@ -315,7 +315,12 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
     )}
     {data.view.exits.length > 0 && <nav aria-label="Travel" className="space-y-2">
       <h2 className="text-xs uppercase tracking-wide text-amber-200">Travel</h2>
-      {data.view.exits.map(exit => <button key={exit.id} className={`${button} block w-full`} disabled={blocked} onClick={() => travel(exit.id)}>{exit.label.text}{exit.confirmation ? " …" : ""}</button>)}
+      {data.view.exits.map(exit => <div key={exit.id}>
+        <button className={`${button} block w-full`} disabled={blocked || !!exit.blocked_reason} onClick={() => travel(exit.id)}>
+          {exit.label.text}{exit.confirmation ? " …" : ""}
+        </button>
+        {exit.blocked_reason && <p className="mt-1 text-xs text-amber-200/90">{exit.blocked_reason}</p>}
+      </div>)}
     </nav>}
   </div>;
 

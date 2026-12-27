@@ -31,7 +31,17 @@ from storage_records import RecordUnavailable
 
 
 def capture(state, rng) -> Snapshot:
-    return Snapshot(state=state.model_copy(deep=True), rng=RandomState.capture(rng))
+    copied = state.model_copy(deep=True)
+    # Clear exclude=True per-arena visibility caches on hero units so in-memory
+    # Snapshots (e.g. ReplayStore) equal their JSON-deserialized counterparts.
+    # Leave native_scene_receipts untouched: NativeSceneReceipt intentionally
+    # serializes complete unit caches via _complete_native_unit.
+    for unit in copied.party.units.values():
+        unit.unlit_cells = set()
+        unit.obscured_cells = set()
+        unit.lightly_obscured_cells = set()
+        unit.terrain_cover = {}
+    return Snapshot(state=copied, rng=RandomState.capture(rng))
 
 
 def pin(package: Package) -> PackagePin:

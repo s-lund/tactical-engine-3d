@@ -21,13 +21,12 @@ var _said := ""
 var _gears := {}
 ## What the server or the browser version calls after its planning, and the plain word for it here.
 const TIDY := {"← Return to Castle Blackmarsh Hub" = "← Castle Blackmarsh", "Advance to Slice 2 →" = "Go on to part 2 →", "Regional travel (K3)" = "Regional travel", "K1 Factions" = "Factions", "K3 Clocks & Signals" = "Clocks & signals", "Signal towers (0912)" = "Signal towers", "0107 Sigrun's March (3-Stage Skirmish)" = "Sigrun’s march", "No SRD 5.2 camp spells active (standard watch)." = "No camp spells active (standard watch).", "Slice 1" = "Part 1", "Slice 2" = "Part 2", "Rangers & Disputed Borders · Slice 1" = "Rangers & Disputed Borders · Part 1", "Rangers & Disputed Borders · Slice 2" = "Rangers & Disputed Borders · Part 2"}
-## The same for whole sentences of one region: what the browser version says there, and what stands for it here; "|" cuts it in two.  Two are not only planning: its rule for scrolls is not that of the rules, and it tells what is true about the rumor before the party has found out.
+## The same for whole sentences of one region: what the browser version says there, and what stands for it here; "|" cuts it in two.
 const SAID := {legacy = [["^Atacyl.s Legacy · Slice 1 .*$", "Atacyl’s Legacy"], ["^0918 Skylight Sun-Shutters$", "Skylight sun-shutters"], ["^1214 (Coven Marsh-Ward Charm)$", "$1"], ["^0918 Bluff Conclave & 1214 Coven", "Bluff Conclave & Coven"], ["^Atacyl.s Legacy 0918 Conclave & 1214 Coven Map$", "Map of the conclave and the coven’s marsh"],
-	["^Rumor 13 Epistemic Status$", "Rumor 13"], ["^(Rumor 13: )?unheard( \\(SRD/Blackmarsh canon.*)?$", "$1not heard yet"], ["^(Rumor 13: )?rumor heard( \\(SRD/Blackmarsh canon.*)?$", "$1heard"], ["^Rumor 13: refuted false$", "Rumor 13: proved false"], ["^refuted false \\(SRD/Blackmarsh canon.*$", "Proved false|Sir Autse Darkheart commands the conclave alone."],
 	["^Coven Ward Used$", "Coven ward: used up"], ["^Coven Ward Active$", "Coven ward: active"], ["^Coven Marsh-Ward Ready$", "Coven ward: ready"], ["^Parley with Elder Maren Vael at 1214 Coven Shrine to earn a one-encounter Aura of Life ward\\.$", "Parley with Elder Maren Vael at the Coven Shrine to earn an Aura of Life ward for one fight."],
 	["^Ready to activate before any 0918 undead battle\\.$", "Ready. It can be activated before a fight in the conclave."], ["^Consumed in sanctified battle\\.$", "Used up."], ["^Active for (.*)$", "Active for the fight: $1"],
 	["^[✓○] (.*) — (.*)$", "$1|$2"], ["^Open \\(Sunlight Active\\)$", "Open · sunlight"], ["^Short-Rest cooldown: ", "Tried already, until a short rest: "], ["^Life Drain Max-HP Loss Active$", "Maximum hit points lost to Life Drain"], ["\\(-(\\d+) Max HP\\)(?=.* — restore at )", "(−$1)"], [" — restore at Temple of Thor \\(120 gp\\), Coven Shrine \\(60 gp\\), or Scholar.s Inn Long Rest\\.$", ". Restored at the Temple of Thor (120 gp), at the Coven Shrine (60 gp), or by a long rest at the Scholar’s Inn."],
-	["^SRD 5\\.2 Spell Scrolls require the spell .*$", "Only a hero with the spell on their class list can read a scroll. If its level is higher than they can cast, they need an ability check, DC 10 + the spell’s level."], ["^Legal casters: ", "Can read it: "], ["^No party caster currently has this spell on their SRD 5\\.2 list\\.$", "Nobody in the party has this spell on their class list."]]}
+	["^Only a hero with the spell on their class spell list .*$", "Only a hero with the spell on their class list can read a scroll. If its level is higher than they can cast, they need an ability check, DC 10 + the spell’s level."], ["^Legal casters: ", "Can read it: "], ["^No party caster currently has this spell on their class spell list\\.$", "Nobody in the party has this spell on their class list."]]}
 var _reasons := {}      ## why something is locked: below the button there, on it here
 
 ## The menus, but what would be asked of the server is only noted down.
@@ -189,12 +188,13 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 	for p: String in want.panels: all_said.append_array(want.panels[p].said)
 	var r := Region.of(c)
 	if r: all_said = "\n".join(all_said.map(func(t: String) -> String:
-		if r.get("active_ward_encounter"): t = {"Coven Ward Used" = "Coven Ward Active", "Consumed in sanctified battle." = "Active for %s." % Region.plain(r.active_ward_encounter)}.get(t, t)      # the browser version calls it used before its fight has begun
 		for x: Array in SAID.get(Region.active(c), []): t = RegEx.create_from_string(x[0]).sub(t, x[1], true)
 		return t.replace("|", "\n") if t != "|" else t)).split("\n")
 	_said = _plain("".join(all_said))
 	_reasons.clear()
-	for x: Dictionary in Clicks.list(c, "services") + (Clicks.list(r, "actions") + Clicks.list(r, "local_exits") + Clicks.list(r, "travel_legs") if r else []): if x.get("reason"): _reasons[x.reason] = true
+	for x: Dictionary in Clicks.list(c, "services") + Clicks.list(c.view, "exits") + (Clicks.list(r, "actions") + Clicks.list(r, "local_exits") + Clicks.list(r, "travel_legs") if r else []):
+		var why: Variant = x.get("reason") if x.get("reason") else x.get("blocked_reason")
+		if why: _reasons[why] = true
 	var waits := Level.Prepare.waits(s)      # tests/same_levels.mjs looks at that choice itself
 	same("spells", "a choice that waits lies over it", not waits.is_empty(), hud.prepare.visible)
 	if waits:

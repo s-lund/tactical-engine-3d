@@ -3,6 +3,13 @@
 import { useState } from "react";
 import type { CampaignIntent, LegacyArcView } from "@/lib/campaign";
 import {
+  formatLegacyRumorStatus,
+  LEGACY_RUMOR_REFUTED_NOTE,
+  LEGACY_SPELL_SCROLL_RULE,
+  legacyWardBadge,
+  legacyWardDescription,
+} from "@/lib/regional-launch";
+import {
   ArcActionRow,
   ArcDossierTabs,
   ArcMapFigure,
@@ -40,15 +47,11 @@ export function LegacyArcWorkspace({
               Atacyl&apos;s Legacy · Slice 1 (0918 / 1214)
             </span>
             <span className="rounded border border-stone-600 bg-stone-950/85 px-2.5 py-1 text-xs text-stone-200">
-              Rumor 13: {legacy.rumor13_status.replaceAll("_", " ")}
+              Rumor 13: {formatLegacyRumorStatus(legacy.rumor13_status).toLowerCase()}
             </span>
             {legacy.coven_ward_boon && (
               <span className="rounded border border-emerald-500/60 bg-emerald-950/90 px-2.5 py-1 text-xs text-emerald-200">
-                {legacy.coven_ward_consumed
-                  ? "Coven Ward Used"
-                  : legacy.active_ward_encounter
-                    ? "Coven Ward Active"
-                    : "Coven Marsh-Ward Ready"}
+                {legacyWardBadge(legacy)}
               </span>
             )}
           </div>
@@ -187,22 +190,19 @@ export function LegacyArcWorkspace({
                   1214 Coven Marsh-Ward Charm
                 </p>
                 <p className="mt-0.5 text-[11px] text-stone-300">
-                  {!legacy.coven_ward_boon
-                    ? "Parley with Elder Maren Vael at 1214 Coven Shrine to earn a one-encounter Aura of Life ward."
-                    : legacy.coven_ward_consumed
-                      ? "Consumed in sanctified battle."
-                      : legacy.active_ward_encounter
-                        ? `Active for ${formatLabel(legacy.active_ward_encounter)}.`
-                        : "Ready to activate before any 0918 undead battle."}
+                  {legacyWardDescription(legacy, formatLabel)}
                 </p>
               </div>
               <div className="rounded border border-stone-800 bg-stone-900/70 p-2">
-                <p className="font-medium text-amber-100">
-                  Rumor 13 Epistemic Status
+                <p className="font-medium text-amber-100">Rumor 13</p>
+                <p className="mt-0.5 text-[11px] text-stone-300">
+                  {formatLegacyRumorStatus(legacy.rumor13_status)}
                 </p>
-                <p className="mt-0.5 text-[11px] text-stone-300 capitalize">
-                  {legacy.rumor13_status.replaceAll("_", " ")} (SRD/Blackmarsh canon: strictly false — Sir Autse Darkheart commands 0918 alone).
-                </p>
+                {legacy.rumor13_status === "refuted_false" && (
+                  <p className="mt-0.5 text-[11px] text-stone-300">
+                    {LEGACY_RUMOR_REFUTED_NOTE}
+                  </p>
+                )}
               </div>
             </div>
           )}
@@ -210,7 +210,7 @@ export function LegacyArcWorkspace({
           {tab === "scrolls" && (
             <div className="space-y-2 text-xs">
               <p className="text-[11px] text-stone-400">
-                SRD 5.2 Spell Scrolls require the spell on the caster&apos;s class list (or a DC 10 + spell level ability check).
+                {LEGACY_SPELL_SCROLL_RULE}
               </p>
               {legacy.scroll_shop.map((sc) => (
                 <div
@@ -226,7 +226,7 @@ export function LegacyArcWorkspace({
                   <p className="mt-0.5 text-[11px] text-stone-400">
                     {sc.eligible_heroes.length > 0
                       ? `Legal casters: ${sc.eligible_heroes.join(", ")}`
-                      : "No party caster currently has this spell on their SRD 5.2 list."}
+                      : "No party caster currently has this spell on their class spell list."}
                   </p>
                 </div>
               ))}

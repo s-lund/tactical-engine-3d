@@ -168,6 +168,7 @@ class Exit(Model):
     label: Text
     duration_rounds: int
     confirmation: Text | None = None  # v2: a found, armed trap on this crossing.
+    blocked_reason: str | None = None
 
 
 class ShopOffer(Model):

@@ -1245,13 +1245,17 @@ class QuietMovementSessionMixin:
                                            include_idle=include_idle)
 
     def quiet_room_map_available(self):
+        from adventure.botanical_runtime_bodies import measured_room_party_supported
         with self._lock:
             work = self._work
             return (work.state.mode == 'explore' and work.game is None and work.revival_game is None
                     and self._pending_check is None
                     and getattr(self, '_pending_object_round', None) is None
                     and getattr(self, '_pending_quiet_cast', None) is None
-                    and any(row.location == work.state.location for row in self.program.measured_scenes))
+                    and any(row.location == work.state.location for row in self.program.measured_scenes)
+                    and isinstance(work.state.scene_positions, dict)
+                    and work.state.location in work.state.scene_positions
+                    and measured_room_party_supported(work.state))
 
     def quiet_movement_view(self, *, hero=None, include_idle=True):
         with self._lock:

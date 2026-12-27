@@ -77,7 +77,7 @@ func show_state(s: Dictionary) -> void:
 	var temple := Clicks.list(c, "services").filter(func(x: Dictionary) -> bool: return x.get("category") == "temple_supply")
 	var needs: bool = v.actions.any(func(a: Dictionary) -> bool: return a.get("hero_required", false)) or v.containers or temple
 	blocks.Acting.build([c.eligible_heroes, acting(c), free] if needs else null, _acting.bind(c, free))
-	blocks.Choices.build([v.speakers, v.actions, c.scene.portrait_names, acting(c), Link.may_walk(c)] + busy_ if v.speakers or v.actions else null, _offers.bind(c, free))
+	blocks.Choices.build([v.speakers, v.actions, c.scene.portrait_names, c.scene.get("speaker_names", {}), acting(c), Link.may_walk(c)] + busy_ if v.speakers or v.actions else null, _offers.bind(c, free))
 	blocks.Boxes.build([v.containers, acting(c)] + busy_ if v.containers else null, _containers.bind(c, free))
 	if acting(c): temple = temple.filter(func(x: Dictionary) -> bool: return x.intent.get("hero") == acting(c))
 	blocks.Temple.build([temple] + busy_ if temple else null, _temple.bind(temple, free))
@@ -274,7 +274,7 @@ func _one(p: Part, name_: String, text: String, may: bool, press: Callable, grou
 func _offers(c: Dictionary, free: bool) -> void:
 	var v := Ui.column(6)
 	choices.add_child(v)
-	for who: String in c.view.speakers: v.add_child(_one(choices, "Talk_" + who, "Talk to " + c.scene.portrait_names.get(who, plain(who)), free, sends.bind({type = "talk", actor = who}), "choices"))
+	for who: String in c.view.speakers: v.add_child(_one(choices, "Talk_" + who, "Talk to " + c.scene.get("speaker_names", {}).get(who, c.scene.portrait_names.get(who, plain(who))), free, sends.bind({type = "talk", actor = who}), "choices"))
 	for a: Dictionary in c.view.actions: v.add_child(_one(choices, "Do_" + a.id, offer(a), free and (not a.get("hero_required", false) or acting(c) != "") and (not a.get("room_map", false) or Link.may_walk(c)), does.bind(a), "choices"))
 
 ## "…" at the end says that a question follows; if none does, it goes.
@@ -352,7 +352,7 @@ func _ways(exits: Array, free: bool) -> void:
 	var v := Ui.column(6)
 	blocks.Ways.add_child(v)
 	v.add_child(_small("Travel", Color("#E8C57B")))
-	for e: Dictionary in exits: v.add_child(_one(blocks.Ways, "Go_" + e.id, e.label.text + (" …" if e.get("confirmation") is Dictionary else ""), free, travel.bind(e.id), "ways"))
+	for e: Dictionary in exits: v.add_child(_one(blocks.Ways, "Go_" + e.id, e.label.text + (" …" if e.get("confirmation") is Dictionary else ""), free and not e.get("blocked_reason"), travel.bind(e.id), "ways", e.get("blocked_reason")))
 
 func _maps(c: Dictionary, now: Dictionary, free: bool) -> void:
 	var v := _box(maps, Ui.BORDER, Color("#171510", .98))

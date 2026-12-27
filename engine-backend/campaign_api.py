@@ -137,16 +137,40 @@ def failure(exc):
         return HTTPException(409, 'Combat was interrupted. Explicitly restore its exploration checkpoint to continue.')
     if str(exc) == 'lock_tool_required':
         return HTTPException(400, "Choose an acting hero carrying Thieves' Tools.")
-    study_messages = {
+    from adventure.district import WEB_DEPARTURE_BLOCKED_REASON
+    player_messages = {
         'selected_reader_must_carry_bound_document': 'The reader must carry this document.',
         'living_visual_reader_required': 'The reader must be conscious and able to see.',
         'document_method_already_learned': 'This method is already learned.',
         'insufficient_carried_light': 'Light enough for the full minute is required.',
+        'cache_requires_light': 'Light is required to collect this cache.',
+        'disarm_tool_required': "Choose an acting hero carrying Thieves' Tools to disarm this trap.",
+        'disarm_item_required': 'A living party member must carry the required item to disarm this trap.',
+        'disarm_requires_light': 'Light is required to disarm this trap.',
+        'campaign_web_departure': WEB_DEPARTURE_BLOCKED_REASON,
+        'botanical_flight_checked_quartet_required': (
+            'The tactical room map and out-of-combat flight are only available to supported '
+            'level 1–5 parties (and level 3–5 Champion Fighter, Draconic Sorcerer, Life Cleric, '
+            'and Thief Rogue builds for flight).'
+        ),
+        'botanical_runtime_checked_ground_hero_required': (
+            'The tactical room map is only available to supported level 1–5 parties.'
+        ),
+        'botanical_runtime_lower_level_ground_only': (
+            'Level 1–2 heroes must remain on the ground on the tactical room map.'
+        ),
+        'measured_airborne_departure_requires_actual_landing': (
+            'Land all flying party members on the Room map before leaving this room.'
+        ),
+        'measured_object_top_departure_requires_actual_local_descent': (
+            'Step down from elevated objects on the Room map before leaving this room.'
+        ),
+        'insufficient_gold': 'Not enough gold.',
+        'no_capacity': 'No party member has enough carrying capacity for those items.',
+        'quiet_move_hero_cannot_move': 'That hero cannot move right now.',
     }
-    if str(exc) in study_messages:
-        return HTTPException(400, study_messages[str(exc)])
-    if str(exc) == 'cache_requires_light':
-        return HTTPException(400, 'Light is required to collect this cache.')
+    if str(exc) in player_messages:
+        return HTTPException(400, player_messages[str(exc)])
     return HTTPException(400, str(exc))
 
 

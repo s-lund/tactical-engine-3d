@@ -432,7 +432,17 @@ def operate_sun_shutter(
         state=nxt,
         text_ids=["bml.choice.open_shutter"],
         clock_delta=10,
-        details={"shutter_id": shutter_id, "dc": dc, "roll": roll, "bonus": bonus, "total": total, "succeeded": succeeded},
+        details={
+            "shutter_id": shutter_id,
+            "hero_id": hero_id,
+            "hero_name": h.name,
+            "method": method,
+            "dc": dc,
+            "roll": roll,
+            "bonus": bonus,
+            "total": total,
+            "succeeded": succeeded,
+        },
     )
 
 
@@ -687,9 +697,9 @@ def resolve_encounter(
     xp, gp = _award_once(nxt, reward_id, party_xp=srd_xp, gold_gp=0)
     nxt.resolved_encounters.add(encounter_id)
 
-    texts = [warning_tid]
+    texts: list[str] = []
     if encounter_id == "encounter.bml.darkheart":
-        texts.insert(0, "bml.darkheart.challenge")
+        texts.append("bml.darkheart.challenge")
     if encounter_id == "encounter.bml.coven_shrine":
         nxt.quest_coven = "hostile_resolved"
         nxt.fact_rumor13_refuted = True
@@ -965,6 +975,7 @@ def sync_legacy_to_schema13_k1(
         LEGACY_WITNESS_REPORTS,
         file_witness_report,
         has_standing_at_least,
+        hear_rumor,
         is_factual_gate_satisfied,
         is_rumor_refuted,
         refute_rumor,
@@ -977,6 +988,23 @@ def sync_legacy_to_schema13_k1(
     # Optional two-way read: Borders Rangers standing enriches Legacy briefing state.
     if has_standing_at_least(k1_ledger, "faction.bm.rangers", "cordial"):
         state.k1_rangers_allied = True
+
+    if (
+        state.quest_conclave != "unavailable"
+        and not state.fact_rumor13_refuted
+        and (
+            "rumor.bm.13" not in k1_ledger.knowledge
+            or k1_ledger.knowledge["rumor.bm.13"].status == "unheard"
+        )
+    ):
+        hear_rumor(
+            k1_ledger,
+            knowledge_id="rumor.bm.13",
+            declarations=BLACKMARSH_ALL_KNOWLEDGE,
+            heard_from="actor.bm.mara",
+            current_round=now,
+        )
+        applied.append("heard:rumor.bm.13")
 
     if state.fact_rumor13_refuted and not is_rumor_refuted(k1_ledger, "rumor.bm.13"):
         refute_rumor(

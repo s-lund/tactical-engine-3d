@@ -638,8 +638,23 @@ def project(session, *, notice=None, presentation=None):
                     if ability not in caster.granted_abilities or ability == 'mass_healing_word' and not measured:
                         continue
                     reason = session.quiet_cast_reason(hero, ability)
-                    if reason == 'measured_quiet_current_source_frame_required':
-                        reason = 'Casting this spell outside combat requires a tactical map with elevations.'
+                    quiet_cast_reasons = {
+                        'measured_quiet_current_source_frame_required': (
+                            'Casting this spell outside combat requires a tactical map with elevations.'
+                        ),
+                        'botanical_flight_checked_quartet_required': (
+                            'Out-of-combat room-map casting is only available to supported level 1–5 parties '
+                            '(and level 3–5 Champion Fighter, Draconic Sorcerer, Life Cleric, and Thief Rogue builds for Fly).'
+                        ),
+                        'botanical_runtime_checked_ground_hero_required': (
+                            'Out-of-combat room-map casting is only available to supported level 1–5 parties.'
+                        ),
+                        'botanical_runtime_lower_level_ground_only': (
+                            'Level 1–2 heroes must remain on the ground on the tactical room map.'
+                        ),
+                    }
+                    if reason in quiet_cast_reasons:
+                        reason = quiet_cast_reasons[reason]
                     control(f'quiet-cast:{ability}:{hero}', f'{get_ability(ability).label} — {caster.name}',
                         m.QuietCastBegin(type='quiet_cast_begin', hero=hero, ability_id=ability),
                         reason, icon=ability)

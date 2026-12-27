@@ -8,5 +8,5 @@ export interface DistrictPresentation {
     paragraphs: { id: string; text: string }[];
   };
   maps: (SiteMapView & { id: string; site: string | null })[];
-  scene: { background_url: string | null; portraits: Record<string, string>; portrait_names: Record<string, string>; arrival_actor?: string | null };
+  scene: { background_url: string | null; portraits: Record<string, string>; portrait_names: Record<string, string>; speaker_names?: Record<string, string>; arrival_actor?: string | null };
 }

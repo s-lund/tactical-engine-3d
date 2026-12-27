@@ -142,6 +142,7 @@ class SceneView(Strict):
     background_url: str | None = None
     portraits: dict[str, str] = Field(default_factory=dict)
     portrait_names: dict[str, str] = Field(default_factory=dict)
+    speaker_names: dict[str, str] = Field(default_factory=dict)
     arrival_actor: str | None = None
 
 
@@ -440,4 +441,10 @@ def build_scene(session, presentation: Presentation, *, _state=None, _district=N
                             raise ValueError('presentation_ambiguous_portrait')
                         result.portraits[actor_id] = binding.url
                         result.portrait_names[actor_id] = texts[actor.name.text_id]
+        # Provide display names for every offered speaker even when the room is dark
+        # or the actor has no portrait asset (e.g. Castellan Voryn Thale), while keeping
+        # portrait_names strictly scoped to visible portraits.
+        for actor_id in district.speakers:
+            if actor_id in session.actors:
+                result.speaker_names[actor_id] = texts[session.actors[actor_id].name.text_id]
         return result

@@ -915,6 +915,7 @@ export interface Execute {
 }
 
 export interface Exit {
+  blocked_reason?: string | null;
   confirmation?: Text | null;
   destination: string;
   duration_rounds: number;
@@ -1813,6 +1814,7 @@ export interface SceneView {
   location: string;
   portrait_names?: Record<string, string>;
   portraits?: Record<string, string>;
+  speaker_names?: Record<string, string>;
 }
 
 export interface SearchAction {

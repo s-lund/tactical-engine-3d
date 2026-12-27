@@ -302,3 +302,157 @@ def test_live_legacy_fastapi_end_to_end_route_schema13_k1_sync_and_darkheart_dem
         assert units["darkheart-1"]["kind"] == "darkheart_wraith"
         assert units["darkheart-1"]["hp_max"] == 127
         assert units["darkheart-1"]["armor_class"] == 16
+
+
+def test_legacy_campaign_adapter_rng_shutters_caches_partial_report_portraits_messages_rumor13(tmp_path):
+    """Regressions for all 7 Legacy server bugs via live campaign adapter intents."""
+    import random
+    import re
+    import campaign_api
+    import campaign_api_models as m
+    import campaign_manual_saves as manual
+    import campaign_packages
+    from adventure import district_state as d
+    from adventure.campaign_store import CampaignStore
+    from campaign_player import PlayerCampaignSession, project
+    from models import CharacterDraft
+    from srd.character import finalize_character, unit_from_character
+
+    store = CampaignStore(tmp_path)
+    ir, catalog, bindings, _ = campaign_packages.package()
+    districts = campaign_packages.registered_districts()
+
+    specs = [
+        ("hero-fighter", "Bram", "fighter", "champion", "soldier"),
+        ("hero-cleric", "Sera", "cleric", "life_domain", "acolyte"),
+        ("hero-wizard", "Tamsin", "wizard", "evoker", "sage"),
+        ("hero-rogue", "Corin", "rogue", "thief", "criminal"),
+    ]
+    records, units = {}, {}
+    for idx, (hid, name, cls_id, subclass, bg) in enumerate(specs):
+        rec = finalize_character(
+            CharacterDraft(name=name, species_id="human", background_id=bg, class_id=cls_id),
+            character_id=hid,
+        )
+        rec.class_level = 6
+        rec.subclass = subclass
+        rec.xp = 14000
+        rec.gold_gp = 800 if idx == 0 else 0
+        u = unit_from_character(rec, (0, 0), "N", unit_id=hid)
+        rec.hp = rec.hp_max = u.hp = u.hp_max = 52
+        records[hid], units[hid] = rec, u
+
+    session = PlayerCampaignSession.create(
+        store,
+        ir,
+        d.Party(records=records, units=units, currency_gp=800, xp_remainder=0),
+        catalog=catalog,
+        bindings=bindings,
+        party_name="Legacy Fixes Party",
+        districts=districts,
+        rng=random.Random(42),
+    )
+
+    def arc(a: str, method: str, params: dict | None = None):
+        req = m.IntentRequest(
+            revision=session.state.revision,
+            intent=m.RegionalArcIntent(type="regional_arc", arc=a, method=method, params=params or {}),
+        )
+        manual.record_event(session, req, campaign_api.dispatch)
+        return project(session)
+
+    # 1. Enter Legacy -> Rumor 13 is unheard; after Mara offers commission, Rumor 13 becomes rumor_heard.
+    v = arc("hub", "enter_legacy")
+    assert v.regional_arcs.legacy.rumor13_status == "unheard"
+    v = arc("legacy", "offer_commission")
+    assert v.regional_arcs.legacy.rumor13_status == "rumor_heard"
+    v = arc("legacy", "accept_commission")
+
+    # 2. Hostile Coven path: combat title is clean (not "Coven Shrine Hostile"), victory omits living-coven prose,
+    #    Elder Maren's portrait disappears after defeat, and Coven Ward-Chest cache IS offered & claimable.
+    arc("legacy", "travel", {"destination": "loc.bml.coven_landing"})
+    v = arc("legacy", "travel", {"destination": "loc.bml.coven_shrine"})
+    assert any(p.id == "maren" for p in v.regional_arcs.legacy.portraits)
+    v_fight = arc("legacy", "start_tactical_combat", {"encounter_id": "encounter.bml.coven_shrine"})
+    assert v_fight.regional_arcs.active_combat.title == "Atacyl's Surviving Coven"
+    # Withdraw to test quick resolution + cache + portrait removal
+    arc("hub", "retreat_active_combat")
+    arc("legacy", "travel", {"destination": "loc.bml.coven_shrine"})
+    v = arc("legacy", "resolve_encounter", {"encounter_id": "encounter.bml.coven_shrine"})
+    assert not any(p.id == "maren" for p in v.regional_arcs.legacy.portraits)
+    joined_msgs = " ".join(v.regional_arcs.legacy.messages)
+    assert "Three gray-haired figures" not in joined_msgs
+    assert "Victory in Atacyl's Surviving Coven" in joined_msgs
+    coven_cache = next(a for a in v.regional_arcs.legacy.actions if a.method == "collect_cache")
+    assert coven_cache.params["cache_id"] == "cache.bml.coven_chest"
+    v = arc("legacy", "collect_cache", coven_cache.params)
+    assert "180 gp" in " ".join(v.regional_arcs.legacy.messages)
+    assert not any(a.method == "collect_cache" for a in v.regional_arcs.legacy.actions)
+
+    # 3. Travel to Conclave Bluff Overlook -> Gatehouse.
+    #    Test sun-shutter RNG advances across attempts AND reports roll/outcome feedback.
+    arc("legacy", "travel", {"destination": "loc.bml.coven_landing"})
+    arc("legacy", "travel", {"destination": "loc.bm.temple"})
+    arc("legacy", "travel", {"destination": "loc.bmu.gate"})
+    v = arc("legacy", "travel", {"destination": "loc.bml.bluff_overlook"})
+    arc("legacy", "observe_location")
+    v = arc("legacy", "travel", {"destination": "loc.bml.gatehouse"})
+
+    # Interior Scout action is offered so fighting the coven does NOT lock out partial report!
+    scout_act = next(a for a in v.regional_arcs.legacy.actions if a.method == "observe_location")
+    v = arc("legacy", "observe_location")
+    assert not any(a.method == "observe_location" for a in v.regional_arcs.legacy.actions)
+
+    # Try sun-shutter with heroes using the persistent campaign RNG; verify roll/outcome feedback is present
+    # and distinct rolls occur (not frozen at 15 every time).
+    seen_rolls: list[int] = []
+    shutter_acts = [a for a in v.regional_arcs.legacy.actions if a.method == "operate_sun_shutter" and a.enabled]
+    assert shutter_acts
+    for act_btn in shutter_acts:
+        if any(s.shutter_id == "shutter.bml.gatehouse" and s.opened for s in v.regional_arcs.legacy.shutters):
+            break
+        v = arc("legacy", "operate_sun_shutter", act_btn.params)
+        msg = " ".join(v.regional_arcs.legacy.messages)
+        m_roll = re.search(r"rolled (\d+)", msg)
+        assert m_roll is not None, f"Expected roll feedback in shutter message, got: {msg}"
+        assert "vs DC" in msg
+        assert "Wrench open the roof sun-shutter" not in msg
+        seen_rolls.append(int(m_roll.group(1)))
+
+    # 4. Resolve Gatehouse -> post-victory message omits pre-fight warning & shutters stop being offered!
+    v = arc("legacy", "resolve_encounter", {"encounter_id": "encounter.bml.gatehouse"})
+    gh_msgs = " ".join(v.regional_arcs.legacy.messages)
+    assert "You may withdraw" not in gh_msgs
+    assert "Victory in Conclave Gatehouse" in gh_msgs
+    assert not any(a.method == "operate_sun_shutter" for a in v.regional_arcs.legacy.actions)
+
+    # 5. Scriptorium: check shutter RNG produces varied rolls across requests, then resolve & claim cache.
+    v = arc("legacy", "travel", {"destination": "loc.bml.scriptorium"})
+    for act_btn in [a for a in v.regional_arcs.legacy.actions if a.method == "operate_sun_shutter" and a.enabled]:
+        if any(s.shutter_id == "shutter.bml.scriptorium" and s.opened for s in v.regional_arcs.legacy.shutters):
+            break
+        v = arc("legacy", "operate_sun_shutter", act_btn.params)
+        msg = " ".join(v.regional_arcs.legacy.messages)
+        m_roll = re.search(r"rolled (\d+)", msg)
+        assert m_roll is not None
+        seen_rolls.append(int(m_roll.group(1)))
+    assert len(set(seen_rolls)) > 1 or seen_rolls[0] != 15, f"Shutter RNG looks stuck at 15: {seen_rolls}"
+
+    v = arc("legacy", "resolve_encounter", {"encounter_id": "encounter.bml.scriptorium"})
+    assert not any(a.method == "operate_sun_shutter" for a in v.regional_arcs.legacy.actions)
+    assert not any(p.id == "wraith" for p in v.regional_arcs.legacy.portraits)
+    script_cache = next(a for a in v.regional_arcs.legacy.actions if a.method == "collect_cache")
+    assert script_cache.params["cache_id"] == "cache.bml.scriptorium"
+    v = arc("legacy", "collect_cache", script_cache.params)
+    assert "140 gp" in " ".join(v.regional_arcs.legacy.messages)
+
+    # 6. Retreat to Bluff Overlook message is clean prose (not choice label), and Temple offers Partial Report
+    #    even though the party fought the coven instead of parleying!
+    v = arc("legacy", "retreat_to_bluff_overlook")
+    assert "safe daylight boundary; Short Rest available" not in " ".join(v.regional_arcs.legacy.messages)
+    arc("legacy", "travel", {"destination": "loc.bmu.gate"})
+    v = arc("legacy", "travel", {"destination": "loc.bm.temple"})
+    partial_btn = next(a for a in v.regional_arcs.legacy.actions if a.id == "l1:settle_partial")
+    v = arc("legacy", "settle_commission", partial_btn.params)
+    assert v.regional_arcs.legacy.quests["quest.bml.conclave"] == "partial"
+

@@ -48,6 +48,12 @@ export const formatLabel = (raw: string) =>
     .replace(/^encounter\.bmb[12]\./, "")
     .replace(/^encounter\.bm\.\d+\./, "")
     .replace(/^encounter\.bml\./, "")
+    .replace(/^clock\.bm\.\d+\./, "")
+    .replace(/^clock\.bm[a-z0-9]*\./, "")
+    .replace(/^faction\.bm\./, "")
+    .replace(/^fact\.bm\.\d+\./, "")
+    .replace(/^rumor\.bm\./, "")
+    .replace(/^force\.bm\.\d+\./, "")
     .replace(/^loc\.bmr\./, "")
     .replace(/^loc\.bml\./, "")
     .replaceAll("_", " ");
@@ -305,7 +311,9 @@ export function ArcClocksList({
             className="rounded border border-stone-800 bg-stone-900/70 p-2"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-medium text-amber-100">{c.label}</span>
+              <span className="font-medium text-amber-100">
+                {c.label === c.clock_id ? formatLabel(c.label) : c.label}
+              </span>
               <span className="capitalize text-amber-200">{c.status}</span>
             </div>
             <div className="mt-1 h-1.5 w-full overflow-hidden rounded bg-stone-800">

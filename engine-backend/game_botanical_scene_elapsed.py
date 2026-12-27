@@ -311,6 +311,9 @@ class _ReactionStartedSet:
         return NotImplemented
 
 
+_PROJECTION_TOKEN = object()
+
+
 class NativeElapsedOwner:
     """One real speculative Work owns every retained native and one clock.
 
@@ -319,17 +322,37 @@ class NativeElapsedOwner:
     The ordinary services consumer retains sole fuel/clock/record ownership.
     """
 
-    def __init__(self, session, work, *, object_round_finish=None):
+    def __init__(
+        self,
+        session,
+        work,
+        *,
+        object_round_finish=None,
+        _baseline=None,
+        _projection=None,
+    ):
         from adventure.district import DistrictSession, Work
+        if _projection is _PROJECTION_TOKEN:
+            baseline = _baseline
+            if (not isinstance(session, DistrictSession)
+                    or not isinstance(baseline, Work)
+                    or baseline is not session._work
+                    and baseline is not getattr(session, '_publishing_work', None)):
+                raise ValueError('native_elapsed_actual_speculative_district_owner_required')
+        else:
+            if _baseline is not None or _projection is not None:
+                raise ValueError('native_elapsed_actual_speculative_district_owner_required')
+            baseline = session._work if isinstance(session, DistrictSession) else None
         if (not isinstance(session, DistrictSession) or not isinstance(work, Work)
-                or work is session._work or not isinstance(work.rng, random.Random)
+                or baseline is None or work is baseline or work is session._work
+                or not isinstance(work.rng, random.Random)
                 or work.state.package_id != session.program.id
-                or work.state.instance_id != session._work.state.instance_id
-                or work.state.revision != session._work.state.revision
-                or work.rng.getstate() != session._work.rng.getstate()
-                or work.state.native_scene_receipts != session._work.state.native_scene_receipts
-                or work.state.scene_positions != session._work.state.scene_positions
-                or work.state.actor_outcomes != session._work.state.actor_outcomes):
+                or work.state.instance_id != baseline.state.instance_id
+                or work.state.revision != baseline.state.revision
+                or work.rng.getstate() != baseline.rng.getstate()
+                or work.state.native_scene_receipts != baseline.state.native_scene_receipts
+                or work.state.scene_positions != baseline.state.scene_positions
+                or work.state.actor_outcomes != baseline.state.actor_outcomes):
             raise ValueError('native_elapsed_actual_speculative_district_owner_required')
         if object_round_finish is not None:
             # Baseline admission above stays intact. The accepted paid round
@@ -1222,6 +1245,37 @@ def native_elapsed_transaction(session, work, *, object_round_finish=None):
                 or owner.combat_observed != owner.combat_debited):
             raise ValueError('native_elapsed_unfinished_actual_combat_ledger')
         owner._adopt_source_births()
+        owner._identity(source=True)
+    finally:
+        _ACTIVE.reset(token)
+
+
+@contextmanager
+def native_elapsed_projection(session, source_work, cloned):
+    """Read-only projection seam for a committed or publishing Work deep-copy.
+
+    Used by live combat checkpoint digests during `_before_publish(work)` and
+    by read-only `combat_state()` projections. Never mutates `source_work` or
+    `session._work` and refuses any elapsed-round debit or unfinished combat
+    ledger on exit.
+    """
+    if _ACTIVE.get() is not None:
+        raise ValueError('native_elapsed_nested_owner_refused')
+    owner = NativeElapsedOwner(
+        session,
+        cloned,
+        _baseline=source_work,
+        _projection=_PROJECTION_TOKEN,
+    )
+    token = _ACTIVE.set(owner)
+    try:
+        owner._identity(source=False)
+        yield owner
+        if (owner.combat_action is not None or owner.combat_start is not None
+                or owner.combat_observed != 0 or owner.combat_debited != 0
+                or owner.clock != source_work.state.elapsed_rounds
+                or cloned.state.elapsed_rounds != source_work.state.elapsed_rounds):
+            raise ValueError('native_elapsed_unfinished_actual_combat_ledger')
         owner._identity(source=True)
     finally:
         _ACTIVE.reset(token)

@@ -783,6 +783,8 @@ def test_b3_http_live_playtest_services_combat_and_regions(isolated_client):
     assert v["rest"]["available"] is False
     assert v["room_map_available"] is False
     assert all(not c["label"].startswith("clock.") for c in v["regional_arcs"]["borders"]["clocks"])
+    assert [f["force_id"] for f in v["regional_arcs"]["borders"]["large_forces"]] == ["force.bm.0107.sigrun"]
+    assert all(k["status"] != "unheard" for k in v["regional_arcs"]["borders"]["knowledge"])
 
     # 2) Execute light, heal, and utility_spell via live HTTP /campaign/intent
     light_svc = next(s for s in v["services"] if s["intent"]["type"] == "light" and s["enabled"])

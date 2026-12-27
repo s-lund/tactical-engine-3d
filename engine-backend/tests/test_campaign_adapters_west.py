@@ -54,7 +54,7 @@ from test_session_runtime import Tab
 # ---------------------------------------------------------------------------
 
 
-def _make_campaign_session(tmp_path: Path, *, level: int = 7, gp: int = 900) -> PlayerCampaignSession:
+def _make_campaign_session(tmp_path: Path, *, level: int = 7, gp: int = 900, seed: int = 77) -> PlayerCampaignSession:
     tmp_path.mkdir(parents=True, exist_ok=True)
     store = CampaignStore(tmp_path / "campaign.db")
     ir, catalog, bindings, _ = campaign_packages.package()
@@ -99,6 +99,7 @@ def _make_campaign_session(tmp_path: Path, *, level: int = 7, gp: int = 900) -> 
         bindings=bindings,
         party_name="West Parity Party",
         districts=campaign_packages.registered_districts(),
+        rng=random.Random(seed),
     )
 
 

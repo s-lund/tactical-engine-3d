@@ -4,6 +4,14 @@ import {
   advanceSlice2Intent,
   arcOptionActionLabel,
   canLaunchArcOption,
+  filterBordersClocks,
+  filterBordersForces,
+  filterHeardKnowledge,
+  formatLegacyRumorStatus,
+  LEGACY_RUMOR_REFUTED_NOTE,
+  LEGACY_SPELL_SCROLL_RULE,
+  legacyWardBadge,
+  legacyWardDescription,
   resolveArcLaunchIntent,
   returnToCastleIntent,
 } from "./regional-launch";
@@ -198,5 +206,63 @@ assert.deepEqual(advanceSlice2Intent("advance_raven_slice2"), {
   method: "advance_raven_slice2",
   params: {},
 });
+
+// 6. Legacy UI regression contracts: active ward precedes consumed, Rumor 13 status without spoiler, SRD 5.2 scroll rule
+assert.equal(
+  legacyWardBadge({ active_ward_encounter: "encounter.bml.gatehouse", coven_ward_consumed: true }),
+  "Coven Ward Active",
+);
+assert.equal(
+  legacyWardBadge({ active_ward_encounter: null, coven_ward_consumed: true }),
+  "Coven Ward Used",
+);
+assert.equal(
+  legacyWardBadge({ active_ward_encounter: null, coven_ward_consumed: false }),
+  "Coven Marsh-Ward Ready",
+);
+assert.equal(
+  legacyWardDescription(
+    {
+      coven_ward_boon: true,
+      active_ward_encounter: "encounter.bml.gatehouse",
+      coven_ward_consumed: true,
+    },
+    (raw) => raw.replace(/^encounter\.bml\./, ""),
+  ),
+  "Active for gatehouse.",
+);
+assert.equal(formatLegacyRumorStatus("unheard"), "Not heard yet");
+assert.equal(formatLegacyRumorStatus("rumor_heard"), "Heard");
+assert.equal(formatLegacyRumorStatus("refuted_false"), "Proved false");
+assert.match(LEGACY_RUMOR_REFUTED_NOTE, /Darkheart/);
+// "Spell Scroll", rules/SRD_CC_v5.2.pdf pp. 241-242: class spell list is mandatory, check is for higher-level spells only.
+assert.match(LEGACY_SPELL_SCROLL_RULE, /class spell list/i);
+assert.match(LEGACY_SPELL_SCROLL_RULE, /higher level|level is higher/i);
+assert.doesNotMatch(LEGACY_SPELL_SCROLL_RULE, /\(or a DC 10/i);
+
+// 7. Borders UI regression contracts: Sigrun force only, no dormant raw-ID clocks, no unheard rumors
+assert.deepEqual(
+  filterBordersForces([
+    { force_id: "force.bm.0107.sigrun", nominal_force_size: 115, completed_stages: [], morale_disruption: 0, signal_warned: false, resolved: false, outcome: null },
+    { force_id: "force.bmr.bateaters_1911", nominal_force_size: 105, completed_stages: [], morale_disruption: 0, signal_warned: false, resolved: false, outcome: null },
+    { force_id: "force.bm.1406.egil_fleet", nominal_force_size: 150, completed_stages: [], morale_disruption: 0, signal_warned: false, resolved: false, outcome: null },
+  ]).map((f) => f.force_id),
+  ["force.bm.0107.sigrun"],
+);
+assert.deepEqual(
+  filterBordersClocks([
+    { clock_id: "clock.bm.0912.raider_watch", label: "Signal Tower Raider Watch", status: "dormant", elapsed_rounds: 0, deadline_rounds: 2400, stage: 0, max_stages: 3, stages_fired: [] },
+    { clock_id: "clock.bm.1406.sunrise_raid", label: "clock.bm.1406.sunrise_raid", status: "dormant", elapsed_rounds: 0, deadline_rounds: 2400, stage: 0, max_stages: 3, stages_fired: [] },
+    { clock_id: "clock.bm.0107.sigrun_march", label: "clock.bm.0107.sigrun_march", status: "active", elapsed_rounds: 600, deadline_rounds: 2400, stage: 1, max_stages: 3, stages_fired: [] },
+  ]).map((c) => c.clock_id),
+  ["clock.bm.0912.raider_watch", "clock.bm.0107.sigrun_march"],
+);
+assert.deepEqual(
+  filterHeardKnowledge([
+    { knowledge_id: "rumor.bm.10", summary: "Unheard rumor", status: "unheard", canonical_truth: "false", evidence_note: "" },
+    { knowledge_id: "rumor.bm.13", summary: "Heard rumor", status: "rumor_heard", canonical_truth: "false", evidence_note: "" },
+  ]).map((k) => k.knowledge_id),
+  ["rumor.bm.13"],
+);
 
 console.log("regional-launch assertions passed");

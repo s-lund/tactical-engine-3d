@@ -145,6 +145,51 @@ _PORTRAIT_KEYS_BY_LOC: dict[str, list[str]] = {
     "loc.bml.sanctum": ["darkheart", "wraith"],
 }
 
+LEGACY_ENCOUNTER_TITLES: dict[str, str] = {
+    "encounter.bml.gatehouse": "Conclave Gatehouse Watch",
+    "encounter.bml.scriptorium": "Ruined Scriptorium Wraith Outpost",
+    "encounter.bml.barracks": "Vaulted Barracks Honor Guard",
+    "encounter.bml.darkheart": "Darkheart's War-Sanctum",
+    "encounter.bml.coven_shrine": "Atacyl's Surviving Coven",
+}
+
+_SHUTTER_ENCOUNTERS: dict[str, str] = {
+    "shutter.bml.gatehouse": "encounter.bml.gatehouse",
+    "shutter.bml.scriptorium": "encounter.bml.scriptorium",
+    "shutter.bml.sanctum": "encounter.bml.darkheart",
+}
+
+_INTERIOR_SCOUT_LABELS: dict[str, str] = {
+    "loc.bml.gatehouse": "Scout the Conclave Gatehouse",
+    "loc.bml.scriptorium": "Scout the Ruined Scriptorium",
+    "loc.bml.barracks": "Scout the Vaulted Barracks",
+    "loc.bml.sanctum": "Scout Darkheart's War-Sanctum",
+}
+
+_LEGACY_CACHE_OFFERS: tuple[tuple[str, str, str, str, str], ...] = (
+    (
+        "loc.bml.scriptorium",
+        "encounter.bml.scriptorium",
+        "cache.bml.scriptorium",
+        "l1:cache_scriptorium",
+        "Claim Scriptorium Cache (140 gp, Potion of Greater Healing)",
+    ),
+    (
+        "loc.bml.sanctum",
+        "encounter.bml.darkheart",
+        "cache.bml.sanctum",
+        "l1:cache_sanctum",
+        "Claim Darkheart's War-Chest (360 gp, Spell Scroll of Greater Restoration)",
+    ),
+    (
+        "loc.bml.coven_shrine",
+        "encounter.bml.coven_shrine",
+        "cache.bml.coven_chest",
+        "l1:cache_coven_chest",
+        "Claim Coven Ward-Chest (180 gp, Daylight & Greater Restoration Scrolls)",
+    ),
+)
+
 LEGACY_SLICE1_ALLOWED_METHODS: frozenset[str] = frozenset({
     "offer_commission",
     "accept_commission",
@@ -384,6 +429,7 @@ def _create_fresh_session(resources: ArcSharedResources) -> LegacySlice1Session:
         no_cleric=no_cleric,
         seed=918,
     )
+    sess.rng = resources.rng
     sess.state.heroes = _build_legacy_heroes(resources)
     sess.state.clock_rounds = resources.elapsed_rounds
     if resources.location in {"loc.bm.temple", "loc.bmu.gate", "loc.bm.inn"}:
@@ -407,6 +453,7 @@ def _load_session(snapshot: ArcSliceSnapshot, resources: ArcSharedResources) -> 
             arc="legacy",
         ) from exc
     k1, k3 = _ensure_ledgers(resources)
+    sess.rng = resources.rng
     prev_carried = {h.id: list(h.carried_items) for h in sess.state.heroes}
     sess.state.gold_gp = resources.party_gp
     sess.state.clock_rounds = max(sess.state.clock_rounds, resources.elapsed_rounds)
@@ -423,12 +470,113 @@ def _load_session(snapshot: ArcSliceSnapshot, resources: ArcSharedResources) -> 
     return sess
 
 
-def _portraits_for_legacy(loc_id: str) -> list[dict[str, str]]:
+def _portraits_for_legacy(ls: Any) -> list[dict[str, str]]:
+    loc_id = ls.location
     out: list[dict[str, str]] = []
     for key in _PORTRAIT_KEYS_BY_LOC.get(loc_id, []):
+        if key == "maren" and (
+            ls.quest_coven == "hostile_resolved"
+            or "encounter.bml.coven_shrine" in ls.resolved_encounters
+        ):
+            continue
+        if key == "wraith" and (
+            (loc_id == "loc.bml.scriptorium" and "encounter.bml.scriptorium" in ls.resolved_encounters)
+            or (loc_id == "loc.bml.barracks" and "encounter.bml.barracks" in ls.resolved_encounters)
+            or (loc_id == "loc.bml.sanctum" and "encounter.bml.darkheart" in ls.resolved_encounters)
+        ):
+            continue
+        if key == "darkheart" and "encounter.bml.darkheart" in ls.resolved_encounters:
+            continue
         name, role, url = LEGACY_PORTRAITS[key]
         out.append({"id": key, "name": name, "role": role, "url": url})
     return out
+
+
+def _encounter_title(enc_id: str) -> str:
+    if enc_id in LEGACY_ENCOUNTER_TITLES:
+        return LEGACY_ENCOUNTER_TITLES[enc_id]
+    if enc_id in ENCOUNTER_SPECS:
+        return ENCOUNTER_SPECS[enc_id][1].replace("_", " ").title()
+    return enc_id.split(".")[-1].replace("_", " ").title()
+
+
+def _format_legacy_item_name(item_id: str) -> str:
+    if item_id.startswith("spell_scroll:"):
+        spell = item_id.split(":", 1)[1].replace("_", " ").title()
+        return f"Spell Scroll ({spell})"
+    if item_id == "potion_greater_healing":
+        return "Potion of Greater Healing"
+    return item_id.replace("_", " ").title()
+
+
+def _format_legacy_command_messages(
+    lsess: LegacySlice1Session,
+    method: str,
+    params: dict[str, Any],
+    res: Any,
+) -> list[str]:
+    hero_names = {h.id: h.name for h in lsess.state.heroes}
+    if method == "operate_sun_shutter":
+        d = res.details
+        hero_name = d.get("hero_name") or hero_names.get(params.get("hero_id", ""), "Hero")
+        method_label = "Thieves' Tools" if d.get("method", params.get("method")) == "thieves_tools" else "Athletics"
+        roll = d.get("roll")
+        bonus = int(d.get("bonus", 0))
+        total = d.get("total")
+        dc = d.get("dc")
+        signed = f"+ {bonus}" if bonus >= 0 else f"- {abs(bonus)}"
+        if d.get("succeeded"):
+            return [
+                f"{hero_name} wrenches open the sun-shutter ({method_label}: rolled {roll} {signed} = {total} vs DC {dc}). Daylight floods the room."
+            ]
+        return [
+            f"{hero_name} fails to open the sun-shutter ({method_label}: rolled {roll} {signed} = {total} vs DC {dc}). Another hero may try, or take a Short Rest at Bluff Overlook before retrying."
+        ]
+    if method == "retreat_to_bluff_overlook":
+        return ["The party withdraws safely to the sunlit Bluff Overlook.", lsess.current_description()]
+    if method == "temple_restore_max_hp":
+        hero_name = hero_names.get(res.details.get("hero_id", ""), "The hero")
+        restored = res.details.get("hp_max_restored", 0)
+        return [
+            f"Temple priests cast Greater Restoration on {hero_name}, restoring {restored} maximum Hit Points for {TEMPLE_RESTORATION_GP} gp."
+        ]
+    if method == "coven_marsh_restoration":
+        hero_name = hero_names.get(res.details.get("hero_id", ""), "The hero")
+        restored = res.details.get("hp_max_restored", 0)
+        return [
+            f"Elder Maren performs Marsh Restoration on {hero_name}, restoring {restored} maximum Hit Points for {COVEN_RESTORATION_GP} gp."
+        ]
+    if method == "activate_coven_ward_boon":
+        title = _encounter_title(str(res.details.get("ward_active_for", params.get("encounter_id", ""))))
+        return [
+            f"Elder Maren's Marsh-Ward Charm is active for {title}, shielding the party from Life Drain."
+        ]
+    if method == "collect_cache":
+        hero_name = hero_names.get(params.get("hero_id", ""), "The party")
+        items = [_format_legacy_item_name(it) for it in res.details.get("items", ())]
+        loot = [f"{res.gold_delta} gp"] if res.gold_delta else []
+        loot.extend(items)
+        return [f"{hero_name} claims the hidden cache: {', '.join(loot)}."]
+    if method == "take_rest":
+        if params.get("kind") == "short":
+            return ["The party takes a Short Rest, recovering Hit Points and resetting sun-shutter cooldowns."]
+        restored_total = int(res.details.get("hp_max_restored", 0))
+        extra = f" and restoring {restored_total} drained maximum Hit Points" if restored_total > 0 else ""
+        return [
+            f"The party completes a Long Rest at The Scholar's Inn ({INN_LONG_REST_GP} gp), restoring Hit Points and spell slots{extra}."
+        ]
+    if method == "buy_temple_counter_scroll":
+        buyer_name = hero_names.get(res.details.get("buyer_hero_id", ""), "The party")
+        spell_label = str(params.get("spell_id", "")).replace("_", " ").title()
+        return [f"{buyer_name} buys a Spell Scroll ({spell_label}) for {abs(res.gold_delta)} gp."]
+    if method == "resolve_encounter":
+        enc_id = str(res.details.get("encounter_id", params.get("encounter_id", "")))
+        title = _encounter_title(enc_id)
+        summary = f"Victory in {title}! Earned {res.xp_awarded:,} party XP."
+        if res.details.get("ward_protected"):
+            summary += " Elder Maren's Marsh-Ward Charm shielded the party from Life Drain."
+        return [summary, lsess.current_description()]
+    return [row["text"] for row in lsess.resolve_texts(res.text_ids)] or [lsess.current_description()]
 
 
 def _action_dict(
@@ -620,6 +768,19 @@ def _build_legacy_view_dict(lsess: LegacySlice1Session, messages: list[str]) -> 
             actions.append(_action_dict(id="l1:observe", label="Scout the Conclave Bluff & Sun-Shutter Rooflines", arc="legacy", method="observe_location", variant="primary"))
         actions.append(_action_dict(id="l1:bluff_short_rest", label="Sunlit Short Rest at Bluff Overlook (Resets Sun-Shutter Cooldowns)", arc="legacy", method="take_rest", params={"kind": "short"}, category="rest", variant="primary"))
 
+    if loc_id in _INTERIOR_SCOUT_LABELS:
+        obs_id = f"observation.bml.{loc_id.split('.')[-1]}"
+        if obs_id not in ls.observations:
+            actions.append(
+                _action_dict(
+                    id=f"l1:observe:{loc_id.split('.')[-1]}",
+                    label=_INTERIOR_SCOUT_LABELS[loc_id],
+                    arc="legacy",
+                    method="observe_location",
+                    variant="primary",
+                )
+            )
+
     if loc_id == "loc.bml.coven_shrine":
         if ls.quest_coven not in {"allied", "hostile_resolved"}:
             actions.append(_action_dict(id="l1:parley", label="Parley with Elder Maren Vael — Coven Pact & Marsh-Ward Charm (+2,000 XP)", arc="legacy", method="coven_parley_pact", variant="primary"))
@@ -641,7 +802,11 @@ def _build_legacy_view_dict(lsess: LegacySlice1Session, messages: list[str]) -> 
                 )
 
     for sid, (sloc, base_dc, intel_dc) in SUN_SHUTTERS.items():
-        if sloc == loc_id and sid not in ls.open_shutters:
+        if (
+            sloc == loc_id
+            and sid not in ls.open_shutters
+            and _SHUTTER_ENCOUNTERS.get(sid) not in ls.resolved_encounters
+        ):
             dc = intel_dc if ls.fact_coven_intel else base_dc
             for h in ls.heroes:
                 if not h.is_living():
@@ -708,6 +873,18 @@ def _build_legacy_view_dict(lsess: LegacySlice1Session, messages: list[str]) -> 
         actions.append(_action_dict(id="l1:doc_ledger", label="Collect Bright Empire Ledger", arc="legacy", method="collect_document", params={"item_id": "item.bml.conclave_ledger", "hero_id": lead_hero}, variant="primary"))
     if loc_id == "loc.bml.sanctum" and "encounter.bml.darkheart" in ls.resolved_encounters and "item.bml.darkheart_orders" not in ls.collected_items:
         actions.append(_action_dict(id="l1:doc_orders", label="Recover Darkheart's War-Orders (Refutes Rumor 13)", arc="legacy", method="collect_document", params={"item_id": "item.bml.darkheart_orders", "hero_id": lead_hero}, variant="primary"))
+    for cache_loc, req_enc, cache_id, act_id, label in _LEGACY_CACHE_OFFERS:
+        if loc_id == cache_loc and req_enc in ls.resolved_encounters and cache_id not in ls.collected_caches:
+            actions.append(
+                _action_dict(
+                    id=act_id,
+                    label=label,
+                    arc="legacy",
+                    method="collect_cache",
+                    params={"cache_id": cache_id, "hero_id": lead_hero},
+                    variant="primary",
+                )
+            )
     if loc_id in {"loc.bml.gatehouse", "loc.bml.scriptorium", "loc.bml.barracks", "loc.bml.sanctum"}:
         actions.append(_action_dict(id="l1:retreat_bluff", label="Safe Sunlit Retreat to Bluff Overlook", arc="legacy", method="retreat_to_bluff_overlook", category="retreat", variant="warning"))
 
@@ -720,7 +897,7 @@ def _build_legacy_view_dict(lsess: LegacySlice1Session, messages: list[str]) -> 
         "description": lsess.current_description(),
         "scene_url": LEGACY_SCENES.get(loc_id, LEGACY_MAP_URL),
         "map_url": LEGACY_MAP_URL,
-        "portraits": _portraits_for_legacy(loc_id),
+        "portraits": _portraits_for_legacy(ls),
         "party_xp": ls.party_xp_earned,
         "party_gp": ls.gold_gp,
         "clock_rounds": ls.clock_rounds,
@@ -814,6 +991,7 @@ class LegacyArcAdapter:
                 k3_travel=lsess.k3_travel.model_copy(deep=True),
             ),
             messages=list(messages),
+            rng_state=lsess.rng.getstate(),
         )
 
     def resume(
@@ -970,7 +1148,12 @@ class LegacyArcAdapter:
             elif validated.params.get("kind") == "short":
                 rest_recovery = "short"
 
-        messages = [row["text"] for row in lsess.resolve_texts(res.text_ids)] or [lsess.current_description()]
+        messages = _format_legacy_command_messages(
+            lsess,
+            validated.canonical_method,
+            validated.params,
+            res,
+        )
         activate_arc = (not is_hub_hook) or (
             validated.canonical_method == "travel" and lsess.state.location.startswith("loc.bml.")
         )
@@ -998,6 +1181,7 @@ class LegacyArcAdapter:
                 work_notes=list(messages) if is_hub_hook else [],
             ),
             messages=list(messages),
+            rng_state=lsess.rng.getstate(),
         )
 
     def project_view(
@@ -1160,7 +1344,7 @@ class LegacyArcAdapter:
             )
             for i, cid in enumerate(roster)
         ]
-        title = balance_key.replace("_", " ").title()
+        title = _encounter_title(enc_id)
         can_retreat_bluff = enc_loc.startswith("loc.bml.") and enc_loc != "loc.bml.coven_shrine"
         staged = ArcSliceSnapshot(
             arc="legacy",
@@ -1236,8 +1420,10 @@ class LegacyArcAdapter:
 
         xp_delta = max(0, lsess.state.party_xp_earned - xp_before)
         gp_delta = lsess.state.gold_gp - gp_before
-        texts = [row["text"] for row in lsess.resolve_texts(res.text_ids)]
-        messages = texts or [f"Victory in {result.title}! Earned {res.xp_awarded} party XP."]
+        summary = f"Victory in {result.title}! Earned {res.xp_awarded:,} party XP."
+        if res.details.get("ward_protected"):
+            summary += " Elder Maren's Marsh-Ward Charm shielded the party from Life Drain."
+        messages = [summary, lsess.current_description()]
         staged = ArcSliceSnapshot(
             arc="legacy",
             slice="slice1",
@@ -1257,6 +1443,7 @@ class LegacyArcAdapter:
                 k3_travel=lsess.k3_travel.model_copy(deep=True),
             ),
             messages=list(messages),
+            rng_state=lsess.rng.getstate(),
         )
 
     def retreat_combat(
@@ -1289,7 +1476,7 @@ class LegacyArcAdapter:
                     arc="legacy",
                     method="retreat",
                 ) from exc
-            messages = [row["text"] for row in lsess.resolve_texts(res.text_ids)]
+            messages = ["The party withdraws safely to the sunlit Bluff Overlook.", lsess.current_description()]
             clock_delta = max(0, int(res.clock_delta))
             recover_downed = False
         else:
@@ -1318,6 +1505,7 @@ class LegacyArcAdapter:
                 recover_all_downed_to_1hp=recover_downed,
             ),
             messages=list(messages),
+            rng_state=lsess.rng.getstate(),
         )
 
     def concede_combat(

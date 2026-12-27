@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import type { BordersArcView, CampaignIntent } from "@/lib/campaign";
-import { advanceSlice2Intent } from "@/lib/regional-launch";
+import {
+  advanceSlice2Intent,
+  filterBordersClocks,
+  filterBordersForces,
+  filterHeardKnowledge,
+} from "@/lib/regional-launch";
 import {
   ArcActionRow,
   ArcClocksList,
@@ -30,6 +35,13 @@ export function BordersArcWorkspace({
   const [tab, setTab] = useState<"factions" | "clocks" | "camp">("factions");
   const mainActions = borders.actions.filter((a) => a.category !== "camp");
   const campActions = borders.actions.filter((a) => a.category === "camp");
+  const heardKnowledge = filterHeardKnowledge(borders.knowledge);
+  const visibleClocks = filterBordersClocks(borders.clocks);
+  const sigrunForces = filterBordersForces(borders.large_forces);
+  const factionName = (id: string) =>
+    borders.factions.find((f) => f.faction_id === id)?.name ?? formatLabel(id);
+  const subjectLabel = (id: string) =>
+    borders.knowledge.find((k) => k.knowledge_id === id)?.summary ?? formatLabel(id);
 
   return (
     <div className="campaign-scene" data-regional-arc="borders">
@@ -189,23 +201,35 @@ export function BordersArcWorkspace({
                     Witness reports
                   </h3>
                   {borders.witness_reports.map((r) => (
-                    <p key={r.report_id} className="text-[11px] text-stone-300">
-                      • {r.subject_id} → {r.recipient_faction} ({r.stance})
-                    </p>
+                    <div
+                      key={r.report_id}
+                      className="rounded border border-stone-800 bg-stone-900/70 p-2 text-[11px] text-stone-300"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-medium text-amber-100">
+                          {factionName(r.recipient_faction)}
+                        </span>
+                        <span className="capitalize text-amber-200">
+                          {r.stance.replaceAll("_", " ")}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-stone-400">
+                        {subjectLabel(r.subject_id)}
+                      </p>
+                    </div>
                   ))}
                 </div>
               )}
               <ArcKnowledgeList
                 heading="Knowledge & rumors"
-                items={borders.knowledge}
-                showId
+                items={heardKnowledge}
               />
             </div>
           )}
 
           {tab === "clocks" && (
             <div className="space-y-3 text-xs">
-              <ArcClocksList heading="Away-time clocks" clocks={borders.clocks} />
+              <ArcClocksList heading="Away-time clocks" clocks={visibleClocks} />
 
               <div className="space-y-1.5 border-t border-stone-800 pt-2">
                 <h3 className="text-[11px] uppercase tracking-wide text-amber-200">
@@ -232,12 +256,12 @@ export function BordersArcWorkspace({
                 ))}
               </div>
 
-              {borders.large_forces.length > 0 && (
+              {sigrunForces.length > 0 && (
                 <div className="space-y-1.5 border-t border-stone-800 pt-2">
                   <h3 className="text-[11px] uppercase tracking-wide text-amber-200">
                     0107 Sigrun&apos;s March (3-Stage Skirmish)
                   </h3>
-                  {borders.large_forces.map((f) => (
+                  {sigrunForces.map((f) => (
                     <div
                       key={f.force_id}
                       className="rounded border border-stone-800 bg-stone-900/70 p-2"

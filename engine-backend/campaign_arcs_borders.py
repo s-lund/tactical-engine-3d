@@ -37,6 +37,7 @@ from adventure.k1_factions import (
 from adventure.k3_travel import (
     BLACKMARSH_BORDERS_ALL_LEGS,
     BLACKMARSH_BORDERS_CLOCKS,
+    BLACKMARSH_BORDERS_LARGE_FORCES,
     BLACKMARSH_BORDERS_SIGNALS,
     BLACKMARSH_BORDERS_SLICE1_LEGS,
     BLACKMARSH_BORDERS_SLICE2_LEGS,
@@ -649,7 +650,7 @@ def _build_borders_view_dict(
 
     knowledge: list[dict[str, Any]] = []
     for kid, entry in bsess.state.k1_factions.knowledge.items():
-        if entry.status == "unheard" and kid not in {"rumor.bm.10", "rumor.bm.13"}:
+        if entry.status == "unheard":
             continue
         decl = BLACKMARSH_ALL_KNOWLEDGE.get(kid)
         if decl is None:
@@ -716,6 +717,7 @@ def _build_borders_view_dict(
             "outcome": f.outcome,
         }
         for fid, f in bsess.state.k3_travel.large_forces.items()
+        if fid in BLACKMARSH_BORDERS_LARGE_FORCES
     ]
 
     prot: CampSpellProtection = inspect_party_camp_spells(

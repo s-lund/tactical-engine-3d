@@ -39,6 +39,12 @@ class IntentError(ValueError):
     """Stable internal rejection code; clients supply reviewed interface copy."""
 
 
+WEB_DEPARTURE_BLOCKED_REASON = (
+    "A party member is still caught in a spider web. Open the Room map and choose "
+    "Attack the binding web to free them before leaving."
+)
+
+
 @dataclass
 class Work:
     state: d.State
@@ -348,8 +354,8 @@ class _DistrictSessionBase:
         work = deepcopy(target_work)
         state, game = work.state, work.game
         from game_botanical_scene_elapsed import (
-            native_elapsed_transaction, bind_native_combat_resources)
-        with native_elapsed_transaction(self, work):
+            native_elapsed_projection, bind_native_combat_resources)
+        with native_elapsed_projection(self, target_work, work):
             if getattr(game, '_authored_object_owner', None) is not None:
                 from dataclasses import replace
                 game._authored_object_owner = replace(game._authored_object_owner,
@@ -608,7 +614,11 @@ class _DistrictSessionBase:
             seal_quiet_scene_revival(work, self.program)
             # Resolve the complete outgoing view before publishing, too.
             view = self._view(work.state.model_copy(deep=True), work.game)
-            self._before_publish(work)
+            self._publishing_work = work
+            try:
+                self._before_publish(work)
+            finally:
+                self._publishing_work = None
             self._work = work
             self._pending_check = None
             return view
@@ -901,6 +911,8 @@ class _DistrictSessionBase:
             route = self.routes.get(route_id)
             if route is None or state.location not in {route.start, route.end} or not self._condition(route.requires, state):
                 raise IntentError("route_unavailable")
+            if any(web.hp > 0 and web.location == state.location for web in state.monster_webs.values()):
+                raise IntentError("campaign_web_departure")
             traps = devices.armed_route_traps(self.program, state, route_id)
             if self._crossing_warning(state, traps) and confirmed is not True:
                 raise IntentError("confirmation_required")
@@ -1308,6 +1320,11 @@ class _DistrictSessionBase:
                                       and self._needs_hero(action.resolution.result))))
         exits = []
         if state.mode == "explore" and any(services.eligible(state, uid) for uid in state.party.units):
+            web_blocked = any(
+                web.hp > 0 and web.location == state.location
+                for web in state.monster_webs.values()
+            )
+            blocked_reason = WEB_DEPARTURE_BLOCKED_REASON if web_blocked else None
             for route in self.program.routes:
                 if state.location in {route.start, route.end} and self._condition(route.requires, state):
                     outgoing = state.location == route.start
@@ -1315,7 +1332,8 @@ class _DistrictSessionBase:
                     exits.append(d.Exit(id=route.id, destination=route.end if outgoing else route.start,
                         label=self._text(route.outbound_label if outgoing else route.return_label),
                         duration_rounds=route.duration_rounds,
-                        confirmation=self._text(warning) if warning else None))
+                        confirmation=self._text(warning) if warning else None,
+                        blocked_reason=blocked_reason))
         return d.View(revision=state.revision, mode=state.mode, location=state.location,
             name=self._text(location.name), description=self._text(description), paragraphs=paragraphs,
             speakers=speakers if state.mode == "explore" else [], actions=choices, exits=exits,

@@ -650,7 +650,21 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         self._fear_walk_ids = set()
         self._measured_movement = {}
         self.botanical_context = None
-        self.__dict__.pop('_tactical_resume', None)
+        for attr in (
+            '_botanical_scene_owner',
+            '_botanical_fall_ledger',
+            '_botanical_object_supports',
+            '_authored_object_owner',
+            '_object_noise',
+            '_monster_web_context',
+            '_revival_records',
+            '_revival_clock_origin',
+            '_revival_quiet',
+            '_native_corpse_stamps',
+            '_native_body_witnesses',
+            '_tactical_resume',
+        ):
+            self.__dict__.pop(attr, None)
         self.void_tiles = set()
         self.mechanical_cover = {}
         self.discovered_cells = set()

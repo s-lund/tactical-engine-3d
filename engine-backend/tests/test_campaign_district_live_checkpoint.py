@@ -507,3 +507,115 @@ def test_district_defeat_retires_live_checkpoint_while_preserving_precombat_reco
     recovered = intent(tab, {"type": "recover"})
     assert recovered["view"]["mode"] == "explore"
     assert store.get(cid).precombat is None
+
+
+def test_herbarium_measured_spider_combat_with_live_autosave_and_restore(client):
+    """Regression: starting and playing the measured Herbarium spider fight with live combat autosave ON."""
+    import random
+    import campaign_packages
+    from adventure import district_state as d
+    from campaign_player import PlayerCampaignSession
+    from models import CharacterDraft
+    from srd.character import finalize_character, unit_from_character
+
+    root = get_store().root
+    store = CampaignStore(root)
+    ir, catalog, bindings, _ = campaign_packages.package()
+    districts = campaign_packages.registered_districts()
+
+    heroes_spec = [
+        ("fighter", "Bram", "champion", "soldier"),
+        ("cleric", "Sera", "life_domain", "acolyte"),
+        ("sorcerer", "Tamsin", "draconic_sorcery", "sage"),
+        ("rogue", "Corin", "thief", "criminal"),
+    ]
+    records, units = {}, {}
+    for cls_id, name, subclass, bg in heroes_spec:
+        hid = f"hero-{cls_id}"
+        rec = finalize_character(
+            CharacterDraft(name=name, species_id="human", background_id=bg, class_id=cls_id),
+            character_id=hid,
+        )
+        rec.class_level = 5
+        rec.xp = 6500
+        rec.subclass = subclass
+        rec.gold_gp = 500 if cls_id == "fighter" else 0
+        unit = unit_from_character(rec, (0, 0), "N", unit_id=hid)
+        rec.hp = rec.hp_max = unit.hp = unit.hp_max = 50
+        records[hid] = rec
+        units[hid] = unit
+
+    session = PlayerCampaignSession.create(
+        store,
+        ir,
+        d.Party(records=records, units=units, currency_gp=500, xp_remainder=0),
+        catalog=catalog,
+        bindings=bindings,
+        party_name="Herbarium Autosave Party",
+        districts=districts,
+        rng=random.Random(616),
+    )
+    cid = session.instance_id
+    _enable_autosave(cid, True)
+
+    tab = Tab(client)
+    resumed = tab.post(f"/campaigns/{cid}/resume", {})
+    assert resumed.status_code == 200, resumed.text
+    view = resumed.json()
+
+    def post_intent(payload: dict) -> dict:
+        nonlocal view
+        r = tab.post(f"/campaigns/{cid}/intent", {"revision": view["revision"], "intent": payload})
+        assert r.status_code == 200, r.text
+        view = r.json()
+        return view
+
+    def travel_to(dest: str) -> dict:
+        ex = next(e for e in view["view"]["exits"] if e["destination"] == dest)
+        return post_intent({"type": "travel", "route": ex["id"], "confirmed": True})
+
+    # Travel to Castle Gate, accept botanical survey, and proceed to the Herbarium.
+    travel_to("loc.bmu.gate")
+    post_intent({"type": "talk", "actor": "actor.bmu.ilvaren"})
+    post_intent({"type": "execute", "action": "action.bmb.survey.accept"})
+    if any(a["id"] == "action.bmu.leave_gate" for a in view["view"]["actions"]):
+        post_intent({"type": "execute", "action": "action.bmu.leave_gate"})
+    travel_to("loc.bmb.apron")
+    travel_to("loc.bmb.fork")
+    travel_to("loc.bmb.herbarium")
+    assert view["view"]["location"] == "loc.bmb.herbarium"
+
+    # Start the Herbarium spider fight with live combat autosave enabled (previously raised
+    # native_elapsed_actual_speculative_district_owner_required).
+    started_combat = post_intent({"type": "execute", "action": "action.bmb.herbarium.attack", "confirmed": True})
+    assert started_combat["view"]["mode"] == "combat"
+    assert started_combat["combat"] is not None
+
+    rec1, _, prefs1, live1 = store.get_with_live_state(cid)
+    assert prefs1.preferences.live_combat_autosave is True
+    assert live1.row_present and live1.index is not None
+    assert live1.index.owner == "district"
+    assert live1.index.revision == started_combat["revision"] == rec1.revision
+
+    # Confirm deployment and advance into active combat; live checkpoint must update atomically.
+    r_dep = tab.post(
+        f"/campaigns/{cid}/combat",
+        {"revision": view["revision"], "action": {"type": "confirm_deployment"}},
+    )
+    assert r_dep.status_code == 200, r_dep.text
+    view = r_dep.json()
+    _, _, _, live2 = store.get_with_live_state(cid)
+    assert live2.row_present and live2.index is not None
+    assert live2.index.revision == view["revision"]
+
+    # Restoring the Herbarium live combat checkpoint must succeed and match live combat state.
+    restored = restore_district_live_checkpoint(
+        store,
+        cid,
+        revision=live2.index.revision,
+        checkpoint_id=live2.index.checkpoint_id,
+        dispatch=dispatch,
+    )
+    restored_view = project(restored).model_dump(mode="json")
+    assert _arena(restored_view) == _arena(view)
+

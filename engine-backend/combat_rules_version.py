@@ -438,9 +438,9 @@ def mechanical_combat_snapshot_for_work(session: Any, work: Any) -> dict[str, An
     from game_botanical_scene_elapsed import (
         actual_current_source_areas,
         bind_native_combat_resources,
-        native_elapsed_transaction,
+        native_elapsed_projection,
     )
-    with native_elapsed_transaction(session, cloned):
+    with native_elapsed_projection(session, work, cloned):
         if getattr(game, '_authored_object_owner', None) is not None:
             from dataclasses import replace
             game._authored_object_owner = replace(

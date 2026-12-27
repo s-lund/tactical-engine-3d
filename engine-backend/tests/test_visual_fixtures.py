@@ -218,3 +218,31 @@ def test_visual_f6_end_turn_and_full_round_ai_resolution():
     assert turns_ended >= 4
     assert session.round_number >= 2 or session.combat_over
 
+
+def test_visual_f6_reset_does_not_poison_subsequent_demos_or_sandbox():
+    """Regression: opening visual_f6 must not leave _botanical_scene_owner across reset()."""
+    from fastapi.testclient import TestClient
+    import demo_catalog
+    from main import app
+    from test_session_runtime import Tab
+
+    with TestClient(app) as client:
+        tab = Tab(client)
+        r_f6 = tab.post("/game/init?visual_f6_demo=true")
+        assert r_f6.status_code == 200, r_f6.text
+
+        # Sandbox init in the exact same session must succeed (was 500 object_support_exact_current_hero_required).
+        r_sandbox = tab.post("/game/init?encounter=attacking&approach=S")
+        assert r_sandbox.status_code == 200, r_sandbox.text
+
+        # Every demo after visual_f6 in SPECIAL_DEMOS must also open cleanly on the same session.
+        demo_keys = list(demo_catalog.SPECIAL_DEMOS.keys())
+        after_f6 = demo_keys[demo_keys.index("visual_f6") + 1 :]
+        assert after_f6, "Expected demos listed after visual_f6"
+        r_f6_again = tab.post("/game/init?visual_f6_demo=true")
+        assert r_f6_again.status_code == 200, r_f6_again.text
+        for name in after_f6:
+            resp = tab.post(f"/game/init?{name}_demo=true")
+            assert resp.status_code == 200, f"Demo {name} failed after visual_f6: {resp.text}"
+
+

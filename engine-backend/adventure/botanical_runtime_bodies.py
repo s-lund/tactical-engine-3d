@@ -12,6 +12,51 @@ from models import CharacterRecord, Unit
 from srd.feature_rules import incapacitated
 
 
+def measured_room_party_supported(state) -> bool:
+    """True iff every hero in `state.party` satisfies the measured room-map body contract."""
+    from adventure.progression import LEVEL_FIVE_SUBCLASSES
+
+    units = getattr(getattr(state, 'party', None), 'units', None)
+    records = getattr(getattr(state, 'party', None), 'records', None)
+    if not isinstance(units, dict) or not isinstance(records, dict):
+        return False
+    if not 1 <= len(units) <= 4 or set(units) != set(records):
+        return False
+    for uid, unit in units.items():
+        record = records.get(uid)
+        if not isinstance(record, CharacterRecord) or record.id != uid:
+            return False
+        if (
+            unit.kind != record.kind
+            or unit.class_kit != record.class_id
+            or unit.class_level != record.class_level
+            or unit.subclass != record.subclass
+            or unit.controller != 'player'
+            or unit.size != record.size
+            or unit.wild_shape_backup
+            or getattr(unit, 'stat_block', '')
+            or getattr(unit, 'species_id', '') not in ('', record.species_id)
+            or unit.footprint_w != 1
+            or unit.footprint_h != 1
+        ):
+            return False
+        if record.class_id in _QUARTET and record.class_level not in (1, 2):
+            if unit.subclass != _QUARTET[record.class_id] or not 3 <= unit.class_level <= 5:
+                return False
+            continue
+        expected_subclass = '' if record.class_level in (1, 2) else LEVEL_FIVE_SUBCLASSES.get(record.class_id)
+        if (
+            record.class_id not in LEVEL_FIVE_SUBCLASSES
+            or expected_subclass is None
+            or record.subclass != expected_subclass
+            or not 1 <= record.class_level <= 5
+        ):
+            return False
+        if record.class_level in (1, 2) and unit.movement_mode != 'ground':
+            return False
+    return True
+
+
 def _runtime_hero_body_height(game, unit):
     """Retain real lower-level and all-ten-class heroes alongside frozen flight.
 
