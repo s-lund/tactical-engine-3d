@@ -24,20 +24,33 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bml.barracks", "Arc_l1:ward:*"], ["loc.bml.barracks", "+Arc_l1:combat:*", "Arc_l1:quick:*"], ["loc.bml.coven_shrine", "+Arc_l1:coven_restore:*"], ["loc.bml.sanctum", "+Arc_l1:shutter:*"], ["loc.bml.sanctum", "+Arc_l1:combat:*", "Arc_l1:quick:*"], ["loc.bml.sanctum", "Arc_l1:doc_orders"],
 		["loc.bm.temple", "Arc_l1:settle_full"], ["loc.bm.temple", "+Arc_l1:temple_restore:*"], ["loc.bmu.gate", "Arc_l1:deliver_ledger"], ["loc.bmu.gate", "Arc_l1:deliver_orders"], ["loc.bm.inn", "Arc_l1:inn_long_rest"]],
 	"legacy coven" = [["loc.bm.temple", "Arc_l1:offer"], ["loc.bm.temple", "Arc_l1:accept"], ["loc.bml.coven_shrine", "+Arc_l1:combat_coven"], ["loc.bml.bluff_overlook", "Arc_l1:observe"], ["loc.bml.gatehouse", "Arc_l1:quick:*"], ["loc.bm.temple", "Arc_l1:settle_partial"]],
-	"legacy report" = [["loc.bm.temple", "Arc_l1:offer"], ["loc.bm.temple", "Arc_l1:accept"], ["loc.bml.coven_shrine", "Arc_l1:parley"], ["loc.bml.bluff_overlook", "Arc_l1:observe"], ["loc.bml.gatehouse", "Arc_l1:quick:*"], ["loc.bm.temple", "Arc_l1:settle_partial"]]}
+	"legacy report" = [["loc.bm.temple", "Arc_l1:offer"], ["loc.bm.temple", "Arc_l1:accept"], ["loc.bml.coven_shrine", "Arc_l1:parley"], ["loc.bml.bluff_overlook", "Arc_l1:observe"], ["loc.bml.gatehouse", "Arc_l1:quick:*"], ["loc.bm.temple", "Arc_l1:settle_partial"]],
+	ostrobard = [["loc.bmo.muncaester_1305", "Arc_bmo:1305:banquet_heroic"], ["loc.bmo.muncaester_1305", "Arc_bmo:1305:refute_r20"], ["loc.bmo.muncaester_1305", "Arc_bmo:buy:rednut_lure_basket"], ["loc.bmo.muncaester_1305", "Arc_bmo:buy:pyrocantha_salve"], ["loc.bmo.muncaester_1305", "Arc_bmo:prep:pyrocantha"],
+		["loc.bmo.wedmor_1002", "Arc_bmo:1002:herders"], ["loc.bmo.wedmor_1002", "Arc_bmo:1002:roundup"], ["loc.bmo.centaur_range_1103", "+Arc_bmo:1103:combat", "Arc_bmo:1103:parley"], ["loc.bmo.wedmor_1002", "Arc_bmo:1002:settle_herd"], ["loc.bmo.wedmor_1002", "HOME"],
+		["loc.bmo.egberts_farm_1503", "Arc_bmo:1503:survey"], ["loc.bmo.egberts_farm_1503", "+Arc_bmo:1503:combat", "Arc_bmo:1503:lure"], ["loc.bmo.muncaester_1305", "NEXT"],
+		["loc.bmo.camden_1302", "Arc_bmo:1302:brief"], ["loc.bmo.camden_1302", "+Arc_bmo:1302:combat", "Arc_bmo:1302:patrol"], ["loc.bmo.camden_1302", "Arc_bmo:1302:cold_iron"],
+		["loc.bmo.ethanfeld_1506", "Arc_bmo:1506:brief"], ["loc.bmo.ethanfeld_1506", "Arc_bmo:1506:volley"], ["loc.bmo.ethanfeld_1506", "Arc_bmo:buy:dragonbane_signal_flares"], ["loc.bmo.ethanfeld_1506", "Arc_bmo:buy:feather_fall_token"], ["loc.bmo.ethanfeld_1506", "Arc_bmo:prep:feather"], ["loc.bmo.ethanfeld_1506", "HOME"],
+		["loc.bmo.roc_kill_1706", "Arc_bmo:1706:recon"], ["loc.bmo.roc_kill_1706", "Arc_bmo:1706:flare"], ["loc.bmo.roc_kill_1706", "+Arc_bmo:1706:fight_isolated", "Arc_bmo:1706:stealth"],
+		["loc.bmo.muncaester_1305", "Arc_bmo:1305:debrief"], ["loc.bmo.muncaester_1305", "Arc_bmo:rest:short"]],
+	"ostrobard unprepared" = [["loc.bmo.roc_kill_1706", "+Arc_bmo:1706:fight_unprepared"]]}
 ## Ways of a region: two places, and the journey between them; without one it is a few steps.
 const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.0913_to_0912"], ["loc.bm.harbor", "loc.bmb1.inuacus_gate", "leg.bm.0913_to_1113"], ["loc.bm.harbor", "loc.bmb1.blackoak_gate", "leg.bm.0913_to_0407"], ["loc.bmb1.blackoak_gate", "loc.bmb1.caravan_ridge", "leg.bm.0407_to_0702"],
 	["loc.bmb1.fishing_dock", "loc.bmb1.signal_tower"], ["loc.bmb1.inuacus_gate", "loc.bmb1.inuacus_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_stores"], ["loc.bmb1.caravan_ridge", "loc.bmb1.caravan_wagons"], ["loc.bmb1.caravan_wagons", "loc.bmb1.caravan_hollow"],
 	["loc.bmb1.blackoak_gate", "loc.bmb2.keep_portico", "leg.bm.0407_to_0309"], ["loc.bmb1.blackoak_gate", "loc.bmb2.march_ridge", "leg.bm.0407_to_0107"], ["loc.bm.harbor", "loc.bmb2.jorvik_gate", "leg.bm.0913_to_1316"],
 	["loc.bmb2.keep_portico", "loc.bmb2.keep_alembic_wing"], ["loc.bmb2.keep_alembic_wing", "loc.bmb2.keep_great_hall"], ["loc.bmb2.march_ridge", "loc.bmb2.march_baggage"], ["loc.bmb2.march_baggage", "loc.bmb2.march_command"], ["loc.bmb2.jorvik_gate", "loc.bmb2.jorvik_market"], ["loc.bmb2.jorvik_market", "loc.bmb2.jorvik_manor"]],
-	legacy = [["loc.bm.temple", "loc.bmu.gate"], ["loc.bm.temple", "loc.bm.inn"], ["loc.bmu.gate", "loc.bm.inn"], ["loc.bmu.gate", "loc.bml.bluff_overlook"], ["loc.bml.bluff_overlook", "loc.bml.gatehouse"], ["loc.bml.gatehouse", "loc.bml.scriptorium"], ["loc.bml.gatehouse", "loc.bml.barracks"], ["loc.bml.barracks", "loc.bml.sanctum"], ["loc.bm.temple", "loc.bml.coven_landing"], ["loc.bml.coven_landing", "loc.bml.coven_shrine"]]}
+	legacy = [["loc.bm.temple", "loc.bmu.gate"], ["loc.bm.temple", "loc.bm.inn"], ["loc.bmu.gate", "loc.bm.inn"], ["loc.bmu.gate", "loc.bml.bluff_overlook"], ["loc.bml.bluff_overlook", "loc.bml.gatehouse"], ["loc.bml.gatehouse", "loc.bml.scriptorium"], ["loc.bml.gatehouse", "loc.bml.barracks"], ["loc.bml.barracks", "loc.bml.sanctum"], ["loc.bm.temple", "loc.bml.coven_landing"], ["loc.bml.coven_landing", "loc.bml.coven_shrine"]],
+	ostrobard = [["loc.bmo.muncaester_1305", "loc.bmo.wedmor_1002"], ["loc.bmo.muncaester_1305", "loc.bmo.centaur_range_1103"], ["loc.bmo.muncaester_1305", "loc.bmo.egberts_farm_1503"], ["loc.bmo.wedmor_1002", "loc.bmo.centaur_range_1103"], ["loc.bmo.centaur_range_1103", "loc.bmo.egberts_farm_1503"],
+		["loc.bmo.muncaester_1305", "loc.bmo.camden_1302"], ["loc.bmo.wedmor_1002", "loc.bmo.camden_1302"], ["loc.bmo.egberts_farm_1503", "loc.bmo.camden_1302"], ["loc.bmo.muncaester_1305", "loc.bmo.ethanfeld_1506"], ["loc.bmo.egberts_farm_1503", "loc.bmo.ethanfeld_1506"], ["loc.bmo.camden_1302", "loc.bmo.ethanfeld_1506"], ["loc.bmo.ethanfeld_1506", "loc.bmo.roc_kill_1706"]]}
 ## What the button of a way is called, before the place it leads to.
-const STEP := {borders = "local:", legacy = "leg_travel:"}
-const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest"}
+const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:"}
+const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long"}
+## Action that opens part 2 where there is no NextPart button.
+const UNLOCK := {ostrobard = "bmo:unlock_slice2"}
 ## Every fight of a region.
 const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.troll_prowlers", "bmb1.troll_carrion_pair", "bmb2.ochre_jellies", "bmb2.black_pudding", "bm.0107.vanguard", "bm.0107.supply_train", "bm.0107.sigrun_command", "bmb2.maracan_court"],
-	legacy = ["bml.gatehouse", "bml.scriptorium", "bml.barracks", "bml.darkheart"], "legacy coven" = ["bml.coven_shrine"], "legacy report" = []}
-const FIRST_PART := {borders = "bmb1"}      ## how the fights of a first part begin
+	legacy = ["bml.gatehouse", "bml.scriptorium", "bml.barracks", "bml.darkheart"], "legacy coven" = ["bml.coven_shrine"], "legacy report" = [],
+	ostrobard = ["bmo.1103_centaurs", "bmo.1503_hippogriffs", "bmo.1302_camden_mines", "bmo.1706_roc_isolated"], "ostrobard unprepared" = ["bmo.1706_roc_unprepared"]}
+const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"]}      ## how the fights of a first part begin
 ## A choice that begins a fight; the names differ from region to region.
 static var _fights := RegEx.create_from_string(":(combat|fight|holmgang)|combat_")
 const TRIES := 2      ## how often a fight is tried before the party settles it in another way, if there is one
@@ -209,7 +222,7 @@ func _rests(s: Dictionary) -> bool:
 static func _stays(r: Dictionary) -> Dictionary:
 	var kept := {place = r.location_id, reputation = Clicks.list(r, "factions").map(func(f: Dictionary) -> Array: return [f.faction_id, f.reputation]), known = Clicks.list(r, "knowledge").size(),
 		actions = r.actions.filter(func(a: Dictionary) -> bool: return a.category != "restoration").map(func(a: Dictionary) -> String: return a.id)}      # a night in the castle heals as well
-	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter"]: kept[k] = r.get(k)
+	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active"]: kept[k] = r.get(k)
 	return JSON.parse_string(JSON.stringify(kept))
 
 func _home(r: Dictionary) -> void:
@@ -230,9 +243,10 @@ func _special_way(id: String, r: Dictionary) -> bool:
 				at = goals.size()
 				return true
 			at += 1
-			if not _button("NextPart"): return false
+			var next_btn: String = "NextPart" if _button("NextPart") else ("Arc_" + str(UNLOCK[land]) if UNLOCK.has(land) else "")
+			if not next_btn or not _button(next_btn): return false
 			if not land in Region.ONE_WAY:
-				await _press("NextPart")
+				await _press(next_btn)
 				return true
 			if not _seen.has("asked"):
 				_seen.asked = true
@@ -351,7 +365,7 @@ func _end(s: Dictionary) -> void:
 	for k: String in ["quests", "encounters", "site_status"]: if r.get(k) is Dictionary: print("   %s %s" % [k, r[k]])
 	for e: String in FIGHTS.get(land + " " + route, FIGHTS[land]):
 		print("   %s: %s" % [e, "won" if _seen.has("won " + e) else "fought" if _seen.has("fought " + e) else "never fought"])
-		if not _seen.has("fought " + e) and route != "quick" and not until and not loses and (land_part == "" or not FIRST_PART.has(land) or land_part == ("1" if e.begins_with(FIRST_PART[land]) else "2")): p._fault("%s was never fought" % e)
+		if not _seen.has("fought " + e) and route != "quick" and not until and not loses and (land_part == "" or not FIRST_PART.has(land) or land_part == ("1" if (FIRST_PART[land] as Array).any(func(f: String) -> bool: return e.begins_with(f)) else "2")): p._fault("%s was never fought" % e)
 	await p.shot("ending", .8)
 	p._ends.append("%s to the end" % land)
 	p._finish(0)

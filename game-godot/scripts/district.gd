@@ -115,7 +115,7 @@ func _show_region(c: Dictionary, free: bool) -> void:
 		_fit())
 	_fit.call_deferred()
 	var told := region.news(r)
-	here.build([r.location_name, r.description, region.quests(r), told.is_empty(), hud.root.size], _region_place.bind(r, told.is_empty()))
+	here.build([r.location_name, r.description, region.quests(r), region.ending(r), told.is_empty(), hud.root.size], _region_place.bind(r, told.is_empty()))
 	news.build([told, hud.root.size] if told else null, _just_now.bind(told.map(func(t: String) -> Dictionary: return {text = t})))
 	hud.place.guests(r.portraits.map(func(p: Dictionary) -> Dictionary: return {name = p.name, picture = Ui.asset(p.url)}), below, region.tags(r))
 
@@ -344,9 +344,23 @@ func _deeds(groups: Array, free: bool) -> void:
 		for a: Dictionary in g[1]: v.add_child(Region.choice(blocks.Deeds, a, free, sends.bind(Region.intent(a)), wide, g[0]))
 
 func _region_place(r: Dictionary, alone: bool) -> void:
-	var line := Ui.row(6, true)
-	for q: String in region.quests(r): line.add_child(Ui.chip(q, ["#4A3D2F", "#1B1712", "#D2C5AC"], 14))
-	_told_in(here, "HereList", [Ui.label(r.location_name, 30, Ui.ACCENT, Ui.display()), line, Ui.words(r.description, 0, 19, Color("#E2D6BC"))], alone)
+	var lines: Array[Control] = [Ui.label(r.location_name, 30, Ui.ACCENT, Ui.display())]
+	var qs := region.quests(r)
+	if qs:
+		var line := Ui.row(6, true)
+		for q: String in qs: line.add_child(Ui.chip(q, ["#4A3D2F", "#1B1712", "#D2C5AC"], 14))
+		lines.append(line)
+	lines.append(Ui.words(r.description, 0, 19, Color("#E2D6BC")))
+	var end := region.ending(r)
+	if end:
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", Ui.box(Color("#2D210E", .95), Color("#B98A34"), 10))
+		var v := Ui.column(4)
+		if end[0]: v.add_child(_small(end[0], Color("#E8C57B")))
+		v.add_child(Ui.words(end[1], 0, 17, Color("#F6E7C3")))
+		p.add_child(v)
+		lines.append(p)
+	_told_in(here, "HereList", lines, alone)
 
 func _ways(exits: Array, free: bool) -> void:
 	var v := Ui.column(6)

@@ -14,8 +14,9 @@ Step 7, parts B to H of [prompts/1-game-to-godot.md](../prompts/1-game-to-godot.
   launcher, the way home, part 2 and conceding use it too.
 - The second region (Legacy) showed what Borders alone had hidden, and `region.gd` now has a hook for each:
   `warns` (a box about something that lasts), `indoors` (light of the fight), `force` (whose march is
-  counted) and `ONE_WAY` (only there the game asks before the next part). Lists a region does not have
-  (`clocks`, `witness_reports`, `slice`) are simply missing in its data, so ask for them with a default.
+  counted) and `ONE_WAY` (only there the game asks before the next part). Ostrobard (part D) added `ending`
+  (a final verdict box for regions with `ending_text`). Lists a region does not have
+  (`clocks`, `witness_reports`, `slice`, `quests`) are simply missing in its data, so ask for them with a default.
 - A region can use places of the castle as its own. Legacy begins in the temple and also has the gate and
   the inn. What is remembered for a place therefore needs the name of the region in its key.
 - Our words and the browser's may differ on purpose. Every such pair stands in `SAID` or `TIDY` in
@@ -77,6 +78,21 @@ session of its own, and only `visual_f6` spoils the next one. `demos.gd` and `sa
 session for many, so they report faults until this is repaired. Without `visual_f6`, `same_choices` passes;
 in `demos.gd` the only faults are the 14 demonstrations that come after it.
 
+### Found in Ostrobard (27 December 2026, on commit `45b2ae4`)
+
+- **Post-combat `grappled` and `restrained` conditions never clear (`campaign_arcs.py` lines 1576–1603).**
+  `_sync_party_from_arena` clears `dodge`, `disengage`, `burning`, `oil_coated`, and temporary regional prep
+  buffs and calls `stand_outside_combat`, but leaves `grappled` (from Camden Highland Griffons' `Rend`) and
+  `grappled`/`restrained` (from the Roc's `Talons`) on heroes permanently after combat ends, even across a
+  long rest in Castle Blackmarsh. Affected heroes enter later battles with Speed 0 (and Restrained disadvantage).
+- **Manual save refused after winning Camden Mines:** `"Quiet manual save origin disagrees with committed campaign record; records were preserved."`
+  (`_validate_quiet_session_against_origin` in `campaign_manual_saves.py` line 747). Reproduced deterministically
+  in three runs after winning `encounter.bmo.1302_camden_mines`, while runs that settled Camden via patrol saved
+  without error. Reopening the game in a second sitting restored the expedition intact and saving worked again
+  (the same class of failure previously seen once in Legacy on day 6).
+- **Rumor 20 spoiler in the server's knowledge summary:** `OSTROBARD_KNOWLEDGE["rumor.bm.20"].summary` begins
+  with `"False rumor claiming..."` while its status is still `rumor_heard`, before the party asks Duke Caedwine.
+
 ### Borders, in the browser version only
 
 Under Sigrun's march it lists the forces of all regions as brigands, ten clocks
@@ -97,6 +113,12 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   stood in the castle.
 - **Taking a picture waited forever** when somebody had minimized the test window, because Godot does not
   draw then. `cli.gd` asks for one picture by force in that case.
+- **Wrapping picture tags (`place.gd`):** Ostrobard can show up to seven tags over the picture at once (title/part/hex,
+  gold/XP, rations, Pyrocantha Salve, Feather-Fall Charm, Camden Cold Iron, Dragonbane Ridge Flare). Changing
+  `Place._tags` to a wrapping `HFlowContainer` sized to the picture frame width keeps all tags inside the frame
+  at both 1920×1080 and 2560×1440.
+- **Region ending box (`region.gd`, `district.gd`):** `Region.ending(r)` returns `[heading, text]` for regions
+  with `ending_text` (starting with Ostrobard's `Heartland Warrant Sealed`), displayed below the scene description.
 
 ## The scripted player
 
@@ -112,6 +134,9 @@ stand there with their ids, and rumors that nobody has heard are there with thei
 - **Order matters in Jorvik.** The fight at Lord Maracan's court is offered only while the quest at the
   court is open. Whoever sends the envoy or settles the matter first never sees it, so the script goes
   to the manor before the envoy.
+- **Closing open sheets before `--stop-at` (`districtplay.gd`):** `_leave()` now calls `_clears()` before
+  pressing `StoryMenu`, so stopping on a choice inside an open sheet (such as `Utility spells`) does not try to
+  click `Menu` behind the sheet.
 
 ## A fight the server cannot finish
 

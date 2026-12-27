@@ -704,6 +704,7 @@ func _what_counts(s: Dictionary) -> Dictionary:
 
 func _leave() -> void:
 	if not saved and _first("leave"):
+		await _clears()
 		await _menu_save()
 		return
 	var f := FileAccess.open(note, FileAccess.WRITE)

@@ -168,8 +168,12 @@
     the common pieces of all regions; compared with the browser's own components.
   - [x] Step 7, part C: the region Legacy with its five fights, the way back to the castle and saving in
     the middle, with mouse and with keyboard alone; compared with the browser's own components.
-  - [ ] Step 7, parts D–H: the other five regions, one after the other (Ostrobard, Raven, Vasan,
-    Smoking Bay, Dragon Mountain).
+  - [x] Step 7, part D: the region Ostrobard with both parts, all 7 hexes, all 5 encounters, tactical
+    preparation buffs, Heartland Warrant ending, leaving for the castle and coming back, and saving in
+    the middle of it and of a fight, with mouse and with keyboard alone; compared with the browser's own
+    components.
+  - [ ] Step 7, parts E–H: the other four regions, one after the other (Raven, Vasan, Smoking Bay,
+    Dragon Mountain).
   - [x] Step 8: hero equipment in 3D (`498d61e` — all 277 legal hand combinations across 18 holds,
     4 armors, 12 unarmored class outfits × 3 bodies, live set switching, lit torches, dropped weapon
     ground props, Wild Shape & portrait-species fallback; `equipment.tscn` + live Vulkan `live_gear.tscn`).

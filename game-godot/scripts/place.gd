@@ -11,7 +11,7 @@ var _dark := false
 var _new := 1.0      ## how much of the new picture is there already
 var _people: Array[Dictionary] = []      ## who is there, over the picture (campaign): {name, picture}
 var _told: Control      ## what lies over the lower part of the picture
-var _tags := Ui.row(8)      ## what is said in the upper corner of the picture of a region
+var _tags := Ui.row(8, true)      ## what is said in the upper corner of the picture of a region
 var _tagged: Array = []
 
 func _init() -> void:
@@ -70,6 +70,10 @@ func _draw() -> void:
 	if _now: draw_texture_rect(_now, r, false, Color(light, light, light, _new))
 	draw_rect(r, Color("#4A3D2F"), false, 1)
 	_tags.position = r.position + Vector2(14, 12)
+	var tw := maxf(0, r.size.x - 28)
+	if not is_equal_approx(_tags.custom_minimum_size.x, tw):
+		_tags.custom_minimum_size.x = tw
+		_tags.size.x = tw
 	if _people.is_empty(): return
 	var low := minf(r.end.y, _told.global_position.y - global_position.y if _told and _told.is_visible_in_tree() else INF) - 14
 	var x := r.position.x + 18
