@@ -142,10 +142,15 @@ def confirm_combat_start(page) -> None:
 
 
 def withdraw(page) -> None:
-    drain_decisions(page)
     btn = page.locator('[data-arc-retreat="withdraw"]').first
     btn.wait_for(state="visible", timeout=30000)
-    btn.click()
+    # Wait for enemy opening Multiattack/Flyby playback (and drain any reactions) before clicking.
+    for _ in range(90):
+        drain_decisions(page)
+        if btn.is_visible() and btn.is_enabled():
+            break
+        page.wait_for_timeout(1000)
+    btn.click(timeout=30000)
     page.wait_for_timeout(3200)
 
 

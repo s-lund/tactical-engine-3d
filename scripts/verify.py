@@ -31,8 +31,11 @@ if str(TESTS_DIR) not in sys.path:
 from suite_registry import (  # noqa: E402
     ALL_SCOPES,
     ALL_SCOPES_WITH_BROWSER,
+    ALL_SCOPES_WITH_OPTIONAL,
     BROWSER_QA_COMMAND,
     DOMAIN_SUITES,
+    GODOT_QA_COMMAND,
+    GODOT_TIERS,
     LAYER_MARKERS,
     SUITE_ALIASES,
     TIER_SPECS,
@@ -431,13 +434,13 @@ def _combine_marker_expr(suite_expr, custom_expr):
 
 def resolve_plan(args, *, root=ROOT):
     """Resolve CLI arguments into a concrete execution plan dict."""
-    valid_scopes = set(ALL_SCOPES_WITH_BROWSER) | {"all"}
+    valid_scopes = set(ALL_SCOPES_WITH_OPTIONAL) | {"all"}
     raw_scopes = _split_csv(args.scope)
     unknown_scopes = [s for s in raw_scopes if s not in valid_scopes]
     if unknown_scopes:
         raise ValueError(
             f"Unknown --scope value(s): {', '.join(unknown_scopes)}; "
-            f"valid scopes: {', '.join((*ALL_SCOPES_WITH_BROWSER, 'all'))}"
+            f"valid scopes: {', '.join((*ALL_SCOPES_WITH_OPTIONAL, 'all'))}"
         )
 
     tier = getattr(args, "tier", None)
@@ -470,10 +473,11 @@ def resolve_plan(args, *, root=ROOT):
     def _expand_scopes(scope_tokens):
         if "all" in scope_tokens:
             expanded = list(ALL_SCOPES)
-            if "browser" in scope_tokens:
-                expanded.append("browser")
+            for opt in ("browser", "godot"):
+                if opt in scope_tokens:
+                    expanded.append(opt)
             return expanded
-        return [s for s in ALL_SCOPES_WITH_BROWSER if s in scope_tokens]
+        return [s for s in ALL_SCOPES_WITH_OPTIONAL if s in scope_tokens]
 
     backend_dir = root / "engine-backend"
     tests_dir = backend_dir / "tests"
@@ -495,23 +499,23 @@ def resolve_plan(args, *, root=ROOT):
             changed_explicit_paths = tuple(changed_info.backend_paths)
         if raw_scopes:
             expanded = _expand_scopes(raw_scopes)
-            scopes = [s for s in ALL_SCOPES_WITH_BROWSER if s in set(scopes) | set(expanded)]
+            scopes = [s for s in ALL_SCOPES_WITH_OPTIONAL if s in set(scopes) | set(expanded)]
     elif tier == "quick":
         scopes = ["backend"]
         if raw_scopes:
             expanded = _expand_scopes(raw_scopes)
-            scopes = [s for s in ALL_SCOPES_WITH_BROWSER if s in set(scopes) | set(expanded)]
+            scopes = [s for s in ALL_SCOPES_WITH_OPTIONAL if s in set(scopes) | set(expanded)]
     elif tier == "integration":
         scopes = ["backend"]
         tier_marker = "integration"
         if raw_scopes:
             expanded = _expand_scopes(raw_scopes)
-            scopes = [s for s in ALL_SCOPES_WITH_BROWSER if s in set(scopes) | set(expanded)]
+            scopes = [s for s in ALL_SCOPES_WITH_OPTIONAL if s in set(scopes) | set(expanded)]
     elif tier == "full":
         scopes = list(ALL_SCOPES)
         if raw_scopes:
             expanded = _expand_scopes(raw_scopes)
-            scopes = [s for s in ALL_SCOPES_WITH_BROWSER if s in set(scopes) | set(expanded)]
+            scopes = [s for s in ALL_SCOPES_WITH_OPTIONAL if s in set(scopes) | set(expanded)]
     elif raw_scopes:
         scopes = _expand_scopes(raw_scopes)
     elif has_backend_filter:
@@ -606,6 +610,13 @@ def resolve_plan(args, *, root=ROOT):
 
     timings_weights = resolve_weights_path_arg(getattr(args, "timings_weights", None), root=root)
 
+    godot_tier = getattr(args, "godot_tier", None) or "headless"
+    if godot_tier not in GODOT_TIERS:
+        raise ValueError(
+            f"Unknown --godot-tier value {godot_tier!r}; valid tiers: {', '.join(GODOT_TIERS)}"
+        )
+    godot_only = tuple(_split_csv(getattr(args, "godot_only", None)))
+
     return {
         "scopes": tuple(scopes),
         "selected_domains": tuple(selected_domains),
@@ -621,6 +632,8 @@ def resolve_plan(args, *, root=ROOT):
         "tier": tier,
         "tier_info": tier_info,
         "browser_separate": "browser" not in scopes,
+        "godot_tier": godot_tier,
+        "godot_only": godot_only,
     }
 
 
@@ -998,7 +1011,7 @@ def run_parallel_backend_pytest(
 
 def build_parser():
     suite_help = ", ".join((*DOMAIN_SUITES, *LAYER_MARKERS, *sorted(SUITE_ALIASES)))
-    scope_help = ", ".join((*ALL_SCOPES_WITH_BROWSER, "all"))
+    scope_help = ", ".join((*ALL_SCOPES_WITH_OPTIONAL, "all"))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--tier",
@@ -1022,6 +1035,18 @@ def build_parser():
         action="append",
         metavar="SCOPE[,SCOPE...]",
         help=f"Run only selected verification scope(s): {scope_help}",
+    )
+    parser.add_argument(
+        "--godot-tier",
+        choices=GODOT_TIERS,
+        default="headless",
+        help="Godot suite tier when --scope godot is selected (default: headless).",
+    )
+    parser.add_argument(
+        "--godot-only",
+        action="append",
+        metavar="CHECK[,CHECK...]",
+        help="Pass --only CHECK[,CHECK...] to game-godot/tests/run_all.py when --scope godot is selected.",
     )
     parser.add_argument(
         "--backend-suite",
@@ -1519,6 +1544,7 @@ def main(argv=None):
             if args.dry_run:
                 run("Fresh Next route types", [node or "node", modules / "next/dist/bin/next", "typegen"], FRONTEND, env)
                 run("Frontend TypeScript", [*tsc, "--noEmit", "--incremental", "false"], FRONTEND, env)
+                run("Frontend production build", [node or "node", modules / "next/dist/bin/next", "build"], FRONTEND, env)
                 run("Frontend lint (zero warnings)", eslint_cmd, FRONTEND, env)
                 run("Compile frontend assertions", [*tsc, "--project", "<scratch>/assertions.json"], FRONTEND, env)
                 for test in sorted((FRONTEND / "lib").glob("*.test.ts")):
@@ -1526,7 +1552,7 @@ def main(argv=None):
             else:
                 copied = scratch / "frontend"
                 shutil.copytree(FRONTEND, copied, ignore=shutil.ignore_patterns(
-                    "node_modules", ".next", "public", ".git", "*.tsbuildinfo", "next-env.d.ts", ".env*"))
+                    "node_modules", ".next", ".next-verify-*", "public", ".git", "*.tsbuildinfo", "next-env.d.ts", ".env*"))
                 tests = sorted((copied / "lib").glob("*.test.ts"))
                 output = scratch / "assertions"
                 assertion_config = scratch / "assertions.json"
@@ -1543,6 +1569,24 @@ def main(argv=None):
                     if run("Fresh Next route types", [node, modules / "next/dist/bin/next", "typegen"], copied, env, capture=capture):
                         run("Frontend TypeScript", [*tsc, "--noEmit", "--incremental", "false"], copied, env, capture=capture)
 
+                def _frontend_build(capture):
+                    tag = f"{os.getpid()}-{threading.get_ident()}"
+                    dist_name = f".next-verify-{tag}"
+                    tsconfig_name = f".tsconfig-verify-{tag}.json"
+                    dist_path = FRONTEND / dist_name
+                    tsconfig_copy = FRONTEND / tsconfig_name
+                    shutil.copy2(FRONTEND / "tsconfig.json", tsconfig_copy)
+                    build_env = {
+                        **env,
+                        "NEXT_DIST_DIR": dist_name,
+                        "NEXT_TSCONFIG_PATH": tsconfig_name,
+                    }
+                    try:
+                        run("Frontend production build", [node, modules / "next/dist/bin/next", "build"], FRONTEND, build_env, capture=capture)
+                    finally:
+                        shutil.rmtree(dist_path, ignore_errors=True)
+                        tsconfig_copy.unlink(missing_ok=True)
+
                 def _frontend_lint(capture):
                     run("Frontend lint (zero warnings)", eslint_cmd, FRONTEND, env, capture=capture)
 
@@ -1556,7 +1600,7 @@ def main(argv=None):
                         for test in tests:
                             run(f"Frontend assertions: {test.stem}", [node, output / f"{test.stem}.js"], copied, env, capture=capture)
 
-                static_tasks.extend(((16, _frontend_types), (20, _frontend_lint), (5, _frontend_assertions)))
+                static_tasks.extend(((28, _frontend_build), (16, _frontend_types), (20, _frontend_lint), (5, _frontend_assertions)))
 
         def _run_static_tasks(worker_cap):
             if not static_tasks:
@@ -1637,6 +1681,18 @@ def main(argv=None):
             "Isolated browser smoke and regression suite",
             [sys.executable, ROOT / "scripts/qa.py", "--cases", ",".join(BROWSER_VERIFY_CASES)],
         )
+        run(
+            "Isolated browser Blackmarsh district, regional & B6 saves suite",
+            [sys.executable, ROOT / "scripts/qa_blackmarsh_b6_live.py"],
+        )
+
+    if "godot" in scopes:
+        godot_cmd = [sys.executable, ROOT / "game-godot/tests/run_all.py", "--tier", plan["godot_tier"]]
+        if plan["godot_only"]:
+            godot_cmd.extend(["--only", ",".join(plan["godot_only"])])
+        if args.dry_run:
+            godot_cmd.append("--dry-run")
+        run(f"Godot test suite [{plan['godot_tier']}]", godot_cmd, ROOT, timeout=3600)
 
     if args.dry_run:
         print(f"\nDry run complete: {len(planned_steps)} step(s) planned across scopes [{', '.join(plan['scopes'])}].", flush=True)

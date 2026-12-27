@@ -10,6 +10,8 @@ wheels/
 # Node / Next
 node_modules/
 .next/
+.next-verify-*/
+.tsconfig-verify-*.json
 out/
 coverage/
 .pnp

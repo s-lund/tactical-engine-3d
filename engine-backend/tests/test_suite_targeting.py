@@ -1225,3 +1225,33 @@ def test_resolve_backend_workers_auto_scales_up_to_24_and_caps_by_files(monkeypa
     assert verify.resolve_backend_workers("auto", file_count=348) == 16
     monkeypatch.setattr(verify.os, "cpu_count", lambda: 8)
     assert verify.resolve_backend_workers("auto", file_count=348) == 8
+
+
+def test_verify_godot_scope_and_frontend_production_build_planning(capsys):
+    """--scope godot stays opt-in (excluded from default/--tier full) and --scope frontend plans next build."""
+    verify = _load_verify()
+    parser = verify.build_parser()
+
+    default_plan = verify.resolve_plan(parser.parse_args([]))
+    assert "godot" not in default_plan["scopes"]
+
+    godot_default = verify.resolve_plan(parser.parse_args(["--scope", "godot"]))
+    assert godot_default["scopes"] == ("godot",)
+    assert godot_default["godot_tier"] == "headless"
+    assert godot_default["godot_only"] == ()
+
+    godot_custom = verify.resolve_plan(
+        parser.parse_args(["--scope", "godot", "--godot-tier", "parity", "--godot-only", "connection,metric"])
+    )
+    assert godot_custom["scopes"] == ("godot",)
+    assert godot_custom["godot_tier"] == "parity"
+    assert godot_custom["godot_only"] == ("connection", "metric")
+
+    assert verify.main(["--scope", "frontend", "--dry-run"]) == 0
+    fe_out = capsys.readouterr().out
+    assert "Frontend production build" in fe_out
+
+    assert verify.main(["--scope", "godot", "--dry-run"]) == 0
+    gd_out = capsys.readouterr().out
+    assert "Godot test suite [headless]" in gd_out
+    assert "run_all.py" in gd_out

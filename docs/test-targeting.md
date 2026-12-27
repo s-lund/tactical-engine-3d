@@ -82,8 +82,13 @@ uv run --project engine-backend --locked python scripts/verify.py --tier integra
 # Full non-browser verification (equivalent to running scripts/verify.py with no flags)
 uv run --project engine-backend --locked python scripts/verify.py --tier full
 
-# Separate browser QA release check (requires --group qa)
+# Separate browser QA release check (requires --group qa; includes qa_blackmarsh_b6_live.py)
 uv run --project engine-backend --locked --group qa python scripts/verify.py --scope browser
+
+# Optional Godot 4.7.2 client test suite (headless default; supports --godot-tier parity|core|visual|packed|all and --godot-only)
+uv run --project engine-backend --locked python scripts/verify.py --scope godot
+uv run --project engine-backend --locked python scripts/verify.py --scope godot --godot-tier core
+python game-godot/tests/run_all.py --list
 ```
 
 ### Legacy & Fine-Grained `scripts/verify.py` Filters (all preserved)
@@ -102,7 +107,7 @@ uv run --project engine-backend --locked python scripts/verify.py --backend-suit
 # Run explicit backend test files directly
 uv run --project engine-backend --locked python scripts/verify.py --backend-paths tests/test_suite_targeting.py tests/test_qa_and_verify_harness.py
 
-# Run only frontend checks (typegen, generated-api drift check, tsc, eslint, lib/*.test.ts)
+# Run only frontend checks (typegen, generated-api drift check, tsc, eslint, isolated `next build`, lib/*.test.ts)
 uv run --project engine-backend --locked python scripts/verify.py --scope frontend
 
 # Regenerate or verify deterministic FastAPI/Pydantic-to-TypeScript wire types (`map-visualizer/lib/generated-api.ts`)
@@ -183,6 +188,7 @@ uv run --locked pytest -m integration
 
 ## Parallel Execution, Static Checks & Batched Browser QA
 - **Zero-dependency local parallelism & fast collection:** `scripts/verify.py` pre-selects only the files belonging to the requested tier or domain suite(s) (avoiding importing 280+ irrelevant test modules), bin-packs them in LPT order using observed runtimes from `scripts/backend_test_timings.json`, and runs up to `min(cpu_count, 16)` parallel `pytest` subprocesses — each with its own isolated `ENGINE_DATA_DIR`. To avoid pytest 9.x's per-CLI-argument collection overhead on Windows, single-worker full-suite runs omit explicit file paths (bare `pytest` directory scan), and worker buckets with more than 8 files collect via bare directory scan + `BackendFileFilter` (`pytest_ignore_collect`) so unassigned test modules are never imported or parsed. Pass `-j 1` (or `-j 0`) to run serially.
-- **Parallel static & frontend verification:** Independent read-only static scopes (`text`, `contracts`, `assets`, `catalogs`, `freezes`) and frontend lanes (`next typegen` + `tsc`, content-cached ESLint keyed on config + lockfile, and `lib/*.test.ts` assertions) run concurrently in Longest-Processing-Time order. All 17 authoring/procedure freezes run in-process with a memoized `sha256_lf` file-hash cache, and `scripts/decode_assets.cjs` decodes assets concurrently while skipping duplicate libvips decodes when source and public bytes are identical.
+- **Parallel static & frontend verification:** Independent read-only static scopes (`text`, `contracts`, `assets`, `catalogs`, `freezes`) and frontend lanes (`next typegen` + `tsc`, content-cached ESLint keyed on config + lockfile, isolated production `next build` using disposable `NEXT_DIST_DIR` and `NEXT_TSCONFIG_PATH` cleaned up after each run, and `lib/*.test.ts` assertions) run concurrently in Longest-Processing-Time order. All 17 authoring/procedure freezes run in-process with a memoized `sha256_lf` file-hash cache, and `scripts/decode_assets.cjs` decodes assets concurrently while skipping duplicate libvips decodes when source and public bytes are identical.
+- **Unified Godot client test suite (`game-godot/tests/run_all.py` & `--scope godot`):** Runs Godot 4.7.2 client checks across `headless` (7 checks: `connection`, `playback`, `movements`, `demos`, `equipment`, `menus`, `metric`), `parity` (7 browser-parity suites), `core` (`headless` + `parity`), `visual` (Vulkan window renders), `packed` (standalone `pack.py` + `packed.py` outside the repo), and `all` tiers on dedicated non-default ports and disposable data directories. Opt-in via `scripts/verify.py --scope godot` so non-Godot environments stay unaffected.
 - **Batched isolated browser QA (`scripts/qa.py --cases`):** Pass `--cases f4-lighting,smoke,move-and-settle,...` to run multiple QA cases against one shared disposable Next.js + uvicorn + Chromium pair. Each case still gets its own fresh `BrowserContext`, cleared tab sessions, fresh `ENGINE_DATA_DIR` subdirectory via `POST /_qa/batch/prepare`, and per-case JSON report + PNG screenshots, while linking `public/assets` read-only instead of copying 350 MB per run.
 - **CI sharding & split jobs (`.github/workflows/verify.yml`):** Every `backend` shard job runs against the exact same checked-in `scripts/backend_test_timings.json` (`--timings-weights scripts/backend_test_timings.json`) using deterministic LPT bin-packing in `BackendFileShard` (with item-count + subprocess fallback for unmeasured/new files) and uploads its per-shard `--timings-out` JSON artifact (even on failure) for weight refreshes via `scripts/test_timings.py export-weights`, while `static` (no Chromium install) and `browser` (batched `--cases` journeys) run concurrently and `verify` strictly requires all three to pass.

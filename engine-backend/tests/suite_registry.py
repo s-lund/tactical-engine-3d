@@ -59,11 +59,16 @@ ALL_SCOPES: tuple[str, ...] = (
 )
 
 ALL_SCOPES_WITH_BROWSER: tuple[str, ...] = (*ALL_SCOPES, "browser")
+ALL_SCOPES_WITH_OPTIONAL: tuple[str, ...] = (*ALL_SCOPES_WITH_BROWSER, "godot")
 
 VERIFICATION_TIERS: tuple[str, ...] = ("quick", "affected", "integration", "full")
+GODOT_TIERS: tuple[str, ...] = ("headless", "parity", "core", "visual", "packed", "all")
 TIER_MARKERS: tuple[str, ...] = ("quick", "integration")
 BROWSER_QA_COMMAND: str = (
     "uv run --project engine-backend --locked --group qa python scripts/verify.py --scope browser"
+)
+GODOT_QA_COMMAND: str = (
+    "uv run --project engine-backend --locked python scripts/verify.py --scope godot"
 )
 
 
