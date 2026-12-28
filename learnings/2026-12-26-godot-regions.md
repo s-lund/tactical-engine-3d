@@ -1,6 +1,6 @@
 # Godot client: findings from the regions of the Blackmarsh campaign (from 26 December 2026)
 
-Step 7, parts B to I of [prompts/1-game-to-godot.md](../prompts/1-game-to-godot.md). State and tests:
+Step 7, parts B to K of [prompts/1-game-to-godot.md](../prompts/1-game-to-godot.md). State and tests:
 [game-godot/PROGRESS.md](../game-godot/PROGRESS.md). The districts are in
 [2026-12-26-godot-campaign.md](2026-12-26-godot-campaign.md).
 
@@ -266,6 +266,35 @@ and omits `Encounters` until populated.
   `0` damage on misses vs AC 30, `+6` Poison on hits vs AC 5), and `spawn_southern_frontier_unit` calls
   `apply_southern_frontier_block` directly (no Fighter `Savage Attacker` leak).
 
+### Found in Greywoods & Halfling Shire (28 December 2026, on commit `763829d`)
+
+- **CRITICAL — Bloodied `Swarm of Venomous Snakes` crashes combat (`engine-backend/game_monsters.py:480`):**
+  `_resolve_block_event` assigns `attacker.attack_die = block.swarm_bloodied_die` whenever a
+  `Swarm of Venomous Snakes` in `encounter.bmgw.0302_rednut_snakes` attacks while Bloodied (`hp <= hp_max // 2`,
+  i.e. `1–18 HP`). `Unit` uses `damage_die` and has no field `attack_die`, raising Pydantic
+  `ValueError: "Unit" object has no field "attack_die"` on every subsequent confirmation (`368–1,578` refusals
+  across 5 separate L9, L10, and L12 mouse runs). Avoidable only when both swarms are killed outright before
+  acting while Bloodied (as happened in L9 keyboard `gw_p2_keys`).
+- **Downed heroes stay unconscious after combat victory (`engine-backend/campaign_arcs_greywoods_shire.py:1545–1555`):**
+  `settle_combat` omits `recover_all_downed_to_1hp=True` on victory (observed live: `Bram`/`Tamsin` after `0409`
+  mouse, `Bram` after `0409` keyboard, `Bram`/`Tamsin`/`Corin` after `0605` keyboard, and `Corin` after `0302`
+  keyboard), matching Dragon Mountain, Western Wilds, and Southern Frontier.
+- **`gw_ash_ward` only adds `+1` to `attack_bonus`, not weapon damage (`engine-backend/campaign_arcs.py:1770–1775`):**
+  Copy promises `+1 weapon attack & damage`, while `campaign_arcs.py:1772` only increments `u.attack_bonus += 1`
+  (and `gw_alkali_lime` adds flat `u.attack_bonus += 1` against all targets rather than only oozes).
+- **Static portraits after combat victories (`engine-backend/campaign_arcs_greywoods_shire.py:381–397`):**
+  `_portraits_for_location` depends only on `location_id`, keeping defeated bosses (`Breach Fire Elemental`,
+  `Planar Salamander`, `Giant Constrictor Snake`) visible on cleared scenes.
+- **Unheard knowledge summaries exposed and `rumor.bm.03`/`04` reset to `"unheard"` (`engine-backend/campaign_arcs_greywoods_shire.py:406–416, 984–994`):**
+  `_sync_ledgers_into_gw` overwrites `_default_k1()`'s `rumor_heard` status for `rumor.bm.03`/`04` back to
+  `"unheard"` from the campaign ledger, while `_build_greywoods_shire_view_dict` sends full `decl.summary` for
+  all `unheard` entries, leaking `rumor.bm.04`'s `"False tavern slander..."` spoiler before the court audience.
+- **`charmed` (`pirate_charm`) and `innate_sorcery` persist in exploration after leaving combat (`engine-backend/campaign_arcs.py:2126–2158`):**
+  Observed on `Bram` (`charmed` after withdrawing from `0610_sack_extortion`) and `Tamsin` (`innate_sorcery`
+  after `0605`/`0302`).
+- **Verified non-bug:** `grappled`, `restrained`, and `burning` ARE cleanly cleared post-combat (`0` occurrences
+  in explore states after `0608`, `0605`, and `0302`).
+
 ### Borders, in the browser version only
 
 Under Sigrun's march it lists the forces of all regions as brigands, ten clocks
@@ -339,6 +368,20 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   `sf_giant_bane`/`giant_bane_footing`, `sf_bog_waders`/`marsh_waders`, `weretiger_curse`, `hill_giant_trash_lob`/
   `poisoned`, `pirate_charm`/`charmed`, and `prone`, and 15 bare Southern Frontier server error codes are mapped to
   plain sentences in `Link.CODES`.
+- **Greywoods & Halfling Shire `"flame"` cutout mode, wrapping region title, 10-pill header, `Signs.LIKE`, and `Link.CODES` (`greywoods_shire.gd`, `district.gd`, `import_models.py`, `kinds.py`, `signs.gd`, `link.gd`):**
+  Default `light` cutout left puffy black glow halos around `fire_elemental` flames and `salamander`'s glowing
+  spearhead because `cut()` requires `chroma <= 10` & `top <= 13`; adding `"flame"` mode (`cut_flame` with
+  `glow=48, closed=14.0, thin=2.2`) in `tools/import_models.py` and assigning `CUT["fire_elemental"] = "flame"`,
+  `CUT["salamander"] = "flame"` in `tools/kinds.py` yields 96/96 clean frames across all 3 new sprite suites
+  (`giant_constrictor_snake` `3×3` Huge also scales cleanly via `figure.gd` to `0.80 m` for `1×1` Medium vipers
+  and swarms). `District._region_place` previously used non-wrapping `Ui.label` for `r.location_name`, causing
+  `"Rock-Carved Temple of Silvanus Behind Stardell Falls"` to push `Just now` ~25 px over the sidebar ledger;
+  switching it to wrapping `Ui.words` + `Ui.display()` keeps long location titles cleanly wrapped at both
+  `1920×1080` and `2560×1440`. Up to 10 simultaneous picture pills (including the cyan/slate behind-the-falls
+  badge with `40-ft` → `12-m` metric translation) wrap cleanly in two rows; `Signs.LIKE` maps `gw_viz_flask`/
+  `stardell_mist_ward`, `gw_antivenom`/`ashdown_antivenom`, `gw_ash_ward`/`grey_ash_ward`, `gw_alkali_lime`/
+  `alkali_ooze_ward`, `burning`, `grappled`, and `restrained`; and `supply_not_in_stock` was generalized plus 13
+  Greywoods Shire error codes were added to `Link.CODES`.
 
 ## The scripted player
 
@@ -398,6 +441,12 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   and `same_campaign.mjs` player 39 settle `1709` via Full-Moon `sf:1709:accord` (with round-2 withdrawal in
   `1014_chimera_pair`) so automated runs reach the `1518` Chronicle debrief around the server's `weretiger_curse_immune`
   settlement crash.
+- **Greywoods & Halfling Shire backup Mist-Flask, Cold priority, and `0302` Bloodied Swarm workaround (`regionplay.gd`, `same_campaign.mjs`):**
+  `turn()` now prioritizes `ray_of_frost` against `fire_elemental` and `salamander` targets (triggering Cold
+  Water Susceptibility); `ROUTES.greywoods_shire` buys a backup `stardell_viz_flask` at `0610` so Part 2 `0605`
+  fights prepared even after a round-2 withdrawal consumes the first flask, and settles `0302` via `convoy` while
+  named route `"greywoods_shire rednut"` exercises `0302_rednut_snakes` combat directly around the server's
+  Bloodied Swarm `attack_die` crash.
 
 ## A fight the server cannot finish
 

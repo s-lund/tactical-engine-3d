@@ -176,7 +176,29 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 	"southern_frontier excise" = [["loc.bmsf.norbury_castle_1518", "Arc_sf:1518:brief"], ["loc.bmsf.norbury_castle_1518", "Arc_sf:1518:audit_maracan"],
 		["loc.bmsf.hill_giant_steading_1217", "Arc_sf:1217:scout"], ["loc.bmsf.hill_giant_steading_1217", "Arc_sf:1217:stampede"],
 		["loc.bmsf.smuggler_isles_1306", "Arc_sf:1306:survey"], ["loc.bmsf.smuggler_isles_1306", "Arc_sf:1306:excise"],
-		["loc.bmsf.norbury_castle_1518", "Arc_sf:1518:seal_charter"]]}
+		["loc.bmsf.norbury_castle_1518", "Arc_sf:1518:seal_charter"]],
+	greywoods_shire = [["loc.bmgw.greenton_sack_0610", "Arc_gw:0610:brief"],
+		["loc.bmgw.greenton_sack_0610", "Arc_gw:buy:holbein_alkali_lime"], ["loc.bmgw.greenton_sack_0610", "Arc_gw:buy:ashdown_antivenom"], ["loc.bmgw.greenton_sack_0610", "Arc_gw:buy:shire_provisions"],
+		["loc.bmgw.greenton_sack_0610", "+Arc_gw:0610:fight", "Arc_gw:0610:mediate"],
+		["loc.bmgw.strangeholms_0409", "Arc_gw:0409:consult"], ["loc.bmgw.strangeholms_0409", "Arc_gw:prep:holbein_alkali_lime"],
+		["loc.bmgw.strangeholms_0409", "+Arc_gw:0409:fight", "Arc_gw:0409:seal_seepage"], ["loc.bmgw.strangeholms_0409", "HOME"],
+		["loc.bmgw.ashdown_0608", "Arc_gw:0608:brief"], ["loc.bmgw.ashdown_0608", "Arc_gw:prep:ashdown_antivenom"],
+		["loc.bmgw.ashdown_0608", "+Arc_gw:0608:fight", "Arc_gw:0608:muster"],
+		["loc.bmgw.greenton_sack_0610", "Arc_gw:0610:seal_warrant"], ["loc.bmgw.greenton_sack_0610", "NEXT"],
+		["loc.bmgw.stardell_falls_0804", "Arc_gw:0804:audience"], ["loc.bmgw.stardell_falls_0804", "Arc_gw:0804:enter_temple"],
+		["loc.bmgw.stardell_falls_0804", "Arc_gw:0804:zenith_blessing"], ["loc.bmgw.stardell_falls_0804", "Arc_gw:0804:return_towers"],
+		["loc.bmgw.stardell_falls_0804", "Arc_gw:0804:viz_pact"], ["loc.bmgw.stardell_falls_0804", "HOME"],
+		["loc.bmgw.greenton_sack_0610", "Arc_gw:buy:stardell_viz_flask"], ["loc.bmgw.greenton_sack_0610", "Arc_gw:buy:grey_ash_ward"], ["loc.bmgw.greenton_sack_0610", "Arc_gw:buy:ashdown_antivenom"],
+		["loc.bmgw.planar_fire_breach_0605", "Arc_gw:0605:scout"], ["loc.bmgw.planar_fire_breach_0605", "Arc_gw:prep:stardell_viz_flask"],
+		["loc.bmgw.planar_fire_breach_0605", "Arc_gw:prep:grey_ash_ward"], ["loc.bmgw.planar_fire_breach_0605", "Arc_gw:0605:fight", "Arc_gw:0605:sluice"],
+		["loc.bmgw.planar_fire_breach_0605", "Arc_gw:prep:stardell_viz_flask"], ["loc.bmgw.planar_fire_breach_0605", "+Arc_gw:0605:fight", "Arc_gw:0605:sluice"],
+		["loc.bmgw.rednut_snake_dens_0302", "Arc_gw:0302:survey"], ["loc.bmgw.rednut_snake_dens_0302", "Arc_gw:prep:ashdown_antivenom"],
+		["loc.bmgw.rednut_snake_dens_0302", "Arc_gw:0302:convoy"],      # server fault: Bloodied Swarm of Venomous Snakes crashes combat in game_monsters.py:480 (Unit has no field attack_die); covered by "greywoods_shire rednut"
+		["loc.bmgw.strangeholms_0409", "Arc_gw:0409:deliver_sketches"],
+		["loc.bmgw.stardell_falls_0804", "Arc_gw:0804:debrief"], ["loc.bmgw.stardell_falls_0804", "Arc_gw:rest:short"]],
+	"greywoods_shire rednut" = [["loc.bmgw.greenton_sack_0610", "Arc_gw:buy:ashdown_antivenom"],
+		["loc.bmgw.rednut_snake_dens_0302", "Arc_gw:0302:survey"], ["loc.bmgw.rednut_snake_dens_0302", "Arc_gw:prep:ashdown_antivenom"],
+		["loc.bmgw.rednut_snake_dens_0302", "+Arc_gw:0302:fight", "Arc_gw:0302:convoy"]]}
 ## Ways of a region: two places, and the journey between them; without one it is a few steps.
 const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.0913_to_0912"], ["loc.bm.harbor", "loc.bmb1.inuacus_gate", "leg.bm.0913_to_1113"], ["loc.bm.harbor", "loc.bmb1.blackoak_gate", "leg.bm.0913_to_0407"], ["loc.bmb1.blackoak_gate", "loc.bmb1.caravan_ridge", "leg.bm.0407_to_0702"],
 	["loc.bmb1.fishing_dock", "loc.bmb1.signal_tower"], ["loc.bmb1.inuacus_gate", "loc.bmb1.inuacus_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_stores"], ["loc.bmb1.caravan_ridge", "loc.bmb1.caravan_wagons"], ["loc.bmb1.caravan_wagons", "loc.bmb1.caravan_hollow"],
@@ -220,12 +242,17 @@ const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.
 		["loc.bmsf.hill_giant_steading_1217", "loc.bmsf.smuggler_isles_1306"], ["loc.bmsf.norbury_castle_1518", "loc.bmsf.chimera_island_1014"],
 		["loc.bmsf.hill_giant_steading_1217", "loc.bmsf.chimera_island_1014"], ["loc.bmsf.smuggler_isles_1306", "loc.bmsf.shelleater_clans_1609"],
 		["loc.bmsf.norbury_castle_1518", "loc.bmsf.shelleater_clans_1609"], ["loc.bmsf.chimera_island_1014", "loc.bmsf.shelleater_clans_1609"],
-		["loc.bmsf.shelleater_clans_1609", "loc.bmsf.weretiger_monolith_1709"], ["loc.bmsf.norbury_castle_1518", "loc.bmsf.weretiger_monolith_1709"]]}
+		["loc.bmsf.shelleater_clans_1609", "loc.bmsf.weretiger_monolith_1709"], ["loc.bmsf.norbury_castle_1518", "loc.bmsf.weretiger_monolith_1709"]],
+	greywoods_shire = [["loc.bmgw.greenton_sack_0610", "loc.bmgw.strangeholms_0409"], ["loc.bmgw.greenton_sack_0610", "loc.bmgw.ashdown_0608"],
+		["loc.bmgw.strangeholms_0409", "loc.bmgw.ashdown_0608"], ["loc.bmgw.ashdown_0608", "loc.bmgw.stardell_falls_0804"],
+		["loc.bmgw.greenton_sack_0610", "loc.bmgw.stardell_falls_0804"], ["loc.bmgw.stardell_falls_0804", "loc.bmgw.planar_fire_breach_0605"],
+		["loc.bmgw.ashdown_0608", "loc.bmgw.planar_fire_breach_0605"], ["loc.bmgw.stardell_falls_0804", "loc.bmgw.rednut_snake_dens_0302"],
+		["loc.bmgw.planar_fire_breach_0605", "loc.bmgw.rednut_snake_dens_0302"], ["loc.bmgw.ashdown_0608", "loc.bmgw.rednut_snake_dens_0302"]]}
 ## What the button of a way is called, before the place it leads to.
-const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:", vasan = "vs_travel:", smoking_bay = "sb:travel:", dragon_mountain = "bmdm:travel:", western_wilds = "bmww:travel:", southern_frontier = "sf:travel:"}
-const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest", vasan = "Arc_vs:long_rest", smoking_bay = "Arc_sb:rest:long", dragon_mountain = "Arc_bmdm:rest:long", western_wilds = "Arc_bmww:rest:long", southern_frontier = "Arc_sf:rest:long"}
+const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:", vasan = "vs_travel:", smoking_bay = "sb:travel:", dragon_mountain = "bmdm:travel:", western_wilds = "bmww:travel:", southern_frontier = "sf:travel:", greywoods_shire = "gw:travel:"}
+const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest", vasan = "Arc_vs:long_rest", smoking_bay = "Arc_sb:rest:long", dragon_mountain = "Arc_bmdm:rest:long", western_wilds = "Arc_bmww:rest:long", southern_frontier = "Arc_sf:rest:long", greywoods_shire = "Arc_gw:rest:long"}
 ## Action that opens part 2 where there is no NextPart button.
-const UNLOCK := {ostrobard = "bmo:unlock_slice2", vasan = "vs:enter_s2", smoking_bay = "sb:unlock_slice2", dragon_mountain = "bmdm:unlock_slice2", western_wilds = "bmww:unlock_slice2", southern_frontier = "sf:1518:seal_charter"}
+const UNLOCK := {ostrobard = "bmo:unlock_slice2", vasan = "vs:enter_s2", smoking_bay = "sb:unlock_slice2", dragon_mountain = "bmdm:unlock_slice2", western_wilds = "bmww:unlock_slice2", southern_frontier = "sf:1518:seal_charter", greywoods_shire = "gw:0610:seal_warrant"}
 ## Every fight of a region.
 const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.troll_prowlers", "bmb1.troll_carrion_pair", "bmb2.ochre_jellies", "bmb2.black_pudding", "bm.0107.vanguard", "bm.0107.supply_train", "bm.0107.sigrun_command", "bmb2.maracan_court"],
 	legacy = ["bml.gatehouse", "bml.scriptorium", "bml.barracks", "bml.darkheart"], "legacy coven" = ["bml.coven_shrine"], "legacy report" = [],
@@ -242,8 +269,10 @@ const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.
 	"western_wilds adult" = ["bmww.0214_adult_black_dragon_lethal"], "western_wilds pair" = ["bmww.0214_black_dragon_pair_lethal"],
 	southern_frontier = ["bmsf.1217_hill_giants", "bmsf.1306_smuggler_cove", "bmsf.1014_chimera_pair", "bmsf.1609_shelleater_ambush"],      # 1709_weretiger_monolith blocked on settlement by server weretiger_curse_immune list bug (covered by "southern_frontier monolith")
 	"southern_frontier monolith" = ["bmsf.1709_weretiger_monolith"],
-	"southern_frontier excise" = []}
-const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"], smoking_bay = ["bmsb.0909", "bmsb.1112", "bmsb.1816", "bmsb.2618"], dragon_mountain = ["bmdm.1902", "bmdm.2105"], western_wilds = ["bmww.0318", "bmww.0211", "bmww.0413"], southern_frontier = ["bmsf.1217", "bmsf.1306"]}      ## how the fights of a first part begin
+	"southern_frontier excise" = [],
+	greywoods_shire = ["bmgw.0610_sack_extortion", "bmgw.0409_strangeholms_oozes", "bmgw.0608_ashdown_creek", "bmgw.0605_planar_fire_breach"],      # 0302_rednut_snakes can crash when a Bloodied Swarm attacks (game_monsters.py:480 attack_die); covered by "greywoods_shire rednut"
+	"greywoods_shire rednut" = ["bmgw.0302_rednut_snakes"]}
+const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"], smoking_bay = ["bmsb.0909", "bmsb.1112", "bmsb.1816", "bmsb.2618"], dragon_mountain = ["bmdm.1902", "bmdm.2105"], western_wilds = ["bmww.0318", "bmww.0211", "bmww.0413"], southern_frontier = ["bmsf.1217", "bmsf.1306"], greywoods_shire = ["bmgw.0610", "bmgw.0409", "bmgw.0608"]}      ## how the fights of a first part begin
 ## A choice that begins a fight; the names differ from region to region.
 static var _fights := RegEx.create_from_string(":(combat|fight|holmgang|trial|raid)|combat_")
 const TRIES := 2      ## how often a fight is tried before the party settles it in another way, if there is one
@@ -438,7 +467,7 @@ func _rests(s: Dictionary) -> bool:
 static func _stays(r: Dictionary) -> Dictionary:
 	var kept := {place = r.location_id, reputation = Clicks.list(r, "factions").map(func(f: Dictionary) -> Array: return [f.faction_id, f.reputation]), known = Clicks.list(r, "knowledge").size(),
 		actions = r.actions.filter(func(a: Dictionary) -> bool: return a.category != "restoration").map(func(a: Dictionary) -> String: return a.id)}      # a night in the castle heals as well
-	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables", "succession_outcome", "grain_pledge", "npc_status", "signet_status", "omens_read", "viz_total", "viz_by_form", "viz_club_member", "viz_club_invited", "pillars_infused", "pillar_tier_title", "fire_resistance_armed", "anchor_bolts_armed", "dragon_scale_ward_owned", "naomi_tide_chart_owned", "slopes_1309_ascended", "slopes_1309_ascent_method", "riddle_06_refuted", "viz_collected", "raven_cipher_known", "fallen_dragon_known", "sapphire_bond_known", "viz_sold", "bolzak_commissions_owned", "acid_resistance_armed", "thunder_bomb_armed", "viz_alloy_edge_armed", "banquet_attended", "graptar_warhammer_owned", "sword_of_law_blessing", "gamli_ingot_recovered", "ruchill_0616_crossed", "ruchill_0616_cross_method", "fire_ward_armed", "silver_edge_armed", "giant_bane_armed", "bog_waders_armed", "smuggler_tide_chart_owned", "maracan_dispatches_audited", "mountain_1309_stone_linked", "all_races_weretigers_witnessed"]: kept[k] = r.get(k)
+	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables", "succession_outcome", "grain_pledge", "npc_status", "signet_status", "omens_read", "viz_total", "viz_by_form", "viz_club_member", "viz_club_invited", "pillars_infused", "pillar_tier_title", "fire_resistance_armed", "anchor_bolts_armed", "dragon_scale_ward_owned", "naomi_tide_chart_owned", "slopes_1309_ascended", "slopes_1309_ascent_method", "riddle_06_refuted", "viz_collected", "raven_cipher_known", "fallen_dragon_known", "sapphire_bond_known", "viz_sold", "bolzak_commissions_owned", "acid_resistance_armed", "thunder_bomb_armed", "viz_alloy_edge_armed", "banquet_attended", "graptar_warhammer_owned", "sword_of_law_blessing", "gamli_ingot_recovered", "ruchill_0616_crossed", "ruchill_0616_cross_method", "fire_ward_armed", "silver_edge_armed", "giant_bane_armed", "bog_waders_armed", "smuggler_tide_chart_owned", "maracan_dispatches_audited", "mountain_1309_stone_linked", "all_races_weretigers_witnessed", "stardell_view", "viz_flask_armed", "antivenom_armed", "ash_ward_armed", "alkali_lime_armed", "holbein_painting_status", "rumor03_closed", "rumor04_refuted", "silvanus_temple_visited"]: kept[k] = r.get(k)
 	return JSON.parse_string(JSON.stringify(kept))
 
 func _home(r: Dictionary) -> void:
@@ -584,7 +613,7 @@ func turn(s: Dictionary, me: Dictionary, foes: Array) -> bool:
 		if hydra:
 			if may.call("alchemists_fire") and not "burning" in hydra[0].get("conditions", []) and p._once("arm af"): if await p._use(s, "alchemists_fire"): return true
 			if may.call("fire_bolt") and me.action_available and p._once("arm fire_bolt"): if await p._use(s, "fire_bolt"): return true
-		elif foes.any(func(f: Dictionary) -> bool: return f.kind in ["water_elemental", "red_dragon"]) and may.call("ray_of_frost") and me.action_available and p._once("arm frost"): if await p._use(s, "ray_of_frost"): return true
+		elif foes.any(func(f: Dictionary) -> bool: return f.kind in ["water_elemental", "red_dragon", "fire_elemental", "salamander"]) and may.call("ray_of_frost") and me.action_available and p._once("arm frost"): if await p._use(s, "ray_of_frost"): return true
 		elif may.call("sorcerous_burst") and me.action_available and p._once("arm burst"): if await p._use(s, "sorcerous_burst"): return true
 	return await super(s, me, foes)
 

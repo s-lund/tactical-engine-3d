@@ -541,6 +541,14 @@
   "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
+ "content/text/blackmarsh_greywoods_shire_slice1.yaml": [
+  "open adventure/loader.py",
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_greywoods_shire_slice2.yaml": [
+  "open adventure/loader.py",
+  "open adventure/text_assets.py"
+ ],
  "content/text/blackmarsh_legacy.yaml": [
   "open adventure/loader.py",
   "open adventure/text_assets.py"
@@ -713,6 +721,12 @@
   "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_dragon_mountain_slice2.yaml": [
+  "open adventure/loader.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_greywoods_shire_slice1.yaml": [
+  "open adventure/loader.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_greywoods_shire_slice2.yaml": [
   "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_legacy_slice1.yaml": [

@@ -250,6 +250,22 @@
     leaving for the castle and coming back, named manual save/resume across restart, and mid-fight
     live combat autosave break/resume, with mouse and with keyboard alone; compared with the
     browser's own components (`42` players + `16` recorded live runs, `0` differences).
+  - [x] Step 7, part K: the region Greywoods & Halfling Shire (Greywoods, Stardell Falls & the
+    Halfling Shire, L5–9) with both parts, all 6 locations, 3 newly registered and imported
+    bespoke 4-pose 8-direction combatant sprite suites (`fire_elemental` 2×2 Large and
+    `salamander` 2×2 Large via new `"flame"` cutout mode, `giant_constrictor_snake` 3×3 Huge
+    reused at `1×1` Medium scale for vipers and swarms), 8 scenes/map and 9 portraits, dynamic
+    behind-the-falls Rock-Carved Temple of Silvanus view toggle at `0804` (`40-ft` → `12-m`),
+    Mayor Holbein's cross-hex Stardell Falls painting commission (`0409 → 0804 → 0409`), Rumor
+    03 TRUE / Rumor 04 FALSE, `+5` Shared Viz, all 10 wrapping picture pills, all 5 encounters
+    won live (`0610` Sack Market Extortion, `0409` Strangeholms Oozes, `0608` Ashdown Creek,
+    `0605` Planar Fire Breach won by both mouse & keyboard; `0302` Rednut Snake Dens won live by
+    keyboard and fought/withdrawn by mouse where Bloodied swarms trigger server `game_monsters.py:480`
+    `attack_die` crash, also settling via `convoy`), noncombat XP-parity routes across all 6 sites,
+    Slice 1 Warrant & Slice 2 Chronicle endings, leaving for the castle and coming back, named
+    manual save/resume across restart, and mid-fight live combat autosave break/resume, with mouse
+    and with keyboard alone; compared with the browser's own components (`46` players + `13`
+    recorded live runs, `0` differences).
   - [x] Step 8: hero equipment in 3D (`498d61e` — all 277 legal hand combinations across 18 holds,
     4 armors, 12 unarmored class outfits × 3 bodies, live set switching, lit torches, dropped weapon
     ground props, Wild Shape & portrait-species fallback; `equipment.tscn` + live Vulkan `live_gear.tscn`).

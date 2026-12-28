@@ -209,11 +209,25 @@ def way_of(kind, sheet):
     if not f: return kind, "light"
     a = np.asarray(S.cut(f[7], *WAYS["dark"])).astype(float); return kind, "dark" if np.median(a[..., :3].max(-1)[a[..., 3] > 127]) < 52 else "light"
 
+def cut_flame(path, most=13, thin=2.2, closed=14.0, glow=48):
+    """Cuts fiery/glowing figures whose black ground carries a faint dark-orange bloom."""
+    from scipy import ndimage as nd
+    a = np.asarray(Image.open(path).convert("RGB")).astype(np.float32); top = a.max(-1); chroma = top - a.min(-1)
+    dark = ((top <= most) & (chroma <= 10)) | ((top <= glow) & (a[..., 2] <= 8) & (a[..., 1] <= 18) & (a[..., 0] >= a[..., 1]))
+    core = nd.distance_transform_edt(np.pad(dark, 1, constant_values=True))[1:-1, 1:-1] > thin
+    lab, n = nd.label(core); ids = np.arange(1, n + 1); edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    if n:
+        area = nd.sum(core, lab, ids); mean = nd.mean(top, lab, ids); big = a.shape[0] * a.shape[1] * .0003; edge |= {int(i) for i, s, m in zip(ids, area, mean) if s > big and m < closed}
+    solid = ~((nd.distance_transform_edt(~np.isin(lab, list(edge))) < thin + 1.5) & dark); lab, n = nd.label(solid)
+    if n > 1: s = nd.sum(solid, lab, np.arange(1, n + 1)); solid &= np.isin(lab, 1 + np.flatnonzero(s > max(60, s.max() * .0012)))
+    al = np.clip(nd.gaussian_filter(solid.astype(np.float32), .8) * 1.6 - .3, 0, 1); ys, xs = np.where(al > .3); box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    return Image.fromarray(np.dstack([a, al * 255]).round().astype(np.uint8), "RGBA").crop(box)
+
 def cut_view(a):
     """One drawing without its black ground, or the small one of the game where there is no full one."""
     import sprites as S
     path, sheet, i, way = a
-    if path: return S.cut(path, *WAYS[way])
+    if path: return cut_flame(path) if way == "flame" else S.cut(path, *WAYS[way])
     own = small(sheet)[i]; return own.crop(own.getchannel("A").point(lambda v: 255 * (v > 60)).getbbox())
 
 def drawing(kind, cut):

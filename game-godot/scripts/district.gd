@@ -344,7 +344,9 @@ func _deeds(groups: Array, free: bool) -> void:
 		for a: Dictionary in g[1]: v.add_child(Region.choice(blocks.Deeds, a, free, sends.bind(Region.intent(a)), wide, g[0]))
 
 func _region_place(r: Dictionary, alone: bool) -> void:
-	var lines: Array[Control] = [Ui.label(r.location_name, 30, Ui.ACCENT, Ui.display())]
+	var title := Ui.words(r.location_name, 0, 30, Ui.ACCENT)
+	title.add_theme_font_override("font", Ui.display())
+	var lines: Array[Control] = [title]
 	var qs := region.quests(r)
 	if qs:
 		var line := Ui.row(6, true)
