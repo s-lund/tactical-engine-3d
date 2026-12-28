@@ -1,0 +1,24 @@
+schema_version: 1
+id: blackmarsh_northeast_wilds_slice1
+package_version: 1
+campaign: blackmarsh
+entry_level: 7
+target_exit_level: 9
+title:
+  text_id: bmnw1.title
+text_catalog: blackmarsh_northeast_wilds_slice1
+entry: loc.bmnw.crimson_hills_2306
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.2306 (RTF L382-383; Crimson Hills L103-105; Rumor 18 L144; 2505 L394; 2207 L380)
+  - blackmarsh.hex.2203 (RTF L378-379)
+strict_locks:
+  refutes_rumor_18_false: true
+  bridges_vasan_2505_and_raven_2207: true
+  preserves_1213_external_dependency: true
+  zero_srd_downscaling: true
+sites:
+  - id: site.bmnw.crimson_hills_2306
+    name: {text_id: bmnw1.site.crimson_hills}
+  - id: site.bmnw.pixie_village_2203
+    name: {text_id: bmnw1.site.pixie_village}

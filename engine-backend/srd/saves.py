@@ -145,12 +145,14 @@ def estimated_save_fail_chance(
     from srd.creatures_western_wilds import WESTERN_WILDS_BY_ID, has_hobgoblin_aura_of_authority
     from srd.creatures_southern_frontier import SOUTHERN_FRONTIER_BY_ID
     from srd.creatures_greywoods_shire import GREYWOODS_SHIRE_BY_ID
+    from srd.creatures_northeast_wilds import NORTHEAST_WILDS_BY_ID
     block = block_for(target) if target is not None else None
     dm_block = DRAGON_MOUNTAIN_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     ww_block = WESTERN_WILDS_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     sf_block = SOUTHERN_FRONTIER_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     gw_block = GREYWOODS_SHIRE_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
-    save_block = block or dm_block or ww_block or sf_block or gw_block
+    nw_block = NORTHEAST_WILDS_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
+    save_block = block or dm_block or ww_block or sf_block or gw_block or nw_block
     if save_block is not None and ability in save_block.saves:
         modifier = save_block.saves[ability]
     elif target is not None:
@@ -159,7 +161,8 @@ def estimated_save_fail_chance(
         if ability in CLASS_SAVE_PROFICIENCIES.get(kit, ()):
             modifier += target.proficiency_bonus
     if ((dm_block is not None and getattr(dm_block, "magic_resistance", False))
-            or (ww_block is not None and getattr(ww_block, "magic_resistance", False))) and source is not None:
+            or (ww_block is not None and getattr(ww_block, "magic_resistance", False))
+            or (nw_block is not None and getattr(nw_block, "magic_resistance", False))) and source is not None:
         advantage = True
     if target is not None and units and has_hobgoblin_aura_of_authority(target, units):
         advantage = True
@@ -268,13 +271,16 @@ def resolve_save(
     from srd.creatures_western_wilds import WESTERN_WILDS_BY_ID, has_hobgoblin_aura_of_authority
     from srd.creatures_southern_frontier import SOUTHERN_FRONTIER_BY_ID
     from srd.creatures_greywoods_shire import GREYWOODS_SHIRE_BY_ID
+    from srd.creatures_northeast_wilds import NORTHEAST_WILDS_BY_ID
     block = block_for(target) if target is not None else None
     dm_block = DRAGON_MOUNTAIN_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     ww_block = WESTERN_WILDS_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     sf_block = SOUTHERN_FRONTIER_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     gw_block = GREYWOODS_SHIRE_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
+    nw_block = NORTHEAST_WILDS_BY_ID.get(target.stat_block) if (target is not None and target.stat_block) else None
     if ((dm_block is not None and getattr(dm_block, "magic_resistance", False))
-            or (ww_block is not None and getattr(ww_block, "magic_resistance", False))) and source is not None:
+            or (ww_block is not None and getattr(ww_block, "magic_resistance", False))
+            or (nw_block is not None and getattr(nw_block, "magic_resistance", False))) and source is not None:
         advantage = True
     if target is not None and units and has_hobgoblin_aura_of_authority(target, units):
         advantage = True
@@ -293,7 +299,7 @@ def resolve_save(
         from srd.c5_species import halfling_luck_reroll
         face, _ = halfling_luck_reroll(target, face, dice)
     modifier = ability_modifier(score)
-    save_block = block or dm_block or ww_block or sf_block or gw_block
+    save_block = block or dm_block or ww_block or sf_block or gw_block or nw_block
     if save_block is not None and ability in save_block.saves:
         # Exact SRD 5.2 stat block: printed SAVE column.
         modifier = save_block.saves[ability]

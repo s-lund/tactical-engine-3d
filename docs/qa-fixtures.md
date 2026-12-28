@@ -109,6 +109,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=cunning_action` | `place_cunning_action_demo` |
 | `?check=cunning_action_disengage` | `place_cunning_action_demo` |
 | `?check=cure_wounds` | `place_cure_wounds_demo` |
+| `?check=cursed_ghost` | `place_cursed_ghost_demo` |
 | `?check=dancing_lights` | `place_vicious_mockery_demo` |
 | `?check=darkheart_wraith` | `place_darkheart_wraith_demo` |
 | `?check=detect_magic` | `place_innate_sorcery_demo` |
@@ -136,6 +137,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=fire_elemental` | `place_fire_elemental_demo` |
 | `?check=gargoyle` | `place_gargoyle_demo` |
 | `?check=ghoul` | `place_ghoul_demo` |
+| `?check=giant_ant` | `place_giant_ant_demo` |
 | `?check=giant_boar` | `place_giant_boar_demo` |
 | `?check=giant_constrictor_snake` | `place_giant_constrictor_snake_demo` |
 | `?check=giant_crab` | `place_giant_crab_demo` |
@@ -190,6 +192,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=ochre_jelly` | `place_ochre_jelly_demo` |
 | `?check=orc_warrior` | `place_orc_warrior_demo` |
 | `?check=otherworldly_steed` | `place_otherworldly_steed_demo` |
+| `?check=pixie_sprite` | `place_pixie_sprite_demo` |
 | `?check=potion_healing` | `place_potion_healing_demo` |
 | `?check=prestidigitation` | `place_innate_sorcery_demo` |
 | `?check=produce_flame` | `place_produce_flame_demo` |
@@ -222,8 +225,10 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=spell_scroll` | `place_c5_expanded_demo` |
 | `?check=spirit_guardians` | `place_c5_demo` |
 | `?check=stinking_cloud` | `place_c5_demo` |
+| `?check=stone_golem` | `place_stone_golem_demo` |
 | `?check=thaumaturgy` | `place_thaumaturgy_demo` |
 | `?check=thunderwave` | `place_mage_armor_demo` |
+| `?check=treant` | `place_treant_demo` |
 | `?check=troll` | `place_troll_demo` |
 | `?check=turn_undead` | `place_turn_undead_demo` |
 | `?check=unseen_servant` | `place_wave_d2_demo` |

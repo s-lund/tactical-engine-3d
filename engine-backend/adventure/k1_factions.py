@@ -1242,11 +1242,67 @@ BLACKMARSH_GREYWOODS_SHIRE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     )
 }
 
+BLACKMARSH_NORTHEAST_WILDS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
+    k.id: k
+    for k in (
+        KnowledgeDeclaration(
+            id="rumor.bm.18",
+            source_anchor="Blackmarsh Rumor 18 (RTF L144, F); Crimson Hills (L103–105); 2306 (L382–383)",
+            canonical_truth="false",
+            summary="False rumor claiming so many orcs died in the Crimson Hills that the hills are haunted by their spectres.",
+            related_factions=("faction.bm.vasans", "faction.bm.rangers", "faction.bm.ostrobards"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmnw.2306_ravine_battle",
+            source_anchor="2306 Berserkers Surrounded by Orcs (RTF L382–383); 2505 (L394); 2207 (L380)",
+            canonical_truth="true",
+            summary="Fifteen berserkers from Castle Taldane were pinned on a Crimson Hills ridge between two ravines by thirty Bloodcrusher orcs; the echoing cries were living war-horns, not orc spectres.",
+            related_factions=("faction.bm.vasans", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmnw.2203_pixie_canopy",
+            source_anchor="2203 Pixie Village (RTF L378–379)",
+            canonical_truth="true",
+            summary="Eighty-five forest pixies inhabit miniature wooden platforms suspended among the northeastern forest trees and gleefully torment intruders while remembering a century of local canopy lore.",
+            related_factions=("faction.bm.greywood_court", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmnw.2201_raven_reoccupation_fate",
+            source_anchor="2201 Cursed Black-Stone Castle (RTF L376–377); 1807 (L351–354)",
+            canonical_truth="true",
+            summary="Every band that tried to reoccupy the ruined black-stone castle—most recently the Brotherhood of the Raven a century ago—perished in twisted skeletal agony after the Full Moon.",
+            related_factions=("faction.bm.raven", "faction.bm.rangers", "faction.bm.viz_club"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmnw.2201_black_stone_provenance",
+            source_anchor="2201 Cursed Black-Stone Castle (RTF L376–377); 1309 (L312); 1709 (L349)",
+            canonical_truth="true",
+            summary="The black-stone castle's ashlar masonry shares the same star-fallen mineral grain as The Mountain That Fell and the Tave Marshes monolith, resonating acutely under the Full Moon.",
+            related_factions=("faction.bm.viz_club", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmnw.2401_ant_warrens_viz",
+            source_anchor="2401 Giant Ant Warrens (RTF L384–385); Viz (L43–47)",
+            canonical_truth="true",
+            summary="Three hundred giant ants burrow along a half-mile northeastern river valley; exactly one in twenty of their pearlescent eggs holds pure physical Viz.",
+            related_factions=("faction.bm.viz_club", "faction.bm.rangers"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmnw.2401_cube_star_fallen_origin",
+            source_anchor="2401 Buried 10'×10'×10' Cube (RTF L384–385); 1309 (L312); SOURCE_REVIEW.md L78",
+            canonical_truth="true",
+            summary="The giant ant Queen's Chamber encloses a buried 10'×10'×10' black cubical artifact with a flush door linked to star-fallen Viz craft; its deeper pre-Shattering function remains an open mystery.",
+            related_factions=("faction.bm.viz_club", "faction.bm.rangers"),
+        ),
+    )
+}
+
 BLACKMARSH_ALL_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     **BLACKMARSH_CORE_KNOWLEDGE,
     **BLACKMARSH_WESTERN_WILDS_KNOWLEDGE,
     **BLACKMARSH_SOUTHERN_FRONTIER_KNOWLEDGE,
     **BLACKMARSH_GREYWOODS_SHIRE_KNOWLEDGE,
+    **BLACKMARSH_NORTHEAST_WILDS_KNOWLEDGE,
 }
 
 VASAN_WITNESS_REPORTS: dict[str, WitnessReportSpec] = {

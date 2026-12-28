@@ -1,0 +1,25 @@
+schema_version: 1
+id: blackmarsh_northeast_wilds_slice2
+package_version: 1
+campaign: blackmarsh
+entry_level: 9
+target_exit_level: 11
+title:
+  text_id: bmnw2.title
+text_catalog: blackmarsh_northeast_wilds_slice2
+entry: loc.bmnw.black_stone_castle_2201
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.2201 (RTF L376-377; 1807 L351-354; 1309 L312; 1709 L349)
+  - blackmarsh.hex.2401 (RTF L384-385; Viz L43-47; SOURCE_REVIEW.md L78)
+strict_locks:
+  reuses_lunar_calendar_2201: true
+  exact_1_in_20_ant_egg_viz: true
+  shares_5way_viz_ledger: true
+  links_1309_1709_star_fallen_stone: true
+  zero_srd_downscaling: true
+sites:
+  - id: site.bmnw.black_stone_castle_2201
+    name: {text_id: bmnw2.site.black_stone_castle}
+  - id: site.bmnw.ant_warrens_2401
+    name: {text_id: bmnw2.site.ant_warrens}

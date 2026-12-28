@@ -494,6 +494,13 @@ def block_for_any(unit: Any) -> StatBlock | None:
     greywoods_shire = GREYWOODS_SHIRE_BY_ID.get(key)
     if greywoods_shire is not None:
         return greywoods_shire
+    from srd.creatures_northeast_wilds import NORTHEAST_WILDS_BY_ID, ORC_RAVINE_WARCHIEF
+
+    if key == "orc_ravine_warchief":
+        return ORC_RAVINE_WARCHIEF
+    northeast_wilds = NORTHEAST_WILDS_BY_ID.get(key)
+    if northeast_wilds is not None:
+        return northeast_wilds
     from srd.monsters_v6 import block_for as v6_block_for
 
     return v6_block_for(unit)

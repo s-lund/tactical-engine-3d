@@ -214,6 +214,26 @@ _BUFF_ROWS: dict[str, tuple[str, str, str]] = {
         "Holbein Quicklime Ooze-Kit: +1 weapon attack vs oozes and shields gear from acid corrosion",
         "shield_of_faith",
     ),
+    "nw_moon_salts": (
+        "moon_ward_salts",
+        "Consecrated Moon-Ward Salts: Necrotic Resistance and Advantage vs Undead Horrific Visage",
+        "protection_from_evil_and_good",
+    ),
+    "nw_pixie_bells": (
+        "pixie_honey_bells",
+        "Silvered Bells & Honey-Cakes: +1 AC and Advantage vs Fey Charmed effects",
+        "calm_emotions",
+    ),
+    "nw_ant_balm": (
+        "formic_ant_balm",
+        "Formic-Proof Chalk & Lye Balm: Acid Resistance and +1 to weapon attack and damage rolls",
+        "protection_from_energy",
+    ),
+    "nw_cold_iron_pitch": (
+        "pitch_flame_brand",
+        "Pitch-Soaked Torch Bundle: +1d6 bonus Fire damage on weapon hits (exploits Treant Fire Vulnerability)",
+        "flame_blade",
+    ),
     "underwater": (
         "water_breathing",
         "Underwater (SRD 5.2 p. 16): Fire Resistance; non-Piercing melee without Swim Speed and ranged weapons have Disadvantage",

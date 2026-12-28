@@ -1,0 +1,152 @@
+schema_version: 1
+id: blackmarsh_northeast_wilds_slice2
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes the Cursed Black-Stone Castle across daylight and Full Moon phases, the half-mile Giant Ant Warrens, and the subterranean Queen's Chamber around the buried ten-foot cube in austere, tactile present tense.
+  voice:
+    register: Atmospheric, stark high-tier frontier fantasy.
+    cadence: Concrete stone, moonlight, and chitin imagery paired with clear mechanical stakes.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmnw.raven_shade
+  role: character
+  characterization: Hollow spectral echo of the Brotherhood of the Raven castellan who tried to reoccupy the black-stone castle a century ago and perished after the Full Moon.
+  voice:
+    register: Frost-edged, sorrowful elven shade.
+    cadence: Fragmented martial orders turning bitter against the relentless lunar curse.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmnw2.title
+  kind: label
+  text: Far Northeast Wilds — Cursed Black-Stone Castle & Giant Ant Warrens
+  context: Slice 2 chapter title for Northeast Wilds and Crimson Hills.
+  source: docs/adventures/blackmarsh/northeast_wilds/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "dfadeea7f595b54041a298e086486bf841854a75fcb5afd38ca139e99b7c80a9"
+- id: bmnw2.site.black_stone_castle
+  kind: label
+  text: Cursed Black-Stone Castle
+  context: Site title for the ruined black-stone castle.
+  source: Blackmarsh 2201 (RTF L376-377).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "cf4476685f13a1a215fd39db9b7077c41baf6ec6f3a06909d41f6b0bd4726cb6"
+- id: bmnw2.site.ant_warrens
+  kind: label
+  text: Giant Ant Warrens & the Buried Cube
+  context: Site title for the river-valley giant ant warrens and buried ten-foot cube.
+  source: Blackmarsh 2401 (RTF L384-385).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "28d2eb7c32ad59243d4384b1a5457eea52fbc23307bc5bcd4451457abff6eae9"
+- id: bmnw2.loc.black_stone_daylight
+  kind: narration
+  speaker: narrator
+  text: Shattered battlements of smooth, matte-black stone rise from frost-bitten grass at the northeastern rim of Blackmarsh. Across the silent courtyard lie twisted skeletal remains in corroded armor beside century-rotted banners of the Brotherhood of the Raven—mute proof that every band that dared reoccupy these walls met the same horrific end after the Full Moon.
+  context: Daylight or non-Full-Moon arrival description at the Cursed Black-Stone Castle.
+  source: Blackmarsh 2201 (RTF L376-377); 1807 (L351-354).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "6c16c5cd2618760cb73ea5f5dbffed34ca35b317d1f5508a3f74706d6730a466"
+- id: bmnw2.loc.black_stone_fullmoon
+  kind: narration
+  speaker: narrator
+  text: Silver Full-Moon radiance floods the black-stone curtain wall and turns the frost-rimed courtyard into a crucible of pale-violet fire. Twisted bones rattle across the flagstones as translucent elven and human shades tear free of the masonry, re-enacting the horrific lunar slaughter that claimed the Brotherhood of the Raven a century ago.
+  context: Live Full-Moon scene description at the Cursed Black-Stone Castle.
+  source: Blackmarsh 2201 (RTF L376-377); lunar_calendar.py.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "3466288241742e1b5f5ed0a471b21390edf018de20687b3bf589112986f0b9c7"
+- id: bmnw2.loc.ant_warrens_exterior
+  kind: narration
+  speaker: narrator
+  text: For half a mile along the eastern river valley, terraced mounds of churned red clay and crushed limestone pockmark the valley slope. Streams of glossy crimson-black giant ants three hundred strong march between gaping tunnel mouths, hauling timber chips and glistening pale eggs deep beneath the riverbank while sharp formic mist hangs in the reeds.
+  context: Exterior arrival description at the Giant Ant Warrens.
+  source: Blackmarsh 2401 (RTF L384-385).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "4a69f6494761647ea45d4c2ea842b285ff3702d4b8e95789dae16d23ca1e02a5"
+- id: bmnw2.loc.buried_cube_chamber
+  kind: narration
+  speaker: narrator
+  text: Beneath the river terrace opens a vaulted earthen Queen's Chamber built tightly around a seamless black metallic cube ten feet wide, ten feet deep, and ten feet tall. One flush rectangular door sits untouched in the cube's face—unopened by the giant ants—while soft blue-white Viz light glimmers inside one egg out of every twenty stacked along its base.
+  context: Interior Queen's Chamber description at the Giant Ant Warrens showing the buried 10x10x10 cube and Viz eggs.
+  source: Blackmarsh 2401 (RTF L384-385); 1309 (L312-313); 1709 (L349-350); SOURCE_REVIEW.md L78.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "00f5335bb3cd31d8ff0bef7c99a99ed7b2f80934de96c2cb6c0ebe5cbf922f48"
+- id: bmnw2.raven_shade.lament
+  kind: dialogue
+  speaker: actor.bmnw.raven_shade
+  delivery:
+    intention: warn
+    emotion: haunted
+    direction: Drifting above a shattered black-stone hearth beneath the rising Full Moon.
+  text: A hundred years ago we marched from the Ravines to claim these black walls for the Brotherhood of the Raven, mocking the earlier bones we swept from the keep. When the Full Moon crested the parapet, the stone itself drank our wards and twisted every spine in the garrison. Break this lunar binding with consecrated salt or steel before dawn, or leave these walls empty forever.
+  context: Spectral testimony from the century-dead Raven castellan at the Cursed Black-Stone Castle.
+  source: Blackmarsh 2201 (RTF L376-377); 1807 (L351-354).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "4429996ae958f8f47e7efde64f6badd036dff9534e6e208b4fb810151697a030"
+- id: bmnw2.black_stone.masonry_note
+  kind: narration
+  speaker: narrator
+  text: Close assay of the matte-black ashlar blocks reveals the same dense, star-fallen mineral grain found along the steep slopes of The Mountain That Fell and the swamp monolith of the Tave Marshes. Whoever first raised this fortress quarried debris ejected from the ancient impact, unknowingly building a lunar resonator over an older grave.
+  context: Cross-arc black-stone mineral discovery linking 2201 with 1309 and 1709.
+  source: Blackmarsh 2201 (RTF L376-377); 1309 (L312-313); 1709 (L349-350).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "24caa7b62ecef9e2f8b9657d1377e297047bf7676108053a70d2158d662c5c6e"
+- id: bmnw2.ant_eggs.viz_harvest
+  kind: narration
+  speaker: narrator
+  text: "Sorting a full clutch of sixty pearlescent ant eggs beside the Queen's Chamber confirms the exact frontier ratio: fifty-seven hold ordinary larvae, while precisely three glow with pure physical Viz—one in every twenty—ready to fuel slotless spellcasting or crafting across Blackmarsh."
+  context: Confirmation of the exact 1-in-20 ant-egg Viz yield at the Giant Ant Warrens.
+  source: Blackmarsh 2401 (RTF L384-385); Viz (L43-47).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "a1ce0334aaa3ba9c76d51bb624b57bab6f188107f5a9993c8593bbcf01c945f9"
+- id: bmnw2.cube.sealed_assay
+  kind: narration
+  speaker: narrator
+  text: Rather than forcing the untouched threshold latch, you trace fine charcoal rubbings across the ten-foot cube's flush door and siphon two charges of pure star-fallen Viz from its outer resonance groove. Its deeper purpose from before the fall of the fiery mountain remains an intact mystery for the Viz Club and the scholars of Blackmarsh.
+  context: Noncombat resolution of the buried 10x10x10 cube leaving its door sealed.
+  source: Blackmarsh 2401 (RTF L384-385); SOURCE_REVIEW.md L78.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "a5f76564968bb9bae79b7611a78c495463715d27a7bcc934333758f223587493"
+- id: bmnw2.cube.sentinel_victory
+  kind: narration
+  speaker: narrator
+  text: As the star-fallen black-stone sentinel shatters across the Queen's Chamber floor, the recessed door of the ten-foot cube eases open just wide enough to reveal an inner prism niche cradling two radiant Viz crystals before an older inner bulkhead clicks shut. Whatever star-born engine still sleeps behind that second seal stays beyond mortal tampering.
+  context: Combat victory resolution after unlatching the buried cube door and defeating its Stone Golem sentinel.
+  source: Blackmarsh 2401 (RTF L384-385); SOURCE_REVIEW.md L78.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "1d656883b3457beb23bdf9a8c7b0e2cf0046fa3bea1ebafadaae25a149c45993"
+- id: bmnw2.ending.chronicle
+  kind: ending
+  speaker: narrator
+  text: From the relieved Crimson Hills spur—where the orc-spectre rumor died beside living Bloodcrusher steel—through the laughing wooden platforms of the Pixie Village, the silenced Full-Moon curse of the Black-Stone Castle, and the Viz-lit ant warrens around the buried star-fallen cube, the far northeast corner of Blackmarsh is charted and answered at last. Skald-Captain Halvdan raises a horn of mead to your expedition, sending word back to Castle Blackmarsh, Castle Taldane, and the Rangers that the northeastern wilds hold no unseen shadow.
+  context: Final Northeast Wilds and Crimson Hills chronicle completion text.
+  source: Blackmarsh 2306, 2203, 2201, 2401 (RTF L376-385); Rumor 18 (L144).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "1dde5c16e984c7caf24c9616991d0327cd4a1e9dfc5f46ca243d57ced6e84d2f"

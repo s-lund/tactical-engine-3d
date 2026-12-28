@@ -47,6 +47,7 @@ from adventure.k1_factions import (
     BLACKMARSH_FACTIONS,
     BLACKMARSH_GREYWOODS_SHIRE_FACTIONS,
     BLACKMARSH_GREYWOODS_SHIRE_KNOWLEDGE,
+    BLACKMARSH_NORTHEAST_WILDS_KNOWLEDGE,
     BLACKMARSH_OSTROBARD_KNOWLEDGE,
     BLACKMARSH_SOUTHERN_FRONTIER_KNOWLEDGE,
     BLACKMARSH_WESTERN_WILDS_FACTIONS,
@@ -64,6 +65,8 @@ from adventure.k3_travel import (
     BLACKMARSH_DRAGON_MOUNTAIN_CLOCKS,
     BLACKMARSH_GREYWOODS_SHIRE_CLOCKS,
     BLACKMARSH_GREYWOODS_SHIRE_LARGE_FORCES,
+    BLACKMARSH_NORTHEAST_WILDS_CLOCKS,
+    BLACKMARSH_NORTHEAST_WILDS_LARGE_FORCES,
     BLACKMARSH_OSTROBARD_CLOCKS,
     BLACKMARSH_RAVEN_CLOCKS,
     BLACKMARSH_SMOKING_BAY_CLOCKS,
@@ -149,6 +152,12 @@ from campaign_arcs_greywoods_shire import (
     GREYWOODS_SHIRE_SCENES,
     build_greywoods_shire_adapter,
 )
+from campaign_arcs_northeast_wilds import (
+    NORTHEAST_WILDS_MAP_URL,
+    NORTHEAST_WILDS_PORTRAITS,
+    NORTHEAST_WILDS_SCENES,
+    build_northeast_wilds_adapter,
+)
 from campaign_arcs_vasan import (
     VASAN_MAP_URL,
     VASAN_PORTRAITS,
@@ -207,7 +216,7 @@ CASTLE_HUB_LOCATIONS: frozenset[str] = frozenset({
 
 
 class StoredArcRecord(_Strict):
-    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire"] = "none"
+    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire", "northeast_wilds"] = "none"
     borders_slice: Literal["slice1", "slice2"] | None = None
     borders_json: str | None = None
     borders_messages: list[str] = Field(default_factory=list)
@@ -238,6 +247,9 @@ class StoredArcRecord(_Strict):
     greywoods_shire_slice: Literal["slice1", "slice2"] | None = None
     greywoods_shire_json: str | None = None
     greywoods_shire_messages: list[str] = Field(default_factory=list)
+    northeast_wilds_slice: Literal["slice1", "slice2"] | None = None
+    northeast_wilds_json: str | None = None
+    northeast_wilds_messages: list[str] = Field(default_factory=list)
 
 
 class ArcPlaybackConflict(CampaignConflict):
@@ -522,7 +534,7 @@ def _read_stored_arc_for_projection(session) -> StoredArcRecord:
 
 class ArcOptionView(_Strict):
     id: str
-    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire"]
+    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire", "northeast_wilds"]
     slice: Literal["slice1", "slice2"]
     title: str
     subtitle: str
@@ -544,7 +556,7 @@ class ArcActionButton(_Strict):
     id: str
     label: str
     detail: str | None = None
-    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire"]
+    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire", "northeast_wilds"]
     method: str
     params: dict[str, Any] = Field(default_factory=dict)
     enabled: bool = True
@@ -996,8 +1008,53 @@ class GreywoodsShireArcView(_Strict):
     can_advance_slice2: bool = False
 
 
+class NortheastWildsArcView(_Strict):
+    """Northeast Wilds & Crimson Hills (L7–11) workspace (campaign_arcs_northeast_wilds.py)."""
+
+    slice: Literal["slice1", "slice2"]
+    title: str
+    location_id: str
+    location_name: str
+    hex_code: str
+    warren_view: Literal["river_valley", "queens_chamber"]
+    description: str
+    scene_url: str
+    map_url: str
+    portraits: list[ArcPortraitView]
+    party_xp: int
+    party_gp: int
+    elapsed_rounds: int
+    rations_days: int
+    campaign_day: int
+    lunar_phase: str
+    lunar_illumination_pct: int
+    is_full_moon: bool
+    days_until_full_moon: int
+    viz_total: int
+    ant_eggs_sorted: int
+    ant_egg_viz_yielded: int
+    rumor18_refuted: bool
+    pixie_pollen_musk_owned: bool
+    castle_raven_log_recovered: bool
+    castle_stone_linked: bool
+    supply_stock: dict[str, int]
+    moon_salts_armed: bool
+    pixie_bells_armed: bool
+    ant_balm_armed: bool
+    cold_iron_pitch_armed: bool
+    site_status: dict[str, str]
+    factions: list[ArcFactionRow]
+    knowledge: list[ArcKnowledgeRow]
+    clocks: list[ArcClockRow]
+    travel_legs: list[ArcActionButton]
+    actions: list[ArcActionButton]
+    messages: list[str]
+    ending_text: str | None = None
+    can_advance_slice2: bool = False
+
+
 class ArcCombatBanner(_Strict):
-    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire"]
+    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire", "northeast_wilds"]
     encounter_id: str
     title: str
     can_retreat_bluff: bool = False
@@ -1007,7 +1064,7 @@ class ArcCombatBanner(_Strict):
 
 
 class RegionalArcsView(_Strict):
-    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire"] = "none"
+    active_arc: Literal["none", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire", "northeast_wilds"] = "none"
     party_min_level: int
     party_max_level: int
     at_castle_hub: bool
@@ -1024,12 +1081,13 @@ class RegionalArcsView(_Strict):
     western_wilds: WesternWildsArcView | None = None
     southern_frontier: SouthernFrontierArcView | None = None
     greywoods_shire: GreywoodsShireArcView | None = None
+    northeast_wilds: NortheastWildsArcView | None = None
     active_combat: ArcCombatBanner | None = None
 
 
 @dataclass
 class ArcCombatContext:
-    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire"]
+    arc: Literal["borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire", "northeast_wilds"]
     encounter_id: str
     title: str
     game: GameSession
@@ -1080,6 +1138,7 @@ def _ensure_k1_k3_initialized(
     include_western_wilds: bool = False,
     include_southern_frontier: bool = False,
     include_greywoods_shire: bool = False,
+    include_northeast_wilds: bool = False,
 ) -> None:
     if not state.k1_factions.standings:
         state.k1_factions = initialize_faction_ledger(
@@ -1136,6 +1195,10 @@ def _ensure_k1_k3_initialized(
                     known_to_party=True,
                 )
         for kid in BLACKMARSH_GREYWOODS_SHIRE_KNOWLEDGE:
+            if kid not in state.k1_factions.knowledge:
+                state.k1_factions.knowledge[kid] = KnowledgeEntry(knowledge_id=kid, status="unheard")
+    if include_northeast_wilds or any(k in state.k1_factions.knowledge for k in BLACKMARSH_NORTHEAST_WILDS_KNOWLEDGE):
+        for kid in BLACKMARSH_NORTHEAST_WILDS_KNOWLEDGE:
             if kid not in state.k1_factions.knowledge:
                 state.k1_factions.knowledge[kid] = KnowledgeEntry(knowledge_id=kid, status="unheard")
     if not state.k3_travel.clocks:
@@ -1242,6 +1305,23 @@ def _ensure_k1_k3_initialized(
                     nominal_force_size=size,
                     clock_id=cid,
                 )
+    if include_northeast_wilds or any(c in state.k3_travel.clocks for c in BLACKMARSH_NORTHEAST_WILDS_CLOCKS):
+        for cid, cspec in BLACKMARSH_NORTHEAST_WILDS_CLOCKS.items():
+            if cid not in state.k3_travel.clocks:
+                state.k3_travel.clocks[cid] = AwayClockState(
+                    clock_id=cid,
+                    status="dormant",
+                    trigger_mode=cspec.trigger_mode,
+                    deadline_rounds=cspec.deadline_rounds,
+                    max_stages=len(cspec.stage_ids),
+                )
+        for fid, (size, cid) in BLACKMARSH_NORTHEAST_WILDS_LARGE_FORCES.items():
+            if fid not in state.k3_travel.large_forces:
+                state.k3_travel.large_forces[fid] = LargeForceState(
+                    force_id=fid,
+                    nominal_force_size=size,
+                    clock_id=cid,
+                )
 
 
 # ---------------------------------------------------------------------------
@@ -1259,6 +1339,7 @@ REGIONAL_ARC_REGISTRY.register(build_dragon_mountain_adapter())
 REGIONAL_ARC_REGISTRY.register(build_western_wilds_adapter())
 REGIONAL_ARC_REGISTRY.register(build_southern_frontier_adapter())
 REGIONAL_ARC_REGISTRY.register(build_greywoods_shire_adapter())
+REGIONAL_ARC_REGISTRY.register(build_northeast_wilds_adapter())
 
 
 def get_regional_arc_registry() -> RegionalArcRegistry:
@@ -1277,6 +1358,7 @@ _STORED_ARC_FIELDS: dict[ArcName, tuple[str | None, str, str, str | None]] = {
     "western_wilds": ("western_wilds_slice", "western_wilds_json", "western_wilds_messages", None),
     "southern_frontier": ("southern_frontier_slice", "southern_frontier_json", "southern_frontier_messages", None),
     "greywoods_shire": ("greywoods_shire_slice", "greywoods_shire_json", "greywoods_shire_messages", None),
+    "northeast_wilds": ("northeast_wilds_slice", "northeast_wilds_json", "northeast_wilds_messages", None),
 }
 
 
@@ -1309,6 +1391,7 @@ def _sync_shared_viz_between_arcs(
         "western_wilds": ("western_wilds_json", "viz_ledger"),
         "southern_frontier": ("southern_frontier_json", "viz_ledger"),
         "greywoods_shire": ("greywoods_shire_json", "viz_ledger"),
+        "northeast_wilds": ("northeast_wilds_json", "viz_ledger"),
     }
     if written_arc not in viz_specs:
         return
@@ -1696,6 +1779,32 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
                 if gw_prep.alkali_lime_active and "gw_alkali_lime" not in u.conditions:
                     u.conditions.append("gw_alkali_lime")
                     u.attack_bonus += 1
+    if setup.northeast_wilds_prep is not None:
+        nw_prep = setup.northeast_wilds_prep
+        for u in arena.units.values():
+            if u.controller == "player":
+                if nw_prep.moon_salts_active and "nw_moon_salts" not in u.conditions:
+                    u.conditions.append("nw_moon_salts")
+                    if "necrotic" not in u.damage_resistances:
+                        u.damage_resistances.append("necrotic")
+                        u.spell_modifiers = {
+                            **(u.spell_modifiers or {}),
+                            "northeast_temp_necrotic_res": {"active": True},
+                        }
+                if nw_prep.pixie_bells_active and "nw_pixie_bells" not in u.conditions:
+                    u.conditions.append("nw_pixie_bells")
+                    u.armor_class += 1
+                if nw_prep.ant_balm_active and "nw_ant_balm" not in u.conditions:
+                    u.conditions.append("nw_ant_balm")
+                    u.attack_bonus += 1
+                    if "acid" not in u.damage_resistances:
+                        u.damage_resistances.append("acid")
+                        u.spell_modifiers = {
+                            **(u.spell_modifiers or {}),
+                            "northeast_temp_acid_res": {"active": True},
+                        }
+                if nw_prep.cold_iron_pitch_active and "nw_cold_iron_pitch" not in u.conditions:
+                    u.conditions.append("nw_cold_iron_pitch")
     for log_kind, log_actor, log_text in setup.extra_logs:
         arena._push_log(log_kind, actor=log_actor, text=log_text)
     # Projection refreshes sight and discovery. Make that part of the launch, not of
@@ -1824,6 +1933,10 @@ def _spawn_enemy_unit(actor_id: str, name: str, ref_or_id: str, x: int, y: int) 
         from campaign_arcs_greywoods_shire import spawn_greywoods_shire_unit
 
         return spawn_greywoods_shire_unit(actor_id, name, ref_or_id.removeprefix("greywoods_shire:"), x, y)
+    if ref_or_id.startswith("northeast_wilds:"):
+        from campaign_arcs_northeast_wilds import spawn_northeast_wilds_unit
+
+        return spawn_northeast_wilds_unit(actor_id, name, ref_or_id.removeprefix("northeast_wilds:"), x, y)
     if ref_or_id in BORDERS_BY_ID:
         blk = BORDERS_BY_ID[ref_or_id]
         kind = BORDERS_STANDIN_KINDS[blk.srd_ref]
@@ -2008,6 +2121,8 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
         had_gw_antivenom = "gw_antivenom" in unit.conditions
         had_gw_ash_ward = "gw_ash_ward" in unit.conditions
         had_gw_alkali = "gw_alkali_lime" in unit.conditions
+        had_nw_bells = "nw_pixie_bells" in unit.conditions
+        had_nw_ant_balm = "nw_ant_balm" in unit.conditions
         unit.conditions = [
             c
             for c in unit.conditions
@@ -2035,6 +2150,10 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
                 "gw_antivenom",
                 "gw_ash_ward",
                 "gw_alkali_lime",
+                "nw_moon_salts",
+                "nw_pixie_bells",
+                "nw_ant_balm",
+                "nw_cold_iron_pitch",
             }
         ]
         if had_anchor_bolts:
@@ -2051,9 +2170,14 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
             unit.attack_bonus -= 1
         if had_gw_alkali:
             unit.attack_bonus -= 1
+        if had_nw_bells:
+            unit.armor_class -= 1
+        if had_nw_ant_balm:
+            unit.attack_bonus -= 1
         if isinstance(unit.spell_modifiers, dict):
             unit.spell_modifiers.pop("ostrobard_grapple", None)
             unit.spell_modifiers.pop("gw_constrict_grapple", None)
+            unit.spell_modifiers.pop("nw_mandible_grapple", None)
             if unit.spell_modifiers.pop("dragon_mountain_temp_fire_res", None):
                 unit.damage_resistances = [r for r in unit.damage_resistances if r != "fire"]
             if unit.spell_modifiers.pop("western_wilds_temp_acid_res", None):
@@ -2066,6 +2190,10 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
                 unit.damage_resistances = [r for r in unit.damage_resistances if r != "fire"]
             if unit.spell_modifiers.pop("greywoods_temp_poison_adv", None):
                 unit.save_advantages = [s for s in unit.save_advantages if s != "poisoned"]
+            if unit.spell_modifiers.pop("northeast_temp_necrotic_res", None):
+                unit.damage_resistances = [r for r in unit.damage_resistances if r != "necrotic"]
+            if unit.spell_modifiers.pop("northeast_temp_acid_res", None):
+                unit.damage_resistances = [r for r in unit.damage_resistances if r != "acid"]
         if not any(e.get("spell") == "aura_of_life" for e in unit.status_sources):
             unit.conditions = [c for c in unit.conditions if c != "aura_of_life"]
         stand_outside_combat(unit)
@@ -2363,7 +2491,7 @@ def retreat_active_arc_combat(session, *, expected_revision: int) -> None:
 def execute_regional_arc_intent(
     session,
     *,
-    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire"],
+    arc: Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire", "northeast_wilds"],
     method: str,
     params: dict[str, Any],
     expected_revision: int,
@@ -2398,11 +2526,17 @@ def execute_regional_arc_intent(
             or method in ("enter_greywoods_shire", "advance_greywoods_shire_slice2")
             or stored.greywoods_shire_json is not None
         )
+        needs_nw = (
+            arc == "northeast_wilds"
+            or method in ("enter_northeast_wilds", "advance_northeast_wilds_slice2")
+            or stored.northeast_wilds_json is not None
+        )
         _ensure_k1_k3_initialized(
             st,
             include_western_wilds=needs_ww,
             include_southern_frontier=needs_sf,
             include_greywoods_shire=needs_gw,
+            include_northeast_wilds=needs_nw,
         )
 
         # ---- Hub / arc switching ----
@@ -2634,5 +2768,6 @@ def project_regional_arcs(session, *, _state=None) -> RegionalArcsView:
         western_wilds=_adapter_view("western_wilds", WesternWildsArcView),
         southern_frontier=_adapter_view("southern_frontier", SouthernFrontierArcView),
         greywoods_shire=_adapter_view("greywoods_shire", GreywoodsShireArcView),
+        northeast_wilds=_adapter_view("northeast_wilds", NortheastWildsArcView),
         active_combat=combat_banner,
     )

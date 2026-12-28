@@ -21,6 +21,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "crystalline_skeleton": "/assets/sprites/enemies/crystalline_skeleton/crystalline_skeleton_spritesheet_2048x256.png?v=1",
   "cultist": "/assets/sprites/enemies/cultists/cultist/cultist_spritesheet_2048x256.png?v=p-20260908",
   "cultist_fanatic": "/assets/sprites/enemies/cultists/cultist_fanatic/cultist_fanatic_spritesheet_2048x256.png?v=p-20260908",
+  "cursed_ghost": "/assets/sprites/enemies/cursed_ghost/cursed_ghost_spritesheet_2048x256.png?v=2",
   "darkheart_wraith": "/assets/sprites/enemies/darkheart_wraith/darkheart_wraith_spritesheet_2048x256.png",
   "dead_scrub": "/assets/sprites/terrain/bushes/dead_scrub/dead_scrub_spritesheet_2048x256.png?v=2",
   "draconic_spirit": "/assets/sprites/summons/draconic_spirit/draconic_spirit_spritesheet_2048x256.png?v=1",
@@ -35,6 +36,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "fire_elemental": "/assets/sprites/enemies/fire_elemental/fire_elemental_spritesheet_2048x256.png?v=2",
   "gargoyle": "/assets/sprites/enemies/gargoyle/gargoyle_spritesheet_2048x256.png?v=1",
   "ghoul": "/assets/sprites/enemies/undead/ghoul/ghoul_spritesheet_2048x256.png?v=p-20260908",
+  "giant_ant": "/assets/sprites/enemies/giant_ant/giant_ant_spritesheet_2048x256.png?v=2",
   "giant_boar": "/assets/sprites/enemies/giant_boar/giant_boar_spritesheet_2048x256.png?v=1",
   "giant_constrictor_snake": "/assets/sprites/enemies/giant_constrictor_snake/giant_constrictor_snake_spritesheet_2048x256.png?v=2",
   "giant_crab": "/assets/sprites/enemies/giant_crab/giant_crab/giant_crab_spritesheet_2048x256.png?v=1",
@@ -74,6 +76,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "orc_warrior": "/assets/sprites/enemies/orc/orc_warrior/orc_warrior_spritesheet_2048x256.png?v=1",
   "otherworldly_steed": "/assets/sprites/summons/otherworldly_steed/otherworldly_steed_spritesheet_2048x256.png?v=1",
   "pine_tree": "/assets/sprites/terrain/trees/pine_tree/pine_tree_spritesheet_2048x256.png?v=2",
+  "pixie_sprite": "/assets/sprites/enemies/pixie_sprite/pixie_sprite_spritesheet_2048x256.png?v=2",
   "ranger": "/assets/sprites/characters/player/ranger/ranger_spritesheet_2048x256.png?v=2",
   "rat_swarm": "/assets/sprites/enemies/swarms/rat_swarm/rat_swarm_spritesheet_2048x256.png?v=2",
   "red_dragon": "/assets/sprites/enemies/red_dragon/red_dragon_spritesheet_2048x256.png?v=1",
@@ -91,7 +94,9 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "sorcerer": "/assets/sprites/characters/player/sorcerer/sorcerer_spritesheet_2048x256.png?v=2",
   "specter": "/assets/sprites/enemies/undead/specter/specter_spritesheet_2048x256.png?v=p-20260908",
   "spiritual_weapon": "/assets/sprites/abilities/persist/spiritual_weapon/spiritual_weapon_spritesheet_2048x256.png?v=1",
+  "stone_golem": "/assets/sprites/enemies/stone_golem/stone_golem_spritesheet_2048x256.png?v=2",
   "thorny_hedge": "/assets/sprites/terrain/bushes/thorny_hedge/thorny_hedge_spritesheet_2048x256.png?v=2",
+  "treant": "/assets/sprites/enemies/treant/treant_spritesheet_2048x256.png?v=2",
   "troll": "/assets/sprites/enemies/troll/troll/troll_spritesheet_2048x256.png",
   "unseen_servant": "/assets/sprites/abilities/persist/unseen_servant/unseen_servant_spritesheet_2048x256.png?v=1",
   "vasan_berserker": "/assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_spritesheet_2048x256.png?v=1",
@@ -209,6 +214,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "downed": "/assets/sprites/enemies/cultists/cultist_fanatic/cultist_fanatic_downed_spritesheet_2048x256.png?v=p-20260908",
     "hit": "/assets/sprites/enemies/cultists/cultist_fanatic/cultist_fanatic_hit_spritesheet_2048x256.png?v=p-20260908"
   },
+  "cursed_ghost": {
+    "attack": "/assets/sprites/enemies/cursed_ghost/cursed_ghost_attack_spritesheet_2048x256.png?v=2",
+    "defend": "/assets/sprites/enemies/cursed_ghost/cursed_ghost_defend_spritesheet_2048x256.png?v=2",
+    "hit": "/assets/sprites/enemies/cursed_ghost/cursed_ghost_hit_spritesheet_2048x256.png?v=2"
+  },
   "darkheart_wraith": {
     "attack": "/assets/sprites/enemies/darkheart_wraith/darkheart_wraith_attack_spritesheet_2048x256.png",
     "defend": "/assets/sprites/enemies/darkheart_wraith/darkheart_wraith_defend_spritesheet_2048x256.png",
@@ -273,6 +283,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "defend": "/assets/sprites/enemies/undead/ghoul/ghoul_defend_spritesheet_2048x256.png?v=p-20260908",
     "downed": "/assets/sprites/enemies/undead/ghoul/ghoul_downed_spritesheet_2048x256.png?v=p-20260908",
     "hit": "/assets/sprites/enemies/undead/ghoul/ghoul_hit_spritesheet_2048x256.png?v=p-20260908"
+  },
+  "giant_ant": {
+    "attack": "/assets/sprites/enemies/giant_ant/giant_ant_attack_spritesheet_2048x256.png?v=2",
+    "defend": "/assets/sprites/enemies/giant_ant/giant_ant_defend_spritesheet_2048x256.png?v=2",
+    "hit": "/assets/sprites/enemies/giant_ant/giant_ant_hit_spritesheet_2048x256.png?v=2"
   },
   "giant_boar": {
     "attack": "/assets/sprites/enemies/giant_boar/giant_boar_attack_spritesheet_2048x256.png?v=1",
@@ -422,6 +437,11 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "defend": "/assets/sprites/summons/otherworldly_steed/otherworldly_steed_defend_spritesheet_2048x256.png?v=1",
     "hit": "/assets/sprites/summons/otherworldly_steed/otherworldly_steed_hit_spritesheet_2048x256.png?v=1"
   },
+  "pixie_sprite": {
+    "attack": "/assets/sprites/enemies/pixie_sprite/pixie_sprite_attack_spritesheet_2048x256.png?v=2",
+    "defend": "/assets/sprites/enemies/pixie_sprite/pixie_sprite_defend_spritesheet_2048x256.png?v=2",
+    "hit": "/assets/sprites/enemies/pixie_sprite/pixie_sprite_hit_spritesheet_2048x256.png?v=2"
+  },
   "ranger": {
     "attack": "/assets/sprites/characters/player/ranger/ranger_attack_spritesheet_2048x256.png?v=2",
     "defend": "/assets/sprites/characters/player/ranger/ranger_defend_spritesheet_2048x256.png?v=2",
@@ -504,6 +524,16 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "defend": "/assets/sprites/enemies/undead/specter/specter_defend_spritesheet_2048x256.png?v=p-20260908",
     "downed": "/assets/sprites/enemies/undead/specter/specter_downed_spritesheet_2048x256.png?v=p-20260908",
     "hit": "/assets/sprites/enemies/undead/specter/specter_hit_spritesheet_2048x256.png?v=p-20260908"
+  },
+  "stone_golem": {
+    "attack": "/assets/sprites/enemies/stone_golem/stone_golem_attack_spritesheet_2048x256.png?v=2",
+    "defend": "/assets/sprites/enemies/stone_golem/stone_golem_defend_spritesheet_2048x256.png?v=2",
+    "hit": "/assets/sprites/enemies/stone_golem/stone_golem_hit_spritesheet_2048x256.png?v=2"
+  },
+  "treant": {
+    "attack": "/assets/sprites/enemies/treant/treant_attack_spritesheet_2048x256.png?v=2",
+    "defend": "/assets/sprites/enemies/treant/treant_defend_spritesheet_2048x256.png?v=2",
+    "hit": "/assets/sprites/enemies/treant/treant_hit_spritesheet_2048x256.png?v=2"
   },
   "troll": {
     "attack": "/assets/sprites/enemies/troll/troll/troll_attack_spritesheet_2048x256.png",
@@ -991,6 +1021,7 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "crystalline_skeleton": "/assets/sprites/portraits/crystalline_skeleton/crystalline_skeleton_portrait.png?v=1",
   "cultist": "/assets/sprites/portraits/cultist/cultist_portrait.png?v=p-20260908",
   "cultist_fanatic": "/assets/sprites/portraits/cultist_fanatic/cultist_fanatic_portrait.png?v=p-20260908",
+  "cursed_ghost": "/assets/sprites/portraits/cursed_ghost/cursed_ghost_portrait.png?v=2",
   "darkheart_wraith": "/assets/sprites/portraits/darkheart_wraith/darkheart_wraith_portrait.png",
   "draconic_spirit": "/assets/sprites/portraits/draconic_spirit/draconic_spirit_portrait.png?v=1",
   "dragon_turtle": "/assets/sprites/portraits/dragon_turtle/dragon_turtle_portrait.png?v=1",
@@ -1004,6 +1035,7 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "fire_elemental": "/assets/sprites/portraits/fire_elemental/fire_elemental_portrait.png?v=2",
   "gargoyle": "/assets/sprites/portraits/gargoyle/gargoyle_portrait.png?v=1",
   "ghoul": "/assets/sprites/portraits/ghoul/ghoul_portrait.png?v=p-20260908",
+  "giant_ant": "/assets/sprites/portraits/giant_ant/giant_ant_portrait.png?v=2",
   "giant_boar": "/assets/sprites/portraits/giant_boar/giant_boar_portrait.png?v=1",
   "giant_constrictor_snake": "/assets/sprites/portraits/giant_constrictor_snake/giant_constrictor_snake_portrait.png?v=2",
   "giant_crab": "/assets/sprites/portraits/giant_crab/giant_crab_portrait.png?v=1",
@@ -1036,6 +1068,7 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "ochre_jelly": "/assets/sprites/portraits/ochre_jelly/ochre_jelly_portrait.png",
   "orc_warrior": "/assets/sprites/portraits/orc_warrior/orc_warrior_portrait.png?v=1",
   "otherworldly_steed": "/assets/sprites/portraits/otherworldly_steed/otherworldly_steed_portrait.png?v=1",
+  "pixie_sprite": "/assets/sprites/portraits/pixie_sprite/pixie_sprite_portrait.png?v=2",
   "ranger": "/assets/sprites/portraits/ranger/ranger_portrait.png?v=2",
   "rat_swarm": "/assets/sprites/portraits/rat_swarm/rat_swarm_portrait.png?v=2",
   "red_dragon": "/assets/sprites/portraits/red_dragon/red_dragon_portrait.png?v=1",
@@ -1051,6 +1084,8 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "skeleton": "/assets/sprites/portraits/skeleton/skeleton_portrait.png?v=1",
   "sorcerer": "/assets/sprites/portraits/sorcerer/sorcerer_portrait.png?v=1",
   "specter": "/assets/sprites/portraits/specter/specter_portrait.png?v=p-20260908",
+  "stone_golem": "/assets/sprites/portraits/stone_golem/stone_golem_portrait.png?v=2",
+  "treant": "/assets/sprites/portraits/treant/treant_portrait.png?v=2",
   "troll": "/assets/sprites/portraits/troll/troll_portrait.png",
   "unseen_servant": "/assets/sprites/portraits/unseen_servant/unseen_servant_portrait.png?v=1",
   "vasan_berserker": "/assets/sprites/portraits/vasan_berserker/vasan_berserker_portrait.png?v=1",
@@ -1108,6 +1143,8 @@ export const NPC_PORTRAITS: Record<string, string> = {
   "Moonlit Mermaids": "/assets/sprites/portraits/smoking_bay_mermaid/smoking_bay_mermaid_portrait.png?v=1",
   "Ned": "/assets/sprites/portraits/npc/ned_portrait.png?v=3",
   "Odd Kellow": "/assets/sprites/portraits/npc/kellow_portrait.png?v=2",
+  "Raven Castellan's Shade": "/assets/sprites/portraits/raven_castellan_shade/raven_castellan_shade_portrait.png?v=1",
+  "Ravine Warchief Grokk": "/assets/sprites/portraits/warchief_grokk/warchief_grokk_portrait.png?v=1",
   "Rinisar Anothil": "/assets/sprites/portraits/rinisar_anothil/rinisar_anothil_portrait.png?v=1",
   "Sapphire Enchantress": "/assets/sprites/portraits/sapphire_enchantress/sapphire_enchantress_portrait.png?v=1",
   "Sefton": "/assets/blackmarsh/undercastle/sefton.png?v=1",
@@ -1118,6 +1155,7 @@ export const NPC_PORTRAITS: Record<string, string> = {
   "Sir Causari": "/assets/sprites/portraits/sir_causari/sir_causari_portrait.png?v=1",
   "Sir Dennis Langre": "/assets/sprites/portraits/sir_dennis_langre/sir_dennis_langre_portrait.png?v=1",
   "Sister Ilve": "/assets/sprites/portraits/npc/ilve_portrait.png?v=2",
+  "Skald-Captain Halvdan": "/assets/sprites/portraits/skald_captain_halvdan/skald_captain_halvdan_portrait.png?v=1",
   "Tam Vetch": "/assets/sprites/portraits/npc/tam_portrait.png?v=2",
   "Tarn": "/assets/sprites/portraits/tarn/tarn_portrait.png?v=1",
   "Tave Rite-Keeper": "/assets/sprites/portraits/tave_ritekeeper/tave_ritekeeper_portrait.png?v=1",
@@ -1126,6 +1164,7 @@ export const NPC_PORTRAITS: Record<string, string> = {
   "The Azure King": "/assets/sprites/portraits/azure_king/azure_king_portrait.png?v=1",
   "The Hessian": "/assets/sprites/portraits/npc/hessian_portrait.png?v=2",
   "Thil the Cowled": "/assets/sprites/portraits/thil_cowled/thil_cowled_portrait.png?v=1",
+  "Thistlewink": "/assets/sprites/portraits/thistlewink/thistlewink_portrait.png?v=1",
   "Wat Gorney": "/assets/sprites/portraits/npc/wat_portrait.png?v=2",
   "Wraith": "/assets/sprites/portraits/wraith/wraith_portrait.png?v=1",
   "Wren Halloway": "/assets/sprites/portraits/wren/wren_portrait.png?v=1"

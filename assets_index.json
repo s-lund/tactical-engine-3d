@@ -945,6 +945,102 @@
     "description": "Reviewed Blackmarsh Atacyl's Legacy Slice 1 illustration (L1-SCENE-SCRIPTORIUM, hex 0918 Collapsed Scriptorium). Backend owns disclosure and labels.",
     "provenance": "assets/scenes/blackmarsh_legacy/proposed-bindings.json"
   },
+  "scenes/blackmarsh_northeast_wilds/ant_warrens_2401-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Giant Ant Warrens (2401, River Valley): half-mile northern river valley lined with towering red-ochre earthen ant mounds, columns of giant chitinous ants, and a matte-black geometric cube edge protruding from the central mound.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_northeast_wilds/black_stone_castle_2201-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Cursed Black-Stone Castle (2201, Daylight): gaunt moss-free fortress of matte-black star-fallen stone strewn with rusted armor, weathered Brotherhood of the Raven banners, and twisted skeletons beneath cold overcast crags.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_northeast_wilds/black_stone_castle_fullmoon_2201-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Cursed Black-Stone Castle (2201, Full Moon): blazing silver Full Moon illuminating pale-violet lunar fissures in the black-stone walls as spectral Raven ghosts, a hooded Wraith, and two Wight-Knights rise across the courtyard.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_northeast_wilds/buried_cube_chamber_2401-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Giant Ant Queen's Chamber & Buried Cube (2401): vaulted subterranean clay cavern centered on a seamless buried 10x10x10-foot matte-black cubical monolith ringed by the Giant Ant Brood Queen and 1-in-20 glowing cyan Viz eggs.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_northeast_wilds/crimson_hills_2306-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Crimson Hills Ravine (2306, Besieged): fifteen Castle Taldane berserkers defending a narrow rust-red iron-shale spur between two steep ravines behind Skald-Captain Halvdan while thirty Bloodcrusher orcs press up both gullies.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_northeast_wilds/crimson_hills_relieved_2306-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Crimson Hills Ravine (2306, Relieved): golden shafts of northern sunlight breaking over the cleared twin ravines as Halvdan's fifteen Taldane berserkers tend campfires and hoist their banner above the quiet red gullies.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_northeast_wilds/northeast_wilds_map-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Northeast Wilds & Crimson Hills hand-painted regional parchment map showing Cursed Black-Stone Castle (2201), Giant Ant Warrens & Buried Cube (2401), Pixie Village canopy platforms (2203), Crimson Hills Ravine (2306), and distant Castle Taldane (2505).",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "scenes/blackmarsh_northeast_wilds/pixie_village_2203-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Pixie Village (2203): ancient northeastern oak forest strung with miniature wooden tree platforms, acorn lanterns, and vine walkways where eighty-five forest pixies torment passersby above Old Bramblebough's slumbering roots.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
   "scenes/blackmarsh_ostrobard/camden_1302-v1.png": {
     "type": "image",
     "status": "indexed",
@@ -12718,6 +12814,127 @@
       }
     ]
   },
+  "sprites/enemies/cursed_ghost/cursed_ghost_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "cursed_ghost",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "cursed_ghost 8-direction attack spritesheet: Medium Black-Stone Curse Ghost of the Brotherhood of the Raven with hooded skull visage, pale-violet eyes, rusted pewter pauldrons, corroded silver raven clasp, and ragged icy-silver shroud.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/cursed_ghost/cursed_ghost_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "cursed_ghost",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "cursed_ghost 8-direction defend spritesheet: Medium Black-Stone Curse Ghost of the Brotherhood of the Raven with hooded skull visage, pale-violet eyes, rusted pewter pauldrons, corroded silver raven clasp, and ragged icy-silver shroud.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/cursed_ghost/cursed_ghost_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "cursed_ghost",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "cursed_ghost 8-direction hit spritesheet: Medium Black-Stone Curse Ghost of the Brotherhood of the Raven with hooded skull visage, pale-violet eyes, rusted pewter pauldrons, corroded silver raven clasp, and ragged icy-silver shroud.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/cursed_ghost/cursed_ghost_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/cursed_ghost/cursed_ghost_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/cursed_ghost/cursed_ghost_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/cursed_ghost/cursed_ghost_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/cursed_ghost/cursed_ghost_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "cursed_ghost",
+        "query": "v=2"
+      }
+    ],
+    "description": "cursed_ghost 8-direction idle spritesheet: Medium Black-Stone Curse Ghost of the Brotherhood of the Raven with hooded skull visage, pale-violet eyes, rusted pewter pauldrons, corroded silver raven clasp, and ragged icy-silver shroud.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
   "sprites/enemies/darkheart_wraith/darkheart_wraith_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -13764,6 +13981,127 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/enemies/giant_ant/giant_ant_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "giant_ant",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "giant_ant 8-direction attack spritesheet: Armored dark-russet and mahogany Giant Ant soldier and brood guard with glossy plated chitin, amber compound eyes, serrated bone-ivory mandibles, and six barbed legs.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/giant_ant/giant_ant_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "giant_ant",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "giant_ant 8-direction defend spritesheet: Armored dark-russet and mahogany Giant Ant soldier and brood guard with glossy plated chitin, amber compound eyes, serrated bone-ivory mandibles, and six barbed legs.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/giant_ant/giant_ant_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "giant_ant",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "giant_ant 8-direction hit spritesheet: Armored dark-russet and mahogany Giant Ant soldier and brood guard with glossy plated chitin, amber compound eyes, serrated bone-ivory mandibles, and six barbed legs.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/giant_ant/giant_ant_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/giant_ant/giant_ant_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/giant_ant/giant_ant_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/giant_ant/giant_ant_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/giant_ant/giant_ant_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "giant_ant",
+        "query": "v=2"
+      }
+    ],
+    "description": "giant_ant 8-direction idle spritesheet: Armored dark-russet and mahogany Giant Ant soldier and brood guard with glossy plated chitin, amber compound eyes, serrated bone-ivory mandibles, and six barbed legs.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
   },
   "sprites/enemies/giant_boar/giant_boar_attack_spritesheet_2048x256.png": {
     "type": "image",
@@ -16784,6 +17122,127 @@
       }
     ]
   },
+  "sprites/enemies/pixie_sprite/pixie_sprite_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "pixie_sprite",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "pixie_sprite 8-direction attack spritesheet: Tiny Fey Canopy Pixie Archer wearing a jay-feathered acorn-cap helmet, moss-green and russet leaf tunic, back quiver, opaque veined dragonfly wings, and curved yew shortbow.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/pixie_sprite/pixie_sprite_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "pixie_sprite",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "pixie_sprite 8-direction defend spritesheet: Tiny Fey Canopy Pixie Archer wearing a jay-feathered acorn-cap helmet, moss-green and russet leaf tunic, back quiver, opaque veined dragonfly wings, and curved yew shortbow.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/pixie_sprite/pixie_sprite_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "pixie_sprite",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "pixie_sprite 8-direction hit spritesheet: Tiny Fey Canopy Pixie Archer wearing a jay-feathered acorn-cap helmet, moss-green and russet leaf tunic, back quiver, opaque veined dragonfly wings, and curved yew shortbow.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/pixie_sprite/pixie_sprite_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/pixie_sprite/pixie_sprite_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/pixie_sprite/pixie_sprite_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/pixie_sprite/pixie_sprite_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/pixie_sprite/pixie_sprite_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "pixie_sprite",
+        "query": "v=2"
+      }
+    ],
+    "description": "pixie_sprite 8-direction idle spritesheet: Tiny Fey Canopy Pixie Archer wearing a jay-feathered acorn-cap helmet, moss-green and russet leaf tunic, back quiver, opaque veined dragonfly wings, and curved yew shortbow.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
   "sprites/enemies/red_dragon/red_dragon_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -17537,6 +17996,127 @@
       }
     ]
   },
+  "sprites/enemies/stone_golem/stone_golem_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "stone_golem",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "stone_golem 8-direction attack spritesheet: Large Star-Fallen Cube Sentinel Stone Golem hewn from weathered charcoal-slate basalt blocks with pale cyan-opal slit eyes and recessed geometric cyan crystal seam inlays.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/stone_golem/stone_golem_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "stone_golem",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "stone_golem 8-direction defend spritesheet: Large Star-Fallen Cube Sentinel Stone Golem hewn from weathered charcoal-slate basalt blocks with pale cyan-opal slit eyes and recessed geometric cyan crystal seam inlays.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/stone_golem/stone_golem_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "stone_golem",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "stone_golem 8-direction hit spritesheet: Large Star-Fallen Cube Sentinel Stone Golem hewn from weathered charcoal-slate basalt blocks with pale cyan-opal slit eyes and recessed geometric cyan crystal seam inlays.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/stone_golem/stone_golem_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/stone_golem/stone_golem_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/stone_golem/stone_golem_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/stone_golem/stone_golem_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/stone_golem/stone_golem_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "stone_golem",
+        "query": "v=2"
+      }
+    ],
+    "description": "stone_golem 8-direction idle spritesheet: Large Star-Fallen Cube Sentinel Stone Golem hewn from weathered charcoal-slate basalt blocks with pale cyan-opal slit eyes and recessed geometric cyan crystal seam inlays.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
   "sprites/enemies/swarms/rat_swarm/rat_swarm_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -17627,6 +18207,127 @@
         "query": "v=2"
       }
     ]
+  },
+  "sprites/enemies/treant/treant_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "treant",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "treant 8-direction attack spritesheet: Huge Ancient Oak Treant (Old Bramblebough) with deeply furrowed oak-bark torso, glowing amber eyes, flowing moss-and-lichen beard, sturdy root-legs, and dense olive-russet oak crown.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/treant/treant_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "treant",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "treant 8-direction defend spritesheet: Huge Ancient Oak Treant (Old Bramblebough) with deeply furrowed oak-bark torso, glowing amber eyes, flowing moss-and-lichen beard, sturdy root-legs, and dense olive-russet oak crown.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/treant/treant_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "treant",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "treant 8-direction hit spritesheet: Huge Ancient Oak Treant (Old Bramblebough) with deeply furrowed oak-bark torso, glowing amber eyes, flowing moss-and-lichen beard, sturdy root-legs, and dense olive-russet oak crown.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/enemies/treant/treant_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/treant/treant_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/treant/treant_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/treant/treant_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/treant/treant_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "treant",
+        "query": "v=2"
+      }
+    ],
+    "description": "treant 8-direction idle spritesheet: Huge Ancient Oak Treant (Old Bramblebough) with deeply furrowed oak-bark torso, glowing amber eyes, flowing moss-and-lichen beard, sturdy root-legs, and dense olive-russet oak crown.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
   },
   "sprites/enemies/troll/troll/troll_attack_spritesheet_2048x256.png": {
     "type": "image",
@@ -20648,6 +21349,25 @@
       }
     ]
   },
+  "sprites/portraits/cursed_ghost/cursed_ghost_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "cursed_ghost",
+        "query": "v=2"
+      }
+    ],
+    "description": "cursed_ghost 3:4 CRPG combatant portrait: Medium Black-Stone Curse Ghost of the Brotherhood of the Raven with hooded skull visage, pale-violet eyes, rusted pewter pauldrons, corroded silver raven clasp, and ragged icy-silver shroud.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
   "sprites/portraits/darkheart_wraith/darkheart_wraith_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -20987,6 +21707,25 @@
         "query": "v=p-20260908"
       }
     ]
+  },
+  "sprites/portraits/giant_ant/giant_ant_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "giant_ant",
+        "query": "v=2"
+      }
+    ],
+    "description": "giant_ant 3:4 CRPG combatant portrait: Armored dark-russet and mahogany Giant Ant soldier and brood guard with glossy plated chitin, amber compound eyes, serrated bone-ivory mandibles, and six barbed legs.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
   },
   "sprites/portraits/giant_boar/giant_boar_portrait.png": {
     "type": "image",
@@ -22059,6 +22798,25 @@
       }
     ]
   },
+  "sprites/portraits/pixie_sprite/pixie_sprite_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "pixie_sprite",
+        "query": "v=2"
+      }
+    ],
+    "description": "pixie_sprite 3:4 CRPG combatant portrait: Tiny Fey Canopy Pixie Archer wearing a jay-feathered acorn-cap helmet, moss-green and russet leaf tunic, back quiver, opaque veined dragonfly wings, and curved yew shortbow.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
   "sprites/portraits/ranger/ranger_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -22088,6 +22846,25 @@
         "query": "v=2"
       }
     ]
+  },
+  "sprites/portraits/raven_castellan_shade/raven_castellan_shade_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Raven Castellan's Shade",
+        "query": "v=1"
+      }
+    ],
+    "description": "Raven Castellan's Shade, century-dead spectral Brotherhood of the Raven knight-captain in tarnished half-plate and silver raven clasp beneath the Full Moon.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
   },
   "sprites/portraits/red_dragon/red_dragon_portrait.png": {
     "type": "image",
@@ -22413,6 +23190,25 @@
       }
     ]
   },
+  "sprites/portraits/skald_captain_halvdan/skald_captain_halvdan_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Skald-Captain Halvdan",
+        "query": "v=1"
+      }
+    ],
+    "description": "Skald-Captain Halvdan, Castle Taldane Berserkers Commander in scarred chainmail, wolf-pelt cloak, carved bone war-horn, and bearded battleaxe.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
   "sprites/portraits/skeleton/skeleton_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -22515,6 +23311,25 @@
       }
     ]
   },
+  "sprites/portraits/stone_golem/stone_golem_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "stone_golem",
+        "query": "v=2"
+      }
+    ],
+    "description": "stone_golem 3:4 CRPG combatant portrait: Large Star-Fallen Cube Sentinel Stone Golem hewn from weathered charcoal-slate basalt blocks with pale cyan-opal slit eyes and recessed geometric cyan crystal seam inlays.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
   "sprites/portraits/tarn/tarn_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -22599,6 +23414,44 @@
       }
     ]
   },
+  "sprites/portraits/thistlewink/thistlewink_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Thistlewink",
+        "query": "v=1"
+      }
+    ],
+    "description": "Thistlewink, Pixie Canopy Arch-Prankster in a jay-feathered acorn cap and leaf-stitched moss tunic with gossamer dragonfly wings and carved yew shortbow.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
+  "sprites/portraits/treant/treant_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "treant",
+        "query": "v=2"
+      }
+    ],
+    "description": "treant 3:4 CRPG combatant portrait: Huge Ancient Oak Treant (Old Bramblebough) with deeply furrowed oak-bark torso, glowing amber eyes, flowing moss-and-lichen beard, sturdy root-legs, and dense olive-russet oak crown.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
+  },
   "sprites/portraits/troll/troll_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -22678,6 +23531,25 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/portraits/warchief_grokk/warchief_grokk_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Ravine Warchief Grokk",
+        "query": "v=1"
+      }
+    ],
+    "description": "Ravine Warchief Grokk, scarred Bloodcrusher Siege-Captain with notched tusks, red-ochre warpaint, jagged blackened pauldrons, and notched siege spear.",
+    "provenance": "docs/adventures/blackmarsh/northeast_wilds/PLAN.md"
   },
   "sprites/portraits/water_elemental/water_elemental_portrait.png": {
     "type": "image",

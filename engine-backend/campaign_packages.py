@@ -213,6 +213,7 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     from campaign_arcs_western_wilds import WESTERN_WILDS_MAP_URL, WESTERN_WILDS_SLICE2_MAP_URL
     from campaign_arcs_southern_frontier import SOUTHERN_FRONTIER_MAP_URL, SOUTHERN_FRONTIER_SLICE2_MAP_URL
     from campaign_arcs_greywoods_shire import GREYWOODS_SHIRE_MAP_URL, GREYWOODS_SHIRE_SLICE2_MAP_URL
+    from campaign_arcs_northeast_wilds import NORTHEAST_WILDS_MAP_URL, NORTHEAST_WILDS_SLICE2_MAP_URL
 
     b1_fix, b1_cat = load_slice1_fixture()
     b2_fix, b2_cat = load_slice2_fixture()
@@ -267,6 +268,11 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     gw2_raw = read_yaml(FIXTURES / 'development/blackmarsh_greywoods_shire_slice2.yaml')
     gw1_cat = load_catalog(gw1_raw['text_catalog'], approved=True)
     gw2_cat = load_catalog(gw2_raw['text_catalog'], approved=True)
+
+    nw1_raw = read_yaml(FIXTURES / 'development/blackmarsh_northeast_wilds_slice1.yaml')
+    nw2_raw = read_yaml(FIXTURES / 'development/blackmarsh_northeast_wilds_slice2.yaml')
+    nw1_cat = load_catalog(nw1_raw['text_catalog'], approved=True)
+    nw2_cat = load_catalog(nw2_raw['text_catalog'], approved=True)
 
     return (
         {
@@ -515,5 +521,31 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
             'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
             'text_catalog': gw2_cat.id,
             'map_url': GREYWOODS_SHIRE_SLICE2_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_northeast_wilds_slice1',
+            'arc': 'northeast_wilds',
+            'slice': 'slice1',
+            'version': int(nw1_raw.get('package_version', 1)),
+            'title': 'Crimson Hills & Canopy Wilds — Besieged Ravine & Pixie Village',
+            'subtitle': "Trapped Castle Taldane berserkers vs. Bloodcrusher orcs, refuting Rumor 18 & 85 canopy pixies",
+            'level_band': [int(nw1_raw.get('entry_level', 7)), int(nw1_raw.get('target_exit_level', 9))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': nw1_cat.id,
+            'map_url': NORTHEAST_WILDS_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_northeast_wilds_slice2',
+            'arc': 'northeast_wilds',
+            'slice': 'slice2',
+            'version': int(nw2_raw.get('package_version', 1)),
+            'title': 'Far Northeast Wilds — Cursed Black-Stone Castle & Giant Ant Warrens',
+            'subtitle': "Full-Moon Raven curse ruins, 300 giant ants with 1-in-20 Viz eggs & the buried 10'×10'×10' cube",
+            'level_band': [int(nw2_raw.get('entry_level', 9)), int(nw2_raw.get('target_exit_level', 11))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': nw2_cat.id,
+            'map_url': NORTHEAST_WILDS_SLICE2_MAP_URL,
         },
     )

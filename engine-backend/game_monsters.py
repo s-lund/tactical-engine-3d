@@ -338,6 +338,76 @@ class MonsterMixin:
                     f"— Water Susceptibility deals {cold_taken} Cold damage!"
                 ),
             )
+        # Northeast Wilds & Crimson Hills SRD 5.2 on-hit traits:
+        # - Sprite Enchanting Bow -> Charmed until start of sprite's next turn (p. 326)
+        # - Ankheg / Giant Ant Queen Bite & Giant Scorpion Claw -> Grappled (pp. 256, 350)
+        # - Pitch-Soaked Torch Bundle (nw_cold_iron_pitch) -> +1d6 bonus Fire damage
+        from srd.creatures_northeast_wilds import NortheastWildsBlock
+        if (
+            isinstance(block, NortheastWildsBlock)
+            and attack is not None
+            and not defender.dead
+            and defender.hp > 0
+        ):
+            if (
+                block.enchanting_bow_charmed
+                and attack.id == "enchanting_bow"
+                and "charmed" not in defender.condition_immunities
+            ):
+                if "nw_pixie_bells" in getattr(defender, "conditions", ()):
+                    self._push_log(
+                        "save",
+                        actor=defender.name,
+                        target=attacker.name,
+                        attack_name="Enchanting Bow",
+                        text=f"{defender.name}'s Silvered Bells chime cleanly, shrugging off {attacker.name}'s fey charm.",
+                    )
+                else:
+                    self._add_status(attacker, defender, "sprite_charm", ["charmed"], rounds=10, target_turn_ends=1)
+                    self._push_log(
+                        "buff",
+                        actor=attacker.name,
+                        target=defender.name,
+                        attack_name="Enchanting Bow",
+                        text=f"{attacker.name}'s Enchanting Bow charms {defender.name} until the start of {attacker.name}'s next turn!",
+                    )
+            if (
+                block.grapple_on_hit_dc > 0
+                and attack.id in {"bite", "claw", "mandible_crush"}
+                and defender.size in {"tiny", "small", "medium", "large"}
+                and "grappled" not in defender.condition_immunities
+            ):
+                if "grappled" not in defender.conditions:
+                    defender.conditions.append("grappled")
+                meta = dict(getattr(defender, "spell_modifiers", None) or {})
+                meta["nw_mandible_grapple"] = {
+                    "grappler_id": attacker.id,
+                    "escape_dc": int(block.grapple_on_hit_dc),
+                }
+                defender.spell_modifiers = meta
+                self._push_log(
+                    "buff",
+                    actor=attacker.name,
+                    target=defender.name,
+                    attack_name=attack.name,
+                    text=f"{attacker.name}'s {attack.name} clamps onto {defender.name} — Grappled (escape DC {block.grapple_on_hit_dc})!",
+                )
+        if (
+            not defender.dead
+            and defender.hp > 0
+            and "nw_cold_iron_pitch" in getattr(attacker, "conditions", ())
+            and attack is None
+        ):
+            fire_raw = dice.roll(1, 6)
+            fire_taken = self._hurt(defender, fire_raw, dice, damage_type="fire", source=attacker)
+            self._push_log(
+                "damage",
+                actor=attacker.name,
+                target=defender.name,
+                damage=fire_taken,
+                attack_name="Pitch-Soaked Torch Brand",
+                text=f"{attacker.name}'s pitch-soaked flame brand sears {defender.name} for {fire_taken} Fire damage!",
+            )
         effect = attack.on_hit if attack else None
         if effect is None or defender.dead or defender.hp <= 0:
             return
@@ -2036,6 +2106,194 @@ class MonsterMixin:
                 self._use_block_attack(hunter, melee_atk.id)
                 if hunter.hp <= (hunter.hp_max // 2):
                     hunter.attack_die = block.swarm_bloodied_die
+                return 1
+            if ranged_atk is not None and not can_melee:
+                self._use_block_attack(hunter, ranged_atk.id)
+                return len(block.multiattack) or 1
+            self._use_block_attack(hunter, melee_atk.id)
+            return len(block.multiattack) or 1
+        from srd.creatures_northeast_wilds import NortheastWildsBlock, roll_recharge
+        if isinstance(block, NortheastWildsBlock):
+            dice = Dice(self.rng)
+            meta = dict(getattr(hunter, 'spell_modifiers', None) or {})
+            nw_meta = dict(meta.get('northeast_wilds_traits') or {})
+            melee_atk = next((a for a in block.attacks if a.kind == 'melee'), block.attacks[0])
+            ranged_atk = next((a for a in block.attacks if a.kind != 'melee'), None)
+            can_melee = self._reaches_melee(hunter, prey, melee=melee_atk.id)
+
+            # 1. Ghost Horrific Visage (60-ft Cone, DC 13 WIS, 2d6+3 Psychic + Frightened, SRD 5.2 p. 285).
+            if block.horrific_visage is not None and not nw_meta.get('horrific_visage_used', False) and hunter.action_available:
+                hv = block.horrific_visage
+                cone_steps = max(2, hv.cone_feet // 5)
+                targets = [
+                    h for h in heroes
+                    if h.hp > 0 and not h.dead
+                    and h.creature_type != 'undead'
+                    and not (getattr(h, 'spell_modifiers', None) or {}).get(f'hv_immune_{hunter.id}')
+                    and min(chebyshev_distance(a, b) for a in hunter.occupied_cells() for b in h.occupied_cells()) <= cone_steps
+                ]
+                if targets:
+                    nw_meta['horrific_visage_used'] = True
+                    meta['northeast_wilds_traits'] = nw_meta
+                    hunter.spell_modifiers = meta
+                    self._consume_action(hunter, magic=False)
+                    raw_psy = dice.roll(hv.damage_dice, hv.damage_die) + hv.damage_modifier
+                    for tgt in sorted(targets, key=lambda u: u.id):
+                        adv_salts = 'nw_moon_salts' in getattr(tgt, 'conditions', ())
+                        save = resolve_save(
+                            dice,
+                            score=tgt.wisdom,
+                            dc=hv.save_dc,
+                            ability='WIS',
+                            target=tgt,
+                            condition='frightened',
+                            source=hunter,
+                            advantage=adv_salts,
+                        )
+                        if save.success:
+                            tmeta = dict(getattr(tgt, 'spell_modifiers', None) or {})
+                            tmeta[f'hv_immune_{hunter.id}'] = True
+                            tgt.spell_modifiers = tmeta
+                            self._push_log(
+                                'save',
+                                actor=tgt.name,
+                                target=hunter.name,
+                                attack_name=hv.name,
+                                save_ability='WIS',
+                                save_dc=hv.save_dc,
+                                save_success=True,
+                                text=f"{tgt.name} steels their nerve against {hunter.name}'s Horrific Visage (DC {hv.save_dc} WIS — immune for 24 hours).",
+                            )
+                        else:
+                            taken = self._hurt(tgt, raw_psy, dice, damage_type='psychic', source=hunter)
+                            if tgt.hp > 0 and not tgt.dead and 'frightened' not in tgt.condition_immunities:
+                                self._add_status(hunter, tgt, 'horrific_visage', ['frightened'], rounds=10, target_turn_ends=1)
+                            self._push_log(
+                                'damage',
+                                actor=hunter.name,
+                                target=tgt.name,
+                                damage=taken,
+                                attack_name=hv.name,
+                                save_ability='WIS',
+                                save_dc=hv.save_dc,
+                                save_success=False,
+                                text=f"{hunter.name}'s Horrific Visage tears at {tgt.name} for {taken} Psychic damage — Frightened (DC {hv.save_dc} WIS)!",
+                            )
+                    return 0
+
+            # 2. Ankheg / Giant Ant Queen Acid Spray Recharge Line (30×5-ft DEX save, p. 256).
+            if block.acid_spray is not None:
+                if not nw_meta.get('acid_spray_ready', False):
+                    if roll_recharge(dice, block.acid_spray.recharge_min):
+                        nw_meta['acid_spray_ready'] = True
+                if nw_meta.get('acid_spray_ready', False) and hunter.action_available:
+                    spray = block.acid_spray
+                    line_steps = max(2, spray.line_feet // 5)
+                    in_line = [
+                        h for h in heroes
+                        if h.hp > 0 and not h.dead
+                        and min(chebyshev_distance(a, b) for a in hunter.occupied_cells() for b in h.occupied_cells()) <= line_steps
+                    ]
+                    if in_line:
+                        nw_meta['acid_spray_ready'] = False
+                        meta['northeast_wilds_traits'] = nw_meta
+                        hunter.spell_modifiers = meta
+                        self._consume_action(hunter, magic=False)
+                        raw_acid = dice.roll(spray.damage_dice, spray.damage_die)
+                        for tgt in sorted(in_line[:2], key=lambda u: u.id):
+                            save = resolve_save(
+                                dice,
+                                score=tgt.dexterity,
+                                dc=spray.save_dc,
+                                ability='DEX',
+                                target=tgt,
+                                source=hunter,
+                            )
+                            amt = raw_acid // 2 if save.success else raw_acid
+                            taken = self._hurt(tgt, amt, dice, damage_type='acid', source=hunter)
+                            self._push_log(
+                                'damage',
+                                actor=hunter.name,
+                                target=tgt.name,
+                                damage=taken,
+                                attack_name=spray.name,
+                                save_ability='DEX',
+                                save_dc=spray.save_dc,
+                                save_success=save.success,
+                                text=(
+                                    f"{hunter.name} jets a {spray.line_feet}-ft {spray.name} "
+                                    f"(DC {spray.save_dc} DEX {'saved' if save.success else 'failed'}) — "
+                                    f"{tgt.name} takes {taken} Acid damage!"
+                                ),
+                            )
+                        return 0
+
+            # 3. Stone Golem Bonus Action Slow (Recharge 5–6, DC 17 WIS, SRD 5.2 p. 327).
+            if block.bonus_slow is not None:
+                if not nw_meta.get('slow_ready', False):
+                    if roll_recharge(dice, block.bonus_slow.recharge_min):
+                        nw_meta['slow_ready'] = True
+                if nw_meta.get('slow_ready', False) and hunter.bonus_available:
+                    bs = block.bonus_slow
+                    unslowed = [
+                        h for h in heroes
+                        if h.hp > 0 and not h.dead
+                        and 'slowed' not in h.conditions
+                        and chebyshev_distance((hunter.position.x, hunter.position.y), (h.position.x, h.position.y)) <= (bs.range_feet // 5)
+                    ]
+                    if unslowed:
+                        nw_meta['slow_ready'] = False
+                        hunter.bonus_available = False
+                        for tgt in sorted(unslowed[:2], key=lambda u: u.id):
+                            save = resolve_save(
+                                dice,
+                                score=tgt.wisdom,
+                                dc=bs.save_dc,
+                                ability='WIS',
+                                target=tgt,
+                                source=hunter,
+                            )
+                            if not save.success:
+                                self._add_status(hunter, tgt, 'stone_golem_slow', ['slowed'], rounds=10, target_turn_ends=2)
+                            self._push_log(
+                                'save',
+                                actor=tgt.name,
+                                target=hunter.name,
+                                attack_name='Slow',
+                                save_ability='WIS',
+                                save_dc=bs.save_dc,
+                                save_success=save.success,
+                                text=(
+                                    f"{tgt.name} resists {hunter.name}'s Slow pulse (DC {bs.save_dc} WIS)."
+                                    if save.success
+                                    else f"{hunter.name}'s star-fallen Slow pulse drags down {tgt.name} (-2 AC, halved Speed; DC {bs.save_dc} WIS)!"
+                                ),
+                            )
+
+            meta['northeast_wilds_traits'] = nw_meta
+            hunter.spell_modifiers = meta
+
+            # 4. Exact Multiattack / Ranged selection.
+            if block.id == 'giant_scorpion':
+                self._use_block_attack(hunter, 'claw')
+                return ['claw', 'claw', 'sting']
+            if block.id == 'cube_stone_golem':
+                if can_melee:
+                    self._use_block_attack(hunter, 'slam')
+                    return ['slam', 'slam']
+                self._use_block_attack(hunter, 'force_bolt')
+                return ['force_bolt', 'force_bolt']
+            if block.id == 'treant':
+                if can_melee:
+                    self._use_block_attack(hunter, 'slam')
+                    return ['slam', 'slam']
+                self._use_block_attack(hunter, 'hail_of_bark')
+                return 1
+            if block.id == 'pixie_sprite':
+                if ranged_atk is not None and not can_melee:
+                    self._use_block_attack(hunter, 'enchanting_bow')
+                    return 1
+                self._use_block_attack(hunter, 'needle_sword')
                 return 1
             if ranged_atk is not None and not can_melee:
                 self._use_block_attack(hunter, ranged_atk.id)

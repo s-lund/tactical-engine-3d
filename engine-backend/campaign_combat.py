@@ -288,7 +288,7 @@ def restore_regional_live_checkpoint(
                 region_shape=shape,
             )
             == checkpoint.digest
-            for shape in ("v6", *region.historical_digest_shapes())
+            for shape in ("v7", *region.historical_digest_shapes())
         )
         if not digest_ok:
             raise RecordUnavailable("live_checkpoint_replay_digest_mismatch")

@@ -38,7 +38,7 @@ PosInt = Annotated[int, Field(strict=True, gt=0)]
 StrictStr = Annotated[str, Field(strict=True)]
 StrictBool = Annotated[bool, Field(strict=True)]
 
-ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire"]
+ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire", "northeast_wilds"]
 ArcCombatMode = Literal["combat", "holmgang"]
 ArcEntryTransition = Literal[
     "fresh",
@@ -466,6 +466,15 @@ class ArcGreywoodsShirePrepConfig(_StrictContractModel):
     alkali_lime_active: StrictBool = False
 
 
+class ArcNortheastWildsPrepConfig(_StrictContractModel):
+    """Typed Northeast Wilds & Crimson Hills (L7–11) tactical preparation configuration."""
+
+    moon_salts_active: StrictBool = False
+    pixie_bells_active: StrictBool = False
+    ant_balm_active: StrictBool = False
+    cold_iron_pitch_active: StrictBool = False
+
+
 class ArcCombatSetup(_StrictContractModel):
     """Declarative staged tactical arena specification produced by an arc adapter."""
 
@@ -488,6 +497,7 @@ class ArcCombatSetup(_StrictContractModel):
     western_wilds_prep: ArcWesternWildsPrepConfig | None = None
     southern_frontier_prep: ArcSouthernFrontierPrepConfig | None = None
     greywoods_shire_prep: ArcGreywoodsShirePrepConfig | None = None
+    northeast_wilds_prep: ArcNortheastWildsPrepConfig | None = None
     ragnar_sober: StrictBool | None = None
     extra_logs: list[tuple[StrictStr, StrictStr, StrictStr]] = Field(default_factory=list)
 

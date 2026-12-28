@@ -1,0 +1,160 @@
+schema_version: 1
+id: blackmarsh_northeast_wilds_slice1
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes the iron-red ravines of the Crimson Hills and the wooden tree-platform canopy of the Pixie Village in taut present tense without dictating player emotions.
+  voice:
+    register: Grounded, atmospheric low fantasy.
+    cadence: One concrete physical landmark followed by the immediate frontier tension or fey contrast.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmnw.halvdan
+  role: character
+  characterization: Skald-Captain Halvdan, battered Vasan war-leader commanding fifteen Castle Taldane berserkers surrounded between two ravines in the Crimson Hills.
+  voice:
+    register: Hoarse, defiant northern shield-warrior.
+    cadence: Short rhythmic clauses shaped by axe-clashes, ravine footing, and salt-dry humor.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmnw.grokk
+  role: character
+  characterization: Ravine Warchief Grokk, Bloodcrusher orc siege-captain pressing the encircled Taldane berserkers between the red shale gullies.
+  voice:
+    register: Gravel-voiced tribal war-captain.
+    cadence: Blunt declarations grounded in Bloodcrusher clan honor, King Suduk's oaths, and ravine terrain.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmnw.thistlewink
+  role: character
+  characterization: Thistlewink, quick-tongued arch-prankster and spokesperson for the eighty-five pixies living on miniature wooden tree platforms in the northeastern forest canopy.
+  voice:
+    register: Playful, sharp-witted woodland fey.
+    cadence: Light, darting phrases laced with teasing riddles and sudden serious warnings about the northern black-stone ruins.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmnw1.title
+  kind: label
+  text: Crimson Hills & Canopy Wilds — Besieged Ravine & Pixie Village
+  context: Slice 1 chapter title for Northeast Wilds and Crimson Hills.
+  source: docs/adventures/blackmarsh/northeast_wilds/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "f39af022d6a58e5629cf5832643acd509c313720d1b6688e6b5f7160a95180f5"
+- id: bmnw1.site.crimson_hills
+  kind: label
+  text: Crimson Hills Ravine — Trapped Taldane Berserkers
+  context: Site title for the Crimson Hills ravine standoff.
+  source: Blackmarsh 2306 (RTF L382-383); Crimson Hills (L103-105); Rumor 18 (L144).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "b4591017e0eb4427c3462a9e37c6bf878d2724a16bb6379350d2f13f80a8b73d"
+- id: bmnw1.site.pixie_village
+  kind: label
+  text: Pixie Village — Miniature Canopy Platforms
+  context: Site title for the northeastern forest pixie village.
+  source: Blackmarsh 2203 (RTF L378-379).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "3ab3ba6ceba05d9622a7d5be4aeee30f25817778c72552b9d26e433d19941f9c"
+- id: bmnw1.loc.crimson_hills_besieged
+  kind: narration
+  speaker: narrator
+  text: Iron-red shale dust hangs over a narrow spur pinned between two sheer ravines in the Crimson Hills. Fifteen scarred berserkers from Castle Taldane lock chipped round shields along the crest while thirty Bloodcrusher orcs hammer war-horns and close both slopes; wind howling through the crimson gullies turns every living shout into an eerie wail.
+  context: Arrival description at the Crimson Hills ravine while the berserkers remain surrounded.
+  source: Blackmarsh 2306 (RTF L382-383); Crimson Hills (L103-105); Rumor 18 (L144).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "e3b70acac65e2f1023d0981ecfcb60205032247428511f4420b597ca3ca2b08e"
+- id: bmnw1.loc.crimson_hills_relieved
+  kind: narration
+  speaker: narrator
+  text: The ravine saddle stands clear at last beneath open northeastern skies. Taldane berserkers bind fresh linen over axe-cuts beside smoking juniper cook-fires, their supply packs lashed across stout mules and open ridgeline trails stretching north toward the high forest canopy, the ruined black-stone keep, and the distant river valley.
+  context: Revisit description at the Crimson Hills spur after breaking or negotiating the encirclement.
+  source: Blackmarsh 2306 (RTF L382-383).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "baaea24579417fd72dbbb3b1b848e1a93bee5f08b10890803c70ce8475d6a490"
+- id: bmnw1.loc.pixie_village_2203
+  kind: narration
+  speaker: narrator
+  text: Sunlight filters through towering northeastern oaks hung with dozens of miniature wooden platforms, braided twine bridges, and hollowed acorn lanterns. Eighty-five forest pixies dart between the boughs in shimmering bursts of birch-leaf laughter, pelting armored intruders with sticky pine-cones while ancient moss-knotted roots stir quietly below.
+  context: Arrival and revisit description at the Pixie Village.
+  source: Blackmarsh 2203 (RTF L378-379).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "5d3cd4156a98f235bf3349bd685a811eff52b3b06b25fbad19957bdd5415057f"
+- id: bmnw1.halvdan.standoff
+  kind: dialogue
+  speaker: actor.bmnw.halvdan
+  delivery:
+    intention: rally
+    emotion: defiant
+    direction: Bracing a notched Dane-axe against red scree between two sheer drops.
+  text: Fifteen shields of Castle Taldane still stand on this knife-edge, friends, though thirty Bloodcrushers block both trails off the ridge! And if some Blackmarsh tavern bard told you orc spectres haunt these hills, listen closer—nothing dead blows a brass war-horn like that. Break their flank or draw them off the east gully, and King Ragnar's men will owe you blood-debt and road-stores north.
+  context: Skald-Captain Halvdan's briefing from the surrounded Crimson Hills spur.
+  source: Blackmarsh 2306 (RTF L382-383); 2505 (L394-399); Rumor 18 (L144).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "cad90ddfa3e5f853a045f7cfe964c16e5e81710b1539d32219eb4873d78588b3"
+- id: bmnw1.grokk.parley
+  kind: dialogue
+  speaker: actor.bmnw.grokk
+  delivery:
+    intention: challenge
+    emotion: stern
+    direction: Striking a scarred iron buckler at the lip of the eastern gully.
+  text: These red hills belong to living Bloodcrusher steel, not pale ghost stories whispered by soft-handed harbor clerks! Taldane axes crossed our hunting ridge—yet if you carry King Suduk's word or dare match iron honor with our vanguard, speak clear before the sun drops behind the shale.
+  context: Ravine Warchief Grokk's challenge on the Bloodcrusher encirclement line.
+  source: Blackmarsh 2306 (RTF L382-383); 2207 (L380-381); Rumor 18 (L144).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "7cc37616876ffbff539d1b65818b4dbabeef258a27fccf862b1ef292dda72424"
+- id: bmnw1.thistlewink.tease
+  kind: dialogue
+  speaker: actor.bmnw.thistlewink
+  delivery:
+    intention: tease
+    emotion: mischievous
+    direction: Dangling upside down from a twine ladder forty feet above the forest trail.
+  text: Clank-clank go the heavy iron boots beneath our eighty-five roofs! Swing a sword at our platforms and Old Bramblebough will wake to teach you manners—but trade us honey-cakes, ring a silver bell, and laugh at our riddles, and we will give you sweet pollen-musk that blinds the giant red ants and tell you what the Full Moon did to the proud Raven elves in the black castle north!
+  context: Thistlewink's initial fey challenge at the Pixie Village.
+  source: Blackmarsh 2203 (RTF L378-379); 2201 (L376-377); 2401 (L384-385).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "5ca524b4f7bb44059cde339b421b559070c50354b4cc5a1b9d927dd15e36eb55"
+- id: bmnw1.thistlewink.lore
+  kind: dialogue
+  speaker: actor.bmnw.thistlewink
+  delivery:
+    intention: warn
+    emotion: hushed
+    direction: Dropping a sealed acorn flask of golden pollen-musk into the party's hands.
+  text: "Keep this musk stoppered until you smell crushed vinegar along the eastern river valley—the three hundred giant ants will walk right past you to their queen's strange black box. And heed our elders about the black-stone ruin to the north: a hundred winters back, Brotherhood of the Raven banners flew bright on its battlements at dusk, and by dawn after the Full Moon only twisted skeletons remained."
+  context: Thistlewink's reward lore after resolving the Pixie Village peacefully.
+  source: Blackmarsh 2203 (RTF L378-379); 2201 (L376-377); 2401 (L384-385).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "d3303fb69019ea80ea828dd3dff5cc606e2a9593c910aae63837c9b1553f7b74"
+- id: bmnw1.ending.warrant
+  kind: ending
+  speaker: narrator
+  text: With Castle Taldane's fifteen berserkers freed from the twin ravines, the Crimson Hills ghost rumor laid bare as living Bloodcrusher clamor, and safe passage won beneath the pixies' wooden tree platforms, the northern march opens wide. Ahead lie the ruined black-stone walls haunted by the Full Moon and the river-valley warrens of three hundred giant ants.
+  context: Slice 1 completion warrant unlocking the far northeastern wilds.
+  source: Blackmarsh 2306, 2203, 2201, 2401 (RTF L376-385); Rumor 18 (L144).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-northeast-wilds.md
+    digest: "d5a239c44ee59daea7f59fa679bfb9488ec27e0bee73efd011437b46e9d4c4fe"

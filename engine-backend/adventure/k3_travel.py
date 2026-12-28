@@ -1657,11 +1657,43 @@ BLACKMARSH_GREYWOODS_SHIRE_CLOCKS: dict[str, AwayClockSpec] = {
 }
 
 
+BLACKMARSH_NORTHEAST_WILDS_CLOCKS: dict[str, AwayClockSpec] = {
+    "clock.bm.2306.ravine_encirclement": AwayClockSpec(
+        clock_id="clock.bm.2306.ravine_encirclement",
+        label="Bloodcrusher Encirclement on Crimson Spur",
+        source_anchor="2306 Berserkers Surrounded by Orcs (RTF L382–383)",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 3,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY, ROUNDS_PER_DAY * 2),
+        stage_ids=("stage.2306.east_gully_pressed", "stage.2306.taldane_shields_cracking"),
+    ),
+    "clock.bm.2203.pixie_mischief_escalation": AwayClockSpec(
+        clock_id="clock.bm.2203.pixie_mischief_escalation",
+        label="Pixie Canopy Mischief & Bramblebough Stirring",
+        source_anchor="2203 Pixie Village (RTF L378–379): gleefully torment anyone who intrudes",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 4,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 2,),
+        stage_ids=("stage.2203.pitch_snares_tightened",),
+    ),
+    "clock.bm.2401.ant_colony_swarm_tide": AwayClockSpec(
+        clock_id="clock.bm.2401.ant_colony_swarm_tide",
+        label="Giant Ant Valley Foraging Tide",
+        source_anchor="2401 Giant Ant Warrens (RTF L384–385): 300 giant ants along a half-mile river valley",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 5,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 3,),
+        stage_ids=("stage.2401.brood_soldiers_surfacing",),
+    ),
+}
+
+
 BLACKMARSH_ALL_CLOCKS: dict[str, AwayClockSpec] = {
     **BLACKMARSH_CORE_CLOCKS,
     **BLACKMARSH_WESTERN_WILDS_CLOCKS,
     **BLACKMARSH_SOUTHERN_FRONTIER_CLOCKS,
     **BLACKMARSH_GREYWOODS_SHIRE_CLOCKS,
+    **BLACKMARSH_NORTHEAST_WILDS_CLOCKS,
 }
 
 BLACKMARSH_BORDERS_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
@@ -1701,11 +1733,19 @@ BLACKMARSH_GREYWOODS_SHIRE_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
     "force.bm.0605.planar_flame_host": (12, "clock.bm.0605.greywood_wildfire"),
 }
 
+BLACKMARSH_NORTHEAST_WILDS_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
+    "force.bm.2306.bloodcrusher_siege": (30, "clock.bm.2306.ravine_encirclement"),
+    "force.bm.2306.taldane_berserkers": (15, "clock.bm.2306.ravine_encirclement"),
+    "force.bm.2203.pixie_canopy_village": (85, "clock.bm.2203.pixie_mischief_escalation"),
+    "force.bm.2401.giant_ant_colony": (300, "clock.bm.2401.ant_colony_swarm_tide"),
+}
+
 BLACKMARSH_ALL_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
     **BLACKMARSH_BASELINE_LARGE_FORCES,
     **BLACKMARSH_WESTERN_WILDS_LARGE_FORCES,
     **BLACKMARSH_SOUTHERN_FRONTIER_LARGE_FORCES,
     **BLACKMARSH_GREYWOODS_SHIRE_LARGE_FORCES,
+    **BLACKMARSH_NORTHEAST_WILDS_LARGE_FORCES,
 }
 
 BLACKMARSH_ALL_LEGS: dict[str, TravelLegSpec] = {

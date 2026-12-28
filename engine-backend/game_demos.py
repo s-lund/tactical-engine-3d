@@ -2225,6 +2225,106 @@ class DemoSetupMixin(VisualFixturesMixin):
             footprint=2,
         )
 
+    def _place_northeast_wilds_creature_demo(
+        self,
+        *,
+        unit_id: str,
+        name: str,
+        kind: str,
+        block: Any,
+        footprint: int = 1,
+    ) -> None:
+        from srd.creatures_northeast_wilds import apply_northeast_wilds_block
+        self.show_deployment_zone = False
+        mage = self.units.get("mage-1")
+        if mage is None:
+            return
+        if footprint >= 2:
+            for sid in [
+                k for k, u in list(self.units.items())
+                if u.controller == "scenery"
+                and abs(u.position.x - mage.position.x) <= 6
+                and abs(u.position.y - mage.position.y) <= 6
+            ]:
+                self.units.pop(sid, None)
+        occupied = self._occupied()
+        max_x = max(1, self.grid.width - footprint + 1)
+        max_y = max(1, self.grid.height - footprint + 1)
+        candidates = sorted(
+            ((x, y) for x in range(max_x) for y in range(max_y)),
+            key=lambda p: abs(p[0] - mage.position.x) + abs(p[1] - mage.position.y),
+        )
+        for x, y in candidates:
+            cells = {(x + ox, y + oy) for ox in range(footprint) for oy in range(footprint)}
+            if all(self.grid.is_walkable(fx, fy, occupied) for fx, fy in cells):
+                unit = Unit(
+                    id=unit_id,
+                    name=name,
+                    kind=kind,  # type: ignore[arg-type]
+                    controller="ai",
+                    position=Vec3(x=x, y=y, z=0),
+                    facing="S",
+                )
+                self.units[unit.id] = apply_northeast_wilds_block(unit, block)
+                mage.facing = "S"
+                return
+        raise ValueError(f"No walkable {footprint}x{footprint} clearing for {name} demo")
+
+    def place_pixie_sprite_demo(self) -> None:
+        """Blackmarsh Pixie Village (2203) Tiny Fey Sprite battle-map & pose check (SRD 5.2 p. 326)."""
+        from srd.creatures_northeast_wilds import SPRITE
+        self._place_northeast_wilds_creature_demo(
+            unit_id="pixie-sprite-1",
+            name="Canopy Pixie Archer",
+            kind="pixie_sprite",
+            block=SPRITE,
+            footprint=1,
+        )
+
+    def place_treant_demo(self) -> None:
+        """Blackmarsh Pixie Village (2203) Huge 3x3 Treant battle-map & pose check (SRD 5.2 p. 330)."""
+        from srd.creatures_northeast_wilds import TREANT
+        self._place_northeast_wilds_creature_demo(
+            unit_id="treant-1",
+            name="Old Bramblebough",
+            kind="treant",
+            block=TREANT,
+            footprint=3,
+        )
+
+    def place_cursed_ghost_demo(self) -> None:
+        """Blackmarsh Black-Stone Castle (2201) Medium Ghost battle-map & pose check (SRD 5.2 pp. 284–285)."""
+        from srd.creatures_northeast_wilds import GHOST
+        self._place_northeast_wilds_creature_demo(
+            unit_id="cursed-ghost-1",
+            name="Black-Stone Curse Ghost",
+            kind="cursed_ghost",
+            block=GHOST,
+            footprint=1,
+        )
+
+    def place_giant_ant_demo(self) -> None:
+        """Blackmarsh Giant Ant Warrens (2401) Large 2x2 Ankheg Giant Ant Soldier battle-map & pose check (SRD 5.2 p. 256)."""
+        from srd.creatures_northeast_wilds import ANKHEG
+        self._place_northeast_wilds_creature_demo(
+            unit_id="giant-ant-1",
+            name="Giant Ant Soldier",
+            kind="giant_ant",
+            block=ANKHEG,
+            footprint=2,
+        )
+
+    def place_stone_golem_demo(self) -> None:
+        """Blackmarsh Buried Cube (2401) Large 2x2 Stone Golem battle-map & pose check (SRD 5.2 p. 327)."""
+        from srd.creatures_northeast_wilds import STONE_GOLEM
+        self._place_northeast_wilds_creature_demo(
+            unit_id="stone-golem-1",
+            name="Star-Fallen Cube Sentinel",
+            kind="stone_golem",
+            block=STONE_GOLEM,
+            footprint=2,
+        )
+
     def place_ability_demo(self, ability_id: str) -> bool:
         """`?check=<ability_id>` → `<ability_id>_demo=1`."""
         known = {key: getattr(self, method) for key, method in ABILITY_DEMOS.items()}
