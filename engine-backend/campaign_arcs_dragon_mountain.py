@@ -95,7 +95,6 @@ from srd.creatures_dragon_mountain import (
     apply_dragon_mountain_block,
     resolve_dragon_mountain_creature,
 )
-from srd.sheets import SHEETS, apply_sheet
 
 DRAGON_MOUNTAIN_MAP_URL = "/assets/scenes/blackmarsh_dragon_mountain/dragon_mountain_map-v1.png"
 DRAGON_MOUNTAIN_SLICE2_MAP_URL = "/assets/scenes/blackmarsh_dragon_mountain/mountain_slopes_1309-v1.png"
@@ -386,16 +385,15 @@ def spawn_dragon_mountain_unit(actor_id: str, name: str, creature_spec: str, x: 
             bound_master_id = tag.removeprefix("bound=")
     block = resolve_dragon_mountain_creature(creature_id)
     kind = DRAGON_MOUNTAIN_SPRITE_KINDS.get(creature_id, "red_dragon")
-    base_kind = kind if kind in SHEETS else "fighter"
-    unit = apply_sheet(
-        Unit(
-            id=actor_id,
-            name=name,
-            kind=base_kind,  # type: ignore[arg-type]
-            controller="ai",
-            position=Vec3(x=x, y=y, z=0),
-            facing="S",
-        )
+    # The stat block alone defines this creature. No sandbox class sheet goes under it, or
+    # Fighter features (Savage Attacker, Second Wind) would survive into its combat rules.
+    unit = Unit(
+        id=actor_id,
+        name=name,
+        kind=kind,  # type: ignore[arg-type]
+        controller="ai",
+        position=Vec3(x=x, y=y, z=0),
+        facing="S",
     )
     apply_dragon_mountain_block(
         unit,
@@ -403,7 +401,6 @@ def spawn_dragon_mountain_unit(actor_id: str, name: str, creature_spec: str, x: 
         in_lair=in_lair,
         bound_master_id=bound_master_id,
     )
-    unit.kind = kind  # type: ignore[assignment]
     return unit
 
 
@@ -905,7 +902,7 @@ def _build_dragon_mountain_view_dict(
             "evidence_note": ke.evidence_note,
         }
         for kid, ke in sess.state.k1_factions.knowledge.items()
-        if kid in DRAGON_MOUNTAIN_KNOWLEDGE
+        if kid in DRAGON_MOUNTAIN_KNOWLEDGE and ke.status != "unheard"
     ]
     clocks = [
         {
@@ -921,13 +918,16 @@ def _build_dragon_mountain_view_dict(
         for cid, cs in sess.state.k3_travel.clocks.items()
         if cid in DRAGON_MOUNTAIN_K3_CLOCKS
     ]
+    # A foe who is dead, beaten or driven off is no longer there to be seen. Slipping past
+    # them, or slaying one young dragon of Scytheback's brood, leaves the rest in place.
+    dst = sess.state
     portrait_keys = {
         "loc.bmdm.ethanfeld_1506": ["ingwold"],
-        "loc.bmdm.ruined_settlement_1902": ["wyvern", "manticore"],
-        "loc.bmdm.scytheback_caverns_2105": ["red_dragon"],
-        "loc.bmdm.naomis_island_1307": ["naomi", "dryad"],
-        "loc.bmdm.mountain_slopes_1309": ["chimera", "gargoyle"],
-        "loc.bmdm.wizards_isle_1309": ["wizard_of_the_isle", "cee_three"],
+        "loc.bmdm.ruined_settlement_1902": ["wyvern", "manticore"] if dst.silver_mines_1902_outcome != "combat_cleared" else [],
+        "loc.bmdm.scytheback_caverns_2105": ["red_dragon"] if dst.alliance_2105_outcome != "scytheback_slain" else [],
+        "loc.bmdm.naomis_island_1307": ["naomi", "dryad"] if dst.naomi_1307_outcome != "combat_cleared" else [],
+        "loc.bmdm.mountain_slopes_1309": ["chimera", "gargoyle"] if dst.viz_ledge_1309_outcome != "combat_cleared" else [],
+        "loc.bmdm.wizards_isle_1309": ["wizard_of_the_isle", "cee_three"] if dst.wizard_1309_outcome != "defiance_victory" else [],
     }.get(loc, [])
     portraits = [
         {
@@ -1576,14 +1576,16 @@ class DragonMountainArcAdapter:
                     snapshot_json=snapshot.snapshot_json,
                     messages=[note],
                 ),
+                resource_delta=ArcResourceDelta(recover_all_downed_to_1hp=True),
                 messages=[note],
             )
 
-        effective_slice: ArcSlice = "slice2" if dmsess.state.slice2_unlocked else "slice1"
         xp_before = dmsess.state.party_xp
         gp_before = dmsess.state.party_gp
         rounds_before = dmsess.state.elapsed_rounds
         dm_note = settle_dragon_mountain_victory(dmsess, result.encounter_id)
+        # Read after settlement: winning here may itself unlock Slice 2.
+        effective_slice: ArcSlice = "slice2" if dmsess.state.slice2_unlocked else "slice1"
         messages = [f"Victory in {result.title}!", dm_note]
         xp_delta = max(0, int(dmsess.state.party_xp) - int(xp_before))
         gp_delta = int(dmsess.state.party_gp) - int(gp_before)
@@ -1601,6 +1603,7 @@ class DragonMountainArcAdapter:
             outcome_kind="victory",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
+                recover_all_downed_to_1hp=True,
                 xp_delta=xp_delta,
                 gold_gp_delta=gp_delta,
                 sync_gold=True,

@@ -285,6 +285,7 @@ class C5RogueMixin:
         hunter_extra = 0
         dealt = force_extra = rider = 0
         rider_type = weapon_type = ''
+        extra_lines: list[tuple[str, str, int | None]] = []  # Logged with the attack, not before it.
         hit = result.outcome == "hit"
         if hit:
             attacker.last_weapon_hit_id = defender.id
@@ -312,7 +313,7 @@ class C5RogueMixin:
             from srd.hunter_devotion import colossus, hit_damage_type
             hunter_extra = colossus(self, attacker, defender, dice, result.critical)
             if hunter_extra:
-                self._push_log('damage', actor=attacker.name, target=defender.name, text=f'Colossus Slayer: {hunter_extra} extra damage.', damage=hunter_extra)
+                extra_lines.append(('damage', f'Colossus Slayer: {hunter_extra} extra damage.', hunter_extra))
             weapon_type = hit_damage_type(attacker)
             dealt = result.damage + sneak_extra + hunter_extra
             if attacker.class_kit == 'barbarian':
@@ -322,8 +323,8 @@ class C5RogueMixin:
                 mark_extra += frenzy
                 dealt += frenzy
                 if frenzy:
-                    self._push_log('check', actor=attacker.name, target=defender.name,
-                        text=f'{attacker.name} deals {frenzy} extra {attacker.damage_type} damage with Frenzy.')
+                    extra_lines.append(('check',
+                        f'{attacker.name} deals {frenzy} extra {attacker.damage_type} damage with Frenzy.', None))
             if "enfeebled" in attacker.conditions:
                 dealt = max(0, dealt - dice.roll(1, 8))
             if "enlarged" in attacker.conditions:
@@ -348,8 +349,8 @@ class C5RogueMixin:
             rider, rider_type = self._block_rider(attacker, dice, result.critical)
             if rider:
                 mark_extra += rider
-                self._push_log('damage', actor=attacker.name, target=defender.name,
-                               text=f'{attacker.attack_name}: {rider} extra {rider_type.title()} damage.', damage=rider)
+                extra_lines.append(('damage',
+                                    f'{attacker.attack_name}: {rider} extra {rider_type.title()} damage.', rider))
         if cleave or horde or multiattack:
             pass  # Extra attack, not another Action or Light attack.
         elif opportunity:
@@ -365,14 +366,15 @@ class C5RogueMixin:
             else:
                 attacker.bonus_available = False
             attacker.light_extra_ready = False
-        context = {'attacker': attacker, 'bless_d4': bless_d4, 'cleave': cleave, 'horde': horde, 'multiattack': multiattack, 'dark': dark, 'defender': defender, 'defender_facing_at_strike': defender_facing_at_strike, 'dice': dice, 'invis_dis': invis_dis, 'light_bonus': light_bonus, 'mockery': mockery, 'opportunity': opportunity, 'origin': origin, 'result': result, 'target': target, 'sneak_faces': sneak_faces, 'sneak_extra': sneak_extra, 'sneak_check': sneak_check, 'mark_extra': mark_extra, 'hit': hit, 'hunter_extra': hunter_extra, 'weapon_type': weapon_type, 'dealt': dealt, 'force_extra': force_extra, 'rider': rider, 'rider_type': rider_type, 'cunning_choice': cunning_choice, 'saved_stealth_dc': saved_stealth_dc}
+        context = {'attacker': attacker, 'bless_d4': bless_d4, 'cleave': cleave, 'horde': horde, 'multiattack': multiattack, 'dark': dark, 'defender': defender, 'defender_facing_at_strike': defender_facing_at_strike, 'dice': dice, 'invis_dis': invis_dis, 'light_bonus': light_bonus, 'mockery': mockery, 'opportunity': opportunity, 'origin': origin, 'result': result, 'target': target, 'sneak_faces': sneak_faces, 'sneak_extra': sneak_extra, 'sneak_check': sneak_check, 'mark_extra': mark_extra, 'hit': hit, 'hunter_extra': hunter_extra, 'weapon_type': weapon_type, 'dealt': dealt, 'force_extra': force_extra, 'rider': rider, 'rider_type': rider_type, 'cunning_choice': cunning_choice, 'saved_stealth_dc': saved_stealth_dc, 'extra_lines': extra_lines}
         if hit and self._offer_uncanny_dodge(defender, attacker=attacker, result=result,
             components=[(dealt, weapon_type), (force_extra, 'force'), *([(rider, rider_type)] if rider else [])],
             continuation='_complete_c5_held_weapon', context=context, weapon=True):
             return None
         return self._complete_c5_held_weapon(**context)
 
-    def _complete_c5_held_weapon(self, *, attacker, bless_d4, cleave, horde, multiattack, dark, defender, defender_facing_at_strike, dice, invis_dis, light_bonus, mockery, opportunity, origin, result, target, sneak_faces, sneak_extra, sneak_check, mark_extra, hit, hunter_extra, weapon_type, dealt, force_extra, rider, rider_type, cunning_choice, saved_stealth_dc=None, half=False):
+    def _complete_c5_held_weapon(self, *, attacker, bless_d4, cleave, horde, multiattack, dark, defender, defender_facing_at_strike, dice, invis_dis, light_bonus, mockery, opportunity, origin, result, target, sneak_faces, sneak_extra, sneak_check, mark_extra, hit, hunter_extra, weapon_type, dealt, force_extra, rider, rider_type, cunning_choice, saved_stealth_dc=None, half=False, extra_lines=()):
+        extra_lines = list(extra_lines)
         choices = [c for c in str(cunning_choice).split('+') if c and c != 'skip']
         if hit:
             from srd.wave_c import choose_preferred_damage_type, shillelagh_active
@@ -381,8 +383,7 @@ class C5RogueMixin:
             divine_extra = dice.roll(2 if result.critical else 1, 4) if "divine_favor" in attacker.conditions else 0
             if divine_extra:
                 mark_extra += divine_extra
-                self._push_log('damage', actor=attacker.name, target=defender.name,
-                               text=f'Divine Favor: {divine_extra} extra Radiant damage.', damage=divine_extra)
+                extra_lines.append(('damage', f'Divine Favor: {divine_extra} extra Radiant damage.', divine_extra))
             taken = self._hurt(defender, dealt, dice, damage_type=weapon_type, source=attacker,
                 critical=result.critical, components=attack_components([(dealt, weapon_type), (force_extra, 'force'),
                     *([(divine_extra, 'radiant')] if divine_extra else []),
@@ -462,6 +463,7 @@ class C5RogueMixin:
             sneak_extra=sneak_extra,
             extra_bonus=bless_d4,
             damage_type=weapon_type if hit else None,
+            extra_lines=extra_lines,
         )
         if hit and 'cunning_strike_withdraw' in choices:
             self._offer_feature_move(attacker, 'cunning_strike_withdraw')

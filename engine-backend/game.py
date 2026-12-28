@@ -42,6 +42,7 @@ from game_chromatic import ChromaticMixin
 import random
 from game_playback import PlaybackQueueMixin, PendingMove, PendingCombat, PendingPlayback
 from dataclasses import replace
+from collections.abc import Iterable
 from typing import cast
 
 from ai import nearest_unit
@@ -1228,6 +1229,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         sneak_extra = 0
         sneak_check = None
         mark_extra = 0
+        extra_lines: list[tuple[str, str, int | None]] = []  # Logged with the attack, not before it.
         hit = result.outcome == "hit"
         if hit:
             attacker.last_weapon_hit_id = defender.id
@@ -1254,7 +1256,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             from srd.hunter_devotion import colossus, hit_damage_type
             hunter_extra = colossus(self, attacker, defender, dice, result.critical)
             if hunter_extra:
-                self._push_log('damage', actor=attacker.name, target=defender.name, text=f'Colossus Slayer: {hunter_extra} extra damage.', damage=hunter_extra)
+                extra_lines.append(('damage', f'Colossus Slayer: {hunter_extra} extra damage.', hunter_extra))
             weapon_type = hit_damage_type(attacker)
             from srd.wave_c import choose_preferred_damage_type, shillelagh_active
             if shillelagh_active(attacker):
@@ -1267,8 +1269,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
                 mark_extra += frenzy
                 dealt += frenzy
                 if frenzy:
-                    self._push_log('check', actor=attacker.name, target=defender.name,
-                        text=f'{attacker.name} deals {frenzy} extra {attacker.damage_type} damage with Frenzy.')
+                    extra_lines.append(('check',
+                        f'{attacker.name} deals {frenzy} extra {attacker.damage_type} damage with Frenzy.', None))
             if "enfeebled" in attacker.conditions:
                 dealt = max(0, dealt - dice.roll(1, 8))
             if "enlarged" in attacker.conditions:
@@ -1284,13 +1286,12 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             rider, rider_type = self._block_rider(attacker, dice, result.critical)
             if rider:
                 mark_extra += rider
-                self._push_log('damage', actor=attacker.name, target=defender.name,
-                               text=f'{attacker.attack_name}: {rider} extra {rider_type.title()} damage.', damage=rider)
+                extra_lines.append(('damage',
+                                    f'{attacker.attack_name}: {rider} extra {rider_type.title()} damage.', rider))
             divine_extra = dice.roll(2 if result.critical else 1, 4) if "divine_favor" in attacker.conditions else 0
             if divine_extra:
                 mark_extra += divine_extra
-                self._push_log('damage', actor=attacker.name, target=defender.name,
-                               text=f'Divine Favor: {divine_extra} extra Radiant damage.', damage=divine_extra)
+                extra_lines.append(('damage', f'Divine Favor: {divine_extra} extra Radiant damage.', divine_extra))
             taken = self._hurt(defender, dealt, dice, damage_type=weapon_type, source=attacker,
                 critical=result.critical, components=[(dealt, weapon_type), (force_extra, 'force'),
                                                       *([(divine_extra, 'radiant')] if divine_extra else []),
@@ -1388,6 +1389,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             sneak_extra=sneak_extra,
             extra_bonus=bless_d4,
             damage_type=weapon_type if hit else None,
+            extra_lines=extra_lines,
         )
         self._after_weapon_mastery(attacker, defender, result)
         from srd.hunter_devotion import offer_horde
@@ -1451,7 +1453,14 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         sneak_extra: int,
         extra_bonus: int = 0,
         damage_type: str | None = None,
+        extra_lines: Iterable[tuple[str, str, int | None]] = (),
     ) -> None:
+        """Log one attack roll and everything it dealt, in reading order.
+
+        `extra_lines` holds `(kind, text, damage)` for damage riders (stat-block riders,
+        Colossus Slayer, Frenzy, Divine Favor). They follow the roll they belong to: logged
+        earlier they read as part of the previous strike, even when that one missed.
+        """
         kind, text = format_attack_line(
             attacker,
             defender,
@@ -1519,6 +1528,14 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
                 sneak_reason=sneak_check.reason,
                 damage=sneak_extra if sneak_check.applied else 0,
                 critical=critical,
+            )
+        for extra_kind, extra_text, extra_damage in extra_lines:
+            self._push_log(
+                extra_kind,
+                actor=attacker.name,
+                target=defender.name,
+                text=extra_text,
+                **({} if extra_damage is None else {"damage": extra_damage}),
             )
         if hit and defender.hp <= 0:
             self._push_log(
@@ -3311,6 +3328,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
                     save = resolve_save(dice, target=unit, score=unit.wisdom, dc=dc, ability="WIS",
                         disadvantage=meta.get('metamagic', {}).get('modifier') == 'heightened', botanical_context=self.botanical_context)
                     if save.success:
+                        remove_status(unit, spell="hold_person", source=holder.id)
                         unit.conditions = [
                             item
                             for item in unit.conditions
@@ -3773,6 +3791,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         if damage_type in ELEMENTS and not c5_damage_ready:
             damage_type = caster.spell_modifiers.get(spell, {}).get('damage_type', damage_type)
         hit = result.outcome == "hit"
+        doused: int | None = None
         if hit and not c5_damage_ready:
             faces = self._maybe_empower(caster, list(result.damage_faces), damage_die)
             faces = self._c5_burst_damage_faces(caster, ability, faces=faces,
@@ -3789,6 +3808,11 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
                 return self.to_state()
             taken = self._hurt(target, result.damage, dice, damage_type=damage_type, source=caster, spell=spell, critical=result.critical,
                 components=attack_components([(result.damage, damage_type)], half=half))
+            # Playing the Game -> Underwater Combat -> Fire Resistance (p. 16),
+            # rules/SRD_CC_v5.2.pdf: the water itself halves this Fire, so nothing on the
+            # target explains the lost damage. Report what was dealt, not what was rolled.
+            if self.underwater and damage_type == 'fire' and taken < result.damage:
+                doused = taken
             from game_spells_l4_l6 import run_attack_hit as _run_l4_l6_attack_hit
 
             _run_l4_l6_attack_hit(self, caster, target, dice=dice, critical=result.critical)
@@ -3885,8 +3909,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
                     name=ability.label,
                     die=damage_die,
                     damage_type=damage_type,
-                ),
-                damage=result.damage,
+                ) + (f" · underwater Resistance: {doused} dealt" if doused is not None else ""),
+                damage=result.damage if doused is None else doused,
                 damage_faces=list(result.damage_faces),
                 attack_name=ability.label,
                 critical=result.critical,
@@ -3910,7 +3934,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             target,
             ability=ability,
             outcome=result.outcome,
-            damage=result.damage,
+            damage=result.damage if doused is None else doused,
             damage_type=damage_type,
             projectile=projectile,
             d20=result.d20,

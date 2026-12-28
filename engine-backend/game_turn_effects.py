@@ -40,6 +40,7 @@ from srd.mastery import (
     turn_start as mastery_start,
 )
 from srd.saves import resolve_save
+from srd.status import remove_status
 from srd.underwater import (
     effective_underwater_speed_feet,
     has_freedom_of_movement,
@@ -800,6 +801,9 @@ def run_end_turn_conditions(
             save_success=save.success,
         )
         if save.success:
+            # Without its source entry the next `sync_status` cannot bring Paralyzed back
+            # while the caster still holds somebody else.
+            remove_status(unit, spell="hold_person", source=holder.id)
             unit.conditions = [c for c in unit.conditions if c not in {"paralyzed", "incapacitated"}]
             holder.concentration_target_ids.remove(unit.id)
             if not holder.concentration_target_ids:

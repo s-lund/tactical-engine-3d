@@ -57,6 +57,7 @@ from adventure.vasan_operations import (
     EGIL_THREE_STAGE_FORCE,
     TAVIS_RESTORE_GP,
     TAVIS_SCROLL_STOCK,
+    succession_ending_id,
     VASAN_K3_CLOCKS,
     VASAN_K3_LEGS,
     VASAN_KNOWLEDGE,
@@ -110,7 +111,6 @@ from srd.creatures_vasan import (
     resolve_vasan_creature,
 )
 from srd.dice import ability_modifier
-from srd.sheets import SHEETS, apply_sheet
 
 VasanSession = VasanSlice1Session | VasanSlice2Session
 
@@ -195,6 +195,11 @@ LEADER_NAMES: dict[str, str] = {
     "hamdir": "Hamdir",
     "king_ragnar": "King Ragnar the Ringless",
     "chief_yngvar": "Chief Yngvar",
+}
+
+# Vasan names for blocks whose SRD chassis has another name ("Warrior Veteran").
+RANK_NAMES: dict[str, str] = {
+    "vasan_huscarl": "Vasan Huscarl",
 }
 
 ENCOUNTER_TITLES: dict[str, str] = {
@@ -399,11 +404,14 @@ def current_description(sess: VasanSession) -> str:
             "bmv1.egil.raid_executed" if vs.quests.get("quest.bmv.coastal_raiders") == "raid_weathered"
             else "bmv1.egil.cleared" if "fact.bmv.egil_fleet_broken" in facts else "bmv1.egil.guarded"
         ),
-        "loc.bmv.taldane_hall": "bmv2.taldane.sober" if vs.ragnar_sober else "bmv2.taldane.drunk",
+        "loc.bmv.taldane_hall": (
+            "bmv2.taldane.fallen" if not vs.ragnar_alive
+            else "bmv2.taldane.sober" if vs.ragnar_sober else "bmv2.taldane.drunk"
+        ),
         "loc.bmv.gamla_thingstead": "bmv2.gamla.resolved" if "fact.bmv.gamla_reckoned" in facts else "bmv2.gamla.guarded",
         "loc.bmv.daretop_hall": "bmv2.daretop.resolved" if "fact.bmv.daretop_settled" in facts else "bmv2.daretop.initial",
         "loc.bmv.thingstead_council": (
-            f"bmv2.ending.{vs.succession_outcome}" if vs.succession_outcome != "unresolved" else "bmv2.moot.desc"
+            succession_ending_id(vs) if vs.succession_outcome != "unresolved" else "bmv2.moot.desc"
         ),
     }.get(loc)
     if tid is None:
@@ -462,10 +470,16 @@ def _check_note(state, total: int, hid: str, sk: str, d20: int, bonus: int, dc: 
 def spawn_vasan_unit(actor_id: str, name: str, creature_id: str, x: int, y: int) -> Unit:
     blk = resolve_vasan_creature(creature_id)
     kind = VASAN_STANDIN_KINDS.get(blk.id, "barbarian")
-    base = kind if kind in SHEETS else "zombie"
-    unit = apply_sheet(Unit(id=actor_id, name=name, kind=base, controller="ai", position=Vec3(x=x, y=y, z=0), facing="S"))
+    # The stat block alone defines this creature; a class sheet under it would leak class features.
+    unit = Unit(
+        id=actor_id,
+        name=name,
+        kind=kind,  # type: ignore[arg-type]
+        controller="ai",
+        position=Vec3(x=x, y=y, z=0),
+        facing="S",
+    )
     apply_vasan_block(unit, blk)
-    unit.kind = kind  # type: ignore[assignment]
     return unit
 
 
@@ -547,7 +561,7 @@ def build_vasan_arena(st, rng, sess: VasanSession, enc_id: str, mode: str, share
     for creature in roster:
         counts[creature] = counts.get(creature, 0) + 1
         blk = resolve_vasan_creature(creature)
-        label = LEADER_NAMES.get(creature) or f"{blk.srd_ref} {counts[creature]}"
+        label = LEADER_NAMES.get(creature) or f"{RANK_NAMES.get(creature, blk.srd_ref)} {counts[creature]}"
         specs.append((f"bmv_{creature}_{counts[creature]}", label, f"vasan:{creature}"))
     title = ENCOUNTER_TITLES.get(enc_id, enc_id)
     if mode == "holmgang":
@@ -890,22 +904,28 @@ def _combat_detail(sess: VasanSession, enc_id: str) -> str | None:
     return _text(sess, tid, "") or None if tid else None
 
 
-def vasan_portraits(sess: VasanSession):
-    from campaign_arcs import ArcPortraitView
-
-    vs = sess.state
-    keys = {
+def _portrait_keys(vs) -> list[str]:
+    """Who the party meets here. A foe who is dead, beaten or gone is no longer shown."""
+    raided = vs.quests.get("quest.bmv.coastal_raiders") == "raid_weathered"
+    egil_gone = not vs.egil_alive or vs.egil_truced or vs.egil_yielded or raided  # His fleet has sailed.
+    return {
         "loc.bmv.ysby_harbor": ["bjarni"],
         "loc.bmv.tavis_shrine": ["tavis"],
         "loc.bmv.kostbera_hut": ["kostbera"],
-        "loc.bmv.crab_shoals": ["giant_crab"],
+        "loc.bmv.crab_shoals": ["giant_crab"] if vs.quests.get("quest.bmv.crab_hunt") != "completed" else [],
         "loc.bmv.supply_cove": [],
-        "loc.bmv.egil_anchorage": ["egil"] if vs.egil_alive else [],
+        "loc.bmv.egil_anchorage": [] if egil_gone else ["egil"],
         "loc.bmv.taldane_hall": ["ragnar"] if vs.ragnar_alive else [],
         "loc.bmv.gamla_thingstead": ["yngvar"] if vs.yngvar_alive else [],
         "loc.bmv.daretop_hall": [k for k, alive in (("kalfvald", vs.kalfvald_alive), ("hamdir", vs.hamdir_alive)) if alive],
         "loc.bmv.thingstead_council": [k for k, alive in (("ragnar", vs.ragnar_alive), ("yngvar", vs.yngvar_alive), ("bjarni", vs.bjarni_alive)) if alive],
     }.get(vs.location, [])
+
+
+def vasan_portraits(sess: VasanSession):
+    from campaign_arcs import ArcPortraitView
+
+    keys = _portrait_keys(sess.state)
     return [ArcPortraitView(id=k, name=VASAN_PORTRAITS[k][0], role=VASAN_PORTRAITS[k][1], url=VASAN_PORTRAITS[k][2]) for k in keys]
 
 
@@ -1135,7 +1155,7 @@ def build_vasan_view(state, sess: VasanSession, stored):
             evidence_note=vs.k1_factions.knowledge[kid].evidence_note,
         )
         for kid in VASAN_KNOWLEDGE
-        if kid in vs.k1_factions.knowledge
+        if kid in vs.k1_factions.knowledge and vs.k1_factions.knowledge[kid].status != "unheard"
     ]
     clocks = []
     for cid, spec in VASAN_K3_CLOCKS.items():
@@ -1166,7 +1186,7 @@ def build_vasan_view(state, sess: VasanSession, stored):
         ))
     ending = None
     if vs.succession_outcome != "unresolved":
-        ending = _text(sess, f"bmv2.ending.{vs.succession_outcome}", vs.succession_outcome)
+        ending = _text(sess, succession_ending_id(vs), vs.succession_outcome)
     elif not is_slice2(sess) and vs.quests.get("quest.bmv.coastal_raiders") in SLICE1_DONE:
         key = "fleet_broken" if vs.quests.get("quest.bmv.coastal_raiders") == "broken" else "raid_weathered"
         ending = _text(sess, f"bmv1.ending.{key}", key)
@@ -1520,7 +1540,7 @@ def _build_vasan_view_dict(
             "evidence_note": vs.k1_factions.knowledge[kid].evidence_note,
         }
         for kid in VASAN_KNOWLEDGE
-        if kid in vs.k1_factions.knowledge
+        if kid in vs.k1_factions.knowledge and vs.k1_factions.knowledge[kid].status != "unheard"
     ]
     clocks = []
     for cid, spec in VASAN_K3_CLOCKS.items():
@@ -1555,23 +1575,12 @@ def _build_vasan_view_dict(
         )
     ending = None
     if vs.succession_outcome != "unresolved":
-        ending = _text(sess, f"bmv2.ending.{vs.succession_outcome}", vs.succession_outcome)
+        ending = _text(sess, succession_ending_id(vs), vs.succession_outcome)
     elif not is_slice2(sess) and vs.quests.get("quest.bmv.coastal_raiders") in SLICE1_DONE:
         key = "fleet_broken" if vs.quests.get("quest.bmv.coastal_raiders") == "broken" else "raid_weathered"
         ending = _text(sess, f"bmv1.ending.{key}", key)
 
-    portrait_keys = {
-        "loc.bmv.ysby_harbor": ["bjarni"],
-        "loc.bmv.tavis_shrine": ["tavis"],
-        "loc.bmv.kostbera_hut": ["kostbera"],
-        "loc.bmv.crab_shoals": ["giant_crab"],
-        "loc.bmv.supply_cove": [],
-        "loc.bmv.egil_anchorage": ["egil"] if vs.egil_alive else [],
-        "loc.bmv.taldane_hall": ["ragnar"] if vs.ragnar_alive else [],
-        "loc.bmv.gamla_thingstead": ["yngvar"] if vs.yngvar_alive else [],
-        "loc.bmv.daretop_hall": [k for k, alive in (("kalfvald", vs.kalfvald_alive), ("hamdir", vs.hamdir_alive)) if alive],
-        "loc.bmv.thingstead_council": [k for k, alive in (("ragnar", vs.ragnar_alive), ("yngvar", vs.yngvar_alive), ("bjarni", vs.bjarni_alive)) if alive],
-    }.get(vs.location, [])
+    portrait_keys = _portrait_keys(vs)
     portraits = [
         {"id": k, "name": VASAN_PORTRAITS[k][0], "role": VASAN_PORTRAITS[k][1], "url": VASAN_PORTRAITS[k][2]}
         for k in portrait_keys
@@ -2283,7 +2292,7 @@ class VasanArcAdapter:
         for creature in roster:
             counts[creature] = counts.get(creature, 0) + 1
             blk = resolve_vasan_creature(creature)
-            label = LEADER_NAMES.get(creature) or f"{blk.srd_ref} {counts[creature]}"
+            label = LEADER_NAMES.get(creature) or f"{RANK_NAMES.get(creature, blk.srd_ref)} {counts[creature]}"
             combatant_specs.append(
                 ArcCombatantSpec(
                     actor_id=f"bmv_{creature}_{counts[creature]}",
@@ -2372,14 +2381,16 @@ class VasanArcAdapter:
                     snapshot_json=snapshot.snapshot_json,
                     messages=[note],
                 ),
+                resource_delta=ArcResourceDelta(recover_all_downed_to_1hp=True),
                 messages=[note],
             )
 
-        effective_slice: ArcSlice = "slice2" if is_slice2(vsess) else "slice1"
         xp_before = vsess.state.party_xp - int(getattr(vsess, "_catchup_xp", 0))
         gp_before = vsess.state.party_gp
         rounds_before = vsess.state.elapsed_rounds
         vres = _settle_vasan_victory_from_input(vsess, result.encounter_id, result.holmgang_leader_yielded)
+        # Read after settlement: winning here may itself unlock Slice 2.
+        effective_slice: ArcSlice = "slice2" if is_slice2(vsess) else "slice1"
         if result.holmgang_leader_yielded and result.holmgang_leader_id:
             creature_key = HOLMGANG_LEADERS.get(result.encounter_id, "")
             leader_name = LEADER_NAMES.get(creature_key, result.holmgang_leader_id)
@@ -2403,6 +2414,7 @@ class VasanArcAdapter:
             outcome_kind="victory",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
+                recover_all_downed_to_1hp=True,
                 xp_delta=xp_delta,
                 gold_gp_delta=gp_delta,
                 sync_gold=True,

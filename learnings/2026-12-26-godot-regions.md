@@ -91,7 +91,7 @@ in `demos.gd` the only faults are the 14 demonstrations that come after it.
   in three runs after winning `encounter.bmo.1302_camden_mines`, while runs that settled Camden via patrol saved
   without error. Reopening the game in a second sitting restored the expedition intact and saving worked again
   (the same class of failure previously seen once in Legacy on day 6).
-- **Rumor 20 spoiler in the server's knowledge summary:** `OSTROBARD_KNOWLEDGE["rumor.bm.20"].summary` begins
+- **Rumor 20 spoiler in the server's knowledge summary — repaired on 28 December (see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md)):** `OSTROBARD_KNOWLEDGE["rumor.bm.20"].summary` begins
   with `"False rumor claiming..."` while its status is still `rumor_heard`, before the party asks Duke Caedwine.
 
 ### Found in Raven (27 December 2026, on commit `e820713` — all repaired, see [2026-12-27-manual-save-origin-and-raven-polish.md](2026-12-27-manual-save-origin-and-raven-polish.md))
@@ -123,7 +123,7 @@ shows raw underscores, an always-empty `○` circle (because Raven stores `"comb
 true lever rules, shows canonical document names, hides raw knowledge IDs, formats encounter statuses cleanly,
 and omits `Encounters` until populated.
 
-### Found in Vasan (27 December 2026, on commit `e7b6ae5`)
+### Found in Vasan (27 December 2026, on commit `e7b6ae5` — all repaired on 28 December, see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md))
 
 - **In-region field services fail with `vasan_outer_nested_k3_mismatch` (`engine-backend/adventure/campaign_regions.py` lines 2132–2136):**
   `sync_active_region_from_state` updates `data["vasan"]["payload"]["vasan_state"]["k3_travel"]` via
@@ -143,7 +143,7 @@ and omits `Encounters` until populated.
   all `VASAN_KNOWLEDGE` entries even while `status == "unheard"`, and `vasan_huscarl` spawns use `blk.srd_ref`
   (`"Warrior Veteran"`) as their combat name.
 
-### Found in Smoking Bay (27 December 2026, on commit `4bc716b`)
+### Found in Smoking Bay (27 December 2026, on commit `4bc716b` — all repaired on 28 December, see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md))
 
 - **CRITICAL — Winning `encounter.bmsb.2618_ochre_ship` in Slice 1 crashes `settle_combat` (`engine-backend/campaign_arcs_smoking_bay.py:2493`):**
   `SmokingBayArcAdapter.settle_combat` computes `effective_slice = "slice2" if sbsess.state.slice_unlocked >= 2 else "slice1"`
@@ -175,7 +175,7 @@ and omits `Encounters` until populated.
   defeated bosses (`Dragon Turtle`, `Lord Travvarn`, `Archon Devers`) or off-site NPCs (`Lord Travvarn` at `1816`,
   `Sapphire Enchantress` at `2410`) visible.
 
-### Found in Dragon Mountain (28 December 2026, on commit `3843c38`)
+### Found in Dragon Mountain (28 December 2026, on commit `3843c38` — repaired the same day but for the `hover_z` of flyers in the browser, see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md))
 
 - **Dragon Mountain monsters inherit Fighter's `Savage Attacker` feat (`engine-backend/campaign_arcs_dragon_mountain.py:407`):**
   `spawn_dragon_mountain_unit` falls back to `base_kind = "fighter"` in `apply_sheet(...)` for creatures absent
@@ -204,7 +204,7 @@ and omits `Encounters` until populated.
   workspace maps `"tribute_truce"` and `"young_slain"` (falling back to raw lowercase text); Godot formats them
   cleanly via `STATUSES` and `HeroDraft.words`.
 
-### Found in Western Wilds (28 December 2026, on commit `e8ef187`)
+### Found in Western Wilds (28 December 2026, on commit `e8ef187` — all repaired the same day, see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md))
 
 - **CRITICAL — `encounter.bmww.0415_nixie_sisters` and `encounter.bmww.0515_lake_king_court` fail to launch combat (`engine-backend/campaign_arcs_western_wilds.py:166–181`, `srd/creatures_western_wilds.py:766`):**
   `ENCOUNTER_SPECS` passes `"western_wilds:nixie_sister"` for both encounters, while `NIXIE_SISTER` has
@@ -215,6 +215,8 @@ and omits `Encounters` until populated.
   `King Graptar the Stupendous attacks Bram with +1 Warhammer — miss (2d20 7/5 keep 7 + 7 = 14 vs AC 17 · Advantage)`
   still logs and applies `+1 Warhammer: 1 extra Poison damage.`, reducing Bram's HP from 80 to 66 after one
   13-damage hit and one miss.
+  *Explained on 28 December:* the log wrote extra damage before its own attack line, so the poison belonged to the
+  next hit (13 + 1 = 14). A miss does no damage.
 - **Western Wilds monsters inherit Fighter's `Savage Attacker` feat and `second_wind` (`engine-backend/campaign_arcs_western_wilds.py:372`):**
   `spawn_western_wilds_unit` falls back to `base_kind = "fighter"` in `apply_sheet(...)` for creatures absent
   from `SHEETS`, leaking `origin_feat='savage_attacker'` and `granted_abilities=['second_wind']` onto Western
@@ -233,7 +235,7 @@ and omits `Encounters` until populated.
   `High Chief Cruk`, `Daur Anthar Guardian`, `Gorge Bridge Guardian`, `Black Dragon Mother`) visible on scenes
   after clearing sites in battle.
 
-### Found in Southern Frontier (28 December 2026, on commit `494ddfa`)
+### Found in Southern Frontier (28 December 2026, on commit `494ddfa` — all repaired the same day, see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md))
 
 - **CRITICAL — `encounter.bmsf.1709_weretiger_monolith` cannot settle, withdraw, or concede once any hero passes a Weretiger Bite CON save (`engine-backend/game_monsters.py:271`):**
   `meta_def["weretiger_curse_immune"] = immune_ids` writes a Python `list[str]` (e.g. `['bmsf_wt_elder']`) into
@@ -266,7 +268,7 @@ and omits `Encounters` until populated.
   `0` damage on misses vs AC 30, `+6` Poison on hits vs AC 5), and `spawn_southern_frontier_unit` calls
   `apply_southern_frontier_block` directly (no Fighter `Savage Attacker` leak).
 
-### Found in Greywoods & Halfling Shire (28 December 2026, on commit `763829d`)
+### Found in Greywoods & Halfling Shire (28 December 2026, on commit `763829d` — all repaired the same day, see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md))
 
 - **CRITICAL — Bloodied `Swarm of Venomous Snakes` crashes combat (`engine-backend/game_monsters.py:480`):**
   `_resolve_block_event` assigns `attacker.attack_die = block.swarm_bloodied_die` whenever a

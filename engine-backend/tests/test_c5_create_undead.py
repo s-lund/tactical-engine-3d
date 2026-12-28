@@ -199,6 +199,15 @@ def test_command_default_dodge_reassert_expiry_and_reload_prevents_corpse_reuse(
     on_turn_end(combat_s, spawned[0])
     assert spawned[0].controller == "ai"
     assert spawned[0].spell_modifiers[CREATE_UNDEAD_ID]["controlled"] is False
+    # Unit.spell_modifiers is dict[str, dict]: a bare list here made the save unreadable.
+    left = [g.id for g in spawned[1:]]
+    assert combat_c.spell_modifiers["create_undead_minion_ids"]["ids"] == left
+    # An arena from before the fix may still hold the list; the next expiry repairs it.
+    combat_c.spell_modifiers["create_undead_minion_ids"] = list(left)
+    spawned[1].spell_modifiers[CREATE_UNDEAD_ID]["control_rounds_left"] = 1
+    on_turn_end(combat_s, spawned[1])
+    assert combat_c.spell_modifiers["create_undead_minion_ids"]["ids"] == left[1:]
+    assert type(combat_c).model_validate_json(combat_c.model_dump_json()).id == combat_c.id
 
 
 def test_combat_restriction_skip_cancel_and_atomic_rejections():

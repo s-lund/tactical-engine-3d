@@ -1080,7 +1080,10 @@ class L2AbilityMixin:
         if any(target.creature_type != 'humanoid' for target in targets):
             raise ValueError('Hold Person requires Humanoids.')
         self._spend_cast(caster, ability)
-        self._begin_concentration(caster, ability, targets)
+        # Nobody is held yet: `_begin_concentration` would mark its targets Paralyzed before
+        # they roll, and a target that saves would keep it (Spell Descriptions -> Hold Person,
+        # rules/SRD_CC_v5.2.pdf). `_add_status` below applies it to those who fail.
+        self._begin_concentration(caster, ability, [])
         affected = []
         for target in targets:
             if self._status_save(target, 'WIS', unit_spell_save_dc(caster, ability.id), source=caster):

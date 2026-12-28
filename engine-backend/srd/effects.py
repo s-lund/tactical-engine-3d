@@ -186,7 +186,7 @@ _BUFF_ROWS: dict[str, tuple[str, str, str]] = {
     ),
     "sf_bog_waders": (
         "marsh_waders",
-        "Shelleater Bog-Wader Stakes: Safe footing over coastal snares & shell-pits",
+        "Shelleater Bog-Wader Stakes: Bog, snares & shell-pits do not slow you",
         "longstrider",
     ),
     "weretiger_curse": (
@@ -235,7 +235,7 @@ _BUFF_ROWS: dict[str, tuple[str, str, str]] = {
         "flame_blade",
     ),
     "underwater": (
-        "water_breathing",
+        "underwater",
         "Underwater (SRD 5.2 p. 16): Fire Resistance; non-Piercing melee without Swim Speed and ranged weapons have Disadvantage",
         "water_breathing",
     ),
@@ -255,7 +255,7 @@ _BUFF_ROWS: dict[str, tuple[str, str, str]] = {
         "water_breathing",
     ),
     "suffocating": (
-        "ray_of_enfeeblement",
+        "suffocating",
         "Suffocating (SRD 5.2 p. 189): +1 Exhaustion at end of each turn until able to breathe",
         "ray_of_enfeeblement",
     ),
@@ -506,6 +506,18 @@ def collect_unit_effects(unit: Unit, roster: Iterable[Unit]) -> list[UnitEffectV
                 "Addled (Open Hand)",
                 "Cannot make Opportunity Attacks until the start of its next turn.",
                 "flurry_of_blows",
+            ),
+            # Monsters → Hill Giant and Pirate Captain; Rules Glossary → Poisoned and
+            # Charmed, rules/SRD_CC_v5.2.pdf.
+            "hill_giant_trash_lob": (
+                "Poisoned (Trash Lob)",
+                "Disadvantage on attack rolls and ability checks until the end of its next turn.",
+                "poison_spray",
+            ),
+            "pirate_charm": (
+                "Charmed (Captain's Charm)",
+                "Cannot attack the charmer or target it with harmful abilities until the start of the charmer's next turn.",
+                "charm_person",
             ),
             "frosts_chill": (
                 "Frost's Chill",

@@ -1404,6 +1404,7 @@ class LegacyArcAdapter:
                     snapshot_json=snapshot.snapshot_json,
                     messages=[note],
                 ),
+                resource_delta=ArcResourceDelta(recover_all_downed_to_1hp=True),
                 messages=[note],
             )
 
@@ -1435,6 +1436,7 @@ class LegacyArcAdapter:
             outcome_kind="victory",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
+                recover_all_downed_to_1hp=True,
                 xp_delta=xp_delta,
                 gold_gp_delta=gp_delta,
                 sync_gold=True,

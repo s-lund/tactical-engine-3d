@@ -139,7 +139,7 @@ GREYWOODS_SHIRE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.04",
             source_anchor="Blackmarsh Rumor 4 (RTF L130, F); 0804 Stardell Falls (L208–213)",
             canonical_truth="false",
-            summary="False tavern slander claiming the Greywood elves hold wild parties of debauchery in Castle Blackmarsh.",
+            summary="The Greywood elves hold wild parties of debauchery in Castle Blackmarsh.",
             related_factions=("faction.bm.greywood_court",),
         ),
         KnowledgeDeclaration(
@@ -343,6 +343,15 @@ def _default_k1() -> FactionLedgerState:
             "faction.bm.greywood_court",
         },
     )
+    hear_shire_gossip(k1)
+    return k1
+
+
+def hear_shire_gossip(k1: FactionLedgerState) -> None:
+    """Rumors 3 and 4 are common talk, so the party has heard them on arrival.
+
+    `hear_rumor` never lowers an entry the party has already verified or refuted.
+    """
     hear_rumor(
         k1,
         knowledge_id="rumor.bm.03",
@@ -357,7 +366,6 @@ def _default_k1() -> FactionLedgerState:
         heard_from="Castle Blackmarsh tavern talk",
         current_round=0,
     )
-    return k1
 
 
 def _default_k3() -> TravelLedgerState:

@@ -135,10 +135,7 @@ SMOKING_BAY_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
         id="rumor.bm.07",
         source_anchor="blackmarsh.rumor.07 (RTF L133)",
         canonical_truth="partial",
-        summary=(
-            "Lord Mazardan of Oldan Hold is rumored to pay 1,000 gp per Viz "
-            "(partially false: he actually offers 200 gp per Viz)."
-        ),
+        summary="Lord Mazardan of Oldan Hold is said to pay 1,000 gp per Viz.",
         related_factions=("faction.bm.viz_club",),
     ),
     "rumor.bm.14": KnowledgeDeclaration(
@@ -152,7 +149,7 @@ SMOKING_BAY_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
         id="rumor.bm.17",
         source_anchor="blackmarsh.rumor.17 (RTF L143, L355, L404)",
         canonical_truth="false",
-        summary="False rumor claiming Myrmidons of Sarrath lead an invasion force into Blackmarsh.",
+        summary="Myrmidons of Sarrath lead an invasion force into Blackmarsh.",
         related_factions=("faction.bm.ochre_empire", "faction.bm.rangers"),
     ),
     "fact.bmsb.neptar_son_slain": KnowledgeDeclaration(
@@ -621,7 +618,9 @@ class SmokingBaySession:
         c2714 = self.state.k3.clocks.get("clock.bm.2714.crystalline_rebuild")
         if (
             c2714 is not None
-            and c2714.status == "active"
+            # One long wait can run the clock out before this check, so "expired" counts too.
+            and c2714.status in {"active", "expired"}
+            and self.state.crystalline_stage in {"partial", "coalescing"}
             and not self.state.crystalline_resolved
             and not self.has_pillar_tier(3)
         ):
@@ -630,7 +629,7 @@ class SmokingBaySession:
                 self._note(
                     f"Full Moon tidal surge ({moons} cycle) accelerates the Crystalline Skeleton in the foaming trench!"
                 )
-            if c2714.stage >= 2 or moons >= 2:
+            if c2714.stage >= 2 or c2714.status == "expired" or moons >= 2:
                 self.state.crystalline_stage = "complete"
             elif c2714.stage >= 1 or moons >= 1:
                 self.state.crystalline_stage = "coalescing"

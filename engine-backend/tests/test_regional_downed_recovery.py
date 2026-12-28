@@ -131,6 +131,14 @@ def _down_unit(unit, *, dead: bool = False, stable: bool = False, failures: int 
         unit.dead = True
 
 
+def _seed_stable_zero_hp(session: PlayerCampaignSession, hero_id: str, *, rounds: int) -> None:
+    """Put a hero at 0 HP and Stable outside combat, as a trap or an older save can."""
+    unit = session._work.state.party.units[hero_id]
+    _down_unit(unit, stable=True)
+    unit.recovery_rounds = rounds
+    session._work.state.party.records[hero_id].hp = 0
+
+
 def _assert_awake_and_standing(session: PlayerCampaignSession, hero_ids: list[str] | None = None) -> None:
     ids = hero_ids if hero_ids is not None else sorted(session.state.party.units)
     for hid in ids:
@@ -462,15 +470,16 @@ def test_vasan_tavis_restore_hero_updates_clears_zero_hp_conditions(tmp_path: Pa
 
 
 # ---------------------------------------------------------------------------
-# 4. Won Fight: Auto-Stabilize 0-HP Heroes & SRD 5.2 Camp Rest Eligibility
+# 4. Won Fight: Fallen Heroes Wake at 1 HP & SRD 5.2 Camp Rest Eligibility
 # ---------------------------------------------------------------------------
 
 
-def test_borders_won_fight_auto_stabilizes_and_camp_rest_follows_srd_5_2(tmp_path: Path) -> None:
+def test_borders_won_fight_wakes_fallen_and_camp_rest_follows_srd_5_2(tmp_path: Path) -> None:
     """SRD 5.2 Dropping to 0 Hit Points (pp. 17-18) & Short/Long Rest (pp. 185, 187).
 
-    - Winning leaves a fallen hero at 0 HP and Unconscious, auto-stabilized so
-      later travel/camp time cannot silently kill them via unassisted death saves.
+    - Winning wakes every fallen hero at 1 HP: the standing heroes hold the field and
+      have the time to help (adaptation of 28 December 2026, learnings/
+      2026-12-28-regional-server-fixes.md).
     - A truly dead hero stays dead on victory.
     - Starting a Short or Long Rest requires >= 1 HP: a Stable 0-HP hero is
       skipped for that rest's recovery, wakes naturally to 1 HP & standing after
@@ -506,22 +515,17 @@ def test_borders_won_fight_auto_stabilizes_and_camp_rest_follows_srd_5_2(tmp_pat
     assert settle_active_arc_combat_if_done(session) is True
     assert session._arc_combat is None
 
-    # Right after victory: Fighter is at 0 HP, Unconscious, and auto-stabilized (1d4 hours).
-    f_after = session.state.party.units["hero-fighter"]
-    r_after = session.state.party.units["hero-rogue"]
-    w_after = session.state.party.units["hero-wizard"]
-    assert f_after.hp == 0 and not f_after.dead
-    assert f_after.stable is True
-    assert f_after.death_failures == 0 and f_after.death_successes == 0
-    assert f_after.recovery_rounds in {600, 1200, 1800, 2400}
-    assert DOWNED_CONDITIONS <= set(f_after.conditions)
-    # Already-Stable Rogue keeps their exact remaining recovery timer.
-    assert r_after.hp == 0 and not r_after.dead and r_after.stable is True and r_after.recovery_rounds == 1_200
+    # Right after victory: Fighter and the already-Stable Rogue are awake and standing at 1 HP.
+    _assert_awake_and_standing(session, ["hero-fighter", "hero-cleric", "hero-rogue"])
+    assert session.state.party.units["hero-fighter"].hp == 1
+    assert session.state.party.units["hero-rogue"].hp == 1
     # Truly dead Wizard stays dead (victory is not resurrection).
+    w_after = session.state.party.units["hero-wizard"]
     assert w_after.dead is True and w_after.hp == 0
 
-    # Fix Fighter recovery timer to 1800 rounds (3h) to test Short Rest then Long Rest deterministically.
-    session._work.state.party.units["hero-fighter"].recovery_rounds = 1_800
+    # The rest rules below need Stable heroes at 0 HP: Fighter for 3 hours, Rogue for 2.
+    _seed_stable_zero_hp(session, "hero-fighter", rounds=1_800)
+    _seed_stable_zero_hp(session, "hero-rogue", rounds=1_200)
     # Camp Short Rest (1 hour = 600 rounds): neither 0-HP hero dies; Rogue drops to 600, Fighter to 1200.
     _send_arc(session, "borders", "camp_rest", {"rest_kind": "short", "interrupt_chance_pct": 0})
     f_short = session.state.party.units["hero-fighter"]
@@ -661,11 +665,13 @@ def test_ostrobard_won_fight_then_long_rest_lets_recovered_hero_act_in_next_figh
     assert settle_active_arc_combat_if_done(session) is True
 
     f_won = session.state.party.units["hero-fighter"]
-    assert f_won.hp == 0 and f_won.stable is True and not f_won.dead
+    assert f_won.hp == 1 and not f_won.dead
+    _assert_awake_and_standing(session, ["hero-fighter"])
 
-    # Take an upland Long Rest -> Fighter wakes to 1 HP & conscious during the 8 hours.
+    # Awake at 1 HP, the Fighter gets the full benefit of the upland Long Rest (p. 185).
     _send_arc(session, "ostrobard", "long_rest")
-    assert session.state.party.units["hero-fighter"].hp == 1
+    rested = session.state.party.units["hero-fighter"]
+    assert rested.hp == rested.hp_max
     _assert_awake_and_standing(session, ["hero-fighter"])
 
     # Travel to 1503 Hippogriffs and verify Fighter can move and act in the next fight!

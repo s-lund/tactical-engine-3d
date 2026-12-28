@@ -127,7 +127,7 @@ NORTHEAST_WILDS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.18",
             source_anchor="Blackmarsh Rumor 18 (RTF L144, F); Crimson Hills (L103–105); 2306 (L382–383)",
             canonical_truth="false",
-            summary="False rumor claiming so many orcs died in the Crimson Hills that the hills are haunted by their spectres.",
+            summary="So many orcs died in the Crimson Hills that the hills are haunted by their spectres.",
             related_factions=("faction.bm.vasans", "faction.bm.rangers", "faction.bm.ostrobards"),
         ),
         KnowledgeDeclaration(

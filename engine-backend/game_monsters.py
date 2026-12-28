@@ -52,6 +52,24 @@ from srd.creatures_legacy import (
 from srd.saves import resolve_save
 
 
+def weretiger_curse_immune_ids(unit) -> list[str]:
+    """Weretigers whose Bite curse `unit` has already resisted.
+
+    Stored as `{"attacker_ids": [...]}` because `Unit.spell_modifiers` is `dict[str, dict]`;
+    arenas from before that fix may still hold a bare list.
+    """
+    raw = (getattr(unit, "spell_modifiers", None) or {}).get("weretiger_curse_immune")
+    if isinstance(raw, dict):
+        raw = raw.get("attacker_ids")
+    return [str(i) for i in raw] if isinstance(raw, (list, tuple)) else []
+
+
+def horrific_visage_immune(unit, ghost_id: str) -> bool:
+    """Has `unit` already saved against this Ghost's Horrific Visage (also reads the old bare bool)?"""
+    raw = (getattr(unit, "spell_modifiers", None) or {}).get(f"hv_immune_{ghost_id}")
+    return bool(raw.get("immune")) if isinstance(raw, dict) else bool(raw)
+
+
 class MonsterMixin:
     # ------------------------------------------------------------ profiles
     def _block_attack(self, unit):
@@ -65,6 +83,16 @@ class MonsterMixin:
         attack = next(a for a in block.attacks if a.id == attack_id)
         for key, value in attack_profile(attack).items():
             setattr(unit, key, value)
+
+    def _apply_swarm_bloodied_die(self, unit, block):
+        """Swarm of Venomous Snakes Bites deal 1d4 instead of 1d8 weapon dice while Bloodied.
+
+        SRD 5.2 Animals -> Swarm of Venomous Snakes (p. 359) and Rules Glossary ->
+        Bloodied (half its Hit Points or fewer remaining), rules/SRD_CC_v5.2.pdf.
+        """
+        die = getattr(block, 'swarm_bloodied_die', 0) if getattr(block, 'is_swarm', False) else 0
+        if unit is not None and die > 0 and unit.hp <= unit.hp_max // 2:
+            unit.damage_die = die
 
     def _restore_block_profile(self, unit):
         block = block_for(unit)
@@ -256,7 +284,7 @@ class MonsterMixin:
                     and defender.creature_type == "humanoid"
                 ):
                     meta_def = dict(getattr(defender, "spell_modifiers", None) or {})
-                    immune_ids = list(meta_def.get("weretiger_curse_immune") or [])
+                    immune_ids = weretiger_curse_immune_ids(defender)
                     if attacker.id not in immune_ids and "weretiger_curse" not in defender.conditions:
                         save = resolve_save(
                             dice,
@@ -268,7 +296,7 @@ class MonsterMixin:
                         )
                         if save.success:
                             immune_ids.append(attacker.id)
-                            meta_def["weretiger_curse_immune"] = immune_ids
+                            meta_def["weretiger_curse_immune"] = {"attacker_ids": immune_ids}
                             defender.spell_modifiers = meta_def
                             self._push_log(
                                 "save",
@@ -475,9 +503,7 @@ class MonsterMixin:
                 multiattack=pending.multiattack,
             )
         self._use_block_attack(attacker, pending.block_attack)
-        if isinstance(block, GreywoodsShireBlock) and block.is_swarm and block.swarm_bloodied_die > 0:
-            if attacker is not None and attacker.hp <= (attacker.hp_max // 2):
-                attacker.attack_die = block.swarm_bloodied_die
+        self._apply_swarm_bloodied_die(attacker, block)
         return self._try_resolve_combat(pending.attacker_id, pending.defender_id,
                                         opportunity=pending.opportunity, multiattack=pending.multiattack)
 
@@ -1082,6 +1108,7 @@ class MonsterMixin:
             save_corroded_armor,
             save_corroded_weapon,
         )
+        from srd.regional_preps import gear_guarded_from_acid
         # 1. Defender is Black Pudding -> Corrosive Form affects melee/ranged attacker.
         def_block = block_for(defender) if defender.stat_block else None
         if isinstance(def_block, BordersBlock) and def_block.corrosive_form:
@@ -1096,10 +1123,11 @@ class MonsterMixin:
                         item_id=weapon_name,
                         is_magical=is_unit_weapon_magical(attacker),
                     )
+                # Holbein Quicklime keeps the acid off the weapon; the splash still burns.
                 outcome = resolve_corrosive_form_hit(
                     w_state,
                     acid_roll_d8=acid_roll,
-                    dealt_damage=(taken > 0),
+                    dealt_damage=(taken > 0 and not gear_guarded_from_acid(attacker)),
                 )
                 if outcome.weapon_penalty_applied:
                     save_corroded_weapon(attacker, w_state)
@@ -1139,7 +1167,7 @@ class MonsterMixin:
             elif attacker.attack_kind == 'ranged_weapon':
                 if resolve_corrosive_ammunition(
                     is_magical=is_unit_weapon_magical(attacker),
-                    dealt_damage=(taken > 0),
+                    dealt_damage=(taken > 0 and not gear_guarded_from_acid(attacker)),
                 ):
                     self._push_log(
                         'damage',
@@ -1156,7 +1184,8 @@ class MonsterMixin:
                 getattr(defender, 'armor_category', 'none') in {'light', 'medium', 'heavy'}
                 or defender.armor_class > 10
             )
-            if wearing_armor and getattr(defender, 'armor_category', 'none') != 'none':
+            if (wearing_armor and getattr(defender, 'armor_category', 'none') != 'none'
+                    and not gear_guarded_from_acid(defender)):
                 existing_armor = get_corroded_armor(defender)
                 if existing_armor is not None:
                     a_state = existing_armor
@@ -2104,8 +2133,7 @@ class MonsterMixin:
                 return ['bite', 'constrict']
             if block.is_swarm and block.swarm_bloodied_die > 0:
                 self._use_block_attack(hunter, melee_atk.id)
-                if hunter.hp <= (hunter.hp_max // 2):
-                    hunter.attack_die = block.swarm_bloodied_die
+                self._apply_swarm_bloodied_die(hunter, block)
                 return 1
             if ranged_atk is not None and not can_melee:
                 self._use_block_attack(hunter, ranged_atk.id)
@@ -2129,7 +2157,7 @@ class MonsterMixin:
                     h for h in heroes
                     if h.hp > 0 and not h.dead
                     and h.creature_type != 'undead'
-                    and not (getattr(h, 'spell_modifiers', None) or {}).get(f'hv_immune_{hunter.id}')
+                    and not horrific_visage_immune(h, hunter.id)
                     and min(chebyshev_distance(a, b) for a in hunter.occupied_cells() for b in h.occupied_cells()) <= cone_steps
                 ]
                 if targets:
@@ -2152,7 +2180,7 @@ class MonsterMixin:
                         )
                         if save.success:
                             tmeta = dict(getattr(tgt, 'spell_modifiers', None) or {})
-                            tmeta[f'hv_immune_{hunter.id}'] = True
+                            tmeta[f'hv_immune_{hunter.id}'] = {'immune': True}
                             tgt.spell_modifiers = tmeta
                             self._push_log(
                                 'save',
@@ -2405,8 +2433,7 @@ class MonsterMixin:
                 return ['bite', 'constrict']
             if block.is_swarm and block.swarm_bloodied_die > 0:
                 self._use_block_attack(hunter, melee_atk.id)
-                if hunter.hp <= (hunter.hp_max // 2):
-                    hunter.attack_die = block.swarm_bloodied_die
+                self._apply_swarm_bloodied_die(hunter, block)
                 return 1
             if ranged_atk is not None and not can_melee:
                 self._use_block_attack(hunter, ranged_atk.id)

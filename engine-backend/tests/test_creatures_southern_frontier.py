@@ -133,7 +133,7 @@ def test_weretiger_bite_curse_and_prowl_bonus_action():
 
     sess._block_on_hit(wt, hero2, _FixedHighDice(random.Random(1)))
     assert "weretiger_curse" not in hero2.conditions
-    assert wt.id in (hero2.spell_modifiers.get("weretiger_curse_immune") or [])
+    assert hero2.spell_modifiers["weretiger_curse_immune"] == {"attacker_ids": [wt.id]}
 
     # Bonus Action Prowl sets Disengage (no OAs) and can Hide.
     wt.bonus_available = True

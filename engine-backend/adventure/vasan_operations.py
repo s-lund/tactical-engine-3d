@@ -300,6 +300,16 @@ class VasanSchema13Envelope(_Strict):
 # ---------------------------------------------------------------------------
 
 
+def succession_ending_id(state: VasanWorldState) -> str:
+    """Text ID of the settled ending. A contested moot must not name a dead claimant as ruling."""
+    ending_id = f"bmv2.ending.{state.succession_outcome}"
+    if state.succession_outcome != "contested_standoff" or (state.ragnar_alive and state.yngvar_alive):
+        return ending_id
+    if state.yngvar_alive:
+        return f"{ending_id}.ragnar_slain"
+    return f"{ending_id}.yngvar_slain" if state.ragnar_alive else f"{ending_id}.both_slain"
+
+
 class _UnitStub:
     def __init__(self) -> None:
         self.dead = False
@@ -1078,10 +1088,13 @@ class VasanSlice2Session(_BaseVasanSession):
                 self.state.ragnar_alive = True
             else:
                 self.state.ragnar_alive = False
-            dialogue = self.text("bmv2.ragnar.rallied" if self.state.ragnar_sober else "bmv2.ragnar.drunk")
+            if self.state.ragnar_alive:
+                dialogue = self.text("bmv2.ragnar.rallied" if self.state.ragnar_sober else "bmv2.ragnar.drunk")
+            else:
+                dialogue = self.text("bmv2.ragnar.slain")
         elif action == "combat":
             self.state.ragnar_alive = False
-            dialogue = self.text("bmv2.ragnar.drunk")
+            dialogue = self.text("bmv2.ragnar.slain")
         else:
             raise ValueError(f"unknown_taldane_action:{action}")
 
@@ -1291,7 +1304,7 @@ class VasanSlice2Session(_BaseVasanSession):
                 current_round=self.state.elapsed_rounds,
             )
 
-        ending_id = f"bmv2.ending.{outcome}"
+        ending_id = succession_ending_id(self.state)
         return {
             "outcome": outcome,
             "ending_text": self.text(ending_id),

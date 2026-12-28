@@ -354,20 +354,25 @@ def current_scene_url(sess: SouthernFrontierSession) -> str:
 
 
 def _portraits_for_location(sess: SouthernFrontierSession) -> list[dict[str, str]]:
-    loc = sess.state.location_id
+    st = sess.state
+    loc = st.location_id
     keys: list[str]
+    # A foe who is dead, beaten or driven off is no longer there to be seen.
     if loc == "loc.bmsf.norbury_castle_1518":
         keys = ["sir_dennis_langre"]
     elif loc == "loc.bmsf.hill_giant_steading_1217":
-        keys = ["hill_giant"]
+        keys = ["hill_giant"] if st.giants_1217_outcome == "unresolved" else []
     elif loc == "loc.bmsf.smuggler_isles_1306":
-        keys = ["smuggler_captain"]
+        keys = ["smuggler_captain"] if st.smugglers_1306_outcome != "cove_raided" else []
     elif loc == "loc.bmsf.chimera_island_1014":
-        keys = ["chimera"]
+        keys = ["chimera"] if st.chimera_1014_outcome != "chimerae_slain" else []
     elif loc == "loc.bmsf.shelleater_clans_1609":
-        keys = ["shelleater_chief"]
+        keys = ["shelleater_chief"] if st.shelleater_1609_outcome != "ambush_broken" else []
     elif loc == "loc.bmsf.weretiger_monolith_1709":
-        keys = ["tave_ritekeeper", "weretiger"] if sess.lunar().is_full_moon else ["weretiger"]
+        if st.monolith_1709_outcome == "weretigers_defeated":
+            keys = []
+        else:
+            keys = ["tave_ritekeeper", "weretiger"] if sess.lunar().is_full_moon else ["weretiger"]
     else:
         keys = ["sir_dennis_langre"]
     out: list[dict[str, str]] = []
@@ -390,7 +395,11 @@ def _sync_ledgers_into_sf(res: ArcSharedResources, sess: SouthernFrontierSession
             "fact.bm.1316.maracan_propaganda",
             "fact.bmdm.1309_mountain_viz_and_ward",
         ):
-            sess.state.k1_factions.knowledge[kid] = entry.model_copy(deep=True)
+            known = sess.state.k1_factions.knowledge.get(kid)
+            # The campaign ledger starts every entry as unheard. That is no news, and it must
+            # not wipe what this arc's session already knows.
+            if known is None or entry.status != "unheard":
+                sess.state.k1_factions.knowledge[kid] = entry.model_copy(deep=True)
     for ev in res.k1_factions.applied_events:
         if ev not in sess.state.k1_factions.applied_events:
             sess.state.k1_factions.applied_events.append(ev)
@@ -557,7 +566,7 @@ def _build_actions_and_routes(sess: SouthernFrontierSession) -> tuple[list[dict[
             "marsh_wader_stakes",
             st.bog_waders_armed,
             "Arm Shelleater Bog-Wader Stakes",
-            "Neutralizes coastal kobold snares & shell-pits in the next battle.",
+            "Bog, snares and shell-pits on the ground do not slow the party in the next battle (Shelleater causeway).",
         ),
     ):
         qty = int(st.supply_stock.get(item_id, 0))
@@ -922,13 +931,15 @@ def _build_southern_frontier_view_dict(
     knowledge: list[dict[str, Any]] = []
     for kid, decl in SOUTHERN_FRONTIER_KNOWLEDGE.items():
         entry = st.k1_factions.knowledge.get(kid)
+        if entry is None or entry.status == "unheard":
+            continue  # The party has not come across it, so its text would be a spoiler.
         knowledge.append(
             {
                 "knowledge_id": kid,
-                "status": entry.status if entry is not None else "unheard",
+                "status": entry.status,
                 "canonical_truth": decl.canonical_truth,
                 "summary": decl.summary,
-                "evidence_note": entry.evidence_note if entry is not None else None,
+                "evidence_note": entry.evidence_note,
             }
         )
 
@@ -1393,7 +1404,7 @@ class SouthernFrontierArcAdapter:
             )
         if silver_edge:
             extra_logs.append(
-                ("buff", "Silvered Moon-Oil", "Silver-coated blades grant +1 to attack rolls this battle!")
+                ("buff", "Silvered Moon-Oil", "Silver-coated blades grant +1 to weapon attack and damage rolls this battle!")
             )
         if giant_bane:
             extra_logs.append(
@@ -1401,7 +1412,7 @@ class SouthernFrontierArcAdapter:
             )
         if bog_waders:
             extra_logs.append(
-                ("buff", "Shelleater Bog-Wader Stakes", "Sounding poles neutralize coastal kobold snares and shell-pits!")
+                ("buff", "Shelleater Bog-Wader Stakes", "Sounding poles find the safe planks: bog, snares and shell-pits do not slow the party!")
             )
 
         msg = f"Engaged {spec['title']}!"
@@ -1464,14 +1475,16 @@ class SouthernFrontierArcAdapter:
                     snapshot_json=snapshot.snapshot_json,
                     messages=[note],
                 ),
+                resource_delta=ArcResourceDelta(recover_all_downed_to_1hp=True),
                 messages=[note],
             )
 
-        effective_slice: ArcSlice = "slice2" if sess.state.slice2_unlocked else "slice1"
         xp_before = sess.state.party_xp
         gp_before = sess.state.party_gp
         rounds_before = sess.state.elapsed_rounds
         sf_note = settle_southern_frontier_victory(sess, result.encounter_id)
+        # Read after settlement: winning here may itself unlock Slice 2.
+        effective_slice: ArcSlice = "slice2" if sess.state.slice2_unlocked else "slice1"
         messages = [f"Victory in {result.title}!", sf_note]
         xp_delta = max(0, int(sess.state.party_xp) - int(xp_before))
         gp_delta = int(sess.state.party_gp) - int(gp_before)
@@ -1489,6 +1502,7 @@ class SouthernFrontierArcAdapter:
             outcome_kind="victory",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
+                recover_all_downed_to_1hp=True,
                 xp_delta=xp_delta,
                 gold_gp_delta=gp_delta,
                 sync_gold=True,

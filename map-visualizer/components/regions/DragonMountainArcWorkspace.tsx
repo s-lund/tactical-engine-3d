@@ -25,6 +25,7 @@ const SITE_LEDGER_LABELS: Record<string, string> = {
 
 const SITE_STATUS_LABELS: Record<string, string> = {
   unresolved: "Unresolved",
+  staging: "Staging Base",
   briefed: "Briefed",
   slice1_reported: "Slice 1 Reported",
   debriefed: "Chronicle Sealed",
@@ -32,8 +33,8 @@ const SITE_STATUS_LABELS: Record<string, string> = {
   combat_reclaimed: "Cleared in Battle",
   raven_pact_broken: "Raven Pact Broken",
   raven_pact_disrupted: "Raven Pact Severed",
-  tribute_truce: "Northern Truce",
-  young_slain: "Sub-Adult Slain",
+  tribute_parley: "Northern Truce",
+  young_dragon_slain: "Sub-Adult Slain",
   dakack_slain: "Dakack Slain",
   scytheback_slain: "Scytheback Slain",
   parley_accord: "Parley Accord",
