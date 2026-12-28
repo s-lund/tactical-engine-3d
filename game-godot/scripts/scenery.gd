@@ -67,6 +67,47 @@ const SECOND := [
 		["ice_bridge", -.34, -1.07, 7], ["ice_floe", .52, 1.63, 24], ["ice_spires", 3.14, -.14, -33],
 		["pressure_ridge", -2.88, 1.21, 38]]},
 ]
+const THIRD := [
+	{extent = 8.19, pieces = [
+		["lancet_wall", -.54, -2.05, 2], ["fractured_pillar", -3.27, -.29, 21],
+		["fractured_pillar", 2.74, -.88, -24], ["fern_cobble", 1.65, 1.64, -14],
+		["bent_scrub", -2.41, 1.82, 16], ["mage", .03, .381, 18]]},
+	{extent = 7.37, centre = 1.2, pieces = [
+		["shrine_headstone", -1.32, .276, 19], ["briar_arch", -.26, -2.06, 3],
+		["boxwood", 2.56, -1.76, 11], ["shrine_post", -3.11, -1.076, 15],
+		["wheel_headstone", 1.23, .79, -8], ["mage", 3.06, 1.52, -34]]},
+	{extent = 6.89, pieces = [
+		["archive_shelves", -2.39, -.672, 57], ["archive_shelves", -.65, -2.128, 9],
+		["pilgrim_lantern", -1.329, .714, 30], ["pilgrim_lantern", 1.381, -.82, 9],
+		["corded_crate", 1.959, 1.13, -16], ["urn_shelves", 2.449, -1.615, -37],
+		["mage", .169, .157, 35]]},
+	{extent = 6.986, pieces = [
+		["vault_door", -.122, -2.012, 2], ["quartz_spoil", 2.509, .446, -15],
+		["corded_crate", -2.162, .86, 21], ["pilgrim_lantern", -1.519, -.538, 13],
+		["pilgrim_lantern", .929, -1.042, 18], ["tool_crate", -2.821, -1.139, 34],
+		["mage", .396, .718, 17]]},
+	{extent = 6.947, centre = 1.18, pieces = [
+		["sack_cart", -.917, .986, 3], ["corded_crate", 2.333, .797, -24],
+		["pilgrim_lantern", .791, 1.627, 14], ["pilgrim_lantern", -1.467, -1.056, 32],
+		["mill_door", -.328, -2.212, 0], ["harvest_sacks", 2.748, -.898, -16],
+		["mage", -2.96, .24, 57]]},
+	{extent = 13.461, centre = 2.46, pieces = [
+		["hollow_oak", -3.748, -1.478, 20], ["umbrella_pine", 3.78, -2.315, 17],
+		["fallen_birch", -1.792, 2.682, 16], ["basalt_boulder", 3.935, 1.526, -19],
+		["bound_menhir", .017, -2.305, 22], ["mage", .944, .15, -12]]},
+	{extent = 6.732, pieces = [
+		["marsh_irises", -1.873, .675, 17], ["marsh_irises", 1.81, .326, -39],
+		["bent_scrub", 1.416, -1.619, 8], ["fern_cobble", -.281, -.437, 13],
+		["cattails", -3.089, -1.076, 0], ["mage", -.873, -2.154, 23]]},
+	{extent = 5.991, centre = .836, pieces = [
+		["brain_coral", -.214, .871, 14], ["brain_coral", -2.446, -.784, 92],
+		["brain_coral", 2.118, -.816, -37], ["scroll_coral", .05, -1.078, 12],
+		["cup_coral", -2.171, .961, 31], ["fan_coral", 2.178, 1.159, -13]]},
+	{extent = 7.753, centre = 1.055, pieces = [
+		["calving_shelf", -.461, -1.604, 2], ["calving_shelf", 2.79, -.294, -69],
+		["ice_floe", .143, 1.562, 18], ["ice_spires", -2.882, .989, 27]]},
+]
+const COLLECTIONS := [MAPS, SECOND, THIRD]
 const FACE := preload("res://fonts/AlegreyaSans-Medium.ttf")
 const HEAD := preload("res://fonts/AlegreyaSC-Bold.ttf")
 const GOLD := Color("#e8bf7b")
@@ -82,7 +123,8 @@ var actors: Array[Actor] = []
 var keys: Array[String] = []
 var page := 0
 var collection := 1
-var first_set := {}
+var debut := {}
+var installed := 0
 var layout: Dictionary
 var focus := ""
 var grid := true
@@ -107,11 +149,21 @@ func _ready() -> void:
 	help.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	get_viewport().size_changed.connect(_resize)
 	var args := Cli.read()
-	for site: Dictionary in MAPS:
-		for item: Array in site.pieces:
-			if item[0] != "mage": first_set[item[0]] = true
-	var latest := 2 if Kinds.models.has("wheel_headstone") else 1
-	collection = clampi(int(args.get("round", 1 if first_set.has(args.get("piece", "")) else latest)), 1, 2)
+	for i in COLLECTIONS.size():
+		var complete := true
+		for site: Dictionary in COLLECTIONS[i]:
+			for item: Array in site.pieces:
+				var id: String = item[0]
+				if id == "mage": continue
+				if not debut.has(id): debut[id] = i+1
+				if not Kinds.models.has(id): complete = false
+		if complete and installed == i: installed += 1
+	if installed == 0 or (args.has("check") and installed != COLLECTIONS.size()):
+		push_error("Missing scenery. Run the scenery builder and Godot import.")
+		get_tree().quit(1)
+		return
+	var preferred: int = debut.get(args.get("piece", ""), installed)
+	collection = clampi(int(args.get("round", preferred)), 1, installed)
 	_show(int(args.get("map", 1)) - 1)
 	if args.has("piece") and args.piece in keys: _inspect(args.piece)
 	if args.has("check"): _check()
@@ -123,7 +175,7 @@ func _switch(which: int) -> void:
 
 func _show(index: int) -> void:
 	page = posmod(index, MAPS.size())
-	layout = MAPS[page] if collection == 1 else MAPS[page].merged(SECOND[page], true)
+	layout = MAPS[page] if collection == 1 else MAPS[page].merged(COLLECTIONS[collection-1][page], true)
 	get_window().title = "Scenery · %s · Round %d" % [layout.title, collection]
 	var water := []
 	var side := 12
@@ -229,8 +281,9 @@ func _button(parent: Control, words: String, action: Callable, active := false) 
 	b.add_theme_font_override("font", FACE)
 	b.add_theme_font_size_override("font_size", 18 if get_viewport().get_visible_rect().size.y >= 700 else 15)
 	b.add_theme_color_override("font_color", GOLD if active else IVORY)
-	b.add_theme_stylebox_override("normal", _box(Color("#474134f8") if active else PANEL, 13, 5))
-	for state in ["hover", "pressed"]: b.add_theme_stylebox_override(state, _box(Color("#63523b"), 13, 5))
+	var margin := 13 if parent == menu else 6
+	b.add_theme_stylebox_override("normal", _box(Color("#474134f8") if active else PANEL, margin, 5))
+	for state in ["hover", "pressed"]: b.add_theme_stylebox_override(state, _box(Color("#63523b"), margin, 5))
 	b.pressed.connect(action)
 	parent.add_child(b)
 
@@ -247,15 +300,15 @@ func _menu() -> void:
 	menu.add_child(row)
 	_button(row, "‹  Previous", _show.bind(page-1))
 	_button(row, "Next  ›", _show.bind(page+1))
-	if Kinds.models.has("wheel_headstone"):
+	if installed > 1:
 		var sets := HBoxContainer.new()
 		menu.add_child(sets)
-		_button(sets, "Round 1", _switch.bind(1), collection == 1)
-		_button(sets, "Round 2", _switch.bind(2), collection == 2)
+		for i in range(1, installed+1):
+			_button(sets, "Round %d" % i, _switch.bind(i), collection == i)
 	menu.add_spacer(false).custom_minimum_size.y = 7
 	_button(menu, "Whole map", _inspect.bind(""), focus.is_empty())
 	for key in keys:
-		var suffix := "   ·   R1" if collection == 2 and first_set.has(key) else ""
+		var suffix := "   ·   R%d" % debut[key] if debut[key] < collection else ""
 		_button(menu, Kinds.title(key)+suffix, _inspect.bind(key), key == focus)
 	if not focus.is_empty():
 		var c: Dictionary = Kinds.models[focus]
@@ -316,7 +369,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_ESCAPE: _inspect("")
 			KEY_SPACE: _spin()
 			KEY_TAB:
-				if Kinds.models.has("wheel_headstone"): _switch(3-collection)
+				if installed > 1: _switch(collection % installed + 1)
 			KEY_G: _grid()
 			KEY_H:
 				ui.visible = not ui.visible
@@ -333,19 +386,21 @@ func _unhandled_input(e: InputEvent) -> void:
 
 func _check() -> void:
 	var found := {}
-	var new_groups := {}
+	var counts := [0, 0, 0]
+	var groups := [{}, {}, {}]
 	var toggle := InputEventKey.new()
 	toggle.keycode = KEY_TAB
 	toggle.pressed = true
 	var initial_page := page
 	var initial_set := collection
-	_unhandled_input(toggle)
-	if collection == initial_set or page != initial_page:
-		push_error("Cannot switch scenery rounds on this map")
-		get_tree().quit(1)
-		return
-	for i in MAPS.size()*2:
-		collection = 1 if i < MAPS.size() else 2
+	for step in installed:
+		_unhandled_input(toggle)
+		if collection != (initial_set+step)%installed+1 or page != initial_page:
+			push_error("Cannot switch scenery rounds on this map")
+			get_tree().quit(1)
+			return
+	for i in MAPS.size()*installed:
+		collection = floori(float(i)/MAPS.size())+1
 		_show(i % MAPS.size())
 		for key in keys:
 			if not Kinds.is_scenery(key) or not Kinds.shown_in_3d(key):
@@ -357,9 +412,10 @@ func _check() -> void:
 				push_error("Failed to isolate " + key)
 				get_tree().quit(1)
 				return
-			found[key] = true
-			if collection == 2 and not first_set.has(key):
-				new_groups[Kinds.models[key].group] = true
+			if not found.has(key):
+				found[key] = true
+				counts[collection-1] += 1
+				groups[collection-1][Kinds.models[key].group] = true
 			var turn := InputEventKey.new()
 			turn.pressed = true
 			turn.keycode = KEY_E
@@ -373,8 +429,9 @@ func _check() -> void:
 			get_tree().quit(1)
 			return
 		await get_tree().process_frame
-	print("Scenery review: %d models across %d maps, round two covers %d kinds" % [found.size(), MAPS.size(), new_groups.size()])
-	get_tree().quit(0 if first_set.size() == 42 and found.size() == 64 and new_groups.size() == 22 else 1)
+	print("Scenery review: %d models across %d maps, additions per round %s" % [found.size(), MAPS.size(), counts])
+	var covered: bool = counts == [42, 22, 22] and groups[0].size() == 22 and groups[0] == groups[1] and groups[1] == groups[2]
+	get_tree().quit(0 if covered else 1)
 
 func _shots(folder: String, single: bool) -> void:
 	set_process(false)

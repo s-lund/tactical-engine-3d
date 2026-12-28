@@ -1,5 +1,7 @@
 # Tactical game and engine roadmap
 
+- [x] **Third scenery collection (28 December 2026)** — [22 new models](prompts/2026-12-28-scenery-round-3.md), one for each scenery kind. The Godot viewer now cycles through 86 pieces in three rounds at nine sites.
+
 - [x] **Second scenery collection (28 December 2026)** — [22 new variants](prompts/2026-12-28-scenery-round-2.md) covering all scenery kinds. Tab switches collections on the same map. Both rounds together contain 64 models. Review edits removed the snow from the Greywoods pine and staggered the stonework on both sides of the keep corner.
 
 - [x] **3D scenery review (28 December 2026)** — 42 new models in the workshop and Godot, with [nine orbitable maps](prompts/2026-12-28-scenery.md). Launch `game-godot/scenery.cmd` to inspect the set. Placement in live encounters is separate from this art review.

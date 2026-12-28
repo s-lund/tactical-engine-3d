@@ -21,6 +21,10 @@ import relics
 import trades
 import tidelands
 import wilds
+import sanctuary
+import caravan
+import waterline
+import copse
 
 LIB = SHOP / "library/scenery"
 OUT = SHOP / "battle-map/assets/scenery"
@@ -78,10 +82,38 @@ SECOND_SET = {
     "cracked_menhir": wilds.eye_menhir,
 }
 SECOND = {fn.__name__: (source, fn, None) for source, fn in SECOND_SET.items()}
+THIRD_SET = {
+    "headstone": sanctuary.shrine_headstone,
+    "shelf": sanctuary.archive_shelves,
+    "pillar": sanctuary.fractured_pillar,
+    "ruined_wall": sanctuary.lancet_wall,
+    "iron_door": sanctuary.vault_door,
+    "crate": caravan.corded_crate,
+    "spoil": caravan.quartz_spoil,
+    "grain_sacks": caravan.sack_cart,
+    "hanging_lantern": caravan.pilgrim_lantern,
+    "lantern_post": caravan.shrine_post,
+    "reeds": waterline.marsh_irises,
+    "coral": waterline.brain_coral,
+    "ice": waterline.calving_shelf,
+    "oak_tree": copse.hollow_oak,
+    "birch_tree": copse.fallen_birch,
+    "pine_tree": copse.umbrella_pine,
+    "round_shrub": copse.boxwood,
+    "thorny_hedge": copse.briar_arch,
+    "dead_scrub": copse.bent_scrub,
+    "huge_boulder": copse.basalt_boulder,
+    "mossy_cobble": copse.fern_cobble,
+    "cracked_menhir": copse.bound_menhir,
+}
+THIRD = {fn.__name__: (source, fn, None) for source, fn in THIRD_SET.items()}
+FIRST = RECIPES.copy()
 RECIPES.update(SECOND)
+RECIPES.update(THIRD)
 LARGE = {"pollard_oak", "split_boulder", "ash_pillar", "ice_floe", "ice_spires", "pressure_ridge",
-         "ice_bridge", "copper_oak", "balanced_boulder",
-         "iron_door", "shelf", "ruined_wall", "spoil"}
+         "ice_bridge", "copper_oak", "balanced_boulder", "sack_cart", "fractured_pillar",
+         "iron_door", "shelf", "ruined_wall", "spoil", "calving_shelf", "hollow_oak",
+         "fallen_birch", "umbrella_pine", "briar_arch", "basalt_boulder"}
 BREEZE = {"oak_tree": .048, "birch_tree": .068, "pine_tree": .05, "reeds": .039,
           "round_shrub": .012, "thorny_hedge": .018}
 
@@ -143,9 +175,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("names", nargs="*")
     parser.add_argument("--previews", action="store_true")
-    parser.add_argument("--second", action="store_true", help="Build just the second set")
+    sets = parser.add_mutually_exclusive_group()
+    sets.add_argument("--second", action="store_const", const=SECOND, dest="collection", help="Build just the second set")
+    sets.add_argument("--third", action="store_const", const=THIRD, dest="collection", help="Build just the third set")
     args = parser.parse_args()
-    names = args.names or list(SECOND if args.second else RECIPES)
+    names = args.names or list(args.collection or RECIPES)
     for name in names:
         if name not in RECIPES:
             parser.error("Unknown scenery model " + name)
