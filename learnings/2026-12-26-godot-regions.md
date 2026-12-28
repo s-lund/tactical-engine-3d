@@ -175,6 +175,35 @@ and omits `Encounters` until populated.
   defeated bosses (`Dragon Turtle`, `Lord Travvarn`, `Archon Devers`) or off-site NPCs (`Lord Travvarn` at `1816`,
   `Sapphire Enchantress` at `2410`) visible.
 
+### Found in Dragon Mountain (28 December 2026, on commit `3843c38`)
+
+- **Dragon Mountain monsters inherit Fighter's `Savage Attacker` feat (`engine-backend/campaign_arcs_dragon_mountain.py:407`):**
+  `spawn_dragon_mountain_unit` falls back to `base_kind = "fighter"` in `apply_sheet(...)` for creatures absent
+  from `SHEETS`, leaking Fighter's `Savage Attacker` weapon-dice reroll onto Dragon Mountain monsters (observed
+  live in `1902_silver_mines` combat logs: `"... keeps second."` on Ridge Manticore / Wyvern — same class of
+  bug as Smoking Bay).
+- **Downed hero stays unconscious after combat victory (`engine-backend/campaign_arcs_dragon_mountain.py:1576`):**
+  `settle_combat` passes `recover_all_downed_to_1hp=True` on defeat/retreat/concede, but not on victory, leaving
+  any hero who ended a won battle at 0 HP unconscious on the map (observed live after winning `1307_naomi_glade`
+  and `2105_young_red_dragon`).
+- **Rumor 6 spoiler & unheard knowledge exposure (`engine-backend/adventure/dragon_mountain_operations.py:118`, `campaign_arcs_dragon_mountain.py:920`):**
+  `DRAGON_MOUNTAIN_KNOWLEDGE["rumor.bm.06"].summary` begins with `"False rumor claiming..."` while its status is
+  still `rumor_heard` (before testing the riddle on the Wizard's Isle), and `build_dragon_mountain_view_dict`
+  sends full summaries for all `unheard` knowledge entries.
+- **Static portraits after combat victories (`engine-backend/campaign_arcs_dragon_mountain.py:936–944`):**
+  `portrait_keys` is static by `location_id`, keeping defeated bosses (`Wyvern`, `Manticore`, `Young Red Dragon`,
+  `Naomi`, `Dryad`, `Chimera`, `Gargoyle`) visible on the scene after clearing sites in battle.
+- **Wizard of the Isle friendly-fire `Lightning Bolt`:** observed live in `1309_wizard_defiance_lethal` — the
+  Archmage's `Lightning Bolt` struck his own bound Shield Guardian `Cee-Three` for 33 Lightning damage alongside
+  two heroes.
+- **Airborne `flight_altitude_feet` without `hover_z`:** `flight_rules.py` updates `unit.flight_altitude_feet`
+  without setting `hover_z` or `foot_heights_feet` outside botanical scenes, so airborne Dragon Mountain flyers
+  stay visually grounded in the browser; Godot handles `flight_altitude_feet` directly in `figure.gd`.
+- **Browser-only `SITE_STATUS_LABELS` key mismatch (`DragonMountainArcWorkspace.tsx:26–45`):** backend
+  `site_status_summary()` emits `"staging"`, `"tribute_parley"`, and `"young_dragon_slain"`, while the browser
+  workspace maps `"tribute_truce"` and `"young_slain"` (falling back to raw lowercase text); Godot formats them
+  cleanly via `STATUSES` and `HeroDraft.words`.
+
 ### Borders, in the browser version only
 
 Under Sigrun's march it lists the forces of all regions as brigands, ten clocks
@@ -221,6 +250,15 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   (`dragon_turtle`, `azure_king`, `chuul`, `merrow`); full-moon days omit the duplicate `" · Full Moon"` suffix on
   the amber pill; `same_campaign.gd` applies `SAID` rewrites to the underwater combat banner inside `_round()` and
   checks dormant-only clock notes strictly; and 15 bare Smoking Bay error codes are mapped in `Link.CODES`.
+- **Dragon Mountain airborne altitude, portrait/vitals `Signs.LIKE`, and `Link.CODES` (`dragon_mountain.gd`, `figure.gd`, `signs.gd`, `party.gd`, `vitals.gd`, `link.gd`):**
+  Dragonbone Caverns (`loc.bmdm.scytheback_caverns_2105`) uses stone indoor flooring and room lighting via
+  `indoors()`, while Wizard's Isle (`loc.bmdm.wizards_isle_1309`) remains outdoor dusk matching its basalt
+  landing-terrace prose and scene painting. `figure.gd` now lifts airborne units with `flight_altitude_feet > 0`
+  even when `hover_z == 0` (`float_to = minf(fly * Land.FOOT * 0.55, 3.6)`) and draws the vertical altitude
+  drop-line (`_line`), while `red_dragon` scales dynamically across `2×2` (1.0×), `3×3` (1.5×), and `4×4` (2.0×)
+  footprints. `Signs.LIKE` maps `dragon_fire_res = "protection_from_energy"` and `dragon_anchor_bolts = "magic_weapon"`,
+  and both `party.gd` and `vitals.gd` now check `Signs.LIKE` so portrait badges and dock/hover effect rows show
+  crisp icons instead of raw `"Dr"` letters. Ten bare Dragon Mountain error codes are mapped in `Link.CODES`.
 
 ## The scripted player
 
@@ -259,6 +297,13 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   around the server's Slice 1 `smoking_bay_slice_mismatch` bug; and `"smoking_bay colossus"` advances past the
   first Full Moon (`Day 6`) before surveying `2714` and waiting one cycle (`Day 32`, `616/672 hr`) so the clock
   reaches active Stage 2 and spawns CR 11 `Crystalline Skeleton Colossus` (225 HP).
+- **Dragon Mountain routes, directed skiff returns, cold priority, and `NEXT` double-increment fix (`regionplay.gd`):**
+  `WAYS_OF.dragon_mountain` encodes the two directed skiff return legs from `wizards_isle_1309` back to
+  `naomis_island_1307` and `ethanfeld_1506`; `turn()` prioritizes `ray_of_frost` against fire-immune `red_dragon`
+  targets; four named routes (`dakack`, `scytheback`, `defiance`, `tribute`) exercise every lethal boss and the
+  silver tribute truce alongside the full Part 1 / Part 2 / continuous noncombat (`quick`) routes; and
+  `_special_way("NEXT")` no longer increments `at` before returning `false` when Part 2 is already unlocked
+  (which previously caused the main loop to skip the goal right after `NEXT`).
 
 ## A fight the server cannot finish
 

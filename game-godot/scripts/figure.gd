@@ -138,8 +138,10 @@ func set_height(land: Land) -> void:
 	float_to = 0.0
 	if scenery: return
 	var hover: float = unit.get("hover_z", 0) if unit.get("hover_z") else 0.0
+	var fly: float = unit.get("flight_altitude_feet", 0) if unit.get("flight_altitude_feet") else 0.0
 	var tall := actor.tall * size
 	if hover > 0: float_to = hover * Kinds.TILE * (.22 if unit.kind == "familiar_owl" else .55)
+	elif fly > 0 and position.y <= ground + .01: float_to = minf(fly * Land.FOOT * .55, 3.6)
 	elif land.water.has(tile) and position.y < land.level:
 		var deep := land.level - position.y
 		if down: float_to = maxf(0.0, deep - .22)

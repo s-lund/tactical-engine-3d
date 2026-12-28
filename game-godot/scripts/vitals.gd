@@ -21,7 +21,7 @@ static func effects(list: Array, wide: float, most := 99) -> VBoxContainer:
 	var v := Ui.column(2)
 	for e: Dictionary in list.slice(0, most):
 		var row := Ui.row(6)
-		var pic := Ui.picture("icons", e.get("icon") if e.get("icon") else e.id)
+		var pic := Ui.picture("icons", e.get("icon") if e.get("icon") else Signs.LIKE.get(e.id, e.id))
 		if pic:
 			var p := TextureRect.new()
 			p.texture = pic

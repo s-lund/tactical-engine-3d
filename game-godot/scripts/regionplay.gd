@@ -102,7 +102,36 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmsb.mermaid_isle_2114", "Arc_sb:rest:long"], ["loc.bmsb.mermaid_isle_2114", "Arc_sb:rest:long"], ["loc.bmsb.mermaid_isle_2114", "Arc_sb:rest:long"],
 		["loc.bmsb.crystalline_2714", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.crystalline_2714", "Arc_sb:2714:survey"],
 		["loc.bmsb.mermaid_isle_2114", "Arc_sb:2114:wait_moon"],
-		["loc.bmsb.crystalline_2714", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.crystalline_2714", "+Arc_sb:2714:fight"]]}
+		["loc.bmsb.crystalline_2714", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.crystalline_2714", "+Arc_sb:2714:fight"]],
+	dragon_mountain = [["loc.bmdm.ethanfeld_1506", "Arc_bmdm:1506:brief"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:fire_resistance_draught"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:silvered_anchor_bolts"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:cliff_piton_kit"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:smoke_ward_incense"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:dragonbane_rations"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:prep:fire_res"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:prep:anchor_bolts"],
+		["loc.bmdm.ruined_settlement_1902", "Arc_bmdm:1902:survey"], ["loc.bmdm.ruined_settlement_1902", "+Arc_bmdm:1902:combat_mines", "Arc_bmdm:1902:stealth_mines"],
+		["loc.bmdm.ruined_settlement_1902", "HOME"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:fire_resistance_draught"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:silvered_anchor_bolts"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:prep:fire_res"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:prep:anchor_bolts"],
+		["loc.bmdm.scytheback_caverns_2105", "Arc_bmdm:2105:scout"], ["loc.bmdm.scytheback_caverns_2105", "+Arc_bmdm:2105:combat_young", "Arc_bmdm:2105:disrupt_pact", "Arc_bmdm:2105:tribute_parley"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:1506:debrief_slice1"], ["loc.bmdm.ethanfeld_1506", "NEXT"],
+		["loc.bmdm.naomis_island_1307", "+Arc_bmdm:1307:combat", "Arc_bmdm:1307:parley"], ["loc.bmdm.naomis_island_1307", "HOME"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:fire_resistance_draught"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:silvered_anchor_bolts"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:prep:fire_res"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:prep:anchor_bolts"],
+		["loc.bmdm.mountain_slopes_1309", "Arc_bmdm:1309:ascend"], ["loc.bmdm.mountain_slopes_1309", "+Arc_bmdm:1309:combat_flyers", "Arc_bmdm:1309:stealth_viz"],
+		["loc.bmdm.wizards_isle_1309", "Arc_bmdm:1309:test_riddle"], ["loc.bmdm.wizards_isle_1309", "Arc_bmdm:1309:escort_accord"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:1506:debrief_arc"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:rest:short"]],
+	"dragon_mountain dakack" = [["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:fire_resistance_draught"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:silvered_anchor_bolts"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:prep:fire_res"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:prep:anchor_bolts"],
+		["loc.bmdm.scytheback_caverns_2105", "Arc_bmdm:2105:scout"], ["loc.bmdm.scytheback_caverns_2105", "+Arc_bmdm:2105:combat_dakack", "Arc_bmdm:2105:disrupt_pact"]],
+	"dragon_mountain scytheback" = [["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:fire_resistance_draught"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:buy:silvered_anchor_bolts"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:prep:fire_res"], ["loc.bmdm.ethanfeld_1506", "Arc_bmdm:prep:anchor_bolts"],
+		["loc.bmdm.scytheback_caverns_2105", "Arc_bmdm:2105:scout"], ["loc.bmdm.scytheback_caverns_2105", "+Arc_bmdm:2105:combat_scytheback", "Arc_bmdm:2105:tribute_parley"]],
+	"dragon_mountain defiance" = [["loc.bmdm.naomis_island_1307", "Arc_bmdm:1307:parley"],
+		["loc.bmdm.mountain_slopes_1309", "Arc_bmdm:1309:ascend"],
+		["loc.bmdm.wizards_isle_1309", "Arc_bmdm:1309:test_riddle"], ["loc.bmdm.wizards_isle_1309", "+Arc_bmdm:1309:combat_defiance", "Arc_bmdm:1309:escort_accord"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:1506:debrief_arc"]],
+	"dragon_mountain tribute" = [["loc.bmdm.ethanfeld_1506", "Arc_bmdm:1506:brief"],
+		["loc.bmdm.ruined_settlement_1902", "Arc_bmdm:1902:survey"], ["loc.bmdm.ruined_settlement_1902", "Arc_bmdm:1902:stealth_mines"],
+		["loc.bmdm.scytheback_caverns_2105", "Arc_bmdm:2105:scout"], ["loc.bmdm.scytheback_caverns_2105", "Arc_bmdm:2105:tribute_parley"],
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:1506:debrief_slice1"]]}
 ## Ways of a region: two places, and the journey between them; without one it is a few steps.
 const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.0913_to_0912"], ["loc.bm.harbor", "loc.bmb1.inuacus_gate", "leg.bm.0913_to_1113"], ["loc.bm.harbor", "loc.bmb1.blackoak_gate", "leg.bm.0913_to_0407"], ["loc.bmb1.blackoak_gate", "loc.bmb1.caravan_ridge", "leg.bm.0407_to_0702"],
 	["loc.bmb1.fishing_dock", "loc.bmb1.signal_tower"], ["loc.bmb1.inuacus_gate", "loc.bmb1.inuacus_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_stores"], ["loc.bmb1.caravan_ridge", "loc.bmb1.caravan_wagons"], ["loc.bmb1.caravan_wagons", "loc.bmb1.caravan_hollow"],
@@ -128,12 +157,17 @@ const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.
 		["loc.bmsb.imperial_fleet_1112", "loc.bmsb.ochre_lagoon_1816"], ["loc.bmsb.ochre_lagoon_1816", "loc.bmsb.ochre_ship_2618"], ["loc.bmsb.ochre_lagoon_1816", "loc.bmsb.dragon_turtle_1914"],
 		["loc.bmsb.ochre_ship_2618", "loc.bmsb.azure_grottos_2416"], ["loc.bmsb.mermaid_isle_2114", "loc.bmsb.viz_pillars_2410"], ["loc.bmsb.mermaid_isle_2114", "loc.bmsb.azure_grottos_2416"],
 		["loc.bmsb.mermaid_isle_2114", "loc.bmsb.dragon_turtle_1914"], ["loc.bmsb.viz_pillars_2410", "loc.bmsb.azure_grottos_2416"], ["loc.bmsb.azure_grottos_2416", "loc.bmsb.crystalline_2714"],
-		["loc.bmsb.azure_grottos_2416", "loc.bmsb.dragon_turtle_1914"]]}
+		["loc.bmsb.azure_grottos_2416", "loc.bmsb.dragon_turtle_1914"]],
+	dragon_mountain = [["loc.bmdm.ethanfeld_1506", "loc.bmdm.ruined_settlement_1902"], ["loc.bmdm.ruined_settlement_1902", "loc.bmdm.scytheback_caverns_2105"], ["loc.bmdm.ethanfeld_1506", "loc.bmdm.scytheback_caverns_2105"],
+		["loc.bmdm.ethanfeld_1506", "loc.bmdm.naomis_island_1307"], ["loc.bmdm.naomis_island_1307", "loc.bmdm.mountain_slopes_1309"], ["loc.bmdm.ethanfeld_1506", "loc.bmdm.mountain_slopes_1309"],
+		["loc.bmdm.mountain_slopes_1309", "loc.bmdm.wizards_isle_1309"],
+		["loc.bmdm.wizards_isle_1309", "loc.bmdm.ethanfeld_1506", "loc.bmdm.ethanfeld_1506", true],
+		["loc.bmdm.wizards_isle_1309", "loc.bmdm.naomis_island_1307", "loc.bmdm.naomis_island_1307", true]]}
 ## What the button of a way is called, before the place it leads to.
-const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:", vasan = "vs_travel:", smoking_bay = "sb:travel:"}
-const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest", vasan = "Arc_vs:long_rest", smoking_bay = "Arc_sb:rest:long"}
+const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:", vasan = "vs_travel:", smoking_bay = "sb:travel:", dragon_mountain = "bmdm:travel:"}
+const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest", vasan = "Arc_vs:long_rest", smoking_bay = "Arc_sb:rest:long", dragon_mountain = "Arc_bmdm:rest:long"}
 ## Action that opens part 2 where there is no NextPart button.
-const UNLOCK := {ostrobard = "bmo:unlock_slice2", vasan = "vs:enter_s2", smoking_bay = "sb:unlock_slice2"}
+const UNLOCK := {ostrobard = "bmo:unlock_slice2", vasan = "vs:enter_s2", smoking_bay = "sb:unlock_slice2", dragon_mountain = "bmdm:unlock_slice2"}
 ## Every fight of a region.
 const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.troll_prowlers", "bmb1.troll_carrion_pair", "bmb2.ochre_jellies", "bmb2.black_pudding", "bm.0107.vanguard", "bm.0107.supply_train", "bm.0107.sigrun_command", "bmb2.maracan_court"],
 	legacy = ["bml.gatehouse", "bml.scriptorium", "bml.barracks", "bml.darkheart"], "legacy coven" = ["bml.coven_shrine"], "legacy report" = [],
@@ -142,8 +176,11 @@ const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.
 	vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command", "bmv.taldane_ragnar", "bmv.daretop_hamdir", "bmv.gamla_yngvar"],
 	"vasan force" = ["bmv.egil_command", "bmv.taldane_ragnar", "bmv.daretop_hamdir", "bmv.gamla_yngvar"],
 	smoking_bay = ["bmsb.0909_maelstrom", "bmsb.1112_wreck", "bmsb.1816_lagoon", "bmsb.2618_ochre_ship", "bmsb.2416_azure_trial", "bmsb.2714_skeleton", "bmsb.1914_dragon_turtle"],
-	"smoking_bay stealth" = [], "smoking_bay colossus" = ["bmsb.2714_skeleton"]}
-const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"], smoking_bay = ["bmsb.0909", "bmsb.1112", "bmsb.1816", "bmsb.2618"]}      ## how the fights of a first part begin
+	"smoking_bay stealth" = [], "smoking_bay colossus" = ["bmsb.2714_skeleton"],
+	dragon_mountain = ["bmdm.1902_silver_mines", "bmdm.2105_young_red_dragon", "bmdm.1307_naomi_glade", "bmdm.1309_slopes_flyers"],
+	"dragon_mountain dakack" = ["bmdm.2105_dakack_lethal"], "dragon_mountain scytheback" = ["bmdm.2105_scytheback_lethal"],
+	"dragon_mountain defiance" = ["bmdm.1309_wizard_defiance_lethal"], "dragon_mountain tribute" = []}
+const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"], smoking_bay = ["bmsb.0909", "bmsb.1112", "bmsb.1816", "bmsb.2618"], dragon_mountain = ["bmdm.1902", "bmdm.2105"]}      ## how the fights of a first part begin
 ## A choice that begins a fight; the names differ from region to region.
 static var _fights := RegEx.create_from_string(":(combat|fight|holmgang|trial)|combat_")
 const TRIES := 2      ## how often a fight is tried before the party settles it in another way, if there is one
@@ -338,7 +375,7 @@ func _rests(s: Dictionary) -> bool:
 static func _stays(r: Dictionary) -> Dictionary:
 	var kept := {place = r.location_id, reputation = Clicks.list(r, "factions").map(func(f: Dictionary) -> Array: return [f.faction_id, f.reputation]), known = Clicks.list(r, "knowledge").size(),
 		actions = r.actions.filter(func(a: Dictionary) -> bool: return a.category != "restoration").map(func(a: Dictionary) -> String: return a.id)}      # a night in the castle heals as well
-	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables", "succession_outcome", "grain_pledge", "npc_status", "signet_status", "omens_read", "viz_total", "viz_by_form", "viz_club_member", "viz_club_invited", "pillars_infused", "pillar_tier_title"]: kept[k] = r.get(k)
+	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables", "succession_outcome", "grain_pledge", "npc_status", "signet_status", "omens_read", "viz_total", "viz_by_form", "viz_club_member", "viz_club_invited", "pillars_infused", "pillar_tier_title", "fire_resistance_armed", "anchor_bolts_armed", "dragon_scale_ward_owned", "naomi_tide_chart_owned", "slopes_1309_ascended", "slopes_1309_ascent_method", "riddle_06_refuted", "viz_collected", "raven_cipher_known", "fallen_dragon_known", "sapphire_bond_known"]: kept[k] = r.get(k)
 	return JSON.parse_string(JSON.stringify(kept))
 
 func _home(r: Dictionary) -> void:
@@ -364,9 +401,9 @@ func _special_way(id: String, r: Dictionary) -> bool:
 			if land_part == "1":
 				at = goals.size()
 				return true
-			at += 1
 			var next_btn: String = "NextPart" if _button("NextPart") else ("Arc_" + str(UNLOCK[land]) if UNLOCK.has(land) else "")
 			if not next_btn or not _button(next_btn): return false
+			at += 1
 			if not land in Region.ONE_WAY:
 				await _press(next_btn)
 				return true
@@ -484,7 +521,7 @@ func turn(s: Dictionary, me: Dictionary, foes: Array) -> bool:
 		if hydra:
 			if may.call("alchemists_fire") and not "burning" in hydra[0].get("conditions", []) and p._once("arm af"): if await p._use(s, "alchemists_fire"): return true
 			if may.call("fire_bolt") and me.action_available and p._once("arm fire_bolt"): if await p._use(s, "fire_bolt"): return true
-		elif foes.any(func(f: Dictionary) -> bool: return f.kind == "water_elemental") and may.call("ray_of_frost") and me.action_available and p._once("arm frost"): if await p._use(s, "ray_of_frost"): return true
+		elif foes.any(func(f: Dictionary) -> bool: return f.kind in ["water_elemental", "red_dragon"]) and may.call("ray_of_frost") and me.action_available and p._once("arm frost"): if await p._use(s, "ray_of_frost"): return true
 		elif may.call("sorcerous_burst") and me.action_available and p._once("arm burst"): if await p._use(s, "sorcerous_burst"): return true
 	return await super(s, me, foes)
 

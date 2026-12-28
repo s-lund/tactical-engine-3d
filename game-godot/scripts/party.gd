@@ -56,7 +56,7 @@ class Portrait extends Button:
 		turn = r[3]
 		holds = r[4]
 		effects = r[5].slice(0, 3)
-		_icons = effects.map(func(e: Dictionary) -> Texture2D: return Ui.picture("icons", e.get("icon") if e.get("icon") else e.id))
+		_icons = effects.map(func(e: Dictionary) -> Texture2D: return Ui.picture("icons", e.get("icon") if e.get("icon") else Signs.LIKE.get(e.id, e.id)))
 		name = ("Portrait_" + m.id as String).validate_node_name()
 		accessibility_name = m.name + " portrait"
 		tooltip_text = "%s · HP %d/%d%s" % [m.name, hp, m.hp_max, " · Concentrating (%s)" % holds.replace("_", " ") if holds else ""]

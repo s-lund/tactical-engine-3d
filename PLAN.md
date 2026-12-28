@@ -206,7 +206,14 @@
     lunar calendar, underwater readiness warnings and metric depth conversion, leaving for the castle
     and coming back, and saving in the middle of it and of an underwater fight, with mouse and with
     keyboard alone; compared with the browser's own components.
-  - [ ] Step 7, part H: the remaining region (Dragon Mountain).
+  - [x] Step 7, part H: the region Dragon Mountain (Dragon Alliances & The Mountain That Fell,
+    finishing Step 7) with both parts, all 6 locations, all 7 encounters (9/9 bespoke 4-pose
+    8-direction combatant sprites, multi-size 2×2 Young / 3×3 Dakack / 4×4 Scytheback red dragons
+    with airborne elevation and metric Fire Breath cones, Wyvern & Manticore, Naomi & Dryads,
+    Chimera & Gargoyles, and Archmage + 2×2 bound Shield Guardian Cee-Three), tactical buffs,
+    cross-arc intel, noncombat stealth/truce/parley/escort routes, Dragonbone & Mountain Chronicle
+    ending, leaving for the castle and coming back, and saving in the middle of it and of a fight,
+    with mouse and with keyboard alone; compared with the browser's own components.
   - [x] Step 8: hero equipment in 3D (`498d61e` — all 277 legal hand combinations across 18 holds,
     4 armors, 12 unarmored class outfits × 3 bodies, live set switching, lit torches, dropped weapon
     ground props, Wild Shape & portrait-species fallback; `equipment.tscn` + live Vulkan `live_gear.tscn`).
