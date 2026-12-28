@@ -272,6 +272,25 @@
     manual save/resume across restart, and mid-fight live combat autosave break/resume, with mouse
     and with keyboard alone; compared with the browser's own components (`46` players + `13`
     recorded live runs, `0` differences).
+  - [x] Step 7, part L: the region Northeast Wilds & Crimson Hills (Crimson Hills Ravine `2306`,
+    Pixie Village `2203`, Cursed Black-Stone Castle `2201` & Giant Ant Warrens `2401`, L7–11) with
+    both parts, all 4 locations, 5 newly registered and imported bespoke 4-pose 8-direction
+    combatant sprite suites (`pixie_sprite` 1×1 Tiny, `treant` 3×3 Huge, `cursed_ghost` 1×1 Medium,
+    `giant_ant` 2×2 Large scaling cleanly to 3×3 Huge for the Brood Queen, `stone_golem` 2×2 Large),
+    8 scenes/map and 9 portraits, all 3 dynamic scene/portrait swaps (`2306` relieved ravine, `2201`
+    Full-Moon curse with dual portraits, `2401` river-valley ↔ Queen's Chamber toggle with dual
+    portraits), indoor stone flooring & room lighting for subterranean `2401`, prime-foot & half-mile
+    metric conversion (`10'×10'×10'` → `3×3×3 m`, `10' Cube` → `3 m Cube`, `Half-Mile` → `750-meter`),
+    Rumor 18 refuted (`20/20`), `Pixie Pollen-Musk`, `+7` Shared Viz, all 11 wrapping picture pills,
+    all 4 server-settleable encounters won live by both mouse & keyboard (`2306` Crimson Hills
+    Ravine, `2203` Pixie Canopy, `2401` Giant Ant Queen's Chamber, `2401` Buried Cube Sentinel),
+    plus `2201` Full-Moon Cursed Castle fought live by both mouse & keyboard (reproducing server
+    `game_monsters.py:2155` `hv_immune` crash on settlement/retreat; settling cleanly via Full-Moon
+    `consecrate`), noncombat XP-parity routes across all 4 sites, Slice 1 Warrant & Slice 2 Chronicle
+    endings, leaving for the castle and coming back, named manual save/resume across restart, and
+    mid-fight live combat autosave break/resume, with mouse and with keyboard alone; compared with the
+    browser's own components (`50` players + `17` recorded live runs on `a987ea6` plus `4` Northeast
+    Wilds players on `c902743` with `castle_intrigue` locked, `0` differences).
   - [x] Step 8: hero equipment in 3D (`498d61e` — all 277 legal hand combinations across 18 holds,
     4 armors, 12 unarmored class outfits × 3 bodies, live set switching, lit torches, dropped weapon
     ground props, Wild Shape & portrait-species fallback; `equipment.tscn` + live Vulkan `live_gear.tscn`).
