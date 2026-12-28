@@ -19,6 +19,7 @@ WEAPON_DAMAGE_EDGES = frozenset({
     "sf_silver_edge",
     "gw_ash_ward",
     "nw_ant_balm",
+    "ci_vault_anchor_ward",
 })
 
 # Holbein Quicklime: +1 to weapon attack rolls against Oozes only, and it guards worn and

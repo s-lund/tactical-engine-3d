@@ -13,6 +13,8 @@ from typing import Any
 from adventure.campaign_regions import RegionalSnapshot
 from adventure.campaign_state import CampaignRecord
 from campaign_arcs import _load_working_arc_record, settle_active_arc_combat_if_done
+from models import EndTurnAction, Vec3
+from test_raven_integrated_api_and_combat import _confirm_and_clear_pending
 from test_regional_downed_recovery import _make_campaign, _send_arc
 
 SPEC_ARCS = (
@@ -23,6 +25,7 @@ SPEC_ARCS = (
     "southern_frontier",
     "greywoods_shire",
     "northeast_wilds",
+    "castle_intrigue",
 )
 
 
@@ -64,6 +67,7 @@ _NEEDS: dict[str, dict[str, Any]] = {
     "encounter.bmdm.1309_slopes_flyers": {"slopes_1309_ascended": True},
     "encounter.bmww.0616_ruchill_gorge_bridge": {"ruchill_0616_crossed": True},
     "encounter.bmnw.2401_cube_sentinel": {"warrens_2401_queen_outcome": "queen_slain"},
+    "encounter.bmci.deep_vault_constructs": {"deep_vault_unsealed": True},
 }
 _FULL_MOON = {
     "encounter.bmsf.1709_weretiger_monolith": "wait_for_full_moon_1709",
@@ -96,6 +100,35 @@ def enter(root, arc: str, *, level: int = 9, seed: int = 1228):
     session, _store = _make_campaign(root, level=level, seed=seed)
     _send_arc(session, "hub", f"enter_{arc}", {"slice": "slice1"})
     return session
+
+
+def stand_next_to(game, hero, foe) -> None:
+    """Move `hero` to a free tile beside `foe`, so that the foe can use its melee attacks."""
+    blocked, no_stand, _difficult = game._move_layers(hero)
+    taken = {cell for u in game.units.values() if u.id != hero.id for cell in u.occupied_cells()}
+    beside = {(x + dx, y + dy) for x, y in foe.occupied_cells() for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+    free = sorted(c for c in beside - taken - set(blocked) - set(no_stand)
+                  if 0 <= c[0] < game.grid.width and 0 <= c[1] < game.grid.height)
+    assert free, f"No free tile beside {foe.name}."
+    hero.position = Vec3(x=free[-1][0], y=free[-1][1], z=0)
+
+
+def let_foes_act(game, *, rounds: int = 2) -> None:
+    """The heroes stand there and end their turns; the foes do what they can."""
+    heroes = [u for u in game.units.values() if u.controller == "player"]
+    for hero in heroes:
+        hero.hp = hero.hp_max = 2000  # Nobody may fall while the foes strike on.
+        hero.armor_class = 5
+        hero.strength = hero.dexterity = hero.constitution = hero.wisdom = 6
+    game.deployment_pending = True
+    _confirm_and_clear_pending(game)
+    stand_next_to(game, heroes[0], next(u for u in game.units.values() if u.controller == "ai"))
+    for _ in range(rounds * 12):
+        if game.round_number > rounds:
+            return
+        game.apply(EndTurnAction())
+        _confirm_and_clear_pending(game)
+    raise AssertionError(f"The battle stands still in round {game.round_number}.")
 
 
 def win(session, game) -> None:

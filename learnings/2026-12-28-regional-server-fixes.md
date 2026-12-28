@@ -23,7 +23,7 @@ AI or a spell needs that check.
    Weretiger curse immunity, Horrific Visage immunity and Create Undead now write dicts. Readers still accept the old
    shapes, because an open arena may hold them.
 3. **`nixie_sister`.** The encounter table used an id that no stat block has. It is `western_wilds:nixie` now, and
-   `tests/test_regional_encounter_sweep.py` starts, wins and reloads every fight of the seven newer regions, so a wrong
+   `tests/test_regional_encounter_sweep.py` starts, wins and reloads every fight of the eight newer regions, so a wrong
    id cannot hide again.
 4. **Winning at the Ochre ship (2618) in part 1.** The adapter noted the part before the victory opened part 2. All
    adapters now read it after settlement. Of the 42 fights that can start in part 1, only this one opens part 2.
@@ -49,6 +49,8 @@ AI or a spell needs that check.
 11. **Order of the log.** Extra damage was logged while the damage was being worked out, before the attack line itself.
     The lines are collected and written after it. **This also explains the report that King Graptar's missed hammer
     blow poisoned Bram:** the poison line belonged to the hit that followed. In a check with 11 misses none did damage.
+    The 1d6 from torches, fire-flasks and the Mist-Flask came from another hook (`_block_on_hit`) and was missed at
+    first. It has a step of its own now, `_prep_damage_on_hit`, whose lines the attack takes over.
 12. **Fire under water.** The log and the animation showed the full damage while half was taken. Both now show what was
     taken.
 
@@ -61,6 +63,21 @@ AI or a spell needs that check.
   Tests: `tests/test_hold_person_saves.py`.
 - **`managed_conditions` is not proof of a source.** `sync_status` puts a derived Incapacitated into it. The clean-up
   after a fight asks `active_sources` instead.
+
+## Castle Intrigue
+
+The region came to `master` (`c902743`) while this branch was open. It had five of the same faults and a crash of its
+own. It is repaired in the same way and is part of the shared tests (`SPEC_ARCS`), which failed on it first.
+
+- **The last two fights stopped the server.** The Vampire Spawn's bite and the Clay Golem's slam called
+  `_native_reduce_hp_max` with arguments it does not take, so the first drain ended in an error. Only the fight over
+  HTTP showed it. `test_regional_encounter_sweep.py` now lets the foes of all 50 fights act for two rounds; the other
+  44 had no such fault.
+- The Shadow's Strength drain wrote a number into `spell_modifiers`. A hero who had been drained could not be saved.
+- The fallen did not wake after a victory.
+- Thil's Vault-Anchor Charm promised +1 to attack and damage and gave only the attack.
+- The view listed knowledge that the party had not heard, and `unheard` entries could overwrite what the region knew.
+- Varek Vance and his assassin kept their portraits after the raid on their cellar.
 
 ## What the player is told
 
@@ -77,8 +94,6 @@ AI or a spell needs that check.
 
 ## Still open
 
-- **Castle Intrigue** (`c902743`) came to `master` after this branch was made, so none of this is checked there. Its
-  adapter does not wake the fallen after a victory (they are only stabilized), and its view lists `unheard` knowledge.
 - `frightful_presence`, `horrific_visage`, `stone_golem_slow` and `sprite_charm` have no icon.
 - A hero's own Concentration on foes or areas is not ended when a regional fight closes.
   `adventure/district_combat.py` does it for the districts.
@@ -86,16 +101,18 @@ AI or a spell needs that check.
 
 ## Checked
 
-- `scripts/verify.py`: passed. 7,874 server tests, 3 skipped; 17 of 17 freezes; both replay bundles; 8 of 8 golden traces.
+- `scripts/verify.py`, with `master` at `5ff1c84` merged: passed. 7,909 server tests, 3 skipped; 17 of 17 freezes; both replay bundles; 8 of 8 golden traces.
 - Over HTTP on servers of their own, each with its own data folder: 0302, 0415, 0515, 1709, 2201 and 2618 (from part 1),
   each won and then loaded again, and light, healing and a utility spell in Vasan while a clock ran. The heroes had
   raised hit points and attack numbers, so that a script could win; one began at 6 HP, so that somebody would fall.
-- `game-godot/tests/same_campaign.mjs`: 46 games, 2,811 states, all the same.
+- The blood-scriptorium of Castle Intrigue in the same way: won in round 23, and in another run left in round 10. Its
+  crucible was only played by the tests.
+- `game-godot/tests/same_campaign.mjs`: 50 games, 2,979 states, all the same.
 - Browser: the ledger and the portrait at 2105 after three different outcomes.
 
 ## Lessons
 
-- A test that ends a fight by setting the foes to 0 HP does not see what a real fight leaves behind. The Hold Person
+- A test that ends a fight by setting the foes to 0 HP does not see what a real fight does or leaves behind. The Hold Person
   fault came up only because the fight was played out over HTTP.
 - A new test proves something only after it has failed on the old code. For every fault above at least one did, in a
   scratch checkout of `a987ea6`.

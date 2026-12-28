@@ -19,7 +19,7 @@ from campaign_player import project
 from combat_preview import weapon_target_preview
 from game_monsters import block_for
 from models import AttackAction, CastAction, EndTurnAction, Unit, Vec3
-from regional_fix_helpers import assert_saves_and_loads, enter, launch, win
+from regional_fix_helpers import assert_saves_and_loads, enter, launch, let_foes_act, win
 from srd.dice import Dice, ScriptedRng
 from srd.regional_preps import BOG_WADERS, WEAPON_DAMAGE_EDGES
 from test_c1_sorcerer_paladin_ranger import arena, decide, settle
@@ -132,6 +132,44 @@ def test_horrific_visage_save_settles_and_loads(tmp_path: Path) -> None:
         assert record.snapshot.state.party.units[hero.id].spell_modifiers[f"hv_immune_{ghost.id}"] == {"immune": True}
 
 
+def test_shadow_strength_drain_settles_and_loads(tmp_path: Path) -> None:
+    """Monsters -> Shadow, Draining Swipe (p. 320), rules/SRD_CC_v5.2.pdf."""
+    from srd.dice import Dice
+
+    session = enter(tmp_path, "castle_intrigue", seed=913)
+    strength = session.state.party.units["hero-fighter"].strength
+    game = launch(session, "castle_intrigue", "encounter.bmci.deep_vault_scriptorium")
+    shadow = next(u for u in _foes(game) if u.stat_block == "ci_shadow")
+    hero = game.units["hero-fighter"]
+    game._use_block_attack(shadow, "draining_swipe")
+    for _ in range(2):
+        game._block_on_hit(shadow, hero, Dice(rng=random.Random(1)))
+    assert hero.spell_modifiers["ci_str_drain"] == {"amount": strength - hero.strength}
+    assert 2 <= strength - hero.strength <= 8
+
+    win(session, game)
+    hero = session.state.party.units["hero-fighter"]
+    assert hero.strength == strength and "ci_str_drain" not in hero.spell_modifiers
+    assert_saves_and_loads(session)
+
+
+@pytest.mark.parametrize(
+    ("encounter_id", "drain"),
+    [
+        ("encounter.bmci.deep_vault_scriptorium", "Vampire Bite: "),
+        ("encounter.bmci.deep_vault_crucible", "Clay Golem Acid Slam: "),
+    ],
+)
+def test_vampire_and_clay_golem_lower_the_hit_point_maximum(tmp_path: Path, encounter_id: str, drain: str) -> None:
+    """Monsters -> Vampire Spawn (p. 332) and Clay Golem (p. 271), rules/SRD_CC_v5.2.pdf."""
+    session = enter(tmp_path, "castle_intrigue", seed=913)
+    game = launch(session, "castle_intrigue", encounter_id)
+    let_foes_act(game, rounds=4)
+    assert any(e.text.startswith(drain) for e in game.combat_log)
+    heroes = [u for u in game.units.values() if u.controller == "player"]
+    assert any(0 < u.hp_max_reduction == 2000 - u.hp_max for u in heroes)
+
+
 @pytest.mark.parametrize(
     ("arc", "encounter_id", "expected"),
     [
@@ -210,6 +248,34 @@ def test_damage_riders_are_logged_after_the_attack() -> None:
     assert kinds.index("attack") < rider
 
 
+@pytest.mark.parametrize(
+    ("prep", "name", "foe_block"),
+    [
+        ("ci_alchemist_tinder", "Alchemical Fire-Flasks", "ci_flesh_golem"),
+        ("nw_cold_iron_pitch", "Pitch-Soaked Torch Brand", ""),
+        ("gw_viz_flask", "Water Susceptibility", "fire_elemental"),
+    ],
+)
+@pytest.mark.parametrize("hero_class", ["fighter", "rogue"])
+def test_damage_of_a_preparation_is_logged_after_the_attack(hero_class: str, prep: str, name: str, foe_block: str) -> None:
+    game, actor, enemy = arena(hero_class, [15] + [3] * 40)
+    actor.origin_feat = ""
+    actor.conditions.append(prep)
+    enemy.hp = enemy.hp_max = 80
+    if foe_block == "fire_elemental":
+        enemy.spell_modifiers = {"greywoods_shire_traits": {"water_susceptibility_cold_dice": 1}}
+    else:
+        enemy.stat_block = foe_block
+    log = _hero_attack(game, actor, enemy)
+    attack = next(i for i, e in enumerate(log) if e.kind == "attack")
+    extra = next(i for i, e in enumerate(log) if e.attack_name == name)
+    assert attack < extra and log[extra].damage == 3
+    recoil = [i for i, e in enumerate(log) if e.attack_name == "Aversion to Fire"]
+    assert bool(recoil) == (foe_block == "ci_flesh_golem") and all(attack < i for i in recoil)
+    numbers = [e.seq for e in game.combat_log]
+    assert numbers == list(range(numbers[0], numbers[0] + len(numbers)))
+
+
 @pytest.mark.parametrize("underwater", [False, True])
 def test_underwater_fire_reports_the_damage_dealt(underwater: bool) -> None:
     game, actor, enemy = arena("sorcerer", [15] + [8] * 40)
@@ -256,6 +322,7 @@ def test_weapon_edge_adds_one_damage_and_shows_it_in_the_preview(edge: str) -> N
         ("greywoods_shire", "encounter.bmgw.0605_planar_fire_breach", "ash_ward_armed", "gw_ash_ward", 1),
         ("greywoods_shire", "encounter.bmgw.0409_strangeholms_oozes", "alkali_lime_armed", "gw_alkali_lime", 0),
         ("northeast_wilds", "encounter.bmnw.2401_ant_queen_chamber", "ant_balm_armed", "nw_ant_balm", 1),
+        ("castle_intrigue", "encounter.bmci.deep_vault_crucible", "vault_anchor_armed", "ci_vault_anchor_ward", 1),
     ],
 )
 def test_prep_bonus_is_given_and_taken_back(

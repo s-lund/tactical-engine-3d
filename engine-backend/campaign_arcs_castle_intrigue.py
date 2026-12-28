@@ -429,7 +429,10 @@ def _portraits_for_location(sess: CastleIntrigueSession) -> list[dict[str, str]]
     elif loc == "loc.bmci.abrams_caravan_quarter":
         keys = ["john_abrams", "matthew_thanes"]
     elif loc == "loc.bmci.honorable_men_cellar":
-        keys = ["varek_vance"] if sess.state.honorable_men_outcome == "truce_pact" else ["varek_vance", "honorable_assassin"]
+        # The raid breaks Varek and his blades; the truce leaves only him to deal with.
+        keys = {"truce_pact": ["varek_vance"], "raided_combat": []}.get(
+            sess.state.honorable_men_outcome, ["varek_vance", "honorable_assassin"]
+        )
     elif loc in GREY_SEA_LOCATIONS:
         keys = ["john_abrams"]
     elif loc == "loc.bmci.deep_vault_gallery":
@@ -456,7 +459,9 @@ def _sync_ledgers_into_ci(res: ArcSharedResources, sess: CastleIntrigueSession) 
             sess.state.k1_factions.standings[fid] = standing.model_copy(deep=True)
     for kid in CASTLE_INTRIGUE_KNOWLEDGE:
         entry = res.k1_factions.knowledge.get(kid)
-        if entry is not None:
+        # The campaign ledger starts every entry as unheard. That is no news, and it must
+        # not wipe what this arc's session already knows.
+        if entry is not None and (entry.status != "unheard" or kid not in sess.state.k1_factions.knowledge):
             sess.state.k1_factions.knowledge[kid] = entry.model_copy(deep=True)
     for ev in res.k1_factions.applied_events:
         if ev not in sess.state.k1_factions.applied_events:
@@ -1106,13 +1111,15 @@ def _build_castle_intrigue_view_dict(
     knowledge: list[dict[str, Any]] = []
     for kid, decl in CASTLE_INTRIGUE_KNOWLEDGE.items():
         entry = st.k1_factions.knowledge.get(kid)
+        if entry is None or entry.status == "unheard":
+            continue  # The party has not come across it, so its text would be a spoiler.
         knowledge.append(
             {
                 "knowledge_id": kid,
-                "status": entry.status if entry is not None else "unheard",
+                "status": entry.status,
                 "canonical_truth": decl.canonical_truth,
                 "summary": decl.summary,
-                "evidence_note": entry.evidence_note if entry is not None else None,
+                "evidence_note": entry.evidence_note,
             }
         )
 
@@ -1638,6 +1645,7 @@ class CastleIntrigueArcAdapter:
                     snapshot_json=snapshot.snapshot_json,
                     messages=[note],
                 ),
+                resource_delta=ArcResourceDelta(recover_all_downed_to_1hp=True),
                 messages=[note],
             )
 
@@ -1663,6 +1671,7 @@ class CastleIntrigueArcAdapter:
             outcome_kind="victory",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
+                recover_all_downed_to_1hp=True,
                 xp_delta=xp_delta,
                 gold_gp_delta=gp_delta,
                 sync_gold=True,

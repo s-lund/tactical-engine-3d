@@ -1230,6 +1230,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         sneak_check = None
         mark_extra = 0
         extra_lines: list[tuple[str, str, int | None]] = []  # Logged with the attack, not before it.
+        held_lines: list = []
         hit = result.outcome == "hit"
         if hit:
             attacker.last_weapon_hit_id = defender.id
@@ -1297,6 +1298,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
                                                       *([(divine_extra, 'radiant')] if divine_extra else []),
                                                       *([(rider, rider_type)] if rider else [])])
             self._block_on_hit(attacker, defender, dice)
+            held_lines = self._prep_damage_on_hit(attacker, defender, dice)
             self._vasan_on_hit(attacker, defender)
             self._block_drain(attacker, defender, taken)
             self._borders_corrosive_on_hit(attacker, defender, dice, taken)
@@ -1391,6 +1393,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             damage_type=weapon_type if hit else None,
             extra_lines=extra_lines,
         )
+        self._release_log(held_lines)
         self._after_weapon_mastery(attacker, defender, result)
         from srd.hunter_devotion import offer_horde
         offer_horde(self, attacker, defender)

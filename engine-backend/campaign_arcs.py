@@ -2289,6 +2289,7 @@ _ARENA_CONDITIONS = frozenset({
     "suffocating",
     "whelmed",
     "pillar_tide_blessing",
+    "fire_aversion",
     # Sorcerer -> Innate Sorcery, rules/SRD_CC_v5.2.pdf p. 65: it lasts one minute.
     "innate_sorcery",
 })

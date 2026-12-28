@@ -94,6 +94,7 @@ def test_shire_gossip_is_heard_on_arrival_and_stays_heard(tmp_path: Path) -> Non
         ("greywoods_shire", "loc.bmgw.planar_fire_breach_0605", {"fire_elemental", "salamander"}, set(), {"breach_0605_outcome": "vanguard_broken"}),
         ("northeast_wilds", "loc.bmnw.black_stone_castle_2201", {"raven_castellan_shade"}, set(), {"castle_2201_outcome": "host_banished"}),
         ("northeast_wilds", "loc.bmnw.ant_warrens_2401", {"giant_ant"}, set(), {"warrens_2401_queen_outcome": "queen_slain"}),
+        ("castle_intrigue", "loc.bmci.honorable_men_cellar", {"varek_vance", "honorable_assassin"}, set(), {"honorable_men_outcome": "raided_combat"}),
     ],
 )
 def test_beaten_foe_has_no_portrait(tmp_path: Path, arc: str, site: str, gone: set, stays: set, outcome: dict) -> None:

@@ -375,6 +375,7 @@ class C5RogueMixin:
 
     def _complete_c5_held_weapon(self, *, attacker, bless_d4, cleave, horde, multiattack, dark, defender, defender_facing_at_strike, dice, invis_dis, light_bonus, mockery, opportunity, origin, result, target, sneak_faces, sneak_extra, sneak_check, mark_extra, hit, hunter_extra, weapon_type, dealt, force_extra, rider, rider_type, cunning_choice, saved_stealth_dc=None, half=False, extra_lines=()):
         extra_lines = list(extra_lines)
+        held_lines = []
         choices = [c for c in str(cunning_choice).split('+') if c and c != 'skip']
         if hit:
             from srd.wave_c import choose_preferred_damage_type, shillelagh_active
@@ -389,6 +390,7 @@ class C5RogueMixin:
                     *([(divine_extra, 'radiant')] if divine_extra else []),
                     *([(rider, rider_type)] if rider else [])], half=half))
             self._block_on_hit(attacker, defender, dice)
+            held_lines = self._prep_damage_on_hit(attacker, defender, dice)
             self._block_drain(attacker, defender, taken)
             if half:
                 self._push_log('damage', actor=defender.name, target=attacker.name,
@@ -465,6 +467,7 @@ class C5RogueMixin:
             damage_type=weapon_type if hit else None,
             extra_lines=extra_lines,
         )
+        self._release_log(held_lines)
         if hit and 'cunning_strike_withdraw' in choices:
             self._offer_feature_move(attacker, 'cunning_strike_withdraw')
         self._after_weapon_mastery(attacker, defender, result)

@@ -297,7 +297,7 @@ and omits `Encounters` until populated.
 - **Verified non-bug:** `grappled`, `restrained`, and `burning` ARE cleanly cleared post-combat (`0` occurrences
   in explore states after `0608`, `0605`, and `0302`).
 
-### Found in Northeast Wilds (28 December 2026, on commit `a987ea6`)
+### Found in Northeast Wilds (28 December 2026, on commit `a987ea6` — all repaired the same day, see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md))
 
 - **CRITICAL — Ghost `Horrific Visage` crashes combat settlement, retreat, and concede (`engine-backend/game_monsters.py:2155`):**
   When any hero passes the WIS save against a Twisted Black-Stone Ghost's `Horrific Visage` in

@@ -1,6 +1,6 @@
 # Tactical game and engine roadmap
 
-- [x] **Regional server fixes (28 December 2026)** — All fifteen faults found by playing the Blackmarsh regions in Godot are repaired: three fights that crashed or could not start, saves refused after a fight or a Vasan spell, Fighter feats on monsters, preparations without their promised effect, conditions that outlasted a fight, rumors that gave away their truth, and portraits of beaten foes. Fallen heroes now wake at 1 HP after a victory. Hold Person no longer holds a target that saved. `COMBAT_RULES_VERSION` is 2, so a fight saved midway before this change starts again from before the fight.
+- [x] **Regional server fixes (28 December 2026)** — All fifteen faults found by playing the Blackmarsh regions in Godot are repaired: three fights that crashed or could not start, saves refused after a fight or a Vasan spell, Fighter feats on monsters, preparations without their promised effect, conditions that outlasted a fight, rumors that gave away their truth, and portraits of beaten foes. Castle Intrigue, which came to `master` meanwhile, is repaired in the same way. Fallen heroes now wake at 1 HP after a victory. Hold Person no longer holds a target that saved. `COMBAT_RULES_VERSION` is 2, so a fight saved midway before this change starts again from before the fight.
   [Prompt](prompts/2026-12-28-regional-server-fixes.md) ·
   [Learnings](learnings/2026-12-28-regional-server-fixes.md).
 
