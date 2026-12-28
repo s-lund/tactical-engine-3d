@@ -501,6 +501,11 @@ def block_for_any(unit: Any) -> StatBlock | None:
     northeast_wilds = NORTHEAST_WILDS_BY_ID.get(key)
     if northeast_wilds is not None:
         return northeast_wilds
+    from srd.creatures_castle_intrigue import CASTLE_INTRIGUE_BY_ID
+
+    castle_intrigue = CASTLE_INTRIGUE_BY_ID.get(key)
+    if castle_intrigue is not None:
+        return castle_intrigue
     from srd.monsters_v6 import block_for as v6_block_for
 
     return v6_block_for(unit)

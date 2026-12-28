@@ -1,0 +1,306 @@
+schema_version: 1
+id: blackmarsh_castle_intrigue_slice1
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes the bustling establishments of Castle Blackmarsh and the wind-scoured outer islands of the Grey Sea in crisp present tense without dictating player emotions.
+  voice:
+    register: Grounded, concrete low fantasy.
+    cadence: One sensory landmark followed by the active human stakes or coastal hazard.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmci.brenna
+  role: character
+  characterization: Brenna, shrewd proprietor of Merry Legs Banquet Hall, welcoming any paying party while keeping an ear on evening merchants, caravan masters, ship captains, and quiet alcove whisperers.
+  voice:
+    register: Warm, brisk tavern-hall host.
+    cadence: Practical hospitality laced with pointed hints about who is drinking where.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmci.kestrel
+  role: character
+  characterization: High Archivist Kestrel, elderly caretaker of the decayed Temple of Thoth, defending centuries of Bright Empire and Blackmarsh scrolls through honest library fees.
+  voice:
+    register: Scholarly, dry, quietly proud.
+    cadence: Measured sentences anchored in dates, seals, and exact parchment provenance.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmci.thil
+  role: character
+  characterization: Thil the Cowled, one-hundred-two-year-old retired adventurer and founder of the Emporium of the Strange and Arcane, veteran ally of the elves and Blackmarsh Rangers.
+  voice:
+    register: Calm, dryly amused veteran mage-merchant.
+    cadence: Economical appraisals that distinguish apprentice curios from true dungeon relics and Viz.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmci.thanes
+  role: character
+  characterization: Captain General Matthew Thanes, seasoned commander of the Blackmarsh Company of Adventurers, organizing overland caravans to Greywood, the Ostrobards, Newcombe Shire, and Southland.
+  voice:
+    register: Gruff, dependable road-captain.
+    cadence: Direct assessments of cargo, guard rosters, and extortion along the town gates.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmci.abrams
+  role: character
+  characterization: John Abrams, foremost ship magnate on the Grey Sea commanding over two dozen coasters and ocean caravels sailing as far as the Golden Shore beyond the Sunrise Sea.
+  voice:
+    register: Measured maritime merchant prince.
+    cadence: Crisp trade terms, wind bearings, and insistence on reliable recommendations.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmci.varek
+  role: character
+  characterization: Varek Vance, sharp-minded leader of the Company of Honorable Men, descended from Castle Blackmarsh nobles dispossessed during Atacyl's tyranny and now directing organized rackets and anti-elven discontent.
+  voice:
+    register: Cool, courtly urban syndicate boss.
+    cadence: Polished old-house courtesy masking hard leverage and knife-edge pragmatism.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmci1.title
+  kind: label
+  text: Castle Blackmarsh Quarters & the Grey Sea Isles
+  context: Chapter title for Castle Blackmarsh establishments and Grey Sea coastal hooks.
+  source: docs/adventures/blackmarsh/castle_intrigue/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: f665f931f19ee52beecb7f9df39615665ad65f74d441f01e889e52c6de7f439b
+- id: bmci1.site.merry_legs
+  kind: label
+  text: Merry Legs Banquet Hall
+  context: Establishment label for Merry Legs Banquet Hall.
+  source: Blackmarsh town establishment 04 (RTF L244-246).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 68757046bd014fb4e0609e230f268915d20c7ce3e03e935dbc818e479a9df191
+- id: bmci1.site.temple_of_thoth
+  kind: label
+  text: Temple of Thoth — Library of Lore
+  context: Establishment label for the Temple of Thoth.
+  source: Blackmarsh town establishment 02 (RTF L238-240).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: f755ca6555e7ec81ef3fdcb4d9aad30bb0f0e1bfe23ef3305ecdc2e9a95eeea8
+- id: bmci1.site.emporium_arcane
+  kind: label
+  text: Emporium of the Strange & Arcane
+  context: Establishment label for Thil the Cowled's Emporium.
+  source: Blackmarsh town establishment 08 (RTF L256-260).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: a73fe442799ce34d1dd27f78d6949dac9d0c0a19478935052001667ad28c7cd9
+- id: bmci1.site.abrams_caravan_quarter
+  kind: label
+  text: Abrams Wharves & the Adventurers' Caravan Yard
+  context: Establishment label combining Abrams Company and Blackmarsh Company of Adventurers.
+  source: Blackmarsh town establishments 09 and 10 (RTF L261-266).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 7a87e9b06a55ffbf0d550a5eea116b13f03989453aa582cc6eabd09069c2da7d
+- id: bmci1.site.honorable_men_cellar
+  kind: label
+  text: Cellars of the Company of Honorable Men
+  context: Establishment label for the Company of Honorable Men backroom.
+  source: Blackmarsh town establishment 11 (RTF L267-269).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: a9c0ad9844ff2e5528b31f962dc1b2a4e2389c8a52791e3703d256001439ef37
+- id: bmci1.site.driftwood_isle
+  kind: label
+  text: Driftwood Isle — Southeast Shipwreck Spit
+  context: Grey Sea geography label for Driftwood Isle.
+  source: Blackmarsh geography Driftwood Isle (RTF L79-81).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 168a10fa1a099c7084955573b0240904a8f976a19febfbd96270695083c8ebe2
+- id: bmci1.site.thornbrush_island
+  kind: label
+  text: Thornbrush Island — Leeward Bramble Maze
+  context: Grey Sea geography label for Thornbrush Island.
+  source: Blackmarsh geography Thornbrush Island (RTF L120-122).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: d28e4c8e4d83c9f2e3cb89a737b2dc4864a747414ae254ef77c545cccfd50f62
+- id: bmci1.site.sandstone_island
+  kind: label
+  text: Sandstone Island — Sheltered Bay Chasms
+  context: Grey Sea geography label for Sandstone Island.
+  source: Blackmarsh geography Sandstone Island (RTF L91-93).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 1410a44c2934fe9760e067bedbd656558d7dfc02223d5285ae991d7349f5cf9a
+- id: bmci1.loc.merry_legs_hall
+  kind: narration
+  speaker: narrator
+  text: Heavy oak rafters hang low with brass lanterns over the largest banquet hall in Castle Blackmarsh. Unlike the locked doors of the Viz Club, anyone with coin claims a bench, a curtained dining room, or a four-room suite upstairs; as dusk settles, merchants, caravan masters, and ship captains bargain over spiced ale while singing bards, dancers, and juggling dwarves take the timber stage.
+  context: Arrival and revisit narration at Merry Legs Banquet Hall.
+  source: Blackmarsh town establishment 04 (RTF L244-246).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 64daa0c11a73af41a4f89d49cc3b3d13716508924fb5bbaa5fb394189d80f5e2
+- id: bmci1.loc.temple_of_thoth
+  kind: narration
+  speaker: narrator
+  text: Cracked marble ibises flank a sunken portico whose gilt peeled away decades after Atacyl's purge broke the town's old colleges. Inside, rain-stained vaults open onto towering cedar racks packed with Bright Empire charts, royal genealogies, and sealed magical treatises—kept dry by the modest reading fees paid at the lectern.
+  context: Arrival and revisit narration at the Temple of Thoth.
+  source: Blackmarsh town establishment 02 (RTF L238-240).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: e77b1a01d1b02b88741f58998a34a63b349bcc13166a49141e6e6495aeed8fad
+- id: bmci1.loc.emporium_arcane
+  kind: narration
+  speaker: narrator
+  text: Glass alembics, brass astrolabes, and wax-sealed ward cases crowd the tiered counters of Castle Blackmarsh's premier arcane trade house. Apprentices tally modest charms along the front bench, while behind an ironwood grille old Thil the Cowled—one hundred and two years worn from the earliest castle dives—weighs rare relics, pure Viz, and quarterly Viz Club auction writs himself.
+  context: Arrival and revisit narration at the Emporium of the Strange and Arcane.
+  source: Blackmarsh town establishment 08 (RTF L256-260).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: fdf9a83b7bde72af92489b9b4a988c21178bd04faf5ad5910ace99e4cd615ed5
+- id: bmci1.loc.abrams_caravan_quarter
+  kind: narration
+  speaker: narrator
+  text: Tarred rigging rises beside iron-shod wagon wheels where Castle Blackmarsh's waterfront meets the overland freight yard. Along the stone quay fly the pennants of John Abrams's two dozen Grey Sea coasters and ocean-going caravels; across the cobbles, Captain General Matthew Thanes musters scouts and teamsters bound for the Greywoods, the Ostrobards, Newcombe Shire, and Southland.
+  context: Arrival and revisit narration at Abrams Wharves and the Blackmarsh Company of Adventurers yard.
+  source: Blackmarsh town establishments 09 and 10 (RTF L261-266).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 62abd6781029c94d8597177239612e278955856aee7c9020fc7f9d3241a6ceb4
+- id: bmci1.loc.honorable_men_cellar
+  kind: narration
+  speaker: narrator
+  text: Behind a false cooperage wall beneath the old merchant quarter lies a vaulted brick wine-cellar hung with smoke-darkened crests of Castle Blackmarsh's dispossessed houses. Stacked contraband crates, forged customs bills, and sharpened blades surround a scarred counting table where the Company of Honorable Men trades resentment of elven rule for cold silver.
+  context: Arrival and revisit narration inside the Company of Honorable Men cellar while unresolved.
+  source: Blackmarsh town establishment 11 (RTF L267-269).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 0bd03eac372dc598030959df859c7fb60f755714853c8b46bd646ac606f19102
+- id: bmci1.loc.driftwood_isle
+  kind: narration
+  speaker: narrator
+  text: Grey Sea currents pile silvered trunks, broken oars, and tangles of kelp across a low wind-scoured shingle flat. On the southeast peninsula, splintered ribs of a lost courier vessel jut from wet sand; beneath a heavy mat of dark seaweed rests the salt-bleached body of a young Grand Kingdom high noble whose stiff fingers still clench a gold necklace stamped with the royal seal.
+  context: Arrival and revisit narration on Driftwood Isle.
+  source: Blackmarsh geography Driftwood Isle (RTF L79-81).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 6f8ed1c5458c8915c7319406a98ae91d2c11cea9aaa6e84da7651feda76b0170
+- id: bmci1.loc.thornbrush_island
+  kind: narration
+  speaker: narrator
+  text: Windward salt spray breaks against dark shale while the leeward slope disappears beneath an impenetrable wall of blackthorn and twisted sea-briars. Low tusk-scarred game trails wind into a stifling thorny maze where heavy wild boars grunt in the shadows around a washed-up timber crate marked with Abrams's house brand.
+  context: Arrival and revisit narration on Thornbrush Island.
+  source: Blackmarsh geography Thornbrush Island (RTF L120-122).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 34cf4481240f0df12f2a908b1445d4b90e9ac92ef48dd3919477f6a3bcd6116a
+- id: bmci1.loc.sandstone_island
+  kind: narration
+  speaker: narrator
+  text: Facing Sheltered Bay, ancient shockwaves from the fall of the fiery mountain split the island's leeward ridge into a labyrinth of ochre ravines, gullies, and shadowed chasms before fading into windward dunes. Lantern light flickers deep inside a tide-washed cleft where smugglers and sea-rovers haul sealed crates, Viz phials, and stolen harbour keys out of sight of the patrols.
+  context: Arrival and revisit narration on Sandstone Island.
+  source: Blackmarsh geography Sandstone Island (RTF L91-93).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 751b625acef425a33cf0f63218b732aad9e3b889c452b09dca621048439a41d0
+- id: bmci1.brenna.welcome
+  kind: dialogue
+  speaker: actor.bmci.brenna
+  delivery:
+    intention: brief
+    emotion: shrewd
+    direction: Setting two pewter tankards down beside a private curtained booth as the dwarf jugglers tune up on stage.
+  text: Keep your coin honest and Merry Legs will give you four clean rooms upstairs, hot roast, and the loudest floor show in town. Watch the east alcoves after sunset, though—Matthew Thanes is hunting missing caravan tolls, John Abrams lost a coastal packet off the outer islands, and Varek Vance's self-styled Honorable Men have been buying old castle masonry sketches from drunk dockhands.
+  context: Brenna's opening town intrigue briefing at Merry Legs Banquet Hall.
+  source: Blackmarsh town establishments 04, 09, 10, 11 (RTF L244-269).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: df3abb0c3e0d3316909305f4c99df7662bcd39c9e5449f544d930e0d0a061efe
+- id: bmci1.kestrel.library
+  kind: dialogue
+  speaker: actor.bmci.kestrel
+  delivery:
+    intention: inform
+    emotion: measured
+    direction: Turning a linen-wrapped roll of Bright Empire vault plans beneath a tallow lamp.
+  text: The marble leaks and the patrons are gone since Atacyl broke the colleges, yet Thoth's shelves remember every seal set beneath Castle Blackmarsh. Pay our modest reading fee and I will cross-check your deep-vault tallies, verify any Grand Kingdom royal stamp dragged from the sea, and mix true solar-prism wards before you dare step below the lower workroom.
+  context: High Archivist Kestrel offering library research at the Temple of Thoth.
+  source: Blackmarsh town establishment 02 (RTF L238-240); legacy/PLAN.md deep_vault_tally.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 0709eb0e3919881c15eef5903ef86e3d5712ba09a66b4dd78ae3df283a960485
+- id: bmci1.thil.appraisal
+  kind: dialogue
+  speaker: actor.bmci.thil
+  delivery:
+    intention: trade
+    emotion: dry
+    direction: Peering over silver spectacles behind his ironwood appraisal counter.
+  text: My apprentices keep the common wards stocked four days out of five, and rarer work turns up when the ships come in; anything finer waits for the quarterly Viz Club auction—a thousand gold at the door if you are not a member. I crawled those castle cellars a lifetime ago with the Rangers and the elves. If you mean to unseal Atacyl's deepest crucible, take my Vault-Anchor Charm and keep your Viz sharp.
+  context: Thil the Cowled explaining Emporium stock tiers, Viz Club auctions, and deep-vault preparation.
+  source: Blackmarsh town establishment 08 (RTF L256-260); Viz Club (L250-252).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: ac1221159f8e44748fbda6aea36c379d2d2f83b48701c5fcfe8f64c0c94cf1df
+- id: bmci1.thanes.contract
+  kind: dialogue
+  speaker: actor.bmci.thanes
+  delivery:
+    intention: recruit
+    emotion: resolute
+    direction: Tapping a leather-bound caravan ledger scarred with knife marks.
+  text: My wagons run to the Greywoods, the Ostrobards, Newcombe Shire, and Southland, and I am always short steady scouts. Lately the Company of Honorable Men has been skimming harbor freight and planting informants among my drovers. Help me pin down their smuggling tally, and I will hand you my personal recommendation for John Abrams's fastest coaster.
+  context: Captain General Matthew Thanes's caravan intrigue offer at the Adventurers' Yard.
+  source: Blackmarsh town establishment 10 (RTF L264-266).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: d2fd9db883caf52e2525b814f8d4fd641b6f413b2f609f18f3491d2429cc06d6
+- id: bmci1.abrams.charter
+  kind: dialogue
+  speaker: actor.bmci.abrams
+  delivery:
+    intention: negotiate
+    emotion: guarded
+    direction: Folding a coastal chart of Sheltered Bay and the outer Grey Sea islets.
+  text: Twenty-four hulls carry my flag from Sheltered Bay to the Golden Shore beyond the Sunrise Sea, and not one leaves moorings for strangers without a trusted name behind them. Bring me word from Matthew Thanes, Thil, or the Castle Gate, and my one-mast cutter will put you ashore on Driftwood, Thornbrush, and Sandstone before the tide turns.
+  context: John Abrams's ship charter terms at Abrams Wharves.
+  source: Blackmarsh town establishment 09 (RTF L261-263); Grey Sea islands (L79-81, L91-93, L120-122).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 89af3dbedbb3cd6bfe73bc91716f9139f72c746a04f5a8689dd86502241b4514
+- id: bmci1.varek.parley
+  kind: dialogue
+  speaker: actor.bmci.varek
+  delivery:
+    intention: bargain
+    emotion: calculating
+    direction: Resting a ringed hand beside a wax-impressed iron key on the cellar counting table.
+  text: My grandsires built half the piers above us before Atacyl stole their estates and the elves kept the keys. Call us thugs if it comforts the council, yet even we have no love for what the Oathbinder bricked up beneath the castle workroom. Deal squarely with the Company of Honorable Men and we will trade our wax vault-key and stay off Matthew's wagons—or draw steel and see how quickly cellar venom works.
+  context: Varek Vance's intrigue parley or combat challenge inside the Company of Honorable Men cellar.
+  source: Blackmarsh town establishment 11 (RTF L267-269).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 642f283f7f3f21f977058603a94d25c887454d62218c0b6a8c34f6d816aa422e

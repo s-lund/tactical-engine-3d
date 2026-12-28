@@ -1,0 +1,25 @@
+# Learnings — Blackmarsh Castle Blackmarsh Intrigue & Deeper Undercastle (`castle_intrigue`, L6–10)
+
+Date: 28 December 2026
+Scope: Completed Slice 2 from `docs/adventures/blackmarsh/legacy/PLAN.md` (`fact.bm.0913.deep_vault_tally`), all 6 remaining Castle Blackmarsh establishments (`02`, `04`, `08`, `09`, `10`, `11`), the final source faction (`faction.bm.honorable_men`, 11/11), and all 3 unkeyed Grey Sea isles (`Driftwood`, `Thornbrush`, `Sandstone`), backed by 9 verbatim SRD 5.2 stat blocks, 6-way bidirectional `VizLedger` sync, `v8` multi-shape regional checkpoints, and 42 bespoke 2D assets.
+
+---
+
+## 1. Visual QA Caught Redundant Combat HUD Buff-Chip Title Prefixes
+- **What happened:** During live Playwright visual inspection of `ci06b_honorable_men_3d_combat.png`, `ci11b_blood_scriptorium_3d_combat.png`, and `ci12b_clay_golem_crucible_3d_combat.png`, the bottom-left combat HUD status list rendered `Thoth Antitoxin Draught · Thoth Antitoxin Draught: Poison Resistance and Advantage on saves vs. Poisoned` because the UI automatically prepends the effect display title (`id.replace("_", " ").title()`) before the `detail` string from `engine-backend/srd/effects.py:_BUFF_ROWS`.
+- **Fix & regression guard:** Stripped the redundant `<Item Name>: ` prefixes from all four `ci_*` entries in `engine-backend/srd/effects.py:_BUFF_ROWS`, added `test_castle_intrigue_prep_effect_descriptions_avoid_title_duplication` in `engine-backend/tests/test_castle_intrigue_campaign_integration.py`, and re-ran live Playwright verification (`scripts/qa_castle_intrigue_live.py --skip-demos`) to inspect the clean HUD chips.
+- **Takeaway:** Always put only the concise mechanical summary in `_BUFF_ROWS[...][1]`; never duplicate the effect title inside the detail string.
+
+## 2. Tied-Initiative Prompts in Live Combat QA Harnesses
+- **What happened:** When deterministic or seeded initiative rolled identical scores for two heroes (Aldric and Lyra), `confirm_combat_start` in `scripts/qa_castle_intrigue_live.py` clicked `Confirm formation` but stopped on the `Choose the order of tied heroes` / `Confirm turn order` prompt, hiding the active hero's bottom HUD bar during the screenshot.
+- **Fix:** Updated `confirm_combat_start` to also click `Confirm turn order` whenever visible before capturing the active-turn 3D combat screenshot.
+
+## 3. 4×2 16:9 Turnaround Sheets, Exact Foot-Plane Leveling & Void Seeds
+- **Pattern that worked reliably:** Generating 16:9 `4×2` grids on `#000000` void (clockwise `S, SW, W, NW` top row; `N, NE, E, SE` bottom row) sliced via `slice_grid.py` yielded 100% anatomical/gear lock across all 20 monster pose sheets (160 frames).
+- **Foot-plane leveling (`check_sheet.py` `center x` / `foot x`):** Diagonal/profile combat lunges (`clay_golem_attack_6_E`/`7_SE`, `honorable_assassin_*_1_SW`, `vampire_spawn_attack_*`) occasionally place one boot lower than the other, shifting the foot-pivot away from `~128`. Measuring the bottom-most non-black left/right boot pixels and rotating the single `source_renders/` frame by exact `atan2(ly - ry, rx - lx)` (`BICUBIC`, black fill) levels both boots onto the ground plane and immediately passes `check_sheet.py`.
+- **Enclosed black armpit pockets (`--void-seeds`):** On broad-shouldered hulks (`clay_golem` idle `1_SW`, `5_NE`, `7_SE`), arms hanging close to the torso can trap tiny enclosed `#000000` pockets unreachable by edge flood-fill. Scanning interior `luma <= 8` connected components and passing their normalized `[x, y]` centroids via `build_sheet.py --void-seeds` cleans them completely without ever globally keying dark armor.
+- **Image-generator empty-response quirk on portraits:** Passing a small transparent sprite or dark clay golem reference into `generate_image` occasionally returned empty (`no image generated in response`) on 3 consecutive retries; switching to pure text-to-image describing the exact terracotta clay, spiral-carved pauldrons, hairline olive-green mineral veins, and vaulted brass-pipe archway succeeded on the first try with near-100% visual fidelity.
+
+## 4. Schema-13 & Multi-Arc Compatibility Boundaries
+- Adding a 12th registered regional arc (`castle_intrigue`, `23` total optional packages) required updating the centralized registry assertions in `tests/test_campaign_adapter_contract.py` (`test_a4a` 11→12 arcs and `test_a4b` 21→23 options + adding `castle_intrigue` to the live save/load/resume/arc-switch roundtrip), while preserving `CURRENT_SCHEMA = 13`, `COMBAT_RULES_VERSION = 1`, frozen `LegacyArcPayload`, all `17/17` freezes, `10/10` immutable SQLite baselines, and `5/5` `combat_rules_v1` fixtures untouched.
+- On Windows offline sandboxes, `npm run build` (`next/font` Google Fonts fetch) and `scripts/qa.py` (`cmd /c mklink /J` junction creation + Chromium launch) require running outside the sandbox, while all backend pytest suites, `sync_assets.py`, `validate_assets.py`, `text_assets.py`, `check_invariants.py`, ESLint, and `tsc --noEmit` run cleanly inside the sandbox.

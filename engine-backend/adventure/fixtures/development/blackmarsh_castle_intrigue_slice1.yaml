@@ -1,0 +1,43 @@
+schema_version: 1
+id: blackmarsh_castle_intrigue_slice1
+package_version: 1
+campaign: blackmarsh
+entry_level: 6
+target_exit_level: 8
+title:
+  text_id: bmci1.title
+text_catalog: blackmarsh_castle_intrigue_slice1
+entry: loc.bmci.merry_legs_hall
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.town.02 Temple of Thoth (RTF L238-240)
+  - blackmarsh.town.04 Merry Legs Banquet Hall (RTF L244-246)
+  - blackmarsh.town.08 Emporium of the Strange and Arcane (RTF L256-260)
+  - blackmarsh.town.09 The Abrams Company (RTF L261-263)
+  - blackmarsh.town.10 The Blackmarsh Company of Adventurers (RTF L264-266)
+  - blackmarsh.town.11 The Company of Honorable Men (RTF L267-269)
+  - blackmarsh.geography.driftwood_isle (RTF L79-81)
+  - blackmarsh.geography.thornbrush_island (RTF L120-122)
+  - blackmarsh.geography.sandstone_island (RTF L91-93)
+strict_locks:
+  rumor_13_stays_false: true
+  helmet_remains_unconfirmed_rumor: true
+  preserves_1213_external_dependency: true
+  zero_srd_downscaling: true
+sites:
+  - id: site.bmci.merry_legs_hall
+    name: {text_id: bmci1.site.merry_legs}
+  - id: site.bmci.temple_of_thoth
+    name: {text_id: bmci1.site.temple_of_thoth}
+  - id: site.bmci.emporium_arcane
+    name: {text_id: bmci1.site.emporium_arcane}
+  - id: site.bmci.abrams_caravan_quarter
+    name: {text_id: bmci1.site.abrams_caravan_quarter}
+  - id: site.bmci.honorable_men_cellar
+    name: {text_id: bmci1.site.honorable_men_cellar}
+  - id: site.bmci.driftwood_isle
+    name: {text_id: bmci1.site.driftwood_isle}
+  - id: site.bmci.thornbrush_island
+    name: {text_id: bmci1.site.thornbrush_island}
+  - id: site.bmci.sandstone_island
+    name: {text_id: bmci1.site.sandstone_island}

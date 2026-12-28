@@ -100,6 +100,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=chain_lightning` | `place_c5_high_demo` |
 | `?check=charm_person` | `place_vicious_mockery_demo` |
 | `?check=chimera` | `place_chimera_demo` |
+| `?check=clay_golem` | `place_clay_golem_demo` |
 | `?check=color_spray` | `place_vicious_mockery_demo` |
 | `?check=conjure_animals` | `place_c5_high_demo` |
 | `?check=coven_warlock` | `place_coven_warlock_demo` |
@@ -135,6 +136,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=find_steed` | `place_c5_demo` |
 | `?check=fire_bolt` | `place_fire_bolt_demo` |
 | `?check=fire_elemental` | `place_fire_elemental_demo` |
+| `?check=flesh_golem` | `place_flesh_golem_demo` |
 | `?check=gargoyle` | `place_gargoyle_demo` |
 | `?check=ghoul` | `place_ghoul_demo` |
 | `?check=giant_ant` | `place_giant_ant_demo` |
@@ -156,6 +158,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=hippogriff` | `place_hippogriff_demo` |
 | `?check=hobgoblin_warlord` | `place_hobgoblin_warlord_demo` |
 | `?check=hold_person` | `place_l3_wizard_demo` |
+| `?check=honorable_assassin` | `place_honorable_assassin_demo` |
 | `?check=human_female_cleric` | `place_human_female_cleric_demo` |
 | `?check=human_male_fighter_two_handed_sword` | `place_human_male_fighter_two_handed_sword_demo` |
 | `?check=hunters_mark` | `place_hunters_mark_demo` |
@@ -232,8 +235,10 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=troll` | `place_troll_demo` |
 | `?check=turn_undead` | `place_turn_undead_demo` |
 | `?check=unseen_servant` | `place_wave_d2_demo` |
+| `?check=vampire_spawn` | `place_vampire_spawn_demo` |
 | `?check=vasan_berserker` | `place_vasan_berserker_demo` |
 | `?check=vasan_huscarl` | `place_vasan_huscarl_demo` |
+| `?check=vault_mimic` | `place_vault_mimic_demo` |
 | `?check=vicious_mockery` | `place_vicious_mockery_demo` |
 | `?check=visual_f1` | `place_visual_f1_demo` |
 | `?check=visual_f2` | `place_visual_f2_demo` |

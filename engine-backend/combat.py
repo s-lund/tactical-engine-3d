@@ -360,9 +360,11 @@ def _attack_roll_flags(
         'blur' in defender.conditions
         and 'blindsight' not in attacker.senses and 'truesight' not in attacker.senses
     )
-    # SRD 5.2 Monsters -> Specter (p. 324), Wight (p. 338), Wraith (pp. 339-340):
+    # SRD 5.2 Monsters -> Specter (p. 324), Wight (p. 338), Wraith (pp. 339-340),
+    # Vampire Spawn (pp. 331-332), Shadow (p. 319):
     # Fast-path guard: only scan sunlight zones for stat-block attackers with Sunlight Sensitivity.
     sunlight_dis = False
+    ci_adv = False
     if attacker.stat_block:
         from srd.creatures_legacy import (
             block_for_any,
@@ -372,18 +374,30 @@ def _attack_roll_flags(
         )
         attacker_block = block_for_any(attacker)
         if has_sunlight_sensitivity(attacker_block):
+            has_thoth_lens = any(
+                u.controller == "player" and not u.dead and u.hp > 0 and "ci_thoth_sun_lens" in u.conditions
+                for u in units
+            )
             sunlight_dis = is_in_sunlight(
                 (int(attacker.position.x), int(attacker.position.y)),
                 extract_sunlight_zones_from_units(units),
-                exterior_daylight=("in_sunlight" in attacker.conditions),
+                exterior_daylight=("in_sunlight" in attacker.conditions or has_thoth_lens),
             )
+        if attacker.stat_block == "ci_tough_boss":
+            from srd.creatures_castle_intrigue import ci_pack_tactics_active
+            ci_adv = ci_pack_tactics_active(attacker, defender, units)
+        elif attacker.stat_block == "ci_boar" and attacker.hp <= (attacker.hp_max // 2):
+            ci_adv = True  # SRD 5.2 Boar Bloodied Fury (p. 343)
+        elif attacker.stat_block == "ci_vault_mimic" and "grappled" in defender.conditions:
+            ci_adv = True  # SRD 5.2 Mimic Bite Advantage vs Grappled (p. 306)
     return (
         advantage or condition_adv or attacker.steady_aim or unseen_adv or pack_tactics or frenzy_adv
-        or boar_fury_adv or hobgoblin_aura_adv or pirate_rapier_adv or blood_frenzy_adv
+        or boar_fury_adv or hobgoblin_aura_adv or pirate_rapier_adv or blood_frenzy_adv or ci_adv
         or bool({'paralyzed', 'shining_smite', 'reckless_attack'}.intersection(defender.conditions))
         or ('reckless_attack' in attacker.conditions and strength_attack),
         extra_disadvantage or condition_dis or unseen_dis or dodge_dis
-        or blur_dis or sunlight_dis or 'enfeebled_next' in attacker.conditions
+        or blur_dis or sunlight_dis or 'fire_aversion' in attacker.conditions
+        or 'enfeebled_next' in attacker.conditions
         or ('enfeebled' in attacker.conditions and strength_attack)
         or 'heat_metal_disadv' in attacker.conditions or untrained_armor_dis or authored_attack_dis
         or uw_rule.disadvantage

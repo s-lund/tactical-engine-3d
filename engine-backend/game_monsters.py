@@ -408,6 +408,121 @@ class MonsterMixin:
                 attack_name="Pitch-Soaked Torch Brand",
                 text=f"{attacker.name}'s pitch-soaked flame brand sears {defender.name} for {fire_taken} Fire damage!",
             )
+        # Castle Blackmarsh Intrigue & Deeper Undercastle SRD 5.2 on-hit traits:
+        # - Assassin Shortsword -> Poisoned until start of assassin's next turn (p. 257)
+        # - Mimic Pseudopod -> Adhesive Grappled DC 13 (p. 306)
+        # - Vampire Spawn Claw -> Grappled DC 13 (p. 332)
+        # - Shadow Draining Swipe -> -1d4 STR drain (p. 320)
+        # - Clay Golem Slam -> Acid HP-max reduction (p. 271)
+        # - Emporium Alchemical Fire-Flasks (ci_alchemist_tinder) -> +1d6 bonus Fire damage
+        from srd.creatures_castle_intrigue import CastleIntrigueBlock
+        if (
+            isinstance(block, CastleIntrigueBlock)
+            and attack is not None
+            and not defender.dead
+            and defender.hp > 0
+        ):
+            if (
+                block.poisoned_on_hit
+                and attack.id == "shortsword"
+                and "poisoned" not in defender.condition_immunities
+            ):
+                if "ci_antitoxin_tonic" in getattr(defender, "conditions", ()):
+                    self._push_log(
+                        "save",
+                        actor=defender.name,
+                        target=attacker.name,
+                        attack_name="Venom Blade",
+                        text=f"{defender.name}'s Thoth Antitoxin Draught neutralizes {attacker.name}'s blade venom!",
+                    )
+                else:
+                    self._add_status(attacker, defender, "assassin_poison", ["poisoned"], rounds=10, target_turn_ends=1)
+                    self._push_log(
+                        "buff",
+                        actor=attacker.name,
+                        target=defender.name,
+                        attack_name="Shortsword Venom",
+                        text=f"{attacker.name}'s venomous blade leaves {defender.name} Poisoned until the start of {attacker.name}'s next turn!",
+                    )
+            if (
+                block.adhesive_grapple_dc > 0
+                and attack.id == "pseudopod"
+                and defender.size in {"tiny", "small", "medium", "large"}
+                and "grappled" not in defender.condition_immunities
+            ):
+                if "grappled" not in defender.conditions:
+                    defender.conditions.append("grappled")
+                meta = dict(getattr(defender, "spell_modifiers", None) or {})
+                meta["ci_adhesive_grapple"] = {"grappler_id": attacker.id, "escape_dc": int(block.adhesive_grapple_dc)}
+                defender.spell_modifiers = meta
+                self._push_log(
+                    "buff",
+                    actor=attacker.name,
+                    target=defender.name,
+                    attack_name="Adhesive Pseudopod",
+                    text=f"{attacker.name}'s Adhesive Pseudopod glues {defender.name} fast — Grappled (escape DC {block.adhesive_grapple_dc} with Disadvantage)!",
+                )
+            if (
+                block.claw_grapple_dc > 0
+                and attack.id == "claw"
+                and defender.size in {"tiny", "small", "medium"}
+                and "grappled" not in defender.condition_immunities
+            ):
+                if "grappled" not in defender.conditions:
+                    defender.conditions.append("grappled")
+                meta = dict(getattr(defender, "spell_modifiers", None) or {})
+                meta["ci_vampire_grapple"] = {"grappler_id": attacker.id, "escape_dc": int(block.claw_grapple_dc)}
+                defender.spell_modifiers = meta
+                self._push_log(
+                    "buff",
+                    actor=attacker.name,
+                    target=defender.name,
+                    attack_name="Claw",
+                    text=f"{attacker.name}'s claws lock onto {defender.name} — Grappled (escape DC {block.claw_grapple_dc})!",
+                )
+            if block.str_drain_die > 0 and attack.id == "draining_swipe":
+                str_loss = dice.roll(1, block.str_drain_die)
+                meta = dict(getattr(defender, "spell_modifiers", None) or {})
+                prior_drain = int(meta.get("ci_str_drain", 0))
+                meta["ci_str_drain"] = prior_drain + str_loss
+                defender.spell_modifiers = meta
+                defender.strength = max(1, defender.strength - str_loss)
+                self._push_log(
+                    "damage",
+                    actor=attacker.name,
+                    target=defender.name,
+                    damage=str_loss,
+                    attack_name="Draining Swipe",
+                    text=f"{attacker.name}'s Draining Swipe saps {str_loss} Strength from {defender.name} (Strength now {defender.strength})!",
+                )
+            if block.slam_acid_max_hp_drain and attack.id == "slam":
+                acid_drain = dice.roll(1, 12)
+                if "ci_vault_anchor_ward" in getattr(defender, "conditions", ()) or self._aura_of_life_protects(defender):
+                    self._push_log(
+                        "save",
+                        actor=defender.name,
+                        target=attacker.name,
+                        attack_name="Clay Golem Slam",
+                        text=f"{defender.name}'s ward shields their Hit Point maximum from {attacker.name}'s caustic Slam!",
+                    )
+                else:
+                    self._native_reduce_hp_max(defender, acid_drain, source=attacker, attack_name="Clay Golem Acid Slam")
+        if (
+            not defender.dead
+            and defender.hp > 0
+            and "ci_alchemist_tinder" in getattr(attacker, "conditions", ())
+            and attack is None
+        ):
+            fire_raw = dice.roll(1, 6)
+            fire_taken = self._hurt(defender, fire_raw, dice, damage_type="fire", source=attacker)
+            self._push_log(
+                "damage",
+                actor=attacker.name,
+                target=defender.name,
+                damage=fire_taken,
+                attack_name="Alchemical Fire-Flasks",
+                text=f"{attacker.name}'s alchemical fire-flask sears {defender.name} for {fire_taken} Fire damage!",
+            )
         effect = attack.on_hit if attack else None
         if effect is None or defender.dead or defender.hp <= 0:
             return
@@ -2295,6 +2410,135 @@ class MonsterMixin:
                     return 1
                 self._use_block_attack(hunter, 'needle_sword')
                 return 1
+            if ranged_atk is not None and not can_melee:
+                self._use_block_attack(hunter, ranged_atk.id)
+                return len(block.multiattack) or 1
+            self._use_block_attack(hunter, melee_atk.id)
+            return len(block.multiattack) or 1
+        from srd.creatures_castle_intrigue import CastleIntrigueBlock
+        if isinstance(block, CastleIntrigueBlock):
+            dice = Dice(self.rng)
+            meta = dict(getattr(hunter, 'spell_modifiers', None) or {})
+            ci_meta = dict(meta.get('castle_intrigue_traits') or {})
+            melee_atk = next((a for a in block.attacks if a.kind == 'melee'), block.attacks[0])
+            ranged_atk = next((a for a in block.attacks if a.kind != 'melee'), None)
+            can_melee = self._reaches_melee(hunter, prey, melee=melee_atk.id)
+
+            # 1. Vampire Spawn Sunlight Weakness (20 Radiant at turn start, SRD 5.2 p. 332).
+            if block.sunlight_radiant_damage > 0:
+                from srd.creatures_legacy import extract_sunlight_zones_from_units, is_in_sunlight
+                has_lens = any(
+                    h.hp > 0 and not h.dead and 'ci_thoth_sun_lens' in getattr(h, 'conditions', ())
+                    for h in heroes
+                )
+                in_sun = is_in_sunlight(
+                    (int(hunter.position.x), int(hunter.position.y)),
+                    extract_sunlight_zones_from_units(self.units.values()),
+                    exterior_daylight=('in_sunlight' in hunter.conditions or has_lens),
+                )
+                if in_sun:
+                    sun_dmg = self._hurt(hunter, block.sunlight_radiant_damage, dice, damage_type='radiant')
+                    self._push_log(
+                        'damage',
+                        actor='Sunlight',
+                        target=hunter.name,
+                        damage=sun_dmg,
+                        attack_name='Vampire Sunlight Weakness',
+                        text=f"Focused sunlight sears {hunter.name} for {sun_dmg} Radiant damage (Vampire Weakness)!",
+                    )
+                    if hunter.dead or hunter.hp <= 0:
+                        return 0
+
+            # 2. Clay Golem Bonus Action Hasten (Recharge 5–6 -> Dash/Disengage + 3× Slam, p. 271).
+            hastened_this_turn = False
+            if block.bonus_hasten is not None:
+                if not ci_meta.get('hasten_ready', False):
+                    if roll_recharge(dice, block.bonus_hasten.recharge_min):
+                        ci_meta['hasten_ready'] = True
+                if ci_meta.get('hasten_ready', False) and hunter.bonus_available:
+                    ci_meta['hasten_ready'] = False
+                    hunter.bonus_available = False
+                    hastened_this_turn = True
+                    hunter.movement_remaining += hunter.movement_max
+                    self._push_log(
+                        'buff',
+                        actor=hunter.name,
+                        target=hunter.name,
+                        attack_name='Hasten',
+                        text=f"{hunter.name} surges with alchemical speed — Hasten grants Dash, Disengage, and a third Slam this turn!",
+                    )
+            meta['castle_intrigue_traits'] = ci_meta
+            hunter.spell_modifiers = meta
+
+            # 3. Vampire Spawn Bite follow-up on adjacent Grappled/Incapacitated/Restrained prey (p. 332).
+            if block.vampire_bite is not None:
+                vb = block.vampire_bite
+                bite_tgt = next(
+                    (
+                        h for h in heroes
+                        if h.hp > 0 and not h.dead
+                        and {'grappled', 'incapacitated', 'restrained'} & set(getattr(h, 'conditions', ()))
+                        and chebyshev_distance((hunter.position.x, hunter.position.y), (h.position.x, h.position.y)) <= 1
+                    ),
+                    None,
+                )
+                if bite_tgt is not None:
+                    save = resolve_save(
+                        dice,
+                        score=bite_tgt.constitution,
+                        dc=vb.save_dc,
+                        ability='CON',
+                        target=bite_tgt,
+                        source=hunter,
+                    )
+                    if not save.success:
+                        pierce = dice.roll(vb.piercing_dice, vb.piercing_die) + vb.piercing_mod
+                        necro = dice.roll(vb.necrotic_dice, vb.necrotic_die)
+                        p_taken = self._hurt(bite_tgt, pierce, dice, damage_type='piercing', source=hunter)
+                        n_taken = self._hurt(bite_tgt, necro, dice, damage_type='necrotic', source=hunter)
+                        if n_taken > 0:
+                            if 'ci_vault_anchor_ward' not in getattr(bite_tgt, 'conditions', ()) and not self._aura_of_life_protects(bite_tgt):
+                                self._native_reduce_hp_max(bite_tgt, n_taken, source=hunter, attack_name='Vampire Bite')
+                            healed = min(max(0, hunter.hp_max - hunter.hp), n_taken)
+                            if healed > 0:
+                                hunter.hp += healed
+                        self._push_log(
+                            'damage',
+                            actor=hunter.name,
+                            target=bite_tgt.name,
+                            damage=p_taken + n_taken,
+                            attack_name='Vampire Bite',
+                            save_ability='CON',
+                            save_dc=vb.save_dc,
+                            save_success=False,
+                            text=f"{hunter.name} sinks fangs into {bite_tgt.name} (DC {vb.save_dc} CON failed) for {p_taken} Piercing + {n_taken} Necrotic damage!",
+                        )
+                    else:
+                        self._push_log(
+                            'save',
+                            actor=bite_tgt.name,
+                            target=hunter.name,
+                            attack_name='Vampire Bite',
+                            save_ability='CON',
+                            save_dc=vb.save_dc,
+                            save_success=True,
+                            text=f"{bite_tgt.name} wrenches free of {hunter.name}'s fangs (DC {vb.save_dc} CON saved).",
+                        )
+
+            # 4. Exact Multiattack / Ranged selection.
+            if block.id == 'ci_clay_golem':
+                self._use_block_attack(hunter, 'slam')
+                return ['slam', 'slam', 'slam'] if hastened_this_turn else ['slam', 'slam']
+            if block.id == 'ci_vault_mimic':
+                atk_id = 'bite' if 'grappled' in getattr(prey, 'conditions', ()) else 'pseudopod'
+                self._use_block_attack(hunter, atk_id)
+                return 1
+            if block.id == 'ci_assassin':
+                if can_melee:
+                    self._use_block_attack(hunter, 'shortsword')
+                    return ['shortsword', 'shortsword', 'shortsword']
+                self._use_block_attack(hunter, 'light_crossbow')
+                return ['light_crossbow', 'light_crossbow', 'light_crossbow']
             if ranged_atk is not None and not can_melee:
                 self._use_block_attack(hunter, ranged_atk.id)
                 return len(block.multiattack) or 1

@@ -705,6 +705,138 @@
     "description": "Reviewed Botanical Dwellings illustration. The backend owns disclosure and labels.",
     "provenance": "docs/adventures/blackmarsh/BM31A_ENVIRONMENT_ASSETS.md"
   },
+  "scenes/blackmarsh_castle_intrigue/abrams_caravan_quarter-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Abrams Company wharves and Blackmarsh Company of Adventurers' muster yard (blackmarsh.town.09 / 10) overlooking the misty Grey Sea harbor slips.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "scenes/blackmarsh_castle_intrigue/castle_intrigue_map-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Castle Blackmarsh Intrigue & Deeper Undercastle (0913) hand-painted parchment map showing Merry Legs Banquet Hall (04), Temple of Thoth (02), Emporium of the Strange & Arcane (08), Abrams Company & Adventurers' Yard (09/10), Honorable Men Cellars (11), Grey Sea isles (Driftwood Isle, Thornbrush Island, Sandstone Island), and the Deeper Undercastle descent.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "scenes/blackmarsh_castle_intrigue/deep_vault_crucible-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Deeper Undercastle Sealed Viz Crucible beneath Castle Blackmarsh (0913), featuring copper-and-glass emerald alchemical alembics, an empty red-velvet plinth under a shattered glass bell, and the waiting terracotta Clay Golem sentinel.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "scenes/blackmarsh_castle_intrigue/deep_vault_gallery-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Deeper Undercastle Construct Gallery & Blood-Scriptorium beneath Castle Blackmarsh (0913), with ironwork surgical gantries, brass-banded reliquary chests, and sealed crypt niches.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "scenes/blackmarsh_castle_intrigue/driftwood_isle-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Driftwood Isle storm-wracked Grey Sea gravel spit littered with the splintered hull of a Grand Kingdom noble cog and sea-salted royal heraldry.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "scenes/blackmarsh_castle_intrigue/emporium_arcane-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Emporium of the Strange & Arcane (blackmarsh.town.08) cluttered arcane brokerage and curiosity vault lit by hanging brass lanterns and glass-domed Viz-attuned relics.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "scenes/blackmarsh_castle_intrigue/honorable_men_cellar-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Company of Honorable Men subterranean smuggler wine-cellar and thieves' den (blackmarsh.town.11) beneath Castle Blackmarsh's dockside warehouses.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "scenes/blackmarsh_castle_intrigue/merry_legs_hall-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Merry Legs Banquet Hall (blackmarsh.town.04) bustling lantern-lit tavern common room and bards' gallery in Castle Blackmarsh with shadowed whispering alcoves.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "scenes/blackmarsh_castle_intrigue/sandstone_island-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Sandstone Island eroded ochre sea-cliffs and Sheltered Bay smuggling cove concealing lantern-lit chalk-marked sandstone chasms.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "scenes/blackmarsh_castle_intrigue/temple_of_thoth-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Temple of Thoth Library (blackmarsh.town.02) arched limestone reading hall lined with cedar scroll racks, brass astrolabes, and ancient Blackmarsh vault ledgers.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "scenes/blackmarsh_castle_intrigue/thornbrush_island-v1.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "scene_background",
+    "size": [
+      1536,
+      1024
+    ],
+    "frontend_bindings": [],
+    "description": "Thornbrush Island leeward bramble cliffs and twisted thorny thickets in the Grey Sea crossed by tusk-rutted wild boar trails.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
   "scenes/blackmarsh_dragon_mountain/dragon_mountain_map-v1.png": {
     "type": "image",
     "status": "indexed",
@@ -12393,6 +12525,127 @@
       }
     ]
   },
+  "sprites/enemies/clay_golem/clay_golem_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "clay_golem",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "clay_golem 8-direction attack spritesheet: Large 2x2 Sealed Viz Crucible Sentinel Clay Golem sculpted from weathered terracotta-brown and ochre clay with spiral-carved pauldrons and hairline olive-green acid fissures (SRD 5.2 Clay Golem).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/clay_golem/clay_golem_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "clay_golem",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "clay_golem 8-direction defend spritesheet: Large 2x2 Sealed Viz Crucible Sentinel Clay Golem sculpted from weathered terracotta-brown and ochre clay with spiral-carved pauldrons and hairline olive-green acid fissures (SRD 5.2 Clay Golem).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/clay_golem/clay_golem_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "clay_golem",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "clay_golem 8-direction hit spritesheet: Large 2x2 Sealed Viz Crucible Sentinel Clay Golem sculpted from weathered terracotta-brown and ochre clay with spiral-carved pauldrons and hairline olive-green acid fissures (SRD 5.2 Clay Golem).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/clay_golem/clay_golem_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/clay_golem/clay_golem_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/clay_golem/clay_golem_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/clay_golem/clay_golem_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/clay_golem/clay_golem_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "clay_golem",
+        "query": "v=2"
+      }
+    ],
+    "description": "clay_golem 8-direction idle spritesheet: Large 2x2 Sealed Viz Crucible Sentinel Clay Golem sculpted from weathered terracotta-brown and ochre clay with spiral-carved pauldrons and hairline olive-green acid fissures (SRD 5.2 Clay Golem).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
   "sprites/enemies/coven_warlock/coven_warlock_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -13859,6 +14112,127 @@
     ],
     "description": "fire_elemental 8-direction idle spritesheet: Large living elemental of cracked dark basalt-cinder plates and sharp-edged orange-amber flame.",
     "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
+  },
+  "sprites/enemies/flesh_golem/flesh_golem_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "flesh_golem",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "flesh_golem 8-direction attack spritesheet: Atacyl's laboratory stitched Flesh Golem brute with surgical suture seams, heavy iron-riveted wrist shackles, and tattered laboratory apron (SRD 5.2 Flesh Golem).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/flesh_golem/flesh_golem_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "flesh_golem",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "flesh_golem 8-direction defend spritesheet: Atacyl's laboratory stitched Flesh Golem brute with surgical suture seams, heavy iron-riveted wrist shackles, and tattered laboratory apron (SRD 5.2 Flesh Golem).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/flesh_golem/flesh_golem_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "flesh_golem",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "flesh_golem 8-direction hit spritesheet: Atacyl's laboratory stitched Flesh Golem brute with surgical suture seams, heavy iron-riveted wrist shackles, and tattered laboratory apron (SRD 5.2 Flesh Golem).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/flesh_golem/flesh_golem_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/flesh_golem/flesh_golem_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/flesh_golem/flesh_golem_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/flesh_golem/flesh_golem_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/flesh_golem/flesh_golem_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "flesh_golem",
+        "query": "v=2"
+      }
+    ],
+    "description": "flesh_golem 8-direction idle spritesheet: Atacyl's laboratory stitched Flesh Golem brute with surgical suture seams, heavy iron-riveted wrist shackles, and tattered laboratory apron (SRD 5.2 Flesh Golem).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
   },
   "sprites/enemies/gargoyle/gargoyle_attack_spritesheet_2048x256.png": {
     "type": "image",
@@ -15826,6 +16200,127 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/enemies/honorable_assassin/honorable_assassin_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "honorable_assassin",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "honorable_assassin 8-direction attack spritesheet: Company of Honorable Men syndicate assassin in weathered slate-charcoal leather and hooded half-cloak wielding twin dull-steel venom-coated shortswords (SRD 5.2 Assassin).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/honorable_assassin/honorable_assassin_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "honorable_assassin",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "honorable_assassin 8-direction defend spritesheet: Company of Honorable Men syndicate assassin in weathered slate-charcoal leather and hooded half-cloak wielding twin dull-steel venom-coated shortswords (SRD 5.2 Assassin).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/honorable_assassin/honorable_assassin_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "honorable_assassin",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "honorable_assassin 8-direction hit spritesheet: Company of Honorable Men syndicate assassin in weathered slate-charcoal leather and hooded half-cloak wielding twin dull-steel venom-coated shortswords (SRD 5.2 Assassin).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/honorable_assassin/honorable_assassin_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/honorable_assassin/honorable_assassin_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/honorable_assassin/honorable_assassin_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/honorable_assassin/honorable_assassin_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/honorable_assassin/honorable_assassin_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "honorable_assassin",
+        "query": "v=2"
+      }
+    ],
+    "description": "honorable_assassin 8-direction idle spritesheet: Company of Honorable Men syndicate assassin in weathered slate-charcoal leather and hooded half-cloak wielding twin dull-steel venom-coated shortswords (SRD 5.2 Assassin).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
   },
   "sprites/enemies/hydra/hydra_attack_spritesheet_2048x256.png": {
     "type": "image",
@@ -18911,6 +19406,127 @@
       }
     ]
   },
+  "sprites/enemies/vampire_spawn/vampire_spawn_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "vampire_spawn",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "vampire_spawn 8-direction attack spritesheet: Century-sealed Deeper Undercastle Vampire Spawn noble in tattered high-collared slate-and-oxblood archival coat with ash-pale skin and clawed hands (SRD 5.2 Vampire Spawn).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/vampire_spawn/vampire_spawn_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "vampire_spawn",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "vampire_spawn 8-direction defend spritesheet: Century-sealed Deeper Undercastle Vampire Spawn noble in tattered high-collared slate-and-oxblood archival coat with ash-pale skin and clawed hands (SRD 5.2 Vampire Spawn).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/vampire_spawn/vampire_spawn_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "vampire_spawn",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "vampire_spawn 8-direction hit spritesheet: Century-sealed Deeper Undercastle Vampire Spawn noble in tattered high-collared slate-and-oxblood archival coat with ash-pale skin and clawed hands (SRD 5.2 Vampire Spawn).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/vampire_spawn/vampire_spawn_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/vampire_spawn/vampire_spawn_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/vampire_spawn/vampire_spawn_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/vampire_spawn/vampire_spawn_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/vampire_spawn/vampire_spawn_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "vampire_spawn",
+        "query": "v=2"
+      }
+    ],
+    "description": "vampire_spawn 8-direction idle spritesheet: Century-sealed Deeper Undercastle Vampire Spawn noble in tattered high-collared slate-and-oxblood archival coat with ash-pale skin and clawed hands (SRD 5.2 Vampire Spawn).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
   "sprites/enemies/vasan/vasan_berserker/vasan_berserker_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -19154,6 +19770,127 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/enemies/vault_mimic/vault_mimic_attack_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "vault_mimic",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ],
+    "description": "vault_mimic 8-direction attack spritesheet: Deeper Undercastle Reliquary Mimic shaped like an iron-banded dark-oak treasure chest hinged open into jagged fang-rows, amber eyes, and grasping adhesive pseudopods (SRD 5.2 Mimic).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/vault_mimic/vault_mimic_defend_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "vault_mimic",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ],
+    "description": "vault_mimic 8-direction defend spritesheet: Deeper Undercastle Reliquary Mimic shaped like an iron-banded dark-oak treasure chest hinged open into jagged fang-rows, amber eyes, and grasping adhesive pseudopods (SRD 5.2 Mimic).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/vault_mimic/vault_mimic_hit_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "vault_mimic",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ],
+    "description": "vault_mimic 8-direction hit spritesheet: Deeper Undercastle Reliquary Mimic shaped like an iron-banded dark-oak treasure chest hinged open into jagged fang-rows, amber eyes, and grasping adhesive pseudopods (SRD 5.2 Mimic).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/enemies/vault_mimic/vault_mimic_spritesheet_2048x256.png": {
+    "type": "spritesheet",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "poses": {
+      "idle": "sprites/enemies/vault_mimic/vault_mimic_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/vault_mimic/vault_mimic_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/vault_mimic/vault_mimic_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/vault_mimic/vault_mimic_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "vault_mimic",
+        "query": "v=2"
+      }
+    ],
+    "description": "vault_mimic 8-direction idle spritesheet: Deeper Undercastle Reliquary Mimic shaped like an iron-banded dark-oak treasure chest hinged open into jagged fang-rows, amber eyes, and grasping adhesive pseudopods (SRD 5.2 Mimic).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
   },
   "sprites/enemies/water_elemental/water_elemental_attack_spritesheet_2048x256.png": {
     "type": "image",
@@ -21091,6 +21828,32 @@
       }
     ]
   },
+  "sprites/portraits/brenna_merrylegs/brenna_merrylegs_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "brenna_merrylegs",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "description": "Brenna, jovial sharp-eyed proprietor of Merry Legs Banquet Hall (blackmarsh.town.04), 3:4 CRPG portrait.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Brenna",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/burial_skeleton/burial_skeleton_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -21230,6 +21993,25 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/portraits/clay_golem/clay_golem_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "clay_golem",
+        "query": "v=2"
+      }
+    ],
+    "description": "clay_golem 3:4 CRPG combatant portrait: Large 2x2 Sealed Viz Crucible Sentinel Clay Golem sculpted from weathered terracotta-brown and ochre clay with spiral-carved pauldrons and hairline olive-green acid fissures (SRD 5.2 Clay Golem).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
   },
   "sprites/portraits/cleric/cleric_portrait.png": {
     "type": "image",
@@ -21673,6 +22455,25 @@
     "description": "fire_elemental 3:4 CRPG combatant portrait: Large living elemental of cracked dark basalt-cinder plates and sharp-edged orange-amber flame.",
     "provenance": "docs/adventures/blackmarsh/greywoods_shire/PLAN.md"
   },
+  "sprites/portraits/flesh_golem/flesh_golem_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "flesh_golem",
+        "query": "v=2"
+      }
+    ],
+    "description": "flesh_golem 3:4 CRPG combatant portrait: Atacyl's laboratory stitched Flesh Golem brute with surgical suture seams, heavy iron-riveted wrist shackles, and tattered laboratory apron (SRD 5.2 Flesh Golem).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
   "sprites/portraits/gargoyle/gargoyle_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -21892,6 +22693,32 @@
       }
     ]
   },
+  "sprites/portraits/governor_tyrilas/governor_tyrilas_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "governor_tyrilas",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "description": "Governor Tyrilas, stern fur-mantled council magistrate of Castle Blackmarsh (0913), 3:4 CRPG portrait.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Governor Tyrilas",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/griffon/griffon_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -21952,6 +22779,32 @@
       {
         "group": "NPC_PORTRAITS",
         "id": "Harbormaster Halvor",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/high_archivist_kestrel/high_archivist_kestrel_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "high_archivist_kestrel",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "description": "High Archivist Kestrel, silver-haired lorekeeper of the Temple of Thoth (blackmarsh.town.02), 3:4 CRPG portrait.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "High Archivist Kestrel",
         "query": "v=1"
       }
     ]
@@ -22041,6 +22894,25 @@
       }
     ]
   },
+  "sprites/portraits/honorable_assassin/honorable_assassin_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "honorable_assassin",
+        "query": "v=2"
+      }
+    ],
+    "description": "honorable_assassin 3:4 CRPG combatant portrait: Company of Honorable Men syndicate assassin in weathered slate-charcoal leather and hooded half-cloak wielding twin dull-steel venom-coated shortswords (SRD 5.2 Assassin).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
   "sprites/portraits/human_female_cleric/human_female_cleric_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -22098,6 +22970,32 @@
       {
         "group": "PORTRAITS",
         "id": "hydra",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/john_abrams/john_abrams_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "john_abrams",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "description": "John Abrams, weathered Grey Sea ship magnate of Abrams Company (blackmarsh.town.09), 3:4 CRPG portrait.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "John Abrams",
         "query": "v=1"
       }
     ]
@@ -22476,6 +23374,32 @@
       {
         "group": "PORTRAITS",
         "id": "manticore",
+        "query": "v=1"
+      }
+    ]
+  },
+  "sprites/portraits/matthew_thanes/matthew_thanes_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "matthew_thanes",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "description": "Captain General Matthew Thanes, scar-jawed veteran commander of the Blackmarsh Company of Adventurers (blackmarsh.town.10), 3:4 CRPG portrait.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Captain General Matthew Thanes",
         "query": "v=1"
       }
     ]
@@ -23492,6 +24416,51 @@
       }
     ]
   },
+  "sprites/portraits/vampire_spawn/vampire_spawn_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "vampire_spawn",
+        "query": "v=2"
+      }
+    ],
+    "description": "vampire_spawn 3:4 CRPG combatant portrait: Century-sealed Deeper Undercastle Vampire Spawn noble in tattered high-collared slate-and-oxblood archival coat with ash-pale skin and clawed hands (SRD 5.2 Vampire Spawn).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
+  },
+  "sprites/portraits/varek_vance/varek_vance_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "kind": "varek_vance",
+    "category": "portraits",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "description": "Varek Vance, velvet-clad cold-eyed syndicate boss of the Company of Honorable Men (blackmarsh.town.11), 3:4 CRPG portrait.",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md",
+    "frontend_bindings": [
+      {
+        "group": "NPC_PORTRAITS",
+        "id": "Varek Vance",
+        "query": "v=1"
+      }
+    ]
+  },
   "sprites/portraits/vasan_berserker/vasan_berserker_portrait.png": {
     "type": "image",
     "status": "indexed",
@@ -23531,6 +24500,25 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/portraits/vault_mimic/vault_mimic_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "role": "portrait",
+    "aspect": "3:4",
+    "size": [
+      384,
+      512
+    ],
+    "frontend_bindings": [
+      {
+        "group": "PORTRAITS",
+        "id": "vault_mimic",
+        "query": "v=2"
+      }
+    ],
+    "description": "vault_mimic 3:4 CRPG combatant portrait: Deeper Undercastle Reliquary Mimic shaped like an iron-banded dark-oak treasure chest hinged open into jagged fang-rows, amber eyes, and grasping adhesive pseudopods (SRD 5.2 Mimic).",
+    "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
   },
   "sprites/portraits/warchief_grokk/warchief_grokk_portrait.png": {
     "type": "image",

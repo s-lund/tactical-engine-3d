@@ -1,0 +1,26 @@
+schema_version: 1
+id: blackmarsh_castle_intrigue_slice2
+package_version: 1
+campaign: blackmarsh
+entry_level: 8
+target_exit_level: 10
+title:
+  text_id: bmci2.title
+text_catalog: blackmarsh_castle_intrigue_slice2
+entry: loc.bmci.deep_vault_gallery
+rules_authority: rules/SRD_CC_v5.2.pdf
+source_anchors:
+  - blackmarsh.hex.0913 / blackmarsh.town.01 Deeper Undercastle (RTF L220-237)
+  - docs/adventures/blackmarsh/legacy/PLAN.md (fact.bm.0913.deep_vault_tally Slice 2)
+strict_locks:
+  rumor_13_stays_false: true
+  helmet_remains_unconfirmed_rumor: true
+  preserves_1213_external_dependency: true
+  zero_srd_downscaling: true
+sites:
+  - id: site.bmci.deep_vault_gallery
+    name: {text_id: bmci2.site.deep_vault_gallery}
+  - id: site.bmci.deep_vault_scriptorium
+    name: {text_id: bmci2.site.deep_vault_scriptorium}
+  - id: site.bmci.deep_vault_crucible
+    name: {text_id: bmci2.site.deep_vault_crucible}

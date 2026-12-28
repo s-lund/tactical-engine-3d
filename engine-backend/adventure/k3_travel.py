@@ -1688,12 +1688,35 @@ BLACKMARSH_NORTHEAST_WILDS_CLOCKS: dict[str, AwayClockSpec] = {
 }
 
 
+BLACKMARSH_CASTLE_INTRIGUE_CLOCKS: dict[str, AwayClockSpec] = {
+    "clock.bmci.honorable_men_breach": AwayClockSpec(
+        clock_id="clock.bmci.honorable_men_breach",
+        label="Honorable Men Deep-Vault Breach Race",
+        source_anchor="0913 Town 11 Company of Honorable Men & Town 01 Deeper Undercastle (RTF L228–269)",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 4,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 2,),
+        stage_ids=("stage.bmci.cellar_scouts_probing_workroom",),
+    ),
+    "clock.bmci.grey_sea_storm_tide": AwayClockSpec(
+        clock_id="clock.bmci.grey_sea_storm_tide",
+        label="Grey Sea Squall & Coaster Tide Window",
+        source_anchor="Blackmarsh Grey Sea, Driftwood, Thornbrush & Sandstone Isles (RTF L79–122)",
+        trigger_mode="hook_triggered",
+        deadline_rounds=ROUNDS_PER_DAY * 3,
+        stage_thresholds_rounds=(ROUNDS_PER_DAY * 2,),
+        stage_ids=("stage.bmci.outer_reef_swell_rising",),
+    ),
+}
+
+
 BLACKMARSH_ALL_CLOCKS: dict[str, AwayClockSpec] = {
     **BLACKMARSH_CORE_CLOCKS,
     **BLACKMARSH_WESTERN_WILDS_CLOCKS,
     **BLACKMARSH_SOUTHERN_FRONTIER_CLOCKS,
     **BLACKMARSH_GREYWOODS_SHIRE_CLOCKS,
     **BLACKMARSH_NORTHEAST_WILDS_CLOCKS,
+    **BLACKMARSH_CASTLE_INTRIGUE_CLOCKS,
 }
 
 BLACKMARSH_BORDERS_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
@@ -1740,12 +1763,18 @@ BLACKMARSH_NORTHEAST_WILDS_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
     "force.bm.2401.giant_ant_colony": (300, "clock.bm.2401.ant_colony_swarm_tide"),
 }
 
+BLACKMARSH_CASTLE_INTRIGUE_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
+    "force.bmci.honorable_men_cell": (35, "clock.bmci.honorable_men_breach"),
+    "force.bmci.abrams_grey_sea_fleet": (24, None),
+}
+
 BLACKMARSH_ALL_LARGE_FORCES: dict[str, tuple[int, str | None]] = {
     **BLACKMARSH_BASELINE_LARGE_FORCES,
     **BLACKMARSH_WESTERN_WILDS_LARGE_FORCES,
     **BLACKMARSH_SOUTHERN_FRONTIER_LARGE_FORCES,
     **BLACKMARSH_GREYWOODS_SHIRE_LARGE_FORCES,
     **BLACKMARSH_NORTHEAST_WILDS_LARGE_FORCES,
+    **BLACKMARSH_CASTLE_INTRIGUE_LARGE_FORCES,
 }
 
 BLACKMARSH_ALL_LEGS: dict[str, TravelLegSpec] = {

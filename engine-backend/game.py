@@ -3382,6 +3382,45 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
 
         if soul_only(unit):
             return 0  # Magic Jar p. 146: no body is beside this soul.
+        # Castle Blackmarsh Deeper Undercastle SRD 5.2 Golem Absorption & Aversion:
+        # - Flesh Golem (p. 282): Lightning Absorption heals; Fire damage triggers Aversion to Fire.
+        # - Clay Golem (p. 271): Acid Absorption heals instead of dealing damage.
+        if unit.stat_block == "ci_flesh_golem" and amount > 0:
+            if damage_type == "lightning":
+                healed = min(max(0, unit.hp_max - unit.hp), amount)
+                if healed > 0:
+                    unit.hp += healed
+                self._push_log(
+                    "heal",
+                    actor=unit.name,
+                    target=unit.name,
+                    damage=healed,
+                    attack_name="Lightning Absorption",
+                    text=f"{unit.name}'s Lightning Absorption converts the shock into {healed} Hit Points healed!",
+                )
+                return 0
+            if damage_type == "fire":
+                self._add_status(source or unit, unit, "flesh_golem_fire_aversion", ["fire_aversion"], rounds=10, target_turn_ends=2)
+                self._push_log(
+                    "buff",
+                    actor=unit.name,
+                    target=unit.name,
+                    attack_name="Aversion to Fire",
+                    text=f"{unit.name} recoils from the flames — Aversion to Fire imposes Disadvantage on its attacks until the end of its next turn!",
+                )
+        elif unit.stat_block == "ci_clay_golem" and amount > 0 and damage_type == "acid":
+            healed = min(max(0, unit.hp_max - unit.hp), amount)
+            if healed > 0:
+                unit.hp += healed
+            self._push_log(
+                "heal",
+                actor=unit.name,
+                target=unit.name,
+                damage=healed,
+                attack_name="Acid Absorption",
+                text=f"{unit.name}'s Acid Absorption drinks in the caustic surge, regaining {healed} Hit Points!",
+            )
+            return 0
         bound_split = getattr(self, "_dragon_mountain_bound_split", None)
         if bound_split is not None and amount > 0 and components is None:
             amount = bound_split(unit, amount, dice, damage_type=damage_type, source=source)

@@ -2325,6 +2325,106 @@ class DemoSetupMixin(VisualFixturesMixin):
             footprint=2,
         )
 
+    def _place_castle_intrigue_creature_demo(
+        self,
+        *,
+        unit_id: str,
+        name: str,
+        kind: str,
+        block: Any,
+        footprint: int = 1,
+    ) -> None:
+        from srd.creatures_castle_intrigue import apply_castle_intrigue_block
+        self.show_deployment_zone = False
+        mage = self.units.get("mage-1")
+        if mage is None:
+            return
+        if footprint >= 2:
+            for sid in [
+                k for k, u in list(self.units.items())
+                if u.controller == "scenery"
+                and abs(u.position.x - mage.position.x) <= 6
+                and abs(u.position.y - mage.position.y) <= 6
+            ]:
+                self.units.pop(sid, None)
+        occupied = self._occupied()
+        max_x = max(1, self.grid.width - footprint + 1)
+        max_y = max(1, self.grid.height - footprint + 1)
+        candidates = sorted(
+            ((x, y) for x in range(max_x) for y in range(max_y)),
+            key=lambda p: abs(p[0] - mage.position.x) + abs(p[1] - mage.position.y),
+        )
+        for x, y in candidates:
+            cells = {(x + ox, y + oy) for ox in range(footprint) for oy in range(footprint)}
+            if all(self.grid.is_walkable(fx, fy, occupied) for fx, fy in cells):
+                unit = Unit(
+                    id=unit_id,
+                    name=name,
+                    kind=kind,  # type: ignore[arg-type]
+                    controller="ai",
+                    position=Vec3(x=x, y=y, z=0),
+                    facing="S",
+                )
+                self.units[unit.id] = apply_castle_intrigue_block(unit, block)
+                mage.facing = "S"
+                return
+        raise ValueError(f"No walkable {footprint}x{footprint} clearing for {name} demo")
+
+    def place_honorable_assassin_demo(self) -> None:
+        """Blackmarsh Company of Honorable Men Medium Assassin battle-map & pose check (SRD 5.2 p. 257)."""
+        from srd.creatures_castle_intrigue import ASSASSIN
+        self._place_castle_intrigue_creature_demo(
+            unit_id="honorable-assassin-1",
+            name="Honorable Men Blade-Captain",
+            kind="honorable_assassin",
+            block=ASSASSIN,
+            footprint=1,
+        )
+
+    def place_flesh_golem_demo(self) -> None:
+        """Blackmarsh Deeper Undercastle Medium Flesh Golem battle-map & pose check (SRD 5.2 p. 282)."""
+        from srd.creatures_castle_intrigue import FLESH_GOLEM
+        self._place_castle_intrigue_creature_demo(
+            unit_id="flesh-golem-1",
+            name="Atacyl's Flesh Golem",
+            kind="flesh_golem",
+            block=FLESH_GOLEM,
+            footprint=1,
+        )
+
+    def place_vault_mimic_demo(self) -> None:
+        """Blackmarsh Deeper Undercastle Medium Mimic battle-map & pose check (SRD 5.2 pp. 305–306)."""
+        from srd.creatures_castle_intrigue import MIMIC
+        self._place_castle_intrigue_creature_demo(
+            unit_id="vault-mimic-1",
+            name="Vault Reliquary Mimic",
+            kind="vault_mimic",
+            block=MIMIC,
+            footprint=1,
+        )
+
+    def place_vampire_spawn_demo(self) -> None:
+        """Blackmarsh Deeper Undercastle Medium Vampire Spawn battle-map & pose check (SRD 5.2 pp. 331–332)."""
+        from srd.creatures_castle_intrigue import VAMPIRE_SPAWN
+        self._place_castle_intrigue_creature_demo(
+            unit_id="vampire-spawn-1",
+            name="Scriptorium Vampire Spawn",
+            kind="vampire_spawn",
+            block=VAMPIRE_SPAWN,
+            footprint=1,
+        )
+
+    def place_clay_golem_demo(self) -> None:
+        """Blackmarsh Deeper Undercastle Large 2x2 Clay Golem battle-map & pose check (SRD 5.2 p. 271)."""
+        from srd.creatures_castle_intrigue import CLAY_GOLEM
+        self._place_castle_intrigue_creature_demo(
+            unit_id="clay-golem-1",
+            name="Crucible Clay Golem",
+            kind="clay_golem",
+            block=CLAY_GOLEM,
+            footprint=2,
+        )
+
     def place_ability_demo(self, ability_id: str) -> bool:
         """`?check=<ability_id>` → `<ability_id>_demo=1`."""
         known = {key: getattr(self, method) for key, method in ABILITY_DEMOS.items()}

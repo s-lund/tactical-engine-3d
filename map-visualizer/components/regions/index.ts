@@ -30,3 +30,4 @@ export { WesternWildsArcWorkspace } from "./WesternWildsArcWorkspace";
 export { SouthernFrontierArcWorkspace } from "./SouthernFrontierArcWorkspace";
 export { GreywoodsShireArcWorkspace } from "./GreywoodsShireArcWorkspace";
 export { NortheastWildsArcWorkspace } from "./NortheastWildsArcWorkspace";
+export { CastleIntrigueArcWorkspace } from "./CastleIntrigueArcWorkspace";
