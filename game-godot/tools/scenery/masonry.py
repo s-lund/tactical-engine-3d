@@ -166,6 +166,32 @@ def pillar(p, i):
     p.scatter(.56, .54, 29)
 
 
+# Distances from the outer corner along the two faces, in metres. The first
+# stone crosses the corner on alternate faces. The other run starts a wall
+# thickness in, so the two stones meet without intersecting.
+KEEP_COURSES = (
+    ((0, .92, 1.65, 2.28), (.55, 1.24, 1.87, 2.22)),
+    ((.55, 1.29, 2.22),    (0, .89, 1.56, 2.18)),
+    ((0, .91, 1.65, 2.10), (.55, 1.23, 1.68)),
+    ((.55, 1.53),          (0, .88, 1.61)),
+    ((0, .97),             (.55, 1.12)),
+    ((.55, .91),           (0, .84)),
+    ((0, .71),             ()),
+    ((0, .50),             ()),
+)
+
+
+def keep_corner(p, colour):
+    for row, runs in enumerate(KEEP_COURSES):
+        z = row*.283+.133
+        for side, breaks in enumerate(runs):
+            for a, b in zip(breaks, breaks[1:]):
+                mid = (a+b)/2
+                pos = [-.655, .275-mid, z] if side else [-.93+mid, 0, z]
+                size = [.55, b-a-.008, .28] if side else [b-a-.008, .55, .28]
+                p.block(pos, size, rgb(colour)*p.rng.uniform(.78, 1.11), edge=.029, wear=.013)
+
+
 def wall(p, i):
     colour = ["959180", "777675", "a19d8a"][i]
     if i == 1:
@@ -174,18 +200,17 @@ def wall(p, i):
                 p.block([side*.98, 0, .125+j*.25], [.54, .62, .25], colour, wear=.012)
             p.block([side*.98, 0, 1.53], [.69, .74, .15], "919187")
         arch(p, [0, 0, 1.6], .71, 1.25, .61, colour)
+    elif i == 2:
+        keep_corner(p, colour)
     else:
-        for j, width in enumerate(([2.84, 2.79, 2.5, 1.66, 1.31, .75] if not i else [2.28, 2.22, 2.1, 1.53, .84, .74, .58, .48])):
-            start = -1.41 if not i else -.93
+        for j, width in enumerate([2.84, 2.79, 2.5, 1.66, 1.31, .75]):
+            start = -1.41
             while width > .1:
                 w = width if width < .91 else p.rng.uniform(.42, .75)
                 p.block([start+w/2, 0, j*.283+.133], [w-.009, .55, .28], rgb(colour)*p.rng.uniform(.67, 1.12),
                         edge=.035, wear=.016)
                 width -= w
                 start += w
-            if i == 2 and j < 5:
-                for q in range(3-j//2):
-                    p.block([-.65, -.55*(q+1), j*.283+.133], [.55, .546, .28], colour, wear=.013)
     for j in range(22):
         x = p.rng.uniform(-1.3, 1.3)
         y = p.rng.choice([-1, 1])*p.rng.uniform(.28, .68)

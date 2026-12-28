@@ -121,33 +121,37 @@ def shrub(p, i):
     p.model.part("wood", (wood, 0)).part("leaves", (leaves, 1))
 
 
+def outcrop(p, pos, radii, seed, tint, slope=0, mossy=False):
+    v, _, faces = k.blob(34)
+    a = np.sign(v)*abs(v)**.58
+    a += v*(.14*k.fbm(a*1.96, 4, seed))[:, None]
+    a[:, 0] += slope*a[:, 2]
+    points = a*radii+pos
+    points[:, 2] = np.maximum(points[:, 2], -.042)
+    n = k.normals(points, faces)
+    moss = k.smooth(k.fbm(points*3, 4, seed)+n[:, 2]*.75, .24 if mossy else .77, 1.38)[:, None]
+    c = rgb(tint)*.71*(1-moss)+rgb("61743a")*moss
+    c *= (1+.24*k.noise(points*4.32, 13))[:, None]
+    # A spherical UV unwrap would pinch the stone grain at the crown.
+    # Keep normals smooth across the three planar projections.
+    a, b, d = points[faces].transpose(1, 0, 2)
+    axis = np.argmax(abs(np.cross(b-a, d-a)), axis=1)
+    for j in range(3):
+        ids, ix = np.unique(faces[axis == j], return_inverse=True)
+        uv = np.delete(points[ids], j, axis=1) / .68
+        p.parts["stone"].add(points[ids], n[ids], uv, ix.reshape(-1, 3), c[ids])
+
+
 def stone(p, i):
-    def outcrop(pos, radii, seed, tint, slope=0):
-        v, _, faces = k.blob(34)
-        a = np.sign(v)*abs(v)**.58
-        a += v*(.14*k.fbm(a*1.96, 4, seed))[:, None]
-        a[:, 0] += slope*a[:, 2]
-        points = a*radii+pos
-        points[:, 2] = np.maximum(points[:, 2], -.042)
-        n = k.normals(points, faces)
-        moss = k.smooth(k.fbm(points*3, 4, seed)+n[:, 2]*.75, .24 if i==1 else .77, 1.38)[:, None]
-        c = rgb(tint)*.71*(1-moss)+rgb("61743a")*moss
-        c *= (1+.24*k.noise(points*4.32, 13))[:, None]
-        # A spherical UV unwrap would pinch the stone grain at the crown.
-        # Keep normals smooth across the three planar projections.
-        a, b, d = points[faces].transpose(1, 0, 2)
-        axis = np.argmax(abs(np.cross(b-a, d-a)), axis=1)
-        for j in range(3):
-            ids, ix = np.unique(faces[axis == j], return_inverse=True)
-            uv = np.delete(points[ids], j, axis=1) / .68
-            p.parts["stone"].add(points[ids], n[ids], uv, ix.reshape(-1, 3), c[ids])
+    def piece(*args):
+        outcrop(p, *args, mossy=i == 1)
     if i == 0:
-        outcrop([-.52, .06, .82], [.79, 1.01, 1.00], 52, "888589", -.19)
-        outcrop([.68, -.15, .55], [.64, 1., .77], 83, "8c877f", .22)
+        piece([-.52, .06, .82], [.79, 1.01, 1.00], 52, "888589", -.19)
+        piece([.68, -.15, .55], [.64, 1., .77], 83, "8c877f", .22)
     elif i == 1:
-        outcrop([-.11, 0, .24], [.54, .49, .37], 12, "999782")
-        outcrop([.36, -.23, .13], [.32, .29, .23], 14, "8f8976")
+        piece([-.11, 0, .24], [.54, .49, .37], 12, "999782")
+        piece([.36, -.23, .13], [.32, .29, .23], 14, "8f8976")
     else:
-        outcrop([-.18, 0, 1.18], [.32, .38, 1.49], 5, "888786", -.32)
-        outcrop([.22, .03, .86], [.25, .33, 1.17], 7, "8c8987", .34)
+        piece([-.18, 0, 1.18], [.32, .38, 1.49], 5, "888786", -.32)
+        piece([.22, .03, .86], [.25, .33, 1.17], 7, "8c8987", .34)
     p.scatter(1.27 if i==0 else .58, 1.09 if i==0 else .49, 37, size=.14)

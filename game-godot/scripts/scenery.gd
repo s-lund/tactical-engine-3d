@@ -34,6 +34,39 @@ const MAPS := [
 	{title = "Drift ice", site = "FROZEN COAST", light = "rain", extent = 7.2, pieces = [
 		["ice_floe", .67, 1.68, 27], ["ice_spires", -2.77, -.41, 10], ["pressure_ridge", 2.18, -1.29, -16]]},
 ]
+## Round two keeps the same sites. Earlier props give context and can still be inspected.
+const SECOND := [
+	{pieces = [
+		["loophole_wall", -.66, -2.02, -5], ["twist_pillar", -3.27, -.52, 14], ["twist_pillar", 2.67, -1.63, -4],
+		["wild_rose", -2.04, 1.31, 16], ["wild_rose", 3.17, -2.42, 0],
+		["fallen_wall", 2.62, 1.31, -27], ["mage", .38, .36, 16]]},
+	{pieces = [
+		["wheel_headstone", -.56, -.37, 13], ["laid_hedge", -2.38, -1.75, -6], ["laid_hedge", .43, -1.82, 9],
+		["toadstool_cobble", -2.33, 1.12, 14], ["wild_rose", 2.52, -.96, -21],
+		["split_headstone", 1.49, .85, -12], ["mage", 3.21, 1.43, -30]]},
+	{extent = 6.72, pieces = [
+		["reliquary_shelves", -2.74, -.79, 49], ["reliquary_shelves", 2.71, -.84, -44],
+		["votive_lantern", -1.02, 1.11, 25], ["votive_lantern", 1.13, -.75, 12],
+		["barred_gate", 0, -2.5, 0], ["mage", .39, .03, 21]]},
+	{extent = 6.34, pieces = [
+		["tool_crate", -1.93, .95, 4], ["cart_spoil", 2.26, .79, -19], ["wayside_post", -2.67, -1.27, 24],
+		["iron_door", -.21, -2.13, 0], ["ore_crate", 3.09, -1.36, -21], ["mage", .03, .14, 23]]},
+	{extent = 6.37, centre = 1.27, pieces = [
+		["mill_door", -.11, -2.26, 0], ["harvest_sacks", 1.87, 1.27, 9], ["harvest_sacks", -2.24, -.35, 18],
+		["wayside_post", -3.11, -1.83, 34], ["loft_sacks", 2.51, -.86, -29], ["mage", -.46, .74, 30]]},
+	{extent = 14.3, centre = 3.1, pieces = [
+		["copper_oak", -4.18, -.95, 10], ["river_birch", .09, -3.31, 12], ["snow_pine", 4.65, -1.18, 30],
+		["balanced_boulder", -.98, 2.26, 13], ["eye_menhir", 3.17, 1.78, 27], ["mage", 1.17, 2.15, -50]]},
+	{pieces = [
+		["cotton_reeds", -1.94, .36, 13], ["cotton_reeds", .26, 1.17, -45], ["drowned_scrub", 2.54, .12, 4],
+		["toadstool_cobble", -.38, -1.18, 7], ["river_sedge", -3.06, -1.07, 0], ["mage", 1.11, -1.57, -22]]},
+	{extent = 5.57, centre = .86, pieces = [
+		["scroll_coral", -.24, .71, -8], ["scroll_coral", -2.54, -.67, 82], ["scroll_coral", 2.14, -.96, 116],
+		["fan_coral", .32, -1.24, 20], ["cup_coral", -2.12, 1.24, 31], ["staghorn_coral", 2.43, 1.11, -8]]},
+	{extent = 8.52, centre = 1.34, pieces = [
+		["ice_bridge", -.34, -1.07, 7], ["ice_floe", .52, 1.63, 24], ["ice_spires", 3.14, -.14, -33],
+		["pressure_ridge", -2.88, 1.21, 38]]},
+]
 const FACE := preload("res://fonts/AlegreyaSans-Medium.ttf")
 const HEAD := preload("res://fonts/AlegreyaSC-Bold.ttf")
 const GOLD := Color("#e8bf7b")
@@ -48,6 +81,9 @@ var help := Label.new()
 var actors: Array[Actor] = []
 var keys: Array[String] = []
 var page := 0
+var collection := 1
+var first_set := {}
+var layout: Dictionary
 var focus := ""
 var grid := true
 var spin := false
@@ -71,14 +107,24 @@ func _ready() -> void:
 	help.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	get_viewport().size_changed.connect(_resize)
 	var args := Cli.read()
+	for site: Dictionary in MAPS:
+		for item: Array in site.pieces:
+			if item[0] != "mage": first_set[item[0]] = true
+	var latest := 2 if Kinds.models.has("wheel_headstone") else 1
+	collection = clampi(int(args.get("round", 1 if first_set.has(args.get("piece", "")) else latest)), 1, 2)
 	_show(int(args.get("map", 1)) - 1)
 	if args.has("piece") and args.piece in keys: _inspect(args.piece)
 	if args.has("check"): _check()
 	elif args.has("shots"): _shots(args.shots, args.has("map"))
 
+func _switch(which: int) -> void:
+	collection = which
+	_show(page)
+
 func _show(index: int) -> void:
 	page = posmod(index, MAPS.size())
-	var layout: Dictionary = MAPS[page]
+	layout = MAPS[page] if collection == 1 else MAPS[page].merged(SECOND[page], true)
+	get_window().title = "Scenery · %s · Round %d" % [layout.title, collection]
 	var water := []
 	var side := 12
 	for y in side:
@@ -105,7 +151,6 @@ func _inspect(key: String) -> void:
 	actors.clear()
 	for child in display.get_children(): child.free()
 	seed(104 + page)
-	var layout: Dictionary = MAPS[page]
 	var pieces: Array = layout.pieces if key.is_empty() else [[key, 0., 0., 0.]]
 	for item: Array in pieces:
 		var actor := Kinds.make(item[0])
@@ -118,7 +163,7 @@ func _inspect(key: String) -> void:
 		shadow.position += actor.position
 		display.add_child(shadow)
 		if Kinds.models.get(actor.kind, {}).get("points", {}).has("flame"):
-			var lamp := Lamp.new(stage)
+			var lamp := Lamp.new(stage, false)
 			display.add_child(lamp)
 			lamp.position = actor.muzzle("flame")
 	if not focus.is_empty() and layout.light == "room": stage.light("dusk")
@@ -128,7 +173,6 @@ func _inspect(key: String) -> void:
 	_menu()
 
 func _frame() -> void:
-	var layout: Dictionary = MAPS[page]
 	var extent: float = layout.extent
 	var centre := Vector3.UP * float(layout.get("centre", .84))
 	if not focus.is_empty():
@@ -141,9 +185,14 @@ func _frame() -> void:
 	var screen := get_viewport().get_visible_rect().size
 	width = clampf(screen.x*.184, 215., 290.)
 	stage.aside = -(width+24)*.5 if ui.visible else 0.
-	stage.target_to = centre-Vector3.UP*.035*extent
 	stage.up = deg_to_rad(32 if focus.is_empty() else 22)
 	stage.yaw_to = deg_to_rad(18 if focus.is_empty() else 27)
+	if focus == "keep_corner":
+		# Start outside the elbow where the bond is visible across both faces.
+		stage.yaw_to = deg_to_rad(-64)
+		stage.up = deg_to_rad(16)
+		extent *= .78
+	stage.target_to = centre-Vector3.UP*.035*extent
 	stage.zoom_to = maxf(1., minf((screen.y-60)/extent, (screen.x+2*stage.aside-46)/(extent * (1.29 if focus.is_empty() else 1.))))
 	stage.look(0)
 
@@ -190,7 +239,6 @@ func _menu() -> void:
 		menu.remove_child(child)
 		child.queue_free()
 	var screen := get_viewport().get_visible_rect().size
-	var layout: Dictionary = MAPS[page]
 	menu.position = Vector2(18, 18)
 	menu.size = Vector2(width, 0)
 	_label("%02d / %02d    %s" % [page+1, MAPS.size(), layout.site], 14, GOLD)
@@ -199,9 +247,16 @@ func _menu() -> void:
 	menu.add_child(row)
 	_button(row, "‹  Previous", _show.bind(page-1))
 	_button(row, "Next  ›", _show.bind(page+1))
+	if Kinds.models.has("wheel_headstone"):
+		var sets := HBoxContainer.new()
+		menu.add_child(sets)
+		_button(sets, "Round 1", _switch.bind(1), collection == 1)
+		_button(sets, "Round 2", _switch.bind(2), collection == 2)
 	menu.add_spacer(false).custom_minimum_size.y = 7
 	_button(menu, "Whole map", _inspect.bind(""), focus.is_empty())
-	for key in keys: _button(menu, Kinds.title(key), _inspect.bind(key), key == focus)
+	for key in keys:
+		var suffix := "   ·   R1" if collection == 2 and first_set.has(key) else ""
+		_button(menu, Kinds.title(key)+suffix, _inspect.bind(key), key == focus)
 	if not focus.is_empty():
 		var c: Dictionary = Kinds.models[focus]
 		_label("%.2f m tall    ·    %.2f m wide" % [c.height_m, c.width_m], 16, GOLD)
@@ -260,6 +315,8 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_RIGHT: _show(page+1)
 			KEY_ESCAPE: _inspect("")
 			KEY_SPACE: _spin()
+			KEY_TAB:
+				if Kinds.models.has("wheel_headstone"): _switch(3-collection)
 			KEY_G: _grid()
 			KEY_H:
 				ui.visible = not ui.visible
@@ -276,8 +333,20 @@ func _unhandled_input(e: InputEvent) -> void:
 
 func _check() -> void:
 	var found := {}
-	for i in MAPS.size():
-		_show(i)
+	var new_groups := {}
+	var toggle := InputEventKey.new()
+	toggle.keycode = KEY_TAB
+	toggle.pressed = true
+	var initial_page := page
+	var initial_set := collection
+	_unhandled_input(toggle)
+	if collection == initial_set or page != initial_page:
+		push_error("Cannot switch scenery rounds on this map")
+		get_tree().quit(1)
+		return
+	for i in MAPS.size()*2:
+		collection = 1 if i < MAPS.size() else 2
+		_show(i % MAPS.size())
 		for key in keys:
 			if not Kinds.is_scenery(key) or not Kinds.shown_in_3d(key):
 				push_error("Missing scenery model " + key)
@@ -289,6 +358,8 @@ func _check() -> void:
 				get_tree().quit(1)
 				return
 			found[key] = true
+			if collection == 2 and not first_set.has(key):
+				new_groups[Kinds.models[key].group] = true
 			var turn := InputEventKey.new()
 			turn.pressed = true
 			turn.keycode = KEY_E
@@ -298,12 +369,12 @@ func _check() -> void:
 				get_tree().quit(1)
 				return
 		_inspect("")
-		if actors.size() != MAPS[i].pieces.size():
+		if actors.size() != layout.pieces.size():
 			get_tree().quit(1)
 			return
 		await get_tree().process_frame
-	print("Scenery review: %d models across %d maps" % [found.size(), MAPS.size()])
-	get_tree().quit(0 if found.size() == 42 else 1)
+	print("Scenery review: %d models across %d maps, round two covers %d kinds" % [found.size(), MAPS.size(), new_groups.size()])
+	get_tree().quit(0 if first_set.size() == 42 and found.size() == 64 and new_groups.size() == 22 else 1)
 
 func _shots(folder: String, single: bool) -> void:
 	set_process(false)

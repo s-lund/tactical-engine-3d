@@ -17,6 +17,10 @@ import masonry
 import shore
 import stores
 import woodland
+import relics
+import trades
+import tidelands
+import wilds
 
 LIB = SHOP / "library/scenery"
 OUT = SHOP / "battle-map/assets/scenery"
@@ -49,7 +53,34 @@ VARIANTS = {
 RECIPES = {key: (group, fn, i) for group, (fn, names) in GROUPS.items()
            for i, key in enumerate(names.split())}
 RECIPES.update({key: (source, fn, i) for source, (fn, key, i) in VARIANTS.items()})
+SECOND_SET = {
+    "headstone": relics.wheel_headstone,
+    "shelf": relics.reliquary_shelves,
+    "pillar": relics.twist_pillar,
+    "ruined_wall": relics.loophole_wall,
+    "crate": trades.tool_crate,
+    "iron_door": trades.mill_door,
+    "spoil": trades.cart_spoil,
+    "grain_sacks": trades.harvest_sacks,
+    "hanging_lantern": trades.votive_lantern,
+    "lantern_post": trades.wayside_post,
+    "reeds": tidelands.cotton_reeds,
+    "coral": tidelands.scroll_coral,
+    "ice": tidelands.ice_bridge,
+    "oak_tree": wilds.copper_oak,
+    "birch_tree": wilds.river_birch,
+    "pine_tree": wilds.snow_pine,
+    "round_shrub": wilds.wild_rose,
+    "thorny_hedge": wilds.laid_hedge,
+    "dead_scrub": wilds.drowned_scrub,
+    "huge_boulder": wilds.balanced_boulder,
+    "mossy_cobble": wilds.toadstool_cobble,
+    "cracked_menhir": wilds.eye_menhir,
+}
+SECOND = {fn.__name__: (source, fn, None) for source, fn in SECOND_SET.items()}
+RECIPES.update(SECOND)
 LARGE = {"pollard_oak", "split_boulder", "ash_pillar", "ice_floe", "ice_spires", "pressure_ridge",
+         "ice_bridge", "copper_oak", "balanced_boulder",
          "iron_door", "shelf", "ruined_wall", "spoil"}
 BREEZE = {"oak_tree": .048, "birch_tree": .068, "pine_tree": .05, "reeds": .039,
           "round_shrub": .012, "thorny_hedge": .018}
@@ -73,7 +104,8 @@ def build(key):
         raise ValueError(f"{key} bounds {low} to {high}, {triangles} triangles")
     height = round(float(high[2]), 3)
     flame = getattr(model, "light", None)
-    card = dict(id=key, name=key.replace("_", " ").capitalize(), kind=source, file=file.name,
+    title = "Forest pine" if key == "snow_pine" else key.replace("_", " ").capitalize()
+    card = dict(id=key, name=title, kind=source, file=file.name,
                 height_m=height, width_m=round(width, 3), triangles=triangles,
                 how="Built in 3D for the scenery maps", made_from=dict(builder="game-godot/tools/scenery"))
     if flame:
@@ -111,8 +143,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("names", nargs="*")
     parser.add_argument("--previews", action="store_true")
+    parser.add_argument("--second", action="store_true", help="Build just the second set")
     args = parser.parse_args()
-    names = args.names or list(RECIPES)
+    names = args.names or list(SECOND if args.second else RECIPES)
     for name in names:
         if name not in RECIPES:
             parser.error("Unknown scenery model " + name)

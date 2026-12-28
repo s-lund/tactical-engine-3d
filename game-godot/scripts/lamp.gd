@@ -5,7 +5,7 @@ var stage: Stage
 var _seed := randf() * 20
 var _halo := MeshInstance3D.new()
 
-func _init(stage_: Stage) -> void:
+func _init(stage_: Stage, glow_through_walls := true) -> void:
 	stage = stage_
 	light_color = Color("#ff9a4c")
 	omni_range = 11
@@ -30,7 +30,7 @@ func _init(stage_: Stage) -> void:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	m.no_depth_test = true
+	m.no_depth_test = glow_through_walls
 	m.albedo_texture = _warm
 	m.albedo_color = Color(1, 1, 1, .5)
 	_halo.material_override = m
