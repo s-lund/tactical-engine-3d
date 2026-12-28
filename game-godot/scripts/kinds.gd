@@ -23,12 +23,13 @@ func _card(into: Dictionary, kind: String, path: String) -> void:
 	else: push_error("Unreadable card: " + path)
 
 func is_scenery(kind: String) -> bool:
-	return drawings.get(kind, {}).get("scenery", false)
+	return drawings.get(kind, models.get(kind, {})).get("scenery", false)
 
 func title(kind: String) -> String:
 	return drawings.get(kind, models.get(kind, {})).get("title", kind.capitalize())
 
 func shown_in_3d(kind: String) -> bool:
+	if not drawings.has(kind) and is_scenery(kind): return true
 	return models.has(kind) and models[kind].get("show", "3d") == "3d" and not (scenery_drawn if is_scenery(kind) else figures_drawn)
 
 ## A figure or a thing ready to stand on the map.  form: "3d", "sprite", or "" for what the card and the player's settings say.

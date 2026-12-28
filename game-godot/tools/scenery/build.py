@@ -1,0 +1,123 @@
+"""Build the scenery collection, install library copies and publish Godot cards.
+
+Run with Python 3.12, numpy, scipy and Pillow. No arguments builds the whole set.
+Give model IDs to rebuild just those pieces. --previews also renders library thumbnails.
+"""
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from craft import GAME, SHOP, Piece
+from glb import Glb
+import masonry
+import shore
+import stores
+import woodland
+
+LIB = SHOP / "library/scenery"
+OUT = SHOP / "battle-map/assets/scenery"
+GROUPS = {
+    "headstone": (masonry.headstone, "sun_headstone spire_headstone split_headstone"),
+    "shelf": (masonry.shelf, "empty_crypt_shelves tomb_shelf urn_shelves"),
+    "crate": (stores.crate, "braced_crate ore_crate stacked_crates"),
+    "pillar": (masonry.pillar, "ivy_pillar viz_pillar ash_pillar"),
+    "ruined_wall": (masonry.wall, "fallen_wall broken_arch keep_corner"),
+    "iron_door": (stores.door, "iron_door barred_gate ironbound_door"),
+    "spoil": (stores.spoil, "mine_spoil shored_spoil rail_spoil"),
+    "reeds": (shore.reeds, "cattails river_sedge golden_reeds"),
+    "coral": (shore.coral, "fan_coral staghorn_coral cup_coral"),
+    "ice": (shore.ice, "ice_floe ice_spires pressure_ridge"),
+}
+VARIANTS = {
+    "oak_tree": (woodland.tree, "pollard_oak", 0),
+    "birch_tree": (woodland.tree, "twin_birch", 1),
+    "pine_tree": (woodland.tree, "windswept_pine", 2),
+    "round_shrub": (woodland.shrub, "berry_shrub", 0),
+    "thorny_hedge": (woodland.shrub, "briar_hedge", 1),
+    "dead_scrub": (woodland.shrub, "burnt_scrub", 2),
+    "huge_boulder": (woodland.stone, "split_boulder", 0),
+    "mossy_cobble": (woodland.stone, "lichen_cobble", 1),
+    "cracked_menhir": (woodland.stone, "forked_menhir", 2),
+    "grain_sacks": (stores.sacks, "loft_sacks", None),
+    "hanging_lantern": (stores.lantern, "hand_lantern", False),
+    "lantern_post": (stores.lantern, "beacon_post", True),
+}
+RECIPES = {key: (group, fn, i) for group, (fn, names) in GROUPS.items()
+           for i, key in enumerate(names.split())}
+RECIPES.update({key: (source, fn, i) for source, (fn, key, i) in VARIANTS.items()})
+LARGE = {"pollard_oak", "split_boulder", "ash_pillar", "ice_floe", "ice_spires", "pressure_ridge",
+         "iron_door", "shelf", "ruined_wall", "spoil"}
+BREEZE = {"oak_tree": .048, "birch_tree": .068, "pine_tree": .05, "reeds": .039,
+          "round_shrub": .012, "thorny_hedge": .018}
+
+
+def write(path, data):
+    path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf8")
+
+
+def build(key):
+    source, make, i = RECIPES[key]
+    p = Piece(key)
+    make(p) if i is None else make(p, i)
+    model = p.finish()
+    triangles, size = model.save(OUT)
+    file = OUT / (key + ".glb")
+    points, faces = Glb(file).solid()
+    low, high = points.min(0), points.max(0)
+    width = float(max((high-low)[:2]))
+    if not (-.27 < low[2] <= .025 and high[2] > .2 and len(faces) == triangles and faces.max() < len(points)):
+        raise ValueError(f"{key} bounds {low} to {high}, {triangles} triangles")
+    height = round(float(high[2]), 3)
+    flame = getattr(model, "light", None)
+    card = dict(id=key, name=key.replace("_", " ").capitalize(), kind=source, file=file.name,
+                height_m=height, width_m=round(width, 3), triangles=triangles,
+                how="Built in 3D for the scenery maps", made_from=dict(builder="game-godot/tools/scenery"))
+    if flame:
+        card["flame_at"] = flame
+    model_dir = GAME / "models" / key
+    library = LIB / key
+    for folder in (model_dir, library):
+        folder.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(file, folder / file.name)
+    write(library / (key + ".json"), card)
+    n = 2 if key in LARGE or source in LARGE else 1
+    write(model_dir / (key + ".json"), dict(
+        kind=key, title=card["name"], height_m=height, width_m=card["width_m"], footprint=[n, n],
+        source=library.relative_to(GAME.parent).as_posix(), scenery=True, group=source,
+        sway=BREEZE.get(source, 0), triangles=triangles, show="3d", vertex_shade=True,
+        animations={}, points={"flame": {"at": flame}} if flame else {}))
+    print(f"{key:22} {height:5.2f} m   {triangles:6} tris   {size/1e6:4.2f} MB", flush=True)
+    return dict(tall=height, wide=card["width_m"], triangles=triangles, **({"light": flame} if flame else {}))
+
+
+def previews(names):
+    sys.path.insert(0, str(SHOP / "library/tools"))
+    import store
+    renderer = SHOP / "battle-map/tools/scenery/keep.py"
+    jobs = [[str(LIB / key / (key+".glb")), str(LIB / key / "preview.png")] for key in names]
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "previews.json"
+        write(path, jobs)
+        subprocess.run([store.blender(), "-b", "--factory-startup", "--python-exit-code", "1",
+                        "-P", str(renderer), "--", str(path)], check=True)
+    store.catalogue()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("names", nargs="*")
+    parser.add_argument("--previews", action="store_true")
+    args = parser.parse_args()
+    names = args.names or list(RECIPES)
+    for name in names:
+        if name not in RECIPES:
+            parser.error("Unknown scenery model " + name)
+    index = OUT / "scenery.json"
+    records = {name: build(name) for name in names}
+    write(index, json.loads(index.read_text(encoding="utf8")) | records)
+    if args.previews:
+        previews(names)

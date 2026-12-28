@@ -38,7 +38,7 @@ func _init(kind_: String, card_: Dictionary, body: Node3D = null) -> void:
 			if _own[m][i]: m.set_surface_override_material(i, _own[m][i])
 		m.extra_cull_margin = 1.5
 	if _scenery:
-		var how: Dictionary = Kinds.drawings.get(kind, {})
+		var how: Dictionary = Kinds.drawings.get(kind, card)
 		var phase := randf() * 40.0
 		for m in meshes:
 			m.set_instance_shader_parameter("tall", tall)
