@@ -234,6 +234,31 @@ _BUFF_ROWS: dict[str, tuple[str, str, str]] = {
         "Pitch-Soaked Torch Bundle: +1d6 bonus Fire damage on weapon hits (exploits Treant Fire Vulnerability)",
         "flame_blade",
     ),
+    "ci_antitoxin_tonic": (
+        "thoth_antitoxin_draught",
+        "Poison Resistance and Advantage on saves vs. Poisoned",
+        "protection_from_poison",
+    ),
+    "ci_thoth_sun_lens": (
+        "thoth_solar_prism",
+        "Bathes the arena in focused sunlight (triggers Vampire Weakness and Sunlight Weakness)",
+        "daylight",
+    ),
+    "ci_vault_anchor_ward": (
+        "vault_anchor_charm",
+        "Shields maximum Hit Points from Necrotic/Acid drain and grants +1 to weapon attack and damage rolls",
+        "protection_from_evil_and_good",
+    ),
+    "ci_alchemist_tinder": (
+        "alchemical_fire_flasks",
+        "+1d6 bonus Fire damage on weapon hits (triggers Flesh Golem Aversion to Fire)",
+        "flame_blade",
+    ),
+    "fire_aversion": (
+        "fire_aversion",
+        "Aversion to Fire (SRD 5.2 p. 282): Disadvantage on attack rolls and ability checks until the end of its next turn",
+        "fear",
+    ),
     "underwater": (
         "underwater",
         "Underwater (SRD 5.2 p. 16): Fire Resistance; non-Piercing melee without Swim Speed and ranged weapons have Disadvantage",

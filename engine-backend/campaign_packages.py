@@ -214,6 +214,7 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     from campaign_arcs_southern_frontier import SOUTHERN_FRONTIER_MAP_URL, SOUTHERN_FRONTIER_SLICE2_MAP_URL
     from campaign_arcs_greywoods_shire import GREYWOODS_SHIRE_MAP_URL, GREYWOODS_SHIRE_SLICE2_MAP_URL
     from campaign_arcs_northeast_wilds import NORTHEAST_WILDS_MAP_URL, NORTHEAST_WILDS_SLICE2_MAP_URL
+    from campaign_arcs_castle_intrigue import CASTLE_INTRIGUE_MAP_URL, CASTLE_INTRIGUE_SLICE2_MAP_URL
 
     b1_fix, b1_cat = load_slice1_fixture()
     b2_fix, b2_cat = load_slice2_fixture()
@@ -273,6 +274,11 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
     nw2_raw = read_yaml(FIXTURES / 'development/blackmarsh_northeast_wilds_slice2.yaml')
     nw1_cat = load_catalog(nw1_raw['text_catalog'], approved=True)
     nw2_cat = load_catalog(nw2_raw['text_catalog'], approved=True)
+
+    ci1_raw = read_yaml(FIXTURES / 'development/blackmarsh_castle_intrigue_slice1.yaml')
+    ci2_raw = read_yaml(FIXTURES / 'development/blackmarsh_castle_intrigue_slice2.yaml')
+    ci1_cat = load_catalog(ci1_raw['text_catalog'], approved=True)
+    ci2_cat = load_catalog(ci2_raw['text_catalog'], approved=True)
 
     return (
         {
@@ -547,5 +553,31 @@ def optional_arc_packages() -> tuple[dict[str, object], ...]:
             'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
             'text_catalog': nw2_cat.id,
             'map_url': NORTHEAST_WILDS_SLICE2_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_castle_intrigue_slice1',
+            'arc': 'castle_intrigue',
+            'slice': 'slice1',
+            'version': int(ci1_raw.get('package_version', 1)),
+            'title': 'Castle Blackmarsh Quarters & the Grey Sea Isles',
+            'subtitle': "Merry Legs, Temple of Thoth, Thil's Emporium, Abrams Coasters, Matthew Thanes, Honorable Men & Outer Isles",
+            'level_band': [int(ci1_raw.get('entry_level', 6)), int(ci1_raw.get('target_exit_level', 8))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': ci1_cat.id,
+            'map_url': CASTLE_INTRIGUE_MAP_URL,
+        },
+        {
+            'id': 'blackmarsh_castle_intrigue_slice2',
+            'arc': 'castle_intrigue',
+            'slice': 'slice2',
+            'version': int(ci2_raw.get('package_version', 1)),
+            'title': "Deeper Undercastle — Atacyl's Sealed Vaults",
+            'subtitle': "Construct Gallery, Sunken Blood-Scriptorium, Sealed Viz Crucible & Governor Tyrilas's Civic Accord",
+            'level_band': [int(ci2_raw.get('entry_level', 8)), int(ci2_raw.get('target_exit_level', 10))],
+            'optional_entry': True,
+            'hub_locations': ['loc.bm.harbor', 'loc.bmu.gate', 'loc.bm.temple', 'loc.bm.inn'],
+            'text_catalog': ci2_cat.id,
+            'map_url': CASTLE_INTRIGUE_SLICE2_MAP_URL,
         },
     )

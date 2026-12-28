@@ -25,6 +25,8 @@ const LOOSE := {"few yards": "few meters", "few miles": "few kilometers", "ard-w
 
 static var _find: RegEx
 static var _digits: RegEx
+static var _prime_multi: RegEx
+static var _prime_one: RegEx
 static var _known := {}
 static var _mine: Metric
 
@@ -59,6 +61,16 @@ static func _put(text: String) -> String:
 		var next := "(?:%s|%s)" % [NUMBER, words]
 		_digits = RegEx.create_from_string("(?i)" + next)
 		_find = RegEx.create_from_string("(?i)(?<article>\\ban?\\s+)?(?<number>%s(?:(?:x|×|/|–|-|-by-|-to-| by | to | or | / (?=[\\d.,]+ (?:lb|cu)))%s)*)(?<gap>[ -]?)(?<unit>%s|%s|%s)\\b(?<dot>\\.%s)?" % [number, next, _any(MANY), _any(UNITS), THICK, GOES_ON])
+		_prime_multi = RegEx.create_from_string("(?<![\\w.,'-])(%s)(?:'|′)((?:(?:x|×)(?:%s)(?:'|′))+)(?![A-Za-z0-9'])" % [NUMBER, NUMBER])
+		_prime_one = RegEx.create_from_string("(?i)(?<![\\w.,'-])(%s)(?:'|′)(?=\\s+(?:cube|cone|sphere|line|cylinder|square|wall|door|chamber|tower|gorge|falls|wide|deep|tall|high|long|radius|diameter|by)\\b)" % NUMBER)
+	if "'" in text or "′" in text:
+		var p := ""
+		var at0 := 0
+		for pm: RegExMatch in _prime_multi.search_all(text):
+			p += text.substr(at0, pm.get_start() - at0) + pm.get_string(0).replace("'", "").replace("′", "") + " ft"
+			at0 = pm.get_end()
+		if at0 > 0: text = p + text.substr(at0)
+		text = _prime_one.sub(text, "$1 ft", true)
 	var r := ""
 	var from := 0
 	for m: RegExMatch in _find.search_all(text):

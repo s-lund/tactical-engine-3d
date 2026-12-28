@@ -62,6 +62,7 @@ export type {
   SouthernFrontierArcView,
   GreywoodsShireArcView,
   NortheastWildsArcView,
+  CastleIntrigueArcView,
 } from "./generated-api";
 
 // --- Derived Regional Arc Compatibility Types ---

@@ -1,0 +1,163 @@
+schema_version: 1
+id: blackmarsh_castle_intrigue_slice2
+source_locale: en
+speakers:
+- id: narrator
+  role: narrator
+  characterization: Observes the unsealed Deeper Undercastle vaults beneath Castle Blackmarsh in cold, disciplined present tense without inventing supernatural retcons or breaking the Rumor 13 lock.
+  voice:
+    register: Atmospheric, stark low fantasy.
+    cadence: Concrete masonry, light shafts, and ominous stillness followed by the immediate vault peril.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmu.ilvaren
+  role: character
+  characterization: Warden Ilvaren Sael, a Greywood elf, keeps the inner gate of Blackmarsh Castle. Responsible for who goes below; values accurate records over bravado. Knows the castle's old plans and history, not what lives on the uncharted level.
+  voice:
+    register: Formal, measured and courteous.
+    cadence: States the rule first, then the reason; few words, no flattery.
+    accents: {}
+    pronunciation: {}
+- id: actor.bmci.tyrilas
+  role: character
+  characterization: Governor Tyrilas, Greywood elf magistrate-wizard heading Castle Blackmarsh's reformed council, balancing elven stewardship of the castle vaults with human merchant guilds and Grand Kingdom diplomacy.
+  voice:
+    register: Stern, diplomatic, exact.
+    cadence: Formal civic phrasing that weighs evidence, custody, and long-term peace across the town.
+    accents: {}
+    pronunciation: {}
+assets:
+- id: bmci2.title
+  kind: label
+  text: Deeper Undercastle — Atacyl's Sealed Vaults
+  context: Chapter title for the Deeper Undercastle beyond the lower works workroom.
+  source: docs/adventures/blackmarsh/legacy/PLAN.md; Blackmarsh town 01 (RTF L228-237).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 302261d931d4b580e5a3643cdd1ba4539dc81929701277b0336725c3667de900
+- id: bmci2.site.deep_vault_gallery
+  kind: label
+  text: Deeper Undercastle — Unsealed Construct Gallery
+  context: Location label for the first deep vault chamber below the rubble-packed workroom stair.
+  source: Blackmarsh town 01 (RTF L228-237); fact.bm.0913.deep_vault_tally.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 5bb0021d591841d8252cec0703ebb20af60ffd91978f0a9dc387751cc5209b48
+- id: bmci2.site.deep_vault_scriptorium
+  kind: label
+  text: Deeper Undercastle — Sunken Blood-Scriptorium
+  context: Location label for the second deep vault chamber holding Atacyl's century-sealed thralls and ledgers.
+  source: Blackmarsh town 01 (RTF L228-237); Rumor 13 false lock (L139).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: ef5f755518bc997bdb548b786b9bddb4cc3c7831544691841a4a3452f22dac11
+- id: bmci2.site.deep_vault_crucible
+  kind: label
+  text: Deeper Undercastle — Atacyl's Sealed Viz Crucible
+  context: Location label for the deepest vault chamber tallied in Darkheart's orders.
+  source: Blackmarsh town 01 (RTF L228-237); legacy/PLAN.md L103 unconfirmed helmet lock.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 03f49695c8e4d8f195b29d3543daf848fa5820eb4dae4e472c840d4f3946f0d4
+- id: bmci2.loc.deep_vault_gallery
+  kind: narration
+  speaker: narrator
+  text: Beyond the cleared rubble at the back of the lower workroom, ancient basalt steps descend into a vaulted laboratory laced with green-tarnished copper conduits. A hulking stitched construct stands motionless between brass lightning coils, flanked by two iron-bound reliquary chests whose latches breathe softly in the lamplight while pale ward-spirits drift under the arches.
+  context: Arrival narration at the Deeper Undercastle Construct Gallery while unresolved.
+  source: Blackmarsh town 01 (RTF L228-237); SRD 5.2 Flesh Golem p. 282, Mimic pp. 305-306.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: fd3789ebdfaa100eeec857a7751cfcc88a0a141baf15c1b1dbd223c13af745ae
+- id: bmci2.loc.deep_vault_gallery_cleared
+  kind: narration
+  speaker: narrator
+  text: The copper conduits stand cold and silent along the unsealed basalt gallery. Shattered reliquary timber and downed construct bolts mark the cleared threshold, leaving an unobstructed passage down toward Atacyl's sunken blood-scriptorium.
+  context: Revisit narration at the Deeper Undercastle Construct Gallery after resolution.
+  source: Blackmarsh town 01 (RTF L228-237).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 3c8fd310bdcea117c294fc8e3ab044158818c47936d91843e4fcd513f2cbbf19
+- id: bmci2.loc.deep_vault_scriptorium
+  kind: narration
+  speaker: narrator
+  text: Century-old wax seals crack open onto a chilled stone scriptorium lined with dusty glass retorts glowing faintly with distilled Viz. Overhead, shuttered brass mirror-shafts once carried midday light down from the castle courtyard; in the dry darkness below, two gaunt pale thralls sealed here since Atacyl's fall crouch beside shifting vault shadows—starved remnants of a dead master who perished forty years ago at the old lighthouse.
+  context: Arrival narration at the Sunken Blood-Scriptorium while unresolved. Preserves Rumor 13 FALSE lock.
+  source: Blackmarsh town 01 (RTF L228-237); Rumor 13 (L139); SRD 5.2 Vampire Spawn pp. 331-332, Shadow pp. 319-320.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 97cfcc5e9203195b675b0a50a1d9099497c3d20eede105c939bb409166cda37f
+- id: bmci2.loc.deep_vault_scriptorium_cleared
+  kind: narration
+  speaker: narrator
+  text: Clean shafts of reflected daylight spill down the reopened courtyard mirrors across the Sunken Blood-Scriptorium. Only cold ash and intact glass retorts remain beside Atacyl's century-old experiment ledgers, opening the inner bronze seal into the Viz Crucible.
+  context: Revisit narration at the Sunken Blood-Scriptorium after resolution.
+  source: Blackmarsh town 01 (RTF L228-237).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 77c952c93044ac937d563cd02c7042e43cf3f95408fef87919e3e831ba7b5916
+- id: bmci2.loc.deep_vault_crucible
+  kind: narration
+  speaker: narrator
+  text: The deepest chamber tallied in Darkheart's ciphered orders opens as a stark octagonal vault lit by three glowing alembic pillars brimming with pure physical Viz. At its heart stands an empty velvet-lined stone plinth beneath a shattered glass bell—leaving the old tavern tale of a mind-control helmet forever unproved—while a massive rune-carved clay colossus oozing emerald acid guards the floor beside a lingering wraith and entombed thrall.
+  context: Arrival narration at Atacyl's Sealed Viz Crucible while unresolved. Preserves helmet unconfirmed lock.
+  source: Blackmarsh town 01 (RTF L226-237); legacy/PLAN.md L103; SRD 5.2 Clay Golem p. 271.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 6040daddbb1a738ac9dd1f961b3fd9b83f2ea0e30c28bd9b8e7463ea9b9c9c8f
+- id: bmci2.loc.deep_vault_crucible_cleared
+  kind: narration
+  speaker: narrator
+  text: Quiet blue-green shimmer settles inside the stabilized Viz retorts around the empty velvet plinth. With the crucible sentinel silenced and Atacyl's final sealed tallies logged, the lowest masonry beneath Castle Blackmarsh lies charted at last for the council above.
+  context: Revisit narration at Atacyl's Sealed Viz Crucible after resolution.
+  source: Blackmarsh town 01 (RTF L228-237).
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 6fdb5806932a629315bf0e163934bdabc3d64aa3b5976487ae5c4fa0c2b27ac1
+- id: bmci2.ilvaren.unseal
+  kind: dialogue
+  speaker: actor.bmu.ilvaren
+  delivery:
+    intention: authorize
+    emotion: grave
+    direction: Presenting the elven gate-seal beside the Temple of Thoth's translated cipher.
+  text: Your deep-vault tally matches the blocked stair behind the lower workroom. We held this castle for a century so Atacyl's old followers could never break into what he left below—and with the Company of Honorable Men sniffing around those same masonry plans, the seal comes off under your watch, not theirs. Bring up a complete account of every chamber, and remember that Atacyl died at the lighthouse forty years ago; whatever waits down there is his leavings, not his return.
+  context: Warden Ilvaren Sael authorizing descent into the Deeper Undercastle.
+  source: Blackmarsh town 01 (RTF L228-237); legacy/PLAN.md; Rumor 13 false lock.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 557f28be65383a9cb91fddecf7646160e92bdd2214e670a11a9729bb9e5b2788
+- id: bmci2.tyrilas.accord
+  kind: dialogue
+  speaker: actor.bmci.tyrilas
+  delivery:
+    intention: adjudicate
+    emotion: solemn
+    direction: Signing the council register in Castle Blackmarsh's upper audience hall beside the recovered seals.
+  text: You have laid bare the deepest vaults beneath Castle Blackmarsh, proved no rumored crown of mind-control lingers down there, and brought the Royal Seal off Driftwood Isle back into the light before rumor could set the docks ablaze. Choose cleanly where these records and that seal belong—to the Council and the Temple of Thoth, to the Grand Kingdom envoys and merchant guilds, or into a civic compact that brings even the dispossessed houses back under open law.
+  context: Governor Tyrilas presiding over the final Castle Blackmarsh Civic Settlement.
+  source: Blackmarsh 0913 Governor Tyrilas (RTF L220-237); Driftwood Isle (L79-81); town establishments.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: 49bceee8f2480cd9fa48002b5e8ce152cfa3345cb496ddbe3b613e1d88dcdbd8
+- id: bmci2.ending.council_accord
+  kind: ending
+  speaker: narrator
+  text: Castle Blackmarsh draws an easier breath as the deep vaults beneath the lower workroom are logged, sealed, and stripped of old terror. At the Temple of Thoth, Archivist Kestrel restores the Bright Empire vault ledgers with council coin; Thil the Cowled catalogs the distilled crucible Viz; John Abrams and Captain General Matthew Thanes run unmolested coasters and caravans across bay and road; the Grand Kingdom royal seal recovered from Driftwood Isle is returned under sealed escort; and Governor Tyrilas records a city-state no longer ruled by the shadow of Atacyl Oathbinder's century-dead experiments.
+  context: Chronicle ending after sealing the Castle Blackmarsh Civic Accord and clearing all Deeper Undercastle vaults.
+  source: docs/adventures/blackmarsh/castle_intrigue/PLAN.md; Robert S. Conley (2011), CC BY 4.0.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-castle-intrigue.md
+    digest: cfd713b9ef7e3a950befed663bd33b307a45d860ffe5c21792d0e7a129fdf177

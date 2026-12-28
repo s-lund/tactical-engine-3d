@@ -297,6 +297,41 @@ and omits `Encounters` until populated.
 - **Verified non-bug:** `grappled`, `restrained`, and `burning` ARE cleanly cleared post-combat (`0` occurrences
   in explore states after `0608`, `0605`, and `0302`).
 
+### Found in Northeast Wilds (28 December 2026, on commit `a987ea6`)
+
+- **CRITICAL — Ghost `Horrific Visage` crashes combat settlement, retreat, and concede (`engine-backend/game_monsters.py:2155`):**
+  When any hero passes the WIS save against a Twisted Black-Stone Ghost's `Horrific Visage` in
+  `encounter.bmnw.2201_cursed_castle_fullmoon`, `_resolve_block_event` writes
+  `tmeta[f'hv_immune_{hunter.id}'] = True` (`bool`) into `Unit.spell_modifiers`, which `models.py` types as
+  `dict[str, dict[str, Any]]`. Every subsequent `settle_combat`, `retreat_active_combat`, or `concede_combat`
+  fails Pydantic `CampaignRecord` validation (`Input should be an object [type=dict_type, input_type=bool]`).
+  Reproduced live in both mouse (`nw_castle_mouse`, 7 errors) and keyboard (`nw_castle_keys`, 6 errors); `2201`
+  settles cleanly via Full-Moon `nw:2201:consecrate` in default routes.
+- **Downed heroes stay unconscious after combat victory (`engine-backend/campaign_arcs_northeast_wilds.py:1505–1515`):**
+  `settle_combat` passes `recover_all_downed_to_1hp=True` on defeat (`line 1468`) but omits it on victory,
+  leaving heroes who ended a won battle at 0 HP unconscious/prone/incapacitated in exploration (reproduced live
+  after winning `2306_crimson_ravine` at L9: `Tamsin` and `Corin` in mouse `nw_ravine_mouse`, `Tamsin` in
+  keyboard `nw_ravine_keys`).
+- **`nw_ant_balm` only adds `+1` to `attack_bonus`, not weapon damage (`engine-backend/campaign_arcs.py:1797–1800`):**
+  Supply, preparation, and combat-start copy promise `+1 to weapon attack and damage rolls`, while
+  `campaign_arcs.py:1799` only increments `u.attack_bonus += 1` (and `line 2176` decrements only `attack_bonus`).
+- **Static portraits after clearing sites (`engine-backend/campaign_arcs_northeast_wilds.py:374–402`):**
+  `_portraits_for_location` drops `warchief_grokk` at `2306` once relieved, but keeps `treant` (`Old
+  Bramblebough`), `cursed_ghost`, `giant_ant`, and `stone_golem` visible at `2203`, `2201`, and `2401` even
+  after clearing or settling those sites (visually observed at `2203` `Canopy Cleared` and `2401` `Queen Slain` /
+  `Cube Sentinel Defeated`).
+- **Rumor 18 spoiler & unheard knowledge summaries (`engine-backend/adventure/northeast_wilds_operations.py:130`, `campaign_arcs_northeast_wilds.py:948–955`):**
+  `NORTHEAST_WILDS_KNOWLEDGE["rumor.bm.18"].summary` begins with `"False rumor claiming..."` while still
+  `rumor_heard`/`unheard`, and `_build_northeast_wilds_view_dict` sends full `decl.summary` for unheard entries.
+- **`slowed` (`stone_golem_slow`) and `innate_sorcery` persist in exploration after leaving combat (`engine-backend/campaign_arcs.py:2126–2158`):**
+  Reproduced live in `nw_sentinel.jsonl`: after leaving `2401_cube_sentinel`, `Bram` and `Sera` carried
+  `'slowed'` into exploration until cleared by Long Rest, while `Tamsin` carried `'innate_sorcery'` even across
+  Long Rest (`nw_p1_*`, `nw_p2_*`, `nw_ravine_*`, `nw_sentinel`, `nw_break_resume`). `'frightened'`
+  (`horrific_visage`) is likewise absent from `_sync_party_from_arena`'s condition strip set.
+- **Verified non-bugs:** `grappled` (`nw_mandible_grapple`), `charmed` (`pixie_sprite` Enchanting Bow), and all
+  four Northeast Wilds field-kit conditions (`nw_moon_salts`, `nw_pixie_bells`, `nw_ant_balm`,
+  `nw_cold_iron_pitch`) ARE cleanly cleared post-combat (`0` occurrences across all 17 recorded runs).
+
 ### Borders, in the browser version only
 
 Under Sigrun's march it lists the forces of all regions as brigands, ten clocks
@@ -384,6 +419,22 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   `stardell_mist_ward`, `gw_antivenom`/`ashdown_antivenom`, `gw_ash_ward`/`grey_ash_ward`, `gw_alkali_lime`/
   `alkali_ooze_ward`, `burning`, `grappled`, and `restrained`; and `supply_not_in_stock` was generalized plus 13
   Greywoods Shire error codes were added to `Link.CODES`.
+- **Northeast Wilds prime-foot `Metric`, 11-pill wrapping, `2401` indoor lighting, `Signs.LIKE`, and `Link.CODES` (`northeast_wilds.gd`, `metric.gd`, `kinds.py`, `signs.gd`, `link.gd`):**
+  All 5 new bespoke Northeast Wilds 4-pose 8-direction creature sprites (`pixie_sprite` `1×1` Tiny `0.90 m`,
+  `treant` `3×3` Huge `3.65 m`, `cursed_ghost` `1×1` Medium `1.88 m`, `giant_ant` `2×2` Large `1.75 m`,
+  `stone_golem` `2×2` Large `2.65 m`) cut cleanly in auto `light` mode with zero trapped halos or pockets, and
+  `figure.gd`'s footprint scaling cleanly differentiates the `3×3` Huge `Giant Ant Brood Queen` from `2×2` Large
+  soldiers and guards. Subterranean `loc.bmnw.ant_warrens_2401` (`2401_ant_queen_chamber` and
+  `2401_cube_sentinel`) uses indoor stone flooring and room lighting via `indoors()`, while `2306`, `2203`, and
+  `2201` ruins remain outdoor dusk. `Metric` (`metric.gd`, `tests/metric.py` expanded to `77` wordings) now
+  converts prime-foot notation (`10'×10'×10'` → `3×3×3 m`, `10' Cube` → `3 m Cube`) alongside `Half-Mile` →
+  `750-meter` with strict guards so `'10'`, `Queen's`, and `utf-8'` stay untouched. All 11 simultaneous picture
+  pills (including rose Part/Hex, indigo Full-Moon calendar, cyan/amber `2401` view badge, `Rumor 18 Refuted
+  (20/20)`, `Pixie Pollen-Musk`, and all 4 tactical buffs) wrap cleanly in two rows at both `1920×1080` and
+  `2560×1440`. `Signs.LIKE` maps `nw_moon_salts`/`moon_ward_salts`, `nw_pixie_bells`/`pixie_honey_bells`,
+  `nw_ant_balm`/`formic_ant_balm`, `nw_cold_iron_pitch`/`pitch_flame_brand`, `horrific_visage`/`frightened`, and
+  `stone_golem_slow`/`slowed` (verified live in combat screenshots with zero raw Northeast Wilds two-letter
+  chips), and 16 bare Northeast Wilds error codes are mapped to plain sentences in `Link.CODES`.
 
 ## The scripted player
 
@@ -449,6 +500,13 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   fights prepared even after a round-2 withdrawal consumes the first flask, and settles `0302` via `convoy` while
   named route `"greywoods_shire rednut"` exercises `0302_rednut_snakes` combat directly around the server's
   Bloodied Swarm `attack_die` crash.
+- **Northeast Wilds Fire priority, `castle` & `sentinel` routes, and `2201` `hv_immune` workaround (`regionplay.gd`, `same_campaign.mjs`):**
+  `turn()` prioritizes `fire_bolt` against Fire-Vulnerable `treant` (`Old Bramblebough`); named routes
+  `"northeast_wilds castle"` and `"northeast_wilds sentinel"` exercise `2201_cursed_castle_fullmoon` and
+  `2401_cube_sentinel` directly (the latter with round-2 withdrawal and indoor Stone Golem combat screenshots),
+  while default `ROUTES.northeast_wilds` and `same_campaign.mjs` player 47 settle `2201` via Full-Moon
+  `nw:2201:consecrate` around the server's `hv_immune` `bool` Pydantic validation crash and win all 4
+  server-settleable encounters (`2306`, `2203`, `2401` Queen, `2401` Stone Golem) live.
 
 ## A fight the server cannot finish
 

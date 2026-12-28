@@ -58,7 +58,8 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     assert region.ostrobard is None and not region.messages.ostrobard
     assert region.dragon_mountain is None and not region.messages.dragon_mountain
 
-    # Fresh saves MUST keep the full v7 checksum (empty fields are not dropped from new checksums).
+    # Fresh saves MUST keep the full v8 checksum (empty fields are not dropped from new checksums).
+    d_v8 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v8')
     d_v7 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v7')
     d_v6 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v6')
     d_v5 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v5')
@@ -66,19 +67,33 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     d_v3 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v3')
     d_v2 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v2')
     d_v1 = _exploration_origin_digest(record_v3.origin, record_v3.version, regional=region, region_shape='v1')
-    assert len({d_v7, d_v6, d_v5, d_v4, d_v3, d_v2, d_v1}) == 7
-    assert record_v3.digest == d_v7
+    assert len({d_v8, d_v7, d_v6, d_v5, d_v4, d_v3, d_v2, d_v1}) == 8
+    assert record_v3.digest == d_v8
 
-    # Shape 7 (current: with all 11 arcs through northeast_wilds) loads cleanly.
+    # Shape 8 (current: with all 12 arcs through castle_intrigue) loads cleanly.
     loaded_v3 = load(tab, saved_v3)
     assert loaded_v3['regional_arcs']['active_arc'] == 'borders'
 
-    # Shape 6 (without northeast_wilds) loads cleanly when northeast_wilds is empty.
+    # Shape 7 (without castle_intrigue) loads cleanly when castle_intrigue is empty.
+    saved_v7_hist = save(tab, 'Borders v7 pre-castle-intrigue')
+    rec_v7_hist = store.get(saved_v7_hist['id'])
+    raw_v7_hist = rec_v7_hist.model_dump(mode='json')
+    raw_v7_hist['regional_snapshot'].pop('castle_intrigue')
+    raw_v7_hist['regional_snapshot']['messages'].pop('castle_intrigue')
+    raw_v7_hist['digest'] = _exploration_origin_digest(
+        rec_v7_hist.origin, rec_v7_hist.version, regional=rec_v7_hist.regional_snapshot, region_shape='v7',
+    )
+    _rewrite_saved_payload(store, saved_v7_hist['id'], raw_v7_hist)
+    loaded_v7_hist = load(tab, saved_v7_hist)
+    assert loaded_v7_hist['regional_arcs']['active_arc'] == 'borders'
+
+    # Shape 6 (without northeast_wilds or castle_intrigue) loads cleanly when empty.
     saved_v6_hist = save(tab, 'Borders v6 pre-northeast-wilds')
     rec_v6_hist = store.get(saved_v6_hist['id'])
     raw_v6_hist = rec_v6_hist.model_dump(mode='json')
-    raw_v6_hist['regional_snapshot'].pop('northeast_wilds')
-    raw_v6_hist['regional_snapshot']['messages'].pop('northeast_wilds')
+    for k in ('northeast_wilds', 'castle_intrigue'):
+        raw_v6_hist['regional_snapshot'].pop(k)
+        raw_v6_hist['regional_snapshot']['messages'].pop(k)
     raw_v6_hist['digest'] = _exploration_origin_digest(
         rec_v6_hist.origin, rec_v6_hist.version, regional=rec_v6_hist.regional_snapshot, region_shape='v6',
     )
@@ -86,11 +101,11 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     loaded_v6_hist = load(tab, saved_v6_hist)
     assert loaded_v6_hist['regional_arcs']['active_arc'] == 'borders'
 
-    # Shape 5 (without greywoods_shire or northeast_wilds) loads cleanly when empty.
+    # Shape 5 (without greywoods_shire or later arcs) loads cleanly when empty.
     saved_v5_hist = save(tab, 'Borders v5 pre-greywoods-shire')
     rec_v5_hist = store.get(saved_v5_hist['id'])
     raw_v5_hist = rec_v5_hist.model_dump(mode='json')
-    for k in ('greywoods_shire', 'northeast_wilds'):
+    for k in ('greywoods_shire', 'northeast_wilds', 'castle_intrigue'):
         raw_v5_hist['regional_snapshot'].pop(k)
         raw_v5_hist['regional_snapshot']['messages'].pop(k)
     raw_v5_hist['digest'] = _exploration_origin_digest(
@@ -104,7 +119,7 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_v4_hist = save(tab, 'Borders v4 pre-southern-frontier')
     rec_v4_hist = store.get(saved_v4_hist['id'])
     raw_v4_hist = rec_v4_hist.model_dump(mode='json')
-    for k in ('southern_frontier', 'greywoods_shire', 'northeast_wilds'):
+    for k in ('southern_frontier', 'greywoods_shire', 'northeast_wilds', 'castle_intrigue'):
         raw_v4_hist['regional_snapshot'].pop(k)
         raw_v4_hist['regional_snapshot']['messages'].pop(k)
     raw_v4_hist['digest'] = _exploration_origin_digest(
@@ -118,7 +133,7 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_v3_hist = save(tab, 'Borders v3 pre-western-wilds')
     rec_v3_hist = store.get(saved_v3_hist['id'])
     raw_v3_hist = rec_v3_hist.model_dump(mode='json')
-    for k in ('western_wilds', 'southern_frontier', 'greywoods_shire', 'northeast_wilds'):
+    for k in ('western_wilds', 'southern_frontier', 'greywoods_shire', 'northeast_wilds', 'castle_intrigue'):
         raw_v3_hist['regional_snapshot'].pop(k)
         raw_v3_hist['regional_snapshot']['messages'].pop(k)
     raw_v3_hist['digest'] = _exploration_origin_digest(
@@ -132,7 +147,7 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_v2 = save(tab, 'Borders v2 ostrobard-era')
     rec_v2 = store.get(saved_v2['id'])
     raw_v2 = rec_v2.model_dump(mode='json')
-    for k in ('dragon_mountain', 'western_wilds', 'southern_frontier', 'greywoods_shire', 'northeast_wilds'):
+    for k in ('dragon_mountain', 'western_wilds', 'southern_frontier', 'greywoods_shire', 'northeast_wilds', 'castle_intrigue'):
         raw_v2['regional_snapshot'].pop(k)
         raw_v2['regional_snapshot']['messages'].pop(k)
     raw_v2['digest'] = _exploration_origin_digest(
@@ -146,7 +161,7 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_v1 = save(tab, 'Borders v1 pre-ostrobard')
     rec_v1 = store.get(saved_v1['id'])
     raw_v1 = rec_v1.model_dump(mode='json')
-    for k in ('ostrobard', 'dragon_mountain', 'western_wilds', 'southern_frontier', 'greywoods_shire', 'northeast_wilds'):
+    for k in ('ostrobard', 'dragon_mountain', 'western_wilds', 'southern_frontier', 'greywoods_shire', 'northeast_wilds', 'castle_intrigue'):
         raw_v1['regional_snapshot'].pop(k)
         raw_v1['regional_snapshot']['messages'].pop(k)
     raw_v1['digest'] = _exploration_origin_digest(
@@ -180,7 +195,7 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     _rewrite_saved_payload(store, saved_dm_msg['id'], raw_dm_msg)
     assert tab.post(f"/campaign-saves/{saved_dm_msg['id']}/load", {}).status_code == 400
 
-    # Ostrobard-populated save from since 1a178fd: v6..v2 load, v1 refused.
+    # Ostrobard-populated save from since 1a178fd: v7..v2 load, v1 refused.
     intent(tab, {'type': 'regional_arc', 'arc': 'hub', 'method': 'return_to_castle', 'params': {}})
     ost_view = intent(tab, {
         'type': 'regional_arc',
@@ -192,9 +207,9 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_ost = save(tab, 'Ostrobard v2 populated')
     rec_ost = store.get(saved_ost['id'])
     assert rec_ost.regional_snapshot is not None
-    assert rec_ost.regional_snapshot.historical_digest_shapes() == ('v6', 'v5', 'v4', 'v3', 'v2')
+    assert rec_ost.regional_snapshot.historical_digest_shapes() == ('v7', 'v6', 'v5', 'v4', 'v3', 'v2')
     raw_ost_v2 = rec_ost.model_dump(mode='json')
-    for k in ('dragon_mountain', 'western_wilds', 'southern_frontier', 'greywoods_shire', 'northeast_wilds'):
+    for k in ('dragon_mountain', 'western_wilds', 'southern_frontier', 'greywoods_shire', 'northeast_wilds', 'castle_intrigue'):
         raw_ost_v2['regional_snapshot'].pop(k)
         raw_ost_v2['regional_snapshot']['messages'].pop(k)
     raw_ost_v2['digest'] = _exploration_origin_digest(
@@ -204,7 +219,7 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     loaded_ost_v2 = load(tab, saved_ost)
     assert loaded_ost_v2['regional_arcs']['active_arc'] == 'ostrobard'
 
-    # Dragon Mountain-populated save: v6..v3 eligible, v2 and v1 refused.
+    # Dragon Mountain-populated save: v7..v3 eligible, v2 and v1 refused.
     intent(tab, {'type': 'regional_arc', 'arc': 'hub', 'method': 'return_to_castle', 'params': {}})
     dm_view = intent(tab, {
         'type': 'regional_arc',
@@ -216,11 +231,11 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_dm = save(tab, 'Dragon Mountain v3 populated')
     rec_dm = store.get(saved_dm['id'])
     assert rec_dm.regional_snapshot is not None
-    assert rec_dm.regional_snapshot.historical_digest_shapes() == ('v6', 'v5', 'v4', 'v3')
+    assert rec_dm.regional_snapshot.historical_digest_shapes() == ('v7', 'v6', 'v5', 'v4', 'v3')
     loaded_dm = load(tab, saved_dm)
     assert loaded_dm['regional_arcs']['active_arc'] == 'dragon_mountain'
 
-    # Western Wilds-populated save: v6..v4 eligible, v3/v2/v1 refused.
+    # Western Wilds-populated save: v7..v4 eligible, v3/v2/v1 refused.
     intent(tab, {'type': 'regional_arc', 'arc': 'hub', 'method': 'return_to_castle', 'params': {}})
     ww_view = intent(tab, {
         'type': 'regional_arc',
@@ -232,11 +247,11 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_ww = save(tab, 'Western Wilds v4 populated')
     rec_ww = store.get(saved_ww['id'])
     assert rec_ww.regional_snapshot is not None
-    assert rec_ww.regional_snapshot.historical_digest_shapes() == ('v6', 'v5', 'v4')
+    assert rec_ww.regional_snapshot.historical_digest_shapes() == ('v7', 'v6', 'v5', 'v4')
     loaded_ww = load(tab, saved_ww)
     assert loaded_ww['regional_arcs']['active_arc'] == 'western_wilds'
 
-    # Southern Frontier-populated save: v6/v5 eligible, v4..v1 refused.
+    # Southern Frontier-populated save: v7..v5 eligible, v4..v1 refused.
     intent(tab, {'type': 'regional_arc', 'arc': 'hub', 'method': 'return_to_castle', 'params': {}})
     sf_view = intent(tab, {
         'type': 'regional_arc',
@@ -248,11 +263,11 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_sf = save(tab, 'Southern Frontier v5 populated')
     rec_sf = store.get(saved_sf['id'])
     assert rec_sf.regional_snapshot is not None
-    assert rec_sf.regional_snapshot.historical_digest_shapes() == ('v6', 'v5')
+    assert rec_sf.regional_snapshot.historical_digest_shapes() == ('v7', 'v6', 'v5')
     loaded_sf = load(tab, saved_sf)
     assert loaded_sf['regional_arcs']['active_arc'] == 'southern_frontier'
 
-    # Greywoods & Halfling Shire-populated save: v6 eligible (northeast_wilds empty), v5..v1 refused.
+    # Greywoods & Halfling Shire-populated save: v7..v6 eligible, v5..v1 refused.
     intent(tab, {'type': 'regional_arc', 'arc': 'hub', 'method': 'return_to_castle', 'params': {}})
     gw_view = intent(tab, {
         'type': 'regional_arc',
@@ -264,11 +279,11 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_gw = save(tab, 'Greywoods Shire v6 populated')
     rec_gw = store.get(saved_gw['id'])
     assert rec_gw.regional_snapshot is not None
-    assert rec_gw.regional_snapshot.historical_digest_shapes() == ('v6',)
+    assert rec_gw.regional_snapshot.historical_digest_shapes() == ('v7', 'v6')
     loaded_gw = load(tab, saved_gw)
     assert loaded_gw['regional_arcs']['active_arc'] == 'greywoods_shire'
 
-    # Northeast Wilds & Crimson Hills-populated save: ONLY v7 shape is eligible (v6..v1 all refused).
+    # Northeast Wilds & Crimson Hills-populated save: v7 eligible (castle_intrigue empty), v6..v1 refused.
     intent(tab, {'type': 'regional_arc', 'arc': 'hub', 'method': 'return_to_castle', 'params': {}})
     nw_view = intent(tab, {
         'type': 'regional_arc',
@@ -280,9 +295,25 @@ def test_regional_manual_saves_accept_all_three_checksum_shapes_and_guard_non_em
     saved_nw = save(tab, 'Northeast Wilds v7 populated')
     rec_nw = store.get(saved_nw['id'])
     assert rec_nw.regional_snapshot is not None
-    assert rec_nw.regional_snapshot.historical_digest_shapes() == ()
+    assert rec_nw.regional_snapshot.historical_digest_shapes() == ('v7',)
     loaded_nw = load(tab, saved_nw)
     assert loaded_nw['regional_arcs']['active_arc'] == 'northeast_wilds'
+
+    # Castle Blackmarsh Intrigue & Deeper Undercastle-populated save: ONLY v8 shape is eligible (v7..v1 all refused).
+    intent(tab, {'type': 'regional_arc', 'arc': 'hub', 'method': 'return_to_castle', 'params': {}})
+    ci_view = intent(tab, {
+        'type': 'regional_arc',
+        'arc': 'hub',
+        'method': 'enter_castle_intrigue',
+        'params': {'slice': 'slice1'},
+    })
+    assert ci_view['regional_arcs']['active_arc'] == 'castle_intrigue'
+    saved_ci = save(tab, 'Castle Intrigue v8 populated')
+    rec_ci = store.get(saved_ci['id'])
+    assert rec_ci.regional_snapshot is not None
+    assert rec_ci.regional_snapshot.historical_digest_shapes() == ()
+    loaded_ci = load(tab, saved_ci)
+    assert loaded_ci['regional_arcs']['active_arc'] == 'castle_intrigue'
 
 
 def test_live_checkpoint_stays_build_bound_and_decodes_older_origin_region_shapes(client):

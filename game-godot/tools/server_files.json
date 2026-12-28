@@ -553,6 +553,14 @@
   "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
+ "content/text/blackmarsh_northeast_wilds_slice1.yaml": [
+  "open adventure/loader.py",
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_northeast_wilds_slice2.yaml": [
+  "open adventure/loader.py",
+  "open adventure/text_assets.py"
+ ],
  "content/text/blackmarsh_opening.yaml": [
   "open adventure/loader.py",
   "open adventure/text_assets.py"
@@ -730,6 +738,12 @@
   "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_legacy_slice1.yaml": [
+  "open adventure/loader.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_northeast_wilds_slice1.yaml": [
+  "open adventure/loader.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_northeast_wilds_slice2.yaml": [
   "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_ostrobard_slice1.yaml": [

@@ -660,10 +660,30 @@ BLACKMARSH_GREYWOODS_SHIRE_FACTIONS: dict[str, FactionDefinition] = {
     )
 }
 
+# Castle Blackmarsh Intrigue & Deeper Undercastle faction (L6–10; lazily seeded when entering
+# castle_intrigue so baseline 12-faction SQLite saves remain byte-compatible).
+BLACKMARSH_CASTLE_INTRIGUE_FACTIONS: dict[str, FactionDefinition] = {
+    f.id: f
+    for f in (
+        FactionDefinition(
+            id="faction.bm.honorable_men",
+            name="The Company of Honorable Men",
+            source_anchor="0913 Castle Blackmarsh Establishment 11 (RTF L267–269); SOURCE_REVIEW.md L83",
+            headquarters_hex="0913",
+            leader_name="Varek Vance",
+            initial_reputation=-10,
+            allied_factions=(),
+            opposed_factions=("faction.bm.greywood_court",),
+            distinct_from=("faction.bm.inuacus", "faction.bm.jorvik", "faction.bm.viz_club"),
+        ),
+    )
+}
+
 BLACKMARSH_ALL_FACTIONS: dict[str, FactionDefinition] = {
     **BLACKMARSH_FACTIONS,
     **BLACKMARSH_WESTERN_WILDS_FACTIONS,
     **BLACKMARSH_GREYWOODS_SHIRE_FACTIONS,
+    **BLACKMARSH_CASTLE_INTRIGUE_FACTIONS,
 }
 
 BLACKMARSH_BORDERS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
@@ -1297,12 +1317,61 @@ BLACKMARSH_NORTHEAST_WILDS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     )
 }
 
+BLACKMARSH_CASTLE_INTRIGUE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
+    k.id: k
+    for k in (
+        KnowledgeDeclaration(
+            id="fact.bmci.honorable_men_rackets",
+            source_anchor="0913 Establishment 11 Company of Honorable Men (RTF L267–269)",
+            canonical_truth="true",
+            summary="Descendants of dispossessed Blackmarsh nobles run caravan extortion and harbor smuggling under Varek Vance while courting anti-elven discontent.",
+            related_factions=("faction.bm.honorable_men", "faction.bm.greywood_court"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmci.thoth_vault_translation",
+            source_anchor="0913 Establishment 02 Temple of Thoth (RTF L238–240); legacy/PLAN.md",
+            canonical_truth="true",
+            summary="Temple of Thoth archives map the rubble-blocked descent behind the lower castle workroom and record Bright Empire counter-passphrases for Atacyl's sealed vaults.",
+            related_factions=("faction.bm.greywood_court", "faction.bm.viz_club"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmci.driftwood_royal_seal",
+            source_anchor="Blackmarsh Geography Driftwood Isle (RTF L79–81)",
+            canonical_truth="true",
+            summary="A shipwrecked young Grand Kingdom high noble washed ashore on Driftwood Isle's southeast peninsula clutching an authentic gold royal seal necklace.",
+            related_factions=("faction.bm.grand_kingdom", "faction.bm.greywood_court"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmci.sandstone_smuggler_vault_key",
+            source_anchor="Blackmarsh Geography Sandstone Island (RTF L91–93); Town 11 (L267–269)",
+            canonical_truth="true",
+            summary="Smugglers hiding inside Sandstone Island's Sheltered Bay chasms cached stolen Abrams cargo, physical Viz, and a wax-impressed iron key to Castle Blackmarsh's deepest masonry.",
+            related_factions=("faction.bm.honorable_men", "faction.bm.viz_club"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmci.deep_vault_cleared",
+            source_anchor="0913 Castle Blackmarsh Deeper Undercastle (RTF L228–237); legacy/PLAN.md",
+            canonical_truth="true",
+            summary="All three sealed vaults beyond the castle lower workroom—Construct Gallery, Sunken Blood-Scriptorium, and Viz Crucible—have been cleared and charted, confirming Atacyl died forty years ago.",
+            related_factions=("faction.bm.greywood_court", "faction.bm.rangers", "faction.bm.temple_thor"),
+        ),
+        KnowledgeDeclaration(
+            id="fact.bmci.helmet_unconfirmed_empty_plinth",
+            source_anchor="0913 Castle Blackmarsh (RTF L226); legacy/PLAN.md L103",
+            canonical_truth="true",
+            summary="Atacyl's Viz Crucible holds only an empty velvet plinth beneath a shattered glass bell and failed notes, leaving the old tale of a mind-control helmet permanently unproved.",
+            related_factions=("faction.bm.greywood_court", "faction.bm.viz_club"),
+        ),
+    )
+}
+
 BLACKMARSH_ALL_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
     **BLACKMARSH_CORE_KNOWLEDGE,
     **BLACKMARSH_WESTERN_WILDS_KNOWLEDGE,
     **BLACKMARSH_SOUTHERN_FRONTIER_KNOWLEDGE,
     **BLACKMARSH_GREYWOODS_SHIRE_KNOWLEDGE,
     **BLACKMARSH_NORTHEAST_WILDS_KNOWLEDGE,
+    **BLACKMARSH_CASTLE_INTRIGUE_KNOWLEDGE,
 }
 
 VASAN_WITNESS_REPORTS: dict[str, WitnessReportSpec] = {

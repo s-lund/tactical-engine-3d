@@ -38,7 +38,7 @@ PosInt = Annotated[int, Field(strict=True, gt=0)]
 StrictStr = Annotated[str, Field(strict=True)]
 StrictBool = Annotated[bool, Field(strict=True)]
 
-ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire", "northeast_wilds"]
+ArcTarget = Literal["hub", "borders", "legacy", "raven", "vasan", "smoking_bay", "ostrobard", "dragon_mountain", "western_wilds", "southern_frontier", "greywoods_shire", "northeast_wilds", "castle_intrigue"]
 ArcCombatMode = Literal["combat", "holmgang"]
 ArcEntryTransition = Literal[
     "fresh",
@@ -475,6 +475,15 @@ class ArcNortheastWildsPrepConfig(_StrictContractModel):
     cold_iron_pitch_active: StrictBool = False
 
 
+class ArcCastleIntriguePrepConfig(_StrictContractModel):
+    """Typed Castle Blackmarsh Intrigue & Deeper Undercastle (L6–10) tactical preparation configuration."""
+
+    antitoxin_active: StrictBool = False
+    sun_lens_active: StrictBool = False
+    vault_anchor_active: StrictBool = False
+    alchemist_tinder_active: StrictBool = False
+
+
 class ArcCombatSetup(_StrictContractModel):
     """Declarative staged tactical arena specification produced by an arc adapter."""
 
@@ -498,6 +507,7 @@ class ArcCombatSetup(_StrictContractModel):
     southern_frontier_prep: ArcSouthernFrontierPrepConfig | None = None
     greywoods_shire_prep: ArcGreywoodsShirePrepConfig | None = None
     northeast_wilds_prep: ArcNortheastWildsPrepConfig | None = None
+    castle_intrigue_prep: ArcCastleIntriguePrepConfig | None = None
     ragnar_sober: StrictBool | None = None
     extra_logs: list[tuple[StrictStr, StrictStr, StrictStr]] = Field(default_factory=list)
 
