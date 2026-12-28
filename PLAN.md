@@ -122,11 +122,12 @@
   Actions), Wyvern, Chimera, Manticore, Flyby Gargoyle, Dryad, Archmage (`Wizard of the
   Isle`), and Bound Shield Guardian (`Cee-Three`), `3,200`-trial X2 balance proof,
   Schema-13 persistence (`10/10` immutable baseline SQLite fixtures preserved), `6/6`
-  bespoke scenes/map, `9/9` bespoke 3:4 HUD portraits, and `4/9` bespoke 4-pose 8-dir
-  sprite suites (`red_dragon`, `gargoyle`, `wizard_of_the_isle`, `cee_three`; `chimera`
-  subsequently upgraded off its temporary `griffon` stand-in on 27 December 2026 by the
-  Southern Frontier arc; remaining 4 sprite suites `wyvern`, `manticore`, `naomi`, `dryad`
-  queued post-quota on temporary zero-duplication synced bindings). Verified locally via
+  bespoke scenes/map, `9/9` bespoke 3:4 HUD portraits, and `9/9` bespoke 4-pose 8-direction
+  sprite suites. The original four were `red_dragon`, `gargoyle`, `wizard_of_the_isle` and
+  `cee_three`. Southern Frontier added `chimera` on 27 December. The
+  [final four](prompts/2026-12-28-dragon-mountain-sprites.md) replaced all remaining
+  temporary bindings on 28 December for `wyvern`, `manticore`, `naomi` and `dryad`
+  (16 sheets, 128 frames). The original arc was verified locally via
   `scripts/verify.py --without-backend` (`17/17` freezes, `2064/2064` image decodes,
   `167` demos / `60` named cases), `110/110` backend pytest tests, and isolated live
   Playwright visual playtesting (`scripts/qa_dragon_mountain_live.py`, `:3095`/`:8095`,

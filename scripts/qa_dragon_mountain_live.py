@@ -3,9 +3,8 @@
 Starts disposable QA services via scripts/qa.py (ports 3095/8095; never :3000/:8000,
 never live saves), seeds an L10 four-hero Blackmarsh campaign into the disposable
 ENGINE_DATA_DIR, then verifies:
-  1. All 9 new Dragon Mountain `?check=<kind>` 3D sprite/portrait demos (with rotated yaw +
-     attack pose checks on the 4 bespoke 4-pose suites: red_dragon, gargoyle,
-     wizard_of_the_isle, cee_three).
+  1. All 9 Dragon Mountain `?check=<kind>` sprite demos at four camera
+     angles and in each combat pose.
   2. Full normal-UI Slice 1 & Slice 2 campaign journey:
      - Castle Blackmarsh hub hook -> 1506 Ethanfeld Trailhead (outfitter, Fire-Resistance prep, briefing)
      - 1902 Scytheback's Ruined Settlement (survey, silver adits)
@@ -35,8 +34,10 @@ import qa  # noqa: E402
 
 OUT = ROOT / "tmp" / "visual-checks" / "dragon_mountain"
 
-BESPOKE_FOUR_POSE_KINDS = ("red_dragon", "gargoyle", "wizard_of_the_isle", "cee_three")
-STANDIN_SPRITE_KINDS = ("wyvern", "chimera", "manticore", "naomi", "dryad")
+BESPOKE_FOUR_POSE_KINDS = (
+    "red_dragon", "gargoyle", "wizard_of_the_isle", "cee_three",
+    "wyvern", "chimera", "manticore", "naomi", "dryad",
+)
 
 
 def seed_campaign(seed_dir: Path) -> None:
@@ -155,29 +156,31 @@ def withdraw(page) -> None:
 
 
 def run_demo_checks(page, front: str, report: dict) -> None:
-    """Verify live 3D sprite & portrait rendering for all 9 new Dragon Mountain kinds."""
+    """Wait for the requested sheet to load and every visible sprite to mount."""
+    def show_pose(kind: str, pose: str) -> None:
+        suffix = "" if pose == "idle" else f"&pose={pose}"
+        page.goto(f"{front}/?check={kind}&visualQA=1{suffix}", wait_until="load", timeout=180000)
+        page.get_by_role("button", name="Continue", exact=True).click()
+        page.locator('canvas[data-scene-ready="true"]').wait_for(timeout=60000)
+        stem = kind if pose == "idle" else f"{kind}_{pose}"
+        sheet = f"/sprites/enemies/{kind}/{stem}_spritesheet_2048x256.png"
+        if not page.evaluate(
+            "path => performance.getEntriesByType('resource').some(r => r.name.includes(path))",
+            sheet,
+        ):
+            raise AssertionError(f"Missing sprite sheet in {kind} demo: {sheet}")
+
     for kind in BESPOKE_FOUR_POSE_KINDS:
-        page.goto(f"{front}/?check={kind}", wait_until="load", timeout=180000)
-        page.wait_for_timeout(1500)
-        dismiss_continue(page)
-        page.wait_for_timeout(3500)
+        show_pose(kind, "idle")
         shot(page, f"demo_{kind}_idle_yaw0", report)
-        page.keyboard.press("e")
-        page.wait_for_timeout(900)
-        shot(page, f"demo_{kind}_idle_yaw90", report)
+        for yaw, step in ((90, 3), (180, 2), (270, 1)):
+            page.keyboard.press("e")
+            page.locator(f'canvas[data-yaw="{step}"][data-scene-ready="true"]').wait_for()
+            shot(page, f"demo_{kind}_idle_yaw{yaw}", report)
 
-        page.goto(f"{front}/?check={kind}&pose=attack", wait_until="load", timeout=180000)
-        page.wait_for_timeout(1500)
-        dismiss_continue(page)
-        page.wait_for_timeout(3000)
-        shot(page, f"demo_{kind}_pose_attack", report)
-
-    for kind in STANDIN_SPRITE_KINDS:
-        page.goto(f"{front}/?check={kind}", wait_until="load", timeout=180000)
-        page.wait_for_timeout(1500)
-        dismiss_continue(page)
-        page.wait_for_timeout(3000)
-        shot(page, f"demo_{kind}_standin", report)
+        for pose in ("attack", "defend", "hit"):
+            show_pose(kind, pose)
+            shot(page, f"demo_{kind}_pose_{pose}", report)
 
 
 def run_dragon_mountain_journey(page, front: str, report: dict, *, skip_demos: bool = False) -> None:

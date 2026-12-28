@@ -10995,12 +10995,6 @@
         "id": "woodland_druid",
         "pose": "attack",
         "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "dryad",
-        "pose": "attack",
-        "query": "v=1"
       }
     ]
   },
@@ -11030,12 +11024,6 @@
       {
         "group": "POSES",
         "id": "woodland_druid",
-        "pose": "defend",
-        "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "dryad",
         "pose": "defend",
         "query": "v=1"
       }
@@ -11100,12 +11088,6 @@
         "id": "woodland_druid",
         "pose": "hit",
         "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "dryad",
-        "pose": "hit",
-        "query": "v=1"
       }
     ]
   },
@@ -11141,11 +11123,6 @@
       {
         "group": "IDLE",
         "id": "woodland_druid",
-        "query": "v=1"
-      },
-      {
-        "group": "IDLE",
-        "id": "dryad",
         "query": "v=1"
       }
     ]
@@ -13301,6 +13278,128 @@
       }
     ]
   },
+  "sprites/enemies/dryad/dryad_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "dryad",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "dryad",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/dryad/dryad_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "dryad",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "dryad",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/dryad/dryad_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "dryad",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "dryad",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/dryad/dryad_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "dryad",
+    "category": "enemies",
+    "note": "Blackmarsh Dragon Mountain (1307) Grove Dryad combatant (CR 1). Monsters -> Dryad, SRD 5.2 (p. 279, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/dryad/dryad_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/dryad/dryad_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/dryad/dryad_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/dryad/dryad_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "dryad",
+        "query": "v=2"
+      }
+    ]
+  },
   "sprites/enemies/earth_elemental/earth_elemental_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -14928,12 +15027,6 @@
         "id": "griffon",
         "pose": "attack",
         "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "manticore",
-        "pose": "attack",
-        "query": "v=1"
       }
     ]
   },
@@ -14963,12 +15056,6 @@
         "id": "griffon",
         "pose": "defend",
         "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "manticore",
-        "pose": "defend",
-        "query": "v=1"
       }
     ]
   },
@@ -14996,12 +15083,6 @@
       {
         "group": "POSES",
         "id": "griffon",
-        "pose": "hit",
-        "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "manticore",
         "pose": "hit",
         "query": "v=1"
       }
@@ -15038,11 +15119,6 @@
       {
         "group": "IDLE",
         "id": "griffon",
-        "query": "v=1"
-      },
-      {
-        "group": "IDLE",
-        "id": "manticore",
         "query": "v=1"
       }
     ]
@@ -16102,6 +16178,250 @@
       }
     ]
   },
+  "sprites/enemies/manticore/manticore_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "manticore",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "manticore",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/manticore/manticore_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "manticore",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "manticore",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/manticore/manticore_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "manticore",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "manticore",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/manticore/manticore_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "manticore",
+    "category": "enemies",
+    "note": "Blackmarsh Dragon Mountain (1902/1309) Ridge Manticore combatant (CR 3, 2x2). Monsters -> Manticore, SRD 5.2 (p. 303, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/manticore/manticore_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/manticore/manticore_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/manticore/manticore_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/manticore/manticore_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "manticore",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/naomi/naomi_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "naomi",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "naomi",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/naomi/naomi_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "naomi",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "naomi",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/naomi/naomi_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "naomi",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "naomi",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/naomi/naomi_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "naomi",
+    "category": "enemies",
+    "note": "Blackmarsh Dragon Mountain (1307) Sorceress Naomi combatant (CR 8 X1 Mu9 bridged on SRD 5.2 Mage/Archmage, pp. 302-303, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/naomi/naomi_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/naomi/naomi_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/naomi/naomi_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/naomi/naomi_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "naomi",
+        "query": "v=2"
+      }
+    ]
+  },
   "sprites/enemies/nixie/nixie_attack_spritesheet_2048x256.png": {
     "type": "image",
     "status": "indexed",
@@ -16855,12 +17175,6 @@
         "id": "sapphire_enchantress",
         "pose": "attack",
         "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "naomi",
-        "pose": "attack",
-        "query": "v=1"
       }
     ]
   },
@@ -16890,12 +17204,6 @@
         "id": "sapphire_enchantress",
         "pose": "defend",
         "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "naomi",
-        "pose": "defend",
-        "query": "v=1"
       }
     ]
   },
@@ -16923,12 +17231,6 @@
       {
         "group": "POSES",
         "id": "sapphire_enchantress",
-        "pose": "hit",
-        "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "naomi",
         "pose": "hit",
         "query": "v=1"
       }
@@ -16965,11 +17267,6 @@
       {
         "group": "IDLE",
         "id": "sapphire_enchantress",
-        "query": "v=1"
-      },
-      {
-        "group": "IDLE",
-        "id": "naomi",
         "query": "v=1"
       }
     ]
@@ -18641,6 +18938,128 @@
       }
     ]
   },
+  "sprites/enemies/wyvern/wyvern_attack_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "wyvern",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "wyvern",
+        "pose": "attack",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/wyvern/wyvern_defend_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "wyvern",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "wyvern",
+        "pose": "defend",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/wyvern/wyvern_hit_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "wyvern",
+    "category": "enemies",
+    "frontend_bindings": [
+      {
+        "group": "POSES",
+        "id": "wyvern",
+        "pose": "hit",
+        "query": "v=2"
+      }
+    ]
+  },
+  "sprites/enemies/wyvern/wyvern_spritesheet_2048x256.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 8,
+    "frame_size": [
+      256,
+      256
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "kind": "wyvern",
+    "category": "enemies",
+    "note": "Blackmarsh Dragon Mountain (1902/1309) Dragonbone Wyvern combatant (CR 6, 2x2). Monsters -> Wyvern, SRD 5.2 (p. 340, rules/SRD_CC_v5.2.pdf; NOTICE).",
+    "poses": {
+      "idle": "sprites/enemies/wyvern/wyvern_spritesheet_2048x256.png",
+      "attack": "sprites/enemies/wyvern/wyvern_attack_spritesheet_2048x256.png",
+      "defend": "sprites/enemies/wyvern/wyvern_defend_spritesheet_2048x256.png",
+      "hit": "sprites/enemies/wyvern/wyvern_hit_spritesheet_2048x256.png"
+    },
+    "frontend_bindings": [
+      {
+        "group": "IDLE",
+        "id": "wyvern",
+        "query": "v=2"
+      }
+    ]
+  },
   "sprites/environments/chapel/chapel.png": {
     "type": "image",
     "status": "indexed",
@@ -20303,7 +20722,7 @@
     "category": "portraits",
     "role": "portrait",
     "aspect": "3:4",
-    "note": "Blackmarsh Dragon Mountain (1307) Grove Dryad combatant (CR 1). Monsters -> Dryad, SRD 5.2 (p. 279, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait; temporary woodland_druid sprite binding pending quota reset.",
+    "note": "Blackmarsh Dragon Mountain (1307) Grove Dryad combatant (CR 1). Monsters -> Dryad, SRD 5.2 (p. 279, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait paired with the dryad sprite suite.",
     "frontend_bindings": [
       {
         "group": "PORTRAITS",
@@ -21313,7 +21732,7 @@
     "category": "portraits",
     "role": "portrait",
     "aspect": "3:4",
-    "note": "Blackmarsh Dragon Mountain (1902/1309) Ridge Manticore combatant (CR 3, 2x2). Monsters -> Manticore, SRD 5.2 (p. 303, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait; temporary griffon sprite binding pending quota reset.",
+    "note": "Blackmarsh Dragon Mountain (1902/1309) Ridge Manticore combatant (CR 3, 2x2). Monsters -> Manticore, SRD 5.2 (p. 303, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait paired with the manticore sprite suite.",
     "frontend_bindings": [
       {
         "group": "PORTRAITS",
@@ -21373,7 +21792,7 @@
     "category": "portraits",
     "role": "portrait",
     "aspect": "3:4",
-    "note": "Blackmarsh Dragon Mountain (1307) Sorceress Naomi combatant (CR 8 X1 Mu9 bridged on SRD 5.2 Mage/Archmage, pp. 302-303, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait; temporary sapphire_enchantress sprite binding pending quota reset.",
+    "note": "Blackmarsh Dragon Mountain (1307) Sorceress Naomi combatant (CR 8 X1 Mu9 bridged on SRD 5.2 Mage/Archmage, pp. 302-303, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait paired with the naomi sprite suite.",
     "frontend_bindings": [
       {
         "group": "PORTRAITS",
@@ -22471,7 +22890,7 @@
     "category": "portraits",
     "role": "portrait",
     "aspect": "3:4",
-    "note": "Blackmarsh Dragon Mountain (1902/1309) Dragonbone Wyvern combatant (CR 6, 2x2). Monsters -> Wyvern, SRD 5.2 (p. 340, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait; temporary draconic_spirit sprite binding pending quota reset.",
+    "note": "Blackmarsh Dragon Mountain (1902/1309) Dragonbone Wyvern combatant (CR 6, 2x2). Monsters -> Wyvern, SRD 5.2 (p. 340, rules/SRD_CC_v5.2.pdf; NOTICE). Bespoke 3:4 portrait paired with the wyvern sprite suite.",
     "frontend_bindings": [
       {
         "group": "PORTRAITS",
@@ -22692,12 +23111,6 @@
         "id": "draconic_spirit",
         "pose": "attack",
         "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "wyvern",
-        "pose": "attack",
-        "query": "v=1"
       }
     ]
   },
@@ -22730,12 +23143,6 @@
         "id": "draconic_spirit",
         "pose": "defend",
         "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "wyvern",
-        "pose": "defend",
-        "query": "v=1"
       }
     ]
   },
@@ -22766,12 +23173,6 @@
       {
         "group": "POSES",
         "id": "draconic_spirit",
-        "pose": "hit",
-        "query": "v=1"
-      },
-      {
-        "group": "POSES",
-        "id": "wyvern",
         "pose": "hit",
         "query": "v=1"
       }
@@ -22810,11 +23211,6 @@
       {
         "group": "IDLE",
         "id": "draconic_spirit",
-        "query": "v=1"
-      },
-      {
-        "group": "IDLE",
-        "id": "wyvern",
         "query": "v=1"
       }
     ]

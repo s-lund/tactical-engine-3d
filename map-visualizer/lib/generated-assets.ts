@@ -25,7 +25,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "dead_scrub": "/assets/sprites/terrain/bushes/dead_scrub/dead_scrub_spritesheet_2048x256.png?v=2",
   "draconic_spirit": "/assets/sprites/summons/draconic_spirit/draconic_spirit_spritesheet_2048x256.png?v=1",
   "dragon_turtle": "/assets/sprites/enemies/dragon_turtle/dragon_turtle_spritesheet_2048x256.png?v=1",
-  "dryad": "/assets/sprites/characters/player/woodland_druid/woodland_druid_spritesheet_2048x256.png?v=1",
+  "dryad": "/assets/sprites/enemies/dryad/dryad_spritesheet_2048x256.png?v=2",
   "dwarf_paladin": "/assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_spritesheet_2048x256.png?v=1",
   "earth_elemental": "/assets/sprites/enemies/earth_elemental/earth_elemental_spritesheet_2048x256.png?v=1",
   "elf_mage": "/assets/sprites/characters/player/elf_mage/elf_mage_spritesheet_2048x256.png?v=1",
@@ -59,11 +59,11 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "kobold_warrior": "/assets/sprites/enemies/kobold_warrior/kobold_warrior_spritesheet_2048x256.png?v=1",
   "lake_king": "/assets/sprites/enemies/lake_king/lake_king_spritesheet_2048x256.png?v=1",
   "mage": "/assets/sprites/characters/player/mage/mage_spritesheet_2048x256.png",
-  "manticore": "/assets/sprites/enemies/griffon/griffon_spritesheet_2048x256.png?v=1",
+  "manticore": "/assets/sprites/enemies/manticore/manticore_spritesheet_2048x256.png?v=2",
   "miller_corpse": "/assets/sprites/characters/npc/miller_corpse/miller_corpse_spritesheet_2048x256.png?v=1",
   "monk": "/assets/sprites/characters/player/monk/monk_spritesheet_2048x256.png?v=2",
   "mossy_cobble": "/assets/sprites/terrain/stones/mossy_cobble/mossy_cobble_spritesheet_2048x256.png?v=2",
-  "naomi": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_spritesheet_2048x256.png?v=1",
+  "naomi": "/assets/sprites/enemies/naomi/naomi_spritesheet_2048x256.png?v=2",
   "nixie": "/assets/sprites/enemies/nixie/nixie_spritesheet_2048x256.png?v=1",
   "npc_hessian": "/assets/sprites/characters/npc/hessian/npc_hessian_spritesheet_2048x256.png?v=1",
   "npc_ned": "/assets/sprites/characters/npc/ned/npc_ned_spritesheet_2048x256.png?v=2",
@@ -106,7 +106,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "woodland_druid": "/assets/sprites/characters/player/woodland_druid/woodland_druid_spritesheet_2048x256.png?v=1",
   "wraith": "/assets/sprites/enemies/wraith/wraith_spritesheet_2048x256.png",
   "wren": "/assets/sprites/characters/npc/wren/wren_spritesheet_2048x256.png?v=1",
-  "wyvern": "/assets/sprites/summons/draconic_spirit/draconic_spirit_spritesheet_2048x256.png?v=1",
+  "wyvern": "/assets/sprites/enemies/wyvern/wyvern_spritesheet_2048x256.png?v=2",
   "zombie": "/assets/sprites/enemies/undead/zombie/zombie_spritesheet_2048x256.png?v=p-20260908"
 };
 
@@ -225,9 +225,9 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "hit": "/assets/sprites/enemies/dragon_turtle/dragon_turtle_hit_spritesheet_2048x256.png?v=1"
   },
   "dryad": {
-    "attack": "/assets/sprites/characters/player/woodland_druid/woodland_druid_attack_spritesheet_2048x256.png?v=1",
-    "defend": "/assets/sprites/characters/player/woodland_druid/woodland_druid_defend_spritesheet_2048x256.png?v=1",
-    "hit": "/assets/sprites/characters/player/woodland_druid/woodland_druid_hit_spritesheet_2048x256.png?v=1"
+    "attack": "/assets/sprites/enemies/dryad/dryad_attack_spritesheet_2048x256.png?v=2",
+    "defend": "/assets/sprites/enemies/dryad/dryad_defend_spritesheet_2048x256.png?v=2",
+    "hit": "/assets/sprites/enemies/dryad/dryad_hit_spritesheet_2048x256.png?v=2"
   },
   "dwarf_paladin": {
     "attack": "/assets/sprites/characters/player/dwarf_paladin/dwarf_paladin_attack_spritesheet_2048x256.png?v=1",
@@ -388,9 +388,9 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "hit": "/assets/sprites/characters/player/mage/mage_hit_spritesheet_2048x256.png?v=1"
   },
   "manticore": {
-    "attack": "/assets/sprites/enemies/griffon/griffon_attack_spritesheet_2048x256.png?v=1",
-    "defend": "/assets/sprites/enemies/griffon/griffon_defend_spritesheet_2048x256.png?v=1",
-    "hit": "/assets/sprites/enemies/griffon/griffon_hit_spritesheet_2048x256.png?v=1"
+    "attack": "/assets/sprites/enemies/manticore/manticore_attack_spritesheet_2048x256.png?v=2",
+    "defend": "/assets/sprites/enemies/manticore/manticore_defend_spritesheet_2048x256.png?v=2",
+    "hit": "/assets/sprites/enemies/manticore/manticore_hit_spritesheet_2048x256.png?v=2"
   },
   "monk": {
     "attack": "/assets/sprites/characters/player/monk/monk_attack_spritesheet_2048x256.png?v=2",
@@ -398,9 +398,9 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "hit": "/assets/sprites/characters/player/monk/monk_hit_spritesheet_2048x256.png?v=2"
   },
   "naomi": {
-    "attack": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_attack_spritesheet_2048x256.png?v=1",
-    "defend": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_defend_spritesheet_2048x256.png?v=1",
-    "hit": "/assets/sprites/enemies/sapphire_enchantress/sapphire_enchantress_hit_spritesheet_2048x256.png?v=1"
+    "attack": "/assets/sprites/enemies/naomi/naomi_attack_spritesheet_2048x256.png?v=2",
+    "defend": "/assets/sprites/enemies/naomi/naomi_defend_spritesheet_2048x256.png?v=2",
+    "hit": "/assets/sprites/enemies/naomi/naomi_hit_spritesheet_2048x256.png?v=2"
   },
   "nixie": {
     "attack": "/assets/sprites/enemies/nixie/nixie_attack_spritesheet_2048x256.png?v=1",
@@ -569,9 +569,9 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "hit": "/assets/sprites/enemies/wraith/wraith_hit_spritesheet_2048x256.png"
   },
   "wyvern": {
-    "attack": "/assets/sprites/summons/draconic_spirit/draconic_spirit_attack_spritesheet_2048x256.png?v=1",
-    "defend": "/assets/sprites/summons/draconic_spirit/draconic_spirit_defend_spritesheet_2048x256.png?v=1",
-    "hit": "/assets/sprites/summons/draconic_spirit/draconic_spirit_hit_spritesheet_2048x256.png?v=1"
+    "attack": "/assets/sprites/enemies/wyvern/wyvern_attack_spritesheet_2048x256.png?v=2",
+    "defend": "/assets/sprites/enemies/wyvern/wyvern_defend_spritesheet_2048x256.png?v=2",
+    "hit": "/assets/sprites/enemies/wyvern/wyvern_hit_spritesheet_2048x256.png?v=2"
   },
   "zombie": {
     "attack": "/assets/sprites/enemies/undead/zombie/zombie_attack_spritesheet_2048x256.png?v=p-20260908",

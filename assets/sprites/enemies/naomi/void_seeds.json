@@ -1,0 +1,15 @@
+{
+  "naomi_3_NW.png": [[0.3099, 0.50977]],
+  "naomi_6_E.png": [[0.55469, 0.39844]],
+  "naomi_7_SE.png": [[0.59375, 0.40234]],
+  "naomi_attack_3_NW.png": [[0.25521, 0.49805]],
+  "naomi_attack_6_E.png": [[0.58333, 0.38086]],
+  "naomi_attack_7_SE.png": [[0.63802, 0.41797]],
+  "naomi_defend_3_NW.png": [[0.44866, 0.26523]],
+  "naomi_defend_5_NE.png": [[0.60606, 0.46479]],
+  "naomi_hit_0_S.png": [[0.74219, 0.41797]],
+  "naomi_hit_3_NW.png": [[0.3125, 0.45313]],
+  "naomi_hit_4_N.png": [[0.3151, 0.39063]],
+  "naomi_hit_6_E.png": [[0.59896, 0.32031]],
+  "naomi_hit_7_SE.png": [[0.66927, 0.35352]]
+}

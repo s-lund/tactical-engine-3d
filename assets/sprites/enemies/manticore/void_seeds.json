@@ -1,0 +1,22 @@
+{
+  "manticore_0_S.png": [[0.3544, 0.39503], [0.66366, 0.39503]],
+  "manticore_1_SW.png": [[0.60135, 0.29797], [0.56982, 0.32957]],
+  "manticore_7_SE.png": [[0.36937, 0.27252], [0.40315, 0.31532]],
+  "manticore_attack_0_S.png": [[0.3386, 0.37923]],
+  "manticore_attack_1_SW.png": [[0.27383, 0.42276]],
+  "manticore_attack_3_NW.png": [[0.79879, 0.3004]],
+  "manticore_attack_7_SE.png": [[0.65932, 0.41683]],
+  "manticore_defend_0_S.png": [[0.61625, 0.31603], [0.51467, 0.82167]],
+  "manticore_defend_1_SW.png": [[0.60811, 0.71783]],
+  "manticore_defend_3_NW.png": [[0.5991, 0.28442]],
+  "manticore_defend_4_N.png": [[0.4447, 0.30405], [0.56659, 0.30631]],
+  "manticore_defend_5_NE.png": [[0.36712, 0.23198]],
+  "manticore_defend_7_SE.png": [[0.60811, 0.80631]],
+  "manticore_hit_0_S.png": [[0.307, 0.3544], [0.69074, 0.3702], [0.7833, 0.36569], [0.76975, 0.6456]],
+  "manticore_hit_1_SW.png": [[0.65399, 0.39619], [0.77757, 0.48952]],
+  "manticore_hit_2_W.png": [[0.6129, 0.39785], [0.77849, 0.54624]],
+  "manticore_hit_3_NW.png": [[0.65315, 0.34537], [0.7455, 0.60948]],
+  "manticore_hit_5_NE.png": [[0.33333, 0.36036]],
+  "manticore_hit_6_E.png": [[0.386, 0.35811], [0.19413, 0.47973]],
+  "manticore_hit_7_SE.png": [[0.26126, 0.41667]]
+}
