@@ -214,6 +214,17 @@
     cross-arc intel, noncombat stealth/truce/parley/escort routes, Dragonbone & Mountain Chronicle
     ending, leaving for the castle and coming back, and saving in the middle of it and of a fight,
     with mouse and with keyboard alone; compared with the browser's own components.
+  - [x] Step 7, part I: the region Western Wilds (Western Wilds & Oldan Hold, L6–11) with both
+    parts, all 9 locations, 7 newly registered and imported bespoke 4-pose 8-direction combatant
+    sprite suites (`black_dragon` 2×2 Young / 3×3 Adult with `light` cutout mode, `earth_elemental`,
+    `giant_boar`, `hobgoblin_warlord`, `kobold_warrior`, `lake_king`, `nixie`), 10 scenes/map and
+    8 portraits, shared Viz market & Bolzak craft, all 5 tactical buff pills, Daur Anthar indoor
+    forge-hall lighting, noncombat XP-parity routes across all 9 sites, all 6 server-launchable
+    winnable encounters won live plus both lethal Black Dragon Mother / Pair fights (two nixie
+    combats blocked by server `nixie_sister` ID mismatch; sprites verified via live Vulkan demos),
+    leaving for the castle and coming back, named manual save/resume across restart, and mid-fight
+    live combat autosave break/resume, with mouse and with keyboard alone; compared with the
+    browser's own components (`38` players + `15` recorded live runs, `0` differences).
   - [x] Step 8: hero equipment in 3D (`498d61e` — all 277 legal hand combinations across 18 holds,
     4 armors, 12 unarmored class outfits × 3 bodies, live set switching, lit torches, dropped weapon
     ground props, Wild Shape & portrait-species fallback; `equipment.tscn` + live Vulkan `live_gear.tscn`).

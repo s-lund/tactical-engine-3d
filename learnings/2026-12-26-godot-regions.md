@@ -1,6 +1,6 @@
 # Godot client: findings from the regions of the Blackmarsh campaign (from 26 December 2026)
 
-Step 7, parts B to H of [prompts/1-game-to-godot.md](../prompts/1-game-to-godot.md). State and tests:
+Step 7, parts B to I of [prompts/1-game-to-godot.md](../prompts/1-game-to-godot.md). State and tests:
 [game-godot/PROGRESS.md](../game-godot/PROGRESS.md). The districts are in
 [2026-12-26-godot-campaign.md](2026-12-26-godot-campaign.md).
 
@@ -204,6 +204,35 @@ and omits `Encounters` until populated.
   workspace maps `"tribute_truce"` and `"young_slain"` (falling back to raw lowercase text); Godot formats them
   cleanly via `STATUSES` and `HeroDraft.words`.
 
+### Found in Western Wilds (28 December 2026, on commit `e8ef187`)
+
+- **CRITICAL — `encounter.bmww.0415_nixie_sisters` and `encounter.bmww.0515_lake_king_court` fail to launch combat (`engine-backend/campaign_arcs_western_wilds.py:166–181`, `srd/creatures_western_wilds.py:766`):**
+  `ENCOUNTER_SPECS` passes `"western_wilds:nixie_sister"` for both encounters, while `NIXIE_SISTER` has
+  `id="nixie"` and `WESTERN_WILDS_SPRITE_KINDS` keys `"nixie"`. Calling `start_tactical_combat` for either
+  encounter fails in `resolve_western_wilds_creature("nixie_sister")` with HTTP 400
+  `unknown_western_wilds_creature:nixie_sister`.
+- **King Graptar's missed `+1 Warhammer` attack still deals Poison rider damage (observed live in `0211_graptar_guard`):**
+  `King Graptar the Stupendous attacks Bram with +1 Warhammer — miss (2d20 7/5 keep 7 + 7 = 14 vs AC 17 · Advantage)`
+  still logs and applies `+1 Warhammer: 1 extra Poison damage.`, reducing Bram's HP from 80 to 66 after one
+  13-damage hit and one miss.
+- **Western Wilds monsters inherit Fighter's `Savage Attacker` feat and `second_wind` (`engine-backend/campaign_arcs_western_wilds.py:372`):**
+  `spawn_western_wilds_unit` falls back to `base_kind = "fighter"` in `apply_sheet(...)` for creatures absent
+  from `SHEETS`, leaking `origin_feat='savage_attacker'` and `granted_abilities=['second_wind']` onto Western
+  Wilds monsters (observed live in `0318_giant_boars` combat logs: `Giant Boar Savage Attacker weapon dice
+  6+2+2+5 vs 5+6+3+3; keeps second.` — same class of bug as Smoking Bay and Dragon Mountain).
+- **Downed heroes stay unconscious after combat victory (`engine-backend/campaign_arcs_western_wilds.py:1857`):**
+  `settle_combat` passes `recover_all_downed_to_1hp=True` on defeat/retreat/concede, but omits it on victory,
+  leaving any hero who ended a won battle at 0 HP unconscious on the map (observed live after winning
+  `0105_daur_anthar_guardian`: `down after the fight: Bram, Tamsin, Corin`).
+- **Rumor 1 & Rumor 11 spoilers and unheard knowledge exposure (`engine-backend/adventure/western_wilds_operations.py:160–193`, `campaign_arcs_western_wilds.py:1058`):**
+  `WESTERN_WILDS_KNOWLEDGE["rumor.bm.01"]` and `["rumor.bm.11"]` summaries begin with `"False rumor claiming..."`
+  while still `rumor_heard`, and `build_western_wilds_view_dict` sends full summaries for all `unheard`
+  `fact.bmww.*` entries.
+- **Static portraits after combat victories (`engine-backend/campaign_arcs_western_wilds.py:1079–1089`):**
+  `portrait_keys` is static by `location_id`, keeping defeated bosses (`White Mountain Tusker`, `King Graptar`,
+  `High Chief Cruk`, `Daur Anthar Guardian`, `Gorge Bridge Guardian`, `Black Dragon Mother`) visible on scenes
+  after clearing sites in battle.
+
 ### Borders, in the browser version only
 
 Under Sigrun's march it lists the forces of all regions as brigands, ten clocks
@@ -259,6 +288,15 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   footprints. `Signs.LIKE` maps `dragon_fire_res = "protection_from_energy"` and `dragon_anchor_bolts = "magic_weapon"`,
   and both `party.gd` and `vitals.gd` now check `Signs.LIKE` so portrait badges and dock/hover effect rows show
   crisp icons instead of raw `"Dr"` letters. Ten bare Dragon Mountain error codes are mapped in `Link.CODES`.
+- **Western Wilds cutout fix, Daur Anthar indoor lighting, `Signs.LIKE`, and `Link.CODES` (`western_wilds.gd`, `kinds.py`, `signs.gd`, `link.gd`):**
+  `black_dragon` auto-selected `dark` cutout mode (`WAYS["dark"] = (4, 7, 0)`), trapping solid black pockets
+  inside its tattered wings and around its green acid breath; setting `CUT["black_dragon"] = "light"` in
+  `tools/kinds.py` produces clean alpha cutouts across all 32 frames while `figure.gd` scales `black_dragon`
+  dynamically across `2×2` Young (`1.0×`) and `3×3` Adult (`1.5×`) footprints. Daur Anthar
+  (`loc.bmww.daur_anthar_0105`, vaulted Dwarven forge-hall) uses stone indoor flooring and room lighting via
+  `indoors()`, while all other Western Wilds combat sites remain outdoor dusk. `Signs.LIKE` adds fallback
+  mappings for `ww_acid_res`, `ww_viz_alloy_edge`, and `frightful_presence = "fear"`, and 16 bare Western Wilds
+  server error codes are mapped to plain sentences in `Link.CODES`.
 
 ## The scripted player
 
@@ -304,6 +342,13 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   silver tribute truce alongside the full Part 1 / Part 2 / continuous noncombat (`quick`) routes; and
   `_special_way("NEXT")` no longer increments `at` before returning `false` when Part 2 is already unlocked
   (which previously caused the main loop to skip the goal right after `NEXT`).
+- **Western Wilds directed lake return, Viz/gold sequencing, and bounded `same_campaign.mjs` concurrency (`regionplay.gd`, `same_campaign.mjs`):**
+  `WAYS_OF.western_wilds` encodes the one-way `lake_king_court_0515 -> oldan_hold_0217` leg as a directed edge;
+  Part 2 routes sequence `gamli_viz_alloy_edge` (3 Viz), `viz:cast_ff` (1 Viz), `0616` (+4 Viz), `0217:sell_viz`
+  (+200 gp), and `bolzak_acid_mantle` so standalone Part 2 parties starting with 650 gp afford every supply,
+  commission, slotless Viz cast, and 250 gp dragon tribute cleanly while working around the server's `0415`/`0515`
+  `nixie_sister` bug via escort/reunion; and `same_campaign.mjs` now bounds its player fork pool to 12 concurrent
+  workers instead of spawning all 38 uvicorn servers simultaneously, eliminating Windows `ECONNRESET` storms.
 
 ## A fight the server cannot finish
 

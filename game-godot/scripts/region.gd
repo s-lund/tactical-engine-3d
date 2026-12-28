@@ -1,7 +1,7 @@
 class_name Region extends RefCounted
 ## A region around Blackmarsh while the party is there (components/regions/ in the browser version).  Here is what all of them share: what stands over the picture, the groups of choices, the ledger with its tabs, the large map, and what is said about a fight that belongs to a region.
-## Every region fills this frame in a file of its own: borders.gd, legacy.gd, ostrobard.gd, raven.gd, vasan.gd, smoking_bay.gd, dragon_mountain.gd.  What can be done, what it costs and why something is locked is said by the server; the names of its planning (slices, K1, K3, ids) are left out or put into plain words.
-const READY: Array[String] = ["borders", "legacy", "ostrobard", "raven", "vasan", "smoking_bay", "dragon_mountain"]      ## those this version can play
+## Every region fills this frame in a file of its own: borders.gd, legacy.gd, ostrobard.gd, raven.gd, vasan.gd, smoking_bay.gd, dragon_mountain.gd, western_wilds.gd.  What can be done, what it costs and why something is locked is said by the server; the names of its planning (slices, K1, K3, ids) are left out or put into plain words.
+const READY: Array[String] = ["borders", "legacy", "ostrobard", "raven", "vasan", "smoking_bay", "dragon_mountain", "western_wilds"]      ## those this version can play
 ## Ground and border of a choice, by what kind of choice the server calls it (variantClasses).
 const LOOKS := {combat = ["#2D1310", "#A8402E"], primary = ["#2B2011", "#B98A34"], travel = ["#122223", "#2F7274"], warning = ["#2B1A10", "#C2622E"]}
 const GREEN := ["#3F8F6B", "#0F2A1F", "#BFEBD3"]
@@ -44,7 +44,7 @@ func indoors(_r: Dictionary) -> bool: return false
 
 # ---------------------------------------------------------------- which one
 static func make(id_: String) -> Region:
-	var r: Region = {borders = Borders, legacy = Legacy, ostrobard = Ostrobard, raven = Raven, vasan = Vasan, smoking_bay = SmokingBay, dragon_mountain = DragonMountain}[id_].new()
+	var r: Region = {borders = Borders, legacy = Legacy, ostrobard = Ostrobard, raven = Raven, vasan = Vasan, smoking_bay = SmokingBay, dragon_mountain = DragonMountain, western_wilds = WesternWilds}[id_].new()
 	r.id = id_
 	r.tab = r.tabs()[0][0]
 	return r

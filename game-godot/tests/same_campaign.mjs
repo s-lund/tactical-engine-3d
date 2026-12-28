@@ -1,6 +1,6 @@
 // Does Godot show, offer and send the same in the Blackmarsh campaign as the browser version, at every step of the way?
 //   node game-godot/tests/same_campaign.mjs <Godot program> [seconds] [files with the steps of games that were played, from --record, with commas] [file to keep the states in]
-// Starts thirty-four players, each with a rules server of its own (folders for saves: temporary): a new party goes the way of the first commission, one goes by chance, one loses the fights, one takes them up, a party of level 5 goes to the undercastle and to the room map of the herbarium, and twenty-eight go through the regions that Godot can play: each part once along its errands and once by chance, Legacy also by way of the castle's commissions and against the coven.
+// Starts thirty-eight players, each with a rules server of its own (folders for saves: temporary): a new party goes the way of the first commission, one goes by chance, one loses the fights, one takes them up, a party of level 5 goes to the undercastle and to the room map of the herbarium, and thirty-two go through the regions that Godot can play: each part once along its errands and once by chance, Legacy also by way of the castle's commissions and against the coven.
 // WAYS=6,7 plays only those.
 // The browser's own components (tests/browser_campaign.mjs) and the real controls of the Godot version (tests/same_campaign.gd) get every state that comes up, and all of it is compared: buttons, whether they are locked, what is asked before, what they send, lists, pictures, tiles, what is said; and the lists of saves in every shape they can have.
 import { execFileSync, fork, spawn } from "node:child_process";
@@ -204,7 +204,14 @@ function regions() {
     "Dragon Mountain by chance, part 1": ["slice1", 10, ["blackmarsh_dragon_mountain_slice1"]],
     "Dragon Mountain by chance, part 2": ["slice2", 11, ["blackmarsh_dragon_mountain_slice2"]],
   };
-  return [...Object.entries(all).map(([name, [part, level, goals]]) => ({ name, level, region: "borders", part, goals: [...enter(part), ...goals], chance: goals.length ? 0.1 : 0.9, fights: "win" })), ...Object.entries(conclave).map(([name, goals]) => ({ name, level: 8, region: "legacy", goals, chance: goals.length > 1 ? 0.06 : 0.9, ...(name.includes("castle") ? { fights: "lose", leaves: 4 } : { fights: "win" }) })), ...Object.entries(ost).map(([name, [part, level, goals]]) => ({ name, level, region: "ostrobard", part, goals, chance: goals.length > 1 ? 0.08 : 0.9, fights: "win", ...(name.includes("errands of Ostrobard, part 2") ? { leaves: 2 } : {}) })), ...Object.entries(raven).map(([name, [part, level, goals]]) => ({ name, level, region: "raven", part, goals, chance: goals.length > 1 ? 0.08 : 0.9, fights: "win", ...(name.includes("errands of Raven, part 2") ? { leaves: 2 } : {}) })), ...Object.entries(vasan).map(([name, [part, level, goals]]) => ({ name, level, region: "vasan", part, goals, chance: goals.length > 1 ? 0.08 : 0.9, fights: "win", ...(name.includes("errands of Vasan, part 2") ? { leaves: 2 } : {}) })), ...Object.entries(sbay).map(([name, [part, level, goals]]) => ({ name, level, region: "smoking_bay", part, goals, chance: goals.length > 1 ? 0.08 : 0.9, fights: "win", ...(name.includes("errands of Smoking Bay, part 2") ? { leaves: 2 } : {}) })), ...Object.entries(dmount).map(([name, [part, level, goals]]) => ({ name, level, region: "dragon_mountain", part, goals, chance: goals.length > 1 ? 0.08 : 0.9, fights: "win", ...(name.includes("errands of Dragon Mountain, part 2") ? { leaves: 2 } : {}) }))];      // whoever only ends turns against a wraith comes away with fewer hit points to have
+  const ww = (...l) => l.map((x) => (/^(bmww:travel|hub):|^home$|^blackmarsh_/.test(x) ? "?" + x : "?bmww:" + x)), wwTo = (...l) => l.map((x) => "bmww:travel:loc.bmww." + x);
+  const wwilds = {
+    "errands of Western Wilds, part 1": ["slice1", 7, ["hub:western_wilds:enter", ...ww("0217:brief", "buy:fey_iron_bell", "buy:bolzak_trail_rations", ...wwTo("boar_valley_0318"), "0318:bypass", ...wwTo("oldan_hold_0217", "pendar_crags_0211"), "0211:scout", "0211:usurper", "home", "blackmarsh_western_wilds_slice1", ...wwTo("kobold_grove_0413"), "0413:observe", "0413:truce", ...wwTo("nixie_islands_0415"), "0415:survey", "0415:escort", ...wwTo("lake_king_court_0515"), "0515:audience", "0515:reunite", ...wwTo("oldan_hold_0217"), "0217:sell_viz", "0217:banquet", "rest:short")]],
+    "errands of Western Wilds, part 2": ["slice2", 10, ["blackmarsh_western_wilds_slice2", ...ww("0105:study", "0105:accord", ...wwTo("oldan_hold_0217"), "buy:thunder_chime_bomb", "buy:silvered_rope_pitons", "buy:acid_ward_elixir", "prep:thunder_bomb", "commission:gamli_viz_alloy_edge", "home", "blackmarsh_western_wilds_slice2", ...wwTo("ruchill_burn_0616"), "0616:survey", "viz:cast_ff", "0616:cross", "0616:combat", "0616:stealth", ...wwTo("oldan_hold_0217"), "0217:sell_viz", "commission:bolzak_acid_mantle", ...wwTo("black_dragon_fen_0214"), "prep:acid_res", "0214:recon", "0214:tribute", ...wwTo("oldan_hold_0217"), "0217:debrief_arc", "rest:short")]],
+    "Western Wilds by chance, part 1": ["slice1", 7, ["blackmarsh_western_wilds_slice1"]],
+    "Western Wilds by chance, part 2": ["slice2", 10, ["blackmarsh_western_wilds_slice2"]],
+  };
+  return [...Object.entries(all).map(([name, [part, level, goals]]) => ({ name, level, region: "borders", part, goals: [...enter(part), ...goals], chance: goals.length ? 0.1 : 0.9, fights: "win" })), ...Object.entries(conclave).map(([name, goals]) => ({ name, level: 8, region: "legacy", goals, chance: goals.length > 1 ? 0.06 : 0.9, ...(name.includes("castle") ? { fights: "lose", leaves: 4 } : { fights: "win" }) })), ...Object.entries(ost).map(([name, [part, level, goals]]) => ({ name, level, region: "ostrobard", part, goals, chance: goals.length > 1 ? 0.08 : 0.9, fights: "win", ...(name.includes("errands of Ostrobard, part 2") ? { leaves: 2 } : {}) })), ...Object.entries(raven).map(([name, [part, level, goals]]) => ({ name, level, region: "raven", part, goals, chance: goals.length > 1 ? 0.08 : 0.9, fights: "win", ...(name.includes("errands of Raven, part 2") ? { leaves: 2 } : {}) })), ...Object.entries(vasan).map(([name, [part, level, goals]]) => ({ name, level, region: "vasan", part, goals, chance: goals.length > 1 ? 0.08 : 0.9, fights: "win", ...(name.includes("errands of Vasan, part 2") ? { leaves: 2 } : {}) })), ...Object.entries(sbay).map(([name, [part, level, goals]]) => ({ name, level, region: "smoking_bay", part, goals, chance: goals.length > 1 ? 0.08 : 0.9, fights: "win", ...(name.includes("errands of Smoking Bay, part 2") ? { leaves: 2 } : {}) })), ...Object.entries(dmount).map(([name, [part, level, goals]]) => ({ name, level, region: "dragon_mountain", part, goals, chance: goals.length > 1 ? 0.08 : 0.9, fights: "win", ...(name.includes("errands of Dragon Mountain, part 2") ? { leaves: 2 } : {}) })), ...Object.entries(wwilds).map(([name, [part, level, goals]]) => ({ name, level, region: "western_wilds", part, goals, chance: goals.length > 1 ? 0.08 : 0.9, fights: "win", ...(name.includes("errands of Western Wilds, part 2") ? { leaves: 2 } : {}) }))];      // whoever only ends turns against a wraith comes away with fewer hit points to have
 }
 const alone = process.argv.indexOf("--way");
 if (alone > 0) {      // one player in a process of its own
@@ -218,18 +225,23 @@ if (alone > 0) {      // one player in a process of its own
 }
 const start = Date.now();
 const only = process.env.WAYS?.split(",").map(Number);
-await Promise.all(ways.map((way, i) => new Promise((done) => {
-  if (only && !only.includes(i)) return done();
-  const file = join(temp, `way${i}.json`);
-  let said = "";
-  const f = fork(fileURLToPath(import.meta.url), [godot, String(limit / 1000), "--way", String(i), file], { silent: true });
-  for (const s of [f.stdout, f.stderr]) s.on("data", (d) => (said += d));
-  f.on("close", () => {
-    if (!existsSync(file)) faults.push(`${way.name}: broke off: ${said.slice(-600)}`);
-    else { const r = JSON.parse(readFileSync(file, "utf8")); for (const [to, from] of [[ends, r.ends], [faults, r.faults], [refused, r.refused], [rows, r.rows], [manual, r.manual], [cases, r.cases]]) for (const x of from) to.push(x); console.log(`${((Date.now() - start) / 1000).toFixed(0)} s: ${r.ends.join(", ")}, ${r.cases.length} states`); }
-    done();
-  });
-})));
+const queue = ways.map((way, i) => [way, i]).filter(([, i]) => !only || only.includes(i));
+await Promise.all([...Array(Math.min(12, queue.length)).keys()].map(async () => {
+  while (queue.length) {
+    const [way, i] = queue.shift();
+    await new Promise((done) => {
+      const file = join(temp, `way${i}.json`);
+      let said = "";
+      const f = fork(fileURLToPath(import.meta.url), [godot, String(limit / 1000), "--way", String(i), file], { silent: true });
+      for (const s of [f.stdout, f.stderr]) s.on("data", (d) => (said += d));
+      f.on("close", () => {
+        if (!existsSync(file)) faults.push(`${way.name}: broke off: ${said.slice(-600)}`);
+        else { const r = JSON.parse(readFileSync(file, "utf8")); for (const [to, from] of [[ends, r.ends], [faults, r.faults], [refused, r.refused], [rows, r.rows], [manual, r.manual], [cases, r.cases]]) for (const x of from) to.push(x); console.log(`${((Date.now() - start) / 1000).toFixed(0)} s: ${r.ends.join(", ")}, ${r.cases.length} states`); }
+        done();
+      });
+    });
+  }
+}));
 const walked = cases.length;
 for (const file of (process.argv[4] ?? "-").split(",")) if (file && file !== "-") for (const l of readFileSync(file, "utf8").split("\n")) if (l) { let c; try { c = JSON.parse(l); } catch { continue; } note("a game that was played", c.campaign, c.room ?? {}); }
 // the lists of saves: as the server gave them, and in every shape they can have

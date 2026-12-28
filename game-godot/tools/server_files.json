@@ -585,6 +585,14 @@
   "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
+ "content/text/blackmarsh_western_wilds_slice1.yaml": [
+  "open adventure/loader.py",
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_western_wilds_slice2.yaml": [
+  "open adventure/loader.py",
+  "open adventure/text_assets.py"
+ ],
  "content/text/drowned_mill.yaml": [
   "open adventure/loader.py",
   "open adventure/text_assets.py"
@@ -741,6 +749,12 @@
  "engine-backend/adventure/fixtures/development/blackmarsh_vasan_slice2.yaml": [
   "open adventure/loader.py",
   "open adventure/text_assets.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_western_wilds_slice1.yaml": [
+  "open adventure/loader.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_western_wilds_slice2.yaml": [
+  "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/drowned_mill.yaml": [
   "look adventure/catalog.py",

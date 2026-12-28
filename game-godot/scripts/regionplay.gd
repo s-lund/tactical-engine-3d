@@ -131,7 +131,29 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 	"dragon_mountain tribute" = [["loc.bmdm.ethanfeld_1506", "Arc_bmdm:1506:brief"],
 		["loc.bmdm.ruined_settlement_1902", "Arc_bmdm:1902:survey"], ["loc.bmdm.ruined_settlement_1902", "Arc_bmdm:1902:stealth_mines"],
 		["loc.bmdm.scytheback_caverns_2105", "Arc_bmdm:2105:scout"], ["loc.bmdm.scytheback_caverns_2105", "Arc_bmdm:2105:tribute_parley"],
-		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:1506:debrief_slice1"]]}
+		["loc.bmdm.ethanfeld_1506", "Arc_bmdm:1506:debrief_slice1"]],
+	western_wilds = [["loc.bmww.oldan_hold_0217", "Arc_bmww:0217:brief"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:fey_iron_bell"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:bolzak_trail_rations"],
+		["loc.bmww.boar_valley_0318", "+Arc_bmww:0318:combat", "Arc_bmww:0318:bypass"],
+		["loc.bmww.pendar_crags_0211", "Arc_bmww:0211:scout"], ["loc.bmww.pendar_crags_0211", "+Arc_bmww:0211:combat", "Arc_bmww:0211:usurper"],
+		["loc.bmww.pendar_crags_0211", "HOME"],
+		["loc.bmww.kobold_grove_0413", "Arc_bmww:0413:observe"], ["loc.bmww.kobold_grove_0413", "+Arc_bmww:0413:combat", "Arc_bmww:0413:truce"],
+		["loc.bmww.nixie_islands_0415", "Arc_bmww:0415:survey"], ["loc.bmww.nixie_islands_0415", "Arc_bmww:0415:escort"],      # server fault: 0415_nixie_sisters fails with unknown_western_wilds_creature:nixie_sister
+		["loc.bmww.lake_king_court_0515", "Arc_bmww:0515:audience"], ["loc.bmww.lake_king_court_0515", "Arc_bmww:0515:reunite"],      # server fault: 0515_lake_king_court fails with unknown_western_wilds_creature:nixie_sister
+		["loc.bmww.oldan_hold_0217", "Arc_bmww:0217:sell_viz"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:0217:banquet"], ["loc.bmww.oldan_hold_0217", "NEXT"],
+		["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:thunder_chime_bomb"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:silvered_rope_pitons"],
+		["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:acid_ward_elixir"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:prep:thunder_bomb"],
+		["loc.bmww.daur_anthar_0105", "Arc_bmww:0105:study"], ["loc.bmww.daur_anthar_0105", "+Arc_bmww:0105:combat", "Arc_bmww:0105:accord"],
+		["loc.bmww.oldan_hold_0217", "Arc_bmww:commission:gamli_viz_alloy_edge"], ["loc.bmww.oldan_hold_0217", "HOME"],
+		["loc.bmww.ruchill_burn_0616", "Arc_bmww:0616:survey"], ["loc.bmww.ruchill_burn_0616", "Arc_bmww:viz:cast_ff"],
+		["loc.bmww.ruchill_burn_0616", "Arc_bmww:0616:cross"], ["loc.bmww.ruchill_burn_0616", "+Arc_bmww:0616:combat", "Arc_bmww:0616:stealth"],
+		["loc.bmww.oldan_hold_0217", "Arc_bmww:0217:sell_viz"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:commission:bolzak_acid_mantle"],
+		["loc.bmww.black_dragon_fen_0214", "Arc_bmww:prep:acid_res"], ["loc.bmww.black_dragon_fen_0214", "Arc_bmww:0214:recon"],
+		["loc.bmww.black_dragon_fen_0214", "+Arc_bmww:0214:combat_young", "Arc_bmww:0214:tribute"],
+		["loc.bmww.oldan_hold_0217", "Arc_bmww:0217:debrief_arc"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:rest:short"]],
+	"western_wilds adult" = [["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:acid_ward_elixir"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:prep:acid_res"],
+		["loc.bmww.black_dragon_fen_0214", "Arc_bmww:0214:recon"], ["loc.bmww.black_dragon_fen_0214", "+Arc_bmww:0214:combat_adult", "Arc_bmww:0214:tribute"]],
+	"western_wilds pair" = [["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:acid_ward_elixir"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:prep:acid_res"],
+		["loc.bmww.black_dragon_fen_0214", "Arc_bmww:0214:recon"], ["loc.bmww.black_dragon_fen_0214", "+Arc_bmww:0214:combat_both", "Arc_bmww:0214:tribute"]]}
 ## Ways of a region: two places, and the journey between them; without one it is a few steps.
 const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.0913_to_0912"], ["loc.bm.harbor", "loc.bmb1.inuacus_gate", "leg.bm.0913_to_1113"], ["loc.bm.harbor", "loc.bmb1.blackoak_gate", "leg.bm.0913_to_0407"], ["loc.bmb1.blackoak_gate", "loc.bmb1.caravan_ridge", "leg.bm.0407_to_0702"],
 	["loc.bmb1.fishing_dock", "loc.bmb1.signal_tower"], ["loc.bmb1.inuacus_gate", "loc.bmb1.inuacus_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_stores"], ["loc.bmb1.caravan_ridge", "loc.bmb1.caravan_wagons"], ["loc.bmb1.caravan_wagons", "loc.bmb1.caravan_hollow"],
@@ -162,12 +184,20 @@ const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.
 		["loc.bmdm.ethanfeld_1506", "loc.bmdm.naomis_island_1307"], ["loc.bmdm.naomis_island_1307", "loc.bmdm.mountain_slopes_1309"], ["loc.bmdm.ethanfeld_1506", "loc.bmdm.mountain_slopes_1309"],
 		["loc.bmdm.mountain_slopes_1309", "loc.bmdm.wizards_isle_1309"],
 		["loc.bmdm.wizards_isle_1309", "loc.bmdm.ethanfeld_1506", "loc.bmdm.ethanfeld_1506", true],
-		["loc.bmdm.wizards_isle_1309", "loc.bmdm.naomis_island_1307", "loc.bmdm.naomis_island_1307", true]]}
+		["loc.bmdm.wizards_isle_1309", "loc.bmdm.naomis_island_1307", "loc.bmdm.naomis_island_1307", true]],
+	western_wilds = [["loc.bmww.oldan_hold_0217", "loc.bmww.boar_valley_0318"], ["loc.bmww.oldan_hold_0217", "loc.bmww.nixie_islands_0415"],
+		["loc.bmww.nixie_islands_0415", "loc.bmww.lake_king_court_0515"], ["loc.bmww.lake_king_court_0515", "loc.bmww.oldan_hold_0217", "loc.bmww.oldan_hold_0217", true],
+		["loc.bmww.oldan_hold_0217", "loc.bmww.kobold_grove_0413"], ["loc.bmww.nixie_islands_0415", "loc.bmww.kobold_grove_0413"],
+		["loc.bmww.kobold_grove_0413", "loc.bmww.pendar_crags_0211"], ["loc.bmww.oldan_hold_0217", "loc.bmww.pendar_crags_0211"],
+		["loc.bmww.oldan_hold_0217", "loc.bmww.ruchill_burn_0616"], ["loc.bmww.lake_king_court_0515", "loc.bmww.ruchill_burn_0616"],
+		["loc.bmww.oldan_hold_0217", "loc.bmww.black_dragon_fen_0214"], ["loc.bmww.kobold_grove_0413", "loc.bmww.black_dragon_fen_0214"],
+		["loc.bmww.pendar_crags_0211", "loc.bmww.daur_anthar_0105"], ["loc.bmww.oldan_hold_0217", "loc.bmww.daur_anthar_0105"],
+		["loc.bmww.black_dragon_fen_0214", "loc.bmww.daur_anthar_0105"]]}
 ## What the button of a way is called, before the place it leads to.
-const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:", vasan = "vs_travel:", smoking_bay = "sb:travel:", dragon_mountain = "bmdm:travel:"}
-const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest", vasan = "Arc_vs:long_rest", smoking_bay = "Arc_sb:rest:long", dragon_mountain = "Arc_bmdm:rest:long"}
+const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:", vasan = "vs_travel:", smoking_bay = "sb:travel:", dragon_mountain = "bmdm:travel:", western_wilds = "bmww:travel:"}
+const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest", vasan = "Arc_vs:long_rest", smoking_bay = "Arc_sb:rest:long", dragon_mountain = "Arc_bmdm:rest:long", western_wilds = "Arc_bmww:rest:long"}
 ## Action that opens part 2 where there is no NextPart button.
-const UNLOCK := {ostrobard = "bmo:unlock_slice2", vasan = "vs:enter_s2", smoking_bay = "sb:unlock_slice2", dragon_mountain = "bmdm:unlock_slice2"}
+const UNLOCK := {ostrobard = "bmo:unlock_slice2", vasan = "vs:enter_s2", smoking_bay = "sb:unlock_slice2", dragon_mountain = "bmdm:unlock_slice2", western_wilds = "bmww:unlock_slice2"}
 ## Every fight of a region.
 const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.troll_prowlers", "bmb1.troll_carrion_pair", "bmb2.ochre_jellies", "bmb2.black_pudding", "bm.0107.vanguard", "bm.0107.supply_train", "bm.0107.sigrun_command", "bmb2.maracan_court"],
 	legacy = ["bml.gatehouse", "bml.scriptorium", "bml.barracks", "bml.darkheart"], "legacy coven" = ["bml.coven_shrine"], "legacy report" = [],
@@ -179,8 +209,10 @@ const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.
 	"smoking_bay stealth" = [], "smoking_bay colossus" = ["bmsb.2714_skeleton"],
 	dragon_mountain = ["bmdm.1902_silver_mines", "bmdm.2105_young_red_dragon", "bmdm.1307_naomi_glade", "bmdm.1309_slopes_flyers"],
 	"dragon_mountain dakack" = ["bmdm.2105_dakack_lethal"], "dragon_mountain scytheback" = ["bmdm.2105_scytheback_lethal"],
-	"dragon_mountain defiance" = ["bmdm.1309_wizard_defiance_lethal"], "dragon_mountain tribute" = []}
-const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"], smoking_bay = ["bmsb.0909", "bmsb.1112", "bmsb.1816", "bmsb.2618"], dragon_mountain = ["bmdm.1902", "bmdm.2105"]}      ## how the fights of a first part begin
+	"dragon_mountain defiance" = ["bmdm.1309_wizard_defiance_lethal"], "dragon_mountain tribute" = [],
+	western_wilds = ["bmww.0318_giant_boars", "bmww.0211_graptar_guard", "bmww.0413_cruk_kobolds", "bmww.0105_daur_anthar_guardian", "bmww.0616_ruchill_gorge_bridge", "bmww.0214_young_black_dragon"],      # 0415_nixie_sisters and 0515_lake_king_court blocked by server nixie_sister bug
+	"western_wilds adult" = ["bmww.0214_adult_black_dragon_lethal"], "western_wilds pair" = ["bmww.0214_black_dragon_pair_lethal"]}
+const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"], smoking_bay = ["bmsb.0909", "bmsb.1112", "bmsb.1816", "bmsb.2618"], dragon_mountain = ["bmdm.1902", "bmdm.2105"], western_wilds = ["bmww.0318", "bmww.0211", "bmww.0413"]}      ## how the fights of a first part begin
 ## A choice that begins a fight; the names differ from region to region.
 static var _fights := RegEx.create_from_string(":(combat|fight|holmgang|trial)|combat_")
 const TRIES := 2      ## how often a fight is tried before the party settles it in another way, if there is one
@@ -375,7 +407,7 @@ func _rests(s: Dictionary) -> bool:
 static func _stays(r: Dictionary) -> Dictionary:
 	var kept := {place = r.location_id, reputation = Clicks.list(r, "factions").map(func(f: Dictionary) -> Array: return [f.faction_id, f.reputation]), known = Clicks.list(r, "knowledge").size(),
 		actions = r.actions.filter(func(a: Dictionary) -> bool: return a.category != "restoration").map(func(a: Dictionary) -> String: return a.id)}      # a night in the castle heals as well
-	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables", "succession_outcome", "grain_pledge", "npc_status", "signet_status", "omens_read", "viz_total", "viz_by_form", "viz_club_member", "viz_club_invited", "pillars_infused", "pillar_tier_title", "fire_resistance_armed", "anchor_bolts_armed", "dragon_scale_ward_owned", "naomi_tide_chart_owned", "slopes_1309_ascended", "slopes_1309_ascent_method", "riddle_06_refuted", "viz_collected", "raven_cipher_known", "fallen_dragon_known", "sapphire_bond_known"]: kept[k] = r.get(k)
+	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables", "succession_outcome", "grain_pledge", "npc_status", "signet_status", "omens_read", "viz_total", "viz_by_form", "viz_club_member", "viz_club_invited", "pillars_infused", "pillar_tier_title", "fire_resistance_armed", "anchor_bolts_armed", "dragon_scale_ward_owned", "naomi_tide_chart_owned", "slopes_1309_ascended", "slopes_1309_ascent_method", "riddle_06_refuted", "viz_collected", "raven_cipher_known", "fallen_dragon_known", "sapphire_bond_known", "viz_sold", "bolzak_commissions_owned", "acid_resistance_armed", "thunder_bomb_armed", "viz_alloy_edge_armed", "banquet_attended", "graptar_warhammer_owned", "sword_of_law_blessing", "gamli_ingot_recovered", "ruchill_0616_crossed", "ruchill_0616_cross_method"]: kept[k] = r.get(k)
 	return JSON.parse_string(JSON.stringify(kept))
 
 func _home(r: Dictionary) -> void:
