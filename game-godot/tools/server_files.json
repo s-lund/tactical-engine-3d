@@ -569,6 +569,14 @@
   "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
+ "content/text/blackmarsh_southern_frontier_slice1.yaml": [
+  "open adventure/loader.py",
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_southern_frontier_slice2.yaml": [
+  "open adventure/loader.py",
+  "open adventure/text_assets.py"
+ ],
  "content/text/blackmarsh_undercastle.yaml": [
   "open adventure/loader.py",
   "open adventure/text_assets.py"
@@ -726,6 +734,12 @@
   "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_smoking_bay_slice2.yaml": [
+  "open adventure/loader.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_southern_frontier_slice1.yaml": [
+  "open adventure/loader.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_southern_frontier_slice2.yaml": [
   "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_undercastle.bindings.json": [

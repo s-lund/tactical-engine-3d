@@ -233,6 +233,39 @@ and omits `Encounters` until populated.
   `High Chief Cruk`, `Daur Anthar Guardian`, `Gorge Bridge Guardian`, `Black Dragon Mother`) visible on scenes
   after clearing sites in battle.
 
+### Found in Southern Frontier (28 December 2026, on commit `494ddfa`)
+
+- **CRITICAL — `encounter.bmsf.1709_weretiger_monolith` cannot settle, withdraw, or concede once any hero passes a Weretiger Bite CON save (`engine-backend/game_monsters.py:271`):**
+  `meta_def["weretiger_curse_immune"] = immune_ids` writes a Python `list[str]` (e.g. `['bmsf_wt_elder']`) into
+  `Unit.spell_modifiers`, which `models.py` types as `dict[str, dict[str, Any]]`. Every subsequent `settle_combat`,
+  `retreat_active_combat`, or `concede_combat` attempt fails Pydantic `CampaignRecord` validation with
+  `Input should be an object [type=dict_type, input_value=['bmsf_wt_elder'], input_type=list]`. Reproduced four
+  times (mouse round 11 killing blow, keyboard round 17 killing blow, Level 12 killing blow, and `same_campaign.mjs`
+  round-2 withdraw). Godot's `battle.stuck` recovery opens Menu after six refusals so the player can restore the
+  precombat checkpoint, whereas the browser hangs.
+- **Downed heroes stay unconscious after combat victory (`engine-backend/campaign_arcs_southern_frontier.py:1490–1499`):**
+  `settle_combat` omits `recover_all_downed_to_1hp=True` on victory (observed live: `Tamsin` after `1217_hill_giants`,
+  `Bram`/`Tamsin`/`Corin` after `1306_smuggler_cove`, `Bram` after `1014_chimera_pair`), matching Dragon Mountain
+  and Western Wilds.
+- **`sf_silver_edge` only adds `+1` to `attack_bonus`, not weapon damage (`engine-backend/campaign_arcs.py:1735`):**
+  Supply, preparation, and effect copy promise `+1 weapon attack & damage`, while `campaign_arcs.py:1735` only
+  increments `u.attack_bonus += 1` (and the combat-start log at `campaign_arcs_southern_frontier.py:1435` says
+  `+1 to attack rolls`).
+- **`sf_bog_waders` has no mechanical combat effect (`engine-backend/campaign_arcs.py:1747–1748`):**
+  Only appends `"sf_bog_waders"` to `u.conditions` and strips it post-combat; no snare/trap hazard or stat modifier
+  consults it.
+- **Static portraits after combat victories (`engine-backend/campaign_arcs_southern_frontier.py:352–372`):**
+  `_portraits_for_location` depends only on `location_id` (and `is_full_moon` at `1709`), keeping defeated bosses
+  (`Westwall Hill Giant`, `Captain Halvar Reed`, `Black Marsh Chimera`, `Chief Skrak Oysterfang`) visible on
+  cleared scenes.
+- **Unheard knowledge summaries exposed (`engine-backend/campaign_arcs_southern_frontier.py:919–928`):**
+  `_build_southern_frontier_view_dict` sends full `decl.summary` for `unheard` `fact.bmsf.*` knowledge entries.
+- **Empty monster status icon keys (`hill_giant_trash_lob`, `pirate_charm`):**
+  Both emit `icon=""` and `rounds=10` (mapped to crisp icons in Godot via `Signs.LIKE`).
+- **Verified non-bugs:** `shelleater_chief` / `shelleater_trapmaster` Poison riders trigger ONLY on hits (verified
+  `0` damage on misses vs AC 30, `+6` Poison on hits vs AC 5), and `spawn_southern_frontier_unit` calls
+  `apply_southern_frontier_block` directly (no Fighter `Savage Attacker` leak).
+
 ### Borders, in the browser version only
 
 Under Sigrun's march it lists the forces of all regions as brigands, ten clocks
@@ -297,6 +330,15 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   `indoors()`, while all other Western Wilds combat sites remain outdoor dusk. `Signs.LIKE` adds fallback
   mappings for `ww_acid_res`, `ww_viz_alloy_edge`, and `frightful_presence = "fear"`, and 16 bare Western Wilds
   server error codes are mapped to plain sentences in `Link.CODES`.
+- **Southern Frontier 9-pill wrapping, Full-Moon swap, `Signs.LIKE`, and `Link.CODES` (`southern_frontier.gd`, `kinds.py`, `signs.gd`, `link.gd`):**
+  All 3 bespoke Southern Frontier sprites (`hill_giant` `3×3`, `weretiger` `2×2`, `shelleater_chief` `1×1`) cut
+  cleanly in auto `light` mode; all 6 coastal/marsh/foothill scenes are outdoor (`indoors()` stays `false`).
+  Up to 9 simultaneous picture pills (Part/Hex, gold/XP, Rations/Shared Viz, indigo Full-Moon calendar badge, and
+  5 conditional tactical buffs) wrap cleanly in two rows inside `Place._tags` at both `1920×1080` and `2560×1440`.
+  `Signs.LIKE` adds fallback mappings for `sf_fire_ward`/`fire_ward`, `sf_silver_edge`/`silver_moon_edge`,
+  `sf_giant_bane`/`giant_bane_footing`, `sf_bog_waders`/`marsh_waders`, `weretiger_curse`, `hill_giant_trash_lob`/
+  `poisoned`, `pirate_charm`/`charmed`, and `prone`, and 15 bare Southern Frontier server error codes are mapped to
+  plain sentences in `Link.CODES`.
 
 ## The scripted player
 
@@ -349,6 +391,13 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   commission, slotless Viz cast, and 250 gp dragon tribute cleanly while working around the server's `0415`/`0515`
   `nixie_sister` bug via escort/reunion; and `same_campaign.mjs` now bounds its player fork pool to 12 concurrent
   workers instead of spawning all 38 uvicorn servers simultaneously, eliminating Windows `ECONNRESET` storms.
+- **Southern Frontier raid detection, excise & monolith routes, and `1709` workaround (`regionplay.gd`, `same_campaign.mjs`):**
+  `_fights` in `regionplay.gd` now matches `:raid` (`sf:1306:raid`) alongside `:combat`, `:fight`, `:holmgang`,
+  and `:trial`; named routes `"southern_frontier excise"` and `"southern_frontier monolith"` exercise the Muncaester
+  excise report and live `1709_weretiger_monolith` combat respectively, while the default `ROUTES.southern_frontier`
+  and `same_campaign.mjs` player 39 settle `1709` via Full-Moon `sf:1709:accord` (with round-2 withdrawal in
+  `1014_chimera_pair`) so automated runs reach the `1518` Chronicle debrief around the server's `weretiger_curse_immune`
+  settlement crash.
 
 ## A fight the server cannot finish
 
