@@ -102,7 +102,7 @@ static func named(all: Dictionary, colour: String) -> String:
 # ---------------------------------------------------------------- chance
 static func _bell(wide: float) -> float: return clampf((randf() + randf() + randf() - 1.5) * wide, -1, 1)
 static func _round(x: float) -> float: return roundf(x * 50) / 50
-## Rolls one part anew: "body", "face", "hair" or "colours".
+## Rolls one part anew: "body", "face", "hair", "beard" or "colours".
 static func chance(l: Dictionary, part: String, species: String) -> Dictionary:
 	var c := card()
 	var r := l.duplicate(true)
@@ -113,8 +113,8 @@ static func chance(l: Dictionary, part: String, species: String) -> Dictionary:
 			for k: String in c.sliders: if not c.sliders[k].get("one_way") and not r.sliders.has(k) and randf() < .75:
 				var v := _round(_bell(.95))
 				if v: r.sliders[k] = v
-		"hair":
-			r.hair = null if randf() < .06 else c.hair.keys().pick_random()
+		"hair": r.hair = null if randf() < .06 else c.hair.keys().pick_random()
+		"beard":
 			r.beard = c.beards.keys().pick_random() if c.faces[r.face].beards and randf() < (.92 if species == "dwarf" else .1 if species == "elf" else .6) else null
 		"colours": r.merge({skin = SKINS.values().slice(0, 9).pick_random(), eyes = EYES.values().slice(0, 8).pick_random(), hair_colour = c.colours.values().pick_random()}, true)
 	return r

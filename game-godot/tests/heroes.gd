@@ -19,7 +19,7 @@ func _ready() -> void:
 			for c: String in HeroLook.card().classes:
 				var s: Array = starts[row.size() % starts.size()]
 				var l := HeroLook.start(s[0], s[1])
-				if row.size() >= starts.size(): for part: String in ["body", "face", "hair", "colours"]: l = HeroLook.chance(l, part, s[0])
+				if row.size() >= starts.size(): for part: String in ["body", "face", "hair", "beard", "colours"]: l = HeroLook.chance(l, part, s[0])
 				row.append([l, c])
 		"bodies": for b: String in HeroLook.bodies(species): for h: float in [-1.0, 0.0, 1.0]: for w: float in [-1.0, 0.0, 1.0]:
 			var l := HeroLook.start(species, b)
@@ -27,7 +27,7 @@ func _ready() -> void:
 			row.append([l, a.get("class", "")])
 		"faces": for b: String in HeroLook.bodies(species): for i in 5:
 			var l := HeroLook.start(species, b)
-			if i: for part: String in ["face", "hair", "colours"]: l = HeroLook.chance(l, part, species)
+			if i: for part: String in ["face", "hair", "beard", "colours"]: l = HeroLook.chance(l, part, species)
 			row.append([l, a.get("class", "")])
 		"colours": for c: String in HeroLook.SKINS.values():
 			var l := HeroLook.start(species)

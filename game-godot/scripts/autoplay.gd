@@ -211,7 +211,7 @@ func _type(field: String, text: String) -> void:
 ## What is chosen for the first and the second hero in the step for body and face.
 const HEALS := ["healing_word", "cure_wounds", "lay_on_hands"]
 const LOOKS := [["Pick_look_body_female", "Slide_height", "Look_face", "Slide_nose_long", "Slide_age", "LookUndo", "LookRight", "Look_hair", "Pick_look_hair_braid", "Look_colours", "Pick_look_skin_tan", "Pick_look_hair_colour_ginger", "LookWhole"],
-	["Look_hair", "Pick_look_beard_forked", "Pick_look_hair_undercut", "Look_colours", "Pick_look_hair_colour_white"]]
+	["Look_beard", "Pick_look_beard_forked", "Look_hair", "Pick_look_hair_undercut", "Look_colours", "Pick_look_hair_colour_white"]]
 var _look_at := 0
 
 func _slide(s: HSlider) -> void:

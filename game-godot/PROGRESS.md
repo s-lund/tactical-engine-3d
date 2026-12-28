@@ -70,7 +70,7 @@ The task is in [prompts/1-game-to-godot.md](../prompts/1-game-to-godot.md). With
 | `scripts/walk.gd` | the room map: hero, height, tile, walk, stop, decisions, attacking objects (`QuietRoom.tsx`) |
 | `scripts/storyplay.gd`, `districtplay.gd`, `regionplay.gd` | the scripted player for adventures; the one for the campaign; the one for its regions |
 | `scripts/hero_draft.gd`, `creator.gd`, `hero_sheet.gd` | the hero being made, line by line from `CharacterCreator.tsx`, `ScoreAllocation.tsx`, `SpellPicker.tsx`, without any drawing; its ten steps on the screen; the summary of a hero |
-| `scripts/look_page.gd`, `hero_stand.gd` | the step "Appearance": body, face, hair, colours, chance, undo; the figure beside it that can be turned and seen close up |
+| `scripts/look_page.gd`, `hero_stand.gd` | the step "Appearance": body, face, hair, beard, colours, chance, undo; the figure beside it that can be turned and seen close up |
 | `scripts/hero_look.gd` | what a look is: the same fields as `HeroLook` in `engine-backend/models.py`; what each species begins with, what exists, chance |
 | `scripts/hero_shape.gd`, `hero_head.gd`, `drape.gd`, `shelf.gd` | builds body, clothes, head and hair out of `heroes/`, in threads, as `workshop-3d/dressing-room/figure.js` and `heads.js` do; keeps the finished figure |
 | `scripts/hero_model.gd`, `hero_gear.gd`, `roster.gd` | the finished figure as an actor on the map; equipped armor, weapon sets, lit torches and dropped props in 3D; which unit of a fight is which hero |
@@ -112,7 +112,7 @@ Another thread changes the server in the same folder. To test Godot and not its 
 | `python game-godot/tests/metric.py G [<file>]` | puts every text the server and the stories can say into metric, lists what is left with a unit in it, and checks 68 wordings; a quarter of a minute |
 | `node game-godot/tests/same_body.mjs G` | eight heroes built in Godot and by the workshop's own `figure.js`, compared point by point; half a minute |
 | `node game-godot/tests/same_body.mjs G --styles` | also compare every hair and beard on each supported face, with the jaw and cheekbone sliders moved |
-| `game-godot/hairstyles.cmd` | try the [ten portrait hairstyles and five beards](../prompts/2026-12-27-portrait-hairstyles.md) in a standalone Godot window. The full creator offers 23 cuts and 13 beards, plus None |
+| `game-godot/hairstyles.cmd` | try the [newest ten hairstyles and five beards](../prompts/2026-12-28-more-hair-and-beards.md) and the [fifteen before them](../prompts/2026-12-27-portrait-hairstyles.md) in a standalone Godot window. The full creator offers 33 cuts and 18 beards, plus None |
 | `python game-godot/tests/same_look.py G [--shots <pictures>]` | two heroes made by a script, with the mouse and with the keyboard alone; the game is closed and opened again twice, once without the kept figures; the figures on the map have to be the same in every point. About a minute |
 | `G --path game-godot --resolution 1920x1080 res://tests/heroes.tscn -- --shot picture.png --row classes --pose attack` | pictures of heroes: all classes, sizes, faces, colours, and `--row map` for invisible, lying, enlarged, reduced, as a wolf |
 | `python game-godot/tests/play_demos.py G [--keys]` | all demonstrations (77 now) played with the mouse, or with the keyboard alone; three to four minutes each |

@@ -170,6 +170,8 @@
   - [x] [Portrait hairstyles](prompts/2026-12-27-portrait-hairstyles.md) for the Appearance step.
     Ten cuts fit all three faces. Five more beards fit male and dwarf faces.
     `game-godot/hairstyles.cmd` opens the fifteen new choices together.
+  - [x] [Fifteen more](prompts/2026-12-28-more-hair-and-beards.md): five men's cuts, five women's cuts
+    and five beards that the portraits show and the creator lacked. Beards have a page of their own.
   - [x] Step 6, part A: story screens, saving, loading and importing, conceding a lost fight, and The
     Drowned Mill from beginning to end, with mouse and with keyboard alone; played by a script and
     compared with the browser's own components.

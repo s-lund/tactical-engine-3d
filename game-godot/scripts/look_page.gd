@@ -1,8 +1,9 @@
 class_name LookPage extends RefCounted
-## The step after the species: body, face, hair and colors of the hero, with the figure beside it.  What there is to choose is in hero_look.gd; the look is kept in the draft of the hero.
+## The step after the species: body, face, hair, beard and colors of the hero, with the figure beside it.  What there is to choose is in hero_look.gd; the look is kept in the draft of the hero.
 const LEFT := 420.0
 const RIGHT := Creator.WIDE - LEFT - 24
-const TABS := [["body", "Body"], ["face", "Face"], ["hair", "Hair"], ["colours", "Colors"]]
+const TABS := [["body", "Body"], ["face", "Face"], ["hair", "Hair"], ["beard", "Beard"], ["colours", "Colors"]]
+const HEAD := ["face", "hair", "beard"]      ## seen from close by
 const MOST := 80      ## steps back
 var creator: Creator
 var tab := "body"
@@ -31,7 +32,7 @@ func draw(v: Container) -> void:
 	if stand == null:
 		stand = HeroStand.new()
 		stand.undo.connect(back)
-		stand.near_to = 1.0 if tab in ["face", "hair"] else 0.0
+		stand.near_to = 1.0 if tab in HEAD else 0.0
 		stand.near = stand.near_to
 	var two := Ui.row(24)
 	two.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -62,14 +63,14 @@ func draw(v: Container) -> void:
 		_show_portrait()
 		return
 	stand.modulate.a = 1
-	stand.frame_hair = tab == "hair"
+	stand.frame_hair = tab in ["hair", "beard"]
 	stand.show_look(look())
 	var tabs := Ui.row(8)
 	tabs.accessibility_name = "Part"
 	for t: Array in TABS:
 		var b := Ui.choice(t[1], "Look_" + t[0], t[0] == tab, func() -> void:
 			tab = t[0]
-			if tab in ["face", "hair"]: stand.near_to = 1
+			if tab in HEAD: stand.near_to = 1
 			elif tab == "body": stand.near_to = 0
 			creator.menus.draw())
 		_as_choice(b, t[0] == tab, "look_tabs", t[0])
@@ -235,24 +236,27 @@ func _face(v: Container) -> void:
 			else: all.erase(k)
 			move(k, _with("sliders", all)), (RIGHT - 24) / 2, "slide_" + group.to_snake_case()))      # Tab goes from one part of the face to the next
 
-func _hair(v: Container) -> void:
-	var c := HeroLook.card()
-	for part: Array in [["Hair", "hair", c.hair, "hair"], ["Beard", "beard", c.beards, "beards"]]:
-		_title(v, part[0])
-		if part[1] == "beard" and not c.faces[look().face].beards:
-			v.add_child(Ui.words("There is no beard for this face.", RIGHT, 18, Creator.NOTE))
-			continue
-		var grid := GridContainer.new()
-		grid.columns = 8      # 24 cuts including None, three rows above the beards
-		grid.accessibility_name = part[0]
-		for k: String in ["h_separation", "v_separation"]: grid.add_theme_constant_override(k, 6)
-		var now: Variant = look().get(part[1])
-		for id: Variant in [null] + part[2].keys():
-			var b := Style.new("None" if id == null else part[2][id].name, null if id == null else load("res://heroes/styles/%s_%s_%s.png" % [part[3], id, look().face]), id == now, func() -> void: if id != now: change(_with(part[1], id)))
-			b.name = "Pick_look_%s_%s" % [part[1], id if id else "none"]
-			_as_choice(b, id == now, "look_" + part[1], id)
-			grid.add_child(b)
-		v.add_child(grid)
+func _hair(v: Container) -> void: _styles(v, "Hair", "hair", "hair")
+
+func _beard(v: Container) -> void:
+	if HeroLook.card().faces[look().face].beards: _styles(v, "Beard", "beard", "beards")
+	else: v.add_child(Ui.words("There is no beard for this face.", RIGHT, 18, Creator.NOTE))
+
+## All ways to wear hair or a beard, with a picture on the face that is chosen.
+func _styles(v: Container, title: String, part: String, kind: String) -> void:
+	var all: Dictionary = HeroLook.card()[kind]
+	_title(v, title)
+	var grid := GridContainer.new()
+	grid.columns = 8      # five rows for the 33 cuts and None
+	grid.accessibility_name = title
+	for k: String in ["h_separation", "v_separation"]: grid.add_theme_constant_override(k, 6)
+	var now: Variant = look().get(part)
+	for id: Variant in [null] + all.keys():
+		var b := Style.new("None" if id == null else all[id].name, null if id == null else load("res://heroes/styles/%s_%s_%s.png" % [kind, id, look().face]), id == now, func() -> void: if id != now: change(_with(part, id)))
+		b.name = "Pick_look_%s_%s" % [part, id if id else "none"]
+		_as_choice(b, id == now, "look_" + part, id)
+		grid.add_child(b)
+	v.add_child(grid)
 
 func _colours(v: Container) -> void:
 	var hair := {}
