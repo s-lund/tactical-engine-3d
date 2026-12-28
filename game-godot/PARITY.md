@@ -2,7 +2,7 @@
 
 Every component of `map-visualizer/components` and every function of `map-visualizer/lib/api.ts`.
 **done**: does the same · **partly**: what is missing is named · **open**: not begun · **not needed**.
-"Step" is the step of `prompts/1-game-to-godot.md` that brings the rest. As of step 7, part F and step 8 (27 December 2026).
+"Step" is the step of `prompts/1-game-to-godot.md` that brings the rest. As of step 7, part G and step 8 (27 December 2026).
 
 ## Components
 
@@ -63,14 +63,14 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `CampaignSaves`, `CampaignManualSaves`, `CampaignSaveGame` | `scripts/menus.gd` | done | automatic, with a name, in the middle of a fight, going on with an interrupted fight or back to the moment before it |
 | `CampaignHUD`, `DistrictScene`, `CampaignSiteMap` | `scripts/district.gd`, `camp.gd`, `place.gd`, `site_map.gd`, `gear.gd` | done | commissions, supplies, spells, trade and regions are sheets over the picture, as the dialogs of the browser version; lists to unfold are rows of buttons |
 | `QuietRoom` | `scripts/walk.gd` | done | the room stays visible while the server works out the next one, with a note; walls the party has not seen yet are not drawn, because the server does not list them |
-| `RegionalArcsLauncher` | `scripts/camp.gd` (`Regions`) | partly | all regions are listed with picture, levels and text; Borders, Legacy, Ostrobard, Raven and Vasan can be entered, the others with their part of step 7 |
+| `RegionalArcsLauncher` | `scripts/camp.gd` (`Regions`) | partly | all regions are listed with picture, levels and text; Borders, Legacy, Ostrobard, Raven, Vasan and Smoking Bay can be entered, Dragon Mountain (and newer server regions) remain locked for their later step |
 | `RegionalArcPanels`, `regions/shared`, `regions/index`, `lib/regional-launch.ts`, `ArcCombatOverlayBanner` | `scripts/region.gd`, `district.gd`, `corner.gd` (`_region`) | done | once for all regions; the ledger is a row of pages instead of a long list |
 | `regions/BordersArcWorkspace` | `scripts/borders.gd` | done | asks before the way to part 2, which cannot be taken back |
 | `regions/LegacyArcWorkspace` | `scripts/legacy.gd` | done | says only as much about the rumor as the party knows; the rule for scrolls is given as the rules have it |
 | `regions/OstrobardArcWorkspace` | `scripts/ostrobard.gd` | done | tags wrap cleanly inside the picture; Heartland Warrant Sealed stands below the scene description |
 | `regions/RavenArcWorkspace` | `scripts/raven.gd` | done | 1807 HQ levers follow server `active_hq_levers`; human-readable document names and clean encounter/knowledge labels; indoor light for cave, hall and sanctum |
 | `regions/VasanArcWorkspace` | `scripts/vasan.gd` | done | `Succession & fleet` (toned claimant statuses, Egil's bounded fleet, Kostbera's omens), `Factions & lore`, `Clocks & chart` (dormant notes, clean chart caption), ending box when distinct from description, indoor light for Castle Taldane Mead-Hall |
-| `regions/SmokingBayArcWorkspace` | | open | step 7 G |
+| `regions/SmokingBayArcWorkspace` | `scripts/smoking_bay.gd` | done | lunar & Viz picture tags (amber Full Moon pill without duplicate text), metric depths, warm orange `Underwater readiness` cautions box (`Region.cautions`), `Viz, lunar & sites` / `Factions & lore` / `Clocks & chart` (teal clock bar, dormant notes, clean `"Smoking Bay"` chart caption), `water_breathing` icon for `amphibious`, live underwater 3D sea lighting & combat banner. Six native bespoke sprites (`water_elemental` 2×2 / 3×3 maelstrom, `dragon_turtle` 4×4, `giant_sea_serpent` 3×3, `crystalline_skeleton` 3×3, `azure_king`, `sapphire_enchantress`); creatures in `SMOKING_BAY_STANDIN_KINDS` borrow verified stand-ins (in live encounters: `hunter_shark` & `chuul` → `giant_crab` 2×2, `giant_octopus` → `black_pudding` 2×2, `merrow` → `troll` 2×2, `lord_travvarn` → `vasan_berserker`, `archon_devers` → `cleric`; plus catalog stand-ins `reef_shark` → `giant_crab`, `giant_shark`/`plesiosaurus` → `hydra`, `merfolk_skirmisher`/`king_neptar` → `vasan_huscarl`, `smoking_bay_mermaid` → `coven_warlock`, `harpy` → `specter`, `archmage` → `elf_mage`, `stone_golem` → `awakened_tree_natural`) |
 | `regions/DragonMountainArcWorkspace` | | open | step 7 H |
 | `LookTuningPanel`, `SoundTestDrawer` | | not needed | tools for developers |
 

@@ -2,7 +2,7 @@ class_name Signs extends Control
 ## Small signs over the figures: spells and conditions the server lists, a bar for hit points, and what the way to the tile under the mouse costs (UnitStatusIcons.tsx, PathPreview.tsx).
 const ICON := 21.0
 const MOST := 3
-const LIKE := {in_sunlight = "daylight"}      ## conditions without a picture of their own that have the one of a spell
+const LIKE := {in_sunlight = "daylight", amphibious = "water_breathing"}      ## conditions without a picture of their own that have the one of a spell
 var battle: Battle
 var _pictures := {}
 

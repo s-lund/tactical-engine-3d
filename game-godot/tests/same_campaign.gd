@@ -3,7 +3,7 @@ extends Node
 ## A button of the browser version has to be there with the same words, equally locked or not, ask the same before and send the same; nothing may be there that the browser version does not have.  Buttons are pressed even when they are locked, to learn what they would send.
 const PANELS := {"Commissions" = "commissions", "Supplies & rest" = "supplies", "Utility spells" = "spells", "Regional arcs" = "regions", "Trade" = "trade"}
 ## Only in the browser version: headings of what is a list, a tab or a sheet of its own here, and the words about the regions, which speak of the program instead of the game.
-const THERE := ["Give one to…", "Give to…", "Resources", "Carried items", "Scene controls", "Scene description", "Expedition party", "Party supplies and rest", "Quests", "Equipment hero", "Party L", "Optional L5+ Blackmarsh regional arcs", "Sell", "Buy", "Healing", "Just now", "Latest spell result", "Room map", "Movement height", "Moving hero", "Light & supplies", "Action round", "HP:", "XP:", "Optional check resource", "Spell choices for", "Borders scene description", "Latest Borders update", "Borders controls", "Borders ledger", "Site actions", "Local exits", "Wilderness camp", "Frontier ledger", "Regional encounter status", "Legacy scene description", "Latest Legacy update", "Legacy controls", "Legacy actions", "Legacy travel", "Conclave dossier", "Ostrobard scene", "Ostrobard scene description", "Latest Ostrobard update", "Ostrobard controls", "Ostrobard site actions", "Ostrobard supplies", "Ostrobard routes", "Ostrobard dossier", "Raven scene description", "Latest Raven update", "Raven controls", "Raven site actions", "Regional travel", "Rest and recovery", "Raven operations dossier", "Vasan scene description", "Vasan arc outcome", "Latest Vasan update", "Vasan controls", "Vasan site actions", "Coastal travel", "Rest and provisions", "Vasan dossier"]
+const THERE := ["Give one to…", "Give to…", "Resources", "Carried items", "Scene controls", "Scene description", "Expedition party", "Party supplies and rest", "Quests", "Equipment hero", "Party L", "Optional L5+ Blackmarsh regional arcs", "Sell", "Buy", "Healing", "Just now", "Latest spell result", "Room map", "Movement height", "Moving hero", "Light & supplies", "Action round", "HP:", "XP:", "Optional check resource", "Spell choices for", "Borders scene description", "Latest Borders update", "Borders controls", "Borders ledger", "Site actions", "Local exits", "Wilderness camp", "Frontier ledger", "Regional encounter status", "Legacy scene description", "Latest Legacy update", "Legacy controls", "Legacy actions", "Legacy travel", "Conclave dossier", "Ostrobard scene", "Ostrobard scene description", "Latest Ostrobard update", "Ostrobard controls", "Ostrobard site actions", "Ostrobard supplies", "Ostrobard routes", "Ostrobard dossier", "Raven scene description", "Latest Raven update", "Raven controls", "Raven site actions", "Regional travel", "Rest and recovery", "Raven operations dossier", "Vasan scene description", "Vasan arc outcome", "Latest Vasan update", "Vasan controls", "Vasan site actions", "Coastal travel", "Rest and provisions", "Vasan dossier", "Smoking Bay scene", "Smoking Bay scene description", "Latest Smoking Bay update", "Smoking Bay controls", "Underwater preparation", "Smoking Bay site actions", "Smoking Bay charters", "Rest aboard vessel", "Smoking Bay dossier"]
 ## Only in the Godot version.
 const NEW := ["These regions are optional", "This region cannot be played", "Party level", "Weapon set", "L5+ Regional Arcs", "Acting hero", "Receiving hero", "Choose a highlighted tile.", "Moving hero", "Movement height", "No entries yet.", "Shared supplies carried", "Loading destinations", "Switching the complete weapon set", "Blackmarsh", "REST AND RETREAT", "SUN-SHUTTERS", "FIGHT"]
 const LOCAL := ["StoryMenu", "ExpandMap", "FoldHooks", "RoomMap", "CloseLargeMapContent"]
@@ -25,7 +25,7 @@ var _said_set := {}
 var _gears := {}
 var _pics := {}
 ## What the server or the browser version calls after its planning, and the plain word for it here.
-const TIDY := {"← Return to Castle Blackmarsh Hub" = "← Castle Blackmarsh", "Advance to Slice 2 →" = "Go on to part 2 →", "Regional travel (K3)" = "Regional travel", "K1 Factions" = "Factions", "K3 Clocks & Signals" = "Clocks & signals", "Signal towers (0912)" = "Signal towers", "0107 Sigrun's March (3-Stage Skirmish)" = "Sigrun’s march", "No SRD 5.2 camp spells active (standard watch)." = "No camp spells active (standard watch).", "Slice 1" = "Part 1", "Slice 2" = "Part 2", "Rangers & Disputed Borders · Slice 1" = "Rangers & Disputed Borders · Part 1", "Rangers & Disputed Borders · Slice 2" = "Rangers & Disputed Borders · Part 2", "River & Overland Routes (K3)" = "River & overland routes", "K1 Factions & Lore" = "Factions & lore", "K3 Clocks & Map" = "Clocks & map", "Hook-triggered clocks (K3)" = "Hook-triggered clocks", "Travel routes (K3)" = "Travel routes", "Regional Clocks (K3)" = "Regional clocks", "Coastal charters (K3)" = "Coastal charters", "K3 Clocks & Chart" = "Clocks & chart"}
+const TIDY := {"← Return to Castle Blackmarsh Hub" = "← Castle Blackmarsh", "Advance to Slice 2 →" = "Go on to part 2 →", "Regional travel (K3)" = "Regional travel", "K1 Factions" = "Factions", "K3 Clocks & Signals" = "Clocks & signals", "Signal towers (0912)" = "Signal towers", "0107 Sigrun's March (3-Stage Skirmish)" = "Sigrun’s march", "No SRD 5.2 camp spells active (standard watch)." = "No camp spells active (standard watch).", "Slice 1" = "Part 1", "Slice 2" = "Part 2", "Rangers & Disputed Borders · Slice 1" = "Rangers & Disputed Borders · Part 1", "Rangers & Disputed Borders · Slice 2" = "Rangers & Disputed Borders · Part 2", "River & Overland Routes (K3)" = "River & overland routes", "K1 Factions & Lore" = "Factions & lore", "K3 Clocks & Map" = "Clocks & map", "Hook-triggered clocks (K3)" = "Hook-triggered clocks", "Travel routes (K3)" = "Travel routes", "Regional Clocks (K3)" = "Regional clocks", "Coastal charters (K3)" = "Coastal charters", "K3 Clocks & Chart" = "Clocks & chart", "Maritime Charters (K3)" = "Maritime charters", "Underwater Readiness (SRD 5.2 pp. 16, 189)" = "Underwater readiness"}
 ## The same for whole sentences of one region: what the browser version says there, and what stands for it here; "|" cuts it in two.
 const SAID := {legacy = [["^Atacyl.s Legacy · Slice 1 .*$", "Atacyl’s Legacy"], ["^0918 Skylight Sun-Shutters$", "Skylight sun-shutters"], ["^1214 (Coven Marsh-Ward Charm)$", "$1"], ["^0918 Bluff Conclave & 1214 Coven", "Bluff Conclave & Coven"], ["^Atacyl.s Legacy 0918 Conclave & 1214 Coven Map$", "Map of the conclave and the coven’s marsh"],
 	["^Coven Ward Used$", "Coven ward: used up"], ["^Coven Ward Active$", "Coven ward: active"], ["^Coven Marsh-Ward Ready$", "Coven ward: ready"], ["^Parley with Elder Maren Vael at 1214 Coven Shrine to earn a one-encounter Aura of Life ward\\.$", "Parley with Elder Maren Vael at the Coven Shrine to earn an Aura of Life ward for one fight."],
@@ -34,7 +34,8 @@ const SAID := {legacy = [["^Atacyl.s Legacy · Slice 1 .*$", "Atacyl’s Legacy"
 	["^Only a hero with the spell on their class spell list .*$", "Only a hero with the spell on their class list can read a scroll. If its level is higher than they can cast, they need an ability check, DC 10 + the spell’s level."], ["^Legal casters: ", "Can read it: "], ["^No party caster currently has this spell on their class spell list\\.$", "Nobody in the party has this spell on their class list."]],
 	ostrobard = [["· SLICE([12]) ·", "· Part $1 ·"], ["^(\\d{4} [^:]+):$", "$1"], ["^1503 egberts farm$", "1503 Egbert’s Farm"]],
 	raven = [["^(Raven Pressure · )Slice ([12] \\(L.+\\))$", "$1Part $2"], ["^Hydra Drive Status:$", "Hydra Drive Status"], ["^[✓○] (.*) — (.*)$", "$1|$2"]],
-	vasan = [["· Slice ([12] \\(L.+\\))$", "· Part $1"]]}
+	vasan = [["· Slice ([12] \\(L.+\\))$", "· Part $1"]],
+	smoking_bay = [["· SLICE([12]) ·", "· Part $1 ·"], [" ★ FULL MOON", ""], ["^(\\d{4} [^:]+):$", "$1"], ["^Underwater Combat (\\(\\d+ ft\\) · Fire Resistance · )Piercing/Swim favored \\(SRD 5\\.2 p\\. 16\\)$", "Underwater combat $1Piercing and swimming favored"]]}
 var _reasons := {}      ## why something is locked: below the button there, on it here
 var _words_cache := {}
 var _plain_cache := {}
@@ -291,8 +292,13 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 	var r := Region.of(c)
 	if r:
 		var rules: Array = _said_re.get(Region.active(c), [])
+		var dormant := {}
+		if Region.active(c) == "smoking_bay":
+			for x: Dictionary in Region.shown_clocks(Clicks.list(r, "clocks")):
+				if x.status == "dormant": dormant["Stage %d/%d · %d/%d hr" % [x.stage, x.max_stages, roundi(x.elapsed_rounds / 600.0), roundi(x.deadline_rounds / 600.0)]] = true
 		all_said = "\n".join(all_said.map(func(t: String) -> String:
 			for x: Array in rules: t = (x[0] as RegEx).sub(t, x[1], true)
+			if dormant.has(t): t += " · ticks only once its hook is discovered"
 			return t.replace("|", "\n") if t != "|" else t)).split("\n")
 	_said = _plain("".join(all_said))
 	_said_set.clear()
@@ -554,7 +560,13 @@ func _room(s: Dictionary, want: Dictionary) -> void:
 
 # ---------------------------------------------------------------- a round outside a fight, and the services during one
 func _round(s: Dictionary, want: Dictionary) -> void:
-	_said = _plain("".join(want.said))
+	var rules: Array = _said_re.get(Region.active(s.campaign), [])
+	var said: Array = want.said.map(func(t: String) -> String:
+		for x: Array in rules: t = (x[0] as RegEx).sub(t, x[1], true)
+		return t)
+	_said = _plain("".join(said))
+	_said_set.clear()
+	for t: String in said: _said_set[_plain(t)] = true
 	hud.corner._unpacked = true
 	hud.show_state(s)
 	hud.questions.visible = false
@@ -571,7 +583,7 @@ func _round(s: Dictionary, want: Dictionary) -> void:
 	if want.defeat:
 		same("defeat", "says", [want.defeat.label, want.defeat.really], [s.accept_defeat.label, s.accept_defeat.confirmation])
 		same("defeat", "sends", {type = "accept_defeat", confirmed = true}, _as_sent({type = "accept_defeat", confirmed = true}))
-	_words(want.said)
+	_words(said)
 	battle.acting = true
 	hud.show_state(s)
 	_locked("services", want.busy.supplies, of.call(goods, true) + of.call(hud.corner._region, true))

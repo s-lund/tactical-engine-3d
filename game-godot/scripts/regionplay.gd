@@ -74,7 +74,35 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmv.taldane_hall", "Arc_vs:ragnar_parley"], ["loc.bmv.taldane_hall", "+Arc_vs:combat:encounter.bmv.taldane_ragnar", "Arc_vs:short_rest"],
 		["loc.bmv.daretop_hall", "+Arc_vs:combat:encounter.bmv.daretop_hamdir", "+Arc_vs:broker"],
 		["loc.bmv.gamla_thingstead", "+Arc_vs:combat:encounter.bmv.gamla_yngvar", "+Arc_vs:gamla_parley"],
-		["loc.bmv.thingstead_council", "Arc_vs:settle:contested_standoff"]]}
+		["loc.bmv.thingstead_council", "Arc_vs:settle:contested_standoff"]],
+	smoking_bay = [["loc.bmsb.harbor_viz_club", "Arc_sb:craft:potion_water_breathing"],
+		["loc.bmsb.neptar_grotto", "Arc_sb:prep:wb_potion"], ["loc.bmsb.neptar_grotto", "Arc_sb:1107:pledge"], ["loc.bmsb.neptar_grotto", "HOME"],
+		["loc.bmsb.maelstrom_0909", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.maelstrom_0909", "+Arc_sb:0909:fight", "Arc_sb:0909:stealth"],
+		["loc.bmsb.imperial_fleet_1112", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.imperial_fleet_1112", "+Arc_sb:1112:fight", "Arc_sb:1112:stealth"],
+		["loc.bmsb.harbor_viz_club", "Arc_sb:viz:join_club_invite"], ["loc.bmsb.harbor_viz_club", "Arc_sb:viz:sell_mazardan"],
+		["loc.bmsb.harbor_viz_club", "Arc_sb:craft:trident_of_the_reef_plus1"], ["loc.bmsb.harbor_viz_club", "Arc_sb:craft:cloak_of_the_tides"],
+		["loc.bmsb.harbor_viz_club", "Arc_sb:unlock_slice2"],      # server fault: winning 2618 in slice 1 fails settle_combat with smoking_bay_slice_mismatch
+		["loc.bmsb.ochre_lagoon_1816", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.ochre_lagoon_1816", "+Arc_sb:1816:fight", "Arc_sb:1816:salvage"],
+		["loc.bmsb.ochre_ship_2618", "+Arc_sb:2618:fight", "Arc_sb:2618:accord", "Arc_sb:2618:misdirect"],
+		["loc.bmsb.harbor_viz_club", "NEXT"],
+		["loc.bmsb.mermaid_isle_2114", "Arc_sb:2114:wait_moon"], ["loc.bmsb.mermaid_isle_2114", "Arc_sb:2114:escort"],
+		["loc.bmsb.viz_pillars_2410", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.viz_pillars_2410", "Arc_sb:2410:infuse2"],
+		["loc.bmsb.azure_grottos_2416", "Arc_sb:prep:wb_viz", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.azure_grottos_2416", "+Arc_sb:2416:trial", "Arc_sb:2416:treaty"],
+		["loc.bmsb.viz_pillars_2410", "Arc_sb:2410:infuse2"], ["loc.bmsb.viz_pillars_2410", "Arc_sb:2410:infuse2"], ["loc.bmsb.viz_pillars_2410", "HOME"],
+		["loc.bmsb.crystalline_2714", "Arc_sb:prep:wb_viz", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.crystalline_2714", "Arc_sb:2714:survey"],
+		["loc.bmsb.crystalline_2714", "+Arc_sb:2714:fight", "Arc_sb:2714:seal_pillars"],
+		["loc.bmsb.dragon_turtle_1914", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.dragon_turtle_1914", "Arc_sb:1914:withdraw"],
+		["loc.bmsb.dragon_turtle_1914", "+Arc_sb:1914:fight", "Arc_sb:1914:tribute", "Arc_sb:1914:stealth"],
+		["loc.bmsb.dragon_turtle_1914", "Arc_sb:rest:short"]],
+	"smoking_bay stealth" = [["loc.bmsb.harbor_viz_club", "Arc_sb:unlock_slice2"], ["loc.bmsb.mermaid_isle_2114", "Arc_sb:2114:wait_moon"], ["loc.bmsb.mermaid_isle_2114", "Arc_sb:2114:escort"],
+		["loc.bmsb.viz_pillars_2410", "Arc_sb:prep:wb_viz", "Arc_sb:prep:wb_ritual"],
+		["loc.bmsb.dragon_turtle_1914", "Arc_sb:1914:stealth"]],
+	"smoking_bay colossus" = [["loc.bmsb.mermaid_isle_2114", "Arc_sb:2114:wait_moon"],
+		["loc.bmsb.mermaid_isle_2114", "Arc_sb:rest:long"], ["loc.bmsb.mermaid_isle_2114", "Arc_sb:rest:long"], ["loc.bmsb.mermaid_isle_2114", "Arc_sb:rest:long"],
+		["loc.bmsb.mermaid_isle_2114", "Arc_sb:rest:long"], ["loc.bmsb.mermaid_isle_2114", "Arc_sb:rest:long"], ["loc.bmsb.mermaid_isle_2114", "Arc_sb:rest:long"],
+		["loc.bmsb.crystalline_2714", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.crystalline_2714", "Arc_sb:2714:survey"],
+		["loc.bmsb.mermaid_isle_2114", "Arc_sb:2114:wait_moon"],
+		["loc.bmsb.crystalline_2714", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.crystalline_2714", "+Arc_sb:2714:fight"]]}
 ## Ways of a region: two places, and the journey between them; without one it is a few steps.
 const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.0913_to_0912"], ["loc.bm.harbor", "loc.bmb1.inuacus_gate", "leg.bm.0913_to_1113"], ["loc.bm.harbor", "loc.bmb1.blackoak_gate", "leg.bm.0913_to_0407"], ["loc.bmb1.blackoak_gate", "loc.bmb1.caravan_ridge", "leg.bm.0407_to_0702"],
 	["loc.bmb1.fishing_dock", "loc.bmb1.signal_tower"], ["loc.bmb1.inuacus_gate", "loc.bmb1.inuacus_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_stores"], ["loc.bmb1.caravan_ridge", "loc.bmb1.caravan_wagons"], ["loc.bmb1.caravan_wagons", "loc.bmb1.caravan_hollow"],
@@ -94,22 +122,30 @@ const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.
 		["loc.bmv.gamla_thingstead", "loc.bmv.taldane_hall", "leg.bmv.2509_to_2505", true], ["loc.bmv.taldane_hall", "loc.bmv.daretop_hall", "leg.bmv.2505_to_2704", true],
 		["loc.bmv.daretop_hall", "loc.bmv.gamla_thingstead", "leg.bmv.2704_to_2509", true],
 		["loc.bmv.taldane_hall", "loc.bmv.thingstead_council", "leg.bmv.taldane_to_moot", true], ["loc.bmv.daretop_hall", "loc.bmv.thingstead_council", "leg.bmv.2704_to_moot", true],
-		["loc.bmv.gamla_thingstead", "loc.bmv.thingstead_council", "leg.bmv.2509_to_moot", true]]}
+		["loc.bmv.gamla_thingstead", "loc.bmv.thingstead_council", "leg.bmv.2509_to_moot", true]],
+	smoking_bay = [["loc.bmsb.harbor_viz_club", "loc.bmsb.neptar_grotto"], ["loc.bmsb.harbor_viz_club", "loc.bmsb.imperial_fleet_1112"], ["loc.bmsb.harbor_viz_club", "loc.bmsb.mermaid_isle_2114"],
+		["loc.bmsb.neptar_grotto", "loc.bmsb.maelstrom_0909"], ["loc.bmsb.neptar_grotto", "loc.bmsb.imperial_fleet_1112"], ["loc.bmsb.maelstrom_0909", "loc.bmsb.imperial_fleet_1112"],
+		["loc.bmsb.imperial_fleet_1112", "loc.bmsb.ochre_lagoon_1816"], ["loc.bmsb.ochre_lagoon_1816", "loc.bmsb.ochre_ship_2618"], ["loc.bmsb.ochre_lagoon_1816", "loc.bmsb.dragon_turtle_1914"],
+		["loc.bmsb.ochre_ship_2618", "loc.bmsb.azure_grottos_2416"], ["loc.bmsb.mermaid_isle_2114", "loc.bmsb.viz_pillars_2410"], ["loc.bmsb.mermaid_isle_2114", "loc.bmsb.azure_grottos_2416"],
+		["loc.bmsb.mermaid_isle_2114", "loc.bmsb.dragon_turtle_1914"], ["loc.bmsb.viz_pillars_2410", "loc.bmsb.azure_grottos_2416"], ["loc.bmsb.azure_grottos_2416", "loc.bmsb.crystalline_2714"],
+		["loc.bmsb.azure_grottos_2416", "loc.bmsb.dragon_turtle_1914"]]}
 ## What the button of a way is called, before the place it leads to.
-const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:", vasan = "vs_travel:"}
-const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest", vasan = "Arc_vs:long_rest"}
+const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:", vasan = "vs_travel:", smoking_bay = "sb:travel:"}
+const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest", vasan = "Arc_vs:long_rest", smoking_bay = "Arc_sb:rest:long"}
 ## Action that opens part 2 where there is no NextPart button.
-const UNLOCK := {ostrobard = "bmo:unlock_slice2", vasan = "vs:enter_s2"}
+const UNLOCK := {ostrobard = "bmo:unlock_slice2", vasan = "vs:enter_s2", smoking_bay = "sb:unlock_slice2"}
 ## Every fight of a region.
 const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.troll_prowlers", "bmb1.troll_carrion_pair", "bmb2.ochre_jellies", "bmb2.black_pudding", "bm.0107.vanguard", "bm.0107.supply_train", "bm.0107.sigrun_command", "bmb2.maracan_court"],
 	legacy = ["bml.gatehouse", "bml.scriptorium", "bml.barracks", "bml.darkheart"], "legacy coven" = ["bml.coven_shrine"], "legacy report" = [],
 	ostrobard = ["bmo.1103_centaurs", "bmo.1503_hippogriffs", "bmo.1302_camden_mines", "bmo.1706_roc_isolated"], "ostrobard unprepared" = ["bmo.1706_roc_unprepared"],
 	raven = ["bmr.rinisar_camp", "bmr.hydra_cave", "bmr.bateaters", "bmr.tribute_place", "bmr.bloodcrushers", "bmr.elana_sanctum"],
 	vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command", "bmv.taldane_ragnar", "bmv.daretop_hamdir", "bmv.gamla_yngvar"],
-	"vasan force" = ["bmv.egil_command", "bmv.taldane_ragnar", "bmv.daretop_hamdir", "bmv.gamla_yngvar"]}
-const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"]}      ## how the fights of a first part begin
+	"vasan force" = ["bmv.egil_command", "bmv.taldane_ragnar", "bmv.daretop_hamdir", "bmv.gamla_yngvar"],
+	smoking_bay = ["bmsb.0909_maelstrom", "bmsb.1112_wreck", "bmsb.1816_lagoon", "bmsb.2618_ochre_ship", "bmsb.2416_azure_trial", "bmsb.2714_skeleton", "bmsb.1914_dragon_turtle"],
+	"smoking_bay stealth" = [], "smoking_bay colossus" = ["bmsb.2714_skeleton"]}
+const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"], smoking_bay = ["bmsb.0909", "bmsb.1112", "bmsb.1816", "bmsb.2618"]}      ## how the fights of a first part begin
 ## A choice that begins a fight; the names differ from region to region.
-static var _fights := RegEx.create_from_string(":(combat|fight|holmgang)|combat_")
+static var _fights := RegEx.create_from_string(":(combat|fight|holmgang|trial)|combat_")
 const TRIES := 2      ## how often a fight is tried before the party settles it in another way, if there is one
 var land := ""
 var land_part := ""
@@ -302,7 +338,7 @@ func _rests(s: Dictionary) -> bool:
 static func _stays(r: Dictionary) -> Dictionary:
 	var kept := {place = r.location_id, reputation = Clicks.list(r, "factions").map(func(f: Dictionary) -> Array: return [f.faction_id, f.reputation]), known = Clicks.list(r, "knowledge").size(),
 		actions = r.actions.filter(func(a: Dictionary) -> bool: return a.category != "restoration").map(func(a: Dictionary) -> String: return a.id)}      # a night in the castle heals as well
-	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables", "succession_outcome", "grain_pledge", "npc_status", "signet_status", "omens_read"]: kept[k] = r.get(k)
+	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables", "succession_outcome", "grain_pledge", "npc_status", "signet_status", "omens_read", "viz_total", "viz_by_form", "viz_club_member", "viz_club_invited", "pillars_infused", "pillar_tier_title"]: kept[k] = r.get(k)
 	return JSON.parse_string(JSON.stringify(kept))
 
 func _home(r: Dictionary) -> void:
@@ -448,6 +484,7 @@ func turn(s: Dictionary, me: Dictionary, foes: Array) -> bool:
 		if hydra:
 			if may.call("alchemists_fire") and not "burning" in hydra[0].get("conditions", []) and p._once("arm af"): if await p._use(s, "alchemists_fire"): return true
 			if may.call("fire_bolt") and me.action_available and p._once("arm fire_bolt"): if await p._use(s, "fire_bolt"): return true
+		elif foes.any(func(f: Dictionary) -> bool: return f.kind == "water_elemental") and may.call("ray_of_frost") and me.action_available and p._once("arm frost"): if await p._use(s, "ray_of_frost"): return true
 		elif may.call("sorcerous_burst") and me.action_available and p._once("arm burst"): if await p._use(s, "sorcerous_burst"): return true
 	return await super(s, me, foes)
 

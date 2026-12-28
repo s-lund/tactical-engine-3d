@@ -198,8 +198,14 @@
     Castle Blackmarsh `0913` harbor signet hook, leaving for the castle and coming back, and saving
     in the middle of it and of a fight, with mouse and with keyboard alone; compared with the
     browser's own components.
-  - [ ] Step 7, parts G–H: the other two regions, one after the other (Smoking Bay, Dragon
-    Mountain).
+  - [x] Step 7, part G: the region Smoking Bay (Smoking Bay Exploration & Viz) with both parts, all 11
+    locations, all 7 encounters (including live underwater 3D combat, 3×3 Maelstrom Water Elemental,
+    3×3 Giant Sea Serpent, 3×3 Partial & CR 11 Crystalline Skeleton Colossus, unmodified CR 17 4×4
+    Dragon Turtle, and dry-deck Ochre Empire Search Ship), Viz economy & 6/6 submerged pillars, 28-day
+    lunar calendar, underwater readiness warnings and metric depth conversion, leaving for the castle
+    and coming back, and saving in the middle of it and of an underwater fight, with mouse and with
+    keyboard alone; compared with the browser's own components.
+  - [ ] Step 7, part H: the remaining region (Dragon Mountain).
   - [x] Step 8: hero equipment in 3D (`498d61e` — all 277 legal hand combinations across 18 holds,
     4 armors, 12 unarmored class outfits × 3 bodies, live set switching, lit torches, dropped weapon
     ground props, Wild Shape & portrait-species fallback; `equipment.tscn` + live Vulkan `live_gear.tscn`).

@@ -1,7 +1,7 @@
 class_name Region extends RefCounted
 ## A region around Blackmarsh while the party is there (components/regions/ in the browser version).  Here is what all of them share: what stands over the picture, the groups of choices, the ledger with its tabs, the large map, and what is said about a fight that belongs to a region.
-## Every region fills this frame in a file of its own: borders.gd, legacy.gd, ostrobard.gd, raven.gd, vasan.gd.  What can be done, what it costs and why something is locked is said by the server; the names of its planning (slices, K1, K3, ids) are left out or put into plain words.
-const READY: Array[String] = ["borders", "legacy", "ostrobard", "raven", "vasan"]      ## those this version can play
+## Every region fills this frame in a file of its own: borders.gd, legacy.gd, ostrobard.gd, raven.gd, vasan.gd, smoking_bay.gd.  What can be done, what it costs and why something is locked is said by the server; the names of its planning (slices, K1, K3, ids) are left out or put into plain words.
+const READY: Array[String] = ["borders", "legacy", "ostrobard", "raven", "vasan", "smoking_bay"]      ## those this version can play
 ## Ground and border of a choice, by what kind of choice the server calls it (variantClasses).
 const LOOKS := {combat = ["#2D1310", "#A8402E"], primary = ["#2B2011", "#B98A34"], travel = ["#122223", "#2F7274"], warning = ["#2B1A10", "#C2622E"]}
 const GREEN := ["#3F8F6B", "#0F2A1F", "#BFEBD3"]
@@ -33,6 +33,8 @@ func quests(r: Dictionary) -> Array: return [] if not r.get("quests") is Diction
 
 ## What the party has to know before it chooses anything: [heading, text], or [].
 func warns(_r: Dictionary) -> Array: return []
+## Warnings shown below the scene description (e.g. underwater dive readiness): [heading, lines], or [].
+func cautions(_r: Dictionary) -> Array: return []
 ## The verdict of a region once settled: [heading, text], or [].
 func ending(_r: Dictionary) -> Array: return []
 ## The force on the march that belongs to this region, or "": the server lists those of all regions.
@@ -42,7 +44,7 @@ func indoors(_r: Dictionary) -> bool: return false
 
 # ---------------------------------------------------------------- which one
 static func make(id_: String) -> Region:
-	var r: Region = {borders = Borders, legacy = Legacy, ostrobard = Ostrobard, raven = Raven, vasan = Vasan}[id_].new()
+	var r: Region = {borders = Borders, legacy = Legacy, ostrobard = Ostrobard, raven = Raven, vasan = Vasan, smoking_bay = SmokingBay}[id_].new()
 	r.id = id_
 	r.tab = r.tabs()[0][0]
 	return r
@@ -132,12 +134,12 @@ func knowledge(to: VBoxContainer, title: String, all: Array) -> void:
 		small(v, k.summary, Color("#CFC2A6"))
 
 ## How long something still takes that goes on without the party.  Clocks of other regions have no name yet, only an id: they are left out until they run.
-func clocks(to: VBoxContainer, title: String, all: Array, says_dormant := false) -> void:
+func clocks(to: VBoxContainer, title: String, all: Array, says_dormant := false, bar := Color("#D09A3A")) -> void:
 	heading(to, title)
 	for c: Dictionary in shown_clocks(all):
 		var v := card(to)
 		pair(v, plain(c.label) if c.label == c.clock_id else c.label, HeroDraft.words(c.status))
-		v.add_child(Ui.Bar.new(minf(1, c.elapsed_rounds / float(c.deadline_rounds)) if c.deadline_rounds > 0 else 0.0, Color("#D09A3A"), wide - 20))
+		v.add_child(Ui.Bar.new(minf(1, c.elapsed_rounds / float(c.deadline_rounds)) if c.deadline_rounds > 0 else 0.0, bar, wide - 20))
 		small(v, "Stage %d/%d · %d/%d hr%s" % [c.stage, c.max_stages, roundi(c.elapsed_rounds / 600.0), roundi(c.deadline_rounds / 600.0), " · ticks only once its hook is discovered" if says_dormant and c.status == "dormant" else ""])
 static func shown_clocks(all: Array) -> Array: return all.filter(func(c: Dictionary) -> bool: return c.label != c.clock_id or c.status != "dormant")
 

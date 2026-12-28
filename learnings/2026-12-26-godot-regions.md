@@ -143,6 +143,38 @@ and omits `Encounters` until populated.
   all `VASAN_KNOWLEDGE` entries even while `status == "unheard"`, and `vasan_huscarl` spawns use `blk.srd_ref`
   (`"Warrior Veteran"`) as their combat name.
 
+### Found in Smoking Bay (27 December 2026, on commit `4bc716b`)
+
+- **CRITICAL — Winning `encounter.bmsb.2618_ochre_ship` in Slice 1 crashes `settle_combat` (`engine-backend/campaign_arcs_smoking_bay.py:2493`):**
+  `SmokingBayArcAdapter.settle_combat` computes `effective_slice = "slice2" if sbsess.state.slice_unlocked >= 2 else "slice1"`
+  *before* calling `settle_smoking_bay_victory()`, which calls `resolve_ochre_ship_2618(mode="defeated")` and sets
+  `slice_unlocked = 2`. Constructing `ArcSliceSnapshot(slice="slice1", ...)` then fails Pydantic validation with
+  `ValueError: smoking_bay_slice_mismatch:slice=slice1,slice_unlocked=2` on the killing blow (`apply_command` on
+  line 2270 computes `effective_slice` *after* mutating state, so noncombat resolution works, and combat works if
+  `sb:unlock_slice2` was already triggered beforehand).
+- **`clock.bm.2714.crystalline_rebuild` skips `"complete"` (`Crystalline Skeleton Colossus`) on a single-jump clock expiry (`engine-backend/adventure/smoking_bay_operations.py:635`):**
+  When a single `wait_for_full_moon` leap crosses the 28-day (`672 hr`) deadline, `advance_clocks_and_signals` marks
+  `c2714.status = "expired"` before `_advance_rounds` checks `if c2714.status == "active":`, leaving
+  `crystalline_stage` at `"coalescing"` (`Partial Crystalline Skeleton`, 145 HP) instead of advancing to `"complete"`
+  (`Crystalline Skeleton Colossus`, CR 11, 225 HP). Reaching active Stage 2 (`480–671 hr`, e.g. surveying just after
+  Full Moon Day 5 and waiting to Day 31 at `616 hr`) triggers `"complete"` properly.
+- **Smoking Bay monsters inherit Fighter's `Savage Attacker` feat (`engine-backend/campaign_arcs_smoking_bay.py:338–351`):**
+  `spawn_smoking_bay_unit` falls back to `base_kind = "fighter"` in `apply_sheet(...)` for creatures absent from
+  `SHEETS`, leaking `SHEETS["fighter"]`'s `Savage Attacker` weapon-dice reroll onto Smoking Bay bosses (observed live
+  in combat logs for `Dragon Turtle` and `Crystalline Skeleton Colossus`).
+- **Misleading underwater/suffocation effect labels (`engine-backend/srd/effects.py:217–249`):**
+  `"underwater"` reuses label/icon key `"water_breathing"` (so unprepared heroes without Water Breathing show
+  `"Water Breathing · Underwater (SRD 5.2 p. 16)..."`), and `"suffocating"` reuses `"ray_of_enfeeblement"`.
+- **Underwater Fire Resistance `playback.damage` / log reporting:** underwater `Fire Bolt` properly halves actual
+  boss HP (`184 → 174`, `-10` HP) and hover-card preview (`1–10 dmg`, `Resistant (½)`), but emits the un-halved
+  `21` in `playback.damage` and `combat_log` (`21 fire (critical)`).
+- **Minor presentation & epistemic quirks:** `assess_dive_readiness` emits dive warnings even at `depth_feet == 0`
+  surface locations (`0913`, `2114`); `build_smoking_bay_view` sends full summaries for `unheard` knowledge entries
+  and spoiler text in `rumor.bm.07` (`(partially false: he actually offers 200 gp per Viz)`) and `rumor.bm.17`
+  (`False rumor claiming...`) while `rumor_heard`; and `_portraits_for_location` is static by location, keeping
+  defeated bosses (`Dragon Turtle`, `Lord Travvarn`, `Archon Devers`) or off-site NPCs (`Lord Travvarn` at `1816`,
+  `Sapphire Enchantress` at `2410`) visible.
+
 ### Borders, in the browser version only
 
 Under Sigrun's march it lists the forces of all regions as brigands, ten clocks
@@ -182,6 +214,13 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   so reloading `Before <n>` after a combat defeat could race `refresh()` rebuilding `Manual_` buttons while
   `regionplay.gd` cleared `_loads` prematurely. `autoplay.gd` now waits for `m.loaded` on `["parties", "load"]`,
   and `regionplay.gd` clears `_loads` in `next(s)` once gameplay resumes.
+- **Smoking Bay cautions box, amphibious status icon, and underwater parity (`smoking_bay.gd`, `region.gd`, `district.gd`, `signs.gd`, `link.gd`):**
+  `Region.cautions(r)` renders `dive_warnings` in a warm orange `Underwater readiness` panel below the scene
+  description with metric depth translation; `Region.clocks()` accepts an optional progress-bar tint (teal `#14B8A6`
+  for Smoking Bay); `Signs.LIKE.amphibious = "water_breathing"` replaces raw `"AM"` text above amphibious creatures
+  (`dragon_turtle`, `azure_king`, `chuul`, `merrow`); full-moon days omit the duplicate `" · Full Moon"` suffix on
+  the amber pill; `same_campaign.gd` applies `SAID` rewrites to the underwater combat banner inside `_round()` and
+  checks dormant-only clock notes strictly; and 15 bare Smoking Bay error codes are mapped in `Link.CODES`.
 
 ## The scripted player
 
@@ -213,6 +252,13 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   never plans nonexistent reverse hops. A dedicated `SIGNET` goal exercises the Castle Blackmarsh `0913` harbor
   signet hook (`FoldHooks` → `signet_inquire` → `signet_haggle` / `signet_redeem`) and verifies signet recovery +
   intact Vasan state upon return, alongside pure unchanged `HOME` round-trips in both parts.
+- **Smoking Bay combat detection, Cold priority, and server-bug workarounds (`regionplay.gd`):** `_fights` now
+  matches `:trial` (`sb:2416:trial`) alongside `:combat`, `:fight`, and `:holmgang`; `turn()` prioritizes
+  `ray_of_frost` against `water_elemental` to exercise Cold slow (`Freeze`); `ROUTES.smoking_bay` triggers
+  `sb:unlock_slice2` at `harbor_viz_club` before `2618_ochre_ship` combat so winning the dry-deck battle works
+  around the server's Slice 1 `smoking_bay_slice_mismatch` bug; and `"smoking_bay colossus"` advances past the
+  first Full Moon (`Day 6`) before surveying `2714` and waiting one cycle (`Day 32`, `616/672 hr`) so the clock
+  reaches active Stage 2 and spawns CR 11 `Crystalline Skeleton Colossus` (225 HP).
 
 ## A fight the server cannot finish
 

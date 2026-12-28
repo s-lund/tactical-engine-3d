@@ -115,7 +115,7 @@ func _show_region(c: Dictionary, free: bool) -> void:
 		_fit())
 	_fit.call_deferred()
 	var told := region.news(r)
-	here.build([r.location_name, r.description, region.quests(r), region.ending(r), told.is_empty(), hud.root.size], _region_place.bind(r, told.is_empty()))
+	here.build([r.location_name, r.description, region.quests(r), region.cautions(r), region.ending(r), told.is_empty(), hud.root.size], _region_place.bind(r, told.is_empty()))
 	news.build([told, hud.root.size] if told else null, _just_now.bind(told.map(func(t: String) -> Dictionary: return {text = t})))
 	hud.place.guests(r.portraits.map(func(p: Dictionary) -> Dictionary: return {name = p.name, picture = Ui.asset(p.url)}), below, region.tags(r))
 
@@ -351,6 +351,15 @@ func _region_place(r: Dictionary, alone: bool) -> void:
 		for q: String in qs: line.add_child(Ui.chip(q, ["#4A3D2F", "#1B1712", "#D2C5AC"], 14))
 		lines.append(line)
 	lines.append(Ui.words(r.description, 0, 19, Color("#E2D6BC")))
+	var warn := region.cautions(r)
+	if warn:
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", Ui.box(Color("#31190B", .95), Color("#C2622E"), 10))
+		var v := Ui.column(4)
+		if warn[0]: v.add_child(_small(warn[0], Color("#FDBA74")))
+		for line_text: String in warn[1]: v.add_child(Ui.words("• " + line_text, 0, 16, Color("#FFEDD5")))
+		p.add_child(v)
+		lines.append(p)
 	var end := region.ending(r)
 	if end:
 		var p := PanelContainer.new()
