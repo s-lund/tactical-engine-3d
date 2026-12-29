@@ -83,6 +83,18 @@ func sync_hero(u: Dictionary, state: Dictionary) -> void:
 	if next == null: return
 	_swap_actor(next)
 
+## Keep the gameplay figure, its contact, heading and target in the original square.
+func dress_scenery(placement: Dictionary) -> void:
+	if not scenery or unit.kind != "grain_sacks": return
+	var key: String = placement.get("model", unit.kind)
+	if actor.kind != key: _swap_actor(Kinds.make(key))
+	if placement and actor is Model:
+		var yaw := angle(unit.get("facing", "S"))
+		var mesh := actor.get_child(0) as Node3D
+		mesh.rotation.y = placement.yaw - yaw
+		var offset: Vector3 = placement.origin - placement.target
+		mesh.position = offset.rotated(Vector3.UP, -yaw)
+
 func _swap_actor(next: Actor) -> void:
 	var old := actor
 	var was_heading := old.heading

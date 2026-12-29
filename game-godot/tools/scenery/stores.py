@@ -4,7 +4,7 @@ from craft import UP, TAU, rgb, radial, goods
 from masonry import arch
 
 
-def crate(p, i):
+def crate(p, i, *, narrow=False):
     def chest(x, y, z, w, d, h, style):
         # Planks, rails, nail heads and an inset floor, also on the unseen sides.
         for j in range(6):
@@ -36,12 +36,18 @@ def crate(p, i):
         if style == 1:
             for j in range(48):
                 spot = p.rng.uniform(-1, 1, 2)
-                p.rock([x+spot[0]*.37, y+spot[1]*.25, z+h-.12+.08*p.rng.random()],
+                p.rock([x+spot[0]*.37, y+spot[1]*(.12 if narrow else .25), z+h-.12+.08*p.rng.random()],
                        [.14, .12, .12], p.rng.choice(["666065", "57504e", "a46f4e", "87817c"]))
         if style == 2:
             for j in [-1, 1]:
                 p.block([x+j*w*.27, y, z+h+.004], [.06, d+.16, .02], "696059", "iron")
                 p.block([x, y+j*d*.27, z+h+.012], [w+.16, .06, .02], "696059", "iron")
+    if narrow:
+        # A shallow box for the lip of an enterable square. Keep the plank,
+        # nail and brace sizes of the large chests and build shorter end panels.
+        chest(0, 0, 0, 1.04, .50, .72 if i == 0 else .60, i)
+        p.scatter(.59, .32, 14, size=.04)
+        return
     if i == 2:
         chest(.0, 0, 0, 1.14, .87, .60, 2)
         chest(-.12, .04, .62, .83, .59, .48, 0)

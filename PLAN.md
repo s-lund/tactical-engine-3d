@@ -1,5 +1,7 @@
 # Tactical game and engine roadmap
 
+- [x] **Scenery placement in three encounters (29 December 2026)** — Live battles use paired sack barricades at Drowned Mill and the **By guard** layout in the Hollowbeck mine. The graveyard keeps its five headstones. [Open the viewer](game-godot/placements.cmd) to orbit the [12 placements](docs/scenery-placement-alignment.md), compare layouts and inspect footprints. [Rebuild and checks](prompts/2026-12-29-scenery-placement.md).
+
 - [x] **Regional server fixes (28 December 2026)** — All fifteen faults found by playing the Blackmarsh regions in Godot are repaired: three fights that crashed or could not start, saves refused after a fight or a Vasan spell, Fighter feats on monsters, preparations without their promised effect, conditions that outlasted a fight, rumors that gave away their truth, and portraits of beaten foes. Castle Intrigue, which came to `master` meanwhile, is repaired in the same way. Fallen heroes now wake at 1 HP after a victory. Hold Person no longer holds a target that saved. A hero's Concentration on foes or areas ends with the fight, four more conditions have an icon, and flyers rise from the ground in the browser. `COMBAT_RULES_VERSION` is 2, so a fight saved midway before this change starts again from before the fight.
   [Prompt](prompts/2026-12-28-regional-server-fixes.md) ·
   [Learnings](learnings/2026-12-28-regional-server-fixes.md).

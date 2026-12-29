@@ -1,0 +1,399 @@
+extends "res://scripts/scenery.gd"
+## Freeze a real battle at its opening state. No network, input to the battle or save data.
+const SOURCE := "res://build/encounters.json"
+const TITLES := ["Drowned Mill", "Desecrated Row", "Mine entrance"]
+const CYAN := Color("#73e4d8")
+var battle := Battle.new()
+var openings: Array
+var clustered := true
+var beside := true
+var entries: Array[Dictionary]
+var overlay := MeshInstance3D.new()
+var original := false
+var guides := false
+var show_figures := true
+
+func _ready() -> void:
+	stage = battle.stage
+	land = battle.land
+	battle.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(battle)
+	_controls()
+	display.add_child(overlay)
+	overlay.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if not FileAccess.file_exists(SOURCE):
+		push_error("Run game-godot/placements.cmd to prepare encounter states.")
+		get_tree().quit(1)
+		return
+	openings = JSON.parse_string(FileAccess.get_file_as_string(SOURCE))
+	var args := Cli.read()
+	clustered = not args.has("previous")
+	beside = not args.has("behind")
+	_show(int(args.get("map", 1))-1)
+	if args.has("guides"): _guides()
+	if args.has("original"): _before()
+	if args.has("alone"): _figures()
+	if args.has("item"): _inspect(entries[int(args.item)-1].hint.feature_id)
+	if args.has("check"): _check()
+	elif args.has("shots"): _shots(args.shots, args.has("map"))
+
+func _show(index: int) -> void:
+	page = posmod(index, openings.size())
+	original = false
+	focus = ""
+	_load_layout()
+	_inspect("")
+
+func _previous() -> bool:
+	return not clustered and openings[page].has("previous")
+
+func _layout_key() -> String:
+	if _previous(): return "previous"
+	if not beside and openings[page].has("behind"): return "behind"
+	return "live"
+
+func _opening() -> Dictionary:
+	return openings[page][_layout_key()]
+
+func _load_layout() -> void:
+	var preview := _layout_key() != "live"
+	get_window().title = "Encounter placement · " + TITLES[page] + (" · Preview" if preview else " · Live layout")
+	battle.scenery.use_packing = not _previous()
+	battle.show_state(_opening())
+	battle.hud.hide()
+	battle.marks.show_state(battle.state, true)
+	entries = battle.scenery.rows.duplicate()
+	_draw_guides()
+
+func _focus_anchor() -> Vector3:
+	for row in entries:
+		if row.hint.feature_id == focus: return row.get("target", row.centre)
+	return Vector3.ZERO
+
+func _layout(use_cluster: bool, at_side := beside) -> void:
+	if not openings[page].has("previous") or (use_cluster == clustered and at_side == beside): return
+	var last := _focus_anchor()
+	clustered = use_cluster
+	beside = at_side
+	_load_layout()
+	# Compare the entire map from the same camera, or track the inspected item.
+	stage.target_to += _focus_anchor() - last
+	stage.look(0)
+	if original:
+		original = false
+		_before()
+	else:
+		_present()
+		_menu()
+
+func _before() -> void:
+	original = not original
+	var s := _opening()
+	battle.show_state(s.merged({scenery_placements = []}, true) if original else s)
+	battle.hud.hide()
+	battle.marks.show_state(battle.state, true)
+	_present()
+	_menu()
+
+func _present() -> void:
+	stage.ground_look.set_shader_parameter("grid", .22 if grid else 0.)
+	# Raised masonry and water sit above the ground shader's grid.
+	battle.marks.look.set_shader_parameter("grid", (.35 if land.heights else .15) if grid else 0.)
+	overlay.visible = guides
+	for f: Figure in battle.figures.values():
+		f.visible = f.scenery or show_figures
+		if f.ring: f.ring.hide()
+		for sign_node: Node3D in f.signs.values(): sign_node.hide()
+		f.set_height(land)
+		f.update(0)
+
+func _inspect(key: String) -> void:
+	focus = key
+	_present()
+	_frame()
+	_menu()
+
+func _frame() -> void:
+	if not openings or not stage: return
+	var screen := get_viewport().get_visible_rect().size
+	width = clampf(screen.x*.19, 222., 288.)
+	stage.aside = -(width+24)*.5 if ui.visible else 0.
+	stage.up = deg_to_rad(38.)
+	stage.yaw_to = deg_to_rad(18.)
+	stage.target_to = Vector3.UP*.25
+	var size := Vector2(land.w, land.h) * Kinds.TILE
+	var across := size.x*.95 + size.y*.31 + 1.5
+	var high := (size.y*.95 + size.x*.31)*sin(stage.up) + 2.8
+	for row in entries:
+		if row.hint.feature_id != focus: continue
+		var point: Vector3 = row.get("target", row.centre)
+		stage.target_to = point + Vector3.UP*.63
+		stage.yaw_to += row.yaw
+		stage.up = deg_to_rad(26.)
+		across = 5.7
+		high = 3.9
+	stage.zoom_to = minf((screen.x+stage.aside*2-42)/across, (screen.y-60)/high)
+	stage.look(0)
+
+func _grid() -> void:
+	grid = not grid
+	_present()
+	_menu()
+
+func _guides() -> void:
+	guides = not guides
+	if guides: grid = true
+	_present()
+	_menu()
+
+func _figures() -> void:
+	show_figures = not show_figures
+	_present()
+	_menu()
+
+func _menu() -> void:
+	for child in menu.get_children():
+		menu.remove_child(child)
+		child.queue_free()
+	menu.position = Vector2(18, 18)
+	menu.size = Vector2(width, 0)
+	_label("ENCOUNTER   /   %02d   OF   03" % (page+1), 14, GOLD)
+	for i in TITLES.size(): _button(menu, "%d    %s" % [i+1, TITLES[i]], _show.bind(i), page == i)
+	menu.add_spacer(false).custom_minimum_size.y = 5
+	if openings[page].has("previous"):
+		var preview := _layout_key() != "live"
+		_label("PREVIEW     ·     C" if preview else "LIVE LAYOUT     ·     C", 14, GOLD)
+		var layouts := HBoxContainer.new()
+		menu.add_child(layouts)
+		_button(layouts, "Previous", _layout.bind(false), not clustered)
+		_button(layouts, "Clustered", _layout.bind(true), clustered)
+		if clustered and openings[page].has("behind"):
+			var guard := HBoxContainer.new()
+			menu.add_child(guard)
+			_button(guard, "By guard", _layout.bind(true, true), beside)
+			_button(guard, "Behind guard", _layout.bind(true, false), not beside)
+	var compare := HBoxContainer.new()
+	menu.add_child(compare)
+	_button(compare, "Original art", _compare.bind(true), original)
+	_button(compare, "Placed art", _compare.bind(false), not original)
+	_button(menu, "Whole map", _inspect.bind(""), focus.is_empty())
+	for row in entries:
+		var name_: String = Kinds.title(row.model) if row.has("model") else "Skipped"
+		_button(menu, "%d, %d    %s" % [row.tile.x, row.tile.y, name_], _inspect.bind(row.hint.feature_id), focus == row.hint.feature_id)
+		if row.reason: _label(row.reason, 15, Color("#f2997d"))
+	var tools := HBoxContainer.new()
+	menu.add_child(tools)
+	_button(tools, "Pause" if spin else "Orbit", _spin, spin)
+	_button(tools, "Grid", _grid, grid)
+	_button(tools, "Guides", _guides, guides)
+	_button(menu, "Hide figures" if show_figures else "Show figures", _figures)
+	var turn := HBoxContainer.new()
+	menu.add_child(turn)
+	_button(turn, "‹   Q", _turn.bind(-1))
+	_button(turn, "Reset", _frame)
+	_button(turn, "E   ›", _turn.bind(1))
+	if guides:
+		_label("Gold    Cover tile", 15, GOLD)
+		_label("Teal    Base and facing", 15, CYAN)
+	_help(get_viewport().get_visible_rect().size)
+
+func _compare(before: bool) -> void:
+	if original != before: _before()
+
+func _turn(direction: int) -> void:
+	stage.yaw_to += PI*.5*direction
+
+func _process(dt: float) -> void:
+	super(dt)
+	land.step(dt)
+	battle.lights.step(dt)
+	battle.marks.step(dt)
+	for f: Figure in battle.figures.values(): f.update(dt)
+	_visibility(dt)
+
+func _visibility(dt: float) -> void:
+	if show_figures and focus.is_empty():
+		battle._thin(dt)
+	else:
+		for a: Actor in battle.scenery.edges.values(): a.see(1.)
+		for f: Figure in battle.figures.values():
+			if f.scenery: f.actor.see(1.)
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo:
+		match e.keycode:
+			KEY_C: _layout(not clustered)
+			KEY_TAB: _before()
+			KEY_F: _guides()
+			_:
+				if e.keycode >= KEY_4 and e.keycode <= KEY_9: return
+				super(e)
+		return
+	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed and not dragged:
+		var best := INF
+		var key := ""
+		for row in entries:
+			if not row.has("model"): continue
+			var height: float = Kinds.models[row.model].height_m
+			var at := stage.camera.unproject_position(row.target + Vector3.UP*height*.43)
+			var d := at.distance_to(e.position)
+			if d < best and d < stage.zoom*.8:
+				best = d
+				key = row.hint.feature_id
+		if key: _inspect(key)
+		return
+	super(e)
+
+func _draw_guides() -> void:
+	var mesh := ImmediateMesh.new()
+	var ink := StandardMaterial3D.new()
+	ink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ink.vertex_color_use_as_albedo = true
+	ink.vertex_color_is_srgb = true
+	ink.no_depth_test = true
+	ink.render_priority = 12
+	mesh.surface_begin(Mesh.PRIMITIVE_LINES, ink)
+	for row in entries:
+		var centre: Vector3 = row.centre + Vector3.UP*.04
+		var half := Kinds.TILE*.5
+		_rect(mesh, centre, [-half, -half, half, half], 0., GOLD)
+		if not row.has("model"):
+			_segment(mesh, centre-Vector3(.4, 0, .4), centre+Vector3(.4, 0, .4), Color.TOMATO)
+			_segment(mesh, centre-Vector3(.4, 0, -.4), centre+Vector3(.4, 0, -.4), Color.TOMATO)
+			continue
+		_rect(mesh, row.origin + Vector3.UP*.05, row.ground, row.yaw, CYAN)
+		var d := Vector3.BACK.rotated(Vector3.UP, row.yaw)
+		var tip: Vector3 = row.target + Vector3.UP*.06 + d*.64
+		_segment(mesh, tip - d*.64, tip, CYAN)
+		for side in [-1, 1]:
+			_segment(mesh, tip, tip - d.rotated(Vector3.UP, side*.56)*.18, CYAN)
+	mesh.surface_end()
+	overlay.mesh = mesh
+
+func _rect(mesh: ImmediateMesh, at: Vector3, bounds: Array, yaw: float, colour: Color) -> void:
+	var corners := [Vector3(bounds[0], 0, bounds[1]), Vector3(bounds[2], 0, bounds[1]),
+		Vector3(bounds[2], 0, bounds[3]), Vector3(bounds[0], 0, bounds[3])]
+	for i in 4:
+		_segment(mesh, at+corners[i].rotated(Vector3.UP, yaw), at+corners[(i+1)%4].rotated(Vector3.UP, yaw), colour)
+
+func _segment(mesh: ImmediateMesh, a: Vector3, b: Vector3, colour: Color) -> void:
+	mesh.surface_set_color(colour)
+	mesh.surface_add_vertex(a)
+	mesh.surface_add_vertex(b)
+
+func _shots(folder: String, single: bool) -> void:
+	set_process(false)
+	var first := page
+	for i in range(first, first+1 if single else openings.size()):
+		if not single: _show(i)
+		var start := stage.yaw_to
+		for j in int(Cli.read().get("views", 4)):
+			stage.yaw_to = start+j*PI/2
+			stage.look(0)
+			_visibility(1.)
+			for tick in 5: await get_tree().process_frame
+			await Cli.save(get_viewport(), folder.path_join("map_%d_%d.jpg" % [i+1, j]))
+	get_tree().quit()
+
+func _check() -> void:
+	var ok := true
+	var expected := [
+		["loft_sacks", "harvest_sacks", "harvest_sacks", "loft_sacks"],
+		["sun_headstone", "split_headstone", "shrine_headstone", "spire_headstone", "wheel_headstone"],
+		["adit_ore_box", "adit_chest", "tool_crate"],
+	]
+	for i in openings.size():
+		_show(i)
+		var models := entries.map(func(r: Dictionary) -> String: return r.get("model", r.reason))
+		print(TITLES[i], "  ", models)
+		if models != expected[i]:
+			push_error("Missing or unexpected scenery on " + TITLES[i])
+			get_tree().quit(1)
+			return
+		if _layout_key() == "live":
+			# The meshes sit closer together than the centres of their cover tiles.
+			for j in [[0, 2], [], [1]][i]:
+				var a: Vector3 = entries[j].origin
+				var b: Vector3 = entries[j+1].origin
+				ok = ok and a.distance_to(b) < Kinds.TILE
+		var first := entries[0].hint.feature_id as String
+		var camera := stage.camera.transform
+		var layout_key := InputEventKey.new()
+		layout_key.keycode = KEY_C
+		layout_key.pressed = true
+		var before := entries.duplicate()
+		_unhandled_input(layout_key)
+		ok = ok and (before == entries) == (i == 1) and stage.camera.transform == camera
+		_unhandled_input(layout_key)
+		ok = ok and before == entries
+		if openings[i].has("behind"):
+			var first_layout := clustered
+			var initial_side := beside
+			_layout(true, true)
+			var right := Land.set_of(battle.state.cover_tiles)
+			_layout(true, false)
+			var left := Land.set_of(battle.state.cover_tiles)
+			ok = ok and right.has(Vector2i(7, 3)) and not right.has(Vector2i(5, 3))
+			ok = ok and left.has(Vector2i(5, 3)) and not left.has(Vector2i(7, 3))
+			_layout(first_layout, initial_side)
+			ok = ok and before == entries and stage.camera.transform == camera
+		if i != 1:
+			_inspect(first)
+			var delta := stage.target_to - _focus_anchor()
+			_layout(not clustered)
+			ok = ok and focus == first and delta.is_equal_approx(stage.target_to - _focus_anchor())
+			_layout(not clustered)
+			_inspect("")
+		var cells := Land.set_of(battle.state.cover_tiles)
+		ok = ok and entries.all(func(r: Dictionary) -> bool: return cells.has(r.tile))
+		var where := stage.camera.transform
+		var initial := battle.figures.size()
+		var applied := battle.scenery.rows.duplicate()
+		var picks := {}
+		for row in entries:
+			picks[row.tile] = battle.tile_under(stage.camera.unproject_position(row.centre))
+		_before()
+		ok = ok and battle.scenery.edges.is_empty() and battle.scenery.by_unit.is_empty()
+		for row in entries:
+			ok = ok and picks[row.tile] == battle.tile_under(stage.camera.unproject_position(row.centre))
+			if row.hint.anchor == "unit":
+				ok = ok and battle.figures[row.hint.unit_id].actor.kind == "grain_sacks"
+		_before()
+		ok = ok and battle.figures.size() == initial and stage.camera.transform == where and applied == battle.scenery.rows
+		_figures()
+		for f: Figure in battle.figures.values(): ok = ok and f.visible == f.scenery
+		_figures()
+		_guides()
+		for row in entries:
+			_inspect(row.hint.feature_id)
+			var start := stage.yaw_to
+			for j in 4:
+				var key := InputEventKey.new()
+				key.keycode = KEY_E
+				key.pressed = true
+				_unhandled_input(key)
+				stage.look(0)
+				ok = ok and is_equal_approx(stage.yaw_to, start + (j+1)*PI/2)
+			if row.hint.anchor == "unit":
+				var f: Figure = battle.figures[row.hint.unit_id]
+				ok = ok and f.actor.kind == row.get("model") and is_equal_approx(f.position.y, .90)
+				ok = ok and f.actor.get_child(0).global_position.is_equal_approx(row.origin)
+			else:
+				var a: Actor = battle.scenery.edges.get(row.hint.feature_id)
+				ok = ok and a and a.position.is_equal_approx(row.origin)
+				if not a: continue
+				var z: float = absf(row.centre.z - a.position.z)
+				var bounds: Array = Kinds.models[a.kind].fit.extent
+				ok = ok and z - bounds[3] >= battle.scenery.CLEAR and Kinds.TILE-z + bounds[1] >= battle.scenery.CLEAR
+				# A void on the adjoining side must remove only this edge.
+				var other := land.tile_at(row.target.x, row.target.z*2-row.centre.z)
+				land.pit[other] = true
+				battle.scenery.refresh(battle, battle.state)
+				ok = ok and not battle.scenery.edges.has(row.hint.feature_id)
+				land.pit.erase(other)
+				battle.scenery.refresh(battle, battle.state)
+				ok = ok and applied == battle.scenery.rows
+		_inspect("")
+		await get_tree().process_frame
+	print("Encounter placement check ", "passed" if ok else "FAILED")
+	get_tree().quit(0 if ok else 1)

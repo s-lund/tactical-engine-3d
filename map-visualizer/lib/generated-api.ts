@@ -1045,6 +1045,7 @@ export interface GameState {
   saved_party_id?: string | null;
   saved_party_name?: string | null;
   scenario_id?: string | null;
+  scenery_placements?: SceneryPlacement[];
   selected_target_ids?: string[];
   selected_unit_id?: string | null;
   session_instance?: string | null;
@@ -1936,6 +1937,16 @@ export interface SceneView {
   portrait_names?: Record<string, string>;
   portraits?: Record<string, string>;
   speaker_names?: Record<string, string>;
+}
+
+export interface SceneryPlacement {
+  anchor: "edge" | "unit";
+  facing: "E" | "N" | "S" | "W";
+  family: "crate" | "grain_sacks" | "headstone";
+  feature_id: string;
+  support?: "floor";
+  tile: Vec2;
+  unit_id?: string | null;
 }
 
 export interface SearchAction {

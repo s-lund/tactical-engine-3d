@@ -126,6 +126,12 @@ def project_state(world: WorldSession) -> GameState:
         state = world.game.to_state()
         state.mode = world.mode
         state.world = project_world_view(world)
+        if world.mode == "combat" and state.world.encounter_id:
+            from adventure.arena import project_scenery
+
+            encounter = next((e for e in world.ir.encounters if e.id == state.world.encounter_id), None)
+            if encounter is not None:
+                project_scenery(state, world.game, world.ir.adventure.id, encounter)
         resource_units = _read_resource_units(world)
         state.advancement = [
             project_advancement_view(world, unit) for unit in resource_units.values()

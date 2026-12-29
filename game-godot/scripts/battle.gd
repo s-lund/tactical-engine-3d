@@ -7,6 +7,7 @@ signal blow_landed(info: Dictionary)      ## for tests: which number appeared wh
 
 var stage := Stage.new()
 var land: Land
+var scenery := preload("res://scripts/scenery_placement.gd").new()
 var marks: Marks
 var hud: Hud
 var lights: Lights
@@ -49,6 +50,7 @@ func _init() -> void:
 	Stage.on_map = stage
 	land = Land.new(stage)
 	add_child(land)
+	add_child(scenery)
 	marks = Marks.new(land)
 	add_child(marks)
 	lights = Lights.new(self)
@@ -113,6 +115,7 @@ func show_state(s: Dictionary) -> void:
 	var map := "%s %s %dx%d" % [s.session_instance, _place_of(s), s.width, s.height]
 	if map != _map: _new_map(s, map)
 	land.show_state(s)
+	scenery.refresh(self, s)
 	var pb := Link.playback_of(s)
 	var here := {}
 	for u: Dictionary in s.units:
@@ -120,6 +123,7 @@ func show_state(s: Dictionary) -> void:
 		here[u.id] = true
 		if not figures.has(u.id):
 			var f := Figure.new(u, stage, s)
+			f.dress_scenery(scenery.by_unit.get(u.id, {}))
 			figures[u.id] = f
 			f.position = spot(u, u.position.x, u.position.y, feet(u))
 			add_child(f)
@@ -128,9 +132,12 @@ func show_state(s: Dictionary) -> void:
 			if f.lamp: f.lamp.position = f.actor.muzzle("flame") - f.global_position
 			continue
 		var f: Figure = figures[u.id]
-		if f.unit.kind != u.kind: _exchange(f, u)
+		if f.unit.kind != u.kind:
+			_exchange(f, u)
+			f = figures[u.id]
 		else: f.sync_hero(u, s)
 		f.take(u)
+		f.dress_scenery(scenery.by_unit.get(u.id, {}))
 	for id: String in figures.keys():
 		if not here.has(id):
 			figures[id].queue_free()
@@ -219,6 +226,7 @@ func _new_map(s: Dictionary, map: String) -> void:
 	fit()
 
 func _sweep() -> void:
+	scenery.clear()
 	for f: Figure in figures.values(): f.queue_free()
 	figures.clear()
 	Roster.clear_rigs()
@@ -577,11 +585,16 @@ func _thin(dt: float) -> void:
 		deep.append(f.position.dot(toward))
 	for s: Figure in figures.values():
 		if not s.scenery or s.actor.tall < 1.0: continue
-		var r := _patch(s.position, s.actor.tall * .92, s.actor.wide * .8)
-		var d := s.position.dot(toward)
-		var hides := false
-		for i in rects.size(): if d > deep[i] + .2 and r.intersects(rects[i]): hides = true
-		s.actor.see(move_toward(s.actor.seen, .25 if hides else 1.0, dt * 4))
+		_fade(s.actor, s.position, rects, deep, toward, dt)
+	for a: Actor in scenery.edges.values():
+		if a.tall >= 1.0: _fade(a, a.position, rects, deep, toward, dt)
+
+func _fade(a: Actor, at: Vector3, rects: Array[Rect2], deep: Array[float], toward: Vector3, dt: float) -> void:
+	var r := _patch(at, a.tall * .92, a.wide * .8)
+	var d := at.dot(toward)
+	var hides := false
+	for i in rects.size(): if d > deep[i] + .2 and r.intersects(rects[i]): hides = true
+	a.see(move_toward(a.seen, .25 if hides else 1.0, dt * 4))
 
 func _patch(p: Vector3, tall: float, wide: float) -> Rect2:
 	var a := stage.camera.unproject_position(p)

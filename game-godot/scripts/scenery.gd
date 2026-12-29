@@ -113,8 +113,8 @@ const HEAD := preload("res://fonts/AlegreyaSC-Bold.ttf")
 const GOLD := Color("#e8bf7b")
 const IVORY := Color("#f0e9d8")
 const PANEL := Color("#111719ef")
-var stage := Stage.new()
-var land := Land.new(stage)
+var stage: Stage
+var land: Land
 var display := Node3D.new()
 var ui := CanvasLayer.new()
 var menu := VBoxContainer.new()
@@ -133,10 +133,8 @@ var press := Vector2.ZERO
 var dragged := false
 var width := 240.0
 
-func _ready() -> void:
+func _controls() -> void:
 	if DisplayServer.get_name() == "headless": get_window().size = Vector2i(1280, 720)
-	add_child(stage)
-	add_child(land)
 	add_child(display)
 	add_child(ui)
 	ui.add_child(menu)
@@ -148,6 +146,13 @@ func _ready() -> void:
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	get_viewport().size_changed.connect(_resize)
+
+func _ready() -> void:
+	stage = Stage.new()
+	land = Land.new(stage)
+	add_child(stage)
+	add_child(land)
+	_controls()
 	var args := Cli.read()
 	for i in COLLECTIONS.size():
 		var complete := true
@@ -318,6 +323,9 @@ func _menu() -> void:
 	_button(tools, "Pause" if spin else "Orbit", _spin, spin)
 	_button(tools, "Grid", _grid, grid)
 	_button(tools, "Reset", _frame)
+	_help(screen)
+
+func _help(screen: Vector2) -> void:
 	help.text = "Drag to orbit     ·     Wheel to zoom     ·     Right-drag to pan     ·     Q / E to turn     ·     L for light     ·     H to hide controls"
 	help.add_theme_font_size_override("font_size", 17 if screen.x >= 1150 else 14)
 	help.reset_size()
