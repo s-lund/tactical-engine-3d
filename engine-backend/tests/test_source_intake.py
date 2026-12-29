@@ -1,6 +1,10 @@
 """Source evidence must survive extraction without silently certifying maps or rules."""
 
 from hashlib import sha256
+import importlib.util
+from pathlib import Path
+import subprocess
+
 import pytest
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
@@ -79,6 +83,25 @@ def test_bad_and_unsupported_sources_remain_visible(tmp_path):
     assert {d.path: d.status for d in inventory.documents} == {
         "bad.md": "error", "bad.pdf": "error", "bad.rtf": "error", "notes.bin": "unsupported"}
     assert all(d.issues for d in inventory.documents)
+
+
+def test_git_ignored_local_files_are_not_part_of_the_source(tmp_path):
+    script = Path(__file__).resolve().parents[2] / "scripts/intake_source.py"
+    spec = importlib.util.spec_from_file_location("intake_source", script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    source = tmp_path / "source"
+    (source / "local only").mkdir(parents=True)
+    (source / "story.txt").write_text("Reviewed.", encoding="utf-8")
+    (source / "new.txt").write_text("Not yet added, must stay visible.", encoding="utf-8")
+    (source / "local only/unclear rights.txt").write_text("Not reviewed.", encoding="utf-8")
+    (tmp_path / ".gitignore").write_text("/source/local only/\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    skipped = module.git_ignored(source)
+    assert skipped == {"local only/unclear rights.txt"}
+    inventory, payloads = inventory_sources(source, skipped)
+    assert [d.path for d in inventory.documents] == ["new.txt", "story.txt"]
+    assert not any("unclear" in name for name in payloads)
 
 
 def test_output_cannot_be_reimported_or_escape(tmp_path):

@@ -10,7 +10,7 @@ No files were downloaded during this review. All findings come from the project'
 |---|---|---|---|
 | Rules | SRD 5.2, see `NOTICE` (`rules/SRD_CC_v5.2.pdf` is not packed by `tools/pack.py`) | CC-BY-4.0 | yes, with the text of `NOTICE` word for word (`scripts/menus.gd` shows it at startup; `pack.py` copies `NOTICE` to `licences/`) |
 | Server code, Godot scripts, original adventures (`drowned_mill`, `hollowbeck`) | this project (`story/fixture-drowned-mill.md` and `story/fixture-hollowbeck.md` state text is original) | the owner's | the owner decides |
-| ⚠ Blackmarsh campaign text, setting and map adaptations (expanded across all 12/12 regional arcs) | *Blackmarsh* © 2011 Robert S. Conley / Bat in the Attic Games (`story/Blackmarsh/Blackmarsh_Ver_11.rtf`, `docs/adventures/blackmarsh/SOURCE_REVIEW.md`, `assets/blackmarsh/ATTRIBUTION.md`); 80 packed server files + `art/campaign/` (160 files: 35 in `blackmarsh/`, 125 in `scenes/`) | CC-BY-4.0 (dual-licensed with OGL 1.0a; project uses CC-BY-4.0) | **yes with attribution, not wired yet** — `scripts/menus.gd` currently shows only `NOTICE` and does not yet credit Conley / Bat in the Attic Games or note adaptations; see Section 5 |
+| ⚠ Blackmarsh campaign text, setting and map adaptations (expanded across all 12/12 regional arcs) | *Blackmarsh* © 2011 Robert S. Conley / Bat in the Attic Games (`story/Blackmarsh/Blackmarsh_Ver_11.rtf`, `docs/adventures/blackmarsh/SOURCE_REVIEW.md`, `assets/blackmarsh/ATTRIBUTION.md`); 80 packed server files + `art/campaign/` (160 files: 35 in `blackmarsh/`, 125 in `scenes/`) | CC-BY-4.0 (dual-licensed with OGL 1.0a; project uses CC-BY-4.0) | **yes, with the Blackmarsh paragraph of `NOTICE`** — shown on the credits screen of both clients since 29 December 2026 and packed with `NOTICE` into `licences/`; see Section 5 |
 | ⚠ Sprites (all 116 kinds), portraits (152 + 60), spell & item icons (374 + 23), projectiles (8), area/floor tiles (1 + 25), document pages (7), site maps (8), and story/campaign paintings (28 + 160) | AI-generated across at least three services (**OpenAI**, **xAI Grok Imagine**, **Google `image-generator`**), plus files with no embedded metadata; `ASSETS.md` does not record them | provider terms (no single licence text on disk); **not cleared** | **unclear — owner + lawyer** (see Section 1) |
 | ⚠ 71 figures/creatures/props in 3D (`models/`: 6 heroes, 30 people, 32 monsters, 3 props — up from 38 on 26 December) | `workshop-3d/`: **41** built on MakeHuman `hm08` base mesh, targets, 53-bone `game_engine` rig, and MakeHuman eyes/skins via MPFB 2.0.17 (`6` heroes, `30` people, `5` original bipedal monsters); **27** custom-mesh/procedural monsters without MakeHuman; **3** props (`arrow`, `crossbow_bolt`, `spiritual_weapon`). All figures follow the sprites visually; **9** `people/` models wear/hold **15** shop-photo items | MakeHuman base & system assets: **CC0 1.0** (proven); workshop meshes/moves: owner's; sprite-derived look & shop-photo gear: **open** | **MakeHuman part proven CC0; sprite-derived look & 15 shop-photo items still open** (see Sections 1, 2 and 3) |
 | ⚠ Bodies, faces, hair, beards, clothes and Step 8 3D equipment of the character creator (`heroes/`) | `workshop-3d/`: 27 bodies, 3 faces with 25 sliders, 33 hairstyles & 18 beards, `high-poly` eyes, skins, and 53-bone `game_engine` rig from MPFB 2.0.17; hair, beards, animations, and most gear by the workshop. **7 packed pieces** (`belt_plain`, `gambeson_linen`, `mail_riveted`, `mail_sleeveless`, `spear_winged`, `sword_long`, `tunic_wool`) come from shop photos | MakeHuman base & system assets: **CC0 1.0** (proven); 7 shop-photo pieces & sprite-derived hero outfits: **open** | **MakeHuman part proven CC0; 7 shop-photo pieces & sprite-derived outfits still open** (see Sections 1, 2 and 3) |
@@ -23,7 +23,7 @@ No files were downloaded during this review. All findings come from the project'
 | Python 3.12 | `python-build-standalone`, as `uv` installs it | PSF licence, with OpenSSL, SQLite and others | yes, with `server/python/LICENSE.txt` |
 | 17 Python packages: `annotated-doc`, `annotated-types`, `anyio`, `fastapi`, `h11`, `pydantic`, `pydantic_core`, `PyYAML`, `typing-inspection` (MIT) · `click`, `colorama`, `idna`, `networkx`, `numpy`, `starlette`, `uvicorn` (BSD; `numpy` with other free licences) · `typing_extensions` (PSF) | PyPI (verified against `engine-backend/pyproject.toml` and `.venv` as packed by `tools/pack.py`) | as named | yes; `.dist-info` licence texts are copied into `server/python/Lib/site-packages/` |
 
-The game currently opens with the text of `NOTICE` word for word (`game-godot/scripts/menus.gd`). Complete credits (including Godot, Python, fonts, *Blackmarsh*, and any chosen asset notices) are still scheduled for step 10.
+The game opens with the two attribution paragraphs of `NOTICE` word for word, SRD 5.2 and *Blackmarsh* (`game-godot/scripts/menus.gd`). Complete credits (including Godot, Python, fonts, and any chosen asset notices) are still scheduled for step 10.
 
 ---
 
@@ -61,7 +61,7 @@ Covers `game-godot/sprites/` (116 kinds: 80 original + 36 newer Blackmarsh campa
 
 1. Which exact tools, accounts, and plans generated the unrecorded (no-C2PA) assets—in particular `orc_warrior`, `troll`, `familiar_owl`, `spiritual_weapon`, the early `ABILITY_ICONS`, `site-maps`, and `scenes`? Were any images taken from another generator, a stock library, or a human illustrator?
 2. Were any external copyrighted artworks (outside this repo and Conley's CC-BY-4.0 Blackmarsh maps) ever fed as reference images into any image prompt?
-3. How will the game be distributed (private sharing, free public download, commercial sale, Steam / itch.io / GOG), and are you ready to make the required AI-content disclosure?
+3. How will the game be distributed (the owner decided on 29 December 2026 that it will always be free; where it can be downloaded is open), and are you ready to make the required AI-content disclosure?
 4. Do you accept shipping 2D art (and 11 sprite-textured scenery models) that you may not be able to protect by copyright against copying by others?
 
 ### Where to ask a lawyer
@@ -220,17 +220,33 @@ This row was not separated out in the step-2 table because *Blackmarsh* was adde
 - **Origin and licence:** `story/Blackmarsh/Blackmarsh_Ver_11.rtf` (extracted in `docs/adventures/blackmarsh/intake/extracted/Blackmarsh_Ver_11.rtf.txt`) states: *Blackmarsh* text, *Blackmarsh Region* map, and *Castle Blackmarsh* map are © 2011 **Robert S. Conley / Bat in the Attic Games**, dual-licensed under **Creative Commons Attribution 4.0 (CC-BY-4.0)** and OGL 1.0a (Bat in the Attic Games logos, identifying marks, and trade dress are excluded as Product Identity).
 - **Project compliance rules:** `docs/adventures/blackmarsh/SOURCE_REVIEW.md` and `assets/blackmarsh/ATTRIBUTION.md` record that this project relies on **CC-BY-4.0** (not OGL 1.0a), excludes the separately licensed Southland combined map (`Blackmarsh_Southland_Combined_Rev_1.jpg` / `combined_map_notes.txt`) and the old PDF booklet's separately credited illustrations, and requires retaining the Conley / Bat in the Attic Games credit and marking modifications.
 - **Packed into the game:** `tools/server_files.json` packs **80 Blackmarsh text/fixture files** (covering all 12/12 regional arcs plus opening, undercastle, and botanical) into `server/`, and `import_art.py` packs `art/campaign/blackmarsh/` (35 images, including painted map adaptations `region.webp` and `castle.webp`) and `art/campaign/scenes/` (125 images) into the `.pck`.
-- **Current gap:** `game-godot/scripts/menus.gd` (`_draw_credits`) shows **only** `NOTICE` (Wizards SRD 5.2) and does **not** yet attribute Robert S. Conley / Bat in the Attic Games, link CC-BY-4.0, or state that changes were made. `tools/pack.py` does not copy `assets/blackmarsh/ATTRIBUTION.md` into `licences/`.
+- **Licence confirmed by the author:** the [Blackmarsh page](https://www.batintheattic.com/blackmarsh.php) offers the text as "Licensed under the OGL or CC-BY 4.0", and his [announcement of Version 11](https://batintheattic.blogspot.com/2018/11/blackmarsh-updated.html) (18 November 2018) says that only attribution is required. Both read on 29 December 2026.
+- **Attribution in place (29 December 2026):** `NOTICE` names author, title, source and licence, says what was changed, and denies endorsement. `game-godot/scripts/menus.gd` and `map-visualizer/components/StartupCredits.tsx` show that paragraph word for word; `tools/pack.py` copies `NOTICE` into `licences/`.
+- **Taken out of the public repository (29 December 2026):** `Blackmarsh Rev 5.pdf` (its licence excludes the artwork), `Blackmarsh_Southland_Combined_Rev_1.jpg` and `combined_map_notes.txt` (share-alike, no licence version named), and the two text extracts made from them. Hashes and reasons are in `SOURCE_REVIEW.md`. **They are still in older commits**, which stay public until the history is rewritten.
+
+### Material for a possible extension (not in the game)
+
+`story/Blackmarsh/potential extension/` is ignored by Git and has never been committed. Looked up on 29 December 2026:
+
+| Material | Licence | Use |
+|---|---|---|
+| 2025 previews of *The Northern Marches*, the "RSC 2025" player map, three map pictures that look like Reddit downloads, the coat of arms, the blog post | none found | do not copy from them and do not publish them |
+| *Blackmarsh* Version 12 | OGL 1.0a, no Creative Commons notice in the file | not used; the project does not rely on the OGL |
+| Finished *Northern Marches* package: text as Markdown | CC-BY-4.0 ([announcement](https://batintheattic.blogspot.com/2026/04/into-majestic-fantasy-realms-northern.html), 30 April 2026) | may be used with attribution |
+| The same package: overland maps, town maps, heraldry | "CC-BY", no version named ([Kickstarter update 23](https://www.kickstarter.com/projects/batintheatticgames/into-the-majestic-fantasy-realms-the-northern-marches/posts), 23 March 2026) | may be used with attribution; read the notice in the files first |
+| The same package: guidebook PDFs, reference PDFs, interior art | no open licence stated | do not use |
+
+The project does not have the finished package yet. If it is used, `NOTICE` and both credits screens need a paragraph for it.
 
 ### What is still unclear
 
 - Whether all later regional arcs added after opening/undercastle/botanical remain completely free of excluded Southland map material, booklet illustrations, and Bat in the Attic trade dress (opening, undercastle, and botanical were explicitly reviewed in `SOURCE_REVIEW.md` and `ATTRIBUTION.md`).
-- Exact wording and placement of the Conley / Bat in the Attic Games CC-BY-4.0 attribution in the credits screen and `licences/` folder.
+- Whether to rewrite the Git history so that the three removed files are no longer public in older commits.
 
 ### Questions only the owner can answer
 
 1. Confirm that the files in `story/Blackmarsh/` came directly from Robert S. Conley's CC-BY-4.0 release.
-2. Confirm where the CC-BY-4.0 credit for *Blackmarsh* (author, title, CC-BY-4.0 link, note of adaptations, no endorsement) should appear in the startup/credits screen and `licences/` folder before the game is passed on.
+2. Decide whether the three removed files should also disappear from older commits (needs a rewritten history and a force-push).
 
 ### Where to ask a lawyer
 

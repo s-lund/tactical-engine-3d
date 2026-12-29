@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,6 +12,15 @@ sys.path.insert(0, str(ROOT / "engine-backend"))
 
 from adventure.source_intake import check_output, inventory_sources, write_output
 from adventure.source_review import SourceReview, validate_review
+
+
+def git_ignored(source: Path) -> set[str]:
+    """Root-relative files that Git ignores: local-only material, absent from every other checkout."""
+    if not source.is_dir():
+        return set()
+    listing = subprocess.run(["git", "ls-files", "--others", "--ignored", "--exclude-standard", "-z"],
+                             cwd=source, capture_output=True, check=False)
+    return {name for name in listing.stdout.decode("utf-8").split("\0") if name}
 
 
 def main() -> int:
@@ -21,7 +31,10 @@ def main() -> int:
     parser.add_argument("--review", type=Path, help="Validate an authored coverage ledger against the extraction")
     args = parser.parse_args()
     try:
-        inventory, payloads = inventory_sources(args.source)
+        skipped = git_ignored(args.source)
+        if skipped:
+            print(f"Skipped {len(skipped)} git-ignored local file(s); they are not part of the reviewed source.")
+        inventory, payloads = inventory_sources(args.source, skipped)
         if args.check:
             mismatches = check_output(args.output, payloads)
             if mismatches:

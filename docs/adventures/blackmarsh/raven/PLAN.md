@@ -14,7 +14,7 @@ See [`GRILL_DECISIONS.md`](GRILL_DECISIONS.md) for all four user-approved locks 
 ### 1.1 Source Files, Versions, Hashes, License & Anchors
 - **Setting source & license:** *Blackmarsh* by **Robert S. Conley** (copyright 2011, Bat in the Attic Games), licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)** per [`../SOURCE_REVIEW.md`](../SOURCE_REVIEW.md). Original files in `story/Blackmarsh/` remain untouched.
   - Primary canonical text: `story/Blackmarsh/Blackmarsh_Ver_11.rtf` (SHA-256 `852316ea8141f6f935ea3fba168fcffb3d544ee7b229874a3afb9c3e84274d5b`), extracted at [`../intake/extracted/Blackmarsh_Ver_11.rtf.txt`](../intake/extracted/Blackmarsh_Ver_11.rtf.txt) (`567e280d29131e3dd3d0dd6d4f3ccbebc55d1ee86e908da8524e9aaf751bcc0a`).
-  - Comparison PDF checked: `Blackmarsh Rev 5.pdf` (`3f235722...`, [`Blackmarsh Rev 5.pdf.txt`](../intake/extracted/Blackmarsh%20Rev%205.pdf.txt)) — hex entries `1602`–`2306` match `Blackmarsh_Ver_11.rtf` verbatim in substance (including the `2109` Kinkaris contradiction).
+  - Comparison PDF checked: `Blackmarsh Rev 5.pdf` (`3f235722...`, removed from the repository on 29 December 2026, see [SOURCE_REVIEW.md](../SOURCE_REVIEW.md)) — hex entries `1602`–`2306` match `Blackmarsh_Ver_11.rtf` verbatim in substance (including the `2109` Kinkaris contradiction).
   - Cartography inspected: `story/Blackmarsh/Blackmarsh Blank.jpg` (`f505de88...`) and `story/Blackmarsh/Blackmarsh Map Rev 3.pdf` (`59aa0ce4...`, 1 Hex = 5 miles).
 - **Rules baseline:** **Only** `rules/SRD_CC_v5.2.pdf` (CC-BY-4.0; verbatim attribution preserved in repo-root [`NOTICE`](../../../../NOTICE); zero Wizards trademarks). Never use SRD 5.1, SRD 5.2.1, unlicensed books, or memory.
 - **Core Raven Arc Anchors (RTF L340–383 & L138):**

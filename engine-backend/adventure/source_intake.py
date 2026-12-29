@@ -6,6 +6,7 @@ interpret a map, convert rules, or certify that a document is playable.
 
 from __future__ import annotations
 
+from collections.abc import Collection
 from hashlib import sha256
 from importlib.metadata import version
 import logging
@@ -82,8 +83,10 @@ def _text(data: bytes, kind: str) -> list[tuple[int | None, str]]:
     raise ValueError(f"No text extractor for {kind}")
 
 
-def inventory_sources(source: Path) -> tuple[SourceInventory, dict[str, bytes]]:
+def inventory_sources(source: Path, skip: Collection[str] = ()) -> tuple[SourceInventory, dict[str, bytes]]:
     """Return deterministic, root-relative inventory and generated text payloads.
+
+    `skip` names root-relative files that do not belong to the source (local-only material).
 
     No filesystem writes, OCR, network access or source-specific parsing occurs.
     Text readers are development dependencies; runtime never needs them.
@@ -91,7 +94,7 @@ def inventory_sources(source: Path) -> tuple[SourceInventory, dict[str, bytes]]:
     source = source.resolve(strict=True)
     if not source.is_dir():
         raise ValueError("Source must be a directory")
-    files = sorted((p for p in source.rglob("*") if p.is_file()),
+    files = sorted((p for p in source.rglob("*") if p.is_file() and p.relative_to(source).as_posix() not in skip),
                    key=lambda p: p.relative_to(source).as_posix())
     if not files:
         raise ValueError("Source directory contains no files")

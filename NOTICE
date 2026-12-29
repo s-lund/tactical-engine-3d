@@ -7,3 +7,7 @@ This engine adapts SRD 5.2 rules for a grid-based isometric tactical battle modu
 Do not add any other attribution to Wizards of the Coast LLC or its parent or affiliates. This project may be described as “compatible with fifth edition” or “5E compatible.” It is not an official Wizards product. CC-BY-4.0 does not license trademarks; do not use Dungeons & Dragons, D&D, or Wizards logos or trade dress.
 
 CC-BY-4.0 section 5 includes a Disclaimer of Warranties and Limitation of Liability.
+
+This work includes material adapted from “Blackmarsh” (Version 11), © 2011 Robert S. Conley, Bat in the Attic Games, available at https://www.batintheattic.com/blackmarsh.php. Blackmarsh is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Changes were made: the text was rewritten and expanded, the maps were redrawn, and the rules content was replaced. This work is not affiliated with or endorsed by Robert S. Conley or Bat in the Attic Games.
+
+The Blackmarsh source files are in `story/Blackmarsh/`; `assets/blackmarsh/ATTRIBUTION.md` records which pictures adapt its maps. The disclaimer in CC-BY-4.0 section 5 applies to this material too.

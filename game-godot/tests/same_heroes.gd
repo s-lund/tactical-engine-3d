@@ -29,6 +29,7 @@ func _ready() -> void:
 	menus = Menus.new(link)
 	add_child(menus)
 	if Menus.NOTICE != all.notice: _fault("the credits are not the text of NOTICE")
+	if Menus.BLACKMARSH not in all.notices: _fault("the credit for Blackmarsh is not the text of NOTICE")
 	menus.server_ready()
 	var mine := int(OS.get_cmdline_user_args()[0])      # several of us side by side
 	for i in all.cases.size(): if i % int(OS.get_cmdline_user_args()[1]) == mine: await _hero(all.cases[i])

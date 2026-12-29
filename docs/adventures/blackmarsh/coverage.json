@@ -24,18 +24,6 @@
       "review": "One image-only page rendered and inspected. Five-mile regional hexes, coastline, land/water and settlement positions reviewed; exact future artwork anchors still require alignment checks. Text/marker disagreements are in SOURCE_REVIEW.md."
     },
     {
-      "document": "Blackmarsh Rev 5.pdf",
-      "source_sha256": "3f2357220a489eca27d08b2cf3ed9a3940355b7864aeec5ddca8104b8f37c89d",
-      "role": "comparison",
-      "review": "All 24 pages read; regional/town graphics inspected via supplied map sheets. Page 14 contains the town map rather than usable text. PDF artwork is not copied. RTF fixes include Gamla coordinate and Scytheback reference; retain PDF provenance."
-    },
-    {
-      "document": "Blackmarsh_Southland_Combined_Rev_1.jpg",
-      "source_sha256": "860a6f220ab011655b6d07510111ce044bd4e766b6df2473e8d16b668bfe290d",
-      "role": "external_context",
-      "review": "Image inspected for geographic context. Includes Southland and a portion of the Wild North plus extra territory. Five-mile hexes; separate CC-SA/OGL statement. Excluded from first-release map derivatives and gameplay."
-    },
-    {
       "document": "Blackmarsh_Ver_11.rtf",
       "source_sha256": "852316ea8141f6f935ea3fba168fcffb3d544ee7b229874a3afb9c3e84274d5b",
       "role": "primary_text",
@@ -52,12 +40,6 @@
       "source_sha256": "99c94898db109ed69d59675233616607e40609b89e55c11a5855c7d0134de208",
       "role": "map_reference",
       "review": "One image-only page rendered and inspected. Forty-foot hexes; eleven numbered establishments, harbor, walls, Misery Bay and Greenfield Hamlet. This is a town plan, not the unexplored castle dungeon."
-    },
-    {
-      "document": "combined_map_notes.txt",
-      "source_sha256": "1c7f22e98e5ee25286f0b97db93578b7d80711bd287440a1559fb932e85ce00f",
-      "role": "external_context",
-      "review": "Read in full. Supplemental Vasa, Ring Islands, glacier and western-frontier notes; separate attribution/share-alike statement without a precise CC version. Context only, not first-release source authority."
     }
   ],
   "entries": [

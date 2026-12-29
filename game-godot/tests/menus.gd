@@ -115,6 +115,7 @@ func focus() -> String:
 func _first_start(data: String) -> void:
 	await shot("credits")
 	check(says(Menus.NOTICE), "the text of the credits")
+	check(says(Menus.BLACKMARSH), "the credit for Blackmarsh")
 	await key(KEY_ESCAPE)
 	check(menus.screen == "credits", "Esc does not skip the credits")
 	await press("Dismiss")

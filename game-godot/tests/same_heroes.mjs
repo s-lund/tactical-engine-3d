@@ -169,7 +169,8 @@ await screen("parties", h(parts.SavedParties, { ...does, parties: [stock], scena
 await screen("parties, none", h(parts.SavedParties, { ...does, parties: [], scenarios: lists.scenarios, busy: false, error: null }));
 await screen("load", h(parts.LoadGame, { ...does, saves, busy: false, error: null }));
 await screen("load, none", h(parts.LoadGame, { ...does, saves: [], busy: false, error: null }));
-writeFileSync(join(temp, "cases.json"), JSON.stringify({ url, cases, lists, screens, notice: readFileSync(join(project, "NOTICE"), "utf8").split(/\r?\n/)[0] }));
+const notices = readFileSync(join(project, "NOTICE"), "utf8").split(/\r?\n/).filter(Boolean);
+writeFileSync(join(temp, "cases.json"), JSON.stringify({ url, cases, lists, screens, notice: notices[0], notices }));
 if (process.argv[4]) writeFileSync(process.argv[4], readFileSync(join(temp, "cases.json")));
 const together = 4, sums = {};
 let out = "";

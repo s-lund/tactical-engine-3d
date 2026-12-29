@@ -32,7 +32,7 @@ later releases must implement the progression and mechanics they actually need.
 Primary text: [RTF extraction](intake/extracted/Blackmarsh_Ver_11.rtf.txt).
 Retain [original input files](../../../story/Blackmarsh/) unchanged. File hashes,
 tool versions, extracted-page anchors and warnings are in
-[intake/sources.json](intake/sources.json). The eight file-specific review records
+[intake/sources.json](intake/sources.json). The five file-specific review records
 and 143 anchored requirements are in [coverage.json](coverage.json), rendered as
 [SOURCE_COVERAGE.md](SOURCE_COVERAGE.md).
 
@@ -41,10 +41,28 @@ The supplied RTF's “Creative Commons License” designation states that the
 entire document, Blackmarsh Region map and Castle Blackmarsh map are under
 [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
 Source credit: Robert S. Conley / Bat in the Attic Games, supplied Blackmarsh manuscript.
+The author confirms the license on the [Blackmarsh page](https://www.batintheattic.com/blackmarsh.php)
+(“Licensed under the OGL or CC-BY 4.0”) and in the
+[announcement of Version 11](https://batintheattic.blogspot.com/2018/11/blackmarsh-updated.html), 18 November 2018.
 This project preserves the originals; generated plain-text extracts, source
 indices and editorial descriptions are adaptations. Later game writing/art
 must identify their own modifications and retain this credit. No endorsement
 is implied. Do not reuse the old PDF's separately credited illustration assets.
+
+### Files taken out of the repository, 29 December 2026
+
+Three reviewed files and the two text extracts made from them were removed because
+this repository is public. No playable content depends on them, and no line of the
+coverage ledger cites them. The hashes identify the exact files reviewed:
+
+| File | SHA-256 | Why |
+| --- | --- | --- |
+| `Blackmarsh Rev 5.pdf` | `3f2357220a489eca27d08b2cf3ed9a3940355b7864aeec5ddca8104b8f37c89d` | OGL 1.0a only; its license excludes all artwork. Version 11 replaces it. |
+| `Blackmarsh_Southland_Combined_Rev_1.jpg` | `860a6f220ab011655b6d07510111ce044bd4e766b6df2473e8d16b668bfe290d` | “CC-SA” or OGL, without a Creative Commons version. |
+| `combined_map_notes.txt` | `1c7f22e98e5ee25286f0b97db93578b7d80711bd287440a1559fb932e85ce00f` | Belongs to that map, same terms. |
+
+They remain in older commits. The PDF comparisons below were made while the
+booklet was still here.
 
 The combined regional image and `combined_map_notes.txt` refer to separate
 share-alike terms and neighboring products. They were inspected as geographical

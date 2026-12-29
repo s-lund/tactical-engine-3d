@@ -6,6 +6,7 @@ signal began(heroes: Array)      ## a fight with these heroes, before it is show
 signal server_wanted      ## the rules server could not start; once more
 
 const NOTICE := "This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."      ## word for word the first paragraph of NOTICE; tests/same_heroes.mjs compares it
+const BLACKMARSH := "This work includes material adapted from “Blackmarsh” (Version 11), © 2011 Robert S. Conley, Bat in the Attic Games, available at https://www.batintheattic.com/blackmarsh.php. Blackmarsh is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Changes were made: the text was rewritten and expanded, the maps were redrawn, and the rules content was replaced. This work is not affiliated with or endorsed by Robert S. Conley or Bat in the Attic Games."      ## word for word the Blackmarsh paragraph of NOTICE; compared there too
 const CAMPAIGN := "blackmarsh_opening"
 const READY := ["sandbox", "drowned_mill", "hollowbeck", CAMPAIGN]      ## what this version can play
 const LATER := "This adventure cannot be played in this version yet."
@@ -483,7 +484,7 @@ func _quiet(text: String, wide := WIDE, size_ := 18, colour := Color("#C5B291"))
 
 func _draw_credits() -> void:
 	var v := sheet("Credits")
-	v.add_child(_quiet(NOTICE, WIDE, 20, Color("#E2D6BC")))
+	for t: String in [NOTICE, BLACKMARSH]: v.add_child(_quiet(t, WIDE, 20, Color("#E2D6BC")))
 	_to_the_right()
 	foot.add_child(Ui.button("Continue", "Dismiss", func() -> void:
 		var to := _next if _next else "menu"
