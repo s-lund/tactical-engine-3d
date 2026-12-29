@@ -7,8 +7,9 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import numpy as np
 from PIL import Image
 
-from build import GAME, GROUPS, LIB, OUT, RECIPES, SECOND, VARIANTS, Glb
+from build import FIRST, GAME, GROUPS, LIB, OUT, RECIPES, SECOND, THIRD, VARIANTS, Glb
 from masonry import KEEP_COURSES
+from sanctuary import WALL
 
 
 def check_corner():
@@ -21,14 +22,22 @@ def check_corner():
         for lower, upper in pairwise(joints):
             if any(abs(a-b) < .20 for a in lower for b in upper):
                 raise ValueError("Keep corner has insufficiently staggered joints")
+    # The two sides of the window opening are exposed edges, not mortar joints.
+    joints = [[x for x in row[1:-1] if abs(x) != .546] for row in WALL]
+    for lower, upper in pairwise(joints):
+        if any(abs(a-b) < .20 for a in lower for b in upper):
+            raise ValueError("Lancet wall has insufficiently staggered joints")
 
 
 def check():
     check_corner()
-    if len(RECIPES) != 64 or len(VARIANTS) != 12 or any(len(names.split()) != 3 for _, names in GROUPS.values()):
+    if len(FIRST) != 42 or len(VARIANTS) != 12 or any(len(names.split()) != 3 for _, names in GROUPS.values()):
         raise ValueError("Expected three of each new group and one of every original scenery kind")
-    if len(SECOND) != 22 or {group for group, _, _ in SECOND.values()} != GROUPS.keys() | VARIANTS.keys():
-        raise ValueError("Expected one new model of every kind in the second set")
+    if len(RECIPES) != len(FIRST)+len(SECOND)+len(THIRD):
+        raise ValueError("A model ID appears in multiple rounds")
+    for i, collection in enumerate((SECOND, THIRD), 2):
+        if len(collection) != 22 or {group for group, _, _ in collection.values()} != GROUPS.keys() | VARIANTS.keys():
+            raise ValueError(f"Expected one new model of every kind in round {i}")
     shapes = set()
     for key, (group, _, _) in RECIPES.items():
         local = GAME / "models" / key
@@ -39,7 +48,7 @@ def check():
         if not glb.read_bytes() == (OUT / glb.name).read_bytes() == (LIB / key / glb.name).read_bytes():
             raise ValueError("Stale copy of " + key)
         model = Glb(glb)
-        if key == "snow_pine" and any(m.get("name") == "ice" for m in model.j["materials"]):
+        if group == "pine_tree" and any(m.get("name") == "ice" for m in model.j["materials"]):
             raise ValueError("The Greywoods pine still carries snow")
         v, f = model.solid()
         if not np.isfinite(v).all() or abs(v[:, 2].max()-card["height_m"]) > .001 or len(f) != card["triangles"]:
@@ -61,8 +70,8 @@ def check():
         raise ValueError("Duplicate geometry")
 
 
-def package(names):
-    target = GAME / f"build/scenery-{len(names)}.zip"
+def package(names, label=None):
+    target = GAME / f"build/scenery-{label or len(names)}.zip"
     target.parent.mkdir(exist_ok=True)
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:
         for key in names:
@@ -76,6 +85,8 @@ def package(names):
 
 if __name__ == "__main__":
     check()
-    package([key for key in RECIPES if key not in SECOND])
+    package(FIRST)
     package(SECOND)
+    package(FIRST | SECOND)
+    package(THIRD, "round-3")
     package(RECIPES)
