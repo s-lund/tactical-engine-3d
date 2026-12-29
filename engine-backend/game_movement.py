@@ -117,6 +117,10 @@ def compute_move_layers(
     ww_traits = (getattr(unit, "spell_modifiers", None) or {}).get("western_wilds_traits")
     if isinstance(ww_traits, dict) and ww_traits.get("earth_glide"):
         difficult = set()
+    # Shelleater Bog-Wader Stakes: the arena's own bog and snares do not slow the wearer.
+    from srd.regional_preps import BOG_WADERS
+    if BOG_WADERS in unit.conditions:
+        difficult = set()
     from game_botanical_scene_elapsed import local_source_areas
 
     for _, area in local_source_areas(session):

@@ -18,7 +18,11 @@ import hashlib
 import json
 from typing import Any, Literal
 
-COMBAT_RULES_VERSION: int = 1
+# 1 — B6, 26 December 2026.
+# 2 — regional combat fixes, 28 December 2026: monster sheets, Bloodied swarm dice, prep
+#     damage, causeway snares, Hold Person saves and aimed Lightning Bolts
+#     (learnings/2026-12-28-regional-server-fixes.md).
+COMBAT_RULES_VERSION: int = 2
 MECHANICAL_DIGEST_VERSION: int = 1
 
 DISTRICT_LEGACY_DIGEST_KIND: Literal['district-manual-v1'] = 'district-manual-v1'

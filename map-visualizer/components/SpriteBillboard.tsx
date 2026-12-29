@@ -27,6 +27,7 @@ import {
 import { hashString } from "@/lib/seededRandom";
 import { FORCED_MOVE_MS } from "@/lib/sfx";
 import { createSpriteLitMaterial } from "@/lib/shaders/SpriteLitMaterial";
+import { easeLift } from "@/lib/unitLift";
 import { generateSpriteNormalMap, punchBlackToAlpha } from "@/lib/texture";
 import type {
   CombatDelivery,
@@ -48,6 +49,8 @@ import {
 } from "@/lib/visualClock";
 
 const FRAME_COUNT = 8;
+/** Lower than this a creature only hovers, and the shadow alone is clear enough. */
+const DROP_LINE_FROM = 0.5;
 /** Legacy fallback billboard world size; active combat units read look.units.mediumHeightTiles. */
 export const SPRITE_PLANE_SIZE = 2.4;
 const PLANE_SIZE = SPRITE_PLANE_SIZE;
@@ -119,6 +122,8 @@ interface SpriteBillboardProps {
   sheetUrl: string;
   facing: Facing;
   position: [number, number, number];
+  /** World units between its standing place and its feet: flying, levitating, hovering. */
+  lift?: number;
   gridWidth: number;
   gridHeight: number;
   /** Occupied footprint in backend cells. 2x2 uses the combined diamond. */
@@ -188,6 +193,7 @@ export function SpriteBillboard({
   sheetUrl,
   facing,
   position,
+  lift = 0,
   gridWidth,
   gridHeight,
   restingW = 1,
@@ -221,6 +227,8 @@ export function SpriteBillboard({
   const rawNear = loadedSheets[1] ?? loadedSheets[0];
   const meshRef = useRef<THREE.Mesh>(null);
   const shadowRef = useRef<THREE.Mesh>(null);
+  const dropLineRef = useRef<THREE.Mesh>(null);
+  const liftGroupRef = useRef<THREE.Group>(null);
   const elevationRef = useRef<THREE.Group>(null);
   const { camera } = useThree();
   const lookRef = useRef(look);
@@ -228,6 +236,8 @@ export function SpriteBillboard({
   const combatRef = useRef(combat);
   const facingRef = useRef(facing);
   const positionRef = useRef(position);
+  const liftRef = useRef(lift);
+  const liftNowRef = useRef(lift);
   const planeSizeRef = useRef(planeSize);
   const restingWRef = useRef(restingW);
   const restingHRef = useRef(restingH);
@@ -256,6 +266,7 @@ export function SpriteBillboard({
     combatRef.current = combat;
     facingRef.current = facing;
     positionRef.current = position;
+    liftRef.current = lift;
     planeSizeRef.current = planeSize;
     restingWRef.current = restingW;
     restingHRef.current = restingH;
@@ -274,6 +285,7 @@ export function SpriteBillboard({
     combat,
     facing,
     position,
+    lift,
     planeSize,
     restingW,
     restingH,
@@ -311,6 +323,7 @@ export function SpriteBillboard({
     if (mesh) mesh.layers.set(SPRITE_LAYER);
     const shadow = shadowRef.current;
     if (shadow) shadow.layers.set(GROUND_LAYER);
+    dropLineRef.current?.layers.set(SPRITE_LAYER);
   }, []);
 
   const geometry = useMemo(() => {
@@ -576,7 +589,17 @@ export function SpriteBillboard({
       const pulse = 1 + 0.1 * Math.sin(tVis * 5);
       waterRef.current.scale.set(pulse, pulse, 1);
     }
+    liftNowRef.current = isReducedMotion()
+      ? liftRef.current
+      : easeLift(liftNowRef.current, liftRef.current, delta);
+    const up = liftNowRef.current;
+    if (liftGroupRef.current) liftGroupRef.current.position.y = up;
     mesh.position.set(visWx, sinkY + extraOffsetY, visWz);
+    if (dropLineRef.current) {
+      dropLineRef.current.visible = up >= DROP_LINE_FROM;
+      dropLineRef.current.position.set(wx, up / 2, wz);
+      dropLineRef.current.scale.set(1, Math.max(up, 0.001), 1);
+    }
     if (elevationRef.current) elevationRef.current.position.y = wy;
     mesh.scale.set(scaleX, scaleY, 1);
     yawTowardCamera(mesh, camera, visWx, visWz);
@@ -595,7 +618,9 @@ export function SpriteBillboard({
         wz - Math.cos(keyAz) * offDist,
       );
       shadowRef.current.rotation.set(-Math.PI / 2, 0, -keyAz);
-      const shrink = downedRef.current ? 1.12 : 1.0;
+      // Smaller the higher somebody is, as light from above has it.
+      const shrink =
+        (downedRef.current ? 1.12 : 1.0) * (up > 0 ? Math.max(0.5, Math.min(1, 1.1 - up * 0.08)) : 1);
       shadowRef.current.scale.set(baseR * 1.9 * shrink, baseR * 2.35 * shrink, 1);
       const sMat = shadowRef.current.material as THREE.MeshBasicMaterial;
       sMat.opacity =
@@ -692,36 +717,50 @@ export function SpriteBillboard({
           />
         </mesh>
       ) : null}
-      <mesh
-        ref={meshRef}
-        userData={{ unitId, spriteSheet: sheetUrl }}
-        geometry={geometry}
-        material={material}
-        position={visualPosition}
-        scale={[planeSize * propScaleJitter, planeSize * propScaleJitter, 1]}
-        renderOrder={SPRITE_RENDER_ORDER}
-        raycast={() => {}}
-      >
-        <UnitStatusIcons effects={effects} name={statusName} hpBar={hpBar} />
-        {submerged && (
-          <mesh
-            ref={waterRef}
-            position={[0, heldUnder ? 0.72 : 0.37, 0.01]}
-            rotation={[-Math.PI / 2, 0, 0]}
-            renderOrder={SPRITE_RENDER_ORDER + 1}
-            raycast={() => {}}
-          >
-            <ringGeometry args={[0.2, 0.225, 24, 1, 0.15, 5.6]} />
-            <meshBasicMaterial
-              color={look.damageType.cold}
-              transparent
-              opacity={0.8}
-              depthTest={false}
-              side={THREE.DoubleSide}
-            />
-          </mesh>
-        )}
-      </mesh>
+      {showBlobShadow ? (
+        // From the ground up to the feet, or nobody could tell whose tile a flyer is over.
+        <mesh ref={dropLineRef} visible={false} renderOrder={SPRITE_RENDER_ORDER - 1} raycast={() => {}}>
+          <cylinderGeometry args={[0.014, 0.014, 1, 6]} />
+          <meshBasicMaterial
+            color={look.palette.movement}
+            transparent
+            opacity={0.5}
+            depthWrite={false}
+          />
+        </mesh>
+      ) : null}
+      <group ref={liftGroupRef} position={[0, lift, 0]}>
+        <mesh
+          ref={meshRef}
+          userData={{ unitId, spriteSheet: sheetUrl }}
+          geometry={geometry}
+          material={material}
+          position={visualPosition}
+          scale={[planeSize * propScaleJitter, planeSize * propScaleJitter, 1]}
+          renderOrder={SPRITE_RENDER_ORDER}
+          raycast={() => {}}
+        >
+          <UnitStatusIcons effects={effects} name={statusName} hpBar={hpBar} />
+          {submerged && (
+            <mesh
+              ref={waterRef}
+              position={[0, heldUnder ? 0.72 : 0.37, 0.01]}
+              rotation={[-Math.PI / 2, 0, 0]}
+              renderOrder={SPRITE_RENDER_ORDER + 1}
+              raycast={() => {}}
+            >
+              <ringGeometry args={[0.2, 0.225, 24, 1, 0.15, 5.6]} />
+              <meshBasicMaterial
+                color={look.damageType.cold}
+                transparent
+                opacity={0.8}
+                depthTest={false}
+                side={THREE.DoubleSide}
+              />
+            </mesh>
+          )}
+        </mesh>
+      </group>
     </group>
   );
 }

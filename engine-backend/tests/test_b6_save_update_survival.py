@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import py_compile
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -539,8 +540,8 @@ def test_unbumped_mechanical_rule_drift_fails_closed_on_replay(isolated_client, 
     assert "did not match the saved checkpoint" in live_fail.json()["detail"]
 
 
-def test_frozen_combat_rules_v1_fixtures_verify_cleanly():
-    """Guardrail script passes on the committed frozen combat_rules_v1 fixtures."""
+def test_frozen_combat_rules_fixtures_verify_cleanly():
+    """Guardrail script replays the current frozen bundle and cleanly refuses every older one."""
     proc = subprocess.run(
         [sys.executable, str(ROOT / "scripts/check_combat_rules_replay.py")],
         cwd=ROOT,
@@ -550,4 +551,6 @@ def test_frozen_combat_rules_v1_fixtures_verify_cleanly():
         timeout=180,
     )
     assert proc.returncode == 0, proc.stdout + "\n" + proc.stderr
-    assert f"PASS: combat_rules_v{crv.COMBAT_RULES_VERSION}" in proc.stdout
+    assert re.search(rf"PASS: combat_rules_v{crv.COMBAT_RULES_VERSION} \(\d+ cases; verified replay\)", proc.stdout)
+    for older in range(1, crv.COMBAT_RULES_VERSION):
+        assert re.search(rf"PASS: combat_rules_v{older} \(\d+ cases; verified older-version refusal\)", proc.stdout)

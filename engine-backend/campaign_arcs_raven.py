@@ -1080,7 +1080,7 @@ def _build_raven_view_dict(
             "fact.bm.1807.scytheback_cipher",
             "rumor.bm.13",
         )
-        if kid in k1.knowledge
+        if kid in k1.knowledge and k1.knowledge[kid].status != "unheard"
     ]
     c_row = k3.clocks.get("clock.bmr.hydra_drive")
     clocks = [
@@ -1804,6 +1804,7 @@ class RavenArcAdapter:
                     messages=[note],
                     shared_consumables=dict(snapshot.shared_consumables),
                 ),
+                resource_delta=ArcResourceDelta(recover_all_downed_to_1hp=True),
                 messages=[note],
             )
 
@@ -1857,6 +1858,7 @@ class RavenArcAdapter:
             outcome_kind="victory",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
+                recover_all_downed_to_1hp=True,
                 xp_delta=max(0, int(res.xp_awarded)),
                 gold_gp_delta=rsess.state.gold_gp - gp_before,
                 sync_gold=True,

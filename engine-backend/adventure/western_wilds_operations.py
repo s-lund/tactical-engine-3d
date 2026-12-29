@@ -151,7 +151,7 @@ WESTERN_WILDS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.01",
             source_anchor="Blackmarsh Rumor 1 (RTF L127, F); 0413 Cruk's Grove (L186–187)",
             canonical_truth="false",
-            summary="False rumor claiming Strangeholms halflings uncovered a powerful sword of law.",
+            summary="The Strangeholms halflings uncovered a powerful sword of law.",
             related_factions=("faction.bm.northern_company", "faction.bm.rangers"),
         ),
         KnowledgeDeclaration(
@@ -165,7 +165,7 @@ WESTERN_WILDS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.11",
             source_anchor="Blackmarsh Rumor 11 (RTF L137, F); 0415 Three Sisters (L188–189)",
             canonical_truth="false",
-            summary="False rumor claiming three beautiful maidens on the westernmost lake bestow treasure on those who please them.",
+            summary="Three beautiful maidens on the westernmost lake bestow treasure on those who please them.",
             related_factions=("faction.bm.northern_company", "faction.bm.rangers"),
         ),
         KnowledgeDeclaration(
@@ -333,7 +333,7 @@ BOLZAK_VIZ_COMMISSIONS: dict[str, dict[str, Any]] = {
     "gamli_viz_alloy_edge": {
         "label": "Gamli-Style Viz-Alloy Edge (+1 Weapon Honing)",
         "gp_value": 300,
-        "summary": "Dwarven Viz-alloy weapon honing (100 gp/Viz credit); permanently arms +1 Attack in Western Wilds battles.",
+        "summary": "Dwarven Viz-alloy weapon honing (100 gp/Viz credit); permanently arms +1 weapon attack & damage in Western Wilds battles.",
     },
 }
 

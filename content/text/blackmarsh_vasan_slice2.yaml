@@ -479,3 +479,63 @@ assets:
     status: approved
     record: docs/writing/blackmarsh-vasan.md
     digest: f47f463fbc0b3af28a6ea8ecf39f24b17e2e767e8c03d7e513ba7ee16e45954f
+- id: bmv2.ragnar.slain
+  kind: narration
+  speaker: narrator
+  text: King Ragnar lies still beside the hearth. His hounds creep back to him, and word of the king's death
+    passes along the ramparts from spear to spear. Castle Taldane's high seat stands empty, and no one in
+    the hall steps forward to claim it.
+  context: Result after the party kills Ragnar in battle or in a broken holmgang at Castle Taldane.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 26eb0a8bd011106d09e61d809c012416ea531b1fe4fbca283e39cff3d9428df9
+- id: bmv2.taldane.fallen
+  kind: narration
+  speaker: narrator
+  text: Rain beads along Castle Taldane's slate ramparts while the garrison keeps a quiet watch. In the
+    mead-hall the hearth burns low before the high seat Ragnar held, and his hounds lie beneath his
+    grandfather's banner.
+  context: Revisit narration for Castle Taldane after Ragnar has died, before or after the succession is settled.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: faefde5ea313fa5e65e3a2b4b1cbb05e9f28e7653ee67f6e24a12dda3a6fb6e6
+- id: bmv2.ending.contested_standoff.ragnar_slain
+  kind: ending
+  speaker: narrator
+  text: No banner bows at the Thingstead stones. Ragnar is dead, and Castle Taldane's huscarls hold the
+    slate keep around an empty high seat. Yngvar fortifies Gamla behind its western swamp but wins no oath
+    from the other halls, so the Vasan succession stays contested across Blackmarsh's eastern shore.
+  context: Ending when the party leaves the succession unresolved after Ragnar has died.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 6668b951112f214e0cb8d88704ea761ac71a6821e0f12ff93e8bf809021baed7
+- id: bmv2.ending.contested_standoff.yngvar_slain
+  kind: ending
+  speaker: narrator
+  text: No banner bows at the Thingstead stones. Yngvar is dead, and Gamla's huscarls close their marsh gate
+    rather than kneel. Ragnar holds Castle Taldane's slate keep without their oath, so the Vasan succession
+    stays contested across Blackmarsh's eastern shore.
+  context: Ending when the party leaves the succession unresolved after Yngvar has died.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: 5d968c89be34be87d010656ec4f488eb02b2ed86a37540bb24e29989fe34467b
+- id: bmv2.ending.contested_standoff.both_slain
+  kind: ending
+  speaker: narrator
+  text: No banner bows at the Thingstead stones. Ragnar and Yngvar are both dead. Taldane's huscarls hold
+    the slate keep, Gamla's hold the western swamp, and neither hall names a king the other will follow. The
+    Vasan succession stays contested across Blackmarsh's eastern shore.
+  context: Ending when the party leaves the succession unresolved after both claimants have died.
+  source: docs/adventures/blackmarsh/vasan/MANUSCRIPT.md v1; GRILL_DECISIONS.md Q3.
+  review:
+    status: approved
+    record: docs/writing/blackmarsh-vasan.md
+    digest: d3b32ea409a0cabb8e5088407393bbd317f2a2d70210db800da7d8116741f42b

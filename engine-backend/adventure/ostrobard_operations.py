@@ -141,7 +141,7 @@ OSTROBARD_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.20",
             source_anchor="Blackmarsh Rumor 20 (RTF L146, F)",
             canonical_truth="false",
-            summary="False rumor claiming the Duke of the Ostrobards is going to hold Blackmarsh's first grand tourney.",
+            summary="The Duke of the Ostrobards is going to hold Blackmarsh's first grand tourney.",
             related_factions=("faction.bm.ostrobards",),
         ),
         KnowledgeDeclaration(

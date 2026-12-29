@@ -41,6 +41,9 @@ interface ProjectileBillboardProps {
   damageType?: string;
   abilityId?: string;
   look?: LookConfig;
+  /** World units the shooter and the target fly or hover above their feet heights. */
+  originLift?: number;
+  targetLift?: number;
   gridWidth: number;
   gridHeight: number;
   onLaunch?: () => void;
@@ -55,6 +58,8 @@ export function ProjectileBillboard({
   damageType,
   abilityId,
   look = LOOK,
+  originLift = 0,
+  targetLift = 0,
   gridWidth,
   gridHeight,
   onLaunch,
@@ -141,10 +146,10 @@ export function ProjectileBillboard({
     const missEnd = gridToWorld(spec.miss_end.x, spec.miss_end.y, gridWidth, gridHeight);
 
     const windup = COMBAT_WINDUP_MS / 1000;
-    const originHeight = ((spec.origin_height_feet ?? 0) * TILE_SIZE) / 5;
-    const targetHeight = ((spec.target_height_feet ?? 0) * TILE_SIZE) / 5;
+    const originHeight = ((spec.origin_height_feet ?? 0) * TILE_SIZE) / 5 + originLift;
+    const targetHeight = ((spec.target_height_feet ?? 0) * TILE_SIZE) / 5 + targetLift;
     const missHeight =
-      ((spec.miss_end_height_feet ?? spec.target_height_feet ?? 0) * TILE_SIZE) / 5;
+      ((spec.miss_end_height_feet ?? spec.target_height_feet ?? 0) * TILE_SIZE) / 5 + targetLift;
     const flight =
       Math.max(
         1,

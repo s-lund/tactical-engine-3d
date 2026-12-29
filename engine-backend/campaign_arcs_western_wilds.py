@@ -101,7 +101,6 @@ from srd.creatures_western_wilds import (
     apply_western_wilds_block,
     resolve_western_wilds_creature,
 )
-from srd.sheets import SHEETS, apply_sheet
 
 WESTERN_WILDS_MAP_URL = "/assets/scenes/blackmarsh_western_wilds/western_wilds_map-v1.png"
 WESTERN_WILDS_SLICE2_MAP_URL = "/assets/scenes/blackmarsh_western_wilds/daur_anthar_0105-v1.png"
@@ -217,9 +216,9 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         "location": "loc.bmww.nixie_islands_0415",
         "in_lair": False,
         "enemies": [
-            ("bmww_nixie_1", "Eldest Nixie Sister", "western_wilds:nixie_sister"),
-            ("bmww_nixie_2", "Middle Nixie Sister", "western_wilds:nixie_sister"),
-            ("bmww_nixie_3", "Youngest Nixie Sister", "western_wilds:nixie_sister"),
+            ("bmww_nixie_1", "Eldest Nixie Sister", "western_wilds:nixie"),
+            ("bmww_nixie_2", "Middle Nixie Sister", "western_wilds:nixie"),
+            ("bmww_nixie_3", "Youngest Nixie Sister", "western_wilds:nixie"),
         ],
     },
     "encounter.bmww.0515_lake_king_court": {
@@ -228,8 +227,8 @@ ENCOUNTER_SPECS: dict[str, dict[str, Any]] = {
         "in_lair": False,
         "enemies": [
             ("bmww_lake_king", "The Lake King", "western_wilds:lake_king"),
-            ("bmww_court_nixie_1", "Reed Court Nixie", "western_wilds:nixie_sister"),
-            ("bmww_court_nixie_2", "Reed Court Nixie", "western_wilds:nixie_sister"),
+            ("bmww_court_nixie_1", "Reed Court Nixie", "western_wilds:nixie"),
+            ("bmww_court_nixie_2", "Reed Court Nixie", "western_wilds:nixie"),
         ],
     },
     "encounter.bmww.0105_daur_anthar_guardian": {
@@ -453,19 +452,17 @@ def spawn_western_wilds_unit(actor_id: str, name: str, creature_spec: str, x: in
     in_lair = "lair" in parts[1:]
     block = resolve_western_wilds_creature(creature_id)
     kind = WESTERN_WILDS_SPRITE_KINDS.get(creature_id, "hobgoblin_warlord")
-    base_kind = kind if kind in SHEETS else "fighter"
-    unit = apply_sheet(
-        Unit(
-            id=actor_id,
-            name=name,
-            kind=base_kind,  # type: ignore[arg-type]
-            controller="ai",
-            position=Vec3(x=x, y=y, z=0),
-            facing="S",
-        )
+    # The stat block alone defines this creature. No sandbox class sheet goes under it, or
+    # Fighter features (Savage Attacker, Second Wind) would survive into its combat rules.
+    unit = Unit(
+        id=actor_id,
+        name=name,
+        kind=kind,  # type: ignore[arg-type]
+        controller="ai",
+        position=Vec3(x=x, y=y, z=0),
+        facing="S",
     )
     apply_western_wilds_block(unit, block, in_lair=in_lair)
-    unit.kind = kind  # type: ignore[assignment]
     return unit
 
 
@@ -1152,7 +1149,7 @@ def _build_western_wilds_view_dict(
             "evidence_note": ke.evidence_note,
         }
         for kid, ke in st.k1_factions.knowledge.items()
-        if kid in WESTERN_WILDS_KNOWLEDGE
+        if kid in WESTERN_WILDS_KNOWLEDGE and ke.status != "unheard"
     ]
     clocks = [
         {
@@ -1168,16 +1165,25 @@ def _build_western_wilds_view_dict(
         for cid, cs in st.k3_travel.clocks.items()
         if cid in WESTERN_WILDS_K3_CLOCKS
     ]
+    # A foe who is dead, beaten or driven off is no longer there to be seen. The sisters also
+    # leave their islets when the party escorts them to their father's court.
     portrait_keys = {
         "loc.bmww.oldan_hold_0217": ["lord_mazardan"],
-        "loc.bmww.boar_valley_0318": ["giant_boar"],
-        "loc.bmww.pendar_crags_0211": ["hobgoblin_warlord"],
-        "loc.bmww.kobold_grove_0413": ["kobold_warrior"],
-        "loc.bmww.nixie_islands_0415": ["nixie"],
-        "loc.bmww.lake_king_court_0515": ["lake_king", "nixie"],
-        "loc.bmww.daur_anthar_0105": ["earth_elemental"],
-        "loc.bmww.ruchill_burn_0616": ["gorge_elemental"],
-        "loc.bmww.black_dragon_fen_0214": ["black_dragon"],
+        "loc.bmww.boar_valley_0318": ["giant_boar"] if st.boar_0318_outcome != "herd_culled" else [],
+        "loc.bmww.pendar_crags_0211": ["hobgoblin_warlord"] if st.pendar_0211_outcome == "unresolved" else [],
+        "loc.bmww.kobold_grove_0413": ["kobold_warrior"] if st.kobold_0413_outcome != "cruk_defeated" else [],
+        "loc.bmww.nixie_islands_0415": ["nixie"] if st.nixie_0415_outcome == "unresolved" else [],
+        "loc.bmww.lake_king_court_0515": (
+            [] if st.lake_king_0515_outcome == "lake_king_defeated"
+            else ["lake_king"] if st.nixie_0415_outcome == "sisters_defeated"
+            else ["lake_king", "nixie"]
+        ),
+        "loc.bmww.daur_anthar_0105": ["earth_elemental"] if st.daur_0105_outcome != "guardian_slain" else [],
+        "loc.bmww.ruchill_burn_0616": ["gorge_elemental"] if st.ruchill_0616_outcome != "bridge_cleared" else [],
+        # The mother is still in the fen after her child has died or a tribute was paid.
+        "loc.bmww.black_dragon_fen_0214": (
+            ["black_dragon"] if st.dragon_0214_outcome not in {"adult_slain", "both_slain"} else []
+        ),
     }.get(loc, [])
     portraits = [
         {
@@ -1774,7 +1780,7 @@ class WesternWildsArcAdapter:
             )
         if viz_edge_active:
             extra_logs.append(
-                ("buff", "Viz-Alloy / +1 Warhammer Edge", "Honed Bolzak Viz-alloy steel grants +1 to attack rolls this battle.")
+                ("buff", "Viz-Alloy / +1 Warhammer Edge", "Honed Bolzak Viz-alloy steel grants +1 to weapon attack and damage rolls this battle.")
             )
         if prep.in_lair:
             extra_logs.append(
@@ -1845,14 +1851,16 @@ class WesternWildsArcAdapter:
                     snapshot_json=snapshot.snapshot_json,
                     messages=[note],
                 ),
+                resource_delta=ArcResourceDelta(recover_all_downed_to_1hp=True),
                 messages=[note],
             )
 
-        effective_slice: ArcSlice = "slice2" if wwsess.state.slice2_unlocked else "slice1"
         xp_before = wwsess.state.party_xp
         gp_before = wwsess.state.party_gp
         rounds_before = wwsess.state.elapsed_rounds
         ww_note = settle_western_wilds_victory(wwsess, result.encounter_id)
+        # Read after settlement: winning here may itself unlock Slice 2.
+        effective_slice: ArcSlice = "slice2" if wwsess.state.slice2_unlocked else "slice1"
         messages = [f"Victory in {result.title}!", ww_note]
         xp_delta = max(0, int(wwsess.state.party_xp) - int(xp_before))
         gp_delta = int(wwsess.state.party_gp) - int(gp_before)
@@ -1870,6 +1878,7 @@ class WesternWildsArcAdapter:
             outcome_kind="victory",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
+                recover_all_downed_to_1hp=True,
                 xp_delta=xp_delta,
                 gold_gp_delta=gp_delta,
                 sync_gold=True,

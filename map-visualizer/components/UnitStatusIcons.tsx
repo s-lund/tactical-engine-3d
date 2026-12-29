@@ -46,7 +46,7 @@ export function UnitStatusIcons({
   };
   if (!effects.length && !hpBar) return null;
   const description = (effect: UnitEffectView) =>
-    `${effect.label}${effect.remaining_rounds != null ? ` · ${effect.remaining_rounds} rounds remaining` : ""}. ${effect.detail}`;
+    `${effect.label}${effect.remaining_rounds != null ? ` · ${effect.remaining_rounds} ${effect.remaining_rounds === 1 ? "round" : "rounds"} remaining` : ""}. ${effect.detail}`;
   const hpPct =
     hpBar && hpBar.hpMax > 0
       ? Math.max(0, Math.min(100, (hpBar.hp / hpBar.hpMax) * 100))

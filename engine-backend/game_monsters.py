@@ -52,6 +52,42 @@ from srd.creatures_legacy import (
 from srd.saves import resolve_save
 
 
+# Preparation, damage type, name in the log, log text. Each adds 1d6 on a hit.
+PREP_DAMAGE_ON_HIT = (
+    (
+        "gw_viz_flask", "cold", "Water Susceptibility",
+        "{attacker}'s Stardell Waterfall Mist-Flask splashes cold spring Viz onto {defender} "
+        "— Water Susceptibility deals {dealt} Cold damage!",
+    ),
+    (
+        "nw_cold_iron_pitch", "fire", "Pitch-Soaked Torch Brand",
+        "{attacker}'s pitch-soaked flame brand sears {defender} for {dealt} Fire damage!",
+    ),
+    (
+        "ci_alchemist_tinder", "fire", "Alchemical Fire-Flasks",
+        "{attacker}'s alchemical fire-flask sears {defender} for {dealt} Fire damage!",
+    ),
+)
+
+
+def weretiger_curse_immune_ids(unit) -> list[str]:
+    """Weretigers whose Bite curse `unit` has already resisted.
+
+    Stored as `{"attacker_ids": [...]}` because `Unit.spell_modifiers` is `dict[str, dict]`;
+    arenas from before that fix may still hold a bare list.
+    """
+    raw = (getattr(unit, "spell_modifiers", None) or {}).get("weretiger_curse_immune")
+    if isinstance(raw, dict):
+        raw = raw.get("attacker_ids")
+    return [str(i) for i in raw] if isinstance(raw, (list, tuple)) else []
+
+
+def horrific_visage_immune(unit, ghost_id: str) -> bool:
+    """Has `unit` already saved against this Ghost's Horrific Visage (also reads the old bare bool)?"""
+    raw = (getattr(unit, "spell_modifiers", None) or {}).get(f"hv_immune_{ghost_id}")
+    return bool(raw.get("immune")) if isinstance(raw, dict) else bool(raw)
+
+
 class MonsterMixin:
     # ------------------------------------------------------------ profiles
     def _block_attack(self, unit):
@@ -65,6 +101,16 @@ class MonsterMixin:
         attack = next(a for a in block.attacks if a.id == attack_id)
         for key, value in attack_profile(attack).items():
             setattr(unit, key, value)
+
+    def _apply_swarm_bloodied_die(self, unit, block):
+        """Swarm of Venomous Snakes Bites deal 1d4 instead of 1d8 weapon dice while Bloodied.
+
+        SRD 5.2 Animals -> Swarm of Venomous Snakes (p. 359) and Rules Glossary ->
+        Bloodied (half its Hit Points or fewer remaining), rules/SRD_CC_v5.2.pdf.
+        """
+        die = getattr(block, 'swarm_bloodied_die', 0) if getattr(block, 'is_swarm', False) else 0
+        if unit is not None and die > 0 and unit.hp <= unit.hp_max // 2:
+            unit.damage_die = die
 
     def _restore_block_profile(self, unit):
         block = block_for(unit)
@@ -256,7 +302,7 @@ class MonsterMixin:
                     and defender.creature_type == "humanoid"
                 ):
                     meta_def = dict(getattr(defender, "spell_modifiers", None) or {})
-                    immune_ids = list(meta_def.get("weretiger_curse_immune") or [])
+                    immune_ids = weretiger_curse_immune_ids(defender)
                     if attacker.id not in immune_ids and "weretiger_curse" not in defender.conditions:
                         save = resolve_save(
                             dice,
@@ -268,7 +314,7 @@ class MonsterMixin:
                         )
                         if save.success:
                             immune_ids.append(attacker.id)
-                            meta_def["weretiger_curse_immune"] = immune_ids
+                            meta_def["weretiger_curse_immune"] = {"attacker_ids": immune_ids}
                             defender.spell_modifiers = meta_def
                             self._push_log(
                                 "save",
@@ -299,8 +345,7 @@ class MonsterMixin:
                                 ),
                             )
         # Greywoods & Halfling Shire SRD 5.2 on-hit traits: Fire Elemental Burn -> burning (pp. 281-282)
-        # & Water Susceptibility splash when attacking with Stardell Waterfall Mist-Flask (p. 282).
-        from srd.creatures_greywoods_shire import GreywoodsShireBlock, is_water_susceptible_fire_elemental
+        from srd.creatures_greywoods_shire import GreywoodsShireBlock
         if (
             isinstance(block, GreywoodsShireBlock)
             and attack is not None
@@ -319,29 +364,9 @@ class MonsterMixin:
                 attack_name="Burn",
                 text=f"{attacker.name}'s searing touch ignites {defender.name} — Burning (1d4 Fire at start of turn)!",
             )
-        if (
-            not defender.dead
-            and defender.hp > 0
-            and "gw_viz_flask" in getattr(attacker, "conditions", ())
-            and is_water_susceptible_fire_elemental(defender)
-        ):
-            cold_raw = dice.roll(1, 6)
-            cold_taken = self._hurt(defender, cold_raw, dice, damage_type="cold", source=attacker)
-            self._push_log(
-                "damage",
-                actor=attacker.name,
-                target=defender.name,
-                damage=cold_taken,
-                attack_name="Water Susceptibility",
-                text=(
-                    f"{attacker.name}'s Stardell Waterfall Mist-Flask splashes cold spring Viz onto {defender.name} "
-                    f"— Water Susceptibility deals {cold_taken} Cold damage!"
-                ),
-            )
         # Northeast Wilds & Crimson Hills SRD 5.2 on-hit traits:
         # - Sprite Enchanting Bow -> Charmed until start of sprite's next turn (p. 326)
         # - Ankheg / Giant Ant Queen Bite & Giant Scorpion Claw -> Grappled (pp. 256, 350)
-        # - Pitch-Soaked Torch Bundle (nw_cold_iron_pitch) -> +1d6 bonus Fire damage
         from srd.creatures_northeast_wilds import NortheastWildsBlock
         if (
             isinstance(block, NortheastWildsBlock)
@@ -392,29 +417,12 @@ class MonsterMixin:
                     attack_name=attack.name,
                     text=f"{attacker.name}'s {attack.name} clamps onto {defender.name} — Grappled (escape DC {block.grapple_on_hit_dc})!",
                 )
-        if (
-            not defender.dead
-            and defender.hp > 0
-            and "nw_cold_iron_pitch" in getattr(attacker, "conditions", ())
-            and attack is None
-        ):
-            fire_raw = dice.roll(1, 6)
-            fire_taken = self._hurt(defender, fire_raw, dice, damage_type="fire", source=attacker)
-            self._push_log(
-                "damage",
-                actor=attacker.name,
-                target=defender.name,
-                damage=fire_taken,
-                attack_name="Pitch-Soaked Torch Brand",
-                text=f"{attacker.name}'s pitch-soaked flame brand sears {defender.name} for {fire_taken} Fire damage!",
-            )
         # Castle Blackmarsh Intrigue & Deeper Undercastle SRD 5.2 on-hit traits:
         # - Assassin Shortsword -> Poisoned until start of assassin's next turn (p. 257)
         # - Mimic Pseudopod -> Adhesive Grappled DC 13 (p. 306)
         # - Vampire Spawn Claw -> Grappled DC 13 (p. 332)
         # - Shadow Draining Swipe -> -1d4 STR drain (p. 320)
         # - Clay Golem Slam -> Acid HP-max reduction (p. 271)
-        # - Emporium Alchemical Fire-Flasks (ci_alchemist_tinder) -> +1d6 bonus Fire damage
         from srd.creatures_castle_intrigue import CastleIntrigueBlock
         if (
             isinstance(block, CastleIntrigueBlock)
@@ -483,10 +491,13 @@ class MonsterMixin:
             if block.str_drain_die > 0 and attack.id == "draining_swipe":
                 str_loss = dice.roll(1, block.str_drain_die)
                 meta = dict(getattr(defender, "spell_modifiers", None) or {})
-                prior_drain = int(meta.get("ci_str_drain", 0))
-                meta["ci_str_drain"] = prior_drain + str_loss
-                defender.spell_modifiers = meta
+                # A dict, because `Unit.spell_modifiers` is `dict[str, dict]`. Older arenas hold a number.
+                prior = meta.get("ci_str_drain") or 0
+                prior_drain = int(prior.get("amount", 0) if isinstance(prior, dict) else prior)
+                strength_before = defender.strength
                 defender.strength = max(1, defender.strength - str_loss)
+                meta["ci_str_drain"] = {"amount": prior_drain + strength_before - defender.strength}
+                defender.spell_modifiers = meta
                 self._push_log(
                     "damage",
                     actor=attacker.name,
@@ -506,23 +517,7 @@ class MonsterMixin:
                         text=f"{defender.name}'s ward shields their Hit Point maximum from {attacker.name}'s caustic Slam!",
                     )
                 else:
-                    self._native_reduce_hp_max(defender, acid_drain, source=attacker, attack_name="Clay Golem Acid Slam")
-        if (
-            not defender.dead
-            and defender.hp > 0
-            and "ci_alchemist_tinder" in getattr(attacker, "conditions", ())
-            and attack is None
-        ):
-            fire_raw = dice.roll(1, 6)
-            fire_taken = self._hurt(defender, fire_raw, dice, damage_type="fire", source=attacker)
-            self._push_log(
-                "damage",
-                actor=attacker.name,
-                target=defender.name,
-                damage=fire_taken,
-                attack_name="Alchemical Fire-Flasks",
-                text=f"{attacker.name}'s alchemical fire-flask sears {defender.name} for {fire_taken} Fire damage!",
-            )
+                    self._drain_log(attacker, defender, self._native_reduce_hp_max(defender, acid_drain), "Clay Golem Acid Slam")
         effect = attack.on_hit if attack else None
         if effect is None or defender.dead or defender.hp <= 0:
             return
@@ -547,6 +542,41 @@ class MonsterMixin:
         ends = 2 if self._is_own_turn(defender) else 1
         self._add_status(attacker, defender, 'block_' + attack.id, [effect.condition, 'incapacitated'],
                          rounds=10**6, target_turn_ends=ends)
+
+    def _prep_damage_on_hit(self, attacker, defender, dice):
+        """Extra damage on a hit from an armed regional preparation (original items).
+
+        Returns its log entries instead of leaving them in the log. The caller puts them back
+        with `_release_log` after the attack line, or they read as part of the strike before.
+        """
+        from srd.creatures_greywoods_shire import is_water_susceptible_fire_elemental
+
+        start = len(self.combat_log)
+        weapon_in_hand = self._block_attack(attacker)[1] is None
+        for prep, damage_type, name, text in PREP_DAMAGE_ON_HIT:
+            if defender.dead or defender.hp <= 0 or prep not in attacker.conditions:
+                continue
+            # Monsters -> Fire Elemental, Water Susceptibility (p. 282), rules/SRD_CC_v5.2.pdf.
+            if not (is_water_susceptible_fire_elemental(defender) if prep == "gw_viz_flask" else weapon_in_hand):
+                continue
+            dealt = self._hurt(defender, dice.roll(1, 6), dice, damage_type=damage_type, source=attacker)
+            self._push_log(
+                "damage",
+                actor=attacker.name,
+                target=defender.name,
+                damage=dealt,
+                attack_name=name,
+                text=text.format(attacker=attacker.name, defender=defender.name, dealt=dealt),
+            )
+        held = self.combat_log[start:]
+        del self.combat_log[start:]
+        self._combat_log_seq -= len(held)
+        return held
+
+    def _release_log(self, held):
+        for entry in held:
+            self._combat_log_seq += 1
+            self.combat_log.append(entry.model_copy(update={"seq": self._combat_log_seq}))
 
     def _block_drain(self, attacker, defender, taken):
         """Specter Life Drain: on a hit, the target's Hit Point maximum decreases
@@ -590,9 +620,7 @@ class MonsterMixin:
                 multiattack=pending.multiattack,
             )
         self._use_block_attack(attacker, pending.block_attack)
-        if isinstance(block, GreywoodsShireBlock) and block.is_swarm and block.swarm_bloodied_die > 0:
-            if attacker is not None and attacker.hp <= (attacker.hp_max // 2):
-                attacker.attack_die = block.swarm_bloodied_die
+        self._apply_swarm_bloodied_die(attacker, block)
         return self._try_resolve_combat(pending.attacker_id, pending.defender_id,
                                         opportunity=pending.opportunity, multiattack=pending.multiattack)
 
@@ -1197,6 +1225,7 @@ class MonsterMixin:
             save_corroded_armor,
             save_corroded_weapon,
         )
+        from srd.regional_preps import gear_guarded_from_acid
         # 1. Defender is Black Pudding -> Corrosive Form affects melee/ranged attacker.
         def_block = block_for(defender) if defender.stat_block else None
         if isinstance(def_block, BordersBlock) and def_block.corrosive_form:
@@ -1211,10 +1240,11 @@ class MonsterMixin:
                         item_id=weapon_name,
                         is_magical=is_unit_weapon_magical(attacker),
                     )
+                # Holbein Quicklime keeps the acid off the weapon; the splash still burns.
                 outcome = resolve_corrosive_form_hit(
                     w_state,
                     acid_roll_d8=acid_roll,
-                    dealt_damage=(taken > 0),
+                    dealt_damage=(taken > 0 and not gear_guarded_from_acid(attacker)),
                 )
                 if outcome.weapon_penalty_applied:
                     save_corroded_weapon(attacker, w_state)
@@ -1254,7 +1284,7 @@ class MonsterMixin:
             elif attacker.attack_kind == 'ranged_weapon':
                 if resolve_corrosive_ammunition(
                     is_magical=is_unit_weapon_magical(attacker),
-                    dealt_damage=(taken > 0),
+                    dealt_damage=(taken > 0 and not gear_guarded_from_acid(attacker)),
                 ):
                     self._push_log(
                         'damage',
@@ -1271,7 +1301,8 @@ class MonsterMixin:
                 getattr(defender, 'armor_category', 'none') in {'light', 'medium', 'heavy'}
                 or defender.armor_class > 10
             )
-            if wearing_armor and getattr(defender, 'armor_category', 'none') != 'none':
+            if (wearing_armor and getattr(defender, 'armor_category', 'none') != 'none'
+                    and not gear_guarded_from_acid(defender)):
                 existing_armor = get_corroded_armor(defender)
                 if existing_armor is not None:
                     a_state = existing_armor
@@ -2219,8 +2250,7 @@ class MonsterMixin:
                 return ['bite', 'constrict']
             if block.is_swarm and block.swarm_bloodied_die > 0:
                 self._use_block_attack(hunter, melee_atk.id)
-                if hunter.hp <= (hunter.hp_max // 2):
-                    hunter.attack_die = block.swarm_bloodied_die
+                self._apply_swarm_bloodied_die(hunter, block)
                 return 1
             if ranged_atk is not None and not can_melee:
                 self._use_block_attack(hunter, ranged_atk.id)
@@ -2244,7 +2274,7 @@ class MonsterMixin:
                     h for h in heroes
                     if h.hp > 0 and not h.dead
                     and h.creature_type != 'undead'
-                    and not (getattr(h, 'spell_modifiers', None) or {}).get(f'hv_immune_{hunter.id}')
+                    and not horrific_visage_immune(h, hunter.id)
                     and min(chebyshev_distance(a, b) for a in hunter.occupied_cells() for b in h.occupied_cells()) <= cone_steps
                 ]
                 if targets:
@@ -2267,7 +2297,7 @@ class MonsterMixin:
                         )
                         if save.success:
                             tmeta = dict(getattr(tgt, 'spell_modifiers', None) or {})
-                            tmeta[f'hv_immune_{hunter.id}'] = True
+                            tmeta[f'hv_immune_{hunter.id}'] = {'immune': True}
                             tgt.spell_modifiers = tmeta
                             self._push_log(
                                 'save',
@@ -2496,9 +2526,10 @@ class MonsterMixin:
                         necro = dice.roll(vb.necrotic_dice, vb.necrotic_die)
                         p_taken = self._hurt(bite_tgt, pierce, dice, damage_type='piercing', source=hunter)
                         n_taken = self._hurt(bite_tgt, necro, dice, damage_type='necrotic', source=hunter)
+                        drained = 0
                         if n_taken > 0:
                             if 'ci_vault_anchor_ward' not in getattr(bite_tgt, 'conditions', ()) and not self._aura_of_life_protects(bite_tgt):
-                                self._native_reduce_hp_max(bite_tgt, n_taken, source=hunter, attack_name='Vampire Bite')
+                                drained = self._native_reduce_hp_max(bite_tgt, n_taken)
                             healed = min(max(0, hunter.hp_max - hunter.hp), n_taken)
                             if healed > 0:
                                 hunter.hp += healed
@@ -2513,6 +2544,7 @@ class MonsterMixin:
                             save_success=False,
                             text=f"{hunter.name} sinks fangs into {bite_tgt.name} (DC {vb.save_dc} CON failed) for {p_taken} Piercing + {n_taken} Necrotic damage!",
                         )
+                        self._drain_log(hunter, bite_tgt, drained, 'Vampire Bite')
                     else:
                         self._push_log(
                             'save',
@@ -2649,8 +2681,7 @@ class MonsterMixin:
                 return ['bite', 'constrict']
             if block.is_swarm and block.swarm_bloodied_die > 0:
                 self._use_block_attack(hunter, melee_atk.id)
-                if hunter.hp <= (hunter.hp_max // 2):
-                    hunter.attack_die = block.swarm_bloodied_die
+                self._apply_swarm_bloodied_die(hunter, block)
                 return 1
             if ranged_atk is not None and not can_melee:
                 self._use_block_attack(hunter, ranged_atk.id)

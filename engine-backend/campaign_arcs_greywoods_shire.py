@@ -35,6 +35,7 @@ from adventure.greywoods_shire_operations import (
     LOCATIONS_NAME,
     TRAVEL_MATRIX,
     GreywoodsShireSession,
+    hear_shire_gossip,
 )
 from adventure.k1_factions import (
     BLACKMARSH_ALL_FACTIONS,
@@ -386,9 +387,11 @@ def _portraits_for_location(sess: GreywoodsShireSession) -> list[dict[str, str]]
     elif loc == "loc.bmgw.stardell_falls_0804":
         keys = ["king_nilal", "lady_aerindel"]
     elif loc == "loc.bmgw.planar_fire_breach_0605":
-        keys = ["fire_elemental", "salamander"]
+        # Sealed or broken in battle, the breach holds no flame host any more.
+        keys = ["fire_elemental", "salamander"] if sess.state.breach_0605_outcome == "unresolved" else []
     elif loc == "loc.bmgw.rednut_snake_dens_0302":
-        keys = ["giant_constrictor_snake"]
+        # Smoked out or slain, the snakes have left the bend.
+        keys = ["giant_constrictor_snake"] if sess.state.rednut_0302_outcome == "unresolved" else []
     else:
         keys = ["ealdorman_paddock"]
     out: list[dict[str, str]] = []
@@ -413,7 +416,12 @@ def _sync_ledgers_into_gw(res: ArcSharedResources, sess: GreywoodsShireSession) 
             "fact.bm.0407.rangers_multiracial_accord",
             "fact.bmww.0211_graptar_base",
         ):
-            sess.state.k1_factions.knowledge[kid] = entry.model_copy(deep=True)
+            known = sess.state.k1_factions.knowledge.get(kid)
+            # The campaign ledger starts every entry as unheard. That is no news, and it must
+            # not wipe what this arc's session already knows.
+            if known is None or entry.status != "unheard":
+                sess.state.k1_factions.knowledge[kid] = entry.model_copy(deep=True)
+    hear_shire_gossip(sess.state.k1_factions)  # Also repairs saves where it was wiped.
     for ev in res.k1_factions.applied_events:
         if ev not in sess.state.k1_factions.applied_events:
             sess.state.k1_factions.applied_events.append(ev)
@@ -983,13 +991,15 @@ def _build_greywoods_shire_view_dict(
     knowledge: list[dict[str, Any]] = []
     for kid, decl in GREYWOODS_SHIRE_KNOWLEDGE.items():
         entry = st.k1_factions.knowledge.get(kid)
+        if entry is None or entry.status == "unheard":
+            continue  # The party has not come across it, so its text would be a spoiler.
         knowledge.append(
             {
                 "knowledge_id": kid,
-                "status": entry.status if entry is not None else "unheard",
+                "status": entry.status,
                 "canonical_truth": decl.canonical_truth,
                 "summary": decl.summary,
-                "evidence_note": entry.evidence_note if entry is not None else None,
+                "evidence_note": entry.evidence_note,
             }
         )
 
@@ -1518,14 +1528,16 @@ class GreywoodsShireArcAdapter:
                     snapshot_json=snapshot.snapshot_json,
                     messages=[note],
                 ),
+                resource_delta=ArcResourceDelta(recover_all_downed_to_1hp=True),
                 messages=[note],
             )
 
-        effective_slice: ArcSlice = "slice2" if sess.state.slice2_unlocked else "slice1"
         xp_before = sess.state.party_xp
         gp_before = sess.state.party_gp
         rounds_before = sess.state.elapsed_rounds
         gw_note = settle_greywoods_shire_victory(sess, result.encounter_id)
+        # Read after settlement: winning here may itself unlock Slice 2.
+        effective_slice: ArcSlice = "slice2" if sess.state.slice2_unlocked else "slice1"
         messages = [f"Victory in {result.title}!", gw_note]
         xp_delta = max(0, int(sess.state.party_xp) - int(xp_before))
         gp_delta = int(sess.state.party_gp) - int(gp_before)
@@ -1543,6 +1555,7 @@ class GreywoodsShireArcAdapter:
             outcome_kind="victory",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
+                recover_all_downed_to_1hp=True,
                 xp_delta=xp_delta,
                 gold_gp_delta=gp_delta,
                 sync_gold=True,

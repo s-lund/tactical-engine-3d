@@ -560,7 +560,8 @@ def assess_dive_readiness(
         min_rounds = 14_400  # 24 hr water breathing / amphibious coverage
 
     warnings: list[str] = []
-    if breath_only:
+    surface = depth_feet <= 0  # Quay, deck or beach: nobody holds their breath here.
+    if breath_only and not surface:
         warnings.append(
             f"{len(breath_only)} hero(es) lack Water Breathing and must hold breath "
             f"(minimum {min_rounds} rounds; deep dives risk SRD 5.2 Suffocation Exhaustion)."
@@ -575,7 +576,7 @@ def assess_dive_readiness(
             "Rough water / Maelstrom surge: creatures without a Swim Speed, Freedom of Movement, "
             "or calmed currents face DC 15 Strength (Athletics) checks."
         )
-    if impeded:
+    if impeded and not surface:
         warnings.append(
             f"{len(impeded)} hero(es) wield non-Piercing melee weapons without a Swim Speed "
             "(Disadvantage underwater per SRD 5.2 p. 16)."

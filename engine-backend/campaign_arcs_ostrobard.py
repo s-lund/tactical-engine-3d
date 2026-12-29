@@ -91,7 +91,6 @@ from srd.creatures_ostrobard import (
     apply_ostrobard_block,
     resolve_ostrobard_creature,
 )
-from srd.sheets import SHEETS, apply_sheet
 
 OSTROBARD_MAP_URL = "/assets/scenes/blackmarsh_ostrobard/ostrobard_region_map-v1.png"
 OSTROBARD_SLICE2_MAP_URL = "/assets/scenes/blackmarsh_ostrobard/roc_kill_1706-v1.png"
@@ -357,19 +356,17 @@ def spawn_ostrobard_unit(actor_id: str, name: str, creature_id: str, x: int, y: 
     """Create a live 3D tactical Unit backed by exact SRD 5.2 / X1 Ostrobard stats."""
     block = resolve_ostrobard_creature(creature_id)
     kind = OSTROBARD_SPRITE_KINDS.get(creature_id, "centaur_trooper")
-    base_kind = kind if kind in SHEETS else "fighter"
-    unit = apply_sheet(
-        Unit(
-            id=actor_id,
-            name=name,
-            kind=base_kind,  # type: ignore[arg-type]
-            controller="ai",
-            position=Vec3(x=x, y=y, z=0),
-            facing="S",
-        )
+    # The stat block alone defines this creature. No sandbox class sheet goes under it, or
+    # Fighter features (Savage Attacker, Second Wind) would survive into its combat rules.
+    unit = Unit(
+        id=actor_id,
+        name=name,
+        kind=kind,  # type: ignore[arg-type]
+        controller="ai",
+        position=Vec3(x=x, y=y, z=0),
+        facing="S",
     )
     apply_ostrobard_block(unit, block)
-    unit.kind = kind  # type: ignore[assignment]
     return unit
 
 
@@ -931,7 +928,7 @@ def _build_ostrobard_view_dict(
             "evidence_note": ke.evidence_note,
         }
         for kid, ke in sess.state.k1.knowledge.items()
-        if kid in OSTROBARD_KNOWLEDGE
+        if kid in OSTROBARD_KNOWLEDGE and ke.status != "unheard"
     ]
     clocks = [
         {
@@ -950,11 +947,14 @@ def _build_ostrobard_view_dict(
     portrait_keys = {
         "loc.bmo.muncaester_1305": ["caedwine"],
         "loc.bmo.wedmor_1002": ["octa"],
-        "loc.bmo.centaur_range_1103": ["centaur"],
-        "loc.bmo.egberts_farm_1503": ["egbert", "hippogriff"],
-        "loc.bmo.camden_1302": ["varxis", "griffon"],
+        # A foe who is dead, beaten or driven off is no longer there to be seen.
+        "loc.bmo.centaur_range_1103": ["centaur"] if sess.state.centaurs_1103_outcome != "vanguard_defeated" else [],
+        "loc.bmo.egberts_farm_1503": ["egbert", "hippogriff"] if sess.state.egbert_1503_outcome == "unresolved" else ["egbert"],
+        "loc.bmo.camden_1302": ["varxis", "griffon"] if sess.state.camden_1302_outcome != "mines_cleared_combat" else ["varxis"],
         "loc.bmo.ethanfeld_1506": ["ingwold"],
-        "loc.bmo.roc_kill_1706": ["roc", "ingwold"],
+        "loc.bmo.roc_kill_1706": (
+            ["roc", "ingwold"] if sess.state.roc_1706_outcome in {"unresolved", "stealth_salvage"} else ["ingwold"]
+        ),
     }.get(loc, [])
     portraits = [
         {
@@ -1574,14 +1574,16 @@ class OstrobardArcAdapter:
                     snapshot_json=snapshot.snapshot_json,
                     messages=[note],
                 ),
+                resource_delta=ArcResourceDelta(recover_all_downed_to_1hp=True),
                 messages=[note],
             )
 
-        effective_slice: ArcSlice = "slice2" if osess.state.slice_unlocked >= 2 else "slice1"
         xp_before = osess.state.party_xp
         gp_before = osess.state.party_gp
         rounds_before = osess.state.elapsed_rounds
         ost_note = settle_ostrobard_victory(osess, result.encounter_id)
+        # Read after settlement: winning here may itself unlock Slice 2.
+        effective_slice: ArcSlice = "slice2" if osess.state.slice_unlocked >= 2 else "slice1"
         messages = [f"Victory in {result.title}!", ost_note]
         xp_delta = max(0, int(osess.state.party_xp) - int(xp_before))
         gp_delta = int(osess.state.party_gp) - int(gp_before)
@@ -1599,6 +1601,7 @@ class OstrobardArcAdapter:
             outcome_kind="victory",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
+                recover_all_downed_to_1hp=True,
                 xp_delta=xp_delta,
                 gold_gp_delta=gp_delta,
                 sync_gold=True,

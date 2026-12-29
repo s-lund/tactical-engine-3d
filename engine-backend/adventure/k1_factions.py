@@ -894,7 +894,7 @@ BLACKMARSH_SMOKING_BAY_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.07",
             source_anchor="Blackmarsh Rumor 7 (RTF L133, partially False)",
             canonical_truth="partial",
-            summary="Lord Mazardan of Oldan Hold is rumored to pay 1,000 gp per Viz (actual offer: 200 gp).",
+            summary="Lord Mazardan of Oldan Hold is said to pay 1,000 gp per Viz.",
             related_factions=("faction.bm.viz_club",),
         ),
         KnowledgeDeclaration(
@@ -908,7 +908,7 @@ BLACKMARSH_SMOKING_BAY_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.17",
             source_anchor="Blackmarsh Rumor 17 (RTF L143, F)",
             canonical_truth="false",
-            summary="False rumor claiming Myrmidons of Sarrath are leading an invasion force into Blackmarsh.",
+            summary="Myrmidons of Sarrath are leading an invasion force into Blackmarsh.",
             related_factions=("faction.bm.ochre_empire", "faction.bm.rangers"),
         ),
         KnowledgeDeclaration(
@@ -971,7 +971,7 @@ BLACKMARSH_OSTROBARD_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.20",
             source_anchor="Blackmarsh Rumor 20 (RTF L146, F)",
             canonical_truth="false",
-            summary="False rumor claiming the Duke of the Ostrobards is going to hold Blackmarsh's first grand tourney.",
+            summary="The Duke of the Ostrobards is going to hold Blackmarsh's first grand tourney.",
             related_factions=("faction.bm.ostrobards",),
         ),
         KnowledgeDeclaration(
@@ -1006,7 +1006,7 @@ BLACKMARSH_DRAGON_MOUNTAIN_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.06",
             source_anchor="Blackmarsh Rumor 6 (RTF L132, F); 1309 Wizard of the Isle (L314–317)",
             canonical_truth="false",
-            summary="False rumor claiming the Wizard of the Isle lets anyone who stumps him with a riddle stay on The Mountain That Fell.",
+            summary="The Wizard of the Isle lets anyone who stumps him with a riddle stay on The Mountain That Fell.",
             related_factions=("faction.bm.viz_club", "faction.bm.rangers"),
         ),
         KnowledgeDeclaration(
@@ -1048,7 +1048,7 @@ BLACKMARSH_WESTERN_WILDS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.01",
             source_anchor="Blackmarsh Rumor 1 (RTF L127, F); 0413 Cruk's Grove (L186–187)",
             canonical_truth="false",
-            summary="False rumor claiming Strangeholms halflings uncovered a powerful sword of law.",
+            summary="The Strangeholms halflings uncovered a powerful sword of law.",
             related_factions=("faction.bm.northern_company", "faction.bm.rangers"),
         ),
         KnowledgeDeclaration(
@@ -1062,7 +1062,7 @@ BLACKMARSH_WESTERN_WILDS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.11",
             source_anchor="Blackmarsh Rumor 11 (RTF L137, F); 0415 Three Sisters (L188–189)",
             canonical_truth="false",
-            summary="False rumor claiming three beautiful maidens on the westernmost lake bestow treasure on those who please them.",
+            summary="Three beautiful maidens on the westernmost lake bestow treasure on those who please them.",
             related_factions=("faction.bm.northern_company", "faction.bm.rangers"),
         ),
         KnowledgeDeclaration(
@@ -1214,7 +1214,7 @@ BLACKMARSH_GREYWOODS_SHIRE_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.04",
             source_anchor="Blackmarsh Rumor 4 (RTF L130, F); 0804 Stardell Falls (L208–213)",
             canonical_truth="false",
-            summary="False tavern slander claiming the Greywood elves hold wild parties of debauchery in Castle Blackmarsh.",
+            summary="The Greywood elves hold wild parties of debauchery in Castle Blackmarsh.",
             related_factions=("faction.bm.greywood_court",),
         ),
         KnowledgeDeclaration(
@@ -1269,7 +1269,7 @@ BLACKMARSH_NORTHEAST_WILDS_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.18",
             source_anchor="Blackmarsh Rumor 18 (RTF L144, F); Crimson Hills (L103–105); 2306 (L382–383)",
             canonical_truth="false",
-            summary="False rumor claiming so many orcs died in the Crimson Hills that the hills are haunted by their spectres.",
+            summary="So many orcs died in the Crimson Hills that the hills are haunted by their spectres.",
             related_factions=("faction.bm.vasans", "faction.bm.rangers", "faction.bm.ostrobards"),
         ),
         KnowledgeDeclaration(

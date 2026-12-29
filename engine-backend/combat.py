@@ -461,6 +461,8 @@ def attack_roll_preview(
         "ranged_weapon",
     }:
         style_bonus += 1
+    from srd.regional_preps import ooze_attack_bonus
+    style_bonus += ooze_attack_bonus(attacker, defender, kind)
     from srd.creatures_borders import unit_troll_exhaustion_penalty, unit_weapon_corrosion_penalty
     if kind in {"melee", "ranged_weapon"}:
         active_w = preview.attack_name if preview is not None else attacker.attack_name
@@ -578,6 +580,9 @@ def resolve_unit_attack(
     }:
         style_bonus += 1
         dmg_mod += 1
+    from srd.regional_preps import edge_damage_bonus, ooze_attack_bonus
+    dmg_mod += edge_damage_bonus(attacker, kind)
+    style_bonus += ooze_attack_bonus(attacker, defender, kind)
     from srd.creatures_borders import unit_troll_exhaustion_penalty, unit_weapon_corrosion_penalty
     if kind in {"melee", "ranged_weapon"} and attack_bonus is None:
         style_bonus += unit_weapon_corrosion_penalty(attacker, attacker.attack_name)

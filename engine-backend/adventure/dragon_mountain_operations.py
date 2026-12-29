@@ -127,7 +127,7 @@ DRAGON_MOUNTAIN_KNOWLEDGE: dict[str, KnowledgeDeclaration] = {
             id="rumor.bm.06",
             source_anchor="Blackmarsh Rumor 6 (RTF L132, F); 1309 Wizard of the Isle (L314–317)",
             canonical_truth="false",
-            summary="False rumor claiming the Wizard of the Isle lets anyone who stumps him with a riddle stay on The Mountain That Fell.",
+            summary="The Wizard of the Isle lets anyone who stumps him with a riddle stay on The Mountain That Fell.",
             related_factions=("faction.bm.viz_club", "faction.bm.rangers"),
         ),
         KnowledgeDeclaration(

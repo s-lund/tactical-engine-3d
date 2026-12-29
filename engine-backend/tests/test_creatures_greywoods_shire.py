@@ -101,8 +101,9 @@ def test_live_fire_elemental_burn_fire_aura_and_water_susceptibility():
 
     # Water Susceptibility splashes Cold damage when hero with Stardell Mist-Flask hits Fire Elemental
     hp_before = fe.hp
-    game._block_on_hit(hero, fe, Dice(random.Random(11)))
+    held = game._prep_damage_on_hit(hero, fe, Dice(random.Random(11)))
     assert fe.hp < hp_before
+    assert [e.attack_name for e in held] == ["Water Susceptibility"]
 
     # End-of-turn Fire Aura sears creatures within 10 ft (SRD 5.2 p. 281)
     hero.conditions = []

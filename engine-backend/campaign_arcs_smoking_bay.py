@@ -111,7 +111,6 @@ from srd.creatures_smoking_bay import (
     apply_smoking_bay_block,
     resolve_smoking_bay_creature,
 )
-from srd.sheets import SHEETS, apply_sheet
 from srd.underwater import assess_dive_readiness
 
 SMOKING_BAY_MAP_URL = "/assets/scenes/blackmarsh_smoking_bay/smoking_bay_chart-v1.png"
@@ -338,19 +337,17 @@ def spawn_smoking_bay_unit(actor_id: str, name: str, creature_id: str, x: int, y
     """Create a live 3D tactical Unit backed by exact SRD 5.2 / X1 Smoking Bay stats."""
     block = resolve_smoking_bay_creature(creature_id)
     standin = SMOKING_BAY_STANDIN_KINDS.get(creature_id, "hydra")
-    base_kind = standin if standin in SHEETS else "fighter"
-    unit = apply_sheet(
-        Unit(
-            id=actor_id,
-            name=name,
-            kind=base_kind,  # type: ignore[arg-type]
-            controller="ai",
-            position=Vec3(x=x, y=y, z=0),
-            facing="S",
-        )
+    # The stat block alone defines this creature. No sandbox class sheet goes under it, or
+    # Fighter features (Savage Attacker, Second Wind) would survive into its combat rules.
+    unit = Unit(
+        id=actor_id,
+        name=name,
+        kind=standin,  # type: ignore[arg-type]
+        controller="ai",
+        position=Vec3(x=x, y=y, z=0),
+        facing="S",
     )
     apply_smoking_bay_block(unit, block)
-    unit.kind = standin  # type: ignore[assignment]
     return unit
 
 
@@ -556,24 +553,32 @@ def smoking_bay_hub_hooks(state, stored, at_hub: bool) -> list[Any]:
     ]
 
 
-def _portraits_for_location(loc_id: str) -> list[Any]:
-    from campaign_arcs import ArcPortraitView
-
-    keys: dict[str, list[str]] = {
+def _portrait_keys(sess: SmokingBaySession) -> list[str]:
+    """Who the party meets here. A foe who is dead, beaten or gone is no longer shown."""
+    st = sess.state
+    ochre_here = st.ochre_ship_outcome == "unresolved"  # Every other outcome ends with the ship leaving.
+    court_here = st.azure_audience_outcome != "confronted_defeated"
+    return {
         "loc.bmsb.harbor_viz_club": ["thil"],
         "loc.bmsb.neptar_grotto": ["neptar"],
-        "loc.bmsb.maelstrom_0909": ["maelstrom"],
-        "loc.bmsb.imperial_fleet_1112": ["serpent"],
-        "loc.bmsb.ochre_lagoon_1816": ["travvarn"],
-        "loc.bmsb.ochre_ship_2618": ["travvarn", "devers"],
+        # The pillars can calm the water from afar; its Elemental then still waits below.
+        "loc.bmsb.maelstrom_0909": [] if st.maelstrom_defeated else ["maelstrom"],
+        "loc.bmsb.imperial_fleet_1112": [] if st.imperial_wreck_cleared else ["serpent"],
+        "loc.bmsb.ochre_lagoon_1816": ["travvarn"] if ochre_here else [],
+        "loc.bmsb.ochre_ship_2618": ["travvarn", "devers"] if ochre_here else [],
         "loc.bmsb.mermaid_isle_2114": ["mermaid"],
-        "loc.bmsb.viz_pillars_2410": ["sapphire"],
-        "loc.bmsb.azure_grottos_2416": ["azure_king", "sapphire"],
-        "loc.bmsb.crystalline_2714": ["crystalline"],
-        "loc.bmsb.dragon_turtle_1914": ["dragon_turtle"],
-    }
+        "loc.bmsb.viz_pillars_2410": ["sapphire"] if court_here else [],
+        "loc.bmsb.azure_grottos_2416": ["azure_king", "sapphire"] if court_here else [],
+        "loc.bmsb.crystalline_2714": [] if st.crystalline_resolved else ["crystalline"],
+        "loc.bmsb.dragon_turtle_1914": [] if st.dragon_turtle_outcome == "defeated" else ["dragon_turtle"],
+    }.get(st.location_id, [])
+
+
+def _portraits_for_location(sess: SmokingBaySession) -> list[Any]:
+    from campaign_arcs import ArcPortraitView
+
     out = []
-    for k in keys.get(loc_id, []):
+    for k in _portrait_keys(sess):
         name, role, url = SMOKING_BAY_PORTRAITS[k]
         out.append(ArcPortraitView(id=f"sb:{k}", name=name, role=role, url=url))
     return out
@@ -1101,7 +1106,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
             evidence_note=ke.evidence_note,
         )
         for kid, ke in sess.state.k1.knowledge.items()
-        if kid in SMOKING_BAY_KNOWLEDGE
+        if kid in SMOKING_BAY_KNOWLEDGE and ke.status != "unheard"
     ]
     clocks = [
         ArcClockRow(
@@ -1128,7 +1133,7 @@ def build_smoking_bay_view(state, sess: SmokingBaySession, stored) -> Any:
         description=current_description(sess),
         scene_url=SMOKING_BAY_SCENES[loc],
         map_url=SMOKING_BAY_MAP_URL,
-        portraits=_portraits_for_location(loc),
+        portraits=_portraits_for_location(sess),
         party_xp=sess.state.party_xp,
         party_gp=sess.state.party_gp,
         elapsed_rounds=sess.state.elapsed_rounds,
@@ -1847,7 +1852,7 @@ def _build_smoking_bay_view_dict(
             "evidence_note": ke.evidence_note,
         }
         for kid, ke in sess.state.k1.knowledge.items()
-        if kid in SMOKING_BAY_KNOWLEDGE
+        if kid in SMOKING_BAY_KNOWLEDGE and ke.status != "unheard"
     ]
     clocks = [
         {
@@ -1863,19 +1868,7 @@ def _build_smoking_bay_view_dict(
         for cid, cs in sess.state.k3.clocks.items()
         if cid in SMOKING_BAY_K3_CLOCKS
     ]
-    portrait_keys = {
-        "loc.bmsb.harbor_viz_club": ["thil"],
-        "loc.bmsb.neptar_grotto": ["neptar"],
-        "loc.bmsb.maelstrom_0909": ["maelstrom"],
-        "loc.bmsb.imperial_fleet_1112": ["serpent"],
-        "loc.bmsb.ochre_lagoon_1816": ["travvarn"],
-        "loc.bmsb.ochre_ship_2618": ["travvarn", "devers"],
-        "loc.bmsb.mermaid_isle_2114": ["mermaid"],
-        "loc.bmsb.viz_pillars_2410": ["sapphire"],
-        "loc.bmsb.azure_grottos_2416": ["azure_king", "sapphire"],
-        "loc.bmsb.crystalline_2714": ["crystalline"],
-        "loc.bmsb.dragon_turtle_1914": ["dragon_turtle"],
-    }.get(loc, [])
+    portrait_keys = _portrait_keys(sess)
     portraits = [
         {
             "id": f"sb:{k}",
@@ -2493,14 +2486,16 @@ class SmokingBayArcAdapter:
                     snapshot_json=snapshot.snapshot_json,
                     messages=[note],
                 ),
+                resource_delta=ArcResourceDelta(recover_all_downed_to_1hp=True),
                 messages=[note],
             )
 
-        effective_slice: ArcSlice = "slice2" if sbsess.state.slice_unlocked >= 2 else "slice1"
         xp_before = sbsess.state.party_xp
         gp_before = sbsess.state.party_gp
         rounds_before = sbsess.state.elapsed_rounds
         sb_note = settle_smoking_bay_victory(sbsess, result.encounter_id)
+        # Read after settlement: winning here may itself unlock Slice 2.
+        effective_slice: ArcSlice = "slice2" if sbsess.state.slice_unlocked >= 2 else "slice1"
         messages = [f"Victory in {result.title}!", sb_note]
         xp_delta = max(0, int(sbsess.state.party_xp) - int(xp_before))
         gp_delta = int(sbsess.state.party_gp) - int(gp_before)
@@ -2518,6 +2513,7 @@ class SmokingBayArcAdapter:
             outcome_kind="victory",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
+                recover_all_downed_to_1hp=True,
                 xp_delta=xp_delta,
                 gold_gp_delta=gp_delta,
                 sync_gold=True,

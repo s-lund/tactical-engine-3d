@@ -260,6 +260,8 @@ def weapon_target_preview(
             or attacker.concentrating_ability == "magic_weapon"
         ) and kind in {"melee", "ranged_weapon"}:
             eff_mod += 1
+        from srd.regional_preps import edge_damage_bonus
+        eff_mod += edge_damage_bonus(attacker, kind)
 
     gwf = (
         preview is None

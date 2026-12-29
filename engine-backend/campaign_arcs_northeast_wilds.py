@@ -380,19 +380,22 @@ def _portraits_for_location(sess: NortheastWildsSession) -> list[dict[str, str]]
             else ["skald_captain_halvdan", "warchief_grokk"]
         )
     elif loc == "loc.bmnw.pixie_village_2203":
-        keys = ["thistlewink", "treant"]
+        # In "canopy_broken" the Treant is felled and the pixies have fled into the crowns.
+        keys = ["thistlewink", "treant"] if sess.state.pixie_2203_outcome != "canopy_broken" else []
     elif loc == "loc.bmnw.black_stone_castle_2201":
-        keys = (
-            ["raven_castellan_shade", "cursed_ghost"]
-            if sess.lunar().is_full_moon
-            else ["raven_castellan_shade"]
-        )
+        if sess.state.castle_2201_outcome != "unresolved":
+            keys = []  # Freed or banished, the castle's dead are at rest.
+        else:
+            keys = (
+                ["raven_castellan_shade", "cursed_ghost"]
+                if sess.lunar().is_full_moon
+                else ["raven_castellan_shade"]
+            )
     elif loc == "loc.bmnw.ant_warrens_2401":
-        keys = (
-            ["giant_ant", "stone_golem"]
-            if sess.state.warren_view == "queens_chamber"
-            else ["giant_ant"]
-        )
+        # "giant_ant" is the Brood Queen herself, "stone_golem" the sentinel in the cube.
+        keys = ["giant_ant"] if sess.state.warrens_2401_queen_outcome != "queen_slain" else []
+        if sess.state.warren_view == "queens_chamber" and sess.state.cube_2401_outcome != "sentinel_defeated":
+            keys.append("stone_golem")
     else:
         keys = ["skald_captain_halvdan"]
     out: list[dict[str, str]] = []
@@ -411,7 +414,9 @@ def _sync_ledgers_into_nw(res: ArcSharedResources, sess: NortheastWildsSession) 
             sess.state.k1_factions.standings[fid] = standing.model_copy(deep=True)
     for kid in NORTHEAST_WILDS_KNOWLEDGE:
         entry = res.k1_factions.knowledge.get(kid)
-        if entry is not None:
+        # The campaign ledger starts every entry as unheard. That is no news, and it must
+        # not wipe what this arc's session already knows.
+        if entry is not None and (entry.status != "unheard" or kid not in sess.state.k1_factions.knowledge):
             sess.state.k1_factions.knowledge[kid] = entry.model_copy(deep=True)
     for ev in res.k1_factions.applied_events:
         if ev not in sess.state.k1_factions.applied_events:
@@ -948,13 +953,15 @@ def _build_northeast_wilds_view_dict(
     knowledge: list[dict[str, Any]] = []
     for kid, decl in NORTHEAST_WILDS_KNOWLEDGE.items():
         entry = st.k1_factions.knowledge.get(kid)
+        if entry is None or entry.status == "unheard":
+            continue  # The party has not come across it, so its text would be a spoiler.
         knowledge.append(
             {
                 "knowledge_id": kid,
-                "status": entry.status if entry is not None else "unheard",
+                "status": entry.status,
                 "canonical_truth": decl.canonical_truth,
                 "summary": decl.summary,
-                "evidence_note": entry.evidence_note if entry is not None else None,
+                "evidence_note": entry.evidence_note,
             }
         )
 
@@ -1482,14 +1489,16 @@ class NortheastWildsArcAdapter:
                     snapshot_json=snapshot.snapshot_json,
                     messages=[note],
                 ),
+                resource_delta=ArcResourceDelta(recover_all_downed_to_1hp=True),
                 messages=[note],
             )
 
-        effective_slice: ArcSlice = "slice2" if sess.state.slice2_unlocked else "slice1"
         xp_before = sess.state.party_xp
         gp_before = sess.state.party_gp
         rounds_before = sess.state.elapsed_rounds
         nw_note = settle_northeast_wilds_victory(sess, result.encounter_id)
+        # Read after settlement: winning here may itself unlock Slice 2.
+        effective_slice: ArcSlice = "slice2" if sess.state.slice2_unlocked else "slice1"
         messages = [f"Victory in {result.title}!", nw_note]
         xp_delta = max(0, int(sess.state.party_xp) - int(xp_before))
         gp_delta = int(sess.state.party_gp) - int(gp_before)
@@ -1507,6 +1516,7 @@ class NortheastWildsArcAdapter:
             outcome_kind="victory",
             staged_snapshot=staged,
             resource_delta=ArcResourceDelta(
+                recover_all_downed_to_1hp=True,
                 xp_delta=xp_delta,
                 gold_gp_delta=gp_delta,
                 sync_gold=True,

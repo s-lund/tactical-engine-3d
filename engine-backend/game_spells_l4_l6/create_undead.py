@@ -135,12 +135,14 @@ def on_turn_end(session: GameSession, unit: Unit) -> None:
         unit.controller = "ai"
         owner = session.units.get(str(meta.get("owner_id", "")))
         if owner is not None:
+            # `Unit.spell_modifiers` is `dict[str, dict]`: older arenas may still hold a bare
+            # list, but always write the `{"ids": [...]}` shape or no save can be read back.
             raw_ids = owner.spell_modifiers.get("create_undead_minion_ids")
-            if isinstance(raw_ids, dict):
-                rem_ids = [i for i in raw_ids.get("ids", []) if i != unit.id]
-                owner.spell_modifiers["create_undead_minion_ids"] = {"ids": rem_ids}
-            elif isinstance(raw_ids, list):
-                owner.spell_modifiers["create_undead_minion_ids"] = [i for i in raw_ids if i != unit.id]
+            known = raw_ids.get("ids", []) if isinstance(raw_ids, dict) else raw_ids
+            if isinstance(known, list):
+                owner.spell_modifiers["create_undead_minion_ids"] = {
+                    "ids": [i for i in known if i != unit.id]
+                }
         session._push_log(
             "check",
             actor=unit.name,

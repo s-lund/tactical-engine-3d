@@ -242,7 +242,7 @@ SOUTHERN_FRONTIER_SUPPLY_CATALOG: dict[str, dict[str, Any]] = {
     "marsh_wader_stakes": {
         "label": "Shelleater Bog-Wader Stakes",
         "base_gp": 50,
-        "summary": "Iron-tipped sounding poles & thick leather waders neutralizing coastal kobold snares & shell-pits.",
+        "summary": "Iron-tipped sounding poles & thick leather waders: bog, snares & shell-pits do not slow the party in your next battle (Shelleater causeway).",
     },
     "frontier_rations": {
         "label": "Grand Kingdom Frontier Rations (4 days)",

@@ -1572,15 +1572,14 @@ def _restore_conscious_state(unit: Unit) -> None:
 
 
 def _stabilize_downed_party_on_victory(state, rng: random.Random) -> None:
-    """Stabilize surviving 0-HP heroes once a regional battle is won.
+    """Safety net for a won battle whose adapter does not itself wake downed heroes.
 
     SRD 5.2 Playing the Game -> Dropping to 0 Hit Points -> Falling Unconscious &
-    Stabilizing a Character (pp. 17-18, rules/SRD_CC_v5.2.pdf): a fallen hero stays
-    at 0 HP and Unconscious after combat, and a Stable creature stops making Death
-    Saving Throws and regains 1 Hit Point after 1d4 hours. Because regional arcs
-    disallow ordinary exploration healing intents and have no out-of-combat Medicine
-    action, conscious victors stabilize surviving 0-HP allies on the field so later
-    travel or camp time cannot silently kill them via unassisted death saves.
+    Stabilizing a Character (pp. 17-18, rules/SRD_CC_v5.2.pdf): a Stable creature stops
+    making Death Saving Throws and regains 1 Hit Point after 1d4 hours. Every shipped
+    arc instead sets `recover_all_downed_to_1hp` on victory (regional adaptation,
+    learnings/2026-12-28-regional-server-fixes.md); without that flag the victors must at
+    least stabilize the fallen, or later travel time would run unassisted death saves.
     """
     from srd.dice import Dice
     from srd.dying import stabilize
@@ -1598,7 +1597,16 @@ def _apply_resource_delta(
     delta: ArcResourceDelta,
     *,
     rng_state: Any = None,
+    revive_dead: bool = True,
 ) -> None:
+    """Apply one adapter's staged delta to the campaign state.
+
+    `recover_all_downed_to_1hp` wakes every surviving hero at 0 HP. After a lost, conceded,
+    or abandoned battle (`revive_dead=True`) regrouping also brings fallen heroes back; a
+    victory passes `revive_dead=False`, because winning is not resurrection: heroes who died
+    or whose Hit Point maximum was drained to 0 stay dead (SRD 5.2 Playing the Game ->
+    Dropping to 0 Hit Points, pp. 17-18, rules/SRD_CC_v5.2.pdf).
+    """
     st = work.state
     # Apply per-hero Goodberry consumption atomically BEFORE elapsed-time cleanup
     # so zeroed entries are removed and expiry/rations fallback match legacy order.
@@ -1636,6 +1644,8 @@ def _apply_resource_delta(
     # zero-HP conditions before time advances and cannot roll bogus death saves.
     if delta.recover_all_downed_to_1hp:
         for hid, u in st.party.units.items():
+            if not revive_dead and (u.dead or u.hp_max <= 0):
+                continue
             if u.dead or u.hp <= 0:
                 u.dead = False
                 u.death_round = None
@@ -1703,7 +1713,15 @@ def _apply_resource_delta(
         work.rng.setstate(rng_state)
 
 
+# Shelleater kobolds rig their causeway between the two sides (blackmarsh_southern_frontier).
+BOG_SNARE_ROWS: dict[str, tuple[int, ...]] = {
+    "encounter.bmsf.1609_shelleater_ambush": (6, 7),
+}
+
+
 def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> ArcCombatContext:
+    from srd.regional_preps import shift_gear_bonus
+
     specs = [(c.actor_id, c.name, c.creature_ref) for c in setup.combatant_specs]
     arena = _build_arc_arena(
         st,
@@ -1717,6 +1735,17 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
         party_surprised=setup.party_surprised,
         shared_consumables=setup.shared_consumables or None,
     )
+    if setup.encounter_id in BOG_SNARE_ROWS:
+        # Playing the Game -> Difficult Terrain, rules/SRD_CC_v5.2.pdf p. 14 ("shallow bogs").
+        # It slows both sides; Bog-Wader Stakes free their wearer (game_movement._move_layers).
+        arena.difficult_terrain |= {
+            (x, y) for y in BOG_SNARE_ROWS[setup.encounter_id] for x in range(arena.grid.width)
+        }
+        arena._push_log(
+            "buff",
+            actor="Causeway",
+            text="Snare lines and shell-pits cross the causeway: Difficult Terrain between the two sides.",
+        )
     if setup.ragnar_sober is not None:
         ragnar = arena.units.get("bmv_king_ragnar_1")
         if ragnar is not None:
@@ -1749,12 +1778,12 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
             if u.controller == "player":
                 if prep.pyrocantha_salve_active and "pyrocantha_salve" not in u.conditions:
                     u.conditions.append("pyrocantha_salve")
-                    u.armor_class += 1
+                    shift_gear_bonus(u, "armor_class", 1)
                 if prep.feather_charm_active and "feather_fall_charm" not in u.conditions:
                     u.conditions.append("feather_fall_charm")
                 if prep.camden_cold_iron_active and "camden_cold_iron" not in u.conditions:
                     u.conditions.append("camden_cold_iron")
-                    u.attack_bonus += 1
+                    shift_gear_bonus(u, "attack_bonus", 1)
     if setup.dragon_mountain_prep is not None:
         dm_prep = setup.dragon_mountain_prep
         for u in arena.units.values():
@@ -1769,7 +1798,7 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
                         }
                 if dm_prep.anchor_bolts_active and "dragon_anchor_bolts" not in u.conditions:
                     u.conditions.append("dragon_anchor_bolts")
-                    u.attack_bonus += 1
+                    shift_gear_bonus(u, "attack_bonus", 1)
         if dm_prep.bound_guardian_pair is not None:
             guardian_id, master_id = dm_prep.bound_guardian_pair
             guardian = arena.units.get(guardian_id)
@@ -1793,7 +1822,7 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
                         }
                 if ww_prep.viz_alloy_edge_active and "ww_viz_alloy_edge" not in u.conditions:
                     u.conditions.append("ww_viz_alloy_edge")
-                    u.attack_bonus += 1
+                    shift_gear_bonus(u, "attack_bonus", 1)
         if ww_prep.thunder_bomb_active:
             from srd.dice import Dice
             tdice = Dice(arena.rng)
@@ -1824,10 +1853,10 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
                         }
                 if sf_prep.silver_edge_active and "sf_silver_edge" not in u.conditions:
                     u.conditions.append("sf_silver_edge")
-                    u.attack_bonus += 1
+                    shift_gear_bonus(u, "attack_bonus", 1)
                 if sf_prep.giant_bane_active and "sf_giant_bane" not in u.conditions:
                     u.conditions.append("sf_giant_bane")
-                    u.armor_class += 1
+                    shift_gear_bonus(u, "armor_class", 1)
                     if "poisoned" not in u.save_advantages:
                         u.save_advantages.append("poisoned")
                         u.spell_modifiers = {
@@ -1850,7 +1879,7 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
                         }
                 if gw_prep.antivenom_active and "gw_antivenom" not in u.conditions:
                     u.conditions.append("gw_antivenom")
-                    u.armor_class += 1
+                    shift_gear_bonus(u, "armor_class", 1)
                     if "poisoned" not in u.save_advantages:
                         u.save_advantages.append("poisoned")
                         u.spell_modifiers = {
@@ -1859,7 +1888,7 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
                         }
                 if gw_prep.ash_ward_active and "gw_ash_ward" not in u.conditions:
                     u.conditions.append("gw_ash_ward")
-                    u.attack_bonus += 1
+                    shift_gear_bonus(u, "attack_bonus", 1)
                     if "fire" not in u.damage_resistances:
                         u.damage_resistances.append("fire")
                         u.spell_modifiers = {
@@ -1867,8 +1896,8 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
                             "greywoods_temp_fire_res": {"active": True},
                         }
                 if gw_prep.alkali_lime_active and "gw_alkali_lime" not in u.conditions:
+                    # Oozes only, so srd.regional_preps reads it from the condition per target.
                     u.conditions.append("gw_alkali_lime")
-                    u.attack_bonus += 1
     if setup.northeast_wilds_prep is not None:
         nw_prep = setup.northeast_wilds_prep
         for u in arena.units.values():
@@ -1883,10 +1912,10 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
                         }
                 if nw_prep.pixie_bells_active and "nw_pixie_bells" not in u.conditions:
                     u.conditions.append("nw_pixie_bells")
-                    u.armor_class += 1
+                    shift_gear_bonus(u, "armor_class", 1)
                 if nw_prep.ant_balm_active and "nw_ant_balm" not in u.conditions:
                     u.conditions.append("nw_ant_balm")
-                    u.attack_bonus += 1
+                    shift_gear_bonus(u, "attack_bonus", 1)
                     if "acid" not in u.damage_resistances:
                         u.damage_resistances.append("acid")
                         u.spell_modifiers = {
@@ -1917,7 +1946,7 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
                     u.conditions.append("ci_thoth_sun_lens")
                 if ci_prep.vault_anchor_active and "ci_vault_anchor_ward" not in u.conditions:
                     u.conditions.append("ci_vault_anchor_ward")
-                    u.attack_bonus += 1
+                    shift_gear_bonus(u, "attack_bonus", 1)
                 if ci_prep.alchemist_tinder_active and "ci_alchemist_tinder" not in u.conditions:
                     u.conditions.append("ci_alchemist_tinder")
     for log_kind, log_actor, log_text in setup.extra_logs:
@@ -2019,6 +2048,22 @@ def _dispatch_adapter_command(
 # ---------------------------------------------------------------------------
 
 
+def _bare_enemy(actor_id: str, name: str, kind: str, x: int, y: int) -> Unit:
+    """A unit with art and a place but no rules of its own, for a stat block to fill.
+
+    Never put a sandbox class sheet under a stat block: whatever the block does not set
+    (Savage Attacker, a class kit, class cantrips) would survive into the creature's rules.
+    """
+    return Unit(
+        id=actor_id,
+        name=name,
+        kind=kind,  # type: ignore[arg-type]
+        controller="ai",
+        position=Vec3(x=x, y=y, z=0),
+        facing="S",
+    )
+
+
 def _spawn_enemy_unit(actor_id: str, name: str, ref_or_id: str, x: int, y: int) -> Unit:
     if ref_or_id.startswith("vasan:"):
         from campaign_arcs_vasan import spawn_vasan_unit
@@ -2059,36 +2104,28 @@ def _spawn_enemy_unit(actor_id: str, name: str, ref_or_id: str, x: int, y: int) 
     if ref_or_id in BORDERS_BY_ID:
         blk = BORDERS_BY_ID[ref_or_id]
         kind = BORDERS_STANDIN_KINDS[blk.srd_ref]
-        base = "zombie" if kind not in SHEETS else kind
-        u = apply_sheet(Unit(id=actor_id, name=name, kind=base, controller="ai", position=Vec3(x=x, y=y, z=0), facing="S"))
+        u = _bare_enemy(actor_id, name, kind, x, y)
         apply_borders_block(u, blk)
-        u.kind = kind  # type: ignore[assignment]
         return u
     if ref_or_id in BORDERS_BLOCKS:
         blk = BORDERS_BLOCKS[ref_or_id]
         kind = BORDERS_STANDIN_KINDS[blk.srd_ref]
-        base = "zombie" if kind not in SHEETS else kind
-        u = apply_sheet(Unit(id=actor_id, name=name, kind=base, controller="ai", position=Vec3(x=x, y=y, z=0), facing="S"))
+        u = _bare_enemy(actor_id, name, kind, x, y)
         apply_borders_block(u, blk)
-        u.kind = kind  # type: ignore[assignment]
         return u
     # Raven exact SRD 5.2 & X1 blocks
     if ref_or_id in RAVEN_BY_ID or ref_or_id in RAVEN_EXACT_BLOCKS:
         r_blk = RAVEN_BY_ID[ref_or_id] if ref_or_id in RAVEN_BY_ID else RAVEN_EXACT_BLOCKS[ref_or_id]
         kind = RAVEN_PHASE1_KINDS.get(r_blk.id, "troll")
-        base = "zombie" if kind not in SHEETS else kind
-        u = apply_sheet(Unit(id=actor_id, name=name, kind=base, controller="ai", position=Vec3(x=x, y=y, z=0), facing="S"))
+        u = _bare_enemy(actor_id, name, kind, x, y)
         apply_raven_block(u, r_blk)
-        u.kind = kind  # type: ignore[assignment]
         return u
     # Legacy or reused SRD 5.2 creature
     blk = resolve_legacy_creature(ref_or_id)
     if blk.srd_ref in V5_BLOCKS:
         kind = V5_KINDS[blk.srd_ref]
-        base = "zombie" if kind not in SHEETS else kind
-        u = apply_sheet(Unit(id=actor_id, name=name, kind=base, controller="ai", position=Vec3(x=x, y=y, z=0), facing="S"))
+        u = _bare_enemy(actor_id, name, kind, x, y)
         apply_v5_block(u, V5_BLOCKS[blk.srd_ref])
-        u.kind = kind  # type: ignore[assignment]
         return u
     if blk.id in LEGACY_BY_ID and blk.id not in {"skeleton", "zombie", "cultist", "cultist_fanatic", "specter", "wight"}:
         kind = LEGACY_STANDIN_KINDS.get(blk.srd_ref, "wraith")
@@ -2098,10 +2135,8 @@ def _spawn_enemy_unit(actor_id: str, name: str, ref_or_id: str, x: int, y: int) 
             kind = "coven_warlock"
         elif blk.id == "wraith":
             kind = "wraith"
-        base = "zombie" if kind not in SHEETS else kind
-        u = apply_sheet(Unit(id=actor_id, name=name, kind=base, controller="ai", position=Vec3(x=x, y=y, z=0), facing="S"))
+        u = _bare_enemy(actor_id, name, kind, x, y)
         apply_legacy_block(u, blk)
-        u.kind = kind  # type: ignore[assignment]
         return u
     if blk.srd_ref in BLOCKS:
         kind = blk.id if blk.id in SHEETS else "skeleton"
@@ -2214,16 +2249,188 @@ def _build_arc_arena(
     return game
 
 
+# Regional preps that changed a number on the hero at launch, and by which field.
+_PREP_GEAR_BONUSES: dict[str, str] = {
+    "pyrocantha_salve": "armor_class",
+    "camden_cold_iron": "attack_bonus",
+    "dragon_anchor_bolts": "attack_bonus",
+    "ww_viz_alloy_edge": "attack_bonus",
+    "sf_silver_edge": "attack_bonus",
+    "sf_giant_bane": "armor_class",
+    "gw_antivenom": "armor_class",
+    "gw_ash_ward": "attack_bonus",
+    "nw_pixie_bells": "armor_class",
+    "nw_ant_balm": "attack_bonus",
+    "ci_vault_anchor_ward": "attack_bonus",
+}
+
+_PREP_CONDITIONS = frozenset(_PREP_GEAR_BONUSES) | {
+    "feather_fall_charm",
+    "dragon_fire_res",
+    "ww_acid_res",
+    "sf_fire_ward",
+    "sf_bog_waders",
+    "gw_viz_flask",
+    "gw_alkali_lime",
+    "nw_moon_salts",
+    "nw_cold_iron_pitch",
+    "ci_antitoxin_tonic",
+    "ci_thoth_sun_lens",
+    "ci_alchemist_tinder",
+}
+
+# States that only mean something inside the arena.
+_ARENA_CONDITIONS = frozenset({
+    "dodge",
+    "disengage",
+    "burning",
+    "oil_coated",
+    "underwater",
+    "suffocating",
+    "whelmed",
+    "pillar_tide_blessing",
+    "fire_aversion",
+    # Sorcerer -> Innate Sorcery, rules/SRD_CC_v5.2.pdf p. 65: it lasts one minute.
+    "innate_sorcery",
+})
+
+# Conditions a foe can leave behind. Kept after the fight only while a remaining source
+# (an ally's effect, or a trap that still has rounds to run) holds them.
+_FOE_CONDITIONS = frozenset({
+    "charmed",
+    "frightened",
+    "slowed",
+    "paralyzed",
+    "stunned",
+    "hypnotic_pattern",
+})
+
+# Curses, diseases and quests outlast the foe that caused them (Spell Descriptions,
+# rules/SRD_CC_v5.2.pdf), so the party still has to have them removed.
+_LASTING_FOE_SPELLS = frozenset({"bestow_curse", "contagion", "geas"})
+
+
+def _foe_effect_outlasts_fight(entry: dict) -> bool:
+    """Whether a foe's status entry goes on after the arena has closed.
+
+    A real spell with its own running time and no Concentration does: exploration time counts
+    it down. A monster trait, a spell the absent foe would have to concentrate on, and anything
+    that is about the foe itself (Charmed, Frightened) or slows the hero does not.
+    """
+    from srd.abilities import ABILITIES
+
+    spell = entry.get("spell")
+    if spell in _LASTING_FOE_SPELLS:
+        return True
+    return (
+        spell in ABILITIES
+        and bool(entry.get("rounds"))
+        and not entry.get("concentration")
+        and not {"charmed", "frightened", "slowed"} & set(entry.get("conditions") or ())
+    )
+
+
+# Their creatures exist only in the arena, and the caster is their only target.
+_ARENA_CREATURE_SPELLS = frozenset({"animate_objects", "summon_dragon"})
+
+
+def _clear_combat_only_effects(unit: Unit, party_ids: set[str]) -> None:
+    """End what a finished arena did to one hero. Works on the settlement copy only.
+
+    A foe's Charm, Frightful Presence, Horrific Visage or Slow lasts at most a minute, and
+    the foe is dead or left behind. Effects from the party's own spells stay and run out with
+    exploration time, as after a district fight.
+    """
+    from srd.status import active_sources, sync_status
+
+    unit.status_sources = [
+        e for e in unit.status_sources
+        if e.get("side") != "ai"
+        or e.get("source") in party_ids
+        or _foe_effect_outlasts_fight(e)
+    ]
+    sync_status(unit)
+    for name, source in list(unit.timed_condition_sources.items()):
+        if source and source not in party_ids and name in _FOE_CONDITIONS:
+            unit.timed_condition_sources.pop(name)
+            unit.timed_conditions.pop(name, None)
+    # Ask the sources, not `managed_conditions`: that list also holds the Incapacitated which
+    # `sync_status` derives from a Paralyzed that is itself about to go (Hold Person).
+    held = {c for e in active_sources(unit) for c in e.get("conditions", ())} | set(unit.timed_conditions)
+    leftovers = _FOE_CONDITIONS - held
+    disabling = {"paralyzed", "stunned", "hypnotic_pattern"}
+    if (
+        unit.hp > 0
+        and leftovers & disabling & set(unit.conditions)
+        and not held & {"incapacitated", "paralyzed", "stunned", "unconscious", "petrified"}
+    ):
+        leftovers |= {"incapacitated"}
+    if unit.spell_modifiers.pop("wyvern_sting", None) and "poisoned" not in held:
+        # Monsters -> Wyvern, Sting (p. 340): Poisoned until the wyvern's next turn.
+        leftovers |= {"poisoned"}
+    dropped = leftovers | _ARENA_CONDITIONS
+    unit.conditions = [c for c in unit.conditions if c not in dropped]
+    unit.managed_conditions = [c for c in unit.managed_conditions if c not in dropped]
+    for name in _ARENA_CONDITIONS:
+        unit.timed_conditions.pop(name, None)
+    if "frightened" not in unit.conditions:
+        unit.frightened_of = ""
+    unit.mastery_marks = []
+    unit.mastery_used = []
+    unit.guiding_bolt_advantage_sides = 0
+
+
+def _return_dive_gear(rec, unit: Unit) -> None:
+    """Take off what the Smoking Bay dive lent: breath, tidal cloak and Reef Trident.
+
+    The next dive hands them out again from the arc's own state. A Water Breathing or Magic
+    Weapon spell keeps its own source or timer, so it stays.
+    """
+    lent = {"cloak_of_the_tides"}
+    if "water_breathing" not in unit.managed_conditions:
+        lent.add("water_breathing")
+    trident = (
+        "magic_weapon" in unit.conditions
+        and "magic_weapon" not in unit.timed_conditions
+        and unit.concentrating_ability != "magic_weapon"
+    )
+    if trident:
+        lent.add("magic_weapon")
+    unit.conditions = [c for c in unit.conditions if c not in lent]
+    if trident and not unit.wild_shape_backup:
+        gear.apply_stats(rec, unit, rec)  # The trident had changed the damage type.
+
+
+def _end_arena_concentration(game: GameSession, party_ids: set[str]) -> None:
+    """End each hero's Concentration whose targets, area or creatures stay behind in the arena.
+
+    Rules Glossary -> Concentration (p. 179), rules/SRD_CC_v5.2.pdf. The districts have the
+    same rule (`adventure/district_combat.py`): a spell on the party itself goes on.
+    """
+    for uid in party_ids:
+        unit = game.units[uid]
+        held = [area for area in unit.area_effects if not area.meta.get("non_concentration")]
+        if held or unit.concentrating_ability in _ARENA_CREATURE_SPELLS:
+            game._end_concentration(uid)
+        elif unit.concentration_target_ids:
+            unit.concentration_target_ids = [i for i in unit.concentration_target_ids if i in party_ids]
+            if not unit.concentration_target_ids:
+                game._end_concentration(uid)
+
+
 def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcRecord | None = None) -> None:
     """Copy real combat HP, hp_max_reduction, spell slots, consumables, and corroded gear back to State9.
 
     Never mutates the live `game.units` in place so failed staging or commits leave the arena untouched.
     """
+    from srd.regional_preps import shift_gear_bonus
     from srd.status import remove_status
 
     party_ids = set(state.party.units)
+    game = deepcopy(game)  # Ending a spell reaches other units, so work on a whole copy.
+    _end_arena_concentration(game, party_ids)
     for uid in party_ids:
-        unit = game.units[uid].model_copy(deep=True)
+        unit = game.units[uid]
         remove_status(unit, spell="grapple")
         # Clear arena-bound Grappled/Restrained conditions (e.g. Ostrobard Griffon Rend
         # and Roc Talons; Rules Glossary -> Grappled p. 182, Restrained p. 187,
@@ -2233,74 +2440,12 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
         unit.dragging = False
         # Clear temporary Coven ward aura copy after the single sanctified encounter.
         unit.status_sources = [e for e in unit.status_sources if not (e.get("spell") == "aura_of_life" and e.get("source") == "coven_marsh_ward")]
-        had_anchor_bolts = "dragon_anchor_bolts" in unit.conditions
-        had_viz_edge = "ww_viz_alloy_edge" in unit.conditions
-        had_sf_silver = "sf_silver_edge" in unit.conditions
-        had_sf_giant = "sf_giant_bane" in unit.conditions
-        had_gw_antivenom = "gw_antivenom" in unit.conditions
-        had_gw_ash_ward = "gw_ash_ward" in unit.conditions
-        had_gw_alkali = "gw_alkali_lime" in unit.conditions
-        had_nw_bells = "nw_pixie_bells" in unit.conditions
-        had_nw_ant_balm = "nw_ant_balm" in unit.conditions
-        had_ci_vault_anchor = "ci_vault_anchor_ward" in unit.conditions
-        unit.conditions = [
-            c
-            for c in unit.conditions
-            if c not in {
-                "dodge",
-                "disengage",
-                "burning",
-                "oil_coated",
-                "underwater",
-                "suffocating",
-                "whelmed",
-                "pillar_tide_blessing",
-                "pyrocantha_salve",
-                "feather_fall_charm",
-                "camden_cold_iron",
-                "dragon_fire_res",
-                "dragon_anchor_bolts",
-                "ww_acid_res",
-                "ww_viz_alloy_edge",
-                "sf_fire_ward",
-                "sf_silver_edge",
-                "sf_giant_bane",
-                "sf_bog_waders",
-                "gw_viz_flask",
-                "gw_antivenom",
-                "gw_ash_ward",
-                "gw_alkali_lime",
-                "nw_moon_salts",
-                "nw_pixie_bells",
-                "nw_ant_balm",
-                "nw_cold_iron_pitch",
-                "ci_antitoxin_tonic",
-                "ci_thoth_sun_lens",
-                "ci_vault_anchor_ward",
-                "ci_alchemist_tinder",
-                "fire_aversion",
-            }
-        ]
-        if had_anchor_bolts:
-            unit.attack_bonus -= 1
-        if had_viz_edge:
-            unit.attack_bonus -= 1
-        if had_sf_silver:
-            unit.attack_bonus -= 1
-        if had_sf_giant:
-            unit.armor_class -= 1
-        if had_gw_antivenom:
-            unit.armor_class -= 1
-        if had_gw_ash_ward:
-            unit.attack_bonus -= 1
-        if had_gw_alkali:
-            unit.attack_bonus -= 1
-        if had_nw_bells:
-            unit.armor_class -= 1
-        if had_nw_ant_balm:
-            unit.attack_bonus -= 1
-        if had_ci_vault_anchor:
-            unit.attack_bonus -= 1
+        for prep, field in _PREP_GEAR_BONUSES.items():
+            if prep in unit.conditions:
+                shift_gear_bonus(unit, field, -1)
+        unit.conditions = [c for c in unit.conditions if c not in _PREP_CONDITIONS]
+        _clear_combat_only_effects(unit, party_ids)
+        _return_dive_gear(state.party.records[uid], unit)
         if isinstance(unit.spell_modifiers, dict):
             unit.spell_modifiers.pop("ostrobard_grapple", None)
             unit.spell_modifiers.pop("gw_constrict_grapple", None)
@@ -2360,13 +2505,19 @@ def _apply_combat_settlement_via_adapter(
     st = work.state
     adapter = REGIONAL_ARC_REGISTRY.get(ctx.arc)
     _reconcile_arena_party_to_state(st, ctx.game, stored)
-    if won:
-        _stabilize_downed_party_on_victory(st, work.rng)
     snap = _slice_snapshot_from_stored(stored, ctx.arc)
     resources = _shared_resources_from_state(session, st, rng=work.rng)
     result_input = _combat_result_input_from_ctx(ctx, won=won)
     outcome = invoke(adapter, snap, resources, result_input)
-    _apply_resource_delta(session, work, outcome.resource_delta, rng_state=outcome.rng_state)
+    if won and not outcome.resource_delta.recover_all_downed_to_1hp:
+        _stabilize_downed_party_on_victory(st, work.rng)
+    _apply_resource_delta(
+        session,
+        work,
+        outcome.resource_delta,
+        rng_state=outcome.rng_state,
+        revive_dead=not won,
+    )
     _write_slice_snapshot_to_stored(stored, outcome.staged_snapshot)
 
 

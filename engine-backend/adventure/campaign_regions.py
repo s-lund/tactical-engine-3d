@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from contextlib import closing
+from copy import deepcopy
 import hashlib
 import json
 import math
@@ -2470,7 +2471,8 @@ def sync_active_region_from_state(state: State, region: RegionalSnapshot) -> Reg
             if mapped is not None:
                 rstate["hydra_drive_clock_status"] = mapped
     elif arc == "vasan" and isinstance(data.get("vasan"), dict):
-        vstate = data["vasan"]["payload"]["vasan_state"]
+        payload = data["vasan"]["payload"]
+        vstate = payload["vasan_state"]
         vstate["elapsed_rounds"] = state.elapsed_rounds
         vstate["party_gp"] = state.party.currency_gp
         _sync_local_clocks_and_supplies(state, vstate["k3_travel"], VASAN_K3_CLOCKS)
@@ -2489,6 +2491,10 @@ def sync_active_region_from_state(state: State, region: RegionalSnapshot) -> Reg
                 if "fact.bmv.kalfvald_passed" not in facts:
                     facts.append("fact.bmv.kalfvald_passed")
                     vstate["facts"] = sorted(facts)
+        # The Schema 13 envelope carries both ledgers twice (outer payload and nested
+        # `vasan_state`) and `VasanArcSnapshot` rejects any difference between the copies.
+        payload["k1_factions"] = deepcopy(vstate["k1_factions"])
+        payload["k3_travel"] = deepcopy(vstate["k3_travel"])
     elif arc == "smoking_bay" and isinstance(data.get("smoking_bay"), dict):
         sbstate = data["smoking_bay"]["state"]
         sbstate["elapsed_rounds"] = state.elapsed_rounds

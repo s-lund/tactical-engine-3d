@@ -1393,6 +1393,7 @@ def choose_best_aoe_aim(
         return None
 
     best: tuple[float, int, int, tuple[int, int]] | None = None
+    clean_line: tuple[float, int, int, tuple[int, int]] | None = None
     for coord in sorted(candidate_coords):
         aim = Vec2(x=coord[0], y=coord[1])
         try:
@@ -1423,6 +1424,10 @@ def choose_best_aoe_aim(
         # or 1 hero with 0 harmed allies for smaller / control spells (or solo target).
         if h_hits == 1 and a_hits > 0:
             continue
+        if ability.id == "lightning_bolt" and a_hits == 0 and (
+            clean_line is None or (sc, h_hits) > (clean_line[0], clean_line[1])
+        ):
+            clean_line = (sc, h_hits, a_hits, coord)
         if ability.id in ("fireball", "cone_of_cold", "lightning_bolt") and h_hits < 2 and len(visible_heroes) >= 2:
             # Still allow single-target blast if target is concentrating or bloodied and 0 allies hit
             solo_target = next((u for u in occ if u.controller == "player" and u.hp > 0), None)
@@ -1440,6 +1445,10 @@ def choose_best_aoe_aim(
 
     if best is None:
         return None
+    if best[2] > 0 and clean_line is not None:
+        # A line can always be turned: never burn an ally (the Archmage's own Shield
+        # Guardian) while another line hits only heroes.
+        best = clean_line
     return Vec2(x=best[3][0], y=best[3][1]), best[0], best[1], best[2]
 
 

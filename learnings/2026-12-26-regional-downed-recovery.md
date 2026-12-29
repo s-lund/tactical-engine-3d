@@ -30,6 +30,7 @@ Date: 26 December 2026.
   - *"To start a Short Rest, you must have at least 1 Hit Point."*
   - *"To start a Long Rest, you must have at least 1 Hit Point."*
 - **Approved regional adaptations (26 December 2026):**
+  *Point 1 was replaced on 28 December 2026: after a victory they wake at 1 HP. See [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md).*
   1. On a **won** regional battle, surviving living 0-HP heroes stay at `0 HP` and Unconscious and are auto-stabilized (`srd.dying.stabilize`, rolling `1d4` hours) by their victorious allies so later travel or camp time cannot kill them with unassisted death saves. Truly dead heroes remain dead.
   2. All seven regional arcs follow strict SRD 5.2 rest eligibility matching Castle Blackmarsh (`adventure/district_services.py::rest`): rest participants (`hp > 0 and not dead`) are snapshotted *before* `services.elapse(...)`. A Stable 0-HP hero naturally wakes to `1 HP`, conscious and standing, after `1d4` hours during an 8-hour Long Rest (without receiving that rest's full HP/slot recovery) and can act in the next fight or benefit from the next rest.
 
