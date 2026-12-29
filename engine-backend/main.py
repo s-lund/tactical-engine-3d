@@ -344,6 +344,12 @@ def meta_appearances():
     return appearance_options()
 
 
+@app.get('/meta/portraits', include_in_schema=False)
+def meta_portraits():
+    from character_art import portrait_options
+    return portrait_options()
+
+
 @app.get("/meta/scenarios", response_model=list[ScenarioView])
 def meta_scenarios() -> list[ScenarioView]:
     return list_adventures()
@@ -411,14 +417,23 @@ def patch_character(character_id: str, draft: CharacterDraft) -> CharacterRecord
 @app.patch("/characters/{character_id}/appearance", response_model=CharacterRecord)
 def patch_character_appearance(character_id: str, choice: CharacterAppearanceUpdate) -> CharacterRecord:
     """Art-only binding after preview acceptance; never re-finalize mechanics."""
-    from character_art import appearance_options
+    from character_art import appearance_options, resolve_portrait
     if choice.kind not in {row['kind'] for row in appearance_options()}:
         raise HTTPException(400, 'Choose a complete indexed player appearance.')
+    portrait_updated = 'portrait' in choice.model_fields_set
+    resolved_portrait = None
+    if portrait_updated:
+        try:
+            resolved_portrait = resolve_portrait(choice.portrait)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
     try:
         record = get_store().get_character(character_id)
     except KeyError as exc:
         raise HTTPException(404, 'Character not found') from exc
     record.kind = choice.kind
+    if portrait_updated:
+        record.portrait = resolved_portrait
     if choice.art_prompt is not None:
         record.art_prompt = choice.art_prompt.strip()
     return get_store().put_character(record)

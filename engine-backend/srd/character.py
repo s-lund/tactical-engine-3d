@@ -88,7 +88,7 @@ def _class_package(class_id: str, package_id: str) -> ClassPackageDef | None:
     return None
 from srd.kits import CLASS_SPECS, SANDBOX_BY_CLASS, compose_bar
 from srd.sheets import apply_sheet, squares_from_speed
-from character_art import resolve_appearance
+from character_art import resolve_appearance, resolve_portrait
 from srd.species import SPECIES, species_speed
 from srd.spell_access import eligible, grant_selection, limits, recommended, validate
 
@@ -530,6 +530,7 @@ def finalize_character(draft: CharacterDraft, character_id: str | None = None) -
         ),
         languages=languages,
         kind=resolve_appearance(draft, suggest_kind(draft.species_id, draft.class_id)),
+        portrait=resolve_portrait(draft.portrait),
         art_prompt=draft.art_prompt.strip(),
         look=draft.look,
         loadout_id=draft.loadout_id or loadout.id,
@@ -647,6 +648,7 @@ def unit_from_character(
         )
     )
     unit.kind = record.kind
+    unit.portrait = record.portrait
     unit.strength = record.strength
     unit.dexterity = record.dexterity
     unit.constitution = record.constitution

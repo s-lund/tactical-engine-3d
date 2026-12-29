@@ -14,7 +14,7 @@ var spell_key := ""      ## for which class and order the recommendations were t
 static func fresh() -> Dictionary:
 	return {name = "", species_id = "human", lineage = null, size = "medium", background_id = "soldier", background_asi = {mode = "plus2_plus1", plus2 = "strength", plus1 = "constitution"},
 		class_id = "fighter", score_method = "point_buy", scores = null, skills = [], class_skills = [], expertise_skills = [], keen_senses_skill = "perception", languages = ["common", "elvish", "dwarvish"],
-		class_equipment = "A", background_equipment = "A", cantrips = [], prepared = [], granted_abilities = [], loadout_id = "", divine_order = "", primal_order = "", fighting_style = "", subclass = "", magic_missile_split = false, look = HeroLook.start("human") if HeroLook.may("human") else null}
+		class_equipment = "A", background_equipment = "A", cantrips = [], prepared = [], granted_abilities = [], loadout_id = "", divine_order = "", primal_order = "", fighting_style = "", subclass = "", magic_missile_split = false, look = HeroLook.start("human") if HeroLook.may("human") else null, portrait = null}
 
 # ---------------------------------------------------------------- half finished heroes
 func keep() -> Dictionary: return {draft = draft, step = step, spell_key = spell_key}
@@ -24,6 +24,7 @@ func take_kept(kept: Variant) -> void:
 	var d: Dictionary = kept.draft
 	if not d.get("name") is String or not d.get("class_id") is String or d.class_id == "" or not d.get("background_asi") is Dictionary or not (kept.get("step") is float or kept.get("step") is int): return
 	draft = fresh().merged(d, true)
+	if not (draft.get("portrait") is String and draft.portrait != ""): draft.portrait = null
 	if d.has("look") or draft.species_id != "human": draft.look = HeroLook.clean(d.look) if HeroLook.may(draft.species_id) and HeroLook.good(d.get("look")) else HeroLook.start(draft.species_id, "", draft.get("lineage")) if HeroLook.may(draft.species_id) else null
 	step = clampi(int(kept.step), 0, STEPS.size() - 1)
 	spell_key = kept.spell_key if kept.get("spell_key") is String else ""
@@ -206,7 +207,10 @@ func missing() -> String:
 	return ""
 
 ## What the server gets.
-func hero() -> Dictionary: return draft.merged({magic_initiate = gift_now()}, true)
+func hero() -> Dictionary:
+	var r := draft.merged({magic_initiate = gift_now()}, true)
+	if r.get("portrait") == null: r.erase("portrait")
+	return r
 
 # ---------------------------------------------------------------- names
 ## "sleight_of_hand" -> "Sleight of Hand"

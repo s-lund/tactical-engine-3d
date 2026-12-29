@@ -57,7 +57,7 @@ func _build(v: Dictionary, s: Dictionary) -> void:
 	var all := Ui.column(12)
 	part.add_child(all)
 	var top := Ui.row(18)
-	var pic := Ui.picture("portraits", (s.party.filter(func(m: Dictionary) -> bool: return m.id == who) + [{}])[0].get("kind"))
+	var pic := Ui.portrait_picture((s.party.filter(func(m: Dictionary) -> bool: return m.id == who) + [{}])[0])
 	if pic: top.add_child(Story.Face.new(pic, Vector2(84, 112)))
 	var about := Ui.column(0)
 	about.size_flags_vertical = SIZE_SHRINK_CENTER

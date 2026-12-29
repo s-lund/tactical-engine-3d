@@ -276,3 +276,13 @@ static func thumbnail(p: Texture2D, wide: float) -> Texture2D:
 static func picture(folder: String, id: Variant) -> Texture2D:
 	var p := "res://art/%s/%s.webp" % [folder, id]
 	return load(p) if id and ResourceLoader.exists(p) else null
+
+static func portrait_id(entry: Variant) -> Variant:
+	if not entry is Dictionary: return null
+	var p: Variant = entry.get("portrait")
+	return p if p is String and p != "" else entry.get("kind")
+
+static func portrait_picture(entry: Variant) -> Texture2D:
+	var pic := picture("portraits", portrait_id(entry))
+	if pic == null and entry is Dictionary and entry.get("portrait"): pic = picture("portraits", entry.get("kind"))
+	return pic

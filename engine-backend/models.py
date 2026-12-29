@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator, model_serializer, model_validator
@@ -127,6 +128,21 @@ UnitKind = Literal[
     "birch_tree",
     "pine_tree",
 ]
+
+_PORTRAIT_ID_RE = re.compile(r'^[a-z][a-z0-9_]{0,63}$')
+
+
+def _checked_portrait(value: str | None) -> str | None:
+    if value is None:
+        return None
+    if not isinstance(value, str) or not _PORTRAIT_ID_RE.match(value):
+        raise ValueError('Portrait id must be lowercase letters, digits, or underscores.')
+    return value
+
+
+# Kept out of the published schema: the browser client maps kind -> portrait,
+# and its generated types stay as they are.
+StoredPortrait = SkipJsonSchema[Annotated[str | None, AfterValidator(_checked_portrait)]]
 SessionMode = Literal["sandbox", "explore", "combat"]
 Controller = Literal["player", "ai", "scenery"]
 Side = Literal["player", "enemy"]
@@ -363,6 +379,7 @@ class Unit(BaseModel):
     id: str
     name: str
     kind: UnitKind
+    portrait: StoredPortrait = Field(default=None, exclude_if=lambda value: value is None)
     controller: Controller
     # Authored object properties; no material/weight inference from sprite art.
     object_flammable: bool = False
@@ -1046,6 +1063,7 @@ class PartyMemberView(BaseModel):
     id: str
     name: str
     kind: UnitKind
+    portrait: StoredPortrait = Field(default=None, exclude_if=lambda value: value is None)
     hp: int
     hp_max: int
     hp_max_reduction: int = 0
@@ -1492,6 +1510,7 @@ class ItemStack(BaseModel):
 
 class CharacterAppearanceUpdate(BaseModel):
     kind: UnitKind
+    portrait: StoredPortrait = Field(default=None, exclude_if=lambda value: value is None)
     art_prompt: str | None = Field(default=None, max_length=4000)
 
 
@@ -1575,6 +1594,7 @@ class CharacterDraft(BaseModel):
     magic_missile_split: bool = False
     magic_initiate: MagicInitiateGrant | None = None
     look: StoredLook = None
+    portrait: StoredPortrait = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class CharacterRecord(BaseModel):
@@ -1594,6 +1614,7 @@ class CharacterRecord(BaseModel):
     art_prompt: str = Field(default='', max_length=4000)
     # Left out while there is none, so records without a look stay as they were.
     look: StoredLook = Field(default=None, exclude_if=lambda value: value is None)
+    portrait: StoredPortrait = Field(default=None, exclude_if=lambda value: value is None)
 
     id: str
     name: str

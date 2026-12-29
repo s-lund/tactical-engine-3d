@@ -340,6 +340,7 @@ _PARTY_KIND_ORDER: tuple[str, ...] = ("fighter", "mage", "cleric", "elf_rogue")
 
 def party_views_from_units(units: list[Unit]) -> list[PartyMemberView]:
     """Player-controlled roster for the portrait bar. Formation order, then extras."""
+    from character_art import effective_unit_portrait
 
     players = [
         unit for unit in units
@@ -358,6 +359,7 @@ def party_views_from_units(units: list[Unit]) -> list[PartyMemberView]:
             id=unit.id,
             name=unit.name,
             kind=unit.kind,
+            portrait=effective_unit_portrait(unit),
             hp=unit.hp,
             hp_max=unit.hp_max,
             hp_max_reduction=unit.hp_max_reduction,
@@ -952,10 +954,12 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         )
 
     def _view_unit(self, unit: Unit) -> Unit:
+        from character_art import effective_unit_portrait
         from combat import effective_ac
         inactive = bool(set(unit.conditions) & {"incapacitated", "paralyzed", "unconscious"}) or unit.hp <= 0
         return unit.model_copy(
             update={
+                "portrait": effective_unit_portrait(unit),
                 "armor_class": effective_ac(unit),
                 "movement_max": self._measured_view_speed(unit),
                 "effects": collect_unit_effects(unit, self.units.values()),

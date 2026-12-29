@@ -33,7 +33,7 @@ if TYPE_CHECKING:
     from game import GameState
 
 _WILD_SHAPE_RESTORE_FIELDS = (
-    "kind", "size", "creature_type", "strength", "dexterity", "constitution", "armor_class",
+    "kind", "portrait", "size", "creature_type", "strength", "dexterity", "constitution", "armor_class",
     "melee_defense", "speed_feet", "movement_max", "darkvision_feet", "senses", "attack_name",
     "attack_kind", "attack_bonus", "melee_attack", "melee_damage", "damage_dice", "damage_die",
     "damage_modifier", "damage_type", "range_feet", "armor_category", "free_hands",
@@ -892,7 +892,7 @@ class L2AbilityMixin:
         strength, dexterity, constitution = form.scores
         # Classes → Druid → Level 2: Wild Shape, rules/SRD_CC_v5.2.pdf.
         # Preserve mental scores, HP, creature type, languages, and concentration.
-        changes = dict(kind=form.kind, size=form.size, strength=strength, dexterity=dexterity,
+        changes = dict(kind=form.kind, portrait=None, size=form.size, strength=strength, dexterity=dexterity,
             constitution=constitution, armor_class=form.armor_class, melee_defense=form.armor_class,
             speed_feet=form.speed, movement_max=squares_from_speed(form.speed),
             darkvision_feet=form.darkvision, senses=[], attack_name=name, attack_kind="melee",

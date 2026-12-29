@@ -26314,5 +26314,305 @@
         "query": "v=2"
       }
     ]
+  },
+  "sprites/portraits/goliath_male_barbarian/goliath_male_barbarian_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "goliath_male_barbarian",
+    "label": "Goliath Barbarian",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/goliath_female_fighter/goliath_female_fighter_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "goliath_female_fighter",
+    "label": "Goliath Fighter",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/orc_male_fighter/orc_male_fighter_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "orc_male_fighter",
+    "label": "Orc Fighter",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/orc_female_ranger/orc_female_ranger_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "orc_female_ranger",
+    "label": "Orc Ranger",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/tiefling_female_warlock/tiefling_female_warlock_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "tiefling_female_warlock",
+    "label": "Tiefling Warlock",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/tiefling_male_bard/tiefling_male_bard_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "tiefling_male_bard",
+    "label": "Tiefling Bard",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/human_female_paladin/human_female_paladin_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "human_female_paladin",
+    "label": "Human Female Paladin",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/human_male_rogue/human_male_rogue_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "human_male_rogue",
+    "label": "Human Male Rogue",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/elf_female_druid/elf_female_druid_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "elf_female_druid",
+    "label": "Elf Druid",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/dwarf_female_fighter/dwarf_female_fighter_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "dwarf_female_fighter",
+    "label": "Dwarf Fighter",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/human_male_wizard/human_male_wizard_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "human_male_wizard",
+    "label": "Human Wizard",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/human_male_paladin/human_male_paladin_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "human_male_paladin",
+    "label": "Human Male Paladin",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/elf_female_ranger/elf_female_ranger_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "elf_female_ranger",
+    "label": "Elf Ranger",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/human_female_rogue/human_female_rogue_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "human_female_rogue",
+    "label": "Human Female Rogue",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/human_male_cleric/human_male_cleric_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "human_male_cleric",
+    "label": "Human Male Cleric",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/orc_female_barbarian/orc_female_barbarian_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "orc_female_barbarian",
+    "label": "Orc Barbarian",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/goliath_female_monk/goliath_female_monk_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "goliath_female_monk",
+    "label": "Goliath Monk",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/elf_female_sorcerer/elf_female_sorcerer_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "elf_female_sorcerer",
+    "label": "Elf Sorcerer",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/human_male_warlock/human_male_warlock_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "human_male_warlock",
+    "label": "Human Warlock",
+    "frontend_bindings": []
+  },
+  "sprites/portraits/tiefling_male_fighter/tiefling_male_fighter_portrait.png": {
+    "type": "image",
+    "status": "indexed",
+    "frames": 1,
+    "frame_size": [
+      384,
+      512
+    ],
+    "role": "portrait",
+    "aspect": "3:4",
+    "category": "player_portrait",
+    "portrait_id": "tiefling_male_fighter",
+    "label": "Tiefling Fighter",
+    "frontend_bindings": []
   }
 }

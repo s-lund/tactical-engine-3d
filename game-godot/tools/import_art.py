@@ -120,6 +120,9 @@ if __name__ == "__main__":
     creatures = {b["id"] for e in index.values() if isinstance(e, dict) for b in e.get("frontend_bindings", []) if b["group"] == "PORTRAITS"}
     for path, e in index.items():
         if not isinstance(e, dict): continue
+        if e.get("role") == "portrait" and e.get("category") == "player_portrait":
+            pid = e.get("portrait_id")
+            if isinstance(pid, str) and pid: picture(J(PROJECT, "assets", path), J(OUT, "portraits", pid + ".webp"), 1, 384); n += 1
         for b in e.get("frontend_bindings", []):
             if b["group"] == "PORTRAITS": picture(J(PROJECT, "assets", path), J(OUT, "portraits", b["id"] + ".webp"), 1, 384); n += 1
             if b["group"] == "PROJECTILES": picture(J(PROJECT, "assets", path), J(OUT, "projectiles", b["id"] + ".png"), 0); n += 1

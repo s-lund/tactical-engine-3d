@@ -166,7 +166,7 @@ class ScenePositionReceipt(PositionModel):
 
 _NATIVE_UNIT_EXCLUDED_FIELDS=frozenset({'unlit_cells','obscured_cells','lightly_obscured_cells',
                                       'terrain_cover','stat_block','species_id'})
-_NATIVE_UNIT_CONDITIONAL_FIELDS=frozenset({'wild_shape_forms'})
+_NATIVE_UNIT_CONDITIONAL_FIELDS=frozenset({'wild_shape_forms','portrait'})
 
 
 def _complete_native_unit(unit,*,mode):
@@ -239,7 +239,10 @@ class NativeSceneReceipt(PositionModel):
             if type(unit) is Unit and not _extra_model_storage(unit):
                 raw=_complete_native_unit(unit,mode='python')
             elif type(unit) is dict:
-                raw=unit
+                # Historical/migrated v11-v13 AI receipts predate optional player
+                # portrait metadata on Unit; fill only portrait=None while keeping
+                # strict completeness checks on every other field.
+                raw=unit if 'portrait' in unit else {**unit, 'portrait': None}
             else:
                 raise ValueError('native_scene_actual_complete_unit_required')
             if set(raw)!=set(Unit.model_fields):

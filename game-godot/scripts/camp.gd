@@ -346,7 +346,7 @@ class Who extends CampSheet:
 		all.add_child(Camp.heroes(part, c.party.map(func(p: Dictionary) -> Dictionary: return {id = p.unit.id, name = p.record.name}), now.unit.id, 640, "Hero", true, show_hero))
 		var row := Ui.row(18)
 		all.add_child(row)
-		var pic := Ui.picture("portraits", now.unit.kind)
+		var pic := Ui.portrait_picture(now.unit)
 		if pic: row.add_child(Story.Face.new(pic, Vector2(132, 176)))
 		var v := Ui.column(6)
 		row.add_child(v)

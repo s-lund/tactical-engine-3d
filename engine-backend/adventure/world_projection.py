@@ -162,14 +162,22 @@ def project_state(world: WorldSession) -> GameState:
 
 def project_party_members(world: WorldSession) -> list[PartyMemberView]:
     """Explore has no grid units; HP still lives on the world party bag."""
+    from character_art import effective_unit_portrait
+
     members: list[PartyMemberView] = []
     for slot in world.party_slots:
         hp, hp_max = world.party_hp[slot.id]
+        unit = world.party_combatants.get(slot.id)
+        if unit is not None:
+            portrait = effective_unit_portrait(unit)
+        else:
+            portrait = slot.record.portrait if slot.record is not None else None
         members.append(
             PartyMemberView(
                 id=slot.id,
                 name=slot.name,
                 kind=slot.kind,
+                portrait=portrait,
                 hp=hp,
                 hp_max=hp_max,
                 downed=hp <= 0,

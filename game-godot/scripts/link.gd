@@ -201,7 +201,7 @@ static func shown(v: Dictionary, room_: Dictionary) -> Dictionary:
 		s.merge({campaign = v, arena = "room", walk = walk, room = room_, mode = "combat"}, true)
 		return s
 	if room_.has("last"): return _still(v, room_)
-	var heroes: Array = v.party.map(func(p: Dictionary) -> Dictionary: return {id = p.unit.id, name = p.record.name, kind = p.unit.kind, hp = p.unit.hp, hp_max = p.unit.hp_max, hp_max_reduction = p.unit.get("hp_max_reduction", 0), downed = p.unit.hp <= 0})
+	var heroes: Array = v.party.map(func(p: Dictionary) -> Dictionary: return {id = p.unit.id, name = p.record.name, kind = p.unit.kind, portrait = p.unit.get("portrait"), hp = p.unit.hp, hp_max = p.unit.hp_max, hp_max_reduction = p.unit.get("hp_max_reduction", 0), downed = p.unit.hp <= 0})
 	return {mode = "explore", deployment_pending = false, campaign = v, arena = "", room = room_, party = heroes, units = v.party.map(func(p: Dictionary) -> Dictionary: return p.unit), advancement = v.advancement, spell_choices = v.spell_choices,
 		session_instance = v.session_instance, state_revision = v.state_revision, scenario_id = v.scenario_id, saved_party_id = v.party_id}
 

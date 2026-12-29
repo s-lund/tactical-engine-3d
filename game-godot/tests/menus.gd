@@ -195,11 +195,15 @@ func _creator() -> void:
 	await press("Next")
 	check(menus.creator.preview.size() > 0, "the review")
 	await shot("confirm")
+	check(menus.creator.portraits.size() == 34, "all 34 portraits are offered")
 	await press("Portrait_sorcerer")
-	check(menus.creator.preview.record.kind == "sorcerer", "the portrait is taken over")
+	check(menus.creator.preview.record.kind == "sorcerer" and menus.creator.preview.record.get("portrait") == null, "the portrait is taken over")
 	await shot("confirm_portrait")
+	await press("Portrait_tiefling_female_warlock")
+	check(menus.creator.preview.record.get("portrait") == "tiefling_female_warlock" and menus.creator.preview.record.kind == "mage", "a standalone portrait keeps the suggested figure")
+	await shot("confirm_standalone_portrait")
 	await press("CreateDone")
-	check(menus.screen == "party" and menus.heroes.size() == 1 and menus.party_ids.size() == 1, "the new hero is in the party")
+	check(menus.screen == "party" and menus.heroes.size() == 1 and menus.party_ids.size() == 1 and menus.heroes[0].get("portrait") == "tiefling_female_warlock", "the new hero is in the party")
 
 ## Until the figure is worked out.
 func made() -> void:

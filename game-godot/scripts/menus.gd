@@ -576,7 +576,7 @@ func _draw_party() -> void:
 		var on: bool = h.id in party_ids
 		var line := Ui.row(8)
 		var e := Entry.new("Hero_" + h.id, WIDE - 108, turn_hero.bind(h.id), on, busy or not on and party_ids.size() >= MOST)
-		var pic := Ui.picture("portraits", h.get("kind"))
+		var pic := Ui.portrait_picture(h)
 		if pic: e.with_picture(pic, Vector2(54, 62))
 		e.with_box_right()
 		line.add_child(e.head(h.name).say("%s · %s · %d/%d HP" % [HeroSheet.kind(h), HeroDraft.words(h.get("background_id")), h.hp, h.hp_max]))
@@ -640,7 +640,7 @@ func _draw_parties() -> void:
 			var e := Entry.new("Member_" + id, IN - 108, Callable())
 			e.focus_mode = Control.FOCUS_NONE
 			e.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			var pic := Ui.picture("portraits", h.get("kind"))
+			var pic := Ui.portrait_picture(h)
 			if pic: e.with_picture(pic, Vector2(44, 48))
 			line.add_child(e.head(h.name, 18).say("%s · Level %d · %d XP · %d/%d HP" % [HeroDraft.words(h.class_id), HeroDraft.count(h, "class_level") if h.get("class_level") != null else 1, HeroDraft.count(h, "xp"), h.hp, h.hp_max], 16))
 			line.add_child(_fold("Review", id, "Review " + h.name))

@@ -192,8 +192,8 @@ func _through_menus() -> void:
 			if await _pick("class", ["cleric", "fighter", "paladin", "barbarian"][m.heroes.size() % 4], m.creator.d.draft.class_id): await press("Next")
 		"create_confirm":
 			if m.creator.preview.is_empty(): return
-			if m.creator.portraits.is_empty() or m.creator.d.draft.get("appearance_kind") or m.heroes.size(): await press("CreateDone")
-			else: await press("Portrait_" + m.creator.portraits[-1].kind)
+			if m.creator.portraits.is_empty() or m.creator.d.draft.get("appearance_kind") or m.creator.d.draft.get("portrait") or m.heroes.size(): await press("CreateDone")
+			else: await press("Portrait_" + str(m.creator.portraits[-1].get("id", m.creator.portraits[-1].get("kind"))))
 		_: if not await press("Next"): await get_tree().process_frame
 
 func _type(field: String, text: String) -> void:

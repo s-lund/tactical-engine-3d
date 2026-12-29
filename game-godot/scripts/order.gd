@@ -9,7 +9,7 @@ func show_state(s: Dictionary) -> void:
 		var f: Figure = battle.figures.get(e.unit_id)
 		var u: Dictionary = by.get(e.unit_id, {})
 		if u.get("concealed", false): u = {}
-		return [e, u.get("kind"), f.hp if f else int(u.get("hp", 0)), u.get("hp_max", 0), e.unit_id == s.active_unit_id])
+		return [e, Ui.portrait_id(u), f.hp if f else int(u.get("hp", 0)), u.get("hp_max", 0), e.unit_id == s.active_unit_id, u.get("kind")])
 	var key: Variant = null
 	if Walk.on(s): pass      # nobody takes turns there
 	elif rows: key = [rows, s.round_number, s.get("initiative_ties"), roundi(hud.root.size.x)]
@@ -58,7 +58,7 @@ class Medal extends Control:
 		hp = r[2]
 		most = r[3]
 		now = r[4]
-		_picture = Ui.picture("portraits", r[1])
+		_picture = Ui.portrait_picture({portrait = r[1], kind = r[5]})
 		custom_minimum_size = Vector2(68, 92)
 		tooltip_text = "%s · Initiative %d (Roll %s)%s" % [e.name, e.count, " / ".join(e.rolls.map(func(x: float) -> String: return str(int(x)))), " · Surprised" if e.surprised else ""]
 		accessibility_name = e.name + " portrait"

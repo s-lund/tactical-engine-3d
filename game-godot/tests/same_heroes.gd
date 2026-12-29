@@ -101,7 +101,12 @@ func _look(want: Dictionary, at: String) -> void:
 		if names.filter(func(t: String) -> bool: return not t.begins_with("Magic Initiate")) != there: _fault("%s: lists %s, there %s" % [at, names, there])
 	for k: String in want.lists:
 		sums.lists += 1
-		var a := _names(lists.get(k, []))
+		var here: Array = lists.get(k, [])
+		if k == "portrait":
+			var extra := here.filter(func(c: Array) -> bool: return c[3].get_meta("standalone", false))
+			if extra.any(func(c: Array) -> bool: return c[1] or c[2]): _fault("%s: standalone portraits should stay selectable and unselected" % at)
+			here = here.filter(func(c: Array) -> bool: return not c[3].get_meta("standalone", false))
+		var a := _names(here)
 		var b := _names(want.lists[k])
 		if a != b: _fault("%s: %s, here %d: %s, there %d: %s" % [at, k, a.size(), _apart(a, b), b.size(), _apart(b, a)])
 	for k: String in lists: if not want.lists.has(k): _fault("%s: only here: %s" % [at, k])
@@ -118,10 +123,14 @@ func _texts(there: Array, what: String, at: String) -> void:
 		if plain(t).to_lower() in here or _parts(t).all(func(p: String) -> bool: return p.to_lower() in here): continue
 		if ONLY_THERE.get(what, []).any(func(x: String) -> bool: return x in t): continue
 		_fault("text only in the browser (%s): %s" % [at.get_slice(",", 1).strip_edges(), t])
+	var standalone_labels := {}
+	for p: Dictionary in menus.creator.portraits:
+		if p.get("kind") == null and p.get("label"): standalone_labels[plain(p.label).to_lower()] = true
 	var others := plain(" ".join(there)).to_lower()
 	for t: String in _said:
 		sums.texts += 1
 		if t.to_lower() in others or _parts(t).all(func(p: String) -> bool: return p.to_lower() in others): continue
+		if standalone_labels.has(t.to_lower()): continue
 		if ONLY_HERE.any(func(x: String) -> bool: return RegEx.create_from_string(x).search(t) != null): continue
 		_fault("text only in Godot (%s): %s" % [at.get_slice(",", 1).strip_edges(), t])
 static func _parts(t: String) -> Array: return Array(plain(t).replace("  ·  ", " · ").replace(" — ", " · ").split(" · ")).map(func(p: String) -> String: return p.strip_edges())

@@ -62,7 +62,7 @@ class Portrait extends Button:
 		tooltip_text = "%s · HP %d/%d%s" % [m.name, hp, m.hp_max, " · Concentrating (%s)" % holds.replace("_", " ") if holds else ""]
 		if holds: accessibility_description = "Concentrating: " + holds.replace("_", " ")
 		custom_minimum_size = Vector2(96, 112 if small else 132)
-		_picture = Ui.picture("portraits", m.kind)
+		_picture = Ui.portrait_picture(m)
 		pressed.connect(press)
 		for k: String in ["normal", "hover", "pressed", "disabled"]: add_theme_stylebox_override(k, Ui.box(Color("#14110E"), Color("#4A3D2F"), 0, 6))
 	func is_down() -> bool: return m.downed and (hp <= 0 or m.hp > 0)      # while a blow is still being shown, the hero stands

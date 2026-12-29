@@ -196,7 +196,7 @@ func _inspect(u: Dictionary, f: Figure) -> void:
 	_who.add_child(p)
 	var row := Ui.row(12)
 	p.add_child(row)
-	var pic := Ui.picture("portraits", u.kind)
+	var pic := Ui.portrait_picture(u)
 	if pic:
 		var t := TextureRect.new()
 		t.texture = pic

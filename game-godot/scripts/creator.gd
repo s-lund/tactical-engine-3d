@@ -7,7 +7,7 @@ const NOTE := Color("#B0A287")
 const AMBER := Color("#E0A95C")
 var menus: Menus
 var d := HeroDraft.new()
-var portraits := []      ## what the server has: {kind, label, ...}; as many as there are
+var portraits := []      ## what the server has: {id, kind, label, ...}; as many as there are
 var portrait_error := ""
 var spell_error := ""
 var preview := {}      ## {record, armor_class} for the hero as chosen now, or {}
@@ -69,9 +69,10 @@ func _ask_spells() -> void:
 	_draw_again()
 
 func _ask_portraits() -> void:
-	var a := await _fetch("/meta/appearances")
+	var a := await _fetch("/meta/portraits")
+	if not a.ok or not a.data is Array: a = await _fetch("/meta/appearances")
 	portrait_error = "" if a.ok and a.data is Array else "Could not load the portraits. Your suggested portrait is still available."
-	if portrait_error == "": portraits = a.data
+	if portrait_error == "": portraits = a.data.map(func(r: Dictionary) -> Dictionary: return r if r.has("id") else r.merged({id = r.get("kind")}, true))
 	_draw_again()
 
 func _ask_preview() -> void:
@@ -87,7 +88,7 @@ func _ask_preview() -> void:
 		preview = a.data
 		if hero.get("appearance_kind") == null: _suggested = preview.record.kind
 		elif _suggested == "":      # came back to a hero whose portrait is chosen: which one would it have been?
-			var usual := await menus.link.ask(HTTPClient.METHOD_POST, "/characters/preview", hero.merged({appearance_kind = null}, true), 10)
+			var usual := await menus.link.ask(HTTPClient.METHOD_POST, "/characters/preview", hero.merged({appearance_kind = null, portrait = null}, true), 10)
 			if mine != _asked_preview: return
 			if usual.ok: _suggested = usual.data.record.kind
 	else: preview_error = a.error if a.error else "Could not review character."
@@ -465,15 +466,22 @@ func _confirm(v: Container) -> void:
 	var grid := GridContainer.new()
 	grid.columns = 4
 	for k: String in ["h_separation", "v_separation"]: grid.add_theme_constant_override(k, 8)
-	var chosen: Variant = d.draft.get("appearance_kind")
-	for r: Dictionary in [{kind = null, label = "Suggested for your species and class"}] + portraits:
-		var on: bool = r.kind == chosen
-		var p := Picture.new(r.label, Ui.picture("portraits", _suggested if r.kind == null else r.kind), on, func() -> void: if not on:
-			d.patch({appearance_kind = r.kind})
+	var chosen_kind: Variant = d.draft.get("appearance_kind")
+	var chosen_portrait: Variant = d.draft.get("portrait")
+	var chosen: Variant = chosen_portrait if chosen_portrait else chosen_kind
+	for r: Dictionary in [{id = null, kind = null, label = "Suggested for your species and class"}] + portraits:
+		var pid: Variant = r.get("id", r.get("kind"))
+		var kind: Variant = r.get("kind")
+		var on: bool = pid == chosen
+		var p := Picture.new(r.label, Ui.picture("portraits", _suggested if pid == null else pid), on, func() -> void: if not on:
+			if pid == null: d.patch({appearance_kind = null, portrait = null})
+			elif kind != null: d.patch({appearance_kind = kind, portrait = null})
+			else: d.patch({appearance_kind = null, portrait = pid})
 			_changed())
-		p.name = ("Portrait_%s" % (r.kind if r.kind else "suggested")).validate_node_name()
+		p.name = ("Portrait_%s" % (pid if pid else "suggested")).validate_node_name()
 		p.set_meta("group", "portraits")
-		p.set_meta("pick", r.kind)
+		p.set_meta("pick", pid)
+		p.set_meta("standalone", pid != null and kind == null)
 		grid.add_child(p)
 	right.add_child(grid)
 
