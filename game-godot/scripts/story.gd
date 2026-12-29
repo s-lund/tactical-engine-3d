@@ -192,7 +192,7 @@ func _gear(w: Dictionary) -> void:
 	var b := Ui.button(Gear.title(w), "OpenGear", func() -> void: hud.gear.open())
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	if Clicks.list(w, "loot_sources"): b.add_theme_color_override("font_color", Color("#E8C57B"))
-	blocks.Gear.add_child(b)
+	blocks.Gear.add_child(blocks.Gear.waits(b))
 
 func _file(s: Dictionary) -> void:
 	var v := Ui.column(6)
@@ -247,7 +247,7 @@ func _map(m: Dictionary) -> void:
 	line.add_child(names)
 	var b := Ui.button("Expand", "ExpandMap", func() -> void: hud.large_map.open(), "small", "Expand site map")
 	b.size_flags_vertical = SIZE_SHRINK_CENTER
-	line.add_child(b)
+	line.add_child(blocks.Map.waits(b))
 	v.add_child(line)
 	v.add_child(_site(blocks.Map, SiteMap.new(m, _inside(), _do)))
 
@@ -477,4 +477,4 @@ class LargeMap extends Sheet:
 		var wide := minf(minf(1200, hud.root.size.x * .94), (hud.root.size.y - 260) * ratio)
 		v.add_child(Story._site(part, SiteMap.new(m, wide, func(id: String) -> void:
 			close()
-			hud.story.travel(id), true), not s.has("campaign") or District.open(s.campaign)))
+			hud.story.travel(id), true), not hud.questions.open() and (not s.has("campaign") or District.open(s.campaign))))

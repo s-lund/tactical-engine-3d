@@ -2,7 +2,7 @@
 
 Every component of `map-visualizer/components` and every function of `map-visualizer/lib/api.ts`.
 **done**: does the same · **partly**: what is missing is named · **open**: not begun · **not needed**.
-"Step" is the step of `prompts/1-game-to-godot.md` that brings the rest. As of step 7, part M (Castle Blackmarsh Intrigue & Deeper Undercastle — all 12/12 regional arcs) and step 8 (28 December 2026).
+"Step" is the step of `prompts/1-game-to-godot.md` that brings the rest. Audited for step 9 (29 December 2026): **79 `done`, 4 `not needed`, 0 `partly`, 0 `open`** across all 85 files in `map-visualizer/components/` and all 35 exports in `map-visualizer/lib/api.ts`.
 
 ## Components
 
@@ -23,8 +23,8 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `TacticalMarkers` | `scripts/marks.gd`, `scripts/figure.gd` | done | the focus of the keyboard included |
 | `PathPreview` | `scripts/marks.gd` (`way`), `scripts/signs.gd` | done | |
 | `MeasuredAbilityArea` | `scripts/marks.gd` (`_show_points`) | done | |
-| `SpriteBillboard` | `scripts/drawing.gd`, `model.gd`, `actor.gd`, `figure.gd` | done | |
-| `UnitStatusIcons` | `scripts/signs.gd`, rings in `scripts/figure.gd` | done | that somebody who lies there is down and prone gets no sign |
+| `SpriteBillboard` | `scripts/drawing.gd`, `model.gd`, `actor.gd`, `figure.gd`, `hero_model.gd`, `hero_gear.gd`, `roster.gd`, `scenery_placement.gd` | done | 71 delivered 3D figures/props + 97 3D scenery models (11 original + 86 procedural, 10 placed live in Mill/Hollowbeck); custom 3D hero bodies/equipment for human, elf and dwarf; 36 newer Blackmarsh regional creatures use their bespoke 8-direction sprites until 3D models exist; airborne lift matches `lib/unitLift.ts` |
+| `UnitStatusIcons` | `scripts/signs.gd`, `party.gd`, `vitals.gd`, rings in `scripts/figure.gd` | done | `Signs.LIKE` maps bespoke and regional status icons across board, portraits, dock and hover cards (including `b8f9477`'s four added icons and singular/plural round counts); downed/prone omits redundant sign |
 | `ProjectileBillboard` | `scripts/bolt.gd` | done | |
 | `ImpactVfx` | `scripts/effects.gd`, colours in `scripts/look.gd` | done | a spell over many tiles is one wave with flames, frost or sparks, not a ring on each tile |
 | `CombatVfxLayer` | `scripts/effects.gd`, `scripts/stage.gd` (`shake`, `punch`) | done | less movement on request (`scripts/settings.gd`) |
@@ -37,7 +37,7 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `HitPointMaximumLoss` | `scripts/vitals.gd` (`loss`) | done | |
 | `BattleHUD` | `scripts/hud.gd`, `dock.gd`, `corner.gd` | done | in an adventure and in the campaign too; "Light & supplies" and "Finish cast"/"Finish action round" are `scripts/camp.gd` (`Supplies`) and `scripts/hud.gd` (`_show_round`) |
 | `CombatActionBrowser` | `scripts/dock.gd` (`Drawer`), `card.gd` | done | |
-| `CombatDecision` | `scripts/questions.gd` | done | |
+| `CombatDecision` | `scripts/questions.gd`, `scripts/part.gd` | done | locks map, story choices, equipment, save, and expanded site-map triggers while a combat or exploration decision (such as Fighter Tactical Mind) is pending |
 | `CombatWeaponSets` | `scripts/dock.gd` (`_weapons`) | done | |
 | `FlightMovement` | `scripts/dock.gd` (`Flight`) | done | tiles in the air can be reached with the keyboard too |
 | `Initiative` | `scripts/order.gd`, `scripts/questions.gd` (tied heroes) | done | |
@@ -97,4 +97,4 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `sendCampaignIntent`, `sendCampaignCombat`, `fetchQuietMovement` | `intend`, `act`, `open_room` | done |
 | `fetchActiveCampaign` | | not needed: every window of the Godot version has a session of its own, which ends with it |
 
-The way of talking to the server (`lib/sessionTransport.ts`: headers, one request at a time, repeating, 409) is in `scripts/link.gd`, what a click means (`lib/arena-pointer.ts`, `app/hooks/useArenaInput.ts`) in `scripts/clicks.gd`, the keyboard on the map (`lib/arena-focus.ts`) in `scripts/keys.gd`, the parts of a chance (`lib/targetPreview.ts`) in `scripts/preview.gd`. `tests/same_choices.mjs` compares these and every button with the browser's own code; `tests/same_sounds.mjs` does the same for the sounds of blows, shots and steps.
+The way of talking to the server (`lib/sessionTransport.ts`: headers, one request at a time, repeating, 409) is in `scripts/link.gd`, what a click means (`lib/arena-pointer.ts`, `app/hooks/useArenaInput.ts`) in `scripts/clicks.gd`, the keyboard on the map (`lib/arena-focus.ts`) in `scripts/keys.gd`, airborne height lifting (`lib/unitLift.ts`) in `scripts/figure.gd`, and the parts of a chance (`lib/targetPreview.ts`) in `scripts/preview.gd`. `tests/same_choices.mjs`, `same_story.mjs`, `same_campaign.mjs` (54 players across all districts and 12/12 regions), `same_heroes.mjs`, `same_levels.mjs`, `same_body.mjs` (`--styles`), `same_sounds.mjs`, `equipment.tscn`, `live_gear.tscn`, and `packed.py` verify parity against the browser's own code and standalone operation.

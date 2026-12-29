@@ -5,7 +5,7 @@ from dataclasses import replace
 
 from combat import apply_kind_stats
 from game import GameSession, _hero
-from models import Facing, PartySlot, Unit, UnitKind, Vec3
+from models import Facing, GameState, PartySlot, SceneryPlacement, Unit, UnitKind, Vec2, Vec3
 from srd.character import unit_from_character
 from srd.sheets import apply_sheet
 
@@ -270,7 +270,8 @@ def _load_bandits(
         (x, y) for x in range(width) for y in range(1, 9)
     }
     session.difficult_terrain = set(session.water_tiles)
-    sacks = [(1, 0), (10, 0), (1, 9), (10, 9)]
+    # B2 has a barricade beside each bandit, one pair on each dry ledge.
+    sacks = [(4, 0), (5, 0), (7, 9), (8, 9)]
     scenery = [
         _scenery(f"sacks-{index + 1}", "Grain sacks", "grain_sacks", tile)
         for index, tile in enumerate(sacks)
@@ -412,6 +413,11 @@ def _lantern(unit_id: str, tile: tuple[int, int]) -> Unit:
     return unit
 
 
+# M1 keeps the ore near the zombies and the supplies beside the guard at
+# (5, 3). The feature names stay attached to the same props if a layout moves.
+_ADIT_CRATES = {(2, 2): "ore", (6, 3): "chest", (7, 3): "tools"}
+
+
 def _cover_from_terrain(encounter: Encounter, width: int, height: int) -> set[tuple[int, int]]:
     cover: set[tuple[int, int]] = set()
     raw = encounter.terrain.cover
@@ -424,13 +430,64 @@ def _cover_from_terrain(encounter: Encounter, width: int, height: int) -> set[tu
     if "shelf" in joined:
         cover.update((1, y) for y in range(1, height - 1))
         cover.update((width - 2, y) for y in range(1, height - 1))
-    if "crate" in joined or "timber" in joined:
+    if encounter.id == "encounter.adit" and "crates_half_cover" in labels:
+        cover.update(_ADIT_CRATES)
+    elif "crate" in joined or "timber" in joined:
         cover.update({(2, 2), (width - 3, 2), (2, height - 3)})
     if "spoil" in joined:
         cover.update((x, height // 2) for x in range(2, width - 2, 3))
     if "iron_door" in joined:
         cover.add((width // 2, 1))
     return cover
+
+
+def project_scenery(state: GameState, session: GameSession, adventure_id: str, encounter: Encounter) -> None:
+    """Decorate a fresh view, without changing the arena or consuming its RNG."""
+    seen = None if state.visible_tiles is None else {(p.x, p.y) for p in state.visible_tiles}
+    key = (adventure_id, encounter.id)
+    if key == ("adv.drowned_mill", "encounter.bandits"):
+        # These two ledges have measured heights on Grid, unlike generic raised tiles.
+        for x, y, height in session.grid.heights:
+            if seen is None or (x, y) in seen:
+                state.support_heights_feet.setdefault(f"{x},{y}", height)
+        for unit in state.units:
+            if unit.kind != "grain_sacks" or unit.controller != "scenery" or unit.concealed:
+                continue
+            x, y = unit.position.x, unit.position.y
+            if seen is None or (x, y) in seen:
+                state.scenery_placements.append(SceneryPlacement(
+                    feature_id=f"{encounter.id}/{unit.id}", family="grain_sacks",
+                    tile=Vec2(x=x, y=y), facing="S" if y == 0 else "N",
+                    anchor="unit", unit_id=unit.id,
+                ))
+        return
+
+    # Bind the original fixture feature, not every tile in the combined cover layer.
+    source = {
+        ("adv.hollowbeck", "encounter.row_skeletons"): "headstones_half_cover",
+        ("adv.hollowbeck", "encounter.adit"): "crates_half_cover",
+    }.get(key)
+    if not source or not isinstance(encounter.terrain.cover, list):
+        return
+    feature = next((f for f in encounter.terrain.cover if f.source == source), None)
+    if feature is None:
+        return
+    single = encounter.model_copy(update={"terrain": encounter.terrain.model_copy(update={"cover": [feature]})})
+    cells = _cover_from_terrain(single, state.width, state.height)
+    occupied = {cell for u in state.units if u.controller == "scenery" for cell in u.occupied_cells()}
+    reserved = {(i.x, i.y) for i in session.tactical_interactions} | occupied | session.void_tiles
+    graves = source == "headstones_half_cover"
+    for x, y in sorted(cells & session.cover_tiles):
+        # Both rows face south from the north edge of the cover tile.
+        pair = {(x, y), (x, y - 1)}
+        if pair & reserved or (seen is not None and not pair <= seen):
+            continue
+        name = f"{x},{y}" if graves else _ADIT_CRATES[x, y]
+        state.scenery_placements.append(SceneryPlacement(
+            feature_id=f"{encounter.id}/{source}/{name}",
+            family="headstone" if graves else "crate", tile=Vec2(x=x, y=y),
+            facing="S", anchor="edge",
+        ))
 
 
 def _load_spec(

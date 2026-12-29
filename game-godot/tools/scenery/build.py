@@ -1,9 +1,11 @@
 """Build the scenery collection, install library copies and publish Godot cards.
 
-Run with Python 3.12, numpy, scipy and Pillow. No arguments builds the whole set.
+Run with Python 3.12, numpy, scipy and Pillow. No arguments builds the whole set,
+including the shallow mine boxes. --placement updates or installs the battle set.
 Give model IDs to rebuild just those pieces. --previews also renders library thumbnails.
 """
 import argparse
+from functools import partial
 import json
 import shutil
 import subprocess
@@ -110,6 +112,11 @@ THIRD = {fn.__name__: (source, fn, None) for source, fn in THIRD_SET.items()}
 FIRST = RECIPES.copy()
 RECIPES.update(SECOND)
 RECIPES.update(THIRD)
+# Same joinery as the display models, sized for the edge of a walkable cell.
+EDGE_CRATES = {
+    "adit_chest": ("crate", partial(stores.crate, narrow=True), 0),
+    "adit_ore_box": ("crate", partial(stores.crate, narrow=True), 1),
+}
 LARGE = {"pollard_oak", "split_boulder", "ash_pillar", "ice_floe", "ice_spires", "pressure_ridge",
          "ice_bridge", "copper_oak", "balanced_boulder", "sack_cart", "fractured_pillar",
          "iron_door", "shelf", "ruined_wall", "spoil", "calving_shelf", "hollow_oak",
@@ -122,8 +129,20 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf8")
 
 
+def fit_card(points):
+    """Local XZ bounds in Godot metres. The workshop uses Z up and -Y forward."""
+    def rectangle(vertices):
+        xz = vertices[:, :2] * [1, -1]
+        return [*xz.min(0).round(4).tolist(), *xz.max(0).round(4).tolist()]
+
+    ground = rectangle(points[points[:, 2] <= .22])
+    return dict(ground=ground, extent=rectangle(points),
+                contact=[round((ground[i] + ground[i+2]) / 2, 4) for i in range(2)],
+                front="S", rotations=[0, 90, 180, 270])
+
+
 def build(key):
-    source, make, i = RECIPES[key]
+    source, make, i = (EDGE_CRATES if key in EDGE_CRATES else RECIPES)[key]
     p = Piece(key)
     make(p) if i is None else make(p, i)
     model = p.finish()
@@ -153,7 +172,7 @@ def build(key):
         kind=key, title=card["name"], height_m=height, width_m=card["width_m"], footprint=[n, n],
         source=library.relative_to(GAME.parent).as_posix(), scenery=True, group=source,
         sway=BREEZE.get(source, 0), triangles=triangles, show="3d", vertex_shade=True,
-        animations={}, points={"flame": {"at": flame}} if flame else {}))
+        fit=fit_card(points), animations={}, points={"flame": {"at": flame}} if flame else {}))
     print(f"{key:22} {height:5.2f} m   {triangles:6} tris   {size/1e6:4.2f} MB", flush=True)
     return dict(tall=height, wide=card["width_m"], triangles=triangles, **({"light": flame} if flame else {}))
 
@@ -178,13 +197,27 @@ if __name__ == "__main__":
     sets = parser.add_mutually_exclusive_group()
     sets.add_argument("--second", action="store_const", const=SECOND, dest="collection", help="Build just the second set")
     sets.add_argument("--third", action="store_const", const=THIRD, dest="collection", help="Build just the third set")
+    sets.add_argument("--placement", action="store_true", help="Measure installed scenery and build missing battle models")
     args = parser.parse_args()
-    names = args.names or list(args.collection or RECIPES)
+    if args.placement:
+        missing = []
+        for key, (family, _, _) in RECIPES.items():
+            path = GAME / "models" / key / (key + ".json")
+            if not path.exists() or not path.with_suffix(".glb").exists():
+                if family in {"headstone", "crate", "grain_sacks"}:
+                    missing.append(key)
+                continue
+            vertices, _ = Glb(path.with_suffix(".glb")).solid()
+            write(path, json.loads(path.read_text(encoding="utf8")) | {"fit": fit_card(vertices)})
+        args.names = missing + list(EDGE_CRATES)
+    names = args.names or list(args.collection or (RECIPES | EDGE_CRATES))
     for name in names:
-        if name not in RECIPES:
+        if name not in RECIPES and name not in EDGE_CRATES:
             parser.error("Unknown scenery model " + name)
+    OUT.mkdir(parents=True, exist_ok=True)
     index = OUT / "scenery.json"
+    installed = json.loads(index.read_text(encoding="utf8")) if index.exists() else {}
     records = {name: build(name) for name in names}
-    write(index, json.loads(index.read_text(encoding="utf8")) | records)
+    write(index, installed | records)
     if args.previews:
         previews(names)

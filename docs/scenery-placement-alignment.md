@@ -1,0 +1,59 @@
+# Placing scenery on tactical maps
+
+**First three encounters implemented.** [Open the viewer](../game-godot/placements.cmd) to compare the original and placed art in Godot. It loads the opening positions from the actual adventure projection. The nine [orbitable art review scenes](../game-godot/scripts/scenery.gd) remain available for the three model collections. [Rebuild and checks](../prompts/2026-12-29-scenery-placement.md).
+
+Select a map with **1–3**, then click a prop or its coordinate in the sidebar. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares the art at the same camera angle. **Guides** shows the cover cell in gold and the model base and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
+
+The pilot supports one-cell scenery units and props that straddle a dry, level edge between two visible cells. It keeps at least 0.33 m clear at each centre along the facing axis. The other sites, multi-cell pieces, attachments and waterline placement below are follow-up work.
+
+### Comparing clusters
+
+The viewer opens the live **Clustered** mill and **By guard** mine. Press **C** for **Previous** to compare the earlier layout from the same angle. The cemetery keeps its single row with the undead between the graves and the party. **Previous** and **Behind guard** move cover with the models in disposable comparisons. They never write to a game session or save.
+
+| Layout | Placement | Cover from the default starting positions |
+| --- | --- | --- |
+| Drowned Mill · live | One close pair beside each bandit, staggered across the water. | All 16 party-to-bandit and bandit-to-party checks match the previous layout. |
+| Mine · By guard · live | Chest and tools at (6, 3) and (7, 3). The ore box stays near the zombies. | All 24 checks in both directions match the previous layout. |
+| Mine · Behind guard · preview | Shift the pair one tile left to (5, 3) and (6, 3). | The guard and three party members gain half cover against each other. |
+
+These are opening positions only. The new cover locations matter once characters move. The sack units also occupy different ledge tiles.
+
+**Place each object for a reason.** A server unit supplies an occupied footprint. A terrain feature can supply a visual cue on a tile that a character may still enter. The map author can also dress the surroundings. Give each of these a distinct placement policy. Choose the model only after the space and purpose are known.
+
+## First playable review
+
+Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. The first three encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). The remaining rows describe possible extensions.
+
+| Encounter | What the backend provides today | Placement |
+| --- | --- | --- |
+| Drowned Mill · bandits | Sack units and cover at (4, 0), (5, 0), (7, 9) and (8, 9). | Each 0.90 m ledge carries a pair of `loft_sacks` and `harvest_sacks` facing the water. Only the mesh shifts inside its square. |
+| Hollowbeck · desecrated row | Five headstone cover cells at x = 1, 3, 5, 7, 9 on y = 2. | Five distinct stones face the southern approach. The row stays straight and the tile centres stay clear. |
+| Hollowbeck · mine entrance | Crate cover at (2, 2), (6, 3) and (7, 3). | The shallow ore box shares the first tile with a zombie. The chest and tools sit together beside the guard at (5, 3). |
+| Hollowbeck · dig floor | Four spoil cells. The one at (2, 7) shares a workbench interaction. | Keep that interaction visible and selectable. Use low rubble where it fits. |
+| Hollowbeck · pen guard | An iron door cover cell at (4, 1). | Require an authored threshold and facing before showing a full door. A cover cell alone says nothing about a working gate. |
+| Hollowbeck · crypt | Zero shelf cells. The [fixture](../engine-backend/adventure/fixtures/hollowbeck.yaml) says `stone_shelves_half_cover` and the loader checks for `shelf`. | Review the intended shelf locations and combat impact separately. Leave the existing cover calculation intact during the art pass. |
+
+## How to place a piece
+
+1. **Identify the anchor.** Existing scenery keeps its unit ID, kind, footprint, position, facing and lifecycle. For terrain, have the backend retain the association between each authored feature and its resolved cells. Expose optional, visibility-filtered placement hints through [GameState](../engine-backend/models.py) with a stable feature ID, family, cells or edge, facing and support type. Keep presentation out of the rules calculation. Older maps and clients can ignore missing hints. Never derive geometry from the prose or the combined cover list.
+2. **Describe the physical model.** Extend [generated model cards](../game-godot/tools/scenery/build.py) with a local contact point, front direction, ground outline, upper extent and permitted rotations. Measure the mesh, then review exceptions by hand. Separate a tree's trunk from its crown. Mark shelf backs, door thresholds, wall ends, hanging hooks and waterlines where relevant. Reuse the lantern flame point.
+3. **Snap to the map.** Reuse [Battle.spot](../game-godot/scripts/battle.gd) for units and [Land.place](../game-godot/scripts/land.gd) for terrain. One tile spans 1.5 m. Grid x runs east along +X and grid y south along +Z. A 2×1 unit starting at (4, 5) centres on (4.5, 5), or world XZ (−1.5, −0.75) m on a 12×12 board. For an edge anchor, move half a tile along its normal. Rotate the model about its contact point so the chosen anchor stays fixed. Apply the correction to the mesh child, preserving the unit root and footprint.
+4. **Seat and test the base.** Check all contact points against solid support, including raised banks. Reject rigid pieces spanning incompatible heights or voids. Use the water surface for floating ice and the bed for coral. Camera cutaways must never change support. Keep the centre of enterable tiles clear for a standing figure. Reserve space for interactions and approaches. Use static clearance so a piece stays put when a character moves.
+5. **Choose a stable variant.** Prefer a valid authored choice. Otherwise filter by site, purpose, fit and orientation, then choose deterministically from the remaining models using map and feature IDs. Process connected structures before isolated props and vegetation. Keep scale true. If nothing fits, retain the original unit model or terrain marker. Skip optional decoration. Report the reason in the viewer.
+
+## Alignment by environment
+
+| Site | Direction and spacing |
+| --- | --- |
+| Keep ruins | Match wall ends and corners by explicit connectors. Maintain staggered stone joints across joins. Leave a deliberate break where ends are incompatible. Align pillars to the same building axes. |
+| Cemetery and crypt | Face graves toward the path and shelves into the aisle. Keep shelf backs flush with walls and give doors room to open. |
+| Mine and mill | Align crates, sacks and carts with beams or haul routes. Seat posts on the floor and suspend lanterns from a verified hook. Only active light sources emit light. |
+| Greywoods | Group shrubs by the path edge. Allow crowns to overlap above head height. Keep trunks clear of paths, fallen birches along verges and woodland pines snow-free. |
+| Tave Marshes and Smoking Bay | Break reeds into uneven patches following shallow banks. Cluster coral on submerged ground and keep swim routes readable. |
+| Frozen Coast | Seat floes at their waterline. Align ridges with the shore. Only show a traversable-looking bridge where the map provides a crossing. |
+
+## Delivery and acceptance
+
+1. **Fit and inspect.** Add a viewer overlay for cell boundaries, contact outlines, facing arrows and rejected placements. Start with the mill, cemetery and mine. Toggle old and new art at the same camera angle. Keep manual orbit and add four quarter-turn views.
+2. **Prove the live path.** Compare identical encounters with placement enabled and disabled. Require unchanged movement, cover, line of sight, targeting, deployment and interaction results. Check fog, destruction, camera fading, save/load and replay. No duplicate props, hidden information, sliding bases or blocked clicks.
+3. **Expand by site.** Review the other environments in the same viewer, including a 2×2 tree, a rectangular cart, a wall corner and a shoreline. Check all 22 families across the three collections. Record overrides by stable feature ID. Keep unsuitable pieces available in the gallery until a compatible location exists.

@@ -1127,7 +1127,20 @@ class AcceptDefeatOffer(BaseModel):
     confirmation: str
 
 
+class SceneryPlacement(BaseModel):
+    """Optional art anchor. Never a source of occupancy, cover or interactions."""
+
+    feature_id: str
+    family: Literal["grain_sacks", "headstone", "crate"]
+    tile: Vec2
+    facing: Cardinal
+    anchor: Literal["unit", "edge"]
+    support: Literal["floor"] = "floor"
+    unit_id: str | None = None
+
+
 class GameState(BaseModel):
+    scenery_placements: list[SceneryPlacement] = Field(default_factory=list)
     bright_light_tiles: list[Vec2] = Field(default_factory=list)
     dim_light_tiles: list[Vec2] = Field(default_factory=list)
     void_tiles: list[Vec2] = Field(default_factory=list)
