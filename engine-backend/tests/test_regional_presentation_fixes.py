@@ -187,6 +187,32 @@ def test_status_effects_have_their_own_label_and_an_icon() -> None:
         assert effects[spell].detail
 
 
+@pytest.mark.parametrize(
+    ("spell", "condition", "turns", "label", "icon"),
+    [
+        ("frightful_presence", "frightened", 1, "Frightened (Frightful Presence)", "fear"),
+        ("horrific_visage", "frightened", 1, "Frightened (Horrific Visage)", "fear"),
+        ("sprite_charm", "charmed", 1, "Charmed (Enchanting Bow)", "charm_person"),
+        ("stone_golem_slow", "slowed", 2, "Slowed (Stone Golem)", "slow"),
+    ],
+)
+def test_a_foes_condition_shows_an_icon_and_its_real_duration(
+    spell: str, condition: str, turns: int, label: str, icon: str
+) -> None:
+    game = GameSession(rng=random.Random(1))
+    hero, foe = _unit("ada", 3), _unit("foe", 4, "ai")
+    game.units = {hero.id: hero, foe.id: foe}
+    game._add_status(foe, hero, spell, [condition], rounds=10, target_turn_ends=turns)
+    (effect,) = collect_unit_effects(hero, [hero, foe])
+    assert (effect.label, effect.icon, effect.remaining_rounds) == (label, icon, turns)
+    assert effect.detail
+    icons = Path(__file__).parents[2] / "map-visualizer" / "lib" / "generated-assets.ts"
+    assert f'"{icon}":' in icons.read_text(encoding="utf-8")
+    for left in range(turns - 1, -1, -1):
+        game._status_tick("player", end=True)
+        assert [e.remaining_rounds for e in collect_unit_effects(hero, [hero, foe])] == [left] * bool(left)
+
+
 def test_dive_warnings_stay_away_from_dry_land(tmp_path: Path) -> None:
     hero = _unit("ada", 3)
     assert assess_dive_readiness([hero], depth_feet=0).warnings == ()

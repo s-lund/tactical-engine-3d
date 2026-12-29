@@ -18,8 +18,9 @@ from campaign_arcs import retreat_active_arc_combat
 from campaign_player import project
 from combat_preview import weapon_target_preview
 from game_monsters import block_for
-from models import AttackAction, CastAction, EndTurnAction, Unit, Vec3
+from models import AreaEffect, AttackAction, CastAction, EndTurnAction, Unit, Vec2, Vec3
 from regional_fix_helpers import assert_saves_and_loads, enter, launch, let_foes_act, win
+from srd.abilities import ABILITIES
 from srd.dice import Dice, ScriptedRng
 from srd.regional_preps import BOG_WADERS, WEAPON_DAMAGE_EDGES
 from test_c1_sorcerer_paladin_ranger import arena, decide, settle
@@ -359,6 +360,41 @@ def test_bog_waders_ignore_the_causeway_snares(tmp_path: Path) -> None:
     assert slowed(foe)
     hero.conditions.remove(BOG_WADERS)
     assert slowed(hero)
+
+
+@pytest.mark.parametrize("how", ["win", "withdraw"])
+def test_concentration_on_the_arena_ends_with_the_fight(tmp_path: Path, how: str) -> None:
+    """Rules Glossary -> Concentration (p. 179), rules/SRD_CC_v5.2.pdf."""
+    session = enter(tmp_path, "southern_frontier", seed=1306)
+    game = launch(session, "southern_frontier", "encounter.bmsf.1306_smuggler_cove")
+    foe = _foes(game)[0]
+    fighter, cleric, wizard, rogue = (game.units[f"hero-{k}"] for k in ("fighter", "cleric", "wizard", "rogue"))
+    spells = {name: next(a for a in ABILITIES.values() if a.id == name)
+              for name in ("hold_person", "bless", "fog_cloud", "summon_dragon")}
+    game._begin_concentration(fighter, spells["hold_person"], [foe])
+    game._begin_concentration(cleric, spells["bless"], [wizard, foe])
+    game._begin_concentration(wizard, spells["fog_cloud"], [])
+    tile = Vec2(x=1, y=1)
+    wizard.area_effects = [AreaEffect(id="fog", ability_id="fog_cloud", source_id=wizard.id,
+                                      origin=tile, tiles=[tile], slot_level=1)]
+    game._begin_concentration(rogue, spells["summon_dragon"], [rogue])
+
+    if how == "win":
+        win(session, game)
+    else:
+        retreat_active_arc_combat(session, expected_revision=session.state.revision)
+    after = session.state.party.units
+    for uid in ("hero-fighter", "hero-wizard", "hero-rogue"):
+        hero = after[uid]
+        assert (hero.concentrating_ability, hero.concentration_rounds_left, hero.concentration_target_ids) == ("", 0, []), uid
+        assert hero.area_effects == []
+    # A blessing on the party itself goes on, without the foe it also held.
+    assert after["hero-cleric"].concentrating_ability == "bless"
+    assert after["hero-cleric"].concentration_target_ids == ["hero-wizard"]
+    assert "blessed" in after["hero-wizard"].conditions
+    # The settlement works on a copy, so a refused one leaves the fight as it was.
+    assert fighter.concentrating_ability == "hold_person"
+    assert_saves_and_loads(session)
 
 
 def test_combat_only_conditions_end_with_the_fight(tmp_path: Path) -> None:

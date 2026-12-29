@@ -92,12 +92,20 @@ own. It is repaired in the same way and is part of the shared tests (`SPEC_ARCS`
     labels use the keys that the server sends. `same_campaign.mjs` then showed the old keys in
     `game-godot/scripts/dragon_mountain.gd` as the only difference, so those three labels were changed too.
 
-## Still open
+## The three that were left open (29 December 2026)
 
-- `frightful_presence`, `horrific_visage`, `stone_golem_slow` and `sprite_charm` have no icon.
-- A hero's own Concentration on foes or areas is not ended when a regional fight closes.
-  `adventure/district_combat.py` does it for the districts.
-- Airborne Dragon Mountain creatures stand on the ground in the browser (`hover_z`).
+- **Concentration.** The settlement copied each hero alone, and ending a spell reaches other units, so it was left out.
+  A Fighter still held a dead foe for the rest of the minute. `_end_arena_concentration` now works on a copy of the whole
+  arena and follows the districts: a spell on foes or on an area ends, one on the party goes on without the foes it also
+  held (Rules Glossary → Concentration, p. 179, `rules/SRD_CC_v5.2.pdf`). Summon Dragon and Animate Objects name only
+  their caster as target, so they are listed by name.
+- **Icons.** `frightful_presence`, `horrific_visage`, `stone_golem_slow` and `sprite_charm` had no entry in
+  `srd/effects.py`: no icon, no explanation, and "10 rounds" for something that ends after one or two turns. The time
+  shown now comes from `target_turn_ends`; that also corrects Trash Lob and the Captain's Charm.
+- **Flyers in the browser.** Not `hover_z` was missing but a reader: outside measured scenes the server sends only
+  `flight_altitude_feet`, and the browser never looked at it. `map-visualizer/lib/unitLift.ts` does, with Godot's numbers.
+  The black dragon of 0214 flies too, so it was never only Dragon Mountain. Shadows used to rise with whoever levitated
+  or hovered; now they stay on the ground.
 
 ## Checked
 
@@ -109,6 +117,12 @@ own. It is repaired in the same way and is part of the shared tests (`SPEC_ARCS`
   crucible was only played by the tests.
 - `game-godot/tests/same_campaign.mjs`: 50 games, 2,979 states, all the same.
 - Browser: the ledger and the portrait at 2105 after three different outcomes.
+- 29 December, the three that were left open: `scripts/verify.py` passed again (7,915 server tests, 3 skipped; 17 of 17
+  freezes; both replay bundles; 8 of 8 golden traces). The six new server tests fail on the old code. Over HTTP in 1306,
+  Hold Person and Bane ended when the party withdrew, and Bless went on; the same after loading. In the browser: the
+  chimera of 1309 and the black dragon of 0214 in the air, a Guiding Bolt at the chimera, and the four conditions with
+  their tooltips, each from a real fight. The levitating figure in the picture got its height from a changed answer.
+  `same_campaign.mjs`: 50 games, 3,010 states, all the same.
 
 ## Lessons
 

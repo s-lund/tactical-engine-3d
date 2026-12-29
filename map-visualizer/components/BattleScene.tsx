@@ -88,6 +88,7 @@ import type {
   Vec2,
 } from "@/lib/types";
 import { activePlayback, footprintSize, footprintTiles } from "@/lib/types";
+import { unitFootY, unitLift } from "@/lib/unitLift";
 import { useLookConfig } from "@/lib/useLookConfig";
 import { isVisualQA, triggerHitStop } from "@/lib/visualClock";
 
@@ -248,6 +249,11 @@ function SceneContents({
     return map;
   }, [state.units, state.width, state.height]);
 
+  const liftOf = (id: string | null | undefined): number => {
+    const unit = id ? state.units.find((u) => u.id === id) : undefined;
+    return unit ? unitLift(unit, state.foot_heights_feet?.[unit.id] ?? 0) : 0;
+  };
+
   const surfaceIds = useMemo(() => {
     return buildSurfaceGrid({
       width: state.width,
@@ -352,7 +358,7 @@ function SceneContents({
       const attackerWorld = attacker ? curWorlds.get(attacker.id) : null;
       const defenderWorld = primaryDefender ? curWorlds.get(primaryDefender.id) : null;
       const primaryY = primaryDefender
-        ? ((curState.foot_heights_feet?.[primaryDefender.id] ?? 0) * TILE_SIZE) / 5
+        ? unitFootY(primaryDefender, curState.foot_heights_feet)
         : 0;
 
       if (cb.delivery === "melee" && attackerWorld && defenderWorld && !isForced) {
@@ -395,7 +401,7 @@ function SceneContents({
         if (!target) continue;
         const tw = curWorlds.get(target.id);
         if (!tw) continue;
-        const ty = ((curState.foot_heights_feet?.[target.id] ?? 0) * TILE_SIZE) / 5;
+        const ty = unitFootY(target, curState.foot_heights_feet);
         const { w, h } = footprintSize(target);
         const span = Math.max(w, h);
         const dirX = attackerWorld ? tw[0] - attackerWorld[0] : 0;
@@ -1072,16 +1078,11 @@ function SceneContents({
             : conds.includes("reduced")
               ? basePlaneSize * 0.75
               : basePlaneSize;
-          const hover = unit.hover_z ?? unit.position.z ?? 0;
-          const hoverOffset =
-            unit.kind === "familiar_owl"
-              ? hover * TILE_SIZE * 0.22
-              : hover * TILE_SIZE * 0.55;
+          const footFeet = state.foot_heights_feet?.[unit.id] ?? 0;
+          const lift = unitLift(unit, footFeet);
           const position: [number, number, number] = [
             world[0],
-            world[1] +
-              ((state.foot_heights_feet?.[unit.id] ?? 0) * TILE_SIZE) / 5 +
-              hoverOffset,
+            world[1] + (footFeet * TILE_SIZE) / 5,
             world[2],
           ];
 
@@ -1132,7 +1133,7 @@ function SceneContents({
 
           return (
             <group key={unit.id}>
-              {hover > 0 && conds.includes("levitate") ? (
+              {lift > 0 && conds.includes("levitate") ? (
                 <group position={[world[0], 0.04, world[2]]}>
                   <mesh rotation={[-Math.PI / 2, 0, 0]}>
                     <circleGeometry args={[0.42, 20]} />
@@ -1190,6 +1191,7 @@ function SceneContents({
                   lodSheetUrl={trunkSheetForKind(unit.kind)}
                   facing={unit.facing}
                   position={position}
+                  lift={lift}
                   rotationSteps={rotationSteps}
                   gridWidth={state.width}
                   gridHeight={state.height}
@@ -1264,6 +1266,8 @@ function SceneContents({
               look={look}
               gridWidth={state.width}
               gridHeight={state.height}
+              originLift={liftOf(playback.attacker_id)}
+              targetLift={liftOf(playback.defender_id)}
               onLaunch={() => {
                 if (isTileVisible(projectile.origin.x, projectile.origin.y)) {
                   const [ox, , oz] = gridToWorld(
@@ -1399,7 +1403,7 @@ export function BattleScene(props: BattleSceneProps) {
       props.state.width,
       props.state.height,
     );
-    const footY = ((props.state.foot_heights_feet?.[unit.id] ?? 0) * TILE_SIZE) / 5;
+    const footY = unitFootY(unit, props.state.foot_heights_feet);
     const formatted = formatDeathSaveCallout(callout);
     const color =
       formatted.tone === "gold"
@@ -1487,7 +1491,7 @@ export function BattleScene(props: BattleSceneProps) {
       props.state.width,
       props.state.height,
     );
-    const wy = ((props.state.foot_heights_feet?.[targetUnit.id] ?? 0) * TILE_SIZE) / 5;
+    const wy = unitFootY(targetUnit, props.state.foot_heights_feet);
     return {
       unit: targetUnit,
       preview,

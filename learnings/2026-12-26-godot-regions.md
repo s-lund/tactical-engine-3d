@@ -175,7 +175,7 @@ and omits `Encounters` until populated.
   defeated bosses (`Dragon Turtle`, `Lord Travvarn`, `Archon Devers`) or off-site NPCs (`Lord Travvarn` at `1816`,
   `Sapphire Enchantress` at `2410`) visible.
 
-### Found in Dragon Mountain (28 December 2026, on commit `3843c38` — repaired the same day but for the `hover_z` of flyers in the browser, see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md))
+### Found in Dragon Mountain (28 December 2026, on commit `3843c38` — repaired, see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md))
 
 - **Dragon Mountain monsters inherit Fighter's `Savage Attacker` feat (`engine-backend/campaign_arcs_dragon_mountain.py:407`):**
   `spawn_dragon_mountain_unit` falls back to `base_kind = "fighter"` in `apply_sheet(...)` for creatures absent

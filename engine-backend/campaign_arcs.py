@@ -2330,6 +2330,10 @@ def _foe_effect_outlasts_fight(entry: dict) -> bool:
     )
 
 
+# Their creatures exist only in the arena, and the caster is their only target.
+_ARENA_CREATURE_SPELLS = frozenset({"animate_objects", "summon_dragon"})
+
+
 def _clear_combat_only_effects(unit: Unit, party_ids: set[str]) -> None:
     """End what a finished arena did to one hero. Works on the settlement copy only.
 
@@ -2397,6 +2401,23 @@ def _return_dive_gear(rec, unit: Unit) -> None:
         gear.apply_stats(rec, unit, rec)  # The trident had changed the damage type.
 
 
+def _end_arena_concentration(game: GameSession, party_ids: set[str]) -> None:
+    """End each hero's Concentration whose targets, area or creatures stay behind in the arena.
+
+    Rules Glossary -> Concentration (p. 179), rules/SRD_CC_v5.2.pdf. The districts have the
+    same rule (`adventure/district_combat.py`): a spell on the party itself goes on.
+    """
+    for uid in party_ids:
+        unit = game.units[uid]
+        held = [area for area in unit.area_effects if not area.meta.get("non_concentration")]
+        if held or unit.concentrating_ability in _ARENA_CREATURE_SPELLS:
+            game._end_concentration(uid)
+        elif unit.concentration_target_ids:
+            unit.concentration_target_ids = [i for i in unit.concentration_target_ids if i in party_ids]
+            if not unit.concentration_target_ids:
+                game._end_concentration(uid)
+
+
 def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcRecord | None = None) -> None:
     """Copy real combat HP, hp_max_reduction, spell slots, consumables, and corroded gear back to State9.
 
@@ -2406,8 +2427,10 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
     from srd.status import remove_status
 
     party_ids = set(state.party.units)
+    game = deepcopy(game)  # Ending a spell reaches other units, so work on a whole copy.
+    _end_arena_concentration(game, party_ids)
     for uid in party_ids:
-        unit = game.units[uid].model_copy(deep=True)
+        unit = game.units[uid]
         remove_status(unit, spell="grapple")
         # Clear arena-bound Grappled/Restrained conditions (e.g. Ostrobard Griffon Rend
         # and Roc Talons; Rules Glossary -> Grappled p. 182, Restrained p. 187,

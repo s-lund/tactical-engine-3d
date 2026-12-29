@@ -544,6 +544,28 @@ def collect_unit_effects(unit: Unit, roster: Iterable[Unit]) -> list[UnitEffectV
                 "Cannot attack the charmer or target it with harmful abilities until the start of the charmer's next turn.",
                 "charm_person",
             ),
+            # Monsters → Adult Black Dragon (p. 261), Ghost (p. 285), Sprite (p. 326) and
+            # Stone Golem (p. 327), rules/SRD_CC_v5.2.pdf.
+            "frightful_presence": (
+                "Frightened (Frightful Presence)",
+                "Disadvantage on attack rolls and ability checks while the dragon is in sight; cannot move closer to it. Until the end of this creature's next turn.",
+                "fear",
+            ),
+            "horrific_visage": (
+                "Frightened (Horrific Visage)",
+                "Disadvantage on attack rolls and ability checks while the ghost is in sight; cannot move closer to it. Until the end of this creature's next turn.",
+                "fear",
+            ),
+            "sprite_charm": (
+                "Charmed (Enchanting Bow)",
+                "Cannot attack the sprite or target it with harmful abilities until the end of this creature's next turn.",
+                "charm_person",
+            ),
+            "stone_golem_slow": (
+                "Slowed (Stone Golem)",
+                "Half Speed, -2 AC and DEX saves, no Reactions, Action or Bonus Action only, 1 attack max.",
+                "slow",
+            ),
             "frosts_chill": (
                 "Frost's Chill",
                 "Speed reduced by 10 feet until the start of the Goliath's next turn.",
@@ -556,7 +578,8 @@ def collect_unit_effects(unit: Unit, roster: Iterable[Unit]) -> list[UnitEffectV
                 id=spell,
                 label=lbl,
                 detail=det,
-                remaining_rounds=effect.get("rounds"),
+                # What ends with the creature's own turns does not wait for `rounds`.
+                remaining_rounds=effect.get("target_turn_ends", effect.get("rounds")),
                 icon=ic,
             ))
             seen.add(spell)

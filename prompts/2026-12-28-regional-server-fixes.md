@@ -26,4 +26,10 @@ Fix the open faults of the Blackmarsh regions that were found by playing them in
 14. Beaten or departed foes have no portrait. Texts after Ragnar's death fit what happened. Huscarls are called Huscarls.
 15. Labels and icons of conditions, diving warnings on dry land, the Archmage's lightning, the browser's Dragon Mountain labels.
 
+**Afterwards (29 December)**
+
+16. A hero's Concentration on foes, areas or summoned creatures ends when a regional fight closes. One on the party goes on.
+17. Frightful Presence, Horrific Visage, the Stone Golem's Slow and the sprite's charm have an icon, an explanation and their real duration.
+18. Flying creatures rise from the ground in the browser as they do in Godot, with their shadow left on their tile.
+
 **Verify:** targeted suites, full `scripts/verify.py`, fights over HTTP on a server of its own (never port 8000, never `engine-backend/data`), and `node game-godot/tests/same_campaign.mjs` with 0 differences. Write the causes to `learnings/2026-12-28-regional-server-fixes.md`.
