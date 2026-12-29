@@ -141,20 +141,25 @@ class C5RevivifyMixin:
         self._observe_native_death(unit, was_dead=before)
         return result
 
-    def _native_reduce_hp_max(self, unit, amount):
+    def _hp_max_ward(self, unit) -> str:
+        """Name of what keeps this creature's Hit Point maximum from being reduced, or ""."""
         # SRD 5.2 Spell Descriptions -> Aura of Life (p. 111): while inside the 30-ft
         # Emanation, a living non-hostile creature's Hit Point maximum cannot be reduced.
-        if (
-            amount > 0
-            and not unit.dead
-            and hasattr(self, "_aura_of_life_protects")
-            and self._aura_of_life_protects(unit)
-        ):
+        if hasattr(self, "_aura_of_life_protects") and self._aura_of_life_protects(unit):
+            return "Aura of Life"
+        # Thil's charm (original item, blackmarsh_castle_intrigue): the same ward for one battle.
+        if "ci_vault_anchor_ward" in unit.conditions:
+            return "Vault-Anchor Charm"
+        return ""
+
+    def _native_reduce_hp_max(self, unit, amount):
+        """Every monster drain goes through here, so a ward is checked and logged once."""
+        if amount > 0 and not unit.dead and (ward := self._hp_max_ward(unit)):
             self._push_log(
                 "buff",
                 actor=unit.name,
-                attack_name="Aura of Life",
-                text=f"Aura of Life shields {unit.name}'s Hit Point maximum from reduction.",
+                attack_name=ward,
+                text=f"{ward} shields {unit.name}'s Hit Point maximum from reduction.",
             )
             return 0
         from srd.drain import reduce_hp_max

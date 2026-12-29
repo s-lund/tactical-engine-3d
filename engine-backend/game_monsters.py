@@ -508,16 +508,7 @@ class MonsterMixin:
                 )
             if block.slam_acid_max_hp_drain and attack.id == "slam":
                 acid_drain = dice.roll(1, 12)
-                if "ci_vault_anchor_ward" in getattr(defender, "conditions", ()) or self._aura_of_life_protects(defender):
-                    self._push_log(
-                        "save",
-                        actor=defender.name,
-                        target=attacker.name,
-                        attack_name="Clay Golem Slam",
-                        text=f"{defender.name}'s ward shields their Hit Point maximum from {attacker.name}'s caustic Slam!",
-                    )
-                else:
-                    self._drain_log(attacker, defender, self._native_reduce_hp_max(defender, acid_drain), "Clay Golem Acid Slam")
+                self._drain_log(attacker, defender, self._native_reduce_hp_max(defender, acid_drain), "Clay Golem Acid Slam")
         effect = attack.on_hit if attack else None
         if effect is None or defender.dead or defender.hp <= 0:
             return
@@ -2526,13 +2517,9 @@ class MonsterMixin:
                         necro = dice.roll(vb.necrotic_dice, vb.necrotic_die)
                         p_taken = self._hurt(bite_tgt, pierce, dice, damage_type='piercing', source=hunter)
                         n_taken = self._hurt(bite_tgt, necro, dice, damage_type='necrotic', source=hunter)
-                        drained = 0
-                        if n_taken > 0:
-                            if 'ci_vault_anchor_ward' not in getattr(bite_tgt, 'conditions', ()) and not self._aura_of_life_protects(bite_tgt):
-                                drained = self._native_reduce_hp_max(bite_tgt, n_taken)
-                            healed = min(max(0, hunter.hp_max - hunter.hp), n_taken)
-                            if healed > 0:
-                                hunter.hp += healed
+                        healed = min(max(0, hunter.hp_max - hunter.hp), n_taken)
+                        if healed > 0:
+                            hunter.hp += healed
                         self._push_log(
                             'damage',
                             actor=hunter.name,
@@ -2544,7 +2531,7 @@ class MonsterMixin:
                             save_success=False,
                             text=f"{hunter.name} sinks fangs into {bite_tgt.name} (DC {vb.save_dc} CON failed) for {p_taken} Piercing + {n_taken} Necrotic damage!",
                         )
-                        self._drain_log(hunter, bite_tgt, drained, 'Vampire Bite')
+                        self._drain_log(hunter, bite_tgt, self._native_reduce_hp_max(bite_tgt, n_taken), 'Vampire Bite')
                     else:
                         self._push_log(
                             'save',

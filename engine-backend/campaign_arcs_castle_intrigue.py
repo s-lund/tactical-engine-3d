@@ -1604,6 +1604,7 @@ class CastleIntrigueArcAdapter:
                 title=str(spec["title"]),
                 combatant_specs=combatant_specs,
                 can_withdraw=True,
+                sunlight_active=consumed["sun_lens_active"],
                 castle_intrigue_prep=prep,
                 extra_logs=extra_logs,
             ),
@@ -1695,7 +1696,7 @@ class CastleIntrigueArcAdapter:
                 arc="castle_intrigue",
                 method="retreat",
             )
-        note = f"Withdrew from {result.title} to regroup in Castle Blackmarsh."
+        note = f"Withdrew from {result.title} to regroup."
         staged = ArcSliceSnapshot(
             arc="castle_intrigue",
             slice=snapshot.slice,
@@ -1733,7 +1734,7 @@ class CastleIntrigueArcAdapter:
                 arc="castle_intrigue",
                 method="accept_defeat",
             )
-        note = f"Conceded {result.title}. The party regroups at Merry Legs Banquet Hall."
+        note = f"Conceded {result.title}. The party recovers safely to plan another approach."
         staged = ArcSliceSnapshot(
             arc="castle_intrigue",
             slice=snapshot.slice,

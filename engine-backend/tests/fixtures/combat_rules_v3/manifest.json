@@ -1,0 +1,119 @@
+{
+  "cases": {
+    "district_combat_decision": {
+      "campaign_id": "3cdd29b8-2af3-41a0-8252-5188bc9b4a79",
+      "expected": {
+        "deployment_pending": false,
+        "mode": "combat",
+        "pending_decision_option_ids": [
+          "hero-cleric",
+          "hero-fighter",
+          "hero-wizard",
+          "skip"
+        ],
+        "pending_decision_unit_id": "hero-rogue"
+      },
+      "kind": "district_combat",
+      "live_checkpoint_id": "060a4c1e-5d38-46d6-9d2d-f540fd23ec03",
+      "live_revision": 7,
+      "manual_save_id": "ccbbd1de-1376-49ee-88b9-ac208c42876f"
+    },
+    "district_combat_movement": {
+      "campaign_id": "aa458008-9440-4da8-89ff-f89a19520d42",
+      "expected": {
+        "active_unit_id": "hero-fighter",
+        "mode": "combat",
+        "playback_id": 1,
+        "playback_kind": "move",
+        "settled_position": {
+          "x": 0,
+          "y": 12,
+          "z": 0
+        }
+      },
+      "kind": "district_combat_movement",
+      "live_checkpoint_id": "5947ead0-f4c9-4d91-b902-9058c550e844",
+      "live_revision": 11,
+      "manual_save_id": "4ac6102e-0e55-40ee-a34b-73c54c3cf446"
+    },
+    "district_deployment": {
+      "campaign_id": "d7e21d23-9ba2-4167-87be-90686493ae99",
+      "expected": {
+        "deployment_pending": true,
+        "location": "loc.bm.landing",
+        "mode": "combat",
+        "unit_count": 6
+      },
+      "kind": "district_combat",
+      "live_checkpoint_id": "214e879d-67b3-4f52-9745-5483278cfefb",
+      "live_revision": 6,
+      "manual_save_id": "fef907c6-b197-4b81-bda7-d802be39d143"
+    },
+    "pending_exploration_check": {
+      "campaign_id": "c43b971a-f544-4e50-a658-3159fc5709c6",
+      "expected": {
+        "location": "loc.bm.lower",
+        "pending_check_kind": "tactical_mind",
+        "pending_check_options": [
+          "use",
+          "skip"
+        ]
+      },
+      "kind": "pending_exploration_check",
+      "manual_save_id": "38a5307c-2d8f-4d0e-8c2e-caa023770c76"
+    },
+    "regional_combat": {
+      "campaign_id": "3c1a1cd2-8771-4a1e-95fd-da3fb473681e",
+      "expected": {
+        "deployment_pending": false,
+        "encounter_id": "encounter.bmsb.0909_maelstrom",
+        "round_number": 0,
+        "unit_count": 6
+      },
+      "kind": "regional_combat",
+      "live_checkpoint_id": "1b00a4c7-9edf-4fdc-a942-9b0671ff7899",
+      "live_revision": 5
+    }
+  },
+  "engine_fingerprint": "3fcec534523264df42360e4ee6f875a20557729eb4b26e764f0ab3fb223cd94b",
+  "files": {
+    "district_combat_decision/campaign_manual_saves.sqlite3": {
+      "bytes": 49152,
+      "sha256": "85bf50ceb41f13f4b4da7a0c4abddbee3d87a5f6a05682a77c4cbae1f5e9aa9f"
+    },
+    "district_combat_decision/campaigns.sqlite3": {
+      "bytes": 163840,
+      "sha256": "dff2ac24bf5b3c37ddb2d8dc227789f9da65bbfd14096b1b9f722521f5b4a27c"
+    },
+    "district_combat_movement/campaign_manual_saves.sqlite3": {
+      "bytes": 53248,
+      "sha256": "d514c85e6ea088ed4bd6e1252425ced6bcb1501facb5ea94c0177012a4d2b610"
+    },
+    "district_combat_movement/campaigns.sqlite3": {
+      "bytes": 167936,
+      "sha256": "59306adbbe24f8f887cea1e1851fdab436e7fef79ea3861258f61557f1ff50f1"
+    },
+    "district_deployment/campaign_manual_saves.sqlite3": {
+      "bytes": 49152,
+      "sha256": "78e6902c8e918ea562620ff300c3ffd342f7027d8e82286b2f2855d970680158"
+    },
+    "district_deployment/campaigns.sqlite3": {
+      "bytes": 163840,
+      "sha256": "f80bc68040565408f723a04fecbfa7c6d5bf7b560977fbb8b2e061e698dbb910"
+    },
+    "pending_exploration_check/campaign_manual_saves.sqlite3": {
+      "bytes": 49152,
+      "sha256": "b9d22ae69bf2b6fde841c820e742c7add03b379a94d0a82c46ce9f1cae8e07c6"
+    },
+    "pending_exploration_check/campaigns.sqlite3": {
+      "bytes": 61440,
+      "sha256": "8bcfbfd1aa4eb34f4622c14f843353fea5d43af6104678f5ab21cef60ed1d3a3"
+    },
+    "regional_combat/campaigns.sqlite3": {
+      "bytes": 163840,
+      "sha256": "1faf42cf55166087f1516016a990e79d990aa232225276df4b17f32c539ef009"
+    }
+  },
+  "format": "combat-rules-fixtures-v1",
+  "rules_version": 3
+}

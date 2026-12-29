@@ -22,7 +22,9 @@ from typing import Any, Literal
 # 2 — regional combat fixes, 28 December 2026: monster sheets, Bloodied swarm dice, prep
 #     damage, causeway snares, Hold Person saves and aimed Lightning Bolts
 #     (learnings/2026-12-28-regional-server-fixes.md).
-COMBAT_RULES_VERSION: int = 2
+# 3 — Castle Intrigue, 29 December 2026: the Vault-Anchor Charm also stops the Life Drain of
+#     Specters and Wraiths, and a fight begun with the Solar-Prism Lantern counts as sunlit.
+COMBAT_RULES_VERSION: int = 3
 MECHANICAL_DIGEST_VERSION: int = 1
 
 DISTRICT_LEGACY_DIGEST_KIND: Literal['district-manual-v1'] = 'district-manual-v1'
@@ -69,6 +71,10 @@ def canonical_json_value(value: Any) -> Any:
         return canonical_json_value(value.model_dump(mode='python'))
     if is_dataclass(value) and not isinstance(value, type):
         return canonical_json_value(asdict(value))
+    if type(value).__repr__ is object.__repr__:
+        # The default repr is a memory address, so a replay could never match it. An open
+        # Uncanny Dodge holds such an object, the `Dice`; the RNG behind it is checked by itself.
+        return type(value).__name__
     return repr(value)
 
 

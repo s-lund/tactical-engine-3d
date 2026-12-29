@@ -332,7 +332,7 @@ and omits `Encounters` until populated.
   four Northeast Wilds field-kit conditions (`nw_moon_salts`, `nw_pixie_bells`, `nw_ant_balm`,
   `nw_cold_iron_pitch`) ARE cleanly cleared post-combat (`0` occurrences across all 17 recorded runs).
 
-### Found in Castle Intrigue (28 December 2026, on commits `5ff1c84` and `92cee7b` — mostly repaired in `d756d6b` / `b8f9477`, see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md); 3 items still open on `b8f9477`)
+### Found in Castle Intrigue (28 December 2026, on commits `5ff1c84` and `92cee7b` — repaired: most in `d756d6b` / `b8f9477`, the charm against Life Drain, the lantern's banner and the message after conceding on 29 December, see [2026-12-28-regional-server-fixes.md](2026-12-28-regional-server-fixes.md))
 
 - **CRITICAL — Clay Golem Acid Slam and Vampire Spawn Bite crash with `TypeError` whenever `Vault Anchor Charm` / `Aura of Life` is NOT active (`engine-backend/game_monsters.py:509, 2501`, `game_c5_revivify.py:144`):**
   Both call `self._native_reduce_hp_max(..., source=..., attack_name=...)`, whereas `_native_reduce_hp_max(self, unit, amount)`
