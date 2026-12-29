@@ -81,7 +81,6 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmsb.imperial_fleet_1112", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.imperial_fleet_1112", "+Arc_sb:1112:fight", "Arc_sb:1112:stealth"],
 		["loc.bmsb.harbor_viz_club", "Arc_sb:viz:join_club_invite"], ["loc.bmsb.harbor_viz_club", "Arc_sb:viz:sell_mazardan"],
 		["loc.bmsb.harbor_viz_club", "Arc_sb:craft:trident_of_the_reef_plus1"], ["loc.bmsb.harbor_viz_club", "Arc_sb:craft:cloak_of_the_tides"],
-		["loc.bmsb.harbor_viz_club", "Arc_sb:unlock_slice2"],      # server fault: winning 2618 in slice 1 fails settle_combat with smoking_bay_slice_mismatch
 		["loc.bmsb.ochre_lagoon_1816", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.ochre_lagoon_1816", "+Arc_sb:1816:fight", "Arc_sb:1816:salvage"],
 		["loc.bmsb.ochre_ship_2618", "+Arc_sb:2618:fight", "Arc_sb:2618:accord", "Arc_sb:2618:misdirect"],
 		["loc.bmsb.harbor_viz_club", "NEXT"],
@@ -94,6 +93,7 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmsb.dragon_turtle_1914", "Arc_sb:prep:wb_ritual"], ["loc.bmsb.dragon_turtle_1914", "Arc_sb:1914:withdraw"],
 		["loc.bmsb.dragon_turtle_1914", "+Arc_sb:1914:fight", "Arc_sb:1914:tribute", "Arc_sb:1914:stealth"],
 		["loc.bmsb.dragon_turtle_1914", "Arc_sb:rest:short"]],
+	"smoking_bay ship" = [["loc.bmsb.ochre_ship_2618", "+Arc_sb:2618:fight", "Arc_sb:2618:accord"]],
 	"smoking_bay stealth" = [["loc.bmsb.harbor_viz_club", "Arc_sb:unlock_slice2"], ["loc.bmsb.mermaid_isle_2114", "Arc_sb:2114:wait_moon"], ["loc.bmsb.mermaid_isle_2114", "Arc_sb:2114:escort"],
 		["loc.bmsb.viz_pillars_2410", "Arc_sb:prep:wb_viz", "Arc_sb:prep:wb_ritual"],
 		["loc.bmsb.dragon_turtle_1914", "Arc_sb:1914:stealth"]],
@@ -137,8 +137,8 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmww.pendar_crags_0211", "Arc_bmww:0211:scout"], ["loc.bmww.pendar_crags_0211", "+Arc_bmww:0211:combat", "Arc_bmww:0211:usurper"],
 		["loc.bmww.pendar_crags_0211", "HOME"],
 		["loc.bmww.kobold_grove_0413", "Arc_bmww:0413:observe"], ["loc.bmww.kobold_grove_0413", "+Arc_bmww:0413:combat", "Arc_bmww:0413:truce"],
-		["loc.bmww.nixie_islands_0415", "Arc_bmww:0415:survey"], ["loc.bmww.nixie_islands_0415", "Arc_bmww:0415:escort"],      # server fault: 0415_nixie_sisters fails with unknown_western_wilds_creature:nixie_sister
-		["loc.bmww.lake_king_court_0515", "Arc_bmww:0515:audience"], ["loc.bmww.lake_king_court_0515", "Arc_bmww:0515:reunite"],      # server fault: 0515_lake_king_court fails with unknown_western_wilds_creature:nixie_sister
+		["loc.bmww.nixie_islands_0415", "Arc_bmww:0415:survey"], ["loc.bmww.nixie_islands_0415", "+Arc_bmww:0415:combat", "Arc_bmww:0415:escort"],
+		["loc.bmww.lake_king_court_0515", "Arc_bmww:0515:audience"], ["loc.bmww.lake_king_court_0515", "+Arc_bmww:0515:combat", "Arc_bmww:0515:reunite"],
 		["loc.bmww.oldan_hold_0217", "Arc_bmww:0217:sell_viz"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:0217:banquet"], ["loc.bmww.oldan_hold_0217", "NEXT"],
 		["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:thunder_chime_bomb"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:silvered_rope_pitons"],
 		["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:acid_ward_elixir"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:prep:thunder_bomb"],
@@ -150,6 +150,8 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmww.black_dragon_fen_0214", "Arc_bmww:prep:acid_res"], ["loc.bmww.black_dragon_fen_0214", "Arc_bmww:0214:recon"],
 		["loc.bmww.black_dragon_fen_0214", "+Arc_bmww:0214:combat_young", "Arc_bmww:0214:tribute"],
 		["loc.bmww.oldan_hold_0217", "Arc_bmww:0217:debrief_arc"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:rest:short"]],
+	"western_wilds nixies" = [["loc.bmww.nixie_islands_0415", "Arc_bmww:0415:survey"], ["loc.bmww.nixie_islands_0415", "+Arc_bmww:0415:combat", "Arc_bmww:0415:escort"],
+		["loc.bmww.lake_king_court_0515", "Arc_bmww:0515:audience"], ["loc.bmww.lake_king_court_0515", "+Arc_bmww:0515:combat", "Arc_bmww:0515:reunite"]],
 	"western_wilds adult" = [["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:acid_ward_elixir"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:prep:acid_res"],
 		["loc.bmww.black_dragon_fen_0214", "Arc_bmww:0214:recon"], ["loc.bmww.black_dragon_fen_0214", "+Arc_bmww:0214:combat_adult", "Arc_bmww:0214:tribute"]],
 	"western_wilds pair" = [["loc.bmww.oldan_hold_0217", "Arc_bmww:buy:acid_ward_elixir"], ["loc.bmww.oldan_hold_0217", "Arc_bmww:prep:acid_res"],
@@ -168,7 +170,7 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmsf.shelleater_clans_1609", "+Arc_sf:1609:fight", "Arc_sf:1609:arbitrate"],
 		["loc.bmsf.weretiger_monolith_1709", "Arc_sf:1709:study_stone"], ["loc.bmsf.weretiger_monolith_1709", "Arc_sf:1709:wait_moon"],
 		["loc.bmsf.weretiger_monolith_1709", "Arc_sf:1709:watch_rites"], ["loc.bmsf.weretiger_monolith_1709", "Arc_sf:prep:silvered_moon_oil"],
-		["loc.bmsf.weretiger_monolith_1709", "Arc_sf:1709:accord"],      # server fault: 1709_weretiger_monolith fails settle_combat/retreat with CampaignRecord dict_type error on spell_modifiers.weretiger_curse_immune whenever any hero passes a Bite CON save
+		["loc.bmsf.weretiger_monolith_1709", "+Arc_sf:1709:fight", "Arc_sf:1709:accord"],
 		["loc.bmsf.norbury_castle_1518", "Arc_sf:1518:debrief"], ["loc.bmsf.norbury_castle_1518", "Arc_sf:rest:short"]],
 	"southern_frontier monolith" = [["loc.bmsf.norbury_castle_1518", "Arc_sf:buy:silvered_moon_oil"], ["loc.bmsf.norbury_castle_1518", "Arc_sf:prep:silvered_moon_oil"],
 		["loc.bmsf.weretiger_monolith_1709", "Arc_sf:1709:study_stone"], ["loc.bmsf.weretiger_monolith_1709", "Arc_sf:1709:wait_moon"],
@@ -193,7 +195,7 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmgw.planar_fire_breach_0605", "Arc_gw:prep:grey_ash_ward"], ["loc.bmgw.planar_fire_breach_0605", "Arc_gw:0605:fight", "Arc_gw:0605:sluice"],
 		["loc.bmgw.planar_fire_breach_0605", "Arc_gw:prep:stardell_viz_flask"], ["loc.bmgw.planar_fire_breach_0605", "+Arc_gw:0605:fight", "Arc_gw:0605:sluice"],
 		["loc.bmgw.rednut_snake_dens_0302", "Arc_gw:0302:survey"], ["loc.bmgw.rednut_snake_dens_0302", "Arc_gw:prep:ashdown_antivenom"],
-		["loc.bmgw.rednut_snake_dens_0302", "Arc_gw:0302:convoy"],      # server fault: Bloodied Swarm of Venomous Snakes crashes combat in game_monsters.py:480 (Unit has no field attack_die); covered by "greywoods_shire rednut"
+		["loc.bmgw.rednut_snake_dens_0302", "+Arc_gw:0302:fight", "Arc_gw:0302:convoy"],
 		["loc.bmgw.strangeholms_0409", "Arc_gw:0409:deliver_sketches"],
 		["loc.bmgw.stardell_falls_0804", "Arc_gw:0804:debrief"], ["loc.bmgw.stardell_falls_0804", "Arc_gw:rest:short"]],
 	"greywoods_shire rednut" = [["loc.bmgw.greenton_sack_0610", "Arc_gw:buy:ashdown_antivenom"],
@@ -205,11 +207,12 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmnw.pixie_village_2203", "Arc_nw:2203:observe"], ["loc.bmnw.pixie_village_2203", "Arc_nw:prep:pixie_honey_bells"], ["loc.bmnw.pixie_village_2203", "Arc_nw:prep:cold_iron_pitch"],
 		["loc.bmnw.pixie_village_2203", "+Arc_nw:2203:fight", "Arc_nw:2203:riddles"], ["loc.bmnw.pixie_village_2203", "HOME"],
 		["loc.bmnw.crimson_hills_2306", "Arc_nw:2306:seal_warrant"], ["loc.bmnw.crimson_hills_2306", "NEXT"],
-		["loc.bmnw.crimson_hills_2306", "Arc_nw:buy:silvered_moon_salts"], ["loc.bmnw.crimson_hills_2306", "Arc_nw:buy:pixie_honey_bells"],
+		["loc.bmnw.crimson_hills_2306", "Arc_nw:buy:silvered_moon_salts"], ["loc.bmnw.crimson_hills_2306", "Arc_nw:buy:silvered_moon_salts"], ["loc.bmnw.crimson_hills_2306", "Arc_nw:buy:pixie_honey_bells"],
 		["loc.bmnw.crimson_hills_2306", "Arc_nw:buy:alkali_ant_balm"], ["loc.bmnw.crimson_hills_2306", "Arc_nw:buy:alkali_ant_balm"],
 		["loc.bmnw.crimson_hills_2306", "Arc_nw:buy:alkali_ant_balm"], ["loc.bmnw.crimson_hills_2306", "Arc_nw:buy:cold_iron_pitch"],
 		["loc.bmnw.black_stone_castle_2201", "Arc_nw:2201:inspect"], ["loc.bmnw.black_stone_castle_2201", "Arc_nw:2201:wait_full_moon"],
-		["loc.bmnw.black_stone_castle_2201", "Arc_nw:2201:consecrate"],      # server fault: 2201_cursed_castle_fullmoon writes bool hv_immune_<id> into Unit.spell_modifiers (game_monsters.py:2155), crashing CampaignRecord validation on settle/retreat/concede whenever any hero passes the Ghost WIS save; covered by "northeast_wilds castle"
+		["loc.bmnw.black_stone_castle_2201", "Arc_nw:prep:silvered_moon_salts"],
+		["loc.bmnw.black_stone_castle_2201", "+Arc_nw:2201:fight", "Arc_nw:2201:consecrate"],
 		["loc.bmnw.ant_warrens_2401", "Arc_nw:2401:survey"], ["loc.bmnw.ant_warrens_2401", "Arc_nw:2401:enter_chamber"],
 		["loc.bmnw.ant_warrens_2401", "Arc_nw:prep:silvered_moon_salts"], ["loc.bmnw.ant_warrens_2401", "Arc_nw:prep:pixie_honey_bells"],
 		["loc.bmnw.ant_warrens_2401", "Arc_nw:prep:alkali_ant_balm"], ["loc.bmnw.ant_warrens_2401", "Arc_nw:prep:cold_iron_pitch"],
@@ -273,7 +276,15 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 		["loc.bmci.deep_vault_crucible", "Arc_ci:crucible:inspect"], ["loc.bmci.deep_vault_crucible", "Arc_ci:crucible:stabilize"],
 		["loc.bmci.deep_vault_crucible", "Arc_ci:accord:grand_kingdom_and_guilds"],
 		["loc.bmci.emporium_arcane", "Arc_ci:emporium:sell_viz"], ["loc.bmci.emporium_arcane", "Arc_ci:emporium:sell_viz"], ["loc.bmci.emporium_arcane", "Arc_ci:buy:emporium_rare_signet"],
-		["loc.bmci.merry_legs_hall", "Arc_ci:rest:short"]]}
+		["loc.bmci.merry_legs_hall", "Arc_ci:rest:short"]],
+	"castle_intrigue uncharmed" = [["loc.bmci.deep_vault_gallery", "Arc_ci:vault:unseal"],
+		["loc.bmci.deep_vault_gallery", "Arc_ci:gallery:passphrase"],
+		["loc.bmci.temple_of_thoth", "Arc_ci:buy:thoth_sun_lens"], ["loc.bmci.temple_of_thoth", "Arc_ci:buy:thoth_sun_lens"],
+		["loc.bmci.deep_vault_scriptorium", "Arc_ci:scriptorium:survey"], ["loc.bmci.deep_vault_scriptorium", "Arc_ci:prep:thoth_sun_lens"],
+		["loc.bmci.deep_vault_scriptorium", "+Arc_ci:scriptorium:fight", "Arc_ci:scriptorium:mirrors"],
+		["loc.bmci.deep_vault_crucible", "Arc_ci:crucible:inspect"], ["loc.bmci.deep_vault_crucible", "Arc_ci:prep:thoth_sun_lens"],
+		["loc.bmci.deep_vault_crucible", "+Arc_ci:crucible:fight", "Arc_ci:crucible:stabilize"],
+		["loc.bmci.deep_vault_crucible", "Arc_ci:accord:council_and_thoth"]]}
 ## Ways of a region: two places, and the journey between them; without one it is a few steps.
 const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.0913_to_0912"], ["loc.bm.harbor", "loc.bmb1.inuacus_gate", "leg.bm.0913_to_1113"], ["loc.bm.harbor", "loc.bmb1.blackoak_gate", "leg.bm.0913_to_0407"], ["loc.bmb1.blackoak_gate", "loc.bmb1.caravan_ridge", "leg.bm.0407_to_0702"],
 	["loc.bmb1.fishing_dock", "loc.bmb1.signal_tower"], ["loc.bmb1.inuacus_gate", "loc.bmb1.inuacus_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_stores"], ["loc.bmb1.caravan_ridge", "loc.bmb1.caravan_wagons"], ["loc.bmb1.caravan_wagons", "loc.bmb1.caravan_hollow"],
@@ -346,23 +357,25 @@ const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.
 	vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command", "bmv.taldane_ragnar", "bmv.daretop_hamdir", "bmv.gamla_yngvar"],
 	"vasan force" = ["bmv.egil_command", "bmv.taldane_ragnar", "bmv.daretop_hamdir", "bmv.gamla_yngvar"],
 	smoking_bay = ["bmsb.0909_maelstrom", "bmsb.1112_wreck", "bmsb.1816_lagoon", "bmsb.2618_ochre_ship", "bmsb.2416_azure_trial", "bmsb.2714_skeleton", "bmsb.1914_dragon_turtle"],
-	"smoking_bay stealth" = [], "smoking_bay colossus" = ["bmsb.2714_skeleton"],
+	"smoking_bay ship" = ["bmsb.2618_ochre_ship"], "smoking_bay stealth" = [], "smoking_bay colossus" = ["bmsb.2714_skeleton"],
 	dragon_mountain = ["bmdm.1902_silver_mines", "bmdm.2105_young_red_dragon", "bmdm.1307_naomi_glade", "bmdm.1309_slopes_flyers"],
 	"dragon_mountain dakack" = ["bmdm.2105_dakack_lethal"], "dragon_mountain scytheback" = ["bmdm.2105_scytheback_lethal"],
 	"dragon_mountain defiance" = ["bmdm.1309_wizard_defiance_lethal"], "dragon_mountain tribute" = [],
-	western_wilds = ["bmww.0318_giant_boars", "bmww.0211_graptar_guard", "bmww.0413_cruk_kobolds", "bmww.0105_daur_anthar_guardian", "bmww.0616_ruchill_gorge_bridge", "bmww.0214_young_black_dragon"],      # 0415_nixie_sisters and 0515_lake_king_court blocked by server nixie_sister bug
+	western_wilds = ["bmww.0318_giant_boars", "bmww.0211_graptar_guard", "bmww.0413_cruk_kobolds", "bmww.0415_nixie_sisters", "bmww.0515_lake_king_court", "bmww.0105_daur_anthar_guardian", "bmww.0616_ruchill_gorge_bridge", "bmww.0214_young_black_dragon"],
+	"western_wilds nixies" = ["bmww.0415_nixie_sisters", "bmww.0515_lake_king_court"],
 	"western_wilds adult" = ["bmww.0214_adult_black_dragon_lethal"], "western_wilds pair" = ["bmww.0214_black_dragon_pair_lethal"],
-	southern_frontier = ["bmsf.1217_hill_giants", "bmsf.1306_smuggler_cove", "bmsf.1014_chimera_pair", "bmsf.1609_shelleater_ambush"],      # 1709_weretiger_monolith blocked on settlement by server weretiger_curse_immune list bug (covered by "southern_frontier monolith")
+	southern_frontier = ["bmsf.1217_hill_giants", "bmsf.1306_smuggler_cove", "bmsf.1014_chimera_pair", "bmsf.1609_shelleater_ambush", "bmsf.1709_weretiger_monolith"],
 	"southern_frontier monolith" = ["bmsf.1709_weretiger_monolith"],
 	"southern_frontier excise" = [],
-	greywoods_shire = ["bmgw.0610_sack_extortion", "bmgw.0409_strangeholms_oozes", "bmgw.0608_ashdown_creek", "bmgw.0605_planar_fire_breach"],      # 0302_rednut_snakes can crash when a Bloodied Swarm attacks (game_monsters.py:480 attack_die); covered by "greywoods_shire rednut"
+	greywoods_shire = ["bmgw.0610_sack_extortion", "bmgw.0409_strangeholms_oozes", "bmgw.0608_ashdown_creek", "bmgw.0605_planar_fire_breach", "bmgw.0302_rednut_snakes"],
 	"greywoods_shire rednut" = ["bmgw.0302_rednut_snakes"],
-	northeast_wilds = ["bmnw.2306_crimson_ravine", "bmnw.2203_pixie_canopy", "bmnw.2401_ant_queen_chamber", "bmnw.2401_cube_sentinel"],      # 2201_cursed_castle_fullmoon crashes on settle/retreat/concede when any hero passes Ghost Horrific Visage WIS save (game_monsters.py:2155 bool hv_immune in spell_modifiers); covered by "northeast_wilds castle"
+	northeast_wilds = ["bmnw.2306_crimson_ravine", "bmnw.2203_pixie_canopy", "bmnw.2201_cursed_castle_fullmoon", "bmnw.2401_ant_queen_chamber", "bmnw.2401_cube_sentinel"],
 	"northeast_wilds castle" = ["bmnw.2201_cursed_castle_fullmoon"],
 	"northeast_wilds sentinel" = ["bmnw.2401_cube_sentinel"],
 	castle_intrigue = ["bmci.thornbrush_boars", "bmci.sandstone_smugglers", "bmci.honorable_men_cellar", "bmci.deep_vault_constructs", "bmci.deep_vault_scriptorium", "bmci.deep_vault_crucible"],
-	"castle_intrigue pills" = []}
-const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"], smoking_bay = ["bmsb.0909", "bmsb.1112", "bmsb.1816", "bmsb.2618"], dragon_mountain = ["bmdm.1902", "bmdm.2105"], western_wilds = ["bmww.0318", "bmww.0211", "bmww.0413"], southern_frontier = ["bmsf.1217", "bmsf.1306"], greywoods_shire = ["bmgw.0610", "bmgw.0409", "bmgw.0608"], northeast_wilds = ["bmnw.2306", "bmnw.2203"], castle_intrigue = ["bmci.thornbrush_boars", "bmci.sandstone_smugglers", "bmci.honorable_men_cellar"]}      ## how the fights of a first part begin
+	"castle_intrigue pills" = [],
+	"castle_intrigue uncharmed" = ["bmci.deep_vault_scriptorium", "bmci.deep_vault_crucible"]}
+const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"], smoking_bay = ["bmsb.0909", "bmsb.1112", "bmsb.1816", "bmsb.2618"], dragon_mountain = ["bmdm.1902", "bmdm.2105"], western_wilds = ["bmww.0318", "bmww.0211", "bmww.0413", "bmww.0415", "bmww.0515"], southern_frontier = ["bmsf.1217", "bmsf.1306"], greywoods_shire = ["bmgw.0610", "bmgw.0409", "bmgw.0608"], northeast_wilds = ["bmnw.2306", "bmnw.2203"], castle_intrigue = ["bmci.thornbrush_boars", "bmci.sandstone_smugglers", "bmci.honorable_men_cellar"]}      ## how the fights of a first part begin
 ## A choice that begins a fight; the names differ from region to region.
 static var _fights := RegEx.create_from_string(":(combat|fight|holmgang|trial|raid)|combat_")
 const TRIES := 2      ## how often a fight is tried before the party settles it in another way, if there is one
@@ -381,8 +394,8 @@ func _init(p_: Autoplay, args: Dictionary) -> void:
 	at = 0
 	for i in goals.size(): if args.get("goal", "-") in str(goals[i]) and at == 0: at = i
 
-## In a region the server lists spells, light and supplies as possible and refuses them all (and in Vasan, sync_active_region_from_state fails with vasan_outer_nested_k3_mismatch when an active clock ticks on a field service).
-func known(text: String) -> bool: return text.begins_with("Return to Castle Blackmarsh from the active") or "vasan_outer_nested_k3_mismatch" in text or text in [Link.CODES.finish_active_arc_combat_first, Link.CODES.retreat_only_from_0918_conclave, Link.CODES.ward_boon_invalid_encounter, Link.CODES.partial_recon_requires_bluff_and_interior_or_coven_intel]
+## In a region the server lists spells, light and supplies as possible and refuses them all.
+func known(text: String) -> bool: return text.begins_with("Return to Castle Blackmarsh from the active") or text in [Link.CODES.finish_active_arc_combat_first, Link.CODES.retreat_only_from_0918_conclave, Link.CODES.ward_boon_invalid_encounter, Link.CODES.partial_recon_requires_bluff_and_interior_or_coven_intel]
 
 func _place(s: Dictionary) -> String:
 	var r := Region.of(s.campaign)
@@ -642,7 +655,7 @@ func fight(s: Dictionary) -> void:
 	_hurt = true
 	_rested = 0
 
-## A fight that went wrong is taken back with the save from before it, as a player would: after a won one the fallen are still down, and whoever has no maximum hit points left is dead.  Until commit abb0534 the server left everybody who had fallen unconscious for good; since then a party that gives up or withdraws is awake again with 1 hit point each.
+## A fight that went wrong is taken back with the save from before it, as a player would: since regional server fixes (9959369 / d756d6b), fallen heroes wake at 1 HP after victory too, while dead heroes (0 max HP or failed death saves) stay dead.
 func defeat() -> void:
 	await p.shot("defeat", .3)
 	if loses:

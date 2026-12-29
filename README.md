@@ -199,17 +199,18 @@ saves live in `engine-backend/data/`. `ENGINE_DATA_DIR` overrides that location;
 `NEXT_PUBLIC_API_BASE` overrides the frontend's backend URL. Dedicated browser
 QA must supply both overrides and separate ports.
 
-## Godot version (being built)
+## Godot version
 
-A second client in 3D for the same server, made with Godot 4.7.2 in `game-godot/`.
-The browser version above stays the reference until it is finished.
+A second client in 3D for the same rules server, built with Godot 4.7.2 in `game-godot/`.
+The browser version above remains in the repository as reference until retired by the owner.
 
 ```sh
 game-godot\start.cmd
 ```
 
-It starts a rules server of its own on a free port and ends it with the window. Models
-and drawings are not in Git; these bring them back from `workshop-3d/` and `assets/`:
+It starts an isolated rules server of its own on a free localhost port and stops it when
+the window closes. Models, sprites, art, and 3D hero bodies are not tracked in Git;
+these scripts build or import them from `workshop-3d/` and `assets/`:
 
 ```sh
 python game-godot/tools/import_models.py
@@ -217,14 +218,21 @@ python game-godot/tools/import_art.py
 python game-godot/tools/import_bodies.py
 ```
 
-A new model is a folder `game-godot/models/<kind>/` with `<kind>.glb` and `<kind>.json`.
-No folder, or `"show": "sprite"` in the card, means that the sprite is drawn.
+A new 3D model is a folder `game-godot/models/<kind>/` with `<kind>.glb` and `<kind>.json`.
+No folder, or `"show": "sprite"` in the card, draws the reference sprite instead.
 
-So far one can make heroes, with a body and a face of their own for human, elf and
-dwarf, put together a party and play fights with it, in the sandbox and in all
-demonstrations, with the mouse or with the keyboard alone. Missing: adventures, saving
-and loading, campaign and the installer. [PROGRESS.md](game-godot/PROGRESS.md) has the state, the
-tests and the open points, [PARITY.md](game-godot/PARITY.md) every single component.
+Steps 1–9 are complete, with mouse and keyboard-only play and metric display units:
+startup credits, main menu, character creator (with 3D body, face, hair, beard, and colors
+for human, elf, and dwarf; 3D equipped armor, weapon sets, lit torches, and dropped props),
+party management, sandbox and all 100 demonstrations, saving/loading (including mid-fight
+autosave checkpoints and pre-combat recovery), both standalone adventures (*The Drowned Mill*
+and *Hollowbeck* with leveling and cross-adventure party transfer), and the full *Blackmarsh*
+campaign (districts, trade, rest, room map, and all 12/12 regional arcs). A standalone
+packed trial can be built with `python game-godot/tools/pack.py <folder outside repo> --godot <Godot>`.
+Remaining for Step 10: the signed Windows installer, final credits/rights sign-off
+([RIGHTS.md](game-godot/RIGHTS.md)), and package size/compression decisions.
+[PROGRESS.md](game-godot/PROGRESS.md) records full status and tests, and
+[PARITY.md](game-godot/PARITY.md) tracks every browser component and API function.
 
 ## Rules attribution
 

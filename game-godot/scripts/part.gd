@@ -29,10 +29,12 @@ func build(shows: Variant, how: Callable) -> bool:
 	for n: StringName in down: if down[n]: Ui.scroll_back.call_deferred(find_child(n, true, false), down[n])
 	return true
 
+func _blocked() -> bool: return battle.acting or (hud.questions != null and hud.questions.open() and not hud.questions.is_ancestor_of(self) and self != hud.questions)
+
 ## A button that can only be pressed while nobody acts.  Cards stay readable and can be reached even if they cannot be used.
 func waits(b: Button, usable := true) -> Button:
 	_waits.append([b, usable])
-	_let(b, usable and not battle.acting)
+	_let(b, usable and not _blocked())
 	return b
 
 func busy(on: bool) -> void: for w in _waits: _let(w[0], w[1] and not on)

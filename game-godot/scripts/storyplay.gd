@@ -105,6 +105,16 @@ func next(s: Dictionary) -> void:
 		resumes = false
 		_compare(s)
 	if moves: _arrived(s)
+	if s.get("pending_decision") is Dictionary:
+		var d: Dictionary = s.pending_decision
+		await p.shot("question_explore", .1)
+		p._expect(d.label)
+		for i in d.options.size():
+			if d.options[i].id != "skip" and await p.press("Option_%d" % i): return
+		for i in d.options.size():
+			if await p.press("Option_%d" % i): return
+		p._fault("cannot answer " + d.label)
+		return
 	if await _risen(s): return
 	if w.quests and (w.quests[0].failed or w.quests[0].complete and (at >= goals.size() or what == "drowned_mill")):
 		await _end(s)

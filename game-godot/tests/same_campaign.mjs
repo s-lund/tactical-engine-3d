@@ -63,7 +63,7 @@ async function play(base, i, { name, level, goals = [], chance: aside = 0.2, fig
   const may_go = (i) => i.type !== "regional_arc" || i.arc !== "hub" || !/^enter_/.test(i.method) || region && i.method === `enter_${region}` && (i.params?.slice ?? null) === part;      // into its own region, and not into the other part of it
   const fought = async () => {
     const shown = new Set();
-    let asked = false;      // the server offers to withdraw from the fight against the coven and refuses it
+    let asked = false;      // withdraw at most once per fight
     while (v.combat && left()) {
       const g = v.combat, pb = g.playback ?? (g.move_playback && { ...g.move_playback, kind: "move" });
       if (pb) { if (!await fight({ type: `settle_${pb.kind}` }, pb, g.playback_epoch)) return false; continue; }
