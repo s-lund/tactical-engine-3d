@@ -1,4 +1,4 @@
-"""Regression tests for the regional combat and state faults fixed on 28 December 2026.
+"""Regression tests for the regional combat and state faults fixed on 28 and 29 December 2026.
 
 Root causes: learnings/2026-12-28-regional-server-fixes.md. The sweep over every regional
 battle is in `test_regional_encounter_sweep.py`; this file holds the single mechanisms.
@@ -11,21 +11,26 @@ from __future__ import annotations
 
 from pathlib import Path
 import random
+import warnings
 
 import pytest
 
-from campaign_arcs import retreat_active_arc_combat
+from adventure.castle_intrigue_operations import LOCATIONS_NAME
+from campaign_arcs import concede_active_arc_combat, retreat_active_arc_combat
+from campaign_combat import execute_regional_combat_action, restore_regional_live_checkpoint
 from campaign_player import project
 from combat_preview import weapon_target_preview
 from game_monsters import block_for
 from models import AreaEffect, AttackAction, CastAction, EndTurnAction, Unit, Vec2, Vec3
-from regional_fix_helpers import assert_saves_and_loads, enter, launch, let_foes_act, win
+from regional_fix_helpers import assert_saves_and_loads, enter, launch, let_foes_act, stand_next_to, win
 from srd.abilities import ABILITIES
 from srd.dice import Dice, ScriptedRng
 from srd.regional_preps import BOG_WADERS, WEAPON_DAMAGE_EDGES
+from srd.wild_shape import FORMS
 from test_c1_sorcerer_paladin_ranger import arena, decide, settle
+from test_campaign_regional_live_checkpoint import _next_legal_combat_request
 from test_raven_integrated_api_and_combat import _confirm_and_clear_pending
-from test_regional_downed_recovery import _send_arc
+from test_regional_downed_recovery import _down_unit, _send_arc
 
 
 def _foes(game, kind: str = "") -> list[Unit]:
@@ -169,6 +174,243 @@ def test_vampire_and_clay_golem_lower_the_hit_point_maximum(tmp_path: Path, enco
     assert any(e.text.startswith(drain) for e in game.combat_log)
     heroes = [u for u in game.units.values() if u.controller == "player"]
     assert any(0 < u.hp_max_reduction == 2000 - u.hp_max for u in heroes)
+
+
+def _play_until(session, wanted) -> Unit:
+    """The heroes end their turns until a foe's own attack has done `wanted` to one of them."""
+    for _ in range(150):
+        assert session._arc_combat is not None, "The battle ended first."
+        for unit in session._arc_combat.game.units.values():
+            if unit.controller == "player" and wanted(unit):
+                return unit
+        execute_regional_combat_action(session, _next_legal_combat_request(session))
+    raise AssertionError("No foe did it.")
+
+
+def _leave(session, how: str) -> None:
+    game = session._arc_combat.game
+    if how == "win":
+        for foe in _foes(game):
+            foe.hp, foe.dead = 0, True
+        _confirm_and_clear_pending(game)  # The blow that did it may still be on its way.
+        win(session, game)
+    elif how == "withdraw":
+        retreat_active_arc_combat(session, expected_revision=session.state.revision)
+    else:
+        for unit in game.units.values():
+            if unit.controller == "player" and unit.hp > 0:
+                _down_unit(unit)
+        concede_active_arc_combat(session, confirmed=True, expected_revision=session.state.revision)
+
+
+@pytest.mark.parametrize("how", ["win", "withdraw", "concede"])
+def test_drained_strength_survives_the_autosave_and_comes_back(tmp_path: Path, how: str) -> None:
+    """Monsters -> Shadow, Draining Swipe (p. 320), rules/SRD_CC_v5.2.pdf."""
+    session = enter(tmp_path, "castle_intrigue", seed=911)
+    store, campaign = session._store, session.instance_id
+    store.set_live_combat_autosave(campaign, enabled=True)
+    before = {uid: u.strength for uid, u in session.state.party.units.items()}
+    launch(session, "castle_intrigue", "encounter.bmci.deep_vault_scriptorium").deployment_pending = True
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")  # Pydantic only warns about a value of the wrong type.
+        hero = _play_until(session, lambda u: "ci_str_drain" in u.spell_modifiers)
+        drained = before[hero.id] - hero.strength
+        assert drained > 0 and hero.spell_modifiers["ci_str_drain"] == {"amount": drained}
+        for unit in session._arc_combat.game.units.values():
+            dumped = unit.model_dump()
+            assert Unit.model_validate(dumped).model_dump() == dumped
+            assert Unit.model_validate_json(unit.model_dump_json()).spell_modifiers == unit.spell_modifiers
+
+        saved = store.get_live_checkpoint(campaign).index
+        restored = restore_regional_live_checkpoint(
+            store, campaign, revision=saved.revision, checkpoint_id=saved.checkpoint_id
+        )
+        again = restored._arc_combat.game.units[hero.id]
+        assert (again.strength, again.spell_modifiers) == (hero.strength, hero.spell_modifiers)
+
+        _leave(restored, how)
+        for uid, unit in restored.state.party.units.items():
+            assert unit.strength == before[uid]
+            assert "ci_str_drain" not in unit.spell_modifiers
+        assert_saves_and_loads(restored)
+
+
+def test_autosave_with_an_open_uncanny_dodge_loads(tmp_path: Path) -> None:
+    """Rogue -> Level 5: Uncanny Dodge (p. 63), rules/SRD_CC_v5.2.pdf."""
+    session = enter(tmp_path, "castle_intrigue", seed=910)
+    store, campaign = session._store, session.instance_id
+    store.set_live_combat_autosave(campaign, enabled=True)
+    launch(session, "castle_intrigue", "encounter.bmci.deep_vault_scriptorium").deployment_pending = True
+
+    def asked(unit: Unit) -> bool:
+        prompt = session._arc_combat.game.pending_decision
+        return prompt is not None and (prompt.icon, prompt.unit_id) == ("uncanny_dodge", unit.id)
+
+    _play_until(session, asked)
+    saved = store.get_live_checkpoint(campaign).index
+    restored = restore_regional_live_checkpoint(
+        store, campaign, revision=saved.revision, checkpoint_id=saved.checkpoint_id
+    )
+    prompt = restored._arc_combat.game.pending_decision
+    assert prompt == session._arc_combat.game.pending_decision
+    execute_regional_combat_action(restored, _next_legal_combat_request(restored))
+    assert restored._arc_combat.game.pending_decision != prompt  # The answer counts, the fight goes on.
+
+
+@pytest.mark.parametrize("starts_as_beast", [False, True])
+def test_drained_druid_gets_back_the_right_strength(tmp_path: Path, starts_as_beast: bool) -> None:
+    """Druid -> Wild Shape (p. 42): the Beast has a Strength of its own, rules/SRD_CC_v5.2.pdf."""
+    from srd.abilities import get_ability
+
+    bear = next(f for f in FORMS if f.id == "black_bear")
+    session = enter(tmp_path, "castle_intrigue", seed=913)
+    own = session.state.party.units["hero-cleric"].strength
+    assert own != bear.scores[0]
+    if starts_as_beast:
+        hero = session._work.state.party.units["hero-cleric"]
+        hero.wild_shape_backup = {"kind": hero.kind, "strength": own}
+        hero.kind, hero.strength = bear.kind, bear.scores[0]
+        hero.conditions.append("wild_shape")
+    game = launch(session, "castle_intrigue", "encounter.bmci.deep_vault_scriptorium")
+    hero = game.units["hero-cleric"]
+    if starts_as_beast:
+        game._leave_wild_shape(hero)
+    shadow = next(u for u in _foes(game) if u.stat_block == "ci_shadow")
+    game._use_block_attack(shadow, "draining_swipe")
+    game._block_on_hit(shadow, hero, Dice(rng=random.Random(1)))
+    assert hero.strength < own
+    if not starts_as_beast:
+        # The party has no druid, so the cleric is one for as long as it takes to change shape.
+        kit, uses = hero.class_kit, dict(hero.feature_uses)
+        hero.class_kit, hero.feature_uses = "druid", {**uses, "wild_shape": 1}
+        game._assume_wild_shape(hero, get_ability("wild_shape"), bear)
+        hero.class_kit, hero.feature_uses = kit, uses
+        assert hero.strength == bear.scores[0]
+
+    retreat_active_arc_combat(session, expected_revision=session.state.revision)
+    after = session.state.party.units["hero-cleric"]
+    if starts_as_beast:
+        assert after.strength == own and not after.wild_shape_backup
+    else:
+        assert after.strength == bear.scores[0] and after.wild_shape_backup["strength"] == own
+
+
+@pytest.mark.parametrize("how", ["win", "withdraw", "concede"])
+def test_assassin_poison_ends_with_the_fight(tmp_path: Path, how: str) -> None:
+    """Monsters -> Assassin, Shortsword (p. 257), rules/SRD_CC_v5.2.pdf."""
+    session = enter(tmp_path, "castle_intrigue", seed=910)
+    launch(session, "castle_intrigue", "encounter.bmci.honorable_men_cellar", part="slice1").deployment_pending = True
+    hero = _play_until(session, lambda u: "poisoned" in u.conditions)
+    assert [e["spell"] for e in hero.status_sources] == ["assassin_poison"]
+
+    _leave(session, how)
+    for unit in session.state.party.units.values():
+        assert "poisoned" not in unit.conditions + unit.managed_conditions + list(unit.timed_conditions)
+        assert all(e["spell"] != "assassin_poison" for e in unit.status_sources)
+    assert_saves_and_loads(session)
+
+
+# Every creature of the region that lowers the Hit Point maximum, with the name in its log line.
+_MAX_HP_DRAINS = [
+    ("deep_vault_constructs", "specter", "Life Drain"),
+    ("deep_vault_crucible", "wraith", "Life Drain"),
+    ("deep_vault_crucible", "ci_clay_golem", "Clay Golem Acid Slam"),
+    ("deep_vault_crucible", "ci_vampire_spawn", "Vampire Bite"),
+]
+
+
+def _drain_once(game, foe: Unit, hero: Unit) -> None:
+    hero.hp = hero.hp_max = 200
+    if foe.stat_block == "ci_vampire_spawn":
+        hero.constitution = -100  # The save against the bite must fail.
+        hero.conditions.append("grappled")
+        stand_next_to(game, hero, foe)
+        game._block_turn_plan(foe, [hero], hero)
+        return
+    game._use_block_attack(foe, "slam" if foe.stat_block == "ci_clay_golem" else "life_drain")
+    game._block_on_hit(foe, hero, _Dice(10))
+    game._block_drain(foe, hero, 7)
+
+
+@pytest.mark.parametrize(("site", "block", "drain"), _MAX_HP_DRAINS)
+@pytest.mark.parametrize(
+    ("charm", "aura", "ward"),
+    [
+        (False, False, ""),
+        (True, False, "Vault-Anchor Charm"),
+        (False, True, "Aura of Life"),
+        (True, True, "Aura of Life"),
+    ],
+)
+def test_wards_stop_every_drain_and_say_so_once(
+    tmp_path: Path, site: str, block: str, drain: str, charm: bool, aura: bool, ward: str
+) -> None:
+    """Monsters -> Specter (p. 324), Wraith (p. 340), Clay Golem (p. 271), Vampire Spawn (p. 332);
+    Spell Descriptions -> Aura of Life (p. 111), rules/SRD_CC_v5.2.pdf."""
+    session = enter(tmp_path, "castle_intrigue", seed=913)
+    game = launch(session, "castle_intrigue", f"encounter.bmci.{site}", vault_anchor_armed=charm)
+    foe = next(u for u in _foes(game) if u.stat_block == block)
+    hero = game.units["hero-fighter"]
+    if aura:
+        everywhere = [Vec2(x=x, y=y) for x in range(game.grid.width) for y in range(game.grid.height)]
+        hero.area_effects = [AreaEffect(id="aura", ability_id="aura_of_life", source_id=hero.id,
+                                        origin=everywhere[0], tiles=everywhere, slot_level=4)]
+    start = len(game.combat_log)
+    _drain_once(game, foe, hero)
+    said = [e.text for e in game.combat_log[start:]]
+    lowered = [t for t in said if t.startswith(f"{drain}: ")]
+    shielded = [t for t in said if "shields" in t]
+    if ward:
+        assert (hero.hp_max, hero.hp_max_reduction) == (200, 0)
+        assert shielded == [f"{ward} shields {hero.name}'s Hit Point maximum from reduction."]
+        assert not lowered
+    else:
+        assert hero.hp_max_reduction == 200 - hero.hp_max > 0
+        assert len(lowered) == 1 and not shielded
+
+
+@pytest.mark.parametrize("site", ["deep_vault_constructs", "deep_vault_scriptorium", "deep_vault_crucible"])
+def test_vault_anchor_charm_holds_while_the_foes_act(tmp_path: Path, site: str) -> None:
+    session = enter(tmp_path, "castle_intrigue", seed=913)
+    game = launch(session, "castle_intrigue", f"encounter.bmci.{site}", vault_anchor_armed=True)
+    let_foes_act(game, rounds=4)
+    heroes = [u for u in game.units.values() if u.controller == "player"]
+    assert all((u.hp_max, u.hp_max_reduction) == (2000, 0) for u in heroes)
+    assert any(e.attack_name == "Vault-Anchor Charm" for e in game.combat_log)
+
+
+@pytest.mark.parametrize("lit", [False, True])
+@pytest.mark.parametrize("site", ["deep_vault_scriptorium", "deep_vault_crucible"])
+def test_solar_prism_lantern_shows_in_the_banner(tmp_path: Path, site: str, lit: bool) -> None:
+    session = enter(tmp_path, "castle_intrigue", seed=913)
+    game = launch(session, "castle_intrigue", f"encounter.bmci.{site}", sun_lens_armed=lit)
+    assert project(session).regional_arcs.active_combat.sunlight_active is lit
+    # The light comes from the heroes. Nobody opened a sun-shutter, and no foe is marked for good.
+    assert all("in_sunlight" not in u.conditions for u in game.units.values())
+    assert not any(e.actor == "Sun-Shutter" for e in game.combat_log)
+    assert any(e.actor == "Temple of Thoth Solar-Prism Lantern" for e in game.combat_log) is lit
+
+
+@pytest.mark.parametrize("how", ["withdraw", "concede"])
+@pytest.mark.parametrize(
+    ("encounter_id", "part"),
+    [
+        ("encounter.bmci.thornbrush_boars", "slice1"),
+        ("encounter.bmci.honorable_men_cellar", "slice1"),
+        ("encounter.bmci.deep_vault_constructs", "slice2"),
+    ],
+)
+def test_the_party_is_where_the_message_leaves_it(tmp_path: Path, encounter_id: str, part: str, how: str) -> None:
+    session = enter(tmp_path, "castle_intrigue", seed=913)
+    launch(session, "castle_intrigue", encounter_id, part=part)
+    site = project(session).regional_arcs.castle_intrigue.location_id
+    _leave(session, how)
+    region = project(session).regional_arcs.castle_intrigue
+    assert (region.location_id, region.slice) == (site, part)
+    said = " ".join(region.messages)
+    assert said.startswith("Conceded" if how == "concede" else "Withdrew")
+    assert "Castle Blackmarsh" not in said
+    assert not [name for loc, name in LOCATIONS_NAME.items() if loc != site and name in said]
 
 
 @pytest.mark.parametrize(

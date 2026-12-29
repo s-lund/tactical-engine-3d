@@ -510,7 +510,7 @@ export function ArcCombatOverlayBanner({
         </span>
         {banner.sunlight_active && (
           <span className="rounded border border-amber-400/70 bg-amber-950/80 px-1.5 py-0.5 text-[10px] text-amber-200">
-            Sun-Shutter Sunlight
+            {banner.arc === "castle_intrigue" ? "Solar-Prism Sunlight" : "Sun-Shutter Sunlight"}
           </span>
         )}
         {banner.coven_ward_active && (

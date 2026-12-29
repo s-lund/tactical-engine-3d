@@ -1723,13 +1723,16 @@ def _build_arc_combat_context(st, rng: random.Random, setup: ArcCombatSetup) -> 
     from srd.regional_preps import shift_gear_bonus
 
     specs = [(c.actor_id, c.name, c.creature_ref) for c in setup.combatant_specs]
+    # The Solar-Prism Lantern shines from the heroes who carry it and has its own log line.
+    # Only opened sun-shutters light the room itself, and with it every foe.
+    lantern = setup.castle_intrigue_prep is not None and setup.castle_intrigue_prep.sun_lens_active
     arena = _build_arc_arena(
         st,
         rng,
         encounter_id=setup.encounter_id,
         title=setup.title,
         combatant_specs=specs,
-        sunlight_active=setup.sunlight_active,
+        sunlight_active=setup.sunlight_active and not lantern,
         coven_ward_active=setup.coven_ward_active,
         enemy_surprised=setup.enemy_surprised,
         party_surprised=setup.party_surprised,
@@ -2380,6 +2383,24 @@ def _clear_combat_only_effects(unit: Unit, party_ids: set[str]) -> None:
     unit.guiding_bolt_advantage_sides = 0
 
 
+def _restore_drained_strength(unit: Unit, before: Unit) -> None:
+    """Undo a Shadow's Draining Swipe: the hero has the Strength from before the fight again.
+
+    In Wild Shape the hero's own Strength sits in the backup and the Beast has its own, so a
+    druid who changed shape during the fight needs both put right (Druid -> Wild Shape, p. 42,
+    rules/SRD_CC_v5.2.pdf).
+    """
+    from srd.wild_shape import active_form
+
+    own = before.wild_shape_backup.get("strength", before.strength)
+    form = active_form(unit)
+    if form is None:
+        unit.strength = own
+        return
+    unit.strength = form.scores[0]
+    unit.wild_shape_backup = {**unit.wild_shape_backup, "strength": own}
+
+
 def _return_dive_gear(rec, unit: Unit) -> None:
     """Take off what the Smoking Bay dive lent: breath, tidal cloak and Reef Trident.
 
@@ -2453,7 +2474,7 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
             unit.spell_modifiers.pop("ci_adhesive_grapple", None)
             unit.spell_modifiers.pop("ci_vampire_grapple", None)
             if unit.spell_modifiers.pop("ci_str_drain", None):
-                unit.strength = state.party.units[uid].strength
+                _restore_drained_strength(unit, state.party.units[uid])
             if unit.spell_modifiers.pop("dragon_mountain_temp_fire_res", None):
                 unit.damage_resistances = [r for r in unit.damage_resistances if r != "fire"]
             if unit.spell_modifiers.pop("western_wilds_temp_acid_res", None):

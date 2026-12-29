@@ -1,15 +1,18 @@
-# Regional server fixes: root causes (28 December 2026)
+# Regional server fixes: root causes (28 and 29 December 2026)
 
 Base commit: `a987ea6`. The faults were found by playing the Blackmarsh regions in Godot and are listed in
 [2026-12-26-godot-regions.md](2026-12-26-godot-regions.md). Rules: `rules/SRD_CC_v5.2.pdf` only.
 
-## Combat rules version 2
+## Combat rules version 2 (now 3)
 
 These fixes change what a replayed fight does, so `COMBAT_RULES_VERSION` went from 1 to 2
 (`engine-backend/combat_rules_version.py`), as [B6](2026-12-26-b6-save-update-survival.md) asks. **A save made in the
 middle of a fight under version 1 can no longer go on from that round.** Both clients offer "Load before this fight"
 for it. Saves outside fights are not affected. `tests/fixtures/combat_rules_v2/` is the new replay bundle; `v1` stays
 to prove the clean refusal.
+
+Version 3 followed on 29 December for the last Castle Intrigue faults ([below](#the-last-three-in-castle-intrigue-29-december-2026)).
+It costs the same once more, for saves of every region made under version 2. The bundle is `combat_rules_v3/`.
 
 The replay check in `scripts/verify.py` found this, not the unit tests. Anything that touches a monster's sheet, its
 AI or a spell needs that check.
@@ -107,6 +110,34 @@ own. It is repaired in the same way and is part of the shared tests (`SPEC_ARCS`
   The black dragon of 0214 flies too, so it was never only Dragon Mountain. Shadows used to rise with whoever levitated
   or hovered; now they stay on the ground.
 
+## The last three in Castle Intrigue (29 December 2026)
+
+Base commit: `030cdbc`.
+
+- **The charm and Life Drain.** Slam and bite each asked for the charm themselves, Life Drain did not ask at all.
+  `_native_reduce_hp_max` now asks for both wards (`_hp_max_ward`) and writes the one log line, "Vault-Anchor Charm shields
+  Tamsin's Hit Point maximum from reduction."; slam and bite have no check of their own any more. Before, a bite against a
+  ward said nothing at all, and the slam had a line of its own. Without the charm nothing changes: Specter (p. 324), Wraith
+  (p. 340) and Aura of Life (p. 111), `rules/SRD_CC_v5.2.pdf`. Who has both is told of the aura.
+- **The lantern's banner.** The setup now says `sunlight_active`. The arena is not told, because there the flag means open
+  sun-shutters: it marks every foe as standing in sunlight and logs shutters that this vault does not have. The chip in both
+  clients reads "Solar-Prism Sunlight" here and "Sun-Shutter Sunlight" elsewhere.
+- **Where the party is after a defeat.** The message changed, not the place. No region moves the party, and from
+  Thornbrush Island a move would skip hours at sea without any clock running. The message after a withdrawal, "to regroup in
+  Castle Blackmarsh", had the same fault. The Northeast Wilds still name a place after a defeat (the Crimson Hills spur).
+- **Druids and the Shadow.** Found while testing the Strength drain: whoever changed shape during the fight got the Strength
+  of the wrong body back. `_restore_drained_strength` treats the hero and the Beast apart (Druid → Wild Shape, p. 42).
+- **A save that could never be loaded.** While Uncanny Dodge asks, the prompt holds the `Dice`, and
+  `canonical_json_value` wrote its default `repr` into the digest, with the memory address. Every load was refused with
+  `live_checkpoint_replay_digest_mismatch`, in every region. Such objects now count by the name of their class.
+- **Why version 3.** Three fights were saved with the old code and loaded with the new one. The one with neither charm nor
+  lantern went on; the other two were refused. An unclear refusal in the middle of a load is worse than a clear one before it.
+- **The two repairs of 28 December hold.** Strength drain and the assassin's poison: win, withdrawal and defeat, each after a real
+  hit by a foe. Those tests pass on the old code too, so they only guard.
+- **Left as it is.** The golem's slam lowers the maximum by a 1d12 of its own instead of the Acid damage taken (p. 271).
+  Draining Swipe stops at Strength 1, where the target should die at 0 (p. 320). The assassin's poison ends with the target's
+  turn, not at the start of the assassin's next one (p. 257).
+
 ## Checked
 
 - `scripts/verify.py`, with `master` at `5ff1c84` merged: passed. 7,909 server tests, 3 skipped; 17 of 17 freezes; both replay bundles; 8 of 8 golden traces.
@@ -123,10 +154,21 @@ own. It is repaired in the same way and is part of the shared tests (`SPEC_ARCS`
   chimera of 1309 and the black dragon of 0214 in the air, a Guiding Bolt at the chimera, and the four conditions with
   their tooltips, each from a real fight. The levitating figure in the picture got its height from a changed answer.
   `same_campaign.mjs`: 50 games, 3,010 states, all the same.
+- 29 December, the last three in Castle Intrigue: `scripts/verify.py` passed (7,953 server tests, 3 skipped; 17 of 17
+  freezes; `v1` and `v2` refused cleanly, `v3` replayed). Of the 75 tests in `test_regional_server_fixes.py`, 22 fail on
+  `030cdbc`. Over HTTP, each fight on a server and in a data folder of its own: golem, vampire, Specter and Wraith each
+  lowered the maximum without the charm and were stopped with it. A drained wizard came back from the autosave after a
+  restart of the server, still 7 below his Strength, and had all of it again after a withdrawal and after a defeat. The
+  assassin's poison was gone after both. `WAYS=50,51,52,53 same_campaign.mjs`: 594 states, all the same, 25 of them with
+  the lantern lit. Browser: `scripts/qa_castle_intrigue_live.py --skip-demos`, 20 pictures, and one of Godot.
+- `same_campaign.mjs` in a fresh worktree needs `game-godot/tools/import_art.py` and `--headless --import` first. Without
+  the art it reports every picture as a difference.
 
 ## Lessons
 
 - A test that ends a fight by setting the foes to 0 HP does not see what a real fight does or leaves behind. The Hold Person
   fault came up only because the fight was played out over HTTP.
+- A script that writes or loads campaign saves outside the server has to `import main` first. That import draws one id, so
+  without it the ids of a replay are off by one and a good save is refused.
 - A new test proves something only after it has failed on the old code. For every fault above at least one did, in a
   scratch checkout of `a987ea6`.

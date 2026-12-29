@@ -198,7 +198,7 @@ static func fight(p: Part, now: Dictionary, s: Dictionary) -> void:
 	t.add_theme_font_override("font", Ui.display())
 	v.add_child(t)
 	var all: Array = []
-	if now.get("sunlight_active"): all.append(["Sun-Shutter Sunlight", AMBER])
+	if now.get("sunlight_active"): all.append(["Solar-Prism Sunlight" if now.arc == "castle_intrigue" else "Sun-Shutter Sunlight", AMBER])
 	if now.get("coven_ward_active"): all.append(["Coven Marsh-Ward", GREEN])
 	if all:
 		var line := Ui.row(6, true)

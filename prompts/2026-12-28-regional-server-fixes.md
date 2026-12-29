@@ -32,4 +32,11 @@ Fix the open faults of the Blackmarsh regions that were found by playing them in
 17. Frightful Presence, Horrific Visage, the Stone Golem's Slow and the sprite's charm have an icon, an explanation and their real duration.
 18. Flying creatures rise from the ground in the browser as they do in Godot, with their shadow left on their tile.
 
+**Last in Castle Intrigue (29 December, from `030cdbc`)**
+
+19. The Vault-Anchor Charm stops all four drains of maximum Hit Points, checked in one place (`_native_reduce_hp_max`), with one log line each. Aura of Life stays as it is.
+20. The Solar-Prism Lantern sets `sunlight_active`, and both clients name it in the banner.
+21. The message after conceding fits the place where the party is.
+22. Tests for what `d756d6b` repaired: a drained hero is saved and loaded in the middle of a fight, and Strength and the assassin's poison are put right after a win, a withdrawal and a defeat.
+
 **Verify:** targeted suites, full `scripts/verify.py`, fights over HTTP on a server of its own (never port 8000, never `engine-backend/data`), and `node game-godot/tests/same_campaign.mjs` with 0 differences. Write the causes to `learnings/2026-12-28-regional-server-fixes.md`.

@@ -25,3 +25,14 @@ Author & Reviewer: Primary agent (dedicated scene-writing pass followed by separ
 
 - Read every establishment description, Grey Sea island narration, Deeper Undercastle chamber description, character dialogue speech, and civic settlement ending aloud to confirm crisp cadence, distinct speaker voices, zero raw hex numbers, zero planning/meta terms, zero Wizards trademarks, and strict fidelity to Robert S. Conley's *Blackmarsh* (CC BY 4.0) and `rules/SRD_CC_v5.2.pdf`.
 - Computed and locked SHA-256 digests via `scripts/text_assets.py --inspect` after completing review and verified `scripts/text_assets.py` passes cleanly.
+
+## 3. Messages and Labels Changed on 29 December 2026
+
+Written and then checked in a second pass by the same agent; no other reviewer. These are messages of the server and labels of the clients, so no catalog or digest changes.
+
+| Where | Before | Now | Why |
+|---|---|---|---|
+| After conceding | "Conceded {fight}. The party regroups at Merry Legs Banquet Hall." | "Conceded {fight}. The party recovers safely to plan another approach." | The party stays where it fought. The sentence is the one Dragon Mountain uses. |
+| After withdrawing | "Withdrew from {fight} to regroup in Castle Blackmarsh." | "Withdrew from {fight} to regroup." | The same, and three of the sites are islands or vaults. |
+| Fight banner, both clients | no label | "Solar-Prism Sunlight" | Names the lantern the player lit. "Sun-Shutter Sunlight" stays for the undercastle's shutters. |
+| Fight log | "{hero}'s ward shields their Hit Point maximum from {foe}'s caustic Slam!", or nothing after a bite | "Vault-Anchor Charm shields {hero}'s Hit Point maximum from reduction." | One sentence for all four drains, built like the one of Aura of Life. |
