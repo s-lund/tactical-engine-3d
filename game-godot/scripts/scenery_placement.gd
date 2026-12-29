@@ -1,6 +1,7 @@
 extends Node3D
 ## Visuals for server-projected anchors. No collision shapes, picking or tactical units.
 ## Local +Z faces the referenced cell from the edge opposite the given direction.
+const HOLLOWBECK := preload("res://scripts/hollowbeck_scenery.gd")
 const FAMILIES := {
 	grain_sacks = ["loft_sacks", "harvest_sacks", "sack_cart"],
 	headstone = ["sun_headstone", "split_headstone", "shrine_headstone", "spire_headstone", "wheel_headstone"],
@@ -45,6 +46,13 @@ func refresh(battle: Battle, state: Dictionary) -> void:
 	by_unit.clear()
 	if not Kinds.scenery_drawn:
 		for hint: Dictionary in state.get("scenery_placements", []):
+			if not FAMILIES.has(hint.family):
+				var group := HOLLOWBECK.fit(battle.land, hint)
+				rows.append(group)
+				for part: Dictionary in group.parts:
+					keep[part.id] = true
+					_place(part.id, part.key, part.origin, group.yaw, true)
+				continue
 			var row := _fit(battle, hint)
 			rows.append(row)
 			if not row.has("model"): continue
@@ -53,22 +61,28 @@ func refresh(battle: Battle, state: Dictionary) -> void:
 				continue
 			var id: String = hint.feature_id
 			keep[id] = true
-			var a: Actor = edges.get(id)
-			if a == null or a.kind != row.model:
-				if a: a.queue_free()
-				a = Kinds.make(row.model)
-				edges[id] = a
-				add_child(a)
-				var shadow := Stage.contact(.74)
-				shadow.scale.z = .65
-				a.add_child(shadow)
-			a.position = row.origin
-			a.heading = row.yaw
-			a.update(0)
+			_place(id, row.model, row.origin, row.yaw, false)
 	for id: String in edges.keys():
 		if not keep.has(id):
 			edges[id].queue_free()
 			edges.erase(id)
+
+func _place(id: String, key: String, at: Vector3, yaw: float, assembly: bool) -> void:
+	var a: Actor = edges.get(id)
+	if a == null or a.kind != key:
+		if a: a.queue_free()
+		a = Kinds.make(key)
+		edges[id] = a
+		add_child(a)
+		if assembly:
+			HOLLOWBECK.add_support(a)
+		else:
+			var shadow := Stage.contact(.74)
+			shadow.scale.z = .65
+			a.add_child(shadow)
+	a.position = at
+	a.heading = yaw
+	a.update(0)
 
 func _fit(battle: Battle, h: Dictionary) -> Dictionary:
 	var land := battle.land

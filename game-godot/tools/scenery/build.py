@@ -27,6 +27,7 @@ import sanctuary
 import caravan
 import waterline
 import copse
+import workings
 
 LIB = SHOP / "library/scenery"
 OUT = SHOP / "battle-map/assets/scenery"
@@ -117,6 +118,12 @@ EDGE_CRATES = {
     "adit_chest": ("crate", partial(stores.crate, narrow=True), 0),
     "adit_ore_box": ("crate", partial(stores.crate, narrow=True), 1),
 }
+HOLLOWBECK = {fn.__name__: (family, fn, None) for family, fn in [
+    ("workbench", workings.pit_bench), ("spoil", workings.shale_crib), ("ramp", workings.haul_ramp),
+    ("wall", workings.chain_wall), ("barrel", workings.powder_kegs), ("bedding", workings.straw_pallet),
+    ("arch", workings.vault_bay), ("shelf", workings.shrouded_shelves), ("shelf", workings.reliquary_box),
+]}
+ALL = RECIPES | EDGE_CRATES | HOLLOWBECK
 LARGE = {"pollard_oak", "split_boulder", "ash_pillar", "ice_floe", "ice_spires", "pressure_ridge",
          "ice_bridge", "copper_oak", "balanced_boulder", "sack_cart", "fractured_pillar",
          "iron_door", "shelf", "ruined_wall", "spoil", "calving_shelf", "hollow_oak",
@@ -142,7 +149,7 @@ def fit_card(points):
 
 
 def build(key):
-    source, make, i = (EDGE_CRATES if key in EDGE_CRATES else RECIPES)[key]
+    source, make, i = ALL[key]
     p = Piece(key)
     make(p) if i is None else make(p, i)
     model = p.finish()
@@ -197,6 +204,8 @@ if __name__ == "__main__":
     sets = parser.add_mutually_exclusive_group()
     sets.add_argument("--second", action="store_const", const=SECOND, dest="collection", help="Build just the second set")
     sets.add_argument("--third", action="store_const", const=THIRD, dest="collection", help="Build just the third set")
+    sets.add_argument("--hollowbeck", action="store_const", const=HOLLOWBECK, dest="collection",
+                      help="Build the nine dig, pen and crypt models")
     sets.add_argument("--placement", action="store_true", help="Measure installed scenery and build missing battle models")
     args = parser.parse_args()
     if args.placement:
@@ -204,15 +213,18 @@ if __name__ == "__main__":
         for key, (family, _, _) in RECIPES.items():
             path = GAME / "models" / key / (key + ".json")
             if not path.exists() or not path.with_suffix(".glb").exists():
-                if family in {"headstone", "crate", "grain_sacks"}:
+                if family in {"headstone", "crate", "grain_sacks"} or key in {
+                    "iron_door", "empty_crypt_shelves", "quartz_spoil", "mine_spoil", "rail_spoil",
+                    "split_boulder", "basalt_boulder",
+                }:
                     missing.append(key)
                 continue
             vertices, _ = Glb(path.with_suffix(".glb")).solid()
             write(path, json.loads(path.read_text(encoding="utf8")) | {"fit": fit_card(vertices)})
-        args.names = missing + list(EDGE_CRATES)
-    names = args.names or list(args.collection or (RECIPES | EDGE_CRATES))
+        args.names = missing + list(EDGE_CRATES) + list(HOLLOWBECK)
+    names = args.names or list(args.collection or ALL)
     for name in names:
-        if name not in RECIPES and name not in EDGE_CRATES:
+        if name not in ALL:
             parser.error("Unknown scenery model " + name)
     OUT.mkdir(parents=True, exist_ok=True)
     index = OUT / "scenery.json"

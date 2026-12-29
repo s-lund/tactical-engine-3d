@@ -1,10 +1,10 @@
 # Placing scenery on tactical maps
 
-**First three encounters implemented.** [Open the viewer](../game-godot/placements.cmd) to compare the original and placed art in Godot. It loads the opening positions from the actual adventure projection. The nine [orbitable art review scenes](../game-godot/scripts/scenery.gd) remain available for the three model collections. [Rebuild and checks](../prompts/2026-12-29-scenery-placement.md).
+**Six live encounters.** [Open the viewer](../game-godot/placements.cmd) to inspect the same scenery Godot draws in battle. It opens at the dig floor. The viewer uses disposable encounter openings and leaves saved games untouched. See the [build and inspection steps](../prompts/2026-12-29-hollowbeck-scenery.md) or browse the nine [art review scenes](../game-godot/scripts/scenery.gd).
 
-Select a map with **1–3**, then click a prop or its coordinate in the sidebar. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares the art at the same camera angle. **Guides** shows the cover cell in gold and the model base and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
+Select a map with **1–6**, then click a prop or its coordinate in the sidebar. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares the art at the same camera angle. **Guides** shows the cover cell in gold and the model base and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
 
-The pilot supports one-cell scenery units and props that straddle a dry, level edge between two visible cells. It keeps at least 0.33 m clear at each centre along the facing axis. The other sites, multi-cell pieces, attachments and waterline placement below are follow-up work.
+The first three layouts use one-cell scenery units and props that straddle a dry, level edge. The next three add assemblies along the arena rim and a modular ramp on raised terrain. The server sends an assembly only when the party can see its footprint. Standing positions remain clear.
 
 ### Comparing clusters
 
@@ -20,18 +20,18 @@ These are opening positions only. The new cover locations matter once characters
 
 **Place each object for a reason.** A server unit supplies an occupied footprint. A terrain feature can supply a visual cue on a tile that a character may still enter. The map author can also dress the surroundings. Give each of these a distinct placement policy. Choose the model only after the space and purpose are known.
 
-## First playable review
+## Live placements
 
-Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. The first three encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). The remaining rows describe possible extensions.
+Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. All six encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). For maps 4–6 the server supplies [room anchors](../engine-backend/adventure/hollowbeck_scenery.py) and Godot [fits the models and supports](../game-godot/scripts/hollowbeck_scenery.gd) to them.
 
 | Encounter | What the backend provides today | Placement |
 | --- | --- | --- |
 | Drowned Mill · bandits | Sack units and cover at (4, 0), (5, 0), (7, 9) and (8, 9). | Each 0.90 m ledge carries a pair of `loft_sacks` and `harvest_sacks` facing the water. Only the mesh shifts inside its square. |
 | Hollowbeck · desecrated row | Five headstone cover cells at x = 1, 3, 5, 7, 9 on y = 2. | Five distinct stones face the southern approach. The row stays straight and the tile centres stay clear. |
 | Hollowbeck · mine entrance | Crate cover at (2, 2), (6, 3) and (7, 3). | The shallow ore box shares the first tile with a zombie. The chest and tools sit together beside the guard at (5, 3). |
-| Hollowbeck · dig floor | Four spoil cells. The one at (2, 7) shares a workbench interaction. | Keep that interaction visible and selectable. Use low rubble where it fits. |
-| Hollowbeck · pen guard | An iron door cover cell at (4, 1). | Require an authored threshold and facing before showing a full door. A cover cell alone says nothing about a working gate. |
-| Hollowbeck · crypt | Zero shelf cells. The [fixture](../engine-backend/adventure/fixtures/hollowbeck.yaml) says `stone_shelves_half_cover` and the loader checks for `shelf`. | Review the intended shelf locations and combat impact separately. Leave the existing cover calculation intact during the art pass. |
+| Hollowbeck · dig floor | Four spoil cells. The one at (2, 7) shares a workbench interaction. | A bench sits on the north edge. Two low banks form a pair and a third turns toward the east. A plank ramp follows all ten raised tiles. |
+| Hollowbeck · pen guard | An iron door cover cell at (4, 1). | The doorway and its two flanking walls share the north perimeter's stone base. A shallow step at (4, 0) faces the guard at (4, 2). The gold guide still marks the original cover square on the approach. |
+| Hollowbeck · crypt | The [fixture](../engine-backend/adventure/fixtures/hollowbeck.yaml) names the shelves but the encounter has no shelf cover cells. | Four vaulted recesses around the perimeter carry eleven shelf levels. Eight are empty. The viewer party brings a torch. In live play visibility depends on the party's own light and senses. |
 
 ## How to place a piece
 

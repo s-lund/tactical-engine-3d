@@ -1940,9 +1940,10 @@ export interface SceneView {
 }
 
 export interface SceneryPlacement {
-  anchor: "edge" | "unit";
+  anchor: "deck" | "edge" | "rim" | "unit";
+  cover_tile?: Vec2 | null;
   facing: "E" | "N" | "S" | "W";
-  family: "crate" | "grain_sacks" | "headstone";
+  family: "barrel" | "bedding" | "chain_wall" | "crate" | "grain_sacks" | "headstone" | "iron_door" | "ramp" | "rock_face" | "shelf" | "spoil" | "workbench";
   feature_id: string;
   support?: "floor";
   tile: Vec2;

@@ -462,6 +462,14 @@ def project_scenery(state: GameState, session: GameSession, adventure_id: str, e
                 ))
         return
 
+    if adventure_id == "adv.hollowbeck" and encounter.id in {
+        "encounter.dig_floor", "encounter.pen_guard", "encounter.ghoul",
+    }:
+        from .hollowbeck_scenery import project_room
+
+        project_room(state, session, encounter, seen)
+        return
+
     # Bind the original fixture feature, not every tile in the combined cover layer.
     source = {
         ("adv.hollowbeck", "encounter.row_skeletons"): "headstones_half_cover",

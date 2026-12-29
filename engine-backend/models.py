@@ -1131,10 +1131,14 @@ class SceneryPlacement(BaseModel):
     """Optional art anchor. Never a source of occupancy, cover or interactions."""
 
     feature_id: str
-    family: Literal["grain_sacks", "headstone", "crate"]
+    family: Literal[
+        "grain_sacks", "headstone", "crate", "workbench", "spoil", "ramp", "rock_face",
+        "iron_door", "chain_wall", "barrel", "bedding", "shelf",
+    ]
     tile: Vec2
     facing: Cardinal
-    anchor: Literal["unit", "edge"]
+    anchor: Literal["unit", "edge", "rim", "deck"]
+    cover_tile: Vec2 | None = None
     support: Literal["floor"] = "floor"
     unit_id: str | None = None
 

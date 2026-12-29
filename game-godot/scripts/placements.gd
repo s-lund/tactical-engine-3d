@@ -1,7 +1,8 @@
 extends "res://scripts/scenery.gd"
 ## Freeze a real battle at its opening state. No network, input to the battle or save data.
 const SOURCE := "res://build/encounters.json"
-const TITLES := ["Drowned Mill", "Desecrated Row", "Mine entrance"]
+const TITLES := ["Drowned Mill", "Desecrated Row", "Mine entrance", "Dig floor", "Pen guard", "Old crypt"]
+const ROOMS := preload("res://scripts/hollowbeck_scenery.gd")
 const CYAN := Color("#73e4d8")
 var battle := Battle.new()
 var openings: Array
@@ -29,7 +30,11 @@ func _ready() -> void:
 	var args := Cli.read()
 	clustered = not args.has("previous")
 	beside = not args.has("behind")
-	_show(int(args.get("map", 1))-1)
+	if openings.size() != TITLES.size():
+		push_error("Refresh the six encounters with placements.cmd.")
+		get_tree().quit(1)
+		return
+	_show(int(args.get("map", 1 if args.has("shots") else 4))-1)
 	if args.has("guides"): _guides()
 	if args.has("original"): _before()
 	if args.has("alone"): _figures()
@@ -88,10 +93,12 @@ func _layout(use_cluster: bool, at_side := beside) -> void:
 
 func _before() -> void:
 	original = not original
-	var s := _opening()
-	battle.show_state(s.merged({scenery_placements = []}, true) if original else s)
-	battle.hud.hide()
-	battle.marks.show_state(battle.state, true)
+	if original:
+		battle.show_state(_opening().merged({scenery_placements = []}, true))
+		battle.hud.hide()
+		battle.marks.show_state(battle.state, true)
+	else:
+		_load_layout()
 	_present()
 	_menu()
 
@@ -124,6 +131,13 @@ func _frame() -> void:
 	var size := Vector2(land.w, land.h) * Kinds.TILE
 	var across := size.x*.95 + size.y*.31 + 1.5
 	var high := (size.y*.95 + size.x*.31)*sin(stage.up) + 2.8
+	if page >= 3:
+		across += 1.65
+		high += 1.1
+		stage.target_to.y = 1.04
+		if battle.state.world.encounter_id == "encounter.ghoul":
+			stage.yaw_to = deg_to_rad(36.)
+			high += 1.60
 	for row in entries:
 		if row.hint.feature_id != focus: continue
 		var point: Vector3 = row.get("target", row.centre)
@@ -132,6 +146,11 @@ func _frame() -> void:
 		stage.up = deg_to_rad(26.)
 		across = 5.7
 		high = 3.9
+		if row.has("span"):
+			across = row.span
+			high = maxf(3.9, row.height+1.65)
+			stage.target_to = point + Vector3.UP*maxf(.44,row.height*.48)
+			stage.yaw_to = row.yaw + deg_to_rad(13.)
 	stage.zoom_to = minf((screen.x+stage.aside*2-42)/across, (screen.y-60)/high)
 	stage.look(0)
 
@@ -157,8 +176,12 @@ func _menu() -> void:
 		child.queue_free()
 	menu.position = Vector2(18, 18)
 	menu.size = Vector2(width, 0)
-	_label("ENCOUNTER   /   %02d   OF   03" % (page+1), 14, GOLD)
-	for i in TITLES.size(): _button(menu, "%d    %s" % [i+1, TITLES[i]], _show.bind(i), page == i)
+	var sets := HBoxContainer.new()
+	menu.add_child(sets)
+	_button(sets, "Maps 1–3", _show.bind(0), page < 3)
+	_button(sets, "Maps 4–6", _show.bind(3), page >= 3)
+	var first := 3 if page >= 3 else 0
+	for i in range(first, first+3): _button(menu, "%d    %s" % [i+1, TITLES[i]], _show.bind(i), page == i)
 	menu.add_spacer(false).custom_minimum_size.y = 5
 	if openings[page].has("previous"):
 		var preview := _layout_key() != "live"
@@ -178,7 +201,7 @@ func _menu() -> void:
 	_button(compare, "Placed art", _compare.bind(false), not original)
 	_button(menu, "Whole map", _inspect.bind(""), focus.is_empty())
 	for row in entries:
-		var name_: String = Kinds.title(row.model) if row.has("model") else "Skipped"
+		var name_: String = row.get("title", Kinds.title(row.model)) if row.has("model") else "Skipped"
 		_button(menu, "%d, %d    %s" % [row.tile.x, row.tile.y, name_], _inspect.bind(row.hint.feature_id), focus == row.hint.feature_id)
 		if row.reason: _label(row.reason, 15, Color("#f2997d"))
 	var tools := HBoxContainer.new()
@@ -193,7 +216,7 @@ func _menu() -> void:
 	_button(turn, "Reset", _frame)
 	_button(turn, "E   ›", _turn.bind(1))
 	if guides:
-		_label("Gold    Cover tile", 15, GOLD)
+		if battle.state.cover_tiles: _label("Gold    Cover tile", 15, GOLD)
 		_label("Teal    Base and facing", 15, CYAN)
 	_help(get_viewport().get_visible_rect().size)
 
@@ -226,7 +249,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_TAB: _before()
 			KEY_F: _guides()
 			_:
-				if e.keycode >= KEY_4 and e.keycode <= KEY_9: return
+				if e.keycode > KEY_6 and e.keycode <= KEY_9: return
 				super(e)
 		return
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed and not dragged:
@@ -234,12 +257,13 @@ func _unhandled_input(e: InputEvent) -> void:
 		var key := ""
 		for row in entries:
 			if not row.has("model"): continue
-			var height: float = Kinds.models[row.model].height_m
-			var at := stage.camera.unproject_position(row.target + Vector3.UP*height*.43)
-			var d := at.distance_to(e.position)
-			if d < best and d < stage.zoom*.8:
-				best = d
-				key = row.hint.feature_id
+			for part: Dictionary in row.get("parts",[row]):
+				var height: float = Kinds.models[part.get("key",row.model)].height_m
+				var at := stage.camera.unproject_position(part.origin + Vector3.UP*height*.43)
+				var d := at.distance_to(e.position)
+				if d < best and d < stage.zoom*.94:
+					best = d
+					key = row.hint.feature_id
 		if key: _inspect(key)
 		return
 	super(e)
@@ -256,12 +280,17 @@ func _draw_guides() -> void:
 	for row in entries:
 		var centre: Vector3 = row.centre + Vector3.UP*.04
 		var half := Kinds.TILE*.5
-		_rect(mesh, centre, [-half, -half, half, half], 0., GOLD)
+		if row.has("cover_tile"):
+			centre = land.on(row.cover_tile.x,row.cover_tile.y) + Vector3.UP*.04
+		if not row.has("parts") or row.has("cover_tile"):
+			_rect(mesh, centre, [-half, -half, half, half], 0., GOLD)
 		if not row.has("model"):
 			_segment(mesh, centre-Vector3(.4, 0, .4), centre+Vector3(.4, 0, .4), Color.TOMATO)
 			_segment(mesh, centre-Vector3(.4, 0, -.4), centre+Vector3(.4, 0, -.4), Color.TOMATO)
 			continue
-		_rect(mesh, row.origin + Vector3.UP*.05, row.ground, row.yaw, CYAN)
+		for part: Dictionary in row.get("parts",[row]):
+			var lift := .35 if row.hint.anchor == "deck" else .05
+			_rect(mesh, part.origin + Vector3.UP*lift, part.ground, row.yaw, CYAN)
 		var d := Vector3.BACK.rotated(Vector3.UP, row.yaw)
 		var tip: Vector3 = row.target + Vector3.UP*.06 + d*.64
 		_segment(mesh, tip - d*.64, tip, CYAN)
@@ -283,7 +312,7 @@ func _segment(mesh: ImmediateMesh, a: Vector3, b: Vector3, colour: Color) -> voi
 
 func _shots(folder: String, single: bool) -> void:
 	set_process(false)
-	var first := page
+	var first := 3 if Cli.read().has("review") else page
 	for i in range(first, first+1 if single else openings.size()):
 		if not single: _show(i)
 		var start := stage.yaw_to
@@ -295,6 +324,80 @@ func _shots(folder: String, single: bool) -> void:
 			await Cli.save(get_viewport(), folder.path_join("map_%d_%d.jpg" % [i+1, j]))
 	get_tree().quit()
 
+func _check_room() -> bool:
+	var before := entries.duplicate(true)
+	var state := battle.state.duplicate(true)
+	var cover := Land.set_of(state.cover_tiles)
+	var camera := stage.camera.transform
+	var placed := {}
+	var counts := {}
+	var picks := {}
+	var ok := true
+	var actors := battle.scenery.edges.duplicate()
+	battle.show_state(_opening())
+	battle.hud.hide()
+	ok = ok and battle.scenery.edges == actors and battle.scenery.rows == before
+	for row in entries:
+		if row.reason or not row.parts:
+			push_error(row.title + " " + row.reason)
+			return false
+		if row.has("cover_tile"): placed[row.cover_tile] = true
+		picks[row.tile] = battle.tile_under(stage.camera.unproject_position(row.centre))
+		for part: Dictionary in row.parts:
+			var a: Actor = battle.scenery.edges[part.id]
+			ok = ok and a.global_position.is_equal_approx(part.origin) and is_equal_approx(a.heading,row.yaw)
+			counts[part.key] = int(counts.get(part.key,0))+1
+			if part.key in ["iron_door","chain_wall"]:
+				var north := land.place(4,0).z-Kinds.TILE*.5
+				ok = ok and is_equal_approx(a.position.z,north-ROOMS.PEN_INSET)
+				ok = ok and is_equal_approx(a.position.y,ROOMS.KERB_HEIGHT)
+				if part.key == "iron_door":
+					ok = ok and is_equal_approx(a.position.x,land.place(4,2).x)
+			if row.hint.anchor == "deck":
+				for dx in [-.75,.75]:
+					var tile := land.tile_at(a.position.x+dx,a.position.z)
+					ok = ok and land.raised.has(tile) and is_equal_approx(land.floor_of(tile),.30)
+				continue
+			# Check the complete silhouette against every standing centre, including
+			# the two interactions, both sides of the door and all deployment tiles.
+			var b: Array = Kinds.models[part.key].fit.extent
+			for y in land.h:
+				for x in land.w:
+					var p := (land.place(x,y)-a.position).rotated(Vector3.UP,-row.yaw)
+					var d := Vector2(p.x-clampf(p.x,b[0],b[2]),p.z-clampf(p.z,b[1],b[3]))
+					if d.length() < battle.scenery.CLEAR:
+						push_error("%s too close to %s" % [part.key, Vector2i(x,y)])
+						ok = false
+	print(TITLES[page],"  ",counts)
+	ok = ok and placed.size() == cover.size() and cover.has_all(placed.keys())
+	match state.world.encounter_id:
+		"encounter.dig_floor":
+			ok = ok and counts.pit_bench == 1 and counts.shale_crib == 3 and counts.haul_ramp == 5
+		"encounter.pen_guard":
+			ok = ok and counts.iron_door == 1 and counts.chain_wall == 2 and counts.straw_pallet == 4 and counts.powder_kegs == 1
+		"encounter.ghoul":
+			ok = ok and counts.vault_bay == 4 and counts.empty_crypt_shelves == 2
+			ok = ok and counts.shrouded_shelves == 1 and counts.reliquary_box == 1 and cover.is_empty()
+	_before()
+	ok = ok and battle.scenery.edges.is_empty() and stage.camera.transform == camera
+	for row in entries:
+		ok = ok and picks[row.tile] == battle.tile_under(stage.camera.unproject_position(row.centre))
+	_before()
+	ok = ok and entries == before and battle.state == state and stage.camera.transform == camera
+	_guides()
+	_figures()
+	for row in entries:
+		_inspect(row.hint.feature_id)
+		var start := stage.yaw_to
+		for j in 4:
+			_turn(1)
+			stage.look(0)
+			ok = ok and is_equal_approx(stage.yaw_to, start+(j+1)*PI/2)
+	_figures()
+	_guides()
+	_inspect("")
+	return ok
+
 func _check() -> void:
 	var ok := true
 	var expected := [
@@ -304,6 +407,10 @@ func _check() -> void:
 	]
 	for i in openings.size():
 		_show(i)
+		if i >= 3:
+			ok = _check_room() and ok
+			await get_tree().process_frame
+			continue
 		var models := entries.map(func(r: Dictionary) -> String: return r.get("model", r.reason))
 		print(TITLES[i], "  ", models)
 		if models != expected[i]:
