@@ -330,6 +330,49 @@ and omits `Encounters` until populated.
   four Northeast Wilds field-kit conditions (`nw_moon_salts`, `nw_pixie_bells`, `nw_ant_balm`,
   `nw_cold_iron_pitch`) ARE cleanly cleared post-combat (`0` occurrences across all 17 recorded runs).
 
+### Found in Castle Intrigue (28 December 2026, on commits `5ff1c84` and `92cee7b`)
+
+- **CRITICAL — Clay Golem Acid Slam and Vampire Spawn Bite crash with `TypeError` whenever `Vault Anchor Charm` / `Aura of Life` is NOT active (`engine-backend/game_monsters.py:509, 2501`, `game_c5_revivify.py:144`):**
+  Both call `self._native_reduce_hp_max(..., source=..., attack_name=...)`, whereas `_native_reduce_hp_max(self, unit, amount)`
+  only accepts `(self, unit, amount)`. Fighting `encounter.bmci.deep_vault_scriptorium` or
+  `encounter.bmci.deep_vault_crucible` without `Vault Anchor Charm` (`ci_vault_anchor_ward`) or `Aura of Life`
+  raises `TypeError: _native_reduce_hp_max() got an unexpected keyword argument 'source'` on the first Vampire Bite
+  or Clay Golem Slam.
+- **CRITICAL — Shadow `Draining Swipe` writes an `int` into `Unit.spell_modifiers` (`engine-backend/game_monsters.py:486–487`):**
+  `meta["ci_str_drain"] = prior_drain + str_loss` writes an `int` into `Unit.spell_modifiers: dict[str, dict[str, Any]]`,
+  failing Pydantic `Unit.model_validate` (`type=dict_type, input_type=int`) and emitting serialization warnings on
+  `model_dump()`. Post-fight `settle_combat`/`retreat_active_combat`/`concede_combat` currently escape only because
+  `_reconcile_arena_party_to_state` (`campaign_arcs.py:2310`) pops `"ci_str_drain"` before committing `CampaignRecord`,
+  but any mid-fight `Unit` validation/autosave checkpoint after a Shadow hits fails validation.
+- **`Vault Anchor Charm` (`ci_vault_anchor_ward`) does NOT protect against `Specter` / `Wraith` Life Drain (`engine-backend/game_c5_revivify.py:144–160`, `game_monsters.py:557, 742`):**
+  `Specter` and `Wraith` Life Drain call `self._native_reduce_hp_max(defender, taken)` directly, and
+  `_native_reduce_hp_max` checks only `_aura_of_life_protects(unit)`, not `"ci_vault_anchor_ward" in unit.conditions`.
+  Observed live across two separate Crucible victories (`ci_p2_keys`: `Tamsin −19 max HP`; `ci_crucible_keys`:
+  `Tamsin −33 max HP`) even though all four heroes had `Vault Anchor Charm` active ("Shields maximum Hit Points
+  from Necrotic/Acid drain").
+- **Downed heroes stay unconscious after combat victory (`engine-backend/campaign_arcs_castle_intrigue.py:1661`):**
+  `settle_combat` passes `recover_all_downed_to_1hp=True` on defeat/retreat/concede, but omits it on victory
+  (reproduced live in `ci_p2_mouse`: `Tamsin`/`Corin` unconscious after winning `sandstone_smugglers` and
+  `Sera`/`Tamsin` unconscious after winning `honorable_men_cellar`).
+- **`ci_vault_anchor_ward` only adds `+1` to `attack_bonus`, not weapon damage (`engine-backend/campaign_arcs.py:1919–1920`):**
+  `srd/effects.py:249` and combat-start logs promise `+1 to weapon attack and damage rolls`, while
+  `campaign_arcs.py:1920` only increments `u.attack_bonus += 1` (and `line 2291` decrements only `attack_bonus`).
+- **Honorable Men Cutthroat portrait kept after `raided_combat` (`engine-backend/campaign_arcs_castle_intrigue.py:324`):**
+  `_portraits_for_location` cleanly drops Deep Vault boss portraits after combat victories (verified live after
+  `deep_vault_scriptorium` → `Warden Ilvaren Sael` alone and `deep_vault_crucible` → `Governor Tyrilas` alone),
+  but at `honorable_men_cellar` only drops `honorable_assassin` on `truce_pact`, leaving it visible after
+  `raided_combat`.
+- **Unheard knowledge summaries exposed (`engine-backend/campaign_arcs_castle_intrigue.py:1107–1117`):**
+  `_build_castle_intrigue_view_dict` sends full `decl.summary` for `unheard` `fact.bmci.*` entries.
+- **Post-combat condition persistence & minor combat/concede quirks (`engine-backend/campaign_arcs.py:2250–2310`, `campaign_arcs_castle_intrigue.py:1592`):**
+  `grappled` (`ci_adhesive_grapple`, `ci_vampire_grapple`), `restrained`, `fire_aversion`, `ci_str_drain`, and all
+  4 Castle Intrigue prep conditions ARE cleanly cleared post-combat (`0` occurrences across all 15 recorded runs);
+  however, `innate_sorcery` persists on `Tamsin` into exploration and `poisoned` (`assassin_poison`) is absent from
+  the strip set. `Solar-Prism Lantern` (`sun_lens_active`) does not set `sunlight_active=True` on `ArcCombatSetup`
+  (so the `Sun-Shutter Sunlight` banner chip does not appear, though `ci_thoth_sun_lens` works mechanically), and
+  `concede_combat` logs `"The party regroups at Merry Legs Banquet Hall."` while `location_id` remains at the
+  encounter site.
+
 ### Borders, in the browser version only
 
 Under Sigrun's march it lists the forces of all regions as brigands, ten clocks
@@ -433,6 +476,22 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   `nw_ant_balm`/`formic_ant_balm`, `nw_cold_iron_pitch`/`pitch_flame_brand`, `horrific_visage`/`frightened`, and
   `stone_golem_slow`/`slowed` (verified live in combat screenshots with zero raw Northeast Wilds two-letter
   chips), and 16 bare Northeast Wilds error codes are mapped to plain sentences in `Link.CODES`.
+- **Castle Intrigue `"solid"`/`"cloak"` cutout modes, 10-pill wrapping, indoor subterranean lighting, `Signs.LIKE`, and `Link.CODES` (`castle_intrigue.gd`, `import_models.py`, `kinds.py`, `signs.gd`, `link.gd`):**
+  Checkerboard inspection of the 5 newly imported Castle Intrigue 4-pose 8-direction sprite suites caught defects
+  in 3 auto-selected cutouts: `vampire_spawn` auto-picked `dark` (leaving floating black floor blobs, fixed via
+  `CUT["vampire_spawn"] = "light"`); `vault_mimic` auto-picked `light` (`closed=2.6`), which punched a transparent
+  hole through its dark open mouth throat in `atk S`/`atk SW` (fixed via new `WAYS["solid"] = (13, 4, 0)` and
+  `CUT["vault_mimic"] = "solid"`, with `STAND` set to `LOW, shade=.85`); and `honorable_assassin` left dark edge
+  fuzz in `dark` mode while `light` nibbled dark trousers in `atk SW`/`def SW` (fixed via new
+  `WAYS["cloak"] = (8, 5, 0)` and `CUT["honorable_assassin"] = "cloak"`). All 160 frames across all 5 suites
+  (`flesh_golem` and `clay_golem` clean on first try in `light`) plus `figure.gd`'s `2×2` vs `1×1` scaling on
+  `giant_boar` (`thornbrush_boars`) verified clean live. All 4 subterranean/cellar combat locales
+  (`honorable_men_cellar`, `deep_vault_gallery`, `deep_vault_scriptorium`, `deep_vault_crucible`) use stone indoor
+  flooring and room lighting via `indoors()`, while Grey Sea isles and surface town stay outdoor dusk. All 10
+  simultaneous picture pills wrap cleanly in two rows at both `1920×1080` and `2560×1440`; `Signs.LIKE` maps all
+  Castle Intrigue prep buffs and monster statuses (zero raw two-letter chips); 33 Castle Intrigue server error
+  codes are mapped to plain sentences in `Link.CODES`; and unlocking `"castle_intrigue"` in `Region.READY`
+  completes all `12/12` regions (`23/23` cards) in `RegionalArcsLauncher`.
 
 ## The scripted player
 
@@ -505,6 +564,14 @@ stand there with their ids, and rumors that nobody has heard are there with thei
   while default `ROUTES.northeast_wilds` and `same_campaign.mjs` player 47 settle `2201` via Full-Moon
   `nw:2201:consecrate` around the server's `hv_immune` `bool` Pydantic validation crash and win all 4
   server-settleable encounters (`2306`, `2203`, `2401` Queen, `2401` Stone Golem) live.
+- **Castle Intrigue `flesh_golem` Fire priority, `--route pills`, and standalone Part 2 `--goal vault:unseal` (`regionplay.gd`, `same_campaign.mjs`):**
+  `turn()` prioritizes `fire_bolt` against `flesh_golem` (triggering `Aversion to Fire`); named route
+  `"castle_intrigue pills"` exercises the full 11-location noncombat XP-parity route (`200,000 XP`), Viz Club,
+  Rare Signet, all 10 simultaneous wrapping pills, and Civic Accord; and because `ROUTES.castle_intrigue` places
+  Part 1 goals ahead of Part 2 goals, launching Part 2 directly from `deep_vault_gallery` pairs `--part 2` with
+  `--goal vault:unseal` (while `--part 2` without `--goal` plays Part 1 + Part 2 continuously). `same_campaign.mjs`
+  adds players `50–53` (54 total, keeping the 12-worker cap) and `same_campaign.gd` adds `"← Castle Blackmarsh Harbor"
+  = "← Castle Blackmarsh"` to `TIDY`.
 
 ## A fight the server cannot finish
 

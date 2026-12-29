@@ -533,6 +533,14 @@
   "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
+ "content/text/blackmarsh_castle_intrigue_slice1.yaml": [
+  "open adventure/loader.py",
+  "open adventure/text_assets.py"
+ ],
+ "content/text/blackmarsh_castle_intrigue_slice2.yaml": [
+  "open adventure/loader.py",
+  "open adventure/text_assets.py"
+ ],
  "content/text/blackmarsh_dragon_mountain_slice1.yaml": [
   "open adventure/loader.py",
   "open adventure/text_assets.py"
@@ -723,6 +731,12 @@
   "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_borders_slice2.yaml": [
+  "open adventure/loader.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_castle_intrigue_slice1.yaml": [
+  "open adventure/loader.py"
+ ],
+ "engine-backend/adventure/fixtures/development/blackmarsh_castle_intrigue_slice2.yaml": [
   "open adventure/loader.py"
  ],
  "engine-backend/adventure/fixtures/development/blackmarsh_dragon_mountain_slice1.yaml": [

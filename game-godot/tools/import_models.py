@@ -199,7 +199,7 @@ def views(sheet):
 
 def small(sheet): im = Image.open(J(PROJECT, "assets", sheet)).convert("RGBA"); return [im.crop((256 * i, 0, 256 * i + 256, 256)) for i in range(8)]
 
-WAYS = dict(light=(13, 4, 2.6), dark=(4, 7, 0), wispy=(13, 2.2, 2.6))      # how dark the ground may be, how narrow it may get, how black a closed-in patch must be: see cut() in the workshop's sprites.py
+WAYS = dict(light=(13, 4, 2.6), dark=(4, 7, 0), wispy=(13, 2.2, 2.6), solid=(13, 4, 0), cloak=(8, 5, 0))      # how dark the ground may be, how narrow it may get, how black a closed-in patch must be: see cut() in the workshop's sprites.py
 
 def way_of(kind, sheet):
     """Dark clothes on black ground need care, or the ground eats holes into them.  Light creatures the opposite: the gaps between legs have to open."""

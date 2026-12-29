@@ -227,7 +227,53 @@ const ROUTES := {borders = [["loc.bmb1.fishing_dock", "Arc_b1:accept_signal"], [
 	"northeast_wilds sentinel" = [["loc.bmnw.crimson_hills_2306", "Arc_nw:buy:alkali_ant_balm"], ["loc.bmnw.crimson_hills_2306", "Arc_nw:buy:alkali_ant_balm"],
 		["loc.bmnw.ant_warrens_2401", "Arc_nw:2401:survey"], ["loc.bmnw.ant_warrens_2401", "Arc_nw:2401:cull_pollen"],
 		["loc.bmnw.ant_warrens_2401", "Arc_nw:prep:alkali_ant_balm"], ["loc.bmnw.ant_warrens_2401", "Arc_nw:2401:fight_sentinel"],
-		["loc.bmnw.ant_warrens_2401", "Arc_nw:prep:alkali_ant_balm"], ["loc.bmnw.ant_warrens_2401", "+Arc_nw:2401:fight_sentinel", "Arc_nw:2401:assay_cube"]]}
+		["loc.bmnw.ant_warrens_2401", "Arc_nw:prep:alkali_ant_balm"], ["loc.bmnw.ant_warrens_2401", "+Arc_nw:2401:fight_sentinel", "Arc_nw:2401:assay_cube"]],
+	castle_intrigue = [["loc.bmci.merry_legs_hall", "Arc_ci:merry_legs:brief"], ["loc.bmci.merry_legs_hall", "Arc_ci:merry_legs:eavesdrop"],
+		["loc.bmci.abrams_caravan_quarter", "Arc_ci:abrams:audit"], ["loc.bmci.abrams_caravan_quarter", "Arc_ci:abrams:charter"],
+		["loc.bmci.driftwood_isle", "Arc_ci:driftwood:search"],
+		["loc.bmci.thornbrush_island", "+Arc_ci:thornbrush:fight", "Arc_ci:thornbrush:calm"],
+		["loc.bmci.temple_of_thoth", "Arc_ci:thoth:seal"], ["loc.bmci.temple_of_thoth", "Arc_ci:buy:antitoxin_tonic"], ["loc.bmci.temple_of_thoth", "Arc_ci:buy:antitoxin_tonic"],
+		["loc.bmci.temple_of_thoth", "HOME"],
+		["loc.bmci.emporium_arcane", "Arc_ci:emporium:thil"],
+		["loc.bmci.sandstone_island", "+Arc_ci:sandstone:fight", "Arc_ci:sandstone:infiltrate"],
+		["loc.bmci.honorable_men_cellar", "Arc_ci:prep:antitoxin_tonic"], ["loc.bmci.honorable_men_cellar", "Arc_ci:cellar:fight", "Arc_ci:cellar:parley"],
+		["loc.bmci.honorable_men_cellar", "Arc_ci:prep:antitoxin_tonic"], ["loc.bmci.honorable_men_cellar", "+Arc_ci:cellar:fight", "Arc_ci:cellar:parley"],
+		["loc.bmci.emporium_arcane", "Arc_ci:emporium:sell_viz"],
+		["loc.bmci.temple_of_thoth", "Arc_ci:thoth:decipher"], ["loc.bmci.merry_legs_hall", "NEXT"],
+		["loc.bmci.deep_vault_gallery", "Arc_ci:vault:unseal"],
+		["loc.bmci.emporium_arcane", "Arc_ci:emporium:thil"], ["loc.bmci.emporium_arcane", "Arc_ci:buy:alchemist_tinder"], ["loc.bmci.emporium_arcane", "Arc_ci:buy:alchemist_tinder"],
+		["loc.bmci.deep_vault_gallery", "Arc_ci:prep:alchemist_tinder"], ["loc.bmci.deep_vault_gallery", "Arc_ci:gallery:fight", "Arc_ci:gallery:passphrase"],
+		["loc.bmci.deep_vault_gallery", "Arc_ci:prep:alchemist_tinder"], ["loc.bmci.deep_vault_gallery", "+Arc_ci:gallery:fight", "Arc_ci:gallery:passphrase"],
+		["loc.bmci.deep_vault_gallery", "HOME"],
+		["loc.bmci.temple_of_thoth", "Arc_ci:buy:thoth_sun_lens"], ["loc.bmci.temple_of_thoth", "Arc_ci:buy:thoth_sun_lens"],
+		["loc.bmci.emporium_arcane", "Arc_ci:buy:vault_anchor_ward"], ["loc.bmci.emporium_arcane", "Arc_ci:buy:vault_anchor_ward"],
+		["loc.bmci.deep_vault_scriptorium", "Arc_ci:scriptorium:survey"], ["loc.bmci.deep_vault_scriptorium", "Arc_ci:prep:thoth_sun_lens"], ["loc.bmci.deep_vault_scriptorium", "Arc_ci:prep:vault_anchor_ward"],
+		["loc.bmci.deep_vault_scriptorium", "+Arc_ci:scriptorium:fight", "Arc_ci:scriptorium:mirrors"],
+		["loc.bmci.deep_vault_crucible", "Arc_ci:crucible:inspect"], ["loc.bmci.deep_vault_crucible", "Arc_ci:prep:thoth_sun_lens"], ["loc.bmci.deep_vault_crucible", "Arc_ci:prep:vault_anchor_ward"],
+		["loc.bmci.deep_vault_crucible", "+Arc_ci:crucible:fight", "Arc_ci:crucible:stabilize"],
+		["loc.bmci.deep_vault_crucible", "Arc_ci:accord:council_and_thoth"],
+		["loc.bmci.merry_legs_hall", "Arc_ci:rest:short"]],
+	"castle_intrigue pills" = [["loc.bmci.merry_legs_hall", "Arc_ci:merry_legs:brief"], ["loc.bmci.merry_legs_hall", "Arc_ci:merry_legs:eavesdrop"],
+		["loc.bmci.abrams_caravan_quarter", "Arc_ci:abrams:audit"], ["loc.bmci.abrams_caravan_quarter", "Arc_ci:abrams:charter"],
+		["loc.bmci.driftwood_isle", "Arc_ci:driftwood:search"],
+		["loc.bmci.thornbrush_island", "Arc_ci:thornbrush:calm"],
+		["loc.bmci.temple_of_thoth", "Arc_ci:thoth:seal"], ["loc.bmci.temple_of_thoth", "Arc_ci:buy:antitoxin_tonic"], ["loc.bmci.temple_of_thoth", "Arc_ci:buy:thoth_sun_lens"],
+		["loc.bmci.temple_of_thoth", "HOME"],
+		["loc.bmci.emporium_arcane", "Arc_ci:emporium:thil"], ["loc.bmci.emporium_arcane", "Arc_ci:buy:alchemist_tinder"], ["loc.bmci.emporium_arcane", "Arc_ci:buy:vault_anchor_ward"],
+		["loc.bmci.sandstone_island", "Arc_ci:sandstone:infiltrate"],
+		["loc.bmci.honorable_men_cellar", "Arc_ci:cellar:parley"],
+		["loc.bmci.emporium_arcane", "Arc_ci:emporium:sell_viz"], ["loc.bmci.emporium_arcane", "Arc_ci:emporium:viz_club"],
+		["loc.bmci.temple_of_thoth", "Arc_ci:thoth:decipher"],
+		["loc.bmci.deep_vault_gallery", "Arc_ci:vault:unseal"],
+		["loc.bmci.deep_vault_gallery", "Arc_ci:prep:antitoxin_tonic"], ["loc.bmci.deep_vault_gallery", "Arc_ci:prep:thoth_sun_lens"],
+		["loc.bmci.deep_vault_gallery", "Arc_ci:prep:vault_anchor_ward"], ["loc.bmci.deep_vault_gallery", "Arc_ci:prep:alchemist_tinder"],
+		["loc.bmci.deep_vault_gallery", "HOME"],
+		["loc.bmci.deep_vault_gallery", "Arc_ci:gallery:passphrase"],
+		["loc.bmci.deep_vault_scriptorium", "Arc_ci:scriptorium:survey"], ["loc.bmci.deep_vault_scriptorium", "Arc_ci:scriptorium:mirrors"],
+		["loc.bmci.deep_vault_crucible", "Arc_ci:crucible:inspect"], ["loc.bmci.deep_vault_crucible", "Arc_ci:crucible:stabilize"],
+		["loc.bmci.deep_vault_crucible", "Arc_ci:accord:grand_kingdom_and_guilds"],
+		["loc.bmci.emporium_arcane", "Arc_ci:emporium:sell_viz"], ["loc.bmci.emporium_arcane", "Arc_ci:emporium:sell_viz"], ["loc.bmci.emporium_arcane", "Arc_ci:buy:emporium_rare_signet"],
+		["loc.bmci.merry_legs_hall", "Arc_ci:rest:short"]]}
 ## Ways of a region: two places, and the journey between them; without one it is a few steps.
 const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.0913_to_0912"], ["loc.bm.harbor", "loc.bmb1.inuacus_gate", "leg.bm.0913_to_1113"], ["loc.bm.harbor", "loc.bmb1.blackoak_gate", "leg.bm.0913_to_0407"], ["loc.bmb1.blackoak_gate", "loc.bmb1.caravan_ridge", "leg.bm.0407_to_0702"],
 	["loc.bmb1.fishing_dock", "loc.bmb1.signal_tower"], ["loc.bmb1.inuacus_gate", "loc.bmb1.inuacus_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_hall"], ["loc.bmb1.blackoak_gate", "loc.bmb1.blackoak_stores"], ["loc.bmb1.caravan_ridge", "loc.bmb1.caravan_wagons"], ["loc.bmb1.caravan_wagons", "loc.bmb1.caravan_hollow"],
@@ -279,10 +325,17 @@ const WAYS_OF := {borders = [["loc.bm.harbor", "loc.bmb1.fishing_dock", "leg.bm.
 		["loc.bmgw.planar_fire_breach_0605", "loc.bmgw.rednut_snake_dens_0302"], ["loc.bmgw.ashdown_0608", "loc.bmgw.rednut_snake_dens_0302"]],
 	northeast_wilds = [["loc.bmnw.crimson_hills_2306", "loc.bmnw.pixie_village_2203"], ["loc.bmnw.pixie_village_2203", "loc.bmnw.black_stone_castle_2201"],
 		["loc.bmnw.crimson_hills_2306", "loc.bmnw.black_stone_castle_2201"], ["loc.bmnw.black_stone_castle_2201", "loc.bmnw.ant_warrens_2401"],
-		["loc.bmnw.pixie_village_2203", "loc.bmnw.ant_warrens_2401"], ["loc.bmnw.crimson_hills_2306", "loc.bmnw.ant_warrens_2401"]]}
+		["loc.bmnw.pixie_village_2203", "loc.bmnw.ant_warrens_2401"], ["loc.bmnw.crimson_hills_2306", "loc.bmnw.ant_warrens_2401"]],
+	castle_intrigue = [["loc.bmci.merry_legs_hall", "loc.bmci.temple_of_thoth"], ["loc.bmci.merry_legs_hall", "loc.bmci.emporium_arcane"], ["loc.bmci.merry_legs_hall", "loc.bmci.abrams_caravan_quarter"], ["loc.bmci.merry_legs_hall", "loc.bmci.honorable_men_cellar"],
+		["loc.bmci.temple_of_thoth", "loc.bmci.emporium_arcane"], ["loc.bmci.temple_of_thoth", "loc.bmci.abrams_caravan_quarter"], ["loc.bmci.temple_of_thoth", "loc.bmci.honorable_men_cellar"],
+		["loc.bmci.emporium_arcane", "loc.bmci.abrams_caravan_quarter"], ["loc.bmci.emporium_arcane", "loc.bmci.honorable_men_cellar"], ["loc.bmci.abrams_caravan_quarter", "loc.bmci.honorable_men_cellar"],
+		["loc.bmci.abrams_caravan_quarter", "loc.bmci.driftwood_isle"], ["loc.bmci.abrams_caravan_quarter", "loc.bmci.thornbrush_island"], ["loc.bmci.abrams_caravan_quarter", "loc.bmci.sandstone_island"],
+		["loc.bmci.driftwood_isle", "loc.bmci.thornbrush_island"], ["loc.bmci.thornbrush_island", "loc.bmci.sandstone_island"], ["loc.bmci.driftwood_isle", "loc.bmci.sandstone_island"],
+		["loc.bmci.merry_legs_hall", "loc.bmci.deep_vault_gallery"], ["loc.bmci.temple_of_thoth", "loc.bmci.deep_vault_gallery"], ["loc.bmci.emporium_arcane", "loc.bmci.deep_vault_gallery"],
+		["loc.bmci.deep_vault_gallery", "loc.bmci.deep_vault_scriptorium"], ["loc.bmci.deep_vault_scriptorium", "loc.bmci.deep_vault_crucible"]]}
 ## What the button of a way is called, before the place it leads to.
-const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:", vasan = "vs_travel:", smoking_bay = "sb:travel:", dragon_mountain = "bmdm:travel:", western_wilds = "bmww:travel:", southern_frontier = "sf:travel:", greywoods_shire = "gw:travel:", northeast_wilds = "nw:travel:"}
-const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest", vasan = "Arc_vs:long_rest", smoking_bay = "Arc_sb:rest:long", dragon_mountain = "Arc_bmdm:rest:long", western_wilds = "Arc_bmww:rest:long", southern_frontier = "Arc_sf:rest:long", greywoods_shire = "Arc_gw:rest:long", northeast_wilds = "Arc_nw:rest:long"}
+const STEP := {borders = "local:", legacy = "leg_travel:", ostrobard = "bmo:travel:", raven = "rv_travel:", vasan = "vs_travel:", smoking_bay = "sb:travel:", dragon_mountain = "bmdm:travel:", western_wilds = "bmww:travel:", southern_frontier = "sf:travel:", greywoods_shire = "gw:travel:", northeast_wilds = "nw:travel:", castle_intrigue = "ci:travel:"}
+const NIGHT := {borders = "Arc_b1:rest_long", legacy = "Arc_l1:inn_long_rest", ostrobard = "Arc_bmo:rest:long", raven = "Arc_rv:long_rest", vasan = "Arc_vs:long_rest", smoking_bay = "Arc_sb:rest:long", dragon_mountain = "Arc_bmdm:rest:long", western_wilds = "Arc_bmww:rest:long", southern_frontier = "Arc_sf:rest:long", greywoods_shire = "Arc_gw:rest:long", northeast_wilds = "Arc_nw:rest:long", castle_intrigue = "Arc_ci:rest:long"}
 ## Action that opens part 2 where there is no NextPart button.
 const UNLOCK := {ostrobard = "bmo:unlock_slice2", vasan = "vs:enter_s2", smoking_bay = "sb:unlock_slice2", dragon_mountain = "bmdm:unlock_slice2", western_wilds = "bmww:unlock_slice2", southern_frontier = "sf:1518:seal_charter", greywoods_shire = "gw:0610:seal_warrant", northeast_wilds = "nw:2306:seal_warrant"}
 ## Every fight of a region.
@@ -306,8 +359,10 @@ const FIGHTS := {borders = ["bmb1.shore_scouts", "bmb1.troll_wagon_pack", "bmb1.
 	"greywoods_shire rednut" = ["bmgw.0302_rednut_snakes"],
 	northeast_wilds = ["bmnw.2306_crimson_ravine", "bmnw.2203_pixie_canopy", "bmnw.2401_ant_queen_chamber", "bmnw.2401_cube_sentinel"],      # 2201_cursed_castle_fullmoon crashes on settle/retreat/concede when any hero passes Ghost Horrific Visage WIS save (game_monsters.py:2155 bool hv_immune in spell_modifiers); covered by "northeast_wilds castle"
 	"northeast_wilds castle" = ["bmnw.2201_cursed_castle_fullmoon"],
-	"northeast_wilds sentinel" = ["bmnw.2401_cube_sentinel"]}
-const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"], smoking_bay = ["bmsb.0909", "bmsb.1112", "bmsb.1816", "bmsb.2618"], dragon_mountain = ["bmdm.1902", "bmdm.2105"], western_wilds = ["bmww.0318", "bmww.0211", "bmww.0413"], southern_frontier = ["bmsf.1217", "bmsf.1306"], greywoods_shire = ["bmgw.0610", "bmgw.0409", "bmgw.0608"], northeast_wilds = ["bmnw.2306", "bmnw.2203"]}      ## how the fights of a first part begin
+	"northeast_wilds sentinel" = ["bmnw.2401_cube_sentinel"],
+	castle_intrigue = ["bmci.thornbrush_boars", "bmci.sandstone_smugglers", "bmci.honorable_men_cellar", "bmci.deep_vault_constructs", "bmci.deep_vault_scriptorium", "bmci.deep_vault_crucible"],
+	"castle_intrigue pills" = []}
+const FIRST_PART := {borders = ["bmb1"], ostrobard = ["bmo.1103", "bmo.1503"], raven = ["bmr.rinisar_camp", "bmr.hydra_cave"], vasan = ["bmv.crab_shoals", "bmv.supply_guards", "bmv.egil_vanguard", "bmv.egil_command"], smoking_bay = ["bmsb.0909", "bmsb.1112", "bmsb.1816", "bmsb.2618"], dragon_mountain = ["bmdm.1902", "bmdm.2105"], western_wilds = ["bmww.0318", "bmww.0211", "bmww.0413"], southern_frontier = ["bmsf.1217", "bmsf.1306"], greywoods_shire = ["bmgw.0610", "bmgw.0409", "bmgw.0608"], northeast_wilds = ["bmnw.2306", "bmnw.2203"], castle_intrigue = ["bmci.thornbrush_boars", "bmci.sandstone_smugglers", "bmci.honorable_men_cellar"]}      ## how the fights of a first part begin
 ## A choice that begins a fight; the names differ from region to region.
 static var _fights := RegEx.create_from_string(":(combat|fight|holmgang|trial|raid)|combat_")
 const TRIES := 2      ## how often a fight is tried before the party settles it in another way, if there is one
@@ -502,7 +557,7 @@ func _rests(s: Dictionary) -> bool:
 static func _stays(r: Dictionary) -> Dictionary:
 	var kept := {place = r.location_id, reputation = Clicks.list(r, "factions").map(func(f: Dictionary) -> Array: return [f.faction_id, f.reputation]), known = Clicks.list(r, "knowledge").size(),
 		actions = r.actions.filter(func(a: Dictionary) -> bool: return a.category != "restoration").map(func(a: Dictionary) -> String: return a.id)}      # a night in the castle heals as well
-	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables", "succession_outcome", "grain_pledge", "npc_status", "signet_status", "omens_read", "viz_total", "viz_by_form", "viz_club_member", "viz_club_invited", "pillars_infused", "pillar_tier_title", "fire_resistance_armed", "anchor_bolts_armed", "dragon_scale_ward_owned", "naomi_tide_chart_owned", "slopes_1309_ascended", "slopes_1309_ascent_method", "riddle_06_refuted", "viz_collected", "raven_cipher_known", "fallen_dragon_known", "sapphire_bond_known", "viz_sold", "bolzak_commissions_owned", "acid_resistance_armed", "thunder_bomb_armed", "viz_alloy_edge_armed", "banquet_attended", "graptar_warhammer_owned", "sword_of_law_blessing", "gamli_ingot_recovered", "ruchill_0616_crossed", "ruchill_0616_cross_method", "fire_ward_armed", "silver_edge_armed", "giant_bane_armed", "bog_waders_armed", "smuggler_tide_chart_owned", "maracan_dispatches_audited", "mountain_1309_stone_linked", "all_races_weretigers_witnessed", "stardell_view", "viz_flask_armed", "antivenom_armed", "ash_ward_armed", "alkali_lime_armed", "holbein_painting_status", "rumor03_closed", "rumor04_refuted", "silvanus_temple_visited", "warren_view", "ant_eggs_sorted", "ant_egg_viz_yielded", "rumor18_refuted", "pixie_pollen_musk_owned", "castle_raven_log_recovered", "castle_stone_linked", "moon_salts_armed", "pixie_bells_armed", "ant_balm_armed", "cold_iron_pitch_armed"]: kept[k] = r.get(k)
+	for k: String in ["slice", "quests", "encounters", "site_status", "shutters", "scroll_shop", "coven_ward_boon", "active_ward_encounter", "supply_stock", "pyrocantha_armed", "feather_charm_armed", "camden_cold_iron_forged", "dragonbane_volley_enlisted", "roc_distraction_active", "rumor12_status", "hydra_drive_status", "fact_hydra_drive_broken", "fact_rinisar_split", "fact_hydra_sealed", "active_hq_levers", "slave_revolt_tier", "kinkaris_resolution", "kinkaris_skimming_known", "bateaters_halted", "bloodcrushers_halted", "suduk_allied", "raven_council_split", "documents_collected", "documents_delivered", "shared_consumables", "succession_outcome", "grain_pledge", "npc_status", "signet_status", "omens_read", "viz_total", "viz_by_form", "viz_club_member", "viz_club_invited", "pillars_infused", "pillar_tier_title", "fire_resistance_armed", "anchor_bolts_armed", "dragon_scale_ward_owned", "naomi_tide_chart_owned", "slopes_1309_ascended", "slopes_1309_ascent_method", "riddle_06_refuted", "viz_collected", "raven_cipher_known", "fallen_dragon_known", "sapphire_bond_known", "viz_sold", "bolzak_commissions_owned", "acid_resistance_armed", "thunder_bomb_armed", "viz_alloy_edge_armed", "banquet_attended", "graptar_warhammer_owned", "sword_of_law_blessing", "gamli_ingot_recovered", "ruchill_0616_crossed", "ruchill_0616_cross_method", "fire_ward_armed", "silver_edge_armed", "giant_bane_armed", "bog_waders_armed", "smuggler_tide_chart_owned", "maracan_dispatches_audited", "mountain_1309_stone_linked", "all_races_weretigers_witnessed", "stardell_view", "viz_flask_armed", "antivenom_armed", "ash_ward_armed", "alkali_lime_armed", "holbein_painting_status", "rumor03_closed", "rumor04_refuted", "silvanus_temple_visited", "warren_view", "ant_eggs_sorted", "ant_egg_viz_yielded", "rumor18_refuted", "pixie_pollen_musk_owned", "castle_raven_log_recovered", "castle_stone_linked", "moon_salts_armed", "pixie_bells_armed", "ant_balm_armed", "cold_iron_pitch_armed", "abrams_charter_active", "royal_seal_recovered", "royal_seal_verified", "deep_vault_wax_key_owned", "deep_vault_unsealed", "civic_accord_choice", "antitoxin_armed", "sun_lens_armed", "vault_anchor_armed", "alchemist_tinder_armed"]: kept[k] = r.get(k)
 	return JSON.parse_string(JSON.stringify(kept))
 
 func _home(r: Dictionary) -> void:
@@ -648,7 +703,7 @@ func turn(s: Dictionary, me: Dictionary, foes: Array) -> bool:
 		if hydra:
 			if may.call("alchemists_fire") and not "burning" in hydra[0].get("conditions", []) and p._once("arm af"): if await p._use(s, "alchemists_fire"): return true
 			if may.call("fire_bolt") and me.action_available and p._once("arm fire_bolt"): if await p._use(s, "fire_bolt"): return true
-		elif foes.any(func(f: Dictionary) -> bool: return f.kind == "treant") and may.call("fire_bolt") and me.action_available and p._once("arm fire_bolt"): if await p._use(s, "fire_bolt"): return true
+		elif foes.any(func(f: Dictionary) -> bool: return f.kind in ["treant", "flesh_golem"]) and may.call("fire_bolt") and me.action_available and p._once("arm fire_bolt"): if await p._use(s, "fire_bolt"): return true
 		elif foes.any(func(f: Dictionary) -> bool: return f.kind in ["water_elemental", "red_dragon", "fire_elemental", "salamander"]) and may.call("ray_of_frost") and me.action_available and p._once("arm frost"): if await p._use(s, "ray_of_frost"): return true
 		elif may.call("sorcerous_burst") and me.action_available and p._once("arm burst"): if await p._use(s, "sorcerous_burst"): return true
 	return await super(s, me, foes)

@@ -293,6 +293,23 @@
     mid-fight live combat autosave break/resume, with mouse and with keyboard alone; compared with the
     browser's own components (`50` players + `17` recorded live runs on `a987ea6` plus `4` Northeast
     Wilds players on `c902743` with `castle_intrigue` locked, `0` differences).
+  - [x] Step 7, part M: the region Castle Blackmarsh Intrigue & Deeper Undercastle (Castle
+    Quarters `0913`, 3 Outer Grey Sea Isles & 3 Deeper Undercastle Vaults, L6–10 — completing
+    all **12/12** regional arcs in `RegionalArcsLauncher`) with both parts, all 11 locations,
+    5 newly registered and imported bespoke 4-pose 8-direction combatant sprite suites
+    (`honorable_assassin` 1×1 Medium via new `"cloak"` cutout mode, `flesh_golem` 1×1 Medium,
+    `vault_mimic` 1×1 Medium via new `"solid"` cutout mode, `vampire_spawn` 1×1 Medium in `"light"`
+    mode, `clay_golem` 2×2 Large) plus verified `2×2`/`1×1` scaling on `giant_boar`, 11 scenes/map
+    and 11 new portraits, indoor stone flooring & room lighting across all 4 subterranean/cellar
+    combat locales, all 10 wrapping picture pills, Viz Club + Rare Signet, `Castle Blackmarsh Civic
+    Accord` ending with dynamic boss-portrait drops and dual post-debrief portraits (`Brenna` +
+    `Governor Tyrilas`), all **6/6** encounters won live by BOTH mouse (`1920×1080`) and keyboard
+    (`2560×1440`) (`thornbrush_boars`, `sandstone_smugglers`, `honorable_men_cellar`,
+    `deep_vault_constructs`, `deep_vault_scriptorium`, `deep_vault_crucible`), full 11-location
+    noncombat XP-parity route (`200,000 XP`), leaving for the castle and coming back in both parts,
+    named manual save/resume across restart, and mid-fight live combat autosave break/resume, with
+    mouse and with keyboard alone; compared with the browser's own components (`54` players + `15`
+    recorded live runs, `0` differences) and standalone packed trial (`2634.5 MB`, `0` project files).
   - [x] Step 8: hero equipment in 3D (`498d61e` — all 277 legal hand combinations across 18 holds,
     4 armors, 12 unarmored class outfits × 3 bodies, live set switching, lit torches, dropped weapon
     ground props, Wild Shape & portrait-species fallback; `equipment.tscn` + live Vulkan `live_gear.tscn`).
