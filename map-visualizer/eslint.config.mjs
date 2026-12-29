@@ -49,6 +49,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // scripts/verify.py builds into this folder while lint runs beside it.
+    ".next-verify-*/**",
   ]),
 ]);
 
