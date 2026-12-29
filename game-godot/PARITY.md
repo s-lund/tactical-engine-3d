@@ -61,7 +61,8 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `SiteMap` | `scripts/site_map.gd` | done | |
 | `EquipmentPanel` | `scripts/gear.gd` | done | a large sheet over the picture instead of a long list in the column |
 | `CampaignSaves`, `CampaignManualSaves`, `CampaignSaveGame` | `scripts/menus.gd` | done | automatic, with a name, in the middle of a fight, going on with an interrupted fight or back to the moment before it |
-| `CampaignHUD`, `DistrictScene`, `CampaignSiteMap` | `scripts/district.gd`, `camp.gd`, `place.gd`, `site_map.gd`, `gear.gd` | done | commissions, supplies, spells, trade and regions are sheets over the picture, as the dialogs of the browser version; lists to unfold are rows of buttons |
+| `CampaignHandoverModal` | `scripts/road.gd`, `scripts/menus.gd` | done | castle-gate handover preview, wand bearer choice, keepsakes, coin rounding, barge Long Rest confirmation; Godot also has the Ash Valley road screen (`scripts/road.gd`, Track North intro, map pins, leave-midway warning) ahead of the browser per `DESIGN.md §7` |
+| `CampaignHUD`, `DistrictScene`, `CampaignSiteMap` | `scripts/district.gd`, `camp.gd`, `place.gd`, `site_map.gd`, `gear.gd` | done | commissions (incl. Keepsakes), supplies, spells, trade, regions, barge arrival sheet, harbor quay faces/remarks, and wand bag charges; lists to unfold are rows of buttons |
 | `QuietRoom` | `scripts/walk.gd` | done | the room stays visible while the server works out the next one, with a note; walls the party has not seen yet are not drawn, because the server does not list them |
 | `RegionalArcsLauncher` | `scripts/camp.gd` (`Regions`) | done | all 12/12 regional arcs (23 cards) are listed with picture, levels and text and can be entered directly from the launcher |
 | `RegionalArcPanels`, `regions/shared`, `regions/index`, `lib/regional-launch.ts`, `ArcCombatOverlayBanner` | `scripts/region.gd`, `district.gd`, `corner.gd` (`_region`) | done | once for all regions; the ledger is a row of pages instead of a long list |
@@ -93,7 +94,7 @@ Every component of `map-visualizer/components` and every function of `map-visual
 | `fetchCharacterOptions`, `fetchSpellOptions`, `previewCharacter`, `fetchAppearances`, `fetchCharacters`, `createCharacter` | `ask` in `scripts/creator.gd`, `menus.gd` | done |
 | `fetchScenarios`, `startGame`, `fetchSaves` | `start`, and `ask` in `scripts/menus.gd` | done |
 | `loadSave`, `writeSave` | `ask` in `scripts/menus.gd`, `scripts/game.gd` | done |
-| `fetchCampaigns`, `createCampaign`, `resumeCampaign`, `setLiveCombatAutosave`, `fetchCampaignManualSaves`, `saveCampaignGame`, `loadCampaignManualSave` | `ask` in `scripts/menus.gd` | done |
+| `fetchCampaigns`, `previewCampaignHandover`, `createCampaign`, `resumeCampaign`, `setLiveCombatAutosave`, `fetchCampaignManualSaves`, `saveCampaignGame`, `loadCampaignManualSave` | `ask` in `scripts/menus.gd`, `scripts/road.gd` | done |
 | `sendCampaignIntent`, `sendCampaignCombat`, `fetchQuietMovement` | `intend`, `act`, `open_room` | done |
 | `fetchActiveCampaign` | | not needed: every window of the Godot version has a session of its own, which ends with it |
 

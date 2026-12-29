@@ -187,7 +187,7 @@ def test_world_session_route_cost_rejection_and_cancellation():
     ) is True
     assert get_spell_slots(druid, 5) == 1
     assert world.elapsed_rounds == before_rounds + COMMUNE_WITH_NATURE_RITUAL_ROUNDS
-    assert "Hollowbeck" in " ".join(world.last_commune_with_nature.facts["settlements"])
+    assert "Ashgate" in " ".join(world.last_commune_with_nature.facts["settlements"])
 
     # Missing L5+ slot rejects paid cast atomically without advancing clock.
     set_spell_slots(druid, 5, 0)

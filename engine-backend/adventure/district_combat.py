@@ -92,6 +92,8 @@ def build_arena(ir: Candidate, state: State, rng: random.Random,
             gear.apply_stats(record, unit, record)
         unit.carried_light = projection(record)
         unit.species_id = record.species_id  # arena-only; Ghoul Claw spares elves
+        from adventure.wand_campaign import project_wand_to_unit
+        project_wand_to_unit(record, unit)
         game.units[unit.id] = unit
     exact = exact_blocks(ir, encounter)
     for spec in encounter.combatants:
@@ -269,6 +271,8 @@ def collect_aftermath(ir: Candidate, state: State, game: GameSession, *, work=No
         record = state.party.records[uid]
         record.hp, record.hp_max = unit.hp, unit.hp_max
         record.hp_max_reduction = unit.hp_max_reduction  # BM20 drain survives the fight.
+        from adventure.wand_campaign import reconcile_wand_from_unit
+        reconcile_wand_from_unit(record, unit)
         if game.consumable_stock is not None and uid in game.consumable_stock.characters:
             # Copy only stash: clock/services may already have advanced the
             # authoritative record's light fuel while combat was running.

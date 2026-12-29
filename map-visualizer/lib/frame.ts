@@ -270,8 +270,10 @@ export interface SavedParty {
   inventory: Record<string, number>;
   item_names: Record<string, string>;
   wand_charges: number;
+  wand_bearer_id?: string | null;
   revision: number;
   active_save_id: string | null;
   adventure_history: string[];
+  road_progress?: Record<string, unknown> | null;
   updated_at: string;
 }

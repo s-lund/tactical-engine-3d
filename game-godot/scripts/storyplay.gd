@@ -96,6 +96,9 @@ func _can(w: Dictionary, id: String) -> bool: return w.actions.any(func(a: Dicti
 
 ## One choice between two fights.
 func next(s: Dictionary) -> void:
+	if s.has("campaign"):
+		await _in_castle(s)
+		return
 	var w: Dictionary = s.world
 	if p.game.args.has("record"):      # for tests/same_story.mjs
 		var f := FileAccess.open(p.game.args.record, FileAccess.READ_WRITE if FileAccess.file_exists(p.game.args.record) else FileAccess.WRITE)
@@ -382,6 +385,60 @@ func _end(s: Dictionary) -> void:
 	_begin(leg + 1)
 	moves = true
 	if not await p.press("StoryMenu"): p._fault("no way to the menu")
+
+## Final leg at Castle Blackmarsh after arriving by barge from the road north.
+func _in_castle(s: Dictionary) -> void:
+	moves = false
+	var d := battle.hud.district
+	if d.arrival_sheet and d.arrival_sheet.visible:
+		await p.shot("barge_arrival", .3)
+		if not await p.press("DismissArrival"): p._fault("cannot dismiss barge arrival")
+		return
+	if battle.hud.prepare.visible:
+		p._expect("spells")
+		if not await p.press("PrepareConfirm"): p._fault("cannot confirm prepared spells after barge rest")
+		return
+	var c: Dictionary = s.campaign
+	var v: Dictionary = c.view
+	var loc: String = v.location
+	if loc == "loc.bm.harbor":
+		if _first("castle_harbor"):
+			var road_legs := legs.any(func(row: Array) -> bool: return row[0] in ["drowned_mill", "hollowbeck"])
+			if road_legs and Clicks.list(c, "keepsakes").is_empty(): p._fault("no keepsakes after arriving from the road")
+			if road_legs and not Clicks.list(c, "road_remarks").any(func(r: Dictionary) -> bool: return r.id == "road.quay.stamped_sack"): p._fault("missing stamped sack remark on harbor quay")
+			await p.shot("castle_harbor_quay", .7)
+		if _first("castle_commissions"):
+			if await p.press("Open_Commissions"):
+				await p.shot("castle_keepsakes", .2)
+				await p.press("CloseCommissionsContent")
+				return
+		if _first("castle_gear"):
+			if await p.press("Open_Equipment & carried items"):
+				await p.shot("castle_equipment", .2)
+				await p.press("CloseGearContent")
+				return
+		for e: Dictionary in v.exits:
+			if e.destination == "loc.bm.temple":
+				p._expect("Go_" + e.id)
+				if not await p.press("Go_" + e.id): p._fault("cannot walk to Temple of Thor")
+				return
+		p._fault("no exit to Temple of Thor from harbor")
+		p._finish(2)
+		return
+	if loc == "loc.bm.temple":
+		if v.get("dialogue_actor") != "actor.bm.mara":
+			if await p.press("Talk_actor.bm.mara"): return
+			await p.get_tree().create_timer(.2).timeout
+			return
+		var mara_remarks: Array = Clicks.list(c, "road_remarks").filter(func(r: Dictionary) -> bool: return str(r.id).begins_with("road.mara."))
+		if mara_remarks.is_empty(): p._fault("Mara Venn did not remark on the road")
+		await p.shot("castle_temple_mara", .4)
+		print("story: arrived at Castle Blackmarsh via barge; %d keepsakes; Mara says: %s" % [Clicks.list(c, "keepsakes").size(), mara_remarks[0].text if mara_remarks else "(none)"])
+		p._ends.append("blackmarsh_opening arrived")
+		p._finish(0)
+		return
+	p._fault("unexpected Castle Blackmarsh location: " + loc)
+	p._finish(2)
 
 ## Closes what lies over the place.
 func _clears() -> void: pass

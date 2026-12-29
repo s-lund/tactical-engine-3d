@@ -838,7 +838,7 @@ class DemoSetupMixin(VisualFixturesMixin):
 
     def place_npc_hessian_demo(self) -> None:
         self._park_demo_kind(
-            unit_id="npc-hessian-1", name="The Hessian", kind="npc_hessian"
+            unit_id="npc-hessian-1", name="The Southlander", kind="npc_hessian"
         )
 
     def place_zombie_demo(self) -> None:

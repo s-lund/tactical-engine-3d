@@ -30,11 +30,12 @@ func _ready() -> void:
 		return
 	await _first_start(data)
 	var saves_data := data + "_saves"
-	var parts: PackedStringArray = (args.get("only", "creator,look,chance,lists,saves") as String).split(",")
+	var parts: PackedStringArray = (args.get("only", "creator,look,chance,lists,road,saves") as String).split(",")
 	for part: String in parts: match part:
 		"creator": await _creator()
 		"look": await _look()
 		"chance": await _chance()
+		"road": await _road()
 		"saves":
 			if parts.size() > 1:
 				host.set_process(false)
@@ -876,3 +877,48 @@ func _long() -> void:
 	menus.creator._ask_preview()
 	await quiet()
 	await shot("long_portraits")
+
+func _road() -> void:
+	menus.go("scenario")
+	await quiet()
+	check(find("StartRoad") != null and not (find("StartRoad") as Button).disabled, "road to the castle entry on scenario select")
+	await press("StartRoad")
+	check(menus.screen == "party" and menus.scenario == "road_to_the_castle", "road entry opens party selection")
+	while menus.heroes.size() < 2:
+		var specs := [["Rowan", "fighter", "human", "soldier"], ["Bram", "cleric", "dwarf", "acolyte"]]
+		var sp: Array = specs[menus.heroes.size() % specs.size()]
+		var made_hero := await link.ask(HTTPClient.METHOD_POST, "/characters", {name = sp[0], class_id = sp[1], species_id = sp[2], background_id = sp[3]})
+		check(made_hero.ok, "create road hero " + sp[0])
+		await menus.refresh()
+		await quiet()
+	menus.party_ids = [menus.heroes[0].id, menus.heroes[1].id]
+	menus.party_name = "Ash Valley Company"
+	menus.draw()
+	await quiet()
+	await press("StartParty")
+	check(menus.screen == "road" and find("RoadContinue") != null and says("Temple of Thor"), "track north intro screen opens with notice")
+	await shot("road_intro")
+	await press("RoadContinue")
+	check(menus.screen == "road" and find("AshValleyMap") != null and find("RoadStop_drowned_mill") != null and find("RoadStop_hollowbeck") != null and find("RoadStop_blackmarsh_opening") != null, "ash valley map shows all three stops")
+	await shot("road_map")
+	await press("RoadStop_hollowbeck")
+	check(find("RoadEnter_hollowbeck") != null and not (find("RoadEnter_hollowbeck") as Button).disabled, "hollowbeck can be chosen first")
+	var pid: String = menus.road.party.id
+	var rev: int = int(menus.road.state.party_revision)
+	var started := await link.ask(HTTPClient.METHOD_POST, "/parties/%s/road/start" % pid, {scenario_id = "drowned_mill", revision = rev})
+	check(started.ok, "start drowned mill from road")
+	menus.road.open_leave(pid)
+	await quiet()
+	check(menus.screen == "road_leave" and find("LeaveConfirm") != null and find("LeaveCancel") != null, "leave midway warning screen opens")
+	await shot("road_leave")
+	await press("LeaveConfirm")
+	check(menus.screen == "road" and find("AshValleyMap") != null, "confirming leave returns to ash valley map")
+	await press("RoadStop_drowned_mill")
+	check((find("RoadEnter_drowned_mill") as Button).disabled, "abandoned road stop cannot be entered a second time")
+	await shot("road_map_abandoned")
+	await press("RoadStop_blackmarsh_opening")
+	await press("RoadEnter_blackmarsh_opening")
+	check(menus.screen == "handover" and find("HandoverConfirm") != null and find("HandoverCancel") != null and not (find("HandoverConfirm") as Button).disabled, "handover screen opens for road party")
+	await shot("road_handover")
+	await press("HandoverCancel")
+	check(menus.screen == "road", "cancelling handover returns to ash valley map")

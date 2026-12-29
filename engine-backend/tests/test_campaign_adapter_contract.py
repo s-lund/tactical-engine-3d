@@ -1126,7 +1126,7 @@ def test_shared_resources_isolation_prevents_live_mutation() -> None:
 def test_campaign_api_models_preserve_rest_shapes_and_imports() -> None:
     """Verify new typed contract models coexist with unchanged REST shapes & backward imports."""
     # Backward-compatible core exports remain present and unchanged.
-    assert set(m.CreateRequest.model_fields) == {"scenario_id", "party_id", "party_revision"}
+    assert set(m.CreateRequest.model_fields) == {"scenario_id", "party_id", "party_revision", "handover"}
     # TKT-124 added the optional recovery choice; an empty or legacy body still validates.
     assert set(m.ResumeRequest.model_fields) == {"recover_interrupted", "recovery", "revision", "checkpoint_id"}
     assert m.ResumeRequest().resume_path() == "default"
@@ -1174,6 +1174,9 @@ def test_campaign_api_models_preserve_rest_shapes_and_imports() -> None:
         "room_map_available",
         "can_recover",
         "notice",
+        "keepsakes",
+        "road_arrival",
+        "road_remarks",
     }
 
     # New typed adapter contract models validate strictly (extra='forbid', strict bool/int separation).

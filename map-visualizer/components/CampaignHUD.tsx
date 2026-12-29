@@ -23,7 +23,7 @@ import {
   RegionalHubHooksSection,
 } from "./regions";
 import { describeHealingServiceCost, type CampaignView, type CampaignIntent, type HealingCostKind } from "@/lib/campaign";
-import { iconForAbility, knownAbilityIcon } from "@/lib/assets";
+import { iconForAbility, itemIconUrl, knownAbilityIcon } from "@/lib/assets";
 import { useModalDialog } from "@/lib/useModalDialog";
 
 const button = "rounded border border-stone-600 bg-stone-900 px-3 py-2 text-left text-sm text-stone-100 hover:border-amber-300 focus-visible:outline-2 focus-visible:outline-amber-200 disabled:opacity-40";
@@ -56,6 +56,23 @@ function ConfirmAction({ text, detail, busy, onConfirm, onClose }: {
     {detail && <p className="mb-5 text-sm leading-5 text-amber-200">{detail}</p>}
     <div className="flex gap-3"><button className={button} disabled={busy} onClick={onConfirm}>Confirm</button>
       <button className={button} disabled={busy} onClick={onClose}>Cancel</button></div>
+  </dialog>;
+}
+
+function BargeArrivalModal({ title, text, artUrl, onClose }: {
+  title: string; text: string; artUrl: string; onClose: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useModalDialog(dialog);
+  return <dialog ref={dialog} aria-label={title} onCancel={event => { event.preventDefault(); onClose(); }}
+    className="fixed inset-0 m-auto max-w-2xl rounded-xl border border-amber-500/70 bg-[#171510] p-6 text-stone-100 shadow-2xl backdrop:bg-black/80">
+    <h2 className="mb-3 font-serif text-2xl text-amber-100">{title}</h2>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    {artUrl && <img src={artUrl} alt={title} className="mb-4 aspect-[3/2] w-full rounded-lg border border-stone-700 object-cover" />}
+    <p className="mb-5 text-sm leading-6 text-stone-200">{text}</p>
+    <div className="flex justify-end">
+      <button type="button" className={`${button} border-amber-400/70 bg-amber-950/60 text-amber-100`} onClick={onClose}>Step onto the quay</button>
+    </div>
   </dialog>;
 }
 
@@ -208,6 +225,7 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
   const [hero, setHero] = useState("");
   const [advancing, setAdvancing] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<{ text: string; detail?: string; intent: CampaignIntent } | null>(null);
+  const [dismissedArrival, setDismissedArrival] = useState<string | null>(null);
   const documentRef = useRef<HTMLElement>(null);
   const arrivalRequest = useRef<string | null>(null);
   useEffect(() => {
@@ -280,6 +298,16 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
       <h2 className="text-xs uppercase tracking-wide text-amber-200">Just now</h2>
       {data.view.messages.map((row, index) => <p key={`${row.id}:${index}`} className="text-sm leading-6 text-stone-200">{row.text}</p>)}
     </section>}
+    {(data.road_remarks?.length ?? 0) > 0 && <div className="space-y-2 border-b border-stone-700 pb-3">
+      {data.road_remarks?.map(remark => <section key={remark.id} aria-label={remark.title} className="rounded border border-amber-700/70 bg-amber-950/25 p-3">
+        <h2 className="mb-1.5 text-xs uppercase tracking-wide text-amber-200">{remark.title}</h2>
+        <div className="flex items-start gap-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {remark.portrait_url && <img src={remark.portrait_url} alt="" className="h-16 w-12 shrink-0 rounded border border-amber-200/30 object-cover" />}
+          <p className="text-sm leading-6 text-stone-100">{remark.text}</p>
+        </div>
+      </section>)}
+    </div>}
     {data.view.document && <section ref={documentRef} aria-label="Document" className="rounded border border-amber-900 bg-amber-950/20 p-3">
       <p className="whitespace-pre-line leading-6">{data.view.document.text}</p>
       <button className={`${button} mt-3`} disabled={blocked} onClick={() => onIntent({ type: "close_document" })}>Close document</button>
@@ -383,7 +411,7 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
       ) : data.regional_arcs?.active_arc === "castle_intrigue" && data.regional_arcs.castle_intrigue ? (
         <CastleIntrigueArcWorkspace ci={data.regional_arcs.castle_intrigue} busy={blocked} onIntent={onIntent} />
       ) : (
-        <DistrictScene key={data.view.location} data={data} busy={blocked} onTravel={travel} controls={controls} desktop />
+        <DistrictScene key={data.view.location} data={data} busy={blocked} onTravel={travel} controls={controls} desktop roadRemarks={data.road_remarks ?? []} />
       )}
 
     </div>
@@ -407,6 +435,20 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
               {service.reason && <p className="mt-1 text-xs text-stone-400">{service.reason}</p>}
             </div>)}
           </div>)}
+        </section>}
+        {(data.keepsakes?.length ?? 0) > 0 && <section className={`${box} mt-4 space-y-3`} aria-label="Keepsakes">
+          <h3 className="font-semibold">Keepsakes</h3>
+          {data.keepsakes?.map(k => {
+            const icon = itemIconUrl(k.icon_id);
+            return <div key={k.id} className="flex items-center gap-3 border-t border-stone-700 pt-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {icon && <img src={icon} alt="" className="h-8 w-8 shrink-0 rounded border border-stone-700 bg-black" />}
+              <div>
+                <p className="text-sm font-medium text-stone-100">{k.name}</p>
+                <p className="text-xs text-stone-400">Keepsake from the road north · no monetary value</p>
+              </div>
+            </div>;
+          })}
         </section>}
       </>}
       {panel === "Supplies & rest" && <>
@@ -449,10 +491,18 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
       )}
       {panel === "Trade" && (shop ? <CampaignTrade data={data} shop={shop} busy={blocked} onIntent={onIntent} /> : <p className="text-sm text-stone-400">There is no one to trade with here.</p>)}
     </CampaignPanel>}
+    {data.road_arrival && dismissedArrival !== data.id && (
+      <BargeArrivalModal
+        title={data.road_arrival.title}
+        text={data.road_arrival.text}
+        artUrl={data.road_arrival.art_url}
+        onClose={() => setDismissedArrival(data.id)}
+      />
+    )}
     {confirmation && <ConfirmAction text={confirmation.text} detail={confirmation.detail} busy={busy} onClose={() => setConfirmation(null)} onConfirm={() => { onIntent(confirmation.intent); setConfirmation(null); if (confirmation.intent.type === "utility_spell") setPanel(null); }} />}
     {advance && member && <LevelUpPanel key={`${advance.unit_id}:${advance.revision}`} view={advance} kind={member.unit.kind} busy={busy} error={error}
       onClose={() => setAdvancing(null)} onConfirm={(selection, choices) => { onIntent({ type: "level_up", action: { type: "level_up", unit_id: advance.unit_id, target_level: advance.target_level, revision: advance.revision, selection, choices } }); setAdvancing(null); }} />}
-    {!advance && data.spell_choices[0] && <SpellChoicesPanel key={`${data.spell_choices[0].unit_id}:${data.spell_choices[0].revision}`} view={data.spell_choices[0]} busy={busy} error={error}
+    {!(data.road_arrival && dismissedArrival !== data.id) && !advance && data.spell_choices[0] && <SpellChoicesPanel key={`${data.spell_choices[0].unit_id}:${data.spell_choices[0].revision}`} view={data.spell_choices[0]} busy={busy} error={error}
       onConfirm={selection => onIntent({ type: "spell_choices", action: { type: "spell_choices", unit_id: data.spell_choices[0].unit_id, revision: data.spell_choices[0].revision, selection } })} />}
   </main>;
 }
@@ -480,7 +530,7 @@ function CampaignEquipment({ data, busy, onIntent }: { data: CampaignView; busy:
         {row.equipped.active_set !== index && <button className={`${button} mt-2`} disabled={busy || !row.can_switch} onClick={() => onIntent({ type: "switch_weapons", hero: row.id, preset: index as 0 | 1 })}>Switch to set {index + 1}</button>}
       </div>)}</div>
       <details className="mt-3 text-sm"><summary className="cursor-pointer">Carried items</summary>{row.carried.map((item, index) => <div key={`${item.id}:${index}`} className="mt-2 border-t border-stone-800 pt-2">
-        <p>{item.name}{quality(item.quality)} ×{item.qty} · {item.weight * item.qty} lb</p>
+        <p>{item.name}{quality(item.quality)}{item.charges != null ? ` · ${item.charges}/7 charges` : ""} ×{item.qty} · {item.weight * item.qty} lb</p>
         <select aria-label={`Transfer ${item.name}${quality(item.quality)} from ${row.name}`} disabled={busy || !row.can_manage} value="" className="mt-1 max-w-full rounded bg-stone-800 p-2"
           onChange={event => onIntent({ type: "transfer_gear", sender: row.id, item: item.id, recipient: event.target.value, quality: item.quality ?? null })}>
           <option value="">Give one to…</option>{data.equipment.filter(other => other.id !== row.id).map(other => <option key={other.id} value={other.id}>{other.name}</option>)}

@@ -56,6 +56,8 @@ def portable_party(saved):
                 or unit.hp_max_reduction != record.hp_max_reduction):
             raise ValueError('Saved hero and resource records disagree; the original party was preserved.')
         record.gold_gp = 0
+    if not any(u.hp > 0 and not u.dead for u in units.values()):
+        raise ValueError('No hero is conscious to make the journey to Castle Blackmarsh. Load an earlier save.')
     gp = saved.money_cp // 100
     records[sorted(records)[0]].gold_gp = gp
     return d.Party(records=records, units=units, currency_gp=gp, xp_remainder=saved.xp_remainder)
@@ -442,6 +444,15 @@ def project(session, *, notice=None, presentation=None):
                 rem = w4.unit_magical_light_rounds(unit)
                 val = 'permanent' if rem >= w4.PERMANENT_LIGHT_ROUNDS else f'{rem} rounds'
                 resources.append(m.Resource(label=magic_light, value=val))
+            from adventure.wand_campaign import find_wand_stack, WAND_DISPLAY_NAME, WAND_MAX_CHARGES
+            wand_stack = find_wand_stack(record)
+            if wand_stack is not None:
+                live_charges = (
+                    int(unit.feature_uses.get('wand_charges', wand_stack.charges or 0))
+                    if game is not None and not int(unit.feature_uses.get('wand_destroyed', 0))
+                    else (wand_stack.charges if wand_stack.charges is not None else WAND_MAX_CHARGES)
+                )
+                resources.append(m.Resource(label=WAND_DISPLAY_NAME, value=f'{live_charges} / {WAND_MAX_CHARGES} charges'))
             party.append(m.PartyHero(record=record, unit=unit.model_copy(deep=True), resources=resources))
             switch_reason = ('Finish the active battle first.' if in_arc_combat else
                              'Finish the pending decision first.' if pending else
@@ -449,7 +460,7 @@ def project(session, *, notice=None, presentation=None):
                              host._switch_reason(key) if game else None)
             equipment.append(m.Equipment(id=key, name=record.name, weight=services.source_load(state, session.program, key),
                 capacity=gear.capacity(record), equipped=record.equipped,
-                carried=[m.Carried(id=i.id, name=i.name, qty=i.qty, weight=unit_weight(i.id), quality=i.quality)
+                carried=[m.Carried(id=i.id, name=i.name, qty=i.qty, weight=unit_weight(i.id), quality=i.quality, charges=i.charges)
                          for i in record.carried],
                 options={slot: [m.Choice(id=item, name=gear.name(item)) for item in gear.options(record, slot)]
                          for slot in (*gear.BODY_SLOTS, 'main_hand', 'off_hand')},
@@ -714,6 +725,22 @@ def project(session, *, notice=None, presentation=None):
             arena.session_instance = getattr(runtime, 'incarnation', None)
         from campaign_arcs import project_regional_arcs
         regional_arcs = _ensure_regional_launch_intents(project_regional_arcs(session, _state=state))
+        road_memory = getattr(session._record, 'road_memory', None)
+        from adventure.road_remarks import build_road_arrival, build_road_remarks
+        keepsakes = (
+            [m.KeepsakeView(id=k.id, name=k.name, icon_id=k.icon_id, source_story=k.source_story)
+             for k in road_memory.keepsakes]
+            if road_memory is not None
+            else []
+        )
+        road_arrival = build_road_arrival(road_memory) if (road_memory is not None and state.revision == 0) else None
+        road_remarks = build_road_remarks(
+            road_memory,
+            location=state.location,
+            dialogue_actor=state.dialogue_actor,
+            in_regional_arc=in_regional_arc,
+            quests=state.quests,
+        )
         return m.CampaignView(id=session.instance_id, party_id=session.party_id,
             party_name=session._record.party_name or ', '.join(r.name for r in state.party.records.values()),
             revision=state.revision, state_revision=getattr(runtime, 'revision', 0),
@@ -726,4 +753,5 @@ def project(session, *, notice=None, presentation=None):
             quiet_movement=quiet_movement, quiet_cast=quiet_cast,
             regional_arcs=regional_arcs,
             room_map_available=False if (in_regional_arc or in_arc_combat) else (session.quiet_room_map_available() and not pending),
-            can_recover=state.mode == 'defeated' and session._work.checkpoint is not None, notice=notice)
+            can_recover=state.mode == 'defeated' and session._work.checkpoint is not None, notice=notice,
+            keepsakes=keepsakes, road_arrival=road_arrival, road_remarks=road_remarks)

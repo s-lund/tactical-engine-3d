@@ -143,6 +143,8 @@ def build_botanical_arena(program: Program, state: State, rng: random.Random,
             gear.apply_stats(record, unit, record)
         unit.carried_light = projection(record)
         unit.species_id = record.species_id
+        from adventure.wand_campaign import project_wand_to_unit
+        project_wand_to_unit(record, unit)
         game.units[unit.id] = unit
     game.units.update({unit.id: unit for unit in enemies})
     game.consumable_stock = ConsumableStock({}, records)

@@ -4,6 +4,9 @@ import type {
   CombatRequest,
   CreateRequest,
   GameStartRequest,
+  HandoverConfirm,
+  HandoverPreview,
+  HandoverPreviewRequest,
   HTTPValidationError,
   IntentRequest,
   LiveCombatAutosaveRequest,
@@ -212,11 +215,37 @@ async function parseCampaignMutation(response: Response): Promise<CampaignView> 
   return value;
 }
 
-export async function createCampaign(party: SavedParty): Promise<CampaignView> {
+export async function previewCampaignHandover(
+  party: SavedParty,
+  wandBearerId?: string | null,
+): Promise<HandoverPreview> {
+  const payload: HandoverPreviewRequest = {
+    party_id: party.id,
+    party_revision: party.revision,
+    ...(wandBearerId ? { wand_bearer_id: wandBearerId } : {}),
+  };
+  return parseJson<HandoverPreview>(
+    await sessionFetch(
+      `${API_BASE}/campaigns/handover/preview`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      },
+      CAMPAIGN_ACTION_TIMEOUT_MS,
+    ),
+  );
+}
+
+export async function createCampaign(
+  party: SavedParty,
+  handover?: HandoverConfirm | null,
+): Promise<CampaignView> {
   const payload: CreateRequest = {
     party_id: party.id,
     party_revision: party.revision,
     scenario_id: "blackmarsh_opening",
+    ...(handover ? { handover } : {}),
   };
   return parseCampaignMutation(
     await sessionFetch(

@@ -106,7 +106,7 @@ class CampSheet extends Sheet:
 		return r
 
 class Commissions extends CampSheet:
-	func _about(c: Dictionary) -> Array: return [c.view.quests, c.view.documents, _studies(c), District.open(c)]
+	func _about(c: Dictionary) -> Array: return [c.view.quests, c.view.documents, _studies(c), Clicks.list(c, "keepsakes"), District.open(c)]
 	static func _studies(c: Dictionary) -> Array: return Clicks.list(c, "services").filter(func(x: Dictionary) -> bool: return x.intent.type == "study_document")
 	func _build(c: Dictionary) -> void:
 		var all := _begin("Commissions")
@@ -125,19 +125,39 @@ class Commissions extends CampSheet:
 				line.add_child(Ui.words(r.text.text, Camp.WIDE - 54, 17))
 				p[1].add_child(line)
 			all.add_child(p[0])
-		if c.view.documents.is_empty(): return
-		all.add_child(Camp.title("Documents"))
-		for d: Dictionary in c.view.documents:
-			var p := Camp.panel()
-			var t := Ui.words(d.text.text, Camp.WIDE - 28, 17)
-			t.max_lines_visible = 2
-			t.text_overrun_behavior = TextServer.OVERRUN_TRIM_WORD_ELLIPSIS
-			p[1].add_child(t)
-			p[1].add_child(Story._first(part.waits(Ui.button("Read", "Read_" + d.id, func() -> void:
-				_sends({type = "read_document", document = d.id})
-				close(), "small"), District.open(c))))
-			for x: Dictionary in _studies(c): if x.intent.document == d.id: p[1].add_child(Camp.line(part, "Serve_" + x.id, x.label, x.enabled, _sends.bind(x.intent), Camp.WIDE - 28, "", x.get("reason")))
-			all.add_child(p[0])
+		if not c.view.documents.is_empty():
+			all.add_child(Camp.title("Documents"))
+			for d: Dictionary in c.view.documents:
+				var p := Camp.panel()
+				var t := Ui.words(d.text.text, Camp.WIDE - 28, 17)
+				t.max_lines_visible = 2
+				t.text_overrun_behavior = TextServer.OVERRUN_TRIM_WORD_ELLIPSIS
+				p[1].add_child(t)
+				p[1].add_child(Story._first(part.waits(Ui.button("Read", "Read_" + d.id, func() -> void:
+					_sends({type = "read_document", document = d.id})
+					close(), "small"), District.open(c))))
+				for x: Dictionary in _studies(c): if x.intent.document == d.id: p[1].add_child(Camp.line(part, "Serve_" + x.id, x.label, x.enabled, _sends.bind(x.intent), Camp.WIDE - 28, "", x.get("reason")))
+				all.add_child(p[0])
+		var keepsakes := Clicks.list(c, "keepsakes")
+		if keepsakes:
+			all.add_child(Camp.title("Keepsakes"))
+			for k: Dictionary in keepsakes:
+				var p := Camp.panel()
+				var line := Ui.row(10)
+				var ic := Ui.picture("items", k.icon_id)
+				if ic:
+					var tr := TextureRect.new()
+					tr.texture = ic
+					tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+					tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+					tr.custom_minimum_size = Vector2(32, 32)
+					line.add_child(tr)
+				var col := Ui.column(2)
+				col.add_child(Ui.words(k.name, Camp.WIDE - 80, 18, Ui.TEXT))
+				col.add_child(Ui.words("Keepsake from the road north · no monetary value", Camp.WIDE - 80, 15, Color("#A89B83")))
+				line.add_child(col)
+				p[1].add_child(line)
+				all.add_child(p[0])
 
 class Supplies extends CampSheet:
 	var _give := ""      ## the thing that is just being handed over

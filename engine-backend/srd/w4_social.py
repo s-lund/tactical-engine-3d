@@ -237,7 +237,7 @@ NPC_THOUGHT_PROFILES: dict[str, dict[str, str | int]] = {
         "wis": 10,
         "cha": 10,
         "surface": (
-            "The Hessian sits in bruised silence, nursing sore ribs and eyeing the lock."
+            "The Southlander sits in bruised silence, nursing sore ribs and eyeing the lock."
         ),
         "deep": (
             "Quiet resentment simmers beneath fatigue — they want out the moment the way "

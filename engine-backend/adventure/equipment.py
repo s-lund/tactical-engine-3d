@@ -328,7 +328,9 @@ class EquipmentWorld:
                     loads, _cargo = self._cargo_loads()
                     if not other or loads[other.id] + gear.WEIGHTS.get(item, 1) > gear.capacity(other):
                         raise ValueError('The recipient cannot carry that item.')
-                    other.carried.append(ItemStack(id=item, name=gear.name(item)))
+                    other.carried.append(
+                        ItemStack(id=item, name=gear.name(item), quality=owned.quality, charges=owned.charges)
+                    )
                 else:
                     key = 'dropped.' + self.location_id
                     self._source(key, 'Equipment left here', [])

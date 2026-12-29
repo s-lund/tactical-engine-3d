@@ -18,6 +18,7 @@ from pydantic import Field, field_validator, model_validator, ValidationInfo
 
 from adventure import candidate as c
 from adventure import district_state as d
+from adventure.road_memory import RoadMemory
 
 Nat = Annotated[int, Field(strict=True, ge=0)]
 
@@ -500,6 +501,7 @@ class CampaignRecord(d.Model):
     snapshot: Snapshot
     precombat: Snapshot | None = None
     interrupted_combat: bool = False
+    road_memory: RoadMemory | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode='before')
     @classmethod

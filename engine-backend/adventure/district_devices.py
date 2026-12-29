@@ -59,25 +59,30 @@ def dax_equipped(record, item: str, copies_needed: int = 1) -> bool:
     return count(record, item, 'dax') >= copies_needed
 
 
-def add_stack(record, item: str, qty: int = 1, quality=None) -> None:
-    for stack in record.carried:
-        if stack.id == item and stack.quality == quality:
-            stack.qty += qty
-            return
-    record.carried.append(ItemStack(id=item, name=gear.name(item), qty=qty, quality=quality))
+def add_stack(record, item: str, qty: int = 1, quality=None, charges: int | None = None) -> None:
+    if charges is None:
+        for stack in record.carried:
+            if stack.id == item and stack.quality == quality and stack.charges is None:
+                stack.qty += qty
+                return
+    record.carried.append(ItemStack(id=item, name=gear.name(item), qty=qty, quality=quality, charges=charges))
 
 
-def remove_units(record, item: str, qty: int, quality=...) -> None:
+def remove_units(record, item: str, qty: int, quality=...) -> int | None:
+    removed_charges: int | None = None
     for stack in record.carried:
         if qty <= 0:
             break
         if stack.id == item and (quality is ... or stack.quality == quality):
+            if removed_charges is None and stack.charges is not None:
+                removed_charges = stack.charges
             used = min(stack.qty, qty)
             stack.qty -= used
             qty -= used
     if qty:
         raise ValueError('item_not_carried')
     record.carried = [s for s in record.carried if s.qty > 0]
+    return removed_charges
 
 
 def pay(state: State, amount: int) -> None:
@@ -470,9 +475,9 @@ def transfer(state: State, program, sender: str, recipient: str, item: str, qual
         raise ValueError('item_equipped_or_missing')
     if not _fits(state, program, recipient, unit_weight(item)):
         raise ValueError('The recipient cannot carry that item.')
-    remove_units(source, item, 1, quality)
+    removed_charges = remove_units(source, item, 1, quality)
     gear.validate(source)
-    add_stack(state.party.records[recipient], item, 1, quality)
+    add_stack(state.party.records[recipient], item, 1, quality, charges=removed_charges)
     for key in (sender, recipient):
         gear.apply_stats(state.party.records[key], state.party.units[key], state.party.records[key])
 

@@ -2184,6 +2184,8 @@ def _build_arc_arena(
         if not unit.carried_light and not unit.wild_shape_backup and shared_bag.get("item.torch", 0) > 0:
             unit.carried_light = {"item": "torch", "bright": 4, "total": 8, "rounds": 600}
         unit.species_id = rec.species_id
+        from adventure.wand_campaign import project_wand_to_unit
+        project_wand_to_unit(rec, unit)
         if coven_ward_active:
             # 1214 Coven Marsh-Ward Charm: protects against max-HP drain for this assault.
             if "aura_of_life" not in unit.conditions:
@@ -2501,6 +2503,8 @@ def _reconcile_arena_party_to_state(state, game: GameSession, stored: StoredArcR
         rec = state.party.records[uid]
         rec.hp, rec.hp_max = unit.hp, unit.hp_max
         rec.hp_max_reduction = unit.hp_max_reduction
+        from adventure.wand_campaign import reconcile_wand_from_unit
+        reconcile_wand_from_unit(rec, unit)
         if game.consumable_stock is not None and uid in game.consumable_stock.characters:
             rec.stash = [i.model_copy(deep=True) for i in game.consumable_stock.characters[uid].stash]
         copied = durable_copy(unit)

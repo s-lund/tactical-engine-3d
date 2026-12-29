@@ -257,17 +257,20 @@ class CampaignSession(DistrictSession):
 
     @classmethod
     def create(cls, store: CampaignStore, ir, party, *, party_name: str = '',
-               elapsed_rounds: int = 0, last_rest_round: int | None = None, **kwargs):
+               elapsed_rounds: int = 0, last_rest_round: int | None = None,
+               road_memory=None, **kwargs):
         return cls.create_with_region(
             store, ir, party, region=None, party_name=party_name,
-            elapsed_rounds=elapsed_rounds, last_rest_round=last_rest_round, **kwargs,
+            elapsed_rounds=elapsed_rounds, last_rest_round=last_rest_round,
+            road_memory=road_memory, **kwargs,
         )
 
     @classmethod
     def create_with_region(cls, store: CampaignStore, ir, party, *,
                            region: RegionalSnapshot | None = None,
                            party_name: str = '', elapsed_rounds: int = 0,
-                           last_rest_round: int | None = None, **kwargs):
+                           last_rest_round: int | None = None,
+                           road_memory=None, **kwargs):
         """Create a new campaign branch and optional regional snapshot in one SQLite transaction."""
         if 'instance_id' in kwargs or '_restore_state' in kwargs:
             raise ValueError('new_campaign_requires_new_identity')
@@ -277,7 +280,8 @@ class CampaignSession(DistrictSession):
         snapshot = capture(session._work.state, session._work.rng.getstate())
         validate_snapshot(snapshot, session)
         record = CampaignRecord(id=session.state.instance_id, party_id=str(uuid4()), party_name=party_name,
-            campaign_id=ir.campaign, packages=session.pins(), snapshot=snapshot)
+            campaign_id=ir.campaign, packages=session.pins(), snapshot=snapshot,
+            road_memory=road_memory)
         record = CampaignStore._validated(record)
         for u in session._work.state.party.units.values():
             if type(u.movement_max) is int:
@@ -484,6 +488,11 @@ class CampaignSession(DistrictSession):
             snapshot=snapshot,
             precombat=checkpoint,
             interrupted_combat=work.state.mode == 'combat',
+            road_memory=(
+                previous.road_memory.model_copy(deep=True)
+                if previous.road_memory is not None
+                else None
+            ),
         )
 
     def _prepare_ordinary_region_with_record(self, work: Work) -> tuple[RegionalSnapshot | None, CampaignRecord | None]:

@@ -6,7 +6,7 @@ const FOLDS := ["Light", "Spells", "Stashes"]
 const THERE := ["Give one to…"]
 ## Only in the Godot version.  The rest of a fight is compared by tests/same_choices.mjs.
 const NEW := ["Attacks", "Spells", "Healing", "All", "No entries yet."]
-const LOCAL := ["OpenGear", "FoldLight", "FoldSpells", "FoldStashes", "LogFold", "CloseGearContent"]
+const LOCAL := ["OpenGear", "FoldLight", "FoldSpells", "FoldStashes", "LogFold", "CloseGearContent", "StoryRoad"]
 var battle := Battle.new()
 var hud: Hud
 var sent: Array = []

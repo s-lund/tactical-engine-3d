@@ -91,7 +91,7 @@ clock:
   - at: 6
     day: 4
     effect: 'set_flag: flag.prisoners_starving'
-    narrative: The prisoners stop being fed.
+    narrative: The last of the flour is gone. The prisoners stop being fed.
   - at: 12
     day: 6
     effect: 'set_flag: flag.too_late'

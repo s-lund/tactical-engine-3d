@@ -233,6 +233,20 @@ def active_campaign():
         raise failure(exc) from exc
 
 
+@router.post('/campaigns/handover/preview', response_model=m.HandoverPreview)
+def preview_campaign_handover(body: m.HandoverPreviewRequest):
+    """Read-only preview of what travels on the barge to Castle Blackmarsh."""
+    with current_runtime()._action_lock:
+        try:
+            saved = get_store().get_party(body.party_id)
+            if saved.revision != body.party_revision:
+                raise CampaignConflict('Saved party changed.')
+            from adventure.road_handover import preview_handover
+            return preview_handover(saved, get_store(), wand_bearer_id=body.wand_bearer_id)
+        except (KeyError, ValueError) as exc:
+            raise failure(exc) from exc
+
+
 @router.post('/campaigns', response_model=m.CampaignView)
 def create_campaign(body: m.CreateRequest):
     with current_runtime()._action_lock:
@@ -242,10 +256,25 @@ def create_campaign(body: m.CreateRequest):
             if saved.revision != body.party_revision:
                 raise CampaignConflict('Saved party changed.')
             ir, catalog, bindings, _ = package()
-            session = PlayerCampaignSession.create(store(), ir, portable_party(saved), catalog=catalog,
-                bindings=bindings, party_name=saved.name, elapsed_rounds=saved.elapsed_rounds,
-                last_rest_round=saved.last_rest_round,
-                districts=campaign_packages.registered_districts())
+            if body.handover is not None:
+                from adventure.road_handover import prepare_handover_party
+                party, road_memory, elapsed_rounds, last_rest_round = prepare_handover_party(
+                    saved,
+                    get_store(),
+                    wand_bearer_id=body.handover.wand_bearer_id,
+                )
+            else:
+                party = portable_party(saved)
+                road_memory = None
+                elapsed_rounds = saved.elapsed_rounds
+                last_rest_round = saved.last_rest_round
+            session = PlayerCampaignSession.create(
+                store(), ir, party, catalog=catalog,
+                bindings=bindings, party_name=saved.name, elapsed_rounds=elapsed_rounds,
+                last_rest_round=last_rest_round,
+                road_memory=road_memory,
+                districts=campaign_packages.registered_districts(),
+            )
             result = project(session, notice='A separate expedition now owns this party copy. The original saved party is unchanged.')
             activate(session)
             return result

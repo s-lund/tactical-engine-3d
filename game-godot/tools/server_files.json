@@ -585,6 +585,9 @@
   "open adventure/loader.py",
   "open adventure/text_assets.py"
  ],
+ "content/text/blackmarsh_road.yaml": [
+  "open adventure/text_assets.py"
+ ],
  "content/text/blackmarsh_smoking_bay_slice1.yaml": [
   "open adventure/loader.py",
   "open adventure/text_assets.py"

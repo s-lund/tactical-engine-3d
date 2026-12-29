@@ -358,7 +358,7 @@ _BYSTANDER_NAME: dict[str, str] = {
     "actor.tam": "Tam Vetch",
     "actor.sela": "Sela Corry",
     "actor.ned": "Ned",
-    "actor.hessian": "The Hessian",
+    "actor.hessian": "The Southlander",
 }
 
 

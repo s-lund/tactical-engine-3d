@@ -32,7 +32,7 @@ DEFAULT_REGION_FACTS: dict[str, tuple[str, list[TerritoryFact]]] = {
     "drowned_mill": (
         "outdoor",
         [
-            TerritoryFact("settlements", "Hollowbeck hamlet lies downstream along the mill road.", 4200, "drowned_mill"),
+            TerritoryFact("settlements", "Ashgate village lies downstream along the mill road.", 4200, "drowned_mill"),
             TerritoryFact("bodies_of_water", "The flooded millrace and millpond cut across the valley floor.", 60, "drowned_mill"),
             TerritoryFact("prevalent_plant", "Waterlogged alder and river reeds dominate the banks.", 30, "drowned_mill"),
             TerritoryFact("prevalent_beast", "Marsh frogs and scavenging river rats are most numerous.", 120, "drowned_mill"),
@@ -48,7 +48,7 @@ DEFAULT_REGION_FACTS: dict[str, tuple[str, list[TerritoryFact]]] = {
             TerritoryFact("bodies_of_water", "The Beck river winds past the southern embankment.", 200, "hollowbeck"),
             TerritoryFact("prevalent_plant", "Oak and birch groves ring the outer fields.", 400, "hollowbeck"),
             TerritoryFact("prevalent_beast", "Herd sheep and stray hounds roam the outskirts.", 300, "hollowbeck"),
-            TerritoryFact("prevalent_mineral", "Limestone outcrops and iron-veined shale ridge the northern mine.", 120, "hollowbeck"),
+            TerritoryFact("prevalent_mineral", "Limestone outcrops and iron-veined shale ridge the eastern mine.", 120, "hollowbeck"),
             TerritoryFact("portals", "No open planar portals resonate in the surrounding hills.", 250, "hollowbeck"),
             TerritoryFact("powerful_creature", "No CR 10+ extraplanar or undead creature is detected within range.", 250, "hollowbeck"),
         ],

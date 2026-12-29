@@ -86,7 +86,7 @@ class CampaignEntry(BaseModel):
     live_checkpoint: LiveCheckpointRead | None = None
 
 
-_IDENTITY = ("schema_version", "format", "id", "party_id", "campaign_id", "packages", "migrations")
+_IDENTITY = ("schema_version", "format", "id", "party_id", "campaign_id", "packages", "migrations", "road_memory")
 # Readable record schemas. Versions 1–12 are upgraded in memory by the explicit
 # campaign_state.migrate_record_payload; writes always use the current version.
 _CURRENT = CURRENT_SCHEMA

@@ -16,6 +16,7 @@ import {
   initGame,
   loadCampaignManualSave,
   loadSave,
+  previewCampaignHandover,
   renameParty,
   resumeCampaign,
   setLiveCombatAutosave,
@@ -32,7 +33,7 @@ import {
 } from "@/lib/arena-selection";
 import type { CampaignManualSave, CampaignSummary, CampaignView } from "@/lib/campaign";
 import type { CharacterRecord, SaveSummary, SavedParty, ScenarioView } from "@/lib/frame";
-import type { ResumeRequest } from "@/lib/generated-api";
+import type { HandoverPreview, ResumeRequest } from "@/lib/generated-api";
 import type { CampaignSaveProblem } from "@/components/CampaignSaves";
 import type { GameState } from "@/lib/types";
 
@@ -110,6 +111,14 @@ export interface SessionRestoration {
   handleSaveCampaignGame: (campaign: CampaignView, name: string) => Promise<boolean>;
   handleLoadManualSave: (saveId: string, recovery?: "default" | "precombat") => Promise<void>;
   handleDepartParty: (party: SavedParty, scenario: string) => Promise<void>;
+  handoverParty: SavedParty | null;
+  handoverPreview: HandoverPreview | null;
+  handoverWandBearer: string | null;
+  handoverBusy: boolean;
+  handoverError: string | null;
+  selectHandoverWandBearer: (heroId: string) => Promise<void>;
+  confirmHandover: () => Promise<void>;
+  cancelHandover: () => void;
   handleRenameParty: (party: SavedParty, name: string) => Promise<void>;
   handleContinueFromMenu: (campaign: CampaignView | null, state: GameState | null) => void;
   toggleParty: (characterId: string) => void;
@@ -159,6 +168,11 @@ export function useSessionRestoration(
   const [menuRefreshing, setMenuRefreshing] = useState(false);
   const [saveBusy, setSaveBusy] = useState(false);
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
+  const [handoverParty, setHandoverParty] = useState<SavedParty | null>(null);
+  const [handoverPreview, setHandoverPreview] = useState<HandoverPreview | null>(null);
+  const [handoverWandBearer, setHandoverWandBearer] = useState<string | null>(null);
+  const [handoverBusy, setHandoverBusy] = useState(false);
+  const [handoverError, setHandoverError] = useState<string | null>(null);
 
   const menuGenerationRef = useRef(0);
   // Dedicated generation for background tab-reload restore so dismissing
@@ -553,8 +567,88 @@ export function useSessionRestoration(
     [frameBusy, enterCampaignPlay],
   );
 
+  const partyNeedsHandover = useCallback((party: SavedParty): boolean => {
+    if (party.money_cp % 100 !== 0) return true;
+    if (Object.values(party.inventory ?? {}).some((qty) => qty > 0)) return true;
+    if ((party.wand_charges ?? 0) > 0 || Boolean(party.wand_bearer_id)) return true;
+    if (party.road_progress) return true;
+    if (party.adventure_history.includes("drowned_mill") || party.adventure_history.includes("hollowbeck")) {
+      return true;
+    }
+    if (party.members.length > 0 && party.members.every((member) => member.hp <= 0)) return true;
+    return false;
+  }, []);
+
+  const openHandover = useCallback(async (party: SavedParty) => {
+    setHandoverParty(party);
+    setHandoverPreview(null);
+    setHandoverError(null);
+    setHandoverBusy(true);
+    const initialBearer = party.wand_bearer_id ?? null;
+    setHandoverWandBearer(initialBearer);
+    try {
+      const preview = await previewCampaignHandover(party, initialBearer);
+      setHandoverPreview(preview);
+      setHandoverWandBearer(preview.wand?.bearer_id ?? initialBearer);
+    } catch (err) {
+      setHandoverError(err instanceof Error ? err.message : "Could not load handover preview.");
+    } finally {
+      setHandoverBusy(false);
+    }
+  }, []);
+
+  const selectHandoverWandBearer = useCallback(
+    async (heroId: string) => {
+      if (!handoverParty) return;
+      setHandoverWandBearer(heroId);
+      setHandoverBusy(true);
+      setHandoverError(null);
+      try {
+        const preview = await previewCampaignHandover(handoverParty, heroId);
+        setHandoverPreview(preview);
+      } catch (err) {
+        setHandoverError(err instanceof Error ? err.message : "Could not update wand bearer.");
+      } finally {
+        setHandoverBusy(false);
+      }
+    },
+    [handoverParty],
+  );
+
+  const cancelHandover = useCallback(() => {
+    setHandoverParty(null);
+    setHandoverPreview(null);
+    setHandoverWandBearer(null);
+    setHandoverError(null);
+    setHandoverBusy(false);
+  }, []);
+
+  const confirmHandover = useCallback(async () => {
+    if (!handoverParty || handoverBusy) return;
+    setHandoverBusy(true);
+    setHandoverError(null);
+    try {
+      const campaignView = await createCampaign(handoverParty, {
+        wand_bearer_id: handoverWandBearer ?? undefined,
+      });
+      setHandoverParty(null);
+      setHandoverPreview(null);
+      setHandoverWandBearer(null);
+      enterCampaignPlay(campaignView);
+    } catch (err) {
+      await refreshMenu();
+      setHandoverError(err instanceof Error ? err.message : "Could not start the campaign.");
+    } finally {
+      setHandoverBusy(false);
+    }
+  }, [handoverParty, handoverBusy, handoverWandBearer, enterCampaignPlay, refreshMenu]);
+
   const handleDepartParty = useCallback(
     async (party: SavedParty, scenario: string) => {
+      if (scenario === "blackmarsh_opening" && partyNeedsHandover(party)) {
+        await openHandover(party);
+        return;
+      }
       setFrameMutating(true);
       setFrameError(null);
       try {
@@ -570,7 +664,7 @@ export function useSessionRestoration(
         setFrameMutating(false);
       }
     },
-    [enterCampaignPlay, enterStandalonePlay, refreshMenu],
+    [enterCampaignPlay, enterStandalonePlay, openHandover, partyNeedsHandover, refreshMenu],
   );
 
   const handleRenameParty = useCallback(
@@ -673,6 +767,14 @@ export function useSessionRestoration(
     handleSaveCampaignGame,
     handleLoadManualSave,
     handleDepartParty,
+    handoverParty,
+    handoverPreview,
+    handoverWandBearer,
+    handoverBusy,
+    handoverError,
+    selectHandoverWandBearer,
+    confirmHandover,
+    cancelHandover,
     handleRenameParty,
     handleContinueFromMenu,
     toggleParty,

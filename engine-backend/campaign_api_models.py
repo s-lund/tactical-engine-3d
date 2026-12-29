@@ -255,10 +255,141 @@ class CombatRequest(Strict):
     playback_epoch: str | None = None
 
 
+class HandoverConfirm(Strict):
+    wand_bearer_id: str | None = None
+
+
 class CreateRequest(Strict):
     scenario_id: Literal['blackmarsh_opening'] = 'blackmarsh_opening'
     party_id: str
     party_revision: Annotated[int, Field(strict=True, ge=0)]
+    handover: HandoverConfirm | None = None
+
+
+class HandoverPreviewRequest(Strict):
+    party_id: str
+    party_revision: Annotated[int, Field(strict=True, ge=0)]
+    wand_bearer_id: str | None = None
+
+
+class HandoverItemNote(Strict):
+    id: str
+    name: str
+    qty: int = 1
+    note: str = ''
+
+
+class HandoverPotionAssignment(Strict):
+    hero_id: str
+    hero_name: str
+    qty: int
+
+
+class HandoverCarriedItem(Strict):
+    id: str
+    name: str
+    qty: int = 1
+    hero_id: str
+    hero_name: str
+    note: str = ''
+
+
+class HandoverWandView(Strict):
+    name: str
+    charges: int
+    max_charges: int = 7
+    bearer_id: str | None = None
+    bearer_name: str | None = None
+    needs_bearer_choice: bool = False
+
+
+class KeepsakeView(Strict):
+    id: str
+    name: str
+    icon_id: str
+    source_story: str
+
+
+class RoadArrivalView(Strict):
+    title: str
+    text: str
+    art_url: str
+
+
+class RoadRemarkView(Strict):
+    id: str
+    location: str
+    title: str
+    text: str
+    speaker: str | None = None
+    speaker_name: str | None = None
+    portrait_url: str | None = None
+    portrait_key: str | None = None
+
+
+class HandoverPreview(Strict):
+    party_id: str
+    party_name: str
+    party_revision: int
+    can_depart: bool
+    blockers: list[str] = Field(default_factory=list)
+    gold_before_gp: int
+    remainder_cp: int
+    gold_after_gp: int
+    day_before: int
+    day_after: int
+    rested_heroes: list[str] = Field(default_factory=list)
+    unrested_heroes: list[str] = Field(default_factory=list)
+    potions: list[HandoverPotionAssignment] = Field(default_factory=list)
+    carried_items: list[HandoverCarriedItem] = Field(default_factory=list)
+    wand: HandoverWandView | None = None
+    wand_bearer_choices: list['Choice'] = Field(default_factory=list)
+    keepsakes: list[KeepsakeView] = Field(default_factory=list)
+    eaten_on_barge: list[HandoverItemNote] = Field(default_factory=list)
+    left_behind: list[HandoverItemNote] = Field(default_factory=list)
+    outcomes: list[str] = Field(default_factory=list)
+
+
+class RoadStopView(Strict):
+    id: str
+    stage: Literal['road', 'campaign_destination']
+    title: str
+    place_label: str
+    hex_id: str
+    summary: str
+    x: float
+    y: float
+    status: Literal['available', 'active', 'completed', 'abandoned', 'failed']
+    can_enter: bool
+    reason: str | None = None
+    outcome_label: str | None = None
+
+
+class RoadStateView(Strict):
+    party_id: str
+    party_name: str
+    party_revision: int
+    intro_seen: bool = False
+    intro_title: str
+    intro_text: str
+    track_art_url: str
+    map_art_url: str
+    route_waypoints: list[list[float]] = Field(default_factory=list)
+    marker_index: int = 0
+    stops: list[RoadStopView] = Field(default_factory=list)
+    needs_handover: bool = False
+    active_stop_id: str | None = None
+    leave_warning: str | None = None
+
+
+class RoadStartRequest(Strict):
+    scenario_id: Literal['drowned_mill', 'hollowbeck']
+    revision: Annotated[int, Field(strict=True, ge=0)]
+
+
+class RoadLeaveRequest(Strict):
+    revision: Annotated[int, Field(strict=True, ge=0)]
+    confirmed: bool = False
 
 
 ResumePath = Literal['default', 'precombat', 'live_checkpoint']
@@ -344,6 +475,7 @@ class Carried(Choice):
     qty: int
     weight: float
     quality: str | None = None
+    charges: int | None = None
 
 
 class Equipment(Strict):
@@ -441,6 +573,9 @@ class CampaignView(Strict):
     room_map_available: bool = False
     can_recover: bool
     notice: str | None = None
+    keepsakes: list[KeepsakeView] = Field(default_factory=list)
+    road_arrival: RoadArrivalView | None = None
+    road_remarks: list[RoadRemarkView] = Field(default_factory=list)
 
 
 class CampaignSummary(Strict):

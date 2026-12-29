@@ -36,6 +36,7 @@ func _ready() -> void:
 	battle.wish.connect(send)
 	battle.hud.again.connect(begin)
 	battle.hud.menu.connect(_to_menu)
+	battle.hud.leave_road.connect(_to_road)
 	battle.hud.save.connect(_save)
 	battle.hud.room.connect(_room)
 	battle.hud.waits = link.waits
@@ -119,6 +120,20 @@ func _to_menu() -> void:
 	battle.stuck = false
 	_fight(false)
 	menus.open()
+
+func _to_road() -> void:
+	if battle.acting and not battle.stuck or _sent > 0: return
+	var pid: Variant = link.state.get("saved_party_id")
+	if not pid is String or pid == "": return
+	if menus == null:
+		menus = Menus.new(link)
+		_listen()
+		add_child(menus)
+		menus.ready_ = true
+	battle.stuck = false
+	_fight(false)
+	menus.visible = true
+	menus.road.open_leave(pid)
 
 func _enter() -> void:
 	menus.close()

@@ -27,8 +27,8 @@ GEAR_COST_CP: dict[str, int | None] = {
     'thieves_tools': 25 * GP, 'healers_kit': 5 * GP, 'holy_symbol': None,
     'rope': 1 * GP,  # Adventuring Gear p95 / Rope p99, SRD_CC_v5.2.pdf.
 }
-# Magic Items → Potion of Healing (Common); Spellcasting Services pricing context.
-MAGIC_ITEMS = frozenset({'item.potion_healing'})
+# Magic Items → Potion of Healing (Common), Wand of Magic Missiles (Uncommon); Spellcasting Services pricing context.
+MAGIC_ITEMS = frozenset({'item.potion_healing', 'wand_magic_missiles'})
 
 COST_CP: dict[str, int | None] = {**WEAPON_COST_CP, **ARMOR_COST_CP, **GEAR_COST_CP}
 

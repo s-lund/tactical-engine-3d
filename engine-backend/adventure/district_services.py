@@ -13,6 +13,7 @@ from adventure.candidate import Candidate
 from adventure.district_state import Roll, State
 from adventure.equipment import EquipmentWorld
 from adventure.lighting import LightingWorld
+from adventure.resources import ROUNDS_PER_HOUR
 from models import ItemStack
 from srd.carried_light import consume, projection, quantity
 from srd.checks import resolve_skill_check
@@ -93,10 +94,25 @@ def elapse(state: State, rounds: int, rng: random.Random | None = None, *, comba
         if work.state is not state or work.rng is not rng:
             raise ValueError('object_burning_clock_actual_work_required')
         return elapse_authored_object_burning(program, work, rounds)
-    return elapse_party_and_fuel(state, rounds, rng, combat=combat, advance_k3=advance_k3)
+    return elapse_party_and_fuel(
+        state,
+        rounds,
+        rng,
+        combat=combat,
+        advance_k3=advance_k3,
+        game=getattr(work, 'game', None) if work is not None else None,
+    )
 
 
-def elapse_party_and_fuel(state: State, rounds: int, rng: random.Random | None = None, *, combat: bool = False, advance_k3: bool = True) -> None:
+def elapse_party_and_fuel(
+    state: State,
+    rounds: int,
+    rng: random.Random | None = None,
+    *,
+    combat: bool = False,
+    advance_k3: bool = True,
+    game=None,
+) -> None:
     """Use the same unit tick sequence as WorldSession._elapse, without its bag."""
     if rounds < 0:
         raise ValueError('negative_duration')
@@ -156,7 +172,12 @@ def elapse_party_and_fuel(state: State, rounds: int, rng: random.Random | None =
                             gear.apply_stats(record, state.party.units[hero_id], record)
         if not combat and hero_id in state.party.units:
             state.party.units[hero_id].carried_light = projection(record)
+    prev_day = state.elapsed_rounds // (24 * ROUNDS_PER_HOUR)
     state.elapsed_rounds += rounds
+    dawns = state.elapsed_rounds // (24 * ROUNDS_PER_HOUR) - prev_day
+    if dawns > 0:
+        from adventure.wand_campaign import recharge_wands_for_dawns
+        recharge_wands_for_dawns(state, dawns, rng, game=game)
     from adventure.district_w4 import tick_o1_effects
     tick_o1_effects(state, rounds)
     if advance_k3 and (state.k3_travel.clocks or state.k3_travel.signals):

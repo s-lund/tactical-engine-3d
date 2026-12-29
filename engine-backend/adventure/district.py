@@ -1155,7 +1155,10 @@ class _DistrictSessionBase:
         def mutate(work):
             self._exploring(work.state)
             record = work.state.party.records.get(sender)
-            if quality is not None or (record is not None and devices.count(record, item, 'dax')):
+            has_charged = record is not None and any(
+                s.id == item and s.qty > 0 and s.charges is not None for s in record.carried
+            )
+            if quality is not None or has_charged or (record is not None and devices.count(record, item, 'dax')):
                 devices.transfer(work.state, self.program, sender, recipient, item, quality)
             else:
                 services.transfer_gear(work.state, self.program, sender, recipient, item, work=work)

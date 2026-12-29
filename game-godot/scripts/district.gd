@@ -2,7 +2,7 @@ class_name District extends Story
 ## The places of the Blackmarsh campaign (CampaignHUD.tsx, DistrictScene.tsx): in a column on the right who the party is, what can be done here and the maps; below the picture the place itself and what has just happened.
 ## The sheets that open from here are in camp.gd.  Everything chosen here is sent as an intent of the campaign.
 ## While the party is in one of the regions, that region stands here instead of the place (region.gd): its picture, its choices and its ledger.
-const BLOCKS := ["Prepare", "Notice", "Back", "Warns", "Deeds", "Lost", "Check", "Page", "Away", "Acting", "Choices", "Boxes", "Temple", "Trade", "Hooks", "Ways"]
+const BLOCKS := ["Prepare", "Notice", "Remarks", "Back", "Warns", "Deeds", "Lost", "Check", "Page", "Away", "Acting", "Choices", "Boxes", "Temple", "Trade", "Hooks", "Ways"]
 ## Beside the warnings of two fights in which a hero can lose maximum hit points (lifeDrainGuidance; NOTICE and docs/writing/blackmarsh-life-drain-guidance.md).
 const DRAINS := {"bmu2.warning.attack_ring" = "A hero dies if their maximum HP reaches 0. Keep the specters out of reach or use Turn Undead to interrupt them.",
 	"bmu2.warning.attack_castellan" = "Thale’s Life Drain requires a Constitution save. Stay out of his melee reach to avoid it. A hero dies if their maximum HP reaches 0."}
@@ -16,6 +16,8 @@ var hero := ""      ## who acts where one hero has to
 var _turned_to := ""      ## the map that is shown
 var _at := ""
 var _greeted := ""
+var _arrival_seen := ""
+var arrival_sheet: Sheet
 
 func _init(hud_: Hud) -> void:
 	super(hud_, "District", BLOCKS)
@@ -57,7 +59,12 @@ func show_state(s: Dictionary) -> void:
 	blocks.Prepare.build([waits.name] if waits and hud.prepare.put_off and not hud.level.visible else null, func() -> void: blocks.Prepare.add_child(Ui.button("Choose spells — " + waits.name, "ChooseSpells", hud.prepare.again, "gold")))
 	blocks.Notice.build([c.notice] if c.get("notice") else null, func() -> void: _box(blocks.Notice).add_child(Ui.words(c.notice, _inside(), 16, Ui.SOFT)))
 	_show_region(c, free)
-	if region: return
+	if region:
+		blocks.Remarks.build(null, Callable())
+		return
+	var remarks := Clicks.list(c, "road_remarks")
+	blocks.Remarks.build([remarks] if remarks else null, _remarks.bind(remarks))
+	_show_arrival(c)
 	blocks.Lost.build([c.can_recover] if v.mode == "defeated" else null, _lost.bind(c))
 	blocks.Check.build([v.pending_check] if v.get("pending_check") is Dictionary else null, _check.bind(c, v.get("pending_check")))
 	blocks.Page.build([v.document, free] if v.get("document") is Dictionary else null, _document.bind(v.get("document"), free))
@@ -90,7 +97,7 @@ func show_state(s: Dictionary) -> void:
 	maps.build([now, c.maps.map(func(m: Dictionary) -> Array: return [m.id, m.title]), free, hud.root.size.y] if now else null, _maps.bind(c, now, free))
 	here.build([v.name, v.description, v.paragraphs, v.messages.is_empty(), hud.root.size], _place.bind(v))
 	news.build([v.messages, hud.root.size] if v.messages else null, _just_now.bind(v.messages))
-	hud.place.portraits(c.scene, below)
+	_show_portraits(c, remarks)
 
 ## A region has its own places, people and maps; what belongs to the castle is not offered there.
 func _show_region(c: Dictionary, free: bool) -> void:
@@ -134,6 +141,8 @@ func forget() -> void:
 	_turned_to = ""
 	_at = ""
 	_greeted = ""
+	_arrival_seen = ""
+	if arrival_sheet and arrival_sheet.visible: arrival_sheet.close()
 	region = null
 
 func home() -> Control:
@@ -399,6 +408,75 @@ func _maps(c: Dictionary, now: Dictionary, free: bool) -> void:
 	v.add_child(Ui.label(now.perspective, 15, Color("#A89B83")))
 	var map := SiteMap.new(now, _inside(), travel, false, hud.root.size.y * .235)
 	v.add_child(_site(maps, map, free))
+
+func _remarks(remarks: Array) -> void:
+	var all := Ui.column(8)
+	blocks.Remarks.add_child(all)
+	for r: Dictionary in remarks:
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", Ui.box(Color("#1E1810", .97), Color("#B98A34"), 13))
+		var box := Ui.column(5)
+		p.add_child(box)
+		box.add_child(_small(r.get("title", "From the road"), Color("#E8C57B")))
+		var line := Ui.row(10)
+		var pic := Ui.asset(r.get("portrait_url"))
+		if pic == null and r.get("portrait_key"): pic = Ui.picture("portraits", r.portrait_key)
+		if pic:
+			var face := Story.Face.new(pic, Vector2(54, 72))
+			face.size_flags_vertical = SIZE_SHRINK_BEGIN
+			line.add_child(face)
+		var text_w := _inside() - (64 if pic else 0)
+		line.add_child(Ui.words(r.text, text_w, 17, Color("#F2E4C8")))
+		box.add_child(line)
+		all.add_child(p)
+
+func _show_portraits(c: Dictionary, remarks: Array) -> void:
+	var rows: Array = c.scene.portraits.keys().map(func(id: String) -> Dictionary: return {name = c.scene.portrait_names.get(id, District.plain(id)), picture = Ui.asset(c.scene.portraits[id])})
+	var seen_names := {}
+	for row: Dictionary in rows: seen_names[row.name] = true
+	if c.view.location == "loc.bm.harbor":
+		for r: Dictionary in remarks:
+			if r.get("speaker_name") and not seen_names.has(r.speaker_name):
+				var pic := Ui.asset(r.get("portrait_url"))
+				if pic == null and r.get("portrait_key"): pic = Ui.picture("portraits", r.portrait_key)
+				if pic:
+					seen_names[r.speaker_name] = true
+					rows.append({name = r.speaker_name, picture = pic})
+	hud.place.guests(rows, below)
+
+func _show_arrival(c: Dictionary) -> void:
+	var arr: Variant = c.get("road_arrival")
+	if not arr is Dictionary or _arrival_seen == c.id: return
+	_arrival_seen = c.id
+	if arrival_sheet == null:
+		arrival_sheet = Sheet.new(hud, "BargeArrival", "Arrival at Castle Blackmarsh")
+		hud.root.add_child(arrival_sheet)
+	arrival_sheet.part.build([c.id, arr.title, arr.text, arr.art_url], func() -> void:
+		var v := Ui.column(14)
+		arrival_sheet.part.add_child(v)
+		arrival_sheet.head(v, arr.title, "")
+		var pic := Ui.asset(arr.art_url)
+		if pic:
+			var frame := PanelContainer.new()
+			frame.add_theme_stylebox_override("panel", Ui.box(Color("#0E0D0C"), Ui.STRONG, 4))
+			var tex := TextureRect.new()
+			tex.texture = pic
+			tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tex.custom_minimum_size = Vector2(780, 520)
+			frame.add_child(tex)
+			v.add_child(frame)
+		v.add_child(Ui.words(arr.text, 780, 19, Color("#EDE5D2")))
+		var row := Ui.row(12)
+		var gap := Control.new()
+		gap.size_flags_horizontal = SIZE_EXPAND_FILL
+		row.add_child(gap)
+		var btn := Ui.button("Step onto the quay", "DismissArrival", func() -> void:
+			arrival_sheet.close()
+			hud.prepare.offer(battle.state), "gold")
+		row.add_child(btn)
+		v.add_child(row))
+	arrival_sheet.open()
 
 func _place(v: Dictionary) -> void:
 	var t := Ui.label(v.name.text, 30, Ui.ACCENT, Ui.display())

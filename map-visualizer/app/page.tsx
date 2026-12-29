@@ -24,6 +24,7 @@ import { isTuneMode, isVisualQA } from "@/lib/visualClock";
 import { BattleHUD } from "@/components/BattleHUD";
 import { FlightMovement } from "@/components/FlightMovement";
 import { CampaignHUD } from "@/components/CampaignHUD";
+import { CampaignHandoverModal } from "@/components/CampaignHandoverModal";
 import { ArcCombatOverlayBanner } from "@/components/RegionalArcPanels";
 import { QuietRoom } from "@/components/QuietRoom";
 import { CampaignManualSaves, CampaignSaveGame } from "@/components/CampaignManualSaves";
@@ -200,6 +201,14 @@ function HomeClient() {
     handleSaveCampaignGame,
     handleLoadManualSave,
     handleDepartParty,
+    handoverParty,
+    handoverPreview,
+    handoverWandBearer,
+    handoverBusy,
+    handoverError,
+    selectHandoverWandBearer,
+    confirmHandover,
+    cancelHandover,
     handleRenameParty,
     handleContinueFromMenu,
     toggleParty,
@@ -364,7 +373,21 @@ function HomeClient() {
   if (screen !== "play") {
     return (
       <div className="relative h-dvh w-full overflow-hidden bg-zinc-950">
-        {screen === "parties" && (
+        {handoverParty ? (
+          <CampaignHandoverModal
+            preview={handoverPreview}
+            wandBearerId={handoverWandBearer}
+            busy={handoverBusy}
+            error={handoverError}
+            onSelectWandBearer={(heroId) => {
+              void selectHandoverWandBearer(heroId);
+            }}
+            onCancel={cancelHandover}
+            onConfirm={() => {
+              void confirmHandover();
+            }}
+          />
+        ) : screen === "parties" ? (
           <SavedParties
             parties={parties}
             scenarios={scenarios}
@@ -387,7 +410,7 @@ function HomeClient() {
             onDepart={handleDepartParty}
             onRename={handleRenameParty}
           />
-        )}
+        ) : null}
         {screen === "load" ? (
           <LoadGame
             campaigns={

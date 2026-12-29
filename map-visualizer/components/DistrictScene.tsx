@@ -3,15 +3,30 @@
 import { useState, type ReactNode } from "react";
 import { SiteMap } from "@/components/SiteMap";
 import type { DistrictPresentation } from "@/lib/district-presentation";
+import type { RoadRemarkView } from "@/lib/generated-api";
 export type { DistrictPresentation } from "@/lib/district-presentation";
 
 /** Render one backend projection. Local state selects a map, never a destination. */
-export function DistrictScene({ data, busy, onTravel, controls, desktop = false }: {
-  data: DistrictPresentation; busy: boolean; onTravel: (id: string) => void; controls?: ReactNode; desktop?: boolean;
+export function DistrictScene({ data, busy, onTravel, controls, desktop = false, roadRemarks = [] }: {
+  data: DistrictPresentation; busy: boolean; onTravel: (id: string) => void; controls?: ReactNode; desktop?: boolean; roadRemarks?: RoadRemarkView[];
 }) {
   const currentMap = data.maps.findLast((map) => map.nodes.some((node) => node.current));
   const [mapId, setMapId] = useState(currentMap?.id ?? data.maps[0]?.id);
   const map = data.maps.find((row) => row.id === mapId) ?? currentMap;
+  const portraitEntries: [string, string, string][] = Object.entries(data.scene.portraits).map(([actor, url]) => [
+    actor,
+    url,
+    data.scene.portrait_names[actor] ?? actor,
+  ]);
+  const seenPortraitNames = new Set(portraitEntries.map(([, , label]) => label));
+  if (data.view.location === "loc.bm.harbor") {
+    for (const r of roadRemarks) {
+      if (r.speaker_name && r.portrait_url && !seenPortraitNames.has(r.speaker_name)) {
+        seenPortraitNames.add(r.speaker_name);
+        portraitEntries.push([r.speaker ?? r.id, r.portrait_url, r.speaker_name]);
+      }
+    }
+  }
   return <div className={desktop ? "campaign-scene" : "grid items-start gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.8fr)]"}>
     <article className={`${desktop ? "campaign-scene-card " : ""}overflow-hidden rounded-xl border border-amber-200/20 bg-[#191712]`}>
       <div role="img" aria-label={data.view.name.text} data-district-background=""
@@ -19,11 +34,11 @@ export function DistrictScene({ data, busy, onTravel, controls, desktop = false 
         style={data.scene.background_url ? { backgroundImage: `url('${data.scene.background_url}')` } : undefined}>
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#191712] to-transparent" />
         <div className="absolute bottom-3 left-5 flex gap-3">
-          {Object.entries(data.scene.portraits).map(([actor, url]) => <figure key={actor} className="w-20">
-            <div role="img" aria-label={data.scene.portrait_names[actor]}
+          {portraitEntries.map(([actor, url, caption]) => <figure key={actor} className="w-20">
+            <div role="img" aria-label={caption}
               data-actor-portrait={actor} className="aspect-[3/4] rounded border border-amber-100/40 bg-cover bg-center shadow-lg"
               style={{ backgroundImage: `url('${url}')` }} />
-            <figcaption className="mt-1 rounded bg-stone-950/90 px-1 text-center text-xs text-amber-100">{data.scene.portrait_names[actor]}</figcaption>
+            <figcaption className="mt-1 rounded bg-stone-950/90 px-1 text-center text-xs text-amber-100">{caption}</figcaption>
           </figure>)}
         </div>
       </div>

@@ -198,6 +198,8 @@ func _file(s: Dictionary) -> void:
 	var v := Ui.column(6)
 	var line := Ui.row(8)
 	line.add_child(Ui.button("Menu", "StoryMenu", func() -> void: if not battle.acting or battle.stuck: hud.menu.emit()))
+	if not fights and s.get("saved_party_id") and s.get("scenario_id") in ["drowned_mill", "hollowbeck"]:
+		line.add_child(blocks.File.waits(Ui.button("Road", "StoryRoad", func() -> void: if not battle.acting or battle.stuck: hud.leave_road.emit(), "", "Return to the Ash valley road"), not saving))
 	var b := Ui.button("Saving…" if saving else "Save", "Save", func() -> void: hud.save.emit())
 	b.tooltip_text = "Cannot save during combat" if fights else "Write this explore checkpoint" if s.get("can_save") else "No active save slot"
 	line.add_child(blocks.File.waits(b, s.get("can_save", false) and not saving))

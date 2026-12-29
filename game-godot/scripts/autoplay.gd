@@ -161,6 +161,21 @@ func _through_menus() -> void:
 			else:
 				await shot("menu_next_adventure")
 				await press("Depart_" + id)
+		"handover":
+			if m.road.preview.is_empty(): return
+			await shot("menu_handover")
+			var confirm := _found("HandoverConfirm")
+			if confirm and confirm.disabled:
+				for b: Button in _top().find_children("WandBearer_*", "Button", true, false):
+					if not b.disabled and b.is_visible_in_tree():
+						await press(b.name)
+						return
+			await press("HandoverConfirm")
+		"road":
+			if m.road.state.is_empty(): return
+			if not m.road.state.get("intro_seen", false): await press("RoadContinue")
+			elif story and _found("RoadEnter_" + story.what): await press("RoadEnter_" + story.what)
+			elif story and _found("RoadStop_" + story.what): await press("RoadStop_" + story.what)
 		"scenario": await press("Scenario_" + (story.what if story else "sandbox"))
 		"party":
 			if m.heroes.size() < int(game.args.get("heroes", "2")): await press("CreateHero")

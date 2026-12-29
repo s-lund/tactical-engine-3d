@@ -390,6 +390,7 @@ export interface CampaignView {
   eligible_heroes: campaign_api_models__Choice[];
   equipment: Equipment[];
   id: string;
+  keepsakes?: KeepsakeView[];
   maps: MapView[];
   notice?: string | null;
   object_round?: PendingObjectRoundView | null;
@@ -401,6 +402,8 @@ export interface CampaignView {
   regional_arcs?: RegionalArcsView | null;
   rest: RestView;
   revision: number;
+  road_arrival?: RoadArrivalView | null;
+  road_remarks?: RoadRemarkView[];
   room_map_available?: boolean;
   salvage: SalvageView[];
   scenario_id?: string;
@@ -419,6 +422,7 @@ export interface CancelMoveAction {
 }
 
 export interface Carried {
+  charges?: number | null;
   id: string;
   name: string;
   qty: number;
@@ -769,6 +773,7 @@ export interface ContainerView {
 }
 
 export interface CreateRequest {
+  handover?: HandoverConfirm | null;
   party_id: string;
   party_revision: number;
   scenario_id?: "blackmarsh_opening";
@@ -1106,6 +1111,70 @@ export interface HTTPValidationError {
   detail?: ValidationError[];
 }
 
+export interface HandoverCarriedItem {
+  hero_id: string;
+  hero_name: string;
+  id: string;
+  name: string;
+  note?: string;
+  qty?: number;
+}
+
+export interface HandoverConfirm {
+  wand_bearer_id?: string | null;
+}
+
+export interface HandoverItemNote {
+  id: string;
+  name: string;
+  note?: string;
+  qty?: number;
+}
+
+export interface HandoverPotionAssignment {
+  hero_id: string;
+  hero_name: string;
+  qty: number;
+}
+
+export interface HandoverPreview {
+  blockers?: string[];
+  can_depart: boolean;
+  carried_items?: HandoverCarriedItem[];
+  day_after: number;
+  day_before: number;
+  eaten_on_barge?: HandoverItemNote[];
+  gold_after_gp: number;
+  gold_before_gp: number;
+  keepsakes?: KeepsakeView[];
+  left_behind?: HandoverItemNote[];
+  outcomes?: string[];
+  party_id: string;
+  party_name: string;
+  party_revision: number;
+  potions?: HandoverPotionAssignment[];
+  remainder_cp: number;
+  rested_heroes?: string[];
+  unrested_heroes?: string[];
+  wand?: HandoverWandView | null;
+  wand_bearer_choices?: campaign_api_models__Choice[];
+}
+
+export interface HandoverPreviewRequest {
+  party_id: string;
+  party_revision: number;
+  wand_bearer_id?: string | null;
+}
+
+export interface HandoverWandView {
+  bearer_id?: string | null;
+  bearer_name?: string | null;
+  charges: number;
+  max_charges?: number;
+  name: string;
+  needs_bearer_choice?: boolean;
+}
+
 export interface Heal {
   ability: "cure_wounds" | "healing_word" | "potion_healing";
   hero: string;
@@ -1191,10 +1260,18 @@ export interface InventoryItemView {
 }
 
 export interface ItemStack {
+  charges?: number | null;
   id: string;
   name: string;
   qty?: number;
   quality?: "dax" | null;
+}
+
+export interface KeepsakeView {
+  icon_id: string;
+  id: string;
+  name: string;
+  source_story: string;
 }
 
 export interface LeaveSource {
@@ -1544,6 +1621,12 @@ export interface PartyRenameRequest {
   revision: number;
 }
 
+export interface PartyRoadProgress {
+  completed_stops?: Record<string, RoadStopRecord>;
+  entered_via_road?: boolean;
+  intro_seen?: boolean;
+}
+
 export interface Pending {
   d20?: number | null;
   dc?: number | null;
@@ -1858,6 +1941,77 @@ export interface RevivalIntent {
   type: "revivify";
 }
 
+export interface RoadArrivalView {
+  art_url: string;
+  text: string;
+  title: string;
+}
+
+export interface RoadLeaveRequest {
+  confirmed?: boolean;
+  revision: number;
+}
+
+export interface RoadRemarkView {
+  id: string;
+  location: string;
+  portrait_key?: string | null;
+  portrait_url?: string | null;
+  speaker?: string | null;
+  speaker_name?: string | null;
+  text: string;
+  title: string;
+}
+
+export interface RoadStartRequest {
+  revision: number;
+  scenario_id: "drowned_mill" | "hollowbeck";
+}
+
+export interface RoadStateView {
+  active_stop_id?: string | null;
+  intro_seen?: boolean;
+  intro_text: string;
+  intro_title: string;
+  leave_warning?: string | null;
+  map_art_url: string;
+  marker_index?: number;
+  needs_handover?: boolean;
+  party_id: string;
+  party_name: string;
+  party_revision: number;
+  route_waypoints?: number[][];
+  stops?: RoadStopView[];
+  track_art_url: string;
+}
+
+export interface RoadStopRecord {
+  hollowbeck_outcome?: "abandoned" | "bargain" | "left_alone" | "none" | "saved" | "too_late" | "vale_stopped";
+  mill_running?: boolean;
+  recorded_at?: string;
+  scenario_id: string;
+  source_save_id?: string | null;
+  southlander_state?: "freed" | "not_freed" | "returned" | "unseen";
+  status: "abandoned" | "completed" | "failed";
+  vale_alive?: boolean;
+  wren_state?: "fed" | "left_hungry" | "promised" | "unseen";
+}
+
+export interface RoadStopView {
+  can_enter: boolean;
+  hex_id: string;
+  id: string;
+  outcome_label?: string | null;
+  place_label: string;
+  reason?: string | null;
+  stage: "campaign_destination" | "road";
+  status: "abandoned" | "active" | "available" | "completed" | "failed";
+  summary: string;
+  title: string;
+  x: number;
+  y: number;
+}
+
 export interface Salvage {
   encounter: string;
   hero?: string | null;
@@ -1915,6 +2069,7 @@ export interface SavedParty {
   money_cp?: number;
   name: string;
   revision?: number;
+  road_progress?: PartyRoadProgress | null;
   schema_version?: 2;
   updated_at: string;
   wand_bearer_id?: string | null;
@@ -2890,6 +3045,15 @@ export interface ApiRoutes {
       };
     };
   };
+  "/campaigns/handover/preview": {
+    POST: {
+      request: HandoverPreviewRequest;
+      responses: {
+        200: HandoverPreview;
+        422: HTTPValidationError;
+      };
+    };
+  };
   "/campaigns/optional-arcs": {
     GET: {
       responses: {
@@ -3225,6 +3389,52 @@ export interface ApiRoutes {
         party_id: string;
       };
       request: PartyAdventureRequest;
+      responses: {
+        200: GameState;
+        422: HTTPValidationError;
+      };
+    };
+  };
+  "/parties/{party_id}/road": {
+    GET: {
+      pathParams: {
+        party_id: string;
+      };
+      responses: {
+        200: RoadStateView;
+        422: HTTPValidationError;
+      };
+    };
+  };
+  "/parties/{party_id}/road/intro-seen": {
+    POST: {
+      pathParams: {
+        party_id: string;
+      };
+      responses: {
+        200: RoadStateView;
+        422: HTTPValidationError;
+      };
+    };
+  };
+  "/parties/{party_id}/road/leave": {
+    POST: {
+      pathParams: {
+        party_id: string;
+      };
+      request: RoadLeaveRequest;
+      responses: {
+        200: RoadStateView;
+        422: HTTPValidationError;
+      };
+    };
+  };
+  "/parties/{party_id}/road/start": {
+    POST: {
+      pathParams: {
+        party_id: string;
+      };
+      request: RoadStartRequest;
       responses: {
         200: GameState;
         422: HTTPValidationError;

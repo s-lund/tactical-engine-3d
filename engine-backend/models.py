@@ -6,6 +6,8 @@ from typing import Annotated, Literal
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator, model_serializer, model_validator
 from pydantic.json_schema import SkipJsonSchema
 
+from adventure.road_memory import PartyRoadProgress
+
 
 Facing = Literal["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
 UnitKind = Literal[
@@ -1506,6 +1508,22 @@ class ItemStack(BaseModel):
     # Non-magical workmanship property (BM12 Dax quality: +1 to weapon attack
     # rolls or tool checks with that copy). Copies of different quality never merge.
     quality: Literal["dax"] | None = None
+    # Magic item charges (Wand of Magic Missiles, SRD 5.2 p. 248). Omitted when
+    # None so non-wand Schema-13 snapshots stay byte-identical while older builds
+    # fail closed when opening a save containing a wand stack.
+    charges: Annotated[int, Field(strict=True, ge=0, le=7)] | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
+
+    @model_validator(mode="after")
+    def _validate_charges(self) -> "ItemStack":
+        if self.id == "wand_magic_missiles":
+            if self.charges is None:
+                raise ValueError("wand_magic_missiles_requires_charges")
+        elif self.charges is not None:
+            raise ValueError("charges_only_supported_for_wand_magic_missiles")
+        return self
 
 
 class CharacterAppearanceUpdate(BaseModel):
@@ -1768,6 +1786,7 @@ class SavedParty(BaseModel):
     revision: int = 0
     active_save_id: str | None = None
     adventure_history: list[str] = Field(default_factory=list)
+    road_progress: PartyRoadProgress | None = Field(default=None, exclude_if=lambda value: value is None)
     updated_at: str
 
     @model_validator(mode='before')

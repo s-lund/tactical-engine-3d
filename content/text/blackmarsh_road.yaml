@@ -1,0 +1,356 @@
+schema_version: 1
+id: blackmarsh_road
+source_locale: en
+speakers:
+  - id: actor.bm.mara
+    role: character
+    characterization: Mara Venn arranges practical aid at the Temple of Thor. She wants accurate limits
+      and a useful account, not heroics. Knows the old clearance report, not the present lower complex.
+    voice:
+      register: Plain, attentive and businesslike.
+      cadence: Complete short sentences; gives amounts and conditions without salesmanship.
+      accents: {}
+      pronunciation: {}
+  - id: actor.wren
+    role: character
+    characterization: >-
+      A hungry scavenger with a broken ankle. Wary and practical; bargains with
+      what she overheard. Pain shortens her sentences. Help earns cooperation,
+      not instant intimacy. She knows the raiders and the chain, not Kessel's fate.
+    voice:
+      register: Plain, direct words; no theatrical rustic spelling.
+      cadence: Short defensive clauses; steadier when passing on useful information.
+      accents:
+        en: Local rural colour, lightly suggested. No real-world regional accent is prescribed.
+      pronunciation:
+        Wren: As the English bird, ren.
+        Kessel: KESS-uhl, stress on the first syllable.
+  - id: actor.hessian
+    role: character
+    characterization: >-
+      A caravan scout from Southland working for Matthew Thanes. Guarded and
+      unassuming in captivity; speaks plainly once back on familiar harbor
+      ground. Followed a flour cart into Vale's mine and does not know who drove it.
+    voice:
+      register: Terse, practical road speech; unhurried and matter-of-fact.
+      cadence: Short plain statements; gives facts without boasting.
+      accents: {}
+      pronunciation:
+        Thanes: THAYNZ.
+  - id: narrator
+    role: narrator
+    characterization: Observes concrete details in present tense. Never decides player feelings or promotes
+      rumors to facts. Dynamic statements have explicit backend selection contexts.
+    voice:
+      register: Clear, restrained low fantasy.
+      cadence: One orienting detail, then the feature that matters.
+      accents: {}
+      pronunciation: {}
+assets:
+  - id: road.intro.title
+    kind: label
+    text: The Road North
+    context: Heading on the Ash valley road screen and track-north intro beat.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§1, 7.
+    review: {status: approved, digest: 6c8fc694ec883665269268718c7d2ad3a747554bc4eeef24d27abd7460518d4a, record: docs/writing/road-to-the-castle.md}
+  - id: road.intro.track
+    kind: narration
+    text: >-
+      A folded notice from the Temple of Thor sits in your pack: Castle
+      Blackmarsh needs people willing to answer calls for aid. Below the ridge,
+      the Ash winds north from Southland through Ashgate and Hollowbeck before
+      spreading into the Black Marshes.
+    speaker: narrator
+    delivery:
+      intention: Establish the Southland departure point and the river road north.
+      emotion: neutral
+      intensity: restrained
+      direction: Plain, grounded travel narration; no heroes described.
+    context: Opening beat on the road screen beside track_north-v1.png.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§1, 2, 7.
+    review: {status: approved, digest: 7228f45b7419a8aecf24b2e93c99d1a0150965437f6a6f02d3877563e3cb96ce, record: docs/writing/road-to-the-castle.md}
+  - id: road.stop.mill.summary
+    kind: narration
+    text: >-
+      Ashgate has seen no flour for five weeks. Upstream in the first hills,
+      the watermill stands silent over the black rock.
+    speaker: narrator
+    delivery:
+      intention: Summarize the Ashgate mill stop on the road map.
+      emotion: neutral
+      intensity: restrained
+      direction: Two spare sentences; reveals no spoilers inside the mill.
+    context: Road map stop card for drowned_mill (hex 1118-1117).
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§1, 2.
+    review: {status: approved, digest: 2bf96753590973f7ef8ff42e6cb151555e184344d200565ca0dd44756ddf49cf, record: docs/writing/road-to-the-castle.md}
+  - id: road.stop.hollowbeck.summary
+    kind: narration
+    text: >-
+      5 miles downriver, Hollowbeck is missing eleven people. Its speaker is
+      offering coin to anyone willing to trace them.
+    speaker: narrator
+    delivery:
+      intention: Summarize the Hollowbeck stop on the road map.
+      emotion: neutral
+      intensity: restrained
+      direction: Matter-of-fact distance and hook; uses imperial miles for metric conversion.
+    context: Road map stop card for hollowbeck (hex 1116-1216).
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§1, 2.
+    review: {status: approved, digest: adac3fb018c28b185a67c0090a9cb76e9b4eee147b121eec2c88961129b821a5, record: docs/writing/road-to-the-castle.md}
+  - id: road.stop.castle.summary
+    kind: narration
+    text: >-
+      Board a river barge through the marsh channels to Castle Blackmarsh
+      Harbor, or head straight there to begin the campaign at once.
+    speaker: narrator
+    delivery:
+      intention: Present Castle Blackmarsh as an immediate or final road destination.
+      emotion: neutral
+      intensity: restrained
+      direction: Clear and direct; confirms optionality.
+    context: Road map destination card for blackmarsh_opening (hex 0913).
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§1, 2, 7.
+    review: {status: approved, digest: fbbe2c529e726171d2c07d64d768665e79065d16fa713e831b3db92add2a6062, record: docs/writing/road-to-the-castle.md}
+  - id: road.leave.warning
+    kind: message
+    text: >-
+      If you leave this stop now, you will not return to finish it. Continue
+      back to the Ash valley road?
+    speaker: narrator
+    delivery:
+      intention: Warn the player clearly before leaving an unfinished road stop.
+      emotion: neutral
+      intensity: restrained
+      direction: Plain confirmation notice.
+    context: Confirmation prompt when leaving an active Drowned Mill or unaccepted Hollowbeck stop.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §2.
+    review: {status: approved, digest: fd2036c4c9a8187ff91ea32c64d9c58ce363ab5397ee3896f68492bcdca5634c, record: docs/writing/road-to-the-castle.md}
+  - id: road.leave.warning_hollowbeck
+    kind: message
+    text: >-
+      If you leave Hollowbeck now, you will not return. Walking away after
+      taking Bettan's work counts as abandoning the village. Continue back to
+      the Ash valley road?
+    speaker: narrator
+    delivery:
+      intention: Warn that leaving after accepting Hollowbeck's commission abandons it permanently.
+      emotion: tension
+      intensity: restrained
+      direction: Plain statement of consequence without scolding.
+    context: Confirmation prompt when leaving Hollowbeck after flag.quest_accepted is set.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §2.
+    review: {status: approved, digest: 45fc1582cac2d0273756a80eea18f226f023640bf731d539e0e41f1d72230898, record: docs/writing/road-to-the-castle.md}
+  - id: road.barge.title
+    kind: label
+    text: By Barge Through the Black Marshes
+    context: Heading on the barge arrival beat entering Castle Blackmarsh from the road.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§1, 7.
+    review: {status: approved, digest: 3d01274c8b180d4cd83c665ba0df23184737a597da46c5b871f9e6fca69434a3, record: docs/writing/road-to-the-castle.md}
+  - id: road.barge.flour_hollowbeck
+    kind: narration
+    text: >-
+      A flat-bottomed barge puts out from Hollowbeck landing under lashed
+      canvas, riding low with fresh sacks of Ashgate flour. A day and a night
+      of poling through narrow reed channels brings you beneath the stone quay
+      of Castle Blackmarsh.
+    speaker: narrator
+    delivery:
+      intention: Bridge the Ash valley stories to Castle Blackmarsh Harbor.
+      emotion: neutral
+      intensity: restrained
+      direction: Calm, concrete passage matching barge_marsh-v1.png.
+    context: Barge arrival beat when mill_running is true and Hollowbeck is not lost/silent.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§1, 2, 7.
+    review: {status: approved, digest: 510bb685e8bf25373a3983dc513cb6b68565a8ab357931c279f9ae29397bc35d, record: docs/writing/road-to-the-castle.md}
+  - id: road.barge.other_hollowbeck
+    kind: narration
+    text: >-
+      A flat-bottomed barge leaves Hollowbeck landing with tarred barrels and
+      hides lashed under heavy canvas. A day and a night of poling through
+      narrow reed channels brings you beneath the stone quay of Castle
+      Blackmarsh.
+    speaker: narrator
+    delivery:
+      intention: Bridge the road to Castle Blackmarsh when the mill does not run.
+      emotion: neutral
+      intensity: restrained
+      direction: Calm, concrete passage matching barge_marsh-v1.png.
+    context: Barge arrival beat when mill_running is false and Hollowbeck is not lost/silent.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §7.
+    review: {status: approved, digest: 63238223ec3826c3b42d0d1bfec5dffdcf106c03cea493fc9d3cec451b90e1dc, record: docs/writing/road-to-the-castle.md}
+  - id: road.barge.flour_ashgate
+    kind: narration
+    text: >-
+      With no answer at Hollowbeck landing, the boatmen load fresh sacks of
+      Ashgate flour below the mill and pole straight past the empty pier
+      downriver. A day and a night in the marsh maze brings you beneath the
+      stone quay of Castle Blackmarsh.
+    speaker: narrator
+    delivery:
+      intention: Bridge the road from Ashgate when the mill runs but Hollowbeck is lost or silent.
+      emotion: unease
+      intensity: restrained
+      direction: Quiet and factual; leaves Hollowbeck's fate unspoken.
+    context: Barge arrival beat when mill_running is true and Hollowbeck is lost/abandoned/bargain.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §7.
+    review: {status: approved, digest: c4987290f963f48f7c6e922909c90cefe3440853044c79fbffe123f885247249, record: docs/writing/road-to-the-castle.md}
+  - id: road.barge.other_ashgate
+    kind: narration
+    text: >-
+      With no answer at Hollowbeck landing, a trade barge puts out from Ashgate
+      under lashed canvas and poles straight past the empty pier downriver. A
+      day and a night through the marsh channels brings you beneath the stone
+      quay of Castle Blackmarsh.
+    speaker: narrator
+    delivery:
+      intention: Bridge the road from Ashgate when the mill is not running and Hollowbeck is lost or silent.
+      emotion: unease
+      intensity: restrained
+      direction: Quiet and factual; matches barge_marsh-v1.png.
+    context: Barge arrival beat when mill_running is false and Hollowbeck is lost/abandoned/bargain.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §7.
+    review: {status: approved, digest: 0070c45d2bbd7be80b2d3015c3e373f0d76751817242e2eb65ab5bbe1ba3708d, record: docs/writing/road-to-the-castle.md}
+  - id: road.barge.direct_road
+    kind: narration
+    text: >-
+      A river barge carries you out of the Ash valley and through a day and a
+      night of misty marsh channels until the walls and stone quay of Castle
+      Blackmarsh rise out of the grey water.
+    speaker: narrator
+    delivery:
+      intention: Bridge a road party that bypassed both stops to Castle Blackmarsh.
+      emotion: neutral
+      intensity: restrained
+      direction: Spare travel transition matching barge_marsh-v1.png.
+    context: Barge arrival beat when arrived_by_barge is true and neither road stop was played.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§1, 7.
+    review: {status: approved, digest: 2727a13409e63b2bf605fbd2fe93b921cf083a83522c79f829c29b6cc72b8d57, record: docs/writing/road-to-the-castle.md}
+  - id: road.mara.mill_running
+    kind: dialogue
+    text: The barge you came on carried flour. We had stopped expecting any.
+    speaker: actor.bm.mara
+    delivery:
+      intention: Acknowledge the restored flour shipments from Ashgate before offering the survey.
+      emotion: relief
+      intensity: restrained
+      direction: Plain and observant; one steady breath before turning to temple business.
+      addressee: The party arriving from the Ash valley.
+    context: Added once to Mara Venn's first temple conversation when mill_running is true and no higher-priority Hollowbeck remark applies.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §3.
+    review: {status: approved, digest: fabe4183c13b67b15f27f9a14cc686e0754b8b665eed714d19f3a6602b772348, record: docs/writing/road-to-the-castle.md}
+  - id: road.mara.hollowbeck_saved
+    kind: dialogue
+    text: Hollowbeck sent word ahead of you. They wrote down the names of everyone who walked home.
+    speaker: actor.bm.mara
+    delivery:
+      intention: Acknowledge the party's rescue at Hollowbeck without flattery.
+      emotion: respect
+      intensity: restrained
+      direction: Measured and factual; steady eye contact.
+      addressee: The party that stopped Vale and brought Hollowbeck's captives home.
+    context: Added once to Mara Venn's first temple conversation when hollowbeck_outcome is saved.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §3.
+    review: {status: approved, digest: 44ba2b0f732c94fe2fea90524498f977cde075aaaaa7a6ca1140e0fb6d8d010c, record: docs/writing/road-to-the-castle.md}
+  - id: road.mara.hollowbeck_silent
+    kind: dialogue
+    text: The boatmen call at Hollowbeck and nobody comes down to the landing. I don't know what that means yet.
+    speaker: actor.bm.mara
+    delivery:
+      intention: Report the silence at Hollowbeck without accusing the party or revealing what happened.
+      emotion: concern
+      intensity: restrained
+      direction: Quiet, matter-of-fact; leaves the question open.
+      addressee: The party after a bargain with Vale, leaving Vale alone, or abandoning Hollowbeck.
+    context: Added once to Mara Venn's first temple conversation when hollowbeck_outcome is bargain, left_alone, or abandoned.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§3, 9.
+    review: {status: approved, digest: 43fbefe7e97250f0cf5518080f6b830408cf0b92386eacc8b8df4c4b0a5024ec, record: docs/writing/road-to-the-castle.md}
+  - id: road.mara.hollowbeck_too_late
+    kind: dialogue
+    text: You are the last people who saw Hollowbeck. When you can, tell me about it. I will write it down.
+    speaker: actor.bm.mara
+    delivery:
+      intention: Record the loss of Hollowbeck calmly without turning the party away.
+      emotion: gravity
+      intensity: restrained
+      direction: Even and unhurried; respectful pause before the final sentence.
+      addressee: The party arriving after Hollowbeck's six days ran out.
+    context: Added once to Mara Venn's first temple conversation when hollowbeck_outcome is too_late.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §3.
+    review: {status: approved, digest: 713c308ab137a28df8640888740ed794d8450d8875bc34d96af6213ae384cc2b, record: docs/writing/road-to-the-castle.md}
+  - id: road.quay.stamped_sack
+    kind: narration
+    text: >-
+      Beside the harbor crane, a stack of trade freight waits under canvas.
+      One torn flour sack shows a small black wheel stamped across the cloth.
+    speaker: narrator
+    delivery:
+      intention: Plant the castle harbor link to the stolen flour cart without naming the driver.
+      emotion: neutral
+      intensity: restrained
+      direction: Concrete visual detail on the quay; no explanation added.
+    context: Shown at Castle Blackmarsh Harbor (loc.bm.harbor) when mill_played or hollowbeck_played is true.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §3.
+    review: {status: approved, digest: 8579c61851bf423728c1e5eed703cdb206fecb67c5ea8dcb6d3880a37348a162, record: docs/writing/road-to-the-castle.md}
+  - id: road.quay.wren.promised
+    kind: dialogue
+    text: >-
+      You kept your word. My ankle still aches when the mist rolls in, but a
+      boatman set me down at the quay two days back. Thank you.
+    speaker: actor.wren
+    delivery:
+      intention: Thank the party on the castle quay after they promised to carry her out of the mill.
+      emotion: gratitude
+      intensity: restrained
+      direction: Plain and steady; sitting on a bollard with a splinted ankle.
+      addressee: The party arriving at Castle Blackmarsh Harbor.
+    context: Shown at loc.bm.harbor when mill_played is true and wren_state is promised.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §3.
+    review: {status: approved, digest: 98a16aec8aa5b0c1f5fef5f67bad3699dd0d106b04688f23b5a9c50278f92766, record: docs/writing/road-to-the-castle.md}
+  - id: road.quay.wren.fed
+    kind: dialogue
+    text: >-
+      The ration saw me through until a river skiff put in below the weir. My
+      ankle is splinted and healing. Glad to see you made it downriver too.
+    speaker: actor.wren
+    delivery:
+      intention: Acknowledge the ration that kept her going until rescue from downriver.
+      emotion: relief
+      intensity: restrained
+      direction: Practical and brief; no melodrama.
+      addressee: The party arriving at Castle Blackmarsh Harbor.
+    context: Shown at loc.bm.harbor when mill_played is true and wren_state is fed.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §3.
+    review: {status: approved, digest: b99cb96f70d6d9890dc549312f6da44402ba8a3c64f3df76b7ada590df6c31a5, record: docs/writing/road-to-the-castle.md}
+  - id: road.quay.wren.left_hungry
+    kind: dialogue
+    text: >-
+      Still walking, then. Two timbermen from Ashgate heard me shouting the
+      next morning and carried me to their skiff. My ankle is splinted now—no
+      thanks to you.
+    speaker: actor.wren
+    delivery:
+      intention: Confront the party coolly and tell them who actually carried her out.
+      emotion: resentment
+      intensity: restrained
+      direction: Dry and clipped; sitting on the quay with a splinted ankle.
+      addressee: The party that left her hungry at the mill.
+    context: Shown at loc.bm.harbor when mill_played is true and wren_state is left_hungry.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §3.
+    review: {status: approved, digest: 81ba6866b99bd288c95c251d647fdaa6dbd7b47273d9fdd875d9c291cd2ede57, record: docs/writing/road-to-the-castle.md}
+  - id: road.quay.southlander.freed
+    kind: dialogue
+    text: >-
+      I kept quiet in that mine because names get people traded. I scout
+      Southland roads for Matthew Thanes. I followed a flour cart off the river
+      track and walked straight into Vale's dead. If you ever visit Thanes's
+      yard, tell him I made the quay.
+    speaker: actor.hessian
+    delivery:
+      intention: Reveal his identity as Thanes's missing scout now that he is safely on the quay.
+      emotion: composure
+      intensity: restrained
+      direction: Low, matter-of-fact tone; looks once toward the freight crane before walking on.
+      addressee: The party that freed him from Hollowbeck's mine.
+    context: Shown at loc.bm.harbor when hollowbeck_played is true and southlander_state is returned or freed.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§3, 9.
+    review: {status: approved, digest: c7db0f2a74ff318a6eb12814b6e1011da374a95708bc42be6293a7f73d06aa8d, record: docs/writing/road-to-the-castle.md}

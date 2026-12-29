@@ -7,6 +7,7 @@ signal again      ## a new fight
 signal turn(way: int)
 signal cancel
 signal menu      ## back to the main menu; the fight stays where it is
+signal leave_road      ## leave the current road adventure back to the Ash valley map
 signal save      ## the adventure is saved by hand
 signal room(hero: Variant, action: Variant, again: bool)      ## the room map of the campaign: opens with this hero, closes with null; again: another hero walks
 
@@ -277,7 +278,7 @@ func show_state(s: Dictionary) -> void:
 		_show_round(s)
 		if not explores and not Walk.on(s): dock.show_state(s)
 		for l in sheets: l.show_state(s)
-		prepare.offer(s)
+		if not (district.arrival_sheet and district.arrival_sheet.visible): prepare.offer(s)
 		for p in parts: p.busy(battle.acting or (questions.open() and not questions.is_ancestor_of(p) and p != questions)))
 	var now := questions.about()
 	if now == "": modal_over(questions)

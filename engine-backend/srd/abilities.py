@@ -2139,7 +2139,7 @@ def enablement(
     if ability.id == "retrieve_weapon" and (not caster.dropped_weapon or caster.dropped_weapon_at is not None and
             (caster.dropped_weapon_at.x, caster.dropped_weapon_at.y) != (caster.position.x, caster.position.y)):
         return False, "No dropped weapon at your feet.", detail
-    if raging(caster) and ability.kind in {'spell', 'cantrip'}:
+    if raging(caster) and (ability.kind in {'spell', 'cantrip'} or ability.resource == 'wand_charges'):
         return False, 'You cannot cast spells while Raging.', detail
     if ability.id in {'rage', 'extend_rage'}:
         from srd.barbarian import incapacitated
@@ -2149,8 +2149,14 @@ def enablement(
             return False, 'Already Raging; use Extend Rage.', detail
         if ability.id == 'extend_rage' and not raging(caster):
             return False, 'Rage is not active.', detail
-    if "wild_shape" in caster.conditions and ability.kind in {"spell", "cantrip"}:
+    if ("wild_shape" in caster.conditions or caster.wild_shape_backup) and (
+        ability.kind in {"spell", "cantrip"} or ability.resource == "wand_charges"
+    ):
         return False, WILD_SHAPE_FORM_REASON, detail
+    if "polymorphed" in caster.conditions and (
+        ability.kind in {"spell", "cantrip"} or ability.resource == "wand_charges"
+    ):
+        return False, "You cannot cast spells or use a wand while Polymorphed.", detail
     if ability.id == "wild_companion":
         if "wild_shape" in caster.conditions:
             return False, WILD_SHAPE_FORM_REASON, detail

@@ -258,7 +258,12 @@ static func fit(w: Window) -> void: w.content_scale_factor = clampf(w.size.y / 1
 static func asset(url: Variant) -> Texture2D:
 	if not url is String or not url.begins_with("/assets/"): return null
 	var id: String = url.trim_prefix("/assets/").get_slice("?", 0).get_basename()
-	return picture("portraits", id.trim_prefix("sprites/portraits/").get_slice("/", 0)) if id.begins_with("sprites/portraits/") else picture("campaign", id)      # one person: halvor.png or halvor/halvor_portrait.png
+	if id.begins_with("sprites/portraits/"):
+		var rest := id.trim_prefix("sprites/portraits/")
+		if rest.begins_with("npc/"):
+			return picture("portraits", "npc_" + rest.trim_prefix("npc/").trim_suffix("_portrait"))
+		return picture("portraits", rest.get_slice("/", 0))      # one person: halvor.png or halvor/halvor_portrait.png
+	return picture("campaign", id)
 
 ## The same picture, made small once and well: a large one drawn on a few pixels would only be noise.
 static var _small := {}

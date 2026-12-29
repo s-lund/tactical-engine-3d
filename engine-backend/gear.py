@@ -30,6 +30,8 @@ WEIGHTS.update(torch=1, hooded_lantern=2, tinderbox=1)
 WEIGHTS.update(rope=5)
 # Revivify p159, rules/SRD_CC_v5.2.pdf (gems carry negligible weight).
 WEIGHTS.update(diamond_300gp=0)
+# Magic Items -> Wand of Magic Missiles, rules/SRD_CC_v5.2.pdf, p. 248 (1 lb).
+WEIGHTS.update(wand_magic_missiles=1)
 from srd.carried_light import PACK_LIGHTS
 for _pack, _contents in PACK_LIGHTS.items():
     WEIGHTS[_pack + '_remainder'] = WEIGHTS[_pack] - sum(WEIGHTS[i] * n for i, n in _contents.items())
@@ -119,6 +121,8 @@ def apply_stats(record, unit, previous=None):
 def name(item):
     if item == 'diamond_300gp':
         return 'Diamond (300 gp)'
+    if item == 'wand_magic_missiles':
+        return 'Wand of Magic Missiles'
     from srd.c5_scrolls import is_spell_scroll, scroll_display_name
     if is_spell_scroll(item):
         return scroll_display_name(item)

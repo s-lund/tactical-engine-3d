@@ -499,7 +499,9 @@ assets:
     review: {status: approved, digest: aa69ca8661e2349c008347d48a74d0f367d0cea92575aad8b9f33c3abf7453fe, record: docs/writing/hollowbeck-world-migration.md}
   - id: hb.location.m1.description
     kind: narration
-    text: Timber-framed tunnel mouth, pried boards stacked outside.
+    text: >-
+      Timber-framed tunnel mouth, pried boards stacked outside. Two flour sacks
+      stamped with a small wheel lie beside the timbers, one of them empty.
     speaker: narrator
     delivery:
       intention: Show the recently reopened mine entrance.
@@ -508,7 +510,7 @@ assets:
       direction: Concrete physical detail.
     context: Location description for loc.m1, shown on arrival and revisits.
     source: story/fixture-hollowbeck.md; loc.m1.description_seed.
-    review: {status: approved, digest: f5d3afb25e4910d467c2adfdd6b6f85bac0bb0972dd270c67dfe800ccbcc2616, record: docs/writing/hollowbeck-world-migration.md}
+    review: {status: approved, digest: 9bfbbfa3b2a2b8874b65b31a094cb4cc7f1c7d5141157789b8638a7210bcbfd1, record: docs/writing/road-to-the-castle.md}
   - id: hb.location.m2.name
     kind: label
     text: The Sorting Floor
@@ -1144,10 +1146,10 @@ assets:
     review: {status: approved, digest: 7c24a4fafaee75fad90ed203682850612a0973c5213885541be0c40411637cbf, record: docs/writing/hollowbeck-actors-migration.md}
   - id: hb.actor.hessian.name
     kind: label
-    text: The Hessian
+    text: The Southlander
     context: Display name for the unnamed drifter captive in loc.m5 and tracked by obj.rescue.
     source: story/fixture-hollowbeck.md; actor.hessian.name.
-    review: {status: approved, digest: ad167e9fda332ee56cefc764490709c71f50a6102de93e6755f20e4c9deb9a44, record: docs/writing/hollowbeck-actors-migration.md}
+    review: {status: approved, digest: d6d895dfaf468dc36c84ae4ab79ccf0900211225c9eb4b3e9cb3a6293570d231, record: docs/writing/road-to-the-castle.md}
   - id: hb.actor.vale.name
     kind: label
     text: Corrin Vale

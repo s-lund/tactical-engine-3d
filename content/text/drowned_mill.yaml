@@ -81,9 +81,10 @@ assets:
   - id: mill.floor.description
     kind: narration
     text: >-
-      Cut sacks lie among cracked grindstones. Someone has pried the brass
-      fittings from the gear housing. Flour dust cakes the floor around the
-      stones. Below the stairs, water moves through the mill.
+      Cut sacks lie among cracked grindstones. Each sack is stamped with a
+      small wheel. Someone has pried the brass fittings from the gear housing.
+      Flour dust cakes the floor around the stones. Below the stairs, water
+      moves through the mill.
     speaker: narrator
     delivery:
       intention: Establish the stripped mill floor and the route down.
@@ -95,7 +96,7 @@ assets:
       Wren's presence and current lighting are appended by the engine. Do not
       describe hidden loot, a silent wheel, or an unimplemented search opportunity.
     source: story/fixture-drowned-mill.md; loc.mill_floor; existing description_seed.
-    review: {status: approved, digest: 8dac35fb7d138af4a140e0924b538692e21567a0b74ca8f17823a0f72f09ca44, record: docs/writing/mill-pilot.md}
+    review: {status: approved, digest: 8085468c4a3d4b7a5896f960172676efbc1366c3f2cc6cc75679dfdfd521f61b, record: docs/writing/road-to-the-castle.md}
   - id: mill.ending.kessel_departed
     kind: ending
     text: >-

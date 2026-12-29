@@ -151,7 +151,8 @@ func _carried(r: Dictionary, item: Dictionary, at: int, rows: Array) -> Control:
 	var v := Ui.column(4)
 	var line := Ui.row(8)
 	var camp := hud.battle.state.has("campaign")
-	var t := Ui.words("%s%s ×%d · %s lb" % [item.name, District.quality(item.get("quality")), item.qty, number(item.weight * item.qty)], HALF - 270, 17)
+	var charge_text := " · %d/7 charges" % int(item.charges) if item.get("charges") != null else ""
+	var t := Ui.words("%s%s%s ×%d · %s lb" % [item.name, District.quality(item.get("quality")), charge_text, item.qty, number(item.weight * item.qty)], HALF - 270, 17)
 	t.size_flags_horizontal = SIZE_EXPAND_FILL
 	t.size_flags_vertical = SIZE_SHRINK_CENTER
 	line.add_child(t)

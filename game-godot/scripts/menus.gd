@@ -17,6 +17,7 @@ const AMBER := Color("#E0A95C")
 
 var link: Link
 var creator: Creator
+var road: Road
 var root := Control.new()
 var screen := "credits"
 var ready_ := false      ## the server answers
@@ -74,6 +75,7 @@ func _init(link_: Link) -> void:
 	_middle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_middle)
 	creator = Creator.new(self)
+	road = Road.new(self)
 
 func _ready() -> void:
 	root.resized.connect(func() -> void: if visible: draw())
@@ -246,6 +248,12 @@ func start_party() -> void:
 			var a := await link.ask(HTTPClient.METHOD_POST, "/parties", {name = party_name, character_ids = party_ids})
 			if not a.ok: return a.error
 			_created = a.data
+		if scenario == "road_to_the_castle":
+			var p := _created
+			_created = {}
+			party_ids = []
+			party_name = ""
+			return await road.open_now(p, "parties")
 		if scenario:
 			var why := await _departs(_created, scenario)
 			if why: return why
@@ -270,8 +278,24 @@ func _enters(path: String, body: Variant, otherwise: String) -> String:
 	entered.emit()
 	return ""
 
+static func party_needs_handover(p: Dictionary) -> bool:
+	if int(p.get("money_cp", 0)) % 100 != 0: return true
+	var inv: Variant = p.get("inventory")
+	if inv is Dictionary:
+		for k: String in inv:
+			if int(inv[k]) > 0: return true
+	if int(p.get("wand_charges", 0)) > 0 or p.get("wand_bearer_id"): return true
+	if p.get("road_progress") is Dictionary: return true
+	var members: Array = p.get("members") if p.get("members") is Array else []
+	if members and members.all(func(m: Dictionary) -> bool: return int(m.get("hp", 1)) <= 0): return true
+	var hist: Array = p.get("adventure_history") if p.get("adventure_history") is Array else []
+	return "drowned_mill" in hist or "hollowbeck" in hist
+
 ## The next adventure of a saved party.
 func depart(p: Dictionary, to: String) -> void:
+	if to == CAMPAIGN and party_needs_handover(p):
+		road.open_handover(p, "parties")
+		return
 	_do(func() -> String:
 		var why := await _departs(p, to)
 		if why: await refresh()      # what is listed may be out of date
@@ -402,6 +426,9 @@ func _look_after(c: Control) -> void:
 		up = up.get_parent()
 
 func _draw_create() -> void: creator.draw()
+func _draw_road() -> void: road.draw_road()
+func _draw_road_leave() -> void: road.draw_road_leave()
+func _draw_handover() -> void: road.draw_handover()
 
 ## A sheet as in FrameShell.tsx: title, way back, what went wrong, the content, and what stays below while it scrolls.  high: 0 = as high as the content.
 func sheet(title: String, back := Callable(), wide := WIDE, high := 0.0, below: Control = null) -> VBoxContainer:
@@ -557,6 +584,9 @@ func _draw_scenario() -> void:
 		var here: bool = s.id in READY
 		var e := Entry.new("Scenario_" + s.id, WIDE, _new_party.bind(s.id), false, busy or not here or not s.playable)
 		v.add_child(e.head(s.title, 21).say(s.summary).say("" if here else LATER, 16, AMBER))
+	if loaded:
+		var road_entry := Entry.new("StartRoad", WIDE, _new_party.bind("road_to_the_castle"), false, busy)
+		v.add_child(road_entry.head("The Road to Castle Blackmarsh", 21).say("Begin in Southland along the river Ash: settle Ashgate’s drowned mill and Hollowbeck in any order, then board a barge through the Black Marshes to the castle."))
 
 func _draw_party() -> void:
 	var v := sheet("Party", go.bind("scenario" if scenario else "parties"))
@@ -673,6 +703,7 @@ func _draw_parties() -> void:
 		c.add_child(_button("Start adventure with " + p.name, "Depart_" + p.id, func() -> void: depart(p, _next_for[p.id]), "", not _next_for.get(p.id) in READY))
 		var row := Ui.row(8)
 		row.add_child(_fold("Rename party", "name " + p.id, "Rename " + p.name))
+		row.add_child(_button("The road north", "Road_" + p.id, func() -> void: road.open(p, "parties")))
 		c.add_child(row)
 		if _open.has("name " + p.id):
 			var save := _button("Save name", "SaveName_" + p.id, func() -> void: rename(p, _names.get(p.id, p.name)))

@@ -1203,6 +1203,7 @@ export const NPC_PORTRAITS: Record<string, string> = {
   "Tavis of Mannann": "/assets/sprites/portraits/tavis_mannann/tavis_mannann_portrait.png?v=1",
   "The Azure King": "/assets/sprites/portraits/azure_king/azure_king_portrait.png?v=1",
   "The Hessian": "/assets/sprites/portraits/npc/hessian_portrait.png?v=2",
+  "The Southlander": "/assets/sprites/portraits/npc/hessian_portrait.png?v=2",
   "Thil the Cowled": "/assets/sprites/portraits/thil_cowled/thil_cowled_portrait.png?v=1",
   "Thistlewink": "/assets/sprites/portraits/thistlewink/thistlewink_portrait.png?v=1",
   "Varek Vance": "/assets/sprites/portraits/varek_vance/varek_vance_portrait.png?v=1",

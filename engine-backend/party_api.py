@@ -98,6 +98,236 @@ def start_adventure(party_id: str, body: PartyAdventureRequest):
         return activate(world, save_id, body.scenario_id, 'Party progress and supplies carried into this adventure.')
 
 
+def _build_road_state(party: SavedParty):
+    import main
+    import campaign_api_models as m
+    from adventure.road_handover import party_needs_handover
+    from adventure.road_memory import collect_party_road_stops
+    from adventure.road_remarks import road_text
+    from adventure.road_story_cards import (
+        ASH_RIVER_ROUTE,
+        ASH_VALLEY_MAP_URL,
+        CASTLE_SCENARIO_ID,
+        ROAD_STORY_CARDS,
+        TRACK_NORTH_URL,
+    )
+
+    store = get_store()
+    stops_map = collect_party_road_stops(party, store)
+    world = main.current_runtime().world_session
+    active_stop_id: str | None = None
+    leave_warning: str | None = None
+    if (
+        world is not None
+        and world.saved_party is not None
+        and world.saved_party.id == party.id
+        and main.current_runtime().active_scenario_id in {'drowned_mill', 'hollowbeck'}
+    ):
+        active_stop_id = main.current_runtime().active_scenario_id
+        if active_stop_id == 'hollowbeck' and 'flag.quest_accepted' in world.flags and 'flag.quest_complete' not in world.flags and 'flag.too_late' not in world.flags:
+            leave_warning = road_text('road.leave.warning_hollowbeck')
+        else:
+            leave_warning = road_text('road.leave.warning')
+
+    outcome_labels = {
+        'drowned_mill': {
+            'completed': 'Settled',
+            'abandoned': 'Left behind',
+            'failed': 'Fallen',
+        },
+        'hollowbeck': {
+            'saved': 'Prisoners brought home',
+            'vale_stopped': 'Vale stopped',
+            'bargain': 'Bargain struck',
+            'left_alone': 'Left unsettled',
+            'too_late': 'Six days ran out',
+            'abandoned': 'Abandoned',
+            'none': 'Passed by',
+        },
+    }
+
+    stop_views: list[m.RoadStopView] = []
+    for card in ROAD_STORY_CARDS:
+        if card.stage == 'campaign_destination':
+            stop_views.append(
+                m.RoadStopView(
+                    id=card.id,
+                    stage=card.stage,
+                    title=card.title,
+                    place_label=card.place_label,
+                    hex_id=card.hex_id,
+                    summary=road_text(card.summary_text_id),
+                    x=card.map_pin.x,
+                    y=card.map_pin.y,
+                    status='available',
+                    can_enter=True,
+                )
+            )
+            continue
+
+        recorded = stops_map.get(card.id)
+        if active_stop_id == card.id:
+            status = 'active'
+            can_enter = False
+            reason = 'Currently at this stop.'
+            outcome_label = 'In progress'
+        elif recorded is not None:
+            status = recorded.status
+            can_enter = False
+            reason = 'Each stop on the road can be played once.'
+            if card.id == 'drowned_mill':
+                outcome_label = 'Mill running' if recorded.mill_running else outcome_labels['drowned_mill'].get(recorded.status, 'Visited')
+            elif card.id == 'hollowbeck':
+                outcome_label = outcome_labels['hollowbeck'].get(recorded.hollowbeck_outcome, 'Visited')
+            else:
+                outcome_label = recorded.status.title()
+        else:
+            status = 'available'
+            can_enter = True
+            reason = None
+            outcome_label = None
+
+        stop_views.append(
+            m.RoadStopView(
+                id=card.id,
+                stage=card.stage,
+                title=card.title,
+                place_label=card.place_label,
+                hex_id=card.hex_id,
+                summary=road_text(card.summary_text_id),
+                x=card.map_pin.x,
+                y=card.map_pin.y,
+                status=status,
+                can_enter=can_enter,
+                reason=reason,
+                outcome_label=outcome_label,
+            )
+        )
+
+    # River marker position along ASH_RIVER_ROUTE (0=Southland, 1=Mill, 3=Hollowbeck, 4=Marsh mouth).
+    if 'hollowbeck' in stops_map or active_stop_id == 'hollowbeck':
+        marker_index = 4 if 'hollowbeck' in stops_map and active_stop_id is None else 3
+    elif 'drowned_mill' in stops_map or active_stop_id == 'drowned_mill':
+        marker_index = 2 if 'drowned_mill' in stops_map and active_stop_id is None else 1
+    else:
+        marker_index = 0
+
+    intro_seen = bool(
+        (party.road_progress is not None and party.road_progress.intro_seen)
+        or bool(stops_map)
+        or active_stop_id is not None
+    )
+    return m.RoadStateView(
+        party_id=party.id,
+        party_name=party.name,
+        party_revision=party.revision,
+        intro_seen=intro_seen,
+        intro_title=road_text('road.intro.title'),
+        intro_text=road_text('road.intro.track'),
+        track_art_url=TRACK_NORTH_URL,
+        map_art_url=ASH_VALLEY_MAP_URL,
+        route_waypoints=[[x, y] for x, y in ASH_RIVER_ROUTE],
+        marker_index=marker_index,
+        stops=stop_views,
+        needs_handover=party_needs_handover(party, store) or bool(party.road_progress and party.road_progress.entered_via_road),
+        active_stop_id=active_stop_id,
+        leave_warning=leave_warning,
+    )
+
+
+import campaign_api_models as _cm
+
+
+@router.get('/parties/{party_id}/road', response_model=_cm.RoadStateView)
+def get_party_road(party_id: str):
+    import main
+    with main.current_runtime()._action_lock:
+        party = lookup(party_id)
+        return _build_road_state(party)
+
+
+@router.post('/parties/{party_id}/road/intro-seen', response_model=_cm.RoadStateView)
+def mark_road_intro_seen(party_id: str):
+    import main
+    from adventure.road_memory import PartyRoadProgress
+    with main.current_runtime()._action_lock:
+        party = lookup(party_id)
+        progress = party.road_progress.model_copy(deep=True) if party.road_progress is not None else PartyRoadProgress()
+        progress.entered_via_road = True
+        progress.intro_seen = True
+        party.road_progress = progress
+        party.updated_at = now_iso()
+        get_store().put_party(party)
+        return _build_road_state(party)
+
+
+@router.post('/parties/{party_id}/road/start', response_model=GameState)
+def start_road_stop(party_id: str, body: _cm.RoadStartRequest):
+    """Launch a road stop once-only (DESIGN.md §2 & Appendix)."""
+    import main
+    from adventure.road_memory import PartyRoadProgress, collect_party_road_stops
+    with main.current_runtime()._action_lock:
+        require_exploration()
+        party = lookup(party_id)
+        if party.revision != body.revision:
+            raise HTTPException(409, 'Party has newer progress. Refresh before departing.')
+        store = get_store()
+        recorded = collect_party_road_stops(party, store)
+        if body.scenario_id in recorded:
+            raise HTTPException(409, 'This stop on the road can only be played once.')
+        if main.current_runtime().world_session is not None and main.current_runtime().world_session.saved_party is not None:
+            main.autosave()
+            party = lookup(party_id)
+        progress = party.road_progress.model_copy(deep=True) if party.road_progress is not None else PartyRoadProgress()
+        progress.entered_via_road = True
+        progress.intro_seen = True
+        party.road_progress = progress
+        world = begin_adventure(party, body.scenario_id)
+        save_id = str(uuid4())
+        updated, save = checkpoint(world, world.saved_party, save_id, body.scenario_id)
+        store.commit_party(updated, save)
+        world.saved_party = updated
+        return activate(world, save_id, body.scenario_id, 'On the road north: progress and supplies carried into this stop.')
+
+
+@router.post('/parties/{party_id}/road/leave', response_model=_cm.RoadStateView)
+def leave_road_stop(party_id: str, body: _cm.RoadLeaveRequest):
+    """Leave an active road adventure outside combat, locking that stop permanently."""
+    import main
+    from adventure.road_memory import PartyRoadProgress, extract_stop_record
+    with main.current_runtime()._action_lock:
+        require_exploration()
+        party = lookup(party_id)
+        if party.revision != body.revision:
+            raise HTTPException(409, 'Party has newer progress. Refresh before returning to the road.')
+        rt = main.current_runtime()
+        world = rt.world_session
+        scenario_id = rt.active_scenario_id
+        if world is None or world.saved_party is None or world.saved_party.id != party.id or scenario_id not in {'drowned_mill', 'hollowbeck'}:
+            raise HTTPException(409, 'This party is not currently inside a road adventure.')
+        if not body.confirmed:
+            raise HTTPException(400, 'Confirm leaving this stop before returning to the Ash valley road.')
+        save_id = rt.active_save_id or str(uuid4())
+        updated, save = checkpoint(world, party, save_id, scenario_id)
+        progress = updated.road_progress.model_copy(deep=True) if updated.road_progress is not None else PartyRoadProgress()
+        progress.entered_via_road = True
+        progress.intro_seen = True
+        progress.completed_stops[scenario_id] = extract_stop_record(
+            scenario_id,
+            save.world,
+            save_id=save.id,
+            recorded_at=updated.updated_at,
+        )
+        updated.road_progress = progress
+        updated.active_save_id = None
+        save.party_snapshot = updated
+        get_store().commit_party(updated, save)
+        rt.world_session = None
+        rt.active_save_id = None
+        rt.active_scenario_id = None
+        return _build_road_state(updated)
+
+
 def load_party_save(save_id: str) -> GameState:
     """Resume the latest checkpoint or fork an older party snapshot, never merge timelines."""
     import main

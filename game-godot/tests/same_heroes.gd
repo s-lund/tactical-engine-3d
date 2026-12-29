@@ -10,7 +10,9 @@ const ONLY_THERE := {
 }
 ## What only Godot says: the way through the steps, why Next is locked, how many are chosen, what a screen reader needs, how to leave the game, and what cannot be started yet (step 7).
 const ONLY_HERE := ["^(Name|Species|Appearance|Class|Background|Scores|Skills|Equipment|Spells|Confirm|›|Esc)$", "^Step \\d+ of \\d+$", "^\\w+ (base|final) score \\d+$", "^(Class skills|Expertise) — \\d/\\d$",
-	"^Choose \\d (class|expertise) skills, or clear them all( for the default set)?\\.$", "^Spend all \\d+ points to continue\\.$", "^Fill every spell list to continue\\.$", "^The portrait does not change your equipped items or stats\\.$", "^Portrait$", "^Magic Initiate \\(\\w+\\) \\d/3$", "^(Quit|Try again|The current fight will not be kept\\.|(This adventure|The Blackmarsh campaign) cannot be played in this version yet\\.)$", "^(Review|Rename)( party)?( (Aud|Berin Olt|Cala|The Wayfarers))?$", "^Finish Magic Initiate \\(\\w+\\) to continue\\.$"]
+	"^Choose \\d (class|expertise) skills, or clear them all( for the default set)?\\.$", "^Spend all \\d+ points to continue\\.$", "^Fill every spell list to continue\\.$", "^The portrait does not change your equipped items or stats\\.$", "^Portrait$", "^Magic Initiate \\(\\w+\\) \\d/3$", "^(Quit|Try again|The current fight will not be kept\\.|(This adventure|The Blackmarsh campaign) cannot be played in this version yet\\.)$", "^(Review|Rename)( party)?( (Aud|Berin Olt|Cala|The Wayfarers))?$", "^Finish Magic Initiate \\(\\w+\\) to continue\\.$",
+	# Road to the Castle (DESIGN.md §7): Godot gets the road screen first; browser road screen comes later.
+	"^The Road to Castle Blackmarsh$", "^Begin in Southland along the river Ash:.*$", "^The road north$"]
 var link := Link.new()
 var menus: Menus
 var sums := {looks = 0, choices = 0, lists = 0, texts = 0, "texts of the browser" = 0, heroes = 0, screens = 0}
