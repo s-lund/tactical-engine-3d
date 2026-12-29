@@ -238,8 +238,8 @@ func _name(v: Container) -> void:
 func _species(v: Container) -> void:
 	var s := d.species()
 	_one(v, "Species", "species", _named(d.options.species), d.draft.species_id, d.choose_species)
-	if d.lineages(): _one(v, s.ancestry_label if s.get("ancestry_label") else "Lineage", "lineage", _named(d.lineages()), d.draft.lineage, func(id: String) -> void: d.patch({lineage = id}))
-	if s.sizes.size() > 1: _one(v, "Size", "size", _titled(s.sizes), d.draft.size, func(id: String) -> void: d.patch({size = id}))
+	if d.lineages(): _one(v, s.ancestry_label if s.get("ancestry_label") else "Lineage", "lineage", _named(d.lineages()), d.draft.lineage, d.choose_lineage)
+	if s.sizes.size() > 1: _one(v, "Size", "size", _titled(s.sizes), d.draft.size, d.choose_size)
 	# Character Creation: Choose Languages, rules/SRD_CC_v5.2.pdf
 	_title(v, "Languages")
 	_note(v, "Common is included. Choose two additional standard languages.")

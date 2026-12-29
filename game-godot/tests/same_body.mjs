@@ -34,7 +34,7 @@ globalThis.self ??= globalThis;
 
 const { Figure } = await import(url(shop + "/character-creator/figure.js")), F = await Figure.open();
 F.paint = function () { this.edged ??= 1; };      // colours need a window
-const hero = (type, face, height, build, outfit, hair, beard, sliders = {}) => ({ version: 1, body: { type, height, build }, head: { face, hair, beard, colour: "#7c4a30", sliders }, skin: "#d3a585", eyes: "#6b4224", outfit, headgear: false, weapon: null });
+const hero = (type, face, height, build, outfit, hair, beard, sliders = {}, extra = {}) => ({ version: 1, body: { type, height, build }, head: { face, hair, beard, colour: "#7c4a30", sliders, ...extra }, skin: "#d3a585", eyes: "#6b4224", outfit, headgear: false, weapon: null });
 const ELF = { ear_point: 1, eye_tilt: .4 };
 const heroes = {
   "Linen, long hair, great beard": hero("male", "male", 0, 0, null, "long", "great", { jaw: .5, face_long: .3, chin_out: .4, cheekbones: .4 }),
@@ -45,6 +45,8 @@ const heroes = {
   "Small strong barbarian, ponytail, stubble": hero("male", "male", -1, 1, "as_barbarian", "ponytail", "stubble", { brow_ridge: 1, lips: -1 }),
   "Woman with a man's face in studded leather": hero("female", "male", .7, .9, "studded", "swept", "stubble", { head_wide: 1, face_full: 1 }),
   "Thin rogue in leather, braids of a dwarf's face": hero("male", "dwarf", .3, -.7, "as_elf_rogue", "braids", "great"),
+  "Orc warrior with prominent tusks and strong jaw": hero("male", "male", .35, .55, "as_barbarian", "undercut", "goatee", { brow_ridge: .65, jaw: .6, underbite: .65, nose_flat: .45, chin_out: .5, mouth_wide: .4, ear_point: .45 }, { tusks: "prominent" }),
+  "Tiefling mage with swept horns and parted hair": hero("female", "female", .1, -.2, "as_mage", "parted", null, { head_wide: .3, face_long: .2, brow_ridge: .3, ear_point: .65, eye_tilt: .35 }, { horns: "swept_back", horn_colour: "#2c2a2e" }),
 };
 // Exercise the entire picker, including styles that are not in a hero preset.
 if (process.argv.includes("--styles")) {
@@ -67,9 +69,9 @@ for (const [name, c] of Object.entries(heroes)) {
   const t = performance.now();
   await F.show(c, c.outfit !== null);
   const on = F.heads.on;
-  told.push({ name, ms: performance.now() - t, look: { body: c.body.type, face: c.head.face, height: c.body.height, build: c.body.build, sliders: c.head.sliders, hair: c.head.hair, beard: c.head.beard, hair_colour: "#7c4a30", skin: c.skin, eyes: c.eyes }, outfit: c.outfit ?? "", joints: F.B.bones.flatMap((b) => F.heads.joint(F.p, b).toArray()),
+  told.push({ name, ms: performance.now() - t, look: { body: c.body.type, face: c.head.face, height: c.body.height, build: c.body.build, sliders: c.head.sliders, hair: c.head.hair, beard: c.head.beard, hair_colour: "#7c4a30", skin: c.skin, eyes: c.eyes, ...(c.head.tusks ? { tusks: c.head.tusks } : {}), ...(c.head.horns ? { horns: c.head.horns, horn_colour: c.head.horn_colour ?? "#2c2a2e" } : {}) }, outfit: c.outfit ?? "", joints: F.B.bones.flatMap((b) => F.heads.joint(F.p, b).toArray()),
     body: mesh("Body", F.p.skin[0]), worn: [...F.worn].filter(([k]) => k).flatMap(([k, ms]) => ms.map((m) => mesh(k, m))),
-    head: mesh("Head", on.head), eyes: mesh("Eyes", on.eyes), strands: on.strands.map((m) => mesh("strands", m, m.geometry.drawRange.count)), roots: on.roots.map((m) => mesh("roots", m)), ties: on.solids.map((m) => mesh("tie", m)) });
+    head: mesh("Head", on.head), eyes: mesh("Eyes", on.eyes), strands: on.strands.map((m) => mesh("strands", m, m.geometry.drawRange.count)), roots: on.roots.map((m) => mesh("roots", m)), ties: on.solids.map((m) => mesh("tie", m)), atts: (on.atts ?? []).map((m) => mesh(m.name, m)) });
 }
 writeFileSync(join(temp, "bodies.bin"), Buffer.concat(chunks));
 writeFileSync(join(temp, "bodies.json"), JSON.stringify(told));

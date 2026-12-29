@@ -155,12 +155,29 @@ def plain(job):
         size += shelf(J(OUT, "shapes", t, f"plain_{part}.bin"), dict(meshes=meshes), blocks)
     return size
 
+def body_uvs(V, joints):
+    """Deterministic continuous rest-pose UVs for Body so bare torso/shoulder/arm markings map cleanly with zero seams.
+    Normalized by body proportions so one marking mask works on male, female, and dwarf bodies."""
+    pelvis_y = float(joints["pelvis"][1])
+    neck_y = float(joints["neck_01"][1])
+    head_y = float(joints["head"][1])
+    span_x = max(float(abs(joints["hand_l"][0])), float(abs(V[:, 0]).max()), 0.30)
+    top_y = max(head_y, neck_y + 0.08)
+    u = np.clip(0.5 + 0.46 * (V[:, 0] / span_x), 0.0, 1.0)
+    v = np.clip(0.05 + 0.90 * ((top_y - V[:, 1]) / max(top_y - pelvis_y, 0.25)), 0.0, 1.0)
+    return np.stack([u, v], axis=1)
+
+
 def body(job):
     """Bare skin: which skin point each of its points is, and how light it is there.  Underclothes are never seen: everybody wears something."""
-    t, names = job; g = Glb(J(BODIES, t + ".glb")); blocks, meshes = {}, []
+    t, names, joint_list = job; g = Glb(J(BODIES, t + ".glb")); blocks, meshes = {}, []
+    joints = {names[i]: joint_list[i] for i in range(len(names))}
     for name, ex, p in parts(g):
         if name != "Body": continue
-        shapes = mesh(g, p, ex, bones_of(g, names), blocks, 0, 8192, normals=True); blocks["0/at"] = np.frombuffer(base64.b64decode(ex["skin"]), "<u2").astype(int); blocks["0/shade"] = blocks.pop("0/c")[:, 0]; meshes.append(dict(name="Body", shapes=shapes))
+        shapes = mesh(g, p, ex, bones_of(g, names), blocks, 0, 8192, normals=True); blocks["0/at"] = np.frombuffer(base64.b64decode(ex["skin"]), "<u2").astype(int); blocks["0/shade"] = blocks.pop("0/c")[:, 0]
+        V = g.read(p["attributes"]["POSITION"]).astype(float); N = g.read(p["attributes"]["NORMAL"]).astype(float); ix = g.read(p["indices"])[:, 0].astype(int)
+        uv = body_uvs(V, joints); blocks["0/uv"] = fine(uv, 8192); blocks["0/t"] = fine(tangents(V, N, uv, ix), 128)
+        meshes.append(dict(name="Body", shapes=shapes))
     S = load(SHOP, "character-creator", "skin.json")
     for f in TYPES: blocks["edge/" + f] = np.frombuffer(base64.b64decode(S["edge"][f]), np.uint8)
     return shelf(J(OUT, "shapes", t, "body.bin"), dict(meshes=meshes, mean=S["mean"], under=S["under"]), blocks)
@@ -258,6 +275,16 @@ def style(job):
     return shelf(J(OUT, "heads", f"{kind}_{name}_{f}.bin"), meta, blocks)
 
 
+def attachment(job):
+    """Rigid skull-bound attachment (tusks or horns) for one face: mesh + 3-point face-vertex anchors."""
+    slot, name, f = job; g = Glb(J(HEADS, "attachments", slot, name, f + ".glb")); blocks, meta = {}, {}
+    for part_name, ex, p in parts(g):
+        mesh(g, p, {}, None, blocks, "att", 65536)
+        meta = dict(slot=slot, name=part_name, look=material(g, HEADS, p["material"]), anchors=ex.get("anchors", []))
+        break
+    return shelf(J(OUT, "heads", f"att_{slot}_{name}_{f}.bin"), meta, blocks)
+
+
 # ---------------------------------------------------------------- movements
 def moves(job):
     """For one type and height and every set of weapons: skeleton and movements, without a body.  In the hands are empty things (a grain of dust) that the game exchanges for the weapons."""
@@ -301,9 +328,48 @@ def fig_rest(nodes, names, up, at, turn):
 def matrix(q, p): m = np.eye(4); m[:3, :3] = np.stack([M.rot(q, v) for v in np.eye(3)], 1); m[:3, 3] = p; return m
 
 
+def import_markings(L):
+    """Packs authored per-face head + shared body marking/scar grayscale masks into heroes/pictures/ and thumbnails into heroes/styles/."""
+    out = {}
+    for key, entry in L.get("markings", {}).items():
+        head_entry = entry.get("head")
+        if isinstance(head_entry, dict):
+            head_pic = {f: picture(open(J(HEADS, p), "rb").read(), 1024) for f, p in head_entry.items() if p}
+        elif isinstance(head_entry, str):
+            head_pic = picture(open(J(HEADS, head_entry), "rb").read(), 1024)
+        else:
+            head_pic = None
+        body_pic = picture(open(J(HEADS, entry["body"]), "rb").read(), 1024) if entry.get("body") else None
+        if entry.get("img") and os.path.exists(J(HEADS, entry["img"])):
+            os.makedirs(J(OUT, "styles"), exist_ok=True)
+            shutil.copyfile(J(HEADS, entry["img"]), J(OUT, "styles", f"marking_{key}.png"))
+        out[key] = dict(name=entry["name"], species=entry.get("species", []), head=head_pic, body=body_pic, rough=round(float(entry.get("rough", 0.0)), 3), strength=round(float(entry.get("strength", 0.9)), 3))
+    return out
+
+
+def import_attachments(L):
+    """Pack skull-bound attachment GLBs + thumbnails into heroes/heads/att_* and heroes/styles/att_*."""
+    out = {"tusks": {}, "horns": {}}
+    jobs = []
+    for slot in ("tusks", "horns"):
+        for key, entry in L.get("attachments", {}).get(slot, {}).items():
+            faces = list(entry.get("files", {}))
+            if not faces: continue
+            out[slot][key] = dict(name=entry["name"], faces=faces)
+            for f in faces:
+                jobs.append((slot, key, f))
+                if f in entry.get("img", {}):
+                    os.makedirs(J(OUT, "styles"), exist_ok=True)
+                    shutil.copyfile(J(HEADS, entry["img"][f]), J(OUT, "styles", f"att_{slot}_{key}_{f}.png"))
+    if jobs:
+        with cf.ProcessPoolExecutor(8) as pool:
+            print(f"Attachments: {len(jobs)} files, {sum(pool.map(attachment, jobs)) / 1e6:.1f} MB", flush=True)
+    return out
+
+
 # ---------------------------------------------------------------- what there is
 def card(G, B, L, W):
-    sets = sorted({s for s, _ in CLASSES.values()} | set(ARMORS.values())); more = load(BODIES, "attacks", "skin.json"); on = lambda s, t: list(dict.fromkeys(k for k in G["sets"][s]["wears"][t] if t in G["pieces"][k]["types"] and G["items"][G["pieces"][k]["item"]]["slot"] not in OFF))
+    sets = sorted({s for s, _ in CLASSES.values()} | set(ARMORS.values())); more = load(BODIES, "attacks", "skin.json"); S = load(SHOP, "character-creator", "skin.json"); on = lambda s, t: list(dict.fromkeys(k for k in G["sets"][s]["wears"][t] if t in G["pieces"][k]["types"] and G["items"][G["pieces"][k]["item"]]["slot"] not in OFF))
     outfits = {s: {t: dict(pieces=on(s, t), skin=more[t][s]) for t in TYPES} for s in sets} | {"": {t: dict(pieces=["plain_shirt", "plain_hose"]) for t in TYPES}}; pieces = {}
     for s in sets:
         for t in TYPES:
@@ -320,12 +386,12 @@ def card(G, B, L, W):
             fit[f"{t}_{h}"] = {i: {k: round(float(np.median(vs)), 3) for k, vs in sks.items()} for i, sks in sorted(got.items())}
     turns = {t: {n["name"]: n["rotation"] for n in Glb(J(BODIES, t + ".glb")).g["nodes"] if "mesh" not in n and "rotation" in n} for t in TYPES}
     return dict(version=1, bones=B["bones"], parent=B["parent"], types={t: dict(joints=B["types"][t]["joints"], shapes=B["types"][t]["shapes"], sizes=B["types"][t]["sizes"], turns=[turns[t][b] for b in B["bones"]]) for t in TYPES},
-                faces={k: {a: f[a] for a in ("name", "beards", "size", "centre", "chin", "eyes")} for k, f in L["faces"].items()}, sliders=L["sliders"], hair={k: dict(name=x["name"], faces=list(x["files"])) for k, x in L["hair"].items()}, beards={k: dict(name=x["name"], faces=list(x["files"])) for k, x in L["beards"].items()}, colours=L["colours"],
-                armors=ARMORS, classes={k: dict(outfit=o, weapons=w) for k, (o, w) in CLASSES.items()}, holds=list(LOADOUTS), held=list(HELD), fit=fit, outfits=outfits, pieces=pieces)
+                faces={k: {a: f[a] for a in ("name", "beards", "size", "centre", "chin", "eyes")} | dict(mean=S["mean"][k]) for k, f in L["faces"].items()}, sliders=L["sliders"], hair={k: dict(name=x["name"], faces=list(x["files"])) for k, x in L["hair"].items()}, beards={k: dict(name=x["name"], faces=list(x["files"])) for k, x in L["beards"].items()}, colours=L["colours"],
+                attachments={"tusks": {}, "horns": {}}, markings={}, armors=ARMORS, classes={k: dict(outfit=o, weapons=w) for k, (o, w) in CLASSES.items()}, holds=list(LOADOUTS), held=list(HELD), fit=fit, outfits=outfits, pieces=pieces)
 
 
 def import_styles(L):
-    """Keep the other imported parts intact while fitting new hair or beards."""
+    """Keep the other imported parts intact while fitting new hair, beards, markings, or attachments."""
     c = load(OUT, "heroes.json")
     c["version"] = 1  # same input to the cache digest as a full import
     jobs = []
@@ -342,6 +408,8 @@ def import_styles(L):
                     shutil.copyfile(J(HEADS, entry["img"][f]), J(OUT, "styles", f"{kind}_{key}_{f}.png"))
     with cf.ProcessPoolExecutor(8) as pool:
         print(f"Hair and beards: {len(jobs)} files, {sum(pool.map(style, jobs)) / 1e6:.0f} MB")
+    c["attachments"] = import_attachments(L)
+    c["markings"] = import_markings(L)
     return c
 
 
@@ -356,13 +424,15 @@ def main():
     loadouts = sorted(LOADOUTS); items = sorted(HELD); MB = lambda x: f"{sum(x) / 1e6:.0f} MB"
     with cf.ProcessPoolExecutor(max(2, min(20, (os.cpu_count() or 4) * 3 // 4))) as pool:
         if only != "moves":
-            jobs = sorted({(t, k) for o in c["outfits"].values() for t, x in o.items() for k in x["pieces"] if not k.startswith("plain_")}); r = [pool.map(cloth, [(t, k, names) for t, k in jobs], chunksize=2), pool.map(plain, [(t, names, B["types"][t]["joints"][names.index("neck_01")]) for t in TYPES]), pool.map(body, [(t, names) for t in TYPES]), pool.map(weapon, items), pool.map(face, [(f, names) for f in L["faces"]]), pool.map(style, [(kind, k, f) for kind in ("hair", "beards") for k, x in L[kind].items() for f in x["files"]])]
+            jobs = sorted({(t, k) for o in c["outfits"].values() for t, x in o.items() for k in x["pieces"] if not k.startswith("plain_")}); r = [pool.map(cloth, [(t, k, names) for t, k in jobs], chunksize=2), pool.map(plain, [(t, names, B["types"][t]["joints"][names.index("neck_01")]) for t in TYPES]), pool.map(body, [(t, names, B["types"][t]["joints"]) for t in TYPES]), pool.map(weapon, items), pool.map(face, [(f, names) for f in L["faces"]]), pool.map(style, [(kind, k, f) for kind in ("hair", "beards") for k, x in L[kind].items() for f in x["files"]])]
             for title, x in zip(("clothes", "shirt and hose", "bodies", "weapons", "faces", "hair and beards"), r): x = list(x); print(f"{title}: {len(x)} files, {MB(x)}", flush=True)
             os.makedirs(J(OUT, "styles"), exist_ok=True)
             for f, x in L["faces"].items(): shutil.copyfile(J(HEADS, x["img"]), J(OUT, "styles", f"face_{f}.png"))
             for kind in ("hair", "beards"):
                 for k, x in L[kind].items():
                     for f, p in x["img"].items(): shutil.copyfile(J(HEADS, p), J(OUT, "styles", f"{kind}_{k}_{f}.png"))
+            c["attachments"] = import_attachments(L)
+            c["markings"] = import_markings(L)
             r = {f: {} for f in L["faces"]}
             for f, k, x in pool.map(collar, sorted(((f, t, o, x["pieces"], L["faces"][f]["chin"]) for f in L["faces"] for o, y in c["outfits"].items() for t, x in y.items()), key=lambda x: (x[1], x[2]))): r[f][k] = x
             for f, x in r.items(): shelf(J(OUT, "heads", f"collars_{f}.bin"), {}, x)

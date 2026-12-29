@@ -2,7 +2,7 @@ class_name HeroShape extends RefCounted
 ## Works out the points of one hero: body with its two dials, clothes, head (hero_head.gd).  Figure in workshop-3d/character-creator/figure.js, without its files and pictures.
 ## It may run in a thread of its own.  Whoever keeps it and calls work() again gets only what has changed worked out anew.
 const HEROES := "res://heroes/"
-const FORM := 4      ## one more whenever the same look comes out differently: finished heroes in user:// are then made anew
+const FORM := 5      ## one more whenever the same look comes out differently: finished heroes in user:// are then made anew
 const KEEP := 36      ## finished heroes that are kept
 static var folder := "user://heroes"      ## where finished figures are kept; tests have their own
 var threads := 1
@@ -16,9 +16,9 @@ var _drape: Drape
 var _for := ""      # what body and clothes were worked out for
 
 ## Everything that decides about the points, as text.
-static func form(l: Dictionary, outfit: String) -> String: return JSON.stringify([FORM, HeroLook.card().version, outfit, l.body, l.face, l.height, l.build, l.sliders, l.hair, l.beard], "", true)
+static func form(l: Dictionary, outfit: String, species := "human", size := "medium") -> String: return JSON.stringify([FORM, HeroLook.card().version, outfit, species, size, l.body, l.face, l.height, l.build, l.sliders, l.hair, l.beard, l.get("tusks"), l.get("horns")], "", true)
 
-func work(l: Dictionary, outfit: String) -> void:
+func work(l: Dictionary, outfit: String, species := "human", size := "medium") -> void:
 	var now := JSON.stringify([l.body, l.face, l.height, l.build, outfit])
 	if now != _for:
 		_for = now
@@ -27,7 +27,8 @@ func work(l: Dictionary, outfit: String) -> void:
 	var named := {}
 	var bones: Array = HeroLook.card().bones
 	for i in bones.size(): named[bones[i]] = joints[i]
-	var h := HeroHead.new(l, {joints = named, bones = bones, drape = _drape.twin(), outfit = null if bare_test else outfit if HeroLook.card().outfits.has(outfit) else ""}, threads)
+	var hs := 1.0 if bare_test else HeroLook.head_scale_of(species, size)
+	var h := HeroHead.new(l, {joints = named, bones = bones, drape = _drape.twin(), outfit = null if bare_test else outfit if HeroLook.card().outfits.has(outfit) else ""}, threads, hs)
 	head_parts = h.parts
 	head = mesh_of(head_parts)
 
@@ -103,6 +104,8 @@ func _dress(l: Dictionary, outfit: String) -> void:
 	a.resize(Mesh.ARRAY_MAX)
 	a[Mesh.ARRAY_VERTEX] = _bent(f, "0", "v", shapes, w)
 	a[Mesh.ARRAY_NORMAL] = _bent(f, "0", "n", shapes, w, true)
+	if f.has("0/uv"): a[Mesh.ARRAY_TEX_UV] = f.spots("0/uv")
+	if f.has("0/t"): a[Mesh.ARRAY_TANGENT] = f.floats("0/t")
 	a[Mesh.ARRAY_COLOR] = col
 	a[Mesh.ARRAY_INDEX] = ix
 	a[Mesh.ARRAY_BONES] = f.ints("0/j")
@@ -165,7 +168,7 @@ static func mesh_of(all: Array) -> ArrayMesh:
 	return m
 
 # ---------------------------------------------------------------- finished heroes are kept, so that a fight need not work them out again
-static func kept_at(l: Dictionary, outfit: String) -> String: return folder.path_join(form(l, outfit).md5_text() + ".res")
+static func kept_at(l: Dictionary, outfit: String, species := "human", size := "medium") -> String: return folder.path_join(form(l, outfit, species, size).md5_text() + ".res")
 
 ## Waits for a thread that builds figures.  It hands them to the graphics card through the main thread: that one must not simply stand still, or both would wait for each other.
 static func wait_for(t: Thread) -> Variant:
@@ -175,26 +178,26 @@ static func wait_for(t: Thread) -> Variant:
 	return t.wait_to_finish()
 
 ## The finished hero: {body, head: ArrayMesh, joints}.  Takes a second or two when nobody has seen this hero before.
-static func finished(l: Dictionary, outfit: String, threads_ := 1) -> Dictionary:
-	var path := kept_at(l, outfit)
+static func finished(l: Dictionary, outfit: String, threads_ := 1, species := "human", size := "medium") -> Dictionary:
+	var path := kept_at(l, outfit, species, size)
 	if FileAccess.file_exists(path):
 		var k: Resource = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE)
-		if k and k.get_meta("form", "") == form(l, outfit):
+		if k and k.get_meta("form", "") == form(l, outfit, species, size):
 			return {body = k.get_meta("body"), head = k.get_meta("head"), joints = k.get_meta("joints")}
 	var s := HeroShape.new()
 	s.threads = threads_
-	s.work(l, outfit)
-	s.store(l, outfit)
+	s.work(l, outfit, species, size)
+	s.store(l, outfit, species, size)
 	return {body = s.body, head = s.head, joints = s.joints}
 
-func store(l: Dictionary, outfit: String) -> void:
+func store(l: Dictionary, outfit: String, species := "human", size := "medium") -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	var k := Resource.new()
-	k.set_meta("form", form(l, outfit))
+	k.set_meta("form", form(l, outfit, species, size))
 	k.set_meta("body", body)
 	k.set_meta("head", head)
 	k.set_meta("joints", joints)
-	var path := kept_at(l, outfit)
+	var path := kept_at(l, outfit, species, size)
 	var part := path.trim_suffix(".res") + ".%d.part.res" % OS.get_process_id()
 	if ResourceSaver.save(k, part, ResourceSaver.FLAG_COMPRESS) == OK: DirAccess.rename_absolute(part, path)
 	var all := Array(DirAccess.get_files_at(folder)).map(func(n: String) -> Array: return [FileAccess.get_modified_time(folder.path_join(n)), n])

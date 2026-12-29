@@ -70,9 +70,12 @@ static func sync(state: Dictionary) -> void:
 ## Begins to work out the body + armor/class clothes in a thread, if that is not done already.
 static func prepare(id: String) -> void:
 	if not _known.has(id): return
-	var l := HeroLook.clean(_known[id].look)
+	var h: Dictionary = _known[id]
+	var l := HeroLook.clean(h.look)
 	var outfit := _outfit(id)
-	var want := HeroShape.form(l, outfit)
+	var sp := str(h.get("species_id", "human"))
+	var sz := str(h.get("size", "medium"))
+	var want := HeroShape.form(l, outfit, sp, sz)
 	if _threads.has(id):
 		if _threads[id][0] == want: return
 		var stale: Array = HeroShape.wait_for(_threads[id][1])
@@ -81,9 +84,9 @@ static func prepare(id: String) -> void:
 	if _made.has(id) and _made[id][0] == want: return
 	var t := Thread.new()
 	_threads[id] = [want, t]
-	t.start(_work.bind(l, outfit), Thread.PRIORITY_LOW)
+	t.start(_work.bind(l, outfit, sp, sz), Thread.PRIORITY_LOW)
 
-static func _work(l: Dictionary, outfit: String) -> Array: return [HeroShape.form(l, outfit), HeroShape.finished(l, outfit, clampi(OS.get_processor_count() / 4, 1, 4))]
+static func _work(l: Dictionary, outfit: String, sp: String, sz: String) -> Array: return [HeroShape.form(l, outfit, sp, sz), HeroShape.finished(l, outfit, clampi(OS.get_processor_count() / 4, 1, 4), sp, sz)]
 
 static func busy() -> bool: return _threads.values().any(func(e: Array) -> bool: return (e[1] as Thread).is_alive())
 
@@ -104,7 +107,8 @@ static func _rig(id: String, form: String, made: Dictionary, l: Dictionary, spec
 		var old: Variant = cache[full_key]
 		if is_instance_valid(old): return old
 		cache.erase(full_key)
-	var m := HeroModel.new(l, spec, made, kind_)
+	var h: Dictionary = _known[id]
+	var m := HeroModel.new(l, spec, made, kind_, str(h.get("species_id", "human")), str(h.get("size", "medium")))
 	cache[full_key] = m
 	_rigs[id] = cache
 	return m
@@ -140,7 +144,7 @@ static func actor(u: Dictionary, state: Dictionary = {}) -> Actor:
 	var spec := HeroGear.resolve(h, state, u)
 	var m := _rig(id, form, made, l, spec, u.kind)
 	if m.is_inside_tree():      # tests or duplicate spawns need a fresh instance if the cached rig is already mounted
-		m = HeroModel.new(l, spec, made, u.kind)
+		m = HeroModel.new(l, spec, made, u.kind, str(h.get("species_id", "human")), str(h.get("size", "medium")))
 	m.set_hand_light(spec.light_bone, spec.hooded)
 	return m
 
@@ -165,7 +169,7 @@ static func actor_if_changed(u: Dictionary, state: Dictionary, current: Actor) -
 		m.set_hand_light(spec.light_bone, spec.hooded)
 		return null
 	if m.is_inside_tree():
-		m = HeroModel.new(l, spec, made, u.kind)
+		m = HeroModel.new(l, spec, made, u.kind, str(h.get("species_id", "human")), str(h.get("size", "medium")))
 	m.set_hand_light(spec.light_bone, spec.hooded)
 	return m
 

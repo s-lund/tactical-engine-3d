@@ -17,6 +17,8 @@ func _init(creator_: Creator) -> void: creator = creator_
 
 func look() -> Dictionary: return creator.d.draft.look
 func species() -> String: return creator.d.draft.species_id
+func size() -> String: return str(creator.d.draft.get("size", "medium"))
+func lineage() -> Variant: return creator.d.draft.get("lineage")
 
 ## The sheet is about to be cleared: the figure stays.
 func rescue() -> void: if stand and stand.get_parent(): stand.get_parent().remove_child(stand)
@@ -64,7 +66,7 @@ func draw(v: Container) -> void:
 		return
 	stand.modulate.a = 1
 	stand.frame_hair = tab in ["hair", "beard"]
-	stand.show_look(look())
+	stand.show_look(look(), species(), size())
 	var tabs := Ui.row(8)
 	tabs.accessibility_name = "Part"
 	for t: Array in TABS:
@@ -88,10 +90,10 @@ func draw(v: Container) -> void:
 	var part: String = TABS.filter(func(t: Array) -> bool: return t[0] == tab)[0][1]
 	end.add_child(Ui.button("Random " + part.to_lower(), "LookChance", func() -> void: change(HeroLook.chance(look(), tab, species())), "small"))
 	end.add_child(Ui.button("Random everything", "LookChanceAll", func() -> void:
-		var l := HeroLook.start(species(), HeroLook.bodies(species()).pick_random())
+		var l := HeroLook.start(species(), HeroLook.bodies(species()).pick_random(), lineage())
 		for t: Array in TABS: l = HeroLook.chance(l, t[0], species())
 		change(l), "small"))
-	if tab == "face": end.add_child(Ui.button("Reset face", "LookReset", func() -> void: change(look().merged({sliders = HeroLook.ELF.duplicate() if species() == "elf" else {}}, true)), "small"))
+	if tab == "face": end.add_child(Ui.button("Reset face", "LookReset", func() -> void: change(look().merged({sliders = HeroLook.base_sliders(species())}, true)), "small"))
 	_undo = Ui.button("Undo", "LookUndo", back, "small")
 	_undo.tooltip_text = "Ctrl+Z"
 	_undo.disabled = _before.is_empty()
@@ -120,7 +122,7 @@ func _remember(what: String) -> void:
 
 func _take(l: Dictionary) -> void:
 	creator.d.patch({look = l})
-	stand.show_look(l)
+	stand.show_look(l, species(), size())
 	creator.menus.keep()
 
 ## Another choice: the page is drawn anew.
@@ -166,10 +168,36 @@ func _pick(into: Container, title: String, group: String, all: Dictionary, now: 
 		line.add_child(b)
 	into.add_child(line)
 
+## Compact single-row picker for Face options (Face, Markings/Scars, Tusks, Horns) so all 27 sliders fit without vertical scroll at 1920x1080.
+func _pick_inline(into: Container, title: String, group: String, all: Dictionary, now: Variant, choose: Callable) -> void:
+	var outer := Ui.row(8)
+	var lbl := Ui.label(title, 18, Ui.ACCENT, Ui.strong())
+	lbl.custom_minimum_size.x = 84
+	lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	outer.add_child(lbl)
+	var line := Ui.row(5, true)
+	line.accessibility_name = title
+	line.custom_minimum_size.x = RIGHT - 92
+	for id: String in all:
+		var b := Ui.choice(all[id], "Pick_%s_%s" % [group, id], id == now, func() -> void: if id != now: choose.call(id))
+		_as_choice(b, id == now, group, id)
+		b.custom_minimum_size = Vector2(0, 32)
+		b.add_theme_font_size_override("font_size", 15)
+		for st: String in ["normal", "hover", "pressed"]:
+			var sb := (b.get_theme_stylebox(st) as StyleBoxFlat).duplicate() as StyleBoxFlat
+			sb.content_margin_left = 9
+			sb.content_margin_right = 9
+			sb.content_margin_top = 3
+			sb.content_margin_bottom = 3
+			b.add_theme_stylebox_override(st, sb)
+		line.add_child(b)
+	outer.add_child(line)
+	into.add_child(outer)
+
 ## A slider with its name before it, and behind it which way it was moved.
-func _slide(id: String, title: String, lo: String, hi: String, now: float, least: float, says: Callable, moved: Callable, wide: float, group: String) -> Control:
+func _slide(id: String, title: String, lo: String, hi: String, now: float, least: float, says: Callable, moved: Callable, wide: float, group: String, tall_px := 30.0) -> Control:
 	var line := Ui.row(8)
-	var l := Ui.label(title, 18, Ui.TEXT)
+	var l := Ui.label(title, 17 if tall_px < 28 else 18, Ui.TEXT)
 	l.custom_minimum_size.x = 104
 	line.add_child(l)
 	var s := HSlider.new()
@@ -179,12 +207,12 @@ func _slide(id: String, title: String, lo: String, hi: String, now: float, least
 	s.step = .02
 	s.value = now
 	s.scrollable = false
-	s.custom_minimum_size = Vector2(wide - 104 - 84 - 16, 30)
+	s.custom_minimum_size = Vector2(wide - 104 - 84 - 16, tall_px)
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	s.accessibility_name = "%s, from %s to %s" % [title, lo, hi]
 	s.tooltip_text = "%s – %s" % [lo, hi]
 	s.set_meta("group", group)
-	var word := Ui.label(says.call(now), 16, Creator.NOTE)
+	var word := Ui.label(says.call(now), 15 if tall_px < 28 else 16, Creator.NOTE)
 	word.custom_minimum_size.x = 84
 	s.value_changed.connect(func(x: float) -> void:
 		if absf(x) < .035 and x != 0:
@@ -207,18 +235,60 @@ static func _word(lo: String, hi: String) -> Callable: return func(x: float) -> 
 
 func _body(v: Container) -> void:
 	var names := {}
-	for b: String in HeroLook.bodies(species()): names[b] = HeroLook.card().faces[b].name
-	if names.size() > 1: _pick(v, "Body", "look_body", names, look().body, func(id: String) -> void: change(HeroLook.other_body(look(), species(), id)))
+	for b: String in HeroLook.bodies(species()): names[b] = HeroLook.BODY_NAMES.get(b, HeroLook.card().faces[b].name)
+	if names.size() > 1: _pick(v, "Body", "look_body", names, look().body, func(id: String) -> void: change(HeroLook.other_body(look(), species(), id, lineage())))
 	_title(v, "Size")
-	v.add_child(_slide("height", "Height", "short", "tall", look().height, -1, func(x: float) -> String: return "%d cm" % HeroLook.centimetres(_with("height", x)), func(x: float) -> void: move("height", _with("height", x)), 560, "look_size"))
+	v.add_child(_slide("height", "Height", "short", "tall", look().height, -1, func(x: float) -> String: return "%d cm" % HeroLook.centimetres(_with("height", x), species(), size()), func(x: float) -> void: move("height", _with("height", x)), 560, "look_size"))
 	v.add_child(_slide("build", "Build", "slender", "strong", look().build, -1, _word("slender", "strong"), func(x: float) -> void: move("build", _with("build", x)), 560, "look_size"))
 	v.add_child(Ui.words("Height and build do not change your stats.", RIGHT, 18, Creator.NOTE))
 
 func _face(v: Container) -> void:
+	v.add_theme_constant_override("separation", 6)
 	var c := HeroLook.card()
 	var names := {}
 	for f: String in c.faces: names[f] = c.faces[f].name
-	_pick(v, "Face", "look_face", names, look().face, func(id: String) -> void: change(HeroLook.clean(_with("face", id))))
+	_pick_inline(v, "Face", "look_face", names, look().face, func(id: String) -> void: change(HeroLook.clean(_with("face", id))))
+	var mks := HeroLook.markings_for(species())
+	if not mks.is_empty():
+		var m_title := "Scars" if species() == "orc" else "Markings"
+		var m_opts := {"": "None"}
+		for k: String in mks: m_opts[k] = c.markings[k].name
+		var now_m: String = str(look().get("markings", "")) if look().get("markings") is String else ""
+		_pick_inline(v, m_title, "look_markings", m_opts, now_m, func(id: String) -> void:
+			var next := look().duplicate(true)
+			if id == "":
+				next.erase("markings")
+				next.erase("marking_colour")
+			else:
+				next.markings = id
+				if not next.has("marking_colour"): next.marking_colour = "#9a8678" if species() == "orc" else "#2c2e32"
+			change(next))
+	if HeroLook.has_tusks(species()):
+		var t_cat: Dictionary = c.get("attachments", {}).get("tusks", {})
+		if not t_cat.is_empty():
+			var t_opts := {"": "None"}
+			for k: String in t_cat: t_opts[k] = t_cat[k].name
+			var now_t: String = str(look().get("tusks", "")) if look().get("tusks") is String else ""
+			_pick_inline(v, "Tusks", "look_tusks", t_opts, now_t, func(id: String) -> void:
+				var next := look().duplicate(true)
+				if id == "": next.erase("tusks")
+				else: next.tusks = id
+				change(next))
+	if HeroLook.has_horns(species()):
+		var h_cat: Dictionary = c.get("attachments", {}).get("horns", {})
+		if not h_cat.is_empty():
+			var h_opts := {"": "None"}
+			for k: String in h_cat: h_opts[k] = h_cat[k].name
+			var now_h: String = str(look().get("horns", "")) if look().get("horns") is String else ""
+			_pick_inline(v, "Horns", "look_horns", h_opts, now_h, func(id: String) -> void:
+				var next := look().duplicate(true)
+				if id == "":
+					next.erase("horns")
+					next.erase("horn_colour")
+				else:
+					next.horns = id
+					if not next.has("horn_colour"): next.horn_colour = "#2c2a2e"
+				change(next))
 	var two := Ui.row(24)
 	v.add_child(two)
 	var columns := [Ui.column(1), Ui.column(1)]
@@ -226,15 +296,15 @@ func _face(v: Container) -> void:
 	var group := ""
 	for k: String in c.sliders:
 		var s: Dictionary = c.sliders[k]
-		var into: Container = columns[0 if s.group in ["Face", "Eyes and brows"] else 1]
+		var into: Container = columns[0 if s.group in ["Face", "Eyes and brows", "Ears"] else 1]
 		if s.group != group:
 			group = s.group
-			into.add_child(Ui.label(group, 18, Ui.ACCENT, Ui.strong()))
+			into.add_child(Ui.label(group, 17, Ui.ACCENT, Ui.strong()))
 		into.add_child(_slide(k, s.name, s.lo, s.hi, look().sliders.get(k, 0.0), 0 if s.get("one_way") else -1, _word(s.lo, s.hi), func(x: float) -> void:
 			var all: Dictionary = look().sliders.duplicate()
 			if x: all[k] = x
 			else: all.erase(k)
-			move(k, _with("sliders", all)), (RIGHT - 24) / 2, "slide_" + group.to_snake_case()))      # Tab goes from one part of the face to the next
+			move(k, _with("sliders", all)), (RIGHT - 24) / 2, "slide_" + group.to_snake_case(), 25.0))      # Tab goes from one part of the face to the next
 
 func _hair(v: Container) -> void: _styles(v, "Hair", "hair", "hair")
 
@@ -261,8 +331,24 @@ func _styles(v: Container, title: String, part: String, kind: String) -> void:
 func _colours(v: Container) -> void:
 	var hair := {}
 	for k: String in HeroLook.card().colours: hair[(k.left(1).to_upper() + k.substr(1)).replace("Grey", "Gray")] = HeroLook.card().colours[k]
-	for part: Array in [["Skin", "skin", HeroLook.SKINS], ["Eyes", "eyes", HeroLook.EYES], ["Hair", "hair_colour", hair]]:
-		var now: String = look()[part[1]]
+	if species() == "tiefling":
+		var now_es := "solid" if look().get("eye_style") == "solid" else "standard"
+		_pick(v, "Eye style", "look_eye_style", {solid = "Solid", standard = "Standard"}, now_es, func(id: String) -> void:
+			var next := look().duplicate(true)
+			if id == "solid":
+				next.eye_style = "solid"
+				if not next.eyes in HeroLook.SOLID_EYES.values(): next.eyes = "#d4a63a"
+			else:
+				next.erase("eye_style")
+				if not next.eyes in HeroLook.EYES.values(): next.eyes = "#6b4224"
+			change(next))
+	var rows := [["Skin", "skin", HeroLook.skins_for(species())], ["Eyes", "eyes", HeroLook.eyes_for(species(), look().get("eye_style") == "solid")], ["Hair", "hair_colour", hair]]
+	if not HeroLook.markings_for(species()).is_empty() and look().get("markings") is String:
+		rows.append(["Scar color" if species() == "orc" else "Marking color", "marking_colour", HeroLook.marking_colours_for(species())])
+	if HeroLook.has_horns(species()) and look().get("horns") is String:
+		rows.append(["Horn color", "horn_colour", HeroLook.HORN_COLOURS])
+	for part: Array in rows:
+		var now: String = str(look().get(part[1], part[2].values()[0]))
 		_title(v, part[0])
 		var line := Ui.row(8, true)
 		line.accessibility_name = part[0]

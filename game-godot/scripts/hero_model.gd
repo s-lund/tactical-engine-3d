@@ -3,9 +3,13 @@ class_name HeroModel extends Model
 ## The movements come from heroes/moves, recorded for three heights of each type of body.  Here the bones get the places of this body, and the hips move by as much more or less as its legs are longer or shorter.
 const EYES := preload("res://shaders/figure_eyes.gdshader")
 const ROOTS := preload("res://shaders/figure_roots.gdshader")
+const SKIN_SHADER := preload("res://shaders/figure_skin.gdshader")
+const SKIN_THIN := preload("res://shaders/figure_skin_thin.gdshader")
 static var _clothes := {}      ## surface of clothes or weapons -> material, shared by all heroes
 static var _weapons := {}
 var look: Dictionary
+var species := "human"
+var size := "medium"
 var gear_key := ""      ## HeroGear spec key this rig was put together for
 var outfit_name := ""      ## outfit baked into made.body
 var _mine := {}      ## the materials that carry this hero's colours
@@ -17,13 +21,15 @@ var _light_hooded := false
 var _light_t := 0.0
 
 ## made: {body, head, joints} from HeroShape; dress: HeroGear spec Dictionary, a class String, or "" for shirt and hose with empty hands.
-func _init(look_: Dictionary, dress: Variant, made: Dictionary, kind_ := "") -> void:
+func _init(look_: Dictionary, dress: Variant, made: Dictionary, kind_ := "", species_ := "human", size_ := "medium") -> void:
 	look = look_
+	species = species_
+	size = size_
 	var spec := HeroModel._spec(dress)
 	gear_key = spec.get("key", "")
 	outfit_name = spec.get("outfit", outfit_of(dress) if dress is String else "")
 	var way := HeroModel.moves_of(look, spec.hold)
-	super(kind_, HeroModel._card(look, way), HeroModel._put_together(look, spec, way, made))
+	super(kind_, HeroModel._card(look, way, species, size), HeroModel._put_together(look, spec, way, made, species, size))
 	for m in meshes: if m.name == "Body": _skin = m
 	for m in meshes: if m.name == "Head": _head = m
 	colour(look)
@@ -43,19 +49,20 @@ static func _spec(dress: Variant) -> Dictionary:
 
 static func _legs(at: Callable) -> float: return at.call("thigh_r").distance_to(at.call("calf_r")) + at.call("calf_r").distance_to(at.call("foot_r"))
 
-static func _card(l: Dictionary, way: String) -> Dictionary:
+static func _card(l: Dictionary, way: String, species_ := "human", size_ := "medium") -> Dictionary:
 	var c: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(way + ".json"))
 	var bones: Array = HeroLook.card().bones
 	var joints := HeroShape.joints_of(l)
 	var longer: float = _legs(func(n: String) -> Vector3: return joints[bones.find(n)]) / c.legs
+	var s := HeroLook.scale_of(species_, size_)
 	c.longer = longer
-	if c.animations.walk.has("metres"): c.animations.walk.metres *= longer
-	c.height_m = HeroLook.centimetres(l) / 100.0
+	if c.animations.walk.has("metres"): c.animations.walk.metres *= longer * s
+	c.height_m = HeroLook.centimetres(l, species_, size_) / 100.0
 	return c
 
-static func _put_together(l: Dictionary, spec: Dictionary, way: String, made: Dictionary) -> Node3D:
+static func _put_together(l: Dictionary, spec: Dictionary, way: String, made: Dictionary, species_ := "human", size_ := "medium") -> Node3D:
 	var body: Node3D = load(way + ".glb").instantiate()
-	var c := _card(l, way)
+	var c := _card(l, way, species_, size_)
 	var card_ := HeroLook.card()
 	var s: Skeleton3D = body.find_children("*", "Skeleton3D", true, false)[0]
 	var p: AnimationPlayer = body.find_children("*", "AnimationPlayer", true, false)[0]
@@ -110,6 +117,9 @@ static func _put_together(l: Dictionary, spec: Dictionary, way: String, made: Di
 		m.skin = skin
 		s.add_child(m)
 		m.skeleton = NodePath("..")
+	# Apply species height scale on the inner body node so actor.scale stays free for Figure.size (enlarged/Large Form/reduced).
+	var s_scale := HeroLook.scale_of(species_, size_)
+	if not is_equal_approx(s_scale, 1.0): body.scale = Vector3.ONE * s_scale
 	return body
 
 ## The recorded movements, with the hips where the legs of this body put them.
@@ -291,17 +301,27 @@ static func light(c: Vector3) -> Color: return Color(c.x, c.y, c.z).linear_to_sr
 
 func _dress(m: MeshInstance3D, i: int) -> Material:
 	var p: Dictionary = m.mesh.get_meta("paints")[i]
-	if p.kind in ["cloth", "tie"]:
+	if p.kind in ["cloth", "tie", "att"]:
 		var key := JSON.stringify(p.look)
 		if not _clothes.has(key): _clothes[key] = _paint(p.look, FIGURE)
 		return _clothes[key]
 	var key := "%s %s" % [p.kind, m.mesh.surface_get_name(i)]
 	if not _mine.has(key):
-		var s := _paint(p.get("look", {rough = .6}), EYES if p.kind == "eyes" else ROOTS if p.kind == "roots" else FIGURE)
+		var shader: Shader = EYES if p.kind == "eyes" else ROOTS if p.kind == "roots" else SKIN_SHADER if p.kind in ["body", "skin"] else FIGURE
+		var s := _paint(p.get("look", {rough = .6}), shader)
 		if p.kind == "eyes": s.set_shader_parameter("made", Vector2(p.iris[0], p.iris[1]))
 		s.set_meta("mean", HeroHead._vec(p.get("mean", [1, 1, 1])))
 		_mine[key] = s
 	return _mine[key]
+
+func _thin(s: ShaderMaterial) -> Material:
+	if not s.has_meta("thin"):
+		var t: ShaderMaterial = s.duplicate()
+		if s.shader == SKIN_SHADER: t.shader = SKIN_THIN
+		elif s.shader == FIGURE: t.shader = FAINT
+		t.next_pass = null
+		s.set_meta("thin", t)
+	return s.get_meta("thin")
 
 static func _paint(l: Dictionary, shader: Shader) -> ShaderMaterial:
 	var s := ShaderMaterial.new()
@@ -313,27 +333,62 @@ static func _paint(l: Dictionary, shader: Shader) -> ShaderMaterial:
 	s.set_shader_parameter("roughness", l.get("rough", 1.0))
 	s.set_shader_parameter("metallic", l.get("metal", 0.0))
 	s.set_shader_parameter("bump", float(l.get("bump", 1.0)) if l.get("normal") else 0.0)
-	if shader == FIGURE: s.next_pass = _outline()
+	if shader in [FIGURE, SKIN_SHADER]: s.next_pass = _outline()
 	return s
 
 ## Other colours on the same figure.
 func colour(l: Dictionary) -> void:
 	look = l
-	var tone := HeroLook.tone(l.skin)
+	var face_info: Dictionary = HeroLook.card().faces.get(l.face, {})
+	var mean: Vector3 = HeroHead._vec(face_info.mean) if face_info.has("mean") else (_mine["body Body"].get_meta("mean") if _mine.has("body Body") else Vector3(0.24, 0.13, 0.075))
+	var desat := HeroLook.skin_desat(species)
+	var tone := HeroLook.tone_for(l.skin, species, mean)
+	var luma_mean := 0.2126 * mean.x + 0.7152 * mean.y + 0.0722 * mean.z
+	var ref := Color(HeroLook.SKIN).srgb_to_linear()
+	var luma_ref := 0.2126 * ref.r + 0.7152 * ref.g + 0.0722 * ref.b
+	var base_head := mean.lerp(Vector3.ONE * luma_mean, desat)
 	var c := Color(l.hair_colour).srgb_to_linear()
 	var hair := Vector3(c.r, c.g, c.b)
+	var mk: Dictionary = HeroLook.card().get("markings", {}).get(l.get("markings", ""), {}) if l.get("markings") is String else {}
+	var m_col := Color.WHITE
+	if not mk.is_empty():
+		var mc := Color(l.get("marking_colour", "#2c2e32")).srgb_to_linear()
+		m_col = light(Vector3(mc.r, mc.g, mc.b) * (luma_mean / maxf(luma_ref, 0.001)))
+	var eye_mode := 1 if l.get("eye_style") == "solid" else 0
+	var horn_c := Color(l.get("horn_colour", "#2c2a2e")).srgb_to_linear()
+	var horn_v := Vector3(horn_c.r, horn_c.g, horn_c.b) * 1.05
 	for key: String in _mine:
 		var s: ShaderMaterial = _mine[key]
+		var kind_s := key.get_slice(" ", 0)
 		var to := tone
-		match key.get_slice(" ", 0):
-			"body": to = (s.get_meta("mean") * tone).min(Vector3.ONE)
+		match kind_s:
+			"body":
+				var b_mean: Vector3 = s.get_meta("mean")
+				var b_luma := 0.2126 * b_mean.x + 0.7152 * b_mean.y + 0.0722 * b_mean.z
+				to = (b_mean.lerp(Vector3.ONE * b_luma, desat) * tone).min(Vector3.ONE)
 			"eyes": to = Vector3.ONE * (.55 + .45 * minf(1, (tone.x + tone.y + tone.z) / 3))      # in a dark face full white would glow
 			"brows": to = hair * 1.1
 			"hair": to = hair * 1.75
 			"roots": to = hair.lerp(Vector3.ONE * .3 * (c.r + c.g + c.b), .45) * 1.1
+			"horns": to = horn_v
 		for x: ShaderMaterial in [s] + ([s.get_meta("thin")] if s.has_meta("thin") else []):
 			x.set_shader_parameter("colour", light(to))
-			if key.begins_with("eyes"): x.set_shader_parameter("iris", Color(l.eyes))
+			if kind_s in ["body", "skin"]:
+				x.set_shader_parameter("skin_desat", desat)
+				x.set_shader_parameter("base_luma", 1.0 if kind_s == "body" else luma_mean)
+				var tex_name: Variant = null
+				if not mk.is_empty():
+					if kind_s == "body": tex_name = mk.get("body")
+					else:
+						var h_mk: Variant = mk.get("head")
+						tex_name = h_mk.get(l.face) if h_mk is Dictionary else h_mk
+				x.set_shader_parameter("marking_map", picture(tex_name))
+				x.set_shader_parameter("marking_colour", m_col)
+				x.set_shader_parameter("marking_strength", float(mk.get("strength", 0.9)) if tex_name is String else 0.0)
+				x.set_shader_parameter("marking_rough", float(mk.get("rough", 0.0)) if tex_name is String else 0.0)
+			elif kind_s == "eyes":
+				x.set_shader_parameter("iris", Color(l.eyes))
+				x.set_shader_parameter("eye_mode", eye_mode)
 
 ## Another head on the same body: other sliders, hair or beard.
 func new_head(mesh: ArrayMesh, l: Dictionary) -> void:

@@ -16,10 +16,14 @@ var _turn := .35
 var _shape := HeroShape.new()
 var _thread: Thread
 var _want := {}
+var _want_species := "human"
+var _want_size := "medium"
 var _shown := ""      # what the figure was made for
 var _body: ArrayMesh
 var _eyes := 1.6      # height of the middle of the head
 var _extra := 0.0
+var _above := 0.0      # height of crown/horns above _eyes so Head zoom frames tall horns cleanly
+var _top := 0.0      # highest head/horn point in world meters so Whole figure frames tall horns cleanly
 var _drag := false
 
 func _init() -> void:
@@ -74,43 +78,54 @@ func _fit() -> void: if is_inside_tree(): _view.size = Vector2i((size * get_wind
 func busy() -> bool: return _thread != null
 
 ## Shows this look, as soon as it is worked out; other colours at once.
-func show_look(l: Dictionary) -> void:
+func show_look(l: Dictionary, species := "human", size := "medium") -> void:
 	_want = l.duplicate(true)
+	_want_species = species
+	_want_size = size
 	if _thread: return
-	if actor is HeroModel and HeroShape.form(l, "") == _shown: actor.colour(l)
+	if actor is HeroModel and HeroShape.form(l, "", species, size) == _shown and (actor as HeroModel).species == species and (actor as HeroModel).size == size: actor.colour(l)
 	else:
 		_thread = Thread.new()
-		_thread.start(_work.bind(_want))
+		_thread.start(_work.bind(_want, _want_species, _want_size))
 
-func _work(l: Dictionary) -> void:
-	_shape.work(l, "")
-	_done.call_deferred(l)
+func _work(l: Dictionary, species: String, size: String) -> void:
+	_shape.work(l, "", species, size)
+	_done.call_deferred(l, species, size)
 
-func _done(l: Dictionary) -> void:
+func _done(l: Dictionary, species: String, size: String) -> void:
 	_thread.wait_to_finish()
 	_thread = null
-	_shown = HeroShape.form(l, "")
-	if actor is HeroModel and _shape.body == _body: actor.new_head(_shape.head, l)
+	_shown = HeroShape.form(l, "", species, size)
+	if actor is HeroModel and _shape.body == _body and (actor as HeroModel).species == species and (actor as HeroModel).size == size: actor.new_head(_shape.head, l)
 	else:
 		var at: float = actor.player.current_animation_position if actor is HeroModel else 0.0
-		_put(HeroModel.new(l, "", {body = _shape.body, head = _shape.head, joints = _shape.joints}))
+		_put(HeroModel.new(l, "", {body = _shape.body, head = _shape.head, joints = _shape.joints}, "", species, size))
 		(actor as HeroModel).player.seek(at, true)
 		_body = _shape.body
-	_eyes = _shape.joints[HeroLook.card().bones.find("head")].y
-	# Measure the dressed hair, since the same plait falls differently on
-	# different shoulders. Hidden ties can have vertices at the origin.
+	var s := HeroLook.scale_of(species, size)
+	var head_y := _shape.joints[HeroLook.card().bones.find("head")].y
+	_eyes = head_y * s
+	# Measure the dressed hair below and horns/crown above, scaled by species_scale.
 	_extra = 0.0
+	_above = 0.0
+	_top = 0.0
 	for part: Dictionary in _shape.head_parts:
-		if part.paint.kind != "hair": continue
 		var points: PackedVector3Array = part.arrays[Mesh.ARRAY_VERTEX]
-		for p in points: _extra = maxf(_extra, _eyes - p.y - .18)
-	show_look(_want)
+		if part.paint.kind == "hair":
+			for p in points: _extra = maxf(_extra, (head_y - p.y - .18) * s)
+		if part.paint.kind in ["horns", "hair"]:
+			for p in points:
+				_above = maxf(_above, (p.y - head_y - .16) * s)
+				_top = maxf(_top, p.y * s)
+	show_look(_want, _want_species, _want_size)
 
 ## The figure of a portrait instead.
 func show_kind(kind: String) -> void:
 	if actor and actor.kind == kind: return
 	_shown = ""
 	_extra = 0.0
+	_above = 0.0
+	_top = 0.0
 	_put(Kinds.make(kind, "3d"))
 	_eyes = actor.tall * .9
 
@@ -122,10 +137,11 @@ func _put(a: Actor) -> void:
 func _process(dt: float) -> void:
 	near = lerpf(near, near_to, 1 - exp(-dt * 9))
 	_turn = lerpf(_turn, yaw, 1 - exp(-dt * 12))
-	var whole := actor.tall if actor else 1.8
+	var whole := maxf(actor.tall if actor else 1.8, _top)
 	var room := _extra if frame_hair else 0.0
-	var at := Vector3(0, lerpf(whole * .5, _eyes - room * .45, smoothstep(0, 1, near)), 0)
-	var far := lerpf(whole * .56, .24 + room * .6, near) / tan(deg_to_rad(_cam.fov / 2))
+	var lift := maxf(0.0, _above)
+	var at := Vector3(0, lerpf(whole * .5, _eyes - room * .45 + lift * .48, smoothstep(0, 1, near)), 0)
+	var far := lerpf(whole * .56, .24 + room * .6 + lift * .9, near) / tan(deg_to_rad(_cam.fov / 2))
 	_cam.position = at + Vector3(sin(FROM), .06, cos(FROM)) * far
 	_cam.look_at(at)
 	if actor:

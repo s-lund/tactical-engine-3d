@@ -65,18 +65,21 @@ func _run(url: String) -> void:
 	link.move_to(url)
 	print("Live server ready at " + url)
 
-	# 1. Create 5 real heroes via POST /characters (using SRD 5.2 starting equipment Package A)
+	# 1. Create real heroes via POST /characters (legacy Human/Elf/Dwarf + new Goliath/Orc/Tiefling + Dragonborn fallback)
 	var specs := [
-		{name = "Aldric", species_id = "human", lineage = null, class_id = "fighter", background_id = "soldier", look = HeroLook.start("human", "male")},
-		{name = "Lyra", species_id = "elf", lineage = "wood_elf", class_id = "ranger", background_id = "criminal", look = HeroLook.start("elf", "female")},
-		{name = "Thorek", species_id = "dwarf", lineage = null, class_id = "cleric", background_id = "acolyte", look = HeroLook.start("dwarf", "dwarf")},
-		{name = "Mira", species_id = "human", lineage = null, class_id = "wizard", background_id = "sage", look = HeroLook.start("human", "female")},
-		{name = "Rhogar", species_id = "dragonborn", lineage = "red", class_id = "paladin", background_id = "soldier", look = null},
+		{name = "Aldric", species_id = "human", lineage = null, size = "medium", class_id = "fighter", background_id = "soldier", look = HeroLook.start("human", "male")},
+		{name = "Lyra", species_id = "elf", lineage = "wood_elf", size = "medium", class_id = "ranger", background_id = "criminal", look = HeroLook.start("elf", "female")},
+		{name = "Thorek", species_id = "dwarf", lineage = null, size = "medium", class_id = "cleric", background_id = "acolyte", look = HeroLook.start("dwarf", "dwarf")},
+		{name = "Mira", species_id = "human", lineage = null, size = "medium", class_id = "wizard", background_id = "sage", look = HeroLook.start("human", "female")},
+		{name = "Kaelen", species_id = "goliath", lineage = "stone", size = "medium", class_id = "barbarian", background_id = "soldier", look = HeroLook.start("goliath", "male", "stone")},
+		{name = "Morg", species_id = "orc", lineage = null, size = "medium", class_id = "warlock", background_id = "acolyte", look = HeroLook.start("orc", "male")},
+		{name = "Vex", species_id = "tiefling", lineage = "infernal", size = "small", class_id = "bard", background_id = "criminal", look = HeroLook.start("tiefling", "female", "infernal")},
+		{name = "Rhogar", species_id = "dragonborn", lineage = "red", size = "medium", class_id = "paladin", background_id = "soldier", look = null},
 	]
 	var created := {}
 	for sp: Dictionary in specs:
 		var body := {
-			name = sp.name, species_id = sp.species_id, lineage = sp.lineage, class_id = sp.class_id, background_id = sp.background_id,
+			name = sp.name, species_id = sp.species_id, lineage = sp.lineage, size = sp.size, class_id = sp.class_id, background_id = sp.background_id,
 			class_equipment = "A", background_equipment = "A", look = sp.look,
 		}
 		var a := await link.ask(HTTPClient.METHOD_POST, "/characters", body)
@@ -117,17 +120,25 @@ func _run(url: String) -> void:
 	await _shot("02_live_sandbox_closeup.png")
 	battle.hud.visible = true
 
-	# 3. Verify Dragonborn keeps portrait figure alongside custom Human Fighter in Sandbox
-	err = await link.start("sandbox", [created.Aldric.id, created.Rhogar.id])
-	_check(err == "", "sandbox dragonborn start failed: " + err)
+	# 3. Verify Goliath, Orc, Tiefling (Small) load as HeroModel while Dragonborn keeps portrait figure (4-hero party cap)
+	err = await link.start("sandbox", [created.Kaelen.id, created.Morg.id, created.Vex.id, created.Rhogar.id])
+	_check(err == "", "sandbox mixed species start failed: " + err)
 	battle.forget()
 	battle.show_state(link.state)
-	await _settle(6)
+	await _settle(8)
 	var f_drag: Figure = battle.figures.get(created.Rhogar.id)
 	_check(f_drag != null and not (f_drag.actor is HeroModel), "Dragonborn Rhogar should keep portrait figure, not HeroModel")
-	var f_ald: Figure = battle.figures.get(created.Aldric.id)
-	_check(f_ald != null and f_ald.actor is HeroModel, "Aldric should be HeroModel alongside Dragonborn")
-	print("Dragonborn portrait-figure check passed")
+	var expected_scales := {Kaelen = 1.16, Morg = 1.05, Vex = 0.72}
+	for sp_name: String in expected_scales:
+		var f_sp: Figure = battle.figures.get(created[sp_name].id)
+		_check(f_sp != null and f_sp.actor is HeroModel, "%s should be HeroModel in mixed species sandbox" % sp_name)
+		if f_sp != null and f_sp.actor is HeroModel:
+			_check(is_equal_approx((f_sp.actor as HeroModel).get_child(0).scale.x, expected_scales[sp_name]), "%s inner body scale should be %.2f" % [sp_name, expected_scales[sp_name]])
+	_focus_heroes(135.0, -3.0 * PI / 4.0)
+	battle.hud.visible = false
+	await _shot("02b_live_mixed_species_party.png")
+	battle.hud.visible = true
+	print("Mixed species (Goliath/Orc/Small Tiefling HeroModel + Dragonborn portrait) check passed")
 
 	# 4. Live Story Adventure (drowned_mill) — real saved party, real world.equipment, real combat set switching, lit torch & dropped weapon
 	var pa := await link.ask(HTTPClient.METHOD_POST, "/parties", {name = "Step 8 Test Party", character_ids = main_party})

@@ -24,7 +24,7 @@ func take_kept(kept: Variant) -> void:
 	var d: Dictionary = kept.draft
 	if not d.get("name") is String or not d.get("class_id") is String or d.class_id == "" or not d.get("background_asi") is Dictionary or not (kept.get("step") is float or kept.get("step") is int): return
 	draft = fresh().merged(d, true)
-	if d.has("look") or draft.species_id != "human": draft.look = HeroLook.clean(d.look) if HeroLook.may(draft.species_id) and HeroLook.good(d.get("look")) else HeroLook.start(draft.species_id) if HeroLook.may(draft.species_id) else null
+	if d.has("look") or draft.species_id != "human": draft.look = HeroLook.clean(d.look) if HeroLook.may(draft.species_id) and HeroLook.good(d.get("look")) else HeroLook.start(draft.species_id, "", draft.get("lineage")) if HeroLook.may(draft.species_id) else null
 	step = clampi(int(kept.step), 0, STEPS.size() - 1)
 	spell_key = kept.spell_key if kept.get("spell_key") is String else ""
 
@@ -72,7 +72,13 @@ func lineages() -> Array:
 func choose_species(id: String) -> void:
 	var s := by_id(options.species, id)
 	var first: Variant = _first(s, "lineages", _first(s, "ancestries", null))
-	patch({look = HeroLook.other_species(draft.get("look"), draft.species_id, id), species_id = id, lineage = first, size = s.sizes[0] if list(s, "sizes") else "medium", rogue_language = "", expertise_skills = []})
+	patch({look = HeroLook.other_species(draft.get("look"), draft.species_id, id, draft.get("lineage"), first), species_id = id, lineage = first, size = s.sizes[0] if list(s, "sizes") else "medium", rogue_language = "", expertise_skills = []})
+
+func choose_lineage(id: String) -> void:
+	patch({look = HeroLook.other_lineage(draft.get("look"), draft.species_id, draft.get("lineage"), id), lineage = id})
+
+func choose_size(id: String) -> void:
+	patch({look = HeroLook.other_size(draft.get("look"), draft.species_id, id), size = id})
 
 ## The first or second language besides Common.
 func choose_language(slot: int, id: String) -> void:

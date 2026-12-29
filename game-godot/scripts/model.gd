@@ -46,7 +46,7 @@ func _init(kind_: String, card_: Dictionary, body: Node3D = null) -> void:
 			m.set_instance_shader_parameter("phase", phase)
 	var box := AABB()
 	for m in meshes: box = box.merge(m.get_aabb())
-	wide = clampf(maxf(box.size.x, box.size.z), .5, 8.0)
+	wide = clampf(maxf(box.size.x, box.size.z) * body.scale.x, .5, 8.0)
 	if player:
 		player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 		for loop: String in ["idle", "walk"]:

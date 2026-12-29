@@ -1516,6 +1516,13 @@ class HeroLook(BaseModel):
     hair_colour: LookColour
     skin: LookColour
     eyes: LookColour
+    # Species-specific optional appearance fields (omitted when None for legacy parity).
+    markings: LookName | None = Field(default=None, exclude_if=lambda v: v is None)
+    marking_colour: LookColour | None = Field(default=None, exclude_if=lambda v: v is None)
+    tusks: LookName | None = Field(default=None, exclude_if=lambda v: v is None)
+    horns: LookName | None = Field(default=None, exclude_if=lambda v: v is None)
+    horn_colour: LookColour | None = Field(default=None, exclude_if=lambda v: v is None)
+    eye_style: LookName | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 def _checked_look(value: dict[str, object] | None) -> dict[str, object] | None:

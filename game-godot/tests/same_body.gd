@@ -28,6 +28,7 @@ func _ready() -> void:
 		_same("strands", t.strands, s.head_parts.filter(func(p: Dictionary) -> bool: return p.paint.kind in ["hair", "brows"]), HAIR)
 		_same("roots", t.roots, s.head_parts.filter(func(p: Dictionary) -> bool: return p.paint.kind == "roots"), NEAR)
 		_same("ties", t.ties, s.head_parts.filter(func(p: Dictionary) -> bool: return p.paint.kind == "tie"), HAIR)
+		_same("atts", t.get("atts", []), s.head_parts.filter(func(p: Dictionary) -> bool: return p.paint.kind in ["att", "horns"]), NEAR)
 	print("same_body: " + ("all the same" if not _bad else "%d DIFFERENT" % _bad))
 	get_tree().quit(mini(_bad, 1))
 

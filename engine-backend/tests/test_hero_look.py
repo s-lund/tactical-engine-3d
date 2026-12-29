@@ -83,12 +83,87 @@ def test_a_look_goes_with_its_hero_through_party_and_fight(client):
     {'body': '../male'}, {'body': None}, {'height': 1.5}, {'build': float('nan')}, {'height': 'tall'},
     {'sliders': {'jaw': 3}}, {'sliders': {'Jaw Bone': .1}}, {'sliders': {f's{i}': 0 for i in range(65)}},
     {'hair_colour': 'red'}, {'skin': '#12345'}, {'eyes': '#GGGGGG'}, {'rule': 'advantage'},
+    {'horns': '../ram'}, {'horn_colour': 'red'}, {'markings': 'Bad Name'},
+    {'marking_colour': '#12345'}, {'tusks': 42}, {'eye_style': 'SOLID'},
 ])
 def test_nonsense_is_refused(wrong):
     with pytest.raises(ValueError):
         CharacterDraft(**HERO, look={**LOOK, **wrong})
     with pytest.raises(ValueError):
         CharacterRecord(**finalize_character(CharacterDraft(**HERO)).model_dump(), look={**LOOK, **wrong})
+
+
+SPECIES_LOOKS = [
+    ('goliath', 'stone', 'medium', {
+        **LOOK,
+        'body': 'male', 'face': 'male', 'hair': None, 'skin': '#7d8388',
+        'markings': 'lithic_bands', 'marking_colour': '#2c2e32',
+    }),
+    ('orc', None, 'medium', {
+        **LOOK,
+        'body': 'male', 'face': 'male', 'skin': '#5c6e4e',
+        'sliders': {'underbite': .65, 'nose_flat': .45},
+        'tusks': 'prominent', 'markings': 'scar_cheek', 'marking_colour': '#8c7668',
+    }),
+    ('tiefling', 'infernal', 'small', {
+        **LOOK,
+        'body': 'female', 'face': 'female', 'skin': '#9e2b2b', 'eyes': '#d4a63a',
+        'horns': 'swept_back', 'horn_colour': '#2c2a2e', 'eye_style': 'solid',
+    }),
+]
+
+
+@pytest.mark.parametrize('species_id,lineage,size,species_look', SPECIES_LOOKS)
+def test_species_look_fields_roundtrip(client, store, tmp_path, species_id, lineage, size, species_look):
+    """SRD 5.2 Character Species (rules/SRD_CC_v5.2.pdf, pp. 85-86): Goliath, Orc, Tiefling optional look fields."""
+    draft_body = {
+        **HERO,
+        'name': f'Hero_{species_id}',
+        'species_id': species_id,
+        'size': size,
+        **({'lineage': lineage} if lineage else {}),
+        'look': species_look,
+    }
+    plain = finalize_character(CharacterDraft(**{k: v for k, v in draft_body.items() if k != 'look'}), character_id='s')
+    made = finalize_character(CharacterDraft(**draft_body), character_id='s')
+    assert made.look == species_look
+    assert made.model_dump(exclude={'look'}) == plain.model_dump()
+
+    store.put_character(made)
+    reloaded = JsonStore(tmp_path).get_character(made.id)
+    assert reloaded == made and reloaded.look == species_look
+
+    preview = client.post('/characters/preview', json=draft_body)
+    assert preview.status_code == 200, preview.text
+    assert preview.json()['record']['look'] == species_look
+
+    created = client.post('/characters', json=draft_body)
+    assert created.status_code == 200, created.text
+    cid = created.json()['id']
+    assert created.json()['look'] == species_look
+
+    listed = {h['id']: h.get('look') for h in client.get('/characters').json()}
+    assert listed[cid] == species_look
+
+    party = client.post('/parties', json={'name': f'Party_{species_id}', 'character_ids': [cid]})
+    assert party.status_code == 200, party.text
+    assert party.json()['members'][0]['look'] == species_look
+
+    state = client.post('/game/start', json={'scenario_id': 'sandbox', 'party_ids': [cid]})
+    assert state.status_code == 200, state.text
+    unit = next(u for u in state.json()['units'] if u['id'] == cid)
+    assert 'look' not in unit
+
+
+def test_legacy_look_omits_optional_species_keys():
+    made = finalize_character(CharacterDraft(**HERO, look=LOOK), character_id='legacy')
+    assert made.look == LOOK
+    for opt in ('markings', 'marking_colour', 'tusks', 'horns', 'horn_colour', 'eye_style'):
+        assert opt not in made.look
+    # Explicit None values are also omitted on serialization so legacy looks stay identical.
+    with_nones = {**LOOK, 'markings': None, 'tusks': None, 'horns': None, 'eye_style': None}
+    made_nones = finalize_character(CharacterDraft(**HERO, look=with_nones), character_id='legacy2')
+    assert made_nones.look == LOOK
 
 
 def test_the_browser_client_is_told_nothing_about_looks():

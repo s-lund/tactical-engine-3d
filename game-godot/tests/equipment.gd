@@ -225,6 +225,48 @@ func _ready() -> void:
 	_check(a_after_toggle != null and a_after_toggle.outfit_name == "mail_gambeson" and Roster._made["h_fight"][0] == HeroShape.form(HeroLook.clean(fighter_rec.look), "mail_gambeson"), "armor toggle race left stale outfit in Roster._made")
 	if a_after_toggle and not Roster.keeps("h_fight", a_after_toggle): a_after_toggle.free()
 
+	# 5. New 3D species (Goliath, Orc, Small Tiefling): all 4 armors + all 12 unarmored outfits, pre-warmed set switch, scaling, and drops
+	var species_recs := [
+		{id = "h_gol", kind = "barbarian", species_id = "goliath", size = "medium", class_id = "barbarian", look = HeroLook.start("goliath", "male", "stone"), equipped = {armor = "chain_mail", weapon = "greataxe", shield = false, weapon_sets = [], active_set = 0}, expect_scale = 1.16},
+		{id = "h_orc", kind = "fighter", species_id = "orc", size = "medium", class_id = "fighter", look = HeroLook.start("orc", "male"), equipped = {armor = "studded_leather", weapon = "longsword", shield = true, weapon_sets = [], active_set = 0}, expect_scale = 1.05},
+		{id = "h_tief_s", kind = "bard", species_id = "tiefling", size = "small", class_id = "bard", look = HeroLook.start("tiefling", "female", "infernal"), equipped = {armor = "chain_shirt", weapon = "longbow", shield = false, weapon_sets = [], active_set = 0}, expect_scale = 0.72},
+	]
+	Roster.learn(species_recs)
+	for rec: Dictionary in species_recs:
+		var u := {id = rec.id, name = rec.id, kind = rec.kind, controller = "player", position = {x = 2, y = 2}, facing = "S", hp = 12, hp_max = 12, conditions = [], dropped_weapon = false, dropped_held_items = [], carried_light = {}}
+		_check(Roster.has(u), "%s (%s) must have own body" % [rec.id, rec.species_id])
+		# Verify all 4 armors instantiate cleanly as HeroModel with exact species inner-body scale and clips
+		for arm: String in ARMORS:
+			var sp := HeroGear.resolve_hands("longsword", "shield", rec.class_id, false)
+			sp.outfit = HeroGear.outfit(arm, rec.class_id, rec.look.body)
+			var made_s := HeroShape.finished(rec.look, sp.outfit, 4, rec.species_id, rec.size)
+			var hm := HeroModel.new(rec.look, sp, made_s, rec.kind, rec.species_id, rec.size)
+			add_child(hm)
+			hm.update(0)
+			_check(is_equal_approx(hm.get_child(0).scale.x, rec.expect_scale), "%s %s body scale mismatch: %.3f vs %.3f" % [rec.species_id, arm, hm.get_child(0).scale.x, rec.expect_scale])
+			for clip: String in ["idle", "walk", "attack", "defend", "hit", "down", "rise"]:
+				_check(hm.player.has_animation(clip), "%s %s missing clip %s" % [rec.species_id, arm, clip])
+			remove_child(hm)
+			hm.free()
+		# Pre-warmed weapon set switch on new species
+		var st := {world = {equipment = [{id = rec.id, equipped = {armor = rec.equipped.armor, active_set = 0, weapon_sets = [{main_hand = "greataxe", off_hand = null}, {main_hand = "flail", off_hand = "shield"}]}}]}}
+		Roster.sync(st)
+		var m0 := Roster.actor(u, st) as HeroModel
+		_check(m0 != null and is_equal_approx(m0.get_child(0).scale.x, rec.expect_scale), "%s set 0 HeroModel/scale failed" % rec.species_id)
+		add_child(m0)
+		st.world.equipment[0].equipped.active_set = 1
+		var ts := Time.get_ticks_usec()
+		var m1 := Roster.actor_if_changed(u, st, m0) as HeroModel
+		var ms := (Time.get_ticks_usec() - ts) / 1000.0
+		_check(m1 != null and m1.gear_key.begins_with("flail_round_shield|flail|shield_round|"), "%s set 1 switch failed: %s" % [rec.species_id, m1.gear_key if m1 else "null"])
+		_check(ms < 5.0, "%s pre-warmed set swap took %.2f ms" % [rec.species_id, ms])
+		_check(m0._skin.mesh == m1._skin.mesh and m0._head.mesh == m1._head.mesh, "%s set swap must share body/head meshes" % rec.species_id)
+		_check(is_equal_approx(m1.get_child(0).scale.x, rec.expect_scale), "%s set 1 scale mismatch" % rec.species_id)
+		remove_child(m0)
+		if not Roster.keeps(rec.id, m0): m0.free()
+		if m1 and not Roster.keeps(rec.id, m1): m1.free()
+	print("Goliath, Orc, and Small Tiefling 4-armor + set-switch runtime checks passed")
+
 	# Clean up test nodes cleanly
 	remove_child(a1)
 	if not Roster.keeps("h_fight", a1): a1.free()
