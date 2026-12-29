@@ -68,21 +68,42 @@ def comparison(world, current, moves):
     return preview
 
 
+def torch_party():
+    """Take a real carried torch into the dark crypt in this disposable session."""
+    from models import CharacterDraft
+    from parties import begin_adventure, new_party
+    from srd.carried_light import PACK_LIGHTS, quantity
+    from srd.character import finalize_character
+
+    builds = GAME.parent / "docs/focused-party-builds.json"
+    members = json.loads(builds.read_text(encoding="utf-8"))["members"]
+    records = [finalize_character(CharacterDraft.model_validate(m["draft"]), character_id=f"review-{i}")
+               for i, m in enumerate(members)]
+    world = begin_adventure(new_party("Hollowbeck", records), "hollowbeck")
+    bearer = world.party_slots[0].record
+    pack = next(k for k in PACK_LIGHTS if "torch" in PACK_LIGHTS[k] and quantity(bearer, k))
+    world.do(f"light:unpack:{bearer.id}:{pack}")
+    world.do(f"gear:equip:{bearer.id}:main_hand:-:0")
+    world.do(f"gear:equip:{bearer.id}:off_hand:torch:0")
+    world.do(f"light:ignite:{bearer.id}:torch")
+    return world
+
+
 def setup(adventure, encounter_id):
     ir = load_adventure(adventure)
     encounter = ir.encounter(encounter_id)
-    world = WorldSession(ir, random.Random(19))
+    world = torch_party() if encounter_id == "encounter.ghoul" else WorldSession(ir, random.Random(19))
     world.location_id = encounter.location
     world._start_combat(encounter)
     state = world.to_state()
-    if not state.scenery_placements:
-        raise ValueError(f"No visible anchors in {encounter_id}")
     state.session_instance = f"review-{encounter_id}"
     return world, state
 
 
 def opening(adventure, encounter_id):
     world, state = setup(adventure, encounter_id)
+    if not state.scenery_placements:
+        raise ValueError(f"No visible anchors in {encounter_id}")
     views = {"live": state.model_dump(mode="json")}
     if encounter_id in PREVIOUS:
         views["previous"] = comparison(world, state, PREVIOUS[encounter_id]).model_dump(mode="json")
@@ -96,7 +117,10 @@ def opening(adventure, encounter_id):
 if __name__ == "__main__":
     states = [opening("drowned_mill", "encounter.bandits"),
               opening("hollowbeck", "encounter.row_skeletons"),
-              opening("hollowbeck", "encounter.adit")]
+              opening("hollowbeck", "encounter.adit"),
+              opening("hollowbeck", "encounter.dig_floor"),
+              opening("hollowbeck", "encounter.pen_guard"),
+              opening("hollowbeck", "encounter.ghoul")]
     path = GAME / "build" / "encounters.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(states, separators=(",", ":")), encoding="utf-8")

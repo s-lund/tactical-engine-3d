@@ -82,3 +82,53 @@ def test_feature_edges_require_both_visible_cells_and_their_own_source():
     world.location_id = other.location
     world._start_combat(other)
     assert not world.to_state().scenery_placements
+
+
+@pytest.mark.parametrize(("name", "groups", "cover"), [
+    ("dig_floor", 6, {(2, 7), (5, 7), (8, 7), (11, 7)}),
+    ("pen_guard", 8, {(4, 1)}),
+    ("ghoul", 4, set()),
+])
+def test_hollowbeck_room_anchors_follow_the_game(name, groups, cover, monkeypatch):
+    ir = load_adventure("hollowbeck")
+    encounter = ir.encounter(f"encounter.{name}")
+    world = WorldSession(ir, random.Random(19))
+    world.location_id = encounter.location
+    world._start_combat(encounter)
+    state = world.to_state()
+    rng = world.rng.getstate()
+    with monkeypatch.context() as patch:
+        patch.setattr("adventure.arena.project_scenery", lambda *_: None)
+        plain = world.to_state()
+    assert state.model_dump(exclude={"scenery_placements"}) == plain.model_dump(exclude={"scenery_placements"})
+    assert world.rng.getstate() == rng
+    assert world.game.cover_tiles == cover
+    if name == "ghoul":
+        # A party without a light cannot see the shelves at the opening.
+        assert not state.scenery_placements
+    else:
+        assert len(state.scenery_placements) == groups
+    plain.visible_tiles = None
+    project_scenery(plain, world.game, ir.adventure.id, encounter)
+    hints = {p.feature_id.split("/")[-1]: p for p in plain.scenery_placements}
+    assert len(hints) == len(plain.scenery_placements) == groups
+    assert {(p.cover_tile.x, p.cover_tile.y) for p in hints.values() if p.cover_tile} == cover
+    if name == "dig_floor":
+        assert hints["bench"].tile == Vec2(x=2, y=7)
+        assert {(i.x, i.y) for i in world.game.tactical_interactions} == {(2, 7), (3, 7)}
+        assert hints["ramp"].anchor == "deck"
+        world.game.elevation_tiles.remove((8, 2))
+        assert "ramp" not in {p.family for p in world.to_state().scenery_placements}
+    elif name == "pen_guard":
+        assert hints["entry"].tile == Vec2(x=4, y=0)
+        assert hints["entry"].cover_tile == Vec2(x=4, y=1)
+        assert hints["west_wall"].tile.y == hints["east_wall"].tile.y == 0
+        assert any(u.kind == "cultist" and (u.position.x, u.position.y) == (4, 2) for u in state.units)
+    else:
+        assert {p.family for p in hints.values()} == {"shelf"}
+        assert hints["biers"].facing == "E"
+    # Seeing the centre alone must not disclose a neighbouring cell's contents.
+    plain.scenery_placements.clear()
+    plain.visible_tiles = [next(iter(hints.values())).tile]
+    project_scenery(plain, world.game, ir.adventure.id, encounter)
+    assert not plain.scenery_placements
