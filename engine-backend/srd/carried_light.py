@@ -4,7 +4,10 @@ Owned-item lighting, not a spell or the weapon Light property. See NOTICE.
 """
 from models import ItemStack
 
+# Bright and total light, in squares.
 LIGHTS = {'torch': (4, 8), 'hooded_lantern': (6, 12), 'lamp': (3, 9)}
+# Rounds that one torch (1 hour) or one flask of Oil (6 hours) burns.
+FUEL_ROUNDS = {'torch': 600, 'hooded_lantern': 3600, 'lamp': 3600}
 PACK_LIGHTS = {
     'explorers_pack': {'torch': 10, 'oil': 2, 'tinderbox': 1},
     'dungeoneers_pack': {'torch': 10, 'oil': 2, 'tinderbox': 1},

@@ -24,6 +24,7 @@ Verifies:
 from __future__ import annotations
 
 import random
+from copy import deepcopy
 
 import pytest
 
@@ -31,6 +32,7 @@ import campaign_api
 import campaign_api_models as m
 import campaign_manual_saves as manual
 import campaign_packages
+import gear
 from adventure import district_services as services
 from adventure.campaign_state import CURRENT_SCHEMA, CampaignRecord
 from adventure.campaign_store import CampaignStore
@@ -38,8 +40,9 @@ from adventure.district import IntentError
 from adventure.district_combat import build_arena
 from adventure.district_timed_light import elapse_owned_light
 from campaign_player import PlayerCampaignSession, project
-from models import CharacterDraft, CharacterRecord, ItemStack
+from models import CharacterDraft, CharacterRecord, ItemStack, WeaponSet
 from game_c5_aid import validate_aid_units
+from srd.carried_light import quantity
 from srd.character import finalize_character
 from srd.spell_access import recommended
 
@@ -256,6 +259,36 @@ def test_magical_light_and_continual_flame_unlock_dark_blackmarsh_rooms(tmp_path
     saved_record = store.get(session.instance_id)
     assert saved_record.schema_version == 13
     CampaignRecord.model_validate_json(saved_record.model_dump_json())
+
+
+@pytest.mark.parametrize("light_state", [{}, {"fuel": {"torch": 0}}], ids=["never lit", "burnt out"])
+@pytest.mark.parametrize("hero, spell", [
+    ("hero-wiz", "prestidigitation"), ("hero-drd", "druidcraft"), ("hero-drd", "elementalism"),
+])
+def test_fire_cantrips_light_a_fresh_torch_for_one_hour(tmp_path, monkeypatch, hero, spell, light_state):
+    """Spell Descriptions -> Prestidigitation, Druidcraft, Elementalism; Equipment ->
+    Torch ("burns for 1 hour"), rules/SRD_CC_v5.2.pdf."""
+    party = _caster_party()
+    bearer = next(rec for rec in party if rec.id == hero)
+    bearer.spell_selection.cantrips = [spell]
+    bearer.carried.append(ItemStack(id="torch", name="Torch", qty=2))
+    gear.normalize(bearer)
+    bearer.equipped.weapon_sets[bearer.equipped.active_set] = WeaponSet(main_hand="torch")
+    bearer.light_state = deepcopy(light_state)
+    monkeypatch.setitem(globals(), "_caster_party", lambda **_: party)
+    session, _ = _make_session(tmp_path)
+    service = next(row for row in project(session).services if row.id == f"w4:{spell}:ignite:{hero}")
+    assert service.enabled is True
+
+    _cast(session, hero, spell, mode="ignite", target="torch")
+
+    record = session.state.party.records[hero]
+    assert record.light_state["lit"] == "torch"
+    assert record.light_state["fuel"]["torch"] == 600 - 1  # casting took one of the hour's 600 rounds
+    assert quantity(record, "torch") == 2  # a torch is used up when it has burnt down
+    assert session.state.party.units[hero].carried_light == {"item": "torch", "bright": 4, "total": 8}
+    assert services.has_light(session.state, 599) is True
+    assert services.has_light(session.state, 600) is False
 
 
 # ------------------------------------------------------------------

@@ -57,7 +57,7 @@ from srd.c5_l3_remaining import (
 from srd.c5_slots import available_ranks
 from srd.c5_species import consume_species_free_cast, species_free_cast_available
 from srd.c5_warlock import consume_warlock_free_cast, warlock_free_cast_available
-from srd.carried_light import LIGHTS, projection, quantity
+from srd.carried_light import FUEL_ROUNDS, projection, quantity
 from srd.dice import Dice
 from srd.dying import recover_consciousness
 from srd.feature_rules import disciple_healing
@@ -1651,7 +1651,7 @@ def cast(
                 raise IntentError(f"{caster.name} carries no unlit Torch to ignite.")
             fuel = record.light_state.setdefault("fuel", {})
             if fuel.get("torch", 0) <= 0:
-                fuel["torch"] = LIGHTS["torch"]["fuel_rounds"]
+                fuel["torch"] = FUEL_ROUNDS["torch"]
             record.light_state["lit"] = "torch"
             caster.carried_light = projection(record)
             services.elapse(state, 1, rng, program=program, work=work)

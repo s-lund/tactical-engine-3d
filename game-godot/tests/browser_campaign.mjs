@@ -53,7 +53,9 @@ const lists = (nodes) => tagged(nodes, "select").map((s) => ({ name: line(s.prop
 const said_in = (nodes) => { const into = new Set(); pieces_of(nodes, into); return [...into]; };
 
 function hud(c, busy = false) {
-  const draws = () => settle(h(CampaignHUD, { data: c, busy, error: null, onIntent: (i) => sent.push(i), onMenu: () => sent.push("menu"), onRoomMap: c.room_map_available || c.quiet_movement ? (hero, action) => sent.push({ room: hero ?? null, action: action ?? null }) : undefined }));
+  const walks = !!(c.room_map_available || c.quiet_movement);
+  let walk = walks;
+  const draws = () => settle(h(CampaignHUD, { data: c, busy, error: null, onIntent: (i) => sent.push(i), onMenu: () => sent.push("menu"), onRoomMap: walk ? (hero, action) => sent.push({ room: hero ?? null, action: action ?? null }) : undefined }));
   const begin = (...steps) => { clean(); let now = draws(); for (const f of steps) { f(now); now = draws(); } take(); return now; };
   const opens = (title) => (now) => tagged(now, "button").find((b) => name_of(b) === title).props.onClick(event());
   const turns = (list, value) => (now) => tagged(now, "select", list)[0].props.onChange(event(value));
@@ -61,7 +63,18 @@ function hud(c, busy = false) {
   const PANELS = ["Commissions", "Supplies & rest", "Utility spells", "Equipment & carried items", "Regional arcs", "Trade — buy and sell"];
   clean(); take(); draws();
   const greets = take(), first = begin(), r = { greets, said: said_in(main(first)), lists: lists(main(first)).map(({ options, ...l }) => ({ ...l, options: options.map((o) => [o.value, o.name]) })), panels: {} };
-  r.buttons = pressed(begin, draws, main, (n) => PANELS.includes(n) || /^(Expand site map|Close$|Close (?!document|the ))/.test(n));
+  const press = (from) => pressed(from, draws, main, (n) => PANELS.includes(n) || /^(Expand site map|Close$|Close (?!document|the ))/.test(n));
+  // Without a room map page.tsx gives no onRoomMap: what needs the map is shown locked and sends nothing.  What it is for is asked of the same component with a map; whether it is locked stays as it was.
+  const presses = (from) => {
+    const r = press(from);
+    if (walks || !c.view.actions.some((a) => a.room_map)) return r;
+    walk = true;
+    const told = press(from).filter((b) => b.sends[0]?.action && "room" in b.sends[0]);
+    walk = false;
+    for (const b of r) if (b.off && !b.sends.length) b.sends = told.find((t) => t.name === b.name)?.sends ?? [];
+    return r;
+  };
+  r.buttons = presses(begin);
   r.opens = tagged(main(first), "button").filter((b) => PANELS.includes(name_of(b))).map((b) => [name_of(b), off(b)]);
   const art = all(first, (n) => n.props["data-district-background"] !== undefined)[0];
   const scene = all(first, (n) => n.props["data-arc-scene-art"] !== undefined)[0];      // a region has a picture of its own, and a dossier with pages
@@ -70,7 +83,7 @@ function hud(c, busy = false) {
   r.people = all(first, (n) => n.props["data-actor-portrait"] ?? n.props["data-arc-portrait"]).map((n) => n.props["data-actor-portrait"] ?? n.props["data-arc-portrait"]);
   const acting = r.lists.find((l) => l.name === "Acting hero");
   r.others = {};
-  if (acting && !busy) for (const [id] of acting.options) if (id !== acting.now) r.others[id] = pressed(() => begin(turns("Acting hero", id)), draws, main, (n) => PANELS.includes(n) || /^(Expand site map|Close$|Close (?!document|the ))/.test(n));
+  if (acting && !busy) for (const [id] of acting.options) if (id !== acting.now) r.others[id] = presses(() => begin(turns("Acting hero", id)));
   for (const [title] of r.opens) {
     const label = title.startsWith("Trade") ? "Trade" : title, part = dialog(label), open = opens(title), now = begin(open), p = { said: said_in(part(now)) };
     r.panels[label] = p;

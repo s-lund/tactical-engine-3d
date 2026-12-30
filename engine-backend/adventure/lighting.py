@@ -1,7 +1,7 @@
 """Authored locations and owned mundane light. Equipment, SRD_CC_v5.2.pdf; NOTICE."""
 import gear
 from models import ItemStack, WorldActionView
-from srd.carried_light import LIGHTS, PACK_LIGHTS, consume, held, projection, quantity, unpack
+from srd.carried_light import FUEL_ROUNDS, LIGHTS, PACK_LIGHTS, consume, held, projection, quantity, unpack
 
 
 class LightingWorld:
@@ -128,7 +128,7 @@ class LightingWorld:
             if not fuel.get(item, 0):
                 if item != 'torch':
                     consume(record, 'oil')
-                fuel[item] = 600 if item == 'torch' else 3600
+                fuel[item] = FUEL_ROUNDS[item]
             record.light_state['lit'] = item
         if self.mode == 'combat':
             unit = self.game.units[uid]
@@ -209,7 +209,7 @@ class LightingWorld:
             if op == 'ignite':
                 fuel = rec.light_state.setdefault('fuel', {})
                 if not fuel.get('torch', 0):
-                    fuel['torch'] = 600
+                    fuel['torch'] = FUEL_ROUNDS['torch']
                 rec.light_state['lit'] = 'torch'
                 changed = True
             elif op == 'snuff' and rec.light_state.get('lit') == 'torch':
