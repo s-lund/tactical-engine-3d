@@ -18,7 +18,7 @@ Rules authority: `rules/SRD_CC_v5.2.pdf` only (attribution in `NOTICE`).
 """
 from __future__ import annotations
 
-from copy import deepcopy
+from fast_copy import deepcopy
 from dataclasses import dataclass, field
 import random
 from typing import Annotated, Any, Literal, Protocol, TypeVar, runtime_checkable

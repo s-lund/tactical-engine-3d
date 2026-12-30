@@ -159,6 +159,7 @@ from adventure.castle_intrigue_operations import (
     LOCATIONS_HEX as CASTLE_INTRIGUE_LOCATIONS_HEX,
     CastleIntrigueState,
 )
+from fast_copy import FastCopyModel
 from storage_records import RecordUnavailable
 
 if TYPE_CHECKING:
@@ -681,7 +682,7 @@ def _require_strict_int(value: Any, *, field_name: str, minimum: int | None = No
     return value
 
 
-class _Strict(BaseModel):
+class _Strict(FastCopyModel):
     model_config = ConfigDict(extra="forbid")
 
 

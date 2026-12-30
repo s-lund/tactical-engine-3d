@@ -1,13 +1,14 @@
 """Strict player API for district campaigns; never exposes persistence records."""
 from typing import Annotated, Any, Literal
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
+from pydantic import ConfigDict, Field, StrictBool, field_validator, model_validator
 from models import (CharacterRecord, Unit, EquippedGear, GameAction, GameState,
                     LevelUpAction, SpellChoicesAction, LevelUpView, SpellChoiceView)
 from adventure.district_state import View
 from adventure.district_presentation import MapView, SceneView
+from fast_copy import FastCopyModel
 
 
-class Strict(BaseModel):
+class Strict(FastCopyModel):
     model_config = ConfigDict(extra='forbid')
 
 

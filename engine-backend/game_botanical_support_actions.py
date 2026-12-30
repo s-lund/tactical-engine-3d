@@ -66,6 +66,9 @@ class _SupportScope:
 _CURRENT = ContextVar('actual_support_action_geometry', default=None)
 _OBSERVATION = ContextVar('actual_support_body_observation', default=None)
 _OBSERVATION_NODE_LIMIT = 20000
+# A frame holds the whole composed Program (23,509 nodes in December 2026). Below
+# its size every observation silently took the uncompiled path, 18 times a step.
+_FRAME_NODE_LIMIT = 100_000
 _SCALAR_TYPES = (type(None), bool, int, float, str, bytes)
 _MISSING_STORAGE = object()
 
@@ -366,7 +369,7 @@ def _actual_frame_observation(game, change_error):
     roots = (state, units, registry, program, arena, game.grid, context, bodies)
     if object_owner is not None:
         roots += (object_owner.placements,)
-    storage_guards = _capture_storage_guards(roots)
+    storage_guards = _capture_storage_guards(roots, node_limit=_FRAME_NODE_LIMIT)
     if storage_guards is not None:
         storage_guards += (_make_storage_guard(owner.__dict__, 'mapping'),)
     identity_types = tuple((value, type(value)) for value in

@@ -3,10 +3,12 @@
 The State6 botanical records reuse this exact Roll through district_state's
 re-export. This prevents an import cycle; it adds no rules or durable fields.
 """
-from pydantic import BaseModel, ConfigDict
+from pydantic import ConfigDict
+
+from fast_copy import FastCopyModel
 
 
-class Model(BaseModel):
+class Model(FastCopyModel):
     model_config = ConfigDict(extra="forbid")
 
 

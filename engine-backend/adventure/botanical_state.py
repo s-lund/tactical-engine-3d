@@ -6,16 +6,17 @@ No State keys, migration, clock, lifecycle or runtime registration here. See NOT
 """
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import ConfigDict, Field, model_validator
 
 from adventure.district_record_base import Roll
 from adventure.botanical_object_burning import AuthoredObjectBurning
+from fast_copy import FastCopyModel
 
 Nat = Annotated[int, Field(strict=True, ge=0)]
 Text = Annotated[str, Field(strict=True, min_length=1)]
 
 
-class Model(BaseModel):
+class Model(FastCopyModel):
     model_config = ConfigDict(extra='forbid', strict=True, allow_inf_nan=False)
 
 

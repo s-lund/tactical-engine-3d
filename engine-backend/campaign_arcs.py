@@ -17,7 +17,7 @@ Hard constraints respected:
 from __future__ import annotations
 
 from contextlib import closing, contextmanager
-from copy import deepcopy
+from fast_copy import deepcopy
 from dataclasses import dataclass
 import hashlib
 import json
@@ -2676,7 +2676,13 @@ def stage_and_commit_arc_combat_action(
                 CombatEvent(request=combat_req.model_copy(deep=True), identities=list(generated)),
             ]
             store = getattr(session, "_store", None)
-            if store is not None and hasattr(store, "put_live_checkpoint"):
+            # With autosave off the store would refuse the row anyway. The stream above
+            # still grows, so a checkpoint is complete as soon as the player turns it on.
+            if (
+                store is not None
+                and hasattr(store, "put_live_checkpoint")
+                and store.get_preferences(session.instance_id).preferences.live_combat_autosave
+            ):
                 durable_record = session.saved_record()
                 durable_region = read_authoritative_region(
                     session, allow_legacy_fallback=True, include_provenance=True

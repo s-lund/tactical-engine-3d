@@ -7,7 +7,7 @@ Transactions publish state, arena and RNG together; disk durability is BM06.
 from __future__ import annotations
 
 from collections import OrderedDict
-from copy import deepcopy
+from fast_copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
 import random

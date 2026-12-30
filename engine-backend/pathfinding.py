@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import heapq
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from grid import DIFFICULT_COST, Grid, step_cost
 
@@ -25,6 +25,14 @@ class _ReachableContext:
     blocked: frozenset[tuple[int, int]]
     hard: frozenset[tuple[int, int]]
     height_map: dict[tuple[int, int], int] | None
+    # Answers that follow from the fields above, remembered on first use. Copies of a
+    # fight share this context, so the second view of the same turn finds them here.
+    edges: dict[tuple[int, int], list[tuple[tuple[int, int], str]]] = field(
+        default_factory=dict, compare=False, repr=False
+    )
+    previews: dict[tuple[int, int], tuple[tuple[int, int], ...]] = field(
+        default_factory=dict, compare=False, repr=False
+    )
 
 
 class _LazyPathSlot:
@@ -72,6 +80,7 @@ class PathResult(_LazyPathSlot):
                 ctx.blocked,
                 ctx.hard,
                 height_map=ctx.height_map,
+                edges=ctx.edges,
             )
             object.__setattr__(self, "path", path)
             object.__setattr__(self, "facings", facings)
@@ -83,16 +92,20 @@ class PathResult(_LazyPathSlot):
         if lazy is None:
             return self.path
         ctx, goal = lazy
-        path, _ = _preferred_route(
-            ctx.grid,
-            ctx.start,
-            goal,
-            ctx.best_cost,
-            ctx.blocked,
-            ctx.hard,
-            height_map=ctx.height_map,
-        )
-        return path
+        known = ctx.previews.get(goal)
+        if known is None:
+            path, _ = _preferred_route(
+                ctx.grid,
+                ctx.start,
+                goal,
+                ctx.best_cost,
+                ctx.blocked,
+                ctx.hard,
+                height_map=ctx.height_map,
+                edges=ctx.edges,
+            )
+            known = ctx.previews[goal] = tuple(path)
+        return list(known)
 
     def __getattr__(self, name: str) -> object:
         if name in ("path", "facings") and self._lazy is not None:
@@ -382,6 +395,34 @@ def _line_deviation(
     return float(abs(dx * (py - start[1]) - dy * (px - start[0])))
 
 
+def _cheapest_edges(
+    grid: Grid,
+    origin: tuple[int, int],
+    best_cost: dict[tuple[int, int], float],
+    blocked: set[tuple[int, int]] | frozenset[tuple[int, int]],
+    hard: set[tuple[int, int]] | frozenset[tuple[int, int]],
+    heights: dict[tuple[int, int], int] | None,
+) -> list[tuple[tuple[int, int], str]]:
+    """Steps from `origin` that lie on some cheapest route, in neighbour order."""
+    swimming = grid.swimming_tiles
+    swim_penalty = bool(swimming) and not grid.swim_speed
+    surcharge = grid.movement_surcharge
+    climb_speed = grid.climb_speed
+    origin_cost = best_cost[origin]
+    edges: list[tuple[tuple[int, int], str]] = []
+    for nx, ny, base_cost, facing in grid.neighbors(origin[0], origin[1], blocked):
+        dest = (nx, ny)
+        dest_cost = best_cost.get(dest)
+        if dest_cost is None:
+            continue
+        hop = _edge_hop_cost(
+            origin, dest, base_cost, hard, swimming, swim_penalty, surcharge, heights, climb_speed
+        )
+        if abs(dest_cost - (origin_cost + hop)) <= _TIE_EPS:
+            edges.append((dest, facing))
+    return edges
+
+
 def _preferred_route(
     grid: Grid,
     start: tuple[int, int],
@@ -391,18 +432,20 @@ def _preferred_route(
     hard: set[tuple[int, int]] | frozenset[tuple[int, int]],
     *,
     height_map: dict[tuple[int, int], int] | None = None,
+    edges: dict[tuple[int, int], list[tuple[tuple[int, int], str]]] | None = None,
 ) -> tuple[list[tuple[int, int]], list[str]]:
-    """Among cheapest DAG routes to `goal`, pick the geometrically straight one."""
+    """Among cheapest DAG routes to `goal`, pick the geometrically straight one.
+
+    `edges` may be shared by calls that differ only in `goal`.
+    """
     if start == goal:
         return [start], []
     if goal not in best_cost:
         return [start], []
 
     heights = height_map if height_map is not None else _height_map(grid)
-    swimming = grid.swimming_tiles
-    swim_penalty = bool(swimming) and not grid.swim_speed
-    surcharge = grid.movement_surcharge
-    climb_speed = grid.climb_speed
+    if edges is None:
+        edges = {}
 
     # Key: (turns, deviation, diagonal_count, -diag_lateness). Minimize.
     # diag_lateness = sum of hop indices that are diagonal so later diagonals win.
@@ -427,19 +470,13 @@ def _preferred_route(
             return _reconstruct_path(came_from, goal)
 
         origin = (x, y)
-        origin_cost = best_cost[origin]
+        steps = edges.get(origin)
+        if steps is None:
+            steps = edges[origin] = _cheapest_edges(grid, origin, best_cost, blocked, hard, heights)
         last_facing = None if came_from[origin] is None else came_from[origin][1]
         hop_index = hops_to[origin]
-        for nx, ny, base_cost, facing in grid.neighbors(x, y, blocked):
-            dest = (nx, ny)
-            dest_cost = best_cost.get(dest)
-            if dest_cost is None:
-                continue
-            hop = _edge_hop_cost(
-                origin, dest, base_cost, hard, swimming, swim_penalty, surcharge, heights, climb_speed
-            )
-            if abs(dest_cost - (origin_cost + hop)) > _TIE_EPS:
-                continue
+        for dest, facing in steps:
+            nx, ny = dest
             n_turns = turns + (0 if last_facing is None or last_facing == facing else 1)
             n_dev = dev + _line_deviation(nx, ny, start, goal)
             is_diag = facing in ("NE", "NW", "SE", "SW")

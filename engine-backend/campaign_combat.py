@@ -144,8 +144,26 @@ def execute_campaign_combat(
             playback_id=request.playback_id,
             playback_epoch=request.playback_epoch,
         )
-        manual.record_event(session, request, dispatch)
         projector = campaign_player.project if project_view is None else project_view
+        # While the fight goes on, the view validated before the commit is the answer:
+        # the same Work, notes and packages. Everything else is projected afresh.
+        session._published_combat_view = None
+        try:
+            manual.record_event(session, request, dispatch)
+            published = session._published_combat_view
+        finally:
+            del session._published_combat_view
+        if (
+            projector is campaign_player.project
+            and published is not None
+            and published[0] is session._work
+            and all(
+                getattr(session, name, None) is None
+                for name in ('_pending_check', '_pending_object_round', '_pending_quiet_cast',
+                             '_pending_quiet_movement', '_arc_combat')
+            )
+        ):
+            return published[1]
         return projector(session)
 
 

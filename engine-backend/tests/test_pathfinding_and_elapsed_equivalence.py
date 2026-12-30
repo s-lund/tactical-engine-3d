@@ -122,6 +122,20 @@ def test_lazy_dijkstra_reachable_matches_eager_preferred_route_every_tile(
         assert copied[tile].path is not reached[tile].path
 
 
+def test_remembered_previews_are_the_eager_routes_and_belong_to_the_caller():
+    grid = Grid(12, 12, heights=((4, 4, 5), (4, 5, 10)))
+    blocked, difficult = {(3, 3), (6, 5)}, {(5, 5), (2, 6)}
+    reached = dijkstra_reachable(grid, (4, 6), 6.0, blocked, difficult=difficult)
+    best_cost = _best_costs(grid, (4, 6), blocked, difficult, max_cost=6.0, stop_at_goal=None)
+    for source in (reached, deepcopy(reached)):
+        for tile, result in source.items():
+            expected, _ = _preferred_route(grid, (4, 6), tile, best_cost, blocked, difficult)
+            if tile != (4, 6):
+                result.preview_path().append((99, 99))
+                assert result._lazy is not None
+            assert result.preview_path() == expected
+
+
 def test_path_result_preserves_immutability_and_repr():
     res = PathResult(2.0, [(0, 0), (1, 0)], ["E"])
     assert res == PathResult(cost=2.0, path=[(0, 0), (1, 0)], facings=["E"])

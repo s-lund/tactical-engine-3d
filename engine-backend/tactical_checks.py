@@ -8,7 +8,7 @@ to check-producing intents; stash/persistence actions never enter this runner.
 """
 from contextlib import contextmanager
 from contextvars import ContextVar
-from copy import deepcopy
+from fast_copy import deepcopy
 from dataclasses import replace
 from functools import wraps
 

@@ -7,6 +7,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StrictBool, S
 from pydantic.json_schema import SkipJsonSchema
 
 from adventure.road_memory import PartyRoadProgress
+from fast_copy import FastCopyModel
 
 
 Facing = Literal["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
@@ -355,7 +356,7 @@ SCHEMA12_RECORD_DEFAULTS = {
 }
 
 
-class Unit(BaseModel):
+class Unit(FastCopyModel):
     # Keep untouched legacy saves byte-compatible with their complete Unit shape.
     wild_shape_forms: list[str] | None = Field(default=None, exclude_if=lambda value: value is None)
     unlit_cells: set[tuple[int, int]] = Field(default_factory=set, exclude=True)
@@ -1615,7 +1616,7 @@ class CharacterDraft(BaseModel):
     portrait: StoredPortrait = Field(default=None, exclude_if=lambda value: value is None)
 
 
-class CharacterRecord(BaseModel):
+class CharacterRecord(FastCopyModel):
     wild_shape_forms: list[str] | None = Field(default=None, exclude_if=lambda value: value is None)
     light_state: dict = Field(default_factory=dict)
     mastery_weapons: list[str] = Field(default_factory=list)

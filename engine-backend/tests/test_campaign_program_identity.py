@@ -210,6 +210,21 @@ def test_full_composed_blackmarsh_program_compiles_guard_and_matches_replay_fing
 # ---------------------------------------------------------------------------
 
 
+def test_a_frame_holding_the_whole_program_is_guarded_and_a_small_caller_does_not_evict_it():
+    import game_botanical_support_actions as bodies
+    from adventure import program_identity as identity
+    from campaign_packages import primary_package, registered_districts
+
+    program = compose([primary_package(), *registered_districts()])
+    guard = identity.get_or_compile_program_storage_guard(program, node_limit=bodies._FRAME_NODE_LIMIT)
+    assert guard is not None
+    # The reason for the larger allowance, and the room left before it is needed again.
+    assert bodies._OBSERVATION_NODE_LIMIT < guard.node_count < bodies._FRAME_NODE_LIMIT // 2
+    assert bodies._capture_storage_guards((program, {"unit": [1]}), node_limit=bodies._FRAME_NODE_LIMIT) is not None
+    assert identity.get_or_compile_program_storage_guard(program, node_limit=20_000) is None
+    assert identity.get_or_compile_program_storage_guard(program, node_limit=bodies._FRAME_NODE_LIMIT) is guard
+
+
 def test_h1_pattern_mutable_dict_factory_inputs_bypass_cache_and_reject_mutations():
     session = _build_measured_session()
     prior = session._work.state.native_scene_receipts["room"]

@@ -7,7 +7,7 @@ live arenas; durable recovery uses the existing exploration checkpoints.
 from __future__ import annotations
 
 import asyncio
-from copy import deepcopy
+from fast_copy import deepcopy
 from collections import OrderedDict
 from contextvars import ContextVar
 from dataclasses import dataclass, field

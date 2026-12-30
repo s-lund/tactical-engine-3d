@@ -2,7 +2,8 @@
 
 Reused equipment/light/rest/advancement rules: SRD 5.2; see repository NOTICE.
 """
-from copy import copy, deepcopy
+from copy import copy
+from fast_copy import deepcopy
 
 import gear
 from adventure.campaign import (
@@ -116,7 +117,7 @@ class PlayerCampaignSession(CampaignSession):
                 proj_kwargs['staged_arc_combat'] = stage.resolved_arc_combat
         else:
             proj_kwargs['staged_region'] = ordinary_region
-        project_staged_view(self, **proj_kwargs)
+        view = project_staged_view(self, **proj_kwargs)
         if stage is not None and stage.pre_commit is not None and not stage.pre_commit_ran:
             stage.pre_commit(work, stage.resolved_region)
             stage.pre_commit_ran = True
@@ -127,6 +128,8 @@ class PlayerCampaignSession(CampaignSession):
             self._prepared_ordinary_publish = None
         # Durable commit succeeded; self._work is still the previous state here.
         self._player_notes = notes
+        if stage is None and work.state.mode == 'combat' and '_published_combat_view' in self.__dict__:
+            self._published_combat_view = (work, view)
 
     def arc_combat_action(
         self,

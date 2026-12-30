@@ -24,6 +24,10 @@ uv run --project engine-backend --locked python scripts/benchmark_campaign.py --
 uv run --project engine-backend --locked python scripts/benchmark_campaign.py --mode regional --repeats 3 --seed 20261214 --json-out tmp/h1-regional.json
 uv run --project engine-backend --locked python scripts/benchmark_campaign.py --mode measured --repeats 3 --seed 20261214 --json-out tmp/h1-measured.json
 
+# Live campaign fights: 40 combat requests each, with live autosave off or on (not part of `all`)
+uv run --project engine-backend --locked python scripts/benchmark_campaign.py --mode combat-regional --repeats 1
+uv run --project engine-backend --locked python scripts/benchmark_campaign.py --mode combat-district-autosave --repeats 1
+
 # Optional multi-sample uninstrumented overhead measurement (3 uninstrumented warm repeats)
 uv run --project engine-backend --locked python scripts/benchmark_campaign.py --mode all --repeats 3 --uninstrumented-repeats 3 --seed 20261214 --json-out tmp/h1-benchmark-3x.json
 
@@ -230,3 +234,29 @@ uv run --project engine-backend --locked python scripts/benchmark_campaign.py --
 
 - Compared against H2b (`31.238s` warm HTTP) and H1 (`46.442s` warm HTTP), `measured:herbarium_quiet` drops to **`10.929s`** in-process with identical `final_state_digest = bc1fdf5cec97`; `ProgramStorageGuard.unchanged()` drops from `~27 ms/call` to **`~11.6 ms/call`** (`2.3×` faster) while retaining full nested-mutation, alias, signed-zero, extra-storage, and callback rejection (`tests/test_campaign_program_identity.py`).
 - Full non-browser `scripts/verify.py` (`348` backend files, `16` auto workers, run `20261219T070544Z-p47648-2ae5bb44`) drops from **`23m 59s`** (`1,439.0s`) to **`10m 47s`** (`647s`, `2.22×` faster), meeting the `10–15 min` full-tier budget ([results.md](results.md) §6). Note: `--non-http-smoke` is an in-process functional check rather than a 3-repeat serialized HTTP loopback table.
+
+---
+
+## 10. Campaign Fights and the Room Map (30 December 2026)
+
+Four new modes play a real fight over HTTP: `combat-regional`, `combat-regional-autosave`, `combat-district` and `combat-district-autosave`. They print the time of a single request and a digest over every reply. Generated UUIDs are numbered by first appearance, and the heroes have fixed ids, so equal games give equal digests in any process.
+
+Old (`08cd200`) and new code ran alternately, one process at a time, on a machine that was in use. Each figure is the warm time of the better of two runs.
+
+| Workload | Old warm (s) | New warm (s) | Old median / p90 per request | New median / p90 per request | Reply digest, old and new |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `measured` (3 requests) | 5.013 | 2.904 | | | same final state |
+| `combat-regional` (40) | 4.033 | 2.519 | 91 / 131 ms | 52 / 73 ms | `c343442b31ab20d6` |
+| `combat-district` (40) | 7.091 | 4.984 | 140 / 270 ms | 103 / 173 ms | `144d794cb1fd7d5f` |
+
+The replies are also the same with autosave on, and `regional` and `measured` reach the same final states.
+
+What changed:
+
+- **Room map:** the storage guard for a frame allowed 20,000 nodes, but the composed Program has 23,509. Every observation fell back to full fingerprints and threw away the valid cached guard. Frames now get 100,000, and a caller with a smaller allowance no longer evicts the guard.
+- **Copies:** `engine-backend/fast_copy.py` copies plain containers, ordinary models and plain objects itself and leaves the rest to `copy.deepcopy`.
+- **Regional fights:** the live checkpoint is only built when autosave is on. It used to be built and then refused.
+- **District fights:** the reply is the view that was validated before the commit, as long as the fight goes on and nothing is pending.
+- **Routes:** the previews of one search share their steps, and copies of a fight share the finished previews.
+
+The largest cost left is `ProgramStorageGuard.unchanged()`, about a third of a district request. It compares identities, not values. A plain list comparison would be faster but would accept an equal replacement, so it stays as it is.

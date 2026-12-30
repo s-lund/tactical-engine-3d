@@ -715,9 +715,10 @@ def get_or_compile_program_storage_guard(
                 ok = guard.unchanged()
             except (AttributeError, RuntimeError, TypeError):
                 ok = False
-            if ok and guard.node_count <= node_limit:
+            if ok:
                 _PROGRAM_GUARD_CACHE.move_to_end(key)
-                return guard
+                # Too large for this caller, but still right for the others: keep it.
+                return guard if guard.node_count <= node_limit else None
             _PROGRAM_GUARD_CACHE.pop(key, None)
     guard = compile_program_storage_guard(program, node_limit=node_limit)
     if guard is None:

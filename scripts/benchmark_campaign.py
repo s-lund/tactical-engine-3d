@@ -16,6 +16,12 @@ disposable workloads without skipping or altering any backend validation:
    read (``GET /campaigns/{id}/quiet-movement``) and a quiet-movement step
    (``quiet_move_begin`` + ``quiet_move_continue`` playback settlement).
 
+4. ``combat-regional`` / ``combat-district`` (each also with ``-autosave``) - A
+   scripted player fights a fixed number of requests in a regional arena (Smoking
+   Bay maelstrom, level 8) or a district fight (Harbor landing, level 1). Reports
+   the time of a single request, and hashes every reply (generated UUIDs replaced
+   by their order of appearance) so two builds can be compared reply by reply.
+
 All runs execute against disposable ``tempfile.TemporaryDirectory`` data roots
 and never read or modify ``engine-backend/data/`` or captured test fixtures.
 
@@ -36,6 +42,7 @@ import os
 from pathlib import Path
 import platform
 import random
+import re
 import shutil
 from statistics import median
 import subprocess
@@ -82,6 +89,28 @@ L5_PARTY_SPECS: tuple[tuple[str, str, str, str, str], ...] = (
     ("hero-wizard", "Tamsin", "wizard", "evoker", "sage"),
     ("hero-rogue", "Corin", "rogue", "thief", "criminal"),
 )
+
+
+L8_PARTY_SPECS: tuple[tuple[str, str, str, str, str], ...] = (
+    ("h1", "Ada", "fighter", "champion", "soldier"),
+    ("h2", "Ember", "sorcerer", "draconic_sorcery", "sage"),
+    ("h3", "Dawn", "cleric", "life_domain", "acolyte"),
+    ("h4", "Shade", "rogue", "thief", "criminal"),
+)
+
+REGIONAL_COMBAT_LAUNCH: tuple[tuple[str, str, dict[str, Any]], ...] = (
+    ("hub", "enter_smoking_bay", {"slice": "slice1"}),
+    ("smoking_bay", "travel_to", {"destination": "loc.bmsb.neptar_grotto"}),
+    ("smoking_bay", "attend_neptar_funeral", {"pledge_vengeance": True}),
+    ("smoking_bay", "travel_to", {"destination": "loc.bmsb.maelstrom_0909"}),
+    ("smoking_bay", "start_tactical_combat", {"encounter_id": "encounter.bmsb.0909_maelstrom"}),
+)
+
+COMBAT_REQUESTS = 40
+COMBAT_MODES: tuple[str, ...] = (
+    "combat-regional", "combat-regional-autosave", "combat-district", "combat-district-autosave",
+)
+_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
 
 def _round_sec(value: float) -> float:
@@ -742,6 +771,25 @@ def _build_focused_party_http_template(template_dir: Path, *, seed: int) -> str:
 
 def _build_l5_regional_template(template_dir: Path, *, seed: int) -> str:
     """Create a disposable L5 Blackmarsh campaign in ``template_dir`` for Borders Slice 1."""
+    return _build_regional_template(
+        template_dir, seed=seed, specs=L5_PARTY_SPECS, level=5, fighter_hp=48, other_hp=38,
+        xp=6500, gold=600, party_name="H1 L5 Blackmarsh Vanguard",
+    )
+
+
+def _build_regional_template(
+    template_dir: Path,
+    *,
+    seed: int,
+    specs: tuple[tuple[str, str, str, str, str], ...],
+    level: int,
+    fighter_hp: int,
+    other_hp: int,
+    xp: int,
+    gold: int,
+    party_name: str,
+) -> str:
+    """Create a disposable Blackmarsh campaign at the harbor with one built quartet."""
     import campaign_packages
     from adventure import district_state as d
     from adventure.campaign_store import CampaignStore
@@ -755,38 +803,38 @@ def _build_l5_regional_template(template_dir: Path, *, seed: int) -> str:
     ir, catalog, bindings, _ = campaign_packages.package()
     records = {}
     units = {}
-    for idx, (hid, name, cls_id, subclass, bg) in enumerate(L5_PARTY_SPECS):
+    for idx, (hid, name, cls_id, subclass, bg) in enumerate(specs):
         rec = finalize_character(
             CharacterDraft(name=name, species_id="human", background_id=bg, class_id=cls_id),
             character_id=hid,
         )
-        rec.class_level = 5
+        rec.class_level = level
         rec.subclass = subclass
-        rec.hp = rec.hp_max = max(rec.hp_max, 48 if cls_id == "fighter" else 38)
-        rec.xp = 6500
-        rec.gold_gp = 600 if idx == 0 else 0
-        if cls_id in {"cleric", "wizard"}:
+        rec.hp = rec.hp_max = max(rec.hp_max, fighter_hp if cls_id == "fighter" else other_hp)
+        rec.xp = xp
+        rec.gold_gp = gold if idx == 0 else 0
+        if cls_id in {"cleric", "wizard", "sorcerer"}:
             probe = unit_from_character(rec, (0, 0), "N", unit_id=hid)
             rec.spell_selection = recommended(
                 cls_id,
-                level=5,
+                level=level,
                 divine_order=rec.divine_order,
                 primal_order=rec.primal_order,
                 excluded_spells=owned_spell_ids(probe),
             )
-            rec.spell_selection_level = 5
+            rec.spell_selection_level = level
         records[hid] = rec
         unit = unit_from_character(rec, (0, 0), "N", unit_id=hid)
         unit.hp = unit.hp_max = rec.hp_max
         units[hid] = unit
-    party = d.Party(records=records, units=units, currency_gp=600, xp_remainder=0)
+    party = d.Party(records=records, units=units, currency_gp=gold, xp_remainder=0)
     session = PlayerCampaignSession.create(
         store,
         ir,
         party,
         catalog=catalog,
         bindings=bindings,
-        party_name="H1 L5 Blackmarsh Vanguard",
+        party_name=party_name,
         districts=campaign_packages.registered_districts(),
         rng=random.Random(seed),
     )
@@ -794,8 +842,8 @@ def _build_l5_regional_template(template_dir: Path, *, seed: int) -> str:
     return session.instance_id
 
 
-def _build_botanical_measured_template(template_dir: Path, *, seed: int) -> dict[str, str]:
-    """Create a disposable expedition positioned inside ``loc.bmb.herbarium`` (measured scene)."""
+def _create_focused_expedition(template_dir: Path, *, seed: int, party_name: str) -> tuple[Any, str]:
+    """The focused quartet at the harbor with fixed hero ids, so every process plays the same game."""
     import campaign_packages
     from adventure import district_state as d
     from adventure.campaign_store import CampaignStore
@@ -829,9 +877,17 @@ def _build_botanical_measured_template(template_dir: Path, *, seed: int) -> dict
         party,
         catalog=catalog,
         bindings=bindings,
-        party_name="H1 Botanical Survey Party",
+        party_name=party_name,
         districts=campaign_packages.registered_districts(),
         rng=random.Random(seed),
+    )
+    return session, fighter_id
+
+
+def _build_botanical_measured_template(template_dir: Path, *, seed: int) -> dict[str, str]:
+    """Create a disposable expedition positioned inside ``loc.bmb.herbarium`` (measured scene)."""
+    session, fighter_id = _create_focused_expedition(
+        template_dir, seed=seed, party_name="H1 Botanical Survey Party"
     )
 
     def _travel_to(dest: str) -> None:
@@ -1100,6 +1156,147 @@ def _run_measured_scene_trial(
             return profiler.to_metrics(), final_state
 
 
+def _next_combat_action(combat: dict[str, Any]) -> dict[str, Any]:
+    """One fixed, rule-free choice from what the server offers; equal states give equal choices."""
+    if combat["deployment_pending"]:
+        return {"type": "confirm_deployment"}
+    if combat["playback"]:
+        return {"type": "settle_move" if combat["playback"]["kind"] == "move" else "settle_combat"}
+    if combat["pending_decision"]:
+        return {"type": "decide", "decision_id": combat["pending_decision"]["id"], "option_id": "skip"}
+    if combat["initiative_ties"]:
+        return {"type": "initiative_order", "unit_ids": combat["initiative_ties"][0]}
+    units = {row["id"]: row for row in combat["units"]}
+    hero = units.get(combat["active_unit_id"])
+    if hero is None or hero["controller"] != "player":
+        return {"type": "end_turn"}
+    if combat["selected_unit_id"] != hero["id"]:
+        return {"type": "select", "unit_id": hero["id"]}
+    targets = sorted(row["unit_id"] for row in combat["attackable_unit_ids"])
+    if targets and hero["action_available"]:
+        return {"type": "attack", "unit_id": hero["id"], "target_id": targets[0]}
+    foes = [row["position"] for row in combat["units"] if row["controller"] != "player" and row["hp"] > 0]
+    if foes and combat["reachable_tiles"] and hero["action_available"]:
+        def distance(tile: dict[str, int]) -> int:
+            return min(max(abs(tile["x"] - f["x"]), abs(tile["y"] - f["y"])) for f in foes)
+
+        best = min(combat["reachable_tiles"], key=lambda t: (distance(t), t["y"], t["x"]))
+        if distance(best) < distance(hero["position"]):
+            return {"type": "move", "unit_id": hero["id"], "target": {"x": best["x"], "y": best["y"]}}
+    return {"type": "end_turn"}
+
+
+class _ReplyDigest:
+    """Hash replies with every generated UUID replaced by its order of first appearance."""
+
+    def __init__(self) -> None:
+        self.names: dict[str, str] = {}
+        self.steps: list[str] = []
+
+    def add(self, view: dict[str, Any]) -> None:
+        text = _UUID.sub(
+            lambda match: self.names.setdefault(match.group(), f"uuid-{len(self.names)}"), _canonical_json(view)
+        )
+        self.steps.append(hashlib.sha256(text.encode("utf-8")).hexdigest())
+
+
+def _build_combat_template(template_dir: Path, *, seed: int, district: bool) -> str:
+    if not district:
+        return _build_regional_template(
+            template_dir, seed=seed, specs=L8_PARTY_SPECS, level=8, fighter_hp=76, other_hp=62,
+            xp=34000, gold=1500, party_name="Benchmark L8 quartet",
+        )
+    session, _ = _create_focused_expedition(template_dir, seed=seed, party_name="Benchmark focused quartet")
+    return session.instance_id
+
+
+def _launch_combat(tab: BenchTab, view: dict[str, Any], *, district: bool) -> dict[str, Any]:
+    def intent(current: dict[str, Any], body: dict[str, Any]) -> dict[str, Any]:
+        return tab.post_json(
+            f"/campaigns/{current['id']}/intent", {"revision": current["revision"], "intent": body}, count_http=False
+        )
+
+    if not district:
+        for arc, method, params in REGIONAL_COMBAT_LAUNCH:
+            view = intent(view, {"type": "regional_arc", "arc": arc, "method": method, "params": params})
+        return view
+    from campaign_packages import package
+
+    def travel(current: dict[str, Any], place: str) -> dict[str, Any]:
+        route = next(row["id"] for row in current["view"]["exits"] if row["destination"] == f"loc.bm.{place}")
+        return intent(current, {"type": "travel", "route": route})
+
+    def choose(current: dict[str, Any], label: str, **extra: Any) -> dict[str, Any]:
+        action = next(
+            row.id for row in package()[0].actions
+            if row.location == current["view"]["location"] and row.label.text_id == f"bm.choice.{label}"
+        )
+        return intent(current, {"type": "execute", "action": action, **extra})
+
+    view = choose(travel(view, "temple"), "accept")
+    view = travel(travel(view, "harbor"), "landing")
+    return choose(view, "attack", confirmed=True)
+
+
+def _run_combat_trial(
+    template_dir: Path, campaign_id: str, *, district: bool, autosave: bool, instrumented: bool
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    from adventure.campaign_store import CampaignStore
+
+    with tempfile.TemporaryDirectory(prefix="h1-combat-") as tmp:
+        trial_dir = Path(tmp)
+        _copy_dir_contents(template_dir, trial_dir)
+        CampaignStore(trial_dir).set_live_combat_autosave(campaign_id, enabled=autosave)
+        profiler = CampaignProfiler(enabled=instrumented)
+        with _isolated_http_client(trial_dir) as client:
+            tab = BenchTab(client, profiler=profiler)
+            view = tab.post_json(f"/campaigns/{campaign_id}/resume", {}, count_http=False)
+            view = _launch_combat(tab, view, district=district)
+            assert view["combat"]["deployment_pending"] is True
+            replies = _ReplyDigest()
+            replies.add(view)
+            seconds: list[tuple[str, float]] = []
+            with profiler.install():
+                for index in range(COMBAT_REQUESTS):
+                    combat = view["combat"]
+                    if combat is None:
+                        break
+                    action = _next_combat_action(combat)
+                    body: dict[str, Any] = {"revision": view["revision"], "action": action}
+                    if combat["playback"]:
+                        body.update(playback_id=combat["playback"]["id"], playback_epoch=combat["playback_epoch"])
+                    with profiler.action_span(index, f"combat:{action['type']}"):
+                        started = time.perf_counter()
+                        view = tab.post_json(f"/campaigns/{view['id']}/combat", body, count_http=True)
+                        seconds.append((action["type"], time.perf_counter() - started))
+                    replies.add(view)
+            session = _live_campaign_session(client)
+            arc = getattr(session, "_arc_combat", None)
+            game = arc.game if arc is not None else session._work.game
+            rng_tuple = game.rng.getstate() if game is not None else session.rng_state()
+    summary = {
+        "requests": [kind for kind, _ in seconds],
+        "reply_digests": replies.steps,
+        "round_number": (view["combat"] or {}).get("round_number"),
+        "rng_state_sha256": _sha256_json(rng_tuple),
+    }
+    times = sorted(value for _, value in seconds)
+    metrics = profiler.to_metrics()
+    metrics["request_seconds"] = {
+        "median": _round_sec(median(times)),
+        "p90": _round_sec(times[min(len(times) - 1, int(len(times) * 0.9))]),
+        "max": _round_sec(times[-1]),
+        "each": [[kind, _round_sec(value)] for kind, value in seconds],
+    }
+    return metrics, {"summary": summary, "digest": _sha256_json(summary), "rng_tuple": rng_tuple}
+
+
+def _live_campaign_session(client: Any) -> Any:
+    runtimes = [row for row in client.app.sessions.values() if row.campaign_session is not None]
+    assert len(runtimes) == 1
+    return runtimes[0].campaign_session
+
+
 # ---------------------------------------------------------------------------
 # Aggregation helpers
 # ---------------------------------------------------------------------------
@@ -1335,6 +1532,35 @@ def run_measured_workload(*, seed: int, repeats: int, uninstrumented_repeats: in
             "room_map_available": ref_state["summary"]["room_map_available"],
         },
         **agg,
+    }
+
+
+def run_combat_workload(mode: str, *, seed: int, repeats: int, uninstrumented_repeats: int) -> dict[str, Any]:
+    options = {"district": "district" in mode, "autosave": mode.endswith("-autosave")}
+    with tempfile.TemporaryDirectory(prefix="h1-template-combat-") as tmpl_str:
+        tmpl_dir = Path(tmpl_str)
+        campaign_id = _build_combat_template(tmpl_dir, seed=seed, district=options["district"])
+
+        def trial(context: str, *, instrumented: bool) -> dict[str, Any]:
+            metrics, state = _run_combat_trial(tmpl_dir, campaign_id, instrumented=instrumented, **options)
+            _assert_equal_final_states(ref_state, state, context=f"{mode} {context}")
+            return metrics
+
+        cold, ref_state = _run_combat_trial(tmpl_dir, campaign_id, instrumented=True, **options)
+        warm = [trial(f"warm[{idx}]", instrumented=True) for idx in range(repeats)]
+        uninst = [trial(f"uninstrumented[{idx}]", instrumented=False) for idx in range(uninstrumented_repeats)]
+    return {
+        "workload": mode,
+        "description": "Scripted campaign fight; request_seconds holds the time of single requests",
+        "action_count": len(ref_state["summary"]["requests"]),
+        "final_state_summary": ref_state["summary"],
+        "request_seconds": {
+            key: _round_sec(median([row["request_seconds"][key] for row in uninst])) for key in ("median", "p90", "max")
+        },
+        **_aggregate_series(
+            cold_sample=cold, warm_samples=warm, uninstrumented_samples=uninst,
+            final_state_digest=ref_state["digest"], equal_final_state=True,
+        ),
     }
 
 
@@ -1722,6 +1948,15 @@ def _print_summary(report: dict[str, Any]) -> None:
         _row("regional:borders_slice1", workloads["regional"])
     if "measured" in workloads:
         _row("measured:herbarium_quiet", workloads["measured"])
+    for mode in COMBAT_MODES:
+        if mode in workloads:
+            row = workloads[mode]
+            _row(mode, row)
+            times = row["request_seconds"]
+            print(
+                f"    one request: median {times['median'] * 1000:.0f} ms, p90 {times['p90'] * 1000:.0f} ms, "
+                f"max {times['max'] * 1000:.0f} ms; replies {row['final_state_digest'][:16]}"
+            )
 
 
 def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
@@ -1737,9 +1972,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--mode",
-        choices=("all", "harbor-temple", "regional", "measured"),
+        choices=("all", "harbor-temple", "regional", "measured", *COMBAT_MODES),
         default="all",
-        help="Workload(s) to execute (default: all).",
+        help="Workload(s) to execute (default: all, the three travel and room-map workloads).",
     )
     parser.add_argument(
         "--repeats",
@@ -1793,6 +2028,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.non_http_smoke:
+        if args.mode in COMBAT_MODES:
+            raise SystemExit("--non-http-smoke does not cover fights")
         report = run_non_http_smoke(mode=args.mode, seed=args.seed)
         _print_summary(report)
         if args.json_out is not None:
@@ -1821,6 +2058,13 @@ def main(argv: list[str] | None = None) -> int:
             )
         elif name == "measured":
             workloads["measured"] = run_measured_workload(
+                seed=args.seed,
+                repeats=args.repeats,
+                uninstrumented_repeats=args.uninstrumented_repeats,
+            )
+        elif name in COMBAT_MODES:
+            workloads[name] = run_combat_workload(
+                name,
                 seed=args.seed,
                 repeats=args.repeats,
                 uninstrumented_repeats=args.uninstrumented_repeats,
