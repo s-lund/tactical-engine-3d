@@ -216,7 +216,12 @@ these scripts build or import them from `workshop-3d/` and `assets/`:
 python game-godot/tools/import_models.py
 python game-godot/tools/import_art.py
 python game-godot/tools/import_bodies.py
+python game-godot/tools/scenery/build.py --placement
+godot --headless --path game-godot --import
 ```
+
+The [scenery build](prompts/2026-12-30-regional-scenery.md) uses the workshop Python environment.
+Open `game-godot\placements.cmd` to inspect the nine live layouts in disposable encounters.
 
 A new 3D model is a folder `game-godot/models/<kind>/` with `<kind>.glb` and `<kind>.json`.
 No folder, or `"show": "sprite"` in the card, draws the reference sprite instead.

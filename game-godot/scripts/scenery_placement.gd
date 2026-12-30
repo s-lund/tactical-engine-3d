@@ -33,8 +33,12 @@ var rows: Array[Dictionary] = []
 var edges := {}      ## feature ID -> Actor
 var by_unit := {}    ## existing scenery unit ID -> fitted model
 var use_packing := true
+var _site := ""
+var _groups: Array[Dictionary] = []
 
 func clear() -> void:
+	_site = ""
+	_groups.clear()
 	for a: Actor in edges.values(): a.queue_free()
 	edges.clear()
 	by_unit.clear()
@@ -44,7 +48,17 @@ func refresh(battle: Battle, state: Dictionary) -> void:
 	var keep := {}
 	rows.clear()
 	by_unit.clear()
+	# The banks and their models are static across turns, including playback.
+	if _site != battle.land.site:
+		_site = battle.land.site
+		_groups.clear()
+		if _site: _groups = Land.REGIONS.arrange(battle.land, _site)
 	if not Kinds.scenery_drawn:
+		rows.append_array(_groups)
+		for group in _groups:
+			for part: Dictionary in group.parts:
+				keep[part.id] = true
+				if not edges.has(part.id): _place(part.id, part.key, part.origin, part.yaw, true)
 		for hint: Dictionary in state.get("scenery_placements", []):
 			if not FAMILIES.has(hint.family):
 				var group := HOLLOWBECK.fit(battle.land, hint)

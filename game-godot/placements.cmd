@@ -1,5 +1,5 @@
 @echo off
-rem Rebuild six opening positions in memory. No live server or saved campaign.
+rem Rebuild nine openings in disposable sessions. No live server or player saves.
 setlocal
 pushd "%~dp0.."
 uv run --project engine-backend --locked python game-godot/tools/scenery/encounters.py

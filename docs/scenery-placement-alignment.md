@@ -1,8 +1,8 @@
 # Placing scenery on tactical maps
 
-**Six live encounters.** [Open the viewer](../game-godot/placements.cmd) to inspect the same scenery Godot draws in battle. It opens at the dig floor. The viewer uses disposable encounter openings and leaves saved games untouched. See the [build and inspection steps](../prompts/2026-12-29-hollowbeck-scenery.md) or browse the nine [art review scenes](../game-godot/scripts/scenery.gd).
+**Nine live layouts.** [Open the viewer](../game-godot/placements.cmd) at Holms Ridge. Maps 7–9 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
 
-Select a map with **1–6**, then click a prop or its coordinate in the sidebar. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares the art at the same camera angle. **Guides** shows the cover cell in gold and the model base and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
+Select a map with **1–9**, then click a prop or its group in the sidebar. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares the art at the same camera angle. **Guides** shows cover cells in gold and model bases and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
 
 The first three layouts use one-cell scenery units and props that straddle a dry, level edge. The next three add assemblies along the arena rim and a modular ramp on raised terrain. The server sends an assembly only when the party can see its footprint. Standing positions remain clear.
 
@@ -22,7 +22,7 @@ These are opening positions only. The new cover locations matter once characters
 
 ## Live placements
 
-Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. All six encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). For maps 4–6 the server supplies [room anchors](../engine-backend/adventure/hollowbeck_scenery.py) and Godot [fits the models and supports](../game-godot/scripts/hollowbeck_scenery.gd) to them.
+Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. All nine encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). For maps 4–6 the server supplies [room anchors](../engine-backend/adventure/hollowbeck_scenery.py) and Godot [fits the models and supports](../game-godot/scripts/hollowbeck_scenery.gd) to them.
 
 | Encounter | What the backend provides today | Placement |
 | --- | --- | --- |
@@ -32,6 +32,16 @@ Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are ze
 | Hollowbeck · dig floor | Four spoil cells. The one at (2, 7) shares a workbench interaction. | A bench sits on the north edge. Two low banks form a pair and a third turns toward the east. A plank ramp follows all ten raised tiles. |
 | Hollowbeck · pen guard | An iron door cover cell at (4, 1). | The doorway and its two flanking walls share the north perimeter's stone base. A shallow step at (4, 0) faces the guard at (4, 2). The gold guide still marks the original cover square on the approach. |
 | Hollowbeck · crypt | The [fixture](../engine-backend/adventure/fixtures/hollowbeck.yaml) names the shelves but the encounter has no shelf cover cells. | Four vaulted recesses around the perimeter carry eleven shelf levels. Eight are empty. The viewer party brings a torch. In live play visibility depends on the party's own light and senses. |
+
+## Regional battles
+
+The three regional fights share a dry, level 14 × 12 arena. [Godot](../game-godot/scripts/region_scenery.gd) selects each layout from the active arc and encounter ID in the server's campaign banner. The creek and tidal channels run beyond the grid, using the existing water shader. The scenery adds no cover, water tiles, travel options or tactical units to the campaign state.
+
+| Map | Scene | Alignment to inspect |
+| --- | --- | --- |
+| 7 · Holms Ridge | A retaining wall carries the ruined keep road above the orchard. A basket, loose apples and a loaded cart sit together behind the woven fence. | The farm path meets the stair. The drain passes under the same road, with a stain leading toward the jellies. Fallen paving follows the collapsed east bank. |
+| 8 · Ashdown Creek | A ranger pennant marks the timber ford. Two stacks of sawn logs share a dry landing. | The trail meets the deck and both ends of the crossing rest on their banks. Low branches clear the standing positions. |
+| 9 · Tave Marshes | The rite-keepers stand before a seamless black stone. Prints lead inland from the tidal channel. | The monolith sits on the crest facing the party. The reed beds and floating lilies follow the shallows. |
 
 ## How to place a piece
 

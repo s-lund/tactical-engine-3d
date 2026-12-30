@@ -1,8 +1,10 @@
 extends "res://scripts/scenery.gd"
 ## Freeze a real battle at its opening state. No network, input to the battle or save data.
 const SOURCE := "res://build/encounters.json"
-const TITLES := ["Drowned Mill", "Desecrated Row", "Mine entrance", "Dig floor", "Pen guard", "Old crypt"]
+const TITLES := ["Drowned Mill", "Desecrated Row", "Mine entrance", "Dig floor", "Pen guard", "Old crypt",
+	"Holms Ridge", "Ashdown Creek", "Tave Marshes"]
 const ROOMS := preload("res://scripts/hollowbeck_scenery.gd")
+const REGIONS := preload("res://scripts/region_scenery.gd")
 const CYAN := Color("#73e4d8")
 var battle := Battle.new()
 var openings: Array
@@ -30,11 +32,13 @@ func _ready() -> void:
 	var args := Cli.read()
 	clustered = not args.has("previous")
 	beside = not args.has("behind")
-	if openings.size() != TITLES.size():
-		push_error("Refresh the six encounters with placements.cmd.")
+	if openings.size() != TITLES.size() or not openings.back().has("campaign"):
+		push_error("Refresh the nine encounters with placements.cmd.")
 		get_tree().quit(1)
 		return
-	_show(int(args.get("map", 1 if args.has("shots") else 4))-1)
+	for opening: Dictionary in openings:
+		if opening.has("campaign"): opening.live = Link.shown(opening.campaign, {})
+	_show(int(args.get("map", 1 if args.has("shots") else 7))-1)
 	if args.has("guides"): _guides()
 	if args.has("original"): _before()
 	if args.has("alone"): _figures()
@@ -46,8 +50,13 @@ func _show(index: int) -> void:
 	page = posmod(index, openings.size())
 	original = false
 	focus = ""
+	land.regional_art = true
+	land.forget()
 	_load_layout()
 	_inspect("")
+
+func _site() -> String:
+	return REGIONS.site_for(_opening())
 
 func _previous() -> bool:
 	return not clustered and openings[page].has("previous")
@@ -93,12 +102,16 @@ func _layout(use_cluster: bool, at_side := beside) -> void:
 
 func _before() -> void:
 	original = not original
+	var current_light := stage.time
+	land.regional_art = not original
 	if original:
 		battle.show_state(_opening().merged({scenery_placements = []}, true))
 		battle.hud.hide()
 		battle.marks.show_state(battle.state, true)
 	else:
 		_load_layout()
+	if _site(): stage.light(current_light)
+	if _site() == "tave": REGIONS.moonlight(stage)
 	_present()
 	_menu()
 
@@ -135,7 +148,13 @@ func _frame() -> void:
 		across += 1.65
 		high += 1.1
 		stage.target_to.y = 1.04
-		if battle.state.world.encounter_id == "encounter.ghoul":
+		if _site():
+			stage.yaw_to = deg_to_rad({holms = 24., ashdown = -13., tave = 14.}[_site()])
+			stage.up = deg_to_rad(37.)
+			stage.target_to = Vector3(1.2 if _site() == "ashdown" else 0.,1.76,-.88)
+			across = 35.8
+			high = 24.7
+		elif battle.state.world.encounter_id == "encounter.ghoul":
 			stage.yaw_to = deg_to_rad(36.)
 			high += 1.60
 	for row in entries:
@@ -151,6 +170,17 @@ func _frame() -> void:
 			high = maxf(3.9, row.height+1.65)
 			stage.target_to = point + Vector3.UP*maxf(.44,row.height*.48)
 			stage.yaw_to = row.yaw + deg_to_rad(13.)
+			if row.get("model") == "breached_drain":
+				stage.target_to = point + Vector3(-.25,1.33,-.28)
+				stage.up = deg_to_rad(28.)
+				high = 9.5
+			elif row.get("model") == "claw_tracks":
+				stage.target_to = (row.parts[0].origin+row.parts[1].origin)*.5
+				stage.up = deg_to_rad(61.)
+				stage.yaw_to = deg_to_rad(-38.)
+				across = 7.3
+			elif row.get("model") == "timber_stack":
+				stage.yaw_to = deg_to_rad(25.)
 	stage.zoom_to = minf((screen.x+stage.aside*2-42)/across, (screen.y-60)/high)
 	stage.look(0)
 
@@ -178,11 +208,12 @@ func _menu() -> void:
 	menu.size = Vector2(width, 0)
 	var sets := HBoxContainer.new()
 	menu.add_child(sets)
-	_button(sets, "Maps 1–3", _show.bind(0), page < 3)
-	_button(sets, "Maps 4–6", _show.bind(3), page >= 3)
-	var first := 3 if page >= 3 else 0
+	var first := page - page%3
+	for group in range(0,TITLES.size(),3):
+		_button(sets, "%d–%d" % [group+1,group+3], _show.bind(group), first == group)
 	for i in range(first, first+3): _button(menu, "%d    %s" % [i+1, TITLES[i]], _show.bind(i), page == i)
 	menu.add_spacer(false).custom_minimum_size.y = 5
+	if _site(): _label("LIVE LAYOUT", 14, GOLD)
 	if openings[page].has("previous"):
 		var preview := _layout_key() != "live"
 		_label("PREVIEW     ·     C" if preview else "LIVE LAYOUT     ·     C", 14, GOLD)
@@ -202,7 +233,8 @@ func _menu() -> void:
 	_button(menu, "Whole map", _inspect.bind(""), focus.is_empty())
 	for row in entries:
 		var name_: String = row.get("title", Kinds.title(row.model)) if row.has("model") else "Skipped"
-		_button(menu, "%d, %d    %s" % [row.tile.x, row.tile.y, name_], _inspect.bind(row.hint.feature_id), focus == row.hint.feature_id)
+		var title := name_ if _site() else "%d, %d    %s" % [row.tile.x, row.tile.y, name_]
+		_button(menu, title, _inspect.bind(row.hint.feature_id), focus == row.hint.feature_id)
 		if row.reason: _label(row.reason, 15, Color("#f2997d"))
 	var tools := HBoxContainer.new()
 	menu.add_child(tools)
@@ -248,9 +280,10 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_C: _layout(not clustered)
 			KEY_TAB: _before()
 			KEY_F: _guides()
-			_:
-				if e.keycode > KEY_6 and e.keycode <= KEY_9: return
+			KEY_L:
 				super(e)
+				if _site() == "tave": REGIONS.moonlight(stage)
+			_: super(e)
 		return
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed and not dragged:
 		var best := INF
@@ -290,7 +323,8 @@ func _draw_guides() -> void:
 			continue
 		for part: Dictionary in row.get("parts",[row]):
 			var lift := .35 if row.hint.anchor == "deck" else .05
-			_rect(mesh, part.origin + Vector3.UP*lift, part.ground, row.yaw, CYAN)
+			if part.get("key") == "moon_lilies": lift += Land.DEPTHS.ankle
+			_rect(mesh, part.origin + Vector3.UP*lift, part.ground, part.get("yaw", row.yaw), CYAN)
 		var d := Vector3.BACK.rotated(Vector3.UP, row.yaw)
 		var tip: Vector3 = row.target + Vector3.UP*.06 + d*.64
 		_segment(mesh, tip - d*.64, tip, CYAN)
@@ -312,13 +346,23 @@ func _segment(mesh: ImmediateMesh, a: Vector3, b: Vector3, colour: Color) -> voi
 
 func _shots(folder: String, single: bool) -> void:
 	set_process(false)
-	var first := 3 if Cli.read().has("review") else page
+	var args := Cli.read()
+	var first := TITLES.size()-3 if args.has("review") and not single else page
 	for i in range(first, first+1 if single else openings.size()):
 		if not single: _show(i)
+		if args.has("details") and _site():
+			for index in {"holms":[0,3,4], "ashdown":[0,1,2], "tave":[0,1,3]}[_site()]:
+				_inspect(entries[index].hint.feature_id)
+				_present()
+				_visibility(1.)
+				for tick in 5: await get_tree().process_frame
+				await Cli.save(get_viewport(), folder.path_join("map_%d_item%d.jpg" % [i+1, index+1]))
+			continue
 		var start := stage.yaw_to
-		for j in int(Cli.read().get("views", 4)):
+		for j in int(args.get("views", 4)):
 			stage.yaw_to = start+j*PI/2
 			stage.look(0)
+			_present()
 			_visibility(1.)
 			for tick in 5: await get_tree().process_frame
 			await Cli.save(get_viewport(), folder.path_join("map_%d_%d.jpg" % [i+1, j]))
@@ -398,6 +442,78 @@ func _check_room() -> bool:
 	_inspect("")
 	return ok
 
+func _check_region() -> bool:
+	var before := entries.duplicate(true)
+	var state := battle.state.duplicate(true)
+	var view := stage.camera.transform
+	var ids := {}
+	var anchors := {}
+	var expected: String = ["holms", "ashdown", "tave"][page-6]
+	if _site() != expected or land.site != expected or stage.time != REGIONS.LIGHT[expected]:
+		push_error("Unexpected campaign scenery or light for " + TITLES[page])
+		return false
+	var ok: bool = entries.size() == REGIONS.GROUPS[expected].size()
+	var actors := battle.scenery.edges.duplicate()
+	var ground := stage.ground
+	battle.show_state(_opening())
+	ok = ok and battle.scenery.edges == actors and stage.ground == ground and battle.scenery.rows == before
+	var count := 0
+	for row in entries:
+		if row.reason or not row.parts:
+			push_error(row.title + " " + row.reason)
+			return false
+		ok = ok and not ids.has(row.hint.feature_id)
+		ids[row.hint.feature_id] = true
+		for part: Dictionary in row.parts:
+			count += 1
+			var actor: Actor = battle.scenery.edges[part.id]
+			ok = ok and actor.kind == part.key and actor.position.is_equal_approx(part.origin) and is_equal_approx(actor.heading,part.yaw)
+			var p: Vector3 = actor.position
+			var bank := REGIONS._bank(_site(),p.x,p.z)
+			if part.key == "moon_lilies": ok = ok and bank < 0
+			if part.key == "timber_stack": ok = ok and bank > .68
+			if part.key == "corduroy_ford":
+				ok = ok and bank < 0 and REGIONS._bank(_site(),p.x-2.45,p.z) > 0 and REGIONS._bank(_site(),p.x+2.45,p.z) > 0
+			if part.key == "claw_tracks": continue
+			for y in land.h:
+				for x in land.w:
+					var local := (land.place(x,y)-p).rotated(Vector3.UP,-part.yaw)
+					var b: Array = part.ground
+					var d := Vector2(local.x-clampf(local.x,b[0],b[2]),local.z-clampf(local.z,b[1],b[3]))
+					if d.length() < battle.scenery.CLEAR:
+						push_error("%s too close to %s" % [part.key,Vector2i(x,y)])
+						ok = false
+		anchors[row.tile] = battle.tile_under(stage.camera.unproject_position(row.centre))
+	ok = ok and count == battle.scenery.edges.size()
+	# Stay in the same campaign and location. A different combat banner must
+	# invalidate both the scenery and the ground, even on an identical grid.
+	var other := state.duplicate(true)
+	other.campaign.regional_arcs.active_combat.encounter_id = "encounter.unrelated"
+	battle.show_state(other)
+	ok = ok and land.site.is_empty() and battle.scenery.edges.is_empty() and stage.ground != ground
+	battle.show_state(_opening())
+	ok = ok and battle.scenery.rows == before and land.site == expected
+	_before()
+	ok = ok and battle.scenery.edges.is_empty() and stage.camera.transform == view
+	for row in entries:
+		ok = ok and anchors[row.tile] == battle.tile_under(stage.camera.unproject_position(row.centre))
+	_before()
+	ok = ok and battle.state == state and entries == before and stage.camera.transform == view
+	_guides()
+	_figures()
+	for row in entries:
+		_inspect(row.hint.feature_id)
+		var start := stage.yaw_to
+		for j in 4:
+			_turn(1)
+			stage.look(0)
+			ok = ok and is_equal_approx(stage.yaw_to, start+(j+1)*PI/2)
+	_figures()
+	_guides()
+	_inspect("")
+	print(TITLES[page], "  ", ids.size(), " groups, ",count," models, ", "passed" if ok else "FAILED")
+	return ok
+
 func _check() -> void:
 	var ok := true
 	var expected := [
@@ -407,6 +523,10 @@ func _check() -> void:
 	]
 	for i in openings.size():
 		_show(i)
+		if i >= 6:
+			ok = _check_region() and ok
+			await get_tree().process_frame
+			continue
 		if i >= 3:
 			ok = _check_room() and ok
 			await get_tree().process_frame

@@ -10,12 +10,15 @@ const CUT := .42      ## what is left of a wall that is open towards the camera
 const SHAFT := 3.0
 const MARGIN := 18      ## tiles around the map
 const TREES := ["oak_tree", "pine_tree", "birch_tree", "dead_scrub"]
+const REGIONS := preload("res://scripts/region_scenery.gd")
 
 var stage: Stage
 var w := 0
 var h := 0
 var time := "dusk"      ## one of Stage.TIMES
 var wish_time := ""      ## chosen on the command line instead
+var regional_art := true      ## the placement viewer can compare the original ground
+var site := ""
 var level := 0.0      ## how deep the water is
 var water := {}      ## tiles, as Vector2i
 var pit := {}
@@ -129,7 +132,8 @@ func show_state(s: Dictionary) -> void:
 	var things := []
 	for u: Dictionary in s.units: if u.controller == "scenery" and (u.kind in TREES or u.kind in ["cracked_menhir", "mossy_cobble"]): things.append([u.kind, u.position.x, u.position.y])
 	var a: Dictionary = s.world if s.get("world") is Dictionary else {}
-	var key := str([s.width, s.height, s.get("water_tiles"), s.get("void_tiles"), s.get("elevation_tiles"), s.get("difficult_tiles"), s.get("support_heights_feet"), things, a.get("location_art"), a.get("water_depth"), s.get("arena_biome")])
+	site = REGIONS.site_for(s) if regional_art and not Kinds.scenery_drawn else ""
+	var key := str([site, s.width, s.height, s.get("water_tiles"), s.get("void_tiles"), s.get("elevation_tiles"), s.get("difficult_tiles"), s.get("support_heights_feet"), things, a.get("location_art"), a.get("water_depth"), s.get("arena_biome")])
 	if key != _key:
 		_key = key
 		_build(s, things, a.get("water_depth", ""))
@@ -150,8 +154,9 @@ func _build(s: Dictionary, things: Array, deep: String) -> void:
 	_reedy = {}
 	for t: Array in things: for y in 3: for x in 3: (_reedy if t[0] in TREES else _stony)[Vector2i(int(t[1]) + x - 1, int(t[2]) + y - 1)] = true
 	for t: Vector2i in pit: for y in 3: for x in 3: _stony[t + Vector2i(x - 1, y - 1)] = true
-	time = wish_time if wish_time else time_for(s)
+	time = wish_time if wish_time else REGIONS.LIGHT[site] if site else time_for(s)
 	stage.light(time)
+	if site == "tave": REGIONS.moonlight(stage)
 	if _built: _built.queue_free()
 	_built = Node3D.new()
 	add_child(_built)
@@ -195,6 +200,9 @@ func _lay(picture: Texture2D) -> void:
 	look.set_shader_parameter("painted", picture)
 	look.set_shader_parameter("has_painted", picture != null)
 	if time in ["room", "sea"]: return
+	if site:
+		REGIONS.ground(self, site)
+		return
 	var bare := func(x: float, z: float) -> Array:      # path, stone, moss, wet, as Stage.clearing gives them
 		var t := tile_at(x, z)
 		var k := surface(t)
