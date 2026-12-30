@@ -1,5 +1,7 @@
 # Tactical game and engine roadmap
 
+- [x] **Smoking Bay scenery** — The Imperial Fleet, Azure Trial and Crystal Trench use [nine reusable models](prompts/2026-12-30-smoking-bay-scenery.md) and live tactical obstacles. [Maps 10–12](game-godot/placements.cmd) compare routes and cover with the previous open floor.
+
 - [x] **Regional scenery** — Holms Ridge, Ashdown Creek and the Tave Marshes use [nine reusable models](prompts/2026-12-30-regional-scenery.md) in live battles. [Maps 7–9](game-godot/placements.cmd) show the same keep terrace, timber ford and moonlit tidal channels.
 
 - [x] **Hollowbeck scenery** — The dig floor, pen guard and old crypt use [nine reusable models](prompts/2026-12-29-hollowbeck-scenery.md) in live battles. [Maps 4–6](game-godot/placements.cmd) show the same layouts, including the raised ramp, the doorway set into the north wall and the vaulted shelves.

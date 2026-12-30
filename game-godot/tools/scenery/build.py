@@ -29,6 +29,7 @@ import waterline
 import copse
 import workings
 import crossings
+import bay
 
 LIB = SHOP / "library/scenery"
 OUT = SHOP / "battle-map/assets/scenery"
@@ -129,11 +130,17 @@ CROSSINGS = {fn.__name__: (family, fn, None) for family, fn in [
     ("ford", crossings.corduroy_ford), ("marker", crossings.ranger_blaze), ("logs", crossings.timber_stack),
     ("monolith", crossings.skyfall_monolith), ("lily", crossings.moon_lilies), ("tracks", crossings.claw_tracks),
 ]}
-ALL = RECIPES | EDGE_CRATES | HOLLOWBECK | CROSSINGS
+BAY = {fn.__name__: (family, fn, None) for family, fn in [
+    ("wreck", bay.galley_frames), ("wreck", bay.galley_bow), ("crate", bay.sealed_cargo),
+    ("coral", bay.coral_bommie), ("reef", bay.grotto_ledge), ("coral", bay.sea_plumes),
+    ("vertebrae", bay.crystal_spine), ("ribs", bay.glass_ribs), ("vent", bay.vent_field),
+]}
+ALL = RECIPES | EDGE_CRATES | HOLLOWBECK | CROSSINGS | BAY
 LARGE = {"pollard_oak", "split_boulder", "ash_pillar", "ice_floe", "ice_spires", "pressure_ridge",
          "ice_bridge", "copper_oak", "balanced_boulder", "sack_cart", "fractured_pillar",
          "iron_door", "shelf", "ruined_wall", "spoil", "calving_shelf", "hollow_oak",
          "fallen_birch", "umbrella_pine", "briar_arch", "basalt_boulder", "monolith", "ford"}
+FOOTPRINTS = {"galley_frames": [3, 1], "coral_bommie": [2, 2], "crystal_spine": [2, 1], "glass_ribs": [3, 3]}
 BREEZE = {"oak_tree": .048, "birch_tree": .068, "pine_tree": .05, "reeds": .039,
           "round_shrub": .012, "thorny_hedge": .018}
 
@@ -182,7 +189,7 @@ def build(key):
     write(library / (key + ".json"), card)
     n = 2 if key in LARGE or source in LARGE else 1
     write(model_dir / (key + ".json"), dict(
-        kind=key, title=card["name"], height_m=height, width_m=card["width_m"], footprint=[n, n],
+        kind=key, title=card["name"], height_m=height, width_m=card["width_m"], footprint=FOOTPRINTS.get(key, [n, n]),
         source=library.relative_to(GAME.parent).as_posix(), scenery=True, group=source,
         sway=BREEZE.get(source, 0), triangles=triangles, show="3d", vertex_shade=True,
         fit=fit_card(points), animations={}, points={"flame": {"at": flame}} if flame else {}))
@@ -214,6 +221,8 @@ if __name__ == "__main__":
                       help="Build the nine dig, pen and crypt models")
     sets.add_argument("--crossings", action="store_const", const=CROSSINGS, dest="collection",
                       help="Build the nine ridge, ford and tidal marsh models")
+    sets.add_argument("--bay", action="store_const", const=BAY, dest="collection",
+                      help="Build the nine Smoking Bay models")
     sets.add_argument("--placement", action="store_true", help="Measure installed scenery and build missing battle models")
     args = parser.parse_args()
     if args.placement:
@@ -222,6 +231,7 @@ if __name__ == "__main__":
             path = GAME / "models" / key / (key + ".json")
             if not path.exists() or not path.with_suffix(".glb").exists():
                 if family in {"headstone", "crate", "grain_sacks"} or key in {
+                    "cup_coral", "fan_coral", "staghorn_coral", "scroll_coral", "brain_coral",
                     "copper_oak", "wild_rose", "berry_shrub", "laid_hedge", "pollard_oak", "sack_cart",
                     "hollow_oak", "twin_birch", "fallen_birch", "river_birch", "umbrella_pine", "snow_pine",
                     "fern_cobble", "cattails", "river_sedge", "cotton_reeds", "marsh_irises", "golden_reeds",
@@ -233,7 +243,7 @@ if __name__ == "__main__":
                 continue
             vertices, _ = Glb(path.with_suffix(".glb")).solid()
             write(path, json.loads(path.read_text(encoding="utf8")) | {"fit": fit_card(vertices)})
-        args.names = missing + list(EDGE_CRATES) + list(HOLLOWBECK) + list(CROSSINGS)
+        args.names = missing + list(EDGE_CRATES) + list(HOLLOWBECK) + list(CROSSINGS) + list(BAY)
     names = args.names or list(args.collection or ALL)
     for name in names:
         if name not in ALL:

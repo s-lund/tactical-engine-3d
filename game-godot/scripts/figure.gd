@@ -85,7 +85,7 @@ func sync_hero(u: Dictionary, state: Dictionary) -> void:
 
 ## Keep the gameplay figure, its contact, heading and target in the original square.
 func dress_scenery(placement: Dictionary) -> void:
-	if not scenery or unit.kind != "grain_sacks": return
+	if not scenery or unit.kind not in ["grain_sacks", "authored_object"]: return
 	var key: String = placement.get("model", unit.kind)
 	if actor.kind != key: _swap_actor(Kinds.make(key))
 	if placement and actor is Model:

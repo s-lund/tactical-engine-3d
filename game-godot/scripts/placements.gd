@@ -2,7 +2,11 @@ extends "res://scripts/scenery.gd"
 ## Freeze a real battle at its opening state. No network, input to the battle or save data.
 const SOURCE := "res://build/encounters.json"
 const TITLES := ["Drowned Mill", "Desecrated Row", "Mine entrance", "Dig floor", "Pen guard", "Old crypt",
-	"Holms Ridge", "Ashdown Creek", "Tave Marshes"]
+	"Holms Ridge", "Ashdown Creek", "Tave Marshes",
+	"Imperial Fleet", "Azure Trial", "Crystal Trench"]
+const BAY := preload("res://scripts/smoking_bay_scenery.gd")
+var brief := VBoxContainer.new()
+var explain := true
 const ROOMS := preload("res://scripts/hollowbeck_scenery.gd")
 const REGIONS := preload("res://scripts/region_scenery.gd")
 const CYAN := Color("#73e4d8")
@@ -22,6 +26,7 @@ func _ready() -> void:
 	battle.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(battle)
 	_controls()
+	ui.add_child(brief)
 	display.add_child(overlay)
 	overlay.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if not FileAccess.file_exists(SOURCE):
@@ -32,13 +37,15 @@ func _ready() -> void:
 	var args := Cli.read()
 	clustered = not args.has("previous")
 	beside = not args.has("behind")
-	if openings.size() != TITLES.size() or not openings.back().has("campaign"):
-		push_error("Refresh the nine encounters with placements.cmd.")
+	if openings.size() != TITLES.size() or not openings.back().has("open_floor"):
+		push_error("Refresh the twelve encounters with placements.cmd.")
 		get_tree().quit(1)
 		return
 	for opening: Dictionary in openings:
 		if opening.has("campaign"): opening.live = Link.shown(opening.campaign, {})
-	_show(int(args.get("map", 1 if args.has("shots") else 7))-1)
+		if opening.has("bay"):
+			opening.previous_floor = Link.shown(opening.campaign.merged({combat = opening.open_floor},true), {})
+	_show(int(args.get("map", 1 if args.has("shots") else 10))-1)
 	if args.has("guides"): _guides()
 	if args.has("original"): _before()
 	if args.has("alone"): _figures()
@@ -56,12 +63,16 @@ func _show(index: int) -> void:
 	_inspect("")
 
 func _site() -> String:
-	return REGIONS.site_for(_opening())
+	return _bay() if _bay() else REGIONS.site_for(_opening())
+
+func _bay() -> String:
+	return openings[page].get("bay","")
 
 func _previous() -> bool:
 	return not clustered and openings[page].has("previous")
 
 func _layout_key() -> String:
+	if _bay(): return "previous_floor" if original else "live"
 	if _previous(): return "previous"
 	if not beside and openings[page].has("behind"): return "behind"
 	return "live"
@@ -104,14 +115,19 @@ func _before() -> void:
 	original = not original
 	var current_light := stage.time
 	land.regional_art = not original
+	if _bay(): land.forget()
 	if original:
 		battle.show_state(_opening().merged({scenery_placements = []}, true))
 		battle.hud.hide()
 		battle.marks.show_state(battle.state, true)
+		if _bay():
+			get_window().title = "Encounter placement · " + TITLES[page] + " · Previous layout"
+			_draw_guides()
 	else:
 		_load_layout()
 	if _site(): stage.light(current_light)
 	if _site() == "tave": REGIONS.moonlight(stage)
+	if _bay(): BAY.light(stage,_bay())
 	_present()
 	_menu()
 
@@ -133,11 +149,18 @@ func _inspect(key: String) -> void:
 	_frame()
 	_menu()
 
+func _margins() -> float:
+	var screen := get_viewport().get_visible_rect().size
+	var left := width+24. if ui.visible else 0.
+	var right := clampf(screen.x*.204,233.,312.)+24. if _bay() and ui.visible and explain else 0.
+	stage.aside = (right-left)*.5
+	return screen.x-left-right-42.
+
 func _frame() -> void:
 	if not openings or not stage: return
 	var screen := get_viewport().get_visible_rect().size
 	width = clampf(screen.x*.19, 222., 288.)
-	stage.aside = -(width+24)*.5 if ui.visible else 0.
+	var available := _margins()
 	stage.up = deg_to_rad(38.)
 	stage.yaw_to = deg_to_rad(18.)
 	stage.target_to = Vector3.UP*.25
@@ -149,11 +172,16 @@ func _frame() -> void:
 		high += 1.1
 		stage.target_to.y = 1.04
 		if _site():
-			stage.yaw_to = deg_to_rad({holms = 24., ashdown = -13., tave = 14.}[_site()])
+			stage.yaw_to = deg_to_rad({holms = 24., ashdown = -13., tave = 14., fleet = 17., garden = -12., trench = 19.}[_site()])
 			stage.up = deg_to_rad(37.)
 			stage.target_to = Vector3(1.2 if _site() == "ashdown" else 0.,1.76,-.88)
 			across = 35.8
 			high = 24.7
+			if _bay():
+				stage.target_to = Vector3(-1.6 if _bay() == "fleet" else 0.,1.24,0.)
+				stage.up = deg_to_rad(42.)
+				across = 35.9 if _bay() == "fleet" else 33.2
+				high = 23.8
 		elif battle.state.world.encounter_id == "encounter.ghoul":
 			stage.yaw_to = deg_to_rad(36.)
 			high += 1.60
@@ -181,7 +209,10 @@ func _frame() -> void:
 				across = 7.3
 			elif row.get("model") == "timber_stack":
 				stage.yaw_to = deg_to_rad(25.)
-	stage.zoom_to = minf((screen.x+stage.aside*2-42)/across, (screen.y-60)/high)
+			elif row.get("model") == "glass_ribs":
+				stage.yaw_to = deg_to_rad(61.)
+				stage.up = deg_to_rad(32.)
+	stage.zoom_to = minf(available/across, (screen.y-60)/high)
 	stage.look(0)
 
 func _grid() -> void:
@@ -213,7 +244,9 @@ func _menu() -> void:
 		_button(sets, "%d–%d" % [group+1,group+3], _show.bind(group), first == group)
 	for i in range(first, first+3): _button(menu, "%d    %s" % [i+1, TITLES[i]], _show.bind(i), page == i)
 	menu.add_spacer(false).custom_minimum_size.y = 5
-	if _site(): _label("LIVE LAYOUT", 14, GOLD)
+	if _bay():
+		_label("PREVIOUS LAYOUT" if original else "LIVE LAYOUT", 14, GOLD)
+	elif _site(): _label("LIVE LAYOUT", 14, GOLD)
 	if openings[page].has("previous"):
 		var preview := _layout_key() != "live"
 		_label("PREVIEW     ·     C" if preview else "LIVE LAYOUT     ·     C", 14, GOLD)
@@ -228,8 +261,8 @@ func _menu() -> void:
 			_button(guard, "Behind guard", _layout.bind(true, false), not beside)
 	var compare := HBoxContainer.new()
 	menu.add_child(compare)
-	_button(compare, "Original art", _compare.bind(true), original)
-	_button(compare, "Placed art", _compare.bind(false), not original)
+	_button(compare, "Previous" if _bay() else "Original art", _compare.bind(true), original)
+	_button(compare, "Live" if _bay() else "Placed art", _compare.bind(false), not original)
 	_button(menu, "Whole map", _inspect.bind(""), focus.is_empty())
 	for row in entries:
 		var name_: String = row.get("title", Kinds.title(row.model)) if row.has("model") else "Skipped"
@@ -248,9 +281,44 @@ func _menu() -> void:
 	_button(turn, "Reset", _frame)
 	_button(turn, "E   ›", _turn.bind(1))
 	if guides:
-		if battle.state.cover_tiles: _label("Gold    Cover tile", 15, GOLD)
+		if _bay(): _label("White    Sample route", 15, IVORY)
+		if battle.state.cover_tiles or (_bay() and not original): _label("Gold    Cover tile", 15, GOLD)
 		_label("Teal    Base and facing", 15, CYAN)
 	_help(get_viewport().get_visible_rect().size)
+	_brief()
+
+func _brief() -> void:
+	for child in brief.get_children():
+		brief.remove_child(child)
+		child.queue_free()
+	brief.visible = not _bay().is_empty()
+	if not brief.visible: return
+	var screen := get_viewport().get_visible_rect().size
+	var w := clampf(screen.x*.204,233.,312.)
+	brief.position = Vector2(screen.x-w-18,18)
+	brief.size = Vector2(w,0)
+	_button(brief, "Story and tactics    ·    B", _explain, explain)
+	if not explain: return
+	var notes: Array = BAY.NOTES[_bay()]
+	var info: Dictionary = openings[page]
+	var messages := [notes[0],notes[1],"Live placement",notes[2],"Tactical effect",
+		"The central obstacles block movement and offer half cover. Cover changes on %d of %d opening attack lines." % [info.changed,info.pairs],
+		"F   Show footprints and route.\nTab   Compare the same trip."]
+	for i in messages.size():
+		var line := Label.new()
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		line.text = messages[i]
+		line.add_theme_font_override("font",FACE)
+		line.add_theme_font_size_override("font_size",16 if screen.y>=760 else 14)
+		line.add_theme_color_override("font_color",GOLD if i in [0,2,4] else IVORY)
+		line.add_theme_stylebox_override("normal",_box(PANEL,12,7))
+		brief.add_child(line)
+
+func _explain() -> void:
+	explain = not explain
+	_brief()
+	_margins()
+	stage.look(0)
 
 func _compare(before: bool) -> void:
 	if original != before: _before()
@@ -280,9 +348,15 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_C: _layout(not clustered)
 			KEY_TAB: _before()
 			KEY_F: _guides()
+			KEY_B:
+				if _bay(): _explain()
+			KEY_H:
+				super(e)
+				_margins()
 			KEY_L:
 				super(e)
 				if _site() == "tave": REGIONS.moonlight(stage)
+				if _bay(): BAY.light(stage,_bay())
 			_: super(e)
 		return
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed and not dragged:
@@ -310,9 +384,23 @@ func _draw_guides() -> void:
 	ink.no_depth_test = true
 	ink.render_priority = 12
 	mesh.surface_begin(Mesh.PRIMITIVE_LINES, ink)
+	if _bay():
+		var path: Array = openings[page].routes[0 if original else 1]
+		var last := Vector3.ZERO
+		for cell: Array in path:
+			var here := land.on(cell[0],cell[1])+Vector3.UP*.13
+			if last != Vector3.ZERO:
+				for offset: float in [-.019,0.,.019]:
+					var d := Vector3.UP.cross(here-last).normalized()*offset
+					_segment(mesh,last+d,here+d,Color.WHITE)
+			_rect(mesh,here,[-.072,-.072,.072,.072],0,IVORY)
+			last = here
 	for row in entries:
+		if _bay() and original: continue
 		var centre: Vector3 = row.centre + Vector3.UP*.04
 		var half := Kinds.TILE*.5
+		for cell: Dictionary in row.get("cells",[]):
+			_rect(mesh,land.on(cell.x,cell.y)+Vector3.UP*.09,[-half,-half,half,half],0.,GOLD)
 		if row.has("cover_tile"):
 			centre = land.on(row.cover_tile.x,row.cover_tile.y) + Vector3.UP*.04
 		if not row.has("parts") or row.has("cover_tile"):
@@ -324,7 +412,9 @@ func _draw_guides() -> void:
 		for part: Dictionary in row.get("parts",[row]):
 			var lift := .35 if row.hint.anchor == "deck" else .05
 			if part.get("key") == "moon_lilies": lift += Land.DEPTHS.ankle
-			_rect(mesh, part.origin + Vector3.UP*lift, part.ground, part.get("yaw", row.yaw), CYAN)
+			var base: Vector3 = part.origin
+			if _bay(): base.y = 0.
+			_rect(mesh, base + Vector3.UP*lift, part.ground, part.get("yaw", row.yaw), CYAN)
 		var d := Vector3.BACK.rotated(Vector3.UP, row.yaw)
 		var tip: Vector3 = row.target + Vector3.UP*.06 + d*.64
 		_segment(mesh, tip - d*.64, tip, CYAN)
@@ -347,11 +437,13 @@ func _segment(mesh: ImmediateMesh, a: Vector3, b: Vector3, colour: Color) -> voi
 func _shots(folder: String, single: bool) -> void:
 	set_process(false)
 	var args := Cli.read()
-	var first := TITLES.size()-3 if args.has("review") and not single else page
-	for i in range(first, first+1 if single else openings.size()):
+	var first := (9 if args.has("bay") else 6 if args.has("review") else page) if not single else page
+	var limit := first+1 if single else first+3 if args.has("review") or args.has("bay") else openings.size()
+	for i in range(first, limit):
 		if not single: _show(i)
 		if args.has("details") and _site():
-			for index in {"holms":[0,3,4], "ashdown":[0,1,2], "tave":[0,1,3]}[_site()]:
+			for index in {"holms":[0,3,4], "ashdown":[0,1,2], "tave":[0,1,3],
+					"fleet":[0,1,3], "garden":[0,2,3], "trench":[0,1,3]}[_site()]:
 				_inspect(entries[index].hint.feature_id)
 				_present()
 				_visibility(1.)
@@ -514,6 +606,73 @@ func _check_region() -> bool:
 	print(TITLES[page], "  ", ids.size(), " groups, ",count," models, ", "passed" if ok else "FAILED")
 	return ok
 
+func _check_bay() -> bool:
+	var opening: Dictionary = openings[page]
+	var view := stage.camera.transform
+	var occupied := {}
+	var ok := true
+	var before := entries.duplicate(true)
+	var expected: int = opening.obstacles.size()+BAY.BANKS[_bay()].size()
+	if before.size() != expected: return false
+	var actors := battle.scenery.edges.duplicate()
+	var ground := stage.ground
+	var figures := {}
+	for id in opening.obstacles: figures[id] = battle.figures[id].actor
+	battle.show_state(_opening())
+	battle.hud.hide()
+	ok = ok and land.site == _bay() and stage.time == "sea" and stage.ground == ground
+	ok = ok and actors == battle.scenery.edges and before == battle.scenery.rows
+	for id in figures: ok = ok and figures[id] == battle.figures[id].actor
+	for row in entries:
+		if row.reason or not row.parts:
+			push_error(row.title + " " + row.reason)
+			return false
+		var id: String = row.hint.feature_id
+		if row.has("cells"):
+			var f: Figure = battle.figures[id]
+			ok = ok and f.scenery and f.actor.kind == BAY.MODELS[id] and f.unit.cover_degree == "half"
+			ok = ok and is_equal_approx(f.actor.heading,row.yaw)
+			ok = ok and f.position.is_equal_approx(row.target)
+			var b: Array = row.parts[0].ground
+			var half := Vector2(f.span)*Kinds.TILE*.5
+			if maxf(absf(b[0]),absf(b[2])) > half.x or maxf(absf(b[1]),absf(b[3])) > half.y:
+				push_error("Base outside footprint " + id)
+				ok = false
+			for cell: Dictionary in row.cells:
+				var tile := Vector2i(cell.x,cell.y)
+				ok = ok and not occupied.has(tile) and battle.tile_under(stage.camera.unproject_position(land.on(tile.x,tile.y))) == tile
+				occupied[tile] = true
+		else:
+			for part: Dictionary in row.parts:
+				var a: Actor = battle.scenery.edges[part.id]
+				ok = ok and a.kind == part.key and a.position.is_equal_approx(part.origin) and is_equal_approx(a.heading,part.yaw)
+				var b: Array = part.ground
+				for y in land.h:
+					for x in land.w:
+						var local := (land.place(x,y)-a.position).rotated(Vector3.UP,-part.yaw)
+						var delta := Vector2(local.x-clampf(local.x,b[0],b[2]),local.z-clampf(local.z,b[1],b[3]))
+						if delta.length() < battle.scenery.CLEAR:
+							push_error("%s too close to %s" % [part.key, Vector2i(x,y)])
+							ok = false
+	for cell: Array in opening.routes[1]: ok = ok and not occupied.has(Vector2i(cell[0],cell[1]))
+	_guides()
+	_before()
+	ok = ok and battle.state == opening.previous_floor and battle.scenery.edges.is_empty() and stage.camera.transform == view
+	for id in opening.obstacles: ok = ok and not battle.figures.has(id)
+	_before()
+	ok = ok and entries == before and battle.state == opening.live and stage.camera.transform == view
+	_guides()
+	_figures()
+	for row in entries:
+		_inspect(row.hint.feature_id)
+		var heading := stage.yaw_to
+		for i in 4: _turn(1)
+		ok = ok and is_equal_approx(stage.yaw_to,heading+TAU)
+	_figures()
+	_inspect("")
+	print(TITLES[page],"  ",occupied.size()," blocked cells, ",entries.size()," groups, ", "passed" if ok else "FAILED")
+	return ok
+
 func _check() -> void:
 	var ok := true
 	var expected := [
@@ -523,6 +682,10 @@ func _check() -> void:
 	]
 	for i in openings.size():
 		_show(i)
+		if i >= 9:
+			ok = _check_bay() and ok
+			await get_tree().process_frame
+			continue
 		if i >= 6:
 			ok = _check_region() and ok
 			await get_tree().process_frame

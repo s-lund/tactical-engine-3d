@@ -54,11 +54,20 @@ func refresh(battle: Battle, state: Dictionary) -> void:
 		_groups.clear()
 		if _site: _groups = Land.REGIONS.arrange(battle.land, _site)
 	if not Kinds.scenery_drawn:
+		if Land.BAY.BANKS.has(_site):
+			for unit: Dictionary in state.units:
+				if unit.controller != "scenery" or unit.kind != "authored_object": continue
+				if unit.get("concealed", false) or not Land.BAY.MODELS.has(unit.id): continue
+				var piece := Land.BAY.fit(battle,unit)
+				rows.append(piece)
+				if not piece.reason: by_unit[unit.id] = piece
 		rows.append_array(_groups)
 		for group in _groups:
 			for part: Dictionary in group.parts:
 				keep[part.id] = true
-				if not edges.has(part.id): _place(part.id, part.key, part.origin, part.yaw, true)
+				if not edges.has(part.id):
+					_place(part.id, part.key, part.origin, part.yaw, true)
+					if part.key == "vent_field": Land.BAY.bubbles(edges[part.id])
 		for hint: Dictionary in state.get("scenery_placements", []):
 			if not FAMILIES.has(hint.family):
 				var group := HOLLOWBECK.fit(battle.land, hint)

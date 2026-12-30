@@ -8,8 +8,13 @@ const SITES := {
 		"encounter.bmgw.0608_ashdown_creek": "ashdown",
 	},
 	southern_frontier = {"encounter.bmsf.1709_weretiger_monolith": "tave"},
+	smoking_bay = {
+		"encounter.bmsb.1112_wreck": "fleet",
+		"encounter.bmsb.2416_azure_trial": "garden",
+		"encounter.bmsb.2714_skeleton": "trench",
+	},
 }
-const LIGHT := {holms = "dusk", ashdown = "morning", tave = "night"}
+const LIGHT := {holms = "dusk", ashdown = "morning", tave = "night", fleet = "sea", garden = "sea", trench = "sea"}
 const GROUPS := {
 	holms = [
 		["Keep terrace", 15.6, ["breached_drain",-5.1,-11.9,0], ["bent_scrub",.37,-11.63,-17],
@@ -71,12 +76,17 @@ static func site_for(s: Dictionary) -> String:
 	if not region is Dictionary or not region.get("active_combat") is Dictionary: return ""
 	var fight: Dictionary = region.active_combat
 	if fight.get("arc") != region.get("active_arc") or s.width != 14 or s.height != 12: return ""
+	if fight.get("arc") == "smoking_bay" and not s.get("underwater", false): return ""
 	if s.get("water_tiles") or s.get("void_tiles") or s.get("elevation_tiles") or s.get("support_heights_feet"): return ""
 	return SITES.get(fight.get("arc"), {}).get(fight.get("encounter_id"), "")
 
 static func arrange(land: Land, site: String) -> Array[Dictionary]:
+	if Land.BAY.BANKS.has(site): return Land.BAY.arrange(land,site)
+	return clusters(land, site, GROUPS[site])
+
+static func clusters(land: Land, site: String, layout: Array) -> Array[Dictionary]:
 	var groups: Array[Dictionary] = []
-	for cluster: Array in GROUPS[site]:
+	for cluster: Array in layout:
 		var origin := Vector3(cluster[2][1],0,cluster[2][2])
 		var near := land.tile_at(origin.x,origin.z).clamp(Vector2i.ZERO,Vector2i(land.w-1,land.h-1))
 		var id := "%s/%s" % [site, String(cluster[0]).to_snake_case()]
@@ -90,7 +100,8 @@ static func arrange(land: Land, site: String) -> Array[Dictionary]:
 			if not card.has("fit") or not Kinds.shown_in_3d(key) or not ResourceLoader.exists("res://models/%s/%s.glb" % [key,key]):
 				group.reason = "Missing " + key
 				continue
-			var part := {id = "%s/%d" % [id,i], key = key, origin = Vector3(item[1],0,item[2]),
+			# Optional vertical offset lets a rock shelf descend into the seabed.
+			var part := {id = "%s/%d" % [id,i], key = key, origin = Vector3(item[1],item[4] if item.size()>4 else 0.,item[2]),
 				yaw = deg_to_rad(item[3]), ground = card.fit.ground}
 			if i == 2: group.height = card.height_m
 			group.parts.append(part)

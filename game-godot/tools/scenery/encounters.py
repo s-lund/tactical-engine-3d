@@ -146,6 +146,8 @@ def regional_opening(arc, encounter_id, level, *, full_moon=False):
 
 
 if __name__ == "__main__":
+    from bay_openings import bay_opening
+
     states = [opening("drowned_mill", "encounter.bandits"),
               opening("hollowbeck", "encounter.row_skeletons"),
               opening("hollowbeck", "encounter.adit"),
@@ -155,6 +157,7 @@ if __name__ == "__main__":
               regional_opening("greywoods_shire", "encounter.bmgw.0409_strangeholms_oozes", 6),
               regional_opening("greywoods_shire", "encounter.bmgw.0608_ashdown_creek", 6),
               regional_opening("southern_frontier", "encounter.bmsf.1709_weretiger_monolith", 9, full_moon=True)]
+    states.extend(bay_opening(site) for site in ("fleet", "garden", "trench"))
     path = GAME / "build" / "encounters.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(states, separators=(",", ":")), encoding="utf-8")
