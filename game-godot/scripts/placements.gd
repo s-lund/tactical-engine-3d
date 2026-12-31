@@ -3,8 +3,10 @@ extends "res://scripts/scenery.gd"
 const SOURCE := "res://build/encounters.json"
 const TITLES := ["Drowned Mill", "Desecrated Row", "Mine entrance", "Dig floor", "Pen guard", "Old crypt",
 	"Holms Ridge", "Ashdown Creek", "Tave Marshes",
-	"Imperial Fleet", "Azure Trial", "Crystal Trench"]
+	"Imperial Fleet", "Azure Trial", "Crystal Trench",
+	"Rednut River Snake Dens", "Thornbrush Island", "Sunken Blood-Scriptorium"]
 const BAY := preload("res://scripts/smoking_bay_scenery.gd")
+const PROPOSALS := preload("res://scripts/placement_proposals.gd")
 var brief := VBoxContainer.new()
 var explain := true
 const ROOMS := preload("res://scripts/hollowbeck_scenery.gd")
@@ -37,19 +39,21 @@ func _ready() -> void:
 	var args := Cli.read()
 	clustered = not args.has("previous")
 	beside = not args.has("behind")
-	if openings.size() != TITLES.size() or not openings.back().has("open_floor"):
-		push_error("Refresh the twelve encounters with placements.cmd.")
+	if openings.size() != TITLES.size() or not openings.back().has("costs"):
+		push_error("Refresh the encounter openings with placements.cmd.")
 		get_tree().quit(1)
 		return
 	for opening: Dictionary in openings:
 		if opening.has("campaign"): opening.live = Link.shown(opening.campaign, {})
 		if opening.has("bay"):
 			opening.previous_floor = Link.shown(opening.campaign.merged({combat = opening.open_floor},true), {})
+		if opening.has("proposal"):
+			opening.proposed = Link.shown(opening.campaign.merged({combat = opening.proposal},true), {})
 	_show(int(args.get("map", 1 if args.has("shots") else 10))-1)
 	if args.has("guides"): _guides()
-	if args.has("original"): _before()
 	if args.has("alone"): _figures()
 	if args.has("item"): _inspect(entries[int(args.item)-1].hint.feature_id)
+	if args.has("original"): _before()
 	if args.has("check"): _check()
 	elif args.has("shots"): _shots(args.shots, args.has("map"))
 
@@ -63,7 +67,14 @@ func _show(index: int) -> void:
 	_inspect("")
 
 func _site() -> String:
+	if _proposal(): return openings[page].site
 	return _bay() if _bay() else REGIONS.site_for(_opening())
+
+func _proposal() -> bool:
+	return openings[page].has("proposal")
+
+func _has_routes() -> bool:
+	return openings[page].has("routes")
 
 func _bay() -> String:
 	return openings[page].get("bay","")
@@ -72,6 +83,7 @@ func _previous() -> bool:
 	return not clustered and openings[page].has("previous")
 
 func _layout_key() -> String:
+	if _proposal(): return "live" if original else "proposed"
 	if _bay(): return "previous_floor" if original else "live"
 	if _previous(): return "previous"
 	if not beside and openings[page].has("behind"): return "behind"
@@ -88,6 +100,8 @@ func _load_layout() -> void:
 	battle.hud.hide()
 	battle.marks.show_state(battle.state, true)
 	entries = battle.scenery.rows.duplicate()
+	if _layout_key() == "proposed":
+		entries = PROPOSALS.place(battle, openings[page])
 	_draw_guides()
 
 func _focus_anchor() -> Vector3:
@@ -114,6 +128,15 @@ func _layout(use_cluster: bool, at_side := beside) -> void:
 func _before() -> void:
 	original = not original
 	var current_light := stage.time
+	if _proposal():
+		# Discard the viewer-only dressing and rebuild the normal floor on Tab.
+		# Keep the focus reference so switching back never reframes the camera.
+		land.forget()
+		_load_layout()
+		stage.light(current_light)
+		_present()
+		_menu()
+		return
 	land.regional_art = not original
 	if _bay(): land.forget()
 	if original:
@@ -152,7 +175,7 @@ func _inspect(key: String) -> void:
 func _margins() -> float:
 	var screen := get_viewport().get_visible_rect().size
 	var left := width+24. if ui.visible else 0.
-	var right := clampf(screen.x*.204,233.,312.)+24. if _bay() and ui.visible and explain else 0.
+	var right := clampf(screen.x*.204,233.,312.)+24. if _has_routes() and ui.visible and explain else 0.
 	stage.aside = (right-left)*.5
 	return screen.x-left-right-42.
 
@@ -171,7 +194,13 @@ func _frame() -> void:
 		across += 1.65
 		high += 1.1
 		stage.target_to.y = 1.04
-		if _site():
+		if _proposal():
+			stage.yaw_to = deg_to_rad({rednut = 57., thornbrush = -17., scriptorium = 14.}[_site()])
+			stage.up = deg_to_rad(41.)
+			stage.target_to = Vector3(-1.3 if _site() == "rednut" else 0.,1.15,-.52)
+			across = 36.2 if _site() != "scriptorium" else 30.
+			high = 24.7 if _site() != "scriptorium" else 22.
+		elif _site():
 			stage.yaw_to = deg_to_rad({holms = 24., ashdown = -13., tave = 14., fleet = 17., garden = -12., trench = 19.}[_site()])
 			stage.up = deg_to_rad(37.)
 			stage.target_to = Vector3(1.2 if _site() == "ashdown" else 0.,1.76,-.88)
@@ -212,6 +241,10 @@ func _frame() -> void:
 			elif row.get("model") == "glass_ribs":
 				stage.yaw_to = deg_to_rad(61.)
 				stage.up = deg_to_rad(32.)
+			elif row.get("model") == "rednut_tree":
+				across = 10.5
+			elif row.get("model") == "scriptorium_table":
+				stage.up = deg_to_rad(40.)
 	stage.zoom_to = minf(available/across, (screen.y-60)/high)
 	stage.look(0)
 
@@ -242,9 +275,12 @@ func _menu() -> void:
 	var first := page - page%3
 	for group in range(0,TITLES.size(),3):
 		_button(sets, "%d–%d" % [group+1,group+3], _show.bind(group), first == group)
+		sets.get_child(-1).add_theme_font_size_override("font_size", 15)
 	for i in range(first, first+3): _button(menu, "%d    %s" % [i+1, TITLES[i]], _show.bind(i), page == i)
 	menu.add_spacer(false).custom_minimum_size.y = 5
-	if _bay():
+	if _proposal():
+		_label("LIVE OPENING" if original else "PROPOSAL", 14, GOLD)
+	elif _bay():
 		_label("PREVIOUS LAYOUT" if original else "LIVE LAYOUT", 14, GOLD)
 	elif _site(): _label("LIVE LAYOUT", 14, GOLD)
 	if openings[page].has("previous"):
@@ -261,8 +297,8 @@ func _menu() -> void:
 			_button(guard, "Behind guard", _layout.bind(true, false), not beside)
 	var compare := HBoxContainer.new()
 	menu.add_child(compare)
-	_button(compare, "Previous" if _bay() else "Original art", _compare.bind(true), original)
-	_button(compare, "Live" if _bay() else "Placed art", _compare.bind(false), not original)
+	_button(compare, "Live" if _proposal() else "Previous" if _bay() else "Original art", _compare.bind(true), original)
+	_button(compare, "Proposal" if _proposal() else "Live" if _bay() else "Placed art", _compare.bind(false), not original)
 	_button(menu, "Whole map", _inspect.bind(""), focus.is_empty())
 	for row in entries:
 		var name_: String = row.get("title", Kinds.title(row.model)) if row.has("model") else "Skipped"
@@ -281,9 +317,12 @@ func _menu() -> void:
 	_button(turn, "Reset", _frame)
 	_button(turn, "E   ›", _turn.bind(1))
 	if guides:
-		if _bay(): _label("White    Sample route", 15, IVORY)
-		if battle.state.cover_tiles or (_bay() and not original): _label("Gold    Cover tile", 15, GOLD)
-		_label("Teal    Base and facing", 15, CYAN)
+		if _has_routes(): _label("White    Sample route", 15, IVORY)
+		if battle.state.cover_tiles or (_has_routes() and not original): _label("Gold    Cover tile", 15, GOLD)
+		if not (_has_routes() and original): _label("Teal    Base and facing", 15, CYAN)
+	if _proposal():
+		for child in menu.get_children():
+			if child is Button: child.add_theme_font_size_override("font_size", 16)
 	_help(get_viewport().get_visible_rect().size)
 	_brief()
 
@@ -291,7 +330,7 @@ func _brief() -> void:
 	for child in brief.get_children():
 		brief.remove_child(child)
 		child.queue_free()
-	brief.visible = not _bay().is_empty()
+	brief.visible = _has_routes()
 	if not brief.visible: return
 	var screen := get_viewport().get_visible_rect().size
 	var w := clampf(screen.x*.204,233.,312.)
@@ -299,11 +338,16 @@ func _brief() -> void:
 	brief.size = Vector2(w,0)
 	_button(brief, "Story and tactics    ·    B", _explain, explain)
 	if not explain: return
-	var notes: Array = BAY.NOTES[_bay()]
+	var notes: Array = PROPOSALS.NOTES[_site()] if _proposal() else BAY.NOTES[_bay()]
 	var info: Dictionary = openings[page]
 	var messages := [notes[0],notes[1],"Live placement",notes[2],"Tactical effect",
 		"The central obstacles block movement and offer half cover. Cover changes on %d of %d opening attack lines." % [info.changed,info.pairs],
 		"F   Show footprints and route.\nTab   Compare the same trip."]
+	if _proposal():
+		messages[2] = "Inferred placement"
+		messages[4] = "Proposed tactics"
+		messages[5] = "%s Cover changes on %d of %d opening lines from enemies to heroes." % [notes[3], info.changed, info.pairs]
+		messages[6] = "Route cost in squares\nLive %.2f   ·   Proposed %.2f\n\nF   Show route and footprints\nTab   Compare layouts" % info.costs
 	for i in messages.size():
 		var line := Label.new()
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -349,7 +393,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_TAB: _before()
 			KEY_F: _guides()
 			KEY_B:
-				if _bay(): _explain()
+				if _has_routes(): _explain()
 			KEY_H:
 				super(e)
 				_margins()
@@ -384,7 +428,7 @@ func _draw_guides() -> void:
 	ink.no_depth_test = true
 	ink.render_priority = 12
 	mesh.surface_begin(Mesh.PRIMITIVE_LINES, ink)
-	if _bay():
+	if _has_routes():
 		var path: Array = openings[page].routes[0 if original else 1]
 		var last := Vector3.ZERO
 		for cell: Array in path:
@@ -437,12 +481,16 @@ func _segment(mesh: ImmediateMesh, a: Vector3, b: Vector3, colour: Color) -> voi
 func _shots(folder: String, single: bool) -> void:
 	set_process(false)
 	var args := Cli.read()
-	var first := (9 if args.has("bay") else 6 if args.has("review") else page) if not single else page
-	var limit := first+1 if single else first+3 if args.has("review") or args.has("bay") else openings.size()
+	var batch := args.has("review") or args.has("bay") or args.has("proposals")
+	var first := (12 if args.has("proposals") else 9 if args.has("bay") else 6 if args.has("review") else page) if not single else page
+	var limit := first+1 if single else first+3 if batch else openings.size()
 	for i in range(first, limit):
-		if not single: _show(i)
-		if args.has("details") and _site():
+		if not single:
+			_show(i)
+			if args.has("original"): _before()
+		if args.has("details") and _site() and entries:
 			for index in {"holms":[0,3,4], "ashdown":[0,1,2], "tave":[0,1,3],
+					"rednut":[0,1,2], "thornbrush":[0,6,8], "scriptorium":[0,1,2],
 					"fleet":[0,1,3], "garden":[0,2,3], "trench":[0,1,3]}[_site()]:
 				_inspect(entries[index].hint.feature_id)
 				_present()
@@ -673,6 +721,101 @@ func _check_bay() -> bool:
 	print(TITLES[page],"  ",occupied.size()," blocked cells, ",entries.size()," groups, ", "passed" if ok else "FAILED")
 	return ok
 
+func _press(code: Key) -> void:
+	var key := InputEventKey.new()
+	key.keycode = code
+	key.pressed = true
+	_unhandled_input(key)
+
+func _check_proposal() -> bool:
+	var info: Dictionary = openings[page]
+	var before := entries.duplicate(true)
+	var occupied := {}
+	var ok: bool = battle.state == info.proposed and entries.size() == info.models.size()+PROPOSALS.BANKS[info.site].size()
+	var zone := Land.set_of(battle.state.deployment_tiles)
+	var count := 0
+	var crates := 0
+	if info.site == "scriptorium": ok = ok and stage.time == "room" and land.water.is_empty()
+	for row in entries:
+		if row.reason or not row.parts:
+			push_error(row.title + " " + row.reason)
+			return false
+		for part: Dictionary in row.parts:
+			var b: Array = Kinds.models[part.key].fit.extent
+			# Test the whole silhouette except the high crown, which may overhang.
+			if part.key in ["rednut_tree","copper_oak"]: b = part.ground
+			var size := Vector2(maxf(absf(b[0]),absf(b[2])),maxf(absf(b[1]),absf(b[3])))
+			var x_axis := Vector2.RIGHT.rotated(part.yaw).abs()
+			var reach := Vector2(size.dot(x_axis),size.dot(Vector2(x_axis.y,x_axis.x)))
+			if row.has("cells"):
+				var f: Figure = battle.figures[part.id]
+				var half := Vector2(f.span)*Kinds.TILE*.5
+				ok = ok and f.scenery and f.actor.kind == part.key and f.unit.cover_degree == "half"
+				ok = ok and f.position.is_equal_approx(row.target) and is_equal_approx(f.actor.heading,row.yaw)
+				if reach.x > half.x or reach.y > half.y:
+					push_error("Outside solid footprint " + part.id)
+					ok = false
+				for cell: Dictionary in row.cells:
+					var tile := Vector2i(cell.x,cell.y)
+					ok = ok and not occupied.has(tile) and not zone.has(tile)
+					ok = ok and battle.tile_under(stage.camera.unproject_position(land.on(tile.x,tile.y))) == tile
+					occupied[tile] = true
+			else:
+				var actor: Actor = battle.scenery.edges[part.id]
+				count += 1
+				if part.key == "abrams_freight": crates += 1
+				ok = ok and actor.kind == part.key and actor.position.is_equal_approx(part.origin) and is_equal_approx(actor.heading,part.yaw)
+				if absf(part.origin.x)-reach.x < land.w*Kinds.TILE*.5 and absf(part.origin.z)-reach.y < land.h*Kinds.TILE*.5:
+					push_error("Bank reaches the grid " + part.id)
+					ok = false
+	ok = ok and crates == (1 if info.site == "thornbrush" else 0) and count == battle.scenery.edges.size()
+	for cell: Array in info.routes[1]: ok = ok and not occupied.has(Vector2i(cell[0],cell[1]))
+	if not ok: push_error("Proposal footprint or tile picking failed in " + info.site)
+	var initial_guides := guides
+	var initial_figures := show_figures
+	var initial_notes := explain
+	_press(KEY_F)
+	_figures()
+	for row in entries:
+		_inspect(row.hint.feature_id)
+		var heading := stage.yaw_to
+		for i in 4:
+			_press(KEY_E)
+			stage.look(0)
+		ok = ok and is_equal_approx(stage.yaw_to,heading+TAU)
+	_press(KEY_B)
+	var heading := stage.yaw_to
+	var distance := stage.zoom_to
+	var drag := InputEventMouseMotion.new()
+	drag.button_mask = MOUSE_BUTTON_MASK_LEFT
+	drag.position = Vector2(640,360)
+	drag.relative = Vector2(34,12)
+	_unhandled_input(drag)
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	wheel.pressed = true
+	_unhandled_input(wheel)
+	stage.look(0)
+	ok = ok and stage.yaw_to != heading and stage.zoom_to > distance
+	dragged = false
+	var view := stage.camera.transform
+	var zoom := stage.camera.size
+	_press(KEY_TAB)
+	ok = ok and battle.state == info.live and battle.scenery.edges.is_empty() and entries.is_empty()
+	ok = ok and stage.camera.transform == view and stage.camera.size == zoom
+	ok = ok and guides != initial_guides and explain != initial_notes
+	for id in info.models: ok = ok and not battle.figures.has(id)
+	_press(KEY_TAB)
+	ok = ok and entries == before and battle.state == info.proposed and stage.camera.transform == view
+	ok = ok and stage.camera.size == zoom and show_figures != initial_figures
+	_press(KEY_B)
+	_press(KEY_F)
+	_figures()
+	_press(KEY_ESCAPE)
+	ok = ok and focus.is_empty()
+	print(TITLES[page],"  ",occupied.size()," blocked cells, ",count," perimeter models, ", "passed" if ok else "FAILED")
+	return ok
+
 func _check() -> void:
 	var ok := true
 	var expected := [
@@ -682,6 +825,10 @@ func _check() -> void:
 	]
 	for i in openings.size():
 		_show(i)
+		if _proposal():
+			ok = _check_proposal() and ok
+			await get_tree().process_frame
+			continue
 		if i >= 9:
 			ok = _check_bay() and ok
 			await get_tree().process_frame
