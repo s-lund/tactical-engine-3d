@@ -3,6 +3,8 @@ import math
 import re
 from pathlib import Path
 
+from qa_canvas import SETTLE_MS
+
 
 def exercise(page, session, report):
     from playwright.sync_api import expect
@@ -17,7 +19,7 @@ def exercise(page, session, report):
     def hero():
         return next(u for u in read_browser_state(page,session)['units'] if u['id']=='f3-1')
     def shot(name):
-        page.screenshot(path=str(Path(report['screenshot_target']).with_name(name)))
+        page.screenshot(path=str(Path(report['screenshot_target']).with_name(name)), timeout=SETTLE_MS)
     panel('Spells')
     click('Alter Self')
     expect(page.get_by_role('button',name='Claws: natural weapons, 1d6 Slashing',exact=True)).to_be_visible()

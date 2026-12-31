@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "engine-backend")]
 
 import qa  # noqa: E402
+from qa_canvas import SETTLE_MS  # noqa: E402
 
 OUT = ROOT / "tmp/visual-checks/keyboard"
 AUTOMATIC = {"settle_move", "settle_combat"}  # playback acknowledgements, not player input
@@ -201,7 +202,7 @@ class Player:
     def shot(self, name):
         OUT.mkdir(parents=True, exist_ok=True)
         path = OUT / f"{self.label}-{name}.png"
-        self.page.screenshot(path=str(path))
+        self.page.screenshot(path=str(path), timeout=SETTLE_MS)
         self.shots.append(str(path))
 
 

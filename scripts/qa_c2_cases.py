@@ -3,6 +3,8 @@ import math
 import re
 from pathlib import Path
 
+from qa_canvas import SETTLE_MS
+
 
 def selected_spell(page, session, report):
     from playwright.sync_api import expect
@@ -29,7 +31,7 @@ def selected_spell(page, session, report):
         page.get_by_role('button',name='C2 spell check portrait',exact=True).click()
     if key in {'orb','breath'}:
         expect(page.get_by_role('button',name='Cold',exact=True)).to_be_visible()
-        page.screenshot(path=str(Path(report['screenshot_target']).with_name(f'c2-{key}-choice.png')))
+        page.screenshot(path=str(Path(report['screenshot_target']).with_name(f'c2-{key}-choice.png')), timeout=SETTLE_MS)
         page.get_by_role('button',name='Cold',exact=True).click()
     if key=='orb':
         expect(page.get_by_role('button',name='Beast target',exact=True)).to_be_visible(timeout=15000)
@@ -59,7 +61,7 @@ def selected_spell(page, session, report):
         assert 'protection_from_evil_and_good' in caster['conditions']
     else:
         assert next(u for u in after['units'] if u['id']=='enemy')['hp']<100
-    page.screenshot(path=report['screenshot_target'])
+    page.screenshot(path=report['screenshot_target'], timeout=SETTLE_MS)
     record_evidence(report,'hud_interaction','pass','Normal targeting and backend spell decisions; verified spending and resulting effect.',driver='playwright_python')
 
 
@@ -102,7 +104,7 @@ def exercise(page, session, report):
     for step in range(4):
         expect(canvas).to_have_attribute('data-scene-ready','true')
         path = Path(report['screenshot_target']).with_name(f"c2-{session['frontend_port']}-{'web' if web else 'outline'}-yaw{canvas.get_attribute('data-yaw')}.png")
-        page.screenshot(path=str(path))
+        page.screenshot(path=str(path), timeout=SETTLE_MS)
         report['milestones'].append({'screenshot':str(path), 'effect':'Web' if web else 'blue faerie outline'})
         page.get_by_role('button',name='Rotate CW (E)',exact=True).click()
         expected_yaw = (1-step-1) % 4
@@ -128,7 +130,7 @@ def access(page, session, report):
             while not dialog.get_by_role('button', name='Confirm choices', exact=True).is_enabled():
                 dialog.locator('input[type=checkbox]:enabled:not(:checked)').first.check()
         path = Path(report['screenshot_target']).with_name(f'c2-access-{name.lower()}.png')
-        page.screenshot(path=str(path))
+        page.screenshot(path=str(path), timeout=SETTLE_MS)
         report['milestones'].append({'screenshot':str(path),'choice':name})
         with page.expect_response(lambda r: r.url.endswith('/game/action') and r.request.method=='POST'):
             dialog.get_by_role('button', name='Confirm choices', exact=True).click()
@@ -173,7 +175,7 @@ def shield(page, session, report):
     expect(canvas).to_have_attribute('data-scene-ready','true',timeout=15000)
     expect(canvas).to_have_attribute('data-assets-pending','0',timeout=15000)
     path=Path(report['screenshot_target']).with_name('c2-shield-decision.png')
-    page.screenshot(path=str(path))
+    page.screenshot(path=str(path), timeout=SETTLE_MS)
     report['milestones'].append({'screenshot':str(path),'decision':pending['id']})
     use.click()
     expect(page.get_by_role('button',name='End Turn',exact=True)).to_be_enabled(timeout=15000)

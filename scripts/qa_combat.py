@@ -138,7 +138,7 @@ def smoke(session, report, case, *, browser=None):
                 expect(canvas).to_have_attribute("data-assets-pending", "0")
                 assert int(canvas.get_attribute("data-sprites-mounted")) >= expected_sprites
                 path = str(Path(report["screenshot_target"]).with_name(f"qa-{session['frontend_port']}-{case}-yaw{yaw}.png"))
-                page.screenshot(path=path, timeout=30000)
+                page.screenshot(path=path, timeout=SETTLE_MS)
                 report["milestones"].append({"yaw": yaw, "screenshot": path, "readiness": canvas.evaluate("el => ({...el.dataset})")})
             hero_name = next(u['name'] for u in initial['units'] if u['id'] == 'fighter-1')
             if initial["selected_unit_id"] != "fighter-1":
@@ -287,7 +287,7 @@ def smoke(session, report, case, *, browser=None):
             assert not report["console_errors"], report["console_errors"]
         finally:
             try:
-                page.screenshot(path=report["screenshot_target"], timeout=30000)
+                page.screenshot(path=report["screenshot_target"], timeout=SETTLE_MS)
                 report["screenshot"] = report["screenshot_target"]
             except Exception as exc:
                 report["artifact_errors"].append(f"Screenshot: {exc}")

@@ -5,8 +5,9 @@ from urllib.parse import parse_qs, urlparse
 
 
 # Hosted runners draw the 3D scene in software, seconds per frame, so an animation
-# that takes a moment on a PC can outlast 15 seconds there. A passing check never
-# waits this long; only a real failure does.
+# that takes a moment on a PC can outlast 15 seconds there. On a busy PC a screenshot
+# can outlast Playwright's 30 seconds, so screenshots use this limit too. A passing
+# check never waits this long; only a real failure does.
 SETTLE_MS = 60_000
 
 

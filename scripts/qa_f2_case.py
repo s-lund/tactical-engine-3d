@@ -2,6 +2,8 @@
 import math
 from pathlib import Path
 
+from qa_canvas import SETTLE_MS
+
 
 def exercise(page, session, report):
     from playwright.sync_api import expect
@@ -16,7 +18,7 @@ def exercise(page, session, report):
     assert before['world']['wand']['charges'] == 4
     assert before['world']['wand']['bearer_id'] == 'f2-hero-3'
     page.get_by_role('region', name='Wand bearer').scroll_into_view_if_needed()
-    page.screenshot(path=str(Path(report['screenshot_target']).with_name('f2-bearer.png')))
+    page.screenshot(path=str(Path(report['screenshot_target']).with_name('f2-bearer.png')), timeout=SETTLE_MS)
     click(next(a['label'] for a in before['world']['actions'] if a['id'] == 'travel:loc.grain_store'))
     with page.expect_response(lambda r: r.url.endswith('/game/action') and r.request.method == 'POST'):
         click('Confirm formation')
@@ -43,7 +45,7 @@ def exercise(page, session, report):
     button = page.get_by_role('button', name=ability, exact=True)
     expect(button).to_contain_text('Bonus Action · Spend 2')
     button.scroll_into_view_if_needed()
-    page.screenshot(path=str(Path(report['screenshot_target']).with_name('f2-wand-actions.png')))
+    page.screenshot(path=str(Path(report['screenshot_target']).with_name('f2-wand-actions.png')), timeout=SETTLE_MS)
     click(ability)
     click('Cancel')
     assert read_browser_state(page, session)['world']['wand']['charges'] == 4

@@ -2,6 +2,8 @@
 import re
 from pathlib import Path
 
+from qa_canvas import SETTLE_MS
+
 
 def exercise(page, session, report, case):
     from playwright.sync_api import expect
@@ -37,7 +39,7 @@ def exercise(page, session, report, case):
         page.get_by_role('button', name='Fire Bolt', exact=True).click()
         target_center()
         expect(page.get_by_role('spinbutton')).to_be_visible()
-        page.screenshot(path=str(Path(report['screenshot_target']).with_name('c1-empowered-dice.png')))
+        page.screenshot(path=str(Path(report['screenshot_target']).with_name('c1-empowered-dice.png')), timeout=SETTLE_MS)
         page.get_by_role('spinbutton').fill('1')
         page.get_by_role('button', name='Reroll selected dice', exact=True).click()
         expect(page.get_by_role('spinbutton')).not_to_be_visible()
@@ -52,7 +54,7 @@ def exercise(page, session, report, case):
         target_center()
         page.get_by_role('button', name='Use Slow', exact=True).click()
         expect(page.get_by_role('button', name='Second skeleton', exact=True)).to_be_visible()
-        page.screenshot(path=str(Path(report['screenshot_target']).with_name('c1-horde-choice.png')))
+        page.screenshot(path=str(Path(report['screenshot_target']).with_name('c1-horde-choice.png')), timeout=SETTLE_MS)
         page.get_by_role('button', name='Second skeleton', exact=True).click()
         expect(page.get_by_role('button', name='Second skeleton', exact=True)).not_to_be_visible()
         page.get_by_role('button', name='Use Slow', exact=True).click()
@@ -86,7 +88,7 @@ def exercise(page, session, report, case):
         expect(canvas).to_have_attribute('data-scene-ready', 'true')
         expect(canvas).to_have_attribute('data-asset-errors', '[]')
         path = str(Path(report['screenshot_target']).with_name(f'{case}-yaw{yaw}.png'))
-        page.screenshot(path=path)
+        page.screenshot(path=path, timeout=SETTLE_MS)
         report['milestones'].append({'yaw': yaw, 'screenshot': path})
     report['actual'] = after
     record_evidence(report, 'hud_interaction', 'pass',

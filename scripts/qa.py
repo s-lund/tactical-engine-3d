@@ -22,6 +22,7 @@ MODULES = FRONTEND / "node_modules"
 OUTPUT = ROOT / "tmp/visual-checks"
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
+from qa_canvas import SETTLE_MS
 from qa_report import new_report, finish_report, record_evidence
 
 
@@ -348,7 +349,7 @@ def smoke(session, report, *, browser=None):
             except Exception as exc:
                 report["artifact_errors"].append(f"Backend read: {exc}")
             try:
-                page.screenshot(path=report["screenshot_target"], timeout=30000)
+                page.screenshot(path=report["screenshot_target"], timeout=SETTLE_MS)
                 report["screenshot"] = report["screenshot_target"]
             except Exception as exc:
                 report["artifact_errors"].append(f"Screenshot: {exc}")

@@ -3,6 +3,8 @@ import re
 import time
 from pathlib import Path
 
+from qa_canvas import SETTLE_MS
+
 
 def exercise(page, session, report):
     from playwright.sync_api import expect
@@ -14,7 +16,7 @@ def exercise(page, session, report):
     # before reading world state or capturing f4-dark.png (hosted CI run 47484999479).
     expect(page.get_by_text('Light and supplies', exact=True)).to_be_visible()
     assert read()['world']['dark_without_light']
-    page.screenshot(path=str(Path(report['screenshot_target']).with_name('f4-dark.png')))
+    page.screenshot(path=str(Path(report['screenshot_target']).with_name('f4-dark.png')), timeout=SETTLE_MS)
     page.get_by_text('Light and supplies', exact=True).click()
     click("Unpack light supplies: Dungeoneer's Pack (Ada)")
     expect(page.get_by_role('button', name='Light Torch (Ada) — Bonus Action')).to_be_disabled()
@@ -27,12 +29,12 @@ def exercise(page, session, report):
     before = read()
     assert not before['world']['dark_without_light']
     assert 'Light bearers: Ada' in before['world']['description']
-    page.screenshot(path=str(Path(report['screenshot_target']).with_name('f4-supplies.png')))
+    page.screenshot(path=str(Path(report['screenshot_target']).with_name('f4-supplies.png')), timeout=SETTLE_MS)
     click(next(a['label'] for a in before['world']['actions'] if a['id'] == 'travel:loc.m4'))
     expect(page.locator('canvas')).to_have_attribute('data-scene-ready', 'true')
     assert read()['bright_light_tiles']
     for yaw in range(2):
-        page.screenshot(path=str(Path(report['screenshot_target']).with_name(f'f4-map-yaw{yaw}.png')))
+        page.screenshot(path=str(Path(report['screenshot_target']).with_name(f'f4-map-yaw{yaw}.png')), timeout=SETTLE_MS)
         if yaw == 0:
             page.keyboard.press('e')
     click('Confirm formation')
@@ -66,14 +68,14 @@ def exercise(page, session, report):
     ada = next(u for u in state['units'] if u['id'] == 'f4-0')
     assert not ada['action_available'] and ada['bonus_available']
     assert not any(u['controller'] == 'ai' for u in state['units'])
-    page.screenshot(path=str(Path(report['screenshot_target']).with_name('f4-extinguished.png')))
+    page.screenshot(path=str(Path(report['screenshot_target']).with_name('f4-extinguished.png')), timeout=SETTLE_MS)
     click('Light Torch (Ada) — Bonus Action')
     state = settle(lambda s: not s['world']['dark_without_light'])
     assert state['bright_light_tiles'] and not state['world']['dark_without_light']
     ada = next(u for u in state['units'] if u['id'] == 'f4-0')
     assert not ada['action_available'] and not ada['bonus_available']
     assert any(u['controller'] == 'ai' for u in state['units'])
-    page.screenshot(path=report['screenshot_target'])
+    page.screenshot(path=report['screenshot_target'], timeout=SETTLE_MS)
     report['actual'] = {'location': state['world']['location_name'], 'lit': True, 'action': False, 'bonus': False}
     report['steps'].extend(['Unpack actual starting pack', 'Equip flail and off-hand torch',
         'Light torch in darkness', 'Enter authored Winch Head and rotate camera',
