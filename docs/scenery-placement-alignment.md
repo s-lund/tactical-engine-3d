@@ -1,6 +1,6 @@
 # Placing scenery on tactical maps
 
-**Twelve live layouts.** [Open the viewer](../game-godot/placements.cmd) at the Imperial Fleet. Maps 7–12 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. Maps 10–12 also compare routes and cover with the previous open floor. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
+**Twelve live layouts and three proposals.** [Open the viewer](../game-godot/placements.cmd) at the Imperial Fleet or run `game-godot\placements.cmd -- --map 13` for the [next three proposals](#maps-1315-for-review). Maps 7–12 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. Maps 10–12 also compare routes and cover with the previous open floor. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
 
 Select a map in the sidebar or use **← / →**, then click a prop or its group. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares layouts at the same camera angle. **F** shows cover cells in gold and model bases and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
 
@@ -54,6 +54,45 @@ The [campaign](../engine-backend/campaign_arcs_smoking_bay.py) supplies the eigh
 | 10 · [Imperial Fleet](../content/text/blackmarsh_smoking_bay_slice1.yaml#L143) | Broken planking leads from the bow to the exposed hull. Two groups of sealed cargo mark where the hold split. The coins, ingots and sealed crates illustrate the existing treasure, with no extra loot action. | Five blocked cells. The detour around the hull changes the sample trip from four steps to eight. Cover changes on 6 of 12 enemy-to-hero lines. |
 | 11 · [Azure Trial](../content/text/blackmarsh_smoking_bay_slice2.yaml#L112) | The merfolk tend gardens on the terraces. Two staggered coral heads reach into the trial ground and leave a three-cell central aisle. | Eight blocked cells. The sample route skirts the west reef. Cover changes on 1 of 12 lines. |
 | 12 · [Crystal Trench](../content/text/blackmarsh_smoking_bay_slice2.yaml#L123) | The scattered crystal bones belong to a skeleton drawing itself together. The rib cage and vertebrae follow one line across the mud. The vents are an interpretation of the bubbles and imply no hazard. | Thirteen blocked cells. A one-cell gap lets a smaller swimmer cut through. Cover changes on 1 of 8 lines. |
+
+## Maps 13–15 for review
+
+These maps open on **Proposal**. Press **Tab** for the unmodified **Live** opening and again to return at the same angle and zoom. **B** toggles the story and tactics notes. **F** traces a route in white. The [opening generator](../game-godot/tools/scenery/proposal_openings.py) takes the live snapshot first, then adds half-cover objects only to that temporary battle. The [viewer](../game-godot/scripts/placement_proposals.gd) dresses those objects and the perimeter. The campaign has no new obstacles, actions or rewards.
+
+| Narration and encounter setup | What the story establishes | Inferred placement and effect |
+| --- | --- | --- |
+| 13 · [Rednut River Snake Dens](../content/text/blackmarsh_greywoods_shire_slice2.yaml#L105) · [Greywoods Shire, slice 2](../engine-backend/campaign_arcs_greywoods_shire.py#L213) | Crimson groves overhang the amber bend. Constrictors and swarms nest in the clay bank. | Two mouths compress a long stretch of bank into the view. Neither is an exit. The [smoke and raft option](../engine-backend/campaign_arcs_greywoods_shire.py#L865) is a separate choice. A rooted tree and a flood-stranded trunk occupy seven squares. Both 3 × 3 constrictors can round either end of the trunk. |
+| 14 · [Thornbrush Island](../content/text/blackmarsh_castle_intrigue_slice1.yaml#L203) · [Castle Intrigue, slice 1](../engine-backend/campaign_arcs_castle_intrigue.py#L189) | Blackthorn shelters boar trails above dark shale. One washed-up crate bears Abrams’s brand. | Six two-square thickets divide the trails. Both 2 × 2 boars fit through either fork. The thorns cause no damage. An A over a wave stands for the unspecified brand. The crate rests above the wash line and represents [existing freight recovery](../engine-backend/campaign_arcs_castle_intrigue.py#L852). |
+| 15 · [Sunken Blood-Scriptorium](../content/text/blackmarsh_castle_intrigue_slice2.yaml#L86) · [Castle Intrigue, slice 2](../engine-backend/campaign_arcs_castle_intrigue.py#L230) | The dry room holds faintly luminous Viz retorts and closed brass mirror shafts. | Recessed shelves and shutter housings share bonded walls. The inferred three-square writing table leaves both ends open. Its papers and glass are dressing. This is the [surveyed combat branch](../engine-backend/campaign_arcs_castle_intrigue.py#L928), with no solar prism, sunlight or additional light tiles. Opening the shutters resolves the encounter outside combat. |
+
+### Tactical comparison
+
+Costs are backend movement costs in squares, including diagonal travel, with enough budget for multiple turns. The endpoints are zero-based. Cover counts show how many opening lines change in each direction. Every sight line stays clear.
+
+| Map | Example from deployment | Live → proposed cost | Enemy → hero | Hero → enemy |
+| --- | --- | --- | --- | --- |
+| 13 | (7, 9) to (7, 5) | 4 → 6.83 | 3/20 | 5/20 |
+| 14 | (7, 9) to (7, 5) | 4 → 5.41 | 5/16 | 7/16 |
+| 15 | (6, 9) to (6, 3) | 6 → 7.66 | 7/16 | 7/16 |
+
+The generator checks the nine deployment cells, each actor's route across the arena, access to both flanks, and which opposing figures each actor can stand beside. The stationary front rank already screens the rear rogue from the huge constrictors. The proposal preserves those opening approaches. These checks cover deployment snapshots only.
+
+### Rebuild and review
+
+Use the [Smoking Bay setup](../prompts/2026-12-30-smoking-bay-scenery.md) with the earlier scenery installed. Build the eight additions with the workshop Python environment. The full `--placement` build also includes them.
+
+```powershell
+python game-godot/tools/scenery/build.py --proposals
+godot --headless --path game-godot --import
+uv run --project engine-backend --locked python game-godot/tools/scenery/encounters.py
+godot --headless --path game-godot res://scenes/placements.tscn -- --check
+godot --path game-godot --windowed --resolution 1440x810 res://scenes/placements.tscn -- --proposals --views 4 --shots pictures/review13-orbit
+game-godot\placements.cmd -- --map 13
+```
+
+The [outdoor builders](../game-godot/tools/scenery/river_island.py) add `rednut_tree`, `clay_den`, `flood_log`, `blackthorn` and `abrams_freight`. Existing oak, briar, reed, scrub and stone models fill out both shores. The [room builders](../game-godot/tools/scenery/scriptorium.py) add `retort_bay`, `mirror_shaft` and `scriptorium_table`.
+
+The [review checklist](../prompts/2026-12-31-scenery-preview-checks.md) is for the offline viewer. The same author wrote and reviewed the panel copy against the narration, campaign choices, measured routes and rendered window. No adventure prose changed.
 
 ## Story and tactics brief for each new layout
 

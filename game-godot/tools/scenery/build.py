@@ -30,6 +30,8 @@ import copse
 import workings
 import crossings
 import bay
+import river_island
+import scriptorium
 
 LIB = SHOP / "library/scenery"
 OUT = SHOP / "battle-map/assets/scenery"
@@ -135,12 +137,19 @@ BAY = {fn.__name__: (family, fn, None) for family, fn in [
     ("coral", bay.coral_bommie), ("reef", bay.grotto_ledge), ("coral", bay.sea_plumes),
     ("vertebrae", bay.crystal_spine), ("ribs", bay.glass_ribs), ("vent", bay.vent_field),
 ]}
-ALL = RECIPES | EDGE_CRATES | HOLLOWBECK | CROSSINGS | BAY
+PROPOSALS = {fn.__name__: (family, fn, None) for family, fn in [
+    ("oak_tree", river_island.rednut_tree), ("bank", river_island.clay_den), ("logs", river_island.flood_log),
+    ("thorny_hedge", river_island.blackthorn), ("crate", river_island.abrams_freight),
+    ("shelf", scriptorium.retort_bay), ("wall", scriptorium.mirror_shaft), ("workbench", scriptorium.scriptorium_table),
+]}
+ALL = RECIPES | EDGE_CRATES | HOLLOWBECK | CROSSINGS | BAY | PROPOSALS
 LARGE = {"pollard_oak", "split_boulder", "ash_pillar", "ice_floe", "ice_spires", "pressure_ridge",
          "ice_bridge", "copper_oak", "balanced_boulder", "sack_cart", "fractured_pillar",
          "iron_door", "shelf", "ruined_wall", "spoil", "calving_shelf", "hollow_oak",
          "fallen_birch", "umbrella_pine", "briar_arch", "basalt_boulder", "monolith", "ford"}
 FOOTPRINTS = {"galley_frames": [3, 1], "coral_bommie": [2, 2], "crystal_spine": [2, 1], "glass_ribs": [3, 3]}
+FOOTPRINTS.update(rednut_tree=[2, 2], clay_den=[4, 2], flood_log=[3, 1], blackthorn=[2, 1],
+                  retort_bay=[2, 1], mirror_shaft=[2, 1], scriptorium_table=[3, 1])
 BREEZE = {"oak_tree": .048, "birch_tree": .068, "pine_tree": .05, "reeds": .039,
           "round_shrub": .012, "thorny_hedge": .018}
 
@@ -223,6 +232,8 @@ if __name__ == "__main__":
                       help="Build the nine ridge, ford and tidal marsh models")
     sets.add_argument("--bay", action="store_const", const=BAY, dest="collection",
                       help="Build the nine Smoking Bay models")
+    sets.add_argument("--proposals", action="store_const", const=PROPOSALS, dest="collection",
+                      help="Build the models for placement previews 13–15")
     sets.add_argument("--placement", action="store_true", help="Measure installed scenery and build missing battle models")
     args = parser.parse_args()
     if args.placement:
@@ -243,7 +254,7 @@ if __name__ == "__main__":
                 continue
             vertices, _ = Glb(path.with_suffix(".glb")).solid()
             write(path, json.loads(path.read_text(encoding="utf8")) | {"fit": fit_card(vertices)})
-        args.names = missing + list(EDGE_CRATES) + list(HOLLOWBECK) + list(CROSSINGS) + list(BAY)
+        args.names = missing + list(EDGE_CRATES) + list(HOLLOWBECK) + list(CROSSINGS) + list(BAY) + list(PROPOSALS)
     names = args.names or list(args.collection or ALL)
     for name in names:
         if name not in ALL:
