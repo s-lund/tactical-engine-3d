@@ -2,6 +2,8 @@
 
 - [x] **Faster campaign server (30 December 2026)** — Campaign fights need about a third less time per request and the room map about 40% less, with the same replies, dice and saves. [Measurements](docs/restructuring/benchmark.md#10-campaign-fights-and-the-room-map-30-december-2026) · [Learnings](learnings/2026-12-30-campaign-server-speed.md) · [Prompt](prompts/2026-12-30-campaign-server-speed.md).
 
+- [x] **Smoking Bay scenery** — The Imperial Fleet, Azure Trial and Crystal Trench use [nine reusable models](prompts/2026-12-30-smoking-bay-scenery.md) and live tactical obstacles. [Maps 10–12](game-godot/placements.cmd) compare routes and cover with the previous open floor.
+
 - [x] **Regional scenery** — Holms Ridge, Ashdown Creek and the Tave Marshes use [nine reusable models](prompts/2026-12-30-regional-scenery.md) in live battles. [Maps 7–9](game-godot/placements.cmd) show the same keep terrace, timber ford and moonlit tidal channels.
 
 - [x] **The Road to the Castle — Ash Valley Road, Castle-Gate Handover, Arrival Memory & Campaign Wand (Steps 1–9, 29 December 2026)** —

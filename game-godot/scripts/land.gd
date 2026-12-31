@@ -11,6 +11,7 @@ const SHAFT := 3.0
 const MARGIN := 18      ## tiles around the map
 const TREES := ["oak_tree", "pine_tree", "birch_tree", "dead_scrub"]
 const REGIONS := preload("res://scripts/region_scenery.gd")
+const BAY := preload("res://scripts/smoking_bay_scenery.gd")
 
 var stage: Stage
 var w := 0
@@ -199,6 +200,9 @@ func _lay(picture: Texture2D) -> void:
 	look.set_shader_parameter("indoors", time == "room")
 	look.set_shader_parameter("painted", picture)
 	look.set_shader_parameter("has_painted", picture != null)
+	if BAY.BANKS.has(site):
+		BAY.seabed(self,site)
+		return
 	if time in ["room", "sea"]: return
 	if site:
 		REGIONS.ground(self, site)

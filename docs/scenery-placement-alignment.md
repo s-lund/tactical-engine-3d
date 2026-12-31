@@ -1,8 +1,8 @@
 # Placing scenery on tactical maps
 
-**Nine live layouts.** [Open the viewer](../game-godot/placements.cmd) at Holms Ridge. Maps 7–9 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
+**Twelve live layouts.** [Open the viewer](../game-godot/placements.cmd) at the Imperial Fleet. Maps 7–12 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. Maps 10–12 also compare routes and cover with the previous open floor. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
 
-Select a map with **1–9**, then click a prop or its group in the sidebar. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares the art at the same camera angle. **Guides** shows cover cells in gold and model bases and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
+Select a map in the sidebar or use **← / →**, then click a prop or its group. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares layouts at the same camera angle. **F** shows cover cells in gold and model bases and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
 
 The first three layouts use one-cell scenery units and props that straddle a dry, level edge. The next three add assemblies along the arena rim and a modular ramp on raised terrain. The server sends an assembly only when the party can see its footprint. Standing positions remain clear.
 
@@ -22,7 +22,7 @@ These are opening positions only. The new cover locations matter once characters
 
 ## Live placements
 
-Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. All nine encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). For maps 4–6 the server supplies [room anchors](../engine-backend/adventure/hollowbeck_scenery.py) and Godot [fits the models and supports](../game-godot/scripts/hollowbeck_scenery.gd) to them.
+Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. All twelve encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). For maps 4–6 the server supplies [room anchors](../engine-backend/adventure/hollowbeck_scenery.py) and Godot [fits the models and supports](../game-godot/scripts/hollowbeck_scenery.gd) to them.
 
 | Encounter | What the backend provides today | Placement |
 | --- | --- | --- |
@@ -42,6 +42,24 @@ The three regional fights share a dry, level 14 × 12 arena. [Godot](../game-god
 | 7 · Holms Ridge | A retaining wall carries the ruined keep road above the orchard. A basket, loose apples and a loaded cart sit together behind the woven fence. | The farm path meets the stair. The drain passes under the same road, with a stain leading toward the jellies. Fallen paving follows the collapsed east bank. |
 | 8 · Ashdown Creek | A ranger pennant marks the timber ford. Two stacks of sawn logs share a dry landing. | The trail meets the deck and both ends of the crossing rest on their banks. Low branches clear the standing positions. |
 | 9 · Tave Marshes | The rite-keepers stand before a seamless black stone. Prints lead inland from the tidal channel. | The monolith sits on the crest facing the party. The reed beds and floating lilies follow the shallows. |
+
+## Smoking Bay
+
+**B** opens the story and tactics brief. **F** also traces a sample route in white. Compare **Previous** and **Live** for the same hero and destination. The [opening generator](../game-godot/tools/scenery/bay_openings.py) uses the engine's movement layers with a generous distance budget so a trip may take multiple turns. Each enemy still has a passage across the map with its full footprint.
+
+The [campaign](../engine-backend/campaign_arcs_smoking_bay.py) supplies the eight obstacles as scenery units before deployment. They block movement and offer directional half cover. [Godot](../game-godot/scripts/smoking_bay_scenery.gd) fits a model to each projected unit and adds the banks and seabed. The earlier floor is available only in the viewer. [Regression tests](../engine-backend/tests/test_smoking_bay_scenery.py) exercise deployment, movement, cover, live checkpoint replay and settlement, including both trench bosses.
+
+| Map and story | Interpretation | Effect from the opening positions |
+| --- | --- | --- |
+| 10 · [Imperial Fleet](../content/text/blackmarsh_smoking_bay_slice1.yaml#L143) | Broken planking leads from the bow to the exposed hull. Two groups of sealed cargo mark where the hold split. The coins, ingots and sealed crates illustrate the existing treasure, with no extra loot action. | Five blocked cells. The detour around the hull changes the sample trip from four steps to eight. Cover changes on 6 of 12 enemy-to-hero lines. |
+| 11 · [Azure Trial](../content/text/blackmarsh_smoking_bay_slice2.yaml#L112) | The merfolk tend gardens on the terraces. Two staggered coral heads reach into the trial ground and leave a three-cell central aisle. | Eight blocked cells. The sample route skirts the west reef. Cover changes on 1 of 12 lines. |
+| 12 · [Crystal Trench](../content/text/blackmarsh_smoking_bay_slice2.yaml#L123) | The scattered crystal bones belong to a skeleton drawing itself together. The rib cage and vertebrae follow one line across the mud. The vents are an interpretation of the bubbles and imply no hazard. | Thirteen blocked cells. A one-cell gap lets a smaller swimmer cut through. Cover changes on 1 of 8 lines. |
+
+## Story and tactics brief for each new layout
+
+Identify any feature that might make a player ask who built it, what it contains or where it leads. Cite its story source, explain the inferred arrangement and state what the player can do with it. For example, the [lead box and its contents](../story/fixture-hollowbeck.md#L222) appear in the crypt text. Ashdown's [timber ford](adventures/blackmarsh/greywoods_shire/PLAN.md#L48) has an inferred raised deck and rope rails. A player cannot use the scenery to cross the map boundary.
+
+Consider the centre of the battlefield first. Preserve meaningful open space where it suits the site. Keep walkable squares free of solid decoration. For a proposed obstacle, compare both routes and cover in a disposable game, including deployment and clearance for the largest creature. Review those gameplay changes separately from visual placement before adopting them in play.
 
 ## How to place a piece
 

@@ -125,6 +125,7 @@ from campaign_arcs_smoking_bay import (
     SMOKING_BAY_PORTRAITS,
     SMOKING_BAY_SCENES,
     build_smoking_bay_adapter,
+    smoking_bay_obstacles,
 )
 from campaign_arcs_ostrobard import (
     OSTROBARD_MAP_URL,
@@ -2198,6 +2199,10 @@ def _build_arc_arena(
                 "rounds": 100,
             })
         game.units[unit.id] = unit
+
+    # Reserve terrain before spawning enemies, familiars or steeds.
+    for obstacle in smoking_bay_obstacles(encounter_id):
+        game.units[obstacle.id] = obstacle
 
     # Place enemies cleanly along the northern half, respecting 2x2, 3x3, and 4x4 footprints!
     spawn_coords = [(5, 2), (8, 2), (2, 3), (10, 3), (2, 1), (9, 4), (4, 4), (11, 2)]

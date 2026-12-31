@@ -333,6 +333,39 @@ def finish_smoking_bay_transaction(
     stored.smoking_bay_json = dump_smoking_bay_session(sess)
 
 
+# Playing on a Grid and Cover, rules/SRD_CC_v5.2.pdf. Each connected
+# obstacle is one static object. Its full footprint blocks movement and
+# supplies directional half cover. Treasure still belongs to the arc reward.
+# ID, name, northwest cell, width and depth in squares, facing.
+_OBSTACLES = {
+    "encounter.bmsb.1112_wreck": (
+        ("fleet-frames", "Broken galley", 4, 6, 3, 1, "S"),
+        ("fleet-port", "Sealed cargo", 3, 7, 1, 1, "S"),
+        ("fleet-hold", "Spilled cargo", 7, 6, 1, 1, "N"),
+    ),
+    "encounter.bmsb.2416_azure_trial": (
+        ("garden-west", "West reef", 3, 6, 2, 2, "S"),
+        ("garden-east", "East reef", 8, 5, 2, 2, "N"),
+    ),
+    "encounter.bmsb.2714_skeleton": (
+        ("trench-ribs", "Crystal ribs", 2, 5, 3, 3, "S"),
+        ("trench-spine", "Broken spine", 5, 6, 2, 1, "S"),
+        ("trench-drift", "Drifting vertebrae", 8, 5, 2, 1, "N"),
+    ),
+}
+
+
+def smoking_bay_obstacles(encounter_id: str) -> list[Unit]:
+    return [
+        Unit(
+            id=key, name=name, kind="authored_object", controller="scenery",
+            position=Vec3(x=x, y=y, z=0), footprint_w=w, footprint_h=h,
+            facing=facing, cover_degree="half",
+        )
+        for key, name, x, y, w, h, facing in _OBSTACLES.get(encounter_id, ())
+    ]
+
+
 def spawn_smoking_bay_unit(actor_id: str, name: str, creature_id: str, x: int, y: int) -> Unit:
     """Create a live 3D tactical Unit backed by exact SRD 5.2 / X1 Smoking Bay stats."""
     block = resolve_smoking_bay_creature(creature_id)

@@ -3,6 +3,13 @@ shader_type spatial;
 global uniform float wind_time;
 uniform sampler2DArray albedo_layers : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float grid = 0.22;
+// Optional battle bank. The gallery keeps its original unbounded grid.
+uniform bool bank = false;
+uniform sampler2D mask : filter_linear, repeat_disable;
+uniform sampler2D more : filter_linear, repeat_disable;
+uniform vec2 size = vec2(75.0);
+uniform vec2 half_map = vec2(10.5, 9.0);
+uniform float depth_fade = 1.0;
 varying vec2 at;
 
 void vertex() {
@@ -35,7 +42,19 @@ void fragment() {
 	vec2 cell = at / 1.5;
 	vec2 edge = smoothstep(vec2(0.5) - 1.3*fwidth(cell), vec2(0.5), abs(fract(cell)-0.5));
 	vec3 sand = vec3(0.065, 0.23, 0.24) * (0.35 + grain.g * 1.15);
-	ALBEDO = sand * (1.0 + 1.3 * ripples + max(edge.x, edge.y) * grid);
+	float lines = max(edge.x, edge.y);
+	if (bank) {
+		vec2 uv = (at + (grain.rg - 0.4) * 0.75) / size + 0.5;
+		vec4 bed = texture(mask, uv);
+		vec3 silt = mix(vec3(0.078,0.135,0.155),vec3(0.47,0.46,0.32),texture(more,uv).r);
+		silt = mix(silt,vec3(0.064,0.18,0.137),bed.b);
+		sand = silt * (0.32 + grain.g * 1.3) * (1.0 - 0.65 * bed.a);
+		vec2 outside = max(abs(at)-half_map, vec2(0.0));
+		lines *= 1.0-smoothstep(0.0,0.025,length(outside));
+		sand *= 1.0-smoothstep(1.0,11.0,length(outside));
+		ripples *= depth_fade;
+	}
+	ALBEDO = sand * (1.0 + 1.3 * ripples + lines * grid);
 	EMISSION = ALBEDO * vec3(0.04, 0.12, 0.14);
 	ROUGHNESS = 0.94;
 }
