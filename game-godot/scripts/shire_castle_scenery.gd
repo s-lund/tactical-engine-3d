@@ -1,6 +1,13 @@
 extends RefCounted
-## Only the offline placement viewer loads these layouts. The comparison
-## generator supplies all solid footprints, facings, paths and cover counts.
+## Greywoods Shire and Castle Intrigue. Only the server's visible scenery
+## units receive these models. The banks and wall bays stay outside the grid.
+const MODELS := {
+	"rednut-stranded-trunk": "flood_log", "rednut-rooted-rednut": "rednut_tree",
+	"thornbrush-trail-fork": "blackthorn", "thornbrush-west-spur": "blackthorn",
+	"thornbrush-west-thicket": "blackthorn", "thornbrush-east-spur": "blackthorn",
+	"thornbrush-east-thicket": "blackthorn", "thornbrush-north-thicket": "blackthorn",
+	"scriptorium-writing-table": "scriptorium_table",
+}
 const NOTES := {
 	rednut = [
 		"Story    ·    Greywoods 0302",
@@ -76,33 +83,6 @@ const BANKS := {
 	],
 }
 
-static func place(battle: Battle, info: Dictionary) -> Array[Dictionary]:
-	var rows: Array[Dictionary] = []
-	for unit: Dictionary in battle.state.units:
-		if not info.models.has(unit.id): continue
-		var key: String = info.models[unit.id]
-		var at := battle.spot(unit,unit.position.x,unit.position.y,battle.feet(unit))
-		var yaw := Figure.angle(unit.facing)
-		var tile := Vector2i(unit.position.x,unit.position.y)
-		var row := {hint = {feature_id = unit.id, anchor = "unit"}, title = unit.name,
-			tile = tile, centre = battle.land.on(tile.x,tile.y), target = at, origin = at,
-			model = key, height = 0., yaw = yaw, span = 7. if key != "blackthorn" else 5.3,
-			parts = [], cells = Battle.tiles_of(unit), reason = ""}
-		rows.append(row)
-		var card: Dictionary = Kinds.models.get(key,{})
-		if not card.has("fit") or not ResourceLoader.exists("res://models/%s/%s.glb" % [key,key]):
-			row.reason = "Missing " + key
-			continue
-		row.height = card.height_m
-		row.parts.append({key = key, id = unit.id, origin = at, yaw = yaw, ground = card.fit.ground})
-		battle.figures[unit.id].dress_scenery(row)
-	for group in Land.REGIONS.clusters(battle.land,info.site,BANKS[info.site]):
-		for part: Dictionary in group.parts:
-			battle.scenery._place(part.id, part.key, part.origin, part.yaw, true)
-		rows.append(group)
-	if info.site != "scriptorium": _outdoors(battle.land,info.site)
-	return rows
-
 static func _shore(site: String, x: float, z: float) -> float:
 	if site == "rednut":
 		return x + 14.36 - minf(3.13,.027*z*z) + .17*sin(z*1.65)
@@ -117,7 +97,7 @@ static func _trail(x: float, z: float) -> float:
 	var around := absf(x+8.62+.51*sin(.78*z)+.92*cos(.53*z))
 	return minf(paths,minf(cross,around+.27))
 
-static func _outdoors(land: Land, site: String) -> void:
+static func ground(land: Land, site: String) -> void:
 	var stage := land.stage
 	var size: Vector2 = stage.ground_look.get_shader_parameter("size")
 	var mask := Image.create(int(size.x*3),int(size.y*3),false,Image.FORMAT_RGBA8)
@@ -137,8 +117,8 @@ static func _outdoors(land: Land, site: String) -> void:
 			more.set_pixel(i,j,Color(maxf(dirt,clay*.68),0,0))
 			var river := 1.-smoothstep(-.25,.25,bank)
 			wet.set_pixel(i,j,Color(river,river,river,river*(.055+.135*n)))
-	stage.ground_from(size,Vector2(land.w,land.h)*Kinds.TILE*.5,mask,more)
-	stage.ground.layers = 3
+	stage.ground_look.set_shader_parameter("mask",ImageTexture.create_from_image(mask))
+	stage.ground_look.set_shader_parameter("more",ImageTexture.create_from_image(more))
 	var paint := func(x: float,z: float) -> Array:
 		var px := int((x+size.x*.5)*3.)
 		var py := int((z+size.y*.5)*3.)

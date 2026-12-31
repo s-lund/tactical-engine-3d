@@ -2,10 +2,16 @@ extends RefCounted
 ## Regional battle scenery. Offsets in metres from the centre of the 14 × 12
 ## regional arena. In each cluster the first piece sets the inspection camera.
 ## The playable boundary lies at x = ±10.5, z = ±9. No terrain cells are added.
+const SHIRE_CASTLE := preload("res://scripts/shire_castle_scenery.gd")
 const SITES := {
 	greywoods_shire = {
+		"encounter.bmgw.0302_rednut_snakes": "rednut",
 		"encounter.bmgw.0409_strangeholms_oozes": "holms",
 		"encounter.bmgw.0608_ashdown_creek": "ashdown",
+	},
+	castle_intrigue = {
+		"encounter.bmci.thornbrush_boars": "thornbrush",
+		"encounter.bmci.deep_vault_scriptorium": "scriptorium",
 	},
 	southern_frontier = {"encounter.bmsf.1709_weretiger_monolith": "tave"},
 	smoking_bay = {
@@ -14,7 +20,8 @@ const SITES := {
 		"encounter.bmsb.2714_skeleton": "trench",
 	},
 }
-const LIGHT := {holms = "dusk", ashdown = "morning", tave = "night", fleet = "sea", garden = "sea", trench = "sea"}
+const LIGHT := {holms = "dusk", ashdown = "morning", tave = "night", fleet = "sea", garden = "sea", trench = "sea",
+	rednut = "dusk", thornbrush = "dusk", scriptorium = "room"}
 const GROUPS := {
 	holms = [
 		["Keep terrace", 15.6, ["breached_drain",-5.1,-11.9,0], ["bent_scrub",.37,-11.63,-17],
@@ -76,12 +83,31 @@ static func site_for(s: Dictionary) -> String:
 	if not region is Dictionary or not region.get("active_combat") is Dictionary: return ""
 	var fight: Dictionary = region.active_combat
 	if fight.get("arc") != region.get("active_arc") or s.width != 14 or s.height != 12: return ""
-	if fight.get("arc") == "smoking_bay" and not s.get("underwater", false): return ""
+	if (fight.get("arc") == "smoking_bay") != bool(s.get("underwater", false)): return ""
 	if s.get("water_tiles") or s.get("void_tiles") or s.get("elevation_tiles") or s.get("support_heights_feet"): return ""
 	return SITES.get(fight.get("arc"), {}).get(fight.get("encounter_id"), "")
 
+static func fit(battle: Battle, unit: Dictionary, key: String) -> Dictionary:
+	var cell := Vector2i(unit.position.x, unit.position.y)
+	var at := battle.spot(unit,cell.x,cell.y,battle.feet(unit))
+	var yaw := Figure.angle(unit.facing)
+	var span := maxf(5.,unit.footprint_w*2.7)
+	if SHIRE_CASTLE.BANKS.has(battle.land.site): span = 5.3 if key == "blackthorn" else 7.
+	var row := {hint = {feature_id = unit.id, anchor = "unit"}, title = unit.name,
+		tile = cell, centre = battle.land.on(cell.x,cell.y), target = at, origin = at,
+		model = key, height = 0., yaw = yaw, span = span,
+		parts = [], cells = Battle.tiles_of(unit), reason = ""}
+	var card: Dictionary = Kinds.models.get(key,{})
+	if not card.has("fit") or not ResourceLoader.exists("res://models/%s/%s.glb" % [key,key]):
+		row.reason = "Missing " + key
+		return row
+	row.height = card.height_m
+	row.parts.append({key = key, id = unit.id, origin = at, yaw = yaw, ground = card.fit.ground})
+	return row
+
 static func arrange(land: Land, site: String) -> Array[Dictionary]:
 	if Land.BAY.BANKS.has(site): return Land.BAY.arrange(land,site)
+	if SHIRE_CASTLE.BANKS.has(site): return clusters(land,site,SHIRE_CASTLE.BANKS[site])
 	return clusters(land, site, GROUPS[site])
 
 static func clusters(land: Land, site: String, layout: Array) -> Array[Dictionary]:
@@ -136,6 +162,10 @@ static func _bank(site: String, x: float, z: float) -> float:
 	return maxf(maxf(.38,channel)-out.length(), islet+.26*sin(x*1.35+z*.66))
 
 static func ground(land: Land, site: String) -> void:
+	if site in ["rednut", "thornbrush"]:
+		SHIRE_CASTLE.ground(land,site)
+		return
+	if site == "scriptorium": return
 	# Blend moss, silt, flagstone and earth without changing movement or water tiles.
 	var stage := land.stage
 	var mat := stage.ground_look

@@ -2,7 +2,7 @@
 import pytest
 
 from campaign_api_models import CombatRequest
-from campaign_arcs_smoking_bay import smoking_bay_obstacles
+from campaign_arc_scenery import regional_obstacles
 from campaign_combat import execute_regional_combat_action, restore_regional_live_checkpoint
 from los import cover_between
 from models import ConfirmDeploymentAction, EndTurnAction
@@ -101,4 +101,4 @@ def test_scenery_survives_deployment_replay_and_settlement(tmp_path, site, expec
 
 
 def test_other_dives_keep_the_open_arena():
-    assert not smoking_bay_obstacles("encounter.bmsb.0909_maelstrom")
+    assert not regional_obstacles("encounter.bmsb.0909_maelstrom")
