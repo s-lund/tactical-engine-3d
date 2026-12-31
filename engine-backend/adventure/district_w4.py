@@ -57,7 +57,7 @@ from srd.c5_l3_remaining import (
 from srd.c5_slots import available_ranks
 from srd.c5_species import consume_species_free_cast, species_free_cast_available
 from srd.c5_warlock import consume_warlock_free_cast, warlock_free_cast_available
-from srd.carried_light import FUEL_ROUNDS, projection, quantity
+from srd.carried_light import FUEL_ROUNDS, held, projection, quantity
 from srd.dice import Dice
 from srd.dying import recover_consciousness
 from srd.feature_rules import disciple_healing
@@ -646,6 +646,16 @@ def _has_unlit_torch(record) -> bool:
     return quantity(record, "torch") > 0 and record.light_state.get("lit") != "torch"
 
 
+def _torch_ignite_reason(record) -> str | None:
+    """Why a carried Torch cannot be lit now, as for the ordinary light action: only a held light shines."""
+    # held() normalizes weapon sets; building a view must not mutate state.
+    if "torch" not in held(record.model_copy(deep=True)):
+        return "Equip this light in a hand first."
+    if record.light_state.get("lit"):
+        return "Extinguish the current light first."
+    return None
+
+
 def _has_lit_torch(record) -> bool:
     return record.light_state.get("lit") == "torch"
 
@@ -823,7 +833,7 @@ def options(session, state: State, *, regional_only: bool = False) -> list[dict[
                         key=f"w4:{fire_cantrip}:ignite:{hero_id}",
                         label=f"{get_ability(fire_cantrip).label}: Light Torch — {caster.name}",
                         hero=hero_id, spell=fire_cantrip, mode="ignite", target="torch",
-                        reason=base_reason, category="light",
+                        reason=base_reason or _torch_ignite_reason(record), category="light",
                     )
                 elif _has_lit_torch(record) and fire_cantrip in {"prestidigitation", "druidcraft"}:
                     add(
@@ -1649,6 +1659,9 @@ def cast(
         if mode == "ignite":
             if not _has_unlit_torch(record):
                 raise IntentError(f"{caster.name} carries no unlit Torch to ignite.")
+            reason = _torch_ignite_reason(record)
+            if reason:
+                raise IntentError(reason)
             fuel = record.light_state.setdefault("fuel", {})
             if fuel.get("torch", 0) <= 0:
                 fuel["torch"] = FUEL_ROUNDS["torch"]
