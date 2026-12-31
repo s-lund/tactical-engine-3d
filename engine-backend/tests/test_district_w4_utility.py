@@ -261,22 +261,33 @@ def test_magical_light_and_continual_flame_unlock_dark_blackmarsh_rooms(tmp_path
     CampaignRecord.model_validate_json(saved_record.model_dump_json())
 
 
-@pytest.mark.parametrize("light_state", [{}, {"fuel": {"torch": 0}}], ids=["never lit", "burnt out"])
-@pytest.mark.parametrize("hero, spell", [
+FIRE_CANTRIPS = pytest.mark.parametrize("hero, spell", [
     ("hero-wiz", "prestidigitation"), ("hero-drd", "druidcraft"), ("hero-drd", "elementalism"),
 ])
-def test_fire_cantrips_light_a_fresh_torch_for_one_hour(tmp_path, monkeypatch, hero, spell, light_state):
-    """Spell Descriptions -> Prestidigitation, Druidcraft, Elementalism; Equipment ->
-    Torch ("burns for 1 hour"), rules/SRD_CC_v5.2.pdf."""
+
+
+def _torch_session(tmp_path, monkeypatch, hero, spell, *, active, other=None, light_state):
+    """A party whose bearer knows only this cantrip, with two torches and a lantern on them."""
     party = _caster_party()
     bearer = next(rec for rec in party if rec.id == hero)
     bearer.spell_selection.cantrips = [spell]
-    bearer.carried.append(ItemStack(id="torch", name="Torch", qty=2))
+    bearer.carried += [ItemStack(id="torch", name="Torch", qty=2),
+                       ItemStack(id="hooded_lantern", name="Hooded Lantern", qty=1)]
     gear.normalize(bearer)
-    bearer.equipped.weapon_sets[bearer.equipped.active_set] = WeaponSet(main_hand="torch")
+    bearer.equipped.weapon_sets = [active, other or WeaponSet()]
+    bearer.equipped.active_set = 0
     bearer.light_state = deepcopy(light_state)
     monkeypatch.setitem(globals(), "_caster_party", lambda **_: party)
-    session, _ = _make_session(tmp_path)
+    return _make_session(tmp_path)[0]
+
+
+@pytest.mark.parametrize("light_state", [{}, {"fuel": {"torch": 0}}], ids=["never lit", "burnt out"])
+@FIRE_CANTRIPS
+def test_fire_cantrips_light_a_fresh_torch_for_one_hour(tmp_path, monkeypatch, hero, spell, light_state):
+    """Spell Descriptions -> Prestidigitation, Druidcraft, Elementalism; Equipment ->
+    Torch ("burns for 1 hour"), rules/SRD_CC_v5.2.pdf."""
+    session = _torch_session(tmp_path, monkeypatch, hero, spell,
+                             active=WeaponSet(main_hand="torch"), light_state=light_state)
     service = next(row for row in project(session).services if row.id == f"w4:{spell}:ignite:{hero}")
     assert service.enabled is True
 
@@ -289,6 +300,32 @@ def test_fire_cantrips_light_a_fresh_torch_for_one_hour(tmp_path, monkeypatch, h
     assert session.state.party.units[hero].carried_light == {"item": "torch", "bright": 4, "total": 8}
     assert services.has_light(session.state, 599) is True
     assert services.has_light(session.state, 600) is False
+
+
+@pytest.mark.parametrize("active, other, light_state, reason", [
+    (WeaponSet(), None, {}, "Equip this light in a hand first."),
+    (WeaponSet(), WeaponSet(main_hand="torch"), {"fuel": {"torch": 300}}, "Equip this light in a hand first."),
+    (WeaponSet(main_hand="torch", off_hand="hooded_lantern"), None,
+     {"lit": "hooded_lantern", "fuel": {"hooded_lantern": 900}}, "Extinguish the current light first."),
+    (WeaponSet(main_hand="hooded_lantern"), None,
+     {"lit": "hooded_lantern", "fuel": {"hooded_lantern": 900}}, "Equip this light in a hand first."),
+], ids=["stowed", "in the other weapon set", "lantern burning", "stowed and lantern burning"])
+@FIRE_CANTRIPS
+def test_fire_cantrips_need_a_held_torch_and_no_other_light(
+    tmp_path, monkeypatch, hero, spell, active, other, light_state, reason,
+):
+    """Only a held light shines, so the cantrips are locked and refused like the ordinary light action."""
+    session = _torch_session(tmp_path, monkeypatch, hero, spell, active=active.model_copy(deep=True),
+                             other=other.model_copy(deep=True) if other else None, light_state=light_state)
+    before = session.state.model_dump()
+
+    rows = {row.id: row for row in project(session).services}
+    for key in (f"w4:{spell}:ignite:{hero}", f"light:ignite:{hero}:torch"):
+        assert (rows[key].enabled, rows[key].reason) == (False, reason)
+    with pytest.raises(IntentError) as refused:
+        _cast(session, hero, spell, mode="ignite", target="torch")
+    assert str(refused.value) == reason
+    assert session.state.model_dump() == before
 
 
 # ------------------------------------------------------------------
