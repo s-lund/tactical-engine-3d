@@ -6,6 +6,7 @@ import time
 from pathlib import Path
 from urllib.parse import urlparse
 
+from qa_canvas import SETTLE_MS
 from qa_fixtures import CAMERA, CASES
 from qa_report import record_evidence
 
@@ -23,15 +24,15 @@ def smoke(session, report, case, *, browser=None):
         current = page.get_by_role('button', name='Continue current adventure', exact=True)
         order = page.get_by_role('region', name='Initiative order')
         # Initial state recovery may finish before or after Credits is dismissed.
-        expect(current.or_(order).first).to_be_visible(timeout=15000)
+        expect(current.or_(order).first).to_be_visible()
         if current.is_visible():
             try:
                 current.click(timeout=2000)
             except PlaywrightTimeoutError:
                 # Live-session restoration can replace the menu between the
                 # visibility check and click. Only accept the actual combat UI.
-                expect(order).to_be_visible(timeout=15000)
-        expect(order).to_be_visible(timeout=15000)
+                expect(order).to_be_visible()
+        expect(order).to_be_visible()
     report.update({"case": case, "fixture": case, "seed": CASES[case]["seed"],
                    "seed_note": "Injected RNG owns spawn and dice; named case is test-only.",
                    "viewport": CAMERA["viewport"], "camera": {"yaw": CAMERA["yaw"], "zoom": CAMERA["zoom"]},
@@ -66,7 +67,8 @@ def smoke(session, report, case, *, browser=None):
         page.on("response", response)
         try:
             report["stage"] = "browser"
-            page.goto(session["frontend"] + "/?check=fixture&yaw=0&zoom=24", timeout=60000)
+            expect.set_options(timeout=SETTLE_MS)
+            page.goto(session["frontend"] + "/?check=fixture&yaw=0&zoom=24", timeout=120000)
             page.get_by_role("button", name="Continue", exact=True).click()
             if case == 'keyboard-parity':
                 # One keyboard-only run; qa_keyboard_journey.py owns the mouse and yaw matrix.
@@ -110,12 +112,12 @@ def smoke(session, report, case, *, browser=None):
                 from qa_exploration_cases import exercise
                 ready_label = {'short-rest': 'Short rest (1 hour)', 'level-four-advancement': 'Level up Barbarian',
                                'reliability-settlement': 'Settle up with Bettan'}[case]
-                expect(page.get_by_role('button', name=ready_label, exact=True)).to_be_visible(timeout=15000)
+                expect(page.get_by_role('button', name=ready_label, exact=True)).to_be_visible()
                 exercise(page, session, report, case)
                 assert not report['console_errors'], report['console_errors']
                 return
             canvas = page.locator("canvas")
-            expect(canvas).to_have_attribute('data-scene-ready', 'true', timeout=15000)
+            expect(canvas).to_have_attribute('data-scene-ready', 'true')
             initial = read_browser_state(page, session)
             if case in {'c1-sorcerer', 'c1-paladin', 'c1-ranger'}:
                 from qa_c1_spr_cases import exercise
@@ -128,8 +130,8 @@ def smoke(session, report, case, *, browser=None):
             for step, yaw in enumerate(yaws):
                 if step:
                     page.get_by_role("button", name="Rotate CW (E)", exact=True).click()
-                expect(canvas).to_have_attribute("data-yaw", str(yaw), timeout=15000)
-                expect(canvas).to_have_attribute("data-scene-ready", "true", timeout=15000)
+                expect(canvas).to_have_attribute("data-yaw", str(yaw))
+                expect(canvas).to_have_attribute("data-scene-ready", "true")
                 expect(canvas).to_have_attribute("data-playback", "idle")
                 expect(canvas).to_have_attribute("data-zoom", "24")
                 expect(canvas).to_have_attribute("data-asset-errors", "[]")
@@ -146,7 +148,7 @@ def smoke(session, report, case, *, browser=None):
                 open_panel(page, 'Abilities')
                 with page.expect_response(lambda r: r.url.endswith('/game/action') and r.request.method == 'POST'):
                     page.get_by_role('button', name='Second Wind', exact=True).click()
-                expect(canvas).to_have_attribute('data-playback', 'idle', timeout=15000)
+                expect(canvas).to_have_attribute('data-playback', 'idle')
                 after = read_browser_state(page, session)
                 hero = next(u for u in after['units'] if u['id'] == 'fighter-1')
                 assert hero['hp'] == 10 and not hero['bonus_available']
@@ -211,7 +213,7 @@ def smoke(session, report, case, *, browser=None):
                 sy = box["y"] + box["height"] / 2 + 24 * 18 / math.hypot(22, 18) * (math.sin(yaw) * wx + math.cos(yaw) * wz)
                 with page.expect_response(lambda res: "/game/action" in res.url and '"settle_move"' in (res.request.post_data or ""), timeout=15000):
                     page.mouse.click(sx, sy)
-                expect(canvas).to_have_attribute("data-playback", "idle", timeout=15000)
+                expect(canvas).to_have_attribute("data-playback", "idle")
                 expect(canvas).to_have_attribute("data-scene-ready", "true")
                 after = read_browser_state(page, session)
                 changed = next(u for u in after["units"] if u["id"] == "fighter-1")
@@ -241,7 +243,7 @@ def smoke(session, report, case, *, browser=None):
                     page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
                 expect(page.get_by_role("button", name="Confirm (3)", exact=True)).to_be_enabled()
                 page.get_by_role("button", name="Confirm (3)", exact=True).click()
-                expect(canvas).to_have_attribute("data-playback", "idle", timeout=15000)
+                expect(canvas).to_have_attribute("data-playback", "idle")
                 after = read_browser_state(page, session)
                 assert all("incapacitated" in u["conditions"] for u in after["units"] if u["controller"] == "ai")
                 assert next(u for u in after["units"] if u["id"] == "mage-1")["spell_slots_1"] == 9

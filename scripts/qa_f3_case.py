@@ -9,7 +9,7 @@ def exercise(page, session, report):
     from qa import read_browser_state
     from qa_report import record_evidence
     canvas=page.locator('canvas')
-    expect(canvas).to_have_attribute('data-scene-ready','true',timeout=15000)
+    expect(canvas).to_have_attribute('data-scene-ready','true')
     click=lambda name: page.get_by_role('button',name=name,exact=True).click()
     def panel(name):
         button=page.get_by_role('button',name=re.compile('^'+name+r' \d+$'))
@@ -59,15 +59,15 @@ def exercise(page, session, report):
     expect(page.get_by_role('button',name='Grovel',exact=True)).to_be_visible()
     shot('f3-command-choice.png')
     click('Grovel')
-    expect(canvas).to_have_attribute('data-playback','idle',timeout=15000)
-    expect(page.get_by_role('button',name='End Turn',exact=True)).to_be_enabled(timeout=15000)
+    expect(canvas).to_have_attribute('data-playback','idle')
+    expect(page.get_by_role('button',name='End Turn',exact=True)).to_be_enabled()
     assert hero()['spell_slots_1']==3 and not hero()['action_available']
     click('End Turn')
-    expect(canvas).to_have_attribute('data-playback','idle',timeout=15000)
+    expect(canvas).to_have_attribute('data-playback','idle')
     click('Ember portrait')
     expect(page.get_by_text('Action: ready',exact=True)).to_be_visible()
     panel('Spells');click('Alter Self');click('Claws: natural weapons, 1d6 Slashing')
-    expect(canvas).to_have_attribute('data-playback','idle',timeout=15000)
+    expect(canvas).to_have_attribute('data-playback','idle')
     assert hero()['spell_slots_2']==2
     assert any(e['id']=='alter_self' and 'claws' in e['detail'].lower() for e in hero()['effects'])
     shot('f3-alter-active.png')

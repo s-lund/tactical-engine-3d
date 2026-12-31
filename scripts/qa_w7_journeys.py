@@ -14,7 +14,7 @@ from uuid import uuid4
 
 from playwright.sync_api import sync_playwright, expect
 from qa import environment, read_browser_state, OUTPUT
-from qa_canvas import settled_canvas
+from qa_canvas import SETTLE_MS, settled_canvas
 
 
 def inventory(state):
@@ -52,10 +52,13 @@ class Journey:
                            if u['controller'] == 'ai' and not u['bystander']}
         self.enemy_hp = {u['id']: u['hp'] for u in self.initial['units'] if u['id'] in self.enemy_gear}
         self.page = self.context.new_page()
-        self.page.set_default_timeout(15000)
+        self.page.set_default_timeout(SETTLE_MS)
+        expect.set_options(timeout=SETTLE_MS)
         self.page.on('pageerror', lambda error: self.errors.append(str(error)))
         self.page.on('response', self.observe_combat)
-        self.page.goto(session['frontend'] + '/?adventure=' + scenario, timeout=120000)
+        # visualQA keeps the camera on the map's center; otherwise it follows the active hero
+        # and tile() would aim beside the map tile.
+        self.page.goto(session['frontend'] + '/?visualQA=1&adventure=' + scenario, timeout=120000)
         self.button('Continue').click()
         expect(self.button('Save')).to_be_visible()
 
@@ -130,7 +133,7 @@ class Journey:
     def assert_equipment(self, expected):
         assert len(expected) == self.size
         for member in self.read()['party']:
-            expect(self.button(member['name'] + ' portrait')).to_have_attribute('title', f"{member['name']} {member['hp']}/{member['hp_max']}")
+            expect(self.button(member['name'] + ' portrait')).to_have_attribute('title', f"{member['name']} · HP {member['hp']}/{member['hp_max']}")
         for row in expected:
             panel = self.member(row)
             expect(panel.get_by_text(f"AC {row['armor_class']} · {row['attack_name']}", exact=True)).to_be_visible()
@@ -210,7 +213,7 @@ class Journey:
         self.context.close()
         self.context = self.browser.new_context(viewport={'width': 1440, 'height': 1000})
         self.page = self.context.new_page()
-        self.page.set_default_timeout(15000)
+        self.page.set_default_timeout(SETTLE_MS)
         self.page.on('pageerror', lambda error: self.errors.append(str(error)))
         delay_hydration = self.scenario == 'drowned_mill' and self.size == 1 and self.kind == 'cache'
         held_scripts = []
@@ -293,7 +296,8 @@ class Journey:
         self.depart()
 
     def idle(self):
-        deadline = time.monotonic() + 40
+        # Every enemy turn in between is played out, each with its own animation.
+        deadline = time.monotonic() + 3 * SETTLE_MS / 1000
         while time.monotonic() < deadline:
             s = self.read()
             if s['mode'] != 'combat':
@@ -306,11 +310,16 @@ class Journey:
 
     def tile(self, s, position):
         canvas = self.page.locator('canvas')
+        # The 3D scene takes over a new state after the HUD does. A click before
+        # that meets the old scene and does nothing.
+        expect(canvas).to_have_attribute('data-state-revision', str(s['state_revision']))
         box, zoom = settled_canvas(self.page)
         yaw = float(canvas.get_attribute('data-yaw')) * math.pi / 2 + math.pi / 4
         x, z = (position['x'] - (s['width'] - 1) / 2) * 1.5, (position['y'] - (s['height'] - 1) / 2) * 1.5
+        lift = s['support_heights_feet'].get(f"{position['x']},{position['y']}", 0) * 1.5 / 5
         self.page.mouse.click(box['x'] + box['width']/2 + zoom*(math.cos(yaw)*x-math.sin(yaw)*z),
-                             box['y'] + box['height']/2 + zoom*18/math.hypot(22,18)*(math.sin(yaw)*x+math.cos(yaw)*z))
+                             box['y'] + box['height']/2 + zoom*18/math.hypot(22,18)*(math.sin(yaw)*x+math.cos(yaw)*z)
+                             - zoom*22/math.hypot(22,18)*lift)
 
     def combat(self):
         expect(self.button('Save')).to_be_disabled()

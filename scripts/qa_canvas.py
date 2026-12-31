@@ -4,7 +4,13 @@ import time
 from urllib.parse import parse_qs, urlparse
 
 
-def settled_canvas(page, *, timeout=5):
+# Hosted runners draw the 3D scene in software, seconds per frame, so an animation
+# that takes a moment on a PC can outlast 15 seconds there. A passing check never
+# waits this long; only a real failure does.
+SETTLE_MS = 60_000
+
+
+def settled_canvas(page, *, timeout=SETTLE_MS / 1000):
     canvas = page.locator('canvas')
     previous = None
     stable = 0

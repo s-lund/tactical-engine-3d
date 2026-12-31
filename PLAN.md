@@ -1,5 +1,7 @@
 # Tactical game and engine roadmap
 
+- [x] **Hosted Verify repair (31 December 2026)** — The backend shards no longer ask GitHub for a commit from the older repository, the browser cases wait long enough for a slow runner, and the mouse can move heroes in the mill undercroft again. A hosted run on the pushed commit is still to come. [Causes](learnings/2026-12-31-hosted-verify-repair.md).
+
 - [x] **Faster campaign server (30 December 2026)** — Campaign fights need about a third less time per request and the room map about 40% less, with the same replies, dice and saves. [Measurements](docs/restructuring/benchmark.md#10-campaign-fights-and-the-room-map-30-december-2026) · [Learnings](learnings/2026-12-30-campaign-server-speed.md) · [Prompt](prompts/2026-12-30-campaign-server-speed.md).
 
 - [x] **Smoking Bay scenery** — The Imperial Fleet, Azure Trial and Crystal Trench use [nine reusable models](prompts/2026-12-30-smoking-bay-scenery.md) and live tactical obstacles. [Maps 10–12](game-godot/placements.cmd) compare routes and cover with the previous open floor.

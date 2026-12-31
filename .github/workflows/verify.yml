@@ -18,12 +18,6 @@ jobs:
         shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v5
-      - name: Fetch pinned baseline 19d20985 commit for rollback compatibility tests
-        run: |
-          if ! git cat-file -e 19d20985bc20fab1172a63313df64621e35ce6df^{commit} 2>/dev/null; then
-            git fetch --no-tags --depth=1 origin 19d20985bc20fab1172a63313df64621e35ce6df
-          fi
-          git cat-file -e 19d20985bc20fab1172a63313df64621e35ce6df^{commit}
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
@@ -84,7 +78,7 @@ jobs:
   browser:
     name: Browser QA journeys
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

@@ -56,14 +56,14 @@ def exercise(page, session, report, case):
         page.get_by_role('button', name='Second skeleton', exact=True).click()
         expect(page.get_by_role('button', name='Second skeleton', exact=True)).not_to_be_visible()
         page.get_by_role('button', name='Use Slow', exact=True).click()
-    expect(page.get_by_role('button', name='End Turn', exact=True)).to_be_enabled(timeout=15000)
-    expect(canvas).to_have_attribute('data-playback', 'idle', timeout=15000)
+    expect(page.get_by_role('button', name='End Turn', exact=True)).to_be_enabled()
+    expect(canvas).to_have_attribute('data-playback', 'idle')
     if case == 'c1-paladin':
         panel('Abilities')
         page.get_by_role('button', name='Divine Sense', exact=True).click()
         expect(page.get_by_role('button', name='Divine Sense', exact=True)).to_be_disabled()
-        expect(page.get_by_role('button', name='End Turn', exact=True)).to_be_enabled(timeout=15000)
-        expect(canvas).to_have_attribute('data-playback', 'idle', timeout=15000)
+        expect(page.get_by_role('button', name='End Turn', exact=True)).to_be_enabled()
+        expect(canvas).to_have_attribute('data-playback', 'idle')
     close = page.get_by_role('button', name='Close panel', exact=True)
     if close.is_visible():
         close.click()

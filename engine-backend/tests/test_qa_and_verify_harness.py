@@ -1172,23 +1172,12 @@ def test_backend_file_filter_exact_nodeid_parity_skips_unassigned_imports_and_re
     assert shard_dry["timings_weights"] == str(verify.DEFAULT_TIMINGS_WEIGHTS.resolve())
 
 
-def test_recheck5_backend_workflow_fetches_pinned_19d20985_baseline_commit():
-    """Recheck Finding 5: backend CI shards must guarantee pinned 19d20985 commit is present when HEAD != base."""
-    from test_campaign_arc_migration import BASELINE_19D20985_COMMIT
+def test_backend_workflow_needs_no_commit_from_the_older_repository():
+    """The 19d20985 baseline is a checked-in contract; this repository never had the commit."""
+    from test_campaign_arc_migration import BASELINE_19D20985_COMMIT, BASELINE_19D20985_CONTRACT_PATH
 
     workflow = yaml.safe_load((ROOT / ".github/workflows/verify.yml").read_text(encoding="utf-8"))
-    backend_steps = workflow["jobs"]["backend"]["steps"]
-    checkout_step = next(
-        s for s in backend_steps if str(s.get("uses", "")).startswith("actions/checkout@")
-    )
-    checkout_depth = (checkout_step.get("with") or {}).get("fetch-depth")
-    backend_runs = "\n".join(str(step.get("run", "")) for step in backend_steps)
-    has_full_history = checkout_depth == 0
-    has_targeted_fetch = (
-        f"git fetch --no-tags --depth=1 origin {BASELINE_19D20985_COMMIT}" in backend_runs
-        and f"git cat-file -e {BASELINE_19D20985_COMMIT}" in backend_runs
-    )
-    assert has_full_history or has_targeted_fetch, (
-        "Backend CI job must fetch full history or explicitly fetch pinned baseline commit "
-        f"{BASELINE_19D20985_COMMIT} before running rollback compatibility tests."
-    )
+    runs = "\n".join(str(step.get("run", "")) for job in workflow["jobs"].values() for step in job["steps"])
+    assert "git fetch" not in runs and BASELINE_19D20985_COMMIT[:8] not in runs
+    contract = json.loads(BASELINE_19D20985_CONTRACT_PATH.read_text(encoding="utf-8"))
+    assert contract["baseline_commit"] == BASELINE_19D20985_COMMIT

@@ -19,7 +19,7 @@ Shipped in `map-visualizer/components/SpriteBillboard.tsx`, `LayeredRenderPass.t
 Shipped in `map-visualizer/components/GridTiles.tsx`, `TerrainGround.tsx`, `TacticalMarkers.tsx`, and `map-visualizer/lib/look.config.ts`.
 
 - **Backend authority:** paint only backend-supplied tile/target lists (`reachable_tiles`, `strike_tiles`, `attackable_unit_ids`, `deployment_tiles`, `cover_tiles`, `ability_tiles`, `visible_tiles`, `discovered_tiles`). Never compute reachability, occupancy, paths, or hit chances in the frontend.
-- **Ground-plane raycast picking:** `GroundPointerTracker` in `GridTiles.tsx` intersects pointer coordinates against the ground plane (`Y = 0`, adjusted for `supportHeights`). Never use per-tile `onPointerOver` handlers—billboards exceed one cell and steal ray hits (enforced by ESLint in `map-visualizer/eslint.config.mjs`).
+- **Ground-plane raycast picking:** `GroundPointerTracker` in `GridTiles.tsx` intersects pointer coordinates against the ground plane (`Y = 0`, adjusted for `supportHeights`; a tile without an entry lies at 0; `lib/tilePick.ts`). Never use per-tile `onPointerOver` handlers—billboards exceed one cell and steal ray hits (enforced by ESLint in `map-visualizer/eslint.config.mjs`).
 - **World-XZ stability:** every ground fill, rim, ring, and corner bracket lives in world XZ on `GROUND_LAYER`. A 90° Q/E camera yaw must never require a second screen-space mapping.
 - **Visual restraint:** use palette and alpha tokens from `LOOK` (`map-visualizer/lib/look.config.ts`, e.g. `palette.movement`, `palette.selection`, `palette.threat`) with normal blending—do not stack additive fills and halos that blow hovered tiles out to white. Show `pointer` / `crosshair` cursors only on interactive/targetable tiles.
 

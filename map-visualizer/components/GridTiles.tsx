@@ -21,6 +21,7 @@ import { TerrainGround } from "@/components/TerrainGround";
 import { TerrainScatter } from "@/components/TerrainScatter";
 import type { AmbientProfileId, LookConfig } from "@/lib/look.config";
 import { gridToWorld, TILE_SIZE, worldToGrid } from "@/lib/gridCoords";
+import { pickTile } from "@/lib/tilePick";
 import type { ReachableRouteView, Unit, Vec2 } from "@/lib/types";
 
 export { gridToWorld, TILE_SIZE, worldToGrid };
@@ -73,7 +74,7 @@ function tileKey(x: number, y: number): string {
 }
 
 /**
- * Pick tiles from the Y=0 ground plane so sprite billboards cannot steal
+ * Pick tiles from the ground (lib/tilePick.ts) so sprite billboards cannot steal
  * hover or click (they are larger than one cell).
  */
 function GroundPointerTracker({
@@ -115,8 +116,6 @@ function GroundPointerTracker({
     const el = gl.domElement;
     const raycaster = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
-    const hit = new THREE.Vector3();
-    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
     let downTile: Vec2 | null = null;
     let rightDownTile: Vec2 | null = null;
 
@@ -126,28 +125,7 @@ function GroundPointerTracker({
       ndc.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
       ndc.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(ndc, camera);
-      const supports = supportsRef.current;
-      if (supports && Object.keys(supports).length) {
-        let nearest: Vec2 | null = null;
-        let distance = Infinity;
-        for (const feet of new Set(Object.values(supports))) {
-          plane.constant = (-feet * TILE_SIZE) / 5;
-          if (raycaster.ray.intersectPlane(plane, hit) == null) continue;
-          const tile = worldToGrid(hit.x, hit.z, width, height);
-          if (supports[tileKey(tile.x, tile.y)] !== feet) continue;
-          const depth = raycaster.ray.origin.distanceToSquared(hit);
-          if (depth < distance) {
-            nearest = tile;
-            distance = depth;
-          }
-        }
-        return nearest;
-      }
-      plane.constant = 0;
-      if (raycaster.ray.intersectPlane(plane, hit) == null) return null;
-      const { x, y } = worldToGrid(hit.x, hit.z, width, height);
-      if (x < 0 || y < 0 || x >= width || y >= height) return null;
-      return { x, y };
+      return pickTile(raycaster.ray, width, height, supportsRef.current);
     };
 
     const onMove = (event: PointerEvent) => {
