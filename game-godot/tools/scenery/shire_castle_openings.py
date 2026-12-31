@@ -1,4 +1,4 @@
-"""Deployment comparisons for the placement viewer only. No campaign registration."""
+"""Compare live Greywoods and Castle Intrigue deployments with the previous open floor."""
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -6,7 +6,6 @@ from tempfile import TemporaryDirectory
 from ai_tactical import hazard_aware_reachable
 from campaign_player import project
 from los import cover_between
-from models import Unit, Vec3
 from srd.hide import would_have_los
 
 # Region, encounter, slice, party level, sample trip (both endpoints are fixed).
@@ -15,28 +14,6 @@ SITES = {
     "thornbrush": ("castle_intrigue", "encounter.bmci.thornbrush_boars", 1, 6, (7, 9), (7, 5)),
     "scriptorium": ("castle_intrigue", "encounter.bmci.deep_vault_scriptorium", 2, 9, (6, 9), (6, 3)),
 }
-
-# Playing on a Grid and Cover, rules/SRD_CC_v5.2.pdf. Use the same authored
-# objects as Smoking Bay. A bramble clump has one footprint even when rotated.
-# Model, label, NW tile, width, depth, facing. No decorative banks in the grid.
-BLOCKS = {
-    "rednut": [
-        ("flood_log", "Stranded trunk", 6, 6, 3, 1, "S"),
-        ("rednut_tree", "Rooted Rednut", 0, 8, 2, 2, "S"),
-    ],
-    "thornbrush": [
-        ("blackthorn", "Trail fork", 6, 6, 2, 1, "S"),
-        ("blackthorn", "West spur", 3, 5, 1, 2, "E"),
-        ("blackthorn", "West thicket", 1, 6, 2, 1, "N"),
-        ("blackthorn", "East spur", 10, 5, 2, 1, "S"),
-        ("blackthorn", "East thicket", 10, 6, 1, 2, "W"),
-        ("blackthorn", "North thicket", 4, 1, 1, 2, "E"),
-    ],
-    "scriptorium": [
-        ("scriptorium_table", "Writing table", 5, 6, 3, 1, "S"),
-    ],
-}
-
 
 def _measure(game, site, start, target):
     """Check legal stopping places, including both ends of each approach."""
@@ -87,7 +64,7 @@ def _measure(game, site, start, target):
             [would_have_los(a, b, units) for a, b in both], approaches)
 
 
-def proposal_opening(site):
+def shire_castle_opening(site):
     tests = str(Path(__file__).resolve().parents[3] / "engine-backend/tests")
     if tests not in sys.path:
         sys.path.append(tests)
@@ -115,35 +92,32 @@ def proposal_opening(site):
             raise ValueError("Expected the shuttered room without the solar-prism lantern")
         live = view.model_dump(mode="json")
         game = session._arc_combat.game
-        if game.tactical_interactions or game.interaction_loot or any(u.controller == "scenery" for u in state.units):
-            raise ValueError(f"Recheck existing objects and interactions in {eid}")
-        direct, old_cost, old, sight, approaches = _measure(game, site, start, target)
+        obstacles = [u.id for u in state.units if u.controller == "scenery"]
+        if not obstacles or not all(key.startswith(site + "-") for key in obstacles):
+            raise ValueError(f"Unexpected obstacles in {site}")
         taken = {(t.x, t.y) for t in state.deployment_tiles}
-        for u in game.units.values():
-            taken.update(u.occupied_cells())
-        models = {}
-        for model, name, x, y, w, h, facing in BLOCKS[site]:
-            key = f"{site}-{name.lower().replace(' ', '-')}"
-            unit = Unit(id=key, name=name, kind="authored_object", controller="scenery",
-                        position=Vec3(x=x, y=y, z=0), footprint_w=w, footprint_h=h,
-                        facing=facing, cover_degree="half")
-            cells = set(unit.occupied_cells())
-            if key in game.units or cells & taken or not all(game.grid.in_bounds(*c) for c in cells):
+        for u in state.units:
+            if u.controller != "scenery":
+                taken.update(u.occupied_cells())
+        for key in obstacles:
+            cells = set(game.units[key].occupied_cells())
+            if cells & taken or not all(game.grid.in_bounds(*c) for c in cells):
                 raise ValueError(f"Bad footprint for {key}")
             taken.update(cells)
-            models[key] = model
-            game.units[key] = unit
 
-        proposal = project(session)
-        after = proposal.combat
-        if (any(getattr(state, field) != getattr(after, field) for field in (
+        detour, new_cost, new, lines, reachable = _measure(game, site, start, target)
+        # Keep the real campaign projection intact. Remove only the new scenery
+        # from this disposable game for the open-floor comparison.
+        for key in obstacles:
+            del game.units[key]
+        previous = project(session).combat
+        direct, old_cost, old, sight, approaches = _measure(game, site, start, target)
+        if (any(getattr(state, field) != getattr(previous, field) for field in (
                 "deployment_tiles", "deployment_targets", "deployment_pending", "visible_tiles",
                 "bright_light_tiles", "dim_light_tiles", "combat_actions", "scenery_placements"))
-                or [u for u in after.units if u.id not in models] != state.units
-                or {u.id for u in after.units if u.controller == "scenery"} != set(models)
+                or [u for u in state.units if u.id not in obstacles] != previous.units
                 or game.tactical_interactions or game.interaction_loot):
-            raise ValueError(f"Opening changed outside proposed objects in {site}")
-        detour, new_cost, new, lines, reachable = _measure(game, site, start, target)
+            raise ValueError(f"Opening changed outside the scenery in {site}")
         if approaches != reachable:
             raise ValueError(f"Changed approaches in {site}: {approaches ^ reachable}")
         if sight != lines or new_cost <= old_cost:
@@ -153,6 +127,6 @@ def proposal_opening(site):
         print(f"{site}: {sum(changes[:n])}/{n} enemy and {sum(changes[n:])}/{n} hero lines change cover, "
               f"{sum(lines)}/{len(lines)} clear. {old_cost:.2f} -> {new_cost:.2f} squares. "
               f"{direct} -> {detour}", flush=True)
-        return dict(campaign=live, proposal=proposal.combat.model_dump(mode="json"), site=site,
-                    models=models, routes=[direct, detour], costs=[old_cost, new_cost],
+        return dict(campaign=live, open_floor=previous.model_dump(mode="json"), site=site,
+                    obstacles=obstacles, routes=[direct, detour], costs=[old_cost, new_cost],
                     changed=sum(changes[:n]), pairs=n)

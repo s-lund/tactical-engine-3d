@@ -1,6 +1,6 @@
 # Placing scenery on tactical maps
 
-**Twelve live layouts and three proposals.** [Open the viewer](../game-godot/placements.cmd) at the Imperial Fleet or run `game-godot\placements.cmd -- --map 13` for the [next three proposals](#maps-1315-for-review). Maps 7–12 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. Maps 10–12 also compare routes and cover with the previous open floor. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
+**Fifteen live layouts.** [Open the viewer](../game-godot/placements.cmd) at the Imperial Fleet or run `game-godot\placements.cmd -- --map 13` for the [Greywoods Shire and Castle Intrigue](#greywoods-shire-and-castle-intrigue). Maps 7–15 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. Maps 10–15 also compare routes and cover with the previous open floor. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
 
 Select a map in the sidebar or use **← / →**, then click a prop or its group. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares layouts at the same camera angle. **F** shows cover cells in gold and model bases and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
 
@@ -22,7 +22,7 @@ These are opening positions only. The new cover locations matter once characters
 
 ## Live placements
 
-Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. All twelve encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). For maps 4–6 the server supplies [room anchors](../engine-backend/adventure/hollowbeck_scenery.py) and Godot [fits the models and supports](../game-godot/scripts/hollowbeck_scenery.gd) to them.
+Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. All fifteen encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). For maps 4–6 the server supplies [room anchors](../engine-backend/adventure/hollowbeck_scenery.py) and Godot [fits the models and supports](../game-godot/scripts/hollowbeck_scenery.gd) to them.
 
 | Encounter | What the backend provides today | Placement |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ The three regional fights share a dry, level 14 × 12 arena. [Godot](../game-god
 
 **B** opens the story and tactics brief. **F** also traces a sample route in white. Compare **Previous** and **Live** for the same hero and destination. The [opening generator](../game-godot/tools/scenery/bay_openings.py) uses the engine's movement layers with a generous distance budget so a trip may take multiple turns. Each enemy still has a passage across the map with its full footprint.
 
-The [campaign](../engine-backend/campaign_arcs_smoking_bay.py) supplies the eight obstacles as scenery units before deployment. They block movement and offer directional half cover. [Godot](../game-godot/scripts/smoking_bay_scenery.gd) fits a model to each projected unit and adds the banks and seabed. The earlier floor is available only in the viewer. [Regression tests](../engine-backend/tests/test_smoking_bay_scenery.py) exercise deployment, movement, cover, live checkpoint replay and settlement, including both trench bosses.
+The [campaign](../engine-backend/campaign_arc_scenery.py) supplies the eight obstacles as scenery units before deployment. They block movement and offer directional half cover. [Godot](../game-godot/scripts/smoking_bay_scenery.gd) fits a model to each projected unit and adds the banks and seabed. The earlier floor is available only in the viewer. [Regression tests](../engine-backend/tests/test_smoking_bay_scenery.py) exercise deployment, movement, cover, live checkpoint replay and settlement, including both trench bosses.
 
 | Map and story | Interpretation | Effect from the opening positions |
 | --- | --- | --- |
@@ -55,9 +55,11 @@ The [campaign](../engine-backend/campaign_arcs_smoking_bay.py) supplies the eigh
 | 11 · [Azure Trial](../content/text/blackmarsh_smoking_bay_slice2.yaml#L112) | The merfolk tend gardens on the terraces. Two staggered coral heads reach into the trial ground and leave a three-cell central aisle. | Eight blocked cells. The sample route skirts the west reef. Cover changes on 1 of 12 lines. |
 | 12 · [Crystal Trench](../content/text/blackmarsh_smoking_bay_slice2.yaml#L123) | The scattered crystal bones belong to a skeleton drawing itself together. The rib cage and vertebrae follow one line across the mud. The vents are an interpretation of the bubbles and imply no hazard. | Thirteen blocked cells. A one-cell gap lets a smaller swimmer cut through. Cover changes on 1 of 8 lines. |
 
-## Maps 13–15 for review
+## Greywoods Shire and Castle Intrigue
 
-These maps open on **Proposal**. Press **Tab** for the unmodified **Live** opening and again to return at the same angle and zoom. **B** toggles the story and tactics notes. **F** traces a route in white. The [opening generator](../game-godot/tools/scenery/proposal_openings.py) takes the live snapshot first, then adds half-cover objects only to that temporary battle. The [viewer](../game-godot/scripts/placement_proposals.gd) dresses those objects and the perimeter. The campaign has no new obstacles, actions or rewards.
+Maps 13–15 open on **Live**. **Tab** shows the **Previous** open floor at the same angle and zoom. **B** toggles the story and tactics notes. **F** traces a route in white.
+
+The [regional campaign](../engine-backend/campaign_arc_scenery.py) reserves nine scenery units before placing enemies, familiars and steeds. Their occupied squares block movement and offer directional half cover. [Godot](../game-godot/scripts/shire_castle_scenery.gd) maps their IDs to models and adds the banks and wall bays outside the playable grid. The [opening generator](../game-godot/tools/scenery/shire_castle_openings.py) takes the live campaign snapshot first, then removes the obstacles in a temporary game to reconstruct the previous opening. This adds no actions, hazards or rewards.
 
 | Narration and encounter setup | What the story establishes | Inferred placement and effect |
 | --- | --- | --- |
@@ -69,30 +71,30 @@ These maps open on **Proposal**. Press **Tab** for the unmodified **Live** openi
 
 Costs are backend movement costs in squares, including diagonal travel, with enough budget for multiple turns. The endpoints are zero-based. Cover counts show how many opening lines change in each direction. Every sight line stays clear.
 
-| Map | Example from deployment | Live → proposed cost | Enemy → hero | Hero → enemy |
+| Map | Example from deployment | Previous → live cost | Enemy → hero | Hero → enemy |
 | --- | --- | --- | --- | --- |
 | 13 | (7, 9) to (7, 5) | 4 → 6.83 | 3/20 | 5/20 |
 | 14 | (7, 9) to (7, 5) | 4 → 5.41 | 5/16 | 7/16 |
 | 15 | (6, 9) to (6, 3) | 6 → 7.66 | 7/16 | 7/16 |
 
-The generator checks the nine deployment cells, each actor's route across the arena, access to both flanks, and which opposing figures each actor can stand beside. The stationary front rank already screens the rear rogue from the huge constrictors. The proposal preserves those opening approaches. These checks cover deployment snapshots only.
+The generator checks the nine deployment cells, each actor's route across the arena, access to both flanks, and which opposing figures each actor can stand beside. The stationary front rank already screens the rear rogue from the huge constrictors. The live layouts preserve those opening approaches. [Campaign tests](../engine-backend/tests/test_shire_castle_scenery.py) also confirm deployment, restore live checkpoints, let enemies take their turns and settle each battle.
 
 ### Rebuild and review
 
 Use the [Smoking Bay setup](../prompts/2026-12-30-smoking-bay-scenery.md) with the earlier scenery installed. Build the eight additions with the workshop Python environment. The full `--placement` build also includes them.
 
 ```powershell
-python game-godot/tools/scenery/build.py --proposals
+python game-godot/tools/scenery/build.py --shire-castle
 godot --headless --path game-godot --import
 uv run --project engine-backend --locked python game-godot/tools/scenery/encounters.py
 godot --headless --path game-godot res://scenes/placements.tscn -- --check
-godot --path game-godot --windowed --resolution 1440x810 res://scenes/placements.tscn -- --proposals --views 4 --shots pictures/review13-orbit
+godot --path game-godot --windowed --resolution 1440x810 res://scenes/placements.tscn -- --shire-castle --views 4 --shots pictures/live-13-angles
 game-godot\placements.cmd -- --map 13
 ```
 
 The [outdoor builders](../game-godot/tools/scenery/river_island.py) add `rednut_tree`, `clay_den`, `flood_log`, `blackthorn` and `abrams_freight`. Existing oak, briar, reed, scrub and stone models fill out both shores. The [room builders](../game-godot/tools/scenery/scriptorium.py) add `retort_bay`, `mirror_shaft` and `scriptorium_table`.
 
-The [review checklist](../prompts/2026-12-31-scenery-preview-checks.md) is for the offline viewer. The same author wrote and reviewed the panel copy against the narration, campaign choices, measured routes and rendered window. No adventure prose changed.
+See the [integration checklist](../prompts/2026-12-31-scenery-preview-checks.md) and [panel review](writing/shire-castle-scenery.md).
 
 ## Story and tactics brief for each new layout
 

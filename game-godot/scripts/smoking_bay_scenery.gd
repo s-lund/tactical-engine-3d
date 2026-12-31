@@ -53,23 +53,6 @@ const BANKS := {
 	],
 }
 
-static func fit(battle: Battle, unit: Dictionary) -> Dictionary:
-	var key: String = MODELS[unit.id]
-	var cell := Vector2i(unit.position.x, unit.position.y)
-	var at := battle.spot(unit,cell.x,cell.y,battle.feet(unit))
-	var yaw := Figure.angle(unit.facing)
-	var row := {hint = {feature_id = unit.id, anchor = "unit"}, title = unit.name,
-		tile = cell, centre = battle.land.on(cell.x,cell.y), target = at, origin = at,
-		model = key, height = 0., yaw = yaw, span = maxf(5.,unit.footprint_w*2.7),
-		parts = [], cells = Battle.tiles_of(unit), reason = ""}
-	var card: Dictionary = Kinds.models.get(key,{})
-	if not card.has("fit") or not ResourceLoader.exists("res://models/%s/%s.glb" % [key,key]):
-		row.reason = "Missing " + key
-		return row
-	row.height = card.height_m
-	row.parts.append({key = key, id = unit.id, origin = at, yaw = yaw, ground = card.fit.ground})
-	return row
-
 static func arrange(land: Land, site: String) -> Array[Dictionary]:
 	var groups := Land.REGIONS.clusters(land,site,BANKS[site])
 	for row in groups:

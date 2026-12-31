@@ -14,8 +14,8 @@ from adventure.world import WorldSession
 from models import Vec2
 
 
-# Earlier arrangements of the live mill and mine. The new proposals are
-# independent comparisons, with their own unmodified campaign snapshots.
+# Earlier arrangements of the live mill and mine. The regional maps
+# use live campaigns and compare obstacles against the previous open floor.
 PREVIOUS = {
     "encounter.bandits": {(4, 0): (1, 0), (5, 0): (10, 0), (7, 9): (1, 9), (8, 9): (10, 9)},
     "encounter.adit": {(6, 3): (2, 7), (7, 3): (7, 2)},
@@ -147,7 +147,7 @@ def regional_opening(arc, encounter_id, level, *, full_moon=False):
 
 if __name__ == "__main__":
     from bay_openings import bay_opening
-    from proposal_openings import SITES, proposal_opening
+    from shire_castle_openings import SITES, shire_castle_opening
 
     states = [opening("drowned_mill", "encounter.bandits"),
               opening("hollowbeck", "encounter.row_skeletons"),
@@ -159,7 +159,7 @@ if __name__ == "__main__":
               regional_opening("greywoods_shire", "encounter.bmgw.0608_ashdown_creek", 6),
               regional_opening("southern_frontier", "encounter.bmsf.1709_weretiger_monolith", 9, full_moon=True)]
     states.extend(bay_opening(site) for site in ("fleet", "garden", "trench"))
-    states.extend(proposal_opening(site) for site in SITES)
+    states.extend(shire_castle_opening(site) for site in SITES)
     path = GAME / "build" / "encounters.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(states, separators=(",", ":")), encoding="utf-8")

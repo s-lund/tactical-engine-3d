@@ -4,6 +4,8 @@
 
 - [x] **Faster campaign server (30 December 2026)** — Campaign fights need about a third less time per request and the room map about 40% less, with the same replies, dice and saves. [Measurements](docs/restructuring/benchmark.md#10-campaign-fights-and-the-room-map-30-december-2026) · [Learnings](learnings/2026-12-30-campaign-server-speed.md) · [Prompt](prompts/2026-12-30-campaign-server-speed.md).
 
+- [x] **Greywoods Shire and Castle Intrigue scenery** — [Maps 13–15](docs/scenery-placement-alignment.md#greywoods-shire-and-castle-intrigue) use the approved river bend, boar trails and shuttered scriptorium in live battles. The server reserves nine obstacles before spawning enemies. [Rebuild and compare](prompts/2026-12-31-scenery-preview-checks.md) with the previous open floors.
+
 - [x] **Smoking Bay scenery** — The Imperial Fleet, Azure Trial and Crystal Trench use [nine reusable models](prompts/2026-12-30-smoking-bay-scenery.md) and live tactical obstacles. [Maps 10–12](game-godot/placements.cmd) compare routes and cover with the previous open floor.
 
 - [x] **Regional scenery** — Holms Ridge, Ashdown Creek and the Tave Marshes use [nine reusable models](prompts/2026-12-30-regional-scenery.md) in live battles. [Maps 7–9](game-godot/placements.cmd) show the same keep terrace, timber ford and moonlit tidal channels.

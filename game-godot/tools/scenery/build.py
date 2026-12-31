@@ -137,12 +137,12 @@ BAY = {fn.__name__: (family, fn, None) for family, fn in [
     ("coral", bay.coral_bommie), ("reef", bay.grotto_ledge), ("coral", bay.sea_plumes),
     ("vertebrae", bay.crystal_spine), ("ribs", bay.glass_ribs), ("vent", bay.vent_field),
 ]}
-PROPOSALS = {fn.__name__: (family, fn, None) for family, fn in [
+SHIRE_CASTLE = {fn.__name__: (family, fn, None) for family, fn in [
     ("oak_tree", river_island.rednut_tree), ("bank", river_island.clay_den), ("logs", river_island.flood_log),
     ("thorny_hedge", river_island.blackthorn), ("crate", river_island.abrams_freight),
     ("shelf", scriptorium.retort_bay), ("wall", scriptorium.mirror_shaft), ("workbench", scriptorium.scriptorium_table),
 ]}
-ALL = RECIPES | EDGE_CRATES | HOLLOWBECK | CROSSINGS | BAY | PROPOSALS
+ALL = RECIPES | EDGE_CRATES | HOLLOWBECK | CROSSINGS | BAY | SHIRE_CASTLE
 LARGE = {"pollard_oak", "split_boulder", "ash_pillar", "ice_floe", "ice_spires", "pressure_ridge",
          "ice_bridge", "copper_oak", "balanced_boulder", "sack_cart", "fractured_pillar",
          "iron_door", "shelf", "ruined_wall", "spoil", "calving_shelf", "hollow_oak",
@@ -232,8 +232,8 @@ if __name__ == "__main__":
                       help="Build the nine ridge, ford and tidal marsh models")
     sets.add_argument("--bay", action="store_const", const=BAY, dest="collection",
                       help="Build the nine Smoking Bay models")
-    sets.add_argument("--proposals", action="store_const", const=PROPOSALS, dest="collection",
-                      help="Build the models for placement previews 13–15")
+    sets.add_argument("--shire-castle", "--proposals", action="store_const", const=SHIRE_CASTLE, dest="collection",
+                      help="Build the models for live encounters 13–15")
     sets.add_argument("--placement", action="store_true", help="Measure installed scenery and build missing battle models")
     args = parser.parse_args()
     if args.placement:
@@ -254,7 +254,7 @@ if __name__ == "__main__":
                 continue
             vertices, _ = Glb(path.with_suffix(".glb")).solid()
             write(path, json.loads(path.read_text(encoding="utf8")) | {"fit": fit_card(vertices)})
-        args.names = missing + list(EDGE_CRATES) + list(HOLLOWBECK) + list(CROSSINGS) + list(BAY) + list(PROPOSALS)
+        args.names = missing + list(EDGE_CRATES) + list(HOLLOWBECK) + list(CROSSINGS) + list(BAY) + list(SHIRE_CASTLE)
     names = args.names or list(args.collection or ALL)
     for name in names:
         if name not in ALL:

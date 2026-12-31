@@ -54,11 +54,14 @@ func refresh(battle: Battle, state: Dictionary) -> void:
 		_groups.clear()
 		if _site: _groups = Land.REGIONS.arrange(battle.land, _site)
 	if not Kinds.scenery_drawn:
-		if Land.BAY.BANKS.has(_site):
+		var models := {}
+		if Land.BAY.BANKS.has(_site): models = Land.BAY.MODELS
+		elif Land.REGIONS.SHIRE_CASTLE.BANKS.has(_site): models = Land.REGIONS.SHIRE_CASTLE.MODELS
+		if models:
 			for unit: Dictionary in state.units:
 				if unit.controller != "scenery" or unit.kind != "authored_object": continue
-				if unit.get("concealed", false) or not Land.BAY.MODELS.has(unit.id): continue
-				var piece := Land.BAY.fit(battle,unit)
+				if unit.get("concealed", false) or not models.has(unit.id) or not String(unit.id).begins_with(_site + "-"): continue
+				var piece := Land.REGIONS.fit(battle,unit,models[unit.id])
 				rows.append(piece)
 				if not piece.reason: by_unit[unit.id] = piece
 		rows.append_array(_groups)
