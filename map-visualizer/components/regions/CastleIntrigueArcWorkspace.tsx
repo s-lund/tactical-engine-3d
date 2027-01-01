@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { CampaignIntent, CastleIntrigueArcView } from "@/lib/campaign";
+import type { RoadRemarkView } from "@/lib/generated-api";
 import {
   ArcActionRow,
   ArcClocksList,
@@ -12,6 +13,7 @@ import {
   ArcMessagesCard,
   ArcPortraitsStrip,
   ArcReturnButton,
+  ArcRoadRemarksSection,
 } from "./shared";
 
 const SITE_LEDGER_LABELS: Record<string, string> = {
@@ -57,10 +59,12 @@ export function CastleIntrigueArcWorkspace({
   ci,
   busy,
   onIntent,
+  roadRemarks = [],
 }: {
   ci: CastleIntrigueArcView;
   busy: boolean;
   onIntent: (intent: CampaignIntent) => void;
+  roadRemarks?: RoadRemarkView[];
 }) {
   const [tab, setTab] = useState<"sites" | "factions" | "clocks">("sites");
   const prepActions = ci.actions.filter((a) => a.category === "prep");
@@ -202,6 +206,8 @@ export function CastleIntrigueArcWorkspace({
           <div className="flex flex-wrap gap-2">
             <ArcReturnButton label="← Castle Blackmarsh Harbor" busy={busy} onIntent={onIntent} />
           </div>
+
+          <ArcRoadRemarksSection remarks={roadRemarks} />
 
           {prepActions.length > 0 && (
             <section aria-label="Tactical preparation" className="space-y-2">

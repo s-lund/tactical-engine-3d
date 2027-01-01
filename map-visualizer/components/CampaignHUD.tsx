@@ -409,7 +409,7 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
       ) : data.regional_arcs?.active_arc === "northeast_wilds" && data.regional_arcs.northeast_wilds ? (
         <NortheastWildsArcWorkspace nw={data.regional_arcs.northeast_wilds} busy={blocked} onIntent={onIntent} />
       ) : data.regional_arcs?.active_arc === "castle_intrigue" && data.regional_arcs.castle_intrigue ? (
-        <CastleIntrigueArcWorkspace ci={data.regional_arcs.castle_intrigue} busy={blocked} onIntent={onIntent} />
+        <CastleIntrigueArcWorkspace ci={data.regional_arcs.castle_intrigue} busy={blocked} onIntent={onIntent} roadRemarks={data.road_remarks ?? []} />
       ) : (
         <DistrictScene key={data.view.location} data={data} busy={blocked} onTravel={travel} controls={controls} desktop roadRemarks={data.road_remarks ?? []} />
       )}

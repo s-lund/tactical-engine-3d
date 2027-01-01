@@ -37,6 +37,22 @@ speakers:
       accents: {}
       pronunciation:
         Thanes: THAYNZ.
+  - id: actor.bmci.thanes
+    role: character
+    characterization: Captain General Matthew Thanes, seasoned commander of the Blackmarsh Company of Adventurers, organizing overland caravans to Greywood, the Ostrobards, Newcombe Shire, and Southland.
+    voice:
+      register: Gruff, dependable road-captain.
+      cadence: Direct assessments of cargo, guard rosters, and extortion along the town gates.
+      accents: {}
+      pronunciation: {}
+  - id: actor.bmci.kestrel
+    role: character
+    characterization: High Archivist Kestrel, elderly caretaker of the decayed Temple of Thoth, defending centuries of Bright Empire and Blackmarsh scrolls through honest library fees.
+    voice:
+      register: Scholarly, dry, quietly proud.
+      cadence: Measured sentences anchored in dates, seals, and exact parchment provenance.
+      accents: {}
+      pronunciation: {}
   - id: narrator
     role: narrator
     characterization: Observes concrete details in present tense. Never decides player feelings or promotes
@@ -354,3 +370,88 @@ assets:
     context: Shown at loc.bm.harbor when hollowbeck_played is true and southlander_state is returned or freed.
     source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§3, 9.
     review: {status: approved, digest: c7db0f2a74ff318a6eb12814b6e1011da374a95708bc42be6293a7f73d06aa8d, record: docs/writing/road-to-the-castle.md}
+  - id: road.thanes.wheel_stamp_ledger
+    kind: dialogue
+    text: >-
+      That river ledger matches a stain in my old freight books. Sacks of
+      Ashgate flour stamped with a small wheel went off the Ash to a waiting
+      cart, and the driver fenced the surplus here through the Company of
+      Honorable Men.
+    speaker: actor.bmci.thanes
+    delivery:
+      intention: Retell the stolen Ashgate flour cart and tie its surplus to the Company of Honorable Men using the party's river ledger.
+      emotion: gruff_recognition
+      intensity: restrained
+      direction: Blunt road-captain cadence; taps the river ledger once against his caravan manifest.
+      addressee: A party carrying the Ashgate mill ledger at Abrams Wharves & Adventurers' Caravan Yard.
+    context: Shown in Castle Intrigue at loc.bmci.abrams_caravan_quarter when mill_played or hollowbeck_played is true and item.ledger is a keepsake.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§3, 4, 8; Blackmarsh town establishments 10-11 (RTF L264-269).
+    review: {status: approved, digest: 76c7eb7363ba5b7ef886f1f4916ebb22516912d8822ac02bb6e9d49a91440831, record: docs/writing/road-to-the-castle.md}
+  - id: road.thanes.wheel_stamp
+    kind: dialogue
+    text: >-
+      You came down the Ash, didn't you? Sacks of Ashgate flour stamped with a
+      small wheel went off that river to a waiting cart, and half the surplus
+      turned up in stolen harbor lots here—fenced straight through the Company
+      of Honorable Men.
+    speaker: actor.bmci.thanes
+    delivery:
+      intention: Retell the stolen wheel-stamped flour cart in one sentence and tie its surplus to the Company of Honorable Men.
+      emotion: gruff_recognition
+      intensity: restrained
+      direction: Plain, direct caravanmaster speech; glances toward the harbor freight yard.
+      addressee: A party from the Ash road without the mill ledger at Abrams Wharves & Adventurers' Caravan Yard.
+    context: Shown in Castle Intrigue at loc.bmci.abrams_caravan_quarter when mill_played or hollowbeck_played is true and item.ledger is not a keepsake.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§3, 4, 8; Blackmarsh town establishments 10-11 (RTF L264-269).
+    review: {status: approved, digest: 81ec1259a8520b8280e272e93b960152142c93a7c212e37c586fdb50febed8e1, record: docs/writing/road-to-the-castle.md}
+  - id: road.thanes.southlander_returned
+    kind: dialogue
+    text: >-
+      My Southland scout made it back to the yard and gave his report. He
+      trailed that flour cart off the Ash track straight into Corrin Vale's
+      mine and kept his mouth shut to stay alive. I owe you a straight thanks
+      for bringing him out.
+    speaker: actor.bmci.thanes
+    delivery:
+      intention: Confirm the freed Southlander returned to Thanes's caravan yard and thank the party plainly without inventing a reward.
+      emotion: gratitude
+      intensity: restrained
+      direction: Steady, unsentimental nod; gruff respect from one road hand to another.
+      addressee: A party that freed the Southlander in Hollowbeck, visiting Abrams Wharves & Adventurers' Caravan Yard.
+    context: Shown in Castle Intrigue at loc.bmci.abrams_caravan_quarter when hollowbeck_played is true and southlander_state is returned or freed.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§3, 8, 9; Blackmarsh town establishment 10 (RTF L264-266).
+    review: {status: approved, digest: 16ed6fbf12f4ef2b86d8d4e5c672131063875b67ed3865417794341779ded35a, record: docs/writing/road-to-the-castle.md}
+  - id: road.thanes.southlander_missing
+    kind: dialogue
+    text: >-
+      I am still short one Southland scout—a quiet man who went down the Ash
+      track chasing word of a stray flour cart and never checked back into the
+      yard. By now I have struck his name off the roster.
+    speaker: actor.bmci.thanes
+    delivery:
+      intention: Mark the absence of the unfreed Southlander scout plainly so the consequence of Hollowbeck carries into Castle Intrigue.
+      emotion: sober_resignation
+      intensity: restrained
+      direction: Dry, clipped road-captain tone; shuts his roster ledger flat.
+      addressee: A party that played Hollowbeck without freeing the Southlander, visiting Abrams Wharves & Adventurers' Caravan Yard.
+    context: Shown in Castle Intrigue at loc.bmci.abrams_caravan_quarter when hollowbeck_played is true and southlander_state is not_freed.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§3, 8, 9; Blackmarsh town establishment 10 (RTF L264-266).
+    review: {status: approved, digest: 9e11db2280bbb24c69be515a9215d5d73658681214ef38ffd971c8d0f9b3a3a5, record: docs/writing/road-to-the-castle.md}
+  - id: road.kestrel.grey_sphere
+    kind: dialogue
+    text: >-
+      No Bright Empire seal matches that warm, seamless grey sphere, and
+      Thoth's rolls record no enchantment in it. The closest notes describe a
+      buried cube with an unopened door beneath the northeast ant warrens, and
+      strange stone from The Mountain That Fell—a resemblance only, never
+      proof. Whatever sits behind that stone door stays closed.
+    speaker: actor.bmci.kestrel
+    delivery:
+      intention: Give an honest archival appraisal of the grey sphere citing only unproved resemblances to the buried cube and The Mountain That Fell while keeping the stone door closed.
+      emotion: measured_curiosity
+      intensity: restrained
+      direction: Slow, scholarly cadence; turns the warm sphere once beneath the tallow lamp before setting it down.
+      addressee: A party carrying the grey sphere keepsake at the Temple of Thoth in Castle Intrigue.
+    context: Shown in Castle Intrigue at loc.bmci.temple_of_thoth when item.sphere is present in RoadMemory.keepsakes.
+    source: docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md §§3, 8; Blackmarsh RTF L238-240, L307-311, L384.
+    review: {status: approved, digest: 83b8f830d2bf273af1248badc893fbab8f18d701212dcb4d51ebadd4e37a9c54, record: docs/writing/road-to-the-castle.md}
