@@ -737,12 +737,25 @@ def project(session, *, notice=None, presentation=None):
             else []
         )
         road_arrival = build_road_arrival(road_memory) if (road_memory is not None and state.revision == 0) else None
-        road_remarks = build_road_remarks(
-            road_memory,
-            location=state.location,
-            dialogue_actor=state.dialogue_actor,
-            in_regional_arc=in_regional_arc,
-            quests=state.quests,
+        active_arc = regional_arcs.active_arc if regional_arcs is not None else 'none'
+        active_arc_view = (
+            getattr(regional_arcs, active_arc, None)
+            if (regional_arcs is not None and active_arc != 'none')
+            else None
+        )
+        regional_location = getattr(active_arc_view, 'location_id', None) if active_arc_view is not None else None
+        road_remarks = (
+            []
+            if in_arc_combat
+            else build_road_remarks(
+                road_memory,
+                location=state.location,
+                dialogue_actor=state.dialogue_actor,
+                in_regional_arc=in_regional_arc,
+                active_arc=active_arc,
+                regional_location=regional_location,
+                quests=state.quests,
+            )
         )
         return m.CampaignView(id=session.instance_id, party_id=session.party_id,
             party_name=session._record.party_name or ', '.join(r.name for r in state.party.records.values()),

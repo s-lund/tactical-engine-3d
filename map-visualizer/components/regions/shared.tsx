@@ -11,6 +11,7 @@ import type {
   CampaignIntent,
   RegionalArcsView,
 } from "@/lib/campaign";
+import type { RoadRemarkView } from "@/lib/generated-api";
 import {
   arcOptionActionLabel,
   canLaunchArcOption,
@@ -208,6 +209,44 @@ export function ArcMessagesCard({
         </p>
       ))}
     </section>
+  );
+}
+
+export function ArcRoadRemarksSection({
+  remarks,
+}: {
+  remarks?: RoadRemarkView[];
+}) {
+  if (!remarks?.length) return null;
+  return (
+    <div
+      data-road-remarks=""
+      className="space-y-2 border-t border-stone-800 pt-2.5"
+    >
+      {remarks.map((remark) => (
+        <section
+          key={remark.id}
+          data-road-remark={remark.id}
+          aria-label={remark.title}
+          className="rounded border border-amber-700/70 bg-amber-950/25 p-3"
+        >
+          <h2 className="mb-1.5 text-xs uppercase tracking-wide text-amber-200">
+            {remark.title}
+          </h2>
+          <div className="flex items-start gap-2.5">
+            {remark.portrait_url && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={remark.portrait_url}
+                alt=""
+                className="h-16 w-12 shrink-0 rounded border border-amber-200/30 object-cover object-top"
+              />
+            )}
+            <p className="text-sm leading-6 text-stone-100">{remark.text}</p>
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }
 

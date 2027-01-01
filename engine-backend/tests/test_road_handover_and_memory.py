@@ -414,3 +414,219 @@ def test_six_mill_and_hollowbeck_text_changes():
     assert "eastern mine" in next(
         f.summary for f in DEFAULT_REGION_FACTS["hollowbeck"][1] if f.category == "prevalent_mineral"
     )
+
+
+def _enter_castle_intrigue(tab: Tab, camp: dict, slice_name: str = "slice1") -> dict:
+    return intent(
+        tab,
+        {
+            "type": "regional_arc",
+            "arc": "hub",
+            "method": "enter_castle_intrigue",
+            "params": {"slice": slice_name},
+        },
+        view=camp,
+    )
+
+
+def _ci_action(tab: Tab, camp: dict, method: str, params: dict | None = None) -> dict:
+    return intent(
+        tab,
+        {
+            "type": "regional_arc",
+            "arc": "castle_intrigue",
+            "method": method,
+            "params": dict(params or {}),
+        },
+        view=camp,
+    )
+
+
+def test_step10_castle_intrigue_thanes_and_kestrel_full_road_payoffs(client):
+    tab = Tab(client)
+    road_p = _create_saved_party(tab, "Step 10 Full Road Band")
+    _seed_party_post_mill(road_p["id"], money_cp=50000, wheel_running=True, wren_flag="flag.promised_wren")
+    hb = _seed_hollowbeck_save(
+        road_p["id"],
+        flags={"flag.quest_accepted", "flag.quest_complete", "flag.vale_dead", "flag.prisoner_returned"},
+        prisoners={
+            "actor.tam": "returned",
+            "actor.sela": "returned",
+            "actor.ned": "returned",
+            "actor.hessian": "returned",
+        },
+        extra_inventory={"item.sphere": 1},
+        hero_xp=1000,
+    )
+    entered = tab.post("/campaigns", {"party_id": hb["id"], "party_revision": hb["revision"], "handover": {}})
+    assert entered.status_code == 200, entered.text
+    camp = entered.json()
+
+    # Enter Castle Intrigue Slice 1 at Merry Legs Banquet Hall: no road remarks leak here.
+    ci_ml = _enter_castle_intrigue(tab, camp, "slice1")
+    assert ci_ml["regional_arcs"]["active_arc"] == "castle_intrigue"
+    assert ci_ml["regional_arcs"]["castle_intrigue"]["location_id"] == "loc.bmci.merry_legs_hall"
+    assert ci_ml["road_remarks"] == []
+
+    # Visit Abrams Wharves & Adventurers' Caravan Yard: Matthew Thanes reacts to ledger/wheel stamp + returned scout.
+    ci_yard = _ci_action(tab, ci_ml, "travel_to", {"destination": "loc.bmci.abrams_caravan_quarter"})
+    assert [r["id"] for r in ci_yard["road_remarks"]] == [
+        "road.thanes.wheel_stamp_ledger",
+        "road.thanes.southlander_returned",
+    ]
+    wheel_r, scout_r = ci_yard["road_remarks"]
+    assert wheel_r["speaker"] == "actor.bmci.thanes"
+    assert wheel_r["portrait_key"] == "matthew_thanes"
+    assert wheel_r["portrait_url"] == "/assets/sprites/portraits/matthew_thanes/matthew_thanes_portrait.png"
+    assert "small wheel" in wheel_r["text"] and "Company of Honorable Men" in wheel_r["text"]
+    assert "waiting cart" in wheel_r["text"]
+    assert scout_r["speaker"] == "actor.bmci.thanes"
+    assert "Southland scout" in scout_r["text"] and "Corrin Vale" in scout_r["text"]
+
+    # Revisit continuity: remarks remain accurate after auditing Thanes's ledger.
+    ci_audited = _ci_action(tab, ci_yard, "audit_thanes_caravan_ledger")
+    assert [r["id"] for r in ci_audited["road_remarks"]] == [
+        "road.thanes.wheel_stamp_ledger",
+        "road.thanes.southlander_returned",
+    ]
+
+    # Visit Temple of Thoth: High Archivist Kestrel reacts to the grey sphere keepsake.
+    ci_thoth = _ci_action(tab, ci_audited, "travel_to", {"destination": "loc.bmci.temple_of_thoth"})
+    assert [r["id"] for r in ci_thoth["road_remarks"]] == ["road.kestrel.grey_sphere"]
+    kestrel_r = ci_thoth["road_remarks"][0]
+    assert kestrel_r["speaker"] == "actor.bmci.kestrel"
+    assert kestrel_r["portrait_key"] == "high_archivist_kestrel"
+    assert kestrel_r["portrait_url"] == "/assets/sprites/portraits/high_archivist_kestrel/high_archivist_kestrel_portrait.png"
+    assert "grey sphere" in kestrel_r["text"]
+    assert "buried cube" in kestrel_r["text"] and "The Mountain That Fell" in kestrel_r["text"]
+    assert "never proof" in kestrel_r["text"] and "stays closed" in kestrel_r["text"]
+    # Zero raw four-digit hex codes or Atacyl link in player-facing copy.
+    for forbidden in ("2401", "1309", "0913", "Atacyl"):
+        assert forbidden not in kestrel_r["text"]
+
+    # Revisit continuity after paying Kestrel's library charter.
+    ci_thoth_paid = _ci_action(tab, ci_thoth, "decipher_deep_vault_tally_thoth")
+    assert [r["id"] for r in ci_thoth_paid["road_remarks"]] == ["road.kestrel.grey_sphere"]
+
+    # Manual save + load branch inside Castle Intrigue preserves Kestrel's and Thanes's remarks!
+    ms = tab.post(f"/campaigns/{ci_thoth_paid['id']}/saves", {"name": "Thoth with sphere", "revision": ci_thoth_paid["revision"]})
+    assert ms.status_code == 200, ms.text
+    loaded = tab.post(f"/campaign-saves/{ms.json()['id']}/load", {})
+    assert loaded.status_code == 200, loaded.text
+    branch = loaded.json()
+    assert [r["id"] for r in branch["road_remarks"]] == ["road.kestrel.grey_sphere"]
+
+    # Other Castle Intrigue locations (e.g. Emporium) show no stray road remarks.
+    ci_emp = _ci_action(tab, branch, "travel_to", {"destination": "loc.bmci.emporium_arcane"})
+    assert ci_emp["road_remarks"] == []
+
+    # Active tactical combat inside Castle Intrigue suppresses exploration road remarks.
+    ci_cellar = _ci_action(tab, ci_emp, "travel_to", {"destination": "loc.bmci.honorable_men_cellar"})
+    assert ci_cellar["road_remarks"] == []
+    ci_combat = _ci_action(
+        tab,
+        ci_cellar,
+        "start_tactical_combat",
+        {"encounter_id": "encounter.bmci.honorable_men_cellar"},
+    )
+    assert ci_combat["combat"] is not None
+    assert ci_combat["road_remarks"] == []
+    ci_after_retreat = _ci_action(tab, ci_combat, "retreat_active_combat")
+
+    # Returning to Castle Blackmarsh Harbor restores the quay remarks cleanly.
+    back_hub = intent(
+        tab,
+        {"type": "regional_arc", "arc": "hub", "method": "return_to_castle", "params": {}},
+        view=ci_after_retreat,
+    )
+    assert {r["id"] for r in back_hub["road_remarks"]} == {
+        "road.quay.stamped_sack",
+        "road.quay.wren.promised",
+        "road.quay.southlander.freed",
+    }
+
+    # Unrelated regional arcs show zero road remarks.
+    in_borders = intent(
+        tab,
+        {"type": "regional_arc", "arc": "hub", "method": "enter_borders", "params": {"slice": "slice1"}},
+        view=back_hub,
+    )
+    assert in_borders["road_remarks"] == []
+
+
+def test_step10_castle_intrigue_permutations_missing_scout_no_ledger_no_sphere_and_direct_castle(client):
+    tab = Tab(client)
+
+    # 1) Direct Castle Blackmarsh start (no road memory): zero remarks at both Thanes and Kestrel.
+    direct_p = _create_saved_party(tab, "Direct Castle CI")
+    direct_camp = tab.post("/campaigns", {"party_id": direct_p["id"], "party_revision": direct_p["revision"]}).json()
+    d_ci = _enter_castle_intrigue(tab, direct_camp, "slice1")
+    d_yard = _ci_action(tab, d_ci, "travel_to", {"destination": "loc.bmci.abrams_caravan_quarter"})
+    assert d_yard["road_remarks"] == []
+    d_thoth = _ci_action(tab, d_yard, "travel_to", {"destination": "loc.bmci.temple_of_thoth"})
+    assert d_thoth["road_remarks"] == []
+
+    # 2) Hollowbeck-only without freeing Southlander and without taking the grey sphere.
+    hb_miss_p = _create_saved_party(tab, "Hollowbeck Missing Scout")
+    hb_miss = _seed_hollowbeck_save(
+        hb_miss_p["id"],
+        flags={"flag.quest_accepted", "flag.too_late"},
+        prisoners={"actor.hessian": "captive"},
+        clock_elapsed=12,
+        extra_inventory={},
+    )
+    camp_miss = tab.post(
+        "/campaigns",
+        {"party_id": hb_miss["id"], "party_revision": hb_miss["revision"], "handover": {}},
+    ).json()
+    m_ci = _enter_castle_intrigue(tab, camp_miss, "slice1")
+    m_yard = _ci_action(tab, m_ci, "travel_to", {"destination": "loc.bmci.abrams_caravan_quarter"})
+    assert [r["id"] for r in m_yard["road_remarks"]] == [
+        "road.thanes.wheel_stamp",
+        "road.thanes.southlander_missing",
+    ]
+    assert "short one Southland scout" in m_yard["road_remarks"][1]["text"]
+    assert "Company of Honorable Men" in m_yard["road_remarks"][0]["text"]
+    m_thoth = _ci_action(tab, m_yard, "travel_to", {"destination": "loc.bmci.temple_of_thoth"})
+    assert m_thoth["road_remarks"] == []
+
+    # 3) Mill-only without ledger (and Hollowbeck skipped): wheel stamp only, no missing-scout or mine spoiler.
+    mill_only_p = _create_saved_party(tab, "Mill Only No Ledger")
+    mill_only, _ = _seed_party_post_mill(mill_only_p["id"], wheel_running=False, wren_flag="flag.wren_fed")
+    store = get_store()
+    sp = store.get_party(mill_only["id"])
+    sp.inventory.pop("item.ledger", None)
+    store.put_party(sp)
+    camp_mill = tab.post(
+        "/campaigns",
+        {"party_id": sp.id, "party_revision": sp.revision, "handover": {}},
+    ).json()
+    mo_ci = _enter_castle_intrigue(tab, camp_mill, "slice1")
+    mo_yard = _ci_action(tab, mo_ci, "travel_to", {"destination": "loc.bmci.abrams_caravan_quarter"})
+    assert [r["id"] for r in mo_yard["road_remarks"]] == ["road.thanes.wheel_stamp"]
+    assert "mine" not in mo_yard["road_remarks"][0]["text"].lower()
+    mo_thoth = _ci_action(tab, mo_yard, "travel_to", {"destination": "loc.bmci.temple_of_thoth"})
+    assert mo_thoth["road_remarks"] == []
+
+    # 4) Hollowbeck-only with Southlander freed (not yet returned) + grey sphere, entered via Slice 2 -> walk up to Thoth.
+    hb_freed_p = _create_saved_party(tab, "Hollowbeck Freed Sphere")
+    hb_freed = _seed_hollowbeck_save(
+        hb_freed_p["id"],
+        flags={"flag.quest_accepted", "flag.vale_fled", "flag.hessian_alive_freed"},
+        prisoners={"actor.hessian": "freed"},
+        extra_inventory={"item.sphere": 1},
+    )
+    camp_freed = tab.post(
+        "/campaigns",
+        {"party_id": hb_freed["id"], "party_revision": hb_freed["revision"], "handover": {}},
+    ).json()
+    s2_ci = _enter_castle_intrigue(tab, camp_freed, "slice2")
+    assert s2_ci["regional_arcs"]["castle_intrigue"]["location_id"] == "loc.bmci.deep_vault_gallery"
+    assert s2_ci["road_remarks"] == []
+    s2_thoth = _ci_action(tab, s2_ci, "travel_to", {"destination": "loc.bmci.temple_of_thoth"})
+    assert [r["id"] for r in s2_thoth["road_remarks"]] == ["road.kestrel.grey_sphere"]
+    s2_yard = _ci_action(tab, s2_thoth, "travel_to", {"destination": "loc.bmci.abrams_caravan_quarter"})
+    assert [r["id"] for r in s2_yard["road_remarks"]] == [
+        "road.thanes.wheel_stamp",
+        "road.thanes.southlander_returned",
+    ]

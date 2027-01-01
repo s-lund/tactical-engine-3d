@@ -2,7 +2,7 @@ class_name District extends Story
 ## The places of the Blackmarsh campaign (CampaignHUD.tsx, DistrictScene.tsx): in a column on the right who the party is, what can be done here and the maps; below the picture the place itself and what has just happened.
 ## The sheets that open from here are in camp.gd.  Everything chosen here is sent as an intent of the campaign.
 ## While the party is in one of the regions, that region stands here instead of the place (region.gd): its picture, its choices and its ledger.
-const BLOCKS := ["Prepare", "Notice", "Remarks", "Back", "Warns", "Deeds", "Lost", "Check", "Page", "Away", "Acting", "Choices", "Boxes", "Temple", "Trade", "Hooks", "Ways"]
+const BLOCKS := ["Prepare", "Notice", "Back", "Remarks", "Warns", "Deeds", "Lost", "Check", "Page", "Away", "Acting", "Choices", "Boxes", "Temple", "Trade", "Hooks", "Ways"]
 ## Beside the warnings of two fights in which a hero can lose maximum hit points (lifeDrainGuidance; NOTICE and docs/writing/blackmarsh-life-drain-guidance.md).
 const DRAINS := {"bmu2.warning.attack_ring" = "A hero dies if their maximum HP reaches 0. Keep the specters out of reach or use Turn Undead to interrupt them.",
 	"bmu2.warning.attack_castellan" = "Thale’s Life Drain requires a Constitution save. Stay out of his melee reach to avoid it. A hero dies if their maximum HP reaches 0."}
@@ -58,12 +58,11 @@ func show_state(s: Dictionary) -> void:
 	var waits := Level.Prepare.waits(s)
 	blocks.Prepare.build([waits.name] if waits and hud.prepare.put_off and not hud.level.visible else null, func() -> void: blocks.Prepare.add_child(Ui.button("Choose spells — " + waits.name, "ChooseSpells", hud.prepare.again, "gold")))
 	blocks.Notice.build([c.notice] if c.get("notice") else null, func() -> void: _box(blocks.Notice).add_child(Ui.words(c.notice, _inside(), 16, Ui.SOFT)))
-	_show_region(c, free)
-	if region:
-		blocks.Remarks.build(null, Callable())
-		return
 	var remarks := Clicks.list(c, "road_remarks")
 	blocks.Remarks.build([remarks] if remarks else null, _remarks.bind(remarks))
+	_show_region(c, free)
+	if region:
+		return
 	_show_arrival(c)
 	blocks.Lost.build([c.can_recover] if v.mode == "defeated" else null, _lost.bind(c))
 	blocks.Check.build([v.pending_check] if v.get("pending_check") is Dictionary else null, _check.bind(c, v.get("pending_check")))
@@ -417,7 +416,9 @@ func _remarks(remarks: Array) -> void:
 		p.add_theme_stylebox_override("panel", Ui.box(Color("#1E1810", .97), Color("#B98A34"), 13))
 		var box := Ui.column(5)
 		p.add_child(box)
-		box.add_child(_small(r.get("title", "From the road"), Color("#E8C57B")))
+		var head := Ui.words(str(r.get("title", "From the road")).to_upper(), _inside(), 14, Color("#E8C57B"))
+		head.add_theme_font_override("font", Ui.strong())
+		box.add_child(head)
 		var line := Ui.row(10)
 		var pic := Ui.asset(r.get("portrait_url"))
 		if pic == null and r.get("portrait_key"): pic = Ui.picture("portraits", r.portrait_key)

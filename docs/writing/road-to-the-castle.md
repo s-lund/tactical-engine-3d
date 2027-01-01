@@ -43,3 +43,21 @@ Writing & review roles: Same-agent authoring and separate read-aloud continuity/
 6. `world_spells_l4_l6/commune_with_nature.py` (`hollowbeck` prevalent_mineral): Updated `"northern mine"` -> `"eastern mine"`.
 
 All lines read aloud for rhythm, clarity, and HUD wrapping at `1280×720`, `1440×900`, `1920×1080`, and `2560×1440`.
+
+---
+
+## 3. Step 10 — Later-Chapter Payoffs in Castle Intrigue (1 January 2027)
+
+Scope: Five new dialogue assets in `content/text/blackmarsh_road.yaml` (`road.thanes.wheel_stamp_ledger`, `road.thanes.wheel_stamp`, `road.thanes.southlander_returned`, `road.thanes.southlander_missing`, `road.kestrel.grey_sphere`) plus speaker profiles `actor.bmci.thanes` and `actor.bmci.kestrel`, projected read-only onto `CampaignView.road_remarks` inside Castle Intrigue (`loc.bmci.abrams_caravan_quarter` and `loc.bmci.temple_of_thoth`).  
+Design authority: `docs/adventures/blackmarsh/road_to_the_castle/DESIGN.md` §§3, 4, 8, Appendix; Robert S. Conley's *Blackmarsh* (2011, CC BY 4.0) RTF L238–240, L264–269, L307–311, L384.  
+Writing & review roles: Primary agent performed a dedicated scene-writing pass followed by a separate continuity and read-aloud editorial pass (same-agent review disclosed per `.agents/skills/text-authoring/SKILL.md`).
+
+### Scene Brief & Voice Constraints
+- **`actor.bmci.thanes` (Captain General Matthew Thanes, Abrams Wharves & Adventurers' Caravan Yard):** Gruff, dependable road-captain whose caravans run to Greywood, the Ostrobards, Newcombe Shire, and Southland. Matches established profile in `content/text/blackmarsh_castle_intrigue_slice1.yaml`.
+  - **Wheel stamp (`road.thanes.wheel_stamp_ledger` / `road.thanes.wheel_stamp`):** Retells the Ashgate flour cart in one sentence (because players reach Castle Intrigue levels later) and links the surplus wheel-stamped sacks to the Company of Honorable Men fencing stolen harbor lots. Avoids naming the cart's driver and avoids mentioning Hollowbeck's mine when a Mill-only party carries `item.ledger`. Past tense holds across revisits both before and after auditing Thanes's ledger or settling the Honorable Men cellars.
+  - **The Southlander (`road.thanes.southlander_returned` / `road.thanes.southlander_missing`):** If freed or returned in Hollowbeck, confirms his Southland scout made it back to the yard and gave his report without promising unimplemented coin or discounts. If Hollowbeck was played without freeing him (`not_freed`), notes the missing Southland scout struck off his roster without breaking character knowledge.
+- **`actor.bmci.kestrel` (High Archivist Kestrel, Temple of Thoth — Library of Lore):** Elderly, dry, scholarly caretaker matching `content/text/blackmarsh_castle_intrigue_slice1.yaml`.
+  - **The Grey Sphere (`road.kestrel.grey_sphere`):** Shown only when `item.sphere` is carried in `RoadMemory.keepsakes`. Confirms no Bright Empire seal or enchantment matches the warm, seamless grey sphere (consistent with Hollowbeck's *Identify* output), cites archival notes on the buried cube with an unopened door beneath the northeast ant warrens (`2401`, RTF L384) and strange stone from The Mountain That Fell (`1309`, RTF L307) strictly as an unproved resemblance, and keeps Hollowbeck's stone door closed. Zero raw hex codes, zero Atacyl link, zero link to Kessel's change.
+
+### Read-Aloud Editorial & Continuity Pass
+- Read all five lines aloud for speaker contrast (Thanes's blunt caravan-yard cadence vs. Kestrel's measured archival precision), knowledge timing across all road permutations (Mill-only with/without ledger, Hollowbeck-only with/without Southlander/sphere, both stops, direct Castle start = zero remarks), revisit safety before/after Castle Intrigue actions and Northeast Wilds/Dragon Mountain visits, zero invented rewards/facts, zero raw hex codes, and clean HUD wrapping in both browser (`CastleIntrigueArcWorkspace.tsx`) and Godot (`district.gd`).
