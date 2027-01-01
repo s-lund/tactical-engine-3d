@@ -1,4 +1,4 @@
-"""Compare live Greywoods and Castle Intrigue deployments with the previous open floor."""
+"""Compare the live regional deployments on maps 13–18 with the previous open floor."""
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -8,14 +8,27 @@ from campaign_player import project
 from los import cover_between
 from srd.hide import would_have_los
 
-# Region, encounter, slice, party level, sample trip (both endpoints are fixed).
+# Region, encounter, party level and fixed endpoints of the same hero's trip.
 SITES = {
-    "rednut": ("greywoods_shire", "encounter.bmgw.0302_rednut_snakes", 2, 7, (7, 9), (7, 5)),
-    "thornbrush": ("castle_intrigue", "encounter.bmci.thornbrush_boars", 1, 6, (7, 9), (7, 5)),
-    "scriptorium": ("castle_intrigue", "encounter.bmci.deep_vault_scriptorium", 2, 9, (6, 9), (6, 3)),
+    "rednut": ("greywoods_shire", "encounter.bmgw.0302_rednut_snakes", 7, (7, 9), (7, 5)),
+    "thornbrush": ("castle_intrigue", "encounter.bmci.thornbrush_boars", 6, (7, 9), (7, 5)),
+    "scriptorium": ("castle_intrigue", "encounter.bmci.deep_vault_scriptorium", 9, (6, 9), (6, 3)),
+    "wagons": ("borders", "encounter.bmb1.troll_wagon_pack", 5, (7, 9), (7, 4)),
+    "cove": ("vasan", "encounter.bmv.supply_guards", 6, (6, 9), (6, 4)),
+    "brood": ("northeast_wilds", "encounter.bmnw.2401_ant_queen_chamber", 10, (6, 9), (6, 5)),
+}
+# Legal stopping places on both sides, keyed by creature width in squares.
+PASSAGES = {
+    "rednut": {3: {(3, 6), (9, 6)}},
+    "thornbrush": {2: {(4, 5), (8, 5)}},
+    "scriptorium": {1: {(4, 6), (8, 6)}},
+    "wagons": {2: {(4, 5), (9, 6)}, 1: {(4, 6), (9, 6)}},
+    "cove": {1: {(4, 6), (8, 6)}},
+    "brood": {3: {(2, 5), (7, 5)}, 2: {(3, 5), (7, 5)}, 1: {(4, 6), (7, 6)}},
 }
 
-def _measure(game, site, start, target):
+
+def measure_opening(game, site, start, target):
     """Check legal stopping places, including both ends of each approach."""
     heroes, foes = game._living("player"), game._living("ai")
     route = None
@@ -28,14 +41,7 @@ def _measure(game, site, start, target):
         paths = hazard_aware_reachable(game.grid, origin, 100, blocked, no_stand=bodies,
                                        difficult=difficult, footprint=(w, h))
         # Require both flanks, not just some path along the outside edge.
-        if site == "rednut" and w == 3:
-            flanks = {(3, 6), (9, 6)}
-        elif site == "thornbrush" and w == 2:
-            flanks = {(4, 5), (8, 5)}
-        elif site == "scriptorium":
-            flanks = {(4, 6), (8, 6)}
-        else:
-            flanks = set()
+        flanks = PASSAGES[site].get(w, set())
         if not flanks <= paths.keys():
             raise ValueError(f"{unit.id} lost a flank in {site}")
         opponents = foes if unit.controller == "player" else heroes
@@ -64,21 +70,16 @@ def _measure(game, site, start, target):
             [would_have_los(a, b, units) for a, b in both], approaches)
 
 
-def shire_castle_opening(site):
+def regional_comparison(site):
     tests = str(Path(__file__).resolve().parents[3] / "engine-backend/tests")
     if tests not in sys.path:
         sys.path.append(tests)
-    from regional_fix_helpers import encounter_specs, enter, warp
-    from test_regional_downed_recovery import _send_arc
+    from regional_fix_helpers import enter, start_scenery_battle
 
-    arc, eid, part, level, start, target = SITES[site]
+    arc, eid, level, start, target = SITES[site]
     with TemporaryDirectory() as root:
         session = enter(Path(root), arc, level=level)
-        warp(session, arc, part=f"slice{part}", location_id=encounter_specs(arc)[eid]["location"],
-             **({"slice2_unlocked": True, "slice_id": "slice2"} if part == 2 else {}))
-        if site == "scriptorium":
-            _send_arc(session, arc, "survey_blood_scriptorium")
-        view = _send_arc(session, arc, "start_tactical_combat", {"encounter_id": eid})
+        view = start_scenery_battle(session, arc, eid)
         state = view.combat
         banner = view.regional_arcs.active_combat
         if not state or not banner or (banner.arc, banner.encounter_id) != (arc, eid):
@@ -105,13 +106,13 @@ def shire_castle_opening(site):
                 raise ValueError(f"Bad footprint for {key}")
             taken.update(cells)
 
-        detour, new_cost, new, lines, reachable = _measure(game, site, start, target)
+        detour, new_cost, new, lines, reachable = measure_opening(game, site, start, target)
         # Keep the real campaign projection intact. Remove only the new scenery
         # from this disposable game for the open-floor comparison.
         for key in obstacles:
             del game.units[key]
         previous = project(session).combat
-        direct, old_cost, old, sight, approaches = _measure(game, site, start, target)
+        direct, old_cost, old, sight, approaches = measure_opening(game, site, start, target)
         if (any(getattr(state, field) != getattr(previous, field) for field in (
                 "deployment_tiles", "deployment_targets", "deployment_pending", "visible_tiles",
                 "bright_light_tiles", "dim_light_tiles", "combat_actions", "scenery_placements"))
@@ -129,4 +130,4 @@ def shire_castle_opening(site):
               f"{direct} -> {detour}", flush=True)
         return dict(campaign=live, open_floor=previous.model_dump(mode="json"), site=site,
                     obstacles=obstacles, routes=[direct, detour], costs=[old_cost, new_cost],
-                    changed=sum(changes[:n]), pairs=n)
+                    changed=sum(changes[:n]), returning=sum(changes[n:]), pairs=n)

@@ -37,6 +37,22 @@ _OBSTACLES = {
     "encounter.bmci.deep_vault_scriptorium": (
         ("scriptorium-writing-table", "Writing table", 5, 6, 3, 1, "S"),
     ),
+    "encounter.bmb1.troll_wagon_pack": (
+        ("wagons-overturned-wagon", "Overturned wagon", 6, 5, 3, 2, "S"),
+        ("wagons-broken-axle", "Broken axle", 2, 6, 2, 3, "E"),
+        ("wagons-east-wagon", "East wagon", 11, 3, 2, 3, "W"),
+    ),
+    "encounter.bmv.supply_guards": (
+        ("cove-long-screen", "Long screen", 5, 6, 3, 1, "S"),
+        ("cove-water-and-oars", "Water and oars", 5, 5, 2, 1, "S"),
+        ("cove-shore-screen", "Shore screen", 9, 4, 1, 3, "W"),
+        ("cove-pork-barrels", "Pork barrels", 10, 5, 1, 2, "W"),
+    ),
+    "encounter.bmnw.2401_ant_queen_chamber": (
+        ("brood-central-rib", "Central rib", 5, 6, 2, 1, "S"),
+        ("brood-east-rib", "East rib", 10, 5, 1, 2, "W"),
+        ("brood-west-rib", "West rib", 2, 8, 2, 1, "N"),
+    ),
 }
 
 
