@@ -44,6 +44,7 @@ Read the matching rule and skill before starting work in that domain:
 |---|---|
 | Ambiguous mechanic, adaptation, or edge cases | [.agents/rules/grill.md](.agents/rules/grill.md) (clarify first via `tactical_skills.grill_user` or chat) |
 | New sprite, prop, monster, character, or portrait | [.agents/skills/asset-creation/SKILL.md](.agents/skills/asset-creation/SKILL.md) |
+| New, improved, or smaller 3D model, 3D attack animation, or 3D gear for characters (Godot version) | [.agents/skills/3d-assets/SKILL.md](.agents/skills/3d-assets/SKILL.md) |
 | New spell, cantrip, class feature, area effect, or item ability | [.agents/rules/ability-creation.md](.agents/rules/ability-creation.md) + [.agents/skills/ability-creation/SKILL.md](.agents/skills/ability-creation/SKILL.md) |
 | Turning a `story/` script, fixture, or module into a game | [.agents/rules/story-to-game.md](.agents/rules/story-to-game.md) + [.agents/skills/story-to-game/SKILL.md](.agents/skills/story-to-game/SKILL.md) |
 | New or changed player-facing dialogue, narration, or UI copy | [.agents/rules/text-authoring.md](.agents/rules/text-authoring.md) + [.agents/skills/text-authoring/SKILL.md](.agents/skills/text-authoring/SKILL.md) |

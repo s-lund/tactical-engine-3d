@@ -12,6 +12,9 @@ description: >-
 
 # Asset creation
 
+This skill makes 2D sprites. For 3D models of the Godot version, built from
+these sprites, use [3d-assets](../3d-assets/SKILL.md).
+
 When this work also authors player-facing character background, dialogue or
 descriptions, follow [text-authoring](../text-authoring/SKILL.md) and reuse its
 character identities/profiles. An image prompt or internal asset description alone
