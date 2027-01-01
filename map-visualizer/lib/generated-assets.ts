@@ -102,7 +102,7 @@ export const IDLE: Record<Exclude<UnitKind, "monster_web" | "authored_object">, 
   "treant": "/assets/sprites/enemies/treant/treant_spritesheet_2048x256.png?v=2",
   "troll": "/assets/sprites/enemies/troll/troll/troll_spritesheet_2048x256.png",
   "unseen_servant": "/assets/sprites/abilities/persist/unseen_servant/unseen_servant_spritesheet_2048x256.png?v=1",
-  "vampire_spawn": "/assets/sprites/enemies/vampire_spawn/vampire_spawn_spritesheet_2048x256.png?v=2",
+  "vampire_spawn": "/assets/sprites/enemies/vampire_spawn/vampire_spawn_spritesheet_2048x256.png?v=3",
   "vasan_berserker": "/assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_spritesheet_2048x256.png?v=1",
   "vasan_huscarl": "/assets/sprites/enemies/vasan/vasan_huscarl/vasan_huscarl_spritesheet_2048x256.png?v=1",
   "vault_mimic": "/assets/sprites/enemies/vault_mimic/vault_mimic_spritesheet_2048x256.png?v=2",
@@ -561,9 +561,9 @@ export const POSES: Partial<Record<UnitKind, Partial<Record<SpritePose, string>>
     "hit": "/assets/sprites/enemies/troll/troll/troll_hit_spritesheet_2048x256.png"
   },
   "vampire_spawn": {
-    "attack": "/assets/sprites/enemies/vampire_spawn/vampire_spawn_attack_spritesheet_2048x256.png?v=2",
-    "defend": "/assets/sprites/enemies/vampire_spawn/vampire_spawn_defend_spritesheet_2048x256.png?v=2",
-    "hit": "/assets/sprites/enemies/vampire_spawn/vampire_spawn_hit_spritesheet_2048x256.png?v=2"
+    "attack": "/assets/sprites/enemies/vampire_spawn/vampire_spawn_attack_spritesheet_2048x256.png?v=3",
+    "defend": "/assets/sprites/enemies/vampire_spawn/vampire_spawn_defend_spritesheet_2048x256.png?v=3",
+    "hit": "/assets/sprites/enemies/vampire_spawn/vampire_spawn_hit_spritesheet_2048x256.png?v=3"
   },
   "vasan_berserker": {
     "attack": "/assets/sprites/enemies/vasan/vasan_berserker/vasan_berserker_attack_spritesheet_2048x256.png?v=1",
@@ -1121,7 +1121,7 @@ export const PORTRAITS: Partial<Record<UnitKind, string>> = {
   "treant": "/assets/sprites/portraits/treant/treant_portrait.png?v=2",
   "troll": "/assets/sprites/portraits/troll/troll_portrait.png",
   "unseen_servant": "/assets/sprites/portraits/unseen_servant/unseen_servant_portrait.png?v=1",
-  "vampire_spawn": "/assets/sprites/portraits/vampire_spawn/vampire_spawn_portrait.png?v=2",
+  "vampire_spawn": "/assets/sprites/portraits/vampire_spawn/vampire_spawn_portrait.png?v=3",
   "vasan_berserker": "/assets/sprites/portraits/vasan_berserker/vasan_berserker_portrait.png?v=1",
   "vasan_huscarl": "/assets/sprites/portraits/vasan_huscarl/vasan_huscarl_portrait.png?v=1",
   "vault_mimic": "/assets/sprites/portraits/vault_mimic/vault_mimic_portrait.png?v=2",
