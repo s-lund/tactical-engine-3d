@@ -19465,10 +19465,10 @@
         "group": "POSES",
         "id": "vampire_spawn",
         "pose": "attack",
-        "query": "v=2"
+        "query": "v=3"
       }
     ],
-    "description": "vampire_spawn 8-direction attack spritesheet: Century-sealed Deeper Undercastle Vampire Spawn noble in tattered high-collared slate-and-oxblood archival coat with ash-pale skin and clawed hands (SRD 5.2 Vampire Spawn).",
+    "description": "vampire_spawn 8-direction attack spritesheet: Century-sealed Deeper Undercastle medieval Vampire Spawn thrall in faded oxblood leather-laced surcoat over tarnished chainmail, pitted iron pauldrons, compact tattered charcoal hooded cloak with iron ring brooch, leather vambraces, ash-pale clawed hands, and strapped medieval leather boots (SRD 5.2 Vampire Spawn).",
     "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
   },
   "sprites/enemies/vampire_spawn/vampire_spawn_defend_spritesheet_2048x256.png": {
@@ -19494,10 +19494,10 @@
         "group": "POSES",
         "id": "vampire_spawn",
         "pose": "defend",
-        "query": "v=2"
+        "query": "v=3"
       }
     ],
-    "description": "vampire_spawn 8-direction defend spritesheet: Century-sealed Deeper Undercastle Vampire Spawn noble in tattered high-collared slate-and-oxblood archival coat with ash-pale skin and clawed hands (SRD 5.2 Vampire Spawn).",
+    "description": "vampire_spawn 8-direction defend spritesheet: Century-sealed Deeper Undercastle medieval Vampire Spawn thrall in faded oxblood leather-laced surcoat over tarnished chainmail, pitted iron pauldrons, compact tattered charcoal hooded cloak with iron ring brooch, leather vambraces, ash-pale clawed hands, and strapped medieval leather boots (SRD 5.2 Vampire Spawn).",
     "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
   },
   "sprites/enemies/vampire_spawn/vampire_spawn_hit_spritesheet_2048x256.png": {
@@ -19523,10 +19523,10 @@
         "group": "POSES",
         "id": "vampire_spawn",
         "pose": "hit",
-        "query": "v=2"
+        "query": "v=3"
       }
     ],
-    "description": "vampire_spawn 8-direction hit spritesheet: Century-sealed Deeper Undercastle Vampire Spawn noble in tattered high-collared slate-and-oxblood archival coat with ash-pale skin and clawed hands (SRD 5.2 Vampire Spawn).",
+    "description": "vampire_spawn 8-direction hit spritesheet: Century-sealed Deeper Undercastle medieval Vampire Spawn thrall in faded oxblood leather-laced surcoat over tarnished chainmail, pitted iron pauldrons, compact tattered charcoal hooded cloak with iron ring brooch, leather vambraces, ash-pale clawed hands, and strapped medieval leather boots (SRD 5.2 Vampire Spawn).",
     "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
   },
   "sprites/enemies/vampire_spawn/vampire_spawn_spritesheet_2048x256.png": {
@@ -19557,10 +19557,10 @@
       {
         "group": "IDLE",
         "id": "vampire_spawn",
-        "query": "v=2"
+        "query": "v=3"
       }
     ],
-    "description": "vampire_spawn 8-direction idle spritesheet: Century-sealed Deeper Undercastle Vampire Spawn noble in tattered high-collared slate-and-oxblood archival coat with ash-pale skin and clawed hands (SRD 5.2 Vampire Spawn).",
+    "description": "vampire_spawn 8-direction idle spritesheet: Century-sealed Deeper Undercastle medieval Vampire Spawn thrall in faded oxblood leather-laced surcoat over tarnished chainmail, pitted iron pauldrons, compact tattered charcoal hooded cloak with iron ring brooch, leather vambraces, ash-pale clawed hands, and strapped medieval leather boots (SRD 5.2 Vampire Spawn).",
     "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
   },
   "sprites/enemies/vasan/vasan_berserker/vasan_berserker_attack_spritesheet_2048x256.png": {
@@ -24770,10 +24770,10 @@
       {
         "group": "PORTRAITS",
         "id": "vampire_spawn",
-        "query": "v=2"
+        "query": "v=3"
       }
     ],
-    "description": "vampire_spawn 3:4 CRPG combatant portrait: Century-sealed Deeper Undercastle Vampire Spawn noble in tattered high-collared slate-and-oxblood archival coat with ash-pale skin and clawed hands (SRD 5.2 Vampire Spawn).",
+    "description": "vampire_spawn 3:4 CRPG combatant portrait: Century-sealed Deeper Undercastle medieval Vampire Spawn thrall in faded oxblood leather-laced surcoat over tarnished chainmail, pitted iron pauldrons, compact tattered charcoal hooded cloak with iron ring brooch, ash-pale gaunt face with dark crimson eyes and subtle fangs against stone crypt vault arches (SRD 5.2 Vampire Spawn).",
     "provenance": "docs/adventures/blackmarsh/castle_intrigue/PLAN.md"
   },
   "sprites/portraits/varek_vance/varek_vance_portrait.png": {
