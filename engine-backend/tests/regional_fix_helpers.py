@@ -102,6 +102,29 @@ def enter(root, arc: str, *, level: int = 9, seed: int = 1228):
     return session
 
 
+def start_scenery_battle(session, arc: str, eid: str):
+    """Reach a reviewed site and return the actual pending deployment, including its campaign view."""
+    if arc in {"greywoods_shire", "castle_intrigue"}:
+        part = 1 if eid == "encounter.bmci.thornbrush_boars" else 2
+        warp(session, arc, part=f"slice{part}", location_id=encounter_specs(arc)[eid]["location"],
+             **({"slice2_unlocked": True, "slice_id": "slice2"} if part == 2 else {}))
+        if eid == "encounter.bmci.deep_vault_scriptorium":
+            _send_arc(session, arc, "survey_blood_scriptorium")
+    elif arc == "borders":
+        warp(session, arc, part="slice1", location="loc.bmb1.caravan_wagons")
+    elif arc == "vasan":
+        for leg in ("leg.bmv.2411_to_1515", "leg.bmv.1515_to_2015"):
+            _send_arc(session, arc, "travel", {"leg_id": leg})
+    elif arc == "northeast_wilds":
+        warp(session, arc, part="slice2", location_id="loc.bmnw.ant_warrens_2401",
+             slice_id="slice2", slice2_unlocked=True)
+        _send_arc(session, arc, "survey_ant_warrens_2401")
+        _send_arc(session, arc, "toggle_warren_view_2401", {"view": "queens_chamber"})
+    else:
+        raise ValueError(f"No scenery approach for {arc}")
+    return _send_arc(session, arc, "start_tactical_combat", {"encounter_id": eid})
+
+
 def stand_next_to(game, hero, foe) -> None:
     """Move `hero` to a free tile beside `foe`, so that the foe can use its melee attacks."""
     blocked, no_stand, _difficult = game._move_layers(hero)

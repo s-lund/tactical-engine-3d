@@ -1,6 +1,6 @@
 # Placing scenery on tactical maps
 
-**Fifteen live layouts.** [Open the viewer](../game-godot/placements.cmd) at the Imperial Fleet or run `game-godot\placements.cmd -- --map 13` for the [Greywoods Shire and Castle Intrigue](#greywoods-shire-and-castle-intrigue). Maps 7–15 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. Maps 10–15 also compare routes and cover with the previous open floor. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
+**Eighteen live layouts.** [Open the viewer](../game-godot/placements.cmd) or run `game-godot\placements.cmd -- --map 16` for [Borders, Vasan and Northeast Wilds](#borders-vasan-and-northeast-wilds). Maps 7–18 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. Maps 10–18 also compare routes and cover with the previous open floor. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
 
 Select a map in the sidebar or use **← / →**, then click a prop or its group. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares layouts at the same camera angle. **F** shows cover cells in gold and model bases and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
 
@@ -59,7 +59,7 @@ The [campaign](../engine-backend/campaign_arc_scenery.py) supplies the eight obs
 
 Maps 13–15 open on **Live**. **Tab** shows the **Previous** open floor at the same angle and zoom. **B** toggles the story and tactics notes. **F** traces a route in white.
 
-The [regional campaign](../engine-backend/campaign_arc_scenery.py) reserves nine scenery units before placing enemies, familiars and steeds. Their occupied squares block movement and offer directional half cover. [Godot](../game-godot/scripts/shire_castle_scenery.gd) maps their IDs to models and adds the banks and wall bays outside the playable grid. The [opening generator](../game-godot/tools/scenery/shire_castle_openings.py) takes the live campaign snapshot first, then removes the obstacles in a temporary game to reconstruct the previous opening. This adds no actions, hazards or rewards.
+The [regional campaign](../engine-backend/campaign_arc_scenery.py) reserves nine scenery units before placing enemies, familiars and steeds. Their occupied squares block movement and offer directional half cover. [Godot](../game-godot/scripts/shire_castle_scenery.gd) maps their IDs to models and adds the banks and wall bays outside the playable grid. The [opening generator](../game-godot/tools/scenery/regional_openings.py) takes the live campaign snapshot first, then removes the obstacles in a temporary game to reconstruct the previous opening. This adds no actions, hazards or rewards.
 
 | Narration and encounter setup | What the story establishes | Inferred placement and effect |
 | --- | --- | --- |
@@ -95,6 +95,28 @@ game-godot\placements.cmd -- --map 13
 The [outdoor builders](../game-godot/tools/scenery/river_island.py) add `rednut_tree`, `clay_den`, `flood_log`, `blackthorn` and `abrams_freight`. Existing oak, briar, reed, scrub and stone models fill out both shores. The [room builders](../game-godot/tools/scenery/scriptorium.py) add `retort_bay`, `mirror_shaft` and `scriptorium_table`.
 
 See the [integration checklist](../prompts/2026-12-31-scenery-preview-checks.md) and [panel review](writing/shire-castle-scenery.md).
+
+## Borders, Vasan and Northeast Wilds
+
+Maps 16–18 open on **Live**. The [server](../engine-backend/campaign_arc_scenery.py) reserves ten objects across these three encounters before spawning enemies. [Godot](../game-godot/scripts/wagons_cove_warrens_scenery.gd) fits the models to visible objects and adds the scenery outside the grid. The [comparison tool](../game-godot/tools/scenery/regional_openings.py) removes just those objects from a disposable battle to show the previous floor. **Tab** compares both layouts at the same angle and zoom. **B** toggles the story notes. **F** shows the route, occupied squares, bases and facing.
+
+| Map and source | Story | Interpretation and play |
+| --- | --- | --- |
+| 16 · [Smashed Muncaester Wagons](../content/text/blackmarsh_borders.yaml#L268) · [Borders 0702](../engine-backend/campaign_arcs_borders.py#L964) | Two trolls tear at four overturned merchant wagons by a smoking pit on a muddy bend. | Three wrecks block 18 squares. A fourth lies on the verge. The broken axle and wheel emblem are interpretations. The pit supplies neither fire damage nor a way to suppress regeneration. Both trolls fit around either end of the middle wagon. |
+| 17 · [Shingle Supply Cove](../content/text/blackmarsh_vasan_slice1.yaml#L286) · [Vasan 2015](../engine-backend/campaign_arcs_vasan.py#L1016) | Driftwood screens shelter casks, pork barrels and ash oars near a smoking kettle. | Two screens at right angles and two racks occupy ten squares. The one-square gap and the wider inland route give different approaches. The kettle and stores grant no actions. Bluffing and sabotage remain pre-combat choices. |
+| 18 · [Ant Queen’s Chamber](../content/text/blackmarsh_northeast_wilds_slice2.yaml#L79) · [Northeast Wilds 2401](../engine-backend/campaign_arcs_northeast_wilds.py#L789) | A closed metal cube stands among the eggs. One in twenty glows. | The surveyed chamber uses a three-metre cube in the far wall and three clutches of twenty eggs. No light tiles, loot or doors are added. Three inferred clay ribs occupy six squares. The 3 × 3 queen and all four 2 × 2 guards can pass on either side of the middle rib. |
+
+Each solid object blocks movement and grants directional half cover. The same hero makes both trips with the other figures in place. Costs are in squares and may span turns. Cover counts are changed opening lines. All 96 directed sight lines stay clear. All nine deployment squares, the set of reachable opponents and existing interactions are preserved on each map.
+
+| Map | From → to | Previous → live cost | Enemy → hero | Hero → enemy |
+| --- | --- | --- | --- | --- |
+| 16 | (7, 9) → (7, 4) | 5 → 7.83 | 4/8 | 5/8 |
+| 17 | (6, 9) → (6, 4) | 5 → 7.24 | 11/20 | 11/20 |
+| 18 | (6, 9) → (6, 5) | 4 → 5.41 | 3/20 | 4/20 |
+
+The [campaign tests](../engine-backend/tests/test_wagons_cove_warrens_scenery.py) cover deployment, checkpoint restore, a round of play, victory and reloading the saved campaign. Other encounters, including the cube sentinel in the same warrens, retain their existing layouts.
+
+See the [build and review instructions](../prompts/2026-12-31-scenery-16-18.md) and [panel review](writing/wagons-cove-warrens.md).
 
 ## Story and tactics brief for each new layout
 

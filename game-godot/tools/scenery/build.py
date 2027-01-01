@@ -32,6 +32,8 @@ import crossings
 import bay
 import river_island
 import scriptorium
+import roadstead
+import warrens
 
 LIB = SHOP / "library/scenery"
 OUT = SHOP / "battle-map/assets/scenery"
@@ -142,7 +144,12 @@ SHIRE_CASTLE = {fn.__name__: (family, fn, None) for family, fn in [
     ("thorny_hedge", river_island.blackthorn), ("crate", river_island.abrams_freight),
     ("shelf", scriptorium.retort_bay), ("wall", scriptorium.mirror_shaft), ("workbench", scriptorium.scriptorium_table),
 ]}
-ALL = RECIPES | EDGE_CRATES | HOLLOWBECK | CROSSINGS | BAY | SHIRE_CASTLE
+WAGONS_COVE_WARRENS = {fn.__name__: (family, fn, None) for family, fn in [
+    ("wagon", roadstead.upturned_wagon), ("wagon", roadstead.splintered_wagon), ("hearth", roadstead.ash_pit),
+    ("fence", roadstead.driftwood_screen), ("barrel", roadstead.cask_rack), ("hearth", roadstead.shore_kettle),
+    ("cube", warrens.sealed_cube), ("nest", warrens.brood_clutch), ("bank", warrens.clay_rib),
+]}
+ALL = RECIPES | EDGE_CRATES | HOLLOWBECK | CROSSINGS | BAY | SHIRE_CASTLE | WAGONS_COVE_WARRENS
 LARGE = {"pollard_oak", "split_boulder", "ash_pillar", "ice_floe", "ice_spires", "pressure_ridge",
          "ice_bridge", "copper_oak", "balanced_boulder", "sack_cart", "fractured_pillar",
          "iron_door", "shelf", "ruined_wall", "spoil", "calving_shelf", "hollow_oak",
@@ -152,6 +159,9 @@ FOOTPRINTS.update(rednut_tree=[2, 2], clay_den=[4, 2], flood_log=[3, 1], blackth
                   retort_bay=[2, 1], mirror_shaft=[2, 1], scriptorium_table=[3, 1])
 BREEZE = {"oak_tree": .048, "birch_tree": .068, "pine_tree": .05, "reeds": .039,
           "round_shrub": .012, "thorny_hedge": .018}
+FOOTPRINTS.update(upturned_wagon=[3, 2], splintered_wagon=[3, 2], ash_pit=[2, 2],
+                  driftwood_screen=[3, 1], cask_rack=[2, 1], shore_kettle=[2, 2],
+                  sealed_cube=[2, 2], brood_clutch=[2, 1], clay_rib=[2, 1])
 
 
 def write(path, data):
@@ -234,6 +244,9 @@ if __name__ == "__main__":
                       help="Build the nine Smoking Bay models")
     sets.add_argument("--shire-castle", "--proposals", action="store_const", const=SHIRE_CASTLE, dest="collection",
                       help="Build the models for live encounters 13–15")
+    sets.add_argument("--wagons-cove-warrens", "--review-16", action="store_const",
+                      const=WAGONS_COVE_WARRENS, dest="collection",
+                      help="Build the nine models for live encounters 16–18")
     sets.add_argument("--placement", action="store_true", help="Measure installed scenery and build missing battle models")
     args = parser.parse_args()
     if args.placement:
@@ -248,13 +261,14 @@ if __name__ == "__main__":
                     "fern_cobble", "cattails", "river_sedge", "cotton_reeds", "marsh_irises", "golden_reeds",
                     "bent_scrub", "drowned_scrub",
                     "iron_door", "empty_crypt_shelves", "quartz_spoil", "mine_spoil", "rail_spoil",
-                    "split_boulder", "basalt_boulder",
+                    "split_boulder", "basalt_boulder", "briar_hedge", "burnt_scrub", "lichen_cobble",
                 }:
                     missing.append(key)
                 continue
             vertices, _ = Glb(path.with_suffix(".glb")).solid()
             write(path, json.loads(path.read_text(encoding="utf8")) | {"fit": fit_card(vertices)})
         args.names = missing + list(EDGE_CRATES) + list(HOLLOWBECK) + list(CROSSINGS) + list(BAY) + list(SHIRE_CASTLE)
+        args.names.extend(WAGONS_COVE_WARRENS)
     names = args.names or list(args.collection or ALL)
     for name in names:
         if name not in ALL:

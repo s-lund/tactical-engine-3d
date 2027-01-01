@@ -1,0 +1,76 @@
+"""Playing on a Grid and Cover, rules/SRD_CC_v5.2.pdf. Shared regional battle checks."""
+
+from ai_tactical import hazard_aware_reachable
+from campaign_api_models import CombatRequest
+from campaign_combat import execute_regional_combat_action, restore_regional_live_checkpoint
+from los import cover_between
+from models import ConfirmDeploymentAction, EndTurnAction
+from regional_fix_helpers import assert_saves_and_loads, win
+from srd.hide import would_have_los
+from test_raven_integrated_api_and_combat import _confirm_and_clear_pending
+
+
+def _layout(units):
+    return {u.id: (u.facing, set(u.occupied_cells()), u.cover_degree)
+            for u in units if u.controller == "scenery"}
+
+
+def check_scenery_battle(session, view, expected, flanks, cover):
+    cid, store = session.instance_id, session._store
+    state = view.combat
+    game = session._arc_combat.game
+    assert state.deployment_pending and not state.water_tiles and not state.underwater
+    assert not game.tactical_interactions and not game.interaction_loot
+    zone = {(p.x, p.y) for p in state.deployment_tiles}
+    assert len(zone) == 9 and zone.isdisjoint(expected)
+    objects = [u for u in state.units if u.controller == "scenery"]
+    assert all(u.kind == "authored_object" and u.cover_degree == "half"
+               and not u.object_damageable for u in objects)
+    cells = [c for obj in objects for c in obj.occupied_cells()]
+    assert set(cells) == expected and len(cells) == len(expected)
+    heroes, enemies = game._living("player"), game._living("ai")
+    assert flanks.keys() <= {u.footprint_w for u in heroes + enemies}
+    for u in heroes + enemies:
+        assert expected.isdisjoint(u.occupied_cells())
+        blocked, bodies, hard = game._move_layers(u)
+        assert expected <= blocked
+        paths = hazard_aware_reachable(game.grid, (u.position.x, u.position.y), 100, blocked,
+                                      no_stand=bodies, difficult=hard, footprint=(u.footprint_w, u.footprint_h))
+        assert flanks.get(u.footprint_w, set()) <= paths.keys(), u.id
+        far = 0 if u.controller == "player" else game.grid.height - u.footprint_h
+        assert any(y == far for x, y in paths), u.id
+    for (attackers, targets), count in zip(((enemies, heroes), (heroes, enemies)), cover, strict=True):
+        changes = 0
+        for a in attackers:
+            for b in targets:
+                assert would_have_los(a, b, game.units.values())
+                old = cover_between(a, b, heroes + enemies)
+                new = cover_between(a, b, game.units.values())
+                if old != new:
+                    assert (old, new) == ("none", "half")
+                    changes += 1
+        assert changes == count
+
+    execute_regional_combat_action(session, CombatRequest(revision=view.revision, action=ConfirmDeploymentAction()))
+    checkpoint = store.get_live_checkpoint(cid).index
+    restored = restore_regional_live_checkpoint(
+        store, cid, revision=view.revision, checkpoint_id=checkpoint.checkpoint_id
+    )
+    resumed = restored._arc_combat.game
+    assert not resumed.deployment_pending
+    assert _layout(resumed.units.values()) == _layout(objects)
+    _confirm_and_clear_pending(resumed)
+    first_round = resumed.round_number
+    for _ in range(12):
+        if resumed.round_number > first_round or resumed.combat_over:
+            break
+        resumed.apply(EndTurnAction())
+        _confirm_and_clear_pending(resumed)
+        for u in resumed.units.values():
+            if u.controller != "scenery":
+                assert expected.isdisjoint(u.occupied_cells()), u.id
+    assert resumed.round_number > first_round
+    assert _layout(resumed.units.values()) == _layout(objects)
+    win(restored, resumed)
+    assert not store.get_live_checkpoint(cid).row_present
+    assert_saves_and_loads(restored)

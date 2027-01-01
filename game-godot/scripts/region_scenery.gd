@@ -3,7 +3,11 @@ extends RefCounted
 ## regional arena. In each cluster the first piece sets the inspection camera.
 ## The playable boundary lies at x = ±10.5, z = ±9. No terrain cells are added.
 const SHIRE_CASTLE := preload("res://scripts/shire_castle_scenery.gd")
+const WAGONS_COVE_WARRENS := preload("res://scripts/wagons_cove_warrens_scenery.gd")
 const SITES := {
+	borders = {"encounter.bmb1.troll_wagon_pack": "wagons"},
+	vasan = {"encounter.bmv.supply_guards": "cove"},
+	northeast_wilds = {"encounter.bmnw.2401_ant_queen_chamber": "brood"},
 	greywoods_shire = {
 		"encounter.bmgw.0302_rednut_snakes": "rednut",
 		"encounter.bmgw.0409_strangeholms_oozes": "holms",
@@ -21,7 +25,8 @@ const SITES := {
 	},
 }
 const LIGHT := {holms = "dusk", ashdown = "morning", tave = "night", fleet = "sea", garden = "sea", trench = "sea",
-	rednut = "dusk", thornbrush = "dusk", scriptorium = "room"}
+	rednut = "dusk", thornbrush = "dusk", scriptorium = "room",
+	wagons = "dusk", cove = "dusk", brood = "room"}
 const GROUPS := {
 	holms = [
 		["Keep terrace", 15.6, ["breached_drain",-5.1,-11.9,0], ["bent_scrub",.37,-11.63,-17],
@@ -93,6 +98,8 @@ static func fit(battle: Battle, unit: Dictionary, key: String) -> Dictionary:
 	var yaw := Figure.angle(unit.facing)
 	var span := maxf(5.,unit.footprint_w*2.7)
 	if SHIRE_CASTLE.BANKS.has(battle.land.site): span = 5.3 if key == "blackthorn" else 7.
+	if WAGONS_COVE_WARRENS.BANKS.has(battle.land.site):
+		span = 7.8 if unit.footprint_w == 3 or unit.footprint_h == 3 else 5.6
 	var row := {hint = {feature_id = unit.id, anchor = "unit"}, title = unit.name,
 		tile = cell, centre = battle.land.on(cell.x,cell.y), target = at, origin = at,
 		model = key, height = 0., yaw = yaw, span = span,
@@ -108,6 +115,7 @@ static func fit(battle: Battle, unit: Dictionary, key: String) -> Dictionary:
 static func arrange(land: Land, site: String) -> Array[Dictionary]:
 	if Land.BAY.BANKS.has(site): return Land.BAY.arrange(land,site)
 	if SHIRE_CASTLE.BANKS.has(site): return clusters(land,site,SHIRE_CASTLE.BANKS[site])
+	if WAGONS_COVE_WARRENS.BANKS.has(site): return clusters(land,site,WAGONS_COVE_WARRENS.BANKS[site])
 	return clusters(land, site, GROUPS[site])
 
 static func clusters(land: Land, site: String, layout: Array) -> Array[Dictionary]:
@@ -162,6 +170,9 @@ static func _bank(site: String, x: float, z: float) -> float:
 	return maxf(maxf(.38,channel)-out.length(), islet+.26*sin(x*1.35+z*.66))
 
 static func ground(land: Land, site: String) -> void:
+	if WAGONS_COVE_WARRENS.BANKS.has(site):
+		WAGONS_COVE_WARRENS.ground(land,site)
+		return
 	if site in ["rednut", "thornbrush"]:
 		SHIRE_CASTLE.ground(land,site)
 		return

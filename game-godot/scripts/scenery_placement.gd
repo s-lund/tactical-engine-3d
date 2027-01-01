@@ -57,6 +57,7 @@ func refresh(battle: Battle, state: Dictionary) -> void:
 		var models := {}
 		if Land.BAY.BANKS.has(_site): models = Land.BAY.MODELS
 		elif Land.REGIONS.SHIRE_CASTLE.BANKS.has(_site): models = Land.REGIONS.SHIRE_CASTLE.MODELS
+		elif Land.REGIONS.WAGONS_COVE_WARRENS.BANKS.has(_site): models = Land.REGIONS.WAGONS_COVE_WARRENS.MODELS
 		if models:
 			for unit: Dictionary in state.units:
 				if unit.controller != "scenery" or unit.kind != "authored_object": continue
@@ -71,6 +72,7 @@ func refresh(battle: Battle, state: Dictionary) -> void:
 				if not edges.has(part.id):
 					_place(part.id, part.key, part.origin, part.yaw, true)
 					if part.key == "vent_field": Land.BAY.bubbles(edges[part.id])
+					if part.key == "clay_rib": Land.REGIONS.WAGONS_COVE_WARRENS.raise_wall(edges[part.id], part.origin)
 		for hint: Dictionary in state.get("scenery_placements", []):
 			if not FAMILIES.has(hint.family):
 				var group := HOLLOWBECK.fit(battle.land, hint)
