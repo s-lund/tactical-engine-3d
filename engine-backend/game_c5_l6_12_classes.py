@@ -581,6 +581,7 @@ class C5L6To12ClassMixin:
                 rerolled = resolve_countercharm_reroll(
                     actor, target, save_result, condition=condition, dice=roll_dice
                 )
+                self._end_merge_with_shadows(actor, reason="taking a Reaction")
                 outcome = "succeeds" if rerolled.success else "fails"
                 self._push_log(
                     "save",

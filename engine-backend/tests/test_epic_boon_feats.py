@@ -784,6 +784,9 @@ def test_night_spirit_real_lighting_no_timer_action_breaks_and_no_double_halving
     game.apply(CastAction(type="cast", unit_id=elf.id, ability_id="merge_with_shadows"))
     _settle_if_pending(game)
     assert has_merge_with_shadows(elf) and "invisible" in elf.conditions
+    mws_fx = next(e for e in collect_unit_effects(elf, game.units.values(), session=game) if e.id == "merge_with_shadows")
+    assert mws_fx.remaining_rounds is None
+    assert mws_fx.detail == "Invisible until you take an action, Bonus Action, or Reaction."
     elf.bonus_available = True
     en2, reason2, _ = game._ability_enablement(elf, get_ability("merge_with_shadows"), game.units.values())
     assert not en2 and "already merged" in (reason2 or "").lower()
@@ -811,6 +814,18 @@ def test_night_spirit_real_lighting_no_timer_action_breaks_and_no_double_halving
     spend_opportunity_reaction(elf)
     assert not has_merge_with_shadows(elf)
     assert "invisible" in elf.conditions, "Ending Merge with Shadows must preserve independent Invisibility spell!"
+
+    # Ends immediately when a Bard spends a Reaction on Countercharm!
+    bard = _make_hero(game, "cleric-1", kit="bard", subclass="college_of_lore", level=19, boons=("boon_of_the_night_spirit",), pos=(6, 6))
+    bard.reaction_available = True
+    game.apply(SelectAction(type="select", unit_id=bard.id))
+    game.apply(CastAction(type="cast", unit_id=bard.id, ability_id="merge_with_shadows"))
+    _settle_if_pending(game)
+    assert has_merge_with_shadows(bard)
+    from srd.saves import SaveResult
+    failed_fear = SaveResult(d20=3, d20_other=None, modifier=0, extra=0, total=3, dc=15, success=False, ability="WIS", advantage=False, disadvantage=False)
+    game._l6_12_try_countercharm(elf, failed_fear, condition="frightened", dice=Dice(_ScriptedRng([14, 18])), bard=bard)
+    assert not has_merge_with_shadows(bard) and "invisible" not in bard.conditions
 
 
 # ===========================================================================
