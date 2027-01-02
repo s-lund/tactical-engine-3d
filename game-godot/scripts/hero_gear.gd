@@ -80,6 +80,36 @@ static func shader_fx_of(item_id: String) -> Dictionary:
 	if fx is Dictionary and _str(fx.get("preset")) not in ["", "none"]: return fx
 	return {}
 
+## Whether an item's 3D material is non-metallic (wood/bone/cloth/shell) so magic shaders tint the full piece.
+static func non_metallic_of(item_id: String) -> bool:
+	var vis := visual_of(item_id)
+	if bool(vis.get("non_metallic", false)): return true
+	var mr: Variant = vis.get("mesh_ref")
+	return mr is Dictionary and bool(mr.get("non_metallic", false))
+
+static var _nm_cache_ver := ""
+static var _nm_cache := {}
+
+## Lookup non_metallic hint by (mesh_kind, mesh_id) dynamically from heroes.json registry_visuals.
+static func mesh_non_metallic(kind: String, mesh_id: String) -> bool:
+	if mesh_id == "": return false
+	var c := HeroLook.card()
+	var ver := str(c.get("version", ""))
+	if ver != _nm_cache_ver:
+		_nm_cache_ver = ver
+		_nm_cache = {}
+		var rv: Variant = c.get("registry_visuals")
+		if rv is Dictionary:
+			for vis: Variant in rv.values():
+				if not vis is Dictionary: continue
+				var mr: Variant = vis.get("mesh_ref")
+				if not mr is Dictionary: continue
+				if bool(vis.get("non_metallic", false)) or bool(mr.get("non_metallic", false)):
+					var mk := _str(mr.get("kind"))
+					var mid := _str(mr.get("id"))
+					if mk != "" and mid != "": _nm_cache["%s:%s" % [mk, mid]] = true
+	return bool(_nm_cache.get("%s:%s" % [kind, mesh_id], false))
+
 static func _base_of(item_id: String) -> String:
 	var b := _str(visual_of(item_id).get("base_weapon"))
 	return b if b != "" else item_id
@@ -261,6 +291,9 @@ static func slots_of(eq: Dictionary) -> Dictionary:
 		armor_fx = shader_fx_of(armor_id),
 		head_fx = shader_fx_of(head_id),
 		cloak_fx = shader_fx_of(cloak_id),
+		armor_non_metallic = non_metallic_of(armor_id),
+		head_non_metallic = non_metallic_of(head_id),
+		cloak_non_metallic = non_metallic_of(cloak_id),
 	}
 
 static func _lies(u: Dictionary) -> bool:
@@ -399,12 +432,14 @@ static func resolve_hands(main: String, off: String, class_id: String, lit_main_
 	if left in LIGHT_MESHES: roll_l = PI * 0.46
 	var right_fx := {} if right == "" else shader_fx_of(m_vis)
 	var left_fx := {} if left == "" else (shader_fx_of(m_vis) if is_bow(m_vis) else shader_fx_of(o_vis))
+	var right_non_metallic := false if right == "" else non_metallic_of(m_vis)
+	var left_non_metallic := false if left == "" else (non_metallic_of(m_vis) if is_bow(m_vis) else non_metallic_of(o_vis))
 	var r_preset := _str(right_fx.get("preset"))
 	var l_preset := _str(left_fx.get("preset"))
 	var key := "%s|%s|%s|%d|%.3f|%.3f" % [hold, right, left, int(flip_l), shift_r, shift_l]
 	if roll_r != 0.0 or roll_l != 0.0 or r_preset != "" or l_preset != "":
 		key += "|%.3f|%.3f|%s|%s" % [roll_r, roll_l, r_preset, l_preset]
-	return {hold = hold, right = right, left = left, flip_l = flip_l, roll_r = roll_r, roll_l = roll_l, shift_r = shift_r, shift_l = shift_l, right_fx = right_fx, left_fx = left_fx, key = key}
+	return {hold = hold, right = right, left = left, flip_l = flip_l, roll_r = roll_r, roll_l = roll_l, shift_r = shift_r, shift_l = shift_l, right_fx = right_fx, left_fx = left_fx, right_non_metallic = right_non_metallic, left_non_metallic = left_non_metallic, key = key}
 
 static func _finish_resolve(spec: Dictionary, eq: Dictionary, class_id: String, body: String, light_bone: String, hooded: bool) -> Dictionary:
 	spec.outfit = outfit(eq.armor, class_id, body)

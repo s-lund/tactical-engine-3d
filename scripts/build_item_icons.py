@@ -34,6 +34,7 @@ import json
 import math
 import struct
 import time
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -955,7 +956,7 @@ def apply_shader_fx(
     if len(xs) == 0:
         return out
     x0, x1, y0, y1 = int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
-    rng = np.random.default_rng(abs(hash(item_id)) % (2**31))
+    rng = np.random.default_rng(zlib.crc32(item_id.encode("utf-8")) % (2**31))
 
     fx_layer = Image.new("RGBA", (ICON_SIZE, ICON_SIZE), (0, 0, 0, 0))
     draw = ImageDraw.Draw(fx_layer)
@@ -1084,7 +1085,9 @@ _ARMOR_UPPER_SLOTS = frozenset(
         "torso_over",
         "torso_mail",
         "torso_plate",
+        "surcoat",
         "chest",
+        "chest_strap",
         "shoulders",
         "arms",
         "forearms",
@@ -1156,7 +1159,7 @@ def render_3d_item(item: dict[str, Any], gear_data: dict[str, Any]) -> Image.Ima
             yaw, pitch, roll, fill, x_stretch = 16.0, 6.0, -44.0, 0.90 * pad_scale, 1.65
         elif mid == "rapier":
             yaw, pitch, roll, fill, x_stretch = 20.0, 7.0, -42.0, 0.89 * pad_scale, 1.35
-        elif mid.startswith(("spear_", "trident", "glaive", "halberd", "staff_")):
+        elif mid.startswith(("spear_", "trident", "glaive", "halberd", "staff_", "harpoon_")) or mid == "axe_long":
             yaw, pitch, roll, fill, x_stretch = 16.0, 6.0, -44.0, 0.90 * pad_scale, 1.25
         elif mid in ("club",):
             # Differentiate greatclub slightly in angle/bulk from club!

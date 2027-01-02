@@ -22,13 +22,14 @@ from adventure.district_state import (
     State,
 )
 from models import CharacterRecord, ItemStack
-from srd.gear_pool import REGIONAL_MERCHANT_STOCK
 from srd.item_registry import (
     get_item,
     item_base_gp,
     item_display_name,
+    item_rarity_rank,
     item_sell_gp,
     item_stats_lines,
+    query_items,
 )
 from srd.magic_items import (
     attunement_eligibility,
@@ -50,6 +51,17 @@ RARITY_MAX_STOCK: dict[str, int | None] = {
     "very_rare": 1,
     "legendary": 1,
     "artifact": 1,
+}
+
+# Default merchant tier gate by SRD 5.2.1 rarity (overridable via item.shop_tier in registry.json)
+RARITY_SHOP_TIER: dict[str, int] = {
+    "mundane": 1,
+    "common": 1,
+    "uncommon": 1,
+    "rare": 2,
+    "very_rare": 3,
+    "legendary": 4,
+    "artifact": 4,
 }
 
 # Protected quest / key / non-resellable temple supply items that merchants never buy
@@ -83,7 +95,13 @@ class MerchantProfile:
     faction_id: str | None = None
     hub_accessible: bool = False
     region_arc: str | None = None
-    stock: tuple[MerchantStockEntry, ...] = ()
+    query_tags: tuple[str, ...] = ()
+    allowed_pools: tuple[str, ...] = ("merchant_core", "merchant_rotating")
+    core_stock: tuple[MerchantStockEntry, ...] = ()
+
+    @property
+    def stock(self) -> tuple[MerchantStockEntry, ...]:
+        return resolved_stock(self)
 
 
 def _e(item_id: str, tier: int = 1, *, qty: int = 1, quality: str | None = None, max_stock: int | None = -1) -> MerchantStockEntry:  # type: ignore[assignment]
@@ -96,165 +114,71 @@ def _e(item_id: str, tier: int = 1, *, qty: int = 1, quality: str | None = None,
     return MerchantStockEntry(item_id=item_id, tier=tier, qty=qty, quality=quality, max_stock=ms)
 
 
+def resolved_stock(profile: MerchantProfile) -> tuple[MerchantStockEntry, ...]:
+    """Resolve a merchant's live stock by querying registry.json tags alongside dynamic scroll staples."""
+    entries: list[MerchantStockEntry] = []
+    seen: set[str] = set()
+    if profile.query_tags:
+        matched = query_items(merchant_tags=profile.query_tags, pools=profile.allowed_pools)
+        matched.sort(
+            key=lambda it: (
+                it.shop_tier if it.shop_tier is not None else RARITY_SHOP_TIER.get(it.rarity, 1),
+                item_rarity_rank(it.id),
+                it.category,
+                it.base_gp,
+                it.id,
+            )
+        )
+        for it in matched:
+            if it.id in seen:
+                continue
+            seen.add(it.id)
+            tier_req = it.shop_tier if it.shop_tier is not None else RARITY_SHOP_TIER.get(it.rarity, 1)
+            entries.append(
+                MerchantStockEntry(
+                    item_id=it.id,
+                    tier=tier_req,
+                    qty=1,
+                    max_stock=RARITY_MAX_STOCK.get(it.rarity),
+                )
+            )
+    for staple in profile.core_stock:
+        if staple.item_id not in seen:
+            seen.add(staple.item_id)
+            entries.append(staple)
+    return tuple(entries)
+
+
 # ---------------------------------------------------------------------------
-# Specialized Hub Merchants + Regional Outfitters
+# Specialized Hub Merchants + Regional Outfitters (Tag-Driven via registry.json)
+# Only dynamic `spell_scroll:<spell_id>` staples live here; all items, armor,
+# weapons, shields, potions, wands, staves, and future gear waves resolve via tags.
 # ---------------------------------------------------------------------------
 
-DAX_EXTRA_STOCK: tuple[MerchantStockEntry, ...] = (
-    # Baseline SRD martial weapons, armor, shields & ordinary 3D apparel
-    _e("rapier", 1), _e("battleaxe", 1), _e("warhammer", 1), _e("halberd", 1),
-    _e("glaive", 1), _e("maul", 1), _e("morningstar", 1), _e("war_pick", 1),
-    _e("trident", 1), _e("greatclub", 1),
-    _e("padded", 1), _e("hide", 1), _e("scale_mail", 1), _e("breastplate", 1),
-    _e("half_plate", 1), _e("ring_mail", 1), _e("splint", 1), _e("plate", 1),
-    _e("shield_buckler", 1), _e("shield_heater", 1), _e("shield_kite", 1),
-    _e("helm_nasal", 1), _e("helm_kettle", 1), _e("helm_barbute", 1), _e("helm_sallet", 1),
-    _e("helm_great", 1), _e("hood_traveler", 1), _e("beret_feathered", 1),
-    _e("cloak_traveler", 1), _e("cloak_marcher", 1), _e("cloak_crimson_war", 1),
-    _e("alchemists_fire", 1), _e("oil_flask", 1), _e("trail_rations", 1),
-    # Tier 1 Magic Martial Gear (Uncommon)
-    _e("longsword_plus1", 1), _e("shortsword_plus1", 1), _e("dagger_plus1", 1),
-    _e("greataxe_plus1", 1), _e("greatsword_plus1", 1), _e("rapier_plus1", 1),
-    _e("warhammer_plus1", 1), _e("battleaxe_plus1", 1), _e("halberd_plus1", 1),
-    _e("maul_plus1", 1), _e("mace_plus1", 1), _e("scimitar_plus1", 1),
-    _e("spear_plus1", 1), _e("trident_plus1", 1), _e("longbow_plus1", 1),
-    _e("shortbow_plus1", 1), _e("light_crossbow_plus1", 1), _e("quarterstaff_plus1", 1),
-    _e("shield_plus1", 1), _e("sentinel_shield", 1),
-    _e("weapon_of_warning_longsword", 1), _e("weapon_of_warning_dagger", 1),
-    _e("javelin_of_lightning", 1),
-    _e("cloak_of_protection", 1), _e("gauntlets_of_ogre_power", 1),
-    _e("boots_of_elvenkind", 1), _e("gloves_of_thievery", 1),
-    _e("gloves_of_missile_snaring", 1), _e("goggles_of_night", 1),
-    # Tier 2 Magic Martial Gear (Rare)
-    _e("studded_leather_plus1", 2), _e("chain_shirt_plus1", 2), _e("breastplate_plus1", 2),
-    _e("half_plate_plus1", 2), _e("chain_mail_plus1", 2), _e("plate_plus1", 2),
-    _e("adamantine_half_plate", 2), _e("adamantine_plate", 2),
-    _e("mithral_half_plate", 2), _e("mithral_plate", 2),
-    _e("longsword_plus2", 2), _e("greatsword_plus2", 2), _e("greataxe_plus2", 2),
-    _e("rapier_plus2", 2), _e("warhammer_plus2", 2), _e("halberd_plus2", 2),
-    _e("maul_plus2", 2), _e("dagger_plus2", 2), _e("longbow_plus2", 2),
-    _e("shortbow_plus2", 2), _e("light_crossbow_plus2", 2), _e("quarterstaff_plus2", 2),
-    _e("shield_plus2", 2),
-    _e("flame_tongue_longsword", 2), _e("flame_tongue_greatsword", 2),
-    _e("dragon_slayer_longsword", 2), _e("giant_slayer_greataxe", 2),
-    _e("vicious_greataxe", 2), _e("vicious_rapier", 2), _e("sun_blade", 2),
-    _e("belt_of_hill_giant_strength", 2), _e("boots_of_speed", 2),
-    _e("bracers_of_defense", 2), _e("cloak_of_displacement", 2),
-    # Tier 3 Magic Martial Gear (Very Rare)
-    _e("studded_leather_plus2", 3), _e("half_plate_plus2", 3), _e("plate_plus2", 3),
-    _e("longsword_plus3", 3), _e("greatsword_plus3", 3), _e("greataxe_plus3", 3),
-    _e("rapier_plus3", 3), _e("warhammer_plus3", 3), _e("longbow_plus3", 3),
-    _e("quarterstaff_plus3", 3), _e("shield_plus3", 3),
-    _e("frost_brand_longsword", 3), _e("frost_brand_greatsword", 3),
-    _e("energy_bow", 3), _e("thunderous_greatclub", 3),
-    _e("shield_of_the_cavalier", 3), _e("spellguard_shield", 3),
-    _e("belt_of_frost_giant_strength", 3), _e("belt_of_fire_giant_strength", 3),
-    # Tier 4 Magic Martial Gear (Legendary)
-    _e("studded_leather_plus3", 4), _e("plate_plus3", 4),
-    _e("cloak_of_invisibility", 4),
-)
-
-TEMPLE_STOCK: tuple[MerchantStockEntry, ...] = (
-    # Tier 1 Mundane & Common/Uncommon Healing & Divine
-    _e("item.potion_healing", 1), _e("antitoxin", 1), _e("holy_water", 1),
-    _e("healers_kit", 1), _e("diamond_300gp", 1), _e("bead_of_nourishment", 1),
-    _e("potion_greater_healing", 1), _e("potion_of_water_breathing", 1),
-    _e("potion_of_resistance_poison", 1), _e("periapt_of_wound_closure", 1),
+TEMPLE_SCROLL_STAPLES: tuple[MerchantStockEntry, ...] = (
     _e("spell_scroll:cure_wounds", 1), _e("spell_scroll:healing_word", 1),
     _e("spell_scroll:bless", 1), _e("spell_scroll:lesser_restoration", 1),
     _e("spell_scroll:aid", 1),
-    # Tier 2 Rare Divine & Superior Healing
-    _e("potion_superior_healing", 2), _e("elixir_of_health", 2),
-    _e("potion_of_heroism", 2), _e("periapt_of_proof_against_poison", 2),
-    _e("staff_of_healing", 2), _e("ring_of_protection", 2),
     _e("spell_scroll:revivify", 2), _e("spell_scroll:dispel_magic", 2),
     _e("spell_scroll:spirit_guardians", 2), _e("spell_scroll:mass_healing_word", 2),
-    # Tier 3 Very Rare Divine & Supreme Healing
-    _e("potion_supreme_healing", 3), _e("potion_of_vitality", 3),
-    _e("potion_of_invulnerability", 3), _e("ring_of_regeneration", 3),
     _e("spell_scroll:greater_restoration", 3), _e("spell_scroll:heal", 3),
     _e("spell_scroll:mass_cure_wounds", 3),
-    # Tier 4 Legendary Divine
-    _e("rod_of_resurrection", 4), _e("spell_scroll:resurrection", 4),
-    _e("spell_scroll:holy_aura", 4),
+    _e("spell_scroll:resurrection", 4), _e("spell_scroll:holy_aura", 4),
 )
 
-EMPORIUM_STOCK: tuple[MerchantStockEntry, ...] = (
-    # Tier 1 Arcane Wands, Wondrous, Potions & L1–L2 Scrolls
-    _e("wand_of_magic_missiles", 1), _e("wand_of_web", 1),
-    _e("wand_of_the_war_mage_plus1", 1), _e("pearl_of_power", 1),
-    _e("sending_stones", 1), _e("headband_of_intellect", 1),
-    _e("hat_of_disguise", 1), _e("helm_of_comprehending_languages", 1),
-    _e("helm_of_telepathy", 1), _e("circlet_of_blasting", 1),
-    _e("winged_boots", 1), _e("boots_of_striding_and_springing", 1),
-    _e("cloak_of_elvenkind", 1), _e("cloak_of_the_manta_ray", 1),
-    _e("potion_of_resistance_fire", 1), _e("potion_of_resistance_cold", 1),
-    _e("potion_of_resistance_acid", 1), _e("potion_of_resistance_lightning", 1),
-    _e("potion_of_hill_giant_strength", 1),
+EMPORIUM_SCROLL_STAPLES: tuple[MerchantStockEntry, ...] = (
     _e("spell_scroll:identify", 1), _e("spell_scroll:shield", 1),
     _e("spell_scroll:magic_missile", 1), _e("spell_scroll:mage_armor", 1),
     _e("spell_scroll:misty_step", 1), _e("spell_scroll:web", 1),
-    # Tier 2 Rare Arcane & L3–L4 Scrolls
-    _e("wand_of_fireballs", 2), _e("wand_of_lightning_bolts", 2),
-    _e("wand_of_the_war_mage_plus2", 2), _e("amulet_of_health", 2),
-    _e("ring_of_evasion", 2), _e("ring_of_free_action", 2),
-    _e("ring_of_resistance_fire", 2), _e("ring_of_resistance_cold", 2),
-    _e("ring_of_resistance_acid", 2), _e("ring_of_resistance_poison", 2),
-    _e("potion_of_invisibility", 2), _e("potion_of_frost_giant_strength", 2),
     _e("spell_scroll:fireball", 2), _e("spell_scroll:lightning_bolt", 2),
     _e("spell_scroll:fly", 2), _e("spell_scroll:counterspell", 2),
     _e("spell_scroll:haste", 2), _e("spell_scroll:dimension_door", 2),
-    # Tier 3 Very Rare Arcane & L5–L7 Scrolls
-    _e("staff_of_power", 3), _e("staff_of_striking", 3),
-    _e("wand_of_the_war_mage_plus3", 3), _e("hat_of_many_spells", 3),
-    _e("quarterstaff_of_the_acrobat", 3), _e("potion_of_speed", 3),
-    _e("potion_of_flying", 3), _e("potion_of_fire_giant_strength", 3),
     _e("spell_scroll:cone_of_cold", 3), _e("spell_scroll:teleport", 3),
     _e("spell_scroll:chain_lightning", 3), _e("spell_scroll:sunbeam", 3),
-    # Tier 4 Legendary Scrolls
     _e("spell_scroll:maze", 4), _e("spell_scroll:power_word_stun", 4),
     _e("spell_scroll:meteor_swarm", 4), _e("spell_scroll:foresight", 4),
     _e("spell_scroll:wish", 4),
 )
-
-_REGION_THEMED_EXTRAS: dict[str, tuple[MerchantStockEntry, ...]] = {
-    "castle_intrigue": (
-        _e("gloves_of_thievery", 1), _e("cloak_of_elvenkind", 1),
-        _e("dagger_plus1", 1), _e("potion_of_invisibility", 2),
-    ),
-    "dragon_mountain": (
-        _e("potion_of_resistance_fire", 1), _e("potion_greater_healing", 1),
-        _e("dragon_slayer_longsword", 2), _e("ring_of_resistance_fire", 2),
-    ),
-    "western_wilds": (
-        _e("potion_of_resistance_acid", 1), _e("boots_of_striding_and_springing", 1),
-        _e("giant_slayer_greataxe", 2), _e("ring_of_resistance_acid", 2),
-    ),
-    "southern_frontier": (
-        _e("potion_greater_healing", 1), _e("longbow_plus1", 1),
-        _e("sentinel_shield", 1), _e("boots_of_speed", 2),
-    ),
-    "ostrobard": (
-        _e("spear_plus1", 1), _e("longbow_plus1", 1),
-        _e("cloak_of_protection", 1), _e("shield_of_the_cavalier", 3),
-    ),
-    "raven": (
-        _e("potion_greater_healing", 1), _e("battleaxe_plus1", 1),
-        _e("gauntlets_of_ogre_power", 1), _e("belt_of_hill_giant_strength", 2),
-    ),
-    "northeast_wilds": (
-        _e("boots_of_elvenkind", 1), _e("shortbow_plus1", 1),
-        _e("cloak_of_elvenkind", 1), _e("ring_of_free_action", 2),
-    ),
-    "greywoods_shire": (
-        _e("potion_of_resistance_fire", 1), _e("antitoxin", 1),
-        _e("flame_tongue_longsword", 2), _e("potion_superior_healing", 2),
-    ),
-    "smoking_bay": (
-        _e("potion_of_water_breathing", 1), _e("cloak_of_the_manta_ray", 1),
-        _e("trident_plus1", 1), _e("potion_greater_healing", 1),
-    ),
-}
 
 _REGION_NAMES: dict[str, tuple[str, str, str]] = {
     "castle_intrigue": ("Castle Blackmarsh Quartermaster", "Undercastle Arms & Covert Gear", "npc_hessian"),
@@ -286,7 +210,7 @@ MERCHANT_PROFILES: dict[str, MerchantProfile] = {
         location_ids=("loc.bmu.dax",),
         gold_multiplier=1.2,
         hub_accessible=True,
-        stock=DAX_EXTRA_STOCK,
+        query_tags=("martial", "outfitter"),
     ),
     "shop.bm.temple": MerchantProfile(
         id="shop.bm.temple",
@@ -296,7 +220,8 @@ MERCHANT_PROFILES: dict[str, MerchantProfile] = {
         location_ids=("loc.bm.temple",),
         gold_multiplier=1.0,
         hub_accessible=True,
-        stock=TEMPLE_STOCK,
+        query_tags=("divine", "apothecary"),
+        core_stock=TEMPLE_SCROLL_STAPLES,
     ),
     "shop.bm.emporium": MerchantProfile(
         id="shop.bm.emporium",
@@ -306,13 +231,12 @@ MERCHANT_PROFILES: dict[str, MerchantProfile] = {
         location_ids=("loc.bmci.emporium_arcane",),
         gold_multiplier=1.5,
         hub_accessible=True,
-        stock=EMPORIUM_STOCK,
+        query_tags=("arcane",),
+        core_stock=EMPORIUM_SCROLL_STAPLES,
     ),
 }
 
 for _arc, (_rname, _rsub, _rport) in _REGION_NAMES.items():
-    _base_items = tuple(_e(iid, 1, max_stock=None) for iid in REGIONAL_MERCHANT_STOCK.get(_arc, ()))
-    _extras = _REGION_THEMED_EXTRAS.get(_arc, ())
     MERCHANT_PROFILES[f"shop.region.{_arc}"] = MerchantProfile(
         id=f"shop.region.{_arc}",
         name=_rname,
@@ -321,7 +245,7 @@ for _arc, (_rname, _rsub, _rport) in _REGION_NAMES.items():
         location_ids=(),
         gold_multiplier=1.0,
         region_arc=_arc,
-        stock=_base_items + _extras,
+        query_tags=(f"region:{_arc}",),
     )
 
 
@@ -763,6 +687,7 @@ def project_merchant_view(
 
     offers: list[ShopOffer] = []
     seen_offer_ids: set[str] = set()
+    seen_fixture_items: set[str] = set()
 
     # 1) Preserve existing fixture offers byte-compatibly (e.g. Dax quality gear)
     fshop = _fixture_shop(program, resolved_id)
@@ -770,6 +695,7 @@ def project_merchant_view(
         for o in devices.shop_offers(program, fshop, state=state):
             oid = str(o["offer"])
             seen_offer_ids.add(oid)
+            seen_fixture_items.add(str(o["item"]))
             disp = text_fn(o["name"]).text if (text_fn and o["name"]) else gear.name(o["item"])
             offers.append(
                 _build_offer_row(
@@ -787,10 +713,10 @@ def project_merchant_view(
                 )
             )
 
-    # 2) Tiered SRD 5.2.1 catalog offers
+    # 2) Tiered SRD 5.2.1 catalog offers (resolved dynamically from registry.json tags)
     for entry in profile.stock:
         oid = entry.item_id
-        if oid in seen_offer_ids:
+        if oid in seen_offer_ids or entry.item_id in seen_fixture_items:
             continue
         meta = get_item(entry.item_id)
         if meta is None:

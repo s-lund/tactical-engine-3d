@@ -14,9 +14,23 @@ PROPERTIES = dict(club='slow', dagger='nick', greatclub='push', handaxe='vex',
 
 def property_for(unit, name=None):
     from srd.gear_pool import mastery_base_weapon
+    from srd.item_registry import mastery_base_weapon as registry_mastery_base
 
-    key = mastery_base_weapon(name or unit.attack_name)
-    return PROPERTIES.get(key) if key in unit.mastery_weapons else None
+    candidates = []
+    if name:
+        candidates.append(name)
+    else:
+        eq_id = getattr(unit, 'equipped_weapon_id', None)
+        if eq_id:
+            candidates.append(eq_id)
+        if getattr(unit, 'attack_name', None):
+            candidates.append(unit.attack_name)
+    for raw in candidates:
+        for resolver in (registry_mastery_base, mastery_base_weapon):
+            key = resolver(raw)
+            if key in PROPERTIES:
+                return PROPERTIES.get(key) if key in unit.mastery_weapons else None
+    return None
 
 
 def capacity(kit, level=1):
