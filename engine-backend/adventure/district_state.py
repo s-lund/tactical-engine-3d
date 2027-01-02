@@ -213,6 +213,7 @@ class ShopOffer(Model):
     max_stock: int | None = None
     locked_reason: str | None = None
     from_buyback: bool = False
+    rotating: bool = False
     instance_id: str | None = None
     identified: bool = True
     requires_attunement: bool = False

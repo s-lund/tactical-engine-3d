@@ -77,6 +77,7 @@ function offerToCard(offer: CampaignShopOffer): ItemCardData {
     max_stock: offer.max_stock,
     locked_reason: offer.locked_reason,
     from_buyback: offer.from_buyback,
+    rotating: offer.rotating,
     model_status: offer.model_status,
   };
 }
@@ -295,7 +296,7 @@ export function BarterModal({
   const portraitKind = (shop.portrait_url ?? "npc_hessian") as UnitKind;
 
   return (
-    <div className="space-y-3" data-testid="barter-modal">
+    <div className="space-y-2" data-testid="barter-modal">
       {/* Hub Merchant Switcher Tabs */}
       {merchantsList.length > 1 && (
         <nav
@@ -391,7 +392,7 @@ export function BarterModal({
             selectedKey={selectedKey}
             includeInventorySorts
             defaultSort="date_found"
-            maxGridHeightClass="max-h-[250px]"
+            maxGridHeightClass="max-h-[212px]"
             testIdPrefix="barter-hero-grid"
             emptyText="No carried items match this filter."
             onHover={(entry) => setInspected(entry?.item ?? null)}
@@ -566,8 +567,11 @@ export function BarterModal({
                     ? ` / ${shop.max_gold_gp.toLocaleString()}`
                     : ""}
                 </p>
-                <p className="text-[10px] text-stone-400">
+                <p className="text-[10px] text-stone-400" data-testid="merchant-restock-meta">
                   {shop.tier_label || `Tier ${shop.party_tier ?? 1}`}
+                  {shop.offers.some((o) => o.rotating)
+                    ? ` · ${shop.offers.filter((o) => o.rotating).length} rotating curios`
+                    : ""}
                   {shop.days_until_refresh ? ` · Restocks in ${shop.days_until_refresh}d` : ""}
                 </p>
               </div>
@@ -614,7 +618,7 @@ export function BarterModal({
             entries={merchantEntries}
             selectedKey={selectedKey}
             defaultSort="rarity"
-            maxGridHeightClass="max-h-[250px]"
+            maxGridHeightClass="max-h-[212px]"
             testIdPrefix="barter-merchant-grid"
             emptyText={
               merchantTab === "buyback"

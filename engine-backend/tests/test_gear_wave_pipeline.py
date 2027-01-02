@@ -281,18 +281,29 @@ def test_dynamic_merchants_surface_wave_2_gear_and_barter_equip_ac_attacks(tmp_p
     dax_items = [o.item for o in dax_view.offers]
     # Zero duplicate plain offer items between Dax fixture shop and dynamic registry query
     assert len(dax_items) == len(set(dax_items))
-    assert {"sun_guard_plate", "marcher_ridged_cuirass", "bearded_battleaxe", "dane_long_axe", "shield_sunhammer", "helm_basalt_horned"}.issubset(set(dax_items))
-    assert {"monk_saffron_robes", "sun_guard_plate", "templar_surcoat_mail", "shield_sunhammer", "cleric_stole_hauberk"}.issubset({o.item for o in temple_view.offers})
+    # Core Wave 2 staples are always present in hub & regional shops; rotating Wave 2 curios live in rotating_pool
+    assert {"marcher_ridged_cuirass", "bearded_battleaxe", "dane_long_axe", "shield_sunhammer", "helm_basalt_horned"}.issubset(set(dax_items))
+    assert "sun_guard_plate" in {it.id for it in merchants.rotating_pool(merchants.MERCHANT_PROFILES["shop.bmu.dax"])}
+    assert {"monk_saffron_robes", "templar_surcoat_mail", "shield_sunhammer", "cleric_stole_hauberk"}.issubset({o.item for o in temple_view.offers})
+    assert "sun_guard_plate" in {it.id for it in merchants.rotating_pool(merchants.MERCHANT_PROFILES["shop.bm.temple"])}
     assert {"mage_hooded_robes", "coven_warlock_robes", "sapphire_enchantress_robes", "bone_bound_staff", "forked_druidic_staff"}.issubset({o.item for o in emp_view.offers})
 
-    # Regional outfitters dynamically surface both Wave 1 and Wave 2 region-tagged items
+    # Regional outfitters dynamically surface Wave 1 & Wave 2 core staples + rotating curios
     raven_view = merchants.project_merchant_view(session.state, session.program, shop_id="shop.region.raven")
     bay_view = merchants.project_merchant_view(session.state, session.program, shop_id="shop.region.smoking_bay")
     assert raven_view and bay_view
     assert {"vasan_huscarl_mail", "bearded_battleaxe", "dane_long_axe", "shield_round_vasan", "greatclub"}.issubset({o.item for o in raven_view.offers})
-    assert {"sea_king_scale_plate", "azure_king_scale", "shore_vine_raiment", "tide_barbed_harpoon", "shield_round_azure"}.issubset({o.item for o in bay_view.offers})
+    assert {"shore_vine_raiment", "tide_barbed_harpoon", "shield_round_azure"}.issubset({o.item for o in bay_view.offers})
+    assert {"sea_king_scale_plate", "azure_king_scale"}.issubset({it.id for it in merchants.rotating_pool(merchants.MERCHANT_PROFILES["shop.region.smoking_bay"])})
 
-    # Buy Wave 2 plate, helm, battleaxe, shield & monk robes via live Staged Barter Cart!
+    # Advance to a deterministic refresh day where rotating curio `sun_guard_plate` is in Dax's window
+    sg_day = next(
+        day for day in range(0, 120, 3)
+        if "sun_guard_plate" in {e.item_id for e in merchants.resolved_stock(merchants.MERCHANT_PROFILES["shop.bmu.dax"], refresh_day=day)}
+    )
+    session._work.state.elapsed_rounds = sg_day * merchants.ROUNDS_PER_DAY
+
+    # Buy Wave 2 rotating plate, core helm, battleaxe, shield & monk robes via live Staged Barter Cart!
     dispatch(
         session,
         IntentRequest(

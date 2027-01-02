@@ -299,12 +299,19 @@ export function ItemGrid({
                   )}
                 </span>
 
-                {/* Top-right staged cart count */}
-                {staged && (
+                {/* Top-right staged cart count or rotating curio marker */}
+                {staged ? (
                   <span className="pointer-events-none absolute right-0.5 top-0.5 rounded bg-amber-400 px-1 text-[9px] font-bold text-black shadow">
                     ✓{entry.stagedQty}
                   </span>
-                )}
+                ) : item.rotating ? (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-0.5 top-0.5 rounded bg-amber-950/95 px-0.5 text-[9px] font-bold text-amber-300"
+                  >
+                    ✦
+                  </span>
+                ) : null}
 
                 {/* Bottom-right quantity / finite stock */}
                 {(entry.badgeText || (item.qty && item.qty > 1) || (item.stock !== undefined && item.stock !== null)) && (

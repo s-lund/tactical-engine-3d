@@ -73,13 +73,11 @@ def test_hub_merchants_tiered_locks_and_staged_barter_buyback_refresh(tmp_path):
     assert cv.merchant.party_tier == 1
     assert (cv.merchant.gold_gp or 0) > 0
 
-    # Tier-2 Rare item (Flame Tongue Longsword) is visible in Dax's Emporium with locked_reason at L1!
+    # Tier-2 Rare rotating curios are visible in Dax's Emporium with locked_reason at L1!
     dax_view = merchants.project_merchant_view(session.state, session.program, shop_id="shop.bmu.dax")
     assert dax_view is not None
-    ft_offer = next(o for o in dax_view.offers if o.item == "flame_tongue_longsword")
-    assert ft_offer.locked_reason and "Tier 2" in ft_offer.locked_reason
-    assert ft_offer.rarity == "rare"
-    assert ft_offer.shader_fx.get("preset") == "fire"
+    locked_t2 = next(o for o in dax_view.offers if o.locked_reason and "Tier 2" in o.locked_reason and o.rarity == "rare")
+    assert locked_t2.rotating is True
 
     # Attempting to barter a locked Tier-2 item at L1 fails cleanly!
     with pytest.raises(ValueError, match="Tier 2"):
@@ -91,7 +89,7 @@ def test_hub_merchants_tiered_locks_and_staged_barter_buyback_refresh(tmp_path):
                     type="barter",
                     shop="shop.bmu.dax",
                     buyer_hero=fid,
-                    buy=[BarterBuyLine(offer="flame_tongue_longsword", qty=1)],
+                    buy=[BarterBuyLine(offer=locked_t2.id, qty=1)],
                 ),
             ),
         )
@@ -101,8 +99,14 @@ def test_hub_merchants_tiered_locks_and_staged_barter_buyback_refresh(tmp_path):
     magic_sell = merchants.acquire_item(session._work.state, session._work.state.party.records[fid], "dagger_plus1", qty=1, identified=True)
     assert spare.acquired_seq < magic_sell.acquired_seq
 
-    # Atomic Staged Barter Cart: buy Cloak of Protection (400 gp) + Rapier (25 gp) = 425 gp
-    # and sell spare Longsword (7 gp) + Dagger +1 (200 gp) = 207 gp -> net player pays 218 gp!
+    # Pick an unlocked Tier-1 finite-stock rotating curio (Uncommon, stock=3) in Dax's current window
+    t1_curio = next(
+        o for o in dax_view.offers
+        if o.rotating and not o.locked_reason and o.stock == 3 and o.price_gp <= 600
+    )
+
+    # Atomic Staged Barter Cart: buy rotating Uncommon curio + Rapier (25 gp)
+    # and sell spare Longsword (7 gp) + Dagger +1 (201 gp)
     gold_before = session.state.party.currency_gp
     dispatch(
         session,
@@ -113,7 +117,7 @@ def test_hub_merchants_tiered_locks_and_staged_barter_buyback_refresh(tmp_path):
                 shop="shop.bmu.dax",
                 buyer_hero=fid,
                 buy=[
-                    BarterBuyLine(offer="cloak_of_protection", qty=1),
+                    BarterBuyLine(offer=t1_curio.id, qty=1),
                     BarterBuyLine(offer="rapier", qty=1),
                 ],
                 sell=[
@@ -123,17 +127,17 @@ def test_hub_merchants_tiered_locks_and_staged_barter_buyback_refresh(tmp_path):
             ),
         ),
     )
-    assert session.state.party.currency_gp == gold_before - (400 + 25 - 7 - 201)
+    assert session.state.party.currency_gp == gold_before - (t1_curio.price_gp + 25 - 7 - 201)
     f_rec = session.state.party.records[fid]
-    cloak_st = next(s for s in f_rec.carried if s.id == "cloak_of_protection")
-    assert cloak_st.identified is True  # Shop items pre-identified!
-    assert cloak_st.acquired_seq > magic_sell.acquired_seq
+    bought_st = next(s for s in f_rec.carried if s.id == t1_curio.item)
+    assert bought_st.identified is True  # Shop items pre-identified!
+    assert bought_st.acquired_seq > magic_sell.acquired_seq
 
-    # Finite stock decremented on Uncommon Cloak of Protection (3 -> 2), and sold items live in Buyback queue!
+    # Finite stock decremented on Uncommon rotating curio (3 -> 2), and sold items live in Buyback queue!
     dax_after = merchants.project_merchant_view(session.state, session.program, shop_id="shop.bmu.dax")
     assert dax_after is not None
-    cloak_offer = next(o for o in dax_after.offers if o.item == "cloak_of_protection")
-    assert cloak_offer.stock == 2
+    curio_offer = next(o for o in dax_after.offers if o.item == t1_curio.item)
+    assert curio_offer.stock == 2
     bb_dagger = next(o for o in dax_after.buyback if o.item == "dagger_plus1")
     assert bb_dagger.from_buyback is True and bb_dagger.price_gp == 201
 
@@ -168,22 +172,39 @@ def test_hub_merchants_tiered_locks_and_staged_barter_buyback_refresh(tmp_path):
             ),
         )
 
-    # Merchant gold & finite stock refresh after 3 campaign days (T1 interval)
+    # Merchant gold, finite stock, and rotating curio window refresh after 3 campaign days (T1 interval)
+    rot_day0 = {o.item for o in dax_after.offers if o.rotating}
     session._work.state.elapsed_rounds += 3 * merchants.ROUNDS_PER_DAY
     dax_refreshed = merchants.project_merchant_view(session.state, session.program, shop_id="shop.bmu.dax")
     assert dax_refreshed is not None
-    assert next(o for o in dax_refreshed.offers if o.item == "cloak_of_protection").stock == 3
+    rot_day3 = {o.item for o in dax_refreshed.offers if o.rotating}
+    assert rot_day3 != rot_day0
+    assert dax_refreshed.gold_gp == dax_refreshed.max_gold_gp
+    assert all(
+        o.stock == o.max_stock
+        for o in dax_refreshed.offers
+        if o.max_stock is not None
+    )
 
 
 def test_attune_identify_use_item_boss_loot_and_relic_promotion(tmp_path):
     session, fid, wid, cid, rid = _start_campaign(tmp_path, level=7, gold_gp=5000)
 
-    # Boss encounter drops unidentified SRD 5.2.1 magic items!
+    # Boss encounter drops party-fitted unidentified SRD 5.2.1 magic items!
     notes = merchants.grant_encounter_magic_loot(session._work.state, "encounter.bmgw.0605_planar_fire_breach", recipient_hero=fid)
-    assert any("Unidentified Magic Weapon" in n for n in notes)
+    assert any("Unidentified Magic" in n for n in notes)
     f_rec = session.state.party.records[fid]
-    ft_st = next(s for s in f_rec.carried if s.id == "flame_tongue_longsword")
-    assert ft_st.identified is False
+    unid_st = next(s for s in f_rec.carried if not s.identified)
+    assert unid_st.identified is False
+    from srd.item_registry import get_item
+    unid_meta = get_item(unid_st.id)
+    assert unid_meta is not None and unid_meta.magic
+
+    # Ensure we also have an attunable unidentified Flame Tongue for strict attunement-before-identify testing
+    if not unid_meta.requires_attunement:
+        ft_st = merchants.acquire_item(session._work.state, session._work.state.party.records[fid], "flame_tongue_greatsword", qty=1, identified=False)
+    else:
+        ft_st = unid_st
 
     # Cannot attune before identifying
     with pytest.raises(ValueError, match="Identify"):
@@ -191,11 +212,11 @@ def test_attune_identify_use_item_boss_loot_and_relic_promotion(tmp_path):
             session,
             IntentRequest(
                 revision=session.state.revision,
-                intent=Attune(type="attune", hero=fid, item="flame_tongue_longsword", instance_id=ft_st.instance_id),
+                intent=Attune(type="attune", hero=fid, item=ft_st.id, instance_id=ft_st.instance_id),
             ),
         )
 
-    # Wizard casts Identify (method='spell') on Fighter's Flame Tongue!
+    # Wizard casts Identify (method='spell') on Fighter's unidentified magic item!
     dispatch(
         session,
         IntentRequest(
@@ -204,20 +225,20 @@ def test_attune_identify_use_item_boss_loot_and_relic_promotion(tmp_path):
                 type="identify_item",
                 hero=wid,
                 owner_hero=fid,
-                item="flame_tongue_longsword",
+                item=ft_st.id,
                 instance_id=ft_st.instance_id,
                 method="spell",
             ),
         ),
     )
-    assert next(s for s in session.state.party.records[fid].carried if s.id == "flame_tongue_longsword").identified is True
+    assert next(s for s in session.state.party.records[fid].carried if s.instance_id == ft_st.instance_id).identified is True
 
     # Now Fighter attunes cleanly & attuned item cannot be sold while attuned!
     dispatch(
         session,
         IntentRequest(
             revision=session.state.revision,
-            intent=Attune(type="attune", hero=fid, item="flame_tongue_longsword", instance_id=ft_st.instance_id),
+            intent=Attune(type="attune", hero=fid, item=ft_st.id, instance_id=ft_st.instance_id),
         ),
     )
     cv = project(session)
@@ -233,7 +254,7 @@ def test_attune_identify_use_item_boss_loot_and_relic_promotion(tmp_path):
                     type="barter",
                     shop="shop.bmu.dax",
                     buyer_hero=fid,
-                    sell=[BarterSellLine(hero=fid, item="flame_tongue_longsword", qty=1, instance_id=ft_st.instance_id)],
+                    sell=[BarterSellLine(hero=fid, item=ft_st.id, qty=1, instance_id=ft_st.instance_id)],
                 ),
             ),
         )

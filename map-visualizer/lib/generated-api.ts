@@ -2252,6 +2252,7 @@ export interface ShopOffer {
   quality?: string | null;
   rarity?: string;
   requires_attunement?: boolean;
+  rotating?: boolean;
   shader_fx?: Record<string, unknown>;
   slot?: string | null;
   stats_lines?: string[];

@@ -6,7 +6,9 @@ Hard-locked files stay untouched; legacy `buy()` / `sell()` continue working unc
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
 from pathlib import Path
+import random
 from typing import Any
 from uuid import uuid4
 
@@ -40,8 +42,15 @@ from srd.magic_items import (
 ROUNDS_PER_DAY = 14_400  # 24h * 60m * 10 rounds/min
 
 TIER_MIN_LEVEL: dict[int, int] = {1: 1, 2: 5, 3: 11, 4: 17}
-TIER_MERCHANT_GOLD: dict[int, int] = {1: 500, 2: 1500, 3: 5000, 4: 15000}
+# Calibrated against SRD 5.2.1 50% resale values (pp. 205-206):
+# T1 Uncommon sell 200 gp | T2 Rare sell 2,000 gp | T3 Very Rare sell 20,000 gp | T4 Legendary sell 100,000 gp.
+TIER_MERCHANT_GOLD: dict[int, int] = {1: 800, 2: 4000, 3: 25000, 4: 100000}
 TIER_REFRESH_DAYS: dict[int, int] = {1: 3, 2: 4, 3: 5, 4: 7}
+
+# Curated rotating curio window per shop_tier bucket (purely merchant/region themed).
+HUB_ROTATING_WINDOW: tuple[tuple[int, int], ...] = ((1, 8), (2, 6), (3, 4), (4, 2))
+TEMPLE_ROTATING_WINDOW: tuple[tuple[int, int], ...] = ((1, 3), (2, 3), (3, 2), (4, 1))
+REGION_ROTATING_WINDOW: tuple[tuple[int, int], ...] = ((1, 4), (2, 3), (3, 2), (4, 1))
 
 RARITY_MAX_STOCK: dict[str, int | None] = {
     "mundane": None,
@@ -82,6 +91,7 @@ class MerchantStockEntry:
     quality: str | None = None
     override_gp: int | None = None
     max_stock: int | None = None
+    rotating: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -98,54 +108,165 @@ class MerchantProfile:
     query_tags: tuple[str, ...] = ()
     allowed_pools: tuple[str, ...] = ("merchant_core", "merchant_rotating")
     core_stock: tuple[MerchantStockEntry, ...] = ()
+    rotating_window: tuple[tuple[int, int], ...] = HUB_ROTATING_WINDOW
 
     @property
     def stock(self) -> tuple[MerchantStockEntry, ...]:
         return resolved_stock(self)
 
 
-def _e(item_id: str, tier: int = 1, *, qty: int = 1, quality: str | None = None, max_stock: int | None = -1) -> MerchantStockEntry:  # type: ignore[assignment]
+def _e(
+    item_id: str,
+    tier: int = 1,
+    *,
+    qty: int = 1,
+    quality: str | None = None,
+    max_stock: int | None = -1,  # type: ignore[assignment]
+    rotating: bool = False,
+) -> MerchantStockEntry:
     meta = get_item(item_id)
     ms: int | None
     if max_stock == -1:
         ms = RARITY_MAX_STOCK.get(meta.rarity if meta else "mundane")
     else:
         ms = max_stock
-    return MerchantStockEntry(item_id=item_id, tier=tier, qty=qty, quality=quality, max_stock=ms)
+    return MerchantStockEntry(
+        item_id=item_id,
+        tier=tier,
+        qty=qty,
+        quality=quality,
+        max_stock=ms,
+        rotating=rotating,
+    )
 
 
-def resolved_stock(profile: MerchantProfile) -> tuple[MerchantStockEntry, ...]:
-    """Resolve a merchant's live stock by querying registry.json tags alongside dynamic scroll staples."""
+def _entry_shop_tier(item) -> int:
+    return item.shop_tier if item.shop_tier is not None else RARITY_SHOP_TIER.get(item.rarity, 1)
+
+
+def _stock_sort_key(item):
+    return (
+        _entry_shop_tier(item),
+        item_rarity_rank(item.id),
+        item.category,
+        item.base_gp,
+        item.id,
+    )
+
+
+def _select_rotating_bucket(
+    shop_id: str,
+    tier_bucket: int,
+    candidates: list,
+    limit: int,
+    refresh_day: int,
+) -> list:
+    """Deterministically roll a curated rotating curio slice for `(shop_id, tier_bucket, refresh_day)`."""
+    if limit <= 0 or not candidates:
+        return []
+    ordered = sorted(candidates, key=lambda it: it.id)
+    if len(ordered) <= limit:
+        return ordered
+    digest = hashlib.sha256(
+        f"merchant_rotate:v1:{shop_id}:t{tier_bucket}:d{int(refresh_day)}".encode("utf-8")
+    ).digest()
+    rng = random.Random(int.from_bytes(digest[:8], "big"))
+    pool = list(ordered)
+    rng.shuffle(pool)
+    return pool[:limit]
+
+
+def core_pool(profile: MerchantProfile) -> list:
+    """All `merchant_core` items matching `profile.query_tags` (always stocked)."""
+    if not profile.query_tags or "merchant_core" not in profile.allowed_pools:
+        return []
+    items = query_items(merchant_tags=profile.query_tags, pools=("merchant_core",))
+    items.sort(key=_stock_sort_key)
+    return items
+
+
+def rotating_pool(profile: MerchantProfile) -> list:
+    """All pure `merchant_rotating` curios matching `profile.query_tags` (excluding `merchant_core`)."""
+    if not profile.query_tags or "merchant_rotating" not in profile.allowed_pools:
+        return []
+    items = [
+        it
+        for it in query_items(merchant_tags=profile.query_tags, pools=("merchant_rotating",))
+        if "merchant_core" not in it.pools
+    ]
+    items.sort(key=_stock_sort_key)
+    return items
+
+
+def resolved_stock(
+    profile: MerchantProfile,
+    *,
+    refresh_day: int = 0,
+    include_all_rotating: bool = False,
+) -> tuple[MerchantStockEntry, ...]:
+    """Resolve a merchant's live stock: always-available core staples + deterministic rotating curios."""
     entries: list[MerchantStockEntry] = []
     seen: set[str] = set()
-    if profile.query_tags:
-        matched = query_items(merchant_tags=profile.query_tags, pools=profile.allowed_pools)
-        matched.sort(
-            key=lambda it: (
-                it.shop_tier if it.shop_tier is not None else RARITY_SHOP_TIER.get(it.rarity, 1),
-                item_rarity_rank(it.id),
-                it.category,
-                it.base_gp,
-                it.id,
+
+    # 1) Core staples (always available for this merchant/region)
+    for it in core_pool(profile):
+        if it.id in seen:
+            continue
+        seen.add(it.id)
+        entries.append(
+            MerchantStockEntry(
+                item_id=it.id,
+                tier=_entry_shop_tier(it),
+                qty=1,
+                max_stock=RARITY_MAX_STOCK.get(it.rarity),
+                rotating=False,
             )
         )
-        for it in matched:
-            if it.id in seen:
-                continue
-            seen.add(it.id)
-            tier_req = it.shop_tier if it.shop_tier is not None else RARITY_SHOP_TIER.get(it.rarity, 1)
-            entries.append(
-                MerchantStockEntry(
-                    item_id=it.id,
-                    tier=tier_req,
-                    qty=1,
-                    max_stock=RARITY_MAX_STOCK.get(it.rarity),
-                )
-            )
+
+    # 2) Dynamic scroll staples (Temple of Thor, Thil's Emporium)
     for staple in profile.core_stock:
         if staple.item_id not in seen:
             seen.add(staple.item_id)
             entries.append(staple)
+
+    # 3) Rotating curios (curated deterministic window per refresh_day, purely world-themed)
+    rot_items = rotating_pool(profile)
+    if rot_items:
+        if include_all_rotating:
+            selected_rot = rot_items
+        else:
+            window_map = dict(profile.rotating_window)
+            by_tier: dict[int, list] = {}
+            for it in rot_items:
+                by_tier.setdefault(_entry_shop_tier(it), []).append(it)
+            selected_rot = []
+            for t_bucket in sorted(by_tier):
+                limit = window_map.get(t_bucket, 2)
+                selected_rot.extend(
+                    _select_rotating_bucket(
+                        profile.id,
+                        t_bucket,
+                        by_tier[t_bucket],
+                        limit,
+                        refresh_day,
+                    )
+                )
+            selected_rot.sort(key=_stock_sort_key)
+
+        for it in selected_rot:
+            if it.id in seen:
+                continue
+            seen.add(it.id)
+            entries.append(
+                MerchantStockEntry(
+                    item_id=it.id,
+                    tier=_entry_shop_tier(it),
+                    qty=1,
+                    max_stock=RARITY_MAX_STOCK.get(it.rarity),
+                    rotating=True,
+                )
+            )
+
     return tuple(entries)
 
 
@@ -222,6 +343,7 @@ MERCHANT_PROFILES: dict[str, MerchantProfile] = {
         hub_accessible=True,
         query_tags=("divine", "apothecary"),
         core_stock=TEMPLE_SCROLL_STAPLES,
+        rotating_window=TEMPLE_ROTATING_WINDOW,
     ),
     "shop.bm.emporium": MerchantProfile(
         id="shop.bm.emporium",
@@ -233,6 +355,7 @@ MERCHANT_PROFILES: dict[str, MerchantProfile] = {
         hub_accessible=True,
         query_tags=("arcane",),
         core_stock=EMPORIUM_SCROLL_STAPLES,
+        rotating_window=HUB_ROTATING_WINDOW,
     ),
 }
 
@@ -246,50 +369,31 @@ for _arc, (_rname, _rsub, _rport) in _REGION_NAMES.items():
         gold_multiplier=1.0,
         region_arc=_arc,
         query_tags=(f"region:{_arc}",),
+        rotating_window=REGION_ROTATING_WINDOW,
     )
 
 
 # ---------------------------------------------------------------------------
-# Boss / Treasure Unidentified Magic-Item Drops (SRD 5.2.1)
+# Boss / Treasure Party-Fitted Major Loot (SRD 5.2.1 Loot Director)
 # ---------------------------------------------------------------------------
-
-MAGIC_ENCOUNTER_DROPS: dict[str, tuple[str, ...]] = {
-    "encounter.bmci.honorable_men_cellar": ("cloak_of_elvenkind", "dagger_plus1"),
-    "encounter.bmdm.1307_naomi_glade": ("staff_of_healing", "potion_superior_healing"),
-    "encounter.bmdm.1309_wizard_defiance_lethal": ("staff_of_power", "ring_of_protection"),
-    "encounter.bmww.0515_lake_king_court": ("cloak_of_the_manta_ray", "trident_plus1"),
-    "encounter.bmww.0616_ruchill_gorge_bridge": ("warhammer_plus2", "shield_plus1"),
-    "encounter.bmww.0413_cruk_kobolds": ("javelin_of_lightning",),
-    "encounter.bmsf.1609_shelleater_ambush": ("sentinel_shield", "boots_of_striding_and_springing"),
-    "encounter.bmsf.1709_weretiger_monolith": ("longbow_plus2", "potion_of_heroism"),
-    "encounter.bmo.1103_centaurs": ("spear_plus1", "boots_of_speed"),
-    "encounter.bmr.bloodcrushers": ("gauntlets_of_ogre_power", "potion_greater_healing"),
-    "encounter.bmr.rinisar_camp": ("belt_of_hill_giant_strength", "greataxe_plus2"),
-    "encounter.bmnw.2203_pixie_canopy": ("boots_of_elvenkind", "wand_of_web"),
-    "encounter.bmgw.0605_planar_fire_breach": ("flame_tongue_longsword", "potion_of_resistance_fire"),
-}
 
 
 def grant_encounter_magic_loot(
     state: State,
     encounter_id: str,
     *,
+    rng: random.Random | None = None,
     recipient_hero: str | None = None,
 ) -> list[str]:
-    """Grant curated unidentified SRD 5.2.1 magic-item drops for a cleared Blackmarsh encounter."""
-    drops = MAGIC_ENCOUNTER_DROPS.get(encounter_id, ())
-    if not drops or not state.party.records:
-        return []
-    hero_id = recipient_hero if recipient_hero in state.party.records else next(iter(state.party.records))
-    record = state.party.records[hero_id]
-    notes: list[str] = []
-    for item_id in drops:
-        meta = get_item(item_id)
-        identified = not (meta and meta.magic)
-        stack = acquire_item(state, record, item_id, qty=1, identified=identified)
-        label = item_display_name(stack.id, identified=stack.identified)
-        notes.append(f"Found {label} ({record.name}).")
-    return notes
+    """Grant deterministic, 100% party-fitted SRD 5.2.1 Major Loot for a cleared encounter."""
+    from adventure.loot_director import grant_encounter_hoard
+
+    return grant_encounter_hoard(
+        state,
+        encounter_id,
+        rng=rng,
+        recipient_hero=recipient_hero,
+    )
 
 
 def promote_relic_to_carried(state: State, item_id: str, hero_id: str | None = None) -> ItemStack | None:
@@ -380,9 +484,9 @@ def _profile_for(shop_id: str, program=None) -> MerchantProfile:
     )
 
 
-def _base_stock_map(profile: MerchantProfile) -> dict[str, int]:
+def _base_stock_map(profile: MerchantProfile, *, refresh_day: int = 0) -> dict[str, int]:
     stock: dict[str, int] = {}
-    for entry in profile.stock:
+    for entry in resolved_stock(profile, refresh_day=refresh_day):
         if entry.max_stock is not None:
             stock[entry.item_id] = entry.max_stock
     return stock
@@ -404,17 +508,17 @@ def ensure_merchant_state(state: State, shop_id: str, program=None) -> tuple[Mer
         mstate = MerchantState(
             gold_gp=gold_max,
             last_refresh_day=today,
-            stock=_base_stock_map(profile),
+            stock=_base_stock_map(profile, refresh_day=today),
             buyback=[],
         )
         state.merchants[shop_id] = mstate
     elif today - mstate.last_refresh_day >= interval:
         mstate.gold_gp = gold_max
         mstate.last_refresh_day = today
-        mstate.stock = _base_stock_map(profile)
+        mstate.stock = _base_stock_map(profile, refresh_day=today)
     else:
-        # Ensure newly added finite-stock items appear even on migrated saves
-        for item_id, max_qty in _base_stock_map(profile).items():
+        # Ensure newly added finite-stock items appear even on migrated Schema-15 saves
+        for item_id, max_qty in _base_stock_map(profile, refresh_day=mstate.last_refresh_day).items():
             mstate.stock.setdefault(item_id, max_qty)
 
     days_since = max(0, today - mstate.last_refresh_day)
@@ -562,6 +666,7 @@ def _build_offer_row(
     stock_remaining: int | None,
     max_stock: int | None,
     is_buyback: bool = False,
+    rotating: bool = False,
     instance_id: str | None = None,
     identified: bool = True,
     charges: int | None = None,
@@ -591,6 +696,7 @@ def _build_offer_row(
         max_stock=max_stock,
         locked_reason=locked_reason,
         from_buyback=is_buyback,
+        rotating=rotating,
         instance_id=instance_id,
         identified=identified,
         requires_attunement=bool(meta and meta.requires_attunement and identified),
@@ -713,8 +819,8 @@ def project_merchant_view(
                 )
             )
 
-    # 2) Tiered SRD 5.2.1 catalog offers (resolved dynamically from registry.json tags)
-    for entry in profile.stock:
+    # 2) Tiered SRD 5.2.1 catalog offers (core staples + deterministic rotating curio window)
+    for entry in resolved_stock(profile, refresh_day=mstate.last_refresh_day):
         oid = entry.item_id
         if oid in seen_offer_ids or entry.item_id in seen_fixture_items:
             continue
@@ -737,6 +843,7 @@ def project_merchant_view(
                 cur_tier=cur_tier,
                 stock_remaining=stock_rem,
                 max_stock=entry.max_stock,
+                rotating=entry.rotating,
             )
         )
 
@@ -856,7 +963,9 @@ def execute_barter(
     if fshop is not None:
         for o in devices.shop_offers(program, fshop, state=state):
             fixture_map[str(o["offer"])] = o
-    catalog_map: dict[str, MerchantStockEntry] = {e.item_id: e for e in profile.stock}
+    catalog_map: dict[str, MerchantStockEntry] = {
+        e.item_id: e for e in resolved_stock(profile, refresh_day=mstate.last_refresh_day)
+    }
     buyback_map: dict[str, MerchantLedgerItem] = {
         f"buyback:{row.instance_id or f'{row.id}:{idx}'}": row
         for idx, row in enumerate(mstate.buyback)

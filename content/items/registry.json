@@ -6857,7 +6857,9 @@
         "region:castle_intrigue"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "undercastle",
+        "stealth"
       ],
       "srd_base_weapon": "dagger",
       "srd_base_armor": null
@@ -6935,10 +6937,15 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:castle_intrigue",
+        "region:smoking_bay"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "undercastle",
+        "stealth",
+        "aquatic"
       ],
       "srd_base_weapon": "rapier",
       "srd_base_armor": null
@@ -7016,10 +7023,15 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:ostrobard",
+        "region:smoking_bay"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "steppe",
+        "frontier",
+        "aquatic"
       ],
       "srd_base_weapon": "scimitar",
       "srd_base_armor": null
@@ -7101,7 +7113,9 @@
         "region:raven"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "nordic",
+        "frontier"
       ],
       "srd_base_weapon": "battleaxe",
       "srd_base_armor": null
@@ -7179,10 +7193,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:raven"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "nordic",
+        "frontier"
       ],
       "srd_base_weapon": "greataxe",
       "srd_base_armor": null
@@ -7260,10 +7277,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:western_wilds"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": "warhammer",
       "srd_base_armor": null
@@ -7341,10 +7361,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:greywoods_shire"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "fire",
+        "cult"
       ],
       "srd_base_weapon": "mace",
       "srd_base_armor": null
@@ -7426,7 +7449,9 @@
         "region:ostrobard"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "steppe",
+        "frontier"
       ],
       "srd_base_weapon": "spear",
       "srd_base_armor": null
@@ -7508,7 +7533,8 @@
         "region:smoking_bay"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "aquatic"
       ],
       "srd_base_weapon": "trident",
       "srd_base_armor": null
@@ -7831,10 +7857,16 @@
       "merchant_tags": [
         "martial",
         "region:southern_frontier",
-        "region:ostrobard"
+        "region:ostrobard",
+        "region:northeast_wilds"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "frontier",
+        "aquatic",
+        "steppe",
+        "fey",
+        "wilds"
       ],
       "srd_base_weapon": "longbow",
       "srd_base_armor": null
@@ -7913,10 +7945,15 @@
       ],
       "merchant_tags": [
         "martial",
-        "region:northeast_wilds"
+        "region:northeast_wilds",
+        "region:ostrobard"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "fey",
+        "wilds",
+        "steppe",
+        "frontier"
       ],
       "srd_base_weapon": "shortbow",
       "srd_base_armor": null
@@ -8318,10 +8355,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:castle_intrigue"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "undercastle",
+        "stealth"
       ],
       "srd_base_weapon": "dagger",
       "srd_base_armor": null
@@ -8399,10 +8439,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:raven"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "nordic",
+        "frontier"
       ],
       "srd_base_weapon": "greataxe",
       "srd_base_armor": null
@@ -8480,10 +8523,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:western_wilds"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": "warhammer",
       "srd_base_armor": null
@@ -8804,10 +8850,15 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:southern_frontier",
+        "region:ostrobard"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "frontier",
+        "aquatic",
+        "steppe"
       ],
       "srd_base_weapon": "longbow",
       "srd_base_armor": null
@@ -8885,10 +8936,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:ostrobard"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "steppe",
+        "frontier"
       ],
       "srd_base_weapon": "shortbow",
       "srd_base_armor": null
@@ -9612,10 +9666,16 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:castle_intrigue",
+        "region:northeast_wilds"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "undercastle",
+        "stealth",
+        "fey",
+        "wilds"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": "studded_leather"
@@ -9684,10 +9744,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:ostrobard"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "steppe",
+        "frontier"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": "chain_shirt"
@@ -9756,10 +9819,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:southern_frontier"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "frontier",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": "breastplate"
@@ -9828,10 +9894,12 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:smoking_bay"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": "half_plate"
@@ -9900,10 +9968,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:raven"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "nordic",
+        "frontier"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": "chain_mail"
@@ -9972,10 +10043,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:dragon_mountain"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "fire",
+        "arcane"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": "plate"
@@ -10481,10 +10555,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:western_wilds"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": "half_plate"
@@ -10553,11 +10630,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:dragon_mountain"
       ],
       "theme_tags": [
         "martial",
-        "stealth"
+        "stealth",
+        "fire",
+        "arcane"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": "plate"
@@ -10628,10 +10708,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:raven"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "nordic",
+        "frontier"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": "plate"
@@ -10692,10 +10775,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:western_wilds"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -10756,10 +10842,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:southern_frontier"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "frontier",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -10893,7 +10982,8 @@
       ],
       "theme_tags": [
         "martial",
-        "frontier"
+        "frontier",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -10961,7 +11051,8 @@
       ],
       "theme_tags": [
         "martial",
-        "steppe"
+        "steppe",
+        "frontier"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -11027,11 +11118,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:smoking_bay"
       ],
       "theme_tags": [
         "martial",
-        "arcane"
+        "arcane",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -11121,7 +11214,8 @@
       ],
       "theme_tags": [
         "fire",
-        "martial"
+        "martial",
+        "cult"
       ],
       "srd_base_weapon": "longsword",
       "srd_base_armor": null
@@ -11206,11 +11300,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:dragon_mountain"
       ],
       "theme_tags": [
         "fire",
-        "martial"
+        "martial",
+        "arcane"
       ],
       "srd_base_weapon": "greatsword",
       "srd_base_armor": null
@@ -11296,11 +11392,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:dragon_mountain"
       ],
       "theme_tags": [
         "cold",
-        "martial"
+        "martial",
+        "fire",
+        "arcane"
       ],
       "srd_base_weapon": "longsword",
       "srd_base_armor": null
@@ -11386,11 +11485,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:raven"
       ],
       "theme_tags": [
         "cold",
-        "martial"
+        "martial",
+        "nordic",
+        "frontier"
       ],
       "srd_base_weapon": "greatsword",
       "srd_base_armor": null
@@ -11474,12 +11576,15 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:northeast_wilds"
       ],
       "theme_tags": [
         "radiant",
         "holy",
-        "martial"
+        "martial",
+        "fey",
+        "wilds"
       ],
       "srd_base_weapon": "longsword",
       "srd_base_armor": null
@@ -11559,11 +11664,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:southern_frontier"
       ],
       "theme_tags": [
         "martial",
-        "frontier"
+        "frontier",
+        "aquatic"
       ],
       "srd_base_weapon": "longsword",
       "srd_base_armor": null
@@ -11729,11 +11836,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:castle_intrigue"
       ],
       "theme_tags": [
         "necrotic",
-        "martial"
+        "martial",
+        "undercastle",
+        "stealth"
       ],
       "srd_base_weapon": "rapier",
       "srd_base_armor": null
@@ -11815,11 +11925,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:western_wilds"
       ],
       "theme_tags": [
         "necrotic",
-        "martial"
+        "martial",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": "greataxe",
       "srd_base_armor": null
@@ -11899,12 +12012,15 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:southern_frontier"
       ],
       "theme_tags": [
         "force",
         "arcane",
-        "martial"
+        "martial",
+        "frontier",
+        "aquatic"
       ],
       "srd_base_weapon": "longbow",
       "srd_base_armor": null
@@ -11985,11 +12101,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:northeast_wilds"
       ],
       "theme_tags": [
         "mobility",
-        "arcane"
+        "arcane",
+        "fey",
+        "wilds"
       ],
       "srd_base_weapon": "quarterstaff",
       "srd_base_armor": null
@@ -12075,11 +12194,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:raven"
       ],
       "theme_tags": [
         "thunder",
-        "martial"
+        "martial",
+        "nordic",
+        "frontier"
       ],
       "srd_base_weapon": "greatclub",
       "srd_base_armor": null
@@ -12161,11 +12283,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:western_wilds"
       ],
       "theme_tags": [
         "lightning",
-        "martial"
+        "martial",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": "javelin",
       "srd_base_armor": null
@@ -12252,7 +12377,8 @@
       ],
       "theme_tags": [
         "martial",
-        "fire"
+        "fire",
+        "arcane"
       ],
       "srd_base_weapon": "longsword",
       "srd_base_armor": null
@@ -12341,7 +12467,9 @@
       ],
       "theme_tags": [
         "martial",
-        "frontier"
+        "frontier",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": "greataxe",
       "srd_base_armor": null
@@ -12531,7 +12659,7 @@
       "tier": 2,
       "shop_tier": null,
       "pools": [
-        "merchant_rotating",
+        "merchant_core",
         "major_hoard"
       ],
       "merchant_tags": [
@@ -12540,10 +12668,17 @@
         "region:dragon_mountain",
         "region:southern_frontier",
         "region:raven",
-        "region:smoking_bay"
+        "region:smoking_bay",
+        "region:greywoods_shire"
       ],
       "theme_tags": [
-        "healing"
+        "healing",
+        "fire",
+        "arcane",
+        "frontier",
+        "aquatic",
+        "nordic",
+        "cult"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -12602,7 +12737,9 @@
         "region:greywoods_shire"
       ],
       "theme_tags": [
-        "healing"
+        "healing",
+        "fire",
+        "cult"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -12716,11 +12853,14 @@
       ],
       "merchant_tags": [
         "divine",
-        "apothecary"
+        "apothecary",
+        "region:southern_frontier"
       ],
       "theme_tags": [
         "holy",
-        "healing"
+        "healing",
+        "frontier",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -12780,7 +12920,8 @@
       ],
       "theme_tags": [
         "stealth",
-        "arcane"
+        "arcane",
+        "undercastle"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -12894,11 +13035,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:ostrobard"
       ],
       "theme_tags": [
         "mobility",
-        "arcane"
+        "arcane",
+        "steppe",
+        "frontier"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -12953,11 +13097,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:northeast_wilds"
       ],
       "theme_tags": [
         "mobility",
-        "arcane"
+        "arcane",
+        "fey",
+        "wilds"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13015,10 +13162,13 @@
       ],
       "merchant_tags": [
         "divine",
-        "apothecary"
+        "apothecary",
+        "region:greywoods_shire"
       ],
       "theme_tags": [
-        "healing"
+        "healing",
+        "fire",
+        "cult"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13078,10 +13228,16 @@
       ],
       "merchant_tags": [
         "divine",
-        "apothecary"
+        "apothecary",
+        "region:southern_frontier",
+        "region:greywoods_shire"
       ],
       "theme_tags": [
-        "healing"
+        "healing",
+        "frontier",
+        "aquatic",
+        "fire",
+        "cult"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13141,7 +13297,9 @@
         "region:greywoods_shire"
       ],
       "theme_tags": [
-        "fire"
+        "fire",
+        "arcane",
+        "cult"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13196,10 +13354,12 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:smoking_bay"
       ],
       "theme_tags": [
-        "cold"
+        "cold",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13258,7 +13418,9 @@
         "region:western_wilds"
       ],
       "theme_tags": [
-        "acid"
+        "acid",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13313,10 +13475,12 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:smoking_bay"
       ],
       "theme_tags": [
-        "lightning"
+        "lightning",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13372,10 +13536,13 @@
       ],
       "merchant_tags": [
         "divine",
-        "apothecary"
+        "apothecary",
+        "region:greywoods_shire"
       ],
       "theme_tags": [
-        "poison"
+        "poison",
+        "fire",
+        "cult"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13430,10 +13597,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:raven"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "nordic",
+        "frontier"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13488,11 +13658,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:raven"
       ],
       "theme_tags": [
         "cold",
-        "martial"
+        "martial",
+        "nordic",
+        "frontier"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13547,11 +13720,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:dragon_mountain"
       ],
       "theme_tags": [
         "fire",
-        "martial"
+        "martial",
+        "arcane"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13608,10 +13783,12 @@
       "merchant_tags": [
         "divine",
         "apothecary",
-        "region:smoking_bay"
+        "region:smoking_bay",
+        "region:western_wilds"
       ],
       "theme_tags": [
-        "aquatic"
+        "aquatic",
+        "wilds"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -13676,7 +13853,8 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:dragon_mountain"
       ],
       "theme_tags": [
         "fire",
@@ -13815,11 +13993,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:castle_intrigue"
       ],
       "theme_tags": [
         "arcane",
-        "stealth"
+        "stealth",
+        "undercastle"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -14023,10 +14203,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:castle_intrigue"
       ],
       "theme_tags": [
-        "arcane"
+        "arcane",
+        "undercastle",
+        "stealth"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -14095,7 +14278,8 @@
       ],
       "theme_tags": [
         "martial",
-        "frontier"
+        "frontier",
+        "steppe"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -14164,7 +14348,9 @@
       ],
       "theme_tags": [
         "stealth",
-        "fey"
+        "fey",
+        "undercastle",
+        "wilds"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -14229,11 +14415,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:castle_intrigue"
       ],
       "theme_tags": [
         "arcane",
-        "stealth"
+        "stealth",
+        "undercastle"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -14298,11 +14486,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:castle_intrigue"
       ],
       "theme_tags": [
         "stealth",
-        "arcane"
+        "arcane",
+        "undercastle"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -14619,11 +14809,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "divine"
+        "divine",
+        "region:western_wilds"
       ],
       "theme_tags": [
         "poison",
-        "holy"
+        "holy",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -14676,11 +14869,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "divine"
+        "divine",
+        "region:greywoods_shire"
       ],
       "theme_tags": [
         "healing",
-        "holy"
+        "holy",
+        "fire",
+        "cult"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -14738,7 +14934,9 @@
         "region:raven"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "nordic",
+        "frontier"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -14964,10 +15162,14 @@
       ],
       "merchant_tags": [
         "martial",
-        "region:raven"
+        "region:raven",
+        "region:southern_frontier"
       ],
       "theme_tags": [
-        "martial"
+        "martial",
+        "nordic",
+        "frontier",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15021,11 +15223,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:raven"
       ],
       "theme_tags": [
         "cold",
-        "martial"
+        "martial",
+        "nordic",
+        "frontier"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15079,11 +15284,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "martial"
+        "martial",
+        "region:dragon_mountain"
       ],
       "theme_tags": [
         "fire",
-        "martial"
+        "martial",
+        "arcane"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15140,7 +15347,8 @@
       ],
       "theme_tags": [
         "stealth",
-        "fey"
+        "fey",
+        "wilds"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15193,11 +15401,15 @@
       ],
       "merchant_tags": [
         "martial",
-        "region:southern_frontier"
+        "region:southern_frontier",
+        "region:ostrobard"
       ],
       "theme_tags": [
         "mobility",
-        "martial"
+        "martial",
+        "frontier",
+        "aquatic",
+        "steppe"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15251,10 +15463,15 @@
       ],
       "merchant_tags": [
         "arcane",
-        "region:western_wilds"
+        "region:western_wilds",
+        "region:ostrobard"
       ],
       "theme_tags": [
-        "mobility"
+        "mobility",
+        "wilds",
+        "aquatic",
+        "steppe",
+        "frontier"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15306,11 +15523,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:dragon_mountain"
       ],
       "theme_tags": [
         "mobility",
-        "arcane"
+        "arcane",
+        "fire"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15363,11 +15582,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "divine"
+        "divine",
+        "region:greywoods_shire"
       ],
       "theme_tags": [
         "holy",
-        "martial"
+        "martial",
+        "fire",
+        "cult"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15480,11 +15702,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:smoking_bay"
       ],
       "theme_tags": [
         "cold",
-        "arcane"
+        "arcane",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15543,7 +15767,9 @@
       ],
       "theme_tags": [
         "acid",
-        "arcane"
+        "arcane",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15653,11 +15879,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:castle_intrigue"
       ],
       "theme_tags": [
         "mobility",
-        "stealth"
+        "stealth",
+        "undercastle"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15711,11 +15939,14 @@
       ],
       "merchant_tags": [
         "arcane",
-        "region:northeast_wilds"
+        "region:northeast_wilds",
+        "region:smoking_bay"
       ],
       "theme_tags": [
         "mobility",
-        "fey"
+        "fey",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -15823,10 +16054,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:northeast_wilds"
       ],
       "theme_tags": [
-        "arcane"
+        "arcane",
+        "fey",
+        "wilds"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -16065,11 +16299,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:northeast_wilds"
       ],
       "theme_tags": [
         "arcane",
-        "stealth"
+        "stealth",
+        "fey",
+        "wilds"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -16134,11 +16371,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:dragon_mountain",
+        "region:greywoods_shire"
       ],
       "theme_tags": [
         "fire",
-        "arcane"
+        "arcane",
+        "cult"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -16203,11 +16443,13 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:smoking_bay"
       ],
       "theme_tags": [
         "lightning",
-        "arcane"
+        "arcane",
+        "aquatic"
       ],
       "srd_base_weapon": null,
       "srd_base_armor": null
@@ -16497,11 +16739,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "divine"
+        "divine",
+        "region:northeast_wilds"
       ],
       "theme_tags": [
         "healing",
-        "holy"
+        "holy",
+        "fey",
+        "wilds"
       ],
       "srd_base_weapon": "quarterstaff",
       "srd_base_armor": null
@@ -16583,11 +16828,14 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:western_wilds"
       ],
       "theme_tags": [
         "force",
-        "arcane"
+        "arcane",
+        "wilds",
+        "aquatic"
       ],
       "srd_base_weapon": "quarterstaff",
       "srd_base_armor": null
@@ -16679,10 +16927,12 @@
         "major_hoard"
       ],
       "merchant_tags": [
-        "arcane"
+        "arcane",
+        "region:dragon_mountain"
       ],
       "theme_tags": [
-        "arcane"
+        "arcane",
+        "fire"
       ],
       "srd_base_weapon": "quarterstaff",
       "srd_base_armor": null

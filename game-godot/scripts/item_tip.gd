@@ -203,8 +203,10 @@ func _build_card(item: Dictionary, is_compare: bool, header_tag: String) -> VBox
 	var cat := str(item.get("category", "gear")).capitalize()
 	if cat != "": sub_parts.append(cat)
 	var slot := str(item.get("slot", "") if item.get("slot") != null else "")
-	if slot != "": sub_parts.append(slot.replace("_", " ").capitalize())
+	var slot_lbl := slot.replace("_", " ").capitalize()
+	if slot_lbl != "" and slot_lbl.to_lower() != cat.to_lower(): sub_parts.append(slot_lbl)
 	if item.get("from_buyback", false): sub_parts.append("Buyback")
+	elif item.get("rotating", false): sub_parts.append("Rotating Curio")
 	head.add_child(Ui.label(" · ".join(sub_parts), 13, Ui.SOFT))
 
 	# Meta chips (weight in metric, price, stock, attunement, charges)

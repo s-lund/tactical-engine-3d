@@ -257,37 +257,102 @@ NEW_BASELINE_SHIELDS: list[dict] = [
 ]
 
 # Regional extras tagged directly onto baseline/magic registry items so merchants.py resolves stock purely by tags.
+# Every Blackmarsh region gets a rich 12-16 item thematic rotating curio pool spanning Tiers 1-4.
 REGION_EXTRA_MERCHANT_TAGS: dict[str, list[str]] = {
     "gloves_of_thievery": ["region:castle_intrigue"],
     "cloak_of_elvenkind": ["region:castle_intrigue", "region:northeast_wilds"],
     "dagger_plus1": ["region:castle_intrigue"],
+    "dagger_plus2": ["region:castle_intrigue"],
+    "rapier_plus1": ["region:castle_intrigue", "region:smoking_bay"],
+    "vicious_rapier": ["region:castle_intrigue"],
+    "hat_of_disguise": ["region:castle_intrigue"],
+    "helm_of_telepathy": ["region:castle_intrigue"],
+    "ring_of_evasion": ["region:castle_intrigue"],
+    "cloak_of_displacement": ["region:castle_intrigue"],
+    "cloak_of_invisibility": ["region:castle_intrigue"],
+    "studded_leather_plus1": ["region:castle_intrigue", "region:northeast_wilds"],
     "potion_of_invisibility": ["region:castle_intrigue"],
     "potion_of_resistance_fire": ["region:dragon_mountain", "region:greywoods_shire"],
-    "potion_greater_healing": ["region:dragon_mountain", "region:southern_frontier", "region:raven", "region:smoking_bay"],
+    "potion_greater_healing": ["region:dragon_mountain", "region:southern_frontier", "region:raven", "region:smoking_bay", "region:greywoods_shire"],
     "dragon_slayer_longsword": ["region:dragon_mountain"],
     "ring_of_resistance_fire": ["region:dragon_mountain"],
+    "circlet_of_blasting": ["region:dragon_mountain"],
+    "wand_of_fireballs": ["region:dragon_mountain", "region:greywoods_shire"],
+    "flame_tongue_greatsword": ["region:dragon_mountain"],
+    "frost_brand_longsword": ["region:dragon_mountain"],
+    "belt_of_fire_giant_strength": ["region:dragon_mountain"],
+    "potion_of_fire_giant_strength": ["region:dragon_mountain"],
+    "winged_boots": ["region:dragon_mountain"],
+    "mithral_plate": ["region:dragon_mountain"],
+    "plate_plus1": ["region:dragon_mountain"],
+    "staff_of_power": ["region:dragon_mountain"],
     "potion_of_resistance_acid": ["region:western_wilds"],
-    "boots_of_striding_and_springing": ["region:western_wilds"],
+    "boots_of_striding_and_springing": ["region:western_wilds", "region:ostrobard"],
     "giant_slayer_greataxe": ["region:western_wilds"],
     "ring_of_resistance_acid": ["region:western_wilds"],
-    "longbow_plus1": ["region:southern_frontier", "region:ostrobard"],
+    "warhammer_plus1": ["region:western_wilds"],
+    "warhammer_plus2": ["region:western_wilds"],
+    "shield_plus1": ["region:western_wilds"],
+    "javelin_of_lightning": ["region:western_wilds"],
+    "periapt_of_proof_against_poison": ["region:western_wilds"],
+    "adamantine_half_plate": ["region:western_wilds"],
+    "vicious_greataxe": ["region:western_wilds"],
+    "staff_of_striking": ["region:western_wilds"],
+    "longbow_plus1": ["region:southern_frontier", "region:ostrobard", "region:northeast_wilds"],
+    "longbow_plus2": ["region:southern_frontier", "region:ostrobard"],
     "sentinel_shield": ["region:southern_frontier"],
-    "boots_of_speed": ["region:southern_frontier"],
+    "shield_plus2": ["region:southern_frontier"],
+    "boots_of_speed": ["region:southern_frontier", "region:ostrobard"],
+    "potion_of_heroism": ["region:southern_frontier"],
+    "weapon_of_warning_longsword": ["region:southern_frontier"],
+    "breastplate_plus1": ["region:southern_frontier"],
+    "energy_bow": ["region:southern_frontier"],
+    "elixir_of_health": ["region:southern_frontier", "region:greywoods_shire"],
     "spear_plus1": ["region:ostrobard"],
     "cloak_of_protection": ["region:ostrobard"],
     "shield_of_the_cavalier": ["region:ostrobard"],
+    "shortbow_plus1": ["region:northeast_wilds", "region:ostrobard"],
+    "shortbow_plus2": ["region:ostrobard"],
+    "scimitar_plus1": ["region:ostrobard", "region:smoking_bay"],
+    "chain_shirt_plus1": ["region:ostrobard"],
+    "potion_of_speed": ["region:ostrobard"],
     "battleaxe_plus1": ["region:raven"],
+    "greataxe_plus1": ["region:raven"],
+    "greataxe_plus2": ["region:raven"],
+    "chain_mail_plus1": ["region:raven"],
+    "adamantine_plate": ["region:raven"],
     "gauntlets_of_ogre_power": ["region:raven"],
-    "belt_of_hill_giant_strength": ["region:raven"],
+    "belt_of_hill_giant_strength": ["region:raven", "region:southern_frontier"],
+    "belt_of_frost_giant_strength": ["region:raven"],
+    "frost_brand_greatsword": ["region:raven"],
+    "potion_of_hill_giant_strength": ["region:raven"],
+    "potion_of_frost_giant_strength": ["region:raven"],
+    "thunderous_greatclub": ["region:raven"],
     "boots_of_elvenkind": ["region:northeast_wilds"],
-    "shortbow_plus1": ["region:northeast_wilds"],
-    "ring_of_free_action": ["region:northeast_wilds"],
+    "ring_of_free_action": ["region:northeast_wilds", "region:smoking_bay"],
+    "wand_of_web": ["region:northeast_wilds"],
+    "staff_of_healing": ["region:northeast_wilds"],
+    "quarterstaff_of_the_acrobat": ["region:northeast_wilds"],
+    "sun_blade": ["region:northeast_wilds"],
+    "potion_of_flying": ["region:northeast_wilds"],
+    "pearl_of_power": ["region:northeast_wilds"],
     "antitoxin": ["region:greywoods_shire"],
     "flame_tongue_longsword": ["region:greywoods_shire"],
     "potion_superior_healing": ["region:greywoods_shire"],
-    "potion_of_water_breathing": ["region:smoking_bay"],
+    "potion_of_resistance_poison": ["region:greywoods_shire"],
+    "periapt_of_wound_closure": ["region:greywoods_shire"],
+    "mace_plus1": ["region:greywoods_shire"],
+    "ring_of_protection": ["region:greywoods_shire"],
+    "potion_of_vitality": ["region:greywoods_shire"],
+    "potion_of_water_breathing": ["region:smoking_bay", "region:western_wilds"],
     "cloak_of_the_manta_ray": ["region:smoking_bay"],
     "trident_plus1": ["region:smoking_bay"],
+    "potion_of_resistance_lightning": ["region:smoking_bay"],
+    "potion_of_resistance_cold": ["region:smoking_bay"],
+    "ring_of_resistance_cold": ["region:smoking_bay"],
+    "wand_of_lightning_bolts": ["region:smoking_bay"],
+    "spellguard_shield": ["region:smoking_bay"],
+    "half_plate_plus1": ["region:smoking_bay"],
 }
 
 # Build reverse lookup for existing 32 gear_pool regional items
@@ -419,6 +484,17 @@ def _entry(
         else _default_non_metallic(mesh_kind, mesh_id)
     )
     mtags = _dedup_list(list(merchant_tags or []) + list(REGION_EXTRA_MERCHANT_TAGS.get(id, [])))
+    # Propagate regional theme affinity onto regionally tagged magic items for Loot Director matching.
+    inferred_region_themes = (
+        [
+            t
+            for rt in REGION_EXTRA_MERCHANT_TAGS.get(id, ())
+            for t in _REGION_THEME_DEFAULTS.get(rt.removeprefix("region:"), ())
+        ]
+        if magic
+        else []
+    )
+    ttags = _dedup_list(list(theme_tags or []) + inferred_region_themes)
     base_w = srd_base_weapon if srd_base_weapon is not None else (weapon.get("base_weapon") if isinstance(weapon, dict) else None)
     base_a = srd_base_armor if srd_base_armor is not None else _infer_srd_base_armor(armor, id)
     return {
@@ -461,7 +537,7 @@ def _entry(
         "shop_tier": int(shop_tier) if shop_tier is not None else None,
         "pools": _dedup_list(pools),
         "merchant_tags": mtags,
-        "theme_tags": _dedup_list(theme_tags),
+        "theme_tags": ttags,
         "srd_base_weapon": base_w,
         "srd_base_armor": base_a,
     }
@@ -1434,7 +1510,7 @@ def build_registry(*, waves_dir: Path | None = WAVES_DIR) -> dict:
             description=f"Bonus Action to drink ({name}).",
             mesh_kind="none", mesh_id=None, model_status="icon_only",
             icon_source="painted_2d", tier=tier, shop_tier=stier,
-            pools=["merchant_core" if rarity == "common" else "merchant_rotating", "major_hoard"],
+            pools=["merchant_core" if (rarity == "common" or pid == "potion_greater_healing") else "merchant_rotating", "major_hoard"],
             merchant_tags=mtags, theme_tags=ttags,
         ))
 

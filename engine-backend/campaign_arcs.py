@@ -2566,11 +2566,6 @@ def _apply_combat_settlement_via_adapter(
     outcome = invoke(adapter, snap, resources, result_input)
     if won and not outcome.resource_delta.recover_all_downed_to_1hp:
         _stabilize_downed_party_on_victory(st, work.rng)
-    if won:
-        from adventure.merchants import grant_encounter_magic_loot
-        magic_notes = grant_encounter_magic_loot(st, ctx.encounter_id)
-        if magic_notes:
-            work.notes.extend(magic_notes)
     _apply_resource_delta(
         session,
         work,
@@ -2578,6 +2573,11 @@ def _apply_combat_settlement_via_adapter(
         rng_state=outcome.rng_state,
         revive_dead=not won,
     )
+    if won:
+        from adventure.merchants import grant_encounter_magic_loot
+        magic_notes = grant_encounter_magic_loot(st, ctx.encounter_id, rng=work.rng)
+        if magic_notes:
+            work.notes.extend(magic_notes)
     _write_slice_snapshot_to_stored(stored, outcome.staged_snapshot)
 
 
