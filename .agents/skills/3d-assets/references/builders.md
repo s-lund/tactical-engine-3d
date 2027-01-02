@@ -10,6 +10,7 @@ All builders are in `workshop-3d/` (local). Each needs only Python with numpy, s
 | ... lion, goat, bird, horse parts, fur and feathers | `monsters/chimera`, `manticore`, `hippogriff` | |
 | Dogs, boars, hoofed animals | `scavenger_dog_lean/quadruped_kit.py` | fur as shells and strands |
 | Crabs, insects, shells | `giant_crab/c2_kit.py` | |
+| Snakes, snake bodies with arms, upright lizard people | `monsters/shape_folk/` (`folk.py` arms, grips and blows, `serpent.py` coils, `drake.py` and `fishhead.py` heads, `muscle.py`); examples `giant_constrictor_snake`, `merrow`, `salamander`, `kobold_warrior`, `shelleater_chief` | keeps weapon and forearms out of the body by itself |
 | Skeletons, undead | `burial_skeleton/group_b_kit.py` | |
 | Spirits, elementals, slime | `monsters/spell_summons`, `shared/sdf_kit.py` | |
 | People that must look like their drawing | `library/people/<kind>/build.py` on `gear/gear_kit.py`; examples `naomi` (robes, long hair, staff), `azure_king` (plates, scales, cloak, beard, trident and shield) | one skin from the 27 shared bodies, own face, own clothes with swinging bones, own movements; clothes and arms are gear ([gear.md](gear.md)) |

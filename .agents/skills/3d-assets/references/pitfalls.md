@@ -24,6 +24,8 @@
 | One piece of cloth shines like new linen beside the next one with the same paint | a round shoulder or a smooth cape counts as one big raised fold and gets the lightest tone | its own paint key with a small `fold` and a darker factor (`shirt`, `cape` in `gear/marcher.py`) |
 | Gear turns dark on a figure with a strong `m.tone` | the tone is made for its skin or coat and hits the gear as well | raise the gear again in the builder's own painter, never in the store's paint |
 | A coat looks pale although its average color is right | too little depth: compare the 10 % darkest and 10 % lightest points with the drawing, not only the mean | stronger shading from normals and bends, same color |
+| Ribs or flutes turn into light and dark squares after shrinking | four points for each rib are too few to keep a round one | seven points for each rib |
+| Metal and leather turn gray when the skin is made darker | one brightness factor for the whole model (`tone`) | let gear keep a share of its own brightness (`toned(..., keep=)` in `monsters/black_dragon/winged_kit.py`) |
 
 ## People, hair and cloth
 
@@ -65,6 +67,12 @@
 | `through` says the hand goes through the chest, but the hand is far away | it names bones, not pieces: a weapon hangs on the hand bone, and cloak, quiver and slung bow on the chest bone. Here it was the back end of the spear in the bow | find the nearest piece at the reported moment first, then turn the weapon or move the hand |
 | `through` reports 20 mm where soft cloth only touches an arm | it judges by the three nearest points, and on thin, coarse pieces that reads too deep | count exactly (winding number against the closed pieces), and still give the pose more room, so that the check is clean |
 | Arm or hand vanishes for two or three pictures between good poses | the straight way between the poses leads through armor or neck | way points for the fist, placed from the shoulder, and a second pass over single pictures (`lead`, `between` in `monsters/centaur_trooper/build.py`) |
+| A forearm snaps round by up to 200 degrees within one picture, but the weapon stays still and `check` is silent | the share of the twist that the forearm takes over is counted from -180 to 180 and wraps; the wrist jumps back by the same amount. Another path for the hand only moves the jump to another moment | spread the turn over several pictures: `Act.unwound` in `monsters/shape_folk/folk.py`. Measure the turn of every arm bone per 1/60 s, not only what the hand holds |
+| In a two-handed thrust the left forearm goes through the own chest | the left hand grips the shaft behind the right one | left hand 300-480 mm ahead, trunk turned, elbow forward; try 50 grips by calculation instead of one by eye |
+| The butt of a spear or harpoon goes through the chest at the end of a thrust | the fist ends in front of the chest and the shaft runs straight back | keep the fist outside the shoulder line and let the shaft point slightly inward, so that the butt passes the ribs |
+| Weapons are turned away from a body they never touch | "which side of the nearest skin point" is no test for inside; near openings and far away it gives depths of 60 to 1,200 mm | winding number against the closed hull; with `numba` 18 s instead of 65 s for all movements |
+| Shoulder guards hang in front of the chest, the shoulder is bare | the elbows stand out almost level at rest, or the guard is bound to the upper arm alone | lower the elbows as in the drawing; share the guard between collar bone and arm; close its top row, because the game looks from above |
+| Limbs that move next to each other share the same space, and every test has passed | nobody asked for that pair | `through` for every neighboring pair (claw leg and jaw, claw leg and walking leg, wing and thigh), not only for weapons |
 
 ## Godot
 
