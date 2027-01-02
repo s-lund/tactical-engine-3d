@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Wind Walk takes 1 minute to cast and can only be cast during exploration.",
-   "srd": "Spell Descriptions → Wind Walk, rules/SRD_CC_v5.2.pdf p. 174"
+   "srd": "Spell Descriptions → Wind Walk, rules/SRD_CC_v5.2.1.pdf p. 174"
   },
   "exploration": {
    "status": "supported",

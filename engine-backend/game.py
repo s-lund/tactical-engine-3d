@@ -1195,7 +1195,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             self.units.values(),
             advantage=gb_adv,
             extra_bonus=bless_d4,
-            extra_disadvantage=mockery or dark or curse_dis,
+            extra_disadvantage=mockery or dark or curse_dis or (opportunity and "boots_of_speed" in defender.conditions),
             defer_damage=self._c5_weapon_pause_needed(attacker, defender),
             botanical_context=self.botanical_context,
         )
@@ -1309,10 +1309,17 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             if divine_extra:
                 mark_extra += divine_extra
                 extra_lines.append(('damage', f'Divine Favor: {divine_extra} extra Radiant damage.', divine_extra))
+            from srd.magic_items import roll_magic_weapon_extra_damage
+            magic_chunks = roll_magic_weapon_extra_damage(attacker, defender, dice, critical=result.critical)
+            for mdmg, mdtype in magic_chunks:
+                if mdmg > 0:
+                    mark_extra += mdmg
+                    extra_lines.append(('damage', f'{attacker.attack_name}: {mdmg} extra {mdtype.title()} damage.', mdmg))
             taken = self._hurt(defender, dealt, dice, damage_type=weapon_type, source=attacker,
                 critical=result.critical, components=[(dealt, weapon_type), (force_extra, 'force'),
                                                       *([(divine_extra, 'radiant')] if divine_extra else []),
-                                                      *([(rider, rider_type)] if rider else [])])
+                                                      *([(rider, rider_type)] if rider else []),
+                                                      *magic_chunks])
             self._block_on_hit(attacker, defender, dice)
             held_lines = self._prep_damage_on_hit(attacker, defender, dice)
             self._vasan_on_hit(attacker, defender)
@@ -1698,6 +1705,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
                 ]
             unit.last_weapon_hit_id = ""
             unit.last_weapon_hit_critical = False
+            if unit.controller == "player" and "displacement_suppressed" in unit.conditions:
+                unit.conditions = [c for c in unit.conditions if c != "displacement_suppressed"]
             if unit.controller == "player" and unit.hp > 0:
                 if not self.initiative_order:
                     self._raven_start_turn(unit)
@@ -2356,6 +2365,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         for unit in list(self.units.values()):
             unit.last_weapon_hit_id = ""
             unit.last_weapon_hit_critical = False
+            if unit.controller == "ai" and "displacement_suppressed" in unit.conditions:
+                unit.conditions = [c for c in unit.conditions if c != "displacement_suppressed"]
             if unit.controller == "ai" and not unit.dead:
                 self._raven_start_turn(unit)
                 self._borders_start_turn(unit)
@@ -3559,7 +3570,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             )
             if intercepted is not None:
                 return intercepted
-        return resolve_creature_hurt(
+        taken = resolve_creature_hurt(
             self.units,
             unit,
             amount,
@@ -3575,6 +3586,11 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             botanical_context=self.botanical_context,
             callbacks=session_damage_callbacks(self),
         )
+        if taken > 0:
+            from srd.magic_items import unit_magic_meta
+            if unit_magic_meta(unit).get("displacement") and "displacement_suppressed" not in unit.conditions:
+                unit.conditions.append("displacement_suppressed")
+        return taken
 
     def _tick_guiding_bolt_player_end(self) -> None:
         for unit in self.units.values():

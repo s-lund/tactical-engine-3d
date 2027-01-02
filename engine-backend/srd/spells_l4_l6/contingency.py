@@ -1,9 +1,9 @@
 """Level 6 Abjuration: Contingency (`contingency`, TKT-98).
 
-Canonical rules sources (`rules/SRD_CC_v5.2.pdf`; attribution in repo-root NOTICE):
-- Spell Descriptions -> Contingency, `rules/SRD_CC_v5.2.pdf`, p. 119
-- Spellcasting -> Casting a Spell -> Longer Casting Times, `rules/SRD_CC_v5.2.pdf`, p. 105
-- Classes -> Wizard -> Wizard Spell List, `rules/SRD_CC_v5.2.pdf`, p. 79
+Canonical rules sources (`rules/SRD_CC_v5.2.1.pdf`; attribution in repo-root NOTICE):
+- Spell Descriptions -> Contingency, `rules/SRD_CC_v5.2.1.pdf`, p. 119
+- Spellcasting -> Casting a Spell -> Longer Casting Times, `rules/SRD_CC_v5.2.1.pdf`, p. 105
+- Classes -> Wizard -> Wizard Spell List, `rules/SRD_CC_v5.2.1.pdf`, p. 79
 
 User-approved gameplay adaptation contracts (`docs/c5-l4-l6-spell-adaptations.md`, A2 + A4):
 - Uses an explicit backend-supported trigger menu (`CONTINGENCY_TRIGGERS`) with no
@@ -41,7 +41,7 @@ CONTINGENCY_ENDED_MOD_KEY = "contingency_last_ended"
 
 CONTINGENCY_DISABLED_REASON = (
     "Contingency has a 10-minute casting time and cannot be cast during combat "
-    "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+    "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
 )
 
 SPELL_LIST_ENTRY: dict[str, Any] = {

@@ -1,7 +1,7 @@
 """Hallow (Level 5 Abjuration, Cleric) — pure SRD 5.2 specification and validation.
 
 Canonical source: Spell Descriptions -> Hallow (pp. 138-139) and Longer Casting
-Times (p. 105), rules/SRD_CC_v5.2.pdf (SRD 5.2); attribution in repo-root NOTICE.
+Times (p. 105), rules/SRD_CC_v5.2.1.pdf (SRD 5.2); attribution in repo-root NOTICE.
 Adaptation contract: docs/c5-l4-l6-spell-adaptations.md (A1 + A4).
 """
 from __future__ import annotations
@@ -56,7 +56,7 @@ HALLOW_DAMAGE_TYPES: tuple[str, ...] = (
 
 HALLOW_COMBAT_RESTRICTED_REASON = (
     "Hallow requires a 24-hour casting time during exploration "
-    "(Longer Casting Times, rules/SRD_CC_v5.2.pdf p. 105)."
+    "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf p. 105)."
 )
 
 SPELL_SPEC = SpellSpec(

@@ -86,6 +86,33 @@ static func choice(p: Part, a: Dictionary, may: bool, press: Callable, long: flo
 	p.waits(e, may and a.enabled)
 	return e
 
+## Active regional outfitter / merchant projection on the campaign, or {}.
+static func trade_offer(c: Dictionary) -> Dictionary:
+	var m: Variant = c.get("merchant")
+	if m is Dictionary and not m.is_empty(): return m
+	var avail := Clicks.list(c, "available_merchants")
+	return avail[0] if not avail.is_empty() and avail[0] is Dictionary else {}
+
+## Unified Outfitter Trade button so regional outfitters open the exact same BG3-style Trade sheet.
+static func outfitter_button(p: Part, c: Dictionary, free: bool, open_trade: Callable, long: float) -> Entry:
+	var m := trade_offer(c)
+	if m.is_empty(): return null
+	var label := str(m.get("merchant_name", m.get("name", "Regional Outfitter")))
+	var sub := str(m.get("merchant_title", m.get("subtitle", "Buy, sell & barter expedition gear")))
+	var e := Entry.new("OpenTrade", long, open_trade, false, not free)
+	var look: Array = LOOKS.primary
+	for k: String in ["normal", "disabled"]: e.add_theme_stylebox_override(k, Ui.box(Color(look[0]), Color(look[1]), 0))
+	for k: String in ["hover", "pressed"]: e.add_theme_stylebox_override(k, Ui.box(Color(look[0]).lightened(.07), Ui.ACCENT, 0))
+	var port := str(m.get("portrait_url", m.get("portrait", "")))
+	var pic := Ui.asset(port) if port.begins_with("/assets/") else Ui.picture("portraits", port)
+	if pic: e.with_picture(pic, Vector2(36, 36))
+	e.head("Trade — " + label, 18)
+	if sub != "": e.say(sub, 15, Color("#E8C57B"))
+	e.set_meta("group", "trade")
+	e.mouse_filter = Control.MOUSE_FILTER_PASS
+	p.waits(e, free)
+	return e
+
 # ---------------------------------------------------------------- pieces of a page
 func heading(to: VBoxContainer, text: String) -> void:
 	if to.get_child_count():

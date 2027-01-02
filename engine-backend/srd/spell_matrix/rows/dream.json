@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Dream requires a 1-minute casting time during exploration.",
-   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105); Casting Time 1 minute per Spell Descriptions -> Dream (p. 126), rules/SRD_CC_v5.2.pdf"
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105); Casting Time 1 minute per Spell Descriptions -> Dream (p. 126), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

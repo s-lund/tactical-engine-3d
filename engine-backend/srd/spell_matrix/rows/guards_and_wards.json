@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "1-hour casting time (exploration cast only)",
-   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Casting Time 1 hour per Spell Descriptions -> Guards and Wards (p. 137), rules/SRD_CC_v5.2.pdf"
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.1.pdf; Casting Time 1 hour per Spell Descriptions -> Guards and Wards (p. 137), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

@@ -1,7 +1,7 @@
 """Create Undead (Level 6 Necromancy — Cleric, Warlock [Mystic Arcanum], Wizard).
 
-Spell Descriptions -> Create Undead, rules/SRD_CC_v5.2.pdf, p. 121.
-Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105: Casting Time is 1 minute
+Spell Descriptions -> Create Undead, rules/SRD_CC_v5.2.1.pdf, p. 121.
+Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105: Casting Time is 1 minute
 (10 rounds), so combat casting is restricted; cast in exploration at night.
   - Range: 10 feet; Components: V, S, M (one 150+ GP black onyx stone per corpse)
   - Duration: Instantaneous (control lasts 24 hours = 14400 rounds; recast before
@@ -96,7 +96,7 @@ def build_ability_defs(definition: Any) -> dict[str, Any]:
             requires_los=False,
             disabled_reason=(
                 "Casting Time is 1 minute (nighttime only) — cast in exploration "
-                "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+                "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
             ),
             description=(
                 "1 minute (night only, 150 GP onyx per corpse). Animate up to 3 Medium or "
@@ -226,7 +226,7 @@ def build_ghoul_unit(
             position=position,
         )
     )
-    # Monster stat block: Ghoul, rules/SRD_CC_v5.2.pdf (Immunities: Poison; Charmed, Exhaustion, Poisoned; Darkvision 60 ft.).
+    # Monster stat block: Ghoul, rules/SRD_CC_v5.2.1.pdf (Immunities: Poison; Charmed, Exhaustion, Poisoned; Darkvision 60 ft.).
     ghoul.damage_immunities = ["poison"]
     ghoul.condition_immunities = ["charmed", "exhaustion", "poisoned"]
     ghoul.darkvision_feet = 60

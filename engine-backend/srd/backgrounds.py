@@ -3,8 +3,8 @@
 Origin feats are stored and wired: Magic Initiate (Cleric/Druid/Wizard), Alert,
 and Savage Attacker are live. Skills resolve through srd.checks.
 
-This work includes material from the System Reference Document 5.2
-(“SRD 5.2”) by Wizards of the Coast LLC. See repo-root NOTICE.
+This work includes material from the System Reference Document 5.2.1
+(“SRD 5.2.1”) by Wizards of the Coast LLC. See repo-root NOTICE.
 """
 
 from __future__ import annotations

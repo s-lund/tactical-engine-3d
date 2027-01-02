@@ -1,4 +1,4 @@
-"""Spell Descriptions → Forbiddance, rules/SRD_CC_v5.2.pdf, p. 133; see NOTICE.
+"""Spell Descriptions → Forbiddance, rules/SRD_CC_v5.2.1.pdf, p. 133; see NOTICE.
 
 Level 6 Abjuration (Cleric)
 Casting Time: 10 minutes or Ritual | Range: Touch | Duration: 1 day (permanent after 30 daily casts)
@@ -121,7 +121,7 @@ def install_abilities(abilities: dict[str, Any], definition: Any) -> None:
         requires_los=False,
         disabled_reason=(
             "Casting Time is 10 minutes or Ritual — cast in exploration "
-            "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+            "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
         ),
         description=(
             "10 minutes or Ritual (exploration). Touch, 1 day (permanent after 30 daily casts, "

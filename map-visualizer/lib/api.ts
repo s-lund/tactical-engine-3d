@@ -20,6 +20,7 @@ import type {
 import type {
   CampaignIntent,
   CampaignManualSave,
+  CampaignShopView,
   CampaignSummary,
   CampaignView,
   QuietMovementView,
@@ -193,6 +194,13 @@ export async function fetchQuietMovement(id: string, hero: string): Promise<Quie
   const query = new URLSearchParams({ hero });
   return parseJson<QuietMovementView | null>(
     await sessionFetch(`${API_BASE}/campaigns/${id}/quiet-movement?${query}`, undefined, CAMPAIGN_ACTION_TIMEOUT_MS),
+  );
+}
+
+export async function fetchCampaignMerchant(id: string, shopId?: string): Promise<CampaignShopView | null> {
+  const qs = shopId ? `?${new URLSearchParams({ shop_id: shopId })}` : "";
+  return parseJson<CampaignShopView | null>(
+    await sessionFetch(`${API_BASE}/campaigns/${id}/merchant${qs}`, undefined, CAMPAIGN_ACTION_TIMEOUT_MS),
   );
 }
 

@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Magic Jar takes 1 minute to cast and can only be cast during exploration.",
-   "srd": "Spell Descriptions → Magic Jar, rules/SRD_CC_v5.2.pdf p. 146"
+   "srd": "Spell Descriptions → Magic Jar, rules/SRD_CC_v5.2.1.pdf p. 146"
   },
   "exploration": {
    "status": "supported",

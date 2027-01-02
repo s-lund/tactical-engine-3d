@@ -10,7 +10,7 @@ HUD machine group is always `spell`. Player-facing heading: **Spells / Abilities
 
 ## 0. Rules pin and gap fill
 
-**Canonical PDF** is the file named in `rules/README.md`. Today: `rules/SRD_CC_v5.2.pdf` (SRD 5.2). Open that file. Do not implement from memory. Index: `rules/engine-mapping.md`. Legal: `NOTICE`, `rules/README.md`.
+**Canonical PDF** is the file named in `rules/README.md`. Today: `rules/SRD_CC_v5.2.1.pdf` (SRD 5.2.1). Open that file. Do not implement from memory. Index: `rules/engine-mapping.md`. Legal: `NOTICE`, `rules/README.md`.
 
 If README names a different PDF than this paragraph, README wins. Update this file in the same change as the pin.
 
@@ -31,7 +31,7 @@ When a new SRD is adopted (e.g. 5.2.1 or later), do not keep implementing agains
 1. Put the new PDF in `rules/`. Keep the old file until the diff is done if you need it.
 2. Update `NOTICE` to that version’s **verbatim** required statement (CC-BY-4.0; still no extra Wizards attribution).
 3. Retarget the pin in `rules/README.md` (filename + “this project is on SRD X, not Y”).
-4. Update the SRD PDF filename pin in `AGENTS.md` and `engine-backend/AGENTS.md` (and `REQUIRED_NOTICE` in `scripts/check_invariants.py` + `map-visualizer/components/StartupCredits.tsx`).
+4. Update the SRD PDF filename pin in `AGENTS.md` and `engine-backend/AGENTS.md` (and `REQUIRED_NOTICE` in `scripts/check_invariants.py`, `map-visualizer/components/StartupCredits.tsx`, and `game-godot/scripts/menus.gd`).
 5. Diff `rules/engine-mapping.md` against the new PDF; fix locked rows that moved or changed.
 6. Search the repo for the old filename (`SRD_CC_v5.2.pdf`) and the old version label. Update this skill (`SKILL.md`, this file), `.agents/rules/ability-creation.md`, code comments, tests, and `learnings/` citations that should point at the new pin.
 7. Re-read each **shipped** ability against the new named entry. If numbers or targeting changed, treat it as a new ability-creation pass (contract → tests), not a silent tweak.

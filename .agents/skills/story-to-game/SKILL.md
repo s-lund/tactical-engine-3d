@@ -35,7 +35,7 @@ design step before IR; extraction alone cannot supply missing gameplay.
 
 User drops a source into `story/`, asks to turn a script / tabletop module / adventure PDF into a game, combines source with existing adventure content, or names fixture ingest (Part 1 → Part 2). Force use. Do not skip IR. For a planning-only request, deliver the integration plan without implementing the adventure.
 
-**Out of scope:** unlicensed commercial modules (refuse); SRD skill proficiencies; sandbox `?check=` demos as adventures; converting `rules/SRD_CC_v5.2.pdf` into a story.
+**Out of scope:** unlicensed commercial modules (refuse); SRD skill proficiencies; sandbox `?check=` demos as adventures; converting `rules/SRD_CC_v5.2.1.pdf` into a story.
 
 ## Loop
 
@@ -117,7 +117,7 @@ refill portable resources, duplicate rewards or overwrite earned equipment.
 
 - **Left of the IR** is generative and reviewable. Five-run regression is an **agent procedure** ([parser.md](parser.md)): all five imports must pass independent source expectations, including structural diff where a source-matched golden exists. CI does **not** call an LLM.
 - **Right of the IR** is deterministic. `WorldSession` consumes YAML. No runtime improvisation.
-- `srd_ref` resolves against the PDF named in `rules/README.md` (today `rules/SRD_CC_v5.2.pdf`) or **fails loudly** with the offending name. Do not substitute a similar monster from memory.
+- `srd_ref` resolves against the PDF named in `rules/README.md` (today `rules/SRD_CC_v5.2.1.pdf`) or **fails loudly** with the offending name. Do not substitute a similar monster from memory.
 
 ## Scripts
 

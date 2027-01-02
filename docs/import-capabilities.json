@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "rules_source": "rules/SRD_CC_v5.2.pdf",
-  "notice": "This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.\n\nA local copy of that document is `rules/SRD_CC_v5.2.pdf`.\n\nThis engine adapts SRD 5.2 rules for a grid-based isometric tactical battle module (REST backend, isometric visualizer, 8-direction billboard facing, and playback timing). Those presentation and software pieces are original. Mechanical resolution is intended to follow SRD 5.2; remaining Battle-Brothers-lite stand-ins are listed in `PLAN.md` and must be replaced, not treated as house rules by default.\n\nDo not add any other attribution to Wizards of the Coast LLC or its parent or affiliates. This project may be described as “compatible with fifth edition” or “5E compatible.” It is not an official Wizards product. CC-BY-4.0 does not license trademarks; do not use Dungeons & Dragons, D&D, or Wizards logos or trade dress.\n\nCC-BY-4.0 section 5 includes a Disclaimer of Warranties and Limitation of Liability.\n\nThis work includes material adapted from “Blackmarsh” (Version 11), © 2011 Robert S. Conley, Bat in the Attic Games, available at https://www.batintheattic.com/blackmarsh.php. Blackmarsh is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Changes were made: the text was rewritten and expanded, the maps were redrawn, and the rules content was replaced. This work is not affiliated with or endorsed by Robert S. Conley or Bat in the Attic Games.\n\nThe Blackmarsh source files are in `story/Blackmarsh/`; `assets/blackmarsh/ATTRIBUTION.md` records which pictures adapt its maps. The disclaimer in CC-BY-4.0 section 5 applies to this material too.",
+  "rules_source": "rules/SRD_CC_v5.2.1.pdf",
+  "notice": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.\n\nA local copy of that document is `rules/SRD_CC_v5.2.1.pdf`.\n\nThis engine adapts SRD 5.2.1 rules for a grid-based isometric tactical battle module (REST backend, isometric visualizer, 8-direction billboard facing, and playback timing). Those presentation and software pieces are original. Mechanical resolution is intended to follow SRD 5.2.1; remaining Battle-Brothers-lite stand-ins are listed in `PLAN.md` and must be replaced, not treated as house rules by default.\n\nDo not add any other attribution to Wizards of the Coast LLC or its parent or affiliates. This project may be described as “compatible with fifth edition” or “5E compatible.” It is not an official Wizards product. CC-BY-4.0 does not license trademarks; do not use Dungeons & Dragons, D&D, or Wizards logos or trade dress.\n\nCC-BY-4.0 section 5 includes a Disclaimer of Warranties and Limitation of Liability.\n\nThis work includes material adapted from “Blackmarsh” (Version 11), © 2011 Robert S. Conley, Bat in the Attic Games, available at https://www.batintheattic.com/blackmarsh.php. Blackmarsh is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Changes were made: the text was rewritten and expanded, the maps were redrawn, and the rules content was replaced. This work is not affiliated with or endorsed by Robert S. Conley or Bat in the Attic Games.\n\nThe Blackmarsh source files are in `story/Blackmarsh/`; `assets/blackmarsh/ATTRIBUTION.md` records which pictures adapt its maps. The disclaimer in CC-BY-4.0 section 5 applies to this material too.",
   "policy": "Exact references only. Unknown requirements require implementation or an explicitly reviewed adaptation. No nearest-name substitution.",
   "limitations": [
     "Curated adventure reference resolver; not a general stat-block reader.",
@@ -248,6 +248,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "boots_of_speed_click": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "breath_weapon": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -300,9 +304,17 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "circlet_scorching_ray": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "clairvoyance": {
       "status": "disabled",
       "limitation": "Cast outside combat (10-minute casting time)."
+    },
+    "cloak_invisibility_activate": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "cloudkill": {
       "status": "bounded-resolver",
@@ -338,7 +350,7 @@
     },
     "commune_with_nature": {
       "status": "disabled",
-      "limitation": "Casting Time is 1 minute or Ritual — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+      "limitation": "Casting Time is 1 minute or Ritual — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     },
     "comprehend_languages": {
       "status": "bounded-resolver",
@@ -406,7 +418,7 @@
     },
     "contingency": {
       "status": "disabled",
-      "limitation": "Contingency has a 10-minute casting time and cannot be cast during combat (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+      "limitation": "Contingency has a 10-minute casting time and cannot be cast during combat (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     },
     "continual_flame": {
       "status": "bounded-resolver",
@@ -442,7 +454,7 @@
     },
     "create_undead": {
       "status": "disabled",
-      "limitation": "Casting Time is 1 minute (nighttime only) — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+      "limitation": "Casting Time is 1 minute (nighttime only) — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     },
     "create_undead_command": {
       "status": "bounded-resolver",
@@ -636,6 +648,10 @@
       "status": "disabled",
       "limitation": "Dream requires a 1-minute casting time during exploration."
     },
+    "drink_antitoxin": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "druidcraft": {
       "status": "presentation-only",
       "limitation": "Cosmetic feedback only."
@@ -657,6 +673,10 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "elementalism": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "elixir_of_health": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -868,6 +888,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "flame_tongue_toggle": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "flaming_sphere": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -954,7 +978,7 @@
     },
     "forbiddance": {
       "status": "disabled",
-      "limitation": "Casting Time is 10 minutes or Ritual — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+      "limitation": "Casting Time is 10 minutes or Ritual — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     },
     "forcecage": {
       "status": "bounded-resolver",
@@ -1066,11 +1090,11 @@
     },
     "hallow": {
       "status": "disabled",
-      "limitation": "Hallow requires a 24-hour casting time during exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf p. 105)."
+      "limitation": "Hallow requires a 24-hour casting time during exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf p. 105)."
     },
     "hallucinatory_terrain": {
       "status": "disabled",
-      "limitation": "Casting Time is 10 minutes — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+      "limitation": "Casting Time is 10 minutes — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     },
     "hallucinatory_terrain_study": {
       "status": "bounded-resolver",
@@ -1081,6 +1105,10 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "haste": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "hat_disguise_self": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -1101,6 +1129,18 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "hellish_rebuke": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "helm_comprehend_languages": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "helm_detect_thoughts": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "helm_suggestion": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -1211,6 +1251,10 @@
     "jack_of_all_trades": {
       "status": "passive/context",
       "limitation": "Bard skill-check passive is implemented; no combat activation. Import requires review of the requested context."
+    },
+    "javelin_of_lightning_bolt": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "jump": {
       "status": "bounded-resolver",
@@ -1536,6 +1580,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "pearl_of_power_recover": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "phantasmal_force": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -1572,7 +1620,79 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "potion_greater_healing": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "potion_healing": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_fire_giant_strength": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_flying": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_frost_giant_strength": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_heroism": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_hill_giant_strength": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_invisibility": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_invulnerability": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_resistance_acid": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_resistance_cold": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_resistance_fire": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_resistance_lightning": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_resistance_poison": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_speed": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_vitality": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_of_water_breathing": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_superior_healing": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "potion_supreme_healing": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -1720,6 +1840,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "rod_resurrection_heal": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "rope_trick": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -1742,7 +1866,7 @@
     },
     "scrying": {
       "status": "disabled",
-      "limitation": "Casting Time is 10 minutes — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+      "limitation": "Casting Time is 10 minutes — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     },
     "searing_smite": {
       "status": "bounded-resolver",
@@ -1872,6 +1996,30 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "staff_healing_cure": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "staff_healing_mass": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "staff_healing_restoration": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "staff_power_cone_of_cold": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "staff_power_fireball": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "staff_power_magic_missile": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "stand": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -1970,11 +2118,15 @@
     },
     "teleportation_circle": {
       "status": "disabled",
-      "limitation": "Teleportation Circle has a 1-minute casting time and cannot be cast during combat (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+      "limitation": "Teleportation Circle has a 1-minute casting time and cannot be cast during combat (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     },
     "thaumaturgy": {
       "status": "presentation-only",
       "limitation": "Cosmetic feedback only."
+    },
+    "throw_holy_water": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "thunderwave": {
       "status": "bounded-resolver",
@@ -2092,6 +2244,14 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "wand_fireballs": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "wand_lightning_bolts": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "wand_magic_missiles": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -2101,6 +2261,10 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "wand_magic_missiles_3": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "wand_web": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -2165,6 +2329,10 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "wind_wall": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "winged_boots_fly": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },

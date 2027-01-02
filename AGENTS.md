@@ -8,10 +8,10 @@ Canonical root instructions. Scoped rules live in [engine-backend/AGENTS.md](eng
 - **Frontend (`map-visualizer/`, Next.js / React Three Fiber):** Dumb visualizer. Paints backend lists (`GameState`), sends player intents, keeps 90° isometric yaw local, and anchors tactical overlays on world XZ. Never invent frontend-only game state (reachability, occupancy, turns, paths, hit chance).
 - **Status & locked contracts:** Do not rely on memory for shipped features—check generated [CAPABILITIES.md](CAPABILITIES.md) and [PLAN.md](PLAN.md) (catalog presence does not certify full player journeys). Locked subsystem contracts live in [docs/visualizer-invariants.md](docs/visualizer-invariants.md) and [docs/deployment-contract.md](docs/deployment-contract.md).
 
-## Rules baseline: SRD 5.2
+## Rules baseline: SRD 5.2.1
 
-- **Single rules authority:** This project is *compatible with fifth edition / 5E compatible*. Combat, characters, monsters, and spells use **only** `rules/SRD_CC_v5.2.pdf` (index: [rules/engine-mapping.md](rules/engine-mapping.md))—never SRD 5.1, SRD 5.2.1, unlicensed books, or wiki memory. If memory and the PDF disagree, the PDF wins.
-- **Citation & attribution:** Read the named PDF section and cite `section title + rules/SRD_CC_v5.2.pdf` in comments, tests, and `learnings/` per [rules/README.md](rules/README.md). Keep the verbatim CC-BY-4.0 notice in [NOTICE](NOTICE) and `StartupCredits.tsx`; add no other attribution to Wizards of the Coast LLC or its affiliates.
+- **Single rules authority:** This project is *compatible with fifth edition / 5E compatible*. Combat, characters, monsters, magic items, and spells use **only** `rules/SRD_CC_v5.2.1.pdf` (index: [rules/engine-mapping.md](rules/engine-mapping.md))—never SRD 5.1, unlicensed books, or wiki memory. If memory and the PDF disagree, the PDF wins.
+- **Citation & attribution:** Read the named PDF section and cite `section title + rules/SRD_CC_v5.2.1.pdf` in comments, tests, and `learnings/` per [rules/README.md](rules/README.md). Keep the verbatim CC-BY-4.0 notice in [NOTICE](NOTICE), `StartupCredits.tsx`, and `game-godot/scripts/menus.gd`; add no other attribution to Wizards of the Coast LLC or its affiliates.
 - **No trademarks:** Never name the product, HUD, copy, or repo "Dungeons & Dragons" or "D&D," and use no Wizards logos or trade dress (enforced by `scripts/check_invariants.py`).
 
 ## Repo map & core commands
@@ -24,7 +24,7 @@ Canonical root instructions. Scoped rules live in [engine-backend/AGENTS.md](eng
 | `assets/` & `assets_index.json` | Canonical sprites/portraits and rich manifest; sync copies & TS maps via `scripts/sync_assets.py --write` |
 | `content/text/` | Reviewed player-facing text catalogs (`{text_id: ...}`, checked by `scripts/text_assets.py`) |
 | `story/` | Adventure prose / module inputs for `story-to-game` |
-| `rules/` & `NOTICE` | Pinned `SRD_CC_v5.2.pdf`, engine mapping, and required verbatim attribution |
+| `rules/` & `NOTICE` | Pinned `SRD_CC_v5.2.1.pdf`, engine mapping, and required verbatim attribution |
 | `scripts/` | Verification (`verify.py`), asset sync/validation, invariant checks, and QA harnesses |
 | `.agents/`, `config/mcp.json`, `mcp-skills/` | Shared workflow rules, skills, MCP definitions, and `tactical_skills` server |
 

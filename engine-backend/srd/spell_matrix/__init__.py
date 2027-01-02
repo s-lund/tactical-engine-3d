@@ -33,7 +33,7 @@ ROWS_DIR = PACKAGE_DIR / "rows"
 BACKEND_DIR = PACKAGE_DIR.parents[1]
 REPO_DIR = BACKEND_DIR.parent
 
-PDF_NAME = "rules/SRD_CC_v5.2.pdf"
+PDF_NAME = "rules/SRD_CC_v5.2.1.pdf"
 LEVELS = (4, 5, 6, 7, 8, 9)
 EXPECTED_COUNTS = {4: 34, 5: 38, 6: 31, 7: 20, 8: 17, 9: 16}
 CLOSEOUT_OWNER = {

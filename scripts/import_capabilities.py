@@ -14,7 +14,7 @@ from capabilities import COSMETIC, PASSIVE_CONTEXT
 def inventory():
     return {
         "schema_version": 1,
-        "rules_source": "rules/SRD_CC_v5.2.pdf",
+        "rules_source": "rules/SRD_CC_v5.2.1.pdf",
         "notice": (ROOT / "NOTICE").read_text(encoding="utf-8").strip(),
         "policy": "Exact references only. Unknown requirements require implementation or an explicitly reviewed adaptation. No nearest-name substitution.",
         "limitations": ["Curated adventure reference resolver; not a general stat-block reader.",

@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "8-hour casting time cannot be completed during tactical combat.",
-   "srd": "Spellcasting -> Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105; Spell Descriptions -> Awaken, p. 111"
+   "srd": "Spellcasting -> Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105; Spell Descriptions -> Awaken, p. 111"
   },
   "exploration": {
    "status": "supported",

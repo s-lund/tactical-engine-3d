@@ -202,7 +202,7 @@ def test_validator_distinguishes_legal_restrictions_from_stubs_and_placeholders(
 
     # Legal context restrictions pass (e.g. legend_lore disabled in combat with SRD citation).
     assert rows["legend_lore"]["contexts"]["combat"]["status"] == "restricted"
-    assert "rules/SRD_CC_v5.2.pdf" in rows["legend_lore"]["contexts"]["combat"]["srd"]
+    assert "rules/SRD_CC_v5.2.1.pdf" in rows["legend_lore"]["contexts"]["combat"]["srd"]
     assert validate_engine(facts, rows, base) == []
 
     # Legal restriction without disabled_reason on the ability is caught.

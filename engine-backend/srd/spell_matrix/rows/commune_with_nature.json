@@ -13,7 +13,7 @@
     ],
     "kind": "level_cap",
     "reason": "Half casters gain 4th-level slots only at class level 13, above the supported cap of 12; the spell stays on the PDF list but is unreachable by slots.",
-    "srd": "Paladin/Ranger Features tables (Spell Slots per Spell Level), rules/SRD_CC_v5.2.pdf"
+    "srd": "Paladin/Ranger Features tables (Spell Slots per Spell Level), rules/SRD_CC_v5.2.1.pdf"
    }
   ]
  },
@@ -21,7 +21,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Casting Time is 1 minute or Ritual (exploration cast only).",
-   "srd": "Longer Casting Times (p. 105) and Commune with Nature (pp. 116-117), rules/SRD_CC_v5.2.pdf"
+   "srd": "Longer Casting Times (p. 105) and Commune with Nature (pp. 116-117), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

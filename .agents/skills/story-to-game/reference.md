@@ -10,7 +10,7 @@ SKILL.md is the workflow. This file is the IR contract and runtime map.
 | Fixture with Part 1 only | Ingest to IR. Review before YAML lands in `fixtures/`. |
 | Plain GM prose / script | Same as Part 1. |
 | Openly licensed / user-owned PDF | Extract and inspect prose, tables, keyed maps and scans; record unresolved material, then ingest. Refuse unlicensed commercial books. |
-| `rules/SRD_CC_v5.2.pdf` | Rules pin, not adventure input. |
+| `rules/SRD_CC_v5.2.1.pdf` | Rules pin, not adventure input. |
 
 Do not bleed mill “eleven crossings” into other fixtures. Do not add rooms that test nothing new unless the source requires them.
 

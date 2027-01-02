@@ -11,6 +11,7 @@ from adventure.campaign_state import (
     CURRENT_SCHEMA,
     RECORD_V12_TO_V13,
     RECORD_V13_TO_V14,
+    RECORD_V14_TO_V15,
     SCHEMA13_STATE_DEFAULTS,
     CampaignRecord,
 )
@@ -39,25 +40,31 @@ from test_campaign_store import replace_payload
 
 
 def test_schema_12_to_13_migration_strict_validation_and_manual_digest_shape(tmp_path):
-    from models import SCHEMA14_UNIT_DEFAULTS
+    from models import SCHEMA14_UNIT_DEFAULTS, SCHEMA15_ITEM_STACK_DEFAULTS
     current = complete_record()
-    assert current.schema_version == CURRENT_SCHEMA == 14
+    assert current.schema_version == CURRENT_SCHEMA == 15
     assert current.snapshot.state.k1_factions == FactionLedgerState()
     assert current.snapshot.state.k3_travel == TravelLedgerState()
 
-    # Build a faithful Schema-12 payload by popping Schema-13 tables and Schema-14 unit fields from both snapshots.
+    # Build a faithful Schema-12 payload by popping Schema-13..15 additions from both snapshots.
     v12 = current.model_dump(mode="json")
     v12["schema_version"] = 12
     for ckpt in ("snapshot", "precombat"):
         for field in SCHEMA13_STATE_DEFAULTS:
             assert v12[ckpt]["state"].pop(field) == SCHEMA13_STATE_DEFAULTS[field]
+        v12[ckpt]["state"].pop("merchants", None)
+        v12[ckpt]["state"].pop("next_acquired_seq", None)
         for unit_row in v12[ckpt]["state"]["party"]["units"].values():
             for field in SCHEMA14_UNIT_DEFAULTS:
                 unit_row.pop(field, None)
+        for rec in v12[ckpt]["state"]["party"]["records"].values():
+            for stack in rec.get("carried", ()):
+                for field in SCHEMA15_ITEM_STACK_DEFAULTS:
+                    stack.pop(field, None)
 
     migrated = CampaignRecord.model_validate(v12)
-    assert migrated.schema_version == 14
-    assert migrated.migrations[-2:] == [RECORD_V12_TO_V13, RECORD_V13_TO_V14]
+    assert migrated.schema_version == 15
+    assert migrated.migrations[-3:] == [RECORD_V12_TO_V13, RECORD_V13_TO_V14, RECORD_V14_TO_V15]
     assert migrated.snapshot.state.k1_factions == FactionLedgerState()
     assert migrated.snapshot.state.k3_travel == TravelLedgerState()
     assert migrated.precombat is not None
@@ -140,7 +147,7 @@ def test_district_w4_create_food_and_water_registers_k3_supplies(tmp_path):
     assert session.state.k3_travel.supplies.conjured_water_until_round == session.state.elapsed_rounds + ROUNDS_PER_DAY
     # Persisted to SQLite CampaignStore under Schema 13!
     reloaded = store.get(session.instance_id)
-    assert reloaded.schema_version == 14
+    assert reloaded.schema_version == 15
     assert reloaded.snapshot.state.k3_travel.supplies.conjured_food_until_round == session.state.elapsed_rounds + ROUNDS_PER_DAY
 
 

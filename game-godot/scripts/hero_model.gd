@@ -5,6 +5,8 @@ const EYES := preload("res://shaders/figure_eyes.gdshader")
 const ROOTS := preload("res://shaders/figure_roots.gdshader")
 const SKIN_SHADER := preload("res://shaders/figure_skin.gdshader")
 const SKIN_THIN := preload("res://shaders/figure_skin_thin.gdshader")
+const NON_METALLIC_HELD := ["bow_long", "bow_short", "bow_recurve", "bow_woodland", "staff_birch_orb", "staff_antler", "staff_blossom", "club"]
+const NON_METALLIC_HEAD := ["beret_feathered_in_bard", "hood_raised"]
 static var _clothes := {}      ## surface of clothes or weapons -> material, shared by all heroes
 static var _weapons := {}
 var look: Dictionary
@@ -17,8 +19,12 @@ var _skin: MeshInstance3D
 var _head: MeshInstance3D
 var _light_at: BoneAttachment3D
 var _light_orb: MeshInstance3D
+var _light_lamp: OmniLight3D
 var _light_hooded := false
 var _light_t := 0.0
+var _held_light_bones := []      ## bones currently holding a sculpted 3D light mesh (torch/lantern/lamp)
+var _aura_nodes := {}      ## bone -> {at: BoneAttachment3D, light: OmniLight3D, energy: float, pulse: float}
+var _aura_t := 0.0
 
 ## made: {body, head, joints} from HeroShape; dress: HeroGear spec Dictionary, a class String, or "" for shirt and hose with empty hands.
 func _init(look_: Dictionary, dress: Variant, made: Dictionary, kind_ := "", species_ := "human", size_ := "medium") -> void:
@@ -28,12 +34,16 @@ func _init(look_: Dictionary, dress: Variant, made: Dictionary, kind_ := "", spe
 	var spec := HeroModel._spec(dress)
 	gear_key = spec.get("key", "")
 	outfit_name = spec.get("outfit", outfit_of(dress) if dress is String else "")
+	if str(spec.get("right", "")) in HeroGear.LIGHT_MESHES: _held_light_bones.append("hand_r")
+	if str(spec.get("left", "")) in HeroGear.LIGHT_MESHES: _held_light_bones.append("hand_l")
 	var way := HeroModel.moves_of(look, spec.hold)
 	super(kind_, HeroModel._card(look, way, species, size), HeroModel._put_together(look, spec, way, made, species, size))
 	for m in meshes: if m.name == "Body": _skin = m
 	for m in meshes: if m.name == "Head": _head = m
 	colour(look)
 	if spec.has("light_bone"): set_hand_light(spec.light_bone, spec.get("hooded", false))
+	set_magic_aura("hand_r", spec.get("right_fx", {}) if spec.get("right_fx") is Dictionary else {}, str(spec.get("right", "")) != "")
+	set_magic_aura("hand_l", spec.get("left_fx", {}) if spec.get("left_fx") is Dictionary else {}, str(spec.get("left", "")) != "")
 
 static func outfit_of(dress: String) -> String: return HeroLook.card().classes[dress].outfit if HeroLook.card().classes.has(dress) else ""
 static func moves_of(l: Dictionary, hold_: String) -> String:
@@ -97,15 +107,26 @@ static func _put_together(l: Dictionary, spec: Dictionary, way: String, made: Di
 		if h.get("extra", false):
 			m.mesh = _weapon(h.item, {}, h.get("moving", []))
 			continue
-		var want: String = h.item if spec.get("use_default", false) else (spec.right if h.get("bone", "hand_r") == "hand_r" else spec.left)
+		var bone: String = h.get("bone", "hand_r")
+		var want: String = h.item if spec.get("use_default", false) else (spec.right if bone == "hand_r" else spec.left)
 		if want == "":
 			m.get_parent().remove_child(m)
 			m.free()
 			continue
 		var shape_: Dictionary = h.shape if want == h.item and not h.shape.is_empty() else fit.get(want, {})
 		m.mesh = _weapon(want, shape_, h.get("moving", []))
-		if h.get("bone") == "hand_l" and spec.get("flip_l", false): m.rotation.y = PI
-		var shift: float = spec.get("shift_r", 0.0) if h.get("bone", "hand_r") == "hand_r" else spec.get("shift_l", 0.0)
+		var hand_fx: Variant = spec.get("right_fx") if bone == "hand_r" else spec.get("left_fx")
+		if hand_fx is Dictionary and str(hand_fx.get("preset", "none")) not in ["", "none"]:
+			m.set_meta("magic_fx", hand_fx)
+			m.set_meta("held_mesh", want)
+		if bone == "hand_r":
+			var roll_r: float = float(spec.get("roll_r", 0.0))
+			if roll_r != 0.0: m.rotation.z = roll_r
+		elif bone == "hand_l":
+			if spec.get("flip_l", false): m.rotation.y = PI
+			var roll_l: float = float(spec.get("roll_l", 0.0))
+			if roll_l != 0.0: m.rotation.z = roll_l
+		var shift: float = spec.get("shift_r", 0.0) if bone == "hand_r" else spec.get("shift_l", 0.0)
 		if shift != 0.0: m.position.y = shift
 	var grain: MeshInstance3D = s.find_children("*", "MeshInstance3D", false, false)[0]
 	s.remove_child(grain)
@@ -249,17 +270,51 @@ static func _weapon(item: String, shape: Dictionary, moving: Array = []) -> Arra
 	return r
 
 ## A standalone held mesh (weapon or shield) with its shared PBR materials, for laying dropped gear on a tile.
-static func weapon_prop(item: String) -> MeshInstance3D:
+static func weapon_prop(item: String, fx: Dictionary = {}) -> MeshInstance3D:
 	var m := MeshInstance3D.new()
 	m.mesh = _weapon(item, {}, [])
 	var paints: Array = m.mesh.get_meta("paints")
+	var has_fx := not fx.is_empty() and str(fx.get("preset", "none")) not in ["", "none"]
+	var metal_only := 0.0 if item in NON_METALLIC_HELD else 1.0
 	for i in paints.size():
-		var key := JSON.stringify(paints[i].look)
-		if not _clothes.has(key): _clothes[key] = _paint(paints[i].look, FIGURE)
+		var key := JSON.stringify([paints[i].look, fx, metal_only], "", true) if has_fx else JSON.stringify(paints[i].look)
+		if not _clothes.has(key): _clothes[key] = _paint(paints[i].look, FIGURE, fx if has_fx else {}, metal_only)
 		m.set_surface_override_material(i, _clothes[key])
 	return m
 
-## Warm glow at the hand holding a lit torch, lantern, or lamp until workshop held models exist.
+## Subtle colored magic aura on a weapon hand bone when shader_fx declares aura_light (separate from set_hand_light).
+func set_magic_aura(bone: String, fx: Dictionary, active := true) -> void:
+	var hex: Variant = fx.get("aura_light") if active and fx is Dictionary else null
+	var valid: bool = hex is String and str(hex) != "" and Color.html_is_valid(str(hex))
+	if not valid or skeleton == null or skeleton.find_bone(bone) < 0:
+		if _aura_nodes.has(bone): (_aura_nodes[bone].at as BoneAttachment3D).visible = false
+		return
+	var entry: Dictionary
+	if not _aura_nodes.has(bone):
+		var at := BoneAttachment3D.new()
+		at.name = "MagicAura_" + bone
+		at.bone_name = bone
+		skeleton.add_child(at)
+		var omni := OmniLight3D.new()
+		omni.omni_range = 1.4
+		omni.omni_attenuation = 1.75
+		omni.shadow_enabled = false
+		omni.position = Vector3(0, .18, 0)
+		at.add_child(omni)
+		entry = {at = at, light = omni, energy = 0.55, pulse = 0.0}
+		_aura_nodes[bone] = entry
+	else:
+		entry = _aura_nodes[bone]
+	var col := Color(str(hex))
+	entry.at.bone_name = bone
+	entry.at.visible = true
+	entry.energy = clampf(0.35 + float(fx.get("strength", 0.5)) * 0.35, 0.35, 0.78)
+	entry.pulse = float(fx.get("pulse", 0.0))
+	(entry.light as OmniLight3D).light_color = col
+	(entry.light as OmniLight3D).light_energy = entry.energy
+
+## Warm firelight at the hand holding a lit torch, lantern, or lamp.
+## Uses a flickering OmniLight3D when the sculpted 3D light mesh is in that hand (its flame mesh already glows), and keeps the fallback orb otherwise.
 func set_hand_light(bone: String, hooded := false) -> void:
 	if bone == "" or skeleton == null or skeleton.find_bone(bone) < 0:
 		if _light_at: _light_at.visible = false
@@ -282,28 +337,62 @@ func set_hand_light(bone: String, hooded := false) -> void:
 		_light_orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_light_orb.position = Vector3(0, .14, 0)
 		_light_at.add_child(_light_orb)
+		_light_lamp = OmniLight3D.new()
+		_light_lamp.omni_range = 1.65
+		_light_lamp.omni_attenuation = 1.6
+		_light_lamp.shadow_enabled = false
+		_light_lamp.position = Vector3(0, .26, 0)
+		_light_at.add_child(_light_lamp)
 	_light_at.bone_name = bone
 	_light_at.visible = true
 	_light_hooded = hooded
+	var has_3d := bone in _held_light_bones
+	_light_orb.visible = not has_3d
 	(_light_orb.material_override as StandardMaterial3D).albedo_color = Color(1.0, .62, .24, .45) if hooded else Color(1.0, .72, .32, .92)
 	_light_orb.scale = Vector3.ONE * (.58 if hooded else 1.0)
+	_light_lamp.light_color = Color(1.0, .68, .28)
+	_light_lamp.light_energy = .32 if hooded else .75
 
 func update(dt: float) -> void:
 	super(dt)
 	if _light_at and _light_at.visible:
 		_light_t += dt
-		var base := .58 if _light_hooded else 1.0
-		_light_orb.scale = Vector3.ONE * (base * (1.0 + .09 * sin(_light_t * 11.0) + .05 * sin(_light_t * 27.0)))
+		var flicker := 1.0 + .09 * sin(_light_t * 11.0) + .05 * sin(_light_t * 27.0)
+		if _light_orb.visible:
+			var base := .58 if _light_hooded else 1.0
+			_light_orb.scale = Vector3.ONE * (base * flicker)
+		if _light_lamp:
+			_light_lamp.light_energy = (.32 if _light_hooded else .75) * flicker
+	if not _aura_nodes.is_empty():
+		_aura_t += dt
+		for entry: Dictionary in _aura_nodes.values():
+			if not (entry.at as BoneAttachment3D).visible: continue
+			var p: float = entry.pulse
+			var fac := (0.84 + 0.16 * sin(_aura_t * p)) if p > 0.0 else 1.0
+			(entry.light as OmniLight3D).light_energy = float(entry.energy) * fac
 
 # ---------------------------------------------------------------- colours
 static func picture(name_: Variant) -> Texture2D: return load("res://heroes/pictures/" + name_) if name_ is String else null
 static func light(c: Vector3) -> Color: return Color(c.x, c.y, c.z).linear_to_srgb()
 
+static func _metal_only_for(m: MeshInstance3D, p: Dictionary) -> float:
+	if m.has_meta("held_mesh"):
+		return 0.0 if str(m.get_meta("held_mesh")) in NON_METALLIC_HELD else 1.0
+	var sl := str(p.get("slot", ""))
+	if sl == "cloak": return 0.0
+	if sl == "head" and str(p.get("piece", "")) in NON_METALLIC_HEAD: return 0.0
+	return 1.0
+
 func _dress(m: MeshInstance3D, i: int) -> Material:
 	var p: Dictionary = m.mesh.get_meta("paints")[i]
 	if p.kind in ["cloth", "tie", "att"]:
-		var key := JSON.stringify(p.look)
-		if not _clothes.has(key): _clothes[key] = _paint(p.look, FIGURE)
+		var fx: Dictionary = p.get("fx", {}) if p.get("fx") is Dictionary else {}
+		if fx.is_empty() and m.has_meta("magic_fx") and m.get_meta("magic_fx") is Dictionary:
+			fx = m.get_meta("magic_fx")
+		var has_fx := not fx.is_empty() and str(fx.get("preset", "none")) not in ["", "none"]
+		var metal_only := _metal_only_for(m, p) if has_fx else 1.0
+		var key := JSON.stringify([p.look, fx, metal_only], "", true) if has_fx else JSON.stringify(p.look)
+		if not _clothes.has(key): _clothes[key] = _paint(p.look, FIGURE, fx if has_fx else {}, metal_only)
 		return _clothes[key]
 	var key := "%s %s" % [p.kind, m.mesh.surface_get_name(i)]
 	if not _mine.has(key):
@@ -323,7 +412,7 @@ func _thin(s: ShaderMaterial) -> Material:
 		s.set_meta("thin", t)
 	return s.get_meta("thin")
 
-static func _paint(l: Dictionary, shader: Shader) -> ShaderMaterial:
+static func _paint(l: Dictionary, shader: Shader, fx: Dictionary = {}, metal_only := 1.0) -> ShaderMaterial:
 	var s := ShaderMaterial.new()
 	s.shader = shader
 	s.set_shader_parameter("albedo_map", picture(l.get("albedo")))
@@ -333,6 +422,16 @@ static func _paint(l: Dictionary, shader: Shader) -> ShaderMaterial:
 	s.set_shader_parameter("roughness", l.get("rough", 1.0))
 	s.set_shader_parameter("metallic", l.get("metal", 0.0))
 	s.set_shader_parameter("bump", float(l.get("bump", 1.0)) if l.get("normal") else 0.0)
+	if l.has("emissive") and l.emissive is Array and l.emissive.size() >= 3:
+		s.set_shader_parameter("glow_emissive", Vector3(float(l.emissive[0]), float(l.emissive[1]), float(l.emissive[2])))
+	if not fx.is_empty() and str(fx.get("preset", "none")) not in ["", "none"]:
+		var mt: Array = fx.get("metal_tint", [1.0, 1.0, 1.0])
+		var em: Array = fx.get("emissive", [0.0, 0.0, 0.0])
+		s.set_shader_parameter("magic_tint", Vector3(float(mt[0]), float(mt[1]), float(mt[2])))
+		s.set_shader_parameter("magic_emissive", Vector3(float(em[0]), float(em[1]), float(em[2])))
+		s.set_shader_parameter("magic_strength", float(fx.get("strength", 0.0)))
+		s.set_shader_parameter("magic_pulse", float(fx.get("pulse", 0.0)))
+		s.set_shader_parameter("magic_metal_only", metal_only)
 	if shader in [FIGURE, SKIN_SHADER]: s.next_pass = _outline()
 	return s
 

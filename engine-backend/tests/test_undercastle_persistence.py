@@ -93,7 +93,7 @@ print(s.state.model_dump_json())
     assert state.traps['trap.bmu.statue'].searches == 1
     from adventure.campaign_state import CURRENT_SCHEMA
     from adventure.district_state import State
-    assert json.loads(stored(tmp_path, s.instance_id))['schema_version'] == CURRENT_SCHEMA == 14
+    assert json.loads(stored(tmp_path, s.instance_id))['schema_version'] == CURRENT_SCHEMA == 15
     assert State.model_validate(json.loads(result.stdout.strip().splitlines()[-1])) == state
     assert state.model_dump(exclude={'revision'}) == record.precombat.state.model_dump(exclude={'revision'})
     assert state.revision == record.revision + 1
@@ -136,9 +136,9 @@ def test_genuine_bm11_schema_two_autosave_migrates_to_schema_three(tmp_path):
     assert legacy == json.loads(BM11['campaigns']['full_survey'])
     # Historical schema2-to6 steps remain literal.
     assert historical_six['migrations'][-4:] == [RECORD_V2_TO_V3, RECORD_V3_TO_V4, RECORD_V4_TO_V5, RECORD_V5_TO_V6]
-    assert record.migrations[-12:] == [RECORD_V2_TO_V3, RECORD_V3_TO_V4, RECORD_V4_TO_V5, RECORD_V5_TO_V6,
-                                     cs.RECORD_V6_TO_V7, cs.RECORD_V7_TO_V8, cs.RECORD_V8_TO_V9, cs.RECORD_V9_TO_V10, cs.RECORD_V10_TO_V11, cs.RECORD_V11_TO_V12, cs.RECORD_V12_TO_V13, cs.RECORD_V13_TO_V14]
-    assert record.schema_version == cs.CURRENT_SCHEMA == 14
+    assert record.migrations[-13:] == [RECORD_V2_TO_V3, RECORD_V3_TO_V4, RECORD_V4_TO_V5, RECORD_V5_TO_V6,
+                                     cs.RECORD_V6_TO_V7, cs.RECORD_V7_TO_V8, cs.RECORD_V8_TO_V9, cs.RECORD_V9_TO_V10, cs.RECORD_V10_TO_V11, cs.RECORD_V11_TO_V12, cs.RECORD_V12_TO_V13, cs.RECORD_V13_TO_V14, cs.RECORD_V14_TO_V15]
+    assert record.schema_version == cs.CURRENT_SCHEMA == 15
     assert session.state.traps == {} and session.state.containers == {}
     assert all(stack.quality is None for r in session.state.party.records.values() for stack in r.carried)
     assert stored(tmp_path, record_id) == BM11['campaigns']['full_survey']

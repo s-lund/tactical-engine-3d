@@ -29,8 +29,20 @@ from srd.dying import recover_consciousness
 
 HEAL_ROUNDS = 1  # Casting Time: Action / Bonus Action; one 6-second round.
 # ability id -> (dice count, die, adds the spellcasting modifier, flat bonus)
-HEALS = {'healing_word': (2, 4, True, 0), 'cure_wounds': (2, 8, True, 0),
-         'potion_healing': (2, 4, False, 2)}
+HEALS = {
+    'healing_word': (2, 4, True, 0),
+    'cure_wounds': (2, 8, True, 0),
+    'potion_healing': (2, 4, False, 2),
+    'potion_greater_healing': (4, 4, False, 4),
+    'potion_superior_healing': (8, 4, False, 8),
+    'potion_supreme_healing': (10, 4, False, 20),
+}
+POTION_ITEM_IDS = {
+    'potion_healing': POTION,
+    'potion_greater_healing': 'potion_greater_healing',
+    'potion_superior_healing': 'potion_superior_healing',
+    'potion_supreme_healing': 'potion_supreme_healing',
+}
 SPELLS = ('healing_word', 'cure_wounds')
 
 
@@ -47,11 +59,19 @@ def _unit(state: State, hero_id: str) -> Unit:
     return unit
 
 
-def potion_owner(state: State, healer_id: str, target_id: str) -> str | None:
-    """Healer's own stash first, then the target's, then party order."""
+def potion_owner(state: State, healer_id: str, target_id: str, potion_ability: str = 'potion_healing') -> str | None:
+    """Healer's own stash/carried first, then the target's, then party order."""
+    item_id = POTION_ITEM_IDS.get(potion_ability, POTION)
     order = [healer_id, target_id, *state.party.records]
-    return next((key for key in dict.fromkeys(order) if key in state.party.records
-                 and any(item.id == POTION for item in state.party.records[key].stash)), None)
+    for key in dict.fromkeys(order):
+        rec = state.party.records.get(key)
+        if rec is None:
+            continue
+        if any(item.id == item_id for item in rec.stash):
+            return key
+        if any(s.id == item_id and s.qty > 0 and s.identified for s in rec.carried):
+            return key
+    return None
 
 
 def can_see(state: State, lighting: str, caster: Unit) -> bool:
@@ -79,10 +99,10 @@ def reason(state: State, lighting: str, healer_id: str, ability_id: str, target_
         return FULL_HP_REASON
     if 'healing_blocked' in target.conditions:
         return 'Chill Touch prevents regaining Hit Points.'
-    if ability_id == 'potion_healing':
+    if ability_id in POTION_ITEM_IDS:
         if slot_level is not None:
-            return 'A Potion of Healing is not cast with a spell slot.'
-        return None if potion_owner(state, healer_id, target_id) else 'The party has no Potion of Healing.'
+            return f'A {get_ability(ability_id).label} is not cast with a spell slot.'
+        return None if potion_owner(state, healer_id, target_id, ability_id) else f'The party has no {get_ability(ability_id).label}.'
     if slot_level is not None and (type(slot_level) is not int or slot_level not in (1, 2, 3, 4, 5, 6, 7, 8, 9)):
         return 'Choose a represented spell slot level from 1 to 9.'
     if ability_id not in granted_ability_ids_for(healer):
@@ -116,9 +136,18 @@ def heal(state: State, lighting: str, healer_id: str, ability_id: str, target_id
     from srd.magic_initiate import free_cast_available, free_use_key_for_spell
     used_free = False
     paid_rank: int | None = None
-    if ability_id == 'potion_healing':
-        record = state.party.records[potion_owner(state, healer_id, target_id)]
-        record.stash.pop(next(i for i, item in enumerate(record.stash) if item.id == POTION))
+    if ability_id in POTION_ITEM_IDS:
+        item_id = POTION_ITEM_IDS[ability_id]
+        record = state.party.records[potion_owner(state, healer_id, target_id, ability_id)]
+        stash_idx = next((i for i, item in enumerate(record.stash) if item.id == item_id), None)
+        if stash_idx is not None:
+            record.stash.pop(stash_idx)
+        else:
+            for stack in record.carried:
+                if stack.id == item_id and stack.qty > 0 and stack.identified:
+                    stack.qty -= 1
+                    break
+            record.carried = [s for s in record.carried if s.qty > 0]
     elif slot_level is None and free_cast_available(healer, ability_id):
         key = free_use_key_for_spell(healer, ability_id)
         assert key is not None
@@ -148,14 +177,14 @@ def heal(state: State, lighting: str, healer_id: str, ability_id: str, target_id
     _, amount = format_heal_line(healer, target, ability_name=ability.label, die=die,
                                  faces=faces, modifier=modifier, total=healed)
     amount = amount.removeprefix(f'{ability.label} ')  # The opening already names it.
-    if ability_id != 'potion_healing':
+    if ability_id not in POTION_ITEM_IDS:
         opening = f'{healer.name} casts {ability.label} on {target.name}'
         if paid_rank and paid_rank > 1:
             opening += f' using a level {paid_rank} slot'
     elif healer_id == target_id:
-        opening = f'{healer.name} drinks a Potion of Healing'
+        opening = f'{healer.name} drinks a {ability.label}'
     else:
-        opening = f'{healer.name} gives {target.name} a Potion of Healing'
+        opening = f'{healer.name} gives {target.name} a {ability.label}'
     woke = f' {target.name} regains consciousness.' if was_down and target.hp > 0 else ''
     line = f'{opening}: {amount} ({target.hp}/{target.hp_max} HP).{woke}'
     # The heal applies at once; its round then passes (death saves, light, effects).
@@ -174,7 +203,10 @@ def options(state: State, lighting: str) -> list[tuple[str, str, str, str | None
         return []
     injured = [key for key, unit in state.party.units.items() if not unit.dead and unit.hp < unit.hp_max]
     rows = []
-    has_potion = any(item.id == POTION for record in state.party.records.values() for item in record.stash)
+    has_potion_ids = [
+        pid for pid in POTION_ITEM_IDS
+        if potion_owner(state, next(iter(state.party.records), ''), next(iter(state.party.records), ''), pid) is not None
+    ]
     for target in injured:
         for healer, unit in state.party.units.items():
             if not services.eligible(state, healer):
@@ -182,9 +214,9 @@ def options(state: State, lighting: str) -> list[tuple[str, str, str, str | None
             for ability in SPELLS:
                 if ability in granted_ability_ids_for(unit):  # Legacy rows; paid ranks are TKT-62.
                     rows.append((healer, ability, target, reason(state, lighting, healer, ability, target)))
-            if has_potion:
-                rows.append((healer, 'potion_healing', target,
-                             reason(state, lighting, healer, 'potion_healing', target)))
+            for pid in has_potion_ids:
+                rows.append((healer, pid, target,
+                             reason(state, lighting, healer, pid, target)))
     return rows
 
 
@@ -200,7 +232,10 @@ def rank_options(state: State, lighting: str) -> list[tuple[str, str, str, int |
     from srd.magic_initiate import free_cast_available
     injured = [key for key, unit in state.party.units.items() if not unit.dead and unit.hp < unit.hp_max]
     rows: list[tuple[str, str, str, int | None, str | None]] = []
-    has_potion = any(item.id == POTION for record in state.party.records.values() for item in record.stash)
+    has_potion_ids = [
+        pid for pid in POTION_ITEM_IDS
+        if potion_owner(state, next(iter(state.party.records), ''), next(iter(state.party.records), ''), pid) is not None
+    ]
     for target in injured:
         for healer, unit in state.party.units.items():
             if not services.eligible(state, healer):
@@ -219,7 +254,7 @@ def rank_options(state: State, lighting: str) -> list[tuple[str, str, str, int |
                 if not has_free and not paid_ranks:
                     rows.append((healer, ability, target, None,
                                  reason(state, lighting, healer, ability, target, slot_level=None)))
-            if has_potion:
-                rows.append((healer, 'potion_healing', target, None,
-                             reason(state, lighting, healer, 'potion_healing', target, slot_level=None)))
+            for pid in has_potion_ids:
+                rows.append((healer, pid, target, None,
+                             reason(state, lighting, healer, pid, target, slot_level=None)))
     return rows

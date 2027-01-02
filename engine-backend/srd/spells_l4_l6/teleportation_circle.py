@@ -1,9 +1,9 @@
 """Level 5 Conjuration: Teleportation Circle (`teleportation_circle`, TKT-96).
 
-Canonical rules sources (`rules/SRD_CC_v5.2.pdf`; attribution in repo-root NOTICE):
-- Spell Descriptions -> Teleportation Circle, `rules/SRD_CC_v5.2.pdf`, pp. 168-169
-- Spellcasting -> Casting a Spell -> Longer Casting Times, `rules/SRD_CC_v5.2.pdf`, p. 105
-- Classes -> Bard / Sorcerer / Warlock / Wizard Spell Lists, `rules/SRD_CC_v5.2.pdf`, pp. 34, 68, 75, 79
+Canonical rules sources (`rules/SRD_CC_v5.2.1.pdf`; attribution in repo-root NOTICE):
+- Spell Descriptions -> Teleportation Circle, `rules/SRD_CC_v5.2.1.pdf`, pp. 168-169
+- Spellcasting -> Casting a Spell -> Longer Casting Times, `rules/SRD_CC_v5.2.1.pdf`, p. 105
+- Classes -> Bard / Sorcerer / Warlock / Wizard Spell Lists, `rules/SRD_CC_v5.2.1.pdf`, pp. 34, 68, 75, 79
 
 User-approved gameplay adaptation contracts (`docs/c5-l4-l6-spell-adaptations.md`, A1 + A4):
 - Scopes permanent teleportation circles and cross-location travel to authored
@@ -44,7 +44,7 @@ RARE_INKS_ITEM_IDS: tuple[str, ...] = (
 
 TELEPORTATION_CIRCLE_DISABLED_REASON = (
     "Teleportation Circle has a 1-minute casting time and cannot be cast during combat "
-    "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+    "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
 )
 
 SPELL_LIST_ENTRY: dict[str, Any] = {

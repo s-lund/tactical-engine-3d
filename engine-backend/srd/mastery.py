@@ -13,7 +13,9 @@ PROPERTIES = dict(club='slow', dagger='nick', greatclub='push', handaxe='vex',
 
 
 def property_for(unit, name=None):
-    key = (name or unit.attack_name).lower().replace(' ', '_')
+    from srd.gear_pool import mastery_base_weapon
+
+    key = mastery_base_weapon(name or unit.attack_name)
     return PROPERTIES.get(key) if key in unit.mastery_weapons else None
 
 

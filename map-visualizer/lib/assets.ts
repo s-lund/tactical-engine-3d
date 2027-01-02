@@ -43,7 +43,7 @@ export function sheetForProjectile(asset: string): string {
 export function iconForAbility(key: string | null | undefined): string | null {
   if (!key) return null;
   return (
-    ABILITY_ICONS[key] ?? `/assets/sprites/abilities/icons/${key}.png?v=5`
+    ABILITY_ICONS[key] ?? ITEM_ICONS[key] ?? `/assets/sprites/abilities/icons/${key}.png?v=5`
   );
 }
 

@@ -88,6 +88,7 @@ def resolve_attack(
     critical_threshold: int = 20,
     defer_damage: bool = False,
     reroll_ones: bool = False,
+    negate_critical: bool = False,
 ) -> AttackResult:
     effective_advantage = advantage and not disadvantage
     effective_disadvantage = disadvantage and not advantage
@@ -132,7 +133,7 @@ def resolve_attack(
         return pack(outcome="miss", critical=False, damage=0)
     if face < critical_threshold and total < target_ac:
         return pack(outcome="miss", critical=False, damage=0)
-    critical = face >= critical_threshold or auto_crit
+    critical = (face >= critical_threshold or auto_crit) and not negate_critical
     if defer_damage:
         return pack(outcome='hit', critical=critical, damage=0,
                     deferred_damage=(damage_dice, damage_die, damage_modifier, great_weapon_fighting))

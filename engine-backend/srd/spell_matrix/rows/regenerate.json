@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Regenerate requires a 1-minute casting time outside combat (or cast via Wish).",
-   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Spell Descriptions -> Regenerate (p. 158), rules/SRD_CC_v5.2.pdf"
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.1.pdf; Spell Descriptions -> Regenerate (p. 158), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

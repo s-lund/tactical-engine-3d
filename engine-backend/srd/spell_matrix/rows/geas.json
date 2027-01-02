@@ -15,7 +15,7 @@
     ],
     "kind": "level_cap",
     "reason": "Half casters gain 4th-level slots only at class level 13, above the supported cap of 12; the spell stays on the PDF list but is unreachable by slots.",
-    "srd": "Paladin/Ranger Features tables (Spell Slots per Spell Level), rules/SRD_CC_v5.2.pdf"
+    "srd": "Paladin/Ranger Features tables (Spell Slots per Spell Level), rules/SRD_CC_v5.2.1.pdf"
    }
   ]
  },
@@ -23,7 +23,7 @@
   "combat": {
    "status": "restricted",
    "reason": "1-minute casting time (Longer Casting Times, p. 105): cast before the fight; a Geas on a waiting creature carries into its combat.",
-   "srd": "Spell Descriptions -> Geas, rules/SRD_CC_v5.2.pdf, p. 135"
+   "srd": "Spell Descriptions -> Geas, rules/SRD_CC_v5.2.1.pdf, p. 135"
   },
   "exploration": {
    "status": "supported",

@@ -1,6 +1,6 @@
 """Combat runtime hooks and fail-closed cast resolver for Guards and Wards (TKT-103).
 
-Source: Spell Descriptions → Guards and Wards, rules/SRD_CC_v5.2.pdf, pp. 137–138;
+Source: Spell Descriptions → Guards and Wards, rules/SRD_CC_v5.2.1.pdf, pp. 137–138;
 Longer Casting Times, p. 105. See NOTICE.
 
 - Casting in combat fails closed (`RESOLVERS` `c5_l4_l6:guards_and_wards`, `phase="mixin"`).
@@ -48,7 +48,7 @@ def resolve_guards_and_wards_combat(
     del session, caster, ability, aim
     raise ValueError(
         "Guards and Wards has a 1-hour casting time and cannot be cast during combat "
-        "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+        "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     )
 
 
@@ -281,7 +281,7 @@ def dispel_guards_and_wards_layer(session: Any, layer: str) -> dict[str, Any]:
     if layer_norm in ("spell", "guards_and_wards", "all"):
         raise ValueError(
             "Dispel Magic has no effect on Guards and Wards itself; dispel each of its four effects individually "
-            "(Spell Descriptions → Guards and Wards, rules/SRD_CC_v5.2.pdf, p. 138)."
+            "(Spell Descriptions → Guards and Wards, rules/SRD_CC_v5.2.1.pdf, p. 138)."
         )
     if layer_norm not in LAYER_NAMES:
         raise ValueError(f"Unknown Guards and Wards layer: {layer!r} (expected one of {LAYER_NAMES}).")

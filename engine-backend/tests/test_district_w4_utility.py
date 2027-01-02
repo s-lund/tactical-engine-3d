@@ -254,10 +254,10 @@ def test_magical_light_and_continual_flame_unlock_dark_blackmarsh_rooms(tmp_path
     _cast(session, "hero-wiz", "continual_flame", mode="uncover")
     assert services.has_light(session.state, 600) is True
 
-    # Autosave round-trip preserves Continual Flame on current schema (CURRENT_SCHEMA == 14).
-    assert CURRENT_SCHEMA == 14
+    # Autosave round-trip preserves Continual Flame on current schema (CURRENT_SCHEMA == 15).
+    assert CURRENT_SCHEMA == 15
     saved_record = store.get(session.instance_id)
-    assert saved_record.schema_version == 14
+    assert saved_record.schema_version == 15
     CampaignRecord.model_validate_json(saved_record.model_dump_json())
 
 

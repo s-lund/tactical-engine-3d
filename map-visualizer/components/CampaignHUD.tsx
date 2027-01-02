@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BarterModal } from "./BarterModal";
 import { DistrictScene } from "./DistrictScene";
 import { CharacterPortrait } from "./CharacterPortrait";
 import { HitPointMaximumLoss } from "./HitPointMaximumLoss";
+import { ItemGrid, type GridTileEntry } from "./ItemGrid";
+import { ItemTooltip, type ItemCardData } from "./ItemTooltip";
 import { LevelUpPanel } from "./LevelUpPanel";
 import { SpellChoicesPanel } from "./SpellChoicesPanel";
 import {
@@ -76,11 +79,11 @@ function BargeArrivalModal({ title, text, artUrl, onClose }: {
   </dialog>;
 }
 
-function CampaignPanel({ title, children, onClose }: { title: string; children: ReactNode; onClose: () => void }) {
+function CampaignPanel({ title, wide = false, children, onClose }: { title: string; wide?: boolean; children: ReactNode; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useModalDialog(dialog);
   return <dialog ref={dialog} aria-label={title} onCancel={event => { event.preventDefault(); onClose(); }}
-    className="campaign-dialog rounded-xl border border-amber-200/30 bg-[#171510] p-0 text-stone-100 shadow-2xl backdrop:bg-black/75">
+    className={`campaign-dialog rounded-xl border border-amber-200/30 bg-[#171510] p-0 text-stone-100 shadow-2xl backdrop:bg-black/75 ${wide ? "h-[min(92dvh,780px)] w-[min(96vw,1320px)] max-w-none" : ""}`}>
     <header className="flex shrink-0 items-center justify-between gap-4 border-b border-stone-700 p-4">
       <h2 className="font-serif text-xl text-amber-100">{title}</h2>
       <button className={button} onClick={onClose}>Close</button>
@@ -252,7 +255,8 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
     else onIntent({ type: "travel", route });
   };
   const site = data.maps.findLast(map => map.nodes.some(node => node.current))?.title;
-  const shop = data.view.shop;
+  const shop = data.merchant ?? data.view.shop;
+  const hasTrade = Boolean(shop || (data.available_merchants?.length ?? 0) > 0);
   const utilityServices = data.services.filter(service => service.intent.type === "utility_spell" && service.category !== "light");
   const templeSupplies = data.services.filter(service => service.category === "temple_supply");
   const visibleTempleSupplies = selected
@@ -342,7 +346,7 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
         </div>;
       })}
     </section>}
-    {shop && <button className={`${button} w-full`} disabled={blocked} onClick={() => setPanel("Trade")}>Trade — buy and sell</button>}
+    {hasTrade && <button data-testid="scene-trade-btn" className={`${button} w-full border-amber-500/70 text-amber-100`} disabled={blocked} onClick={() => setPanel("Trade")}>Trade — {shop?.merchant_name ? shop.merchant_name : "buy and sell"}</button>}
     {data.regional_arcs && data.regional_arcs.active_arc === "none" && (
       <RegionalHubHooksSection regional={data.regional_arcs} busy={blocked} onIntent={onIntent} />
     )}
@@ -363,7 +367,7 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
           <h2 className="mt-1 text-xl">{data.party_name || "Expedition"}</h2>
           <p className="mt-1 text-xs text-stone-400">Day {Math.floor(data.view.elapsed_rounds / 14400) + 1} · {data.view.currency_gp} gp · Progress autosaves</p></div>
         <nav aria-label="Expedition management" className="flex flex-wrap gap-2">
-          {(["Commissions", "Supplies & rest", ...(utilityServices.length > 0 ? ["Utility spells" as const] : []), "Equipment & carried items", ...(data.regional_arcs?.available_arcs.length ? ["Regional arcs" as const] : [])] as const).map(title => <button key={title} className={button} onClick={() => setPanel(title)}>{title}</button>)}
+          {(["Commissions", "Supplies & rest", ...(utilityServices.length > 0 ? ["Utility spells" as const] : []), "Equipment & carried items", ...(hasTrade ? ["Trade" as const] : []), ...(data.regional_arcs?.available_arcs.length ? ["Regional arcs" as const] : [])] as const).map(title => <button key={title} data-testid={`nav-${title.toLowerCase().replace(/[^a-z]+/g, "-")}`} className={`${button} ${title === "Trade" ? "border-amber-500/80 text-amber-100" : ""}`} onClick={() => setPanel(title)}>{title}</button>)}
           <button className={button} disabled={busy} onClick={onMenu}>Menu</button>
         </nav>
       </header>
@@ -415,7 +419,7 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
       )}
 
     </div>
-    {panel && <CampaignPanel title={panel} onClose={() => setPanel(null)}>
+    {panel && <CampaignPanel title={panel} wide={panel === "Trade" || panel === "Equipment & carried items"} onClose={() => setPanel(null)}>
       {panel === "Commissions" && <>
         <section className={box} aria-label="Quests">
           {!data.view.quests.length && <p className="text-sm text-stone-400">No commissions accepted.</p>}
@@ -489,7 +493,7 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
       {panel === "Regional arcs" && data.regional_arcs && (
         <RegionalArcsLauncher regional={data.regional_arcs} busy={blocked} onIntent={onIntent} onClose={() => setPanel(null)} />
       )}
-      {panel === "Trade" && (shop ? <CampaignTrade data={data} shop={shop} busy={blocked} onIntent={onIntent} /> : <p className="text-sm text-stone-400">There is no one to trade with here.</p>)}
+      {panel === "Trade" && (shop ? <BarterModal data={data} initialShop={shop} busy={blocked} onIntent={onIntent} /> : <p className="text-sm text-stone-400">There is no one to trade with here.</p>)}
     </CampaignPanel>}
     {data.road_arrival && dismissedArrival !== data.id && (
       <BargeArrivalModal
@@ -509,64 +513,297 @@ export function CampaignHUD({ data, busy, error, onIntent, onMenu, onRoomMap }: 
 
 function CampaignEquipment({ data, busy, onIntent }: { data: CampaignView; busy: boolean; onIntent: (intent: CampaignIntent) => void }) {
   const [heroId, setHeroId] = useState(data.equipment[0]?.id);
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [hoveredItem, setHoveredItem] = useState<ItemCardData | null>(null);
+  const [useTarget, setUseTarget] = useState<string>("");
   const selectedEquipment = data.equipment.find(row => row.id === heroId) ?? data.equipment[0];
   const slots = ["head", "neck", "cloak", "armor", "hands", "belt", "boots", "ring_left", "ring_right"];
-  return <div>
-    <nav aria-label="Equipment hero" className="sticky top-0 z-10 flex flex-wrap gap-2 bg-[#171510] pb-3">{data.equipment.map(row => <button key={row.id} className={`${button} aria-pressed:border-amber-200 aria-pressed:bg-amber-100/10 aria-pressed:text-amber-100`} aria-pressed={selectedEquipment?.id === row.id} onClick={() => setHeroId(row.id)}>{row.name}</button>)}</nav>
-    <div className="mt-4">{selectedEquipment && [selectedEquipment].map(row => <section key={row.id} className="rounded border border-stone-700 p-3">
-      <h3 className="mb-3 font-semibold">{row.name} · {(Math.round(row.weight * 10) / 10).toFixed(1)} / {row.capacity} lb</h3>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">{slots.map(slot => <label key={slot} className="text-xs capitalize text-stone-300">{label(slot)}
-        <select aria-label={`${row.name} ${label(slot)}`} disabled={busy || !row.can_manage} className="mt-1 block w-full rounded bg-stone-800 p-2" value={String(row.equipped[slot] ?? "")}
-          onChange={event => onIntent({ type: "equip", hero: row.id, slot, item: event.target.value || null })}>
-          <option value="">Empty</option>{row.options[slot]?.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
-        </select></label>)}</div>
-      <div className="grid gap-3 md:grid-cols-2">{row.equipped.weapon_sets.map((set, index) => <div key={index} className="mt-3 rounded border border-stone-700 p-2 text-sm">
-        <p>Weapon set {index + 1}{row.equipped.active_set === index ? " · Active" : ""}</p>
-        {(["main_hand", "off_hand"] as const).map(hand => <label key={hand} className="mt-2 block capitalize">{label(hand)}
-          <select aria-label={`${row.name} set ${index + 1} ${label(hand)}`} disabled={busy || !row.can_manage} className="ml-2 max-w-full rounded bg-stone-800 p-2" value={set[hand] ?? ""}
-            onChange={event => onIntent({ type: "equip", hero: row.id, slot: hand, item: event.target.value || null, preset: index as 0 | 1 })}>
-            <option value="">Empty</option>{row.options[hand]?.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
-          </select></label>)}
-        {row.equipped.active_set !== index && <button className={`${button} mt-2`} disabled={busy || !row.can_switch} onClick={() => onIntent({ type: "switch_weapons", hero: row.id, preset: index as 0 | 1 })}>Switch to set {index + 1}</button>}
-      </div>)}</div>
-      <details className="mt-3 text-sm"><summary className="cursor-pointer">Carried items</summary>{row.carried.map((item, index) => <div key={`${item.id}:${index}`} className="mt-2 border-t border-stone-800 pt-2">
-        <p>{item.name}{quality(item.quality)}{item.charges != null ? ` · ${item.charges}/7 charges` : ""} ×{item.qty} · {item.weight * item.qty} lb</p>
-        <select aria-label={`Transfer ${item.name}${quality(item.quality)} from ${row.name}`} disabled={busy || !row.can_manage} value="" className="mt-1 max-w-full rounded bg-stone-800 p-2"
-          onChange={event => onIntent({ type: "transfer_gear", sender: row.id, item: item.id, recipient: event.target.value, quality: item.quality ?? null })}>
-          <option value="">Give one to…</option>{data.equipment.filter(other => other.id !== row.id).map(other => <option key={other.id} value={other.id}>{other.name}</option>)}
-        </select>
-      </div>)}</details>
-    </section>)}</div>
-  </div>;
-}
 
-function CampaignTrade({ data, shop, busy, onIntent }: {
-  data: CampaignView; shop: NonNullable<CampaignView["view"]["shop"]>; busy: boolean; onIntent: (intent: CampaignIntent) => void;
-}) {
-  const [buyer, setBuyer] = useState(data.eligible_heroes[0]?.id ?? "");
-  const hero = data.eligible_heroes.find(row => row.id === buyer)?.id ?? data.eligible_heroes[0]?.id;
-  const heroName = (id: string) => data.party.find(row => row.unit.id === id)?.record.name ?? id;
-  return <div className="grid gap-4 md:grid-cols-2">
-    <section className={box} aria-label="Buy">
-      <h3 className="mb-1 font-semibold">Buy · {data.view.currency_gp} gp</h3>
-      <label className="mb-3 block text-sm text-stone-300">Receiving hero
-        <select aria-label="Receiving hero" className="ml-3 max-w-full rounded bg-stone-800 p-2" value={hero ?? ""} disabled={busy} onChange={event => setBuyer(event.target.value)}>
-          {data.eligible_heroes.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}
-        </select></label>
-      <ul className="space-y-2">{shop.offers.map(offer => <li key={offer.id}>
-        <button className={`${button} w-full`} disabled={busy || !hero || data.view.currency_gp < offer.price_gp}
-          onClick={() => hero && onIntent({ type: "buy", shop: shop.id, offer: offer.id, hero })}>
-          {offer.name}{quality(offer.quality)} — {offer.price_gp} gp</button>
-      </li>)}</ul>
-    </section>
-    <section className={box} aria-label="Sell">
-      <h3 className="mb-3 font-semibold">Sell carried gear</h3>
-      {!shop.sales.length && <p className="text-sm text-stone-400">Nothing your party carries is wanted here. Equipped, magic and quest items cannot be sold.</p>}
-      <ul className="space-y-2">{shop.sales.map(sale => <li key={`${sale.hero}:${sale.item}:${sale.quality ?? ""}`}>
-        <button className={`${button} w-full`} disabled={busy}
-          onClick={() => onIntent({ type: "sell", shop: shop.id, hero: sale.hero, item: sale.item, quality: sale.quality })}>
-          {sale.name}{quality(sale.quality)} from {heroName(sale.hero)} ({sale.available} spare) — {sale.price_gp} gp</button>
-      </li>)}</ul>
-    </section>
+  const carriedEntries: GridTileEntry[] = (selectedEquipment?.carried ?? []).map((item, idx) => {
+    const key = item.instance_id ? `eq:inst:${item.instance_id}` : `eq:id:${item.id}:${item.quality ?? ""}:${idx}`;
+    return {
+      key,
+      item: {
+        id: item.id,
+        name: item.name,
+        category: item.category,
+        slot: item.slot,
+        rarity: item.rarity,
+        price_gp: item.base_gp,
+        sell_gp: item.sell_gp,
+        weight_lb: item.weight,
+        qty: item.qty,
+        quality: item.quality,
+        icon_url: item.icon_url,
+        description: item.description,
+        stats_lines: item.stats_lines,
+        magic: item.magic,
+        identified: item.identified,
+        requires_attunement: item.requires_attunement,
+        attuned: item.attuned,
+        attune_reason: item.attune_reason,
+        charges: item.charges,
+        max_charges: item.max_charges,
+        equipped: item.equipped,
+        acquired_round: item.acquired_round,
+        acquired_seq: item.acquired_seq,
+        model_status: item.model_status,
+      },
+    };
+  });
+
+  const selectedRowIdx = selectedEquipment
+    ? selectedEquipment.carried.findIndex((item, idx) => {
+        const key = item.instance_id ? `eq:inst:${item.instance_id}` : `eq:id:${item.id}:${item.quality ?? ""}:${idx}`;
+        return key === selectedKey;
+      })
+    : -1;
+  const selectedCarried = selectedRowIdx >= 0 && selectedEquipment ? selectedEquipment.carried[selectedRowIdx] : null;
+  const inspectedCard: ItemCardData | null =
+    hoveredItem ?? (selectedKey ? carriedEntries.find(e => e.key === selectedKey)?.item ?? null : null);
+
+  const equippedCompare: ItemCardData | null = (() => {
+    if (!inspectedCard?.slot || !selectedEquipment) return null;
+    const eq = selectedEquipment.equipped;
+    let eqId: string | null = null;
+    if (inspectedCard.slot === "main_hand" || inspectedCard.slot === "off_hand") {
+      eqId = (eq.weapon_sets[eq.active_set]?.[inspectedCard.slot] as string | null) ?? null;
+    } else if (inspectedCard.slot === "ring") {
+      eqId = (eq.ring_left as string | null) ?? (eq.ring_right as string | null) ?? null;
+    } else {
+      eqId = (eq[inspectedCard.slot] as string | null) ?? null;
+    }
+    if (!eqId) return null;
+    const found = carriedEntries.find(e => e.item.id === eqId);
+    return found?.item ?? null;
+  })();
+
+  const identifyCaster = data.party.find(p =>
+    (p.unit.granted_abilities?.includes("identify") || p.record.class_id === "wizard" || p.record.class_id === "bard")
+    && p.unit.hp > 0 && !p.unit.dead
+  )?.unit.id ?? selectedEquipment?.id;
+
+  return <div className="space-y-4" data-testid="equipment-grid-panel">
+    <nav aria-label="Equipment hero" className="sticky top-0 z-10 flex flex-wrap gap-2 bg-[#171510] pb-3">
+      {data.equipment.map(row => {
+        const partyRow = data.party.find(p => p.unit.id === row.id);
+        return <button key={row.id} className={`${button} flex items-center gap-2 aria-pressed:border-amber-200 aria-pressed:bg-amber-100/10 aria-pressed:text-amber-100`}
+          aria-pressed={selectedEquipment?.id === row.id} onClick={() => { setHeroId(row.id); setSelectedKey(null); setHoveredItem(null); }}>
+          {partyRow && <span className="h-7 w-6 shrink-0 overflow-hidden rounded"><CharacterPortrait kind={partyRow.unit.kind} name={row.name} /></span>}
+          <span>{row.name}</span>
+          <span className="rounded border border-amber-600/60 bg-amber-950/60 px-1.5 py-0.5 text-[10px] text-amber-200">
+            ◆ {row.attuned_count ?? 0}/{row.max_attunement_slots ?? 3}
+          </span>
+        </button>;
+      })}
+    </nav>
+
+    {selectedEquipment && <div className="grid gap-4 lg:grid-cols-[1.05fr_1fr]">
+      {/* Left: Equipped Body & Weapon Slots */}
+      <section className="rounded-lg border border-stone-700 bg-stone-950/90 p-3 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-2">
+          <h3 className="font-serif text-base font-semibold text-amber-100">
+            {selectedEquipment.name} · {(Math.round(selectedEquipment.weight * 10) / 10).toFixed(1)} / {selectedEquipment.capacity} lb
+          </h3>
+          <span className="rounded border border-amber-500/70 bg-amber-950/60 px-2 py-0.5 text-xs text-amber-200" data-testid="attunement-counter">
+            Attuned {selectedEquipment.attuned_count ?? 0} / {selectedEquipment.max_attunement_slots ?? 3}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {slots.map(slot => <label key={slot} className="text-xs capitalize text-stone-300">{label(slot)}
+            <select aria-label={`${selectedEquipment.name} ${label(slot)}`} disabled={busy || !selectedEquipment.can_manage}
+              className="mt-1 block w-full rounded border border-stone-700 bg-stone-900 p-1.5 text-xs"
+              value={String(selectedEquipment.equipped[slot] ?? "")}
+              onChange={event => onIntent({ type: "equip", hero: selectedEquipment.id, slot, item: event.target.value || null })}>
+              <option value="">Empty</option>
+              {selectedEquipment.options[slot]?.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
+            </select>
+          </label>)}
+        </div>
+
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {selectedEquipment.equipped.weapon_sets.map((set, index) => <div key={index} className="rounded border border-stone-700 bg-stone-900/50 p-2.5 text-xs">
+            <p className="font-semibold text-amber-100">Weapon set {index + 1}{selectedEquipment.equipped.active_set === index ? " · Active" : ""}</p>
+            {(["main_hand", "off_hand"] as const).map(hand => <label key={hand} className="mt-2 block capitalize text-stone-300">{label(hand)}
+              <select aria-label={`${selectedEquipment.name} set ${index + 1} ${label(hand)}`} disabled={busy || !selectedEquipment.can_manage}
+                className="mt-1 block w-full rounded border border-stone-700 bg-stone-900 p-1.5 text-xs" value={set[hand] ?? ""}
+                onChange={event => onIntent({ type: "equip", hero: selectedEquipment.id, slot: hand, item: event.target.value || null, preset: index as 0 | 1 })}>
+                <option value="">Empty</option>
+                {selectedEquipment.options[hand]?.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
+              </select>
+            </label>)}
+            {selectedEquipment.equipped.active_set !== index && <button className={`${button} mt-2 w-full py-1 text-xs`} disabled={busy || !selectedEquipment.can_switch}
+              onClick={() => onIntent({ type: "switch_weapons", hero: selectedEquipment.id, preset: index as 0 | 1 })}>Switch to set {index + 1}</button>}
+          </div>)}
+        </div>
+      </section>
+
+      {/* Right: BG3-Style Carried Icon Grid + Inspector + Magic Item Controls */}
+      <section className="rounded-lg border border-stone-700 bg-stone-950/90 p-3 space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="font-serif text-base font-semibold text-amber-100">Carried Pack ({selectedEquipment.carried.length})</h3>
+          <span className="text-[11px] text-stone-400">Sort by Weight, Date Found, Price, Rarity</span>
+        </div>
+
+        <ItemGrid
+          entries={carriedEntries}
+          selectedKey={selectedKey}
+          includeInventorySorts
+          defaultSort="date_found"
+          maxGridHeightClass="max-h-[225px]"
+          testIdPrefix="equipment-carried-grid"
+          emptyText="No carried items match this filter."
+          onHover={entry => setHoveredItem(entry?.item ?? null)}
+          onSelect={entry => { setSelectedKey(entry.key); setHoveredItem(null); }}
+        />
+
+        <div className="min-h-[205px]">
+        <ItemTooltip
+          item={inspectedCard}
+          equippedCompare={equippedCompare}
+          actions={selectedCarried && selectedEquipment.can_manage && (!hoveredItem || hoveredItem.id === selectedCarried.id) ? <>
+            {/* Equip / Unequip */}
+            {selectedCarried.slot && (
+              <button
+                type="button"
+                disabled={busy}
+                className="rounded border border-amber-500/80 bg-amber-950/60 px-2.5 py-1 text-xs text-amber-100 hover:bg-amber-900/70 disabled:opacity-40"
+                onClick={() => {
+                  const targetSlot = selectedCarried.slot === "ring" ? "ring_left" : selectedCarried.slot!;
+                  const isWeaponHand = targetSlot === "main_hand" || targetSlot === "off_hand";
+                  onIntent({
+                    type: "equip",
+                    hero: selectedEquipment.id,
+                    slot: targetSlot,
+                    item: selectedCarried.equipped ? null : selectedCarried.id,
+                    ...(isWeaponHand ? { preset: selectedEquipment.equipped.active_set as 0 | 1 } : {}),
+                  });
+                }}
+              >
+                {selectedCarried.equipped ? "Unequip" : "Equip"}
+              </button>
+            )}
+
+            {/* Identify (Spell or Short Rest) */}
+            {selectedCarried.identified === false && <>
+              {selectedEquipment.can_identify_spell && identifyCaster && (
+                <button
+                  type="button"
+                  data-testid="identify-spell-btn"
+                  disabled={busy}
+                  className="rounded border border-violet-400 bg-violet-950/70 px-2.5 py-1 text-xs text-violet-100 hover:bg-violet-900/70 disabled:opacity-40"
+                  onClick={() => onIntent({
+                    type: "identify_item",
+                    hero: identifyCaster,
+                    owner_hero: selectedEquipment.id,
+                    item: selectedCarried.id,
+                    instance_id: selectedCarried.instance_id ?? null,
+                    method: "spell",
+                  })}
+                >
+                  Identify (Spell)
+                </button>
+              )}
+              <button
+                type="button"
+                data-testid="identify-rest-btn"
+                disabled={busy}
+                className="rounded border border-sky-500/80 bg-sky-950/60 px-2.5 py-1 text-xs text-sky-100 hover:bg-sky-900/70 disabled:opacity-40"
+                onClick={() => onIntent({
+                  type: "identify_item",
+                  hero: selectedEquipment.id,
+                  owner_hero: selectedEquipment.id,
+                  item: selectedCarried.id,
+                  instance_id: selectedCarried.instance_id ?? null,
+                  method: "short_rest",
+                })}
+              >
+                Identify (Short Rest · 1h)
+              </button>
+            </>}
+
+            {/* Attune / Unattune */}
+            {selectedCarried.requires_attunement && selectedCarried.identified !== false && (
+              <button
+                type="button"
+                data-testid={selectedCarried.attuned ? "unattune-btn" : "attune-btn"}
+                disabled={busy || (!selectedCarried.attuned && !selectedCarried.can_attune)}
+                className="rounded border border-amber-400 bg-amber-900/60 px-2.5 py-1 text-xs text-amber-100 hover:bg-amber-800/70 disabled:opacity-40"
+                onClick={() => onIntent({
+                  type: selectedCarried.attuned ? "unattune" : "attune",
+                  hero: selectedEquipment.id,
+                  item: selectedCarried.id,
+                  instance_id: selectedCarried.instance_id ?? null,
+                })}
+              >
+                {selectedCarried.attuned ? "End Attunement" : "◆ Attune"}
+              </button>
+            )}
+
+            {/* Use Consumable / Pearl of Power */}
+            {selectedCarried.can_use && (
+              <div className="flex items-center gap-1.5">
+                <select
+                  aria-label="Use item target"
+                  value={useTarget || selectedEquipment.id}
+                  onChange={e => setUseTarget(e.target.value)}
+                  className="rounded border border-stone-700 bg-stone-900 px-1.5 py-1 text-xs text-stone-100"
+                >
+                  {data.party.map(p => <option key={p.unit.id} value={p.unit.id}>{p.record.name} ({p.unit.hp}/{p.unit.hp_max})</option>)}
+                </select>
+                <button
+                  type="button"
+                  data-testid="use-item-btn"
+                  disabled={busy}
+                  className="rounded border border-emerald-500 bg-emerald-950/70 px-2.5 py-1 text-xs text-emerald-100 hover:bg-emerald-900/70 disabled:opacity-40"
+                  onClick={() => onIntent({
+                    type: "use_item",
+                    hero: selectedEquipment.id,
+                    item: selectedCarried.id,
+                    target: useTarget || selectedEquipment.id,
+                    instance_id: selectedCarried.instance_id ?? null,
+                  })}
+                >
+                  Use
+                </button>
+              </div>
+            )}
+
+            {/* Transfer to another hero */}
+            <select
+              aria-label={`Transfer ${selectedCarried.name}${quality(selectedCarried.quality)} from ${selectedEquipment.name}`}
+              disabled={busy || selectedCarried.equipped || selectedCarried.attuned}
+              value=""
+              className="rounded border border-stone-700 bg-stone-900 px-2 py-1 text-xs text-stone-200 disabled:opacity-40"
+              onChange={event => event.target.value && onIntent({
+                type: "transfer_gear",
+                sender: selectedEquipment.id,
+                item: selectedCarried.id,
+                recipient: event.target.value,
+                quality: selectedCarried.quality ?? null,
+              })}
+            >
+              <option value="">Give one to…</option>
+              {data.equipment.filter(other => other.id !== selectedEquipment.id).map(other => <option key={other.id} value={other.id}>{other.name}</option>)}
+            </select>
+          </> : undefined}
+        />
+        </div>
+
+        {/* Legacy accessible transfer list kept inside details for screen readers & existing tests */}
+        <details className="text-xs text-stone-400">
+          <summary className="cursor-pointer">List view ({selectedEquipment.carried.length} stacks)</summary>
+          {selectedEquipment.carried.map((item, index) => <div key={`${item.id}:${index}`} className="mt-1.5 flex items-center justify-between border-t border-stone-800 pt-1.5">
+            <span>{item.name}{quality(item.quality)}{item.charges != null ? ` · ${item.charges}/${item.max_charges ?? 7} charges` : ""} ×{item.qty} · {(item.weight * item.qty).toFixed(1)} lb</span>
+            <select aria-label={`List transfer ${item.name} from ${selectedEquipment.name}`} disabled={busy || !selectedEquipment.can_manage} value="" className="rounded bg-stone-800 p-1 text-xs"
+              onChange={event => event.target.value && onIntent({ type: "transfer_gear", sender: selectedEquipment.id, item: item.id, recipient: event.target.value, quality: item.quality ?? null })}>
+              <option value="">Give one to…</option>
+              {data.equipment.filter(other => other.id !== selectedEquipment.id).map(other => <option key={other.id} value={other.id}>{other.name}</option>)}
+            </select>
+          </div>)}
+        </details>
+      </section>
+    </div>}
   </div>;
 }

@@ -362,6 +362,16 @@ SCHEMA14_UNIT_DEFAULTS = {
     'spell_slots_9': 0, 'spell_slots_9_max': 0,
 }
 
+# Schema 15: magic-item ItemStack instance custody, identification, attunement, charges & date found.
+SCHEMA15_ITEM_STACK_DEFAULTS = {
+    'instance_id': None,
+    'identified': True,
+    'attuned': False,
+    'charges': None,
+    'acquired_round': 0,
+    'acquired_seq': 0,
+}
+
 
 class Unit(FastCopyModel):
     # Keep untouched legacy saves byte-compatible with their complete Unit shape.
@@ -1523,21 +1533,23 @@ class ItemStack(BaseModel):
     # Non-magical workmanship property (BM12 Dax quality: +1 to weapon attack
     # rolls or tool checks with that copy). Copies of different quality never merge.
     quality: Literal["dax"] | None = None
-    # Magic item charges (Wand of Magic Missiles, SRD 5.2 p. 248). Omitted when
-    # None so non-wand Schema-13 snapshots stay byte-identical while older builds
-    # fail closed when opening a save containing a wand stack.
-    charges: Annotated[int, Field(strict=True, ge=0, le=7)] | None = Field(
-        default=None,
-        exclude_if=lambda value: value is None,
-    )
+    # Schema 15: magic-item instance custody, identification, attunement, charges & date found.
+    instance_id: str | None = None
+    identified: bool = True
+    attuned: bool = False
+    charges: int | None = None
+    acquired_round: int = 0
+    acquired_seq: int = 0
 
     @model_validator(mode="after")
     def _validate_charges(self) -> "ItemStack":
         if self.id == "wand_magic_missiles":
             if self.charges is None:
                 raise ValueError("wand_magic_missiles_requires_charges")
-        elif self.charges is not None:
-            raise ValueError("charges_only_supported_for_wand_magic_missiles")
+            if self.charges < 0 or self.charges > 7:
+                raise ValueError("wand_magic_missiles_charges_out_of_range")
+        elif self.charges is not None and self.charges < 0:
+            raise ValueError("item_charges_must_be_non_negative")
         return self
 
 

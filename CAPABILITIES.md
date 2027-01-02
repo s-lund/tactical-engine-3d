@@ -64,6 +64,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `blink` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `blink_steps` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `blur` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `boots_of_speed_click` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `breath_weapon` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `brutal_strike` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `burning_hands` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -77,7 +78,9 @@ implemented character features separately; runtime resource/target restrictions 
 | `chill_touch` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `chromatic_orb` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `circle_of_death` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `circlet_scorching_ray` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `clairvoyance` | disabled | Cast outside combat (10-minute casting time). |
+| `cloak_invisibility_activate` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `cloudkill` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `clouds_jaunt` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `color_spray` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -86,7 +89,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `command_undead` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `command_unseen_servant` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `commune` | disabled | Commune requires a 1-minute (or 11-minute Ritual) casting time during exploration. |
-| `commune_with_nature` | disabled | Casting Time is 1 minute or Ritual — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105). |
+| `commune_with_nature` | disabled | Casting Time is 1 minute or Ritual — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105). |
 | `comprehend_languages` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `compulsion` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `compulsion_direct` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -103,7 +106,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `conjure_woodland_beings_disengage` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `contact_other_plane` | disabled | Cast outside combat (1-minute or Ritual casting time; Contact Patron auto-succeeds). |
 | `contagion` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
-| `contingency` | disabled | Contingency has a 10-minute casting time and cannot be cast during combat (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105). |
+| `contingency` | disabled | Contingency has a 10-minute casting time and cannot be cast during combat (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105). |
 | `continual_flame` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `control_water` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `control_water_escape` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -112,7 +115,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `counterspell` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `create_food_and_water` | disabled | Cast outside combat to conjure 45 lb of food and 30 gallons of water. |
 | `create_or_destroy_water` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
-| `create_undead` | disabled | Casting Time is 1 minute (nighttime only) — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105). |
+| `create_undead` | disabled | Casting Time is 1 minute (nighttime only) — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105). |
 | `create_undead_command` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `creation` | disabled | 1-minute casting time — cast outside combat during exploration. |
 | `cunning_action` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -161,12 +164,14 @@ implemented character features separately; runtime resource/target restrictions 
 | `dragon_wings` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dragons_breath` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dream` | disabled | Dream requires a 1-minute casting time during exploration. |
+| `drink_antitoxin` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `druidcraft` | presentation-only | Sound/visual feedback only; spends its configured action. |
 | `earthquake` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `earthquake_escape` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `eat_goodberry` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `eldritch_blast` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `elementalism` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `elixir_of_health` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `end_dragon_wings` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `end_etherealness` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `end_gaseous_form` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -219,6 +224,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `flame_blade` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `flame_blade_attack` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `flame_strike` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `flame_tongue_toggle` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `flaming_sphere` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `flesh_to_stone` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `floating_disk` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -240,7 +246,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `font_create_slot_4` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `font_create_slot_5` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `font_of_inspiration` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
-| `forbiddance` | disabled | Casting Time is 10 minutes or Ritual — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105). |
+| `forbiddance` | disabled | Casting Time is 10 minutes or Ritual — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105). |
 | `forcecage` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `foresight` | disabled | Foresight requires a 1-minute casting time outside combat. |
 | `free_restraint` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -268,16 +274,20 @@ implemented character features separately; runtime resource/target restrictions 
 | `guidance` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `guiding_bolt` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `gust_of_wind` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
-| `hallow` | disabled | Hallow requires a 24-hour casting time during exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf p. 105). |
-| `hallucinatory_terrain` | disabled | Casting Time is 10 minutes — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105). |
+| `hallow` | disabled | Hallow requires a 24-hour casting time during exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf p. 105). |
+| `hallucinatory_terrain` | disabled | Casting Time is 10 minutes — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105). |
 | `hallucinatory_terrain_study` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `harm` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `haste` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `hat_disguise_self` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `heal` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `healing_word` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `heat_metal` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `heat_metal_burn` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `hellish_rebuke` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `helm_comprehend_languages` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `helm_detect_thoughts` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `helm_suggestion` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `heroes_feast` | disabled | Heroes' Feast requires a 10-minute casting time and 1 hour to dine during exploration. |
 | `heroism` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `hex` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -305,6 +315,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `irresistible_dance` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `irresistible_dance_collect` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `jack_of_all_trades` | passive/context | Bard skill-check passive is implemented; no combat activation. |
+| `javelin_of_lightning_bolt` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `jump` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `jump_leap` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `knock` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -386,6 +397,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `pass_without_trace` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `passwall` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `patient_defense` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `pearl_of_power_recover` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `phantasmal_force` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `phantasmal_killer` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `phantom_steed` | disabled | Cast outside combat (1-minute or Ritual casting time). |
@@ -395,7 +407,25 @@ implemented character features separately; runtime resource/target restrictions 
 | `plant_growth` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `poison_spray` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `polymorph` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_greater_healing` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `potion_healing` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_fire_giant_strength` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_flying` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_frost_giant_strength` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_heroism` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_hill_giant_strength` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_invisibility` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_invulnerability` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_resistance_acid` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_resistance_cold` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_resistance_fire` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_resistance_lightning` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_resistance_poison` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_speed` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_vitality` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_of_water_breathing` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_superior_healing` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `potion_supreme_healing` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `power_word_heal` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `power_word_kill` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `power_word_stun` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -432,12 +462,13 @@ implemented character features separately; runtime resource/target restrictions 
 | `retrieve_weapon` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `reverse_gravity` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `revivify` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `rod_resurrection_heal` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `rope_trick` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `sacred_flame` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `sanctuary` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `scholar` | passive/context | Wizard advancement expertise choice is implemented; no combat activation. |
 | `scorching_ray` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
-| `scrying` | disabled | Casting Time is 10 minutes — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105). |
+| `scrying` | disabled | Casting Time is 10 minutes — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105). |
 | `searing_smite` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `second_wind` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `secret_chest` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -470,6 +501,12 @@ implemented character features separately; runtime resource/target restrictions 
 | `spirit_guardians` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `spiritual_weapon` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `stabilize` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `staff_healing_cure` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `staff_healing_mass` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `staff_healing_restoration` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `staff_power_cone_of_cold` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `staff_power_fireball` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `staff_power_magic_missile` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `stand` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `starry_wisp` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `steady_aim` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -494,8 +531,9 @@ implemented character features separately; runtime resource/target restrictions 
 | `telekinesis_exert` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `telepathic_bond` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `telepathic_bond_signal` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
-| `teleportation_circle` | disabled | Teleportation Circle has a 1-minute casting time and cannot be cast during combat (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105). |
+| `teleportation_circle` | disabled | Teleportation Circle has a 1-minute casting time and cannot be cast during combat (Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105). |
 | `thaumaturgy` | presentation-only | Sound/visual feedback only; spends its configured action. |
+| `throw_holy_water` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `thunderwave` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `time_stop` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `tiny_hut` | disabled | Cast outside combat (1-minute or Ritual casting time). |
@@ -525,9 +563,12 @@ implemented character features separately; runtime resource/target restrictions 
 | `wall_of_ice` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wall_of_stone` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wall_of_thorns` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `wand_fireballs` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `wand_lightning_bolts` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wand_magic_missiles` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wand_magic_missiles_2` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wand_magic_missiles_3` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `wand_web` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `warding_bond` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `water_breathing` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `water_walk` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -544,6 +585,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `wind_walk_height` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wind_walk_revert` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wind_wall` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `winged_boots_fly` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wish` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `word_of_recall` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `zone_of_truth` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -617,11 +659,11 @@ implemented character features separately; runtime resource/target restrictions 
 
 Detailed slice limits and acceptance work remain in [PLAN.md](PLAN.md).
 
-This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
 
-A local copy of that document is `rules/SRD_CC_v5.2.pdf`.
+A local copy of that document is `rules/SRD_CC_v5.2.1.pdf`.
 
-This engine adapts SRD 5.2 rules for a grid-based isometric tactical battle module (REST backend, isometric visualizer, 8-direction billboard facing, and playback timing). Those presentation and software pieces are original. Mechanical resolution is intended to follow SRD 5.2; remaining Battle-Brothers-lite stand-ins are listed in `PLAN.md` and must be replaced, not treated as house rules by default.
+This engine adapts SRD 5.2.1 rules for a grid-based isometric tactical battle module (REST backend, isometric visualizer, 8-direction billboard facing, and playback timing). Those presentation and software pieces are original. Mechanical resolution is intended to follow SRD 5.2.1; remaining Battle-Brothers-lite stand-ins are listed in `PLAN.md` and must be replaced, not treated as house rules by default.
 
 Do not add any other attribution to Wizards of the Coast LLC or its parent or affiliates. This project may be described as “compatible with fifth edition” or “5E compatible.” It is not an official Wizards product. CC-BY-4.0 does not license trademarks; do not use Dungeons & Dragons, D&D, or Wizards logos or trade dress.
 

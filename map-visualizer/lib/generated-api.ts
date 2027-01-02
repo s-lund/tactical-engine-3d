@@ -283,6 +283,13 @@ export interface AttackableUnit {
   unit_id: string;
 }
 
+export interface Attune {
+  hero: string;
+  instance_id?: string | null;
+  item: string;
+  type: "attune" | "unattune";
+}
+
 export interface BackgroundAsi {
   mode?: "plus1_all" | "plus2_plus1";
   plus1?: "charisma" | "constitution" | "dexterity" | "intelligence" | "strength" | "wisdom" | null;
@@ -302,6 +309,29 @@ export interface BackgroundCatalog {
   skills: string[];
   tool: string;
   tool_name: string;
+}
+
+export interface Barter {
+  buy?: BarterBuyLine[];
+  buyer_hero: string;
+  sell?: BarterSellLine[];
+  shop: string;
+  type: "barter";
+}
+
+export interface BarterBuyLine {
+  from_buyback?: boolean;
+  instance_id?: string | null;
+  offer: string;
+  qty?: number;
+}
+
+export interface BarterSellLine {
+  hero: string;
+  instance_id?: string | null;
+  item: string;
+  qty?: number;
+  quality?: "dax" | null;
 }
 
 export interface BordersActionRequest {
@@ -384,6 +414,7 @@ export interface CampaignSummary {
 
 export interface CampaignView {
   advancement: LevelUpView[];
+  available_merchants?: MerchantChoice[];
   caches: Cache[];
   can_recover: boolean;
   combat: GameState | null;
@@ -392,6 +423,7 @@ export interface CampaignView {
   id: string;
   keepsakes?: KeepsakeView[];
   maps: MapView[];
+  merchant?: ShopView | null;
   notice?: string | null;
   object_round?: PendingObjectRoundView | null;
   party: PartyHero[];
@@ -422,11 +454,40 @@ export interface CancelMoveAction {
 }
 
 export interface Carried {
+  acquired_round?: number;
+  acquired_seq?: number;
+  attune_reason?: string | null;
+  attuned?: boolean;
+  attunement_eligible?: boolean;
+  attunement_reason?: string | null;
+  base_gp?: number;
+  can_attune?: boolean;
+  can_use?: boolean;
+  category?: string;
   charges?: number | null;
+  consumable?: boolean;
+  description?: string;
+  equipped?: boolean;
+  equipped_in?: string[];
+  icon_key?: string;
+  icon_url?: string | null;
   id: string;
+  identified?: boolean;
+  instance_id?: string | null;
+  magic?: boolean;
+  max_charges?: number | null;
+  mesh_ref?: Record<string, unknown>;
+  model_status?: string;
   name: string;
   qty: number;
   quality?: string | null;
+  rarity?: string;
+  requires_attunement?: boolean;
+  sell_gp?: number | null;
+  shader_fx?: Record<string, unknown>;
+  slot?: string | null;
+  stats_lines?: string[];
+  usable_in_explore?: boolean;
   weight: number;
 }
 
@@ -911,12 +972,16 @@ export interface Equip {
 }
 
 export interface Equipment {
+  attuned_count?: number;
+  can_identify_spell?: boolean;
   can_manage: boolean;
   can_switch: boolean;
   capacity: number;
   carried: Carried[];
   equipped: EquippedGear;
+  equipped_visual?: Record<string, unknown>;
   id: string;
+  max_attunement_slots?: number;
   name: string;
   options: Record<string, campaign_api_models__Choice[]>;
   switch_note?: string;
@@ -1176,7 +1241,7 @@ export interface HandoverWandView {
 }
 
 export interface Heal {
-  ability: "cure_wounds" | "healing_word" | "potion_healing";
+  ability: "cure_wounds" | "healing_word" | "potion_greater_healing" | "potion_healing" | "potion_superior_healing" | "potion_supreme_healing";
   hero: string;
   slot_level?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | null;
   target: string;
@@ -1214,6 +1279,15 @@ export interface HitDie {
   type: "hit_die";
 }
 
+export interface IdentifyItem {
+  hero: string;
+  instance_id?: string | null;
+  item: string;
+  method?: "short_rest" | "spell";
+  owner_hero: string;
+  type: "identify_item";
+}
+
 export interface ImpactSpec {
   asset?: string;
   origin: Vec2;
@@ -1248,7 +1322,7 @@ export interface InitiativeOrderAction {
 }
 
 export interface IntentRequest {
-  intent: Arcane | Buy | Check | CollectCache | CollectContainer | Concede | Equip | Execute | Heal | HitDie | LeaveSource | Level | Light | ObjectRoundBegin | ObjectRoundContinue | ObjectRoundFinish | QuietCastBegin | QuietCastCancel | QuietCastContinue | QuietCastFinish | QuietMoveBegin | QuietMoveContinue | ReadDocument | RegionalArcIntent | Rest | RevivalIntent | Salvage | Sell | Simple | SorcerousRestoration | Spells | StudyDocument | Switch | Talk | TempleSupply | Transfer | TransferSource | Travel | UtilitySpell;
+  intent: Arcane | Attune | Barter | Buy | Check | CollectCache | CollectContainer | Concede | Equip | Execute | Heal | HitDie | IdentifyItem | LeaveSource | Level | Light | ObjectRoundBegin | ObjectRoundContinue | ObjectRoundFinish | QuietCastBegin | QuietCastCancel | QuietCastContinue | QuietCastFinish | QuietMoveBegin | QuietMoveContinue | ReadDocument | RegionalArcIntent | Rest | RevivalIntent | Salvage | Sell | Simple | SorcerousRestoration | Spells | StudyDocument | Switch | Talk | TempleSupply | Transfer | TransferSource | Travel | UseItem | UtilitySpell;
   revision: number;
 }
 
@@ -1260,8 +1334,13 @@ export interface InventoryItemView {
 }
 
 export interface ItemStack {
+  acquired_round?: number;
+  acquired_seq?: number;
+  attuned?: boolean;
   charges?: number | null;
   id: string;
+  identified?: boolean;
+  instance_id?: string | null;
   name: string;
   qty?: number;
   quality?: "dax" | null;
@@ -1420,6 +1499,13 @@ export interface MeasuredEffectPoint {
   height_feet: number;
   x: number;
   y: number;
+}
+
+export interface MerchantChoice {
+  id: string;
+  name: string;
+  portrait?: string;
+  subtitle?: string;
 }
 
 export interface MoveAction {
@@ -2130,7 +2216,7 @@ export interface Service {
   enabled?: boolean;
   icon?: string | null;
   id: string;
-  intent: Arcane | Buy | Check | CollectCache | CollectContainer | Concede | Equip | Execute | Heal | HitDie | LeaveSource | Level | Light | ObjectRoundBegin | ObjectRoundContinue | ObjectRoundFinish | QuietCastBegin | QuietCastCancel | QuietCastContinue | QuietCastFinish | QuietMoveBegin | QuietMoveContinue | ReadDocument | RegionalArcIntent | Rest | RevivalIntent | Salvage | Sell | Simple | SorcerousRestoration | Spells | StudyDocument | Switch | Talk | TempleSupply | Transfer | TransferSource | Travel | UtilitySpell;
+  intent: Arcane | Attune | Barter | Buy | Check | CollectCache | CollectContainer | Concede | Equip | Execute | Heal | HitDie | IdentifyItem | LeaveSource | Level | Light | ObjectRoundBegin | ObjectRoundContinue | ObjectRoundFinish | QuietCastBegin | QuietCastCancel | QuietCastContinue | QuietCastFinish | QuietMoveBegin | QuietMoveContinue | ReadDocument | RegionalArcIntent | Rest | RevivalIntent | Salvage | Sell | Simple | SorcerousRestoration | Spells | StudyDocument | Switch | Talk | TempleSupply | Transfer | TransferSource | Travel | UseItem | UtilitySpell;
   label: string;
   reason?: string | null;
 }
@@ -2144,27 +2230,79 @@ export interface SettleMoveAction {
 }
 
 export interface ShopOffer {
+  attunement_note?: string | null;
+  category?: string;
+  charges?: number | null;
+  description?: string;
+  from_buyback?: boolean;
+  icon_key?: string;
+  icon_url?: string | null;
   id: string;
+  identified?: boolean;
+  instance_id?: string | null;
   item: string;
+  locked_reason?: string | null;
+  max_charges?: number | null;
+  max_stock?: number | null;
+  mesh_ref?: Record<string, unknown>;
+  model_status?: string;
   name: string;
   price_gp: number;
   qty: number;
   quality?: string | null;
+  rarity?: string;
+  requires_attunement?: boolean;
+  shader_fx?: Record<string, unknown>;
+  slot?: string | null;
+  stats_lines?: string[];
+  stock?: number | null;
+  weight_lb?: number;
 }
 
 export interface ShopSale {
+  acquired_round?: number;
+  acquired_seq?: number;
+  attuned?: boolean;
   available: number;
+  category?: string;
+  charges?: number | null;
+  description?: string;
   hero: string;
+  icon_key?: string;
+  icon_url?: string | null;
+  identified?: boolean;
+  instance_id?: string | null;
   item: string;
+  max_charges?: number | null;
+  mesh_ref?: Record<string, unknown>;
+  model_status?: string;
   name: string;
   price_gp: number;
   quality?: string | null;
+  rarity?: string;
+  requires_attunement?: boolean;
+  shader_fx?: Record<string, unknown>;
+  slot?: string | null;
+  stats_lines?: string[];
+  weight_lb?: number;
 }
 
 export interface ShopView {
+  buyback?: ShopOffer[];
+  days_until_refresh?: number | null;
+  faction_id?: string | null;
+  gold_gp?: number | null;
   id: string;
+  max_gold_gp?: number | null;
+  merchant_name?: string;
+  merchant_title?: string;
   offers: ShopOffer[];
+  party_tier?: number;
+  portrait_url?: string | null;
+  price_multiplier?: number;
   sales: ShopSale[];
+  supports_barter?: boolean;
+  tier_label?: string;
 }
 
 export interface Simple {
@@ -2638,6 +2776,14 @@ export interface UnitEffectView {
   remaining_rounds?: number | null;
 }
 
+export interface UseItem {
+  hero: string;
+  instance_id?: string | null;
+  item: string;
+  target?: string | null;
+  type: "use_item";
+}
+
 export interface UtilitySpell {
   confirmed?: boolean;
   hero: string;
@@ -2935,7 +3081,7 @@ export interface models__QuestView {
 
 // --- Discriminated Wire Unions ---
 /** Discriminated union on `type`. */
-export type CampaignIntent = Arcane | Buy | Check | CollectCache | CollectContainer | Concede | Equip | Execute | Heal | HitDie | LeaveSource | Level | Light | ObjectRoundBegin | ObjectRoundContinue | ObjectRoundFinish | QuietCastBegin | QuietCastCancel | QuietCastContinue | QuietCastFinish | QuietMoveBegin | QuietMoveContinue | ReadDocument | RegionalArcIntent | Rest | RevivalIntent | Salvage | Sell | Simple | SorcerousRestoration | Spells | StudyDocument | Switch | Talk | TempleSupply | Transfer | TransferSource | Travel | UtilitySpell;
+export type CampaignIntent = Arcane | Attune | Barter | Buy | Check | CollectCache | CollectContainer | Concede | Equip | Execute | Heal | HitDie | IdentifyItem | LeaveSource | Level | Light | ObjectRoundBegin | ObjectRoundContinue | ObjectRoundFinish | QuietCastBegin | QuietCastCancel | QuietCastContinue | QuietCastFinish | QuietMoveBegin | QuietMoveContinue | ReadDocument | RegionalArcIntent | Rest | RevivalIntent | Salvage | Sell | Simple | SorcerousRestoration | Spells | StudyDocument | Switch | Talk | TempleSupply | Transfer | TransferSource | Travel | UseItem | UtilitySpell;
 /** Discriminated union on `type`. */
 export type GameAction = AcceptDefeatAction | ArmAction | AttackAction | CancelMoveAction | CastAction | ConfirmDeploymentAction | CunningHideAction | DashAction | DecideAction | DeployAction | DeselectAction | DisengageAction | DodgeAction | EndTurnAction | EscapeAction | FlightCancelAction | FlightMoveAction | HideAction | InitiativeOrderAction | LevelUpAction | MoveAction | SearchAction | SelectAction | SettleCombatAction | SettleMoveAction | SpellChoicesAction | WorldDoAction;
 /** Discriminated union on `kind`. */
@@ -3099,6 +3245,20 @@ export interface ApiRoutes {
       request: LiveCombatAutosaveRequest;
       responses: {
         200: CampaignSummary;
+        422: HTTPValidationError;
+      };
+    };
+  };
+  "/campaigns/{instance_id}/merchant": {
+    GET: {
+      pathParams: {
+        instance_id: string;
+      };
+      queryParams: {
+        shop_id?: string | null;
+      };
+      responses: {
+        200: ShopView | null;
         422: HTTPValidationError;
       };
     };

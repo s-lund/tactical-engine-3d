@@ -44,8 +44,13 @@ static func _outfit(id: String) -> String:
 	var body := str(h.look.get("body", "male"))
 	return HeroGear.outfit(eq.armor, h.class_id, body)
 
+static func _slots(id: String) -> Dictionary:
+	var h: Dictionary = _known[id]
+	var eq: Dictionary = _equip.get(id, HeroGear.normalize(h.get("equipped", {}) if h.get("equipped") is Dictionary else {}))
+	return HeroGear.slots_of(eq)
+
 ## Syncs live equipment from campaign/story explore or combat state.
-## Armor changes in explore start rebuilding immediately in a background thread.
+## Armor, head, or cloak changes in explore start rebuilding immediately in a background thread.
 static func sync(state: Dictionary) -> void:
 	if state.is_empty(): return
 	if state.has("campaign") and state.campaign is Dictionary:
@@ -61,21 +66,27 @@ static func sync(state: Dictionary) -> void:
 		var id := str(row.get("id", ""))
 		if not _known.has(id): continue
 		var eq := HeroGear.normalize(row.equipped)
-		var was_armor := str(_equip.get(id, {}).get("armor", ""))
+		var prev: Dictionary = _equip.get(id, {})
+		var body_changed := (
+			str(eq.get("armor", "")) != str(prev.get("armor", ""))
+			or str(eq.get("head", "")) != str(prev.get("head", ""))
+			or str(eq.get("cloak", "")) != str(prev.get("cloak", ""))
+		)
 		_equip[id] = eq
-		if eq.armor != was_armor:
+		if body_changed:
 			_drop_rigs(id)
 			prepare(id)
 
-## Begins to work out the body + armor/class clothes in a thread, if that is not done already.
+## Begins to work out the body + armor/head/cloak clothes in a thread, if that is not done already.
 static func prepare(id: String) -> void:
 	if not _known.has(id): return
 	var h: Dictionary = _known[id]
 	var l := HeroLook.clean(h.look)
 	var outfit := _outfit(id)
+	var slots := _slots(id)
 	var sp := str(h.get("species_id", "human"))
 	var sz := str(h.get("size", "medium"))
-	var want := HeroShape.form(l, outfit, sp, sz)
+	var want := HeroShape.form(l, outfit, sp, sz, slots)
 	if _threads.has(id):
 		if _threads[id][0] == want: return
 		var stale: Array = HeroShape.wait_for(_threads[id][1])
@@ -84,9 +95,9 @@ static func prepare(id: String) -> void:
 	if _made.has(id) and _made[id][0] == want: return
 	var t := Thread.new()
 	_threads[id] = [want, t]
-	t.start(_work.bind(l, outfit, sp, sz), Thread.PRIORITY_LOW)
+	t.start(_work.bind(l, outfit, sp, sz, slots), Thread.PRIORITY_LOW)
 
-static func _work(l: Dictionary, outfit: String, sp: String, sz: String) -> Array: return [HeroShape.form(l, outfit, sp, sz), HeroShape.finished(l, outfit, clampi(OS.get_processor_count() / 4, 1, 4), sp, sz)]
+static func _work(l: Dictionary, outfit: String, sp: String, sz: String, slots: Dictionary = {}) -> Array: return [HeroShape.form(l, outfit, sp, sz, slots), HeroShape.finished(l, outfit, clampi(OS.get_processor_count() / 4, 1, 4), sp, sz, slots)]
 
 static func busy() -> bool: return _threads.values().any(func(e: Array) -> bool: return (e[1] as Thread).is_alive())
 

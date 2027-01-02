@@ -116,7 +116,8 @@ RECORD_V10_TO_V11 = 'record-v10-to-v11'
 RECORD_V11_TO_V12 = 'record-v11-to-v12'
 RECORD_V12_TO_V13 = 'record-v12-to-v13'
 RECORD_V13_TO_V14 = 'record-v13-to-v14'
-CURRENT_SCHEMA = 14
+RECORD_V14_TO_V15 = 'record-v14-to-v15'
+CURRENT_SCHEMA = 15
 SCHEMA6_STATE_DEFAULTS = {
     'authored_spans': {}, 'authored_objects': {},
     'monster_webs': {}, 'web_aftermath_positions': {},
@@ -294,6 +295,8 @@ def migrate_record_payload(value):
         value = _v12_to_v13(value)
     if value['schema_version'] == 13:
         value = _v13_to_v14(value)
+    if value['schema_version'] == 14:
+        value = _v14_to_v15(value)
     return value
 
 
@@ -446,6 +449,40 @@ def _v13_to_v14(value):
     return {**data, 'schema_version': 14, 'migrations': [*migrations, RECORD_V13_TO_V14]}
 
 
+def _v14_to_v15(value):
+    """Schema 15 adds merchant purses/buyback/stock, monotonic acquired_seq, and magic-item ItemStack fields.
+
+    Both current and precombat snapshots migrate atomically. Any Schema-14 save
+    already holding `merchants`, `next_acquired_seq`, or new Schema-15 ItemStack keys
+    is rejected as damaged. Existing Schema-14 wand `charges` values are preserved.
+    """
+    from models import SCHEMA15_ITEM_STACK_DEFAULTS
+
+    state_keys = {'merchants', 'next_acquired_seq'}
+    new_stack_keys = set(SCHEMA15_ITEM_STACK_DEFAULTS) - {'charges'}
+    data = deepcopy(value)
+    for _, snapshot in _states(data):
+        state = snapshot['state']
+        if state_keys & state.keys():
+            raise ValueError('invalid_v14_campaign_state')
+        state['merchants'] = {}
+        state['next_acquired_seq'] = 1
+        party = state.get('party')
+        if isinstance(party, dict) and isinstance(party.get('records'), dict):
+            for record in party['records'].values():
+                if isinstance(record, dict) and isinstance(record.get('carried'), list):
+                    for stack in record['carried']:
+                        if isinstance(stack, dict):
+                            if new_stack_keys & stack.keys():
+                                raise ValueError('invalid_v14_campaign_state')
+                            for key, default_val in SCHEMA15_ITEM_STACK_DEFAULTS.items():
+                                stack.setdefault(key, deepcopy(default_val))
+    migrations = data.get('migrations')
+    if type(migrations) is not list:
+        raise ValueError('invalid_v14_campaign_record')
+    return {**data, 'schema_version': 15, 'migrations': [*migrations, RECORD_V14_TO_V15]}
+
+
 def _v7_to_v8(value):
     """Two explicit empty scene tables; no visited authority is reconstructed.
 
@@ -515,8 +552,9 @@ class CampaignRecord(d.Model):
     Schema 12 adds L6–L12 spell slots (4–6), multi-level feats, durable choices, and Wild Shape forms.
     Schema 13 adds K1 faction/knowledge/witness ledger and K3 regional travel/clock/signal/camp ledger.
     Schema 14 adds L13–L20 spell slots (ranks 7–9).
+    Schema 15 adds merchant purses/buyback/stock and magic-item ItemStack fields (instance_id, identified, attuned, charges, acquired_round, acquired_seq).
     """
-    schema_version: Literal[14] = 14
+    schema_version: Literal[15] = 15
     format: Literal['district-campaign'] = 'district-campaign'
     id: str
     party_id: str

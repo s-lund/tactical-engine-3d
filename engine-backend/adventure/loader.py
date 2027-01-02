@@ -18,7 +18,7 @@ HOLLOWBECK_PATH = FIXTURES_DIR / "hollowbeck.yaml"
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PINNED_RULESET = "srd_5_2"
-PINNED_RULES_PDF = "rules/SRD_CC_v5.2.pdf"
+PINNED_RULES_PDF = "rules/SRD_CC_v5.2.1.pdf"
 SUPPORTED_IR_VERSIONS: frozenset[int] = frozenset({1})
 
 
@@ -95,7 +95,7 @@ def verify_pinned_rules(ir: AdventureIR) -> None:
     readme = REPO_ROOT / "rules" / "README.md"
     if readme.is_file():
         text = readme.read_text(encoding="utf-8")
-        if "SRD_CC_v5.2.pdf" not in text:
+        if "SRD_CC_v5.2.1.pdf" not in text:
             raise AdventureLoadError(
                 f"Canonical rules pin mismatch in rules/README.md (expected {PINNED_RULES_PDF})"
             )

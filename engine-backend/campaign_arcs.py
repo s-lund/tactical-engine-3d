@@ -1708,6 +1708,32 @@ def _apply_resource_delta(
         st.k1_factions = delta.k1_factions.model_copy(deep=True)
     if delta.k3_travel is not None:
         st.k3_travel = delta.k3_travel.model_copy(deep=True)
+    if getattr(delta, "awarded_items", None):
+        import gear
+        from models import ItemStack
+        from srd.gear_pool import item_name as pool_item_name
+
+        records = list(st.party.records.values())
+        for item_id in delta.awarded_items:
+            if not records:
+                break
+            living = [
+                r
+                for r in records
+                if (u := st.party.units.get(r.id)) is not None and not u.dead and u.hp > 0
+            ]
+            pool = living or records
+            recipient = max(pool, key=lambda r: gear.capacity(r) - gear.weight(r))
+            display = pool_item_name(item_id)
+            existing = next(
+                (stack for stack in recipient.carried if stack.id == item_id and stack.quality is None),
+                None,
+            )
+            if existing is not None:
+                existing.qty += 1
+            else:
+                recipient.carried.append(ItemStack(id=item_id, name=display))
+            work.notes.append(f"Received {display} ({recipient.name}).")
     if delta.work_notes:
         work.notes.extend(delta.work_notes)
     if rng_state is not None:
@@ -2540,6 +2566,11 @@ def _apply_combat_settlement_via_adapter(
     outcome = invoke(adapter, snap, resources, result_input)
     if won and not outcome.resource_delta.recover_all_downed_to_1hp:
         _stabilize_downed_party_on_victory(st, work.rng)
+    if won:
+        from adventure.merchants import grant_encounter_magic_loot
+        magic_notes = grant_encounter_magic_loot(st, ctx.encounter_id)
+        if magic_notes:
+            work.notes.extend(magic_notes)
     _apply_resource_delta(
         session,
         work,
@@ -2897,6 +2928,20 @@ def execute_regional_arc_intent(
         origin_holder[1] = None
         with _capture_identities() as generated:
             _apply_intent(work, stored, dict(raw_params))
+        # Promote Blackmarsh region-flag relics into real equippable ItemStack entries (idempotent).
+        from adventure.merchants import promote_relic_to_carried
+        if stored.smoking_bay_json:
+            import json as _json_relic
+            sb_raw = _json_relic.loads(stored.smoking_bay_json)
+            for relic_id in (sb_raw.get("viz", {}).get("permanent_items") or ()):
+                if relic_id in {"trident_of_the_reef_plus1", "cloak_of_the_tides", "pearl_of_viz_power"}:
+                    promote_relic_to_carried(work.state, relic_id)
+        if stored.western_wilds_json:
+            import json as _json_relic
+            ww_raw = _json_relic.loads(stored.western_wilds_json)
+            for relic_id in (ww_raw.get("bolzak_commissions_owned") or ()):
+                if relic_id == "bolzak_acid_mantle":
+                    promote_relic_to_carried(work.state, relic_id)
         launch_identities.extend(generated)
         if new_combat:
             origin_record = session.saved_record()

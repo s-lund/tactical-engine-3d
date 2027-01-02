@@ -2425,6 +2425,101 @@ class DemoSetupMixin(VisualFixturesMixin):
             footprint=2,
         )
 
+    def place_shop_magic_demo(self) -> None:
+        """SRD 5.2.1 Magic-Item Combat Showcase (`?check=shop_magic`): Flame Tongue, Frost Brand, Wand of Fireballs, Staff of Healing & all 4 Healing Potion tiers."""
+        from models import CharacterDraft, WeaponSet
+        from srd.character import finalize_character, unit_from_character
+        from srd.magic_items import attune_item, new_item_stack
+
+        self.show_deployment_zone = False
+        for uid in list(self.units.keys()):
+            if self.units[uid].controller != "scenery":
+                self.units.pop(uid, None)
+
+        # Hero 1: Fighter with Flame Tongue Longsword, +2 Plate, +1 Shield, Cloak of Protection, all 4 healing potions
+        f_rec = finalize_character(CharacterDraft(name="Alden", species_id="human", background_id="soldier", class_id="fighter", score_method="class_array"))
+        f_rec.class_level = 9
+        f_rec.subclass = "champion"
+        f_rec.hp_max = 84
+        f_rec.hp = 68
+        f_items = [
+            new_item_stack("flame_tongue_longsword", identified=True),
+            new_item_stack("plate_plus2", identified=True),
+            new_item_stack("shield_plus1", identified=True),
+            new_item_stack("cloak_of_protection", identified=True),
+            new_item_stack("gauntlets_of_ogre_power", identified=True),
+            new_item_stack("item.potion_healing", qty=2, identified=True),
+            new_item_stack("potion_greater_healing", qty=2, identified=True),
+            new_item_stack("potion_superior_healing", qty=1, identified=True),
+            new_item_stack("potion_supreme_healing", qty=1, identified=True),
+            new_item_stack("potion_of_speed", qty=1, identified=True),
+        ]
+        f_rec.carried.extend(f_items)
+        attune_item(f_rec, "flame_tongue_longsword", instance_id=f_items[0].instance_id)
+        attune_item(f_rec, "cloak_of_protection", instance_id=f_items[3].instance_id)
+        attune_item(f_rec, "gauntlets_of_ogre_power", instance_id=f_items[4].instance_id)
+        f_rec.equipped.armor = "plate_plus2"
+        f_rec.equipped.cloak = "cloak_of_protection"
+        f_rec.equipped.hands = "gauntlets_of_ogre_power"
+        f_rec.equipped.weapon = "flame_tongue_longsword"
+        f_rec.equipped.shield = True
+        f_rec.equipped.weapon_sets = [WeaponSet(main_hand="flame_tongue_longsword", off_hand="shield_plus1"), WeaponSet()]
+        f_unit = unit_from_character(f_rec, (5, 7), "E", unit_id="hero-fighter")
+        f_unit.feature_uses["flame_tongue_lit"] = 1
+
+        # Hero 2: Wizard with Wand of Fireballs, Staff of Power, Cloak of Displacement, Pearl of Power
+        w_rec = finalize_character(CharacterDraft(name="Elara", species_id="elf", lineage="high_elf", background_id="sage", class_id="wizard", score_method="class_array"))
+        w_rec.class_level = 9
+        w_rec.subclass = "evoker"
+        w_rec.hp_max = 58
+        w_rec.hp = 48
+        w_items = [
+            new_item_stack("staff_of_power", identified=True),
+            new_item_stack("wand_of_fireballs", identified=True),
+            new_item_stack("cloak_of_displacement", identified=True),
+            new_item_stack("potion_of_heroism", qty=1, identified=True),
+            new_item_stack("potion_of_invisibility", qty=1, identified=True),
+        ]
+        w_rec.carried.extend(w_items)
+        attune_item(w_rec, "staff_of_power", instance_id=w_items[0].instance_id)
+        attune_item(w_rec, "wand_of_fireballs", instance_id=w_items[1].instance_id)
+        attune_item(w_rec, "cloak_of_displacement", instance_id=w_items[2].instance_id)
+        w_rec.equipped.cloak = "cloak_of_displacement"
+        w_rec.equipped.weapon = "staff_of_power"
+        w_rec.equipped.weapon_sets = [WeaponSet(main_hand="staff_of_power", off_hand="wand_of_fireballs"), WeaponSet()]
+        w_unit = unit_from_character(w_rec, (4, 9), "E", unit_id="hero-wizard")
+
+        # Hero 3: Cleric with Staff of Healing, Sentinel Shield, Mithral Plate, Elixir of Health
+        c_rec = finalize_character(CharacterDraft(name="Bram", species_id="dwarf", background_id="acolyte", class_id="cleric", score_method="class_array"))
+        c_rec.class_level = 9
+        c_rec.subclass = "life_domain"
+        c_rec.hp_max = 76
+        c_rec.hp = 62
+        c_items = [
+            new_item_stack("staff_of_healing", identified=True),
+            new_item_stack("sentinel_shield", identified=True),
+            new_item_stack("mithral_plate", identified=True),
+            new_item_stack("elixir_of_health", qty=2, identified=True),
+        ]
+        c_rec.carried.extend(c_items)
+        attune_item(c_rec, "staff_of_healing", instance_id=c_items[0].instance_id)
+        c_rec.equipped.armor = "mithral_plate"
+        c_rec.equipped.weapon = "staff_of_healing"
+        c_rec.equipped.shield = True
+        c_rec.equipped.weapon_sets = [WeaponSet(main_hand="staff_of_healing", off_hand="sentinel_shield"), WeaponSet()]
+        c_unit = unit_from_character(c_rec, (4, 5), "E", unit_id="hero-cleric")
+
+        # Enemies: Troll (tests Flame Tongue fire damage + regen block) & Hobgoblin Warlord
+        from models import Unit, Vec3
+        troll = Unit(id="troll-1", name="Marsh Troll", kind="troll", controller="ai", position=Vec3(x=8, y=7, z=0), facing="W", hp=84, hp_max=84, armor_class=15, strength=18, dexterity=13, constitution=20, creature_type="giant", attack_name="Rend", attack_bonus=7, damage_dice=2, damage_die=6, damage_modifier=4, damage_type="slashing")
+        warlord = Unit(id="warlord-1", name="Hobgoblin Warlord", kind="hobgoblin_warlord", controller="ai", position=Vec3(x=10, y=6, z=0), facing="W", hp=97, hp_max=97, armor_class=20, strength=17, dexterity=14, constitution=14, creature_type="humanoid", attack_name="Longsword", attack_bonus=9, damage_dice=1, damage_die=8, damage_modifier=3, damage_type="slashing")
+
+        for u in (f_unit, w_unit, c_unit, troll, warlord):
+            self.units[u.id] = u
+        self.active_side = "player"
+        self.selected_unit_id = f_unit.id
+        self._recompute_reachable(f_unit)
+
     def place_c5_tier4_demo(self) -> None:
         """Level 20 Tier 4 showcase arena (`?check=c5_tier4`) for L13-L20 features, L7-L9 spells, Epic Boons & L7-L9 scrolls.
 

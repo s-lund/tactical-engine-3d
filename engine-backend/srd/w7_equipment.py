@@ -19,7 +19,20 @@ from typing import Any, Literal
 from models import CharacterRecord, Unit, WeaponSet
 from srd.classes import PACKAGES
 from srd.equipment import ARMOR, ITEM_NAMES, WEAPONS
+from srd.gear_pool import (
+    ALL_ARMOR,
+    ALL_SHIELD_IDS,
+    ALL_WEAPONS,
+    armor_stealth_disadv,
+    armor_strength_min,
+    install_runtime_hooks,
+    is_shield,
+    is_unarmored_attire,
+    item_name as pool_item_name,
+)
 from srd.sheets import squares_from_speed
+
+install_runtime_hooks()
 
 UNTRAINED_ARMOR_CAST_REASON = (
     "Cannot cast spells while wearing armor without training."
@@ -93,9 +106,13 @@ def has_shield_training(record: CharacterRecord) -> bool:
 def is_untrained_armor(record: CharacterRecord, armor_id: str | None = None) -> bool:
     """True when the equipped (or candidate) armor lacks matching Armor Training."""
     chosen = record.equipped.armor if armor_id is None else armor_id
-    if not chosen or chosen not in ARMOR:
+    if not chosen or chosen not in ALL_ARMOR or is_unarmored_attire(chosen):
         return False
-    return ARMOR[chosen].category not in armor_training_categories(record)
+    from srd.item_registry import get_item
+    meta = get_item(chosen)
+    if meta and meta.modifiers.get("auto_trained_armor"):
+        return False
+    return ALL_ARMOR[chosen].category not in armor_training_categories(record)
 
 
 def is_untrained_shield(record: CharacterRecord, shield_held: bool | None = None) -> bool:
@@ -109,8 +126,17 @@ def heavy_armor_speed_penalty(record: CharacterRecord, armor_id: str | None = No
     chosen = record.equipped.armor if armor_id is None else armor_id
     if not chosen:
         return 0
-    req = ARMOR_STRENGTH_MIN.get(chosen)
-    if req is not None and record.strength < req:
+    from srd.magic_items import active_magic_stacks, effective_ability_scores
+    from srd.item_registry import get_item
+    meta = get_item(chosen)
+    if meta and meta.modifiers.get("ignore_strength_min"):
+        return 0
+    for _st, m in active_magic_stacks(record):
+        if m.modifiers.get("ignore_heavy_armor_speed_penalty"):
+            return 0
+    req = armor_strength_min(chosen)
+    eff_str = effective_ability_scores(record)["strength"]
+    if req is not None and eff_str < req:
         return 10
     return 0
 
@@ -118,20 +144,30 @@ def heavy_armor_speed_penalty(record: CharacterRecord, armor_id: str | None = No
 def armor_stealth_disadvantage(record: CharacterRecord, armor_id: str | None = None) -> bool:
     """True when wearing armor that imposes Disadvantage on Stealth checks (SRD p92)."""
     chosen = record.equipped.armor if armor_id is None else armor_id
-    return bool(chosen and chosen in ARMOR_STEALTH_DISADVANTAGE)
+    from srd.item_registry import get_item
+    meta = get_item(chosen)
+    if meta and meta.modifiers.get("ignore_stealth_disadvantage"):
+        return False
+    return armor_stealth_disadv(chosen)
 
 
 def armor_don_doff_reason(old_armor: str | None, new_armor: str | None) -> str:
     """Player-facing SRD 5.2 p92 timing explanation for why body armor cannot change in combat."""
     parts: list[str] = []
-    if old_armor and old_armor in ARMOR:
-        cat = ARMOR[old_armor].category
-        _, doff_min = ARMOR_DON_DOFF_MINUTES[cat]
-        parts.append(f"doffing {ARMOR[old_armor].name} takes {doff_min} min")
-    if new_armor and new_armor in ARMOR:
-        cat = ARMOR[new_armor].category
-        don_min, _ = ARMOR_DON_DOFF_MINUTES[cat]
-        parts.append(f"donning {ARMOR[new_armor].name} takes {don_min} min")
+    if old_armor and old_armor in ALL_ARMOR:
+        cat = ALL_ARMOR[old_armor].category
+        if cat == "none":
+            parts.append(f"changing out of {ALL_ARMOR[old_armor].name} is blocked in combat")
+        else:
+            _, doff_min = ARMOR_DON_DOFF_MINUTES[cat]
+            parts.append(f"doffing {ALL_ARMOR[old_armor].name} takes {doff_min} min")
+    if new_armor and new_armor in ALL_ARMOR:
+        cat = ALL_ARMOR[new_armor].category
+        if cat == "none":
+            parts.append(f"changing into {ALL_ARMOR[new_armor].name} is blocked in combat")
+        else:
+            don_min, _ = ARMOR_DON_DOFF_MINUTES[cat]
+            parts.append(f"donning {ALL_ARMOR[new_armor].name} takes {don_min} min")
     if not parts:
         return "Body armor takes 1–10 minutes to don or doff and cannot be changed in combat."
     return "Cannot change armor in combat (" + "; ".join(parts) + ")."
@@ -139,11 +175,13 @@ def armor_don_doff_reason(old_armor: str | None, new_armor: str | None) -> str:
 
 def armor_timing_note(armor_id: str | None) -> str:
     """Concise SRD 5.2 p92 don/doff timing note for the Equipment panel."""
-    if armor_id and armor_id in ARMOR:
-        cat = ARMOR[armor_id].category
-        don_m, doff_m = ARMOR_DON_DOFF_MINUTES[cat]
+    if armor_id and armor_id in ALL_ARMOR:
+        armor = ALL_ARMOR[armor_id]
+        if armor.category == "none":
+            return f"{armor.name} (Unarmored attire): no armor training needed (changing blocked in combat). Shield: Utilize Action."
+        don_m, doff_m = ARMOR_DON_DOFF_MINUTES[armor.category]
         return (
-            f"{ARMOR[armor_id].name} ({cat.title()}): {don_m} min don / {doff_m} min doff "
+            f"{armor.name} ({armor.category.title()}): {don_m} min don / {doff_m} min doff "
             f"(blocked in combat). Shield: Utilize Action."
         )
     return "Armor don/doff: Light 1/1 min · Medium 5/1 min · Heavy 10/5 min (blocked in combat). Shield: Action."
@@ -155,15 +193,15 @@ def armor_warnings(record: CharacterRecord) -> list[str]:
     armor_id = record.equipped.armor
     if is_untrained_armor(record):
         warnings.append(
-            f"Untrained in {ARMOR[armor_id].name}: Disadvantage on STR/DEX D20 Tests; cannot cast spells."
+            f"Untrained in {ALL_ARMOR[armor_id].name}: Disadvantage on STR/DEX D20 Tests; cannot cast spells."
         )
     if is_untrained_shield(record):
         warnings.append("Untrained with Shield: no +2 AC bonus.")
     if heavy_armor_speed_penalty(record):
-        req = ARMOR_STRENGTH_MIN[armor_id]
-        warnings.append(f"{ARMOR[armor_id].name} requires STR {req}: Speed reduced by 10 ft.")
+        req = armor_strength_min(armor_id)
+        warnings.append(f"{ALL_ARMOR[armor_id].name} requires STR {req}: Speed reduced by 10 ft.")
     if armor_stealth_disadvantage(record):
-        warnings.append(f"{ARMOR[armor_id].name}: Disadvantage on Dexterity (Stealth) checks.")
+        warnings.append(f"{ALL_ARMOR[armor_id].name}: Disadvantage on Dexterity (Stealth) checks.")
     return warnings
 
 
@@ -175,8 +213,16 @@ def slot_option_entries(record: CharacterRecord, slot: str) -> list[dict[str, An
     if slot == "armor":
         trained = armor_training_categories(record)
         out: list[dict[str, Any]] = []
-        for item_id in sorted(ids & ARMOR.keys()):
-            armor = ARMOR[item_id]
+        for item_id in sorted(ids & ALL_ARMOR.keys()):
+            armor = ALL_ARMOR[item_id]
+            if armor.category == "none":
+                out.append({
+                    "id": item_id,
+                    "name": armor.name,
+                    "untrained": False,
+                    "timing": "unarmored attire",
+                })
+                continue
             untrained = armor.category not in trained
             don_m, doff_m = ARMOR_DON_DOFF_MINUTES[armor.category]
             label = f"{armor.name} (Untrained)" if untrained else armor.name
@@ -188,19 +234,19 @@ def slot_option_entries(record: CharacterRecord, slot: str) -> list[dict[str, An
             })
         return out
     if slot in {"main_hand", "off_hand"}:
-        allowed = WEAPONS.keys() | HELD_LIGHT_ITEMS | ({"shield"} if slot == "off_hand" else set())
+        allowed = ALL_WEAPONS.keys() | HELD_LIGHT_ITEMS | (ALL_SHIELD_IDS if slot == "off_hand" else set())
         out = []
         for item_id in sorted(ids & allowed):
-            if item_id == "shield" and not has_shield_training(record):
+            if is_shield(item_id) and not has_shield_training(record):
                 out.append({
                     "id": item_id,
-                    "name": "Shield (Untrained — no AC)",
+                    "name": f"{pool_item_name(item_id)} (Untrained — no AC)",
                     "untrained": True,
                 })
             else:
                 out.append({
                     "id": item_id,
-                    "name": ITEM_NAMES.get(item_id, gear.name(item_id)),
+                    "name": pool_item_name(item_id),
                     "untrained": False,
                 })
         return out
@@ -312,12 +358,12 @@ def switch_interaction_cost(
     """
     if current.main_hand == target.main_hand and current.off_hand == target.off_hand:
         return "none"
-    cur_shield = current.off_hand == "shield" or current.main_hand == "shield"
-    tgt_shield = target.off_hand == "shield" or target.main_hand == "shield"
+    cur_shield = is_shield(current.off_hand) or is_shield(current.main_hand)
+    tgt_shield = is_shield(target.off_hand) or is_shield(target.main_hand)
     if cur_shield != tgt_shield:
         return "action"
-    cur_items = Counter(x for x in (current.main_hand, current.off_hand) if x and x != "shield")
-    tgt_items = Counter(x for x in (target.main_hand, target.off_hand) if x and x != "shield")
+    cur_items = Counter(x for x in (current.main_hand, current.off_hand) if x and not is_shield(x))
+    tgt_items = Counter(x for x in (target.main_hand, target.off_hand) if x and not is_shield(x))
     stows = sum((cur_items - tgt_items).values())
     draws = sum((tgt_items - cur_items).values())
     if stows + draws == 1 and free_available:
@@ -352,7 +398,7 @@ def combat_hand_actions(
     same_both = bool(active.main_hand and active.main_hand == active.off_hand)
     for hand_key, hand_tag in (("main_hand", "main"), ("off_hand", "off-hand")):
         held = getattr(active, hand_key)
-        if not held or held == "shield":
+        if not held or is_shield(held):
             continue
         hand_suffix = f" · {hand_tag}" if same_both else ""
         if held == lit_item:
@@ -379,30 +425,36 @@ def combat_hand_actions(
         if stack.qty > 0:
             carried_counts[stack.id] += stack.qty
 
-    if active.off_hand == "shield":
+    if is_shield(active.off_hand):
         actions.append({
             "id": f"gear:shield:{record.id}:doff",
-            "label": "Doff Shield (Action)",
+            "label": f"Doff {pool_item_name(active.off_hand)} (Action)",
             "cost": "action",
             "enabled": shield_reason is None,
             "reason": shield_reason,
         })
-    elif carried_counts["shield"] > 0 and not active.off_hand:
-        main_w = WEAPONS.get(active.main_hand)
+    elif not active.off_hand:
+        main_w = ALL_WEAPONS.get(active.main_hand)
         two_h = bool(main_w and main_w.two_handed)
         don_reason = shield_reason or ("Stow two-handed weapon before donning a Shield." if two_h else None)
         untrained_suffix = " · Untrained" if not has_shield_training(record) else ""
-        actions.append({
-            "id": f"gear:shield:{record.id}:don",
-            "label": f"Don Shield (Action{untrained_suffix})",
-            "cost": "action",
-            "enabled": don_reason is None,
-            "reason": don_reason,
-        })
+        for shield_id in sorted(sid for sid in ALL_SHIELD_IDS if carried_counts[sid] > 0):
+            action_id = (
+                f"gear:shield:{record.id}:don"
+                if shield_id == "shield"
+                else f"gear:shield:{record.id}:don:{shield_id}"
+            )
+            actions.append({
+                "id": action_id,
+                "label": f"Don {pool_item_name(shield_id)} (Action{untrained_suffix})",
+                "cost": "action",
+                "enabled": don_reason is None,
+                "reason": don_reason,
+            })
 
     # 3) Draw a carried weapon into an empty hand (free once/turn, else Utilize Action)
     equipped_now = Counter(x for x in (active.main_hand, active.off_hand) if x)
-    main_w = WEAPONS.get(active.main_hand)
+    main_w = ALL_WEAPONS.get(active.main_hand)
     main_two_handed = bool(main_w and main_w.two_handed)
     open_hand: Literal["main_hand", "off_hand"] | None = None
     if not active.main_hand:
@@ -412,10 +464,10 @@ def combat_hand_actions(
 
     if open_hand is not None:
         cost_tag = "Free" if weapon_cost == "free" else "Action"
-        for weapon_id in sorted(WEAPONS):
+        for weapon_id in sorted(ALL_WEAPONS):
             if carried_counts[weapon_id] <= equipped_now[weapon_id]:
                 continue
-            wdef = WEAPONS[weapon_id]
+            wdef = ALL_WEAPONS[weapon_id]
             if wdef.two_handed and (open_hand != "main_hand" or active.off_hand):
                 continue
             actions.append({

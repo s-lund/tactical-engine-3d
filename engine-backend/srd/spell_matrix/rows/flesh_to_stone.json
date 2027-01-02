@@ -21,7 +21,7 @@
   "exploration": {
    "status": "restricted",
    "reason": "Combat-targeted transmutation spell; permanent Petrified persists across WorldSnapshot reload and is cleared by Greater Restoration.",
-   "srd": "Spell Descriptions -> Flesh to Stone, rules/SRD_CC_v5.2.pdf, p. 133"
+   "srd": "Spell Descriptions -> Flesh to Stone, rules/SRD_CC_v5.2.1.pdf, p. 133"
   }
  },
  "presentation": {

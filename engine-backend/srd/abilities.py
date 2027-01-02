@@ -1,7 +1,7 @@
 """Sandbox ability catalog. Mechanics from rules/SRD_CC_v5.2.pdf.
 
-This work includes material from the System Reference Document 5.2
-(“SRD 5.2”) by Wizards of the Coast LLC. See repo-root NOTICE.
+This work includes material from the System Reference Document 5.2.1
+(“SRD 5.2.1”) by Wizards of the Coast LLC. See repo-root NOTICE.
 """
 
 from __future__ import annotations
@@ -1548,17 +1548,20 @@ def unit_spell_save_dc(unit: Unit, spell: str | None = None) -> int:
     from srd.metamagic import sorcerer_spell
     if "innate_sorcery" in unit.conditions and sorcerer_spell(unit, spell):
         dc += 1
+    from srd.magic_items import unit_magic_meta
+    dc += int(unit_magic_meta(unit).get("spell_save_dc_bonus", 0))
     return dc
 
 
 def unit_spell_attack_bonus(unit: Unit, spell: str | None = None) -> int:
-    """Spells → Attack Rolls, rules/SRD_CC_v5.2.pdf."""
+    """Spells → Attack Rolls, rules/SRD_CC_v5.2.1.pdf."""
     if spell:
         from srd.c5_scrolls import active_scroll_override
         scroll_meta = active_scroll_override(unit, spell)
         if scroll_meta is not None:
             return int(scroll_meta["attack_bonus"])
-    return spellcasting_modifier(unit, spell) + unit.proficiency_bonus
+    from srd.magic_items import unit_magic_meta
+    return spellcasting_modifier(unit, spell) + unit.proficiency_bonus + int(unit_magic_meta(unit).get("spell_attack_bonus", 0))
 
 
 def slot_detail(unit: Unit, ability: AbilityDef) -> str | None:
@@ -1588,6 +1591,10 @@ def slot_detail(unit: Unit, ability: AbilityDef) -> str | None:
         left = unit.feature_uses.get("potion_healing", 0)
         noun = "vial" if left == 1 else "vials"
         return f"Bonus Action · {left} {noun} left"
+    from srd.item_abilities import item_ability_detail
+    item_det = item_ability_detail(unit, ability)
+    if item_det is not None:
+        return item_det
     if ability.id in {"alchemists_fire", "oil_flask"}:
         left = unit.feature_uses.get(ability.id, 0)
         noun = "flask" if left == 1 else "flasks"
@@ -2127,6 +2134,10 @@ def enablement(
             )
     if ability.disabled_reason:
         return False, ability.disabled_reason, detail
+    from srd.item_abilities import item_ability_enablement_reason
+    item_reason = item_ability_enablement_reason(caster, ability, list(units))
+    if item_reason is not None:
+        return False, item_reason, detail
     if ability.id in {'alter_self_change', 'alter_self_strike'}:
         from srd.focused_spells import mode, natural_profile
         if not mode(caster) or ability.id == 'alter_self_strike' and not natural_profile(caster):
@@ -2515,3 +2526,6 @@ install_c5_warlock_abilities(ABILITIES, AbilityDef)
 install_c5_scroll_abilities(ABILITIES, AbilityDef)
 install_c5_tier4_abilities(ABILITIES, AbilityDef)
 install_l7_l9_abilities(ABILITIES, AbilityDef)
+from srd.item_abilities import ITEM_ABILITIES, ITEM_HEAL_IDS
+ABILITIES.update(ITEM_ABILITIES)
+HEAL_IDS.update(ITEM_HEAL_IDS)

@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Find the Path takes 1 minute to cast and can only be cast during exploration.",
-   "srd": "Spell Descriptions -> Find the Path (p. 131), rules/SRD_CC_v5.2.pdf; adaptations A1 + A4 (docs/c5-l4-l6-spell-adaptations.md)"
+   "srd": "Spell Descriptions -> Find the Path (p. 131), rules/SRD_CC_v5.2.1.pdf; adaptations A1 + A4 (docs/c5-l4-l6-spell-adaptations.md)"
   },
   "exploration": {
    "status": "supported",

@@ -584,18 +584,20 @@ def test_schema_11_to_12_migration_and_strict_validation(tmp_path):
     from test_bm26a_persistence import complete_record
     from test_campaign_store import replace_payload
 
-    from adventure.campaign_state import RECORD_V13_TO_V14
+    from adventure.campaign_state import RECORD_V13_TO_V14, RECORD_V14_TO_V15
     from game_botanical_scene_elapsed import _serialized_unit_rows
-    from models import SCHEMA14_UNIT_DEFAULTS
+    from models import SCHEMA14_UNIT_DEFAULTS, SCHEMA15_ITEM_STACK_DEFAULTS
     current = complete_record()
-    assert current.schema_version == CURRENT_SCHEMA == 14
+    assert current.schema_version == CURRENT_SCHEMA == 15
 
-    # Build a faithful v11 payload by removing schema-12, schema-13, and schema-14 additions from both snapshots.
+    # Build a faithful v11 payload by removing schema-12..15 additions from both snapshots.
     v11 = current.model_dump(mode="json")
     v11["schema_version"] = 11
     for ckpt in ("snapshot", "precombat"):
         for field in SCHEMA13_STATE_DEFAULTS:
             v11[ckpt]["state"].pop(field, None)
+        v11[ckpt]["state"].pop("merchants", None)
+        v11[ckpt]["state"].pop("next_acquired_seq", None)
         for unit_row in _serialized_unit_rows(v11[ckpt]["state"]):
             for field in SCHEMA14_UNIT_DEFAULTS:
                 unit_row.pop(field, None)
@@ -608,10 +610,13 @@ def test_schema_11_to_12_migration_and_strict_validation(tmp_path):
             for field in SCHEMA12_RECORD_DEFAULTS:
                 rec.pop(field)
             rec.pop("wild_shape_forms", None)
+            for stack in rec.get("carried", ()):
+                for field in SCHEMA15_ITEM_STACK_DEFAULTS:
+                    stack.pop(field, None)
 
     migrated = CampaignRecord.model_validate(v11)
-    assert migrated.schema_version == 14
-    assert migrated.migrations[-3:] == [RECORD_V11_TO_V12, RECORD_V12_TO_V13, RECORD_V13_TO_V14]
+    assert migrated.schema_version == 15
+    assert migrated.migrations[-4:] == [RECORD_V11_TO_V12, RECORD_V12_TO_V13, RECORD_V13_TO_V14, RECORD_V14_TO_V15]
     for ckpt in (migrated.snapshot, migrated.precombat):
         assert ckpt is not None
         for hero in ckpt.state.party.units.values():

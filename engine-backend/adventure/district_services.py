@@ -377,6 +377,8 @@ def rest(state: State, ir: Candidate, kind: str, rng: random.Random, *, work=Non
             unit.spell_choice_revision += 1
     state.last_rest_round = state.elapsed_rounds
     on_long_rest(state)
+    from srd.magic_items import recharge_items_at_dawn
+    recharge_items_at_dawn(state.party.records, state.party.units, Dice(rng))
     _sync_hp(state)
 
 

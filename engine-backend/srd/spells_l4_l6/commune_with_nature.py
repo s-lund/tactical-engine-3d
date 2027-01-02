@@ -1,7 +1,7 @@
 """Commune with Nature (Level 5 Divination Ritual — Druid, Ranger).
 
-Spell Descriptions -> Commune with Nature, rules/SRD_CC_v5.2.pdf, pp. 116-117.
-Longer Casting Times & Rituals, rules/SRD_CC_v5.2.pdf, p. 105:
+Spell Descriptions -> Commune with Nature, rules/SRD_CC_v5.2.1.pdf, pp. 116-117.
+Longer Casting Times & Rituals, rules/SRD_CC_v5.2.1.pdf, p. 105:
   - Casting Time: 1 minute (10 rounds, paid L5+ slot) or Ritual (11 minutes =
     110 rounds, 0 slots). Combat-restricted.
   - Range: Self; Components: V, S; Duration: Instantaneous.
@@ -105,7 +105,7 @@ def build_ability_defs(definition: Any) -> dict[str, Any]:
             requires_los=False,
             disabled_reason=(
                 "Casting Time is 1 minute or Ritual — cast in exploration "
-                "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+                "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
             ),
             description=(
                 "1 minute or Ritual (exploration). Outdoors (3 miles) or natural "

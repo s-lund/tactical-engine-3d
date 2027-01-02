@@ -1,6 +1,6 @@
 """Combat runtime hooks and fail-closed cast resolver for Forbiddance (TKT-102).
 
-Source: Spell Descriptions → Forbiddance, rules/SRD_CC_v5.2.pdf, p. 133;
+Source: Spell Descriptions → Forbiddance, rules/SRD_CC_v5.2.1.pdf, p. 133;
 Longer Casting Times, p. 105. See NOTICE.
 
 - Casting in combat fails closed (`RESOLVERS` `c5_l4_l6:forbiddance`, `phase="mixin"`).
@@ -33,7 +33,7 @@ def resolve_forbiddance_combat(
     del session, caster, ability, aim
     raise ValueError(
         "Forbiddance has a 10-minute (or Ritual) casting time and cannot be cast during combat "
-        "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+        "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     )
 
 

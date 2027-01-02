@@ -8,7 +8,7 @@ No files were downloaded during this review. All findings come from the project'
 
 | Part | Origin | Licence | May it be passed on? |
 |---|---|---|---|
-| Rules | SRD 5.2, see `NOTICE` (`rules/SRD_CC_v5.2.pdf` is not packed by `tools/pack.py`) | CC-BY-4.0 | yes, with the text of `NOTICE` word for word (`scripts/menus.gd` shows it at startup; `pack.py` copies `NOTICE` to `licences/`) |
+| Rules | SRD 5.2.1, see `NOTICE` (`rules/SRD_CC_v5.2.1.pdf` is not packed by `tools/pack.py`) | CC-BY-4.0 | yes, with the text of `NOTICE` word for word (`scripts/menus.gd` shows it at startup; `pack.py` copies `NOTICE` to `licences/`) |
 | Server code, Godot scripts, original adventures (`drowned_mill`, `hollowbeck`) | this project (`story/fixture-drowned-mill.md` and `story/fixture-hollowbeck.md` state text is original) | the owner's | the owner decides |
 | ⚠ Blackmarsh campaign text, setting and map adaptations (expanded across all 12/12 regional arcs) | *Blackmarsh* © 2011 Robert S. Conley / Bat in the Attic Games (`story/Blackmarsh/Blackmarsh_Ver_11.rtf`, `docs/adventures/blackmarsh/SOURCE_REVIEW.md`, `assets/blackmarsh/ATTRIBUTION.md`); 80 packed server files + `art/campaign/` (160 files: 35 in `blackmarsh/`, 125 in `scenes/`) | CC-BY-4.0 (dual-licensed with OGL 1.0a; project uses CC-BY-4.0) | **yes, with the Blackmarsh paragraph of `NOTICE`** — shown on the credits screen of both clients since 29 December 2026 and packed with `NOTICE` into `licences/`; see Section 5 |
 | ⚠ Sprites (all 116 kinds), portraits (152 + 60), spell & item icons (374 + 23), projectiles (8), area/floor tiles (1 + 25), document pages (7), site maps (8), and story/campaign paintings (28 + 160) | AI-generated across at least three services (**OpenAI**, **xAI Grok Imagine**, **Google `image-generator`**), plus files with no embedded metadata; `ASSETS.md` does not record them | provider terms (no single licence text on disk); **not cleared** | **unclear — owner + lawyer** (see Section 1) |
@@ -23,7 +23,7 @@ No files were downloaded during this review. All findings come from the project'
 | Python 3.12 | `python-build-standalone`, as `uv` installs it | PSF licence, with OpenSSL, SQLite and others | yes, with `server/python/LICENSE.txt` |
 | 17 Python packages: `annotated-doc`, `annotated-types`, `anyio`, `fastapi`, `h11`, `pydantic`, `pydantic_core`, `PyYAML`, `typing-inspection` (MIT) · `click`, `colorama`, `idna`, `networkx`, `numpy`, `starlette`, `uvicorn` (BSD; `numpy` with other free licences) · `typing_extensions` (PSF) | PyPI (verified against `engine-backend/pyproject.toml` and `.venv` as packed by `tools/pack.py`) | as named | yes; `.dist-info` licence texts are copied into `server/python/Lib/site-packages/` |
 
-The game opens with the two attribution paragraphs of `NOTICE` word for word, SRD 5.2 and *Blackmarsh* (`game-godot/scripts/menus.gd`). Complete credits (including Godot, Python, fonts, and any chosen asset notices) are still scheduled for step 10.
+The game opens with the two attribution paragraphs of `NOTICE` word for word, SRD 5.2.1 and *Blackmarsh* (`game-godot/scripts/menus.gd`). Complete credits (including Godot, Python, fonts, and any chosen asset notices) are still scheduled for step 10.
 
 ---
 

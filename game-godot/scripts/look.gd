@@ -6,7 +6,30 @@ const EMBER := Color("#FF6A1A")
 const TEXT := Color("#D9CDB1")
 const PALE := Color("#9C8F76")
 const HURT := Color("#D0503A")
-const _BY := [["radiant", ["radiant", "sacred", "guiding", "spirit_guardians", "daylight"]], ["fire", ["fire", "burn", "flame", "heat"]], ["cold", ["cold", "frost", "ice", "sleet"]], ["necrotic", ["necrotic", "chill", "vampiric", "drain"]], ["lightning", ["lightning", "shock"]], ["thunder", ["thunder", "shatter"]], ["acid", ["acid"]], ["poison", ["poison", "stinking", "sickness"]], ["psychic", ["psychic", "mockery", "mind"]], ["force", ["force", "magic_missile", "eldritch"]], ["heal", ["heal", "cure", "second_wind", "lay_on_hands"]], ["reed", ["bludgeon"]]]
+## Vibrant elemental melee impact VFX tints for magic-weapon hits (Fire, Cold, Lightning, Radiant, Force, Acid, Thunder).
+const MELEE_ELEMENT := {
+	fire = "#FF5A26",       # Fire orange-red
+	cold = "#7AD7F0",       # Cold ice-blue
+	lightning = "#4CEEFF",  # Lightning electric-cyan
+	radiant = "#F7D56C",    # Radiant gold
+	force = "#B68AFF",      # Force violet
+	acid = "#5CE06B",       # Acid emerald
+	thunder = "#7E8CFF",    # Thunder indigo
+}
+const _BY := [
+	["radiant", ["radiant", "sacred", "guiding", "spirit_guardians", "daylight", "sun_blade", "sun blade", "sunblade", "holy_water", "holy water", "holy_aura", "rod_of_resurrection"]],
+	["fire", ["fire", "burn", "flame", "heat", "flame_tongue", "flame tongue", "flametongue", "alchemists_fire", "circlet_of_blasting", "wand_of_fireballs"]],
+	["cold", ["cold", "frost", "ice", "sleet", "frost_brand", "frost brand", "frostbrand"]],
+	["necrotic", ["necrotic", "chill", "vampiric", "drain"]],
+	["lightning", ["lightning", "shock", "javelin_of_lightning", "wand_of_lightning_bolts"]],
+	["thunder", ["thunder", "shatter", "thunderous"]],
+	["acid", ["acid", "bolzak_acid"]],
+	["poison", ["poison", "stinking", "sickness"]],
+	["psychic", ["psychic", "mockery", "mind"]],
+	["force", ["force", "magic_missile", "eldritch", "energy_bow", "energy bow", "wand_of_magic_missiles", "staff_of_power", "staff_of_striking"]],
+	["heal", ["heal", "cure", "second_wind", "lay_on_hands", "potion_healing", "potion_greater_healing", "potion_superior_healing", "potion_supreme_healing", "staff_of_healing", "elixir_of_health", "vitality"]],
+	["reed", ["bludgeon"]],
+]
 
 ## Colours of spells where they strike (ImpactVfx.tsx).
 const IMPACT := {
@@ -38,7 +61,13 @@ const IMPACT := {
 	arcane_sword = "#38bdf8", conjure_celestial = "#fef08a", delayed_blast_fireball = "#fb923c", divine_word = "#fde047", prismatic_spray = "#e879f9",
 	regenerate = "#4ade80", resurrection = "#fef9c3", reverse_gravity = "#818cf8", antimagic_field = "#94a3b8", antipathy_sympathy = "#f472b6",
 	earthquake = "#d97706", glibness = "#facc15", holy_aura = "#fef08a", incendiary_cloud = "#f97316", maze = "#a855f7", mind_blank = "#67e8f9",
-	tsunami = "#0284c7", prismatic_wall = "#f472b6", storm_of_vengeance = "#38bdf8", time_stop = "#e0f2fe", true_resurrection = "#fef9c3"}
+	tsunami = "#0284c7", prismatic_wall = "#f472b6", storm_of_vengeance = "#38bdf8", time_stop = "#e0f2fe", true_resurrection = "#fef9c3",
+	flame_tongue_longsword = "#ff5a26", flame_tongue_greatsword = "#ff5a26", frost_brand_longsword = "#7ad7f0", frost_brand_greatsword = "#7ad7f0",
+	sun_blade = "#f7d56c", energy_bow = "#b68aff", javelin_of_lightning = "#4ceeff", thunderous_greatclub = "#7e8cff",
+	wand_of_fireballs = "#ff5a26", wand_of_lightning_bolts = "#4ceeff", wand_of_magic_missiles = "#b68aff", wand_of_web = "#cbd5e1",
+	staff_of_healing = "#86efac", staff_of_power = "#b68aff", staff_of_striking = "#b68aff", rod_of_resurrection = "#f7d56c",
+	circlet_of_blasting = "#ff5a26", potion_greater_healing = "#86efac", potion_superior_healing = "#86efac", potion_supreme_healing = "#86efac",
+	elixir_of_health = "#86efac", alchemists_fire = "#ff5a26", holy_water = "#f7d56c"}
 const STYLE := {column = "#c9a227", heal = "#86efac", buff = "#eab308", sound = "#94a3b8"}
 static func impact(asset: Variant, style: String) -> Color: return Color(IMPACT.get(asset, STYLE.get(style, STYLE.sound)))
 
@@ -50,7 +79,45 @@ static func kind_of_damage(damage: Variant, ability: Variant = "") -> String:
 	return ""
 static func damage(type: Variant, ability: Variant = "") -> Color:
 	var k := kind_of_damage(type, ability)
+	if MELEE_ELEMENT.has(k): return Color(MELEE_ELEMENT[k])
 	return Color(DAMAGE[k]) if k else TEXT
+
+## Detects the elemental melee damage kind (fire/cold/lightning/radiant/force/acid/thunder) from playback or recent combat log lines.
+static func elemental_melee_kind(pb: Dictionary, combat_log: Array = []) -> String:
+	var direct := kind_of_damage(pb.get("damage_type"), pb.get("ability_id"))
+	if MELEE_ELEMENT.has(direct): return direct
+	var atk := kind_of_damage(pb.get("attack_name"), "")
+	if MELEE_ELEMENT.has(atk): return atk
+	var results: Variant = pb.get("target_results")
+	if results is Array:
+		for h: Variant in results:
+			if h is Dictionary:
+				var tk := kind_of_damage(h.get("damage_type"), "")
+				if MELEE_ELEMENT.has(tk): return tk
+	if not combat_log.is_empty():
+		var atk_name := text(pb.get("attack_name"))
+		var start := maxi(0, combat_log.size() - 8)
+		for i in range(combat_log.size() - 1, start - 1, -1):
+			var row: Variant = combat_log[i]
+			if not row is Dictionary: continue
+			var line := text(row.get("text"))
+			if line == "": continue
+			if not ("extra " in line or (atk_name != "" and atk_name in line)): continue
+			for elem: String in ["fire", "cold", "lightning", "radiant", "force", "acid", "thunder"]:
+				if ("extra " + elem in line) or (elem + " damage" in line):
+					return elem
+	return ""
+
+## Returns the elemental melee impact VFX tint color for a magic-weapon hit, or Color.TRANSPARENT for non-elemental hits.
+static func elemental_melee_tint(pb: Dictionary, combat_log: Array = []) -> Color:
+	var k := elemental_melee_kind(pb, combat_log)
+	return Color(MELEE_ELEMENT[k]) if MELEE_ELEMENT.has(k) else Color.TRANSPARENT
+
+## Resolves the best combat impact tint for a playback step, preferring elemental melee magic-weapon hits when present.
+static func damage_for_playback(pb: Dictionary, combat_log: Array = []) -> Color:
+	var tint := elemental_melee_tint(pb, combat_log)
+	if tint.a > 0.0: return tint
+	return damage(pb.get("damage_type"), pb.get("ability_id"))
 
 ## blood, bone, ichor, debris or ash
 static func trace(creature: Variant, kind: String) -> String:

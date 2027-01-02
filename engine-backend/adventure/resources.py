@@ -288,7 +288,12 @@ def spend_hit_die(unit: Unit, dice) -> int:
     from srd.spells_l4_l6.magic_jar import other_body
     if other_body(unit):
         raise ValueError('Return to normal form before spending Hit Point Dice.')
-    healing = max(1, dice.roll(1, hit_die_for(unit.kind, unit.class_kit)) + ability_modifier(unit.constitution))
+    die_faces = hit_die_for(unit.kind, unit.class_kit)
+    roll_val = die_faces if unit.feature_uses.get('vitality_max_hd', 0) > 0 else dice.roll(1, die_faces)
+    healing = max(1, roll_val + ability_modifier(unit.constitution))
+    from srd.magic_items import unit_magic_meta
+    if unit_magic_meta(unit).get('double_hit_die_healing'):
+        healing *= 2
     gained = min(healing, unit.hp_max - unit.hp)
     unit.hit_dice_spent += 1
     unit.hp += gained

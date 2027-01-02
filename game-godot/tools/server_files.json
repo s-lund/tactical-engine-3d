@@ -1173,7 +1173,7 @@
   "look adventure/loader.py",
   "open adventure/loader.py"
  ],
- "rules/SRD_CC_v5.2.pdf": [
+ "rules/SRD_CC_v5.2.1.pdf": [
   "open srd/spell_matrix/extract.py"
  ],
  "scripts": [

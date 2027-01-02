@@ -15,7 +15,7 @@
     ],
     "kind": "mystic_arcanum",
     "reason": "Warlock Pact Magic slots cap at level 5; level 9 Warlock spells are selected once per Long Rest via Mystic Arcanum at class level 17.",
-    "srd": "Classes -> Warlock -> Mystic Arcanum (pp. 74-76), rules/SRD_CC_v5.2.pdf"
+    "srd": "Classes -> Warlock -> Mystic Arcanum (pp. 74-76), rules/SRD_CC_v5.2.1.pdf"
    }
   ]
  },
@@ -23,7 +23,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Foresight requires a 1-minute casting time outside combat.",
-   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Spell Descriptions -> Foresight (p. 134), rules/SRD_CC_v5.2.pdf"
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.1.pdf; Spell Descriptions -> Foresight (p. 134), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

@@ -16,9 +16,11 @@ var _turn := .35
 var _shape := HeroShape.new()
 var _thread: Thread
 var _want := {}
+var _want_dress: Variant = ""
 var _want_species := "human"
 var _want_size := "medium"
-var _shown := ""      # what the figure was made for
+var _shown := ""      # what the figure body/head was made for
+var _shown_dress_key := ""      # what dress/weapon rig is currently mounted
 var _body: ArrayMesh
 var _eyes := 1.6      # height of the middle of the head
 var _extra := 0.0
@@ -77,35 +79,88 @@ func _fit() -> void: if is_inside_tree(): _view.size = Vector2i((size * get_wind
 
 func busy() -> bool: return _thread != null
 
-## Shows this look, as soon as it is worked out; other colours at once.
+static func _dress_outfit(dress: Variant) -> String: return str(dress.get("outfit", "")) if dress is Dictionary else ""
+
+static func _dress_slots(dress: Variant) -> Dictionary:
+	if not dress is Dictionary: return {}
+	var s: Variant = dress.get("slots")
+	if s is Dictionary: return s
+	var r := {}
+	for k: String in ["head_piece", "hide_hair", "cloak_piece", "armor_fx", "head_fx", "cloak_fx"]:
+		if dress.has(k): r[k] = dress[k]
+	return r
+
+static func _dress_key(dress: Variant) -> String:
+	if not dress is Dictionary: return ""
+	return JSON.stringify([
+		str(dress.get("hold", "")),
+		str(dress.get("right", "")),
+		str(dress.get("left", "")),
+		bool(dress.get("flip_l", false)),
+		float(dress.get("roll_r", 0.0)),
+		float(dress.get("roll_l", 0.0)),
+		float(dress.get("shift_r", 0.0)),
+		float(dress.get("shift_l", 0.0)),
+		dress.get("right_fx", {}),
+		dress.get("left_fx", {}),
+		str(dress.get("light_bone", "")),
+		bool(dress.get("hooded", false)),
+	], "", true)
+
+## Shows this look in plain shirt & hose, as soon as it is worked out; other colours at once.
 func show_look(l: Dictionary, species := "human", size := "medium") -> void:
+	_show_target(l, "", species, size)
+
+## Live 3D try-on: shows this look dressed in a HeroGear.resolve() / HeroGear.preview() spec (armor, head, cloak, weapons, magic shader FX).
+func show_dressed(l: Dictionary, dress_spec: Dictionary, species := "human", size := "medium") -> void:
+	_show_target(l, dress_spec.duplicate(true), species, size)
+
+func _show_target(l: Dictionary, dress: Variant, species: String, size: String) -> void:
 	_want = l.duplicate(true)
+	_want_dress = dress
 	_want_species = species
 	_want_size = size
 	if _thread: return
-	if actor is HeroModel and HeroShape.form(l, "", species, size) == _shown and (actor as HeroModel).species == species and (actor as HeroModel).size == size: actor.colour(l)
-	else:
-		_thread = Thread.new()
-		_thread.start(_work.bind(_want, _want_species, _want_size))
+	var outfit := _dress_outfit(dress)
+	var slots := _dress_slots(dress)
+	var want_form := HeroShape.form(l, outfit, species, size, slots)
+	var want_dkey := _dress_key(dress)
+	if actor is HeroModel and want_form == _shown and (actor as HeroModel).species == species and (actor as HeroModel).size == size:
+		if want_dkey == _shown_dress_key:
+			actor.colour(l)
+			return
+		# Same baked body/head/slots — only weapon hands or weapon FX changed: swap rig immediately without spawning a thread.
+		_mount(l, dress, species, size, want_dkey)
+		return
+	_thread = Thread.new()
+	_thread.start(_work.bind(_want, _want_dress, _want_species, _want_size))
 
-func _work(l: Dictionary, species: String, size: String) -> void:
-	_shape.work(l, "", species, size)
-	_done.call_deferred(l, species, size)
+func _work(l: Dictionary, dress: Variant, species: String, size: String) -> void:
+	_shape.work(l, _dress_outfit(dress), species, size, _dress_slots(dress))
+	_done.call_deferred(l, dress, species, size)
 
-func _done(l: Dictionary, species: String, size: String) -> void:
+func _mount(l: Dictionary, dress: Variant, species: String, size: String, dkey: String) -> void:
+	var at: float = actor.player.current_animation_position if actor is HeroModel and _shown_dress_key == dkey else 0.0
+	_put(HeroModel.new(l, dress, {body = _shape.body, head = _shape.head, joints = _shape.joints}, "", species, size))
+	if at > 0.0: (actor as HeroModel).player.seek(at, true)
+	_body = _shape.body
+	_shown_dress_key = dkey
+
+func _done(l: Dictionary, dress: Variant, species: String, size: String) -> void:
 	_thread.wait_to_finish()
 	_thread = null
-	_shown = HeroShape.form(l, "", species, size)
-	if actor is HeroModel and _shape.body == _body and (actor as HeroModel).species == species and (actor as HeroModel).size == size: actor.new_head(_shape.head, l)
+	var outfit := _dress_outfit(dress)
+	var slots := _dress_slots(dress)
+	var dkey := _dress_key(dress)
+	_shown = HeroShape.form(l, outfit, species, size, slots)
+	if actor is HeroModel and _shape.body == _body and (actor as HeroModel).species == species and (actor as HeroModel).size == size and dkey == _shown_dress_key:
+		actor.new_head(_shape.head, l)
 	else:
-		var at: float = actor.player.current_animation_position if actor is HeroModel else 0.0
-		_put(HeroModel.new(l, "", {body = _shape.body, head = _shape.head, joints = _shape.joints}, "", species, size))
-		(actor as HeroModel).player.seek(at, true)
-		_body = _shape.body
+		_mount(l, dress, species, size, dkey)
 	var s := HeroLook.scale_of(species, size)
 	var head_y := _shape.joints[HeroLook.card().bones.find("head")].y
 	_eyes = head_y * s
-	# Measure the dressed hair below and horns/crown above, scaled by species_scale.
+	# Measure the dressed hair below and horns/helm/crown above, scaled by species_scale.
 	_extra = 0.0
 	_above = 0.0
 	_top = 0.0
@@ -117,12 +172,19 @@ func _done(l: Dictionary, species: String, size: String) -> void:
 			for p in points:
 				_above = maxf(_above, (p.y - head_y - .16) * s)
 				_top = maxf(_top, p.y * s)
-	show_look(_want, _want_species, _want_size)
+	for part: Dictionary in _shape.parts:
+		if part.get("slot") == "head":
+			var points: PackedVector3Array = part.arrays[Mesh.ARRAY_VERTEX]
+			for p in points:
+				_above = maxf(_above, (p.y - head_y - .16) * s)
+				_top = maxf(_top, p.y * s)
+	_show_target(_want, _want_dress, _want_species, _want_size)
 
 ## The figure of a portrait instead.
 func show_kind(kind: String) -> void:
 	if actor and actor.kind == kind: return
 	_shown = ""
+	_shown_dress_key = ""
 	_extra = 0.0
 	_above = 0.0
 	_top = 0.0
@@ -135,6 +197,8 @@ func _put(a: Actor) -> void:
 	_view.add_child(a)
 
 func _process(dt: float) -> void:
+	_stage.clock += dt
+	RenderingServer.global_shader_parameter_set("wind_time", _stage.clock)
 	near = lerpf(near, near_to, 1 - exp(-dt * 9))
 	_turn = lerpf(_turn, yaw, 1 - exp(-dt * 12))
 	var whole := maxf(actor.tall if actor else 1.8, _top)
