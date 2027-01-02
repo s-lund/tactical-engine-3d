@@ -135,6 +135,7 @@ def schema13_state_defaults() -> dict:
 
 
 SCHEMA13_STATE_DEFAULTS = schema13_state_defaults()
+SCHEMA15_STATE_DEFAULTS = {'merchants': {}, 'next_acquired_seq': 1}
 
 
 def join_migration(package_id: str, version: int) -> str:
@@ -458,15 +459,14 @@ def _v14_to_v15(value):
     """
     from models import SCHEMA15_ITEM_STACK_DEFAULTS
 
-    state_keys = {'merchants', 'next_acquired_seq'}
+    state_keys = set(SCHEMA15_STATE_DEFAULTS)
     new_stack_keys = set(SCHEMA15_ITEM_STACK_DEFAULTS) - {'charges'}
     data = deepcopy(value)
     for _, snapshot in _states(data):
         state = snapshot['state']
         if state_keys & state.keys():
             raise ValueError('invalid_v14_campaign_state')
-        state['merchants'] = {}
-        state['next_acquired_seq'] = 1
+        state.update(deepcopy(SCHEMA15_STATE_DEFAULTS))
         party = state.get('party')
         if isinstance(party, dict) and isinstance(party.get('records'), dict):
             for record in party['records'].values():

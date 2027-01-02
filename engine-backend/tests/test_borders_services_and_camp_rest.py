@@ -113,7 +113,7 @@ def test_faction_tagged_vendor_pricing_and_untagged_preservation(tmp_path) -> No
     cstore = CampaignStore(tmp_path / "cstore")
     cstore.create(rec)
     loaded = cstore.get(rec.id)
-    assert loaded.schema_version == 14
+    assert loaded.schema_version == 15
     assert services.vendor_price_gp(loaded.snapshot.state, 100, faction_id="faction.bm.rangers") == 80
     assert services.vendor_price_gp(loaded.snapshot.state, 100, faction_id="faction.bm.jorvik") == 130
 

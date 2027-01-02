@@ -234,7 +234,14 @@ def slot_option_entries(record: CharacterRecord, slot: str) -> list[dict[str, An
             })
         return out
     if slot in {"main_hand", "off_hand"}:
-        allowed = ALL_WEAPONS.keys() | HELD_LIGHT_ITEMS | (ALL_SHIELD_IDS if slot == "off_hand" else set())
+        from srd.item_registry import get_item
+        allowed = set(ALL_WEAPONS.keys() | HELD_LIGHT_ITEMS | (ALL_SHIELD_IDS if slot == "off_hand" else set()))
+        for item_id in ids:
+            meta = get_item(item_id)
+            if meta is not None and (meta.category in {"wand", "staff", "rod"} or meta.slot in {"main_hand", "off_hand"}):
+                if meta.category == "shield" and slot != "off_hand":
+                    continue
+                allowed.add(item_id)
         out = []
         for item_id in sorted(ids & allowed):
             if is_shield(item_id) and not has_shield_training(record):
@@ -246,7 +253,7 @@ def slot_option_entries(record: CharacterRecord, slot: str) -> list[dict[str, An
             else:
                 out.append({
                     "id": item_id,
-                    "name": pool_item_name(item_id),
+                    "name": gear.name(item_id) if item_id not in ALL_WEAPONS and item_id not in ALL_SHIELD_IDS else pool_item_name(item_id),
                     "untrained": False,
                 })
         return out

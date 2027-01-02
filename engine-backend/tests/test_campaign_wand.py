@@ -359,3 +359,113 @@ def test_wand_works_in_regional_arc_combat_and_reconciles(client):
     game.units[rec.id].feature_uses["wand_charges"] = 4
     _reconcile_arena_party_to_state(state, game)
     assert find_wand_stack(state.party.records[rec.id]).charges == 4
+
+
+def test_wand_magic_missiles_in_bg3_equipment_barter_buyback_and_shop_wand_combat(client):
+    """Cross-feature regression test: Hollowbeck `wand_magic_missiles` in BG3 Equipment & Trade grids
+    (stats, icon, off_hand equip, sell/buyback preserving exact charges) AND shop-bought
+    `wand_of_magic_missiles` projecting `wand_charges` cleanly into combat.
+    Rules authority: Magic Items -> Wand of Magic Missiles, rules/SRD_CC_v5.2.1.pdf, p. 251.
+    """
+    tab = Tab(client)
+    p = _party_with_wand(tab, charges=5, assign_bearer=True)
+    bearer_id = p["members"][1]["id"]
+    entered = tab.post(
+        "/campaigns",
+        {"party_id": p["id"], "party_revision": p["revision"], "handover": {"wand_bearer_id": bearer_id}},
+    )
+    assert entered.status_code == 200, entered.text
+    camp = entered.json()
+
+    # 1) BG3 Equipment projection: full registry metadata, stats_lines, icon, sell_gp=200, equippable in off_hand/main_hand
+    eq_bearer = next(e for e in camp["equipment"] if e["id"] == bearer_id)
+    wand_row = next(i for i in eq_bearer["carried"] if i["id"] == WAND_ITEM_ID)
+    assert wand_row["name"] == WAND_DISPLAY_NAME
+    assert wand_row["category"] == "wand"
+    assert wand_row["slot"] == "off_hand"
+    assert wand_row["rarity"] == "uncommon"
+    assert wand_row["charges"] == 5 and wand_row["max_charges"] == 7
+    assert wand_row["sell_gp"] == 200
+    assert wand_row["icon_key"] == "wand_of_magic_missiles"
+    assert wand_row["icon_url"].endswith("/wand_of_magic_missiles.png")
+    assert any("Charges: 7" in line for line in wand_row["stats_lines"])
+    assert any(o["id"] == WAND_ITEM_ID for o in eq_bearer["options"]["off_hand"])
+    assert any(o["id"] == WAND_ITEM_ID for o in eq_bearer["options"]["main_hand"])
+
+    # 2) Equip wand_magic_missiles in off_hand -> becomes equipped & protected from sale; unequip -> sellable again
+    camp = intent(
+        tab,
+        {"type": "equip", "hero": bearer_id, "slot": "off_hand", "item": WAND_ITEM_ID, "preset": 0},
+        view=camp,
+    )
+    eq_after_eq = next(e for e in camp["equipment"] if e["id"] == bearer_id)
+    wand_eq = next(i for i in eq_after_eq["carried"] if i["id"] == WAND_ITEM_ID)
+    assert wand_eq["equipped"] is True
+    assert wand_eq["sell_gp"] is None
+
+    camp = intent(
+        tab,
+        {"type": "equip", "hero": bearer_id, "slot": "off_hand", "item": None, "preset": 0},
+        view=camp,
+    )
+    dax_sales = camp["merchant"]["sales"]
+    wand_sale = next(s for s in dax_sales if s["hero"] == bearer_id and s["item"] == WAND_ITEM_ID)
+    assert wand_sale["price_gp"] == 200
+    assert wand_sale["category"] == "wand"
+    assert wand_sale["rarity"] == "uncommon"
+    assert wand_sale["icon_key"] == "wand_of_magic_missiles"
+
+    # 3) Sell wand_magic_missiles via Staged Barter, then Buyback -> exact 5/7 charges preserved!
+    gold_before = camp["view"]["currency_gp"]
+    camp = intent(
+        tab,
+        {
+            "type": "barter",
+            "shop": camp["merchant"]["id"],
+            "buyer_hero": bearer_id,
+            "buy": [],
+            "sell": [{"hero": bearer_id, "item": WAND_ITEM_ID, "qty": 1}],
+        },
+        view=camp,
+    )
+    assert camp["view"]["currency_gp"] == gold_before + 200
+    bb_wand = next(b for b in camp["merchant"]["buyback"] if b["item"] == WAND_ITEM_ID)
+    assert bb_wand["charges"] == 5 and bb_wand["price_gp"] == 200
+
+    camp = intent(
+        tab,
+        {
+            "type": "barter",
+            "shop": camp["merchant"]["id"],
+            "buyer_hero": bearer_id,
+            "buy": [{"offer": bb_wand["id"], "qty": 1, "from_buyback": True}],
+            "sell": [],
+        },
+        view=camp,
+    )
+    assert camp["view"]["currency_gp"] == gold_before
+    eq_bb = next(e for e in camp["equipment"] if e["id"] == bearer_id)
+    restored = next(i for i in eq_bb["carried"] if i["id"] == WAND_ITEM_ID)
+    assert restored["charges"] == 5
+
+    # 4) Shop-bought `wand_of_magic_missiles` also projects wand_charges & all 3 wand_magic_missiles tiers in combat!
+    from models import CharacterDraft
+    from srd.character import finalize_character, unit_from_character
+    from srd.magic_items import new_item_stack, sync_magic_items_to_unit
+
+    contract = json.loads((ROOT / "docs/focused-party-builds.json").read_text(encoding="utf-8"))
+    rec = finalize_character(CharacterDraft.model_validate(contract["members"][0]["draft"]))
+    gear.normalize(rec)
+    shop_wand = new_item_stack("wand_of_magic_missiles", qty=1, identified=True)
+    rec.carried.append(shop_wand)
+    rec.equipped.weapon_sets[0].off_hand = "wand_of_magic_missiles"
+    unit = unit_from_character(rec, (2, 2), "N", unit_id=rec.id)
+    sync_magic_items_to_unit(rec, unit)
+    project_wand_to_unit(rec, unit)
+    assert "wand_magic_missiles" in unit.granted_abilities
+    assert "wand_magic_missiles_3" in unit.granted_abilities
+    assert unit.feature_uses["wand_charges"] == 7
+    unit.feature_uses["wand_charges"] = 3
+    reconcile_wand_from_unit(rec, unit)
+    assert find_wand_stack(rec).charges == 3
+

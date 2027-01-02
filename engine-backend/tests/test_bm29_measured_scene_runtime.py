@@ -541,7 +541,7 @@ def test_native_elapsed_snapshot_refuses_paused_conditions_before_any_mutation()
 
 
 def _literal_seven_record():
-    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS, SCHEMA14_UNIT_DEFAULTS
+    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS, SCHEMA14_UNIT_DEFAULTS, SCHEMA15_ITEM_STACK_DEFAULTS
     from test_bm26a_persistence import complete_record
     value=complete_record()
     for checkpoint in (value.snapshot,value.precombat):
@@ -550,13 +550,15 @@ def _literal_seven_record():
         checkpoint.state.party.records[hero.id].hp=1
         hero.spell_slots_1=hero.spell_slots_2=hero.spell_slots_3=0
         hero.sorcerous_restoration_used=True
-    from adventure.campaign_state import SCHEMA13_STATE_DEFAULTS
+    from adventure.campaign_state import SCHEMA13_STATE_DEFAULTS, SCHEMA15_STATE_DEFAULTS
     raw=json.loads(value.model_dump_json())
     raw['schema_version']=7
     for key in ('snapshot','precombat'):
         assert raw[key]['state'].pop('scene_positions')=={}
         assert raw[key]['state'].pop('native_scene_receipts')=={}
         for field in SCHEMA13_STATE_DEFAULTS:
+            raw[key]['state'].pop(field, None)
+        for field in SCHEMA15_STATE_DEFAULTS:
             raw[key]['state'].pop(field, None)
         for hero_row in raw[key]['state']['party']['units'].values():
             for field in SCHEMA12_UNIT_DEFAULTS:
@@ -566,6 +568,9 @@ def _literal_seven_record():
         for rec_row in raw[key]['state']['party']['records'].values():
             for field in SCHEMA12_RECORD_DEFAULTS:
                 rec_row.pop(field, None)
+            for stack in rec_row.get('carried', ()):
+                for field in SCHEMA15_ITEM_STACK_DEFAULTS:
+                    stack.pop(field, None)
     return value,raw
 
 
@@ -626,9 +631,9 @@ def test_seven_future_scene_field_refuses_before_any_repair(checkpoint,field):
 
 
 def test_manual_digest_eight_keeps_literal_seven_shape_only_when_new_tables_are_empty():
-    from adventure.campaign_state import SCHEMA13_STATE_DEFAULTS
+    from adventure.campaign_state import SCHEMA13_STATE_DEFAULTS, SCHEMA15_STATE_DEFAULTS
     from campaign_manual_saves import ManualSave,_legacy_shape
-    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS, SCHEMA14_UNIT_DEFAULTS
+    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS, SCHEMA14_UNIT_DEFAULTS, SCHEMA15_ITEM_STACK_DEFAULTS
     from test_bm26a_persistence import complete_record
     value=complete_record()
     # Simulate a genuine migrated v7/v8 record where Schema-12 fields hold their
@@ -639,6 +644,8 @@ def test_manual_digest_eight_keeps_literal_seven_shape_only_when_new_tables_are_
     literal_eight=deepcopy(current)
     for field in SCHEMA13_STATE_DEFAULTS:
         literal_eight.pop(field, None)
+    for field in SCHEMA15_STATE_DEFAULTS:
+        literal_eight.pop(field, None)
     for hero_row in literal_eight['party']['units'].values():
         for field in SCHEMA12_UNIT_DEFAULTS:
             hero_row.pop(field, None)
@@ -647,13 +654,16 @@ def test_manual_digest_eight_keeps_literal_seven_shape_only_when_new_tables_are_
     for rec_row in literal_eight['party']['records'].values():
         for field in SCHEMA12_RECORD_DEFAULTS:
             rec_row.pop(field, None)
+        for stack in rec_row.get('carried', ()):
+            for field in SCHEMA15_ITEM_STACK_DEFAULTS:
+                stack.pop(field, None)
     literal_seven=deepcopy(literal_eight)
     assert literal_seven.pop('scene_positions')=={}
     assert literal_seven.pop('native_scene_receipts')=={}
     assert _legacy_shape(deepcopy(current),7)==literal_seven
     assert _legacy_shape(deepcopy(current),8)==literal_eight
-    assert _legacy_shape(deepcopy(current),14)==current
-    assert ManualSave.model_fields['version'].default==14
+    assert _legacy_shape(deepcopy(current),15)==current
+    assert ManualSave.model_fields['version'].default==15
     for field in ('scene_positions','native_scene_receipts'):
         # Pure digest fault input, never admitted scene authority. Nonempty new
         # data remains hashed, so it cannot be hidden under any earlier version.

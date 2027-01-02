@@ -1504,7 +1504,7 @@ export interface MeasuredEffectPoint {
 export interface MerchantChoice {
   id: string;
   name: string;
-  portrait?: string;
+  portrait_url?: string;
   subtitle?: string;
 }
 

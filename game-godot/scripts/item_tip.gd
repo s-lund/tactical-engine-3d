@@ -26,9 +26,9 @@ func _init(compact_ := false) -> void:
 	_actions.visible = false
 	_root.add_child(_actions)
 
-## Metric weight string (always converted via Metric.of so lb -> kg cleanly).
+## Raw weight string in lb (Godot's Metric Translation converts lb -> kg at render time, keeping .text parity with browser).
 static func metric_weight(weight_lb: float) -> String:
-	return Metric.of("%s lb" % Gear.number(weight_lb))
+	return "%s lb" % Gear.number(weight_lb)
 
 ## Compact gold action button matching "small" button height so inspector action rows align cleanly.
 static func action_button(text: String, name_: String, press: Callable, primary := false, says := "") -> Button:
@@ -241,7 +241,7 @@ func _build_card(item: Dictionary, is_compare: bool, header_tag: String) -> VBox
 		for raw_line: Variant in stats:
 			var s := str(raw_line)
 			if s.begins_with("Weight:") and "Value:" in s: continue
-			shown_lines.append(Metric.of(s))
+			shown_lines.append(s)
 		if not shown_lines.is_empty():
 			var st_lbl := Ui.label(" · ".join(shown_lines) if compact else "\n".join(shown_lines), 14, Color("#EFE3C8"))
 			st_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -250,7 +250,7 @@ func _build_card(item: Dictionary, is_compare: bool, header_tag: String) -> VBox
 	# Short description
 	var desc := str(item.get("description", "") if item.get("description") != null else "")
 	if desc != "" and not is_compare:
-		var dl := Ui.label(Metric.of(desc), 14, Color("#C5B291"))
+		var dl := Ui.label(desc, 14, Color("#C5B291"))
 		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if compact:
 			dl.max_lines_visible = 2
@@ -260,10 +260,10 @@ func _build_card(item: Dictionary, is_compare: bool, header_tag: String) -> VBox
 	# Warnings: attunement ineligibility, tier lock, or unsellable protection
 	var warn := str(item.get("locked_reason", "") if item.get("locked_reason") != null else "")
 	if warn == "": warn = str(item.get("_unsellable_reason", "") if item.get("_unsellable_reason") != null else "")
-	if warn == "" and item.get("attune_reason") is String and str(item.attune_reason) != "":
+	if warn == "" and bool(item.get("requires_attunement", false)) and not bool(item.get("attuned", false)) and item.get("attune_reason") is String and str(item.attune_reason) != "":
 		warn = str(item.attune_reason)
 	if warn != "" and not is_compare:
-		var wl := Ui.label(Metric.of(warn), 14, Color("#FDBA74"), Ui.strong())
+		var wl := Ui.label(warn, 14, Color("#FDBA74"), Ui.strong())
 		wl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(wl)
 

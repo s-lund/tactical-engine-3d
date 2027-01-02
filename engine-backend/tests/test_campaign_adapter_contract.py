@@ -1177,6 +1177,8 @@ def test_campaign_api_models_preserve_rest_shapes_and_imports() -> None:
         "keepsakes",
         "road_arrival",
         "road_remarks",
+        "merchant",
+        "available_merchants",
     }
 
     # New typed adapter contract models validate strictly (extra='forbid', strict bool/int separation).

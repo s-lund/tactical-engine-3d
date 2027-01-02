@@ -155,13 +155,19 @@ def _scroll_registry_item(item_id: str) -> RegistryItem | None:
     )
 
 
+_ITEM_ALIASES: dict[str, str] = {
+    "wand_magic_missiles": "wand_of_magic_missiles",
+}
+
+
 def get_item(item_id: str | None) -> RegistryItem | None:
     if not item_id:
         return None
-    if item_id in ITEMS:
-        return ITEMS[item_id]
-    if is_spell_scroll(item_id):
-        return _scroll_registry_item(item_id)
+    resolved = _ITEM_ALIASES.get(item_id, item_id)
+    if resolved in ITEMS:
+        return ITEMS[resolved]
+    if is_spell_scroll(resolved):
+        return _scroll_registry_item(resolved)
     return None
 
 

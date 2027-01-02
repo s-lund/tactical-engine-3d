@@ -14,6 +14,7 @@ from models import CharacterRecord, ItemStack, Unit
 from srd.dice import Dice
 
 WAND_ITEM_ID = "wand_magic_missiles"
+WAND_ITEM_IDS: frozenset[str] = frozenset({"wand_magic_missiles", "wand_of_magic_missiles"})
 WAND_DISPLAY_NAME = "Wand of Magic Missiles"
 WAND_MAX_CHARGES = 7
 WAND_ABILITY_IDS: tuple[str, ...] = (
@@ -24,9 +25,13 @@ WAND_ABILITY_IDS: tuple[str, ...] = (
 
 
 def find_wand_stack(record: CharacterRecord) -> ItemStack | None:
-    """Return the first carried Wand of Magic Missiles stack, if any."""
+    """Return the first carried Wand of Magic Missiles stack, if any.
+
+    Recognizes both the Drowned Mill / Hollowbeck handover ID (`wand_magic_missiles`)
+    and the SRD 5.2.1 registry / merchant ID (`wand_of_magic_missiles`).
+    """
     for stack in record.carried:
-        if stack.id == WAND_ITEM_ID and stack.qty > 0:
+        if stack.id in WAND_ITEM_IDS and stack.qty > 0 and stack.identified:
             return stack
     return None
 

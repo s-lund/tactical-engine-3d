@@ -37,6 +37,15 @@ func waits(b: Button, usable := true) -> Button:
 	_let(b, usable and not _blocked())
 	return b
 
+## Update a tracked button's non-busy enabled state so busy(false) never re-enables an invalid action.
+func allow(b: Button, usable: bool) -> void:
+	for w in _waits:
+		if w[0] == b:
+			w[1] = usable
+			_let(b, usable and not _blocked())
+			return
+	waits(b, usable)
+
 func busy(on: bool) -> void: for w in _waits: _let(w[0], w[1] and not on)
 
 static func _let(b: Button, usable: bool) -> void:

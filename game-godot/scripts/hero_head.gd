@@ -37,7 +37,9 @@ func _init(look_: Dictionary, body: Dictionary, threads_ := 1, head_scale_ := 1.
 	_face(face)
 	_attachments()
 	_strands("Brows", face, "brows", face.meta.brows, false)
+	var hide_hair: bool = bool(body.get("hide_hair", false))
 	for s: Array in [["hair", "Hair"], ["beards", "Beard"]]:
+		if s[0] == "hair" and hide_hair: continue
 		var name_: Variant = look.hair if s[0] == "hair" else look.beard
 		if name_ == null: continue
 		var f := Shelf.at("res://heroes/heads/%s_%s_%s.bin" % [s[0], name_, look.face])

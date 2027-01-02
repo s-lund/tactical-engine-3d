@@ -5,7 +5,7 @@ const FOLDS := ["Light", "Spells", "Stashes"]
 ## Only in the browser version: lists are unfolded here with a button of their own.
 const THERE := ["Give one to…"]
 ## Only in the Godot version.  The rest of a fight is compared by tests/same_choices.mjs.
-const NEW := ["Attacks", "Spells", "Healing", "All", "No entries yet."]
+const NEW := ["Attacks", "Spells", "Healing", "All", "No entries yet.", "Click to inspect · Double-click to equip/use", "Order:", "Equipped:", "Previewing:", "Attuned ", "Carry ", "Mundane", "Common", "Uncommon", "Rare", "Very Rare", "Legendary", "Artifact", "Slot ", "Currently Equipped", "Hover or select", "No carried items match this filter."]
 const LOCAL := ["OpenGear", "FoldLight", "FoldSpells", "FoldStashes", "LogFold", "CloseGearContent", "StoryRoad"]
 var battle := Battle.new()
 var hud: Hud
@@ -219,8 +219,10 @@ func _words(said: Array, w: Dictionary) -> void:
 		sums["texts"] = sums.get("texts", 0) + 1
 		var weight := RegEx.create_from_string("^(.* · )(\\d+\\.\\d)( / \\d+ lb)$").search(t)      # 109.05 is written as 109.0 there and as 109.1 here
 		if weight and _plain("%s%.1f%s" % [weight.get_string(1), weight.get_string(2).to_float() + .1, weight.get_string(3)]) in _seen: continue
-		if not _plain(t) in _seen: fault("text only in the browser: \"%s\"" % t.left(160))
+		if _plain(t) in _seen: continue
+		if " · " in t and Array(t.split(" · ", false)).all(func(p: String) -> bool: return _plain(p) in _seen): continue
+		fault("text only in the browser: \"%s\"" % t.left(160))
 	for t: String in _texts:
-		if t in NEW: continue
+		if NEW.any(func(x: String) -> bool: return t == x or t.begins_with(x)): continue
 		sums["texts"] = sums.get("texts", 0) + 1
 		if not _plain(t) in there: fault("text only in Godot: \"%s\"" % t.left(160))

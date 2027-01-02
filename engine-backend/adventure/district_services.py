@@ -358,7 +358,9 @@ def rest(state: State, ir: Candidate, kind: str, rng: random.Random, *, work=Non
             simulation._leave_wild_shape(unit)
             unit.timed_conditions.pop('wild_shape', None)
     state.short_rest_heroes = []
+    prev_day = state.elapsed_rounds // (24 * ROUNDS_PER_HOUR)
     elapse(state, wait + 8 * ROUNDS_PER_HOUR, rng, program=ir, work=work)
+    crossed_dawn = (state.elapsed_rounds // (24 * ROUNDS_PER_HOUR)) > prev_day
     if state.mode == 'defeated':
         return
     from srd.mastery import capacity
@@ -377,8 +379,14 @@ def rest(state: State, ir: Candidate, kind: str, rng: random.Random, *, work=Non
             unit.spell_choice_revision += 1
     state.last_rest_round = state.elapsed_rounds
     on_long_rest(state)
+    from adventure.wand_campaign import WAND_ITEM_IDS
     from srd.magic_items import recharge_items_at_dawn
-    recharge_items_at_dawn(state.party.records, state.party.units, Dice(rng))
+    recharge_items_at_dawn(
+        state.party.records,
+        state.party.units,
+        Dice(rng),
+        skip_ids=WAND_ITEM_IDS if crossed_dawn else frozenset(),
+    )
     _sync_hp(state)
 
 

@@ -52,12 +52,13 @@ RARITY_MAX_STOCK: dict[str, int | None] = {
     "artifact": 1,
 }
 
-# Protected quest / key items that merchants never buy
+# Protected quest / key / non-resellable temple supply items that merchants never buy
 PROTECTED_QUEST_ITEMS: frozenset[str] = frozenset({
     "spellbook",
     "holy_symbol",
     "arcane_focus",
     "druidic_focus",
+    "diamond_300gp",
 })
 
 
@@ -388,11 +389,12 @@ def acquire_item(
     qty: int = 1,
     quality: str | None = None,
     identified: bool = True,
+    charges: int | None = None,
 ) -> ItemStack:
     """Add an item to `record.carried` with monotonic `acquired_round` & `acquired_seq`."""
     meta = get_item(item_id)
     stackable = bool(meta.stackable) if meta else True
-    if stackable and identified and not (meta and (meta.max_charges or meta.requires_attunement)):
+    if stackable and identified and charges is None and not (meta and (meta.max_charges or meta.requires_attunement)):
         for existing in record.carried:
             if existing.id == item_id and existing.quality == quality and existing.identified == identified:
                 existing.qty += qty
@@ -413,6 +415,7 @@ def acquire_item(
             identified=identified,
             acquired_round=state.elapsed_rounds,
             acquired_seq=seq,
+            charges=charges,
         )
         record.carried.append(stack)
         created = stack
@@ -635,6 +638,9 @@ def _build_offer_row(
     stock_remaining: int | None,
     max_stock: int | None,
     is_buyback: bool = False,
+    instance_id: str | None = None,
+    identified: bool = True,
+    charges: int | None = None,
 ) -> ShopOffer:
     meta = get_item(item_id)
     locked_reason = (
@@ -645,6 +651,7 @@ def _build_offer_row(
     if stock_remaining is not None and stock_remaining <= 0 and locked_reason is None:
         locked_reason = "Out of stock until merchant restocks."
     icon_key = meta.icon_key if meta else item_id.replace(".", "_")
+    resolved_charges = charges if charges is not None else (meta.max_charges if (meta and meta.max_charges) else None)
     return ShopOffer(
         id=offer_id,
         item=item_id,
@@ -654,17 +661,21 @@ def _build_offer_row(
         name=display_name,
         category=meta.category if meta else "gear",
         slot=meta.slot if meta else None,
-        rarity=meta.rarity if meta else "mundane",
+        rarity=(meta.rarity if (meta and identified) else ("uncommon" if meta and meta.magic else "mundane")),
         weight_lb=(meta.weight_lb if meta else devices.unit_weight(item_id)) * qty,
         stock=stock_remaining,
         max_stock=max_stock,
         locked_reason=locked_reason,
         from_buyback=is_buyback,
-        requires_attunement=bool(meta and meta.requires_attunement),
+        instance_id=instance_id,
+        identified=identified,
+        requires_attunement=bool(meta and meta.requires_attunement and identified),
+        charges=resolved_charges,
+        max_charges=meta.max_charges if (meta and identified) else None,
         icon_key=icon_key,
         icon_url=_icon_url(icon_key, meta.category if meta else "gear"),
-        description=meta.description if meta else "",
-        stats_lines=item_stats_lines(item_id, identified=True),
+        description=(meta.description if identified else "Unidentified magic item. Use Identify or study during a Short Rest.") if meta else "",
+        stats_lines=item_stats_lines(item_id, identified=identified),
         shader_fx=dict(meta.shader_fx) if meta else {},
         mesh_ref=dict(meta.mesh_ref) if meta else {},
         model_status=meta.model_status if meta else "icon_only",
@@ -696,7 +707,7 @@ def hub_merchants_at_location(state: State, program, *, active_arc: str | None =
         reg_id = f"shop.region.{active_arc}"
         if reg_id in MERCHANT_PROFILES:
             p = MERCHANT_PROFILES[reg_id]
-            return [{"id": p.id, "name": p.name, "subtitle": p.subtitle, "portrait": p.portrait}]
+            return [{"id": p.id, "name": p.name, "subtitle": p.subtitle, "portrait_url": p.portrait}]
         return []
     out: list[dict[str, str]] = []
     seen: set[str] = set()
@@ -709,12 +720,12 @@ def hub_merchants_at_location(state: State, program, *, active_arc: str | None =
         if state.location in prof.location_ids or (prof.hub_accessible and state.location in HUB_TOWN_LOCATIONS):
             if prof.id not in seen:
                 seen.add(prof.id)
-                out.append({"id": prof.id, "name": prof.name, "subtitle": prof.subtitle, "portrait": prof.portrait})
+                out.append({"id": prof.id, "name": prof.name, "subtitle": prof.subtitle, "portrait_url": prof.portrait})
     if not out and program is not None:
         fshop = next((s for s in getattr(program, "shops", ()) if s.location == state.location), None)
         if fshop is not None:
             p = _profile_for(fshop.id, program)
-            out.append({"id": p.id, "name": p.name, "subtitle": p.subtitle, "portrait": p.portrait})
+            out.append({"id": p.id, "name": p.name, "subtitle": p.subtitle, "portrait_url": p.portrait})
     return out
 
 
@@ -822,6 +833,9 @@ def project_merchant_view(
                 stock_remaining=row.qty,
                 max_stock=row.qty,
                 is_buyback=True,
+                instance_id=row.instance_id,
+                identified=row.identified,
+                charges=row.charges,
             )
         )
 
@@ -1076,9 +1090,15 @@ def execute_barter(
             row: MerchantLedgerItem = b["buyback_row"]
             row.qty -= b["qty"]
             mstate.buyback = [x for x in mstate.buyback if x.qty > 0]
-            st = acquire_item(state, buyer_rec, b["item_id"], qty=b["qty"], quality=b["quality"], identified=b["identified"])
-            if b["charges"] is not None:
-                st.charges = b["charges"]
+            acquire_item(
+                state,
+                buyer_rec,
+                b["item_id"],
+                qty=b["qty"],
+                quality=b["quality"],
+                identified=b["identified"],
+                charges=b["charges"],
+            )
         else:
             if b.get("has_finite_stock"):
                 mstate.stock[b["item_id"]] = max(0, mstate.stock.get(b["item_id"], 0) - b["units_bought"])
