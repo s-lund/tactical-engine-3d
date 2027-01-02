@@ -1,4 +1,4 @@
-"""Compare the live regional deployments on maps 13–21 with the previous open floor."""
+"""Compare the live regional deployments on maps 15 and 19–21 with the previous open floor."""
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -12,12 +12,7 @@ from srd.hide import would_have_los
 
 # Region, encounter, party level and fixed endpoints of the same hero's trip.
 SITES = {
-    "rednut": ("greywoods_shire", "encounter.bmgw.0302_rednut_snakes", 7, (7, 9), (7, 5)),
-    "thornbrush": ("castle_intrigue", "encounter.bmci.thornbrush_boars", 6, (7, 9), (7, 5)),
     "scriptorium": ("castle_intrigue", "encounter.bmci.deep_vault_scriptorium", 9, (6, 9), (6, 3)),
-    "wagons": ("borders", "encounter.bmb1.troll_wagon_pack", 5, (7, 9), (7, 4)),
-    "cove": ("vasan", "encounter.bmv.supply_guards", 6, (6, 9), (6, 4)),
-    "brood": ("northeast_wilds", "encounter.bmnw.2401_ant_queen_chamber", 10, (6, 9), (6, 5)),
     "farm": ("ostrobard", "encounter.bmo.1503_hippogriffs", 6, (11, 21), (11, 4)),
     "silver": ("dragon_mountain", "encounter.bmdm.1902_silver_mines", 8, (12, 21), (12, 5)),
     "forge": ("western_wilds", "encounter.bmww.0105_daur_anthar_guardian", 10, (11, 21), (11, 5)),
@@ -30,12 +25,7 @@ PREVIOUS_ROUTES = {
 }
 # Legal stopping places on both sides, keyed by creature width in squares.
 PASSAGES = {
-    "rednut": {3: {(3, 6), (9, 6)}},
-    "thornbrush": {2: {(4, 5), (8, 5)}},
     "scriptorium": {1: {(4, 6), (8, 6)}},
-    "wagons": {2: {(4, 5), (9, 6)}, 1: {(4, 6), (9, 6)}},
-    "cove": {1: {(4, 6), (8, 6)}},
-    "brood": {3: {(2, 5), (7, 5)}, 2: {(3, 5), (7, 5)}, 1: {(4, 6), (7, 6)}},
     "farm": {2: {(8, 11), (13, 11)}, 1: {(9, 11), (13, 11)}},
     "silver": {2: {(8, 11), (13, 11)}, 1: {(9, 11), (13, 11)}},
     "forge": {2: {(9, 11), (13, 11)}, 1: {(10, 11), (13, 11)}},

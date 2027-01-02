@@ -6,17 +6,26 @@ from models import Unit, Vec3
 # Northwest anchors in combatant order. Other regional encounters keep
 # their original 14 by 12 arena and northern deployment.
 _DEFAULT_SPAWNS = ((5, 2), (8, 2), (2, 3), (10, 3), (2, 1), (9, 4), (4, 4), (11, 2))
-_WIDE_SPAWNS = {
-    "encounter.bmo.1503_hippogriffs": ((9, 2), (13, 2), (4, 6), (18, 6)),
-    "encounter.bmdm.1902_silver_mines": ((9, 3), (16, 3)),
-    "encounter.bmww.0105_daur_anthar_guardian": ((9, 3), (13, 3)),
+_FORMATIONS = {
+    "encounter.bmgw.0409_strangeholms_oozes": (24, 24, ((7, 3), (14, 6), (4, 8))),
+    "encounter.bmgw.0608_ashdown_creek": (24, 24, ((16, 7), (20, 12), (10, 8))),
+    "encounter.bmsf.1709_weretiger_monolith": (18, 18, ((8, 2), (14, 6), (2, 5))),
+    "encounter.bmsb.1112_wreck": (24, 24, ((8, 5), (17, 7), (3, 8))),
+    "encounter.bmsb.2416_azure_trial": (18, 16, ((8, 2), (12, 3), (3, 3))),
+    "encounter.bmsb.2714_skeleton": (18, 24, ((5, 4), (12, 7))),
+    "encounter.bmgw.0302_rednut_snakes": (24, 24, ((3, 5), (10, 7), (1, 10), (6, 3), (18, 5))),
+    "encounter.bmci.thornbrush_boars": (18, 18, ((6, 3), (11, 4), (3, 3), (14, 6))),
+    "encounter.bmb1.troll_wagon_pack": (24, 18, ((9, 5), (16, 4))),
+    "encounter.bmv.supply_guards": (18, 24, ((7, 7), (10, 6), (3, 9), (13, 7), (6, 4))),
+    "encounter.bmnw.2401_ant_queen_chamber": (14, 16, ((5, 2), (9, 3), (2, 4), (11, 5), (1, 1))),
+    "encounter.bmo.1503_hippogriffs": (24, 24, ((9, 2), (13, 2), (4, 6), (18, 6))),
+    "encounter.bmdm.1902_silver_mines": (24, 24, ((9, 3), (16, 3))),
+    "encounter.bmww.0105_daur_anthar_guardian": (24, 24, ((9, 3), (13, 3))),
 }
 
 
 def regional_formation(encounter_id: str) -> tuple[int, int, tuple[tuple[int, int], ...]]:
-    if encounter_id in _WIDE_SPAWNS:
-        return 24, 24, _WIDE_SPAWNS[encounter_id]
-    return 14, 12, _DEFAULT_SPAWNS
+    return _FORMATIONS.get(encounter_id, (14, 12, _DEFAULT_SPAWNS))
 
 
 # Playing on a Grid and Cover, rules/SRD_CC_v5.2.pdf. Each connected
@@ -24,50 +33,62 @@ def regional_formation(encounter_id: str) -> tuple[int, int, tuple[tuple[int, in
 # supplies directional half cover. Treasure still belongs to the arc reward.
 # ID, name, northwest cell, width and depth in squares, facing.
 _OBSTACLES = {
+    "encounter.bmgw.0409_strangeholms_oozes": (
+        ("holms-west-fence", "West outer hurdle", 5, 12, 2, 1, "S"),
+        ("holms-west-gap", "West inner hurdle", 7, 12, 2, 1, "S"),
+        ("holms-east-gap", "East inner hurdle", 12, 12, 2, 1, "S"),
+        ("holms-east-fence", "East outer hurdle", 14, 12, 2, 1, "S"),
+        ("holms-tree", "Orchard oak", 16, 11, 2, 2, "S"),
+    ),
+    "encounter.bmgw.0608_ashdown_creek": (
+        ("ashdown-timber", "Cut timber", 14, 16, 1, 2, "E"),
+        ("ashdown-stack", "Spare logs", 14, 14, 1, 2, "E"),
+        ("ashdown-log", "Fallen trunk", 7, 11, 3, 1, "S"),
+    ),
     "encounter.bmsb.1112_wreck": (
-        ("fleet-frames", "Broken galley", 4, 6, 3, 1, "S"),
-        ("fleet-port", "Sealed cargo", 3, 7, 1, 1, "S"),
-        ("fleet-hold", "Spilled cargo", 7, 6, 1, 1, "N"),
+        ("fleet-frames", "Broken galley", 8, 12, 3, 1, "S"),
+        ("fleet-port", "Sealed cargo", 7, 13, 1, 1, "S"),
+        ("fleet-hold", "Spilled cargo", 12, 12, 1, 1, "N"),
     ),
     "encounter.bmsb.2416_azure_trial": (
-        ("garden-west", "West reef", 3, 6, 2, 2, "S"),
-        ("garden-east", "East reef", 8, 5, 2, 2, "N"),
+        ("garden-west", "West reef", 5, 8, 2, 2, "S"),
+        ("garden-east", "East reef", 10, 7, 2, 2, "N"),
     ),
     "encounter.bmsb.2714_skeleton": (
-        ("trench-ribs", "Crystal ribs", 2, 5, 3, 3, "S"),
-        ("trench-spine", "Broken spine", 5, 6, 2, 1, "S"),
-        ("trench-drift", "Drifting vertebrae", 8, 5, 2, 1, "N"),
+        ("trench-ribs", "Crystal ribs", 5, 11, 3, 3, "S"),
+        ("trench-spine", "Broken spine", 8, 12, 2, 1, "S"),
+        ("trench-drift", "Drifting vertebrae", 11, 11, 2, 1, "N"),
     ),
     "encounter.bmgw.0302_rednut_snakes": (
-        ("rednut-stranded-trunk", "Stranded trunk", 6, 6, 3, 1, "S"),
-        ("rednut-rooted-rednut", "Rooted Rednut", 0, 8, 2, 2, "S"),
+        ("rednut-stranded-trunk", "Stranded trunk", 10, 12, 3, 1, "S"),
+        ("rednut-rooted-rednut", "Rooted Rednut", 1, 15, 2, 2, "S"),
     ),
     "encounter.bmci.thornbrush_boars": (
-        ("thornbrush-trail-fork", "Trail fork", 6, 6, 2, 1, "S"),
-        ("thornbrush-west-spur", "West spur", 3, 5, 1, 2, "E"),
-        ("thornbrush-west-thicket", "West thicket", 1, 6, 2, 1, "N"),
-        ("thornbrush-east-spur", "East spur", 10, 5, 2, 1, "S"),
-        ("thornbrush-east-thicket", "East thicket", 10, 6, 1, 2, "W"),
-        ("thornbrush-north-thicket", "North thicket", 4, 1, 1, 2, "E"),
+        ("thornbrush-trail-fork", "Trail fork", 8, 9, 2, 1, "S"),
+        ("thornbrush-west-spur", "West spur", 5, 8, 1, 2, "E"),
+        ("thornbrush-west-thicket", "West thicket", 3, 9, 2, 1, "N"),
+        ("thornbrush-east-spur", "East spur", 12, 8, 2, 1, "S"),
+        ("thornbrush-east-thicket", "East thicket", 12, 9, 1, 2, "W"),
+        ("thornbrush-north-thicket", "North thicket", 6, 5, 1, 2, "E"),
+    ),
+    "encounter.bmb1.troll_wagon_pack": (
+        ("wagons-overturned-wagon", "Overturned wagon", 11, 8, 3, 2, "S"),
+        ("wagons-broken-axle", "Broken axle", 5, 9, 2, 3, "E"),
+        ("wagons-east-wagon", "East wagon", 18, 5, 2, 3, "W"),
+    ),
+    "encounter.bmv.supply_guards": (
+        ("cove-long-screen", "Long screen", 7, 12, 3, 1, "S"),
+        ("cove-water-and-oars", "Water and oars", 7, 11, 2, 1, "S"),
+        ("cove-shore-screen", "Shore screen", 12, 9, 1, 3, "W"),
+        ("cove-pork-barrels", "Pork barrels", 13, 10, 1, 2, "W"),
+    ),
+    "encounter.bmnw.2401_ant_queen_chamber": (
+        ("brood-central-rib", "Central rib", 5, 8, 2, 1, "S"),
+        ("brood-east-rib", "East rib", 10, 7, 1, 2, "W"),
+        ("brood-west-rib", "West rib", 2, 10, 2, 1, "N"),
     ),
     "encounter.bmci.deep_vault_scriptorium": (
         ("scriptorium-writing-table", "Writing table", 5, 6, 3, 1, "S"),
-    ),
-    "encounter.bmb1.troll_wagon_pack": (
-        ("wagons-overturned-wagon", "Overturned wagon", 6, 5, 3, 2, "S"),
-        ("wagons-broken-axle", "Broken axle", 2, 6, 2, 3, "E"),
-        ("wagons-east-wagon", "East wagon", 11, 3, 2, 3, "W"),
-    ),
-    "encounter.bmv.supply_guards": (
-        ("cove-long-screen", "Long screen", 5, 6, 3, 1, "S"),
-        ("cove-water-and-oars", "Water and oars", 5, 5, 2, 1, "S"),
-        ("cove-shore-screen", "Shore screen", 9, 4, 1, 3, "W"),
-        ("cove-pork-barrels", "Pork barrels", 10, 5, 1, 2, "W"),
-    ),
-    "encounter.bmnw.2401_ant_queen_chamber": (
-        ("brood-central-rib", "Central rib", 5, 6, 2, 1, "S"),
-        ("brood-east-rib", "East rib", 10, 5, 1, 2, "W"),
-        ("brood-west-rib", "West rib", 2, 8, 2, 1, "N"),
     ),
     "encounter.bmo.1503_hippogriffs": (
         ("farm-broken-pigsty", "Broken pigsty", 10, 11, 3, 2, "S"),

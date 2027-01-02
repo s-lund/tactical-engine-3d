@@ -17,12 +17,13 @@
 
 - [x] **Faster campaign server (30 December 2026)** — Campaign fights need about a third less time per request and the room map about 40% less, with the same replies, dice and saves. [Measurements](docs/restructuring/benchmark.md#10-campaign-fights-and-the-room-map-30-december-2026) · [Learnings](learnings/2026-12-30-campaign-server-speed.md) · [Prompt](prompts/2026-12-30-campaign-server-speed.md).
 
+- [x] **Battlefield sizes for maps 1–21** — [Eleven resized openings](docs/scenery-placement-alignment.md#size-review-for-maps-121) are live on maps 7–14 and 16–18. Start with 24×24 and fit the terrain or room. [Rebuild the comparisons](prompts/2027-01-02-scenery-size-review.md) to check formation, cover and approaches against the previous 14×12 layouts.
 - [x] **Ostrobard, Dragon Mountain and Western Wilds scenery** — [Maps 19–21](docs/scenery-placement-alignment.md#ostrobard-dragon-mountain-and-western-wilds) open on 24 × 24 grids with sixteen static half-cover objects across the three battles. [Rebuild and compare](prompts/2027-01-01-scenery-19-21.md) the live formations with the previous 14 × 12 openings.
 - [x] **Borders, Vasan and Northeast Wilds scenery** — [Maps 16–18](docs/scenery-placement-alignment.md#borders-vasan-and-northeast-wilds) use overturned wagons, screened stores and clay ridges in live battles. Ten server objects provide directional half cover. [Rebuild and compare](prompts/2026-12-31-scenery-16-18.md) the live openings with the previous floors.
 
-- [x] **Greywoods Shire and Castle Intrigue scenery** — [Maps 13–15](docs/scenery-placement-alignment.md#greywoods-shire-and-castle-intrigue) use the approved river bend, boar trails and shuttered scriptorium in live battles. The server reserves nine obstacles before spawning enemies. [Rebuild and compare](prompts/2026-12-31-scenery-preview-checks.md) with the previous open floors.
+- [x] **Greywoods Shire and Castle Intrigue scenery** — [Maps 13–15](docs/scenery-placement-alignment.md#greywoods-shire-and-castle-intrigue) use the approved river bend, boar trails and shuttered scriptorium in live battles. The server reserves nine obstacles before spawning enemies. [Rebuild and compare](prompts/2026-12-31-scenery-preview-checks.md) with the previous layouts.
 
-- [x] **Smoking Bay scenery** — The Imperial Fleet, Azure Trial and Crystal Trench use [nine reusable models](prompts/2026-12-30-smoking-bay-scenery.md) and live tactical obstacles. [Maps 10–12](game-godot/placements.cmd) compare routes and cover with the previous open floor.
+- [x] **Smoking Bay scenery** — The Imperial Fleet, Azure Trial and Crystal Trench use [nine reusable models](prompts/2026-12-30-smoking-bay-scenery.md) and live tactical obstacles. [Maps 10–12](game-godot/placements.cmd) compare routes and cover with the previous 14×12 layouts.
 
 - [x] **Regional scenery** — Holms Ridge, Ashdown Creek and the Tave Marshes use [nine reusable models](prompts/2026-12-30-regional-scenery.md) in live battles. [Maps 7–9](game-godot/placements.cmd) show the same keep terrace, timber ford and moonlit tidal channels.
 

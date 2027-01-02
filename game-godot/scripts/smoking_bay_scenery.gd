@@ -112,9 +112,9 @@ static func seabed(land: Land, site: String) -> void:
 	mat.set_shader_parameter("mask", ImageTexture.create_from_image(mask))
 	mat.set_shader_parameter("more", ImageTexture.create_from_image(more))
 	land.stage.ground.add_child(land._pebbles(func(_x: float,_z: float) -> Array: return [.15,0.,0.,.16]))
-	if site == "fleet": _splinters(land.stage.ground)
+	if site == "fleet": _splinters(land.stage.ground,land.bank_margin.x)
 
-static func _splinters(ground: Node3D) -> void:
+static func _splinters(ground: Node3D,extension: float) -> void:
 	# Flush, partly buried splinters carry the line of the keel across the gap.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1112
@@ -127,7 +127,7 @@ static func _splinters(ground: Node3D) -> void:
 		box.size = Vector3(rng.randf_range(.27,1.55),.078,rng.randf_range(.052,.163))
 		beam.mesh = box
 		beam.material_override = dark
-		beam.position = Vector3(rng.randf_range(-10.93,-4.41),-.024,rng.randfn(.64,.62))
+		beam.position = Vector3(rng.randf_range(-10.93-extension,-4.41),-.024,rng.randfn(.64,.62))
 		beam.rotation = Vector3(.03,rng.randfn(.05,.21),.029)
 		ground.add_child(beam)
 

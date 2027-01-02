@@ -1,8 +1,8 @@
 # Placing scenery on tactical maps
 
-**Live maps 1–21.** Run `game-godot\placements.cmd -- --map 19` for [Egbert’s Farm, the silver mines and Daur Anthar](#ostrobard-dragon-mountain-and-western-wilds). The viewer opens on **Live**. Press **Tab** for the previous opening, **B** for story notes and **F** for the example route and footprints.
+**Live maps 1–21.** Run `game-godot\placements.cmd -- --map 7` to open Holms Ridge. The [viewer](../game-godot/placements.cmd) starts on the live layout. Maps 7–21 use disposable campaign openings. **B** toggles the story notes and **F** traces a route.
 
-[Open the viewer](../game-godot/placements.cmd) or run `game-godot\placements.cmd -- --map 16` for [Borders, Vasan and Northeast Wilds](#borders-vasan-and-northeast-wilds). Maps 7–21 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. Maps 10–21 also compare routes and cover with the previous open floor. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
+On maps 7–14 and 16–18, **Tab** restores the previous 14×12 formation, including its original obstacles and banks. Map 15 compares the same room with and without the table. Maps 19–21 compare their 24×24 formations with the previous open floor. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
 
 Select a map in the sidebar or use **← / →**, then click a prop or its group. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares layouts at the same camera angle. **F** shows cover cells in gold and model bases and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
 
@@ -22,6 +22,48 @@ These are opening positions only. The new cover locations matter once characters
 
 **Place each object for a reason.** A server unit supplies an occupied footprint. A terrain feature can supply a visual cue on a tile that a character may still enter. The map author can also dress the surroundings. Give each of these a distinct placement policy. Choose the model only after the space and purpose are known.
 
+## Choosing a battlefield size
+
+**Start at 24×24 squares** (about 36×36 m in Godot). Check where the fight actually takes place. Keep a cellar, store, crypt or other bounded room within its walls. For a pass, road, trench or beach, extend the approach along the terrain before adding width. Check whether a larger floor buys a choice of routes or just more time under fire. Keep the 1.5 m square, model scale and creature footprints fixed.
+
+### Size review for maps 1–21
+
+The [server](../engine-backend/campaign_arc_scenery.py) now opens 11 battles on larger grids. Four have the full 24×24 area. Seven follow the size and shape of their setting. The other ten maps retain their dimensions. The regional default stays 14×12 for encounters without an authored formation.
+
+Run `game-godot\size-review.cmd -- --map 7` for the [size viewer](../game-godot/scripts/size_review.gd). **Tab** compares each resized map with its former opening at the same camera angle and scale. **Keep** indicates a map left at its existing size. Both viewers use the same [campaign comparison](../game-godot/tools/scenery/sizes.py). It measures the live game first and reconstructs the earlier floor only in a disposable session. See the [rebuild instructions](../prompts/2027-01-02-scenery-size-review.md) and [panel review](writing/scenery-size-review.md).
+
+The source links describe the setting. The dimensions and placements are design choices. **Approach** is the least movement cost in squares from any starting hero to a legal position adjacent to an enemy, with the other figures in place. Diagonals and terrain costs count. Weapon reach, initiative and turns are outside this measure. **Cover** counts changed opening cover results across both attack directions. A single value for approach means the current size stays.
+
+| Map and source | Previous | Live | Approach | Cover | Reason |
+| --- | --- | --- | --- | --- | --- |
+| 1 [Drowned Mill](../story/fixture-drowned-mill.md#L222) | 12×10 | 12×10 | 5.66 | — | Two dry ledges face each other across the flooded cellar. A 36 m crossing would greatly extend exposure to the bandits’ crossbows. |
+| 2 [Desecrated Row](../story/fixture-hollowbeck.md#L195) | 12×12 | 12×12 | 5.00 | — | Nine opened graves run along a single wall. Both ends of the row are accessible. |
+| 3 [Mine entrance](../story/fixture-hollowbeck.md#L265) | 10×10 | 10×10 | 3.00 | — | The guard is sitting on a crate just inside a narrow mouth. Keep the short approach and the space outside the threshold. |
+| 4 [Dig floor](../story/fixture-hollowbeck.md#L359) | 16×14 | 16×14 | 6.00 | — | The work face, bench, ramp and spoil occupy one cavern. The heaps already divide the approach. |
+| 5 [Pen guard](../story/fixture-hollowbeck.md#L338) | 8×8 | 8×8 | 3.00 | — | The guard stands between the prisoners and the iron door of one powder store. |
+| 6 [Old crypt](../story/fixture-hollowbeck.md#L212) | 8×8 | 8×8 | 3.00 | — | Eleven shelves line one small vault. The review party carries a torch. |
+| 7 [Holms Ridge](adventures/blackmarsh/greywoods_shire/PLAN.md#L47) | 14×12 | 24×24 | 4.41 → 13.49 | 12/24 | On the [terraced farmland](../content/text/blackmarsh_greywoods_shire_slice1.yaml#L92), a hurdle fence and orchard oak leave a three-square gap on the keep path and a longer route around either end. |
+| 8 [Ashdown Creek](adventures/blackmarsh/greywoods_shire/PLAN.md#L48) | 14×12 | 24×24 | 4.00 → 10.90 | 5/24 | Put spare logs by the ford path and a fallen trunk inland. Leave a passage for the 3×3 constrictor between them. The ford stays outside the playable area. |
+| 9 [Tave Marshes](../content/text/blackmarsh_southern_frontier_slice2.yaml#L96) | 14×12 | 18×18 | 4.41 → 8.66 | 0/24 | The weretigers emerge on a rocky crest. Keep the channels close and give the flankers separate approaches. |
+| 10 [Imperial Fleet](../content/text/blackmarsh_smoking_bay_slice1.yaml#L140) | 14×12 | 24×24 | 4.41 → 13.00 | 9/24 | The wreck field leaves the serpent room around both ends of the broken hull. |
+| 11 [Azure Trial](../content/text/blackmarsh_smoking_bay_slice2.yaml#L109) | 14×12 | 18×16 | 5.00 → 8.83 | 5/24 | Stage the trial on one coral terrace. Keep the three-square lane between reef heads. |
+| 12 [Crystal Trench](../content/text/blackmarsh_smoking_bay_slice2.yaml#L121) | 14×12 | 18×24 | 4.00 → 12.83 | 5/16 | Extend the trench lengthwise. The ribs stay together between the two vent lines. The stated depth gives no floor width. |
+| 13 [Rednut River Snake Dens](../content/text/blackmarsh_greywoods_shire_slice2.yaml#L105) | 14×12 | 24×24 | 4.00 → 11.41 | 8/40 | Show a stretch of the inside bend with space for both 3×3 snakes to turn around the log. |
+| 14 [Thornbrush Island](../content/text/blackmarsh_castle_intrigue_slice1.yaml#L203) | 14×12 | 18×18 | 5.00 → 9.41 | 7/32 | Extend the run into the fork. Keep the boar trails close together between blackthorn and shale. |
+| 15 [Sunken Blood-Scriptorium](../content/text/blackmarsh_castle_intrigue_slice2.yaml#L86) | 14×12 | 14×12 | 5.83 | — | One dry room already has aisles around the inferred table. The shafts remain shuttered. |
+| 16 [Muncaester Wagons](../content/text/blackmarsh_borders.yaml#L268) | 14×12 | 24×18 | 5.00 → 8.00 | 9/16 | Extend the bend across the board. The wagons still obstruct the road and both trolls can pass the central wreck. |
+| 17 [Shingle Supply Cove](../content/text/blackmarsh_vasan_slice1.yaml#L286) | 14×12 | 18×24 | 5.83 → 12.24 | 2/40 | Lengthen the beach between the ridge and sea. The screens still face the approach and shield the stores. |
+| 18 [Ant Queen’s Chamber](../content/text/blackmarsh_northeast_wilds_slice2.yaml#L79) | 14×12 | 14×16 | 4.00 → 7.41 | 5/40 | Add four rows at the approach for the queen and four guards. Keep the walls tight around the cube and eggs. |
+| 19 [Egbert’s Farm](../content/text/blackmarsh_ostrobard_slice1.yaml#L113) | 24×24 | 24×24 | 14.66 | — | The muddy yard gives the flock two routes around the sty. |
+| 20 [Scytheback’s Silver Mines](../content/text/blackmarsh_dragon_mountain_slice1.yaml#L76) | 24×24 | 24×24 | 16.41 | — | The fighting takes place in a burned settlement outside the adits, with room for a haul road and foundations. |
+| 21 [Daur Anthar Viz-Forge](../content/text/blackmarsh_western_wilds_slice2.yaml#L66) | 24×24 | 24×24 | 16.00 | — | The forge hall accommodates the central anvil, benches and two broad work aisles. |
+
+On the 11 resized maps, the shortest hero approach increased from 4.00–5.83 squares to 7.41–13.49. The viewer also measures the live formation without the solid props. The orchard fence and oak raise the shortest trip from 12.66 to 13.49 squares, the Rednut obstacles from 11.00 to 11.41 and the clay ridges from 7.24 to 7.41. On the other eight maps, the new spacing accounts for the increase in that shortest approach.
+
+All nine deployment squares stay clear of obstacles. Every combatant can reach both selected flank positions and the far edge. Each previously reachable opponent remains approachable. All 304 directed opening sight lines remain clear and 67 change cover. The campaign checks include redeployment, checkpoint restore, an AI round, scripted victory and save/load. These measurements describe the opening and do not predict whole-fight balance.
+
+**Fights already in progress.** The server [replays a saved fight](../engine-backend/campaign_combat.py) from its original launch and checks the resulting game state. Changing the grid and starting positions changes that state. All 11 old 14×12 deployment checkpoints failed this check on the new layouts. Finish an interrupted fight on its original build to keep progress. To restart the fight on the new map, choose **Restore precombat checkpoint** in Godot. This discards the saved fight and its progress. In disposable campaigns all 11 expeditions recovered this way and reopened on the intended grids. Checkpoints created on the new layouts replay normally.
+
 ## Live placements
 
 Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. All 21 live encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). For maps 4–6 the server supplies [room anchors](../engine-backend/adventure/hollowbeck_scenery.py) and Godot [fits the models and supports](../game-godot/scripts/hollowbeck_scenery.gd) to them.
@@ -37,7 +79,7 @@ Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are ze
 
 ## Regional battles
 
-Maps 7–9 share a dry, level 14 × 12 arena. [Godot](../game-godot/scripts/region_scenery.gd) selects each layout from the active arc and encounter ID in the server's campaign banner. The creek and tidal channels run beyond the grid, using the existing water shader. The scenery adds no cover, water tiles, travel options or tactical units to the campaign state.
+Maps 7–9 use dry, level ground. The [regional renderer](../game-godot/scripts/region_scenery.gd) checks the active arc, encounter ID and grid dimensions before placing the surroundings. The creek and tidal channels stay beyond the grid. Four hurdles and an oak block 12 squares at Holms Ridge. Two timber stacks and a fallen trunk block seven at Ashdown Creek. They provide directional half cover. Tave Marshes keeps a clear floor. The [campaign checks](../engine-backend/tests/test_ridge_creek_marsh_scenery.py) cover all three layouts.
 
 | Map | Scene | Alignment to inspect |
 | --- | --- | --- |
@@ -47,21 +89,21 @@ Maps 7–9 share a dry, level 14 × 12 arena. [Godot](../game-godot/scripts/regi
 
 ## Smoking Bay
 
-**B** opens the story and tactics brief. **F** also traces a sample route in white. Compare **Previous** and **Live** for the same hero and destination. The [opening generator](../game-godot/tools/scenery/bay_openings.py) uses the engine's movement layers with a generous distance budget so a trip may take multiple turns. Each enemy still has a passage across the map with its full footprint.
+The [three dives](../game-godot/tools/scenery/bay_openings.py) retain their underwater rules. **F** traces the shortest hero approach on the displayed layout, which can involve a different hero or destination after resizing. Each enemy still has a passage across the map with its full footprint.
 
-The [campaign](../engine-backend/campaign_arc_scenery.py) supplies the eight obstacles as scenery units before deployment. They block movement and offer directional half cover. [Godot](../game-godot/scripts/smoking_bay_scenery.gd) fits a model to each projected unit and adds the banks and seabed. The earlier floor is available only in the viewer. [Regression tests](../engine-backend/tests/test_smoking_bay_scenery.py) exercise deployment, movement, cover, live checkpoint replay and settlement, including both trench bosses.
+The [campaign](../engine-backend/campaign_arc_scenery.py) supplies the eight obstacles as scenery units before deployment. They block movement and offer directional half cover. [Godot](../game-godot/scripts/smoking_bay_scenery.gd) fits a model to each projected unit and adds the banks and seabed. [Regression tests](../engine-backend/tests/test_smoking_bay_scenery.py) exercise deployment, movement, cover, live checkpoint replay and settlement, including both trench bosses.
 
 | Map and story | Interpretation | Effect from the opening positions |
 | --- | --- | --- |
-| 10 · [Imperial Fleet](../content/text/blackmarsh_smoking_bay_slice1.yaml#L143) | Broken planking leads from the bow to the exposed hull. Two groups of sealed cargo mark where the hold split. The coins, ingots and sealed crates illustrate the existing treasure, with no extra loot action. | Five blocked cells. The detour around the hull changes the sample trip from four steps to eight. Cover changes on 6 of 12 enemy-to-hero lines. |
-| 11 · [Azure Trial](../content/text/blackmarsh_smoking_bay_slice2.yaml#L112) | The merfolk tend gardens on the terraces. Two staggered coral heads reach into the trial ground and leave a three-cell central aisle. | Eight blocked cells. The sample route skirts the west reef. Cover changes on 1 of 12 lines. |
-| 12 · [Crystal Trench](../content/text/blackmarsh_smoking_bay_slice2.yaml#L123) | The scattered crystal bones belong to a skeleton drawing itself together. The rib cage and vertebrae follow one line across the mud. The vents are an interpretation of the bubbles and imply no hazard. | Thirteen blocked cells. A one-cell gap lets a smaller swimmer cut through. Cover changes on 1 of 8 lines. |
+| 10 · [Imperial Fleet](../content/text/blackmarsh_smoking_bay_slice1.yaml#L143) | Broken planking leads from the bow to the exposed hull. Two groups of sealed cargo mark where the hold split. The coins, ingots and sealed crates illustrate the existing treasure, with no extra loot action. | Five blocked cells. The serpent can pass either end of the hull. Cover changes on 9 of 24 directed lines. |
+| 11 · [Azure Trial](../content/text/blackmarsh_smoking_bay_slice2.yaml#L112) | The merfolk tend gardens on the terraces. Two staggered coral heads reach into the trial ground and leave a three-cell central aisle. | Eight blocked cells. Cover changes on 5 of 24 directed lines. |
+| 12 · [Crystal Trench](../content/text/blackmarsh_smoking_bay_slice2.yaml#L123) | The scattered crystal bones belong to a skeleton drawing itself together. The rib cage and vertebrae follow one line across the mud. The vents are an interpretation of the bubbles and imply no hazard. | Thirteen blocked cells. A one-cell gap lets a smaller swimmer cut through. Cover changes on 5 of 16 directed lines. |
 
 ## Greywoods Shire and Castle Intrigue
 
-Maps 13–15 open on **Live**. **Tab** shows the **Previous** open floor at the same angle and zoom. **B** toggles the story and tactics notes. **F** traces a route in white.
+Maps 13–15 open on **Live**. **Tab** shows the previous layout at the same angle and zoom. **B** toggles the story and tactics notes. **F** traces a route in white.
 
-The [regional campaign](../engine-backend/campaign_arc_scenery.py) reserves nine scenery units before placing enemies, familiars and steeds. Their occupied squares block movement and offer directional half cover. [Godot](../game-godot/scripts/shire_castle_scenery.gd) maps their IDs to models and adds the banks and wall bays outside the playable grid. The [opening generator](../game-godot/tools/scenery/regional_openings.py) takes the live campaign snapshot first, then removes the obstacles in a temporary game to reconstruct the previous opening. This adds no actions, hazards or rewards.
+The [regional campaign](../engine-backend/campaign_arc_scenery.py) reserves nine scenery units before placing enemies, familiars and steeds. Their occupied squares block movement and offer directional half cover. [Godot](../game-godot/scripts/shire_castle_scenery.gd) maps their IDs to models and adds the banks and wall bays outside the playable grid. The earlier [river and island](../game-godot/tools/scenery/sizes.py) layouts retain their obstacles. The [scriptorium comparison](../game-godot/tools/scenery/regional_openings.py) removes the table on the same floor. This adds no actions, hazards or rewards.
 
 | Narration and encounter setup | What the story establishes | Inferred placement and effect |
 | --- | --- | --- |
@@ -71,13 +113,7 @@ The [regional campaign](../engine-backend/campaign_arc_scenery.py) reserves nine
 
 ### Tactical comparison
 
-Costs are backend movement costs in squares, including diagonal travel, with enough budget for multiple turns. The endpoints are zero-based. Cover counts show how many opening lines change in each direction. Every sight line stays clear.
-
-| Map | Example from deployment | Previous → live cost | Enemy → hero | Hero → enemy |
-| --- | --- | --- | --- | --- |
-| 13 | (7, 9) to (7, 5) | 4 → 6.83 | 3/20 | 5/20 |
-| 14 | (7, 9) to (7, 5) | 4 → 5.41 | 5/16 | 7/16 |
-| 15 | (6, 9) to (6, 3) | 6 → 7.66 | 7/16 | 7/16 |
+See the [size comparison](#size-review-for-maps-121) for maps 13–14. On map 15 the same hero travels from (6, 9) to (6, 3) on each floor. The table raises the trip from 6 to 7.66 squares and changes cover on 7 of 16 lines in each direction. Every sight line stays clear.
 
 The generator checks the nine deployment cells, each actor's route across the arena, access to both flanks, and which opposing figures each actor can stand beside. The stationary front rank already screens the rear rogue from the huge constrictors. The live layouts preserve those opening approaches. [Campaign tests](../engine-backend/tests/test_shire_castle_scenery.py) also confirm deployment, restore live checkpoints, let enemies take their turns and settle each battle.
 
@@ -100,21 +136,15 @@ See the [integration checklist](../prompts/2026-12-31-scenery-preview-checks.md)
 
 ## Borders, Vasan and Northeast Wilds
 
-Maps 16–18 open on **Live**. The [server](../engine-backend/campaign_arc_scenery.py) reserves ten objects across these three encounters before spawning enemies. [Godot](../game-godot/scripts/wagons_cove_warrens_scenery.gd) fits the models to visible objects and adds the scenery outside the grid. The [comparison tool](../game-godot/tools/scenery/regional_openings.py) removes just those objects from a disposable battle to show the previous floor. **Tab** compares both layouts at the same angle and zoom. **B** toggles the story notes. **F** shows the route, occupied squares, bases and facing.
+Maps 16–18 open on **Live**. The [server](../engine-backend/campaign_arc_scenery.py) reserves ten objects across these three encounters before spawning enemies. [Godot](../game-godot/scripts/wagons_cove_warrens_scenery.gd) fits the models to visible objects and adds the scenery outside the grid. The [comparison tool](../game-godot/tools/scenery/sizes.py) restores the former 14×12 formation and object positions in a disposable battle. **Tab** compares both layouts at the same angle and zoom. **B** toggles the story notes. **F** shows the route, occupied squares, bases and facing.
 
 | Map and source | Story | Interpretation and play |
 | --- | --- | --- |
 | 16 · [Smashed Muncaester Wagons](../content/text/blackmarsh_borders.yaml#L268) · [Borders 0702](../engine-backend/campaign_arcs_borders.py#L964) | Two trolls tear at four overturned merchant wagons by a smoking pit on a muddy bend. | Three wrecks block 18 squares. A fourth lies on the verge. The broken axle and wheel emblem are interpretations. The pit supplies neither fire damage nor a way to suppress regeneration. Both trolls fit around either end of the middle wagon. |
-| 17 · [Shingle Supply Cove](../content/text/blackmarsh_vasan_slice1.yaml#L286) · [Vasan 2015](../engine-backend/campaign_arcs_vasan.py#L1016) | Driftwood screens shelter casks, pork barrels and ash oars near a smoking kettle. | Two screens at right angles and two racks occupy ten squares. The one-square gap and the wider inland route give different approaches. The kettle and stores grant no actions. Bluffing and sabotage remain pre-combat choices. |
+| 17 · [Shingle Supply Cove](../content/text/blackmarsh_vasan_slice1.yaml#L286) · [Vasan 2015](../engine-backend/campaign_arcs_vasan.py#L1016) | Driftwood screens shelter casks, pork barrels and ash oars near a smoking kettle. | Two screens at right angles and two racks occupy ten squares. Guards can turn between the screens or take the wider inland route. The kettle and stores grant no actions. Bluffing and sabotage remain pre-combat choices. |
 | 18 · [Ant Queen’s Chamber](../content/text/blackmarsh_northeast_wilds_slice2.yaml#L79) · [Northeast Wilds 2401](../engine-backend/campaign_arcs_northeast_wilds.py#L789) | A closed metal cube stands among the eggs. One in twenty glows. | The surveyed chamber uses a three-metre cube in the far wall and three clutches of twenty eggs. No light tiles, loot or doors are added. Three inferred clay ribs occupy six squares. The 3 × 3 queen and all four 2 × 2 guards can pass on either side of the middle rib. |
 
-Each solid object blocks movement and grants directional half cover. The same hero makes both trips with the other figures in place. Costs are in squares and may span turns. Cover counts are changed opening lines. All 96 directed sight lines stay clear. All nine deployment squares, the set of reachable opponents and existing interactions are preserved on each map.
-
-| Map | From → to | Previous → live cost | Enemy → hero | Hero → enemy |
-| --- | --- | --- | --- | --- |
-| 16 | (7, 9) → (7, 4) | 5 → 7.83 | 4/8 | 5/8 |
-| 17 | (6, 9) → (6, 4) | 5 → 7.24 | 11/20 | 11/20 |
-| 18 | (6, 9) → (6, 5) | 4 → 5.41 | 3/20 | 4/20 |
+Each solid object blocks movement and grants directional half cover. The [size comparison](#size-review-for-maps-121) records the approach and cover changes. All 96 directed sight lines stay clear. The nine deployment squares, access to opponents and existing interactions remain available on each map.
 
 The [campaign tests](../engine-backend/tests/test_wagons_cove_warrens_scenery.py) cover deployment, checkpoint restore, a round of play, victory and reloading the saved campaign. Other encounters, including the cube sentinel in the same warrens, retain their existing layouts.
 
@@ -122,7 +152,7 @@ See the [build and review instructions](../prompts/2026-12-31-scenery-16-18.md) 
 
 ## Ostrobard, Dragon Mountain and Western Wilds
 
-Maps 19–21 open on **Live**. The [server](../engine-backend/campaign_arc_scenery.py) selects 24 × 24 only for these encounters, reserves sixteen static half-cover objects across them and deploys the enemies on the far side. Heroes enter from the south in the usual nine-square zone. [Godot](../game-godot/scripts/farm_mines_forge_scenery.gd) fits solid models to the projected objects and keeps the surroundings beyond the playable area.
+Maps 19–21 open on **Live**. The [server](../engine-backend/campaign_arc_scenery.py) selects 24 × 24 for these three encounters, reserves sixteen static half-cover objects across them and deploys the enemies on the far side. Heroes enter from the south in the usual nine-square zone. [Godot](../game-godot/scripts/farm_mines_forge_scenery.gd) fits solid models to the projected objects and keeps the surroundings beyond the playable area.
 
 Press **Tab** for the previous 14 × 12 deployment at the same camera angle and zoom. The [comparison](../game-godot/tools/scenery/regional_openings.py) takes the live opening from a disposable campaign, measures the same large floor without objects and then reconstructs the former formation for review. The earlier floor is available only in the viewer.
 

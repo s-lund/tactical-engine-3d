@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import random
 import sys
-from tempfile import TemporaryDirectory
 
 GAME = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(GAME.parent / "engine-backend"))
@@ -15,7 +14,7 @@ from models import Vec2
 
 
 # Earlier arrangements of the live mill and mine. The regional maps
-# use live campaigns and compare obstacles against the previous open floor.
+# compare the current formation and props with the previous deployment.
 PREVIOUS = {
     "encounter.bandits": {(4, 0): (1, 0), (5, 0): (10, 0), (7, 9): (1, 9), (8, 9): (10, 9)},
     "encounter.adit": {(6, 3): (2, 7), (7, 3): (7, 2)},
@@ -115,51 +114,17 @@ def opening(adventure, encounter_id):
     return views
 
 
-def regional_opening(arc, encounter_id, level, *, full_moon=False):
-    """Run the campaign's normal fight setup in a throwaway regional store."""
-    # Reuse the regional QA entry point to skip travel only. No campaign or
-    # map annotations are written to the player's store or to the battle state.
-    tests = str(GAME.parent / "engine-backend/tests")
-    if tests not in sys.path:
-        sys.path.append(tests)
-    from regional_fix_helpers import encounter_specs, enter, warp
-    from test_regional_downed_recovery import _send_arc
-
-    with TemporaryDirectory() as root:
-        session = enter(Path(root), arc, level=level)
-        location = encounter_specs(arc)[encounter_id]["location"]
-        if full_moon:
-            warp(session, arc, part="slice2", location_id=location, slice2_unlocked=True, slice_id="slice2")
-            _send_arc(session, arc, "wait_for_full_moon_1709")
-        else:
-            warp(session, arc, part="slice1", location_id=location)
-        view = _send_arc(session, arc, "start_tactical_combat", {"encounter_id": encounter_id})
-        state = view.combat
-        banner = view.regional_arcs.active_combat
-        if state is None or banner is None or (banner.arc, banner.encounter_id) != (arc, encounter_id):
-            raise ValueError(f"Missing regional opening for {encounter_id}")
-        if (state.width, state.height) != (14, 12) or state.water_tiles or state.cover_tiles or state.elevation_tiles or state.void_tiles:
-            raise ValueError(f"Review the terrain and shoreline again for {encounter_id}")
-        state.session_instance = f"review-{encounter_id}"
-        # Give Link.shown the campaign envelope that identifies this battle in play.
-        return {"campaign": view.model_dump(mode="json")}
-
-
 if __name__ == "__main__":
-    from bay_openings import bay_opening
-    from regional_openings import SITES, regional_comparison
+    from sizes import ORDER, RESIZED, resized_opening
+    from regional_openings import regional_comparison
 
     states = [opening("drowned_mill", "encounter.bandits"),
               opening("hollowbeck", "encounter.row_skeletons"),
               opening("hollowbeck", "encounter.adit"),
               opening("hollowbeck", "encounter.dig_floor"),
               opening("hollowbeck", "encounter.pen_guard"),
-              opening("hollowbeck", "encounter.ghoul"),
-              regional_opening("greywoods_shire", "encounter.bmgw.0409_strangeholms_oozes", 6),
-              regional_opening("greywoods_shire", "encounter.bmgw.0608_ashdown_creek", 6),
-              regional_opening("southern_frontier", "encounter.bmsf.1709_weretiger_monolith", 9, full_moon=True)]
-    states.extend(bay_opening(site) for site in ("fleet", "garden", "trench"))
-    states.extend(regional_comparison(site) for site in SITES)
+              opening("hollowbeck", "encounter.ghoul")]
+    states.extend(resized_opening(site) if site in RESIZED else regional_comparison(site) for site in ORDER)
     path = GAME / "build" / "encounters.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(states, separators=(",", ":")), encoding="utf-8")
