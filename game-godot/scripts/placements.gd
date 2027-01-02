@@ -5,7 +5,8 @@ const TITLES := ["Drowned Mill", "Desecrated Row", "Mine entrance", "Dig floor",
 	"Holms Ridge", "Ashdown Creek", "Tave Marshes",
 	"Imperial Fleet", "Azure Trial", "Crystal Trench",
 	"Rednut River Snake Dens", "Thornbrush Island", "Sunken Blood-Scriptorium",
-	"Muncaester Wagons", "Shingle Supply Cove", "Ant Queen’s Chamber"]
+	"Muncaester Wagons", "Shingle Supply Cove", "Ant Queen’s Chamber",
+	"Egbert’s Farm", "Scytheback’s Silver Mines", "Daur Anthar Viz-Forge"]
 const BAY := preload("res://scripts/smoking_bay_scenery.gd")
 var brief := VBoxContainer.new()
 var explain := true
@@ -39,7 +40,7 @@ func _ready() -> void:
 	var args := Cli.read()
 	clustered = not args.has("previous")
 	beside = not args.has("behind")
-	if openings.size() != TITLES.size() or not openings.back().has("open_floor") or not openings.back().has("returning"):
+	if openings.size() != TITLES.size() or not openings.back().has("open_floor") or not openings.back().has("nearest"):
 		push_error("Refresh the encounter openings with placements.cmd.")
 		get_tree().quit(1)
 		return
@@ -47,7 +48,7 @@ func _ready() -> void:
 		if opening.has("campaign"): opening.live = Link.shown(opening.campaign, {})
 		if opening.has("open_floor"):
 			opening.previous_floor = Link.shown(opening.campaign.merged({combat = opening.open_floor},true), {})
-	_show(int(args.get("map", 1 if args.has("shots") else 16))-1)
+	_show(int(args.get("map", 1 if args.has("shots") else 19))-1)
 	if args.has("guides"): _guides()
 	if args.has("alone"): _figures()
 	if args.has("item"): _inspect(entries[int(args.item)-1].hint.feature_id)
@@ -65,6 +66,8 @@ func _show(index: int) -> void:
 	_inspect("")
 
 func _site() -> String:
+	# The previous, smaller floor deliberately has no regional artwork.
+	if _regional_comparison(): return openings[page].site
 	return _bay() if _bay() else REGIONS.site_for(_opening())
 
 func _regional_comparison() -> bool:
@@ -89,10 +92,20 @@ func _opening() -> Dictionary:
 	return openings[page][_layout_key()]
 
 func _load_layout() -> void:
-	var preview := _layout_key() != "live"
-	get_window().title = "Encounter placement · " + TITLES[page] + (" · Preview" if preview else " · Live layout")
+	var previous := _layout_key() != "live"
+	get_window().title = "Encounter placement · " + TITLES[page] + (" · Previous layout" if previous else " · Live layout")
 	battle.scenery.use_packing = not _previous()
+	# Changing grid dimensions calls Battle.fit. Keep the comparison at
+	# the viewer's focus, zoom and lateral offset across both floors.
+	var centre := stage.target_to
+	var zoom := stage.zoom_to
+	var aside := stage.aside
 	battle.show_state(_opening())
+	if REGIONS.wide(_site()):
+		stage.target_to = centre
+		stage.zoom_to = zoom
+		stage.aside = aside
+		stage.look(0)
 	battle.hud.hide()
 	battle.marks.show_state(battle.state, true)
 	entries = battle.scenery.rows.duplicate()
@@ -124,7 +137,7 @@ func _before() -> void:
 	var current_light := stage.time
 	land.regional_art = not original
 	if _has_routes(): land.forget()
-	if original:
+	if original and not REGIONS.wide(_site()):
 		battle.show_state(_opening().merged({scenery_placements = []}, true))
 		battle.hud.hide()
 		battle.marks.show_state(battle.state, true)
@@ -179,7 +192,13 @@ func _frame() -> void:
 		across += 1.65
 		high += 1.1
 		stage.target_to.y = 1.04
-		if REGIONS.WAGONS_COVE_WARRENS.BANKS.has(_site()):
+		if REGIONS.wide(_site()):
+			stage.yaw_to = deg_to_rad({farm = 10., silver = -8., forge = 8.}[_site()])
+			stage.up = deg_to_rad(43.)
+			stage.target_to = Vector3(0.,1.,-1.6 if _site() == "silver" else -.65)
+			across = 49. if _site() != "forge" else 46.5
+			high = 36.
+		elif REGIONS.WAGONS_COVE_WARRENS.BANKS.has(_site()):
 			stage.yaw_to = deg_to_rad({wagons = 18., cove = -18., brood = 13.}[_site()])
 			stage.up = deg_to_rad(41.)
 			stage.target_to = Vector3(.0,1.12,-1.3 if _site() == "brood" else -.3)
@@ -234,7 +253,7 @@ func _frame() -> void:
 				stage.up = deg_to_rad(32.)
 			elif row.get("model") == "rednut_tree":
 				across = 10.5
-			elif row.get("model") == "scriptorium_table":
+			elif row.get("model") in ["scriptorium_table","broken_sty","tipped_coop","wrecked_tub","field_wall"]:
 				stage.up = deg_to_rad(40.)
 			elif row.get("model") in ["cask_rack","ash_pit","brood_clutch"]:
 				stage.up = deg_to_rad(46.)
@@ -265,12 +284,12 @@ func _menu() -> void:
 	menu.position = Vector2(18, 18)
 	menu.size = Vector2(width, 0)
 	var sets := GridContainer.new()
-	sets.columns = 3
+	sets.columns = 4
 	menu.add_child(sets)
 	var first := page - page%3
 	for group in range(0,TITLES.size(),3):
 		_button(sets, "%d–%d" % [group+1,group+3], _show.bind(group), first == group)
-		sets.get_child(-1).add_theme_font_size_override("font_size", 15)
+		sets.get_child(-1).add_theme_font_size_override("font_size", 14)
 	for i in range(first, first+3): _button(menu, "%d    %s" % [i+1, TITLES[i]], _show.bind(i), page == i)
 	menu.add_spacer(false).custom_minimum_size.y = 5
 	if _has_routes():
@@ -290,8 +309,10 @@ func _menu() -> void:
 			_button(guard, "Behind guard", _layout.bind(true, false), not beside)
 	var compare := HBoxContainer.new()
 	menu.add_child(compare)
-	_button(compare, "Previous" if _has_routes() else "Original art", _compare.bind(true), original)
-	_button(compare, "Live" if _has_routes() else "Placed art", _compare.bind(false), not original)
+	var labels := ["Previous","Live"] if _has_routes() else ["Original art","Placed art"]
+	if REGIONS.wide(_site()): labels = ["Old 14×12","Live 24×24"]
+	_button(compare, labels[0], _compare.bind(true), original)
+	_button(compare, labels[1], _compare.bind(false), not original)
 	_button(menu, "Whole map", _inspect.bind(""), focus.is_empty())
 	for row in entries:
 		var name_: String = row.get("title", Kinds.title(row.model)) if row.has("model") else "Skipped"
@@ -332,7 +353,8 @@ func _brief() -> void:
 	_button(brief, "Story and tactics    ·    B", _explain, explain)
 	if not explain: return
 	var notes: Array
-	if REGIONS.WAGONS_COVE_WARRENS.NOTES.has(_site()): notes = REGIONS.WAGONS_COVE_WARRENS.NOTES[_site()]
+	if REGIONS.wide(_site()): notes = REGIONS.FARM_MINES_FORGE.NOTES[_site()]
+	elif REGIONS.WAGONS_COVE_WARRENS.NOTES.has(_site()): notes = REGIONS.WAGONS_COVE_WARRENS.NOTES[_site()]
 	elif _regional_comparison(): notes = REGIONS.SHIRE_CASTLE.NOTES[_site()]
 	else: notes = BAY.NOTES[_bay()]
 	var info: Dictionary = openings[page]
@@ -342,7 +364,14 @@ func _brief() -> void:
 	if _regional_comparison():
 		messages[2] = "Inferred placement"
 		messages[5] = "%s Cover changes on %d/%d opening lines from enemies and %d/%d from heroes." % [notes[3], info.changed, info.pairs, info.returning, info.pairs]
-		messages[6] = "Route cost in squares\nPrevious %.2f   ·   Live %.2f\n\nF   Show route and footprints\nTab   Compare layouts" % info.costs
+		var costs := "Previous %.2f   ·   Live %.2f"
+		if REGIONS.wide(_site()):
+			messages[6] = ("Shortest approach in squares\nPrevious %.2f   ·   Live %.2f" % info.nearest
+				+ "\n\nSample route in squares\nPrevious %.2f   ·   Live %.2f" % info.costs
+				+ "\nOpen 24×24 floor   %.2f" % info.open_cost
+				+ "\n\nF   Show route and footprints\nTab   Compare layouts")
+		else:
+			messages[6] = "Route cost in squares\n%s\n\nF   Show route and footprints\nTab   Compare layouts" % (costs % info.costs)
 	for i in messages.size():
 		var line := Label.new()
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -452,7 +481,9 @@ func _draw_guides() -> void:
 			var lift := .35 if row.hint.anchor == "deck" else .05
 			if part.get("key") == "moon_lilies": lift += Land.DEPTHS.ankle
 			var base: Vector3 = part.origin
-			if _bay(): base.y = 0.
+			# The front wall is shown in section. Mark its footprint at
+			# floor level even when the mesh continues below the surface.
+			if _bay() or REGIONS.wide(_site()): base.y = 0.
 			_rect(mesh, base + Vector3.UP*lift, part.ground, part.get("yaw", row.yaw), CYAN)
 		var d := Vector3.BACK.rotated(Vector3.UP, row.yaw)
 		var tip: Vector3 = row.target + Vector3.UP*.06 + d*.64
@@ -478,9 +509,11 @@ func _shots(folder: String, single: bool) -> void:
 	var args := Cli.read()
 	var shire_castle := args.has("shire-castle") or args.has("proposals")
 	var wagons := args.has("wagons-cove-warrens") or args.has("review-16")
-	var batch := args.has("review") or args.has("bay") or shire_castle or wagons
+	var wide := args.has("farm-mines-forge") or args.has("review-19")
+	var batch := args.has("review") or args.has("bay") or shire_castle or wagons or wide
 	var first := (12 if shire_castle else 9 if args.has("bay") else 6 if args.has("review") else page) if not single else page
 	if not single and wagons: first = 15
+	if not single and wide: first = 18
 	var limit := first+1 if single else first+3 if batch else openings.size()
 	for i in range(first, limit):
 		if not single:
@@ -488,6 +521,7 @@ func _shots(folder: String, single: bool) -> void:
 			if args.has("original"): _before()
 		if args.has("details") and _site() and entries:
 			for index in {"holms":[0,3,4], "ashdown":[0,1,2], "tave":[0,1,3],
+					"farm":[0,1,5], "silver":[0,1,6], "forge":[0,1,5],
 					"wagons":[0,1,4], "cove":[0,1,4], "brood":[0,3,4],
 					"rednut":[0,1,2], "thornbrush":[0,6,8], "scriptorium":[0,1,2],
 					"fleet":[0,1,3], "garden":[0,2,3], "trench":[0,1,3]}[_site()]:
@@ -735,21 +769,32 @@ func _check_placement() -> bool:
 	var current: Dictionary = info.live
 	var other: Dictionary = info.previous_floor
 	var latest := REGIONS.WAGONS_COVE_WARRENS.BANKS.has(site)
-	var banks: Dictionary = REGIONS.WAGONS_COVE_WARRENS.BANKS if latest else REGIONS.SHIRE_CASTLE.BANKS
-	var models: Dictionary = REGIONS.WAGONS_COVE_WARRENS.MODELS if latest else REGIONS.SHIRE_CASTLE.MODELS
+	var banks: Array
+	var models: Dictionary
+	if REGIONS.wide(site):
+		banks = REGIONS.FARM_MINES_FORGE.banks(site)
+		models = REGIONS.FARM_MINES_FORGE.MODELS
+		ok = land.w == 24 and land.h == 24 and other.width == 14 and other.height == 12
+		ok = ok and REGIONS.site_for(other).is_empty()
+	elif latest:
+		banks = REGIONS.WAGONS_COVE_WARRENS.BANKS[site]
+		models = REGIONS.WAGONS_COVE_WARRENS.MODELS
+	else:
+		banks = REGIONS.SHIRE_CASTLE.BANKS[site]
+		models = REGIONS.SHIRE_CASTLE.MODELS
 	var actors := battle.scenery.edges.duplicate()
 	var ground := stage.ground
 	var props := {}
 	for id in info.obstacles: props[id] = battle.figures[id].actor
 	battle.show_state(_opening())
 	battle.hud.hide()
-	ok = battle.state == current and site == info.site and land.site == site and stage.time == REGIONS.LIGHT[site]
-	ok = ok and entries.size() == info.obstacles.size()+banks[site].size()
+	ok = ok and battle.state == current and site == info.site and land.site == site and stage.time == REGIONS.LIGHT[site]
+	ok = ok and entries.size() == info.obstacles.size()+banks.size()
 	ok = ok and battle.scenery.rows == before and actors == battle.scenery.edges and stage.ground == ground
 	for id in props:
 		var figure: Figure = battle.figures[id]
 		ok = ok and figure.actor == props[id] and figure.actor.kind == models[id]
-	if latest:
+	if latest or REGIONS.wide(site):
 		for f: Figure in battle.figures.values():
 			if not f.actor is Model:
 				push_error("Missing 3D model for " + f.unit.kind)
@@ -758,7 +803,7 @@ func _check_placement() -> bool:
 	var count := 0
 	var crates := 0
 	var counts := {}
-	if site in ["scriptorium", "brood"]: ok = ok and stage.time == "room" and land.water.is_empty()
+	if site in ["scriptorium", "brood", "forge"]: ok = ok and stage.time == "room" and land.water.is_empty()
 	for row in entries:
 		if row.reason or not row.parts:
 			push_error(row.title + " " + row.reason)
@@ -796,6 +841,9 @@ func _check_placement() -> bool:
 	if site == "wagons": ok = ok and counts.upturned_wagon+counts.splintered_wagon == 4 and counts.ash_pit == 1
 	if site == "cove": ok = ok and counts.shore_kettle == 1 and counts.driftwood_screen == 2 and counts.cask_rack == 2
 	if site == "brood": ok = ok and counts.sealed_cube == 1 and counts.brood_clutch == 3
+	if site == "farm": ok = ok and counts.broken_sty == 1 and counts.tipped_coop == 2
+	if site == "silver": ok = ok and counts.blocked_adit == 1 and counts.wrecked_tub == 2
+	if site == "forge": ok = ok and counts.cold_anvil == 1 and counts.viz_seam == 1 and counts.forge_bay == 22
 	for cell: Array in info.routes[1]: ok = ok and not occupied.has(Vector2i(cell[0],cell[1]))
 	if not ok: push_error("Placement or tile picking failed in " + site)
 	var initial_guides := guides

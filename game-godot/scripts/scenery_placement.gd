@@ -55,7 +55,8 @@ func refresh(battle: Battle, state: Dictionary) -> void:
 		if _site: _groups = Land.REGIONS.arrange(battle.land, _site)
 	if not Kinds.scenery_drawn:
 		var models := {}
-		if Land.BAY.BANKS.has(_site): models = Land.BAY.MODELS
+		if Land.REGIONS.wide(_site): models = Land.REGIONS.FARM_MINES_FORGE.MODELS
+		elif Land.BAY.BANKS.has(_site): models = Land.BAY.MODELS
 		elif Land.REGIONS.SHIRE_CASTLE.BANKS.has(_site): models = Land.REGIONS.SHIRE_CASTLE.MODELS
 		elif Land.REGIONS.WAGONS_COVE_WARRENS.BANKS.has(_site): models = Land.REGIONS.WAGONS_COVE_WARRENS.MODELS
 		if models:

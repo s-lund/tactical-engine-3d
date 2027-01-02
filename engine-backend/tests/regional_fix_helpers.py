@@ -110,6 +110,11 @@ def start_scenery_battle(session, arc: str, eid: str):
              **({"slice2_unlocked": True, "slice_id": "slice2"} if part == 2 else {}))
         if eid == "encounter.bmci.deep_vault_scriptorium":
             _send_arc(session, arc, "survey_blood_scriptorium")
+    elif arc in {"ostrobard", "dragon_mountain"}:
+        warp(session, arc, part="slice1", location_id=encounter_specs(arc)[eid]["location"])
+    elif arc == "western_wilds":
+        warp(session, arc, part="slice2", location_id=encounter_specs(arc)[eid]["location"],
+             slice_id="slice2", slice2_unlocked=True)
     elif arc == "borders":
         warp(session, arc, part="slice1", location="loc.bmb1.caravan_wagons")
     elif arc == "vasan":

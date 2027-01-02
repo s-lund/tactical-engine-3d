@@ -1,10 +1,13 @@
 extends RefCounted
-## Regional battle scenery. Offsets in metres from the centre of the 14 × 12
-## regional arena. In each cluster the first piece sets the inspection camera.
-## The playable boundary lies at x = ±10.5, z = ±9. No terrain cells are added.
+## Offsets are in metres from the centre of the server arena.
+## The first model in each group sets the inspection camera.
+const FARM_MINES_FORGE := preload("res://scripts/farm_mines_forge_scenery.gd")
 const SHIRE_CASTLE := preload("res://scripts/shire_castle_scenery.gd")
 const WAGONS_COVE_WARRENS := preload("res://scripts/wagons_cove_warrens_scenery.gd")
 const SITES := {
+	ostrobard = {"encounter.bmo.1503_hippogriffs": "farm"},
+	dragon_mountain = {"encounter.bmdm.1902_silver_mines": "silver"},
+	western_wilds = {"encounter.bmww.0105_daur_anthar_guardian": "forge"},
 	borders = {"encounter.bmb1.troll_wagon_pack": "wagons"},
 	vasan = {"encounter.bmv.supply_guards": "cove"},
 	northeast_wilds = {"encounter.bmnw.2401_ant_queen_chamber": "brood"},
@@ -26,7 +29,12 @@ const SITES := {
 }
 const LIGHT := {holms = "dusk", ashdown = "morning", tave = "night", fleet = "sea", garden = "sea", trench = "sea",
 	rednut = "dusk", thornbrush = "dusk", scriptorium = "room",
-	wagons = "dusk", cove = "dusk", brood = "room"}
+	wagons = "dusk", cove = "dusk", brood = "room",
+	farm = "dusk", silver = "dusk", forge = "room"}
+
+static func wide(site: String) -> bool:
+	return site in ["farm","silver","forge"]
+
 const GROUPS := {
 	holms = [
 		["Keep terrace", 15.6, ["breached_drain",-5.1,-11.9,0], ["bent_scrub",.37,-11.63,-17],
@@ -87,16 +95,21 @@ static func site_for(s: Dictionary) -> String:
 	var region: Variant = s.campaign.get("regional_arcs")
 	if not region is Dictionary or not region.get("active_combat") is Dictionary: return ""
 	var fight: Dictionary = region.active_combat
-	if fight.get("arc") != region.get("active_arc") or s.width != 14 or s.height != 12: return ""
+	if fight.get("arc") != region.get("active_arc"): return ""
+	var site: String = SITES.get(fight.get("arc"), {}).get(fight.get("encounter_id"), "")
+	var size := Vector2i(24,24) if wide(site) else Vector2i(14,12)
+	if not site or s.width != size.x or s.height != size.y: return ""
 	if (fight.get("arc") == "smoking_bay") != bool(s.get("underwater", false)): return ""
 	if s.get("water_tiles") or s.get("void_tiles") or s.get("elevation_tiles") or s.get("support_heights_feet"): return ""
-	return SITES.get(fight.get("arc"), {}).get(fight.get("encounter_id"), "")
+	return site
 
 static func fit(battle: Battle, unit: Dictionary, key: String) -> Dictionary:
 	var cell := Vector2i(unit.position.x, unit.position.y)
 	var at := battle.spot(unit,cell.x,cell.y,battle.feet(unit))
 	var yaw := Figure.angle(unit.facing)
 	var span := maxf(5.,unit.footprint_w*2.7)
+	if wide(battle.land.site):
+		span = 7.6 if maxi(unit.footprint_w,unit.footprint_h) == 3 else 5.4
 	if SHIRE_CASTLE.BANKS.has(battle.land.site): span = 5.3 if key == "blackthorn" else 7.
 	if WAGONS_COVE_WARRENS.BANKS.has(battle.land.site):
 		span = 7.8 if unit.footprint_w == 3 or unit.footprint_h == 3 else 5.6
@@ -113,6 +126,7 @@ static func fit(battle: Battle, unit: Dictionary, key: String) -> Dictionary:
 	return row
 
 static func arrange(land: Land, site: String) -> Array[Dictionary]:
+	if wide(site): return clusters(land,site,FARM_MINES_FORGE.banks(site))
 	if Land.BAY.BANKS.has(site): return Land.BAY.arrange(land,site)
 	if SHIRE_CASTLE.BANKS.has(site): return clusters(land,site,SHIRE_CASTLE.BANKS[site])
 	if WAGONS_COVE_WARRENS.BANKS.has(site): return clusters(land,site,WAGONS_COVE_WARRENS.BANKS[site])
@@ -170,6 +184,9 @@ static func _bank(site: String, x: float, z: float) -> float:
 	return maxf(maxf(.38,channel)-out.length(), islet+.26*sin(x*1.35+z*.66))
 
 static func ground(land: Land, site: String) -> void:
+	if wide(site):
+		FARM_MINES_FORGE.ground(land,site)
+		return
 	if WAGONS_COVE_WARRENS.BANKS.has(site):
 		WAGONS_COVE_WARRENS.ground(land,site)
 		return

@@ -15,7 +15,7 @@ func show_state(s: Dictionary) -> void:
 		if u.get("concealed", false) or not battle.marks.sees(Vector2i(int(u.position.x), int(u.position.y))): continue
 		if u.kind == "hanging_lantern": fires.append(land.on(u.position.x, u.position.y) + Vector3(0, 1.7, 0))
 		elif Look.lit(u) and battle.figures.has(u.id): fires.append(land.on(u.position.x, u.position.y) + Vector3(0, 1.5, 0))
-	var key := str([land.time, land.w, land.h, hash(s.get("visible_tiles")), fires])
+	var key := str([land.site, land.time, land.w, land.h, hash(s.get("visible_tiles")), fires])
 	if key == _key: return
 	_key = key
 	for c in get_children(): c.queue_free()
@@ -30,7 +30,9 @@ func show_state(s: Dictionary) -> void:
 		if land.heights.get(t, 0.0) <= 0 and not land.pit.has(t): tiles.append(t)
 	var dark: bool = s.world.get("dark_without_light", false) if s.get("world") is Dictionary else false
 	var room := land.time == "room"
-	if tiles:
+	# Keep the three wide floors free of the bright specks, including
+	# when the weather layer is rebuilt after movement or a lighting change.
+	if tiles and not Land.REGIONS.wide(land.site):
 		var dust := {room = ["#E8CFA0", .55], sea = ["#9AD6D2", .5], night = ["#A9B7CC", .4], rain = ["#B4C2CA", .25]}.get(land.time, ["#D9CDB1", .5]) as Array
 		var inner: Array[Vector2i] = tiles.filter(func(t: Vector2i) -> bool: return t.x > 1 and t.y > 1 and t.x < land.w - 2 and t.y < land.h - 2) if room else tiles      # none before the black around a room
 		if inner: _air(inner, clampi(inner.size(), 20, 110) if not dark else 18, 2, dust[0], dust[1], 1.3, func(k: float) -> float: return .2 + (1.0 if room else 2.3) * k)

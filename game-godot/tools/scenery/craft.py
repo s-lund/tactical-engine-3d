@@ -170,3 +170,22 @@ class Piece:
             w = self.rng.uniform(.25, 1) * size
             p = radial(angle) * [rx, ry, 0] * self.rng.uniform(.71, 1.12)
             self.rock(p + UP*w*.18, [w, .75*w, .48*w], rgb(colour)*self.rng.uniform(.5, 1.35), count=11)
+
+
+class CappedPiece(Piece):
+    """For scenery with both ends of a rod visible, including broken timbers."""
+
+    def rod(self, points, radii, colour, mat="iron", sides=8):
+        mesh = self.parts[mat]
+        k.tube(mesh, points, radii, sides, (.5, 2), rgb(colour), cap=False)
+        rims = mesh.V[-1].reshape(-1, sides+1, 3)
+        rims[:, -1] = rims[:, 0]
+        self.face(mat, rims[0, :-1][::-1], colour)
+        self.face(mat, rims[-1, :-1], colour)
+
+    def finish(self):
+        # A full revolution can leave a tiny nonzero sine at the UV seam.
+        for mesh in self.parts.values():
+            for points in mesh.V:
+                points[abs(points) < 1e-12] = 0
+        return super().finish()
