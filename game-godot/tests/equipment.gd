@@ -164,7 +164,7 @@ func _ready() -> void:
 	_check(crown_has_hair, "lake_king antler crown must keep Hair mesh")
 	# Verify Hollowbeck wand_magic_missiles alias resolves same 3D mesh & force shader FX as wand_of_magic_missiles
 	var sp_wand := HeroGear.resolve_hands("", "wand_magic_missiles", "wizard", false)
-	_check(sp_wand.left == "crystal_focus" and str(sp_wand.left_fx.get("preset", "")) == "force", "wand_magic_missiles alias must resolve crystal_focus + force shader_fx: %s" % [sp_wand])
+	_check(sp_wand.left == "wand_arcane_missile" and str(sp_wand.left_fx.get("preset", "")) == "force", "wand_magic_missiles alias must resolve wand_arcane_missile + force shader_fx: %s" % [sp_wand])
 	print("Phase 2 gear pool checks passed (14 outfits, 15 weapons, 3 shields, hide_hair & wand alias rules)")
 
 	# 3.6. Wave 2 declarative workshop gear: registry-driven outfits, standalone helm, held meshes, hide_hair & non_metallic flags
@@ -261,6 +261,44 @@ func _ready() -> void:
 		if made_warlock.head.surface_get_name(si) == "Hair": warlock_has_hair = true
 	_check(not warlock_has_hair, "coven_warlock hooded capelet must hide Hair mesh")
 	print("Wave 2 declarative workshop gear checks passed (outfits, helm_basalt_horned, greatclub, weapons, shields, non_metallic)")
+
+	# 3.7. Wave 3 dedicated stand-in upgrades (breastplate, ring_mail, 7 wands, rod_of_resurrection) + preserved workshop items
+	var wave3_outfits := {
+		breastplate = "breastplate_steel",
+		breastplate_plus1 = "breastplate_steel",
+		ring_mail = "ring_mail_coat",
+		veteran_fighter_brigandine = "as_fighter",
+		riveted_mail_hauberk = "mail",
+	}
+	for aid: String in wave3_outfits:
+		var o_name: String = wave3_outfits[aid]
+		for t: String in BODIES:
+			_check(HeroGear.outfit(aid, "fighter", t) == o_name, "wave3 armor %s mapped wrong -> %s" % [aid, HeroGear.outfit(aid, "fighter", t)])
+			_check(card.outfits.has(o_name), "missing wave3 outfit %s" % o_name)
+			for p: String in card.outfits[o_name][t].pieces:
+				_check(FileAccess.file_exists("res://heroes/shapes/%s/%s.bin" % [t, p]), "missing wave3 cloth %s/%s" % [t, p])
+	var wave3_wands := {
+		wand_of_magic_missiles = {mesh = "wand_arcane_missile", fx = "force"},
+		wand_of_web = {mesh = "wand_web_spindle", fx = "stealth"},
+		wand_of_fireballs = {mesh = "wand_ember_brazier", fx = "fire"},
+		wand_of_lightning_bolts = {mesh = "wand_storm_fork", fx = "lightning"},
+		wand_of_the_war_mage_plus1 = {mesh = "wand_war_mage", fx = "plus1"},
+		wand_of_the_war_mage_plus2 = {mesh = "wand_war_mage", fx = "plus2"},
+		wand_of_the_war_mage_plus3 = {mesh = "wand_war_mage", fx = "plus3"},
+		arcane_crystal_focus = {mesh = "crystal_focus", fx = ""},
+	}
+	for wid: String in wave3_wands:
+		var wspec: Dictionary = wave3_wands[wid]
+		var sp_w3 := HeroGear.resolve_hands("", wid, "wizard", false)
+		_check(sp_w3.hold == "handaxes" and sp_w3.left == wspec.mesh and not sp_w3.left_non_metallic, "wave3 wand %s mismatch: %s" % [wid, sp_w3])
+		_check(str(sp_w3.left_fx.get("preset", "")) == wspec.fx, "wave3 wand %s fx mismatch: %s" % [wid, sp_w3.left_fx])
+		_check(wspec.mesh in card.held and FileAccess.file_exists("res://heroes/held/%s.bin" % wspec.mesh), "missing wave3 wand bin %s" % wspec.mesh)
+	var sp_rod := HeroGear.resolve_hands("rod_of_resurrection", "", "cleric", false)
+	_check(sp_rod.hold == "morningstar_shield" and sp_rod.right == "rod_resurrection_scepter" and not sp_rod.right_non_metallic and str(sp_rod.right_fx.get("preset", "")) == "radiant", "wave3 rod_of_resurrection grip/mesh mismatch: %s" % [sp_rod])
+	_check("rod_resurrection_scepter" in card.held and FileAccess.file_exists("res://heroes/held/rod_resurrection_scepter.bin"), "missing rod_resurrection_scepter.bin")
+	var sp_owl := HeroGear.resolve_hands("owl_carved_quarterstaff", "", "wizard", false)
+	_check(sp_owl.hold == "quarterstaff" and sp_owl.right == "staff_owl" and sp_owl.right_non_metallic, "wave3 owl_carved_quarterstaff mismatch: %s" % [sp_owl])
+	print("Wave 3 dedicated stand-in checks passed (breastplate, ring_mail, 7 wands, rod_of_resurrection, 4 preserved workshop items)")
 
 	# 4. Sandbox fallback, story/campaign override, weapon switching speed, drops, Fear, torch burnout, Wild Shape, non-body species
 	var fighter_rec := {

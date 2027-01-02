@@ -2,7 +2,8 @@
   "schema_version": 2,
   "srd_pin": "rules/SRD_CC_v5.2.1.pdf",
   "waves": [
-    "wave_02_workshop_gear"
+    "wave_02_workshop_gear",
+    "wave_03_dedicated_standins"
   ],
   "rarity_base_gp": {
     "mundane": 0,
@@ -2595,7 +2596,7 @@
       "description": "Medium armor (AC 14 + DEX, max 2).",
       "mesh_ref": {
         "kind": "outfit",
-        "id": "as_fighter",
+        "id": "breastplate_steel",
         "keep_head": false,
         "hide_hair": false,
         "non_metallic": false
@@ -2603,7 +2604,7 @@
       "shader_fx": {
         "preset": "none"
       },
-      "model_status": "standin",
+      "model_status": "dedicated",
       "icon_source": "rendered_3d",
       "icon_key": "breastplate",
       "tier": 2,
@@ -2715,7 +2716,7 @@
       "description": "Heavy armor (AC 14).",
       "mesh_ref": {
         "kind": "outfit",
-        "id": "mail",
+        "id": "ring_mail_coat",
         "keep_head": false,
         "hide_hair": false,
         "non_metallic": false
@@ -2723,7 +2724,7 @@
       "shader_fx": {
         "preset": "none"
       },
-      "model_status": "standin",
+      "model_status": "dedicated",
       "icon_source": "rendered_3d",
       "icon_key": "ring_mail",
       "tier": 1,
@@ -9726,7 +9727,7 @@
       "description": "Magic armor granting +1 bonus to Armor Class.",
       "mesh_ref": {
         "kind": "outfit",
-        "id": "as_fighter",
+        "id": "breastplate_steel",
         "keep_head": false,
         "hide_hair": false,
         "non_metallic": false
@@ -15966,7 +15967,7 @@
       "description": "7 charges (1d6+1/dawn): spend 1–3 charges to cast Magic Missile (L1–L3).",
       "mesh_ref": {
         "kind": "held",
-        "id": "crystal_focus",
+        "id": "wand_arcane_missile",
         "keep_head": false,
         "hide_hair": false,
         "non_metallic": false
@@ -15987,8 +15988,8 @@
         "pulse": 2.2,
         "aura_light": "#b58cff"
       },
-      "model_status": "standin",
-      "icon_source": "painted_2d",
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d",
       "icon_key": "wand_of_magic_missiles",
       "tier": 2,
       "shop_tier": null,
@@ -16035,7 +16036,7 @@
       "description": "7 charges (1d6+1/dawn): spend 1 charge to cast Web (Save DC 13).",
       "mesh_ref": {
         "kind": "held",
-        "id": "crystal_focus",
+        "id": "wand_web_spindle",
         "keep_head": false,
         "hide_hair": false,
         "non_metallic": false
@@ -16054,8 +16055,8 @@
         ],
         "strength": 0.2
       },
-      "model_status": "standin",
-      "icon_source": "painted_2d",
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d",
       "icon_key": "wand_of_web",
       "tier": 2,
       "shop_tier": null,
@@ -16102,7 +16103,7 @@
       "description": "7 charges (1d6+1/dawn): spend 1–3 charges to cast Fireball (L3–L5, Save DC 15).",
       "mesh_ref": {
         "kind": "held",
-        "id": "crystal_focus",
+        "id": "wand_ember_brazier",
         "keep_head": false,
         "hide_hair": false,
         "non_metallic": false
@@ -16123,8 +16124,8 @@
         "pulse": 2.4,
         "aura_light": "#ff6a26"
       },
-      "model_status": "tinted_standin",
-      "icon_source": "painted_2d",
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d",
       "icon_key": "wand_of_fireballs",
       "tier": 3,
       "shop_tier": null,
@@ -16171,7 +16172,7 @@
       "description": "7 charges (1d6+1/dawn): spend 1–3 charges to cast Lightning Bolt (L3–L5, Save DC 15).",
       "mesh_ref": {
         "kind": "held",
-        "id": "crystal_focus",
+        "id": "wand_storm_fork",
         "keep_head": false,
         "hide_hair": false,
         "non_metallic": false
@@ -16192,8 +16193,8 @@
         "pulse": 4.2,
         "aura_light": "#70b7ff"
       },
-      "model_status": "tinted_standin",
-      "icon_source": "painted_2d",
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d",
       "icon_key": "wand_of_lightning_bolts",
       "tier": 3,
       "shop_tier": null,
@@ -16241,7 +16242,7 @@
       "description": "+1 to spell attack rolls and ignore Half Cover with spell attacks.",
       "mesh_ref": {
         "kind": "held",
-        "id": "crystal_focus",
+        "id": "wand_war_mage",
         "keep_head": false,
         "hide_hair": false,
         "non_metallic": false
@@ -16260,8 +16261,8 @@
         ],
         "strength": 0.22
       },
-      "model_status": "tinted_standin",
-      "icon_source": "painted_2d",
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d",
       "icon_key": "wand_of_the_war_mage_plus1",
       "tier": 2,
       "shop_tier": null,
@@ -16308,7 +16309,7 @@
       "description": "+2 to spell attack rolls and ignore Half Cover with spell attacks.",
       "mesh_ref": {
         "kind": "held",
-        "id": "crystal_focus",
+        "id": "wand_war_mage",
         "keep_head": false,
         "hide_hair": false,
         "non_metallic": false
@@ -16328,7 +16329,7 @@
         "strength": 0.42
       },
       "model_status": "tinted_standin",
-      "icon_source": "painted_2d",
+      "icon_source": "tinted_3d",
       "icon_key": "wand_of_the_war_mage_plus2",
       "tier": 3,
       "shop_tier": null,
@@ -16375,7 +16376,7 @@
       "description": "+3 to spell attack rolls and ignore Half Cover with spell attacks.",
       "mesh_ref": {
         "kind": "held",
-        "id": "crystal_focus",
+        "id": "wand_war_mage",
         "keep_head": false,
         "hide_hair": false,
         "non_metallic": false
@@ -16396,7 +16397,7 @@
         "aura_light": "#f7d56c"
       },
       "model_status": "tinted_standin",
-      "icon_source": "painted_2d",
+      "icon_source": "tinted_3d",
       "icon_key": "wand_of_the_war_mage_plus3",
       "tier": 4,
       "shop_tier": null,
@@ -16715,10 +16716,10 @@
       "description": "5 charges (1/dawn): cast Heal (1 charge) or Resurrection (5 charges).",
       "mesh_ref": {
         "kind": "held",
-        "id": "staff_owl",
+        "id": "rod_resurrection_scepter",
         "keep_head": false,
         "hide_hair": false,
-        "non_metallic": true
+        "non_metallic": false
       },
       "shader_fx": {
         "preset": "radiant",
@@ -16736,8 +16737,8 @@
         "pulse": 1.8,
         "aura_light": "#fff09c"
       },
-      "model_status": "tinted_standin",
-      "icon_source": "painted_2d",
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d",
       "icon_key": "rod_of_resurrection",
       "tier": 4,
       "shop_tier": null,
@@ -20431,6 +20432,254 @@
         "frontier"
       ],
       "srd_base_weapon": null,
+      "srd_base_armor": null
+    },
+    {
+      "id": "veteran_fighter_brigandine",
+      "name": "Veteran Laced Brigandine",
+      "category": "armor",
+      "slot": "armor",
+      "rarity": "mundane",
+      "base_gp": 45,
+      "weight_lb": 13.0,
+      "srd_ref": "Equipment -> Armor (Studded Leather Armor, p. 92, rules/SRD_CC_v5.2.1.pdf)",
+      "magic": false,
+      "consumable": false,
+      "stackable": true,
+      "requires_attunement": false,
+      "attunement_classes": [],
+      "attunement_spellcaster": false,
+      "max_charges": null,
+      "recharge_dice": null,
+      "burnout_on_one": false,
+      "weapon": null,
+      "armor": {
+        "armor_category": "light",
+        "base_ac": 12,
+        "add_dex": true,
+        "dex_max": null,
+        "strength_min": null,
+        "stealth_disadvantage": false,
+        "ac_bonus": 0
+      },
+      "shield_ac_bonus": 0,
+      "modifiers": {},
+      "granted_abilities": [],
+      "exploration_effect": null,
+      "description": "Laced leather jerkin worn over mail sleeves and steel shoulder guards with strapped bracers and sword belt (AC 12 + DEX).",
+      "mesh_ref": {
+        "kind": "outfit",
+        "id": "as_fighter",
+        "keep_head": false,
+        "hide_hair": false,
+        "non_metallic": false
+      },
+      "shader_fx": {
+        "preset": "none"
+      },
+      "model_status": "dedicated",
+      "icon_source": "rendered_3d",
+      "icon_key": "veteran_fighter_brigandine",
+      "tier": 1,
+      "shop_tier": null,
+      "pools": [
+        "merchant_core",
+        "merchant_rotating"
+      ],
+      "merchant_tags": [
+        "martial",
+        "outfitter"
+      ],
+      "theme_tags": [
+        "martial",
+        "frontier"
+      ],
+      "srd_base_weapon": null,
+      "srd_base_armor": "studded_leather"
+    },
+    {
+      "id": "riveted_mail_hauberk",
+      "name": "Riveted Chain Hauberk",
+      "category": "armor",
+      "slot": "armor",
+      "rarity": "mundane",
+      "base_gp": 50,
+      "weight_lb": 20.0,
+      "srd_ref": "Equipment -> Armor (Chain Shirt, p. 92, rules/SRD_CC_v5.2.1.pdf)",
+      "magic": false,
+      "consumable": false,
+      "stackable": true,
+      "requires_attunement": false,
+      "attunement_classes": [],
+      "attunement_spellcaster": false,
+      "max_charges": null,
+      "recharge_dice": null,
+      "burnout_on_one": false,
+      "weapon": null,
+      "armor": {
+        "armor_category": "medium",
+        "base_ac": 13,
+        "add_dex": true,
+        "dex_max": 2,
+        "strength_min": null,
+        "stealth_disadvantage": false,
+        "ac_bonus": 0
+      },
+      "shield_ac_bonus": 0,
+      "modifiers": {},
+      "granted_abilities": [],
+      "exploration_effect": null,
+      "description": "Interlocking riveted iron chain hauberk worn over a linen shirt with studded bracers and plain belt (AC 13 + DEX, max 2).",
+      "mesh_ref": {
+        "kind": "outfit",
+        "id": "mail",
+        "keep_head": false,
+        "hide_hair": false,
+        "non_metallic": false
+      },
+      "shader_fx": {
+        "preset": "none"
+      },
+      "model_status": "dedicated",
+      "icon_source": "rendered_3d",
+      "icon_key": "riveted_mail_hauberk",
+      "tier": 1,
+      "shop_tier": null,
+      "pools": [
+        "merchant_core",
+        "merchant_rotating"
+      ],
+      "merchant_tags": [
+        "martial"
+      ],
+      "theme_tags": [
+        "martial"
+      ],
+      "srd_base_weapon": null,
+      "srd_base_armor": "chain_shirt"
+    },
+    {
+      "id": "arcane_crystal_focus",
+      "name": "Arcane Crystal Focus",
+      "category": "wand",
+      "slot": "off_hand",
+      "rarity": "mundane",
+      "base_gp": 10,
+      "weight_lb": 1.0,
+      "srd_ref": "Equipment -> Adventuring Gear (Arcane Focus: Crystal, p. 95, rules/SRD_CC_v5.2.1.pdf)",
+      "magic": false,
+      "consumable": false,
+      "stackable": true,
+      "requires_attunement": false,
+      "attunement_classes": [],
+      "attunement_spellcaster": false,
+      "max_charges": null,
+      "recharge_dice": null,
+      "burnout_on_one": false,
+      "weapon": null,
+      "armor": null,
+      "shield_ac_bonus": 0,
+      "modifiers": {},
+      "granted_abilities": [],
+      "exploration_effect": null,
+      "description": "Faceted spellcasting focus crystal bound in iron straps and leather wrap.",
+      "mesh_ref": {
+        "kind": "held",
+        "id": "crystal_focus",
+        "keep_head": false,
+        "hide_hair": false,
+        "non_metallic": false
+      },
+      "shader_fx": {
+        "preset": "none"
+      },
+      "model_status": "dedicated",
+      "icon_source": "rendered_3d",
+      "icon_key": "arcane_crystal_focus",
+      "tier": 1,
+      "shop_tier": null,
+      "pools": [
+        "merchant_core"
+      ],
+      "merchant_tags": [
+        "arcane"
+      ],
+      "theme_tags": [
+        "arcane"
+      ],
+      "srd_base_weapon": null,
+      "srd_base_armor": null
+    },
+    {
+      "id": "owl_carved_quarterstaff",
+      "name": "Owl-Carved Quarterstaff",
+      "category": "weapon",
+      "slot": "main_hand",
+      "rarity": "mundane",
+      "base_gp": 5,
+      "weight_lb": 4.0,
+      "srd_ref": "Equipment -> Weapons / Arcane Focus Staff (pp. 91, 95, rules/SRD_CC_v5.2.1.pdf)",
+      "magic": false,
+      "consumable": false,
+      "stackable": true,
+      "requires_attunement": false,
+      "attunement_classes": [],
+      "attunement_spellcaster": false,
+      "max_charges": null,
+      "recharge_dice": null,
+      "burnout_on_one": false,
+      "weapon": {
+        "base_weapon": "quarterstaff",
+        "attack_kind": "melee",
+        "damage_dice": 1,
+        "damage_die": 6,
+        "damage_type": "bludgeoning",
+        "range_feet": 5,
+        "finesse": false,
+        "light": false,
+        "two_handed": false,
+        "versatile": true,
+        "reach": false,
+        "mastery": "Topple",
+        "projectile_asset": null,
+        "projectile_style": null,
+        "attack_bonus": 0,
+        "damage_bonus": 0
+      },
+      "armor": null,
+      "shield_ac_bonus": 0,
+      "modifiers": {},
+      "granted_abilities": [],
+      "exploration_effect": null,
+      "description": "Seasoned hardwood quarterstaff crowned with a carved owl finial (1d6 bludgeoning, Versatile, Topple mastery).",
+      "mesh_ref": {
+        "kind": "held",
+        "id": "staff_owl",
+        "keep_head": false,
+        "hide_hair": false,
+        "non_metallic": true
+      },
+      "shader_fx": {
+        "preset": "none"
+      },
+      "model_status": "dedicated",
+      "icon_source": "rendered_3d",
+      "icon_key": "owl_carved_quarterstaff",
+      "tier": 1,
+      "shop_tier": null,
+      "pools": [
+        "merchant_core",
+        "merchant_rotating"
+      ],
+      "merchant_tags": [
+        "arcane",
+        "region:northeast_wilds"
+      ],
+      "theme_tags": [
+        "arcane",
+        "fey"
+      ],
+      "srd_base_weapon": "quarterstaff",
       "srd_base_armor": null
     }
   ]
