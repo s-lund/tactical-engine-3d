@@ -857,9 +857,17 @@ class Trade extends CampSheet:
 		if m_gold != null and m_max != null and float(m_max) > 0.0:
 			info.add_child(Ui.Bar.new(float(m_gold) / float(m_max), Color("#D8A63C"), wide - 100.0, 6.0))
 
+		var offers := Clicks.list(shop, "offers")
+		var buyback := Clicks.list(shop, "buyback")
+		var rotating_n := 0
+		for raw_o: Variant in offers:
+			if raw_o is Dictionary and bool((raw_o as Dictionary).get("rotating", false)):
+				rotating_n += 1
 		var badges := Ui.row(6, true)
 		var tier_lbl := str(shop.get("tier_label", "Tier %d" % int(shop.get("party_tier", 1))))
 		badges.add_child(Ui.chip(tier_lbl, ["#A8803A", "#2C200E", "#F6E2A8"], 13))
+		if rotating_n > 0:
+			badges.add_child(Ui.chip("%d Rotating" % rotating_n, ["#7B68EE", "#1E1938", "#D6CEFF"], 13))
 		if shop.get("days_until_refresh") != null:
 			var d := int(shop.days_until_refresh)
 			badges.add_child(Ui.chip("Restocks in %d %s" % [d, "day" if d == 1 else "days"], ["#3E7FA8", "#102433", "#BFDCF0"], 13))
@@ -870,8 +878,6 @@ class Trade extends CampSheet:
 		v.add_child(hdr_panel)
 
 		# Stock / Buyback sub-tabs
-		var offers := Clicks.list(shop, "offers")
-		var buyback := Clicks.list(shop, "buyback")
 		var stabs := Ui.row(6)
 		stabs.add_child(Ui.choice("Stock (%d)" % offers.size(), "MerchantTab_stock", merchant_tab == "stock", func() -> void:
 			merchant_tab = "stock"

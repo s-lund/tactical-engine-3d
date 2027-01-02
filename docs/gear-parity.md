@@ -8,8 +8,8 @@ Generated from `content/items/registry.json` (`rules/SRD_CC_v5.2.1.pdf`) by `scr
 - **Active declarative waves:** `wave_02_workshop_gear`, `wave_03_dedicated_standins`
 - **3D model status:** dedicated `158` · tinted stand-in `89` · plain stand-in `0` · 2D icon-only `57`
 - **Categories:** apparel `46`, armor `78`, consumable `6`, gear `9`, potion `20`, rod `1`, shield `19`, staff `3`, wand `8`, weapon `111`, wondrous `3`
-- **Playable workshop 3D outfits wired / total:** `63` / `63` (`0` unwired · `14` non-equipment excluded)
-- **Playable workshop 3D held meshes wired / total:** `91` / `91` (`0` unwired · `5` non-equipment excluded)
+- **Playable workshop 3D outfits wired / total:** `63` / `0` (`0` unwired · `0` non-equipment excluded)
+- **Playable workshop 3D held meshes wired / total:** `91` / `0` (`0` unwired · `0` non-equipment excluded)
 - **Workshop 3D standalone head/cloak pieces wired:** `19`
 
 ## Items Using Stand-In or Shader-Tinted 3D Models (Dedicated 3D Backlog)
@@ -115,22 +115,3 @@ Generated from `content/items/registry.json` (`rules/SRD_CC_v5.2.1.pdf`) by `scr
 
 | Asset Kind | Workshop ID | Reason |
 | --- | --- | --- |
-| `outfit` | `arcane_cuffs` | Partial overlay (forearm cuffs only; no torso or leg garment) |
-| `outfit` | `barrel_iron` | Monster-only partial overlay (living-barrel rusty pauldrons & vambraces only) |
-| `outfit` | `basalt_guard` | Monster-only partial overlay (bare-body fire-elemental pieces; helm_basalt_horned wired standalone) |
-| `outfit` | `brute_bonds` | Monster-only prisoner restraints (chained wrist shackles & tattered breeches) |
-| `outfit` | `ember_guard` | Monster-only partial overlay (girdle & vambraces only; dressed version wired as salamander) |
-| `outfit` | `golem_bonds` | Monster-only stitched flesh-golem restraints & wrist chains |
-| `outfit` | `npc_hessian` | Captive NPC outfit (iron slave collar & wrist shackles) |
-| `outfit` | `npc_ned` | Captive NPC outfit (iron slave collar & rope wrist binds) |
-| `outfit` | `npc_sela` | Captive NPC dress (iron slave collar & rope wrist binds) |
-| `outfit` | `npc_tam` | Captive NPC tunic (iron slave collar & rope wrist binds) |
-| `outfit` | `tide_raider` | Monster-only sparse aquatic overlay (single strapped pauldron & kelp loincloth; bare chest/legs) |
-| `outfit` | `wight` | Undead monster-only armor set with stowed bow |
-| `outfit` | `wren` | Specific NPC barefoot ragged peasant dress |
-| `outfit` | `zombie` | Undead monster-only bloodstained burial shift |
-| `held` | `arrow` | Bow animation / ammunition projectile sub-part |
-| `held` | `bolt` | Crossbow animation / ammunition projectile sub-part |
-| `held` | `flail_ball` | Flail animated head sub-part |
-| `held` | `goat_claw` | Crossbow goat's-foot reloading claw sub-part |
-| `held` | `goat_lever` | Crossbow goat's-foot reloading lever sub-part |

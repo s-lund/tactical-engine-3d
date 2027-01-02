@@ -27,6 +27,7 @@ export interface ItemCardData {
   max_stock?: number | null;
   locked_reason?: string | null;
   from_buyback?: boolean;
+  rotating?: boolean;
   equipped?: boolean;
   acquired_round?: number;
   acquired_seq?: number;
@@ -197,6 +198,11 @@ function ItemDetailCard({
             {item.from_buyback && (
               <span className="rounded border border-teal-500/70 bg-teal-950/70 px-1.5 py-0.5 text-[10px] text-teal-200">
                 Buyback
+              </span>
+            )}
+            {item.rotating && !item.from_buyback && (
+              <span className="rounded border border-indigo-400/70 bg-indigo-950/70 px-1.5 py-0.5 text-[10px] text-indigo-200">
+                Rotating Curio
               </span>
             )}
           </div>

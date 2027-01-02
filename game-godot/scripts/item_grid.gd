@@ -625,7 +625,7 @@ class ItemTile extends Button:
 			_badge(Rect2(3, 3, 18, 17), Color("#15314D", 0.94), Color("#60A5FA"), "◆", Color("#93C5FD"), font_b, 12)
 		elif item.get("requires_attunement", false):
 			_badge(Rect2(3, 3, 18, 17), Color("#1B1814", 0.85), Color("#8B7E68"), "◇", Color("#C5B291"), font_b, 12)
-		# Top-right badge: Staged count OR Equipped 'E' OR Locked tier tag
+		# Top-right badge: Staged count OR Locked tier tag OR Equipped 'E' OR Rotating Curio '✦'
 		if staged > 0:
 			var stxt := "+%d" % staged if grid_mode == "shop" else "−%d" % staged
 			var bw := 24.0 if stxt.length() <= 2 else 30.0
@@ -635,6 +635,8 @@ class ItemTile extends Button:
 			_badge(Rect2(size.x - lw - 3, 3, lw, 16), Color("#2B1410", 0.92), Color("#C2622E"), _lock_tag, Color("#FDBA74"), font_b, 11)
 		elif item.get("equipped", false):
 			_badge(Rect2(size.x - 19, 3, 16, 16), Color("#3B2B11", 0.94), Ui.ACCENT, "E", Color("#FDE68A"), font_b, 11)
+		elif bool(item.get("rotating", false)):
+			_badge(Rect2(size.x - 19, 3, 16, 16), Color("#2B1F0A", 0.94), Color("#D97706"), "✦", Color("#FCD34D"), font_b, 11)
 		# Bottom-left badge: charges (e.g. 5/7)
 		var ch: Variant = item.get("charges")
 		var mch: Variant = item.get("max_charges")
