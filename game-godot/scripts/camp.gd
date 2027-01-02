@@ -574,7 +574,7 @@ class Trade extends CampSheet:
 				b.set_meta("group", "merchants")
 				b.set_meta("shop_id", mid)
 				b.add_theme_font_size_override("font_size", 16)
-				var port := str(m.get("portrait", ""))
+				var port := str(m.get("portrait_url", m.get("portrait", "")))
 				var pic := Ui.picture("portraits", port)
 				if pic:
 					b.icon = Ui.thumbnail(pic, 24.0)
@@ -749,7 +749,7 @@ class Trade extends CampSheet:
 					it["_unsellable_reason"] = "Protected: unattune this item before selling."
 				elif bool(it.get("equipped", false)):
 					it["_unsellable_reason"] = "Protected: unequip this item before selling."
-				elif iid in ["spellbook", "holy_symbol", "arcane_focus", "druidic_focus"]:
+				elif iid in ["spellbook", "holy_symbol", "arcane_focus", "druidic_focus", "diamond_300gp"]:
 					it["_unsellable_reason"] = "Protected class or quest gear."
 				else:
 					it["_unsellable_reason"] = "Merchant will not purchase this item."

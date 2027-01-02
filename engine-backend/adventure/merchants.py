@@ -52,12 +52,13 @@ RARITY_MAX_STOCK: dict[str, int | None] = {
     "artifact": 1,
 }
 
-# Protected quest / key items that merchants never buy
+# Protected quest / key / non-resellable temple supply items that merchants never buy
 PROTECTED_QUEST_ITEMS: frozenset[str] = frozenset({
     "spellbook",
     "holy_symbol",
     "arcane_focus",
     "druidic_focus",
+    "diamond_300gp",
 })
 
 
@@ -706,7 +707,7 @@ def hub_merchants_at_location(state: State, program, *, active_arc: str | None =
         reg_id = f"shop.region.{active_arc}"
         if reg_id in MERCHANT_PROFILES:
             p = MERCHANT_PROFILES[reg_id]
-            return [{"id": p.id, "name": p.name, "subtitle": p.subtitle, "portrait": p.portrait}]
+            return [{"id": p.id, "name": p.name, "subtitle": p.subtitle, "portrait_url": p.portrait}]
         return []
     out: list[dict[str, str]] = []
     seen: set[str] = set()
@@ -719,12 +720,12 @@ def hub_merchants_at_location(state: State, program, *, active_arc: str | None =
         if state.location in prof.location_ids or (prof.hub_accessible and state.location in HUB_TOWN_LOCATIONS):
             if prof.id not in seen:
                 seen.add(prof.id)
-                out.append({"id": prof.id, "name": prof.name, "subtitle": prof.subtitle, "portrait": prof.portrait})
+                out.append({"id": prof.id, "name": prof.name, "subtitle": prof.subtitle, "portrait_url": prof.portrait})
     if not out and program is not None:
         fshop = next((s for s in getattr(program, "shops", ()) if s.location == state.location), None)
         if fshop is not None:
             p = _profile_for(fshop.id, program)
-            out.append({"id": p.id, "name": p.name, "subtitle": p.subtitle, "portrait": p.portrait})
+            out.append({"id": p.id, "name": p.name, "subtitle": p.subtitle, "portrait_url": p.portrait})
     return out
 
 

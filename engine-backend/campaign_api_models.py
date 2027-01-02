@@ -659,7 +659,7 @@ class MerchantChoice(Strict):
     id: str
     name: str
     subtitle: str = ''
-    portrait: str = 'npc_hessian'
+    portrait_url: str = 'npc_hessian'
 
 
 class CampaignView(Strict):
