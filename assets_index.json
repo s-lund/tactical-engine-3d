@@ -2824,7 +2824,8 @@
     "frontend_bindings": [
       {
         "group": "ABILITY_ICONS",
-        "id": "blink_steps"
+        "id": "blink_steps",
+        "query": "v=2"
       }
     ],
     "kind": "blink_steps",
@@ -2860,7 +2861,8 @@
     "frontend_bindings": [
       {
         "group": "ABILITY_ICONS",
-        "id": "boon_of_combat_prowess"
+        "id": "boon_of_combat_prowess",
+        "query": "v=2"
       }
     ],
     "kind": "boon_of_combat_prowess",
@@ -2878,7 +2880,8 @@
     "frontend_bindings": [
       {
         "group": "ABILITY_ICONS",
-        "id": "boon_of_fate"
+        "id": "boon_of_fate",
+        "query": "v=2"
       }
     ],
     "kind": "boon_of_fate",
@@ -6725,7 +6728,7 @@
       {
         "group": "ABILITY_ICONS",
         "id": "merge_with_shadows",
-        "query": "v=2"
+        "query": "v=3"
       }
     ],
     "kind": "merge_with_shadows",
