@@ -170,7 +170,7 @@ func _build(s: Dictionary, things: Array, deep: String) -> void:
 	if heights: _measure()
 	elif raised: _raise()
 	# The queen's chamber has its own continuous perimeter of clay and rock.
-	if time == "room" and not heights and site != "brood": _kerb()
+	if time == "room" and not heights and site not in ["brood","forge"]: _kerb()
 	for m: Node in _built.find_children("*", "MeshInstance3D", true, false): (m as MeshInstance3D).layers = 3 if m.name != "water" else 1      # the second layer: where traces show
 	stage.ground.layers = 3
 	_reshape()
@@ -204,7 +204,7 @@ func _lay(picture: Texture2D) -> void:
 	if BAY.BANKS.has(site):
 		BAY.seabed(self,site)
 		return
-	if site == "brood":
+	if site in ["brood","forge"]:
 		REGIONS.ground(self, site)
 		return
 	if time in ["room", "sea"]: return

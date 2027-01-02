@@ -120,7 +120,7 @@ from campaign_arcs_raven import (
     RAVEN_SCENES,
     build_raven_adapter,
 )
-from campaign_arc_scenery import regional_obstacles
+from campaign_arc_scenery import regional_formation, regional_obstacles
 from campaign_arcs_smoking_bay import (
     SMOKING_BAY_MAP_URL,
     SMOKING_BAY_PORTRAITS,
@@ -2164,7 +2164,7 @@ def _build_arc_arena(
     shared_consumables: dict[str, int] | None = None,
 ) -> GameSession:
     game = GameSession(random.Random(0))
-    width, height = 14, 12
+    width, height, spawn_coords = regional_formation(encounter_id)
     game.reset_arena(width, height)
     game.ai_policy = "tactical"
     game.rng = rng
@@ -2205,7 +2205,6 @@ def _build_arc_arena(
         game.units[obstacle.id] = obstacle
 
     # Place enemies cleanly along the northern half, respecting 2x2, 3x3, and 4x4 footprints!
-    spawn_coords = [(5, 2), (8, 2), (2, 3), (10, 3), (2, 1), (9, 4), (4, 4), (11, 2)]
     occupied_cells: set[tuple[int, int]] = set()
     for u in game.units.values():
         occupied_cells.update(u.occupied_cells())

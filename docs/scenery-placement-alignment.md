@@ -1,6 +1,8 @@
 # Placing scenery on tactical maps
 
-**Eighteen live layouts.** [Open the viewer](../game-godot/placements.cmd) or run `game-godot\placements.cmd -- --map 16` for [Borders, Vasan and Northeast Wilds](#borders-vasan-and-northeast-wilds). Maps 7–18 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. Maps 10–18 also compare routes and cover with the previous open floor. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
+**Live maps 1–21.** Run `game-godot\placements.cmd -- --map 19` for [Egbert’s Farm, the silver mines and Daur Anthar](#ostrobard-dragon-mountain-and-western-wilds). The viewer opens on **Live**. Press **Tab** for the previous opening, **B** for story notes and **F** for the example route and footprints.
+
+[Open the viewer](../game-godot/placements.cmd) or run `game-godot\placements.cmd -- --map 16` for [Borders, Vasan and Northeast Wilds](#borders-vasan-and-northeast-wilds). Maps 7–21 use [disposable campaign openings](../prompts/2026-12-30-regional-scenery.md) to show the same scenery as live battles. Maps 10–21 also compare routes and cover with the previous open floor. The nine [art review scenes](../game-godot/scripts/scenery.gd) remain available separately.
 
 Select a map in the sidebar or use **← / →**, then click a prop or its group. Drag to orbit, right-drag to pan and scroll to zoom. **Q / E** turn 90°. **Tab** compares layouts at the same camera angle. **F** shows cover cells in gold and model bases and facing in teal. **Hide figures** clears the view. **Escape** restores the whole map.
 
@@ -22,7 +24,7 @@ These are opening positions only. The new cover locations matter once characters
 
 ## Live placements
 
-Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. All fifteen encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). For maps 4–6 the server supplies [room anchors](../engine-backend/adventure/hollowbeck_scenery.py) and Godot [fits the models and supports](../game-godot/scripts/hollowbeck_scenery.gd) to them.
+Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are zero-based. All 21 live encounters use the shared [Godot placement code](../game-godot/scripts/scenery_placement.gd). For maps 4–6 the server supplies [room anchors](../engine-backend/adventure/hollowbeck_scenery.py) and Godot [fits the models and supports](../game-godot/scripts/hollowbeck_scenery.gd) to them.
 
 | Encounter | What the backend provides today | Placement |
 | --- | --- | --- |
@@ -35,7 +37,7 @@ Coordinates from [the arena loader](../engine-backend/adventure/arena.py) are ze
 
 ## Regional battles
 
-The three regional fights share a dry, level 14 × 12 arena. [Godot](../game-godot/scripts/region_scenery.gd) selects each layout from the active arc and encounter ID in the server's campaign banner. The creek and tidal channels run beyond the grid, using the existing water shader. The scenery adds no cover, water tiles, travel options or tactical units to the campaign state.
+Maps 7–9 share a dry, level 14 × 12 arena. [Godot](../game-godot/scripts/region_scenery.gd) selects each layout from the active arc and encounter ID in the server's campaign banner. The creek and tidal channels run beyond the grid, using the existing water shader. The scenery adds no cover, water tiles, travel options or tactical units to the campaign state.
 
 | Map | Scene | Alignment to inspect |
 | --- | --- | --- |
@@ -117,6 +119,30 @@ Each solid object blocks movement and grants directional half cover. The same he
 The [campaign tests](../engine-backend/tests/test_wagons_cove_warrens_scenery.py) cover deployment, checkpoint restore, a round of play, victory and reloading the saved campaign. Other encounters, including the cube sentinel in the same warrens, retain their existing layouts.
 
 See the [build and review instructions](../prompts/2026-12-31-scenery-16-18.md) and [panel review](writing/wagons-cove-warrens.md).
+
+## Ostrobard, Dragon Mountain and Western Wilds
+
+Maps 19–21 open on **Live**. The [server](../engine-backend/campaign_arc_scenery.py) selects 24 × 24 only for these encounters, reserves sixteen static half-cover objects across them and deploys the enemies on the far side. Heroes enter from the south in the usual nine-square zone. [Godot](../game-godot/scripts/farm_mines_forge_scenery.gd) fits solid models to the projected objects and keeps the surroundings beyond the playable area.
+
+Press **Tab** for the previous 14 × 12 deployment at the same camera angle and zoom. The [comparison](../game-godot/tools/scenery/regional_openings.py) takes the live opening from a disposable campaign, measures the same large floor without objects and then reconstructs the former formation for review. The earlier floor is available only in the viewer.
+
+| Map and source | Story and opening | Inferred placement and effect |
+| --- | --- | --- |
+| 19 · [Egbert’s Farm](../content/text/blackmarsh_ostrobard_slice1.yaml#L113) · [Ostrobard 1503](../engine-backend/campaign_arcs_ostrobard.py#L186) | Nine hippogriffs raid a muddy yard with overturned coops, a broken sty and a low wall sheltering the neighbours. Four hippogriffs enter the encounter. | Cart ruts fork around the sty. Each toppled coop lies beside a hurdle. These five obstacles block 14 squares, with room for both flanks of the flock. The wall stays outside the fight. Bare mud costs no extra movement. |
+| 20 · [Scytheback’s Silver Mines](../content/text/blackmarsh_dragon_mountain_slice1.yaml#L76) · [Dragon Mountain 1902](../engine-backend/campaign_arcs_dragon_mountain.py#L183) | A wyvern and manticore patrol a burned town. The glassy foundations, broken carts, collapsed workings and Raven satchel all come from the narration. | A continuous ridge and two slag heaps frame the adit. Matching foundation runs turn at right angles along the haul road. Four footings and two carts block 16 squares. The satchel belongs to the [site survey](../engine-backend/adventure/dragon_mountain_operations.py#L561). The adit is closed and the glass is harmless. |
+| 21 · [Daur Anthar Viz-Forge](../content/text/blackmarsh_western_wilds_slice2.yaml#L66) · [Western Wilds 0105](../engine-backend/campaign_arcs_western_wilds.py#L234) | Viz runs through the fractured pit wall of Gamli’s cold forge. The story describes one guardian. Combat includes the guardian and a basalt elemental. | Paired workbenches flank a central anvil on unworked stone. They occupy 12 squares in all. Recessed bays turn the corners and meet the fractured pit wall. The near wall is shown in section. The pit and blind arches are outside play. The seam adds no light tiles or loot. |
+
+The [backend comparison](../game-godot/tools/scenery/regional_openings.py) tests movement from every opening position with everyone else in place. **Nearest** is the least movement cost for any combatant to finish beside an opponent. It is measured in squares and can span turns. It does not predict when a ranged attack or a creature with reach can strike. **Sample** follows the same party member from deployment to the row just south of the central enemies. The three costs separate the effect of resizing and redeployment from the detour around solid scenery.
+
+| Map | Nearest, previous → live | Sample, previous / live coordinates | Sample, previous → open 24 × 24 → live | Enemy → hero cover changes | Hero → enemy cover changes |
+| --- | --- | --- | --- | --- | --- |
+| 19 | 4.41 → 14.66 | (6, 9) → (6, 4) / (11, 21) → (11, 4) | 5 → 17 → 18.66 | 3/16 | 5/16 |
+| 20 | 5 → 16.41 | (7, 9) → (7, 4) / (12, 21) → (12, 5) | 5 → 16 → 16.83 | 2/8 | 3/8 |
+| 21 | 5 → 16 | (6, 9) → (6, 4) / (11, 21) → (11, 5) | 5 → 16 → 16.83 | 1/8 | 3/8 |
+
+The last two columns compare previous and live starting positions. Comparing the empty and furnished large boards gives the same counts. All 64 directed sight lines remain clear. Both flanks admit every 2 × 2 creature and every hero. Every previously approachable opponent remains reachable. Each encounter retains nine legal deployment squares, the lighting, available actions and interactions.
+
+See the [build and review instructions](../prompts/2027-01-01-scenery-19-21.md) and [panel review](writing/farm-mines-forge.md).
 
 ## Story and tactics brief for each new layout
 

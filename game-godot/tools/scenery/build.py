@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from craft import GAME, SHOP, Piece
+from craft import GAME, SHOP, CappedPiece, Piece
 from glb import Glb
 import masonry
 import shore
@@ -34,6 +34,9 @@ import river_island
 import scriptorium
 import roadstead
 import warrens
+import farm
+import silver
+import forge
 
 LIB = SHOP / "library/scenery"
 OUT = SHOP / "battle-map/assets/scenery"
@@ -149,7 +152,12 @@ WAGONS_COVE_WARRENS = {fn.__name__: (family, fn, None) for family, fn in [
     ("fence", roadstead.driftwood_screen), ("barrel", roadstead.cask_rack), ("hearth", roadstead.shore_kettle),
     ("cube", warrens.sealed_cube), ("nest", warrens.brood_clutch), ("bank", warrens.clay_rib),
 ]}
-ALL = RECIPES | EDGE_CRATES | HOLLOWBECK | CROSSINGS | BAY | SHIRE_CASTLE | WAGONS_COVE_WARRENS
+FARM_MINES_FORGE = {fn.__name__: (family, fn, None) for family, fn in [
+    ("fence", farm.broken_sty), ("coop", farm.tipped_coop), ("wall", farm.field_wall),
+    ("wall", silver.fused_footing), ("cart", silver.wrecked_tub), ("adit", silver.blocked_adit),
+    ("workbench", forge.cold_anvil), ("wall", forge.forge_bay), ("wall", forge.viz_seam),
+]}
+ALL = RECIPES | EDGE_CRATES | HOLLOWBECK | CROSSINGS | BAY | SHIRE_CASTLE | WAGONS_COVE_WARRENS | FARM_MINES_FORGE
 LARGE = {"pollard_oak", "split_boulder", "ash_pillar", "ice_floe", "ice_spires", "pressure_ridge",
          "ice_bridge", "copper_oak", "balanced_boulder", "sack_cart", "fractured_pillar",
          "iron_door", "shelf", "ruined_wall", "spoil", "calving_shelf", "hollow_oak",
@@ -162,6 +170,11 @@ BREEZE = {"oak_tree": .048, "birch_tree": .068, "pine_tree": .05, "reeds": .039,
 FOOTPRINTS.update(upturned_wagon=[3, 2], splintered_wagon=[3, 2], ash_pit=[2, 2],
                   driftwood_screen=[3, 1], cask_rack=[2, 1], shore_kettle=[2, 2],
                   sealed_cube=[2, 2], brood_clutch=[2, 1], clay_rib=[2, 1])
+
+
+FOOTPRINTS.update(broken_sty=[3, 2], tipped_coop=[2, 1], field_wall=[3, 1],
+                  fused_footing=[3, 1], wrecked_tub=[2, 1], blocked_adit=[24, 5],
+                  cold_anvil=[2, 2], forge_bay=[4, 1], viz_seam=[10, 1])
 
 
 def write(path, data):
@@ -182,7 +195,7 @@ def fit_card(points):
 
 def build(key):
     source, make, i = ALL[key]
-    p = Piece(key)
+    p = CappedPiece(key) if key in FARM_MINES_FORGE else Piece(key)
     make(p) if i is None else make(p, i)
     model = p.finish()
     triangles, size = model.save(OUT)
@@ -247,6 +260,8 @@ if __name__ == "__main__":
     sets.add_argument("--wagons-cove-warrens", "--review-16", action="store_const",
                       const=WAGONS_COVE_WARRENS, dest="collection",
                       help="Build the nine models for live encounters 16–18")
+    sets.add_argument("--farm-mines-forge", "--review-19", action="store_const", const=FARM_MINES_FORGE, dest="collection",
+                      help="Build the nine models for live encounters 19–21")
     sets.add_argument("--placement", action="store_true", help="Measure installed scenery and build missing battle models")
     args = parser.parse_args()
     if args.placement:
@@ -260,6 +275,7 @@ if __name__ == "__main__":
                     "hollow_oak", "twin_birch", "fallen_birch", "river_birch", "umbrella_pine", "snow_pine",
                     "fern_cobble", "cattails", "river_sedge", "cotton_reeds", "marsh_irises", "golden_reeds",
                     "bent_scrub", "drowned_scrub",
+                    "fractured_pillar", "fallen_wall", "shored_spoil",
                     "iron_door", "empty_crypt_shelves", "quartz_spoil", "mine_spoil", "rail_spoil",
                     "split_boulder", "basalt_boulder", "briar_hedge", "burnt_scrub", "lichen_cobble",
                 }:
@@ -269,6 +285,7 @@ if __name__ == "__main__":
             write(path, json.loads(path.read_text(encoding="utf8")) | {"fit": fit_card(vertices)})
         args.names = missing + list(EDGE_CRATES) + list(HOLLOWBECK) + list(CROSSINGS) + list(BAY) + list(SHIRE_CASTLE)
         args.names.extend(WAGONS_COVE_WARRENS)
+        args.names.extend(FARM_MINES_FORGE)
     names = args.names or list(args.collection or ALL)
     for name in names:
         if name not in ALL:

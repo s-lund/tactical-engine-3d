@@ -4,7 +4,7 @@ from ai_tactical import hazard_aware_reachable
 from campaign_api_models import CombatRequest
 from campaign_combat import execute_regional_combat_action, restore_regional_live_checkpoint
 from los import cover_between
-from models import ConfirmDeploymentAction, EndTurnAction
+from models import ConfirmDeploymentAction, DeployAction, EndTurnAction, SelectAction, Vec2
 from regional_fix_helpers import assert_saves_and_loads, win
 from srd.hide import would_have_los
 from test_raven_integrated_api_and_combat import _confirm_and_clear_pending
@@ -15,7 +15,7 @@ def _layout(units):
             for u in units if u.controller == "scenery"}
 
 
-def check_scenery_battle(session, view, expected, flanks, cover):
+def check_scenery_battle(session, view, expected, flanks, cover, *, redeploy=None):
     cid, store = session.instance_id, session._store
     state = view.combat
     game = session._arc_combat.game
@@ -51,6 +51,11 @@ def check_scenery_battle(session, view, expected, flanks, cover):
                     changes += 1
         assert changes == count
 
+    if redeploy:
+        hero_id = heroes[0].id
+        execute_regional_combat_action(session, CombatRequest(revision=view.revision, action=SelectAction(unit_id=hero_id)))
+        deploy = DeployAction(unit_id=hero_id, target=Vec2(x=redeploy[0], y=redeploy[1]))
+        execute_regional_combat_action(session, CombatRequest(revision=view.revision, action=deploy))
     execute_regional_combat_action(session, CombatRequest(revision=view.revision, action=ConfirmDeploymentAction()))
     checkpoint = store.get_live_checkpoint(cid).index
     restored = restore_regional_live_checkpoint(
@@ -58,6 +63,11 @@ def check_scenery_battle(session, view, expected, flanks, cover):
     )
     resumed = restored._arc_combat.game
     assert not resumed.deployment_pending
+    assert (resumed.grid.width, resumed.grid.height) == (state.width, state.height)
+    assert resumed.deployment_zone == game.deployment_zone
+    if redeploy:
+        hero = resumed.units[hero_id]
+        assert (hero.position.x, hero.position.y) == redeploy
     assert _layout(resumed.units.values()) == _layout(objects)
     _confirm_and_clear_pending(resumed)
     first_round = resumed.round_number
