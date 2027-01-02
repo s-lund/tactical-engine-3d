@@ -1,0 +1,52 @@
+{
+ "id": "true_polymorph",
+ "status": "gap",
+ "owner": "TKT-226",
+ "closeout": "TKT-209",
+ "grants": [
+  "warlock/mystic_arcanum@17"
+ ],
+ "access": {
+  "selectable": false,
+  "restrictions": [
+   {
+    "classes": [
+     "warlock"
+    ],
+    "kind": "mystic_arcanum",
+    "reason": "Warlock Pact Magic slots cap at level 5; level 9 Warlock spells are selected once per Long Rest via Mystic Arcanum at class level 17.",
+    "srd": "Classes -> Warlock -> Mystic Arcanum (pp. 74-76), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "gap"
+  },
+  "exploration": {
+   "status": "gap"
+  }
+ },
+ "presentation": {
+  "icon": "true_polymorph",
+  "asset": null
+ },
+ "persistence": {
+  "kind": "gap",
+  "note": "Deferred open-ended/extraplanar/polymorph/domain L7-L9 spell; tracked as an explicit matrix gap."
+ },
+ "evidence": {
+  "pytest": [],
+  "reload": null,
+  "playwright": null
+ },
+ "adaptation": {
+  "kind": "needs_decision",
+  "topics": [
+   "possession_identity",
+   "free_form_object"
+  ],
+  "note": "Permanent Creature<->Object / Creature<->Any-CR-Creature conversion needs full permanent form-replacement semantics."
+ },
+ "known_deviations": []
+}

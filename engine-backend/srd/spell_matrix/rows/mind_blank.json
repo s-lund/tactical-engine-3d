@@ -1,0 +1,47 @@
+{
+ "id": "mind_blank",
+ "status": "implemented",
+ "owner": "TKT-208",
+ "closeout": "TKT-208",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l7_l9:mind_blank"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l7_l9.exploration:dispatch_l7_l9_world_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "mind_blank",
+  "asset": "assets/sprites/abilities/icons/mind_blank.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "24-hour Psychic/Charmed/scrying immunity persists across exploration and combat saves."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l7_l9_spells.py::test_l8_glibness_mind_blank_and_holy_aura_d20_hooks",
+   "tests/test_spell_matrix_l7_l9.py::test_l7_l9_facts_rows_and_engine_reconcile"
+  ],
+  "reload": "tests/test_c5_l7_l9_spells.py::test_l7_l9_snapshot_reload_persistence",
+  "playwright": "tmp/visual-checks/l7_l9_showcase.png (verified live HUD icons & 3D persistent zone VFX in ?check=c5_l7_l9)."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

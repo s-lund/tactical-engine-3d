@@ -68,25 +68,37 @@ def death_save(unit, dice):
             recover_consciousness(unit)
             return 'recovers 1 Hit Point'
         return 'is Stable'
-    # Beacon of Hope p112, rules/SRD_CC_v5.2.pdf: Advantage on Death Saving Throws.
-    if 'beacon_of_hope' in unit.conditions:
+    # Beacon of Hope p. 112 & Champion L18 Survivor (Defy Death) p. 49: Advantage on Death Saves.
+    from srd.c5_tier4 import has_disciplined_survivor, has_survivor
+    defy_death = has_survivor(unit)
+    if 'beacon_of_hope' in unit.conditions or defy_death or 'foresight' in unit.conditions:
         face = max(dice.d20(), dice.d20())
     else:
         face = dice.d20()
     extra = dice.roll(1, 4) if 'blessed' in unit.conditions else 0
     if 'bane' in unit.conditions:
         extra -= dice.roll(1, 4)
-    if face == 20:
+    # Monk L14 Disciplined Survivor (p. 51): proficiency in all saving throws including Death Saves.
+    if has_disciplined_survivor(unit):
+        extra += unit.proficiency_bonus
+    # Defy Death (p. 49): rolling 18–20 on a Death Saving Throw counts as rolling a 20.
+    if face == 20 or (defy_death and face >= 18):
         if 'healing_blocked' in unit.conditions:
-            return 'rolls 20 on a death save; Chill Touch prevents regaining Hit Points'
+            return f'rolls {face} on a death save; Chill Touch prevents regaining Hit Points'
         unit.hp = 1
         recover_consciousness(unit)
-        return 'rolls 20 on a death save and regains 1 Hit Point'
+        return (f'rolls {face} (Defy Death → 20) on a death save and regains 1 Hit Point'
+                if face < 20 else 'rolls 20 on a death save and regains 1 Hit Point')
     if face + extra < 10:
-        from bard_checks import inspire
+        from bard_checks import finish_save
         from srd.saves import SaveResult
-        result = inspire(dice, unit, SaveResult(face, None, 0, extra, face+extra, 10, False, 'death', False, False))
+        result = finish_save(dice, unit, SaveResult(face, None, 0, extra, face+extra, 10, False, 'death', False, False))
         extra = result.total - face
+        if result.d20 == 20 or (defy_death and result.d20 >= 18):
+            if 'healing_blocked' not in unit.conditions:
+                unit.hp = 1
+                recover_consciousness(unit)
+                return f'turns death save into {result.d20} and regains 1 Hit Point'
     if face == 1 or face + extra < 10:
         unit.death_failures += 2 if face == 1 else 1
     else:

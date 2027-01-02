@@ -122,6 +122,12 @@ def end_turn(unit: Unit) -> None:
     if not raging(unit):
         end_rage(unit)
         return
+    # Barbarian Level 15: Persistent Rage (p. 30) — lasts 10 minutes without needing extension.
+    if unit.class_kit == 'barbarian' and unit.class_level >= 15:
+        unit.feature_uses['rage_rounds_left'] = max(0, unit.feature_uses.get('rage_rounds_left', 100) - 1)
+        if not unit.feature_uses['rage_rounds_left']:
+            end_rage(unit)
+        return
     for key in ('rage_end_countdown', 'rage_rounds_left'):
         unit.feature_uses[key] = max(0, unit.feature_uses.get(key, 0) - 1)
     if not unit.feature_uses['rage_end_countdown'] or not unit.feature_uses['rage_rounds_left']:

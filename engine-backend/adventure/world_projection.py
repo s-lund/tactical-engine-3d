@@ -347,10 +347,11 @@ def _project_short_rest_actions_inner(world: WorldSession) -> list[WorldActionVi
 
 def project_advancement_view(world: WorldSession, unit: Unit):
     from adventure.advancement import preview
+    from adventure.progression import MAX_ADVANCEMENT_LEVEL
 
     xp = world.hero_xp.get(unit.id, 0) if world.hero_xp is not None else world.party_xp
     size = 1 if world.hero_xp is not None else len(world.party_slots)
-    view = preview(unit, world._earned_level(unit.id), xp, size, world.mode == "explore", level_cap=12)
+    view = preview(unit, world._earned_level(unit.id), xp, size, world.mode == "explore", level_cap=MAX_ADVANCEMENT_LEVEL)
     if world.quest_failed:
         view.can_confirm = False
         view.reason = project_failure_reason(world)

@@ -79,6 +79,8 @@ def level_up(state, action: LevelUpAction) -> None:
             and submitted_spells.warrior_cantrips
         ):
             submitted_spells = submitted_spells.model_copy(update={'warrior_cantrips': []})
+        from srd.spell_access import reconcile_newly_always_prepared
+        submitted_spells = reconcile_newly_always_prepared(unit, upgraded, submitted_spells, view.target_level)
         apply_choices(
             upgraded,
             submitted_spells,

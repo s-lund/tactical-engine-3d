@@ -7,7 +7,12 @@ const HOW := {      # colour, pattern on the ground, what stands on it
 	web = ["#C9D0D4", WEB, "strands"], grease = ["#5A4028", GREASE, ""], spike_growth = ["#3A2A14", EARTH, "spikes"], plant_growth = ["#33502A", GREEN, "bushes"], speak_with_plants_terrain = ["#3F6B2C", GREEN, "bushes"], entangle = ["#46632E", GREEN, "vines"],
 	wall_of_fire = ["#F97316", BURNT, "fire"], wall_of_ice = ["#BFE6F5", FROST, "ice"], wall_of_stone = ["#9CA3AF", EARTH, "stone"], wall_of_force = ["#8FE4F7", GLOW, "force"], wall_of_thorns = ["#26351C", GREEN, "thorns"], wind_wall = ["#BAE6FD", WIND, "wind"], blade_barrier = ["#E2E8F0", GLOW, "blades"],
 	gust_of_wind = ["#A9BCCB", WIND, ""], flaming_sphere = ["#FF9A4C", GLOW, "fireball"], moonbeam = ["#A9CFE0", GLOW, "moon"], guardian_of_faith = ["#FEE48A", CIRCLE, "guardian"], arcane_eye = ["#60A5FA", GLOW, "eye"], daylight = ["#F6E3A1", GLOW, "day"], dancing_lights = ["#F6D98A", GLOW, "lights"],
-	black_tentacles = ["#1C1030", EARTH, "tentacles"], insect_plague = ["#3A2A12", EARTH, "insects"], conjure_animals = ["#4ADE80", CIRCLE, "pack"], minor_illusion = ["#B79BE8", GLOW, "image"], silent_image = ["#B9A8E0", GLOW, "image"], major_image = ["#C084FC", GLOW, "image"]}
+	black_tentacles = ["#1C1030", EARTH, "tentacles"], insect_plague = ["#3A2A12", EARTH, "insects"], conjure_animals = ["#4ADE80", CIRCLE, "pack"], minor_illusion = ["#B79BE8", GLOW, "image"], silent_image = ["#B9A8E0", GLOW, "image"], major_image = ["#C084FC", GLOW, "image"],
+	natures_sanctuary = ["#4ADE80", RINGS, "life"], forcecage = ["#67E8F9", CIRCLE, "force"],
+	arcane_sword = ["#38BDF8", GLOW, "sword"], conjure_celestial = ["#FEF08A", RINGS, "celestial"], delayed_blast_fireball = ["#FB923C", GLOW, "fireball"],
+	reverse_gravity = ["#818CF8", RINGS, "gravity"], antimagic_field = ["#94A3B8", CIRCLE, "dome"], antipathy_sympathy = ["#F472B6", RINGS, "curtain"],
+	earthquake = ["#D97706", EARTH, "fissures"], holy_aura = ["#FEF08A", RINGS, "guardians"], incendiary_cloud = ["#F97316", BURNT, "cloud"],
+	prismatic_wall = ["#E879F9", GLOW, "prismatic"], storm_of_vengeance = ["#38BDF8", FROST, "storm"], tsunami = ["#0284C7", WIND, "wave"], weird = ["#9333EA", GLOW, "cloud"]}
 var battle: Battle
 var land: Land
 var _all := {}      ## id -> {key, node, turns: things that turn or float}
@@ -236,11 +241,13 @@ func _build(a: Dictionary, n: Node3D, turns: Array) -> void:
 		more.way = aim if aim.length() > .1 else Vector2(1, 0)
 	if a.ability_id == "minor_illusion" and meta.get("mode") == "sound": how = ["#B79BE8", RINGS, ""]
 	sheet(n, tiles, colour, how[1], o, burning, more)
-	var wall: Array = pieces(tiles, meta.get("shape", "") if meta.get("shape") is String else "", o) if how[2] in ["fire", "ice", "stone", "force", "thorns", "wind", "blades"] else []
+	var wall: Array = pieces(tiles, meta.get("shape", "") if meta.get("shape") is String else "", o) if how[2] in ["fire", "ice", "stone", "force", "thorns", "wind", "blades", "prismatic", "wave"] else []
 	match how[2]:
 		"cloud":
-			var c: Array = {fog_cloud = ["#C5CED0", "#7E898D", .62, 1.5], darkness = ["#1B1326", "#050408", .93, 1.7], stinking_cloud = ["#B9B565", "#6E7030", .5, 1.3], cloudkill = ["#9CBF4A", "#3F5A1C", .6, 1.4]}[a.ability_id]
-			_many(n, _spread(tiles, 5 if a.ability_id == "darkness" else 4, .25, c[3], 1.5, 2.3), Vector2.ONE, _look("cloud", {colour = Color(c[0]), deep = Color(c[1]), dense = c[2]}))
+			var c: Array = {fog_cloud = ["#C5CED0", "#7E898D", .62, 1.5], darkness = ["#1B1326", "#050408", .93, 1.7], stinking_cloud = ["#B9B565", "#6E7030", .5, 1.3], cloudkill = ["#9CBF4A", "#3F5A1C", .6, 1.4], incendiary_cloud = ["#FF7A28", "#4A1808", .72, 1.7], weird = ["#A855F7", "#2A083E", .68, 1.6]}.get(a.ability_id, ["#C5CED0", "#7E898D", .6, 1.5])
+			_many(n, _spread(tiles, 5 if a.ability_id in ["darkness", "incendiary_cloud"] else 4, .25, c[3], 1.5, 2.3), Vector2.ONE, _look("cloud", {colour = Color(c[0]), deep = Color(c[1]), dense = c[2]}))
+			if a.ability_id == "incendiary_cloud":
+				_many(n, _spread(tiles, 6, .2, 1.6, 1, 1), Vector2.ONE, _look("air", {kind = 3, colour = Color("#FF9A3C"), strength = 1.0, high = 2.4, size = 1.15}))
 		"storm":
 			_many(n, _spread(tiles, 1, .3, 1.1, 1.6, 2.2), Vector2.ONE, _look("cloud", {colour = Color("#D5E4EA"), deep = Color("#8CA3AE"), dense = .30, drift = .7}))
 			_many(n, _spread(tiles, 9, 0, .1, 1, 1), Vector2.ONE, _look("air", {kind = 1, colour = Color("#E4F1F6"), strength = .85, high = 3.6, size = 1.5 if a.ability_id == "ice_storm" else .8}))
@@ -347,17 +354,45 @@ func _build(a: Dictionary, n: Node3D, turns: Array) -> void:
 		"moon":
 			_round(n, at, radius * .9, 5.5, _look("pane", {kind = 2, colour = colour, strength = 1.5}))
 			_many(n, _spread(tiles, 5, .2, 2.4, 1, 1).map(func(p: Array) -> Array: return [p[0], 1, p[2], 0]), Vector2.ONE, _look("air", {kind = 2, colour = Color("#E6F4FA"), strength = .9, size = 1.6}))
-		"guardian":
-			var g := Kinds.make("cleric" if Kinds.drawings.has("cleric") else "fighter", "sprite")      # a spirit in armour, larger than life
-			g.position = at + Vector3(0, .15, 0)
-			g.scale = Vector3.ONE * 1.35
-			n.add_child(g)
-			g.see(.8)
-			g.rim(Color(1.5, 1.1, .35))
-			g.update(0)
-			turns.append({node = g, actor = g, bob = .06, y = g.position.y})
-			_round(n, at, .72, 3.0, _look("pane", {kind = 2, colour = colour, strength = 1.1}))
+		"guardian":      # the guardian itself stands among the figures of the server's list; here is only the light it stands in
+			var middle := Vector3(Kinds.TILE / 2, 0, Kinds.TILE / 2)
+			_round(n, at + middle, 1.3, 3.0, _look("pane", {kind = 2, colour = colour, strength = .7}))
 		"eye": turns.append({node = _orb(n, at + Vector3(0, 1.4, 0), .2, colour), bob = .12, y = at.y + 1.4})
+		"sword":
+			var blade_holder := Node3D.new()
+			blade_holder.position = at + Vector3(0, 1.25, 0)
+			n.add_child(blade_holder)
+			var bm := BoxMesh.new()
+			bm.size = Vector3(.12, 1.45, .04)
+			_mesh(blade_holder, bm, _solid(Color("#38BDF8"), .2, 1.6), Vector3.ZERO)
+			var guard := BoxMesh.new()
+			guard.size = Vector3(.48, .08, .08)
+			_mesh(blade_holder, guard, _solid(Color("#E0F2FE"), .2, 1.4), Vector3(0, -.38, 0))
+			turns.append({node = blade_holder, spin = 1.6, bob = .14, y = at.y + 1.25})
+		"celestial":
+			_round(n, at, radius * .92, 5.2, _look("pane", {kind = 2, colour = Color("#FEF08A"), strength = 1.5}))
+			turns.append({node = _orb(n, at + Vector3(0, 2.2, 0), .34, Color("#FFFBEB")), bob = .18, y = at.y + 2.2})
+			_many(n, _spread(tiles, 4, .1, 2.8, 1, 1), Vector2.ONE, _look("air", {kind = 3, colour = Color("#FEF08A"), strength = .95, high = 3.2, size = 1.25}))
+		"gravity":
+			_round(n, at, radius * .92, 4.4, _look("pane", {kind = 3, colour = Color("#818CF8"), strength = .85}))
+			_many(n, _spread(tiles, 5, .2, 3.6, 1, 1), Vector2.ONE, _look("air", {kind = 3, colour = Color("#C4B5FD"), strength = 1.0, high = 4.2, size = 1.1}))
+		"fissures":
+			var st := SurfaceTool.new()
+			st.begin(Mesh.PRIMITIVE_TRIANGLES)
+			for p: Array in _spread(tiles, 5, 0, 0, .18, .44): cone(st, p[0], p[0] + Vector3(p[2] - .5, 1.8, fposmod(p[2] * 7, 1) - .5).normalized() * p[1], .08, Color("#5C4026").lerp(Color("#8A6238"), p[2]))
+			_mesh(n, st.commit(), _solid(Color.WHITE), Vector3.ZERO, true)
+		"prismatic":
+			var pcols := ["#EF4444", "#F97316", "#FACC15", "#22C55E", "#3B82F6", "#6366F1", "#A855F7"]
+			var layers: Array = meta.get("layers", [1, 2, 3, 4, 5, 6, 7]) if meta.get("layers") is Array else [1, 2, 3, 4, 5, 6, 7]
+			for idx in layers.size():
+				var lnum := clampi(int(layers[idx]), 1, 7)
+				var off := (idx - (layers.size() - 1) * .5) * .055
+				_upright(n, wall, 2.35, _look("pane", {kind = 0, colour = Color(pcols[lnum - 1]), strength = 1.1}), off)
+		"wave":
+			var h_scale := clampf(float(meta.get("height_ft", 300)) / 300.0, .25, 1.0)
+			for off: float in [-.25, 0.0, .25]:
+				_upright(n, wall, 2.8 * h_scale, _look("pane", {kind = 3, colour = Color("#0284C7").lightened(.25), strength = 1.15}), off)
+			_many(n, _spread(tiles, 4, .4, 2.2 * h_scale, 1, 1), Vector2.ONE, _look("air", {kind = 1, colour = Color("#BAE6FD"), strength = .9, high = 2.6 * h_scale, size = 1.2}))
 		"day": turns.append({node = _orb(n, at + Vector3(0, 1.6, 0), .3, colour), bob = .05, y = at.y + 1.6})
 		"lights":
 			var ring := Node3D.new()

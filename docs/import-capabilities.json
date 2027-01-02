@@ -124,6 +124,14 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "antimagic_field": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "antipathy_sympathy": {
+      "status": "disabled",
+      "limitation": "Antipathy/Sympathy requires a 1-hour casting time outside combat (or cast via Wish)."
+    },
     "arcane_eye": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -141,6 +149,14 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "arcane_recovery": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "arcane_sword": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "arcane_sword_strike": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -188,6 +204,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "befuddlement": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "bestow_curse": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -217,6 +237,10 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "blink": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "blink_steps": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -340,6 +364,14 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "conjure_celestial": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "conjure_celestial_move": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "conjure_elemental": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -460,6 +492,18 @@
       "status": "passive/context",
       "limitation": "Ranger advancement expertise/language choices are implemented; no combat activation. Import requires review of the requested context."
     },
+    "delayed_blast_fireball": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "delayed_blast_fireball_detonate": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "delayed_blast_fireball_throw": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "detect_evil_and_good": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -540,6 +584,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "divine_word": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "dominate_beast": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -549,6 +597,14 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "dominate_beast_reaction": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "dominate_monster": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "dominate_monster_command": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -568,6 +624,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "dragon_wings": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "dragons_breath": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -579,6 +639,14 @@
     "druidcraft": {
       "status": "presentation-only",
       "limitation": "Cosmetic feedback only."
+    },
+    "earthquake": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "earthquake_escape": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "eat_goodberry": {
       "status": "bounded-resolver",
@@ -592,7 +660,19 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "end_dragon_wings": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "end_etherealness": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "end_gaseous_form": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "end_holy_nimbus": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -633,6 +713,10 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "escape_web": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "etherealness": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -752,11 +836,19 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "finger_of_death": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "fire_bolt": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "fire_shield": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "fire_storm": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -824,6 +916,18 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "font_convert_slot_7": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "font_convert_slot_8": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "font_convert_slot_9": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "font_create_slot": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -851,6 +955,14 @@
     "forbiddance": {
       "status": "disabled",
       "limitation": "Casting Time is 10 minutes or Ritual — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+    },
+    "forcecage": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "foresight": {
+      "status": "disabled",
+      "limitation": "Foresight requires a 1-minute casting time outside combat."
     },
     "free_restraint": {
       "status": "bounded-resolver",
@@ -897,6 +1009,10 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "giant_insect_web_bolt": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "glibness": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -1012,6 +1128,14 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "holy_aura": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "holy_nimbus": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "hunters_mark": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -1040,6 +1164,14 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "incendiary_cloud": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "incendiary_cloud_steer": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "indomitable": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -1059,6 +1191,10 @@
     "instant_summons": {
       "status": "disabled",
       "limitation": "Instant Summons takes 1 minute (or 11 minutes as a Ritual) to cast and can only be cast during exploration."
+    },
+    "intimidating_presence": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "invisibility": {
       "status": "bounded-resolver",
@@ -1196,6 +1332,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "mass_heal": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "mass_healing_word": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -1204,11 +1344,23 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "maze": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "maze_escape": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "meld_into_stone": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "mending": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "merge_with_shadows": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -1253,6 +1405,14 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "metamagic_twinned": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "meteor_swarm": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "mind_blank": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -1320,6 +1480,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "move_natures_sanctuary": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "move_silent_image": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -1328,11 +1492,27 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "nature_magician": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "natures_sanctuary": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "natures_veil": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "nondetection": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "oil_flask": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "overchannel": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -1396,6 +1576,18 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "power_word_heal": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "power_word_kill": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "power_word_stun": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "prayer_of_healing": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -1407,6 +1599,18 @@
     "prestidigitation": {
       "status": "presentation-only",
       "limitation": "Cosmetic feedback only."
+    },
+    "prismatic_spray": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "prismatic_wall": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "prismatic_wall_strike": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "private_sanctum": {
       "status": "disabled",
@@ -1444,6 +1648,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "quivering_palm_end": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "rage": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -1468,6 +1676,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "regenerate": {
+      "status": "disabled",
+      "limitation": "Regenerate requires a 1-minute casting time outside combat (or cast via Wish)."
+    },
     "reincarnate": {
       "status": "disabled",
       "limitation": "Reincarnate requires a 1-hour casting time outside combat."
@@ -1488,11 +1700,19 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "resurrection": {
+      "status": "disabled",
+      "limitation": "Resurrection requires a 1-hour casting time outside combat (or cast via Wish)."
+    },
     "retaliation": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "retrieve_weapon": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "reverse_gravity": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -1696,6 +1916,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "storm_of_vengeance": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "suggestion": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -1709,6 +1933,14 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "sunbeam_bolt": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "sunburst": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "superior_defense": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -1748,6 +1980,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "time_stop": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "tiny_hut": {
       "status": "disabled",
       "limitation": "Cast outside combat (1-minute or Ritual casting time)."
@@ -1780,11 +2016,23 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "true_resurrection": {
+      "status": "disabled",
+      "limitation": "True Resurrection requires a 1-hour casting time outside combat."
+    },
     "true_seeing": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "true_strike": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "tsunami": {
+      "status": "disabled",
+      "limitation": "Tsunami requires a 1-minute casting time outside combat (or cast via Wish)."
+    },
+    "tsunami_swim": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
@@ -1872,6 +2120,10 @@
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
+    "weird": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
     "wholeness_of_body": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
@@ -1913,6 +2165,10 @@
       "limitation": "Class, level, resources and valid targets still restrict use."
     },
     "wind_wall": {
+      "status": "bounded-resolver",
+      "limitation": "Class, level, resources and valid targets still restrict use."
+    },
+    "wish": {
       "status": "bounded-resolver",
       "limitation": "Class, level, resources and valid targets still restrict use."
     },

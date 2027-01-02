@@ -28,12 +28,12 @@ def _lowest_l4_plus_slot(unit: Unit) -> int | None:
     return None
 
 
-def _spend_slot(unit: Unit, rank: int) -> None:
-    attr = f"spell_slots_{rank}"
-    cur = getattr(unit, attr, 0)
-    if cur <= 0:
-        raise ValueError(f"{unit.name} has no level-{rank} spell slots remaining.")
-    setattr(unit, attr, cur - 1)
+def _spend_slot(unit: Unit, rank: int, rng: Any = None) -> None:
+    from srd.epic_boons import spend_cast_spell_slot
+    if rng is None:
+        import random
+        rng = random.Random()
+    spend_cast_spell_slot(unit, rank, rng)
 
 
 def _has_spell(unit: Unit) -> bool:

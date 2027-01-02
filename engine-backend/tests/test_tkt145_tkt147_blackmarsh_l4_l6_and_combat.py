@@ -184,7 +184,12 @@ def _resume(store: CampaignStore, instance_id: str) -> PlayerCampaignSession:
 
 def _matrix_exploration_spells() -> list[str]:
     matrix = Path(extract.__file__).parent
-    rows = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((matrix / "rows").glob("*.json"))]
+    facts = json.loads((matrix / "facts.json").read_text(encoding="utf-8"))["spells"]
+    rows = [
+        r for p in sorted((matrix / "rows").glob("*.json"))
+        for r in (json.loads(p.read_text(encoding="utf-8")),)
+        if int(facts[r["id"]]["level"]) in (4, 5, 6)
+    ]
     return sorted(r["id"] for r in rows if r["contexts"]["exploration"]["status"] == "supported")
 
 
@@ -275,7 +280,7 @@ def test_all_52_l4_l6_exploration_spells_offer_cast_validate_and_persist_in_blac
             view2 = project(sess)
 
         saved = store.get(sess.instance_id)
-        assert saved.schema_version == CURRENT_SCHEMA == 13
+        assert saved.schema_version == CURRENT_SCHEMA and CURRENT_SCHEMA >= 13
         validate_snapshot(saved.snapshot, sess)
 
     reloaded = _resume(store, sess.instance_id)

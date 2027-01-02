@@ -33,11 +33,11 @@ def apply_ability_score_improvement(unit: Unit, choice: str, *, attained_level: 
     apply_increases(unit, options[choice])
 
 
-def apply_increases(unit: Unit, increases: dict[str, int]) -> None:
-    """Shared derived-stat update for ASI and Grappler; never refund spending."""
-    if any(key not in ABILITIES or amount < 1 or getattr(unit, key) + amount > 20
+def apply_increases(unit: Unit, increases: dict[str, int], *, cap: int = 20) -> None:
+    """Shared derived-stat update for ASI, Grappler, Epic Boons (cap=30), and L20 capstones (cap=25)."""
+    if any(key not in ABILITIES or amount < 1 or getattr(unit, key) + amount > cap
            for key, amount in increases.items()):
-        raise ValueError('Ability increases cannot exceed 20.')
+        raise ValueError(f'Ability increases cannot exceed {cap}.')
     before = {key: ability_modifier(getattr(unit, key)) for key in ABILITIES}
     for key, amount in increases.items():
         setattr(unit, key, getattr(unit, key) + amount)
@@ -88,12 +88,17 @@ def apply_increases(unit: Unit, increases: dict[str, int]) -> None:
         armor_delta = 0
     if unit.armor_category == 'none' and unit.class_kit == 'barbarian':
         armor_delta += after['constitution'] - before['constitution']
+    elif unit.armor_category in {'none', 'unknown'} and unit.class_kit == 'monk':
+        armor_delta += after['wisdom'] - before['wisdom']
+    elif unit.armor_category == 'none' and unit.class_kit == 'sorcerer' and unit.subclass == 'draconic_sorcery':
+        armor_delta += after['charisma'] - before['charisma']
     unit.armor_class += armor_delta
     unit.melee_defense = unit.armor_class
     # Ability-scaled feature capacities follow their modifier; previously spent uses stay spent.
     for resource_key, ability in (
         ('bardic', 'charisma'),
         ('tireless', 'wisdom'),
+        ('natures_veil', 'wisdom'),
         ('wholeness_of_body', 'wisdom'),
         ('dark_ones_own_luck', 'charisma'),
     ):

@@ -14,6 +14,8 @@ from srd.w4_illusion import W4_BATCH_E_AREAS, W4_BATCH_E_FOLLOWUPS, W4_BATCH_E_S
 from srd.c5_l3_spells import C5_L3_AREAS, C5_L3_FOLLOWUPS, C5_L3_SPELLS
 from srd.c5_l3_remaining import L3_REMAINING_AREAS
 from srd.c5_l4_l6_spells import L4_L6_AREAS
+from srd.c5_tier4 import TIER4_AREAS
+from srd.spells_l7_l9 import L7_L9_AREAS
 
 STATUS_SPELLS = frozenset({"protection_from_poison", "blindness_deafness", "ensnaring_strike",
     "mirror_image", "charm_person", "animal_friendship", "color_spray", "invisibility", "see_invisibility", "sleep", 'fog_cloud', 'entangle', 'burning_hands', 'thunderwave', 'faerie_fire', 'shatter'}) | C2_SPELLS
@@ -30,7 +32,7 @@ AREA_SPELLS = (
                'thunderwave', 'faerie_fire', 'shatter', 'acid_splash', 'web',
                'exhale_dragon_breath', 'fireball'})
     | WAVE_B_AREAS | WAVE_C_AREAS | WAVE_D_AREAS | WAVE_D2_AREAS | W4_UTILITY_AREAS
-    | W4_BATCH_E_AREAS | C5_L3_AREAS | L3_REMAINING_AREAS | L4_L6_AREAS
+    | W4_BATCH_E_AREAS | C5_L3_AREAS | L3_REMAINING_AREAS | L4_L6_AREAS | TIER4_AREAS | L7_L9_AREAS
 )
 CONTEXT_ACTIONS = frozenset({"wake", "free_restraint", "stand", "retrieve_weapon", "stabilize", 'grapple', 'toggle_drag', 'escape_grapple_athletics', 'escape_grapple_acrobatics', 'release_grapple', 'escape_entangle'})
 CONTEXT_ACTIONS = CONTEXT_ACTIONS | {'escape_web'}

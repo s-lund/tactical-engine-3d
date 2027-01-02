@@ -34,9 +34,16 @@ BACKEND_DIR = PACKAGE_DIR.parents[1]
 REPO_DIR = BACKEND_DIR.parent
 
 PDF_NAME = "rules/SRD_CC_v5.2.pdf"
-LEVELS = (4, 5, 6)
-EXPECTED_COUNTS = {4: 34, 5: 38, 6: 31}
-CLOSEOUT_OWNER = {4: "TKT-114", 5: "TKT-115", 6: "TKT-116"}
+LEVELS = (4, 5, 6, 7, 8, 9)
+EXPECTED_COUNTS = {4: 34, 5: 38, 6: 31, 7: 20, 8: 17, 9: 16}
+CLOSEOUT_OWNER = {
+    4: "TKT-114",
+    5: "TKT-115",
+    6: "TKT-116",
+    7: "TKT-207",
+    8: "TKT-208",
+    9: "TKT-209",
+}
 
 #: Levels for which zero gaps are enforced by ``test_spell_matrix_l4_l6.py``.
 #: TKT-114 adds 4, TKT-115 adds 5, TKT-116 adds 6 in the same commit that
@@ -76,6 +83,14 @@ GAP_OWNERS: dict[str, str] = {
     "mass_suggestion": "TKT-106", "move_earth": "TKT-107", "planar_ally": "TKT-108",
     "programmed_illusion": "TKT-109", "transport_via_plants": "TKT-110", "wall_of_ice": "TKT-111",
     "wind_walk": "TKT-112", "word_of_recall": "TKT-113",
+    # Level 7–9 explicit gap rows (17 remaining out of 53; 36 implemented).
+    "magnificent_mansion": "TKT-210", "mirage_arcane": "TKT-211", "plane_shift": "TKT-212",
+    "project_image": "TKT-213", "sequester": "TKT-214", "simulacrum": "TKT-215",
+    "symbol": "TKT-216", "teleport": "TKT-217",
+    "animal_shapes": "TKT-218", "clone": "TKT-219", "control_weather": "TKT-220",
+    "demiplane": "TKT-221",
+    "astral_projection": "TKT-222", "gate": "TKT-223", "imprisonment": "TKT-224",
+    "shapechange": "TKT-225", "true_polymorph": "TKT-226",
 }
 
 #: Always-prepared grants of level 4-6 spells printed in the PDF subclass tables:
@@ -101,17 +116,20 @@ PDF_GRANTS: dict[tuple[str, str, int], tuple[str, ...]] = {
     ("warlock", "fiend_patron", 7): ("fire_shield", "wall_of_fire"),
     ("warlock", "fiend_patron", 9): ("geas", "insect_plague"),
     ("warlock", "contact_patron", 9): ("contact_other_plane",),
+    ("bard", "words_of_creation", 20): ("power_word_heal", "power_word_kill"),
 }
 
-#: Highest supported character level (PLAN.md: levels 1-12).
-SUPPORTED_LEVEL_CAP = 12
+#: Highest supported character level (Tier 4 advancement: levels 1-20).
+SUPPORTED_LEVEL_CAP = 20
 FULL_CASTERS = ("bard", "cleric", "druid", "sorcerer", "wizard")
+HALF_CASTERS = ("paladin", "ranger")
 #: Class level at which each spell level first becomes selectable through
-#: slots (Features tables, rules/SRD_CC_v5.2.pdf). Warlock level 6 is reachable
-#: only through Mystic Arcanum (class level 11, p.75); Paladin and Ranger get
-#: 4th-level slots at class level 13, above the supported cap.
-SLOT_UNLOCK_LEVEL = {4: 7, 5: 9, 6: 11}
+#: slots (Features tables, rules/SRD_CC_v5.2.pdf). Warlock levels 6-9 are
+#: reachable only through Mystic Arcanum (pp. 74-76).
+SLOT_UNLOCK_LEVEL = {4: 7, 5: 9, 6: 11, 7: 13, 8: 15, 9: 17}
+HALF_CASTER_SLOT_UNLOCK_LEVEL = {4: 13, 5: 17}
 MYSTIC_ARCANUM_LEVEL = 11
+MYSTIC_ARCANUM_LEVELS = {6: 11, 7: 13, 8: 15, 9: 17}
 
 
 # ---------------------------------------------------------------------------
@@ -167,7 +185,7 @@ def validate_facts(facts: dict[str, Any]) -> list[str]:
             problems.append(f"facts: level {level} has {counts.get(level, 0)} spells, expected {expected}")
     for sid, fact in spells.items():
         if fact["level"] not in LEVELS:
-            problems.append(f"facts: {sid} has level {fact['level']} outside 4-6")
+            problems.append(f"facts: {sid} has level {fact['level']} outside 4-9")
         if not fact["classes"]:
             problems.append(f"facts: {sid} has no class")
     for sid in GAP_OWNERS:
@@ -184,8 +202,9 @@ def _expected_grants(facts: dict[str, Any]) -> dict[str, set[str]]:
         for sid in ids:
             expected.setdefault(sid, set()).add(f"{kit}/{sub}@{level}")
     for sid, fact in facts["spells"].items():
-        if fact["level"] == 6 and "warlock" in fact["classes"]:
-            expected.setdefault(sid, set()).add(f"warlock/mystic_arcanum@{MYSTIC_ARCANUM_LEVEL}")
+        arcanum_lvl = MYSTIC_ARCANUM_LEVELS.get(fact["level"])
+        if arcanum_lvl is not None and "warlock" in fact["classes"]:
+            expected.setdefault(sid, set()).add(f"warlock/mystic_arcanum@{arcanum_lvl}")
     return expected
 
 
@@ -320,7 +339,9 @@ def _expected_min_level(kit: str, spell_level: int) -> int | None:
         return SLOT_UNLOCK_LEVEL[spell_level]
     if kit == "warlock":
         return SLOT_UNLOCK_LEVEL[spell_level] if spell_level <= 5 else None
-    return None  # Paladin / Ranger: slots above 3rd begin at class level 13
+    if kit in HALF_CASTERS:
+        return HALF_CASTER_SLOT_UNLOCK_LEVEL.get(spell_level)
+    return None
 
 
 def _validate_catalog(facts: dict[str, Any], engine: EngineView) -> list[str]:
@@ -417,8 +438,8 @@ def _validate_row_against_engine(sid: str, row: dict[str, Any], fact: dict[str, 
                 problems.append(f"{sid}: {kit} is selectable at {minimum} but the PDF tables give no slot route")
         elif minimum != expected:
             problems.append(f"{sid}: {kit} selectable from class level {minimum}, PDF slot tables say {expected}")
-    if fact["level"] == 6 and "warlock" in fact["classes"] and sid not in engine.mystic_pool:
-        problems.append(f"{sid}: Warlock level 6 spell missing from the Mystic Arcanum pool (p.75)")
+    if fact["level"] in MYSTIC_ARCANUM_LEVELS and "warlock" in fact["classes"] and sid not in engine.mystic_pool:
+        problems.append(f"{sid}: Warlock level {fact['level']} spell missing from the Mystic Arcanum pool (pp. 74-76)")
     return problems
 
 
@@ -429,8 +450,8 @@ def validate_engine(facts: dict[str, Any], rows: dict[str, dict[str, Any]], engi
         problems.extend(_validate_row_against_engine(sid, rows[sid], spells[sid], engine))
     for sid in engine.mystic_pool:
         fact = spells.get(sid)
-        if fact is None or fact["level"] != 6 or "warlock" not in fact["classes"]:
-            problems.append(f"Mystic Arcanum pool lists {sid}, which is not a Warlock level 6 spell in the PDF")
+        if fact is None or fact["level"] not in MYSTIC_ARCANUM_LEVELS or "warlock" not in fact["classes"]:
+            problems.append(f"Mystic Arcanum pool lists {sid}, which is not a Warlock level 6-9 spell in the PDF")
     pdf_pairs = {(kit, sub, lvl, sid) for (kit, sub, lvl), ids in PDF_GRANTS.items() for sid in ids}
     for kit, sub, lvl, sid in sorted(pdf_pairs - engine.engine_grants):
         covered = any(
@@ -566,7 +587,8 @@ def live_engine() -> EngineView:
     from srd import spell_access
     from srd.abilities import ABILITIES
     from srd.c5_l4_l6_spells import L4_L6_SPELL_LISTS, L4_L6_SPELL_SPECS, L4_L6_SUBCLASS_GRANTS
-    from srd.c5_warlock import FIEND_SPELLS_L7, FIEND_SPELLS_L9, MYSTIC_ARCANUM_L6_POOL
+    from srd.c5_warlock import FIEND_SPELLS_L7, FIEND_SPELLS_L9, MYSTIC_ARCANUM_POOLS
+    from srd.spells_l7_l9.catalog import L7_L9_SPELL_LISTS, L7_L9_SPELL_SPECS
 
     scope = set(load_facts()["spells"])
     grants: set[tuple[str, str, int, str]] = set()
@@ -582,7 +604,11 @@ def live_engine() -> EngineView:
         grants.update(("warlock", "fiend_patron", level, sid) for sid in ids)
     # Contact Patron: always prepared at Warlock level 9 (srd.c5_warlock.warlock_always_prepared).
     grants.add(("warlock", "contact_patron", 9, "contact_other_plane"))
+    # Bard Level 20 Words of Creation (p. 33): always prepares Power Word Heal and Power Word Kill.
+    grants.add(("bard", "words_of_creation", 20, "power_word_heal"))
+    grants.add(("bard", "words_of_creation", 20, "power_word_kill"))
     icons = REPO_DIR / "assets" / "sprites" / "abilities" / "icons"
+    mystic_all = tuple(sid for rank in (6, 7, 8, 9) for sid in MYSTIC_ARCANUM_POOLS.get(rank, ()))
     return EngineView(
         spell_lists=spell_access.SPELLS,
         abilities=ABILITIES,
@@ -590,10 +616,10 @@ def live_engine() -> EngineView:
         icon_exists=lambda icon: (icons / f"{icon}.png").is_file(),
         ref_exists=_resolve_ref,
         eligible=spell_access.eligible,
-        mystic_pool=tuple(MYSTIC_ARCANUM_L6_POOL),
+        mystic_pool=mystic_all,
         engine_grants={g for g in grants if g[3] in scope},
-        module_specs=dict(L4_L6_SPELL_SPECS),
-        module_lists=dict(L4_L6_SPELL_LISTS),
+        module_specs={**L4_L6_SPELL_SPECS, **L7_L9_SPELL_SPECS},
+        module_lists={**L4_L6_SPELL_LISTS, **L7_L9_SPELL_LISTS},
     )
 
 

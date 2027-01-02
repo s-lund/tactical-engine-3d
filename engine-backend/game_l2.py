@@ -140,6 +140,11 @@ class L2AbilityMixin:
         self._spend_cast(caster, ability)
         self._disarm()
         self.show_deployment_zone = False
+        from game_spells_l7_l9 import check_teleport_blocked
+        tp_blocked = check_teleport_blocked(self, caster, dest)
+        if tp_blocked:
+            self._push_log("spell", actor=caster.name, attack_name=ability.label, text=tp_blocked)
+            return self.to_state()
         previous_cells=set(caster.occupied_cells())
         caster.position = Vec3(x=tile.x, y=tile.y, z=caster.position.z)
         self._web_enter(caster,previous_cells)
@@ -234,9 +239,22 @@ class L2AbilityMixin:
             # its type. The independent end-of-turn damage is not halved.
             if not c5_damage_ready:
                 faces = self._maybe_empower(caster, dice_faces, 4)
-                result = replace(result, damage=self._cut_damage_roll(caster, dice, sum(faces), ability.label), damage_faces=tuple(faces))
+                io_bonus = 0
+                if result.d20 == 20:
+                    from srd.epic_boons import irresistible_offense_nat20_bonus
+                    io_bonus = irresistible_offense_nat20_bonus(caster)
                 retained_modifiers = dict(caster.metamagic_cast, effective_rank=effective_rank)
                 damage_type = caster.spell_modifiers.get(ability.id, {}).get('damage_type', 'acid')
+                result = replace(result, damage=self._cut_damage_roll(caster, dice, sum(faces) + io_bonus, ability.label), damage_faces=tuple(faces))
+                if io_bonus > 0:
+                    self._push_log(
+                        "damage",
+                        actor=caster.name,
+                        target=target.name,
+                        damage=io_bonus,
+                        attack_name="Overwhelming Strike",
+                        text=f"{caster.name}'s Overwhelming Strike (natural 20) adds +{io_bonus} extra {damage_type} damage!",
+                    )
                 if self._offer_uncanny_dodge(target, attacker=caster, result=result,
                     components=[(result.damage, damage_type)], continuation='_finish_acid_arrow',
                     context={'ability': ability, 'caster': caster, 'dest': dest, 'dice': dice, 'origin': origin, 'result': result, 'target': target, 'damage_dice': damage_dice, 'damage_die': damage_die, 'damage_modifier': damage_modifier, 'effective_rank': effective_rank, 'c5_damage_ready': True, 'damage_type': damage_type, 'retained_modifiers': retained_modifiers}):
@@ -716,7 +734,8 @@ class L2AbilityMixin:
         dice = Dice(self.rng)
         dc = unit_spell_save_dc(caster, ability.id)
         save = resolve_save(dice, target=target, score=target.constitution, dc=dc, ability="CON", botanical_context=self.botanical_context)
-        faces = dice.roll_faces(1, 8)
+        from srd.c5_tier4 import divine_spark_dice_count
+        faces = dice.roll_faces(divine_spark_dice_count(caster.class_level), 8)
         damage = self._cut_damage_roll(caster, dice, sum(faces) + spellcasting_modifier(caster), ability.label)
         if save.success:
             damage = damage // 2
@@ -1027,6 +1046,9 @@ class L2AbilityMixin:
                 "font_convert_slot_4": 4, "font_create_slot_4": 4,
                 "font_convert_slot_5": 5, "font_create_slot_5": 5,
                 "font_convert_slot_6": 6,
+                "font_convert_slot_7": 7,
+                "font_convert_slot_8": 8,
+                "font_convert_slot_9": 9,
             }
             if ability.id not in ranks:
                 raise ValueError("Unsupported Font slot rank.")

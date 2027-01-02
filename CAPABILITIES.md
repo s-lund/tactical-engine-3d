@@ -33,11 +33,15 @@ implemented character features separately; runtime resource/target restrictions 
 | `animate_objects` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `animated_object_slam` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `antilife_shell` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `antimagic_field` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `antipathy_sympathy` | disabled | Antipathy/Sympathy requires a 1-hour casting time outside combat (or cast via Wish). |
 | `arcane_eye` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `arcane_hand` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `arcane_hand_command` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `arcane_lock` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `arcane_recovery` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `arcane_sword` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `arcane_sword_strike` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `arcanists_magic_aura` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `attack_ice` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `augury` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -49,6 +53,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `bardic_inspiration` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `barkskin` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `beacon_of_hope` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `befuddlement` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `bestow_curse` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `black_tentacles` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `black_tentacles_escape` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -57,6 +62,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `blight` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `blindness_deafness` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `blink` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `blink_steps` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `blur` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `breath_weapon` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `brutal_strike` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -87,6 +93,8 @@ implemented character features separately; runtime resource/target restrictions 
 | `cone_of_cold` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `confusion` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `conjure_animals` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `conjure_celestial` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `conjure_celestial_move` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `conjure_elemental` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `conjure_fey` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `conjure_fey_command` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -117,6 +125,9 @@ implemented character features separately; runtime resource/target restrictions 
 | `daylight` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `death_ward` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `deft_explorer` | passive/context | Ranger advancement expertise/language choices are implemented; no combat activation. |
+| `delayed_blast_fireball` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `delayed_blast_fireball_detonate` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `delayed_blast_fireball_throw` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `detect_evil_and_good` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `detect_magic` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `detect_poison_and_disease` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -137,20 +148,29 @@ implemented character features separately; runtime resource/target restrictions 
 | `divine_spark_harm` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `divine_spark_heal` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `divine_spark_necrotic` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `divine_word` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dominate_beast` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dominate_beast_command` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dominate_beast_reaction` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `dominate_monster` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `dominate_monster_command` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dominate_person` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `draconic_flight` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dragon_breath` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dragon_rend` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `dragon_wings` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dragons_breath` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `dream` | disabled | Dream requires a 1-minute casting time during exploration. |
 | `druidcraft` | presentation-only | Sound/visual feedback only; spends its configured action. |
+| `earthquake` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `earthquake_escape` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `eat_goodberry` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `eldritch_blast` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `elementalism` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `end_dragon_wings` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `end_etherealness` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `end_gaseous_form` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `end_holy_nimbus` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `end_sacred_weapon` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `enhance_ability` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `enlarge_reduce` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -161,6 +181,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `escape_grapple_acrobatics` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `escape_grapple_athletics` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `escape_web` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `etherealness` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `exhale_dragon_breath` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `exit_meld_into_stone` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `expeditious_dash` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -190,8 +211,10 @@ implemented character features separately; runtime resource/target restrictions 
 | `find_steed` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `find_the_path` | disabled | Find the Path takes 1 minute to cast and can only be cast during exploration. |
 | `find_traps` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `finger_of_death` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `fire_bolt` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `fire_shield` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `fire_storm` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `fireball` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `flame_blade` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `flame_blade_attack` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -208,6 +231,9 @@ implemented character features separately; runtime resource/target restrictions 
 | `font_convert_slot_4` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `font_convert_slot_5` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `font_convert_slot_6` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `font_convert_slot_7` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `font_convert_slot_8` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `font_convert_slot_9` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `font_create_slot` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `font_create_slot_2` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `font_create_slot_3` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -215,6 +241,8 @@ implemented character features separately; runtime resource/target restrictions 
 | `font_create_slot_5` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `font_of_inspiration` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `forbiddance` | disabled | Casting Time is 10 minutes or Ritual — cast in exploration (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105). |
+| `forcecage` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `foresight` | disabled | Foresight requires a 1-minute casting time outside combat. |
 | `free_restraint` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `freedom_of_movement` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `freezing_sphere` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -227,6 +255,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `giant_insect_poison_jab` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `giant_insect_venomous_spew` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `giant_insect_web_bolt` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `glibness` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `globe_of_invulnerability` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `glyph_of_warding` | disabled | Inscribe outside combat (1-hour casting time); armed glyphs trigger automatically. |
 | `goodberry` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -255,6 +284,8 @@ implemented character features separately; runtime resource/target restrictions 
 | `hideous_laughter` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `hold_monster` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `hold_person` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `holy_aura` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `holy_nimbus` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `hunters_mark` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `hurl_flame` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `hypnotic_pattern` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -262,11 +293,14 @@ implemented character features separately; runtime resource/target restrictions 
 | `ice_storm` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `identify` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `illusory_script` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `incendiary_cloud` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `incendiary_cloud_steer` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `indomitable` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `inflict_wounds` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `innate_sorcery` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `insect_plague` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `instant_summons` | disabled | Instant Summons takes 1 minute (or 11 minutes as a Ritual) to cast and can only be cast during exploration. |
+| `intimidating_presence` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `invisibility` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `irresistible_dance` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `irresistible_dance_collect` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -301,10 +335,14 @@ implemented character features separately; runtime resource/target restrictions 
 | `major_image` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `martial_arts_strike` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `mass_cure_wounds` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `mass_heal` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `mass_healing_word` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `mass_suggestion` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `maze` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `maze_escape` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `meld_into_stone` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `mending` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `merge_with_shadows` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `message` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `metamagic_careful` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `metamagic_distant` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -316,6 +354,8 @@ implemented character features separately; runtime resource/target restrictions 
 | `metamagic_subtle` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `metamagic_transmuted` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `metamagic_twinned` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `meteor_swarm` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `mind_blank` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `mind_spike` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `minor_illusion` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `mirror_image` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -332,10 +372,15 @@ implemented character features separately; runtime resource/target restrictions 
 | `move_flaming_sphere` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `move_major_image` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `move_moonbeam` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `move_natures_sanctuary` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `move_silent_image` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `natural_recovery_cast` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `nature_magician` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `natures_sanctuary` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `natures_veil` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `nondetection` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `oil_flask` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `overchannel` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `pact_of_the_blade` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `parley_beasts` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `pass_without_trace` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -351,9 +396,15 @@ implemented character features separately; runtime resource/target restrictions 
 | `poison_spray` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `polymorph` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `potion_healing` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `power_word_heal` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `power_word_kill` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `power_word_stun` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `prayer_of_healing` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `preserve_life` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `prestidigitation` | presentation-only | Sound/visual feedback only; spends its configured action. |
+| `prismatic_spray` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `prismatic_wall` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `prismatic_wall_strike` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `private_sanctum` | disabled | Casting time is 10 minutes; cast outside combat. |
 | `produce_flame` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `programmed_illusion` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -363,19 +414,23 @@ implemented character features separately; runtime resource/target restrictions 
 | `protection_from_evil_and_good` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `protection_from_poison` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `purify_food_and_drink` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `quivering_palm_end` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `rage` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `raise_dead` | disabled | Raise Dead requires a 1-hour casting time outside combat. |
 | `ray_of_enfeeblement` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `ray_of_frost` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `ray_of_sickness` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `redirect_gust_of_wind` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `regenerate` | disabled | Regenerate requires a 1-minute casting time outside combat (or cast via Wish). |
 | `reincarnate` | disabled | Reincarnate requires a 1-hour casting time outside combat. |
 | `release_grapple` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `remove_curse` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `resilient_sphere` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `resistance` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `resurrection` | disabled | Resurrection requires a 1-hour casting time outside combat (or cast via Wish). |
 | `retaliation` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `retrieve_weapon` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `reverse_gravity` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `revivify` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `rope_trick` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `sacred_flame` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -426,10 +481,13 @@ implemented character features separately; runtime resource/target restrictions 
 | `stone_shape` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `stonecunning` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `stoneskin` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `storm_of_vengeance` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `suggestion` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `summon_dragon` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `sunbeam` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `sunbeam_bolt` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `sunburst` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `superior_defense` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `tactical_master` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `tactical_mind` | passive/context | Optional failed ability-check bonus in combat and exploration; shares Second Wind and spends only on success. |
 | `telekinesis` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -439,6 +497,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `teleportation_circle` | disabled | Teleportation Circle has a 1-minute casting time and cannot be cast during combat (Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105). |
 | `thaumaturgy` | presentation-only | Sound/visual feedback only; spends its configured action. |
 | `thunderwave` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `time_stop` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `tiny_hut` | disabled | Cast outside combat (1-minute or Ritual casting time). |
 | `tireless` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `toggle_drag` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -447,8 +506,11 @@ implemented character features separately; runtime resource/target restrictions 
 | `transport_via_plants` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `tree_stride` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `tree_stride_step` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `true_resurrection` | disabled | True Resurrection requires a 1-hour casting time outside combat. |
 | `true_seeing` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `true_strike` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `tsunami` | disabled | Tsunami requires a 1-minute casting time outside combat (or cast via Wish). |
+| `tsunami_swim` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `turn_undead` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `uncanny_metabolism` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `unseen_servant` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -470,6 +532,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `water_breathing` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `water_walk` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `web` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `weird` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wholeness_of_body` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wild_companion` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wild_resurgence_shape` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
@@ -481,6 +544,7 @@ implemented character features separately; runtime resource/target restrictions 
 | `wind_walk_height` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wind_walk_revert` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `wind_wall` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
+| `wish` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `word_of_recall` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 | `zone_of_truth` | implemented | Bounded catalog resolver; see tests and PLAN.md. |
 
@@ -517,14 +581,18 @@ implemented character features separately; runtime resource/target restrictions 
   `Phantasmal Force`) for 139/139 eligible L0–L2 spells (`docs/c2-spell-inventory.md`), plus 42/42 L3 spells
   (`tests/test_c5_level_five.py`, `tests/test_c5_l3_remaining.py`), and all
   103 L4–L6 spells printed in the PDF (34 + 38 + 31; `srd/spell_matrix/`,
-  `tests/test_spell_matrix_l4_l6.py`, `tests/test_milestone_coverage.py`), playable Spell Scrolls (`tests/test_c5_scrolls_and_previews.py`),
+  `tests/test_spell_matrix_l4_l6.py`, `tests/test_milestone_coverage.py`), 36 of 53 Level 7–9 SRD 5.2 spells
+  (35 in `srd/spells_l7_l9/` incl. primary SRD `Wish` L0–L8 duplication + `Etherealness` in `srd/c5_tier4.py`,
+  reconciled with 17 explicit deferred `gap` rows `TKT-210`..`TKT-226` in `srd/spell_matrix/` & `docs/c5-l7-l9-spell-matrix.md`;
+  `tests/test_c5_l7_l9_spells.py`, `tests/test_spell_matrix_l7_l9.py`), playable Spell Scrolls (`tests/test_c5_scrolls_and_previews.py`),
   SRD armor training/consequences, single-weapon free draw/stow, and seven typed SRD traps.
-- Open L4–L6 spell limits (`docs/c5-l4-l6-spell-matrix.md`): Blackmarsh districts accept 8 of the 52
-  exploration spells (`TKT-145`); Magic Jar and Wind Walk borrow icons (`TKT-146`); combat refuses
-  Divination and Secret Chest although both are Actions (`TKT-147`).
-- All ten SRD 5.2 feats below level 19 (4 Origin, 2 General, 4 Fighting Style) are offered and resolved
-  (`tests/test_tkt117_origin_feats.py`, `tests/test_c1_grappler.py`, `tests/test_tkt119_fighting_styles.py`,
-  `tests/test_milestone_coverage.py`). Epic Boon feats need level 19.
+- Open L4–L6 spell limits (`docs/c5-l4-l6-spell-matrix.md`): Magic Jar and Wind Walk borrow icons (`TKT-146`);
+  `TKT-145` (Blackmarsh district exploration) and `TKT-147` (combat `Divination`/`Secret Chest`) are closed.
+- All seventeen SRD 5.2 feats (4 Origin, 2 General, 4 Fighting Style, and all 7 Level 19+ Epic Boons
+  with ability score cap 30: Combat Prowess, Dimensional Travel, Fate, Irresistible Offense, Spell Recall,
+  the Night Spirit, and Truesight) are offered and resolved (`srd/epic_boons.py`, `game_epic_boons.py`,
+  `tests/test_epic_boon_feats.py`, `tests/test_tkt117_origin_feats.py`, `tests/test_c1_grappler.py`,
+  `tests/test_tkt119_fighting_styles.py`, `tests/test_milestone_coverage.py`).
 - Blackmarsh exploration healing from any owned slot level, keyboard-only arena play, and opt-in combat
   autosaves that resume or rewind a fight after a restart (`docs/live-combat-checkpoints.md`).
 - W4 authored NPC/guard reactions & district utility (bounded): declared IR reaction rules
@@ -536,7 +604,7 @@ implemented character features separately; runtime resource/target restrictions 
 - Presentation: camera yaw, billboards and playback timing. Water uses authored difficult terrain; elevation tints do not author heights.
 - Individual Initiative and source/target turn timing run after normal formation confirmation; diagnostic fixtures can retain side turns.
 - C3 Wild Shape: Wolf and Rat from Druid level 2, plus Black Bear from level 4, with persistent known forms.
-- Still pending / retained boundaries: levels 13–20, Level 7–9 spells, non-core subclasses and Epic Boon feats;
+- Still pending / retained boundaries: non-core subclasses, full L13–L20 adventure campaign play,
   future district-specific authored NPC reactions outside declared Drowned Mill and Hollowbeck rules;
   unverified end-to-end player journeys (bounded catalog, unit, and fixture coverage does not certify full
   SRD rules or every class/level/adventure journey); general flight/falling, WebSockets, and

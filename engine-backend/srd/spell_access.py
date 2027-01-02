@@ -11,16 +11,16 @@ from pathlib import Path
 from models import SpellChoiceView, SpellOptionView, SpellSelection, Unit
 
 SPELLS = json.loads(Path(__file__).with_name('spell_lists.json').read_text(encoding='utf-8'))['spells']
-# Prepared Spells columns L1–L12, Classes Features tables, rules/SRD_CC_v5.2.pdf.
+# Prepared Spells columns L1–L20, Classes Features tables, rules/SRD_CC_v5.2.pdf.
 PREPARED = {
-    'wizard':   (4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16),
-    'cleric':   (4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16),
-    'druid':    (4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16),
-    'bard':     (4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16),
-    'sorcerer': (2, 4, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16),
-    'warlock':  (2, 3, 4, 5, 6,  7,  8,  9, 10, 10, 11, 11),
-    'paladin':  (2, 3, 4, 5, 6,  6,  7,  7,  9,  9, 10, 10),
-    'ranger':   (2, 3, 4, 5, 6,  6,  7,  7,  9,  9, 10, 10),
+    'wizard':   (4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 18, 19, 21, 22, 23, 24, 25),
+    'cleric':   (4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 17, 18, 18, 19, 20, 21, 22),
+    'druid':    (4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 17, 18, 18, 19, 20, 21, 22),
+    'bard':     (4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 17, 18, 18, 19, 20, 21, 22),
+    'sorcerer': (2, 4, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 17, 18, 18, 19, 20, 21, 22),
+    'warlock':  (2, 3, 4, 5, 6,  7,  8,  9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15),
+    'paladin':  (2, 3, 4, 5, 6,  6,  7,  7,  9,  9, 10, 10, 11, 11, 12, 12, 14, 14, 15, 15),
+    'ranger':   (2, 3, 4, 5, 6,  6,  7,  7,  9,  9, 10, 10, 11, 11, 12, 12, 14, 14, 15, 15),
 }
 CANTRIPS = {'wizard': 3, 'cleric': 3, 'druid': 2, 'bard': 2, 'sorcerer': 4, 'warlock': 2}
 LAND_SPELLS = {
@@ -72,6 +72,16 @@ LEVEL_NINE_SUBCLASS_SPELLS = {
     'paladin': ['beacon_of_hope', 'dispel_magic'],
     'warlock': ['geas', 'insect_plague', 'contact_other_plane'],
 }
+# Paladin Oath of Devotion L13/L17 & Bard L20 Words of Creation, rules/SRD_CC_v5.2.pdf pp. 33, 56.
+LEVEL_THIRTEEN_SUBCLASS_SPELLS = {
+    'paladin': ['freedom_of_movement', 'guardian_of_faith'],
+}
+LEVEL_SEVENTEEN_SUBCLASS_SPELLS = {
+    'paladin': ['commune', 'flame_strike'],
+}
+LEVEL_TWENTY_CLASS_SPELLS = {
+    'bard': ['power_word_heal', 'power_word_kill'],
+}
 
 
 def land_spells_for(land: str, level: int) -> list[str]:
@@ -85,7 +95,7 @@ def land_spells_for(land: str, level: int) -> list[str]:
     return result
 
 
-def always_prepared(kit, level, land=(), *, magical_discoveries=()):
+def always_prepared(kit, level, land=(), *, magical_discoveries=(), level_choices=None):
     """Classes → always-prepared spells do not count against preparation; NOTICE."""
     from srd.kits import SANDBOX_BY_CLASS
     result = list(SANDBOX_BY_CLASS[kit].always_prepared)
@@ -99,10 +109,28 @@ def always_prepared(kit, level, land=(), *, magical_discoveries=()):
         result += [key for key in LEVEL_SEVEN_SUBCLASS_SPELLS.get(kit, []) if key in SPELLS]
     if level >= 9:
         result += [key for key in LEVEL_NINE_SUBCLASS_SPELLS.get(kit, []) if key in SPELLS]
+    if level >= 13:
+        result += [key for key in LEVEL_THIRTEEN_SUBCLASS_SPELLS.get(kit, []) if key in SPELLS]
+    if level >= 17:
+        result += [key for key in LEVEL_SEVENTEEN_SUBCLASS_SPELLS.get(kit, []) if key in SPELLS]
+    if level >= 20:
+        result += [key for key in LEVEL_TWENTY_CLASS_SPELLS.get(kit, []) if key in SPELLS]
     if kit == 'paladin' and level >= 2:
         result.append('divine_smite')
     if kit == 'bard' and level >= 6 and magical_discoveries:
         result += [key for key in magical_discoveries if key in SPELLS]
+    lc = level_choices or {}
+    if kit == 'wizard':
+        if level >= 18:
+            for mk in ('spell_mastery_1', 'spell_mastery_2'):
+                sid = str(lc.get(mk, '') or '').strip()
+                if sid and sid in SPELLS:
+                    result.append(sid)
+        if level >= 20:
+            raw_sig = str(lc.get('signature_spells', '') or '').strip()
+            for sid in (tok.strip() for tok in raw_sig.split(',') if tok.strip()):
+                if sid in SPELLS:
+                    result.append(sid)
     return list(dict.fromkeys(result))
 
 
@@ -114,15 +142,15 @@ def special_pools(kit, level, fighting_style=''):
 
 
 def limits(kit: str, level: int, *, divine_order: str = '', primal_order: str = '') -> tuple[int, int, int]:
-    if not 1 <= level <= 12:
-        raise ValueError('Spell choices support levels 1–12.')
+    if not 1 <= level <= 20:
+        raise ValueError('Spell choices support levels 1–20.')
     nc = CANTRIPS.get(kit, 0)
     # Classes → Spellcasting / Features tables, rules/SRD_CC_v5.2.pdf: +1 cantrip at L4 and L10.
     nc += int(level >= 4 and kit in CANTRIPS)
     nc += int(level >= 10 and kit in CANTRIPS)
     nc += int(kit == 'cleric' and divine_order == 'thaumaturge')
     nc += int(kit == 'druid' and primal_order == 'magician')
-    return nc, PREPARED.get(kit, (0,) * 12)[level - 1], (6 + 2 * (level - 1) if kit == 'wizard' else 0)
+    return nc, PREPARED.get(kit, (0,) * 20)[level - 1], (6 + 2 * (level - 1) if kit == 'wizard' else 0)
 
 
 def max_spell_level_for(kit: str, level: int) -> int:
@@ -131,10 +159,14 @@ def max_spell_level_for(kit: str, level: int) -> int:
         from srd.c5_warlock import pact_slot_profile
         return pact_slot_profile(level)[1]
     if kit in {'paladin', 'ranger'}:
+        if level >= 17:
+            return 5
+        if level >= 13:
+            return 4
         if level >= 9:
             return 3
         return 2 if level >= 5 else 1
-    return min(6, (level + 1) // 2)
+    return min(9, (level + 1) // 2)
 
 
 def eligible(kit: str, level: int, *, cantrip: bool = False) -> list[str]:
@@ -167,7 +199,8 @@ def magical_discoveries_pool(level: int, *, excluded: set[str] | None = None) ->
 def recommended(kit: str, level: int = 1, *, previous: SpellSelection | None = None,
                 divine_order: str = '', primal_order: str = '', fighting_style: str = '',
                 excluded_spells: set[str] | None = None,
-                magical_discoveries: tuple[str, ...] | list[str] = ()) -> SpellSelection:
+                magical_discoveries: tuple[str, ...] | list[str] = (),
+                level_choices: dict[str, str] | None = None) -> SpellSelection:
     from srd.kits import SANDBOX_BY_CLASS
     from srd.abilities import ABILITIES
     blocked = set(excluded_spells or ())
@@ -192,7 +225,7 @@ def recommended(kit: str, level: int = 1, *, previous: SpellSelection | None = N
     book = fill(old.spellbook + old.prepared, [key for key in pool if key not in old.savant], nb) if nb else []
     savant = fill(old.savant, [key for key in savant_pool if key not in book], 2) if savant_pool else []
     land = fill(old.land, land_pool, 1) if land_pool else []
-    extra = set(always_prepared(kit, level, land, magical_discoveries=magical_discoveries))
+    extra = set(always_prepared(kit, level, land, magical_discoveries=magical_discoveries, level_choices=level_choices))
     return SpellSelection(cantrips=fill(old.cantrips, cantrip_pool, nc),
                           prepared=fill(old.prepared, [key for key in (book + savant if nb else pool) if key not in extra], np), spellbook=book,
                           savant=savant, land=land,
@@ -205,7 +238,8 @@ def validate(kit: str, level: int, choice: SpellSelection, *, previous: SpellSel
              excluded_spells: set[str] | None = None,
              allow_empty_warrior: bool = False,
              memorize_only: bool = False,
-             magical_discoveries: tuple[str, ...] | list[str] = ()) -> SpellSelection:
+             magical_discoveries: tuple[str, ...] | list[str] = (),
+             level_choices: dict[str, str] | None = None) -> SpellSelection:
     blocked = set(excluded_spells or ())
     nc, np, nb = limits(kit, level, divine_order=divine_order, primal_order=primal_order)
     savant_pool, land_pool, warrior_pool = special_pools(kit, level, fighting_style)
@@ -242,7 +276,7 @@ def validate(kit: str, level: int, choice: SpellSelection, *, previous: SpellSel
         raise ValueError(f'Choose {effective_nc} cantrips.')
     if len(choice.prepared) != np:
         raise ValueError(f'Prepare {np} spells.')
-    if set(choice.prepared) & set(always_prepared(kit, level, choice.land, magical_discoveries=magical_discoveries)):
+    if set(choice.prepared) & set(always_prepared(kit, level, choice.land, magical_discoveries=magical_discoveries, level_choices=level_choices)):
         raise ValueError('Always-prepared spells are additional grants; choose other prepared spells.')
     if len(choice.spellbook) != nb:
         raise ValueError(f'Choose {nb} spellbook spells.')
@@ -276,7 +310,7 @@ def validate(kit: str, level: int, choice: SpellSelection, *, previous: SpellSel
             raise ValueError('Spell changes are not available now.')
         if len(set(previous.cantrips) - set(choice.cantrips)) > cantrip_swaps:
             raise ValueError('You cannot replace that many cantrips now.')
-        if len(set(previous.prepared) - set(choice.prepared) - set(always_prepared(kit, level, choice.land, magical_discoveries=magical_discoveries))) > spell_swaps:
+        if len(set(previous.prepared) - set(choice.prepared) - set(always_prepared(kit, level, choice.land, magical_discoveries=magical_discoveries, level_choices=level_choices))) > spell_swaps:
             raise ValueError('You cannot replace that many prepared spells now.')
     return choice.model_copy(deep=True)
 
@@ -290,7 +324,8 @@ def grant_selection(unit: Unit) -> None:
     features = [key for key in unit.granted_abilities
                 if key in ABILITIES and ABILITIES[key].kind not in {'spell', 'cantrip'}]
     extra = always_prepared(unit.class_kit, unit.class_level, choice.land,
-                            magical_discoveries=unit.magical_discoveries)
+                            magical_discoveries=unit.magical_discoveries,
+                            level_choices=unit.level_choices)
     if ('produce_flame' in choice.cantrips or 'produce_flame' in choice.warrior_cantrips
             or 'produce_flame' in unit.magical_discoveries):
         extra.append('hurl_flame')
@@ -326,8 +361,9 @@ def choice_view(kit: str, level: int = 1, *, unit: Unit | None = None,
     current = unit.spell_selection if unit else None
     context = ('level' if unit.spell_selection_level < level else 'rest') if unit else 'creation'
     discoveries = unit.magical_discoveries if unit else ()
-    defaults = recommended(kit, level, previous=current, divine_order=divine_order, primal_order=primal_order, fighting_style=style, excluded_spells=blocked, magical_discoveries=discoveries)
-    if current is not None and context == 'rest' and not ((savant_pool and not current.savant) or (land_pool and not current.land) or (warrior_pool and not current.warrior_cantrips) or set(current.prepared) & set(always_prepared(kit, level, current.land, magical_discoveries=discoveries))):
+    lc = unit.level_choices if unit else None
+    defaults = recommended(kit, level, previous=current, divine_order=divine_order, primal_order=primal_order, fighting_style=style, excluded_spells=blocked, magical_discoveries=discoveries, level_choices=lc)
+    if current is not None and context == 'rest' and not ((savant_pool and not current.savant) or (land_pool and not current.land) or (warrior_pool and not current.warrior_cantrips) or set(current.prepared) & set(always_prepared(kit, level, current.land, magical_discoveries=discoveries, level_choices=lc))):
         defaults = current.model_copy(deep=True)
     ids = list(dict.fromkeys(cantrip_pool + [key for key in eligible(kit, level) if key not in blocked] + warrior_pool))
     memorize_only = bool(unit is not None and context == 'rest'
@@ -356,7 +392,7 @@ def choice_view(kit: str, level: int = 1, *, unit: Unit | None = None,
         return SpellOptionView(id=key, label=ability.label if ability else key.replace('_', ' ').title(),
             level=SPELLS[key]['level'] if key in SPELLS else 3, description=ability.description if ability else '',
             limitation=ability.disabled_reason if ability else 'Combat resolution is not implemented yet.')
-    always = always_prepared(kit, level, magical_discoveries=discoveries)
+    always = always_prepared(kit, level, magical_discoveries=discoveries, level_choices=lc)
     return SpellChoiceView(unit_id=unit.id if unit else '', name=unit.name if unit else '',
         class_id=kit, level=level, revision=unit.spell_choice_revision if unit else 0, context=context,
         cantrip_count=nc, prepare_count=np, spellbook_count=nb, current=current, recommended=defaults,
@@ -375,7 +411,7 @@ def pending_view(unit: Unit) -> SpellChoiceView | None:
     savant, land, warrior = special_pools(unit.class_kit, unit.class_level, unit.fighting_style)
     missing = (savant and not unit.spell_selection.savant or land and not unit.spell_selection.land
                or warrior and not unit.spell_selection.warrior_cantrips
-               or set(unit.spell_selection.prepared) & set(always_prepared(unit.class_kit, unit.class_level, unit.spell_selection.land, magical_discoveries=unit.magical_discoveries)))
+               or set(unit.spell_selection.prepared) & set(always_prepared(unit.class_kit, unit.class_level, unit.spell_selection.land, magical_discoveries=unit.magical_discoveries, level_choices=unit.level_choices)))
     memorize = bool(unit.class_kit == 'wizard' and unit.class_level >= 5
                     and (unit.spell_modifiers.get('memorize_spell') or {}).get('pending'))
     if unit.spell_selection_level < unit.class_level or unit.spell_rest_pending or memorize or missing:
@@ -384,6 +420,48 @@ def pending_view(unit: Unit) -> SpellChoiceView | None:
         target_level = min(unit.class_level, unit.spell_selection_level + 1)
         return choice_view(unit.class_kit, target_level, unit=unit)
     return None
+
+
+def reconcile_newly_always_prepared(
+    before: Unit,
+    after: Unit,
+    selection: SpellSelection,
+    target_level: int,
+) -> SpellSelection:
+    """Move spells newly promoted to always-prepared by this level-up's choices
+    (e.g., Wizard L18 Spell Mastery, L20 Signature Spells, Lore Bard Magical
+    Discoveries) out of `selection.prepared` and backfill from eligible spells.
+    """
+    prev_always = set(always_prepared(
+        before.class_kit, before.class_level,
+        before.spell_selection.land if before.spell_selection else (),
+        magical_discoveries=before.magical_discoveries,
+        level_choices=before.level_choices,
+    ))
+    now_always = set(always_prepared(
+        after.class_kit, target_level,
+        selection.land,
+        magical_discoveries=after.magical_discoveries,
+        level_choices=after.level_choices,
+    ))
+    newly_always = now_always - prev_always
+    if not newly_always or not (set(selection.prepared) & newly_always):
+        return selection
+    from srd.magic_initiate import owned_spell_ids
+    blocked = owned_spell_ids(after)
+    _, np, nb = limits(after.class_kit, target_level, divine_order=after.divine_order, primal_order=after.primal_order)
+    kept = [s for s in selection.prepared if s not in newly_always]
+    pool = (
+        list(selection.spellbook) + list(selection.savant)
+        if nb
+        else [s for s in eligible(after.class_kit, target_level) if s not in blocked]
+    )
+    for cand in pool:
+        if len(kept) >= np:
+            break
+        if cand not in kept and cand not in now_always and cand not in blocked:
+            kept.append(cand)
+    return selection.model_copy(update={'prepared': kept})
 
 
 def apply_choices(unit: Unit, selection: SpellSelection, revision: int, *,
@@ -398,7 +476,8 @@ def apply_choices(unit: Unit, selection: SpellSelection, revision: int, *,
         previous_level=unit.spell_selection_level, context=view.context,
         divine_order=unit.divine_order, primal_order=unit.primal_order, fighting_style=unit.fighting_style,
         excluded_spells=owned_spell_ids(unit), allow_empty_warrior=allow_deferred_warrior,
-        memorize_only=memorize_only, magical_discoveries=unit.magical_discoveries)
+        memorize_only=memorize_only, magical_discoveries=unit.magical_discoveries,
+        level_choices=unit.level_choices)
     unit.spell_selection = choice
     unit.spell_selection_level = view.level
     if view.context == 'rest':

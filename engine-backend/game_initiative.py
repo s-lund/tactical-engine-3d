@@ -93,6 +93,34 @@ class InitiativeMixin:
         unit = self.units.get(self.active_unit_id)
         if unit is not None:
             self._end_individual_turn(unit)
+            # Time Stop (L9, SRD 5.2 p. 169): take 1d4+1 consecutive turns in a row while others freeze.
+            ts = (unit.spell_modifiers or {}).get("time_stop")
+            if (
+                not unit.dead
+                and unit.hp > 0
+                and isinstance(ts, dict)
+                and int(ts.get("turns_left", 0)) > 0
+            ):
+                rem = int(ts.get("turns_left", 0)) - 1
+                if rem <= 0:
+                    unit.spell_modifiers.pop("time_stop", None)
+                    unit.conditions = [c for c in unit.conditions if c != "time_stop"]
+                else:
+                    ts["turns_left"] = rem
+                self._start_individual_turn(unit)
+                self._push_log(
+                    "spell", actor=unit.name, attack_name="Time Stop",
+                    text=f"Time Stop: {unit.name} takes a consecutive extra turn ({rem} left after this turn).",
+                )
+                if unit.controller == "player":
+                    self.selected_unit_id = unit.id
+                    self._recompute_reachable(unit)
+                    return self.to_state()
+                if unit.hp > 0:
+                    self._plan_enemy_turn([unit])
+                    if self._pending is not None or self.pending_decision is not None:
+                        return self.to_state()
+                return self._finish_individual_turn()
         return self._advance_initiative()
 
     def _end_turn_conditions(self, unit, *, encounter_context: EncounterTurnContext | None = None):

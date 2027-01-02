@@ -116,7 +116,7 @@ def test_campaign_skip_departure_and_long_rest_marker(client):
     assert {'label': 'Level 3 spell slots', 'value': '2 / 2'} in view['party'][0]['resources']
 
 
-@pytest.mark.parametrize('amount', [0, -1, 7, True, False, 1.0, '1', None])
+@pytest.mark.parametrize('amount', [0, -1, 11, True, False, 1.0, '1', None])
 def test_strict_positive_restoration_intent_refuses_before_owner_mutation(client, amount):
     tab = Tab(client)
     key = campaign(tab)

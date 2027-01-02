@@ -115,7 +115,8 @@ RECORD_V9_TO_V10 = 'record-v9-to-v10'
 RECORD_V10_TO_V11 = 'record-v10-to-v11'
 RECORD_V11_TO_V12 = 'record-v11-to-v12'
 RECORD_V12_TO_V13 = 'record-v12-to-v13'
-CURRENT_SCHEMA = 13
+RECORD_V13_TO_V14 = 'record-v13-to-v14'
+CURRENT_SCHEMA = 14
 SCHEMA6_STATE_DEFAULTS = {
     'authored_spans': {}, 'authored_objects': {},
     'monster_webs': {}, 'web_aftermath_positions': {},
@@ -291,6 +292,8 @@ def migrate_record_payload(value):
         value = _v11_to_v12(value)
     if value['schema_version'] == 12:
         value = _v12_to_v13(value)
+    if value['schema_version'] == 13:
+        value = _v13_to_v14(value)
     return value
 
 
@@ -421,6 +424,28 @@ def _v12_to_v13(value):
     return {**data, 'schema_version': 13, 'migrations': [*migrations, RECORD_V12_TO_V13]}
 
 
+def _v13_to_v14(value):
+    """Schema 14 adds L13–L20 Tier-4 spell slots (ranks 7–9) on serialized units.
+
+    Both current and precombat snapshots migrate atomically. Any Schema-13 save
+    already holding `spell_slots_7..9` fields is rejected as damaged.
+    """
+    from game_botanical_scene_elapsed import _serialized_unit_rows
+    from models import SCHEMA14_UNIT_DEFAULTS
+
+    data = deepcopy(value)
+    for _, snapshot in _states(data):
+        state = snapshot['state']
+        for unit in _serialized_unit_rows(state):
+            if SCHEMA14_UNIT_DEFAULTS.keys() & unit.keys():
+                raise ValueError('invalid_v13_campaign_state')
+            unit.update(deepcopy(SCHEMA14_UNIT_DEFAULTS))
+    migrations = data.get('migrations')
+    if type(migrations) is not list:
+        raise ValueError('invalid_v13_campaign_record')
+    return {**data, 'schema_version': 14, 'migrations': [*migrations, RECORD_V13_TO_V14]}
+
+
 def _v7_to_v8(value):
     """Two explicit empty scene tables; no visited authority is reconstructed.
 
@@ -480,16 +505,18 @@ class PackagePin(d.Model):
 
 
 class CampaignRecord(d.Model):
-    """Schema 13: adds K1 faction/knowledge/witness ledger and K3 regional travel/clock/signal/camp ledger.
+    """Schema 14: adds L13–L20 Tier-4 spell slots (ranks 7–9) on units.
 
     The ordered package pins retain their identities; packages[0] is the primary.
 
-    Schema 1–12 payloads are upgraded explicitly before complete validation.
+    Schema 1–13 payloads are upgraded explicitly before complete validation.
     Schema 5 closes the reviewed quartet L5 slots/rest/death/drop/flight keys.
     Schema 6 adds only the four reviewed typed botanical State tables.
     Schema 12 adds L6–L12 spell slots (4–6), multi-level feats, durable choices, and Wild Shape forms.
+    Schema 13 adds K1 faction/knowledge/witness ledger and K3 regional travel/clock/signal/camp ledger.
+    Schema 14 adds L13–L20 spell slots (ranks 7–9).
     """
-    schema_version: Literal[13] = 13
+    schema_version: Literal[14] = 14
     format: Literal['district-campaign'] = 'district-campaign'
     id: str
     party_id: str

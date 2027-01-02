@@ -102,10 +102,10 @@ def test_spare_the_dying_actual_level_five_range_is_thirty_and_catalog_unchanged
     assert get_ability('spare_the_dying').range_feet==15
 
 
-@pytest.mark.parametrize('rank',[True,1.0,'1',0,7])
+@pytest.mark.parametrize('rank',[True,1.0,'1',0,10])
 def test_closed_paid_rank_rejects_nonrepresented_values(rank):
     with pytest.raises(ValueError):
-        SlotContext(paid_rank=rank,effective_rank=7)
+        SlotContext(paid_rank=rank,effective_rank=10)
 
 
 def test_unavailable_explicit_third_rank_changes_no_resources_or_rng():

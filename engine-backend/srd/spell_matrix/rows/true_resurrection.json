@@ -1,0 +1,46 @@
+{
+ "id": "true_resurrection",
+ "status": "implemented",
+ "owner": "TKT-209",
+ "closeout": "TKT-209",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "restricted",
+   "reason": "True Resurrection requires a 1-hour casting time outside combat.",
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Spell Descriptions -> True Resurrection (p. 170), rules/SRD_CC_v5.2.pdf"
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l7_l9.exploration:dispatch_l7_l9_world_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "true_resurrection",
+  "asset": "assets/sprites/abilities/icons/true_resurrection.png"
+ },
+ "persistence": {
+  "kind": "permanent_record",
+  "note": "Penalty-free revival persists permanently across campaign saves."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l7_l9_spells.py::test_l9_foresight_and_true_resurrection_exploration_and_combat_hooks",
+   "tests/test_spell_matrix_l7_l9.py::test_l7_l9_facts_rows_and_engine_reconcile"
+  ],
+  "reload": "tests/test_c5_l7_l9_spells.py::test_l7_l9_snapshot_reload_persistence",
+  "playwright": "tmp/visual-checks/l7_l9_showcase.png (verified live HUD icons & 3D persistent zone VFX in ?check=c5_l7_l9)."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

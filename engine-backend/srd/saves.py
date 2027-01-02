@@ -140,6 +140,20 @@ def estimated_save_fail_chance(
         )
         from srd.status import protected_condition
         advantage |= protected_condition(target, source, condition)
+        # Tier-4 save modifiers: Foresight (L9), Holy Ward (Paladin L20), Staggering Blow (Barbarian L13),
+        # Holy Aura (L8 p. 141), Mind Blank Charmed immunity (L8 p. 149), Resurrection caster tax (L7 p. 158).
+        from srd.c5_tier4 import holy_ward_save_advantage, tier4_meta
+        from srd.spells_l7_l9 import is_protected_by_holy_aura
+        if condition == "charmed" and "mind_blank" in conditions:
+            return SaveFailPreview(0, False, False, False, ability_modifier(score), extra)
+        advantage |= "foresight" in conditions
+        advantage |= holy_ward_save_advantage(target, source, units)
+        if units:
+            advantage |= is_protected_by_holy_aura(target, units)[0]
+        if "resurrection_taxed" in conditions:
+            disadvantage = True
+        if tier4_meta(target).get("staggering_blow"):
+            disadvantage = True
 
     modifier = ability_modifier(score)
     from srd.monsters_v5 import block_for
@@ -161,8 +175,9 @@ def estimated_save_fail_chance(
         modifier = save_block.saves[ability]
     elif target is not None:
         from srd.classes import CLASS_SAVE_PROFICIENCIES, kit_of_kind
+        from srd.c5_tier4 import tier4_extra_save_proficiencies
         kit = kit_of_kind(target.kind, target.class_kit)
-        if ability in CLASS_SAVE_PROFICIENCIES.get(kit, ()):
+        if ability in CLASS_SAVE_PROFICIENCIES.get(kit, ()) or ability in tier4_extra_save_proficiencies(target):
             modifier += target.proficiency_bonus
     if ((dm_block is not None and getattr(dm_block, "magic_resistance", False))
             or (ww_block is not None and getattr(ww_block, "magic_resistance", False))
@@ -173,10 +188,12 @@ def estimated_save_fail_chance(
         advantage = True
 
     if ability == "DEX" and target is not None and not ignore_cover and effect_cover is not None:
-        extra += {"none": 0, "half": 2, "three_quarters": 5, "total": 0}.get(effect_cover, 0)
+        from srd.c5_tier4 import tier4_half_cover_bonus
+        extra += max({"none": 0, "half": 2, "three_quarters": 5, "total": 0}.get(effect_cover, 0), tier4_half_cover_bonus(target, units))
     elif ability == "DEX" and source is not None and target is not None and not ignore_cover:
         from los import cover_bonus
-        extra += cover_bonus(source, target, units, botanical_context=botanical_context)
+        from srd.c5_tier4 import tier4_half_cover_bonus
+        extra += max(cover_bonus(source, target, units, botanical_context=botanical_context), tier4_half_cover_bonus(target, units))
 
     effective_advantage = advantage and not disadvantage
     effective_disadvantage = disadvantage and not advantage
@@ -271,6 +288,22 @@ def resolve_save(
         advantage |= condition == "poisoned" and "protection_from_poison" in conditions
         from srd.status import protected_condition
         advantage |= protected_condition(target, source, condition)
+        # Tier-4 save modifiers: Foresight (L9), Holy Ward (Paladin L20), Staggering Blow (Barbarian L13),
+        # Holy Aura (L8 p. 141), Mind Blank Charmed immunity (L8 p. 149), Resurrection penalty/tax (L7 p. 158).
+        from srd.c5_tier4 import holy_ward_save_advantage, tier4_meta
+        from srd.spells_l7_l9 import is_protected_by_holy_aura
+        if condition == "charmed" and "mind_blank" in conditions:
+            return SaveResult(20, None, ability_modifier(score), extra, 20 + ability_modifier(score) + extra, dc, True, ability, False, False)
+        if target.feature_uses.get("raise_dead_penalty", 0) > 0:
+            extra -= target.feature_uses["raise_dead_penalty"]
+        advantage |= "foresight" in conditions
+        advantage |= holy_ward_save_advantage(target, source, units)
+        if units:
+            advantage |= is_protected_by_holy_aura(target, units)[0]
+        if "resurrection_taxed" in conditions:
+            disadvantage = True
+        if tier4_meta(target).get("staggering_blow"):
+            disadvantage = True
     from srd.monsters_v5 import block_for  # BM12 and BM20 exact blocks
     from srd.creatures_dragon_mountain import DRAGON_MOUNTAIN_BY_ID
     from srd.creatures_western_wilds import WESTERN_WILDS_BY_ID, has_hobgoblin_aura_of_authority
@@ -310,17 +343,26 @@ def resolve_save(
         modifier = save_block.saves[ability]
     elif target is not None:
         from srd.classes import CLASS_SAVE_PROFICIENCIES, kit_of_kind
+        from srd.c5_tier4 import tier4_extra_save_proficiencies
         kit = kit_of_kind(target.kind, target.class_kit)
-        if ability in CLASS_SAVE_PROFICIENCIES.get(kit, ()):
+        if ability in CLASS_SAVE_PROFICIENCIES.get(kit, ()) or ability in tier4_extra_save_proficiencies(target):
             modifier += target.proficiency_bonus
     if effect_cover is not None and effect_cover not in {'none', 'half', 'three_quarters', 'total'}:
         raise ValueError('A save requires actual effect-origin cover.')
     if ability == 'DEX' and target is not None and not ignore_cover and effect_cover is not None:
-        extra += {'none': 0, 'half': 2, 'three_quarters': 5, 'total': 0}[effect_cover]
+        from srd.c5_tier4 import tier4_half_cover_bonus
+        extra += max({'none': 0, 'half': 2, 'three_quarters': 5, 'total': 0}[effect_cover], tier4_half_cover_bonus(target, units))
     elif ability == 'DEX' and source is not None and target is not None and not ignore_cover:
         from los import cover_bonus
-        extra += cover_bonus(source, target, units, botanical_context=botanical_context)
+        from srd.c5_tier4 import tier4_half_cover_bonus
+        extra += max(cover_bonus(source, target, units, botanical_context=botanical_context), tier4_half_cover_bonus(target, units))
     total = face + modifier + extra
+    if target is not None:
+        from srd.c5_tier4 import apply_indomitable_might, tier4_meta, update_tier4_meta
+        if tier4_meta(target).get("staggering_blow"):
+            update_tier4_meta(target, staggering_blow=None)
+        if ability == "STR":
+            total = apply_indomitable_might(target, total)
     succeeded = metamagic.get('modifier') == 'careful' or not automatic_failure and total >= dc
     if not succeeded and target is not None:
         from srd.creatures_dragon_mountain import consume_legendary_resistance

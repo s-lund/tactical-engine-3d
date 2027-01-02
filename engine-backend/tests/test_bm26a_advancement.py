@@ -42,7 +42,7 @@ def test_xp_and_actual_build_control_the_fifth_level(tmp_path):
     assert level_for_xp(14000, 1) == 6
     session = attained_four(tmp_path)
     unit = session.state.party.units['fighter']
-    assert advancement_cap(unit) == 12
+    assert advancement_cap(unit) == 20
     assert preview(unit, 4, 6499, 1, True).target_level == 4
     other = unit.model_copy(deep=True)
     other.subclass = 'unsupported'
@@ -212,7 +212,7 @@ def test_preparation_counts_and_additional_pairs_do_not_unlock_other_rank_three_
     assert 'fireball' in eligible('wizard', 5)
     assert limits('wizard', 6) == (4, 10, 16)
     with pytest.raises(ValueError):
-        limits('wizard', 13)
+        limits('wizard', 21)
 
 
 @pytest.mark.parametrize('fault', ['insufficient_xp', 'wrong_subclass', 'skip_level', 'stale', 'missing_spells', 'wrong_count'])

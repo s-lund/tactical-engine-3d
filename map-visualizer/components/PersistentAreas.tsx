@@ -1212,27 +1212,13 @@ function InsectPlagueTile({ x, y }: { x: number; y: number }) {
   );
 }
 
+/** The threatened ground only: the guardian itself is a figure in `state.units`. */
 function GuardianOfFaithTile({ isOrigin }: { isOrigin: boolean }) {
-  const col = useMemo(() => hdrColor("#fef08a", 2.0), []);
   return (
-    <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.52, 0.68, 20]} />
-        <meshBasicMaterial color="#facc15" transparent opacity={isOrigin ? 0.55 : 0.22} depthWrite={false} />
-      </mesh>
-      {isOrigin && (
-        <group position={[0, 0.95, 0]}>
-          <mesh>
-            <cylinderGeometry args={[0.24, 0.36, 1.8, 12]} />
-            <meshBasicMaterial color={col} transparent opacity={0.42} depthWrite={false} toneMapped={false} />
-          </mesh>
-          <mesh position={[0, 1.05, 0]} rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[0.32, 0.04, 8, 20]} />
-            <meshBasicMaterial color={col} transparent opacity={0.92} toneMapped={false} />
-          </mesh>
-        </group>
-      )}
-    </group>
+    <mesh rotation={[-Math.PI / 2, 0, 0]}>
+      <ringGeometry args={[0.52, 0.68, 20]} />
+      <meshBasicMaterial color="#facc15" transparent opacity={isOrigin ? 0.55 : 0.22} depthWrite={false} />
+    </mesh>
   );
 }
 
@@ -1455,6 +1441,395 @@ function MajorImageTile({ isOrigin }: { isOrigin: boolean }) {
   );
 }
 
+// ---------------------------------------------------------------------------
+// Level 7–9 SRD 5.2 Persistent Zone 3D VFX
+// ---------------------------------------------------------------------------
+
+const PRISMATIC_LAYER_HEX = [
+  "#ef4444", // 1 Red
+  "#f97316", // 2 Orange
+  "#facc15", // 3 Yellow
+  "#22c55e", // 4 Green
+  "#3b82f6", // 5 Blue
+  "#6366f1", // 6 Indigo
+  "#a855f7", // 7 Violet
+] as const;
+
+function ArcaneSwordTile() {
+  const bladeRef = useRef<Group>(null);
+  const glowCol = useMemo(() => hdrColor("#38bdf8", 2.0), []);
+  const hiltCol = useMemo(() => hdrColor("#e0f2fe", 1.7), []);
+  useFrame(({ clock }) => {
+    if (bladeRef.current) {
+      const t = getVisualTime(clock.elapsedTime);
+      bladeRef.current.rotation.y = t * 1.9;
+      bladeRef.current.position.y = 1.15 + Math.sin(t * 3.1) * 0.14;
+    }
+  });
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.38, 0.56, 24]} />
+        <meshBasicMaterial color={glowCol} transparent opacity={0.72} depthWrite={false} toneMapped={false} />
+      </mesh>
+      <group ref={bladeRef} position={[0, 1.15, 0]}>
+        <mesh position={[0, 0.12, 0]}>
+          <boxGeometry args={[0.14, 1.32, 0.05]} />
+          <meshBasicMaterial color={glowCol} transparent opacity={0.92} toneMapped={false} />
+        </mesh>
+        <mesh position={[0, 0.86, 0]}>
+          <coneGeometry args={[0.1, 0.28, 4]} />
+          <meshBasicMaterial color={hiltCol} transparent opacity={0.95} toneMapped={false} />
+        </mesh>
+        <mesh position={[0, -0.42, 0]}>
+          <boxGeometry args={[0.52, 0.09, 0.09]} />
+          <meshBasicMaterial color={hiltCol} transparent opacity={0.92} toneMapped={false} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+function ConjureCelestialTile({ isOrigin }: { isOrigin: boolean }) {
+  const haloRef = useRef<Mesh>(null);
+  const beamCol = useMemo(() => hdrColor("#fef08a", 1.8), []);
+  const coreCol = useMemo(() => hdrColor("#fffbeb", 2.2), []);
+  useFrame(({ clock }) => {
+    if (haloRef.current) {
+      const t = getVisualTime(clock.elapsedTime);
+      haloRef.current.rotation.z = t * 1.2;
+      haloRef.current.position.y = 2.15 + Math.sin(t * 2.4) * 0.12;
+    }
+  });
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[0.72, 20]} />
+        <meshBasicMaterial color={beamCol} transparent opacity={isOrigin ? 0.36 : 0.22} depthWrite={false} toneMapped={false} />
+      </mesh>
+      {isOrigin && (
+        <>
+          <mesh position={[0, 1.9, 0]}>
+            <cylinderGeometry args={[0.92, 1.05, 3.8, 24, 1, true]} />
+            <meshBasicMaterial color={beamCol} transparent opacity={0.22} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
+          </mesh>
+          <mesh ref={haloRef} position={[0, 2.15, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.78, 0.06, 10, 28]} />
+            <meshBasicMaterial color={coreCol} transparent opacity={0.88} toneMapped={false} />
+          </mesh>
+        </>
+      )}
+    </group>
+  );
+}
+
+function DelayedBlastFireballTile({ dice }: { dice: number }) {
+  const orbRef = useRef<Mesh>(null);
+  const ringRef = useRef<Mesh>(null);
+  const coreCol = useMemo(() => hdrColor("#fb923c", 2.4), []);
+  const hotCol = useMemo(() => hdrColor("#fef08a", 2.6), []);
+  const chargeScale = Math.min(1.85, 0.9 + Math.max(0, dice - 12) * 0.1);
+  useFrame(({ clock }) => {
+    const t = getVisualTime(clock.elapsedTime);
+    const pulse = 1 + Math.sin(t * 6.5) * 0.14;
+    if (orbRef.current) {
+      orbRef.current.scale.setScalar(chargeScale * pulse);
+      orbRef.current.position.y = 0.72 + Math.sin(t * 3.0) * 0.08;
+    }
+    if (ringRef.current) {
+      ringRef.current.scale.setScalar(0.85 + ((t * 0.9) % 1) * 0.85);
+    }
+  });
+  return (
+    <group>
+      <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]}>
+        <ringGeometry args={[0.42, 0.56, 24]} />
+        <meshBasicMaterial color={coreCol} transparent opacity={0.7} depthWrite={false} toneMapped={false} />
+      </mesh>
+      <mesh ref={orbRef} position={[0, 0.72, 0]}>
+        <sphereGeometry args={[0.24, 16, 14]} />
+        <meshBasicMaterial color={hotCol} transparent opacity={0.96} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+function ForcecageTile({ form }: { form: string }) {
+  const isBox = form === "box";
+  const cyanCol = useMemo(() => hdrColor("#67e8f9", 1.75), []);
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.46, 1.46]} />
+        <meshBasicMaterial color="#0891b2" transparent opacity={isBox ? 0.3 : 0.16} depthWrite={false} />
+      </mesh>
+      {isBox ? (
+        <mesh position={[0, 1.05, 0]}>
+          <boxGeometry args={[1.42, 2.1, 1.42]} />
+          <meshBasicMaterial color={cyanCol} transparent opacity={0.22} depthWrite={false} toneMapped={false} />
+        </mesh>
+      ) : (
+        [-0.52, 0, 0.52].map((ox, i) => (
+          <mesh key={i} position={[ox, 1.05, (i % 2 === 0 ? -0.52 : 0.52)]}>
+            <cylinderGeometry args={[0.035, 0.035, 2.1, 8]} />
+            <meshBasicMaterial color={cyanCol} transparent opacity={0.72} toneMapped={false} />
+          </mesh>
+        ))
+      )}
+    </group>
+  );
+}
+
+function ReverseGravityTile({ x, y }: { x: number; y: number }) {
+  const moteRef = useRef<Group>(null);
+  const gravCol = useMemo(() => hdrColor("#818cf8", 1.85), []);
+  useFrame(({ clock }) => {
+    if (moteRef.current) {
+      const t = (getVisualTime(clock.elapsedTime) * 0.75 + ((x * 7 + y * 13) % 10) * 0.1) % 1;
+      moteRef.current.position.y = 0.25 + t * 2.4;
+    }
+  });
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.44, 1.44]} />
+        <meshBasicMaterial color="#4f46e5" transparent opacity={0.14} depthWrite={false} />
+      </mesh>
+      <group ref={moteRef}>
+        <mesh position={[-0.26, 0, 0.18]}>
+          <octahedronGeometry args={[0.09, 0]} />
+          <meshBasicMaterial color={gravCol} transparent opacity={0.82} toneMapped={false} />
+        </mesh>
+        <mesh position={[0.24, 0.45, -0.22]}>
+          <cylinderGeometry args={[0.02, 0.02, 0.55, 6]} />
+          <meshBasicMaterial color="#c4b5fd" transparent opacity={0.62} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+function AntimagicFieldTile({ isOrigin }: { isOrigin: boolean }) {
+  const ringRef = useRef<Mesh>(null);
+  const nullCol = useMemo(() => hdrColor("#94a3b8", 1.55), []);
+  useFrame(({ clock }) => {
+    if (ringRef.current) {
+      ringRef.current.rotation.z = -getVisualTime(clock.elapsedTime) * 0.85;
+    }
+  });
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.46, 1.46]} />
+        <meshBasicMaterial color="#334155" transparent opacity={isOrigin ? 0.34 : 0.22} depthWrite={false} />
+      </mesh>
+      <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]}>
+        <ringGeometry args={[0.48, 0.62, 18]} />
+        <meshBasicMaterial color={nullCol} transparent opacity={0.7} depthWrite={false} toneMapped={false} />
+      </mesh>
+      {isOrigin && (
+        <mesh position={[0, 0.1, 0]}>
+          <sphereGeometry args={[2.1, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <meshBasicMaterial color="#cbd5e1" transparent opacity={0.14} depthWrite={false} side={THREE.DoubleSide} />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+function AntipathySympathyTile({ isOrigin, mode }: { isOrigin: boolean; mode: string }) {
+  const colHex = mode === "sympathy" ? "#f472b6" : "#dc2626";
+  const auraCol = useMemo(() => hdrColor(colHex, 1.7), [colHex]);
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.44, 1.44]} />
+        <meshBasicMaterial color={colHex} transparent opacity={isOrigin ? 0.26 : 0.12} depthWrite={false} />
+      </mesh>
+      {isOrigin && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]}>
+          <ringGeometry args={[0.55, 0.72, 24]} />
+          <meshBasicMaterial color={auraCol} transparent opacity={0.82} depthWrite={false} toneMapped={false} />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+function EarthquakeTile({ x, y, hasFissure }: { x: number; y: number; hasFissure: boolean }) {
+  const angle = ((x * 19 + y * 31) % 6) * 0.5;
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.46, 1.46]} />
+        <meshBasicMaterial color={hasFissure ? "#29180c" : "#78350f"} transparent opacity={hasFissure ? 0.68 : 0.24} depthWrite={false} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, angle]} position={[0, 0.02, 0]}>
+        <planeGeometry args={[1.25, hasFissure ? 0.34 : 0.12]} />
+        <meshBasicMaterial color={hasFissure ? "#0c0a09" : "#d97706"} transparent opacity={hasFissure ? 0.92 : 0.58} depthWrite={false} />
+      </mesh>
+    </group>
+  );
+}
+
+function HolyAuraTile({ isOrigin }: { isOrigin: boolean }) {
+  const haloRef = useRef<Mesh>(null);
+  const goldCol = useMemo(() => hdrColor("#fef08a", 2.0), []);
+  useFrame(({ clock }) => {
+    if (haloRef.current) {
+      haloRef.current.rotation.z = getVisualTime(clock.elapsedTime) * 0.95;
+    }
+  });
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.44, 1.44]} />
+        <meshBasicMaterial color="#eab308" transparent opacity={isOrigin ? 0.24 : 0.1} depthWrite={false} />
+      </mesh>
+      {isOrigin && (
+        <mesh ref={haloRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]}>
+          <ringGeometry args={[0.58, 0.72, 32]} />
+          <meshBasicMaterial color={goldCol} transparent opacity={0.85} depthWrite={false} toneMapped={false} />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+function IncendiaryCloudTile({ x, y }: { x: number; y: number }) {
+  const emberRef = useRef<Group>(null);
+  const emberCol = useMemo(() => hdrColor("#f97316", 2.2), []);
+  useFrame(({ clock }) => {
+    if (emberRef.current) {
+      const t = getVisualTime(clock.elapsedTime);
+      emberRef.current.position.y = 0.78 + Math.sin(t * 2.6 + x + y) * 0.18;
+      emberRef.current.rotation.y = t * 0.8 + x * 0.4;
+    }
+  });
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.46, 1.46]} />
+        <meshBasicMaterial color="#7c2d12" transparent opacity={0.34} depthWrite={false} />
+      </mesh>
+      <group ref={emberRef} position={[0, 0.78, 0]}>
+        <mesh>
+          <dodecahedronGeometry args={[0.58, 0]} />
+          <meshBasicMaterial color="#451a03" transparent opacity={0.55} depthWrite={false} />
+        </mesh>
+        <mesh position={[0.24, 0.26, -0.18]}>
+          <octahedronGeometry args={[0.14, 0]} />
+          <meshBasicMaterial color={emberCol} transparent opacity={0.9} toneMapped={false} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+function PrismaticWallTile({ layers, shape }: { layers: number[]; shape: string }) {
+  const active = layers.length > 0 ? layers : [1, 2, 3, 4, 5, 6, 7];
+  const isNs = shape === "ns";
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.46, 1.46]} />
+        <meshBasicMaterial color="#e879f9" transparent opacity={0.22} depthWrite={false} />
+      </mesh>
+      {active.map((layerNum, idx) => {
+        const hex = PRISMATIC_LAYER_HEX[Math.max(0, Math.min(6, layerNum - 1))];
+        const offset = (idx - (active.length - 1) * 0.5) * 0.085;
+        return (
+          <mesh
+            key={layerNum}
+            position={isNs ? [offset, 1.25, 0] : [0, 1.25, offset]}
+          >
+            <boxGeometry args={isNs ? [0.055, 2.45, 1.44] : [1.44, 2.45, 0.055]} />
+            <meshBasicMaterial
+              color={hdrColor(hex, 1.75)}
+              transparent
+              opacity={0.42}
+              depthWrite={false}
+              toneMapped={false}
+            />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+}
+
+function StormOfVengeanceTile({ stage, x, y }: { stage: number; x: number; y: number }) {
+  const boltRef = useRef<Mesh>(null);
+  const stageColor =
+    stage <= 1 ? "#818cf8" : stage === 2 ? "#84cc16" : stage === 3 ? "#38bdf8" : stage === 4 ? "#cbd5e1" : "#e0f2fe";
+  const hdr = useMemo(() => hdrColor(stageColor, 1.85), [stageColor]);
+  useFrame(({ clock }) => {
+    if (boltRef.current) {
+      const t = getVisualTime(clock.elapsedTime);
+      boltRef.current.position.y = 1.65 - ((t * 2.2 + ((x * 5 + y * 11) % 7) * 0.14) % 1.45);
+    }
+  });
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.46, 1.46]} />
+        <meshBasicMaterial color={stageColor} transparent opacity={0.14} depthWrite={false} />
+      </mesh>
+      {(x + y) % 2 === 0 && (
+        <mesh ref={boltRef} position={[0, 1.2, 0]}>
+          <cylinderGeometry args={[0.025, 0.025, stage === 3 ? 1.4 : 0.45, 6]} />
+          <meshBasicMaterial color={hdr} transparent opacity={0.72} toneMapped={false} />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+function TsunamiTile({ heightFt }: { heightFt: number }) {
+  const h = Math.max(0.7, (heightFt / 300) * 2.6);
+  const crestCol = useMemo(() => hdrColor("#bae6fd", 1.7), []);
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.48, 1.48]} />
+        <meshBasicMaterial color="#0369a1" transparent opacity={0.38} depthWrite={false} />
+      </mesh>
+      <mesh position={[0, h / 2, 0]}>
+        <boxGeometry args={[1.42, h, 1.42]} />
+        <meshBasicMaterial color="#0284c7" transparent opacity={0.34} depthWrite={false} />
+      </mesh>
+      <mesh position={[0, h + 0.06, 0]}>
+        <boxGeometry args={[1.42, 0.18, 1.42]} />
+        <meshBasicMaterial color={crestCol} transparent opacity={0.68} depthWrite={false} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+function WeirdTile({ x, y }: { x: number; y: number }) {
+  const wispRef = useRef<Mesh>(null);
+  const dreadCol = useMemo(() => hdrColor("#c084fc", 1.9), []);
+  useFrame(({ clock }) => {
+    if (wispRef.current) {
+      const t = getVisualTime(clock.elapsedTime);
+      wispRef.current.position.y = 0.72 + Math.sin(t * 2.3 + x * 0.7 + y) * 0.2;
+      wispRef.current.rotation.y = -t * 1.1;
+    }
+  });
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.46, 1.46]} />
+        <meshBasicMaterial color="#3b0764" transparent opacity={0.32} depthWrite={false} />
+      </mesh>
+      <mesh ref={wispRef} position={[0, 0.72, 0]}>
+        <octahedronGeometry args={[0.24, 0]} />
+        <meshBasicMaterial color={dreadCol} transparent opacity={0.62} depthWrite={false} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
 export function PersistentAreas({
   areas,
   width,
@@ -1475,7 +1850,7 @@ export function PersistentAreas({
             <SpiritGuardiansArea key={`${area.id}:spirit`} area={area} width={width} height={height} />,
           ];
         }
-        if (area.ability_id === "aura_of_life") {
+        if (area.ability_id === "aura_of_life" || area.ability_id === "natures_sanctuary") {
           return [<AuraOfLifeArea key={`${area.id}:aura_life`} area={area} width={width} height={height} />];
         }
         if (area.ability_id === "sleet_storm" || area.ability_id === "ice_storm") {
@@ -1536,6 +1911,41 @@ export function PersistentAreas({
                 </Suspense>
               ) : area.ability_id === "wall_of_force" ? (
                 <WallOfForceTile />
+              ) : area.ability_id === "forcecage" ? (
+                <ForcecageTile form={String(area.meta?.form ?? "cage")} />
+              ) : area.ability_id === "arcane_sword" ? (
+                <ArcaneSwordTile />
+              ) : area.ability_id === "conjure_celestial" ? (
+                <ConjureCelestialTile isOrigin={isOrigin} />
+              ) : area.ability_id === "delayed_blast_fireball" ? (
+                <DelayedBlastFireballTile dice={Number(area.meta?.dice ?? 12)} />
+              ) : area.ability_id === "reverse_gravity" ? (
+                <ReverseGravityTile x={tile.x} y={tile.y} />
+              ) : area.ability_id === "antimagic_field" ? (
+                <AntimagicFieldTile isOrigin={isOrigin} />
+              ) : area.ability_id === "antipathy_sympathy" ? (
+                <AntipathySympathyTile isOrigin={isOrigin} mode={String(area.meta?.mode ?? "antipathy")} />
+              ) : area.ability_id === "earthquake" ? (
+                <EarthquakeTile
+                  x={tile.x}
+                  y={tile.y}
+                  hasFissure={Array.isArray(area.meta?.fissures) && (area.meta.fissures as number[][]).some((f) => f[0] === tile.x && f[1] === tile.y)}
+                />
+              ) : area.ability_id === "holy_aura" ? (
+                <HolyAuraTile isOrigin={isOrigin} />
+              ) : area.ability_id === "incendiary_cloud" ? (
+                <IncendiaryCloudTile x={tile.x} y={tile.y} />
+              ) : area.ability_id === "prismatic_wall" ? (
+                <PrismaticWallTile
+                  layers={Array.isArray(area.meta?.layers) ? (area.meta.layers as number[]) : [1, 2, 3, 4, 5, 6, 7]}
+                  shape={String(area.meta?.shape ?? "ew")}
+                />
+              ) : area.ability_id === "storm_of_vengeance" ? (
+                <StormOfVengeanceTile stage={Number(area.meta?.stage ?? 1)} x={tile.x} y={tile.y} />
+              ) : area.ability_id === "tsunami" ? (
+                <TsunamiTile heightFt={Number(area.meta?.height_ft ?? 300)} />
+              ) : area.ability_id === "weird" ? (
+                <WeirdTile x={tile.x} y={tile.y} />
               ) : area.ability_id === "wall_of_thorns" ? (
                 <WallOfThornsTile x={tile.x} y={tile.y} />
               ) : area.ability_id === "blade_barrier" ? (

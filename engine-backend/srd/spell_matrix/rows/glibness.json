@@ -1,0 +1,58 @@
+{
+ "id": "glibness",
+ "status": "implemented",
+ "owner": "TKT-208",
+ "closeout": "TKT-208",
+ "grants": [
+  "warlock/mystic_arcanum@15"
+ ],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "warlock"
+    ],
+    "kind": "mystic_arcanum",
+    "reason": "Warlock Pact Magic slots cap at level 5; level 8 Warlock spells are selected once per Long Rest via Mystic Arcanum at class level 15.",
+    "srd": "Classes -> Warlock -> Mystic Arcanum (pp. 74-76), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l7_l9:glibness"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l7_l9.exploration:dispatch_l7_l9_world_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "glibness",
+  "asset": "assets/sprites/abilities/icons/glibness.png"
+ },
+ "persistence": {
+  "kind": "world_clock_effect",
+  "note": "1-hour Charisma d20 floor (15) carries across combat and exploration saves."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l7_l9_spells.py::test_l8_glibness_mind_blank_and_holy_aura_d20_hooks",
+   "tests/test_spell_matrix_l7_l9.py::test_l7_l9_facts_rows_and_engine_reconcile"
+  ],
+  "reload": "tests/test_c5_l7_l9_spells.py::test_l7_l9_snapshot_reload_persistence",
+  "playwright": "tmp/visual-checks/l7_l9_showcase.png (verified live HUD icons & 3D persistent zone VFX in ?check=c5_l7_l9)."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

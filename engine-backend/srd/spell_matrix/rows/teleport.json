@@ -1,0 +1,40 @@
+{
+ "id": "teleport",
+ "status": "gap",
+ "owner": "TKT-217",
+ "closeout": "TKT-207",
+ "grants": [],
+ "access": {
+  "selectable": false,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "gap"
+  },
+  "exploration": {
+   "status": "gap"
+  }
+ },
+ "presentation": {
+  "icon": "teleport",
+  "asset": null
+ },
+ "persistence": {
+  "kind": "gap",
+  "note": "Deferred open-ended/extraplanar/polymorph/domain L7-L9 spell; tracked as an explicit matrix gap."
+ },
+ "evidence": {
+  "pytest": [],
+  "reload": null,
+  "playwright": null
+ },
+ "adaptation": {
+  "kind": "needs_decision",
+  "topics": [
+   "world_travel"
+  ],
+  "note": "Long-range familiarity mishap table across arbitrary world coordinates requires an overworld coordinate/familiarity graph."
+ },
+ "known_deviations": []
+}

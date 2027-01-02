@@ -1,0 +1,52 @@
+{
+ "id": "plane_shift",
+ "status": "gap",
+ "owner": "TKT-212",
+ "closeout": "TKT-207",
+ "grants": [
+  "warlock/mystic_arcanum@13"
+ ],
+ "access": {
+  "selectable": false,
+  "restrictions": [
+   {
+    "classes": [
+     "warlock"
+    ],
+    "kind": "mystic_arcanum",
+    "reason": "Warlock Pact Magic slots cap at level 5; level 7 Warlock spells are selected once per Long Rest via Mystic Arcanum at class level 13.",
+    "srd": "Classes -> Warlock -> Mystic Arcanum (pp. 74-76), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "gap"
+  },
+  "exploration": {
+   "status": "gap"
+  }
+ },
+ "presentation": {
+  "icon": "plane_shift",
+  "asset": null
+ },
+ "persistence": {
+  "kind": "gap",
+  "note": "Deferred open-ended/extraplanar/polymorph/domain L7-L9 spell; tracked as an explicit matrix gap."
+ },
+ "evidence": {
+  "pytest": [],
+  "reload": null,
+  "playwright": null
+ },
+ "adaptation": {
+  "kind": "needs_decision",
+  "topics": [
+   "world_travel",
+   "planar_service"
+  ],
+  "note": "Interplanar transport and tuned plane forks require a multi-plane travel graph."
+ },
+ "known_deviations": []
+}

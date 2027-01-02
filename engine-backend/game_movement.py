@@ -149,9 +149,15 @@ def compute_move_layers(
         collect_blocked_movement as _collect_l4_l6_blocked,
         collect_difficult_terrain as _collect_l4_l6_difficult,
     )
+    from game_spells_l7_l9 import (
+        collect_blocked_movement as _collect_l7_l9_blocked,
+        collect_difficult_terrain as _collect_l7_l9_difficult,
+    )
 
     difficult.update(_collect_l4_l6_difficult(session, unit))
     blocked.update(_collect_l4_l6_blocked(session, unit))
+    difficult.update(_collect_l7_l9_difficult(session, unit))
+    blocked.update(_collect_l7_l9_blocked(session, unit))
     ghost = incorporeal(unit)
     for other in session.units.values():
         if other.id == unit.id or other.summon_kind == "arcane_hand":

@@ -715,12 +715,14 @@ def historical_complete_area_payload():
     for record in state['authored_objects'].values():
         assert record.pop('burning') is None
     from adventure.campaign_state import SCHEMA13_STATE_DEFAULTS
-    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS
+    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS, SCHEMA14_UNIT_DEFAULTS
     for field in SCHEMA13_STATE_DEFAULTS:
         state.pop(field, None)
     for unit_row in (*state['party']['units'].values(),
                      *(u for r in state['native_scene_receipts'].values() for u in (*r['units'], *r['dead_bodies']))):
         for field in SCHEMA12_UNIT_DEFAULTS:
+            unit_row.pop(field, None)
+        for field in SCHEMA14_UNIT_DEFAULTS:
             unit_row.pop(field, None)
         unit_row.pop('wild_shape_forms', None)
     for rec in state['party']['records'].values():
@@ -766,9 +768,9 @@ def test_root_combined_successor_adds_only_area_none_and_burning_none_in_both_sn
     for key in ('snapshot','precombat'):
         for record in expected[key]['state']['authored_objects'].values():
             record['burning']=None
-    assert cs.CURRENT_SCHEMA==13 and successor==expected and old==before
+    assert cs.CURRENT_SCHEMA==14 and successor==expected and old==before
     for key in ('snapshot','precombat'):
-        Snapshot.model_validate_json(json.dumps(cs._v12_to_v13(cs._v11_to_v12(cs._v10_to_v11(cs._v9_to_v10(successor))))[key]))
+        Snapshot.model_validate_json(json.dumps(cs._v13_to_v14(cs._v12_to_v13(cs._v11_to_v12(cs._v10_to_v11(cs._v9_to_v10(successor)))))[key]))
 
 
 @pytest.mark.parametrize('checkpoint',['snapshot','precombat'])
@@ -777,7 +779,7 @@ def test_new_snapshot_missing_origin_including_represented_backup_is_damage(chec
     from adventure import campaign_state as cs
     from adventure.campaign_state import Snapshot
     _,old=historical_complete_area_payload()
-    current=cs._v12_to_v13(cs._v11_to_v12(cs._v10_to_v11(cs._v9_to_v10(cs._v8_to_v9(old)))))
+    current=cs._v13_to_v14(cs._v12_to_v13(cs._v11_to_v12(cs._v10_to_v11(cs._v9_to_v10(cs._v8_to_v9(old))))))
     del archival_areas(current[checkpoint]['state'])[owner]['measured_source_origin']
     before=deepcopy(current)
     with pytest.raises(ValueError,match='incomplete_campaign_snapshot|native_scene_incomplete_nested_unit_snapshot'):
@@ -802,7 +804,7 @@ def test_area_migration_preserves_existing_non_null_origin_and_burning_cursor_ex
     for key in ('snapshot','precombat'):
         assert archival_areas(result[key]['state'])==archival_areas(before[key]['state'])
         assert result[key]['state']['authored_objects']==before[key]['state']['authored_objects']
-        Snapshot.model_validate_json(json.dumps(cs._v12_to_v13(cs._v11_to_v12(cs._v10_to_v11(cs._v9_to_v10(result))))[key]))
+        Snapshot.model_validate_json(json.dumps(cs._v13_to_v14(cs._v12_to_v13(cs._v11_to_v12(cs._v10_to_v11(cs._v9_to_v10(result)))))[key]))
     assert old==before
 
 
@@ -826,7 +828,7 @@ def test_schema_successor_never_repairs_other_nested_damage(damage):
     before=deepcopy(old)
     with pytest.raises(ValueError):
         successor=cs._v8_to_v9(old)
-        Snapshot.model_validate_json(json.dumps(cs._v12_to_v13(cs._v11_to_v12(cs._v10_to_v11(cs._v9_to_v10(successor))))['snapshot']))
+        Snapshot.model_validate_json(json.dumps(cs._v13_to_v14(cs._v12_to_v13(cs._v11_to_v12(cs._v10_to_v11(cs._v9_to_v10(successor)))))['snapshot']))
     assert old==before
 
 
@@ -840,7 +842,7 @@ def test_schema8_manual_digest_strips_only_migrated_none_and_keeps_real_provenan
     assert historical_schema8_additive_shape(state)==old['snapshot']['state']
     assert _legacy_shape(deepcopy(state),8)==old['snapshot']['state']
     assert _legacy_shape(deepcopy(state),9)==state
-    assert ManualSave.model_fields['version'].default==13 and state==before
+    assert ManualSave.model_fields['version'].default==14 and state==before
     receipt=session.state.scene_positions['room']
     origin=dict(location=receipt.location,encounter_id=receipt.encounter_id,source_sha256=receipt.source_sha256)
     archival_areas(state)[1]['measured_source_origin']=origin
@@ -881,7 +883,7 @@ def test_combined_area_shape_preserves_published_save_lineages(published_version
     original = deepcopy(released)
     combined = migrate_record_payload(released)
     assert released == original
-    assert combined['schema_version'] == 13
+    assert combined['schema_version'] == 14
     for key in ('snapshot', 'precombat'):
         Snapshot.model_validate_json(json.dumps(combined[key]))
         state = combined[key]['state']

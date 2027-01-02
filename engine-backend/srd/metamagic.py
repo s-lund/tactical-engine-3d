@@ -65,6 +65,23 @@ def effective(unit, ability):
     return replace(ability, **changes)
 
 
+def effective_metamagic_cost(unit, key: str) -> int:
+    """Sorcerer Level 20: Arcane Apotheosis (p. 66) — 1 Metamagic/turn costs 0 SP while Innate Sorcery active."""
+    base = COSTS[key]
+    from srd.c5_tier4 import arcane_apotheosis_free_available
+    if arcane_apotheosis_free_available(unit):
+        return 0
+    return base
+
+
+def _spend_metamagic_sp(unit, key: str) -> None:
+    from srd.c5_tier4 import arcane_apotheosis_free_available
+    if arcane_apotheosis_free_available(unit):
+        unit.feature_uses['arcane_apotheosis_used'] = 1
+        return
+    unit.feature_uses['sorcery_points'] -= COSTS[key]
+
+
 def reason(unit, ability):
     key = ability.metamagic
     if not key:
@@ -73,8 +90,9 @@ def reason(unit, ability):
     base = ABILITIES[ability.id]
     if not known(unit, key):
         return 'Select this Metamagic option at advancement first.'
-    if unit.feature_uses.get('sorcery_points', 0) < COSTS[key]:
-        return f'Need {COSTS[key]} Sorcery Points.'
+    need = effective_metamagic_cost(unit, key)
+    if unit.feature_uses.get('sorcery_points', 0) < need:
+        return f'Need {need} Sorcery Points.'
     if key in {'careful', 'heightened'} and not base.save_ability:
         return 'This spell does not force a saving throw.'
     if key == 'distant' and not base.touch and (base.range_feet < 5 or base.target_filter == 'self' or base.id in {'fear', 'burning_hands', 'thunderwave', 'misty_step'}):
@@ -132,7 +150,7 @@ def begin(game, caster, ability, *, force=False, targets=None, damage_type=None)
         else:
             data['damage_type'] = selected
     if key:
-        caster.feature_uses['sorcery_points'] -= COSTS[key]
+        _spend_metamagic_sp(caster, key)
     caster.metamagic_cast = data
     caster.spell_modifiers[ability.id] = dict(data)
     if context is not None:
@@ -144,19 +162,21 @@ def begin(game, caster, ability, *, force=False, targets=None, damage_type=None)
 
 
 def empower(caster, faces, die, dice):
-    if not faces or not known(caster, 'empowered') or caster.feature_uses.get('sorcery_points', 0) < 1:
+    if not faces or not known(caster, 'empowered') or caster.feature_uses.get('sorcery_points', 0) < effective_metamagic_cost(caster, 'empowered'):
         return faces
     from feature_choices import choose
     cap = min(len(faces), max(1, ability_modifier(caster.charisma)))
+    cost = effective_metamagic_cost(caster, 'empowered')
+    cost_label = '0 SP (Arcane Apotheosis)' if cost == 0 else '1 Sorcery Point'
     option, allocated = choose(caster, 'metamagic_empowered', 'Empowered Spell',
-        f'Damage dice: {faces}. Spend 1 Sorcery Point to reroll up to {cap}; keep the new rolls.',
+        f'Damage dice: {faces}. Spend {cost_label} to reroll up to {cap}; keep the new rolls.',
         [DecisionOption(id='use', label='Reroll selected dice')],
         allocations=[HealingAllocation(unit_id=str(i), name=f'Die {i+1}: {face} (d{die})', maximum=1, recommended=0)
                      for i, face in enumerate(faces)], pool=cap)
     indices = [int(key) for key, value in allocated.items() if value]
     if option == 'skip' or not indices:
         return faces
-    caster.feature_uses['sorcery_points'] -= 1
+    _spend_metamagic_sp(caster, 'empowered')
     result = list(faces)
     for i in indices:
         result[i] = dice.roll(1, die)
@@ -164,13 +184,15 @@ def empower(caster, faces, die, dice):
 
 
 def seeking(caster, result, dice, *, damage_dice, damage_die, damage_modifier, auto_crit=False):
-    if result.outcome != 'miss' or not known(caster, 'seeking') or caster.feature_uses.get('sorcery_points', 0) < 1:
+    if result.outcome != 'miss' or not known(caster, 'seeking') or caster.feature_uses.get('sorcery_points', 0) < effective_metamagic_cost(caster, 'seeking'):
         return result
     from feature_choices import use
+    cost = effective_metamagic_cost(caster, 'seeking')
+    cost_label = '0 SP (Arcane Apotheosis)' if cost == 0 else '1 Sorcery Point'
     if not use(caster, 'metamagic_seeking', 'Seeking Spell',
-               f'Spell attack d20 {result.d20}, total {result.d20_total} missed AC {result.target_ac}. Spend 1 Sorcery Point to reroll the d20 and keep it?'):
+               f'Spell attack d20 {result.d20}, total {result.d20_total} missed AC {result.target_ac}. Spend {cost_label} to reroll the d20 and keep it?'):
         return result
-    caster.feature_uses['sorcery_points'] -= 1
+    _spend_metamagic_sp(caster, 'seeking')
     face = dice.d20()
     total = result.d20_total - result.d20 + face
     hit = face == 20 or face != 1 and total >= result.target_ac

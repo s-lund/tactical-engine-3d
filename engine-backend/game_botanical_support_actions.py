@@ -648,7 +648,8 @@ def _visible_observed(game, observer, target, bodies, fog=_UNSET_FOG):
             return False
     if 'faerie_fire' in target.conditions:
         return True
-    if 'invisible' in target.conditions and (set(observer.senses) & {'truesight'}
+    from srd.epic_boons import has_truesight_to
+    if 'invisible' in target.conditions and (has_truesight_to(observer, target)
                                              or 'see_invisibility' in observer.conditions):
         return True
     if any(e['spell'] == 'invisibility' for e in target.status_sources):

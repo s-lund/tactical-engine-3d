@@ -57,6 +57,12 @@ class DecisionMixin:
             'fiendish_resilience_type': 'fiendish_resilience',
             'eldritch_smite': 'eldritch_smite',
             'cast_scroll_pick': 'spell_scroll',
+            'hurl_through_hell': 'hurl_through_hell',
+            'quivering_palm_set': 'quivering_palm',
+            'superior_hunters_defense': 'superior_defense',
+            'blink_steps': 'blink_steps',
+            'boon_of_combat_prowess': 'boon_of_combat_prowess',
+            'boon_of_fate': 'boon_of_fate',
         }.get(kind, '')
         payload = dict(kind=kind, **(data or {}))
         if self.pending_decision is not None:
@@ -66,10 +72,20 @@ class DecisionMixin:
         return self.to_state()
 
     def _offer_healing_allocation(self, caster, target, pool):
-        maximum = min(pool, target.hp_max - max(0, target.hp))
-        return self._offer_decision(caster, 'Lay On Hands', 'Choose how many Hit Points to restore. Nothing is spent until Use.',
-            kind='lay_on_hands', options=[DecisionOption(id='use', label='Use')],
-            allocations=[HealingAllocation(unit_id=target.id, name=target.name, maximum=maximum, recommended=maximum)],
+        from srd.c5_tier4 import RESTORING_TOUCH_CONDITIONS, has_restoring_touch
+        maximum = min(pool, max(0, target.hp_max - max(0, target.hp)))
+        options = []
+        if maximum > 0 and 'healing_blocked' not in target.conditions:
+            options.append(DecisionOption(id='use', label='Use'))
+        if has_restoring_touch(caster) and pool >= 5:
+            for cond in sorted(RESTORING_TOUCH_CONDITIONS.intersection(target.conditions)):
+                options.append(DecisionOption(id=f'cure:{cond}', label=f'Restoring Touch: Cure {cond.title()} (5 HP)'))
+        if not options:
+            options.append(DecisionOption(id='use', label='Use'))
+        allocs = [HealingAllocation(unit_id=target.id, name=target.name, maximum=maximum, recommended=maximum)] if maximum > 0 else []
+        return self._offer_decision(caster, 'Lay On Hands', 'Choose how many Hit Points to restore (or Restoring Touch at 5 HP/condition). Nothing is spent until Use.',
+            kind='lay_on_hands', options=options,
+            allocations=allocs,
             pool=pool, data={'target_id': target.id})
 
     def _decide(self, action):
@@ -106,6 +122,10 @@ class DecisionMixin:
             'fiendish_resilience_type': '_decide_fiendish_resilience_type',
             'eldritch_smite': '_decide_eldritch_smite',
             'cast_scroll_pick': '_decide_cast_scroll_pick',
+            'hurl_through_hell': '_decide_hurl_through_hell',
+            'quivering_palm_set': '_decide_quivering_palm_set',
+            'superior_hunters_defense': '_decide_superior_hunters_defense',
+            'blink_steps': '_decide_blink_steps',
         }
         if data['kind'] in _c5_ext_handlers:
             state = getattr(self, _c5_ext_handlers[data['kind']])(caster, option, data, action)
@@ -194,6 +214,22 @@ class DecisionMixin:
         if data['kind'] == 'lay_on_hands':
             ability = get_ability('lay_on_hands')
             target = self.units.get(data['target_id'])
+            if option.id.startswith('cure:'):
+                from srd.c5_tier4 import RESTORING_TOUCH_CONDITIONS, has_restoring_touch
+                from srd.status import remove_status
+                cond = option.id.split(':', 1)[1]
+                pool_left = caster.feature_uses.get('lay_on_hands', 0)
+                if not (has_restoring_touch(caster) and cond in RESTORING_TOUCH_CONDITIONS and target is not None and cond in target.conditions and pool_left >= 5):
+                    raise ValueError('Restoring Touch cannot cure that condition right now.')
+                self._spend_cast(caster, ability)
+                caster.feature_uses['lay_on_hands'] = pool_left - 5
+                remove_status(target, condition=cond)
+                self.pending_decision = None
+                self._decision_data = {}
+                self._disarm()
+                self._push_log('heal', actor=caster.name, target=target.name, attack_name='Restoring Touch',
+                    text=f'{caster.name} spends 5 Lay On Hands HP (Restoring Touch) to cure {cond.title()} on {target.name}.')
+                return self.to_state()
             enabled, reason, _ = enablement(caster, ability, self.units.values())
             if not enabled or target not in legal_targets(caster, ability, self.units.values(), botanical_context=self.botanical_context):
                 raise ValueError(reason or 'That recipient is no longer eligible.')

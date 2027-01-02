@@ -1,6 +1,6 @@
 """Review/commit projections. Level Advancement, rules/SRD_CC_v5.2.pdf; see NOTICE."""
 
-from adventure.progression import XP_TO_LEVEL, advancement_cap, xp_each
+from adventure.progression import MAX_ADVANCEMENT_LEVEL, XP_TO_LEVEL, advancement_cap, xp_each
 from adventure.resources import advance_level
 from models import LevelUpView, Unit
 from srd.classes import kit_of_kind
@@ -29,6 +29,15 @@ def preview(unit: Unit, earned_level: int, party_xp: int, party_size: int, can_c
         or kit == 'druid' and unit.class_level >= 7 and 'elemental_fury' not in unit.level_choices
         or kit == 'warlock' and unit.class_level >= 10 and unit.subclass == 'fiend_patron' and 'fiendish_resilience' not in unit.level_choices
         or kit == 'warlock' and unit.class_level >= 11 and 'mystic_arcanum_6' not in unit.level_choices
+        or kit == 'warlock' and unit.class_level >= 13 and 'mystic_arcanum_7' not in unit.level_choices
+        or kit == 'warlock' and unit.class_level >= 15 and 'mystic_arcanum_8' not in unit.level_choices
+        or kit == 'warlock' and unit.class_level >= 17 and 'mystic_arcanum_9' not in unit.level_choices
+        or kit == 'wizard' and unit.class_level >= 18 and (
+            not unit.level_choices.get('spell_mastery_1')
+            or not unit.level_choices.get('spell_mastery_2')
+            or bool((unit.spell_modifiers.get('spell_mastery_rest_pending') or {}).get('pending'))
+        )
+        or kit == 'wizard' and unit.class_level >= 20 and not unit.level_choices.get('signature_spells')
     )
     from srd.c1_choices import choices as c1_choices
     from srd.magic_initiate import grants_of as mi_grants, pending_origin_list, same_level_choice_ids, LIST_TO_LABEL
@@ -44,10 +53,13 @@ def preview(unit: Unit, earned_level: int, party_xp: int, party_size: int, can_c
     if not can_confirm:
         view.reason = 'Finish combat before leveling up.'
     elif unit.class_level >= cap and not ready:
-        view.reason = (f'Level {cap} is the current adventure level limit. Further XP is retained.' if cap == 12 or cap < natural_cap
+        view.reason = (f'Level {cap} is the current adventure level limit. Further XP is retained.' if cap == MAX_ADVANCEMENT_LEVEL or cap < natural_cap
                        else 'Level 5+ currently supports the twelve accepted SRD subclasses. Further XP is retained.')
     if target in feat_levels_for(kit) and ready and not feat_at_level(unit, target):
-        view.limitations.append('Available feats include Ability Score Improvement, Alert, Savage Attacker, Skilled, Magic Initiate (distinct spell list) and qualifying Grappler options.')
+        if target >= 19:
+            view.limitations.append('Available feats include the seven SRD 5.2 Epic Boon feats (raising one score up to 30) plus Ability Score Improvement and General/Origin feats.')
+        else:
+            view.limitations.append('Available feats include Ability Score Improvement, Alert, Savage Attacker, Skilled, Magic Initiate (distinct spell list) and qualifying Grappler options.')
     from srd.spells_l4_l6.magic_jar import other_body
     if ready and other_body(unit):
         view.can_confirm = False
@@ -102,10 +114,22 @@ def preview(unit: Unit, earned_level: int, party_xp: int, party_size: int, can_c
         view.gains.extend(species_summary_lines(unit))
         if invs := unit.level_choices.get('warlock_invocations'):
             view.gains.append('Eldritch Invocations: ' + ', '.join(i.replace('_', ' ').title() for i in invs.split(',') if i))
-        if arc := unit.level_choices.get('mystic_arcanum_6'):
-            view.gains.append('Mystic Arcanum (L6): ' + arc.replace('_', ' ').title())
+        for arc_rank in (6, 7, 8, 9):
+            if arc := unit.level_choices.get(f'mystic_arcanum_{arc_rank}'):
+                view.gains.append(f'Mystic Arcanum (L{arc_rank}): ' + arc.replace('_', ' ').title())
         if fr := unit.level_choices.get('fiendish_resilience'):
             view.gains.append('Fiendish Resilience: ' + fr.title())
+        sm1 = unit.level_choices.get('spell_mastery_1')
+        sm2 = unit.level_choices.get('spell_mastery_2')
+        if sm1 or sm2:
+            mastered = [s.replace('_', ' ').title() for s in (sm1, sm2) if s]
+            view.gains.append('Spell Mastery (at will): ' + ', '.join(mastered))
+        if sig := unit.level_choices.get('signature_spells'):
+            sigs = [s.strip().replace('_', ' ').title() for s in sig.split(',') if s.strip()]
+            if sigs:
+                view.gains.append('Signature Spells (1 free/SR each): ' + ', '.join(sigs))
+        from srd.epic_boons import epic_boon_sheet_lines
+        view.gains.extend(epic_boon_sheet_lines(unit))
         return view
     view.choices = choices_for(unit, target)
     if not gaining_level:
@@ -126,7 +150,7 @@ def preview(unit: Unit, earned_level: int, party_xp: int, party_size: int, can_c
     view.gains += class_features(view.class_id, target, previous=unit.class_level)
     if after.proficiency_bonus > unit.proficiency_bonus:
         view.gains.append(f'Proficiency Bonus {unit.proficiency_bonus} → {after.proficiency_bonus}')
-    for rank in (1, 2, 3, 4, 5, 6):
+    for rank in (1, 2, 3, 4, 5, 6, 7, 8, 9):
         old, new = getattr(unit, f'spell_slots_{rank}_max'), getattr(after, f'spell_slots_{rank}_max')
         if new > old:
             view.gains.append(f'Level {rank} spell slots {old} → {new}')
@@ -164,6 +188,14 @@ def fighter_features(level, previous=0):
         10: 'Champion: Heroic Warrior (gain Heroic Inspiration at combat turn start if lacking), Second Wind capacity increases to 4, and Weapon Mastery increases to 5.',
         11: 'Two Extra Attacks (three attacks per Attack action on your turn).',
         12: 'Level 12 feat.',
+        13: 'Indomitable capacity increases to 2 uses and Studied Attacks (missing an attack gives Advantage on your next attack against that target before the end of your next turn).',
+        14: 'Level 14 feat.',
+        15: 'Champion: Superior Critical (weapon and Unarmed Strike attacks score a Critical Hit on a roll of 18–20).',
+        16: 'Level 16 feat and Weapon Mastery increases to 6.',
+        17: 'Action Surge capacity increases to 2 uses (still once per turn) and Indomitable increases to 3 uses.',
+        18: 'Champion: Survivor (Defy Death: Advantage on Death Saving Throws and 18–20 counts as a 20; Heroic Rally: at the start of your turn while Bloodied with at least 1 HP, regain 5 + CON modifier HP).',
+        19: 'Epic Boon feat (Level 19+).',
+        20: 'Three Extra Attacks (four attacks per Attack action on your turn).',
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 
@@ -183,6 +215,14 @@ def wizard_features(level, previous=0):
         10: 'Evoker: Empowered Evocation (+Intelligence modifier to one damage roll of a Wizard Evocation spell) and fifth Wizard cantrip.',
         11: 'Level 6 spell slot (1) and Arcane Recovery up to 6 slot levels (max slot rank 5).',
         12: 'Level 12 feat.',
+        13: 'Level 7 spell slot (1) and Arcane Recovery up to 7 slot levels (max slot rank 5).',
+        14: 'Evoker: Overchannel (deal maximum damage with a level 1–5 Wizard spell; 1st use per Long Rest is free, subsequent uses inflict (1 + prior uses)d12 unresistable Necrotic damage per spell level).',
+        15: 'Level 8 spell slot (1) and Arcane Recovery up to 8 slot levels (max slot rank 5).',
+        16: 'Level 16 feat.',
+        17: 'Level 9 spell slot (1) and Arcane Recovery up to 9 slot levels (max slot rank 5).',
+        18: 'Spell Mastery (choose one L1 and one L2 Action spell from your spellbook to keep always prepared and cast at will at base level; swap one on a Long Rest) and third Level 5 spell slot.',
+        19: 'Epic Boon feat (Level 19+) and second Level 6 spell slot.',
+        20: 'Signature Spells (choose two L3 spells from your spellbook as always prepared, castable once each at L3 without a slot per Short or Long Rest) and second Level 7 spell slot.',
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 
@@ -202,6 +242,14 @@ def barbarian_features(level, previous=0):
         10: 'Path of the Berserker: Retaliation (Reaction melee attack against a creature within 5 feet that damages you) and fourth Melee Weapon Mastery.',
         11: 'Relentless Rage (when dropping to 0 HP while Raging, DC 10 Constitution save [+5 per repeat, resets on Short/Long Rest] to remain at 2 × Barbarian level HP).',
         12: 'Level 12 feat and Rage capacity increases to 5.',
+        13: 'Improved Brutal Strike (adds Staggering Blow [Disadvantage on next save and no Opportunity Attacks] and Sundering Blow [+5 on next ally attack roll]).',
+        14: 'Path of the Berserker: Intimidating Presence (Bonus Action, 1/Long Rest or expend a Rage: 30-ft Emanation WIS save or Frightened for 1 minute).',
+        15: 'Persistent Rage (once per Long Rest regain all expended Rage uses when rolling Initiative; Rage lasts 10 minutes without needing extension unless Unconscious or wearing Heavy armor).',
+        16: 'Level 16 feat and Rage Damage increases to +4 (Frenzy scales to 4d6).',
+        17: 'Improved Brutal Strike (extra damage increases to 2d10 and you can apply two Brutal Strike effects) and Rage capacity increases to 6.',
+        18: 'Indomitable Might (if a Strength check or Strength saving throw total is less than your Strength score, use your Strength score instead).',
+        19: 'Epic Boon feat (Level 19+).',
+        20: 'Primal Champion (Strength and Constitution scores increase by 4, to a maximum of 25).',
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 
@@ -221,6 +269,14 @@ def rogue_features(level, previous=0):
         10: 'Level 10 feat.',
         11: 'Improved Cunning Strike (apply up to two Cunning Strike effects per Sneak Attack) and Sneak Attack increases to 6d6.',
         12: 'Level 12 feat.',
+        13: 'Thief: Use Magic Device (4 attunement slots; roll 1d6 on charge use to preserve charges on a 6; read any Spell Scroll via Intelligence, DC 10 + level for L2+) and Sneak Attack increases to 7d6.',
+        14: 'Devious Strikes (adds Daze [2d6, CON save], Knock Out [6d6, CON save Unconscious], and Obscure [3d6, DEX save Blinded] to Cunning Strike).',
+        15: 'Slippery Mind (gain proficiency in Wisdom and Charisma saving throws) and Sneak Attack increases to 8d6.',
+        16: 'Level 16 feat.',
+        17: "Thief: Thief's Reflexes (take two turns during the first round of any combat: at your normal Initiative and at Initiative minus 10) and Sneak Attack increases to 9d6.",
+        18: 'Elusive (no attack roll can have Advantage against you while you are not Incapacitated).',
+        19: 'Epic Boon feat (Level 19+) and Sneak Attack increases to 10d6.',
+        20: 'Stroke of Luck (1/Short or Long Rest: turn a failed D20 Test into a roll of 20).',
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 
@@ -240,6 +296,14 @@ def bard_features(level, previous=0):
         10: 'Magical Secrets (new or replaced prepared spells may draw from Bard, Cleric, Druid, or Wizard lists), Bardic Inspiration die increases to d10, and fourth Bard cantrip.',
         11: 'Level 6 spell slot (1).',
         12: 'Level 12 feat.',
+        13: 'Level 7 spell slot (1).',
+        14: 'College of Lore: Peerless Skill (when you fail an ability check or attack roll, roll Bardic Inspiration and add it; if it still fails, the use is not expended).',
+        15: 'Bardic Inspiration die increases to d12 and Level 8 spell slot (1).',
+        16: 'Level 16 feat.',
+        17: 'Level 9 spell slot (1).',
+        18: 'Superior Inspiration (when you roll Initiative with fewer than 2 Bardic Inspiration uses, regain uses until you have 2) and third Level 5 spell slot.',
+        19: 'Epic Boon feat (Level 19+) and second Level 6 spell slot.',
+        20: 'Words of Creation (Power Word Heal and Power Word Kill are always prepared and can affect a second creature within 10 feet of the first) and second Level 7 spell slot.',
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 
@@ -259,6 +323,14 @@ def cleric_features(level, previous=0):
         10: 'Divine Intervention (Magic action, 1/Long Rest: cast any non-Reaction level 5 or lower Cleric spell without a slot or Material components) and fifth Cleric cantrip.',
         11: 'Level 6 spell slot (1).',
         12: 'Level 12 feat.',
+        13: 'Level 7 spell slot (1) and Divine Spark scales to 3d8.',
+        14: 'Improved Blessed Strikes (Divine Strike increases to 2d8; Potent Spellcasting grants 2 × Wisdom modifier Temporary HP to you or an ally within 60 feet).',
+        15: 'Level 8 spell slot (1).',
+        16: 'Level 16 feat.',
+        17: 'Life Domain: Supreme Healing (use the highest number possible for every die rolled to restore Hit Points with a spell or Channel Divinity) and Level 9 spell slot (1).',
+        18: 'Channel Divinity increases to 4 uses, Divine Spark scales to 4d8, and third Level 5 spell slot.',
+        19: 'Epic Boon feat (Level 19+) and second Level 6 spell slot.',
+        20: 'Greater Divine Intervention (Divine Intervention can cast Wish, locking Divine Intervention for 2d4 Long Rests) and second Level 7 spell slot.',
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 
@@ -278,6 +350,14 @@ def sorcerer_features(level, previous=0):
         10: 'Two additional Metamagic options (4 total), sixth Sorcerer cantrip, and Sorcery Point capacity 10.',
         11: 'Level 6 spell slot (1) and Sorcery Point capacity 11.',
         12: 'Level 12 feat and Sorcery Point capacity 12.',
+        13: 'Level 7 spell slot (1) and Sorcery Point capacity 13.',
+        14: 'Draconic Sorcery: Dragon Wings (Bonus Action, 1/Long Rest or 3 SP: gain Fly Speed 60 ft for 1 hour) and Sorcery Point capacity 14.',
+        15: 'Level 8 spell slot (1) and Sorcery Point capacity 15.',
+        16: 'Level 16 feat and Sorcery Point capacity 16.',
+        17: 'Two additional Metamagic options (6 total), Level 9 spell slot (1), and Sorcery Point capacity 17.',
+        18: 'Draconic Sorcery: Dragon Companion (cast Summon Dragon without Material components, 1/Long Rest free, with optional 1-minute non-Concentration mode), third Level 5 slot, and Sorcery Point capacity 18.',
+        19: 'Epic Boon feat (Level 19+), second Level 6 spell slot, and Sorcery Point capacity 19.',
+        20: 'Arcane Apotheosis (while Innate Sorcery is active, use one Metamagic option per turn without spending Sorcery Points), second Level 7 slot, and Sorcery Point capacity 20.',
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 
@@ -297,6 +377,14 @@ def paladin_features(level, previous=0):
         10: 'Aura of Courage (Immunity to Frightened inside Aura of Protection) and Lay On Hands 50 HP.',
         11: 'Radiant Strikes (+1d8 Radiant damage on every melee weapon or Unarmed Strike hit), Channel Divinity increases to 3 uses, third Level 3 spell slot, and Lay On Hands 55 HP.',
         12: 'Level 12 feat and Lay On Hands 60 HP.',
+        13: 'Level 4 spell slot (1), Oath of Devotion spells (Freedom of Movement, Guardian of Faith), and Lay On Hands 65 HP.',
+        14: 'Restoring Touch (Lay On Hands can spend 5 HP per condition to remove Blinded, Charmed, Deafened, Frightened, Paralyzed, or Stunned) and Lay On Hands 70 HP.',
+        15: 'Oath of Devotion: Smite of Protection (casting Divine Smite grants Half Cover to you and allies inside Aura of Protection until the start of your next turn), second Level 4 slot, and Lay On Hands 75 HP.',
+        16: 'Level 16 feat and Lay On Hands 80 HP.',
+        17: 'Level 5 spell slot (1), third Level 4 slot, Oath of Devotion spells (Commune, Flame Strike), and Lay On Hands 85 HP.',
+        18: 'Aura Expansion (Aura of Protection radius increases to 30 feet) and Lay On Hands 90 HP.',
+        19: 'Epic Boon feat (Level 19+), second Level 5 spell slot, and Lay On Hands 95 HP.',
+        20: 'Oath of Devotion: Holy Nimbus (Bonus Action, 1/Long Rest or L5 slot, 10 min: Advantage on saves vs Fiends/Undead, enemies starting turn in aura take CHA + Proficiency Bonus Radiant damage, bright Sunlight) and Lay On Hands 100 HP.',
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 
@@ -316,6 +404,14 @@ def ranger_features(level, previous=0):
         10: 'Tireless (Magic action for 1d8 + WIS Temporary HP, WIS modifier uses/Long Rest; Short Rest reduces Exhaustion by 1).',
         11: "Hunter: Superior Hunter's Prey (once per turn deal Hunter's Mark extra damage to a second creature within 30 feet of marked prey) and third Level 3 spell slot.",
         12: 'Level 12 feat.',
+        13: "Relentless Hunter (taking damage can't break your Concentration on Hunter's Mark), Level 4 spell slot (1), and Favored Enemy increases to 5 free casts.",
+        14: "Nature's Veil (Bonus Action, WIS modifier/Long Rest: become Invisible until the end of your next turn).",
+        15: "Hunter: Superior Hunter's Defense (Reaction when you take damage: gain Resistance to that damage type until the end of the current turn) and second Level 4 spell slot.",
+        16: 'Level 16 feat.',
+        17: "Precise Hunter (Advantage on attack rolls against your Hunter's Mark target), Level 5 spell slot (1), third Level 4 slot, and Favored Enemy increases to 6 free casts.",
+        18: 'Feral Senses (gain Blindsight with a range of 30 feet).',
+        19: 'Epic Boon feat (Level 19+) and second Level 5 spell slot.',
+        20: "Foe Slayer (Hunter's Mark extra damage die increases from d6 to d10).",
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 
@@ -335,6 +431,14 @@ def druid_features(level, previous=0):
         10: "Circle of the Land: Nature's Ward (Immunity to Poisoned and Resistance by chosen Land), Land's Aid increases to 3d6, and fourth Druid cantrip.",
         11: 'Level 6 spell slot (1).',
         12: 'Level 12 feat.',
+        13: 'Level 7 spell slot (1).',
+        14: "Circle of the Land: Nature's Sanctuary (Magic action, 1 Wild Shape: 15-ft Cube within 120 ft for 1 min granting Half Cover and Nature's Ward Resistance, Bonus Action move 60 ft) and Land's Aid increases to 4d6.",
+        15: 'Improved Elemental Fury (Potent Spellcasting adds 300 ft to Druid cantrip range; Primal Strike increases to 2d8) and Level 8 spell slot (1).',
+        16: 'Level 16 feat.',
+        17: 'Wild Shape increases to 4 uses and Level 9 spell slot (1).',
+        18: 'Beast Spells (cast spells while in Wild Shape unless they require costly or consumed Material components) and third Level 5 spell slot.',
+        19: 'Epic Boon feat (Level 19+) and second Level 6 spell slot.',
+        20: 'Archdruid (Evergreen Wild Shape: regain 1 use on Initiative if at 0; Nature Magician: 1/Long Rest convert Wild Shape uses into one slot of level 2 × uses) and second Level 7 spell slot.',
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 
@@ -354,6 +458,14 @@ def monk_features(level, previous=0):
         10: 'Heightened Focus (3 Flurry strikes, 2×MA die Temp HP on Patient Defense, carry ally on Step of the Wind), Self-Restoration (clear Charmed/Frightened/Poisoned at turn end), and Unarmored Movement +20 ft.',
         11: 'Warrior of the Open Hand: Fleet Step (free Step of the Wind after any other Bonus Action) and Martial Arts die increases to 1d10.',
         12: 'Level 12 feat.',
+        13: 'Deflect Energy (Deflect Attacks now works against attacks dealing any damage type).',
+        14: 'Disciplined Survivor (proficiency in all saving throws including Death Saving Throws; spend 1 Focus Point to reroll a failed save) and Unarmored Movement increases to +25 ft.',
+        15: 'Perfect Focus (when you roll Initiative without using Uncanny Metabolism and have 3 or fewer Focus Points, restore Focus Points to 4).',
+        16: 'Level 16 feat.',
+        17: 'Warrior of the Open Hand: Quivering Palm (spend 4 Focus Points on an Unarmed Strike hit to set lethal vibrations; spend an Action or forgo one attack for CON save 10d12 Force, half on success) and Martial Arts die increases to 1d12.',
+        18: 'Superior Defense (3 Focus Points at the start of your turn: 1 minute Resistance to all damage except Force) and Unarmored Movement increases to +30 ft.',
+        19: 'Epic Boon feat (Level 19+).',
+        20: 'Body and Mind (Dexterity and Wisdom scores increase by 4, to a maximum of 25).',
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 
@@ -373,6 +485,14 @@ def warlock_features(level, previous=0):
         10: 'Fiend Patron: Fiendish Resilience (choose any non-Force damage Resistance on Short/Long Rest) and fourth Warlock cantrip.',
         11: 'Mystic Arcanum (choose one Level-6 Warlock spell castable 1/Long Rest without a slot) and third Level-5 Pact slot.',
         12: 'Level 12 feat and 8 total Eldritch Invocations (unlocks Devouring Blade).',
+        13: 'Mystic Arcanum (Level 7 Warlock spell, 1/Long Rest without a slot).',
+        14: 'Fiend Patron: Hurl Through Hell (1/turn on attack hit, 1/Long Rest or Pact slot: CHA save or 8d10 Psychic [0 vs Fiends] and banished/Incapacitated until end of your next turn).',
+        15: 'Mystic Arcanum (Level 8 Warlock spell, 1/Long Rest) and 9 total Eldritch Invocations (unlocks Witch Sight).',
+        16: 'Level 16 feat.',
+        17: 'Mystic Arcanum (Level 9 Warlock spell, 1/Long Rest), fourth Level-5 Pact slot, and Eldritch Blast scales to 4 beams.',
+        18: '10 total Eldritch Invocations.',
+        19: 'Epic Boon feat (Level 19+).',
+        20: 'Eldritch Master (Magical Cunning now regains all expended Pact Magic spell slots).',
     }
     return [text for gained, text in entries.items() if previous < gained <= level]
 

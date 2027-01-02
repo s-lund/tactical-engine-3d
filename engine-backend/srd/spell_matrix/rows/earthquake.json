@@ -1,0 +1,45 @@
+{
+ "id": "earthquake",
+ "status": "implemented",
+ "owner": "TKT-208",
+ "closeout": "TKT-208",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l7_l9:earthquake"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat spell in the shipped contract; no separate out-of-combat utility action is modeled."
+  }
+ },
+ "presentation": {
+  "icon": "earthquake",
+  "asset": "assets/sprites/abilities/icons/earthquake.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Concentration tremor zone, difficult terrain, and fissures survive snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l7_l9_spells.py::test_l8_earthquake_difficult_terrain_prone_structures_fissures",
+   "tests/test_spell_matrix_l7_l9.py::test_l7_l9_facts_rows_and_engine_reconcile"
+  ],
+  "reload": "tests/test_c5_l7_l9_spells.py::test_l7_l9_snapshot_reload_persistence",
+  "playwright": "tmp/visual-checks/l7_l9_showcase.png (verified live HUD icons & 3D persistent zone VFX in ?check=c5_l7_l9)."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

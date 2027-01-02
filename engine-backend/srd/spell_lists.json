@@ -2748,6 +2748,347 @@
       "classes": [
         "wizard"
       ]
+    },
+    "antimagic_field": {
+      "name": "Antimagic Field",
+      "level": 8,
+      "school": "abjuration",
+      "classes": [
+        "cleric",
+        "wizard"
+      ]
+    },
+    "antipathy_sympathy": {
+      "name": "Antipathy/Sympathy",
+      "level": 8,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "druid",
+        "wizard"
+      ]
+    },
+    "arcane_sword": {
+      "name": "Arcane Sword",
+      "level": 7,
+      "school": "evocation",
+      "classes": [
+        "bard",
+        "wizard"
+      ]
+    },
+    "befuddlement": {
+      "name": "Befuddlement",
+      "level": 8,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "druid",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "conjure_celestial": {
+      "name": "Conjure Celestial",
+      "level": 7,
+      "school": "conjuration",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "delayed_blast_fireball": {
+      "name": "Delayed Blast Fireball",
+      "level": 7,
+      "school": "evocation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "divine_word": {
+      "name": "Divine Word",
+      "level": 7,
+      "school": "evocation",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "dominate_monster": {
+      "name": "Dominate Monster",
+      "level": 8,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "earthquake": {
+      "name": "Earthquake",
+      "level": 8,
+      "school": "transmutation",
+      "classes": [
+        "cleric",
+        "druid",
+        "sorcerer"
+      ]
+    },
+    "etherealness": {
+      "name": "Etherealness",
+      "level": 7,
+      "school": "conjuration",
+      "classes": [
+        "bard",
+        "cleric",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "finger_of_death": {
+      "name": "Finger of Death",
+      "level": 7,
+      "school": "necromancy",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "fire_storm": {
+      "name": "Fire Storm",
+      "level": 7,
+      "school": "evocation",
+      "classes": [
+        "cleric",
+        "druid",
+        "sorcerer"
+      ]
+    },
+    "forcecage": {
+      "name": "Forcecage",
+      "level": 7,
+      "school": "evocation",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "foresight": {
+      "name": "Foresight",
+      "level": 9,
+      "school": "divination",
+      "classes": [
+        "bard",
+        "druid",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "glibness": {
+      "name": "Glibness",
+      "level": 8,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "warlock"
+      ]
+    },
+    "holy_aura": {
+      "name": "Holy Aura",
+      "level": 8,
+      "school": "abjuration",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "incendiary_cloud": {
+      "name": "Incendiary Cloud",
+      "level": 8,
+      "school": "conjuration",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "mass_heal": {
+      "name": "Mass Heal",
+      "level": 9,
+      "school": "abjuration",
+      "classes": [
+        "cleric"
+      ]
+    },
+    "maze": {
+      "name": "Maze",
+      "level": 8,
+      "school": "conjuration",
+      "classes": [
+        "wizard"
+      ]
+    },
+    "meteor_swarm": {
+      "name": "Meteor Swarm",
+      "level": 9,
+      "school": "evocation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "mind_blank": {
+      "name": "Mind Blank",
+      "level": 8,
+      "school": "abjuration",
+      "classes": [
+        "bard",
+        "wizard"
+      ]
+    },
+    "power_word_heal": {
+      "name": "Power Word Heal",
+      "level": 9,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "cleric"
+      ]
+    },
+    "power_word_kill": {
+      "name": "Power Word Kill",
+      "level": 9,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "power_word_stun": {
+      "name": "Power Word Stun",
+      "level": 8,
+      "school": "enchantment",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ]
+    },
+    "prismatic_spray": {
+      "name": "Prismatic Spray",
+      "level": 7,
+      "school": "evocation",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "prismatic_wall": {
+      "name": "Prismatic Wall",
+      "level": 9,
+      "school": "abjuration",
+      "classes": [
+        "bard",
+        "wizard"
+      ]
+    },
+    "regenerate": {
+      "name": "Regenerate",
+      "level": 7,
+      "school": "transmutation",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid"
+      ]
+    },
+    "resurrection": {
+      "name": "Resurrection",
+      "level": 7,
+      "school": "necromancy",
+      "classes": [
+        "bard",
+        "cleric"
+      ]
+    },
+    "reverse_gravity": {
+      "name": "Reverse Gravity",
+      "level": 7,
+      "school": "transmutation",
+      "classes": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "storm_of_vengeance": {
+      "name": "Storm of Vengeance",
+      "level": 9,
+      "school": "conjuration",
+      "classes": [
+        "druid"
+      ]
+    },
+    "sunburst": {
+      "name": "Sunburst",
+      "level": 8,
+      "school": "evocation",
+      "classes": [
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "time_stop": {
+      "name": "Time Stop",
+      "level": 9,
+      "school": "transmutation",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
+    },
+    "true_resurrection": {
+      "name": "True Resurrection",
+      "level": 9,
+      "school": "necromancy",
+      "classes": [
+        "cleric",
+        "druid"
+      ]
+    },
+    "tsunami": {
+      "name": "Tsunami",
+      "level": 8,
+      "school": "conjuration",
+      "classes": [
+        "druid"
+      ]
+    },
+    "weird": {
+      "name": "Weird",
+      "level": 9,
+      "school": "illusion",
+      "classes": [
+        "warlock",
+        "wizard"
+      ]
+    },
+    "wish": {
+      "name": "Wish",
+      "level": 9,
+      "school": "conjuration",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ]
     }
   }
 }

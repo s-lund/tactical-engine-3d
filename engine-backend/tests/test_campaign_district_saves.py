@@ -148,7 +148,7 @@ def test_manual_save_of_a_joined_expedition_round_trips_both_pins(client, regist
     response = tab.post(f"/campaigns/{view['id']}/saves", {'name': 'Joined', 'revision': view['revision']})
     assert response.status_code == 200, response.text
     save = ManualStore(root).get(response.json()['id'])
-    assert save.version == CURRENT_SCHEMA == 13 and [p.id for p in save.origin.packages] == [
+    assert save.version == CURRENT_SCHEMA == 14 and [p.id for p in save.origin.packages] == [
         'blackmarsh_opening', 'blackmarsh_undercastle']
     original = manual_payload(root,save.summary.id)
     source = CampaignStore(root).get(record_id)

@@ -99,7 +99,7 @@ def _confirm(world: WorldSession, index: int = 0, overrides: dict[str, list[str]
 def _level_single_class_to(kit: str, target_level: int) -> tuple[WorldSession, Unit]:
     record = finalize_character(CharacterDraft(name=f"Hero {kit}", species_id="human", background_id="sage", class_id=kit))
     world = WorldSession(party=[record])
-    world._award("test_xp", 150000)
+    world._award("test_xp", XP_TO_LEVEL[target_level])
     for expected in range(2, target_level + 1):
         view, _ = _confirm(world, 0)
         assert view.target_level == expected
@@ -117,11 +117,11 @@ def test_srd_xp_thresholds_and_proficiency_bonus_through_level_12():
         2: 300, 3: 900, 4: 2700, 5: 6500, 6: 14000,
         7: 23000, 8: 34000, 9: 48000, 10: 64000, 11: 85000, 12: 100000,
     }
-    assert XP_TO_LEVEL == expected_xp
+    assert {lvl: XP_TO_LEVEL[lvl] for lvl in expected_xp} == expected_xp
     for lvl, threshold in expected_xp.items():
         assert level_for_xp(threshold - 1, 1) == lvl - 1
         assert level_for_xp(threshold, 1) == lvl
-    assert level_for_xp(500000, 1) == 12
+    assert level_for_xp(500000, 1) == 20
 
     for lvl in range(1, 5):
         assert proficiency_bonus_for_level(lvl) == 2
@@ -152,13 +152,13 @@ def test_full_and_half_caster_spell_slot_tables_l6_to_l12():
     }
     for kit in FULL_CASTERS:
         for lvl, expected in full_expected.items():
-            assert spell_slots_for_level(lvl, kit) == expected
+            assert spell_slots_for_level(lvl, kit)[:6] == expected
     for kit in HALF_CASTERS:
         for lvl, expected in half_expected.items():
-            assert spell_slots_for_level(lvl, kit) == expected
+            assert spell_slots_for_level(lvl, kit)[:6] == expected
     for kit in ("fighter", "barbarian", "rogue"):
         for lvl in range(1, 13):
-            assert spell_slots_for_level(lvl, kit) == (0, 0, 0, 0, 0, 0)
+            assert spell_slots_for_level(lvl, kit)[:6] == (0, 0, 0, 0, 0, 0)
 
 
 def test_prepared_counts_and_l10_cantrip_increases():
@@ -187,27 +187,27 @@ def test_prepared_counts_and_l10_cantrip_increases():
 @pytest.mark.parametrize("kit", ALL_TEN_CLASSES)
 def test_all_ten_classes_advance_sequentially_l1_to_l12_and_round_trip(kit: str):
     world, unit = _level_single_class_to(kit, 12)
-    assert advancement_cap(unit) == 12
+    assert advancement_cap(unit) == 20
     assert unit.class_level == 12
     assert unit.proficiency_bonus == 4
     assert unit.subclass == LEVEL_FIVE_SUBCLASSES[kit]
 
     # Verify slot maxima match SRD 5.2 L12 exact table.
-    expected_slots = spell_slots_for_level(12, kit)
+    expected_slots = spell_slots_for_level(12, kit)[:6]
     actual_slots = tuple(getattr(unit, f"spell_slots_{r}_max") for r in range(1, 7))
     assert actual_slots == expected_slots
 
-    # Verify multi-level feats recorded at every expected ASI level and L4 synced.
-    expected_feat_levels = feat_levels_for(kit)
+    # Verify multi-level feats recorded at every expected ASI level through L12 and L4 synced.
+    expected_feat_levels = [lv for lv in feat_levels_for(kit) if lv <= 12]
     for lv in expected_feat_levels:
         assert feat_at_level(unit, lv), f"{kit} missing feat at level {lv}"
     assert unit.level_four_feat == unit.advancement_feats["4"]
 
-    # Verify L12 view is capped cleanly and no longer ready.
+    # Verify L12 view is not yet ready for L13 (100,000 < 120,000 XP) and shows next threshold.
     end_view = world.to_state().advancement[0]
     assert end_view.current_level == 12
     assert not end_view.ready
-    assert end_view.next_level_xp is None
+    assert end_view.next_level_xp == 120000
 
     # Verify WorldSnapshot + CharacterRecord round-trip preserves all L6–L12 state.
     record = world.party_slots[0].record
@@ -584,15 +584,21 @@ def test_schema_11_to_12_migration_and_strict_validation(tmp_path):
     from test_bm26a_persistence import complete_record
     from test_campaign_store import replace_payload
 
+    from adventure.campaign_state import RECORD_V13_TO_V14
+    from game_botanical_scene_elapsed import _serialized_unit_rows
+    from models import SCHEMA14_UNIT_DEFAULTS
     current = complete_record()
-    assert current.schema_version == CURRENT_SCHEMA == 13
+    assert current.schema_version == CURRENT_SCHEMA == 14
 
-    # Build a faithful v11 payload by removing schema-12 & schema-13 additions from both snapshots.
+    # Build a faithful v11 payload by removing schema-12, schema-13, and schema-14 additions from both snapshots.
     v11 = current.model_dump(mode="json")
     v11["schema_version"] = 11
     for ckpt in ("snapshot", "precombat"):
         for field in SCHEMA13_STATE_DEFAULTS:
             v11[ckpt]["state"].pop(field, None)
+        for unit_row in _serialized_unit_rows(v11[ckpt]["state"]):
+            for field in SCHEMA14_UNIT_DEFAULTS:
+                unit_row.pop(field, None)
         for hero in v11[ckpt]["state"]["party"]["units"].values():
             hero["spell_slots_1"] = 1
             for field in SCHEMA12_UNIT_DEFAULTS:
@@ -604,8 +610,8 @@ def test_schema_11_to_12_migration_and_strict_validation(tmp_path):
             rec.pop("wild_shape_forms", None)
 
     migrated = CampaignRecord.model_validate(v11)
-    assert migrated.schema_version == 13
-    assert migrated.migrations[-2:] == [RECORD_V11_TO_V12, RECORD_V12_TO_V13]
+    assert migrated.schema_version == 14
+    assert migrated.migrations[-3:] == [RECORD_V11_TO_V12, RECORD_V12_TO_V13, RECORD_V13_TO_V14]
     for ckpt in (migrated.snapshot, migrated.precombat):
         assert ckpt is not None
         for hero in ckpt.state.party.units.values():

@@ -1,0 +1,47 @@
+{
+ "id": "mass_heal",
+ "status": "implemented",
+ "owner": "TKT-209",
+ "closeout": "TKT-209",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l7_l9:mass_heal"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l7_l9.exploration:dispatch_l7_l9_world_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "mass_heal",
+  "asset": "assets/sprites/abilities/icons/mass_heal.png"
+ },
+ "persistence": {
+  "kind": "instant",
+  "note": "700-HP restorative pool and Blinded/Deafened/Poisoned cleanse persist across reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l7_l9_spells.py::test_l9_mass_heal_power_word_heal_and_power_word_kill",
+   "tests/test_spell_matrix_l7_l9.py::test_l7_l9_facts_rows_and_engine_reconcile"
+  ],
+  "reload": "tests/test_c5_l7_l9_spells.py::test_l7_l9_snapshot_reload_persistence",
+  "playwright": "tmp/visual-checks/l7_l9_showcase.png (verified live HUD icons & 3D persistent zone VFX in ?check=c5_l7_l9)."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

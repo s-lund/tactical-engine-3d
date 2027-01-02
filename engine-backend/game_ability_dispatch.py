@@ -416,7 +416,15 @@ def validate_single_target_preconditions(
     if target.id not in legal:
         raise ValueError("Cannot target that creature")
     if ability.id in HEAL_IDS and target.hp >= target.hp_max:
-        raise ValueError(FULL_HP_REASON)
+        can_cure_full_hp = False
+        if ability.id == "lay_on_hands" and caster.feature_uses.get("lay_on_hands", 0) >= 5:
+            from srd.c5_tier4 import RESTORING_TOUCH_CONDITIONS, has_restoring_touch
+            can_cure_full_hp = (
+                "poisoned" in target.conditions
+                or (has_restoring_touch(caster) and bool(set(target.conditions) & RESTORING_TOUCH_CONDITIONS))
+            )
+        if not can_cure_full_hp:
+            raise ValueError(FULL_HP_REASON)
     if ability.id == "mage_armor" and _wearing_armor(target):
         raise ValueError(MAGE_ARMOR_ARMORED_REASON)
     # Find Familiar p. 130: deliver Touch spells within 100 ft via familiar's Reaction.
@@ -564,6 +572,9 @@ def spend_ability_cast(session: Any, caster: Unit, ability: Any) -> None:
             raise ValueError(BONUS_SPENT_REASON)
         session.consumable_stock.spend(caster.id, MANAGED_CONSUMABLE_ITEMS[ability.id])
         session._refresh_consumables()
+    from srd.epic_boons import is_blink_steps_magic_action
+    if is_blink_steps_magic_action(caster, ability) and hasattr(session, "_arm_blink_steps"):
+        session._arm_blink_steps(caster, auto_prompt=True)
     if is_magic_action(ability):
         if ability.kind in {"spell", "cantrip"}:
             # Invisibility spell p142 always ends on any cast; Hide p183 ends only on Verbal spells (or attack rolls).
@@ -596,36 +607,39 @@ def spend_ability_cast(session: Any, caster: Unit, ability: Any) -> None:
         # Invisibility p143, rules/SRD_CC_v5.2.pdf: ends early immediately after casting any spell.
         if ability.kind in {"spell", "cantrip"} and not session._source_activation(caster, ability):
             session._status_break_invisibility(caster)
+    # Epic Boon: Boon of the Night Spirit (p. 88) — Merge with Shadows ends after any action/BA/Reaction.
+    # True Strike breaks Merge with Shadows right after its attack roll in game_wave_c.py.
+    if ability.id not in {"merge_with_shadows", "true_strike"} and ability.cost in {"action", "bonus", "reaction"}:
+        if hasattr(session, "_end_merge_with_shadows"):
+            session._end_merge_with_shadows(caster, ability.cost.title())
     if ability.id == "hunters_mark":
         if caster.concentrating_ability == "hunters_mark" and not caster.concentration_target_ids:
             return
         free = caster.feature_uses.get("hunters_mark_free", 0)
         if free > 0:
             caster.feature_uses["hunters_mark_free"] = free - 1
+            caster.leveled_spell_this_turn = True
         else:
-            if caster.spell_slots_1 <= 0:
-                raise ValueError(NO_SLOTS_REASON)
-            caster.spell_slots_1 -= 1
-            session._spell_slot_turn.record(caster.id, 1)
-        # Free level-1+ casting still constrains Quickened Spell (p67).
-        caster.leveled_spell_this_turn = True
+            session._spend_spell_slot(caster, 1)
         return
     if ability.id == "divine_smite":
         free = caster.feature_uses.get("divine_smite_free", 0)
         if free > 0 and (ability.paid_slot_level is None or ability.paid_slot_level == 1):
             caster.feature_uses["divine_smite_free"] = free - 1
+            caster.leveled_spell_this_turn = True
         else:
             rank = (
                 ability.paid_slot_level
                 if ability.paid_slot_level is not None
                 else ability.slot_level
             )
-            attr = f"spell_slots_{rank}"
-            if getattr(caster, attr, 0) <= 0:
-                raise ValueError(NO_SLOTS_REASON)
-            setattr(caster, attr, getattr(caster, attr) - 1)
-            session._spell_slot_turn.record(caster.id, rank)
-        caster.leveled_spell_this_turn = True
+            session._spend_spell_slot(caster, rank)
+        # Paladin → Oath of Devotion → Level 15: Smite of Protection (p. 56) — Half Cover in Aura until next turn.
+        from srd.c5_tier4 import has_smite_of_protection
+        if has_smite_of_protection(caster):
+            if "smite_of_protection" not in caster.conditions:
+                caster.conditions = [*caster.conditions, "smite_of_protection"]
+            caster.timed_conditions["smite_of_protection"] = 2
         return
     if ability.id == "spiritual_weapon" and caster.concentrating_ability == "spiritual_weapon":
         return
@@ -636,10 +650,13 @@ def spend_ability_cast(session: Any, caster: Unit, ability: Any) -> None:
         ability.paid_slot_level is None or ability.paid_slot_level == ability.slot_level
     ):
         from srd.c5_species import consume_species_free_cast
+        from srd.c5_tier4 import consume_tier4_free_cast
         from srd.c5_warlock import consume_warlock_free_cast
 
-        if consume_warlock_free_cast(caster, ability.id) or consume_species_free_cast(
-            caster, ability.id
+        if (
+            consume_warlock_free_cast(caster, ability.id)
+            or consume_species_free_cast(caster, ability.id)
+            or consume_tier4_free_cast(caster, ability.id, rank=ability.paid_slot_level)
         ):
             caster.leveled_spell_this_turn = True
             return
@@ -667,8 +684,16 @@ def spend_ability_cast(session: Any, caster: Unit, ability: Any) -> None:
         left = caster.feature_uses.get(ability.resource, 0)
         if left < ability.resource_cost:
             raise ValueError(NO_USES_REASON)
-        caster.feature_uses[ability.resource] = left - ability.resource_cost
-        if ability.resource == "wand_charges" and caster.feature_uses[ability.resource] == 0:
+        # Rogue → Thief → Level 13: Use Magic Device (p. 64) — 1d6=6 preserves magic item charges.
+        umd_saved = False
+        if ability.resource == "wand_charges":
+            from srd.c5_tier4 import has_use_magic_device
+            if has_use_magic_device(caster) and Dice(session.rng).roll(1, 6) == 6:
+                umd_saved = True
+                session._push_log("buff", actor=caster.name, text=f"{caster.name}'s Use Magic Device rolls 6 — wand charge is not expended!")
+        if not umd_saved:
+            caster.feature_uses[ability.resource] = left - ability.resource_cost
+        if not umd_saved and ability.resource == "wand_charges" and caster.feature_uses[ability.resource] == 0:
             # Magic Items → Wand of Magic Missiles, rules/SRD_CC_v5.2.pdf.
             if Dice(session.rng).roll(1, 20) == 1:
                 caster.granted_abilities = [
@@ -1143,6 +1168,7 @@ C5_L4_L6_ABILITY_ENTRIES: tuple[ResolverEntry, ...] = (
 
 
 _PENDING_L4_L6_MODULES: list[Any] = []
+_PENDING_L7_L9_MODULES: list[Any] = []
 
 
 def _load_discovered_l4_l6_entries() -> tuple[ResolverEntry, ...]:
@@ -1154,23 +1180,41 @@ def _load_discovered_l4_l6_entries() -> tuple[ResolverEntry, ...]:
     return collect_resolvers()
 
 
+def _load_discovered_l7_l9_entries() -> tuple[ResolverEntry, ...]:
+    from game_spells_l7_l9 import collect_resolvers, discover_modules
+
+    for mod in discover_modules():
+        if getattr(getattr(mod, "__spec__", None), "_initializing", False) and mod not in _PENDING_L7_L9_MODULES:
+            _PENDING_L7_L9_MODULES.append(mod)
+    return collect_resolvers()
+
+
 def _sync_pending_l4_l6_resolvers() -> None:
-    if not _PENDING_L4_L6_MODULES:
-        return
-    if "DEFAULT_ABILITY_REGISTRY" not in globals() or "C5_L4_L6_ABILITY_REGISTRY" not in globals():
-        return
-    global C5_L4_L6_ABILITY_ENTRIES, DEFAULT_ABILITY_ENTRIES
-    for mod in list(_PENDING_L4_L6_MODULES):
-        if getattr(getattr(mod, "__spec__", None), "_initializing", False):
-            continue
-        _PENDING_L4_L6_MODULES.remove(mod)
-        for entry in getattr(mod, "RESOLVERS", ()) or ():
-            if entry.name not in C5_L4_L6_ABILITY_REGISTRY._entries:
-                C5_L4_L6_ABILITY_REGISTRY.register(entry)
-                C5_L4_L6_ABILITY_ENTRIES = (*C5_L4_L6_ABILITY_ENTRIES, entry)
-            if entry.name not in DEFAULT_ABILITY_REGISTRY._entries:
-                DEFAULT_ABILITY_REGISTRY.register(entry)
-                DEFAULT_ABILITY_ENTRIES = (*DEFAULT_ABILITY_ENTRIES, entry)
+    global C5_L4_L6_ABILITY_ENTRIES, C5_L7_L9_ABILITY_ENTRIES, DEFAULT_ABILITY_ENTRIES
+    if _PENDING_L4_L6_MODULES and "DEFAULT_ABILITY_REGISTRY" in globals() and "C5_L4_L6_ABILITY_REGISTRY" in globals():
+        for mod in list(_PENDING_L4_L6_MODULES):
+            if getattr(getattr(mod, "__spec__", None), "_initializing", False):
+                continue
+            _PENDING_L4_L6_MODULES.remove(mod)
+            for entry in getattr(mod, "RESOLVERS", ()) or ():
+                if entry.name not in C5_L4_L6_ABILITY_REGISTRY._entries:
+                    C5_L4_L6_ABILITY_REGISTRY.register(entry)
+                    C5_L4_L6_ABILITY_ENTRIES = (*C5_L4_L6_ABILITY_ENTRIES, entry)
+                if entry.name not in DEFAULT_ABILITY_REGISTRY._entries:
+                    DEFAULT_ABILITY_REGISTRY.register(entry)
+                    DEFAULT_ABILITY_ENTRIES = (*DEFAULT_ABILITY_ENTRIES, entry)
+    if _PENDING_L7_L9_MODULES and "DEFAULT_ABILITY_REGISTRY" in globals() and "C5_L7_L9_ABILITY_REGISTRY" in globals():
+        for mod in list(_PENDING_L7_L9_MODULES):
+            if getattr(getattr(mod, "__spec__", None), "_initializing", False):
+                continue
+            _PENDING_L7_L9_MODULES.remove(mod)
+            for entry in getattr(mod, "RESOLVERS", ()) or ():
+                if entry.name not in C5_L7_L9_ABILITY_REGISTRY._entries:
+                    C5_L7_L9_ABILITY_REGISTRY.register(entry)
+                    C5_L7_L9_ABILITY_ENTRIES = (*C5_L7_L9_ABILITY_ENTRIES, entry)
+                if entry.name not in DEFAULT_ABILITY_REGISTRY._entries:
+                    DEFAULT_ABILITY_REGISTRY.register(entry)
+                    DEFAULT_ABILITY_ENTRIES = (*DEFAULT_ABILITY_ENTRIES, entry)
 
 
 C5_L4_L6_ABILITY_ENTRIES = (*C5_L4_L6_ABILITY_ENTRIES, *_load_discovered_l4_l6_entries())
@@ -1178,6 +1222,26 @@ C5_L4_L6_ABILITY_ENTRIES = (*C5_L4_L6_ABILITY_ENTRIES, *_load_discovered_l4_l6_e
 C5_L4_L6_ABILITY_REGISTRY = AbilityResolverRegistry(
     C5_L4_L6_ABILITY_ENTRIES, on_access=_sync_pending_l4_l6_resolvers
 )
+
+C5_L7_L9_ABILITY_ENTRIES: tuple[ResolverEntry, ...] = _load_discovered_l7_l9_entries()
+
+C5_L7_L9_ABILITY_REGISTRY = AbilityResolverRegistry(
+    C5_L7_L9_ABILITY_ENTRIES, on_access=_sync_pending_l4_l6_resolvers
+)
+
+
+def dispatch_c5_l7_l9_ability(
+    session: Any,
+    caster: Unit,
+    ability: Any,
+    targets: list[Unit],
+    *,
+    aim: Vec2 | None = None,
+) -> GameState | None:
+    """Dispatch a C5 Level 7–9 spell or follow-up via the explicit registry."""
+    return C5_L7_L9_ABILITY_REGISTRY.dispatch(
+        session, caster, ability, targets, phase="mixin", aim=aim
+    )
 
 
 def dispatch_c5_l3_ability(
@@ -1701,7 +1765,7 @@ L2_ABILITY_ENTRIES: tuple[ResolverEntry, ...] = (
         "divine_spark_heal",
         420,
         lambda s, c, a, t: s._resolve_heal(
-            c, a, t[0], dice_count=1, die=8, add_mod=True
+            c, a, t[0], dice_count=__import__("srd.c5_tier4", fromlist=["divine_spark_dice_count"]).divine_spark_dice_count(c.class_level), die=8, add_mod=True
         ),
         phase="core",
     ),
@@ -1835,10 +1899,25 @@ DEFAULT_ABILITY_ENTRIES: tuple[ResolverEntry, ...] = (
     *C5_L3_ABILITY_ENTRIES,
     *C5_L3_REMAINING_ABILITY_ENTRIES,
     *C5_L4_L6_ABILITY_ENTRIES,
+    *C5_L7_L9_ABILITY_ENTRIES,
     *C5_L6_12_ABILITY_ENTRIES,
     *C5_SPECIES_ABILITY_ENTRIES,
     *C5_MONK_ABILITY_ENTRIES,
     *C5_WARLOCK_ABILITY_ENTRIES,
+    _explicit_mixin_entry(
+        "c5_tier4",
+        "etherealness",
+        247,
+        lambda s, c, a, _t, **_kw: s._resolve_etherealness(c, a),
+    ),
+    ResolverEntry(
+        name="c5_tier4",
+        phase="mixin",
+        order=248,
+        group="c5_tier4",
+        match=_match_area_set(_lazy_area_set("srd.c5_tier4", "TIER4_ALL_ACTIVE_IDS")),
+        resolve=lambda s, c, a, t: s._resolve_c5_tier4_ability(c, a, t),
+    ),
     *C5_CASTER_ABILITY_ENTRIES,
     # Phase: special (post-fast_hands prefix normalization, pre-generic Metamagic begin)
     ResolverEntry(
@@ -2200,6 +2279,22 @@ def _resolve_l4_l6_area_entry(
     return session._resolve_c5_l4_l6_ability(caster, ability, candidates, aim=aim)
 
 
+def _resolve_l7_l9_area_entry(
+    session: Any,
+    caster: Unit,
+    ability: Any,
+    candidates: list[Unit],
+    *,
+    aim: Vec2,
+    action: CastAction,
+) -> GameState | None:
+    from srd.spells_l7_l9 import L7_L9_FOLLOWUPS
+
+    if _counterspell_area_gate(session, caster, ability, followups=L7_L9_FOLLOWUPS):
+        return session.to_state()
+    return dispatch_c5_l7_l9_ability(session, caster, ability, candidates, aim=aim)
+
+
 def _resolve_c5_l3_area_entry(
     session: Any,
     caster: Unit,
@@ -2241,6 +2336,22 @@ DEFAULT_AREA_ENTRIES: tuple[ResolverEntry, ...] = (
         group="c5_l4_l6",
         match=_match_area_set(_lazy_area_set("srd.c5_l4_l6_spells", "L4_L6_AREAS")),
         resolve=_resolve_l4_l6_area_entry,
+    ),
+    ResolverEntry(
+        name="l7_l9_area",
+        phase="area",
+        order=212,
+        group="c5_l7_l9",
+        match=_match_area_set(_lazy_area_set("srd.spells_l7_l9", "L7_L9_AREAS")),
+        resolve=_resolve_l7_l9_area_entry,
+    ),
+    ResolverEntry(
+        name="tier4_area",
+        phase="area",
+        order=215,
+        group="c5_tier4",
+        match=_match_area_set(_lazy_area_set("srd.c5_tier4", "TIER4_AREAS")),
+        resolve=lambda s, c, a, cand, *, aim, action: s._resolve_c5_tier4_ability(c, a, cand, aim=aim),
     ),
     ResolverEntry(
         name="c5_l3_area",
@@ -2340,6 +2451,14 @@ def resolve_ability_dispatch(
     """Execute the ordered ability resolution pipeline for a prepared cast."""
     active_registry = registry if registry is not None else DEFAULT_ABILITY_REGISTRY
     validate_resolve_preconditions(session, caster, ability)
+    if ability.kind in {"spell", "cantrip"}:
+        from game_spells_l7_l9 import check_spell_blocked, notify_time_stop_affect
+        t_cells = {c for u in targets for c in u.occupied_cells()} if targets else set(caster.occupied_cells())
+        blocked_reason = check_spell_blocked(session, caster, ability, t_cells, targets=targets)
+        if blocked_reason:
+            raise ValueError(blocked_reason)
+        if targets:
+            notify_time_stop_affect(session, caster, targets)
     if check_sanctuary_interruption(session, caster, ability, targets):
         return session.to_state()
     early = active_registry.dispatch(session, caster, ability, targets, phase="early")
@@ -2379,6 +2498,15 @@ def cast_status_area_dispatch(
     plan = validate_area_preconditions(session, caster, ability, action)
     if not plan.confirm_ready:
         return session.to_state()
+    if ability.kind in {"spell", "cantrip"}:
+        from game_spells_l7_l9 import check_spell_blocked, notify_time_stop_affect
+        t_cells = {(plan.aim.x, plan.aim.y)} if plan.aim is not None else set()
+        t_cells.update(c for u in plan.candidates for c in u.occupied_cells())
+        blocked_reason = check_spell_blocked(session, caster, ability, t_cells, targets=plan.candidates)
+        if blocked_reason:
+            raise ValueError(blocked_reason)
+        if plan.candidates:
+            notify_time_stop_affect(session, caster, plan.candidates)
     active_registry = registry if registry is not None else DEFAULT_AREA_REGISTRY
     result = active_registry.dispatch(
         session,

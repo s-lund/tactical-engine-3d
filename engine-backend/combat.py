@@ -168,6 +168,15 @@ def can_attack_target(
         gap = abs(attacker.flight_altitude_feet - defender.flight_altitude_feet)
         if gap > (attack_preview_value(attacker, preview, 'range_feet') or 0):
             return False
+        from game_spells_l7_l9 import check_attack_blocked as _l7_l9_attack_blocked
+        _atk_kind = attack_preview_value(attacker, preview, 'attack_kind')
+        if _l7_l9_attack_blocked(
+            list(units), attacker, defender,
+            is_spell=(_atk_kind == "ranged_spell"),
+            is_ranged=True,
+            has_reach=False,
+        ):
+            return False
         return can_ranged_from(
             origin,
             target,
@@ -186,6 +195,11 @@ def can_attack_target(
     has_reach = ('reach' in props) or reach_steps > MELEE_RANGE_STEPS
     from game_spells_l4_l6 import check_attack_blocked as _l4_l6_attack_blocked
     if _l4_l6_attack_blocked(
+        list(units), attacker, defender, is_spell=False, is_ranged=False, has_reach=has_reach
+    ):
+        return False
+    from game_spells_l7_l9 import check_attack_blocked as _l7_l9_attack_blocked
+    if _l7_l9_attack_blocked(
         list(units), attacker, defender, is_spell=False, is_ranged=False, has_reach=has_reach
     ):
         return False
@@ -356,9 +370,21 @@ def _attack_roll_flags(
             and not shillelagh_on
         )
     )
+    from srd.c5_tier4 import (
+        has_elusive,
+        has_studied_attack_advantage,
+        precise_hunter_advantage,
+        tier4_sense_range_squares,
+    )
+    from srd.grapple import distance as _fp_dist_t4
+    _dist_t4 = _fp_dist_t4(attacker, defender)
+    _t4_sees_blur = (
+        _dist_t4 <= tier4_sense_range_squares(attacker, "blindsight")
+        or _dist_t4 <= tier4_sense_range_squares(attacker, "truesight")
+    )
     blur_dis = (
         'blur' in defender.conditions
-        and 'blindsight' not in attacker.senses and 'truesight' not in attacker.senses
+        and not _t4_sees_blur
     )
     # SRD 5.2 Monsters -> Specter (p. 324), Wight (p. 338), Wraith (pp. 339-340),
     # Vampire Spawn (pp. 331-332), Shadow (p. 319):
@@ -390,19 +416,29 @@ def _attack_roll_flags(
             ci_adv = True  # SRD 5.2 Boar Bloodied Fury (p. 343)
         elif attacker.stat_block == "ci_vault_mimic" and "grappled" in defender.conditions:
             ci_adv = True  # SRD 5.2 Mimic Bite Advantage vs Grappled (p. 306)
-    return (
+    raw_adv = (
         advantage or condition_adv or attacker.steady_aim or unseen_adv or pack_tactics or frenzy_adv
         or boar_fury_adv or hobgoblin_aura_adv or pirate_rapier_adv or blood_frenzy_adv or ci_adv
+        or has_studied_attack_advantage(attacker, defender)
+        or precise_hunter_advantage(attacker, defender)
+        or "foresight" in attacker.conditions
         or bool({'paralyzed', 'shining_smite', 'reckless_attack'}.intersection(defender.conditions))
-        or ('reckless_attack' in attacker.conditions and strength_attack),
+        or ('reckless_attack' in attacker.conditions and strength_attack)
+    )
+    # Rogue Level 18: Elusive (SRD 5.2 p. 63) — no attack roll has Advantage against you unless Incapacitated.
+    if has_elusive(defender):
+        raw_adv = False
+    raw_dis = (
         extra_disadvantage or condition_dis or unseen_dis or dodge_dis
         or blur_dis or sunlight_dis or 'fire_aversion' in attacker.conditions
         or 'enfeebled_next' in attacker.conditions
+        or "foresight" in defender.conditions
         or ('enfeebled' in attacker.conditions and strength_attack)
         or 'heat_metal_disadv' in attacker.conditions or untrained_armor_dis or authored_attack_dis
         or uw_rule.disadvantage
-        or has_ranged_disadvantage(attacker, units, attack_kind=kind, botanical_context=botanical_context),
+        or has_ranged_disadvantage(attacker, units, attack_kind=kind, botanical_context=botanical_context)
     )
+    return raw_adv, raw_dis
 
 
 @dataclass(frozen=True, slots=True)
@@ -444,6 +480,8 @@ def attack_roll_preview(
         advantage=advantage, extra_disadvantage=extra_disadvantage, botanical_context=botanical_context,
     )
     style_bonus = extra_bonus
+    if attacker.feature_uses.get("raise_dead_penalty", 0) > 0:
+        style_bonus -= attacker.feature_uses["raise_dead_penalty"]
     if 'bane' in attacker.conditions:
         style_bonus -= 2
     from srd.hunter_devotion import sacred_active
@@ -483,9 +521,17 @@ def attack_roll_preview(
     )
     if uw_preview_rule.auto_miss:
         return AttackRollPreview(0, False, True, base_attack_bonus + style_bonus)
+    from srd.c5_tier4 import tier4_half_cover_bonus, tier4_meta
+    sunder = tier4_meta(defender).get("sundering_blow")
+    if isinstance(sunder, dict) and sunder.get("source") != attacker.id:
+        style_bonus += 5
+    cover_ac = max(
+        cover_bonus(attacker, defender, units, botanical_context=botanical_context),
+        tier4_half_cover_bonus(defender, units),
+    )
     chance = estimated_hit_chance(
         base_attack_bonus,
-        effective_ac(defender) + cover_bonus(attacker, defender, units, botanical_context=botanical_context),
+        effective_ac(defender) + cover_ac,
         advantage=advantage,
         disadvantage=disadvantage,
         extra_bonus=style_bonus,
@@ -548,6 +594,8 @@ def resolve_unit_attack(
         advantage=advantage, extra_disadvantage=extra_disadvantage, botanical_context=botanical_context,
     )
     style_bonus = extra_bonus
+    if attacker.feature_uses.get("raise_dead_penalty", 0) > 0:
+        style_bonus -= attacker.feature_uses["raise_dead_penalty"]
     if "bane" in attacker.conditions:
         style_bonus -= dice.roll(1, 4)
     eff_attack_bonus = attacker.attack_bonus if attack_bonus is None else attack_bonus
@@ -624,10 +672,26 @@ def resolve_unit_attack(
         from adventure.botanical_flight_reach import footprint_distance_feet
         within_five = footprint_distance_feet(botanical_context.geometry, attacker, defender) <= 5
     from srd.c5_species import is_halfling
+    from srd.c5_tier4 import (
+        consume_studied_attack,
+        irresistible_offense_nat20_bonus,
+        mark_studied_attack,
+        tier4_half_cover_bonus,
+        tier4_meta,
+        update_tier4_meta,
+    )
+    sunder = tier4_meta(defender).get("sundering_blow")
+    if isinstance(sunder, dict) and sunder.get("source") != attacker.id:
+        style_bonus += 5
+        update_tier4_meta(defender, sundering_blow=None)
+    cover_ac = max(
+        cover_bonus(attacker, defender, units, botanical_context=botanical_context),
+        tier4_half_cover_bonus(defender, units),
+    )
     result = resolve_attack(
         dice,
         attack_bonus=eff_attack_bonus,
-        target_ac=effective_ac(defender) + cover_bonus(attacker, defender, units, botanical_context=botanical_context),
+        target_ac=effective_ac(defender) + cover_ac,
         damage_dice=eff_damage_dice,
         damage_die=eff_damage_die,
         damage_modifier=dmg_mod,
@@ -657,7 +721,19 @@ def resolve_unit_attack(
     attacker.steady_aim = False
     from srd.mastery import consume_attack_marks
     consume_attack_marks(attacker, defender)
-    if result.outcome == "hit" and observer_can_see(attacker, defender, units, botanical_context=botanical_context) and not set(attacker.senses) & {"blindsight", "truesight"}:
+    consume_studied_attack(attacker, defender.id)
+    if result.outcome == "miss":
+        mark_studied_attack(attacker, defender.id)
+    elif result.outcome == "hit" and result.d20 == 20 and not defer_damage:
+        io_bonus = irresistible_offense_nat20_bonus(attacker)
+        if io_bonus > 0:
+            result = replace(result, damage=result.damage + io_bonus)
+    from srd.epic_boons import blindsight_range_squares, has_truesight_to
+    from srd.grapple import distance as _mi_dist
+    _bypasses_mirror = has_truesight_to(attacker, defender) or (
+        _mi_dist(attacker, defender) <= blindsight_range_squares(attacker)
+    )
+    if result.outcome == "hit" and observer_can_see(attacker, defender, units, botanical_context=botanical_context) and not _bypasses_mirror:
         mirrors = [e for e in defender.status_sources if e["spell"] == "mirror_image"]
         if mirrors:
             effect = max(mirrors, key=lambda e: e.get("duplicates", 0))

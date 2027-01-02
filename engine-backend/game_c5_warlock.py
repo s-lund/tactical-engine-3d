@@ -86,6 +86,8 @@ class C5WarlockMixin:
         if any(t is None or t.hp <= 0 for t in targets):
             raise ValueError("Choose living hostile targets within range.")
         self._consume_action(caster, magic=True)
+        if hasattr(self, "_arm_blink_steps"):
+            self._arm_blink_steps(caster, auto_prompt=True)
         self._status_break_invisibility(caster)
         self._end_hide_if_any(caster, "Verbal spell")
 
@@ -100,6 +102,10 @@ class C5WarlockMixin:
             (first.position.x, first.position.y),
         )
 
+        from combat import resolve_unit_attack
+        from srd.abilities import ability_has_ranged_disadvantage
+        from srd.epic_boons import irresistible_offense_ability, irresistible_offense_nat20_bonus
+
         results: list[CombatTargetResult] = []
         any_hit = False
         total_dmg = 0
@@ -108,25 +114,31 @@ class C5WarlockMixin:
             assert victim is not None
             if victim.hp <= 0:
                 continue
-            roll = attack_roll_preview(
+            atk = resolve_unit_attack(
                 caster,
                 victim,
-                list(self.units.values()),
+                dice,
+                self.units.values(),
+                extra_disadvantage=ability_has_ranged_disadvantage(
+                    caster, ability, self.units.values(), botanical_context=self.botanical_context
+                ),
                 attack_kind="ranged_spell",
+                attack_bonus=spell_bonus,
+                damage_dice=1,
+                damage_die=10,
+                damage_modifier=ag_bonus,
                 botanical_context=self.botanical_context,
             )
-            d1 = dice.d20()
-            d2 = dice.d20() if (roll.advantage or roll.disadvantage) else None
-            face = max(d1, d2) if (roll.advantage and d2 is not None) else (min(d1, d2) if (roll.disadvantage and d2 is not None) else d1)
-            from srd.c5_species import halfling_luck_reroll
-            face, _rerolled = halfling_luck_reroll(caster, face, dice)
-            crit = face == 20
-            ac = effective_ac(victim)
-            hit = crit or (face != 1 and face + spell_bonus >= ac)
-            if hit:
+            ac = atk.target_ac
+            if atk.outcome == "hit":
                 any_hit = True
-                dice_cnt = 2 if crit else 1
-                raw = dice.roll(dice_cnt, 10) + ag_bonus
+                crit = atk.critical
+                raw = atk.damage
+                boon_txt = ""
+                if atk.d20 == 20:
+                    extra_boon = irresistible_offense_nat20_bonus(caster)
+                    if extra_boon > 0:
+                        boon_txt = f" (incl. +{extra_boon} Overwhelming Strike {irresistible_offense_ability(caster).title()})"
                 dealt = self._hurt(victim, max(1, raw), dice, damage_type="force", source=caster, critical=crit)
                 total_dmg += dealt
                 hex_dmg = self._warlock_apply_hex_bonus_damage(caster, victim, dice=dice, critical=crit)
@@ -139,7 +151,7 @@ class C5WarlockMixin:
                 self._push_log(
                     "spell",
                     actor=caster.name,
-                    text=f"{caster.name}'s Eldritch Blast beam #{idx + 1} hits {victim.name} ({face + spell_bonus} vs AC {ac}) for {dealt} force{hex_txt}{push_txt}.",
+                    text=f"{caster.name}'s Eldritch Blast beam #{idx + 1} hits {victim.name} ({atk.d20_total} vs AC {ac}) for {dealt} force{boon_txt}{hex_txt}{push_txt}.",
                 )
                 results.append(
                     CombatTargetResult(
@@ -155,7 +167,7 @@ class C5WarlockMixin:
                 self._push_log(
                     "spell",
                     actor=caster.name,
-                    text=f"{caster.name}'s Eldritch Blast beam #{idx + 1} misses {victim.name} ({face + spell_bonus} vs AC {ac}).",
+                    text=f"{caster.name}'s Eldritch Blast beam #{idx + 1} misses {victim.name} ({atk.d20_total} vs AC {ac}).",
                 )
                 results.append(
                     CombatTargetResult(
@@ -189,6 +201,10 @@ class C5WarlockMixin:
             target_ids=[t.id for t in targets if t is not None],
             target_results=results,
         )
+        if any_hit and hasattr(self, "_tier4_offer_hurl_through_hell"):
+            hit_victim = next((t for t, r in zip(targets, results) if t is not None and r.outcome == "hit" and t.hp > 0), None)
+            if hit_victim is not None:
+                self._tier4_offer_hurl_through_hell(caster, hit_victim)
         return self.to_state()
 
     def _warlock_push_away(self: GameSession, caster: Unit, target: Unit, *, squares: int = 2) -> int:
@@ -396,9 +412,16 @@ class C5WarlockMixin:
             rank = int(option.id.rsplit("_", 1)[1])
             if getattr(victim, f"spell_slots_{rank}", 0) <= 0:
                 return self.to_state()
-            setattr(victim, f"spell_slots_{rank}", getattr(victim, f"spell_slots_{rank}") - 1)
-            self._spell_slot_turn.record(victim.id, rank)
+            from srd.epic_boons import spend_cast_spell_slot
+            recalled = spend_cast_spell_slot(
+                victim, rank, self.rng,
+                log_fn=lambda msg: self._push_log("buff", actor=victim.name, text=msg),
+            )
+            if not recalled:
+                self._spell_slot_turn.record(victim.id, rank)
         victim.reaction_available = False
+        if hasattr(self, "_end_merge_with_shadows"):
+            self._end_merge_with_shadows(victim, "Reaction")
         dc = int(data["dc"])
         dice_n = 1 + rank
         dice = Dice(self.rng)

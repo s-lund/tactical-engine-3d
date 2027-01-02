@@ -1,0 +1,40 @@
+{
+ "id": "control_weather",
+ "status": "gap",
+ "owner": "TKT-220",
+ "closeout": "TKT-208",
+ "grants": [],
+ "access": {
+  "selectable": false,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "gap"
+  },
+  "exploration": {
+   "status": "gap"
+  }
+ },
+ "presentation": {
+  "icon": "control_weather",
+  "asset": null
+ },
+ "persistence": {
+  "kind": "gap",
+  "note": "Deferred open-ended/extraplanar/polymorph/domain L7-L9 spell; tracked as an explicit matrix gap."
+ },
+ "evidence": {
+  "pytest": [],
+  "reload": null,
+  "playwright": null
+ },
+ "adaptation": {
+  "kind": "needs_decision",
+  "topics": [
+   "persistent_world_change"
+  ],
+  "note": "5-mile multi-hour precipitation/temperature/wind stage shifts require a world-weather simulation layer."
+ },
+ "known_deviations": []
+}

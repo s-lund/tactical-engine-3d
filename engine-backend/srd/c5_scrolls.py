@@ -46,6 +46,9 @@ SCRIBE_COSTS: dict[int, tuple[int, int]] = {
     4: (10, 1000),
     5: (25, 1500),
     6: (40, 10000),
+    7: (50, 12500),
+    8: (60, 15000),
+    9: (120, 50000),
 }
 
 ROUNDS_PER_HOUR = 600
@@ -91,16 +94,29 @@ def scroll_stats(spell_id: str) -> tuple[int, str, int, int]:
     return lvl, rarity, dc, atk
 
 
+def max_attunement_slots(unit: Unit) -> int:
+    """Magic Items → Attunement (p. 215): 3 items; Thief Rogue L13 Use Magic Device (p. 64): 4."""
+    from srd.c5_tier4 import has_use_magic_device
+    return 4 if has_use_magic_device(unit) else 3
+
+
 def max_castable_spell_level(unit: Unit) -> int:
     """Highest spell level `unit` can normally cast (0 if cantrip-only or non-caster)."""
     best = 0
-    for rank in (1, 2, 3, 4, 5, 6):
+    for rank in (1, 2, 3, 4, 5, 6, 7, 8, 9):
         if getattr(unit, f"spell_slots_{rank}_max", 0) > 0:
             best = rank
-    # Warlock L11 Mystic Arcanum allows L6 Warlock spells.
+    # Warlock Mystic Arcanum: L11→6, L13→7, L15→8, L17→9 (SRD p. 72).
     kit = kit_of_kind(unit.kind, unit.class_kit)
-    if kit == "warlock" and unit.class_level >= 11:
-        best = max(best, 6)
+    if kit == "warlock":
+        if unit.class_level >= 17:
+            best = max(best, 9)
+        elif unit.class_level >= 15:
+            best = max(best, 8)
+        elif unit.class_level >= 13:
+            best = max(best, 7)
+        elif unit.class_level >= 11:
+            best = max(best, 6)
     return best
 
 
@@ -119,25 +135,39 @@ def is_on_class_spell_list(unit: Unit, spell_id: str) -> bool:
 
 
 def scroll_cast_eligibility(unit: Unit, spell_id: str) -> tuple[bool, str | None, bool]:
-    """Return (eligible, reason, needs_ability_check) for reading a Spell Scroll (p. 241)."""
+    """Return (eligible, reason, needs_ability_check) for reading a Spell Scroll (p. 241).
+
+    Honors Rogue → Thief → Level 13: Use Magic Device (p. 64): any Spell Scroll can be
+    used via Intelligence — cantrips & level 1 succeed automatically; level 2+ require an
+    Intelligence (Arcana) check (DC 10 + spell level).
+    """
     if spell_id not in SPELLS:
         return False, "Unknown spell on scroll.", False
-    if not is_on_class_spell_list(unit, spell_id):
-        kit = kit_of_kind(unit.kind, unit.class_kit)
-        return False, f"Unintelligible: {SPELLS[spell_id]['name']} is not on the {kit.title() or 'character'} spell list.", False
     lvl = int(SPELLS[spell_id]["level"])
-    needs_check = lvl > 0 and lvl > max_castable_spell_level(unit)
-    return True, None, needs_check
+    if is_on_class_spell_list(unit, spell_id):
+        needs_check = lvl > 0 and lvl > max_castable_spell_level(unit)
+        return True, None, needs_check
+    from srd.c5_tier4 import has_use_magic_device
+    if has_use_magic_device(unit):
+        return True, None, lvl >= 2
+    kit = kit_of_kind(unit.kind, unit.class_kit)
+    return False, f"Unintelligible: {SPELLS[spell_id]['name']} is not on the {kit.title() or 'character'} spell list.", False
 
 
 def resolve_scroll_cast_check(unit: Unit, spell_id: str, dice: Dice) -> tuple[bool, int, int]:
     """Resolve higher-level Spell Scroll casting check DC = 10 + spell_level (p. 241–242).
 
     Returns (success, total, dc). Uses spellcasting ability modifier (plus Jack of All
-    Trades for L2+ Bards and Halfling Luck reroll on natural 1).
+    Trades for L2+ Bards and Halfling Luck reroll on natural 1), or Intelligence (Arcana)
+    for Thief L13 Use Magic Device off-list scrolls (p. 64).
     """
     lvl = int(SPELLS[spell_id]["level"])
     dc = 10 + lvl
+    from srd.c5_tier4 import has_use_magic_device
+    if has_use_magic_device(unit) and not is_on_class_spell_list(unit, spell_id):
+        from srd.checks import resolve_skill_check
+        chk = resolve_skill_check(dice, unit, "arcana", dc=dc)
+        return chk.success, chk.total, dc
     cast_ab = unit.spellcasting_ability or "intelligence"
     mod = ability_modifier(int(getattr(unit, cast_ab, 10) or 10))
     kit = kit_of_kind(unit.kind, unit.class_kit)

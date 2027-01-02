@@ -130,12 +130,12 @@ def test_legacy_bm10_autosave_resumes_unchanged_until_played(tmp_path):
             expected_eight[key]['state']['native_scene_receipts'] = {}
     assert cs._v7_to_v8(deepcopy(expected_seven)) == expected_eight
     assert expected_eight["schema_version"] == 8
-    expected_current = cs._v12_to_v13(cs._v11_to_v12(cs._v10_to_v11(cs._v9_to_v10(cs._v8_to_v9(deepcopy(expected_eight))))))
+    expected_current = cs._v13_to_v14(cs._v12_to_v13(cs._v11_to_v12(cs._v10_to_v11(cs._v9_to_v10(cs._v8_to_v9(deepcopy(expected_eight)))))))
     assert record == CampaignRecord.model_validate(expected_current)
     assert legacy == json.loads(LEGACY['campaigns']['full_survey'])
     assert historical_six['migrations'] == UPGRADES
-    assert record.migrations == [*UPGRADES, cs.RECORD_V6_TO_V7, cs.RECORD_V7_TO_V8, cs.RECORD_V8_TO_V9, cs.RECORD_V9_TO_V10, cs.RECORD_V10_TO_V11, cs.RECORD_V11_TO_V12, cs.RECORD_V12_TO_V13]
-    assert record.schema_version == cs.CURRENT_SCHEMA == 13
+    assert record.migrations == [*UPGRADES, cs.RECORD_V6_TO_V7, cs.RECORD_V7_TO_V8, cs.RECORD_V8_TO_V9, cs.RECORD_V9_TO_V10, cs.RECORD_V10_TO_V11, cs.RECORD_V11_TO_V12, cs.RECORD_V12_TO_V13, cs.RECORD_V13_TO_V14]
+    assert record.schema_version == cs.CURRENT_SCHEMA == 14
     assert record.packages[0].model_dump() == dict(id=legacy['package_id'], version=legacy['package_version'],
                                                   fingerprint=legacy['package_fingerprint'])
     assert session.state.quests == legacy['snapshot']['state']['quests']
@@ -144,7 +144,7 @@ def test_legacy_bm10_autosave_resumes_unchanged_until_played(tmp_path):
     assert stored(tmp_path, record_id) == LEGACY['campaigns']['full_survey']
     go(session, 'loc.bm.harbor')
     written = json.loads(stored(tmp_path, record_id))
-    assert written['schema_version'] == cs.CURRENT_SCHEMA == 13
+    assert written['schema_version'] == cs.CURRENT_SCHEMA == 14
     assert written['packages'] == [record.packages[0].model_dump()]
     assert CampaignRecord.model_validate(written).snapshot.state == session.state
     assert CampaignRecord.model_validate(written).snapshot.rng.as_tuple() == session.rng_state()
@@ -158,9 +158,9 @@ def test_district_join_appends_pin_and_state_without_touching_the_opening(tmp_pa
     assert joined.revision == before.revision + 1
     assert joined.packages[0] == before.packages[0]  # the opening pin is never rewritten
     assert joined.packages[1] == pin(district())
-    from adventure.campaign_state import CURRENT_SCHEMA, RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13
-    assert joined.schema_version == CURRENT_SCHEMA == 13
-    assert joined.migrations == [*UPGRADES, RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13, join_migration('blackmarsh_undercastle', 1)]
+    from adventure.campaign_state import CURRENT_SCHEMA, RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13, RECORD_V13_TO_V14
+    assert joined.schema_version == CURRENT_SCHEMA == 14
+    assert joined.migrations == [*UPGRADES, RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13, RECORD_V13_TO_V14, join_migration('blackmarsh_undercastle', 1)]
     assert joined.snapshot.rng == before.snapshot.rng and joined.precombat == before.precombat
     assert joined.snapshot.state.native_corpse_stamps == before.snapshot.state.native_corpse_stamps == {}
     assert joined.snapshot.state.scene_positions == before.snapshot.state.scene_positions == {}

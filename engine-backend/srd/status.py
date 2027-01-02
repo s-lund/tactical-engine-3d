@@ -36,6 +36,10 @@ def sync_status(unit: Unit) -> None:
     if "wind_walk" in managed:
         base.discard("prone")
         managed.discard("prone")
+    # Mind Blank p. 149, rules/SRD_CC_v5.2.pdf: Immunity to the Charmed condition.
+    if "mind_blank" in (base | managed):
+        base.discard("charmed")
+        managed.discard("charmed")
     if (base | managed) & {'paralyzed', 'unconscious', 'stunned', 'petrified'}:
         managed.add("incapacitated")
     unit.managed_conditions = sorted(managed)
@@ -59,8 +63,18 @@ def remove_status(unit: Unit, *, spell: str | None = None, source: str | None = 
 
 
 def charmed_by(unit: Unit, other: Unit) -> bool:
-    if any(e["spell"] in {'charm_person', 'animal_friendship', 'geas'} and e["source"] == other.id
-               for e in active_sources(unit)):
+    if any(
+        e["spell"] in {'charm_person', 'animal_friendship', 'geas', 'dominate_monster'}
+        and e["source"] == other.id
+        for e in active_sources(unit)
+    ):
+        return True
+    if any(
+        e["spell"] == "antipathy_sympathy"
+        and "antipathy_sympathy_sympathy" in e.get("conditions", ())
+        and e["source"] == other.id
+        for e in active_sources(unit)
+    ):
         return True
     mass_meta = unit.spell_modifiers.get("mass_suggestion")
     return bool(
@@ -80,6 +94,8 @@ def protected_from(unit, source) -> bool:
 
 def protected_condition(unit, source, condition) -> bool:
     if condition == 'frightened' and 'heroism' in unit.conditions:
+        return True
+    if condition == 'charmed' and 'mind_blank' in unit.conditions:
         return True
     if condition in {'charmed', 'frightened'} and any(
         e.get('spell') == 'calm_emotions' and e.get('mode') == 'suppress'
@@ -101,6 +117,12 @@ def attack_flags(attacker: Unit, defender: Unit, units=(), *, botanical_context=
     # Irresistible Dance p. 143, rules/SRD_CC_v5.2.pdf.
     adv |= "irresistible_dance" in dc
     dis |= "irresistible_dance" in ac
+    # Resurrection p. 158 (dead >= 1 year): Disadvantage on all D20 Tests until Long Rest.
+    dis |= "resurrection_taxed" in ac
+    # Holy Aura p. 141: attackers have Disadvantage against protected creatures inside the aura.
+    if units:
+        from srd.spells_l7_l9 import is_protected_by_holy_aura
+        dis |= is_protected_by_holy_aura(defender, units)[0]
     dis |= protected_from(defender, attacker)
     if 'faerie_fire' in dc:
         from srd.hide import observer_can_see, would_have_los
@@ -128,11 +150,22 @@ def attack_flags(attacker: Unit, defender: Unit, units=(), *, botanical_context=
     return adv, dis
 
 
-def damage_after_traits(unit: Unit, amount: int, damage_type: str) -> int:
+def damage_after_traits(
+    unit: Unit,
+    amount: int,
+    damage_type: str,
+    *,
+    source: Unit | None = None,
+    extra_resistant: bool = False,
+) -> int:
     from srd.barbarian import raging
+    from srd.epic_boons import irresistible_offense_ignores_resistance
     kind = damage_type.lower()
     amount = max(0, amount)
     if kind == "thunder" and any(e.get("spell") == "silence" for e in unit.status_sources):
+        return 0
+    # Mind Blank p. 149, rules/SRD_CC_v5.2.pdf: Immunity to Psychic damage.
+    if kind == "psychic" and "mind_blank" in unit.conditions:
         return 0
     if kind and (kind in unit.damage_immunities or 'all' in unit.damage_immunities):
         return 0
@@ -141,12 +174,19 @@ def damage_after_traits(unit: Unit, amount: int, damage_type: str) -> int:
         if "protection_from_energy" in unit.conditions
         else ""
     )
-    if kind and (kind in unit.damage_resistances or 'all' in unit.damage_resistances or 'petrified' in unit.conditions or
-                 'warding_bond' in unit.conditions or
-                 kind == "poison" and "protection_from_poison" in unit.conditions or
-                 (pfe_type and kind == pfe_type) or
-                 kind in {'bludgeoning', 'piercing', 'slashing'}
-                 and (raging(unit) or 'wind_walk' in unit.conditions)):
+    if kind and not irresistible_offense_ignores_resistance(source, kind) and (
+        extra_resistant
+        or kind in unit.damage_resistances
+        or 'all' in unit.damage_resistances
+        or 'petrified' in unit.conditions
+        or 'warding_bond' in unit.conditions
+        or (kind == "poison" and "protection_from_poison" in unit.conditions)
+        or (pfe_type and kind == pfe_type)
+        or (
+            kind in {'bludgeoning', 'piercing', 'slashing'}
+            and (raging(unit) or 'wind_walk' in unit.conditions)
+        )
+    ):
         amount //= 2
     # Resistance precedes Vulnerability; neither stacks. Playing the Game,
     # Resistance and Vulnerability, rules/SRD_CC_v5.2.pdf.

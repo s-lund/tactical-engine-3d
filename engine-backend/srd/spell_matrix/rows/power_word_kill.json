@@ -1,0 +1,57 @@
+{
+ "id": "power_word_kill",
+ "status": "implemented",
+ "owner": "TKT-209",
+ "closeout": "TKT-209",
+ "grants": [
+  "bard/words_of_creation@20",
+  "warlock/mystic_arcanum@17"
+ ],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "warlock"
+    ],
+    "kind": "mystic_arcanum",
+    "reason": "Warlock Pact Magic slots cap at level 5; level 9 Warlock spells are selected once per Long Rest via Mystic Arcanum at class level 17.",
+    "srd": "Classes -> Warlock -> Mystic Arcanum (pp. 74-76), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l7_l9:power_word_kill"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat spell in the shipped contract; no separate out-of-combat utility action is modeled."
+  }
+ },
+ "presentation": {
+  "icon": "power_word_kill",
+  "asset": "assets/sprites/abilities/icons/power_word_kill.png"
+ },
+ "persistence": {
+  "kind": "instant",
+  "note": "Instant death (<=100 HP) or 12d12 Psychic damage and spent L9 slot survive reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l7_l9_spells.py::test_l9_mass_heal_power_word_heal_and_power_word_kill",
+   "tests/test_spell_matrix_l7_l9.py::test_l7_l9_facts_rows_and_engine_reconcile"
+  ],
+  "reload": "tests/test_c5_l7_l9_spells.py::test_l7_l9_snapshot_reload_persistence",
+  "playwright": "tmp/visual-checks/l7_l9_showcase.png (verified live HUD icons & 3D persistent zone VFX in ?check=c5_l7_l9)."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

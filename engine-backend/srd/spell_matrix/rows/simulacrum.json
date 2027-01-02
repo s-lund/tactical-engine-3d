@@ -1,0 +1,41 @@
+{
+ "id": "simulacrum",
+ "status": "gap",
+ "owner": "TKT-215",
+ "closeout": "TKT-207",
+ "grants": [],
+ "access": {
+  "selectable": false,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "gap"
+  },
+  "exploration": {
+   "status": "gap"
+  }
+ },
+ "presentation": {
+  "icon": "simulacrum",
+  "asset": null
+ },
+ "persistence": {
+  "kind": "gap",
+  "note": "Deferred open-ended/extraplanar/polymorph/domain L7-L9 spell; tracked as an explicit matrix gap."
+ },
+ "evidence": {
+  "pytest": [],
+  "reload": null,
+  "playwright": null
+ },
+ "adaptation": {
+  "kind": "needs_decision",
+  "topics": [
+   "possession_identity",
+   "persistent_world_change"
+  ],
+  "note": "Permanent half-HP snow duplicate sharing a full character/monster stat block with non-regenerating slots needs a dedicated clone-roster lifecycle."
+ },
+ "known_deviations": []
+}

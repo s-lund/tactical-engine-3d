@@ -56,6 +56,8 @@ def legal_empty_ability_tiles(session, actor: Unit, ability) -> list[Vec2]:
     """Return legal empty-tile destinations for teleport/jump/summon abilities."""
     if ability.id == "jump_leap":
         return session._jump_leap_tiles(actor)
+    if ability.id == "blink_steps":
+        return session._blink_steps_tiles(actor)
     if ability.id in {
         "wild_companion",
         "familiar_reappear",

@@ -234,10 +234,11 @@ def perceived_terrain_for(effect: HallucinatoryTerrainEffect, observer: Unit) ->
     observers perceive the illusory preset. Physical terrain and objects are
     never altered.
     """
+    from srd.epic_boons import truesight_range_squares
     discerned = (
         observer.id == effect.caster_id
         or observer.id in effect.disbelieved_by
-        or "truesight" in getattr(observer, "senses", [])
+        or truesight_range_squares(observer) > 0
     )
     if discerned:
         return {

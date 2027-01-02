@@ -230,6 +230,8 @@ export function classifyCombatSound(params: {
     id.includes("guiding") ||
     id.includes("spirit_guardians") ||
     id.includes("sunbeam") ||
+    id.includes("sunburst") ||
+    id.includes("holy_nimbus") ||
     id.includes("guardian_of_faith") ||
     id.includes("abjure_foes") ||
     atk.includes("starry wisp")
@@ -240,6 +242,8 @@ export function classifyCombatSound(params: {
     id === "fireball" ||
     id === "flame_strike" ||
     id === "wall_of_fire" ||
+    id === "fire_storm" ||
+    id === "meteor_swarm" ||
     (params.isBigSpell && (dt.includes("fire") || magicHint.includes("fire")))
   ) {
     return "fireball";
@@ -284,6 +288,8 @@ export function classifyCombatSound(params: {
     id.includes("vampiric") ||
     id.includes("blight") ||
     id.includes("circle_of_death") ||
+    id.includes("finger_of_death") ||
+    id.includes("power_word_kill") ||
     id.includes("harm") ||
     id.includes("hex")
   ) {
@@ -308,7 +314,16 @@ export function classifyCombatSound(params: {
     id.includes("blade_barrier") ||
     id.includes("phantasmal") ||
     id.includes("geas") ||
-    id.includes("eyebite")
+    id.includes("eyebite") ||
+    id.includes("forcecage") ||
+    id.includes("befuddlement") ||
+    id.includes("weird") ||
+    id.includes("power_word_stun") ||
+    id.includes("dominate_monster") ||
+    id.includes("hurl_through_hell") ||
+    id.includes("quivering_palm") ||
+    id.includes("overchannel") ||
+    id.includes("wish")
   ) {
     return "force";
   }
@@ -321,13 +336,23 @@ export function classifyCombatSound(params: {
     id === "aid" ||
     id === "large_form" ||
     id === "draconic_flight" ||
+    id === "dragon_wings" ||
     id === "stonecunning" ||
     id === "adrenaline_rush" ||
     id === "patient_defense" ||
     id === "step_of_the_wind" ||
     id === "magical_cunning" ||
     id === "pact_of_the_blade" ||
-    id === "fiendish_resilience"
+    id === "fiendish_resilience" ||
+    id === "foresight" ||
+    id === "etherealness" ||
+    id === "superior_defense" ||
+    id === "natures_veil" ||
+    id === "natures_sanctuary" ||
+    id === "nature_magician" ||
+    id === "merge_with_shadows" ||
+    id === "stroke_of_luck" ||
+    id === "blink_steps"
   ) {
     return "buff";
   }

@@ -1,0 +1,41 @@
+{
+ "id": "magnificent_mansion",
+ "status": "gap",
+ "owner": "TKT-210",
+ "closeout": "TKT-207",
+ "grants": [],
+ "access": {
+  "selectable": false,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "gap"
+  },
+  "exploration": {
+   "status": "gap"
+  }
+ },
+ "presentation": {
+  "icon": "magnificent_mansion",
+  "asset": null
+ },
+ "persistence": {
+  "kind": "gap",
+  "note": "Deferred open-ended/extraplanar/polymorph/domain L7-L9 spell; tracked as an explicit matrix gap."
+ },
+ "evidence": {
+  "pytest": [],
+  "reload": null,
+  "playwright": null
+ },
+ "adaptation": {
+  "kind": "needs_decision",
+  "topics": [
+   "world_travel",
+   "persistent_world_change"
+  ],
+  "note": "Extradimensional demiplane dwelling with 100 servants and custom floorplan requires an interior rest-hub subsystem."
+ },
+ "known_deviations": []
+}

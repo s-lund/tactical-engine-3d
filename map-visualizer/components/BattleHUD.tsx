@@ -56,7 +56,7 @@ interface BattleHUDProps {
   castSlotLevel?: number | null;
   castTargetLimit?: number;
   castRequiresConfirmation?: boolean;
-  onPickSlot?: (slot: 1 | 2 | 3 | 4 | 5 | 6) => void;
+  onPickSlot?: (slot: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9) => void;
   aimHeightFeet?: number | null;
   onChangeAimHeight?: (heightFeet: number) => void;
   conditionChoices?: string[];
@@ -450,7 +450,7 @@ export function BattleHUD({
                       value={castSlotLevel ?? 1}
                       disabled={busy}
                       onChange={(event) =>
-                        onPickSlot?.(Number(event.target.value) as 1 | 2 | 3 | 4 | 5 | 6)
+                        onPickSlot?.(Number(event.target.value) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9)
                       }
                       className="crpg-inset h-8 px-2 text-xs text-[#E2D6BC]"
                     >

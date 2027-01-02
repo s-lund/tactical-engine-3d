@@ -541,7 +541,7 @@ def test_native_elapsed_snapshot_refuses_paused_conditions_before_any_mutation()
 
 
 def _literal_seven_record():
-    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS
+    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS, SCHEMA14_UNIT_DEFAULTS
     from test_bm26a_persistence import complete_record
     value=complete_record()
     for checkpoint in (value.snapshot,value.precombat):
@@ -560,6 +560,8 @@ def _literal_seven_record():
             raw[key]['state'].pop(field, None)
         for hero_row in raw[key]['state']['party']['units'].values():
             for field in SCHEMA12_UNIT_DEFAULTS:
+                hero_row.pop(field, None)
+            for field in SCHEMA14_UNIT_DEFAULTS:
                 hero_row.pop(field, None)
         for rec_row in raw[key]['state']['party']['records'].values():
             for field in SCHEMA12_RECORD_DEFAULTS:
@@ -626,7 +628,7 @@ def test_seven_future_scene_field_refuses_before_any_repair(checkpoint,field):
 def test_manual_digest_eight_keeps_literal_seven_shape_only_when_new_tables_are_empty():
     from adventure.campaign_state import SCHEMA13_STATE_DEFAULTS
     from campaign_manual_saves import ManualSave,_legacy_shape
-    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS
+    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS, SCHEMA14_UNIT_DEFAULTS
     from test_bm26a_persistence import complete_record
     value=complete_record()
     # Simulate a genuine migrated v7/v8 record where Schema-12 fields hold their
@@ -640,6 +642,8 @@ def test_manual_digest_eight_keeps_literal_seven_shape_only_when_new_tables_are_
     for hero_row in literal_eight['party']['units'].values():
         for field in SCHEMA12_UNIT_DEFAULTS:
             hero_row.pop(field, None)
+        for field in SCHEMA14_UNIT_DEFAULTS:
+            hero_row.pop(field, None)
     for rec_row in literal_eight['party']['records'].values():
         for field in SCHEMA12_RECORD_DEFAULTS:
             rec_row.pop(field, None)
@@ -648,8 +652,8 @@ def test_manual_digest_eight_keeps_literal_seven_shape_only_when_new_tables_are_
     assert literal_seven.pop('native_scene_receipts')=={}
     assert _legacy_shape(deepcopy(current),7)==literal_seven
     assert _legacy_shape(deepcopy(current),8)==literal_eight
-    assert _legacy_shape(deepcopy(current),13)==current
-    assert ManualSave.model_fields['version'].default==13
+    assert _legacy_shape(deepcopy(current),14)==current
+    assert ManualSave.model_fields['version'].default==14
     for field in ('scene_positions','native_scene_receipts'):
         # Pure digest fault input, never admitted scene authority. Nonempty new
         # data remains hashed, so it cannot be hidden under any earlier version.

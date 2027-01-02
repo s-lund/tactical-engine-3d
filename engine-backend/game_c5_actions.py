@@ -91,6 +91,17 @@ class C5ActionMixin:
                 from game_spells_l4_l6.secret_chest import dismiss_block_reason
                 reason = dismiss_block_reason(self, unit)
                 enabled = reason is None
+            if ability.id == "merge_with_shadows":
+                from srd.epic_boons import has_merge_with_shadows, unit_in_dim_or_dark
+                if has_merge_with_shadows(unit):
+                    enabled, reason = False, "You are already merged with the shadows."
+                elif reason == "Merge with Shadows requires Dim Light or Darkness." and unit_in_dim_or_dark(unit, session=self):
+                    enabled, reason = True, None
+                elif enabled and not unit_in_dim_or_dark(unit, session=self):
+                    enabled, reason = False, "Merge with Shadows requires Dim Light or Darkness."
+            if enabled and ability.id == "blink_steps":
+                if not self._blink_steps_tiles(unit):
+                    enabled, reason = False, "No unoccupied visible space within 30 feet."
             if hasattr(self, '_w4_context_block'):
                 block = self._w4_context_block(unit, ability, units)
                 if block is not None:
@@ -115,6 +126,8 @@ class C5ActionMixin:
             raise ValueError("Incapacitated creatures cannot take actions.")
         if self._remaining_attack_strikes(unit):
             self._attack_actions[unit.id].remaining -= 1
+            if hasattr(self, "_arm_blink_steps"):
+                self._arm_blink_steps(unit, auto_prompt=(self._remaining_attack_strikes(unit) == 0))
             return
         was_haste_only = (
             not unit.action_available
@@ -131,6 +144,8 @@ class C5ActionMixin:
             else 1
         )
         self._attack_actions[unit.id] = AttackActionBudget(remaining=capacity - 1)
+        if hasattr(self, "_arm_blink_steps"):
+            self._arm_blink_steps(unit, auto_prompt=(self._remaining_attack_strikes(unit) == 0))
 
     def _movement_context(self, actor, *, forced=False):
         """Expand cell layers into legal full-footprint origins, including drag."""

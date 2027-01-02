@@ -86,6 +86,7 @@ class ReactionDamageCallbacks:
 
     on_species_damage_reaction: Callable[[Unit, Unit | None, int], None] = _noop
     on_warlock_hellish_rebuke: Callable[[Unit, Unit | None, int], None] = _noop
+    on_superior_hunters_defense: Callable[[Unit, int, str], None] = _noop
 
 
 @dataclass(frozen=True)
@@ -132,9 +133,9 @@ def session_damage_callbacks(session: Any) -> DamageCallbacks:
         fn = getattr(session, "_settle_object_support_loss", None)
         return fn(object_id) if fn is not None else None
 
-    def _damage_after_traits(unit: Unit, value: int, kind: str) -> int:
+    def _damage_after_traits(unit: Unit, value: int, kind: str, *, source: Unit | None = None) -> int:
         fn = getattr(session, "_l6_12_damage_after_traits", None)
-        return fn(unit, value, kind) if fn is not None else damage_after_traits(unit, value, kind)
+        return fn(unit, value, kind, source=source) if fn is not None else damage_after_traits(unit, value, kind)
 
     def _on_smoking_bay_damage(unit: Unit, post_trait: list[tuple[int, str]]) -> None:
         fn = getattr(session, "_smoking_bay_on_damage", None)
@@ -158,6 +159,11 @@ def session_damage_callbacks(session: Any) -> DamageCallbacks:
         fn = getattr(session, "_warlock_offer_hellish_rebuke", None)
         if fn is not None:
             fn(unit, source, amount)
+
+    def _on_superior_hunters_defense(unit: Unit, amount: int, damage_type: str) -> None:
+        fn = getattr(session, "_tier4_offer_superior_hunters_defense", None)
+        if fn is not None:
+            fn(unit, amount, damage_type)
 
     def _on_warlock_enemy_downed(unit: Unit, source: Unit | None) -> None:
         fn = getattr(session, "_warlock_on_enemy_downed", None)
@@ -213,6 +219,7 @@ def session_damage_callbacks(session: Any) -> DamageCallbacks:
         reaction=ReactionDamageCallbacks(
             on_species_damage_reaction=_on_species_damage_reaction,
             on_warlock_hellish_rebuke=_on_warlock_hellish_rebuke,
+            on_superior_hunters_defense=_on_superior_hunters_defense,
         ),
         death=DeathCallbacks(
             on_remove_summon=_on_remove_summon,
@@ -457,6 +464,10 @@ def resolve_concentration_damage(
         return False
     if not unit.concentrating_ability:
         return False
+    # Ranger Level 13: Relentless Hunter (p. 59) — taking damage cannot break Concentration on Hunter's Mark.
+    from srd.c5_tier4 import has_relentless_hunter
+    if unit.concentrating_ability == "hunters_mark" and has_relentless_hunter(unit):
+        return False
     dc = min(30, max(10, damage // 2))
     save = resolve_save(
         dice,
@@ -535,10 +546,13 @@ def resolve_creature_hurt(
         unit.damage_resistances.append("fire")
     raw_components = list(components) if components is not None else [(amount, damage_type)]
     try:
-        post_trait = [
-            (callbacks.creature.damage_after_traits(unit, value, kind), kind)
-            for value, kind in raw_components
-        ]
+        post_trait = []
+        for value, kind in raw_components:
+            try:
+                adjusted = callbacks.creature.damage_after_traits(unit, value, kind, source=source)
+            except TypeError:
+                adjusted = callbacks.creature.damage_after_traits(unit, value, kind)
+            post_trait.append((adjusted, kind))
     finally:
         if aura_necrotic and "necrotic" in unit.damage_resistances:
             unit.damage_resistances.remove("necrotic")
@@ -667,9 +681,16 @@ def resolve_creature_hurt(
                 callbacks.creature.on_gift_of_the_protectors(
                     unit, hp_before=hp_before, instant_death=instant_death
                 )
+        # Rogue L14 Devious Strikes (Knock Out, p. 63): Unconscious ends on taking damage.
+        if any(e.get("spell") == "cunning_strike_knock_out" for e in unit.status_sources):
+            remove_status(unit, spell="cunning_strike_knock_out")
+            callbacks.creature.on_log("buff", actor=unit.name, text=f"{unit.name} wakes up from Knock Out upon taking damage!")
         if unit.hp > 0:
             callbacks.reaction.on_species_damage_reaction(unit, source, amount)
             callbacks.reaction.on_warlock_hellish_rebuke(unit, source, amount)
+            first_kind = next((k for v, k in post_trait if v > 0 and k), damage_type)
+            if first_kind:
+                callbacks.reaction.on_superior_hunters_defense(unit, amount, first_kind)
         else:
             callbacks.death.on_warlock_enemy_downed(unit, source)
     callbacks.creature.on_undead_fortitude(

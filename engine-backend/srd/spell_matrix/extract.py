@@ -1,4 +1,4 @@
-﻿"""Extract the level 4-6 spell facts straight from the pinned PDF.
+﻿"""Extract the level 4-9 spell facts straight from the pinned PDF.
 
 Sources, both in rules/SRD_CC_v5.2.pdf (SRD 5.2; attribution in NOTICE):
 
@@ -27,7 +27,7 @@ SCHOOLS = (
     "Evocation", "Illusion", "Necromancy", "Transmutation",
 )
 CLASSES = ("bard", "cleric", "druid", "paladin", "ranger", "sorcerer", "warlock", "wizard")
-LEVELS = (4, 5, 6)
+LEVELS = (4, 5, 6, 7, 8, 9)
 
 # PDF page window of "Classes -> <Class> Spell List" tables and of Spell Descriptions.
 CLASS_LIST_PAGES = range(30, 90)
@@ -35,7 +35,7 @@ SPELL_DESCRIPTION_PAGES = range(105, 178)
 
 _ROW = re.compile(r"^(?P<name>.+?) (?P<school>%s) (?P<special>\u2014|[CRM](?:, [CRM])*)$" % "|".join(SCHOOLS))
 _CLASS_HEAD = re.compile(r"^Level (?P<level>[0-9]) (?P<cls>%s) Spells$" % "|".join(c.title() for c in CLASSES))
-_DESC_HEAD = re.compile(r"^Level (?P<level>[4-6]) (?P<school>%s)(?: \(Ritual\))? \((?P<classes>.*)$" % "|".join(SCHOOLS))
+_DESC_HEAD = re.compile(r"^Level (?P<level>[4-9]) (?P<school>%s)(?: \(Ritual\))? \((?P<classes>.*)$" % "|".join(SCHOOLS))
 
 
 def spell_id(name: str) -> str:

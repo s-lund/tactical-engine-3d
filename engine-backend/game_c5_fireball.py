@@ -428,7 +428,8 @@ class C5FireballMixin:
             raise ValueError('Fireball cannot affect a creature or flammable object in that area.')
         self._spend_cast(caster, ability)
         dice = Dice(self.rng)
-        faces = self._maybe_empower(caster, dice.roll_faces(count, 6), 6)
+        oc_faces = self._tier4_apply_overchannel(caster, ability, dice, dice_count=count, die_sides=6) if hasattr(self, '_tier4_apply_overchannel') else None
+        faces = oc_faces if oc_faces is not None else self._maybe_empower(caster, dice.roll_faces(count, 6), 6)
         total = self._cut_damage_roll(caster, dice, sum(faces), ability.label)
         from models import CombatTargetResult
         dc = unit_spell_save_dc(caster, ability.id)

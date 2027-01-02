@@ -7,7 +7,7 @@ from srd.classes import kit_of_kind
 from srd.dice import ability_modifier
 from srd.l2_catalog import CLASS_L2_FEATURES, CLASS_L2_SPELLS, second_level_slots
 
-# Character Advancement, rules/SRD_CC_v5.2.pdf p23. Per-character XP.
+# Character Advancement, rules/SRD_CC_v5.2.pdf p23. Per-character XP (Levels 1–20).
 XP_TO_LEVEL = {
     2: 300,
     3: 900,
@@ -20,9 +20,17 @@ XP_TO_LEVEL = {
     10: 64000,
     11: 85000,
     12: 100000,
+    13: 120000,
+    14: 140000,
+    15: 165000,
+    16: 195000,
+    17: 225000,
+    18: 265000,
+    19: 305000,
+    20: 355000,
 }
 
-MAX_ADVANCEMENT_LEVEL = 12
+MAX_ADVANCEMENT_LEVEL = 20
 
 # All twelve SRD 5.2 supported L5–L12 class/subclass builds; eligibility follows build, never art.
 LEVEL_FIVE_SUBCLASSES = {
@@ -120,53 +128,69 @@ def hp_gain_for_level(constitution: int, kind: str, class_kit: str = "") -> int:
     return max(1, gained)
 
 
-# Spell Slots per Spell Level (ranks 1–6), Classes Features tables, rules/SRD_CC_v5.2.pdf.
-_FULL_CASTER_SLOTS: dict[int, tuple[int, int, int, int, int, int]] = {
-    1:  (2, 0, 0, 0, 0, 0),
-    2:  (3, 0, 0, 0, 0, 0),
-    3:  (4, 2, 0, 0, 0, 0),
-    4:  (4, 3, 0, 0, 0, 0),
-    5:  (4, 3, 2, 0, 0, 0),
-    6:  (4, 3, 3, 0, 0, 0),
-    7:  (4, 3, 3, 1, 0, 0),
-    8:  (4, 3, 3, 2, 0, 0),
-    9:  (4, 3, 3, 3, 1, 0),
-    10: (4, 3, 3, 3, 2, 0),
-    11: (4, 3, 3, 3, 2, 1),
-    12: (4, 3, 3, 3, 2, 1),
+# Spell Slots per Spell Level (ranks 1–9), Classes Features tables, rules/SRD_CC_v5.2.pdf.
+_FULL_CASTER_SLOTS: dict[int, tuple[int, int, int, int, int, int, int, int, int]] = {
+    1:  (2, 0, 0, 0, 0, 0, 0, 0, 0),
+    2:  (3, 0, 0, 0, 0, 0, 0, 0, 0),
+    3:  (4, 2, 0, 0, 0, 0, 0, 0, 0),
+    4:  (4, 3, 0, 0, 0, 0, 0, 0, 0),
+    5:  (4, 3, 2, 0, 0, 0, 0, 0, 0),
+    6:  (4, 3, 3, 0, 0, 0, 0, 0, 0),
+    7:  (4, 3, 3, 1, 0, 0, 0, 0, 0),
+    8:  (4, 3, 3, 2, 0, 0, 0, 0, 0),
+    9:  (4, 3, 3, 3, 1, 0, 0, 0, 0),
+    10: (4, 3, 3, 3, 2, 0, 0, 0, 0),
+    11: (4, 3, 3, 3, 2, 1, 0, 0, 0),
+    12: (4, 3, 3, 3, 2, 1, 0, 0, 0),
+    13: (4, 3, 3, 3, 2, 1, 1, 0, 0),
+    14: (4, 3, 3, 3, 2, 1, 1, 0, 0),
+    15: (4, 3, 3, 3, 2, 1, 1, 1, 0),
+    16: (4, 3, 3, 3, 2, 1, 1, 1, 0),
+    17: (4, 3, 3, 3, 2, 1, 1, 1, 1),
+    18: (4, 3, 3, 3, 3, 1, 1, 1, 1),
+    19: (4, 3, 3, 3, 3, 2, 1, 1, 1),
+    20: (4, 3, 3, 3, 3, 2, 2, 1, 1),
 }
-_HALF_CASTER_SLOTS: dict[int, tuple[int, int, int, int, int, int]] = {
-    1:  (2, 0, 0, 0, 0, 0),
-    2:  (2, 0, 0, 0, 0, 0),
-    3:  (3, 0, 0, 0, 0, 0),
-    4:  (3, 0, 0, 0, 0, 0),
-    5:  (4, 2, 0, 0, 0, 0),
-    6:  (4, 2, 0, 0, 0, 0),
-    7:  (4, 3, 0, 0, 0, 0),
-    8:  (4, 3, 0, 0, 0, 0),
-    9:  (4, 3, 2, 0, 0, 0),
-    10: (4, 3, 2, 0, 0, 0),
-    11: (4, 3, 3, 0, 0, 0),
-    12: (4, 3, 3, 0, 0, 0),
+_HALF_CASTER_SLOTS: dict[int, tuple[int, int, int, int, int, int, int, int, int]] = {
+    1:  (2, 0, 0, 0, 0, 0, 0, 0, 0),
+    2:  (2, 0, 0, 0, 0, 0, 0, 0, 0),
+    3:  (3, 0, 0, 0, 0, 0, 0, 0, 0),
+    4:  (3, 0, 0, 0, 0, 0, 0, 0, 0),
+    5:  (4, 2, 0, 0, 0, 0, 0, 0, 0),
+    6:  (4, 2, 0, 0, 0, 0, 0, 0, 0),
+    7:  (4, 3, 0, 0, 0, 0, 0, 0, 0),
+    8:  (4, 3, 0, 0, 0, 0, 0, 0, 0),
+    9:  (4, 3, 2, 0, 0, 0, 0, 0, 0),
+    10: (4, 3, 2, 0, 0, 0, 0, 0, 0),
+    11: (4, 3, 3, 0, 0, 0, 0, 0, 0),
+    12: (4, 3, 3, 0, 0, 0, 0, 0, 0),
+    13: (4, 3, 3, 1, 0, 0, 0, 0, 0),
+    14: (4, 3, 3, 1, 0, 0, 0, 0, 0),
+    15: (4, 3, 3, 2, 0, 0, 0, 0, 0),
+    16: (4, 3, 3, 2, 0, 0, 0, 0, 0),
+    17: (4, 3, 3, 3, 1, 0, 0, 0, 0),
+    18: (4, 3, 3, 3, 1, 0, 0, 0, 0),
+    19: (4, 3, 3, 3, 2, 0, 0, 0, 0),
+    20: (4, 3, 3, 3, 2, 0, 0, 0, 0),
 }
 _FULL_CASTERS = frozenset({'wizard', 'cleric', 'bard', 'sorcerer', 'druid'})
 _HALF_CASTERS = frozenset({'paladin', 'ranger'})
 
 
-def spell_slots_for_level(level: int, kit: str) -> tuple[int, int, int, int, int, int]:
-    """Return (L1, L2, L3, L4, L5, L6) spell slot counts for a class at `level`."""
+def spell_slots_for_level(level: int, kit: str) -> tuple[int, int, int, int, int, int, int, int, int]:
+    """Return (L1..L9) spell slot counts for a class at `level`."""
     clamped = max(1, min(MAX_ADVANCEMENT_LEVEL, level))
     if kit == 'warlock':
         from srd.c5_warlock import pact_slot_profile
         count, rank = pact_slot_profile(clamped)
-        slots = [0, 0, 0, 0, 0, 0]
+        slots = [0, 0, 0, 0, 0, 0, 0, 0, 0]
         slots[rank - 1] = count
         return tuple(slots)  # type: ignore[return-value]
     if kit in _FULL_CASTERS:
         return _FULL_CASTER_SLOTS[clamped]
     if kit in _HALF_CASTERS:
         return _HALF_CASTER_SLOTS[clamped]
-    return (0, 0, 0, 0, 0, 0)
+    return (0, 0, 0, 0, 0, 0, 0, 0, 0)
 
 
 def first_level_slots(level: int, kit: str = "") -> int:
@@ -236,6 +260,9 @@ def apply_class_level(unit, level: int):
         for rank, count in enumerate(slot_counts, 1):
             setattr(unit, f'spell_slots_{rank}_max', count)
             setattr(unit, f'spell_slots_{rank}', count)
+        if kit == 'bard':
+            unit.feature_uses.setdefault('bardic', max(1, ability_modifier(unit.charisma)))
+            _grant(unit, 'bardic_inspiration')
         if next_level >= 5:
             if kit == 'bard':
                 _grant(unit, 'font_of_inspiration')
@@ -246,16 +273,18 @@ def apply_class_level(unit, level: int):
                 unit.feature_uses['find_steed_free'] = 1
                 _grant(unit, 'find_steed')
             if kit == 'ranger':
-                unit.feature_uses['hunters_mark_free'] = 4 if next_level >= 9 else 3
+                unit.feature_uses['hunters_mark_free'] = (
+                    6 if next_level >= 17 else (5 if next_level >= 13 else (4 if next_level >= 9 else 3))
+                )
         if next_level >= 6:
             if kit == 'cleric':
-                unit.feature_uses['channel_divinity'] = 3
+                unit.feature_uses['channel_divinity'] = 4 if next_level >= 18 else 3
             if kit == 'druid':
-                unit.feature_uses['wild_shape'] = 3
+                unit.feature_uses['wild_shape'] = 4 if next_level >= 17 else 3
                 unit.feature_uses['natural_recovery_free'] = 1
         if next_level >= 9:
             if kit == 'fighter':
-                unit.feature_uses['indomitable'] = 1
+                unit.feature_uses['indomitable'] = 3 if next_level >= 17 else (2 if next_level >= 13 else 1)
         if next_level >= 10:
             if kit == 'fighter':
                 unit.feature_uses['second_wind'] = 4
@@ -266,11 +295,78 @@ def apply_class_level(unit, level: int):
         if next_level >= 11:
             if kit == 'paladin':
                 unit.feature_uses['channel_divinity'] = 3
+        if next_level >= 14:
+            if kit == 'barbarian' and unit.subclass == 'berserker':
+                unit.feature_uses['intimidating_presence'] = 1
+                _grant(unit, 'intimidating_presence')
+            if kit == 'druid' and unit.subclass == 'circle_of_the_land':
+                _grant(unit, 'natures_sanctuary')
+                _grant(unit, 'move_natures_sanctuary')
+            if kit == 'ranger':
+                unit.feature_uses['natures_veil'] = max(1, ability_modifier(unit.wisdom))
+                _grant(unit, 'natures_veil')
+            if kit == 'sorcerer' and unit.subclass == 'draconic_sorcery':
+                unit.feature_uses['dragon_wings'] = 1
+                _grant(unit, 'dragon_wings')
+                _grant(unit, 'end_dragon_wings')
+            if kit == 'wizard' and unit.subclass == 'evoker':
+                _grant(unit, 'overchannel')
+        if next_level >= 15:
+            if kit == 'barbarian':
+                unit.feature_uses['persistent_rage_recover'] = 1
+        if next_level >= 17:
+            if kit == 'fighter':
+                unit.feature_uses['action_surge'] = 2
+            if kit == 'monk' and unit.subclass == 'warrior_of_the_open_hand':
+                _grant(unit, 'quivering_palm_end')
+        if next_level >= 18:
+            if kit == 'monk':
+                _grant(unit, 'superior_defense')
+            if kit == 'ranger' and 'blindsight_30' not in unit.senses:
+                unit.senses = [*unit.senses, 'blindsight_30']
+            if kit == 'sorcerer' and unit.subclass == 'draconic_sorcery':
+                unit.feature_uses['dragon_companion_free'] = 1
+        if next_level >= 20:
+            if kit == 'barbarian':
+                # Barbarian Level 20: Primal Champion (SRD 5.2 p. 30): STR & CON +4 (max 25).
+                if not unit.feature_uses.get('primal_champion_applied'):
+                    from srd.advancement_stats import apply_increases
+                    str_inc = min(4, max(0, 25 - unit.strength))
+                    con_inc = min(4, max(0, 25 - unit.constitution))
+                    incs = {k: v for k, v in (('strength', str_inc), ('constitution', con_inc)) if v > 0}
+                    if incs:
+                        apply_increases(unit, incs, cap=25)
+                    unit.feature_uses['primal_champion_applied'] = 1
+            if kit == 'monk':
+                # Monk Level 20: Body and Mind (SRD 5.2 p. 52): DEX & WIS +4 (max 25).
+                if not unit.feature_uses.get('body_and_mind_applied'):
+                    from srd.advancement_stats import apply_increases
+                    dex_inc = min(4, max(0, 25 - unit.dexterity))
+                    wis_inc = min(4, max(0, 25 - unit.wisdom))
+                    incs = {k: v for k, v in (('dexterity', dex_inc), ('wisdom', wis_inc)) if v > 0}
+                    if incs:
+                        apply_increases(unit, incs, cap=25)
+                    unit.feature_uses['body_and_mind_applied'] = 1
+            if kit == 'druid':
+                unit.feature_uses['nature_magician'] = 1
+                _grant(unit, 'nature_magician')
+            if kit == 'paladin' and unit.subclass == 'devotion':
+                unit.feature_uses['holy_nimbus'] = 1
+                _grant(unit, 'holy_nimbus')
+                _grant(unit, 'end_holy_nimbus')
+            if kit == 'rogue':
+                unit.feature_uses['stroke_of_luck'] = 1
+            if kit == 'bard':
+                _grant(unit, 'power_word_heal')
+                _grant(unit, 'power_word_kill')
+            if kit == 'wizard':
+                unit.feature_uses.setdefault('signature_spell_1', 1)
+                unit.feature_uses.setdefault('signature_spell_2', 1)
         if next_level >= 2:
             if kit == "fighter":
-                unit.feature_uses["action_surge"] = 1
+                unit.feature_uses["action_surge"] = 2 if next_level >= 17 else 1
                 # Fighter Features / Second Wind, SRD_CC_v5.2.pdf p47:
-                # 2 (L1–3), 3 (L4–9), 4 (L10–12).
+                # 2 (L1–3), 3 (L4–9), 4 (L10–20).
                 if next_level >= 10:
                     unit.feature_uses['second_wind'] = 4
                 elif next_level >= 4:
@@ -279,11 +375,11 @@ def apply_class_level(unit, level: int):
             if kit == "rogue":
                 _grant(unit, "cunning_action")
             if kit == "cleric":
-                unit.feature_uses["channel_divinity"] = 3 if next_level >= 6 else 2
+                unit.feature_uses["channel_divinity"] = 4 if next_level >= 18 else (3 if next_level >= 6 else 2)
             if kit == "sorcerer":
                 unit.feature_uses["sorcery_points"] = next_level
             if kit == "druid":
-                unit.feature_uses["wild_shape"] = 3 if next_level >= 6 else 2
+                unit.feature_uses["wild_shape"] = 4 if next_level >= 17 else (3 if next_level >= 6 else 2)
             if kit == "paladin":
                 unit.feature_uses["lay_on_hands"] = 5 * next_level
                 unit.feature_uses["divine_smite_free"] = 1

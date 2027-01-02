@@ -825,7 +825,7 @@ def capture_legacy_schema12_exploration() -> dict:
         assert raw_record["precombat"] is None
         # Verify v12 payload migrates cleanly on read.
         migrated_probe = CampaignRecord.model_validate(deepcopy(raw_record))
-        assert migrated_probe.schema_version == CURRENT_SCHEMA == 13
+        assert migrated_probe.schema_version == CURRENT_SCHEMA == 14
 
         con = sqlite3.connect(store.path)
         try:

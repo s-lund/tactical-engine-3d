@@ -78,15 +78,30 @@ def observer_can_see(
     ):
         return True
     # Warlock → Eldritch Invocations → Devil's Sight (p. 72): see normally in Darkness within 120 ft.
-    devils_sight = "devils_sight" in observer.senses and _fp_dist(observer, target) <= 24
+    # Ranger L18 Feral Senses (Blindsight 30 ft), Warlock L15 Witch Sight (Truesight 30 ft),
+    # Epic Boon of Truesight (Truesight 60 ft).
+    from srd.c5_tier4 import tier4_sense_range_squares
+    dist_sq = _fp_dist(observer, target)
+    devils_sight = "devils_sight" in observer.senses and dist_sq <= 24
+    bs_range = tier4_sense_range_squares(observer, "blindsight")
+    ts_range = tier4_sense_range_squares(observer, "truesight")
+    has_blindsight = bs_range > 0 and dist_sq <= bs_range
+    has_truesight = ts_range > 0 and dist_sq <= ts_range
+    if has_blindsight:
+        return True
     # Darkness obscures the target, not rays through intervening unlit air.
-    # Vision and Light, rules/SRD_CC_v5.2.pdf.
-    if not devils_sight and set(target.occupied_cells()).issubset(observer.unlit_cells):
+    # Vision and Light, rules/SRD_CC_v5.2.pdf. Truesight & Devil's Sight see in Darkness within range.
+    if not devils_sight and not has_truesight and set(target.occupied_cells()).issubset(observer.unlit_cells):
         return False
-    if 'blindsight' not in observer.senses and not devils_sight and observer.obscured_cells:
+    # Physical heavy obscurement (Fog Cloud, Stinking Cloud, Cloudkill, Sleet Storm, Walls)
+    # blocks sight INCLUDING Truesight (Rules Glossary → Truesight p. 192).
+    # In-range Darkness & visual illusions are excluded from observer.obscured_cells in _refresh_area_projection.
+    if observer.obscured_cells:
         if ray_blocked((observer.position.x+.5, observer.position.y+.5),
                        (target.position.x+.5, target.position.y+.5), observer.obscured_cells):
             return False
+    if has_truesight:
+        return True
     if 'faerie_fire' in target.conditions or 'starry_wisp' in target.conditions:
         return True
     # Mind Spike p149, rules/SRD_CC_v5.2.pdf: target cannot benefit from Invisible
@@ -96,11 +111,11 @@ def observer_can_see(
         and target.id in observer.concentration_target_ids
     ):
         return True
-    if "invisible" in target.conditions and ("see_invisibility" in observer.conditions or "truesight" in observer.senses):
+    if "invisible" in target.conditions and ("see_invisibility" in observer.conditions or has_truesight):
         return True
     magical = any(e["spell"] == "invisibility" for e in target.status_sources)
     if magical:
-        return "see_invisibility" in observer.conditions or "truesight" in observer.senses
+        return "see_invisibility" in observer.conditions or has_truesight
     if not has_hide_condition(target):
         return True
     if observer.id in target.revealed_to:

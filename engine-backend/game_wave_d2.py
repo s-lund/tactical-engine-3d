@@ -408,10 +408,17 @@ class WaveD2Mixin:
                 cost_label = "Wild Shape"
             else:
                 rank = int(payment.split("_", 1)[1])
-                setattr(caster, f"spell_slots_{rank}", getattr(caster, f"spell_slots_{rank}") - 1)
-                self._spell_slot_turn.record(caster.id, rank)
+                from srd.epic_boons import spend_cast_spell_slot
+                recalled = spend_cast_spell_slot(
+                    caster, rank, self.rng,
+                    log_fn=lambda msg: self._push_log("buff", actor=caster.name, text=msg),
+                )
+                if not recalled:
+                    self._spell_slot_turn.record(caster.id, rank)
                 caster.leveled_spell_this_turn = True
-                cost_label = f"level-{rank} spell slot"
+                cost_label = f"level-{rank} spell slot (recalled)" if recalled else f"level-{rank} spell slot"
+            if hasattr(self, "_arm_blink_steps"):
+                self._arm_blink_steps(caster, auto_prompt=True)
             self._status_break_invisibility(caster)
 
             prior = active_familiar_of(caster, self.units.values())
@@ -1083,8 +1090,13 @@ class WaveD2Mixin:
             level = int(option.id.rsplit("_", 1)[1])
             if level not in available:
                 raise ValueError("That Feather Fall slot or Reaction is no longer available.")
-            setattr(reactor, f"spell_slots_{level}", getattr(reactor, f"spell_slots_{level}") - 1)
-            self._spell_slot_turn.record(reactor.id, level)
+            from srd.epic_boons import spend_cast_spell_slot
+            recalled = spend_cast_spell_slot(
+                reactor, level, self.rng,
+                log_fn=lambda msg: self._push_log("buff", actor=reactor.name, text=msg),
+            )
+            if not recalled:
+                self._spell_slot_turn.record(reactor.id, level)
         if use_subtle:
             from srd.metamagic import COSTS
 
@@ -1092,6 +1104,8 @@ class WaveD2Mixin:
             if reactor.metamagic_readied == "subtle":
                 reactor.metamagic_readied = ""
         reactor.reaction_available = False
+        if hasattr(self, "_end_merge_with_shadows"):
+            self._end_merge_with_shadows(reactor, "Reaction")
         if self._is_own_turn(reactor):
             reactor.leveled_spell_this_turn = True
         self._status_break_invisibility(reactor)

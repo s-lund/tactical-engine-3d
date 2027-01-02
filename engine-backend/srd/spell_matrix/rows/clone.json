@@ -1,0 +1,41 @@
+{
+ "id": "clone",
+ "status": "gap",
+ "owner": "TKT-219",
+ "closeout": "TKT-208",
+ "grants": [],
+ "access": {
+  "selectable": false,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "gap"
+  },
+  "exploration": {
+   "status": "gap"
+  }
+ },
+ "presentation": {
+  "icon": "clone",
+  "asset": null
+ },
+ "persistence": {
+  "kind": "gap",
+  "note": "Deferred open-ended/extraplanar/polymorph/domain L7-L9 spell; tracked as an explicit matrix gap."
+ },
+ "evidence": {
+  "pytest": [],
+  "reload": null,
+  "playwright": null
+ },
+ "adaptation": {
+  "kind": "needs_decision",
+  "topics": [
+   "possession_identity",
+   "persistent_world_change"
+  ],
+  "note": "120-day gestation vessel resurrection in a remote vault needs multi-month off-screen vessel storage."
+ },
+ "known_deviations": []
+}

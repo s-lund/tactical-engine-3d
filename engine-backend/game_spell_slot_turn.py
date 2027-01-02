@@ -35,7 +35,11 @@ def paid_cast_rank(caster: Unit, ability: AbilityDef) -> int | None:
         from srd.magic_initiate import free_cast_available
         if free_cast_available(caster, ability.id):
             return None
-    return ability.paid_slot_level if ability.paid_slot_level is not None else ability.slot_level
+    from srd.c5_tier4 import tier4_free_cast_available
+    chosen_rank = ability.paid_slot_level if ability.paid_slot_level is not None else ability.slot_level
+    if tier4_free_cast_available(caster, ability.id, rank=chosen_rank):
+        return None
+    return chosen_rank
 
 
 class SpellSlotTurn(BaseModel):
@@ -46,7 +50,7 @@ class SpellSlotTurn(BaseModel):
     they never serialize or reconstruct a partially spent live turn.
     """
     model_config = ConfigDict(extra='forbid', validate_assignment=True, strict=True)
-    paid_casts: dict[StrictStr, Literal[1, 2, 3, 4, 5, 6]] = Field(default_factory=dict)
+    paid_casts: dict[StrictStr, Literal[1, 2, 3, 4, 5, 6, 7, 8, 9]] = Field(default_factory=dict)
 
     @field_validator('paid_casts', mode='before')
     @classmethod

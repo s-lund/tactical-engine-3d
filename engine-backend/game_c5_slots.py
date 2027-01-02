@@ -12,15 +12,26 @@ from srd.metamagic import effective, source_activation
 
 class C5SlotMixin:
     def _spend_spell_slot(self, caster, rank: int) -> None:
-        """Spend one spell slot of rank 1–6 and record paid-slot-per-turn economy."""
-        from srd.abilities import NO_SLOTS_REASON, SLOT_MISSING_REASONS
-        if type(rank) is not int or rank not in (1, 2, 3, 4, 5, 6):
-            raise ValueError(f"Unsupported spell slot level: {rank}")
-        current = getattr(caster, f"spell_slots_{rank}", 0)
-        if current <= 0:
-            raise ValueError(SLOT_MISSING_REASONS.get(rank, NO_SLOTS_REASON))
-        setattr(caster, f"spell_slots_{rank}", current - 1)
-        self._spell_slot_turn.record(caster.id, rank)
+        """Spend one spell slot of rank 1–9 and record paid-slot-per-turn economy.
+
+        Honors Feats → Epic Boon Feats → Boon of Spell Recall (p. 88):
+        when casting with a level 1–4 spell slot, roll 1d4; if equal to slot
+        level, the slot isn't expended (so SpellSlotTurn is NOT recorded).
+        """
+        from srd.epic_boons import spend_cast_spell_slot
+
+        recalled = spend_cast_spell_slot(
+            caster,
+            rank,
+            self.rng,
+            log_fn=(
+                (lambda msg: self._push_log("buff", actor=caster.name, text=msg))
+                if hasattr(self, "_push_log")
+                else None
+            ),
+        )
+        if not recalled:
+            self._spell_slot_turn.record(caster.id, rank)
         caster.leveled_spell_this_turn = True
 
     @staticmethod
@@ -39,10 +50,12 @@ class C5SlotMixin:
             from srd.c5_scrolls import active_scroll_override
             from srd.c5_species import species_free_cast_available
             from srd.c5_warlock import warlock_free_cast_available
+            from srd.c5_tier4 import tier4_free_cast_available
             if (
                 active_scroll_override(caster, ability.id) is not None
                 or species_free_cast_available(caster, ability.id)
                 or warlock_free_cast_available(caster, ability.id)
+                or tier4_free_cast_available(caster, ability.id, rank=rank)
             ):
                 return True
         if rank is not None and rank >= 2:
@@ -69,7 +82,7 @@ class C5SlotMixin:
             source = caster.spell_modifiers.get('spiritual_weapon', {})
             retained = source.get('effective_rank', 2)
             return replace(ability, slot_level=retained, metamagic='',
-                           paid_slot_level=source.get('paid_rank', min(retained, 6)))
+                           paid_slot_level=source.get('paid_rank', min(retained, 9)))
         if ability.slot_level and not ability.metamagic:
             selected_rank = rank
             if selected_rank is None:
@@ -105,6 +118,10 @@ class C5SlotMixin:
             'freedom_of_movement': 1 + max(0, rank - 4),
             'hold_monster': 1 + max(0, rank - 5),
         }
+        if ability.id in {'power_word_heal', 'power_word_kill'}:
+            from srd.c5_tier4 import has_words_of_creation
+            if has_words_of_creation(caster):
+                ability = replace(ability, max_targets=2, multi_confirm=True)
         if ability.id in limits and ability.kind == 'spell':
             cap = limits[ability.id]
             ability = replace(ability, max_targets=cap,

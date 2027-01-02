@@ -208,7 +208,8 @@ class C5MonkMixin:
                 data={"target_id": target.id, "dc": dc},
             )
         elif any_hit and target.hp > 0:
-            self._monk_offer_stunning_strike(caster, target)
+            if not (hasattr(self, "_tier4_offer_quivering_palm") and self._tier4_offer_quivering_palm(caster, target)):
+                self._monk_offer_stunning_strike(caster, target)
         return self.to_state()
 
     def _decide_open_hand_technique(self: GameSession, caster: Unit, option, data, action) -> GameState:
@@ -539,7 +540,8 @@ class C5MonkMixin:
             or self.pending_decision is not None
         ):
             return
-        if damage_type.lower() not in {"bludgeoning", "piercing", "slashing"}:
+        from srd.c5_tier4 import has_deflect_energy
+        if not has_deflect_energy(victim) and damage_type.lower() not in {"bludgeoning", "piercing", "slashing"}:
             return
         self._offer_decision(
             victim,
@@ -561,6 +563,8 @@ class C5MonkMixin:
         if option.id == "skip" or not victim.reaction_available:
             return self.to_state()
         victim.reaction_available = False
+        if hasattr(self, "_end_merge_with_shadows"):
+            self._end_merge_with_shadows(victim, "Reaction")
         dice = Dice(self.rng)
         reduction = max(1, dice.roll(1, 10) + ability_modifier(victim.dexterity) + victim.class_level)
         amount = int(data["amount"])
@@ -632,6 +636,8 @@ class C5MonkMixin:
         if not unit.reaction_available or incapacitated(unit):
             return fall_damage
         unit.reaction_available = False
+        if hasattr(self, "_end_merge_with_shadows"):
+            self._end_merge_with_shadows(unit, "Reaction")
         reduction = monk_slow_fall_reduction(unit)
         remaining = max(0, fall_damage - reduction)
         self._push_log(

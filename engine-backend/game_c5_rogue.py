@@ -202,6 +202,8 @@ class C5RogueMixin:
             raise ValueError('Uncanny Dodge or its Reaction is no longer available.')
         if half:
             defender.reaction_available = False
+            if hasattr(self, "_end_merge_with_shadows"):
+                self._end_merge_with_shadows(defender, "Reaction")
         self.pending_decision, self._decision_data = None, {}
         previous = {key: getattr(attacker, key) for key in attack.profile}
         try:
@@ -216,24 +218,61 @@ class C5RogueMixin:
         return self.to_state() if attack.weapon else answer
 
     def _apply_c5_strike_rider(self, attacker: Unit, defender: Unit, choice: str) -> None:
-        if defender.dead or choice not in {'cunning_strike_poison', 'cunning_strike_trip'}:
+        if defender.dead or not choice or choice == 'skip':
             return
-        condition = 'poisoned' if choice == 'cunning_strike_poison' else 'prone'
-        if condition in defender.condition_immunities:
-            return
-        if choice == 'cunning_strike_trip' and defender.size not in {'tiny', 'small', 'medium', 'large'}:
-            return
-        ability = 'CON' if choice == 'cunning_strike_poison' else 'DEX'
+        parts = [p for p in choice.split('+') if p and p != 'skip']
         dc = strike_dc(attacker)
-        if self._status_save(defender, ability, dc, condition=condition, source=attacker):
-            return
-        if choice == 'cunning_strike_poison':
-            remove_status(defender, spell=choice, source=attacker.id)
-            defender.status_sources.append(CunningPoisonSource(source=attacker.id,
-                side=attacker.controller, conditions=['poisoned'], rounds=10, dc=dc).model_dump())
-            sync_status(defender)
-        elif 'prone' not in defender.conditions:
-            defender.conditions.append('prone')
+        for part in parts:
+            if part == 'cunning_strike_poison':
+                if 'poisoned' in defender.condition_immunities:
+                    continue
+                if self._status_save(defender, 'CON', dc, condition='poisoned', source=attacker):
+                    continue
+                remove_status(defender, spell=part, source=attacker.id)
+                defender.status_sources.append(CunningPoisonSource(source=attacker.id,
+                    side=attacker.controller, conditions=['poisoned'], rounds=10, dc=dc).model_dump())
+                sync_status(defender)
+            elif part == 'cunning_strike_trip':
+                if 'prone' in defender.condition_immunities or defender.size not in {'tiny', 'small', 'medium', 'large'}:
+                    continue
+                if self._status_save(defender, 'DEX', dc, condition='prone', source=attacker):
+                    continue
+                if 'prone' not in defender.conditions:
+                    defender.conditions.append('prone')
+            elif part == 'cunning_strike_daze':
+                # Rogue Level 14: Devious Strikes → Daze (2d6, CON save, p. 63).
+                if self._status_save(defender, 'CON', dc, source=attacker):
+                    continue
+                remove_status(defender, spell=part, source=attacker.id)
+                defender.status_sources.append({
+                    'spell': part, 'source': attacker.id, 'side': attacker.controller,
+                    'conditions': ['dazed'], 'rounds': 1, 'dc': dc,
+                })
+                sync_status(defender)
+            elif part == 'cunning_strike_obscure':
+                # Rogue Level 14: Devious Strikes → Obscure (3d6, DEX save Blinded, p. 63).
+                if 'blinded' in defender.condition_immunities:
+                    continue
+                if self._status_save(defender, 'DEX', dc, condition='blinded', source=attacker):
+                    continue
+                remove_status(defender, spell=part, source=attacker.id)
+                defender.status_sources.append({
+                    'spell': part, 'source': attacker.id, 'side': attacker.controller,
+                    'conditions': ['blinded'], 'rounds': 1, 'dc': dc,
+                })
+                sync_status(defender)
+            elif part == 'cunning_strike_knock_out':
+                # Rogue Level 14: Devious Strikes → Knock Out (6d6, CON save Unconscious, p. 63).
+                if 'unconscious' in defender.condition_immunities:
+                    continue
+                if self._status_save(defender, 'CON', dc, condition='unconscious', source=attacker):
+                    continue
+                remove_status(defender, spell=part, source=attacker.id)
+                defender.status_sources.append({
+                    'spell': part, 'source': attacker.id, 'side': attacker.controller,
+                    'conditions': ['unconscious'], 'rounds': 10, 'dc': dc,
+                })
+                sync_status(defender)
 
     def _tick_c5_poison_source(self, unit, effect, side, *, end, unit_id) -> bool:
         if effect.get('spell') != 'cunning_strike_poison':
@@ -308,13 +347,24 @@ class C5RogueMixin:
                 attacker.concentrating_ability == "hunters_mark"
                 and defender.id in attacker.concentration_target_ids
             ):
-                mark_extra = dice.roll(2 if result.critical else 1, 6)
+                from srd.c5_l6_12_classes import hunters_mark_damage_die
+                mark_extra = dice.roll(2 if result.critical else 1, hunters_mark_damage_die(attacker))
             force_extra = mark_extra
             from srd.hunter_devotion import colossus, hit_damage_type
             hunter_extra = colossus(self, attacker, defender, dice, result.critical)
             if hunter_extra:
                 extra_lines.append(('damage', f'Colossus Slayer: {hunter_extra} extra damage.', hunter_extra))
             weapon_type = hit_damage_type(attacker)
+            if result.d20 == 20:
+                from srd.epic_boons import irresistible_offense_nat20_bonus
+                io_bonus = irresistible_offense_nat20_bonus(attacker)
+                if io_bonus > 0:
+                    result = replace(result, damage=result.damage + io_bonus)
+                    extra_lines.append((
+                        'damage',
+                        f'Overwhelming Strike (natural 20): +{io_bonus} extra {weapon_type} damage.',
+                        io_bonus,
+                    ))
             dealt = result.damage + sneak_extra + hunter_extra
             if attacker.class_kit == 'barbarian':
                 from srd.barbarian import frenzy_damage
@@ -355,6 +405,8 @@ class C5RogueMixin:
             pass  # Extra attack, not another Action or Light attack.
         elif opportunity:
             attacker.reaction_available = False
+            if hasattr(self, "_end_merge_with_shadows"):
+                self._end_merge_with_shadows(attacker, "Reaction")
         elif attacker.action_available or attacker.extra_action or self._remaining_attack_strikes(attacker):
             self._consume_attack_strike(attacker)
             if "light" in attacker.weapon_properties and (not attacker.equipment_managed or attacker.offhand_profile):
@@ -365,6 +417,8 @@ class C5RogueMixin:
                 attacker.mastery_used.append('nick')
             else:
                 attacker.bonus_available = False
+                if hasattr(self, "_end_merge_with_shadows"):
+                    self._end_merge_with_shadows(attacker, "Bonus Action")
             attacker.light_extra_ready = False
         context = {'attacker': attacker, 'bless_d4': bless_d4, 'cleave': cleave, 'horde': horde, 'multiattack': multiattack, 'dark': dark, 'defender': defender, 'defender_facing_at_strike': defender_facing_at_strike, 'dice': dice, 'invis_dis': invis_dis, 'light_bonus': light_bonus, 'mockery': mockery, 'opportunity': opportunity, 'origin': origin, 'result': result, 'target': target, 'sneak_faces': sneak_faces, 'sneak_extra': sneak_extra, 'sneak_check': sneak_check, 'mark_extra': mark_extra, 'hit': hit, 'hunter_extra': hunter_extra, 'weapon_type': weapon_type, 'dealt': dealt, 'force_extra': force_extra, 'rider': rider, 'rider_type': rider_type, 'cunning_choice': cunning_choice, 'saved_stealth_dc': saved_stealth_dc, 'extra_lines': extra_lines}
         if hit and self._offer_uncanny_dodge(defender, attacker=attacker, result=result,

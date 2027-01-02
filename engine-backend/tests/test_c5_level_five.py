@@ -192,7 +192,7 @@ def test_all_ten_classes_advance_cleanly_to_level_five(kit: str, subclass: str):
                  spell_slots_3=0, spell_slots_3_max=0)
     advance_level(unit, 4)
     assert unit.class_level == 4
-    assert advancement_cap(unit) == 12
+    assert advancement_cap(unit) == 20
     unit.level_four_feat = "ability_score_improvement"
     view = preview(unit, 5, 6500, 1, True)
     assert view.ready and view.target_level == 5

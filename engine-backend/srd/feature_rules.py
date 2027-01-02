@@ -8,12 +8,24 @@ def incapacitated(unit):
 
 
 def feat_levels_for(kit: str) -> tuple[int, ...]:
-    """Classes Features tables (Ability Score Improvement levels L1–L12), rules/SRD_CC_v5.2.pdf."""
+    """Classes Features tables (Ability Score Improvement & Epic Boon levels L1–L20), rules/SRD_CC_v5.2.pdf."""
     if kit == 'fighter':
-        return (4, 6, 8, 12)
+        return (4, 6, 8, 12, 14, 16, 19)
     if kit == 'rogue':
-        return (4, 8, 10, 12)
-    return (4, 8, 12)
+        return (4, 8, 10, 12, 16, 19)
+    return (4, 8, 12, 16, 19)
+
+
+# Feats → Epic Boon Feats (Prerequisite: Level 19+), rules/SRD_CC_v5.2.pdf p. 88.
+EPIC_BOON_IDS: tuple[str, ...] = (
+    'boon_of_combat_prowess',
+    'boon_of_dimensional_travel',
+    'boon_of_fate',
+    'boon_of_irresistible_offense',
+    'boon_of_spell_recall',
+    'boon_of_the_night_spirit',
+    'boon_of_truesight',
+)
 
 
 def feat_at_level(unit, level: int) -> str:

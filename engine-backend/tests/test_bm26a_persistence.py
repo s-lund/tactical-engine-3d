@@ -16,12 +16,12 @@ import pytest
 from adventure.campaign_state import (CampaignRecord, CURRENT_SCHEMA, RECORD_V4_TO_V5,
                                       RECORD_V5_TO_V6, RECORD_V6_TO_V7, RECORD_V7_TO_V8,
                                       RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11,
-                                      RECORD_V11_TO_V12, RECORD_V12_TO_V13, SCHEMA6_STATE_DEFAULTS,
-                                      SCHEMA13_STATE_DEFAULTS)
+                                      RECORD_V11_TO_V12, RECORD_V12_TO_V13, RECORD_V13_TO_V14,
+                                      SCHEMA6_STATE_DEFAULTS, SCHEMA13_STATE_DEFAULTS)
 from adventure.campaign_store import CampaignStore
 from campaign_manual_saves import ManualStore, load
 from models import (SCHEMA5_UNIT_DEFAULTS, SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS,
-                    DroppedHeldItem, SaveRecord, SavedParty,
+                    SCHEMA14_UNIT_DEFAULTS, DroppedHeldItem, SaveRecord, SavedParty,
                     Unit, Vec2, Vec3, WorldSnapshot)
 from persist import JsonStore
 from storage_records import RecordUnavailable
@@ -55,6 +55,8 @@ def old_four(value):
                     hero.pop(field)
                 for field in SCHEMA12_UNIT_DEFAULTS:
                     hero.pop(field, None)
+                for field in SCHEMA14_UNIT_DEFAULTS:
+                    hero.pop(field, None)
                 hero.pop('wild_shape_forms', None)
             for rec in data[key]['state']['party']['records'].values():
                 for field in SCHEMA12_RECORD_DEFAULTS:
@@ -68,10 +70,10 @@ def test_genuine_bm15_records_migrate_recursive_snapshots_without_rewriting(tmp_
         identity = install(tmp_path, name)
         before = stored(tmp_path, identity)
         current = CampaignStore(tmp_path).get(identity)
-        assert current.schema_version == CURRENT_SCHEMA == 13
-        assert current.migrations[-9:] == [RECORD_V4_TO_V5, RECORD_V5_TO_V6, RECORD_V6_TO_V7,
+        assert current.schema_version == CURRENT_SCHEMA == 14
+        assert current.migrations[-10:] == [RECORD_V4_TO_V5, RECORD_V5_TO_V6, RECORD_V6_TO_V7,
                                           RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11,
-                                          RECORD_V11_TO_V12, RECORD_V12_TO_V13]
+                                          RECORD_V11_TO_V12, RECORD_V12_TO_V13, RECORD_V13_TO_V14]
         assert CampaignRecord.model_validate_json(current.model_dump_json()) == current
         for checkpoint in (current.snapshot, current.precombat):
             if checkpoint:
@@ -349,7 +351,7 @@ def test_genuine_old_quiet_digest_loads_and_old_combat_stays_engine_bound(tmp_pa
     before = BM15['manual_saves']['study_stranded']
     from campaign_api import dispatch
     session = load(quiet, tmp_path, CampaignStore(tmp_path), dispatch)
-    assert session.saved_record().schema_version == CURRENT_SCHEMA == 13
+    assert session.saved_record().schema_version == CURRENT_SCHEMA == 14
     assert ManualStore(tmp_path).get(quiet).version == 3
     with sqlite3.connect(ManualStore(tmp_path).path) as db:
         assert db.execute('SELECT payload FROM saves WHERE id=?', (quiet,)).fetchone()[0] == before
