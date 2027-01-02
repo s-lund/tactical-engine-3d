@@ -107,3 +107,10 @@
 - Put gear into the store before the last build of the figure. Seven bodies show faults that its owner hides.
 - `store.py put <kind>` rewrites the set file of that kind (`gear/store/<kind>.json`). If an older set of the same kind is to stay, copy that file to `<set>.json` first.
 - `through` judges by the three nearest points and can be wrong both ways on thin cloth and between two hands (it said 35 mm where nothing touched). Before you move an arm, and once at the end for hands against all cloth (`skirt_*`, not only the front), run the exact test: `python scripts/cuts.py KIND "hand_*" "skirt_*,pelvis"`. A hand that rested in the side of a coat through the whole resting pose was found only this way.
+- The build report line "lifted out of the ground" is a fault, not a repair: the whole figure rises by what one part dips. Measure the height of every part at the end of `down`, and of the feet or the base in every attack. Then move the part that dips (a shin, a hem, a flame), not the body (`spread_out` in `gear/hulk.py` turns up hems under a lying body).
+- The leg solver turns the knee down when the foot is higher than the hip. Lying figures: foot flat on the ground, knee up.
+- A two-handed weapon reaches behind the fists. Keep the fists that far from the trunk and the head in every pose, also halfway between two poses.
+- Arms that flip between two poses got opposite wrist directions. Take the direction of the forearm, made square to the shaft.
+- Before delivery run `cuts.py` for all hands, forearms, weapons and the tail against the whole body, in all movements, not only for the attacks. Guard, getting up and walking hide the most contacts. If a run ends without lines, it was cut short: repeat it in parts.
+- A flame column, a robe or a root that leans needs its lowest hand's breadth bound to the base.
+- Shade is baked with hanging arms: the dark armpit looks like a bruise on a raised arm. Brighten it where the arm opens (`airy` in `gear/hulk.py`).
