@@ -26,6 +26,9 @@
 | A coat looks pale although its average color is right | too little depth: compare the 10 % darkest and 10 % lightest points with the drawing, not only the mean | stronger shading from normals and bends, same color |
 | Ribs or flutes turn into light and dark squares after shrinking | four points for each rib are too few to keep a round one | seven points for each rib |
 | Metal and leather turn gray when the skin is made darker | one brightness factor for the whole model (`tone`) | let gear keep a share of its own brightness (`toned(..., keep=)` in `monsters/black_dragon/winged_kit.py`) |
+| Dark triangles on cloth, mostly beside hems and cords | points that lie buried under another piece are black, and shrinking stretches the triangle out into the light | `gear_shapes.even_shade(parts)` after the bake, and a floor for the stored shade (0.25) |
+| A seam between two skins at the neck although paint and shape agree | each skin stored its own shade there (0.36 and 0.60) | give both the same shade along the edge (`bake` in `monsters/flesh_golem/build.py`) |
+| Inside of an open mouth is blue-gray | almost black paint mirrors the sky | brighter, redder paint; the shade makes it dark |
 
 ## People, hair and cloth
 
@@ -46,6 +49,12 @@
 | Bare thigh in front of a long skirt | the leg steps wider than the cloth of the store swings | `store.py` hides the legs under a closed skirt that ends below 400 mm |
 | A mantle opens like a fan in the attack | cloak thrown back by 30 degrees and more while the trunk already bends | 10 to 20 degrees at the blow, back to 5 within a quarter of a second |
 | A crown sinks into a bald head | made on a head with hair | `store.py` widens rings for every skull |
+| One side of a robe whips out and back within two or three frames, also in the resting pose | `Skirts.follow` takes hold of the tip of a boot for a moment; `check` does not see it | `calm` in `library/people/cultist_fanatic/moves.py`: median over 0.3 s, then soft. Measure how far one frame stands out from its neighbors: above 15 degrees it shows |
+| The lower half of a robe stands up to the hip and bares a leg for half a second | `Skirts.follow` measures a boot that is higher than the hinge at the knee, and the angle points upwards (up to 168 degrees) | leave out angles above about 58 degrees in the lower bones (`skirt_?2`) and bridge the gap (`calm`, same file). List the largest angle of every cloth bone for each movement, and look at every attack from both sides: `check` and a test for boots showing through stay silent |
+| A boot heel comes out through the back of a robe in a lunge | the cloth follows the legs along four directions only; a heel between two of them is missed | `room_for_boots` in the same file measures the finished shapes. Measure against the outermost layer: under a coat the inner robe may be pierced, nobody sees it |
+| Robe swings through the ground when its owner falls on his back or gets up, or he floats 30 cm high | the back of the robe is thrown behind him, and `keep_above` lifts the whole figure for it | route over a squat and sitting, and `drawn_along` (same file): the back stays on the ground and is drawn along |
+| Ragged flaps at the shoulder when both arms go up | coat, front panel and robe follow chest and arm in different shares | all layers of the chest take the same weights from the nearest skin; what the coat hides anyway moves 1 cm inwards |
+| Torn knees look into black on other bodies | the store hides the skin that lies under cloth, also behind a hole | `gear.bare = 70.0`: the skin stays up to that height above the knee (mm) |
 
 ## Mesh and file
 
@@ -83,6 +92,7 @@
 | `valid=false` stays although the file is good now | note of an earlier failed import | `A deliver` removes the line |
 | "Can't find file uid" once after delivery | moved pictures had their own number | harmless, gone at the next start |
 | Test hangs | a model is null and the test waits for it | every call has a time limit; look for SCRIPT ERROR in the log |
+| `deliver` says `only 0 of 2 pictures were read in`, and the import log says `Unrecognized UID` | Godot still remembered the pictures that were moved aside and left notes (`*.webp.import`, `valid=false`) without a picture | deliver once more: it moves such notes aside now. The demonstrations stay good meanwhile, because the picture inside the model is used, uncompressed |
 
 ## Working
 
@@ -95,3 +105,5 @@
 - A solid body for the solver must be closed, and nested bodies must be measured one by one: the inside of one hides the outside of the other. Give it the thickness of the armor, not of the skin.
 - Run two or three jobs side by side with `OMP_NUM_THREADS=2`; without the limit each takes all cores and all of them get slower.
 - Put gear into the store before the last build of the figure. Seven bodies show faults that its owner hides.
+- `store.py put <kind>` rewrites the set file of that kind (`gear/store/<kind>.json`). If an older set of the same kind is to stay, copy that file to `<set>.json` first.
+- `through` judges by the three nearest points and can be wrong both ways on thin cloth and between two hands (it said 35 mm where nothing touched). Before you move an arm, and once at the end for hands against all cloth (`skirt_*`, not only the front), run the exact test: `python scripts/cuts.py KIND "hand_*" "skirt_*,pelvis"`. A hand that rested in the side of a coat through the whole resting pose was found only this way.

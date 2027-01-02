@@ -400,6 +400,8 @@ def aside(kind, base):
     for f in old:
         to.mkdir(parents=True, exist_ok=True)
         for x in (f, f.with_name(f.name + ".import")): x.exists() and shutil.move(str(x), str(to / x.name))
+    for m in d.glob(f"{kind}_*.import"):      # a note without its picture is left over from an import that failed, and it would make the next one fail too
+        if m.with_suffix("").suffix in (".png", ".jpg", ".webp") and not m.with_suffix("").exists(): to.mkdir(parents=True, exist_ok=True); shutil.move(str(m), str(to / m.name))
     for note in (base.parent / ".godot" / "imported").glob(f"{kind}.glb-*.md5"): note.unlink()
     os.utime(d / f"{kind}.glb")      # Godot only looks at files whose time has changed
     n = len(old)

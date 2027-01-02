@@ -12,8 +12,9 @@ All builders are in `workshop-3d/` (local). Each needs only Python with numpy, s
 | Crabs, insects, shells | `giant_crab/c2_kit.py` | |
 | Snakes, snake bodies with arms, upright lizard people | `monsters/shape_folk/` (`folk.py` arms, grips and blows, `serpent.py` coils, `drake.py` and `fishhead.py` heads, `muscle.py`); examples `giant_constrictor_snake`, `merrow`, `salamander`, `kobold_warrior`, `shelleater_chief` | keeps weapon and forearms out of the body by itself |
 | Skeletons, undead | `burial_skeleton/group_b_kit.py` | |
+| Bare giant of sewn skin | `monsters/flesh_golem` (`anatomy.py` shapes the muscles on a shared body, gear from `gear/golem_bonds.py`) | |
 | Spirits, elementals, slime | `monsters/spell_summons`, `shared/sdf_kit.py` | |
-| People that must look like their drawing | `library/people/<kind>/build.py` on `gear/gear_kit.py`; examples `naomi` (robes, long hair, staff), `azure_king` (plates, scales, cloak, beard, trident and shield) | one skin from the 27 shared bodies, own face, own clothes with swinging bones, own movements; clothes and arms are gear ([gear.md](gear.md)) |
+| People that must look like their drawing | `library/people/<kind>/build.py` on `gear/gear_kit.py`; examples `naomi` (robes, long hair, staff), `cultist_fanatic` (open coat over a robe, falls and gets up in it, two hands on a dagger), `azure_king` (plates, scales, cloak, beard, trident and shield) | one skin from the 27 shared bodies, own face, own clothes with swinging bones, own movements; clothes and arms are gear ([gear.md](gear.md)) |
 | People, quick, from the store | `library/people/<kind>/recipe.json` with `assemble.py`; batches: `build_fey_batch.py`, `build_orc_leaders.py` | body, face, hair and gear as modules; the workshop's own skills `sprite-to-3d`, `fit-to-bodies`, `weapon-holds` |
 | Gear alone | `gear/sea_king.py`, `gear/shore_seer.py` with `gear/store.py` and `gear/try_on.py` | [gear.md](gear.md) |
 | Props | `library/props/<kind>` | |
