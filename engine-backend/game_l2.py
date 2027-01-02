@@ -238,7 +238,17 @@ class L2AbilityMixin:
             # retain the completed initial hit, including optional rerolls and
             # its type. The independent end-of-turn damage is not halved.
             if not c5_damage_ready:
-                faces = self._maybe_empower(caster, dice_faces, 4)
+                oc_faces = (
+                    self._tier4_apply_overchannel(
+                        caster, ability, dice,
+                        dice_count=len(dice_faces),
+                        die_sides=4,
+                        slot_level=effective_rank,
+                    )
+                    if hasattr(self, "_tier4_apply_overchannel")
+                    else None
+                )
+                faces = oc_faces if oc_faces is not None else self._maybe_empower(caster, dice_faces, 4)
                 io_bonus = 0
                 if result.d20 == 20:
                     from srd.epic_boons import irresistible_offense_nat20_bonus
@@ -266,7 +276,17 @@ class L2AbilityMixin:
             self._set_timed(target, "acid_arrow", 1, source=caster.id)
             target.timed_spell_modifiers['acid_arrow'] = retained_modifiers
         else:
-            initial = self._maybe_empower(caster, dice.roll_faces(damage_dice, 4), 4)
+            oc_faces = (
+                self._tier4_apply_overchannel(
+                    caster, ability, dice,
+                    dice_count=damage_dice,
+                    die_sides=4,
+                    slot_level=effective_rank,
+                )
+                if hasattr(self, "_tier4_apply_overchannel")
+                else None
+            )
+            initial = oc_faces if oc_faces is not None else self._maybe_empower(caster, dice.roll_faces(damage_dice, 4), 4)
             damage = self._cut_damage_roll(caster, dice, sum(initial), ability.label) // 2
             self._hurt(target, damage, dice, damage_type='acid', source=caster, spell=ability.id)
         from combat import overshoot_tile
@@ -557,11 +577,20 @@ class L2AbilityMixin:
         # half on WIS save; on fail, caster tracks target & target cannot Hide or
         # benefit from Invisible against the caster while concentrating.
         rank = self._l2_effective_rank(ability)
+        from srd.c5_tier4 import update_tier4_meta
+        update_tier4_meta(caster, overchannel_cast_spell=None)
         dice = Dice(self.rng)
         dc = unit_spell_save_dc(caster, ability.id)
         save = resolve_save(dice, target=target, score=target.wisdom, dc=dc, ability="WIS", botanical_context=self.botanical_context)
-        faces = dice.roll_faces(3 + rank - 2, 8)
-        faces = self._maybe_empower(caster, faces, 8)
+        dice_count = 3 + rank - 2
+        oc_faces = (
+            self._tier4_apply_overchannel(
+                caster, ability, dice, dice_count=dice_count, die_sides=8, slot_level=rank,
+            )
+            if hasattr(self, "_tier4_apply_overchannel")
+            else None
+        )
+        faces = oc_faces if oc_faces is not None else self._maybe_empower(caster, dice.roll_faces(dice_count, 8), 8)
         damage = self._cut_damage_roll(caster, dice, sum(faces), ability.label)
         if save.success:
             damage = damage // 2

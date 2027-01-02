@@ -730,8 +730,9 @@ def resolve_unit_attack(
             result = replace(result, damage=result.damage + io_bonus)
     from srd.epic_boons import blindsight_range_squares, has_truesight_to
     from srd.grapple import distance as _mi_dist
+    _mi_bs = blindsight_range_squares(attacker)
     _bypasses_mirror = has_truesight_to(attacker, defender) or (
-        _mi_dist(attacker, defender) <= blindsight_range_squares(attacker)
+        _mi_bs > 0 and _mi_dist(attacker, defender) <= _mi_bs
     )
     if result.outcome == "hit" and observer_can_see(attacker, defender, units, botanical_context=botanical_context) and not _bypasses_mirror:
         mirrors = [e for e in defender.status_sources if e["spell"] == "mirror_image"]

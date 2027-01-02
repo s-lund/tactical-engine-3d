@@ -189,6 +189,7 @@ def format_save_line(
     d20_other: int | None = None,
     advantage: bool = False,
     disadvantage: bool = False,
+    damage_modifier: int = 0,
 ) -> tuple[str, str]:
     """Return (spell line, optional damage line)."""
     result = "succeeds" if success else "fails"
@@ -214,9 +215,13 @@ def format_save_line(
     rolled = faces_text(faces)
     n = len(faces)
     die = 8
-    dmg = f"{ability_name} {n}d{die} = {rolled} = {damage} {damage_type}"
-    if n <= 1:
+    if damage_modifier:
+        mod_txt = signed(damage_modifier)
+        dmg = f"{ability_name} {n}d{die}{mod_txt} = {rolled} {mod_txt} = {damage} {damage_type}"
+    elif n <= 1:
         dmg = f"{ability_name} {n}d{die} = {rolled} {damage_type}"
+    else:
+        dmg = f"{ability_name} {n}d{die} = {rolled} = {damage} {damage_type}"
     return spell, dmg
 
 

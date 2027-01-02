@@ -189,6 +189,9 @@ def _execute_hand_mode(
     meta: dict[str, Any],
     mode: str,
     target: Unit | None,
+    *,
+    is_cast_turn: bool = False,
+    ability: Any = None,
 ) -> dict[str, Any]:
     """Execute one of the four Arcane Hand modes (or Grasping Hand crush)."""
     origin = (int(meta["origin"][0]), int(meta["origin"][1]))
@@ -242,7 +245,14 @@ def _execute_hand_mode(
         dealt = 0
         nd = clenched_fist_dice(slot_level)
         if hit:
-            faces = dice.roll_faces(nd * (2 if crit else 1), 8)
+            oc_faces = (
+                session._tier4_apply_overchannel(
+                    caster, ability, dice, dice_count=nd * (2 if crit else 1), die_sides=8, slot_level=slot_level,
+                )
+                if is_cast_turn and ability is not None and hasattr(session, "_tier4_apply_overchannel")
+                else None
+            )
+            faces = oc_faces if oc_faces is not None else dice.roll_faces(nd * (2 if crit else 1), 8)
             dealt = damage_after_traits(target, sum(faces), "force")
             target.hp = max(0, target.hp - dealt)
             if target.hp == 0:
@@ -424,6 +434,8 @@ def resolve_arcane_hand(
             chosen_mode = "interposing_hand"
 
     # Spend Action and spell slot atomically after all validations & cancel check.
+    from srd.c5_tier4 import update_tier4_meta
+    update_tier4_meta(caster, overchannel_cast_spell=None)
     if caster.action_available:
         caster.action_available = False
     else:
@@ -454,7 +466,7 @@ def resolve_arcane_hand(
         "spell", actor=caster.name, attack_name="Arcane Hand",
         text=f"{caster.name} casts Arcane Hand (AC {ARCANE_HAND_AC}, {meta['hp']} HP, Concentration 1 min).",
     )
-    _execute_hand_mode(session, caster, meta, chosen_mode, target)
+    _execute_hand_mode(session, caster, meta, chosen_mode, target, is_cast_turn=True, ability=ability)
     session._disarm()
     session.show_deployment_zone = False
     return session.to_state()

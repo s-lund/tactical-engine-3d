@@ -449,6 +449,7 @@ def _spell_damage_or_heal_spec(
     from srd.spell_access import SPELLS as _SPELLS_P9
     _overchannel_active = (
         overchannel_armed(caster)
+        and ability.resource != "wand_charges"
         and 1 <= rank <= 5
         and "wizard" in (_SPELLS_P9.get(aid) or {}).get("classes", [])
     )
@@ -585,7 +586,14 @@ def _spell_damage_or_heal_spec(
 
     # --- Saving-throw single-target & area damage spells ---
     if aid == "sacred_flame":
-        return dmg(cantrip_damage_count(aid, c_level, 1), 8, "radiant", half_on_save=False)
+        from srd.c5_l6_12_classes import blessed_strikes_potent_cantrip_bonus
+        return dmg(
+            cantrip_damage_count(aid, c_level, 1),
+            8,
+            "radiant",
+            mod=blessed_strikes_potent_cantrip_bonus(caster, aid),
+            half_on_save=False,
+        )
     if aid == "vicious_mockery":
         return dmg(cantrip_damage_count(aid, c_level, 1), 4, "psychic", half_on_save=False)
     if aid == "dissonant_whispers":

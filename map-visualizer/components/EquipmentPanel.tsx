@@ -22,7 +22,7 @@ export function EquipmentPanel({ rows, loot, busy, onAction }: {
     </section>)}
     {!rows.length && <p className="mt-2">Create a saved party to manage personal equipment.</p>}
     {rows.map(row => <details key={row.id} className="mt-3 border-t border-zinc-700 pt-2">
-      <summary className="cursor-pointer">{row.name} · {row.weight.toFixed(1)} / {row.capacity} lb</summary>
+      <summary className="cursor-pointer">{row.name} · {(Math.round(row.weight * 10) / 10).toFixed(1)} / {row.capacity} lb</summary>
       {row.armor_class !== undefined && <p className="mt-1 text-xs text-amber-200">AC {row.armor_class} · {row.attack_name}</p>}
       {!!row.armor_warnings?.length && <ul className="mt-1 space-y-0.5 rounded border border-amber-700/70 bg-amber-950/60 px-2 py-1 text-xs text-amber-200">
         {row.armor_warnings.map((warning, idx) => <li key={idx}>{warning}</li>)}

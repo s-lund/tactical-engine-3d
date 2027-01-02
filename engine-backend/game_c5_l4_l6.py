@@ -102,6 +102,8 @@ class C5L4L6Mixin:
         """Validate and spend Action/Bonus + L4–L6 spell slot; returns spent slot rank."""
         if ability.disabled_reason:
             raise ValueError(ability.disabled_reason)
+        from srd.c5_tier4 import update_tier4_meta
+        update_tier4_meta(caster, overchannel_cast_spell=None)
         min_rank = int(ability.slot_level or 0)
         requested = getattr(ability, "paid_slot_level", None)
         if min_rank >= 1 and caster.leveled_spell_this_turn:
@@ -516,7 +518,12 @@ class C5L4L6Mixin:
             return self.to_state()
         dice = Dice(self.rng)
         dice_count = 8 + max(0, rank - 4)
-        raw = dice.roll(dice_count, 8)
+        oc_faces = (
+            self._tier4_apply_overchannel(caster, ability, dice, dice_count=dice_count, die_sides=8, slot_level=rank)
+            if hasattr(self, "_tier4_apply_overchannel")
+            else None
+        )
+        raw = sum(oc_faces) if oc_faces is not None else dice.roll(dice_count, 8)
         dc = unit_spell_save_dc(caster, ability.id)
         is_plant = (target.creature_type or "").strip().lower() == "plant"
         if is_plant:
@@ -558,8 +565,18 @@ class C5L4L6Mixin:
         ]
         dice = Dice(self.rng)
         bludg_dice = 2 + max(0, rank - 4)
-        raw_bludg = dice.roll(bludg_dice, 10)
-        raw_cold = dice.roll(4, 6)
+        oc_bludg = (
+            self._tier4_apply_overchannel(caster, ability, dice, dice_count=bludg_dice, die_sides=10, slot_level=rank)
+            if hasattr(self, "_tier4_apply_overchannel")
+            else None
+        )
+        raw_bludg = sum(oc_bludg) if oc_bludg is not None else dice.roll(bludg_dice, 10)
+        oc_cold = (
+            self._tier4_apply_overchannel(caster, ability, dice, dice_count=4, die_sides=6, slot_level=rank)
+            if hasattr(self, "_tier4_apply_overchannel")
+            else None
+        )
+        raw_cold = sum(oc_cold) if oc_cold is not None else dice.roll(4, 6)
         dc = unit_spell_save_dc(caster, ability.id)
         area = AreaEffect(
             id=f"ice_storm:{caster.id}",
@@ -933,14 +950,25 @@ class C5L4L6Mixin:
             "spell", actor=caster.name, attack_name=ability.label,
             text=f"{caster.name} summons squirming Black Tentacles (20-ft square Difficult Terrain).",
         )
-        self._trigger_black_tentacles_area(caster, area)
+        self._trigger_black_tentacles_area(caster, area, cast_turn=True)
         return self.to_state()
 
-    def _trigger_black_tentacles_area(self: GameSession, caster: Unit, area: AreaEffect, *, only_unit: Unit | None = None) -> None:
+    def _trigger_black_tentacles_area(
+        self: GameSession,
+        caster: Unit,
+        area: AreaEffect,
+        *,
+        only_unit: Unit | None = None,
+        cast_turn: bool = False,
+    ) -> None:
         tile_set = {(t.x, t.y) for t in area.tiles}
         hit_ids = list(area.meta.get("hit_this_turn", []))
         dc = unit_spell_save_dc(caster, "black_tentacles")
         dice = Dice(self.rng)
+        bt_ab = None
+        if cast_turn and hasattr(self, "_tier4_apply_overchannel"):
+            from srd.abilities import get_ability
+            bt_ab = get_ability("black_tentacles")
         candidates = [only_unit] if only_unit is not None else list(self.units.values())
         for target in candidates:
             if target is None or target.hp <= 0 or target.dead or target.controller == "scenery" or target.id in hit_ids:
@@ -951,7 +979,14 @@ class C5L4L6Mixin:
             save = resolve_save(dice, target=target, score=target.strength, dc=dc, ability="STR",
                                 source=caster, units=self.units.values())
             if not save.success:
-                raw = dice.roll(3, 6)
+                oc_faces = (
+                    self._tier4_apply_overchannel(
+                        caster, bt_ab, dice, dice_count=3, die_sides=6, slot_level=int(area.slot_level or 4),
+                    )
+                    if bt_ab is not None
+                    else None
+                )
+                raw = sum(oc_faces) if oc_faces is not None else dice.roll(3, 6)
                 dealt = self._l4_l6_hurt(target, raw, dice, damage_type="bludgeoning", source=caster, spell="black_tentacles")
                 if "freedom_of_movement" not in target.conditions and "restrained" not in target.condition_immunities:
                     self._add_status(
@@ -1286,7 +1321,12 @@ class C5L4L6Mixin:
         dc = unit_spell_save_dc(caster, ability.id)
         save = resolve_save(dice, target=target, score=target.wisdom, dc=dc, ability="WIS",
                             source=caster, units=self.units.values())
-        raw = dice.roll(dice_count, 10)
+        oc_faces = (
+            self._tier4_apply_overchannel(caster, ability, dice, dice_count=dice_count, die_sides=10, slot_level=rank)
+            if hasattr(self, "_tier4_apply_overchannel")
+            else None
+        )
+        raw = sum(oc_faces) if oc_faces is not None else dice.roll(dice_count, 10)
         dmg = raw // 2 if save.success else raw
         dealt = self._l4_l6_hurt(target, dmg, dice, damage_type="psychic", source=caster, spell="phantasmal_killer")
         if not save.success and target.hp > 0 and not target.dead:
@@ -1370,7 +1410,12 @@ class C5L4L6Mixin:
         ]
         dice = Dice(self.rng)
         init_dice = 10 + 2 * max(0, rank - 4)
-        raw = dice.roll(init_dice, 4)
+        oc_faces = (
+            self._tier4_apply_overchannel(caster, ability, dice, dice_count=init_dice, die_sides=4, slot_level=rank)
+            if hasattr(self, "_tier4_apply_overchannel")
+            else None
+        )
+        raw = sum(oc_faces) if oc_faces is not None else dice.roll(init_dice, 4)
         dc = unit_spell_save_dc(caster, ability.id)
         self._disarm()
         self.show_deployment_zone = False
@@ -1458,7 +1503,12 @@ class C5L4L6Mixin:
                 continue
             save = resolve_save(dice, target=target, score=target.dexterity, dc=dc, ability="DEX",
                                 source=caster, units=self.units.values())
-            raw = dice.roll(dice_count, 8)
+            oc_faces = (
+                self._tier4_apply_overchannel(caster, ability, dice, dice_count=dice_count, die_sides=8, slot_level=rank)
+                if hasattr(self, "_tier4_apply_overchannel")
+                else None
+            )
+            raw = sum(oc_faces) if oc_faces is not None else dice.roll(dice_count, 8)
             dmg = raw // 2 if save.success else raw
             dealt = self._l4_l6_hurt(target, dmg, dice, damage_type="fire", source=caster, spell="wall_of_fire")
             self._push_log(
@@ -1703,7 +1753,12 @@ class C5L4L6Mixin:
         ]
         dice = Dice(self.rng)
         dice_count = 8 + max(0, rank - 5)
-        raw = dice.roll(dice_count, 8)
+        oc_faces = (
+            self._tier4_apply_overchannel(caster, ability, dice, dice_count=dice_count, die_sides=8, slot_level=rank)
+            if hasattr(self, "_tier4_apply_overchannel")
+            else None
+        )
+        raw = sum(oc_faces) if oc_faces is not None else dice.roll(dice_count, 8)
         dc = unit_spell_save_dc(caster, ability.id)
         self._disarm()
         self.show_deployment_zone = False
@@ -1946,16 +2001,27 @@ class C5L4L6Mixin:
         self._refresh_area_projection()
         self._push_log("spell", actor=caster.name, attack_name=ability.label,
                        text=f"{caster.name} conjures Cloudkill (20-ft Heavily Obscured Sphere; drifts 10 ft away each turn).")
-        self._trigger_cloudkill_area(caster, area)
+        self._trigger_cloudkill_area(caster, area, cast_turn=True)
         return self.to_state()
 
-    def _trigger_cloudkill_area(self: GameSession, caster: Unit, area: AreaEffect, *, only_unit: Unit | None = None) -> None:
+    def _trigger_cloudkill_area(
+        self: GameSession,
+        caster: Unit,
+        area: AreaEffect,
+        *,
+        only_unit: Unit | None = None,
+        cast_turn: bool = False,
+    ) -> None:
         tile_set = {(t.x, t.y) for t in area.tiles}
         hit_ids = list(area.meta.get("hit_this_turn", []))
         rank = int(area.meta.get("slot_level", 5))
         dice_count = 5 + max(0, rank - 5)
         dc = unit_spell_save_dc(caster, "cloudkill")
         dice = Dice(self.rng)
+        ck_ab = None
+        if cast_turn and hasattr(self, "_tier4_apply_overchannel"):
+            from srd.abilities import get_ability
+            ck_ab = get_ability("cloudkill")
         candidates = [only_unit] if only_unit is not None else list(self.units.values())
         for target in candidates:
             if target is None or target.hp <= 0 or target.dead or target.controller == "scenery" or target.id in hit_ids:
@@ -1965,7 +2031,12 @@ class C5L4L6Mixin:
             hit_ids.append(target.id)
             save = resolve_save(dice, target=target, score=target.constitution, dc=dc, ability="CON",
                                 source=caster, units=self.units.values())
-            raw = dice.roll(dice_count, 8)
+            oc_faces = (
+                self._tier4_apply_overchannel(caster, ck_ab, dice, dice_count=dice_count, die_sides=8, slot_level=rank)
+                if ck_ab is not None
+                else None
+            )
+            raw = sum(oc_faces) if oc_faces is not None else dice.roll(dice_count, 8)
             dmg = raw // 2 if save.success else raw
             dealt = self._l4_l6_hurt(target, dmg, dice, damage_type="poison", source=caster, spell="cloudkill")
             note = "saves for half" if save.success else "fails CON save"

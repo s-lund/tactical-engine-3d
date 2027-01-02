@@ -1610,7 +1610,8 @@ def has_blessed_strikes(unit: Unit) -> bool:
 def blessed_strikes_choice(unit: Unit) -> str:
     if not has_blessed_strikes(unit):
         return ""
-    return str(_meta(unit).get("blessed_strikes", ""))
+    lc = getattr(unit, "level_choices", None) or {}
+    return str(_meta(unit).get("blessed_strikes") or lc.get("blessed_strikes", ""))
 
 
 def set_blessed_strikes_choice(unit: Unit, choice: str) -> str:
@@ -1667,6 +1668,17 @@ def blessed_strikes_potent_cantrip_bonus(caster: Unit, spell_id: str) -> int:
     if not is_cleric_cantrip(spell_id):
         return 0
     return max(0, ability_modifier(caster.wisdom))
+
+
+def improved_blessed_strikes_temp_hp(caster: Unit, spell_id: str) -> int:
+    """Cleric L14 Improved Blessed Strikes — Potent Spellcasting (SRD 5.2 p. 38):
+    2 × WIS modifier Temporary Hit Points to self or a creature within 60 ft on Cleric cantrip damage.
+    """
+    if caster.class_level < 14 or blessed_strikes_choice(caster) != "potent_spellcasting":
+        return 0
+    if not is_cleric_cantrip(spell_id):
+        return 0
+    return max(0, 2 * ability_modifier(caster.wisdom))
 
 
 def has_divine_intervention(unit: Unit) -> bool:
@@ -1937,7 +1949,8 @@ def has_elemental_fury(unit: Unit) -> bool:
 def elemental_fury_choice(unit: Unit) -> str:
     if not has_elemental_fury(unit):
         return ""
-    return str(_meta(unit).get("elemental_fury", ""))
+    lc = getattr(unit, "level_choices", None) or {}
+    return str(_meta(unit).get("elemental_fury") or lc.get("elemental_fury", ""))
 
 
 def set_elemental_fury_choice(unit: Unit, choice: str) -> str:

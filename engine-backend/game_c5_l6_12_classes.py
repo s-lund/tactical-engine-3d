@@ -106,6 +106,7 @@ from srd.c5_l6_12_classes import (
     forceful_blow_followup_path,
     forceful_blow_push_path,
     hunters_mark_damage_die,
+    improved_blessed_strikes_temp_hp,
     instinctive_pounce_distance,
     is_sculpted_target,
     l6_12_condition_immune,
@@ -906,26 +907,97 @@ class C5L6To12ClassMixin:
             already_applied_this_cast=already_applied_affinity,
         )
         if is_cantrip:
-            cleric_potent = blessed_strikes_potent_cantrip_bonus(caster, spell_id)
-            bonus += cleric_potent
+            bonus += blessed_strikes_potent_cantrip_bonus(caster, spell_id)
             bonus += elemental_fury_potent_cantrip_bonus(caster, spell_id)
-            # Cleric L14 Improved Blessed Strikes (p. 38): Potent Spellcasting grants 2xWIS Temp HP within 60 ft.
-            if cleric_potent > 0 and caster.class_level >= 14:
-                from srd.dice import ability_modifier as _ab_mod
-                from srd.grapple import distance as _fp_dist
-                thp = max(2, 2 * _ab_mod(caster.wisdom))
-                allies = [
-                    u for u in self.units.values()
-                    if u.controller == caster.controller and u.hp > 0 and not u.dead and _fp_dist(caster, u) <= 12
-                ]
-                recipient = min(allies, key=lambda u: (u.temp_hp, u.hp)) if allies else caster
-                if thp > recipient.temp_hp:
-                    recipient.temp_hp = thp
-                    self._push_log(
-                        "buff", actor=caster.name, target=recipient.name, attack_name="Improved Blessed Strikes",
-                        text=f"Improved Blessed Strikes grants {recipient.name} {thp} Temporary Hit Points.",
-                    )
         return bonus
+
+    def _l6_12_apply_improved_blessed_strikes_temp_hp(
+        self: GameSession,
+        caster: Unit,
+        spell_id: str,
+        damage_dealt: int,
+    ) -> Unit | None:
+        """Cleric → Level 14: Improved Blessed Strikes — Potent Spellcasting (SRD 5.2 p. 38).
+
+        When a Cleric cantrip deals damage to a creature, grant 2 × WIS modifier
+        Temporary Hit Points to yourself or another creature within 60 feet.
+        """
+        if damage_dealt <= 0:
+            return None
+        thp = improved_blessed_strikes_temp_hp(caster, spell_id)
+        if thp <= 0:
+            return None
+        from models import DecisionOption
+        from srd.grapple import distance as _fp_dist
+
+        allies = [
+            u for u in self.units.values()
+            if u.controller == caster.controller
+            and u.hp > 0
+            and not u.dead
+            and _fp_dist(caster, u) <= 12
+        ]
+        if not allies:
+            allies = [caster] if caster.hp > 0 and not caster.dead else []
+        benefiting = [u for u in allies if u.temp_hp < thp]
+        if not benefiting:
+            return None
+        if (
+            caster.controller == "player"
+            and len(benefiting) > 1
+            and self.pending_decision is None
+        ):
+            benefiting.sort(key=lambda u: (0 if u.id == caster.id else 1, u.hp - u.hp_max, u.name))
+            self._offer_decision(
+                caster,
+                "Improved Blessed Strikes",
+                f"Your Cleric cantrip dealt damage! Grant {thp} Temporary Hit Points to yourself or an ally within 60 feet:",
+                kind="improved_blessed_strikes",
+                options=[
+                    DecisionOption(
+                        id=u.id,
+                        label=f"{u.name} (HP {u.hp}/{u.hp_max}, Temp {u.temp_hp})",
+                        target_id=u.id,
+                    )
+                    for u in benefiting
+                ],
+                data={"temp_hp": thp},
+            )
+            return None
+        recipient = min(benefiting, key=lambda u: (u.temp_hp, u.hp - u.hp_max, u.id != caster.id))
+        recipient.temp_hp = max(recipient.temp_hp, thp)
+        self._push_log(
+            "buff",
+            actor=caster.name,
+            target=recipient.name,
+            attack_name="Improved Blessed Strikes",
+            text=f"Improved Blessed Strikes grants {recipient.name} {thp} Temporary Hit Points.",
+        )
+        return recipient
+
+    def _decide_improved_blessed_strikes(
+        self: GameSession,
+        caster: Unit,
+        option: Any,
+        data: dict[str, Any],
+        action: Any,
+    ) -> GameState:
+        self.pending_decision = None
+        self._decision_data = {}
+        if option.id == "skip":
+            return self.to_state()
+        thp = int(data.get("temp_hp", 0))
+        target = self.units.get(option.target_id or option.id)
+        if target is not None and target.hp > 0 and not target.dead and thp > target.temp_hp:
+            target.temp_hp = thp
+            self._push_log(
+                "buff",
+                actor=caster.name,
+                target=target.name,
+                attack_name="Improved Blessed Strikes",
+                text=f"Improved Blessed Strikes grants {target.name} {thp} Temporary Hit Points.",
+            )
+        return self.to_state()
 
     def _l6_12_superior_hunters_prey(
         self: GameSession,

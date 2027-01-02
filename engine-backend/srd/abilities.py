@@ -1644,7 +1644,7 @@ def slot_detail(unit: Unit, ability: AbilityDef) -> str | None:
         return f"{economy} · {left} {noun} left"
     if ability.id == "wild_companion":
         ws = unit.feature_uses.get("wild_shape", 0)
-        slots = sum(getattr(unit, f"spell_slots_{r}", 0) for r in (1, 2, 3, 4, 5, 6))
+        slots = sum(getattr(unit, f"spell_slots_{r}", 0) for r in range(1, 10))
         return f"Magic action · {ws} Wild Shape · {slots} slots"
     if ability.id == "eat_goodberry":
         left = unit.feature_uses.get("goodberries", 0)
@@ -1711,7 +1711,7 @@ def slot_detail(unit: Unit, ability: AbilityDef) -> str | None:
         bits: list[str] = []
         if free > 0:
             bits.append("1 free (Long Rest)")
-        elif not any(getattr(unit, f'spell_slots_{r}_max', 0) for r in (1, 2, 3, 4, 5, 6)):
+        elif not any(getattr(unit, f'spell_slots_{r}_max', 0) for r in range(1, 10)):
             bits.append("Free cast used (Long Rest)")
         if unit.spell_slots_1_max > 0 or unit.spell_slots_1 > 0:
             noun = "slot" if unit.spell_slots_1 == 1 else "slots"

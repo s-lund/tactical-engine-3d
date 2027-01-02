@@ -503,6 +503,24 @@ class PartyHero(Strict):
     unit: Unit
     resources: list[Resource]
 
+    @model_validator(mode='after')
+    def _include_high_level_spell_slots(self) -> 'PartyHero':
+        """Surface Level 7–9 spell slots alongside L1–L6 without altering frozen campaign_player.py."""
+        existing = {r.label for r in self.resources}
+        missing: list[Resource] = []
+        for rank in (7, 8, 9):
+            label = f'Level {rank} spell slots'
+            maximum = getattr(self.unit, f'spell_slots_{rank}_max', 0)
+            if maximum and label not in existing:
+                missing.append(Resource(label=label, value=f'{getattr(self.unit, f"spell_slots_{rank}", 0)} / {maximum}'))
+        if missing:
+            insert_at = len(self.resources)
+            for idx, r in enumerate(self.resources):
+                if r.label.endswith('spell slots') or r.label == 'Hit Point Dice':
+                    insert_at = idx + 1
+            self.resources = [*self.resources[:insert_at], *missing, *self.resources[insert_at:]]
+        return self
+
 
 class Source(Strict):
     id: str

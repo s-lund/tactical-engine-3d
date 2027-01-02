@@ -3228,6 +3228,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         return self.to_state()
 
     def _spend_cast(self, caster: Unit, ability) -> None:
+        from srd.c5_tier4 import update_tier4_meta
+        update_tier4_meta(caster, overchannel_cast_spell=None)
         spend_ability_cast(self, caster, ability)
 
     def _end_concentration(self, caster_id: str, *, full_duration_elapsed: bool = False) -> None:
@@ -3928,16 +3930,32 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         hit = result.outcome == "hit"
         doused: int | None = None
         if hit and not c5_damage_ready:
-            faces = self._maybe_empower(caster, list(result.damage_faces), damage_die)
-            faces = self._c5_burst_damage_faces(caster, ability, faces=faces,
-                die=damage_die, dice=dice, hit=hit)
+            oc_faces = (
+                self._tier4_apply_overchannel(
+                    caster, ability, dice,
+                    dice_count=len(result.damage_faces),
+                    die_sides=damage_die,
+                )
+                if hasattr(self, "_tier4_apply_overchannel")
+                else None
+            )
+            if oc_faces is not None:
+                faces = oc_faces
+            else:
+                faces = self._maybe_empower(caster, list(result.damage_faces), damage_die)
+                faces = self._c5_burst_damage_faces(caster, ability, faces=faces,
+                    die=damage_die, dice=dice, hit=hit)
+            potent_bonus = 0
+            if ability.slot_level == 0:
+                from srd.c5_l6_12_classes import blessed_strikes_potent_cantrip_bonus
+                potent_bonus = blessed_strikes_potent_cantrip_bonus(caster, ability.id)
             io_bonus = 0
             if result.d20 == 20:
                 from srd.epic_boons import irresistible_offense_nat20_bonus
                 io_bonus = irresistible_offense_nat20_bonus(caster)
             result = replace(
                 result,
-                damage=self._cut_damage_roll(caster, dice, sum(faces) + damage_modifier + io_bonus, ability.label),
+                damage=self._cut_damage_roll(caster, dice, sum(faces) + damage_modifier + potent_bonus + io_bonus, ability.label),
                 damage_faces=tuple(faces),
             )
             if io_bonus > 0:
@@ -4102,6 +4120,10 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         )
         if after:
             return getattr(self, after[0])(**after[1],result=result)
+        if ability.slot_level == 0 and hasattr(self, "_l6_12_apply_improved_blessed_strikes_temp_hp"):
+            dealt_for_ibs = (taken if hit else result.damage) if (hit or result.damage > 0) else 0
+            if dealt_for_ibs > 0:
+                self._l6_12_apply_improved_blessed_strikes_temp_hp(caster, ability.id, dealt_for_ibs)
         return self.to_state()
 
 
@@ -4120,15 +4142,19 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
          botanical_context=self.botanical_context)
         faces: list[int] = []
         damage = 0
+        dealt = 0
+        from srd.c5_l6_12_classes import blessed_strikes_potent_cantrip_bonus
+        potent_bonus = blessed_strikes_potent_cantrip_bonus(caster, ability.id)
         if not save.success:
             from srd.c5_cantrips import damage_count
             faces = dice.roll_faces(damage_count(ability.id, caster.class_level, 1), 8)
-            damage = self._cut_damage_roll(caster, dice, sum(faces), ability.label)
-            self._hurt(target, damage, dice, damage_type='radiant', source=caster, spell=ability.id)
+            damage = self._cut_damage_roll(caster, dice, sum(faces) + potent_bonus, ability.label)
+            dealt = self._hurt(target, damage, dice, damage_type='radiant', source=caster, spell=ability.id)
         else:
             from srd.c5_cantrips import damage_count
             faces, damage = self._potent_cantrip_damage(caster, ability, target, dice,
-                damage_count(ability.id, caster.class_level, 1), 8, 'radiant')
+                damage_count(ability.id, caster.class_level, 1), 8, 'radiant', potent_bonus)
+            dealt = damage
         self._spend_cast(caster, ability)
         self._disarm()
         self.show_deployment_zone = False
@@ -4151,6 +4177,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             d20_other=save.d20_other,
             advantage=save.advantage,
             disadvantage=save.disadvantage,
+            damage_modifier=potent_bonus,
         )
         self._push_log(
             "save",
@@ -4199,6 +4226,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             save_dc=dc,
             save_success=save.success,
         )
+        if dealt > 0 and hasattr(self, "_l6_12_apply_improved_blessed_strikes_temp_hp"):
+            self._l6_12_apply_improved_blessed_strikes_temp_hp(caster, ability.id, dealt)
         return self.to_state()
 
     def _resolve_heal(
@@ -4573,11 +4602,18 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         dart_count = (ability.resource_cost + 2 if ability.resource == "wand_charges"
                       else 2 + ability.slot_level)
         counts = self._allocate_magic_missile_darts(targets, dart_count)
+        from srd.c5_tier4 import update_tier4_meta
+        update_tier4_meta(caster, overchannel_cast_spell=None)
         per_target: list[tuple[Unit, list[int], int]] = []
         for target, n in zip(targets, counts, strict=True):
             if n <= 0:
                 continue
-            faces = self._maybe_empower(caster, [dice.roll(1, 4) for _ in range(n)], 4)
+            oc_faces = (
+                self._tier4_apply_overchannel(caster, ability, dice, dice_count=n, die_sides=4)
+                if hasattr(self, "_tier4_apply_overchannel")
+                else None
+            )
+            faces = oc_faces if oc_faces is not None else self._maybe_empower(caster, [dice.roll(1, 4) for _ in range(n)], 4)
             total = sum(self._cut_damage_roll(caster, dice, face + 1, ability.label + " dart") for face in faces)
             per_target.append((target, faces, total))
         self._spend_cast(caster, ability)

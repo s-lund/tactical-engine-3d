@@ -7,23 +7,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from combat import chebyshev_distance, facing_toward
-from los import has_los, occluder_cells
-from models import AreaEffect, CombatTargetResult, DecisionOption, GameState, ImpactSpec, Unit, Vec2, Vec3
+from combat import chebyshev_distance
+from models import AreaEffect, DecisionOption, GameState, ImpactSpec, Unit, Vec2
 from runtime_ids import new_id
-from srd.abilities import get_ability, unit_spell_save_dc
+from srd.abilities import unit_spell_save_dc
 from srd.c5_l6_12_classes import (
     aura_radius_squares,
     druid_land_type,
-    in_paladin_aura,
-    is_sculpted_target,
     l6_12_condition_immune,
 )
 from srd.c5_monk import focus_save_dc
 from srd.c5_tier4 import (
     TIER4_ALL_ACTIVE_IDS,
     TIER4_AREAS,
-    WISH_DUPLICATE_SPELLS,
     has_archdruid,
     has_dragon_wings,
     has_holy_nimbus,
@@ -32,7 +28,6 @@ from srd.c5_tier4 import (
     has_natures_sanctuary,
     has_natures_veil,
     has_overchannel,
-    has_peerless_skill,
     has_perfect_focus,
     has_persistent_rage,
     has_quivering_palm,
@@ -40,22 +35,17 @@ from srd.c5_tier4 import (
     has_superior_hunters_defense,
     has_superior_inspiration,
     has_survivor,
-    has_words_of_creation,
     holy_nimbus_active,
     holy_nimbus_radiant_damage,
     overchannel_armed,
     tier4_meta,
     tick_studied_attacks_turn_end,
-    unit_in_dim_or_dark,
     update_tier4_meta,
 )
 from srd.c5_warlock import pact_slot_profile
 from srd.dice import Dice, ability_modifier
 from srd.feature_rules import has_feat, incapacitated
 from srd.grapple import distance as fp_dist
-from srd.hide import observer_can_see, would_have_los
-from srd.saves import resolve_save
-from srd.sheets import apply_sheet, range_squares
 from srd.spell_access import SPELLS
 from srd.status import remove_status, sync_status
 from srd.w4_wards import effective_creature_type
@@ -73,16 +63,6 @@ def _cube_cells(origin: tuple[int, int], size_tiles: int, grid: Any) -> list[Vec
     for x in range(start_x, start_x + size_tiles):
         for y in range(start_y, start_y + size_tiles):
             if 0 <= x < grid.width and 0 <= y < grid.height:
-                out.append(Vec2(x=x, y=y))
-    return out
-
-
-def _sphere_cells(origin: tuple[int, int], radius_tiles: int, grid: Any) -> list[Vec2]:
-    ox, oy = origin
-    out: list[Vec2] = []
-    for x in range(max(0, ox - radius_tiles), min(grid.width, ox + radius_tiles + 1)):
-        for y in range(max(0, oy - radius_tiles), min(grid.height, oy + radius_tiles + 1)):
-            if chebyshev_distance((ox, oy), (x, y)) <= radius_tiles:
                 out.append(Vec2(x=x, y=y))
     return out
 
@@ -457,15 +437,31 @@ class C5Tier4Mixin:
         *,
         dice_count: int,
         die_sides: int,
+        slot_level: int | None = None,
     ) -> list[int] | None:
-        """If Overchannel is armed on a L1–L5 Wizard spell, return maximized faces & apply backlash."""
+        """If Overchannel is armed (or active for this cast) on a L1–L5 Wizard spell,
+        return maximized faces & apply Necrotic backlash at most once per cast (SRD 5.2 p. 82).
+        """
+        if dice_count <= 0 or die_sides <= 1:
+            return None
+        if getattr(ability, "resource", None) == "wand_charges":
+            return None
+        aid = str(getattr(ability, "id", "") or "")
+        entry = SPELLS.get(aid)
+        if not (entry and entry.get("level", 0) >= 1 and "wizard" in entry.get("classes", [])):
+            return None
+        rank = int(
+            slot_level
+            if slot_level is not None
+            else (getattr(ability, "paid_slot_level", None) or getattr(ability, "slot_level", 0) or 0)
+        )
+        if not (1 <= rank <= 5):
+            return None
+        if tier4_meta(caster).get("overchannel_cast_spell") == aid:
+            return [die_sides] * dice_count
         if not overchannel_armed(caster):
             return None
-        rank = int(getattr(ability, "paid_slot_level", None) or getattr(ability, "slot_level", 0) or 0)
-        entry = SPELLS.get(getattr(ability, "id", ""))
-        if not (1 <= rank <= 5 and entry and "wizard" in entry.get("classes", [])):
-            return None
-        update_tier4_meta(caster, overchannel_armed=None)
+        update_tier4_meta(caster, overchannel_armed=None, overchannel_cast_spell=aid)
         prior_uses = int(caster.feature_uses.get("overchannel_uses", 0))
         caster.feature_uses["overchannel_uses"] = prior_uses + 1
         if prior_uses >= 1:
@@ -500,74 +496,8 @@ class C5Tier4Mixin:
         return self.to_state()
 
     # ------------------------------------------------------------------
-    # Level 7–9 Spells
+    # Etherealness (other L7–L9 spells live in game_spells_l7_l9/)
     # ------------------------------------------------------------------
-
-    def _resolve_finger_of_death(self: GameSession, caster: Unit, ability: Any, target: Unit) -> GameState:
-        """Finger of Death (L7 Necromancy, SRD 5.2 p. 131)."""
-        self._spend_cast(caster, ability)
-        dc = unit_spell_save_dc(caster, ability.id)
-        dice = Dice(self.rng)
-        save = self._l6_12_resolve_save(target, score=target.constitution, dc=dc, ability="CON", source=caster, dice=dice)
-        raw = dice.roll(7, 8) + 30
-        dmg = raw // 2 if save.success else raw
-        was_humanoid = effective_creature_type(target) == "humanoid"
-        dealt = self._hurt(target, dmg, dice, damage_type="necrotic", source=caster)
-        note = "saves for half" if save.success else "fails CON save"
-        self._push_log(
-            "damage", actor=caster.name, target=target.name, damage=dealt, attack_name=ability.label,
-            text=f"{caster.name} casts Finger of Death on {target.name}: {note} ({save.total} vs DC {dc}) for {dealt} Necrotic damage!",
-        )
-        if was_humanoid and (target.hp <= 0 or target.dead):
-            z_id = f"zombie_{new_id()[:6]}"
-            zombie = apply_sheet(Unit(
-                id=z_id, name=f"{target.name} (Zombie)", kind="skeleton",
-                controller=caster.controller, position=target.position.model_copy(deep=True),
-                summon_kind="undead", summon_owner_id=caster.id,
-            ))
-            zombie.creature_type = "undead"
-            zombie.hp = zombie.hp_max = 22
-            zombie.armor_class = zombie.melee_defense = 8
-            self.units[z_id] = zombie
-            self._push_log("spell", actor=caster.name, text=f"{target.name} rises as a Zombie under {caster.name}'s command!")
-        self._disarm()
-        self._queue_ability_playback(
-            caster, target, ability=ability, outcome="hit", damage=dealt, damage_type="necrotic",
-            impact=ImpactSpec(style="column", asset="finger_of_death", origin=Vec2(x=caster.position.x, y=caster.position.y), target=Vec2(x=target.position.x, y=target.position.y)),
-        )
-        return self.to_state()
-
-    def _resolve_forcecage(self: GameSession, caster: Unit, ability: Any, *, aim: Vec2 | None) -> GameState:
-        """Forcecage (L7 Evocation, SRD 5.2 p. 133)."""
-        if aim is None:
-            raise ValueError("Choose a center point within 100 feet for Forcecage.")
-        cells = _cube_cells((aim.x, aim.y), 4, self.grid)
-        cell_set = {(t.x, t.y) for t in cells}
-        self._spend_cast(caster, ability)
-        trapped = [
-            u for u in self.units.values()
-            if u.controller != "scenery" and u.hp > 0 and not u.dead
-            and set(u.occupied_cells()).intersection(cell_set)
-        ]
-        self._begin_concentration(caster, ability, trapped or [caster])
-        area = AreaEffect(
-            id=new_id(), ability_id="forcecage", source_id=caster.id,
-            origin=aim, tiles=cells, slot_level=ability.slot_level,
-        )
-        caster.area_effects = [
-            *[a for a in caster.area_effects if a.meta.get("non_concentration")],
-            area,
-        ]
-        for u in trapped:
-            self._add_status(caster, u, "forcecage", ["restrained"], concentration=True)
-        self._refresh_area_projection()
-        self._disarm()
-        self._push_log("spell", actor=caster.name, attack_name=ability.label, text=f"{caster.name} encloses the area in an invisible Forcecage ({len(trapped)} creature(s) trapped).")
-        self._queue_ability_playback(
-            caster, caster, ability=ability, outcome="hit",
-            impact=ImpactSpec(style="buff", asset="forcecage", origin=Vec2(x=caster.position.x, y=caster.position.y), target=aim, tiles=cells),
-        )
-        return self.to_state()
 
     def _resolve_etherealness(self: GameSession, caster: Unit, ability: Any) -> GameState:
         """Etherealness (L7 Conjuration, SRD 5.2 p. 129)."""
@@ -591,460 +521,6 @@ class C5Tier4Mixin:
         caster.timed_conditions.pop("invisible", None)
         self._disarm()
         self._push_log("buff", actor=caster.name, text=f"{caster.name} returns from the Ethereal Plane.")
-        return self.to_state()
-
-    def _resolve_fire_storm(self: GameSession, caster: Unit, ability: Any, *, aim: Vec2 | None) -> GameState:
-        """Fire Storm (L7 Evocation, SRD 5.2 p. 131): 7d10 Fire DEX save, half on success."""
-        if aim is None:
-            raise ValueError("Choose a center point within 150 feet for Fire Storm.")
-        cells = _cube_cells((aim.x, aim.y), 4, self.grid)
-        cell_set = {(t.x, t.y) for t in cells}
-        self._spend_cast(caster, ability)
-        dc = unit_spell_save_dc(caster, ability.id)
-        dice = Dice(self.rng)
-        raw = dice.roll(7, 10)
-        bonus = self._l6_12_spell_damage_bonus(caster, ability.id, "fire", is_cantrip=False)
-        victims = [
-            u for u in self.units.values()
-            if u.controller != "scenery" and u.hp > 0 and not u.dead
-            and set(u.occupied_cells()).intersection(cell_set)
-        ]
-        results: list[CombatTargetResult] = []
-        total_dmg = 0
-        for victim in victims:
-            save = self._l6_12_resolve_save(victim, score=victim.dexterity, dc=dc, ability="DEX", source=caster, dice=dice)
-            dmg = self._l6_12_save_damage(victim, raw + bonus, save_ability="DEX", save_succeeded=save.success, half_on_save=True, caster=caster)
-            dealt = self._hurt(victim, dmg, dice, damage_type="fire", source=caster)
-            total_dmg += dealt
-            results.append(CombatTargetResult(unit_id=victim.id, damage=dealt, damage_type="fire", outcome="hit", downed=victim.hp <= 0))
-            self._push_log("damage", actor=caster.name, target=victim.name, damage=dealt, attack_name=ability.label,
-                           text=f"Fire Storm: {victim.name} {'saves for half' if save.success else 'fails DEX save'} ({save.total} vs DC {dc}) for {dealt} Fire damage.")
-        self._disarm()
-        self._queue_ability_playback(
-            caster, victims[0] if victims else caster, ability=ability, outcome="hit", damage=total_dmg, damage_type="fire",
-            impact=ImpactSpec(style="column", asset="fire_storm", origin=Vec2(x=caster.position.x, y=caster.position.y), target=aim, tiles=cells),
-            target_results=results,
-        )
-        return self.to_state()
-
-    def _resolve_power_word_stun(self: GameSession, caster: Unit, ability: Any, target: Unit) -> GameState:
-        """Power Word Stun (L8 Enchantment, SRD 5.2 p. 154)."""
-        self._spend_cast(caster, ability)
-        dc = unit_spell_save_dc(caster, ability.id)
-        if target.hp <= 150 and "stunned" not in target.condition_immunities:
-            remove_status(target, spell="power_word_stun", source=caster.id)
-            target.status_sources.append({
-                "spell": "power_word_stun",
-                "source": caster.id,
-                "side": caster.controller,
-                "conditions": ["stunned"],
-                "rounds": 100,
-                "dc": dc,
-            })
-            sync_status(target)
-            msg = f"{caster.name} speaks Power Word Stun: {target.name} ({target.hp} HP <= 150) is Stunned (CON DC {dc} at end of each turn)!"
-        else:
-            self._set_timed(target, "speed_zero", 1)
-            msg = f"{caster.name} speaks Power Word Stun: {target.name} has >150 HP — its Speed is 0 until {caster.name}'s next turn."
-        self._disarm()
-        self._push_log("spell", actor=caster.name, target=target.name, attack_name=ability.label, text=msg)
-        self._queue_ability_playback(
-            caster, target, ability=ability, outcome="hit",
-            impact=ImpactSpec(style="sound", asset="power_word_stun", origin=Vec2(x=caster.position.x, y=caster.position.y), target=Vec2(x=target.position.x, y=target.position.y)),
-        )
-        return self.to_state()
-
-    def _resolve_dominate_monster(self: GameSession, caster: Unit, ability: Any, target: Unit) -> GameState:
-        """Dominate Monster (L8 Enchantment, SRD 5.2 p. 126)."""
-        self._spend_cast(caster, ability)
-        dc = unit_spell_save_dc(caster, ability.id)
-        dice = Dice(self.rng)
-        fighting = target.controller != caster.controller
-        immune = "charmed" in target.condition_immunities or l6_12_condition_immune(target, "charmed", self.units.values())
-        save = self._l6_12_resolve_save(target, score=target.wisdom, dc=dc, ability="WIS", advantage=fighting, condition="charmed", source=caster, dice=dice)
-        if not save.success and not immune:
-            dur = 4800 if (getattr(ability, "paid_slot_level", None) or ability.slot_level) >= 9 else 600
-            self._begin_concentration(caster, ability, [target])
-            self._add_status(caster, target, "dominate_monster", ["charmed", "dominated"], concentration=True, rounds=dur, dc=dc)
-            text = f"{caster.name} dominates {target.name} (WIS {save.total} vs DC {dc})!"
-        else:
-            text = f"{target.name} resists Dominate Monster ({save.total} vs DC {dc})."
-        self._disarm()
-        self._push_log("spell", actor=caster.name, target=target.name, attack_name=ability.label, text=text)
-        self._queue_ability_playback(
-            caster, target, ability=ability, outcome="hit" if not save.success else "miss",
-            impact=ImpactSpec(style="buff", asset="dominate_monster", origin=Vec2(x=caster.position.x, y=caster.position.y), target=Vec2(x=target.position.x, y=target.position.y)),
-        )
-        return self.to_state()
-
-    def _resolve_befuddlement(self: GameSession, caster: Unit, ability: Any, target: Unit) -> GameState:
-        """Befuddlement (L8 Enchantment, SRD 5.2 p. 112): 10d12 Psychic INT save + blocks spells/Magic action."""
-        self._spend_cast(caster, ability)
-        dc = unit_spell_save_dc(caster, ability.id)
-        dice = Dice(self.rng)
-        save = self._l6_12_resolve_save(target, score=target.intelligence, dc=dc, ability="INT", source=caster, dice=dice)
-        raw = dice.roll(10, 12)
-        dmg = raw // 2 if save.success else raw
-        dealt = self._hurt(target, dmg, dice, damage_type="psychic", source=caster)
-        if not save.success and target.hp > 0:
-            self._add_status(caster, target, "befuddlement", ["befuddled"], concentration=False, rounds=100, dc=dc)
-            note = "fails INT save — cannot cast spells or take Magic actions"
-        else:
-            note = "saves for half"
-        self._disarm()
-        self._push_log("damage", actor=caster.name, target=target.name, damage=dealt, attack_name=ability.label,
-                       text=f"Befuddlement: {target.name} {note} ({save.total} vs DC {dc}) for {dealt} Psychic damage.")
-        self._queue_ability_playback(
-            caster, target, ability=ability, outcome="hit", damage=dealt, damage_type="psychic",
-            impact=ImpactSpec(style="column", asset="befuddlement", origin=Vec2(x=caster.position.x, y=caster.position.y), target=Vec2(x=target.position.x, y=target.position.y)),
-        )
-        return self.to_state()
-
-    def _resolve_sunburst(self: GameSession, caster: Unit, ability: Any, *, aim: Vec2 | None) -> GameState:
-        """Sunburst (L8 Evocation, SRD 5.2 p. 167): 12d6 Radiant + Blinded 1 min, Undead/Oozes Disadv."""
-        if aim is None:
-            raise ValueError("Choose a center point within 150 feet for Sunburst.")
-        cells = _sphere_cells((aim.x, aim.y), 6, self.grid)
-        cell_set = {(t.x, t.y) for t in cells}
-        self._spend_cast(caster, ability)
-        dc = unit_spell_save_dc(caster, ability.id)
-        dice = Dice(self.rng)
-        raw = dice.roll(12, 6)
-        bonus = self._l6_12_spell_damage_bonus(caster, ability.id, "radiant", is_cantrip=False)
-        # Dispel any Darkness areas overlapping the sunburst.
-        for unit in self.units.values():
-            unit.area_effects = [
-                a for a in unit.area_effects
-                if a.ability_id != "darkness" or not {(t.x, t.y) for t in a.tiles}.intersection(cell_set)
-            ]
-        self._refresh_area_projection()
-        victims = [
-            u for u in self.units.values()
-            if u.controller != "scenery" and u.hp > 0 and not u.dead
-            and set(u.occupied_cells()).intersection(cell_set)
-        ]
-        results: list[CombatTargetResult] = []
-        total_dmg = 0
-        for victim in victims:
-            ctype = effective_creature_type(victim)
-            disadv = ctype in {"undead", "ooze"}
-            save = self._l6_12_resolve_save(victim, score=victim.constitution, dc=dc, ability="CON", disadvantage=disadv, source=caster, dice=dice)
-            dmg = self._l6_12_save_damage(victim, raw + bonus, save_ability="CON", save_succeeded=save.success, half_on_save=True, caster=caster)
-            dealt = self._hurt(victim, dmg, dice, damage_type="radiant", source=caster)
-            total_dmg += dealt
-            if not save.success and not is_sculpted_target(caster, victim) and victim.hp > 0 and "blinded" not in victim.condition_immunities:
-                remove_status(victim, spell="sunburst", source=caster.id)
-                victim.status_sources.append({
-                    "spell": "sunburst", "source": caster.id, "side": caster.controller,
-                    "conditions": ["blinded"], "rounds": 10, "dc": dc,
-                })
-                sync_status(victim)
-            results.append(CombatTargetResult(unit_id=victim.id, damage=dealt, damage_type="radiant", outcome="hit", downed=victim.hp <= 0))
-            self._push_log("damage", actor=caster.name, target=victim.name, damage=dealt, attack_name=ability.label,
-                           text=f"Sunburst: {victim.name} {'saves for half' if save.success else 'fails CON save & is Blinded'} ({save.total} vs DC {dc}) for {dealt} Radiant damage.")
-        self._disarm()
-        self._queue_ability_playback(
-            caster, victims[0] if victims else caster, ability=ability, outcome="hit", damage=total_dmg, damage_type="radiant",
-            impact=ImpactSpec(style="column", asset="sunburst", origin=Vec2(x=caster.position.x, y=caster.position.y), target=aim, tiles=cells),
-            target_results=results,
-        )
-        return self.to_state()
-
-    def _resolve_power_word_heal(self: GameSession, caster: Unit, ability: Any, targets: list[Unit]) -> GameState:
-        """Power Word Heal (L9 Enchantment, SRD 5.2 p. 154) + Bard L20 Words of Creation (p. 33)."""
-        if not targets:
-            raise ValueError("Choose a willing creature for Power Word Heal.")
-        if len(targets) == 2:
-            if not has_words_of_creation(caster):
-                raise ValueError("Power Word Heal targets only one creature.")
-            if fp_dist(targets[0], targets[1]) > 2:
-                raise ValueError("Words of Creation requires the second target to be within 10 feet of the first.")
-        self._spend_cast(caster, ability)
-        total_healed = 0
-        cured_conds = ("charmed", "frightened", "paralyzed", "poisoned", "stunned", "prone")
-        for target in targets:
-            was_down = target.hp <= 0
-            healed = 0 if "healing_blocked" in target.conditions else max(0, target.hp_max - max(0, target.hp))
-            target.hp = min(target.hp_max, max(0, target.hp) + healed)
-            total_healed += healed
-            for cond in cured_conds:
-                remove_status(target, condition=cond)
-            if was_down and target.hp > 0:
-                self._stand_up(target)
-            self._push_log("heal", actor=caster.name, target=target.name, heal=healed, attack_name=ability.label,
-                           text=f"{caster.name} speaks Power Word Heal on {target.name}: restored {healed} HP (full) and cleared conditions!")
-        self._disarm()
-        self._queue_ability_playback(
-            caster, targets[0], ability=ability, outcome="hit", heal=total_healed,
-            impact=ImpactSpec(style="heal", asset="power_word_heal", origin=Vec2(x=caster.position.x, y=caster.position.y), target=Vec2(x=targets[0].position.x, y=targets[0].position.y)),
-            target_ids=[t.id for t in targets],
-        )
-        return self.to_state()
-
-    def _resolve_power_word_kill(self: GameSession, caster: Unit, ability: Any, targets: list[Unit]) -> GameState:
-        """Power Word Kill (L9 Enchantment, SRD 5.2 p. 154) + Bard L20 Words of Creation (p. 33)."""
-        if not targets:
-            raise ValueError("Choose a creature you can see for Power Word Kill.")
-        if len(targets) == 2:
-            if not has_words_of_creation(caster):
-                raise ValueError("Power Word Kill targets only one creature.")
-            if fp_dist(targets[0], targets[1]) > 2:
-                raise ValueError("Words of Creation requires the second target to be within 10 feet of the first.")
-        self._spend_cast(caster, ability)
-        dice = Dice(self.rng)
-        results: list[CombatTargetResult] = []
-        total_dmg = 0
-        for target in targets:
-            if target.hp <= 100:
-                slay_dmg = max(1, target.hp)
-                target.hp = 0
-                target.dead = True
-                from srd.dying import mark_zero_hp
-                mark_zero_hp(target)
-                total_dmg += slay_dmg
-                results.append(CombatTargetResult(unit_id=target.id, damage=slay_dmg, damage_type="psychic", outcome="hit", downed=True))
-                self._push_log("damage", actor=caster.name, target=target.name, damage=slay_dmg, attack_name=ability.label,
-                               text=f"{caster.name} speaks Power Word Kill: {target.name} (<= 100 HP) dies instantly!")
-            else:
-                raw = dice.roll(12, 12)
-                dealt = self._hurt(target, raw, dice, damage_type="psychic", source=caster)
-                total_dmg += dealt
-                results.append(CombatTargetResult(unit_id=target.id, damage=dealt, damage_type="psychic", outcome="hit", downed=target.hp <= 0))
-                self._push_log("damage", actor=caster.name, target=target.name, damage=dealt, attack_name=ability.label,
-                               text=f"{caster.name} speaks Power Word Kill: {target.name} (> 100 HP) takes {dealt} Psychic damage!")
-        self._disarm()
-        self._check_combat_over()
-        self._queue_ability_playback(
-            caster, targets[0], ability=ability, outcome="hit", damage=total_dmg, damage_type="psychic",
-            impact=ImpactSpec(style="sound", asset="power_word_kill", origin=Vec2(x=caster.position.x, y=caster.position.y), target=Vec2(x=targets[0].position.x, y=targets[0].position.y)),
-            target_ids=[t.id for t in targets], target_results=results,
-        )
-        return self.to_state()
-
-    def _resolve_wish(self: GameSession, caster: Unit, ability: Any) -> GameState:
-        """Wish (L9 Conjuration, SRD 5.2 p. 175) — duplicate L1–L8 spell or Major Party Restoration."""
-        from feature_choices import choose
-        choice, _ = choose(
-            caster, "wish", "Wish — Shape Reality",
-            "Choose a Level 1–8 spell to duplicate without slot/components, or invoke Major Wish Restoration:",
-            [DecisionOption(id=oid, label=lbl) for oid, lbl in WISH_DUPLICATE_SPELLS],
-        )
-        if choice == "skip":
-            self._disarm()
-            return self.to_state()
-        self._spend_cast(caster, ability)
-        dice = Dice(self.rng)
-        if choice == "wish_party_restore":
-            healed_total = 0
-            for ally in self.units.values():
-                if ally.controller == caster.controller and not ally.dead:
-                    gain = max(0, ally.hp_max - max(0, ally.hp))
-                    ally.hp = ally.hp_max
-                    healed_total += gain
-                    for cond in ("blinded", "charmed", "deafened", "frightened", "paralyzed", "poisoned", "stunned", "befuddled"):
-                        remove_status(ally, condition=cond)
-            self._disarm()
-            self._push_log("heal", actor=caster.name, heal=healed_total, attack_name="Wish",
-                           text=f"{caster.name} casts Wish: the entire party is restored to full Hit Points and cleansed of all ailments!")
-            pos = Vec2(x=caster.position.x, y=caster.position.y)
-            self._queue_ability_playback(
-                caster, caster, ability=ability, outcome="hit", heal=healed_total,
-                impact=ImpactSpec(style="heal", asset="wish", origin=pos, target=pos),
-            )
-            return self.to_state()
-        # Duplicate combat spell directly against nearest valid target/ally so Wish resolves cleanly in one action!
-        hostiles = [u for u in self.units.values() if u.controller != caster.controller and u.controller != "scenery" and u.hp > 0 and not u.dead]
-        allies = [u for u in self.units.values() if u.controller == caster.controller and u.hp > 0 and not u.dead]
-        hostiles.sort(key=lambda u: fp_dist(caster, u))
-        allies.sort(key=lambda u: u.hp - u.hp_max)
-        if choice == "heal" and allies:
-            tgt = allies[0]
-            gain = min(70, max(0, tgt.hp_max - tgt.hp))
-            tgt.hp = min(tgt.hp_max, tgt.hp + gain)
-            for cond in ("blinded", "deafened", "poisoned"):
-                remove_status(tgt, condition=cond)
-            self._push_log("heal", actor=caster.name, target=tgt.name, heal=gain, attack_name="Wish (Heal)",
-                           text=f"{caster.name}'s Wish duplicates Heal on {tgt.name}: +{gain} HP and cured conditions.")
-        elif choice == "greater_restoration" and allies:
-            tgt = allies[0]
-            for cond in ("charmed", "petrified", "poisoned", "befuddled", "exhaustion"):
-                remove_status(tgt, condition=cond)
-            self._push_log("buff", actor=caster.name, target=tgt.name, attack_name="Wish (Greater Restoration)",
-                           text=f"{caster.name}'s Wish duplicates Greater Restoration on {tgt.name}.")
-        elif hostiles:
-            tgt = hostiles[0]
-            dc = unit_spell_save_dc(caster, "wish")
-            if choice == "sunburst":
-                raw = dice.roll(12, 6)
-                for h in hostiles:
-                    if fp_dist(tgt, h) <= 6:
-                        sv = self._l6_12_resolve_save(h, score=h.constitution, dc=dc, ability="CON", source=caster, dice=dice)
-                        dealt = self._hurt(h, raw // 2 if sv.success else raw, dice, damage_type="radiant", source=caster)
-                        self._push_log("damage", actor=caster.name, target=h.name, damage=dealt, attack_name="Wish (Sunburst)",
-                                       text=f"Wish (Sunburst): {h.name} takes {dealt} Radiant damage.")
-            elif choice == "fire_storm":
-                raw = dice.roll(7, 10)
-                for h in hostiles:
-                    if fp_dist(tgt, h) <= 4:
-                        sv = self._l6_12_resolve_save(h, score=h.dexterity, dc=dc, ability="DEX", source=caster, dice=dice)
-                        dealt = self._hurt(h, raw // 2 if sv.success else raw, dice, damage_type="fire", source=caster)
-                        self._push_log("damage", actor=caster.name, target=h.name, damage=dealt, attack_name="Wish (Fire Storm)",
-                                       text=f"Wish (Fire Storm): {h.name} takes {dealt} Fire damage.")
-            elif choice == "finger_of_death":
-                raw = dice.roll(7, 8) + 30
-                sv = self._l6_12_resolve_save(tgt, score=tgt.constitution, dc=dc, ability="CON", source=caster, dice=dice)
-                dealt = self._hurt(tgt, raw // 2 if sv.success else raw, dice, damage_type="necrotic", source=caster)
-                self._push_log("damage", actor=caster.name, target=tgt.name, damage=dealt, attack_name="Wish (Finger of Death)",
-                               text=f"Wish (Finger of Death): {tgt.name} takes {dealt} Necrotic damage.")
-            elif choice == "power_word_stun":
-                if tgt.hp <= 150 and "stunned" not in tgt.condition_immunities:
-                    tgt.status_sources.append({"spell": "power_word_stun", "source": caster.id, "side": caster.controller, "conditions": ["stunned"], "rounds": 100, "dc": dc})
-                    sync_status(tgt)
-                else:
-                    self._set_timed(tgt, "speed_zero", 1)
-                self._push_log("spell", actor=caster.name, target=tgt.name, attack_name="Wish (Power Word Stun)",
-                               text=f"Wish duplicates Power Word Stun on {tgt.name}!")
-            elif choice == "dominate_monster":
-                sv = self._l6_12_resolve_save(tgt, score=tgt.wisdom, dc=dc, ability="WIS", advantage=True, condition="charmed", source=caster, dice=dice)
-                if not sv.success:
-                    self._add_status(caster, tgt, "dominate_monster", ["charmed", "dominated"], concentration=False, rounds=600, dc=dc)
-                self._push_log("spell", actor=caster.name, target=tgt.name, attack_name="Wish (Dominate Monster)",
-                               text=f"Wish (Dominate Monster) on {tgt.name}: {'dominated' if not sv.success else 'resisted'}.")
-        self._disarm()
-        pos = Vec2(x=caster.position.x, y=caster.position.y)
-        self._queue_ability_playback(
-            caster, caster, ability=ability, outcome="hit",
-            impact=ImpactSpec(style="buff", asset="wish", origin=pos, target=pos),
-        )
-        return self.to_state()
-
-    def _resolve_weird(self: GameSession, caster: Unit, ability: Any, *, aim: Vec2 | None) -> GameState:
-        """Weird (L9 Illusion, SRD 5.2 p. 174): 30-ft Sphere WIS save 10d10 Psychic + Frightened (5d10/turn)."""
-        if aim is None:
-            raise ValueError("Choose a center point within 120 feet for Weird.")
-        cells = _sphere_cells((aim.x, aim.y), 6, self.grid)
-        cell_set = {(t.x, t.y) for t in cells}
-        self._spend_cast(caster, ability)
-        dc = unit_spell_save_dc(caster, ability.id)
-        dice = Dice(self.rng)
-        victims = [
-            u for u in self.units.values()
-            if u.id != caster.id and u.controller != caster.controller and u.controller != "scenery"
-            and u.hp > 0 and not u.dead and set(u.occupied_cells()).intersection(cell_set)
-        ]
-        frightened_targets: list[Unit] = []
-        results: list[CombatTargetResult] = []
-        total_dmg = 0
-        raw = dice.roll(10, 10)
-        for victim in victims:
-            immune = "frightened" in victim.condition_immunities or l6_12_condition_immune(victim, "frightened", self.units.values())
-            save = self._l6_12_resolve_save(victim, score=victim.wisdom, dc=dc, ability="WIS", condition="frightened", source=caster, dice=dice)
-            dmg = raw // 2 if (save.success or immune) else raw
-            dealt = self._hurt(victim, dmg, dice, damage_type="psychic", source=caster)
-            total_dmg += dealt
-            if not save.success and not immune and victim.hp > 0:
-                frightened_targets.append(victim)
-                self._add_status(caster, victim, "weird", ["frightened"], concentration=True, rounds=10, dc=dc)
-                victim.frightened_of = caster.id
-            results.append(CombatTargetResult(unit_id=victim.id, damage=dealt, damage_type="psychic", outcome="hit", downed=victim.hp <= 0))
-            self._push_log("damage", actor=caster.name, target=victim.name, damage=dealt, attack_name=ability.label,
-                           text=f"Weird: {victim.name} {'saves for half' if save.success else 'fails WIS save & is Frightened'} ({save.total} vs DC {dc}) for {dealt} Psychic damage.")
-        if frightened_targets:
-            self._begin_concentration(caster, ability, frightened_targets)
-        self._disarm()
-        self._queue_ability_playback(
-            caster, victims[0] if victims else caster, ability=ability, outcome="hit", damage=total_dmg, damage_type="psychic",
-            impact=ImpactSpec(style="column", asset="weird", origin=Vec2(x=caster.position.x, y=caster.position.y), target=aim, tiles=cells),
-            target_results=results,
-        )
-        return self.to_state()
-
-    def _resolve_foresight(self: GameSession, caster: Unit, ability: Any, target: Unit) -> GameState:
-        """Foresight (L9 Divination, SRD 5.2 p. 133): 8h Adv on D20 Tests, Disadv on attacks vs target."""
-        self._spend_cast(caster, ability)
-        self._set_timed(target, "foresight", 4800)
-        self._disarm()
-        self._push_log("buff", actor=caster.name, target=target.name, attack_name=ability.label,
-                       text=f"{caster.name} bestows Foresight upon {target.name} (Advantage on D20 Tests, attackers have Disadvantage).")
-        self._queue_ability_playback(
-            caster, target, ability=ability, outcome="hit",
-            impact=ImpactSpec(style="buff", asset="foresight", origin=Vec2(x=caster.position.x, y=caster.position.y), target=Vec2(x=target.position.x, y=target.position.y)),
-        )
-        return self.to_state()
-
-    def _resolve_meteor_swarm(self: GameSession, caster: Unit, ability: Any, *, aim: Vec2 | None) -> GameState:
-        """Meteor Swarm (L9 Evocation, SRD 5.2 p. 148): 20d6 Fire + 20d6 Bludgeoning DEX save (half on pass)."""
-        if aim is None:
-            raise ValueError("Choose a center point for Meteor Swarm.")
-        cells = _sphere_cells((aim.x, aim.y), 4, self.grid)
-        cell_set = {(t.x, t.y) for t in cells}
-        self._spend_cast(caster, ability)
-        dc = unit_spell_save_dc(caster, ability.id)
-        dice = Dice(self.rng)
-        fire_raw = dice.roll(20, 6) + self._l6_12_spell_damage_bonus(caster, ability.id, "fire", is_cantrip=False)
-        bludg_raw = dice.roll(20, 6)
-        victims = [
-            u for u in self.units.values()
-            if u.controller != "scenery" and u.hp > 0 and not u.dead
-            and set(u.occupied_cells()).intersection(cell_set)
-        ]
-        results: list[CombatTargetResult] = []
-        total_dmg = 0
-        for victim in victims:
-            save = self._l6_12_resolve_save(victim, score=victim.dexterity, dc=dc, ability="DEX", source=caster, dice=dice)
-            f_dmg = self._l6_12_save_damage(victim, fire_raw, save_ability="DEX", save_succeeded=save.success, half_on_save=True, caster=caster)
-            b_dmg = self._l6_12_save_damage(victim, bludg_raw, save_ability="DEX", save_succeeded=save.success, half_on_save=True, caster=caster)
-            d1 = self._hurt(victim, f_dmg, dice, damage_type="fire", source=caster)
-            d2 = self._hurt(victim, b_dmg, dice, damage_type="bludgeoning", source=caster) if victim.hp > 0 else 0
-            dealt = d1 + d2
-            total_dmg += dealt
-            results.append(CombatTargetResult(unit_id=victim.id, damage=dealt, damage_type="fire", outcome="hit", downed=victim.hp <= 0))
-            self._push_log("damage", actor=caster.name, target=victim.name, damage=dealt, attack_name=ability.label,
-                           text=f"Meteor Swarm: {victim.name} {'saves for half' if save.success else 'fails DEX save'} ({save.total} vs DC {dc}) for {d1} Fire + {d2} Bludgeoning ({dealt} total)!")
-        self._disarm()
-        self._queue_ability_playback(
-            caster, victims[0] if victims else caster, ability=ability, outcome="hit", damage=total_dmg, damage_type="fire",
-            impact=ImpactSpec(style="column", asset="meteor_swarm", origin=Vec2(x=caster.position.x, y=caster.position.y), target=aim, tiles=cells),
-            target_results=results,
-        )
-        return self.to_state()
-
-    def _resolve_mass_heal(self: GameSession, caster: Unit, ability: Any) -> GameState:
-        """Mass Heal (L9 Abjuration, SRD 5.2 p. 147): up to 700 HP across visible allies within 60 ft."""
-        self._spend_cast(caster, ability)
-        pool = 700
-        allies = [
-            u for u in self.units.values()
-            if u.controller == caster.controller and not u.dead and fp_dist(caster, u) <= 12
-        ]
-        allies.sort(key=lambda u: u.hp - u.hp_max)
-        total_healed = 0
-        for ally in allies:
-            if pool <= 0:
-                break
-            for cond in ("blinded", "deafened"):
-                remove_status(ally, condition=cond)
-            if "healing_blocked" in ally.conditions:
-                continue
-            missing = max(0, ally.hp_max - max(0, ally.hp))
-            if missing <= 0:
-                continue
-            grant = min(pool, missing)
-            was_down = ally.hp <= 0
-            ally.hp = min(ally.hp_max, max(0, ally.hp) + grant)
-            if was_down and ally.hp > 0:
-                self._stand_up(ally)
-            pool -= grant
-            total_healed += grant
-        self._disarm()
-        self._push_log("heal", actor=caster.name, heal=total_healed, attack_name=ability.label,
-                       text=f"{caster.name} casts Mass Heal: restores {total_healed} total Hit Points across {len(allies)} ally/allies and cures Blinded/Deafened!")
-        pos = Vec2(x=caster.position.x, y=caster.position.y)
-        self._queue_ability_playback(
-            caster, caster, ability=ability, outcome="hit", heal=total_healed,
-            impact=ImpactSpec(style="heal", asset="mass_heal", origin=pos, target=pos),
-            target_ids=[a.id for a in allies],
-        )
         return self.to_state()
 
     # ------------------------------------------------------------------
@@ -1151,6 +627,8 @@ class C5Tier4Mixin:
     def _tier4_turn_end(self: GameSession, unit: Unit) -> None:
         """End-of-turn Tier-4 triggers: Studied Attacks tick, repeat saves, Hurl Through Hell return."""
         tick_studied_attacks_turn_end(unit)
+        if tier4_meta(unit).get("overchannel_cast_spell"):
+            update_tier4_meta(unit, overchannel_cast_spell=None)
         # Hunter L15 Superior Hunter's Defense expires at end of current turn (any unit's turn).
         for other in self.units.values():
             if tier4_meta(other).get("superior_hunters_defense_types"):

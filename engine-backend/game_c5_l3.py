@@ -625,10 +625,15 @@ class C5L3Mixin:
         ]
         caster.facing = facing_toward(origin, (aim.x, aim.y))
         self._spend_cast(caster, ability)
-        rank = max(3, ability.slot_level)
+        rank = max(3, int(getattr(ability, "paid_slot_level", None) or ability.slot_level))
         dice_count = 8 + (rank - 3)
         dice = Dice(self.rng)
-        raw = dice.roll(dice_count, 6)
+        oc_faces = (
+            self._tier4_apply_overchannel(caster, ability, dice, dice_count=dice_count, die_sides=6, slot_level=rank)
+            if hasattr(self, "_tier4_apply_overchannel")
+            else None
+        )
+        raw = sum(oc_faces) if oc_faces is not None else dice.roll(dice_count, 6)
         dc = unit_spell_save_dc(caster, ability.id)
         self._disarm()
         self.show_deployment_zone = False

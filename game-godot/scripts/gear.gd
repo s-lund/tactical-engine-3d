@@ -66,7 +66,7 @@ func _build(s: Dictionary, rows: Array) -> void:
 		var tabs := Ui.row(8, true)
 		tabs.custom_minimum_size.x = HALF * 2 + 24
 		for r: Dictionary in rows:
-			var b := Ui.choice("%s · %.1f / %s lb" % [r.name, r.weight, number(r.capacity)], "Bearer_" + r.id, r.id == who, func() -> void:
+			var b := Ui.choice("%s · %.1f / %s lb" % [r.name, round(r.weight * 10.0) / 10.0, number(r.capacity)], "Bearer_" + r.id, r.id == who, func() -> void:
 				who = r.id
 				_open = ""
 				_again())

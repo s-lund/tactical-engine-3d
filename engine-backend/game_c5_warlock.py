@@ -364,7 +364,7 @@ class C5WarlockMixin:
         if species_free_cast_available(victim, "hellish_rebuke"):
             opts.append("free")
         if victim.id not in self._spell_slot_turn.paid_casts:
-            for r in (1, 2, 3, 4, 5, 6):
+            for r in range(1, 10):
                 if getattr(victim, f"spell_slots_{r}", 0) > 0:
                     opts.append(r)
         return opts
@@ -505,7 +505,12 @@ class C5WarlockMixin:
         caster.concentrating_ability = "phantasmal_force"
         caster.concentration_rounds_left = 10
         caster.concentration_target_ids = [target.id]
-        raw = dice.roll(2, 8)
+        oc_faces = (
+            self._tier4_apply_overchannel(caster, ability, dice, dice_count=2, die_sides=8, slot_level=rank)
+            if hasattr(self, "_tier4_apply_overchannel")
+            else None
+        )
+        raw = sum(oc_faces) if oc_faces is not None else dice.roll(2, 8)
         dealt = self._hurt(target, raw, dice, damage_type="psychic", source=caster)
         remove_status(target, spell="phantasmal_force", source=caster.id)
         target.status_sources.append({
@@ -746,7 +751,9 @@ class C5WarlockMixin:
         return True
 
     def _spend_slot_for_ability(self: GameSession, caster: Unit, ability) -> int:
-        """Shared slot spender supporting Active Scroll, Warlock at-will/arcanum, Species free cast, and L1–L6 slots."""
+        """Shared slot spender supporting Active Scroll, Warlock at-will/arcanum, Species free cast, and L1–L9 slots."""
+        from srd.c5_tier4 import update_tier4_meta
+        update_tier4_meta(caster, overchannel_cast_spell=None)
         min_rank = int(ability.slot_level or 0)
         if min_rank <= 0:
             return 0

@@ -514,7 +514,7 @@ function CampaignEquipment({ data, busy, onIntent }: { data: CampaignView; busy:
   return <div>
     <nav aria-label="Equipment hero" className="sticky top-0 z-10 flex flex-wrap gap-2 bg-[#171510] pb-3">{data.equipment.map(row => <button key={row.id} className={`${button} aria-pressed:border-amber-200 aria-pressed:bg-amber-100/10 aria-pressed:text-amber-100`} aria-pressed={selectedEquipment?.id === row.id} onClick={() => setHeroId(row.id)}>{row.name}</button>)}</nav>
     <div className="mt-4">{selectedEquipment && [selectedEquipment].map(row => <section key={row.id} className="rounded border border-stone-700 p-3">
-      <h3 className="mb-3 font-semibold">{row.name} · {row.weight.toFixed(1)} / {row.capacity} lb</h3>
+      <h3 className="mb-3 font-semibold">{row.name} · {(Math.round(row.weight * 10) / 10).toFixed(1)} / {row.capacity} lb</h3>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3">{slots.map(slot => <label key={slot} className="text-xs capitalize text-stone-300">{label(slot)}
         <select aria-label={`${row.name} ${label(slot)}`} disabled={busy || !row.can_manage} className="mt-1 block w-full rounded bg-stone-800 p-2" value={String(row.equipped[slot] ?? "")}
           onChange={event => onIntent({ type: "equip", hero: row.id, slot, item: event.target.value || null })}>

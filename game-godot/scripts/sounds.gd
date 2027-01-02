@@ -5,19 +5,19 @@ const HEAVY := ["fighter", "paladin"]
 const MAIL := ["cleric", "ranger", "bandit_captain"]
 const LIGHT := ["elf_rogue", "rogue", "bard", "goblin_spear", "goblin_club_shield", "goblin_shaman", "goblin_archer", "goblin_boss", "bandit", "bandit_short_sword", "bandit_crossbow", "river_bandit", "kessel"]
 const KINDS := [      # the first that fits decides: [kind, words of the damage, words of the spell, words of the attack]
-	["radiant", ["radiant"], ["sacred", "guiding", "spirit_guardians", "sunbeam", "guardian_of_faith", "abjure_foes"], ["starry wisp"]],
+	["radiant", ["radiant"], ["sacred", "guiding", "spirit_guardians", "sunbeam", "sunburst", "holy_nimbus", "guardian_of_faith", "abjure_foes"], ["starry wisp"]],
 	["fire", ["fire"], ["fire", "flame", "burning", "hellish_rebuke"], ["fire", "torch"]],
 	["cold", ["cold"], ["frost", "sleet", "ice", "cone_of_cold", "freezing_sphere"], ["frost"]],
-	["lightning", ["lightning", "thunder"], ["shock", "thunder", "shatter", "lightning"], []],
-	["necrotic", ["necrotic"], ["chill_touch", "toll", "vampiric", "blight", "circle_of_death", "harm", "hex"], []],
+	["lightning", ["lightning", "thunder"], ["shock", "thunder", "shatter", "lightning", "storms_thunder"], []],
+	["necrotic", ["necrotic"], ["chill_touch", "toll", "vampiric", "blight", "circle_of_death", "finger_of_death", "power_word_kill", "harm", "hex"], []],
 	["acid", ["acid", "poison"], ["acid", "poison", "vitriolic", "cloudkill"], []],
-	["force", ["force", "psychic"], ["magic_missile", "eldritch", "disintegrate", "blade_barrier", "phantasmal", "geas", "eyebite"], []],
+	["force", ["force", "psychic"], ["magic_missile", "eldritch", "disintegrate", "blade_barrier", "phantasmal", "geas", "eyebite", "forcecage", "befuddlement", "weird", "power_word_stun", "dominate_monster", "hurl_through_hell", "quivering_palm", "overchannel", "wish"], []],
 	["buff", [], [], []],
 	["bite", [], [], ["bite", "fang", "jaws"]],
 	["blunt", ["bludgeon"], ["flurry_of_blows", "martial_arts"], ["mace", "hammer", "maul", "club", "flail", "staff", "slam", "unarmed", "flurry", "martial arts"]],
 	["pierce", ["pierc"], [], ["spear", "dagger", "rapier", "arrow", "bow", "javelin", "pike", "sting"]],
 	["slash", ["slash"], [], ["sword", "axe", "scimitar", "glaive", "halberd", "sickle", "claw", "hatchet"]]]
-const BUFFS := ["bless", "shield_of_faith", "mage_armor", "heroism", "aid", "large_form", "draconic_flight", "stonecunning", "adrenaline_rush", "patient_defense", "step_of_the_wind", "magical_cunning", "pact_of_the_blade", "fiendish_resilience"]
+const BUFFS := ["bless", "shield_of_faith", "mage_armor", "heroism", "aid", "large_form", "draconic_flight", "dragon_wings", "stonecunning", "adrenaline_rush", "patient_defense", "step_of_the_wind", "magical_cunning", "pact_of_the_blade", "fiendish_resilience", "foresight", "etherealness", "superior_defense", "natures_veil", "natures_sanctuary", "nature_magician", "merge_with_shadows", "stroke_of_luck", "blink_steps"]
 const WEAPONS := ["bite", "blunt", "pierce", "slash"]
 var battle: Battle
 var muted := false
@@ -167,7 +167,7 @@ static func kind_of(pb: Dictionary, attacker: Dictionary, big := false) -> Strin
 	var name_ := Look.text(pb.get("attack_name") if pb.get("attack_name") else attacker.get("attack_name"))
 	for k: Array in KINDS:
 		if k[0] == "buff" and (pb.get("delivery") == "buff" or id in BUFFS): return "buff"
-		if k[0] == "fire" and (id in ["fireball", "flame_strike", "wall_of_fire"] or (big and _any("%s %s %s" % [d, id, name_], ["fire"]))): return "fireball"
+		if k[0] == "fire" and (id in ["fireball", "flame_strike", "wall_of_fire", "fire_storm", "meteor_swarm"] or (big and _any("%s %s %s" % [d, id, name_], ["fire"]))): return "fireball"
 		if _any(d, k[1]) or _any(id, k[2]) or _any(name_, k[3]): return k[0]
 	return "force" if pb.get("delivery") in ["projectile", "column"] else "slash"
 

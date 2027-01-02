@@ -126,6 +126,7 @@ class DecisionMixin:
             'quivering_palm_set': '_decide_quivering_palm_set',
             'superior_hunters_defense': '_decide_superior_hunters_defense',
             'blink_steps': '_decide_blink_steps',
+            'improved_blessed_strikes': '_decide_improved_blessed_strikes',
         }
         if data['kind'] in _c5_ext_handlers:
             state = getattr(self, _c5_ext_handlers[data['kind']])(caster, option, data, action)

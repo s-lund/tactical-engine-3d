@@ -797,7 +797,15 @@ class WaveCMixin:
         meta = caster.metamagic_cast if caster.metamagic_cast.get("spell") == "ice_knife" else {}
         burst_type = meta.get("damage_type") or caster.spell_modifiers.get("ice_knife", {}).get("damage_type") or "cold"
         count = 1 + max(1, slot_level)
-        faces = self._maybe_empower(caster, dice.roll_faces(count, 6), 6)
+        oc_faces = None
+        if hasattr(self, "_tier4_apply_overchannel"):
+            from srd.abilities import get_ability
+            ik_ab = get_ability("ice_knife")
+            if ik_ab is not None:
+                oc_faces = self._tier4_apply_overchannel(
+                    caster, ik_ab, dice, dice_count=count, die_sides=6, slot_level=slot_level,
+                )
+        faces = oc_faces if oc_faces is not None else self._maybe_empower(caster, dice.roll_faces(count, 6), 6)
         raw_damage = self._cut_damage_roll(caster, dice, sum(faces), "Ice Knife")
         target_cells = list(target.occupied_cells())
         victims: list[Unit] = []
