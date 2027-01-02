@@ -4,12 +4,12 @@ Generated from `content/items/registry.json` (`rules/SRD_CC_v5.2.1.pdf`) by `scr
 
 ## Summary
 
-- **Total registered items:** `300` (plus dynamic L0–L9 `spell_scroll:<spell_id>` entries)
-- **Active declarative waves:** `wave_02_workshop_gear`
-- **3D model status:** dedicated `146` · tinted stand-in `93` · plain stand-in `4` · 2D icon-only `57`
-- **Categories:** apparel `46`, armor `76`, consumable `6`, gear `9`, potion `20`, rod `1`, shield `19`, staff `3`, wand `7`, weapon `110`, wondrous `3`
-- **Playable workshop 3D outfits wired / total:** `61` / `61` (`0` unwired · `14` non-equipment excluded)
-- **Playable workshop 3D held meshes wired / total:** `85` / `85` (`0` unwired · `5` non-equipment excluded)
+- **Total registered items:** `304` (plus dynamic L0–L9 `spell_scroll:<spell_id>` entries)
+- **Active declarative waves:** `wave_02_workshop_gear`, `wave_03_dedicated_standins`
+- **3D model status:** dedicated `158` · tinted stand-in `89` · plain stand-in `0` · 2D icon-only `57`
+- **Categories:** apparel `46`, armor `78`, consumable `6`, gear `9`, potion `20`, rod `1`, shield `19`, staff `3`, wand `8`, weapon `111`, wondrous `3`
+- **Playable workshop 3D outfits wired / total:** `63` / `63` (`0` unwired · `14` non-equipment excluded)
+- **Playable workshop 3D held meshes wired / total:** `91` / `91` (`0` unwired · `5` non-equipment excluded)
 - **Workshop 3D standalone head/cloak pieces wired:** `19`
 
 ## Items Using Stand-In or Shader-Tinted 3D Models (Dedicated 3D Backlog)
@@ -30,9 +30,7 @@ Generated from `content/items/registry.json` (`rules/SRD_CC_v5.2.1.pdf`) by `scr
 | `hat_of_many_spells` | Hat of Many Spells | very_rare | `tinted_standin` | `head:hood_raised` | `arcane` |
 | `plate_plus3` | +3 Plate Armor | legendary | `tinted_standin` | `outfit:harness` | `plus3` |
 | `studded_leather_plus3` | +3 Studded Leather Armor | legendary | `tinted_standin` | `outfit:studded` | `plus3` |
-| `breastplate` | Breastplate | mundane | `standin` | `outfit:as_fighter` | `none` |
-| `ring_mail` | Ring Mail | mundane | `standin` | `outfit:mail` | `none` |
-| `breastplate_plus1` | +1 Breastplate | rare | `tinted_standin` | `outfit:as_fighter` | `plus1` |
+| `breastplate_plus1` | +1 Breastplate | rare | `tinted_standin` | `outfit:breastplate_steel` | `plus1` |
 | `chain_mail_plus1` | +1 Chain Mail | rare | `tinted_standin` | `outfit:mail_gambeson` | `plus1` |
 | `chain_shirt_plus1` | +1 Chain Shirt | rare | `tinted_standin` | `outfit:tunic_mail` | `plus1` |
 | `half_plate_plus1` | +1 Half Plate Armor | rare | `tinted_standin` | `outfit:half_plate` | `plus1` |
@@ -45,7 +43,6 @@ Generated from `content/items/registry.json` (`rules/SRD_CC_v5.2.1.pdf`) by `scr
 | `half_plate_plus2` | +2 Half Plate Armor | very_rare | `tinted_standin` | `outfit:half_plate` | `plus2` |
 | `plate_plus2` | +2 Plate Armor | very_rare | `tinted_standin` | `outfit:harness` | `plus2` |
 | `studded_leather_plus2` | +2 Studded Leather Armor | very_rare | `tinted_standin` | `outfit:studded` | `plus2` |
-| `rod_of_resurrection` | Rod of Resurrection | legendary | `tinted_standin` | `held:staff_owl` | `radiant` |
 | `shield_plus2` | +2 Shield | rare | `tinted_standin` | `held:shield_kite_cross` | `plus2` |
 | `sentinel_shield` | Sentinel Shield | uncommon | `tinted_standin` | `held:shield_heater_sun` | `plus1` |
 | `shield_plus1` | +1 Shield | uncommon | `tinted_standin` | `held:shield_heater` | `plus1` |
@@ -55,13 +52,8 @@ Generated from `content/items/registry.json` (`rules/SRD_CC_v5.2.1.pdf`) by `scr
 | `staff_of_healing` | Staff of Healing | rare | `tinted_standin` | `held:staff_blossom` | `radiant` |
 | `staff_of_power` | Staff of Power | very_rare | `tinted_standin` | `held:staff_sapphire` | `arcane` |
 | `staff_of_striking` | Staff of Striking | very_rare | `tinted_standin` | `held:staff_antler` | `force` |
-| `wand_of_fireballs` | Wand of Fireballs | rare | `tinted_standin` | `held:crystal_focus` | `fire` |
-| `wand_of_lightning_bolts` | Wand of Lightning Bolts | rare | `tinted_standin` | `held:crystal_focus` | `lightning` |
-| `wand_of_the_war_mage_plus2` | Wand of the War Mage, +2 | rare | `tinted_standin` | `held:crystal_focus` | `plus2` |
-| `wand_of_magic_missiles` | Wand of Magic Missiles | uncommon | `standin` | `held:crystal_focus` | `force` |
-| `wand_of_the_war_mage_plus1` | Wand of the War Mage, +1 | uncommon | `tinted_standin` | `held:crystal_focus` | `plus1` |
-| `wand_of_web` | Wand of Web | uncommon | `standin` | `held:crystal_focus` | `stealth` |
-| `wand_of_the_war_mage_plus3` | Wand of the War Mage, +3 | very_rare | `tinted_standin` | `held:crystal_focus` | `plus3` |
+| `wand_of_the_war_mage_plus2` | Wand of the War Mage, +2 | rare | `tinted_standin` | `held:wand_war_mage` | `plus2` |
+| `wand_of_the_war_mage_plus3` | Wand of the War Mage, +3 | very_rare | `tinted_standin` | `held:wand_war_mage` | `plus3` |
 | `dagger_plus2` | +2 Dagger | rare | `tinted_standin` | `held:dagger_long` | `plus2` |
 | `dragon_slayer_longsword` | Dragon Slayer Longsword | rare | `tinted_standin` | `held:sword_arming` | `plus2` |
 | `flame_tongue_greatsword` | Flame Tongue Greatsword | rare | `tinted_standin` | `held:sword_great` | `fire` |

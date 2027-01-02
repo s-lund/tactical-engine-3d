@@ -366,10 +366,56 @@ def test_dynamic_merchants_surface_wave_2_gear_and_barter_equip_ac_attacks(tmp_p
 # ---------------------------------------------------------------------------
 
 
+def test_wave_03_dedicated_standins_and_zero_plain_standins():
+    # Plain stand-in armors upgraded to dedicated shared-skin outfits
+    bp = get_item("breastplate")
+    bp1 = get_item("breastplate_plus1")
+    rm = get_item("ring_mail")
+    assert bp is not None and bp.mesh_ref["id"] == "breastplate_steel" and bp.model_status == "dedicated"
+    assert bp1 is not None and bp1.mesh_ref["id"] == "breastplate_steel" and bp1.model_status == "tinted_standin"
+    assert rm is not None and rm.mesh_ref["id"] == "ring_mail_coat" and rm.model_status == "dedicated"
+
+    # All 7 wands upgraded off crystal_focus to bespoke medieval wand silhouettes + 3D-rendered icons
+    expected_wands = {
+        "wand_of_magic_missiles": ("wand_arcane_missile", "dedicated"),
+        "wand_of_web": ("wand_web_spindle", "dedicated"),
+        "wand_of_fireballs": ("wand_ember_brazier", "dedicated"),
+        "wand_of_lightning_bolts": ("wand_storm_fork", "dedicated"),
+        "wand_of_the_war_mage_plus1": ("wand_war_mage", "dedicated"),
+        "wand_of_the_war_mage_plus2": ("wand_war_mage", "tinted_standin"),
+        "wand_of_the_war_mage_plus3": ("wand_war_mage", "tinted_standin"),
+    }
+    for wid, (mesh_id, status) in expected_wands.items():
+        it = get_item(wid)
+        assert it is not None, f"Missing {wid}"
+        assert it.mesh_ref["kind"] == "held" and it.mesh_ref["id"] == mesh_id
+        assert it.mesh_ref["non_metallic"] is False
+        assert it.model_status == status
+        assert it.icon_source == "tinted_3d"
+
+    # Legendary Rod of Resurrection upgraded to dedicated 70 cm ceremonial scepter
+    rod = get_item("rod_of_resurrection")
+    assert rod is not None
+    assert rod.mesh_ref["kind"] == "held" and rod.mesh_ref["id"] == "rod_resurrection_scepter"
+    assert rod.mesh_ref["non_metallic"] is False
+    assert rod.model_status == "dedicated" and rod.icon_source == "tinted_3d"
+
+    # Displaced workshop meshes preserved as mundane SRD-grounded items
+    for iid, kind, mid in (
+        ("veteran_fighter_brigandine", "outfit", "as_fighter"),
+        ("riveted_mail_hauberk", "outfit", "mail"),
+        ("arcane_crystal_focus", "held", "crystal_focus"),
+        ("owl_carved_quarterstaff", "held", "staff_owl"),
+    ):
+        it = get_item(iid)
+        assert it is not None and it.mesh_ref["kind"] == kind and it.mesh_ref["id"] == mid and it.model_status == "dedicated"
+
+
 def test_gear_parity_report_is_fresh_and_zero_unwired_playable():
     parity = _load_script("gear_parity")
     text, errors = parity.build_report()
     assert not errors, f"gear_parity errors: {errors}"
+    assert "plain stand-in `0`" in text
     assert "Unwired playable 3D outfit sets (0):" in text
     assert "Unwired playable 3D held meshes (0):" in text
     out_md = ROOT / "docs/gear-parity.md"

@@ -1,0 +1,169 @@
+{
+  "wave_id": "wave_03_dedicated_standins",
+  "description": "Wave 3 dedicated 3D sculpts replacing remaining plain stand-ins (breastplate, ring_mail, wand_of_magic_missiles, wand_of_web), upgrading all 7 wands and rod_of_resurrection to bespoke held 3D silhouettes, and keeping the 4 displaced workshop assets (as_fighter, mail, crystal_focus, staff_owl) wired as mundane SRD-grounded items. Rules authority: rules/SRD_CC_v5.2.1.pdf.",
+  "srd_pin": "rules/SRD_CC_v5.2.1.pdf",
+  "overrides": {
+    "breastplate": {
+      "mesh_ref": {
+        "kind": "outfit",
+        "id": "breastplate_steel",
+        "keep_head": false,
+        "hide_hair": false,
+        "non_metallic": false
+      },
+      "model_status": "dedicated"
+    },
+    "breastplate_plus1": {
+      "mesh_ref": {
+        "kind": "outfit",
+        "id": "breastplate_steel",
+        "keep_head": false,
+        "hide_hair": false,
+        "non_metallic": false
+      },
+      "model_status": "tinted_standin"
+    },
+    "ring_mail": {
+      "mesh_ref": {
+        "kind": "outfit",
+        "id": "ring_mail_coat",
+        "keep_head": false,
+        "hide_hair": false,
+        "non_metallic": false
+      },
+      "model_status": "dedicated"
+    },
+    "wand_of_magic_missiles": {
+      "mesh_ref": {
+        "kind": "held",
+        "id": "wand_arcane_missile",
+        "non_metallic": false
+      },
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d"
+    },
+    "wand_of_web": {
+      "mesh_ref": {
+        "kind": "held",
+        "id": "wand_web_spindle",
+        "non_metallic": false
+      },
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d"
+    },
+    "wand_of_fireballs": {
+      "mesh_ref": {
+        "kind": "held",
+        "id": "wand_ember_brazier",
+        "non_metallic": false
+      },
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d"
+    },
+    "wand_of_lightning_bolts": {
+      "mesh_ref": {
+        "kind": "held",
+        "id": "wand_storm_fork",
+        "non_metallic": false
+      },
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d"
+    },
+    "wand_of_the_war_mage_plus1": {
+      "mesh_ref": {
+        "kind": "held",
+        "id": "wand_war_mage",
+        "non_metallic": false
+      },
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d"
+    },
+    "wand_of_the_war_mage_plus2": {
+      "mesh_ref": {
+        "kind": "held",
+        "id": "wand_war_mage",
+        "non_metallic": false
+      },
+      "model_status": "tinted_standin",
+      "icon_source": "tinted_3d"
+    },
+    "wand_of_the_war_mage_plus3": {
+      "mesh_ref": {
+        "kind": "held",
+        "id": "wand_war_mage",
+        "non_metallic": false
+      },
+      "model_status": "tinted_standin",
+      "icon_source": "tinted_3d"
+    },
+    "rod_of_resurrection": {
+      "mesh_ref": {
+        "kind": "held",
+        "id": "rod_resurrection_scepter",
+        "non_metallic": false
+      },
+      "model_status": "dedicated",
+      "icon_source": "tinted_3d"
+    }
+  },
+  "items": [
+    {
+      "id": "veteran_fighter_brigandine",
+      "name": "Veteran Laced Brigandine",
+      "category": "armor",
+      "slot": "armor",
+      "rarity": "mundane",
+      "srd_base_armor": "studded_leather",
+      "srd_ref": "Equipment -> Armor (Studded Leather Armor, p. 92, rules/SRD_CC_v5.2.1.pdf)",
+      "description": "Laced leather jerkin worn over mail sleeves and steel shoulder guards with strapped bracers and sword belt (AC 12 + DEX).",
+      "mesh_ref": {"kind": "outfit", "id": "as_fighter", "keep_head": false, "hide_hair": false, "non_metallic": false},
+      "pools": ["merchant_core", "merchant_rotating"],
+      "merchant_tags": ["martial", "outfitter"],
+      "theme_tags": ["martial", "frontier"]
+    },
+    {
+      "id": "riveted_mail_hauberk",
+      "name": "Riveted Chain Hauberk",
+      "category": "armor",
+      "slot": "armor",
+      "rarity": "mundane",
+      "srd_base_armor": "chain_shirt",
+      "srd_ref": "Equipment -> Armor (Chain Shirt, p. 92, rules/SRD_CC_v5.2.1.pdf)",
+      "description": "Interlocking riveted iron chain hauberk worn over a linen shirt with studded bracers and plain belt (AC 13 + DEX, max 2).",
+      "mesh_ref": {"kind": "outfit", "id": "mail", "keep_head": false, "hide_hair": false, "non_metallic": false},
+      "pools": ["merchant_core", "merchant_rotating"],
+      "merchant_tags": ["martial"],
+      "theme_tags": ["martial"]
+    },
+    {
+      "id": "arcane_crystal_focus",
+      "name": "Arcane Crystal Focus",
+      "category": "wand",
+      "slot": "off_hand",
+      "rarity": "mundane",
+      "base_gp": 10,
+      "weight_lb": 1.0,
+      "srd_ref": "Equipment -> Adventuring Gear (Arcane Focus: Crystal, p. 95, rules/SRD_CC_v5.2.1.pdf)",
+      "description": "Faceted spellcasting focus crystal bound in iron straps and leather wrap.",
+      "mesh_ref": {"kind": "held", "id": "crystal_focus", "non_metallic": false},
+      "pools": ["merchant_core"],
+      "merchant_tags": ["arcane"],
+      "theme_tags": ["arcane"]
+    },
+    {
+      "id": "owl_carved_quarterstaff",
+      "name": "Owl-Carved Quarterstaff",
+      "category": "weapon",
+      "slot": "main_hand",
+      "rarity": "mundane",
+      "srd_base_weapon": "quarterstaff",
+      "base_gp": 5,
+      "srd_ref": "Equipment -> Weapons / Arcane Focus Staff (pp. 91, 95, rules/SRD_CC_v5.2.1.pdf)",
+      "description": "Seasoned hardwood quarterstaff crowned with a carved owl finial (1d6 bludgeoning, Versatile, Topple mastery).",
+      "mesh_ref": {"kind": "held", "id": "staff_owl", "non_metallic": true},
+      "pools": ["merchant_core", "merchant_rotating"],
+      "merchant_tags": ["arcane", "region:northeast_wilds"],
+      "theme_tags": ["arcane", "fey"]
+    }
+  ]
+}

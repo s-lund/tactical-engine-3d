@@ -22292,6 +22292,23 @@
     "status": "indexed",
     "type": "image"
   },
+  "sprites/items/catalog/arcane_crystal_focus.png": {
+    "description": "Arcane Crystal Focus (wand, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "arcane_crystal_focus"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/items/catalog/assassin_doublet.png": {
     "description": "Hooded Brigandine Doublet (armor, mundane) 256x256 catalog item icon.",
     "frame_size": [
@@ -24842,6 +24859,23 @@
     "status": "indexed",
     "type": "image"
   },
+  "sprites/items/catalog/owl_carved_quarterstaff.png": {
+    "description": "Owl-Carved Quarterstaff (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "owl_carved_quarterstaff"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/items/catalog/padded.png": {
     "description": "Padded Armor (armor, mundane) 256x256 catalog item icon.",
     "frame_size": [
@@ -25652,6 +25686,23 @@
       {
         "group": "ITEM_ICONS",
         "id": "ring_of_resistance_poison"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/riveted_mail_hauberk.png": {
+    "description": "Riveted Chain Hauberk (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "riveted_mail_hauberk"
       }
     ],
     "role": "item_icon",
@@ -28100,6 +28151,23 @@
       {
         "group": "ITEM_ICONS",
         "id": "vasan_huscarl_mail"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/veteran_fighter_brigandine.png": {
+    "description": "Veteran Laced Brigandine (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "veteran_fighter_brigandine"
       }
     ],
     "role": "item_icon",

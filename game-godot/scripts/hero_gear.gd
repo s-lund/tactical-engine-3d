@@ -10,9 +10,9 @@ const ARMORS := {
 	hide = "hide",
 	chain_shirt = "tunic_mail",
 	scale_mail = "scale",
-	breastplate = "as_fighter",
+	breastplate = "breastplate_steel",
 	half_plate = "half_plate",
-	ring_mail = "mail",
+	ring_mail = "ring_mail_coat",
 	chain_mail = "mail_gambeson",
 	splint = "splint",
 	plate = "harness",
@@ -124,6 +124,10 @@ static func is_wand(item_id: String) -> bool:
 	if item_id == "": return false
 	return _category_of(item_id) == "wand" or item_id.begins_with("wand_")
 
+static func is_rod(item_id: String) -> bool:
+	if item_id == "": return false
+	return _category_of(item_id) == "rod" or item_id.begins_with("rod_")
+
 static func is_two_handed(item_id: String) -> bool:
 	if item_id == "": return false
 	if item_id in TWO_HANDS: return true
@@ -135,7 +139,7 @@ static func is_bow(item_id: String) -> bool: return item_id in BOWS or _base_of(
 static func is_staff(item_id: String) -> bool:
 	if item_id == "": return false
 	if item_id in STAVES: return true
-	return _category_of(item_id) in ["staff", "rod"] or _base_of(item_id) in STAVES
+	return _category_of(item_id) == "staff" or _base_of(item_id) in STAVES
 
 static func is_spear(item_id: String) -> bool: return item_id in SPEARS or _base_of(item_id) in SPEARS
 static func is_polearm_2h(item_id: String) -> bool: return item_id in POLEARM_2H or _base_of(item_id) in POLEARM_2H
@@ -152,7 +156,7 @@ static func is_blunt_axe(item_id: String) -> bool: return item_id in BLUNT_AXE o
 static func is_pole(item_id: String) -> bool: return is_spear(item_id) or is_staff(item_id) or item_id in POLE or _base_of(item_id) in POLE
 
 static func is_heavy_dual(item_id: String) -> bool:
-	return item_id in LIGHTS or is_wand(item_id) or is_blunt_axe(item_id) or is_pole(item_id) or _base_of(item_id) == "flail" or item_id in HEAVY_DUAL
+	return item_id in LIGHTS or is_wand(item_id) or is_rod(item_id) or is_blunt_axe(item_id) or is_pole(item_id) or _base_of(item_id) == "flail" or item_id in HEAVY_DUAL
 
 ## Server item id -> workshop held mesh name (or "" for empty/unmodeled).
 static func mesh_of(item: String, hand := "main", two_handed := false) -> String:
@@ -384,7 +388,7 @@ static func resolve_hands(main: String, off: String, class_id: String, lit_main_
 			hold = "spear_palm"
 			right = mesh_of(m_vis, "main", false)
 			if _base_of(m_vis) == "javelin": shift_r = .114
-		elif _base_of(m_vis) == "morningstar":
+		elif _base_of(m_vis) == "morningstar" or is_rod(m_vis):
 			hold = "morningstar_shield"
 			right = mesh_of(m_vis, "main", false)
 		else:
@@ -395,7 +399,7 @@ static func resolve_hands(main: String, off: String, class_id: String, lit_main_
 		if _base_of(m_vis) == "flail":
 			hold = "flail_round_shield"
 			right = mesh_of(m_vis, "main", false)
-		elif is_blunt_axe(m_vis) or m_vis in LIGHTS or is_wand(m_vis):
+		elif is_blunt_axe(m_vis) or m_vis in LIGHTS or is_wand(m_vis) or is_rod(m_vis):
 			hold = "morningstar_shield"
 			right = mesh_of(m_vis, "main", false)
 		elif is_pole(m_vis):

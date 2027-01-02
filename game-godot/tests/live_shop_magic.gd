@@ -183,7 +183,7 @@ func _run(out_dir: String) -> void:
 		var vis := HeroGear.visual_of("wand_magic_missiles")
 		var mref: Dictionary = vis.get("mesh_ref", {}) if vis.get("mesh_ref") is Dictionary else {}
 		var sfx: Dictionary = vis.get("shader_fx", {}) if vis.get("shader_fx") is Dictionary else {}
-		_check(str(mref.get("id", "")) == "crystal_focus" and str(sfx.get("preset", "")) == "force", "Expected crystal_focus+force visual for wand_magic_missiles, got %s" % str(vis))
+		_check(str(mref.get("id", "")) == "wand_arcane_missile" and str(sfx.get("preset", "")) == "force", "Expected wand_arcane_missile+force visual for wand_magic_missiles, got %s" % str(vis))
 		# Equip wand_magic_missiles into Off Hand over real HTTP
 		var res_eq := await link.ask(HTTPClient.METHOD_POST, "/campaigns/" + cid + "/intent", {revision = int(cv.revision), intent = {type = "equip", hero = wid, slot = "off_hand", item = "wand_magic_missiles", preset = 0}}, Link.LONG)
 		_check(res_eq.get("ok", false) and res_eq.get("data") is Dictionary and (res_eq.data as Dictionary).has("revision"), "Live equip wand_magic_missiles failed: %s" % str(res_eq))
