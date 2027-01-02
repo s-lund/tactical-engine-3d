@@ -3,8 +3,8 @@
 Full casters gain 2nd-level slots at class level 3. Paladin/Ranger at 5.
 L2 spells are granted on the bar at class_level >= 2.
 
-This work includes material from the System Reference Document 5.2
-(“SRD 5.2”) by Wizards of the Coast LLC. See repo-root NOTICE.
+This work includes material from the System Reference Document 5.2.1
+(“SRD 5.2.1”) by Wizards of the Coast LLC. See repo-root NOTICE.
 """
 
 from __future__ import annotations

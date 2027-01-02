@@ -392,10 +392,10 @@ def test_load_validated_ir_enforces_version_ruleset_srd_and_capabilities(tmp_pat
     with pytest.raises(AdventureLoadError, match="unsupported ir_version 99"):
         load_validated_ir(write_yaml("bad_ver.yaml", bad_ver))
 
-    # Unsupported ruleset fails loudly citing SRD_CC_v5.2.pdf
+    # Unsupported ruleset fails loudly citing SRD_CC_v5.2.1.pdf
     bad_rules = _valid_payload()
     bad_rules["adventure"]["ruleset"] = "srd_5_1"
-    with pytest.raises(AdventureLoadError, match="SRD_CC_v5.2.pdf"):
+    with pytest.raises(AdventureLoadError, match=r"SRD_CC_v5\.2\.1\.pdf"):
         load_validated_ir(write_yaml("bad_rules.yaml", bad_rules))
 
     # Unresolved srd_ref fails loudly

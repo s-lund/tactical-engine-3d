@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Teleportation Circle has a 1-minute casting time and cannot be cast during combat.",
-   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Casting Time 1 minute per Spell Descriptions -> Teleportation Circle (p. 168), rules/SRD_CC_v5.2.pdf"
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.1.pdf; Casting Time 1 minute per Spell Descriptions -> Teleportation Circle (p. 168), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

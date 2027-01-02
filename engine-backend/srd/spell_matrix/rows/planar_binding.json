@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "1-hour casting time (Longer Casting Times, p. 105) — cast outside combat; active 'accompany' bindings carry into combat.",
-   "srd": "Spell Descriptions -> Planar Binding, rules/SRD_CC_v5.2.pdf, pp. 152-153"
+   "srd": "Spell Descriptions -> Planar Binding, rules/SRD_CC_v5.2.1.pdf, pp. 152-153"
   },
   "exploration": {
    "status": "supported",

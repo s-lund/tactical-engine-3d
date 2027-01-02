@@ -337,7 +337,7 @@ def test_actual_immediate_noise_fight_named_save_replays_complete_round_and_fres
         with sqlite3.connect(store.path) as db:
             return db.execute('SELECT payload FROM saves WHERE id=?',(save_id,)).fetchone()[0]
     original_payload=payload()
-    assert stored.version==CURRENT_SCHEMA==14
+    assert stored.version==CURRENT_SCHEMA==15
     assert stored.engine_fingerprint==manual.engine_fingerprint()
     assert stored.digest==manual.digest(session,stored.version)
     before=deepcopy(session.saved_record())

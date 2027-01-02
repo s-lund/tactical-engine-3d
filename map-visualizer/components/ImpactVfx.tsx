@@ -153,6 +153,18 @@ export function ImpactVfx({
     maze: '#a855f7', mind_blank: '#67e8f9', tsunami: '#0284c7',
     prismatic_wall: '#f472b6', storm_of_vengeance: '#38bdf8', time_stop: '#e0f2fe',
     true_resurrection: '#fef9c3',
+    // SRD 5.2.1 Magic-Item & Elemental Weapon VFX
+    flame_tongue_toggle: '#f97316', flame_tongue_longsword: '#f97316', flame_tongue_greatsword: '#f97316',
+    frost_brand_longsword: '#67e8f9', frost_brand_greatsword: '#67e8f9',
+    javelin_of_lightning_bolt: '#38bdf8', circlet_scorching_ray: '#fb923c',
+    sun_blade: '#fde047', thunderous_greatclub: '#818cf8',
+    wand_web: '#cbd5e1', wand_fireballs: '#f97316', wand_lightning_bolts: '#38bdf8',
+    staff_healing_cure: '#86efac', staff_healing_restoration: '#4ade80', staff_healing_mass: '#86efac',
+    staff_power_fireball: '#f97316', staff_power_cone_of_cold: '#67e8f9', staff_power_magic_missile: '#c084fc',
+    rod_resurrection_heal: '#fef08a',
+    potion_greater_healing: '#ef4444', potion_superior_healing: '#f87171', potion_supreme_healing: '#fb7185',
+    potion_of_speed: '#facc15', potion_of_heroism: '#38bdf8', potion_of_invisibility: '#cbd5e1',
+    potion_of_invulnerability: '#a8a29e', elixir_of_health: '#4ade80', throw_holy_water: '#fde047',
   };
   const color = colors[asset ?? ''] ?? (
     style === "column"

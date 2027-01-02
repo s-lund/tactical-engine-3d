@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Reincarnate requires a 1-hour casting time outside combat.",
-   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Casting Time 1 hour per Spell Descriptions -> Reincarnate (p. 158), rules/SRD_CC_v5.2.pdf"
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.1.pdf; Casting Time 1 hour per Spell Descriptions -> Reincarnate (p. 158), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

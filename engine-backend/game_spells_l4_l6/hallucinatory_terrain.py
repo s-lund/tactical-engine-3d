@@ -1,6 +1,6 @@
 """Combat runtime hooks for Hallucinatory Terrain (TKT-74).
 
-Spell Descriptions -> Hallucinatory Terrain, rules/SRD_CC_v5.2.pdf, p. 139:
+Spell Descriptions -> Hallucinatory Terrain, rules/SRD_CC_v5.2.1.pdf, p. 139:
   - Casting Time is 10 minutes (combat-restricted per Longer Casting Times, p. 105).
   - Pre-cast exploration illusions project into combat as non-colliding
     `AreaEffect` overlays: physical terrain, objects, and legal movement are
@@ -63,7 +63,7 @@ def resolve_hallucinatory_terrain_combat(
     del session, caster, ability, aim
     raise ValueError(
         "Hallucinatory Terrain has a 10-minute casting time and cannot be cast during combat "
-        "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+        "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     )
 
 

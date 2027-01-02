@@ -107,8 +107,31 @@ def apply_stats(record, unit, previous=None):
     for field in ('armor_class', 'melee_defense', 'armor_category', 'attack_name', 'attack_kind',
                   'attack_bonus', 'damage_dice', 'damage_die', 'damage_modifier', 'damage_type',
                   'range_feet', 'projectile_asset', 'projectile_style', 'weapon_properties',
-                  'melee_attack', 'melee_damage', 'equipment_managed', 'offhand_profile', 'free_hands', 'equipped_weapon_id', 'carried_weapon_ids'):
+                  'melee_attack', 'melee_damage', 'equipment_managed', 'offhand_profile', 'free_hands', 'equipped_weapon_id', 'carried_weapon_ids',
+                  'strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma', 'darkvision_feet'):
         setattr(unit, field, getattr(fresh, field))
+    from srd.magic_items import UNIT_MAGIC_KEY
+    if UNIT_MAGIC_KEY in (fresh.spell_modifiers or {}):
+        unit.spell_modifiers = {**(unit.spell_modifiers or {}), UNIT_MAGIC_KEY: fresh.spell_modifiers[UNIT_MAGIC_KEY]}
+    elif isinstance(unit.spell_modifiers, dict) and UNIT_MAGIC_KEY in unit.spell_modifiers:
+        mods_copy = dict(unit.spell_modifiers)
+        mods_copy.pop(UNIT_MAGIC_KEY, None)
+        unit.spell_modifiers = mods_copy
+    for r in fresh.damage_resistances:
+        if r not in unit.damage_resistances:
+            unit.damage_resistances.append(r)
+    for im in fresh.damage_immunities:
+        if im not in unit.damage_immunities:
+            unit.damage_immunities.append(im)
+    for cim in fresh.condition_immunities:
+        if cim not in unit.condition_immunities:
+            unit.condition_immunities.append(cim)
+    for ab in fresh.granted_abilities:
+        if ab not in unit.granted_abilities:
+            unit.granted_abilities = [*unit.granted_abilities, ab]
+    for fk, fv in fresh.feature_uses.items():
+        if fk.startswith(('item_charges:', 'item_qty:')) or fk == 'potion_healing':
+            unit.feature_uses[fk] = fv
     if unit.sacred_weapon and unit.sacred_weapon.get('weapon_id') not in unit.carried_weapon_ids:
         unit.sacred_weapon = {}
         unit.timed_conditions.pop('sacred_weapon', None)

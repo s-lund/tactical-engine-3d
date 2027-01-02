@@ -3,7 +3,7 @@ from typing import Annotated, Any, Literal
 from pydantic import ConfigDict, Field, StrictBool, field_validator, model_validator
 from models import (CharacterRecord, Unit, EquippedGear, GameAction, GameState,
                     LevelUpAction, SpellChoicesAction, LevelUpView, SpellChoiceView)
-from adventure.district_state import View
+from adventure.district_state import ShopView, View
 from adventure.district_presentation import MapView, SceneView
 from fast_copy import FastCopyModel
 
@@ -110,10 +110,17 @@ class SorcerousRestoration(Strict):
 
 
 class Heal(Strict):
-    """BM18 / TKT-62 exploration healing (Spells; Equipment; Using a Higher-Level Spell Slot, rules/SRD_CC_v5.2.pdf)."""
+    """BM18 / TKT-62 exploration healing (Spells; Equipment; Magic Items Potions of Healing, rules/SRD_CC_v5.2.1.pdf)."""
     type: Literal['heal']
     hero: str
-    ability: Literal['healing_word', 'cure_wounds', 'potion_healing']
+    ability: Literal[
+        'healing_word',
+        'cure_wounds',
+        'potion_healing',
+        'potion_greater_healing',
+        'potion_superior_healing',
+        'potion_supreme_healing',
+    ]
     target: str
     slot_level: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9] | None = None
 
@@ -171,6 +178,57 @@ class Sell(Strict):
     hero: str
     item: str
     quality: Literal['dax'] | None = None
+
+
+class BarterBuyLine(Strict):
+    offer: str
+    qty: Annotated[int, Field(strict=True, ge=1, le=99)] = 1
+    from_buyback: bool = False
+    instance_id: str | None = None
+
+
+class BarterSellLine(Strict):
+    hero: str
+    item: str
+    qty: Annotated[int, Field(strict=True, ge=1, le=99)] = 1
+    quality: Literal['dax'] | None = None
+    instance_id: str | None = None
+
+
+class Barter(Strict):
+    """BG3-style atomic staged barter cart (SRD 5.2.1 shop economy)."""
+    type: Literal['barter']
+    shop: str
+    buyer_hero: str
+    buy: list[BarterBuyLine] = Field(default_factory=list)
+    sell: list[BarterSellLine] = Field(default_factory=list)
+
+
+class Attune(Strict):
+    """SRD 5.2.1 Magic Items -> Attunement (pp. 205, 215) & L13 Thief Use Magic Device."""
+    type: Literal['attune', 'unattune']
+    hero: str
+    item: str
+    instance_id: str | None = None
+
+
+class IdentifyItem(Strict):
+    """SRD 5.2.1 Identifying a Magic Item via Identify spell or Short Rest focus."""
+    type: Literal['identify_item']
+    hero: str
+    owner_hero: str
+    item: str
+    instance_id: str | None = None
+    method: Literal['spell', 'short_rest'] = 'short_rest'
+
+
+class UseItem(Strict):
+    """Out-of-combat consumable / magic item activation (potions, elixirs, Pearl of Power, etc.)."""
+    type: Literal['use_item']
+    hero: str
+    item: str
+    target: str | None = None
+    instance_id: str | None = None
 
 
 class Concede(Strict):
@@ -240,7 +298,7 @@ from campaign_arcs import ArcOptionView, RegionalArcsView
 
 Intent = Annotated[RegionalArcIntent | QuietCastBegin | QuietCastContinue | QuietCastFinish | QuietCastCancel | QuietMoveBegin | QuietMoveContinue | RevivalIntent | ObjectRoundBegin | ObjectRoundContinue | ObjectRoundFinish | Execute | Travel | Talk | Simple | TransferSource | LeaveSource | CollectCache |
                    Light | Rest | Salvage | HitDie | Arcane | SorcerousRestoration | Heal | UtilitySpell | Equip | Transfer | Switch | Check | Level | Spells |
-                   Buy | TempleSupply | Sell | Concede | CollectContainer | ReadDocument | StudyDocument,
+                   Buy | TempleSupply | Sell | Barter | Attune | IdentifyItem | UseItem | Concede | CollectContainer | ReadDocument | StudyDocument,
                    Field(discriminator='type')]
 
 
@@ -476,7 +534,37 @@ class Carried(Choice):
     qty: int
     weight: float
     quality: str | None = None
+    # Schema 15 enriched inventory grid & inspector fields.
+    instance_id: str | None = None
+    identified: bool = True
+    attuned: bool = False
+    requires_attunement: bool = False
+    attunement_eligible: bool = True
+    attunement_reason: str | None = None
     charges: int | None = None
+    max_charges: int | None = None
+    acquired_round: int = 0
+    acquired_seq: int = 0
+    category: str = 'gear'
+    slot: str | None = None
+    rarity: str = 'mundane'
+    base_gp: int = 0
+    sell_gp: int | None = None
+    usable_in_explore: bool = False
+    equipped_in: list[str] = Field(default_factory=list)
+    icon_key: str = ''
+    icon_url: str | None = None
+    description: str = ''
+    stats_lines: list[str] = Field(default_factory=list)
+    magic: bool = False
+    can_attune: bool = False
+    attune_reason: str | None = None
+    consumable: bool = False
+    can_use: bool = False
+    equipped: bool = False
+    model_status: str = 'icon_only'
+    shader_fx: dict[str, Any] = Field(default_factory=dict)
+    mesh_ref: dict[str, Any] = Field(default_factory=dict)
 
 
 class Equipment(Strict):
@@ -491,6 +579,10 @@ class Equipment(Strict):
     can_switch: bool
     switch_reason: str | None = None
     switch_note: str = 'Switching the complete weapon set in combat spends the Action.'
+    attuned_count: int = 0
+    max_attunement_slots: int = 3
+    can_identify_spell: bool = False
+    equipped_visual: dict[str, Any] = Field(default_factory=dict)
 
 
 class Resource(Strict):
@@ -563,6 +655,13 @@ class RestView(Strict):
     wait_rounds: int
 
 
+class MerchantChoice(Strict):
+    id: str
+    name: str
+    subtitle: str = ''
+    portrait: str = 'npc_hessian'
+
+
 class CampaignView(Strict):
     id: str
     party_id: str
@@ -589,6 +688,8 @@ class CampaignView(Strict):
     quiet_cast: PendingQuietCastView | None = None
     quiet_movement: QuietMovementView | None = None
     regional_arcs: RegionalArcsView | None = None
+    merchant: ShopView | None = None
+    available_merchants: list[MerchantChoice] = Field(default_factory=list)
     room_map_available: bool = False
     can_recover: bool
     notice: str | None = None

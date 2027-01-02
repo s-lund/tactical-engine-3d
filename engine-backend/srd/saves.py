@@ -154,6 +154,13 @@ def estimated_save_fail_chance(
             disadvantage = True
         if tier4_meta(target).get("staggering_blow"):
             disadvantage = True
+        from srd.magic_items import unit_magic_meta
+        mmeta = unit_magic_meta(target)
+        extra += int(mmeta.get("save_bonus", 0))
+        if source is not None and mmeta.get("spell_save_advantage"):
+            advantage = True
+        if mmeta.get("magic_freedom") and condition in {"paralyzed", "restrained"}:
+            return SaveFailPreview(0, False, False, False, ability_modifier(score), extra)
 
     modifier = ability_modifier(score)
     from srd.monsters_v5 import block_for
@@ -304,6 +311,13 @@ def resolve_save(
             disadvantage = True
         if tier4_meta(target).get("staggering_blow"):
             disadvantage = True
+        from srd.magic_items import unit_magic_meta
+        mmeta = unit_magic_meta(target)
+        extra += int(mmeta.get("save_bonus", 0))
+        if source is not None and mmeta.get("spell_save_advantage"):
+            advantage = True
+        if mmeta.get("magic_freedom") and condition in {"paralyzed", "restrained"}:
+            return SaveResult(20, None, ability_modifier(score), extra, 20 + ability_modifier(score) + extra, dc, True, ability, False, False)
     from srd.monsters_v5 import block_for  # BM12 and BM20 exact blocks
     from srd.creatures_dragon_mountain import DRAGON_MOUNTAIN_BY_ID
     from srd.creatures_western_wilds import WESTERN_WILDS_BY_ID, has_hobgoblin_aura_of_authority

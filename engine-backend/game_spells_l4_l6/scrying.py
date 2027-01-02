@@ -19,7 +19,7 @@ def resolve_scrying_combat(
     del session, caster, ability, aim
     raise ValueError(
         "Scrying has a 10-minute casting time and cannot be cast during combat "
-        "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+        "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     )
 
 

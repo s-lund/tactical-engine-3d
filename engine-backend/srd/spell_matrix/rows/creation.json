@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "1-minute casting time cannot be completed during tactical combat.",
-   "srd": "Spellcasting -> Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105; Spell Descriptions -> Creation, p. 121"
+   "srd": "Spellcasting -> Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105; Spell Descriptions -> Creation, p. 121"
   },
   "exploration": {
    "status": "supported",

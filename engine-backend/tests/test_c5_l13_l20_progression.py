@@ -276,26 +276,34 @@ def test_all_12_classes_have_l13_l20_class_features_copy():
 
 
 def test_schema_14_migration_and_combat_rules_v4():
-    """CURRENT_SCHEMA == 14, COMBAT_RULES_VERSION == 4, v13 -> v14 migrates units cleanly."""
-    assert CURRENT_SCHEMA == 14
-    assert COMBAT_RULES_VERSION == 4
+    """CURRENT_SCHEMA >= 14 (now 15), COMBAT_RULES_VERSION >= 4 (now 5), v13 -> current migrates units cleanly."""
+    from adventure.campaign_state import RECORD_V14_TO_V15
+    from models import SCHEMA15_ITEM_STACK_DEFAULTS
+    assert CURRENT_SCHEMA == 15
+    assert COMBAT_RULES_VERSION == 5
     assert "spell_slots_7" in RECORD_V13_TO_V14 or "spell_slots_9" in RECORD_V13_TO_V14 or RECORD_V13_TO_V14
 
     from game_botanical_scene_elapsed import _serialized_unit_rows
     from test_bm26a_persistence import complete_record
     current = complete_record()
-    assert current.schema_version == CURRENT_SCHEMA == 14
+    assert current.schema_version == CURRENT_SCHEMA == 15
     v13 = current.model_dump(mode="json")
     v13["schema_version"] = 13
     for ckpt in ("snapshot", "precombat"):
         if v13.get(ckpt):
+            v13[ckpt]["state"].pop("merchants", None)
+            v13[ckpt]["state"].pop("next_acquired_seq", None)
             for u in _serialized_unit_rows(v13[ckpt]["state"]):
                 for rank in (7, 8, 9):
                     u.pop(f"spell_slots_{rank}", None)
                     u.pop(f"spell_slots_{rank}_max", None)
+            for rec in v13[ckpt]["state"]["party"]["records"].values():
+                for stack in rec.get("carried", ()):
+                    for f in SCHEMA15_ITEM_STACK_DEFAULTS:
+                        stack.pop(f, None)
     migrated = CampaignRecord.model_validate(v13)
-    assert migrated.schema_version == 14
-    assert migrated.migrations[-1] == RECORD_V13_TO_V14
+    assert migrated.schema_version == 15
+    assert migrated.migrations[-2:] == [RECORD_V13_TO_V14, RECORD_V14_TO_V15]
     migrated_units = list(_serialized_unit_rows(migrated.model_dump(mode="json")["snapshot"]["state"]))
     assert len(migrated_units) >= 1
     for rank in (7, 8, 9):

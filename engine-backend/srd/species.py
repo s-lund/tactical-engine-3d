@@ -4,8 +4,8 @@ Sandbox sheets still use ELF_WOOD. The catalog covers every species in
 Character Origins. Combat only consumes Speed, size, Darkvision range, and
 Dwarven Toughness HP. Other traits are stored, not resolved.
 
-This work includes material from the System Reference Document 5.2
-(“SRD 5.2”) by Wizards of the Coast LLC. See repo-root NOTICE.
+This work includes material from the System Reference Document 5.2.1
+(“SRD 5.2.1”) by Wizards of the Coast LLC. See repo-root NOTICE.
 """
 
 from __future__ import annotations

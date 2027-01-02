@@ -1,6 +1,6 @@
 """Combat hooks and Bonus Action command resolver for Create Undead (TKT-99).
 
-Spell Descriptions -> Create Undead, rules/SRD_CC_v5.2.pdf, p. 121:
+Spell Descriptions -> Create Undead, rules/SRD_CC_v5.2.1.pdf, p. 121:
   - 1-minute cast time (night only) -> fail-closed combat ResolverEntry
     (`c5_l4_l6:create_undead`, `phase="mixin"`).
   - Bonus Action `create_undead_command` mentally commands all controlled
@@ -39,7 +39,7 @@ def resolve_create_undead_combat(
     del session, caster, ability, aim
     raise ValueError(
         "Create Undead has a 1-minute casting time (night only) and cannot be cast during combat "
-        "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+        "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
     )
 
 

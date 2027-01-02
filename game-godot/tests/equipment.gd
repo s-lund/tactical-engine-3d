@@ -107,6 +107,63 @@ func _ready() -> void:
 	_check(HeroGear.outfit("", "druid", "dwarf") == "tunic", "dwarf unarmored druid should fall back to tunic")
 	_check(HeroGear.outfit("", "druid", "female") == "woodland_druid", "female unarmored druid should wear woodland_druid")
 
+	# 3.5. New Phase 2 gear pool: 14 outfits x 3 bodies, 15 weapons, 3 shields, headgear hide_hair rules
+	var extra_armors := {
+		isle_wizard_robe = "wizard_of_the_isle",
+		naomi_raiment = "naomi",
+		lake_king_scale = "lake_king",
+		shelleater_shell_armor = "shelleater_chief",
+		brass_plate_armor = "cee_three",
+		kinkaris_chain_mail = "kinkaris",
+		suduk_chain_mail = "king_suduk",
+		gmung_hide_vest = "shaman_gmung",
+		assassin_doublet = "honorable_assassin",
+		warlord_half_plate = "hobgoblin_warlord",
+		centaur_breastplate = "centaur_trooper",
+		dryad_garb = "dryad",
+		kobold_fang_harness = "kobold_warrior",
+		salamander_girdle_bracers = "salamander",
+	}
+	var extra_weapons := [
+		"staff_orrery", "staff_emerald", "staff_skull", "staff_blossom", "staff_lily",
+		"spear_shelleater", "spear_hunting", "spear_magma",
+		"cleaver_orc", "hammer_hobgoblin",
+		"blade_assassin", "dagger_assassin", "shortblade_kobold",
+		"bow_recurve", "bow_woodland",
+	]
+	var extra_shields := ["shield_shell", "shield_heater_warlord", "shield_kobold"]
+	for aid: String in extra_armors:
+		var o_name: String = extra_armors[aid]
+		for t: String in BODIES:
+			_check(HeroGear.outfit(aid, "fighter", t) == o_name, "extra armor %s mapped wrong" % aid)
+			_check(card.outfits.has(o_name), "missing extra outfit %s" % o_name)
+			for p: String in card.outfits[o_name][t].pieces:
+				_check(FileAccess.file_exists("res://heroes/shapes/%s/%s.bin" % [t, p]), "missing extra cloth %s/%s" % [t, p])
+		var want_hide := o_name in ["honorable_assassin", "hobgoblin_warlord"]
+		_check(bool(card.outfits[o_name]["male"].get("hide_hair", false)) == want_hide, "hide_hair mismatch on %s" % o_name)
+	for wid: String in extra_weapons:
+		var sp_w := HeroGear.resolve_hands(wid, "", "fighter", false)
+		_check(hold_slots.has(sp_w.hold), "unknown hold %s for %s" % [sp_w.hold, wid])
+		var mesh_w: String = sp_w.left if wid in HeroGear.BOWS else sp_w.right
+		_check(mesh_w == wid and mesh_w in card.held and FileAccess.file_exists("res://heroes/held/%s.bin" % mesh_w), "missing extra weapon mesh %s -> %s" % [wid, mesh_w])
+	for sid: String in extra_shields:
+		var sp_s := HeroGear.resolve_hands("hammer_hobgoblin", sid, "fighter", false)
+		_check(sp_s.left == sid and sp_s.left in card.held and FileAccess.file_exists("res://heroes/held/%s.bin" % sid), "missing extra shield mesh %s -> %s" % [sid, sp_s.left])
+	# Verify hide_hair suppresses Hair mesh on honorable_assassin while keeping Hair on naomi/lake_king
+	var head_look := HeroLook.start("human", "male")
+	head_look.hair = "long"
+	var made_hood := HeroShape.finished(head_look, "honorable_assassin", 4)
+	var hood_has_hair := false
+	for si in made_hood.head.get_surface_count():
+		if made_hood.head.surface_get_name(si) == "Hair": hood_has_hair = true
+	_check(not hood_has_hair, "honorable_assassin hood must hide Hair mesh")
+	var made_crown := HeroShape.finished(head_look, "lake_king", 4)
+	var crown_has_hair := false
+	for si in made_crown.head.get_surface_count():
+		if made_crown.head.surface_get_name(si) == "Hair": crown_has_hair = true
+	_check(crown_has_hair, "lake_king antler crown must keep Hair mesh")
+	print("Phase 2 gear pool checks passed (14 outfits, 15 weapons, 3 shields, hide_hair rules)")
+
 	# 4. Sandbox fallback, story/campaign override, weapon switching speed, drops, Fear, torch burnout, Wild Shape, non-body species
 	var fighter_rec := {
 		id = "h_fight", kind = "fighter", species_id = "human", class_id = "fighter",
@@ -146,7 +203,7 @@ func _ready() -> void:
 	}
 	Roster.sync(story_state)
 	var a0 := Roster.actor(u_fight, story_state) as HeroModel
-	_check(a0 != null and a0.gear_key.begins_with("scimitar|sword_arming||"), "set 0 longsword+torch should use 1H scimitar hold: %s" % (a0.gear_key if a0 else "null"))
+	_check(a0 != null and a0.gear_key.begins_with("handaxes|sword_arming|torch|"), "set 0 longsword+torch should hold sculpted 3D torch in off-hand: %s" % (a0.gear_key if a0 else "null"))
 	add_child(a0)
 
 	# Switch to set 1 (longbow) — must be pre-warmed (< 5 ms) and share exact body/head ArrayMesh

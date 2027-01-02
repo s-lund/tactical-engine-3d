@@ -87,7 +87,9 @@ func show_state(s: Dictionary) -> void:
 	blocks.Boxes.build([v.containers, acting(c)] + busy_ if v.containers else null, _containers.bind(c, free))
 	if acting(c): temple = temple.filter(func(x: Dictionary) -> bool: return x.intent.get("hero") == acting(c))
 	blocks.Temple.build([temple] + busy_ if temple else null, _temple.bind(temple, free))
-	blocks.Trade.build([free] if shop else null, func() -> void: blocks.Trade.add_child(blocks.Trade.waits(Ui.button("Trade — buy and sell", "OpenTrade", func() -> void: hud.camp.trade.open()), free)))
+	var can_trade := has_trade(c)
+	var trade_label := _trade_button_label(c)
+	blocks.Trade.build([free, trade_label] if can_trade else null, func() -> void: blocks.Trade.add_child(blocks.Trade.waits(Ui.button(trade_label, "OpenTrade", func() -> void: hud.camp.trade.open(), "gold"), free)))
 	var far: Variant = c.get("regional_arcs")
 	var hooks: Array = Clicks.list(far, "hub_hooks") if far is Dictionary and far.active_arc == "none" else []
 	blocks.Hooks.build([hooks, _open.has("Hooks"), far.party_min_level, far.party_max_level] + busy_ if hooks else [far.active_arc] + busy_ if far is Dictionary and far.active_arc != "none" else null, _hooks.bind(far, hooks, free))
@@ -103,7 +105,7 @@ func _show_region(c: Dictionary, free: bool) -> void:
 	if not region:
 		for p: Part in [blocks.Back, blocks.Warns, blocks.Deeds, ledger]: p.build(null, Callable())
 		return
-	for k: String in ["Lost", "Check", "Page", "Away", "Acting", "Choices", "Boxes", "Temple", "Trade", "Hooks", "Ways"]: blocks[k].build(null, Callable())
+	for k: String in ["Lost", "Check", "Page", "Away", "Acting", "Choices", "Boxes", "Temple", "Hooks", "Ways"]: blocks[k].build(null, Callable())
 	maps.build(null, Callable())
 	var r := Region.of(c)
 	var groups := region.groups(r).filter(func(g: Array) -> bool: return not g[1].is_empty())
@@ -114,6 +116,10 @@ func _show_region(c: Dictionary, free: bool) -> void:
 		w.add_child(Ui.words(warns[0], _inside(), 18, Color("#D9C2F0")))
 		w.add_child(Ui.words(warns[1], _inside(), 16)))
 	blocks.Deeds.build([groups, free] if groups else null, _deeds.bind(groups, free))
+	var reg_merchant := Region.trade_offer(c)
+	blocks.Trade.build([reg_merchant.get("id", ""), reg_merchant.get("merchant_name", reg_merchant.get("name", "")), free] if not reg_merchant.is_empty() else null, func() -> void:
+		var btn := Region.outfitter_button(blocks.Trade, c, free, func() -> void: hud.camp.trade.open(), wide)
+		if btn: blocks.Trade.add_child(btn))
 	ledger.build([region.id, region.tab, r, hud.root.size.y], func() -> void:
 		_pages = region.ledger(ledger, r, _box(ledger, Ui.BORDER, Color("#171510", .98)), _inside(), func(to: String) -> void:
 			region.tab = to
@@ -222,10 +228,28 @@ func does(a: Dictionary) -> void:
 	intent.confirmed = true
 	hud.camp.sure.ask(a.confirmation.text, DRAINS.get(a.confirmation.id, ""), sends.bind(intent))
 
+## True whenever a hub merchant, regional outfitter, or room shop is accessible here.
+static func has_trade(c: Dictionary) -> bool:
+	if c.get("merchant") is Dictionary and not (c.merchant as Dictionary).is_empty(): return true
+	if not Clicks.list(c, "available_merchants").is_empty(): return true
+	var v: Variant = c.get("view")
+	return v is Dictionary and v.get("shop") is Dictionary
+
+static func _trade_button_label(c: Dictionary) -> String:
+	var avail := Clicks.list(c, "available_merchants")
+	if avail.size() > 1: return "Trade — Hub Merchants (%d)" % avail.size()
+	var m: Variant = c.get("merchant")
+	if m is Dictionary and str(m.get("merchant_name", "")) != "":
+		return "Trade — " + str(m.merchant_name)
+	if not avail.is_empty() and avail[0] is Dictionary and str(avail[0].get("name", "")) != "":
+		return "Trade — " + str(avail[0].name)
+	return "Trade — buy and sell"
+
 # ---------------------------------------------------------------- the pieces
 static func _panels(c: Dictionary) -> Array:
 	var r := ["Commissions", "Supplies & rest"]
 	if Camp.Spells.rows(c): r.append("Utility spells")
+	if has_trade(c): r.append("Trade")
 	r.append("Equipment & carried items")
 	if c.get("regional_arcs") is Dictionary and Clicks.list(c.regional_arcs, "available_arcs"): r.append("Regional arcs")
 	return r

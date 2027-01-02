@@ -14,7 +14,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Commune requires a 1-minute (or 11-minute Ritual) casting time during exploration.",
-   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105); Casting Time 1 minute or Ritual per Spell Descriptions -> Commune (p. 116), rules/SRD_CC_v5.2.pdf"
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105); Casting Time 1 minute or Ritual per Spell Descriptions -> Commune (p. 116), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

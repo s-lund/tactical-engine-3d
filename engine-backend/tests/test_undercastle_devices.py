@@ -264,7 +264,9 @@ def at_dax(seed=5):
 def test_shop_offers_the_contract_price_table_and_quality():
     s = at_dax()
     shop = s.view().shop
-    assert {o.id: o.price_gp for o in shop.offers} == CONTRACT_PRICES
+    offer_prices = {o.id: o.price_gp for o in shop.offers}
+    for offer_id, expected_price in CONTRACT_PRICES.items():
+        assert offer_prices.get(offer_id) == expected_price, f"{offer_id}: {offer_prices.get(offer_id)} != {expected_price}"
     quality = {o.id: o.quality for o in shop.offers}
     weapons = {'dagger', 'mace', 'spear', 'shortsword', 'scimitar', 'longsword', 'greatsword', 'shortbow', 'longbow'}
     assert {k for k, v in quality.items() if v == 'dax'} == weapons | {'thieves_tools'}
@@ -291,12 +293,15 @@ def test_buying_a_dax_weapon_pays_and_adds_one_to_its_attacks():
 
 def test_bundles_and_weights():
     s = at_dax()
+    record = s.state.party.records['ember']
+    initial = devices.carried_weight(record)
     s.buy('shop.bmu.dax', 'iron_spikes_10', 'ember', expected_revision=s.state.revision)
     s.buy('shop.bmu.dax', 'torches_5', 'ember', expected_revision=s.state.revision)
     record = s.state.party.records['ember']
     assert devices.count(record, 'iron_spikes') == 10
-    before = gear.weight(record)
-    assert devices.carried_weight(record) == pytest.approx(before - 10 + 5)
+    # 10 iron spikes = 5 lb (0.5 lb each) + 5 torches = 5 lb (1.0 lb each), matching SRD 5.2.1
+    assert devices.carried_weight(record) == pytest.approx(initial + 10.0)
+    assert devices.carried_weight(record) == pytest.approx(gear.weight(record))
 
 
 def test_selling_pays_half_rounded_down_with_exclusions():

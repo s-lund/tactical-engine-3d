@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Casting takes 10 minutes. Cast during exploration.",
-   "srd": "Spell Descriptions -> Planar Ally, rules/SRD_CC_v5.2.pdf, p. 152"
+   "srd": "Spell Descriptions -> Planar Ally, rules/SRD_CC_v5.2.1.pdf, p. 152"
   },
   "exploration": {
    "status": "supported",

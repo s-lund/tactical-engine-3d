@@ -4,8 +4,8 @@ Opportunity Attacks: when a seen creature leaves your reach, you may spend
 your Reaction to make one melee attack. Teleport and forced movement do not
 provoke. Disengage: your movement does not provoke for the rest of the turn.
 
-This work includes material from the System Reference Document 5.2
-(“SRD 5.2”) by Wizards of the Coast LLC. See repo-root NOTICE.
+This work includes material from the System Reference Document 5.2.1
+(“SRD 5.2.1”) by Wizards of the Coast LLC. See repo-root NOTICE.
 """
 
 from __future__ import annotations

@@ -15,7 +15,7 @@
     ],
     "kind": "arcanum_only",
     "reason": "Pact Magic slots stop at level 5; a level 6 Warlock spell is reachable only through Mystic Arcanum (class level 11).",
-    "srd": "Warlock Features table and Level 11: Mystic Arcanum (p. 75), rules/SRD_CC_v5.2.pdf"
+    "srd": "Warlock Features table and Level 11: Mystic Arcanum (p. 75), rules/SRD_CC_v5.2.1.pdf"
    }
   ]
  },
@@ -23,7 +23,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Casting Time is 1 minute (night only); animated Ghouls carry into combat and are commanded with a Bonus Action.",
-   "srd": "Longer Casting Times (p. 105) and Create Undead (p. 121), rules/SRD_CC_v5.2.pdf"
+   "srd": "Longer Casting Times (p. 105) and Create Undead (p. 121), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

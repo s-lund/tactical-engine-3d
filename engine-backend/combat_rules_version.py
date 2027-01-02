@@ -26,7 +26,9 @@ from typing import Any, Literal
 #     Specters and Wraiths, and a fight begun with the Solar-Prism Lantern counts as sunlit.
 # 4 — C5 Tier 4 (Levels 13–20, Schema 14 L7–L9 spell slots, all 12 classes & subclasses
 #     L13–L20 features, 7 Epic Boon feats) and 36 Level 7–9 SRD 5.2 spells, 1 January 2027.
-COMBAT_RULES_VERSION: int = 4
+# 5 — SRD 5.2.1 cutover (rules/SRD_CC_v5.2.1.pdf), Schema 15 magic-item registry, attunement,
+#     charges & dawn recharge, elemental weapon bonuses, 42 item abilities, and barter/merchant ledger, 2 January 2027.
+COMBAT_RULES_VERSION: int = 5
 MECHANICAL_DIGEST_VERSION: int = 1
 
 DISTRICT_LEGACY_DIGEST_KIND: Literal['district-manual-v1'] = 'district-manual-v1'

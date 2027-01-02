@@ -686,15 +686,16 @@ def spend_ability_cast(session: Any, caster: Unit, ability: Any) -> None:
             raise ValueError(NO_USES_REASON)
         # Rogue → Thief → Level 13: Use Magic Device (p. 64) — 1d6=6 preserves magic item charges.
         umd_saved = False
-        if ability.resource == "wand_charges":
+        is_magic_charge = ability.resource == "wand_charges" or ability.resource.startswith("item_charges:")
+        if is_magic_charge:
             from srd.c5_tier4 import has_use_magic_device
             if has_use_magic_device(caster) and Dice(session.rng).roll(1, 6) == 6:
                 umd_saved = True
-                session._push_log("buff", actor=caster.name, text=f"{caster.name}'s Use Magic Device rolls 6 — wand charge is not expended!")
+                session._push_log("buff", actor=caster.name, text=f"{caster.name}'s Use Magic Device rolls 6 — item charge is not expended!")
         if not umd_saved:
             caster.feature_uses[ability.resource] = left - ability.resource_cost
         if not umd_saved and ability.resource == "wand_charges" and caster.feature_uses[ability.resource] == 0:
-            # Magic Items → Wand of Magic Missiles, rules/SRD_CC_v5.2.pdf.
+            # Magic Items → Wand of Magic Missiles, rules/SRD_CC_v5.2.1.pdf.
             if Dice(session.rng).roll(1, 20) == 1:
                 caster.granted_abilities = [
                     item
@@ -702,6 +703,14 @@ def spend_ability_cast(session: Any, caster: Unit, ability: Any) -> None:
                     if not item.startswith("wand_magic_missiles")
                 ]
                 caster.feature_uses["wand_destroyed"] = 1
+        elif not umd_saved and ability.resource.startswith("item_charges:") and caster.feature_uses[ability.resource] == 0:
+            item_id = ability.resource.split(":", 1)[1]
+            from srd.item_registry import get_item
+            meta = get_item(item_id)
+            if meta and meta.burnout_on_one and Dice(session.rng).roll(1, 20) == 1:
+                caster.granted_abilities = [a for a in caster.granted_abilities if a not in meta.granted_abilities]
+                caster.feature_uses[f"item_destroyed:{item_id}"] = 1
+                session._push_log("check", actor=caster.name, text=f"{caster.name}'s {meta.name} expends its last charge, rolls 1 on d20, and crumbles to ashes!")
 
 
 # ---------------------------------------------------------------------------
@@ -2003,6 +2012,14 @@ DEFAULT_ABILITY_ENTRIES: tuple[ResolverEntry, ...] = (
         resolve=lambda s, c, a, t: s._resolve_heal(
             c, a, t[0], dice_count=2, die=4, add_mod=False, extra=2
         ),
+    ),
+    ResolverEntry(
+        name="srd_item_abilities",
+        phase="core",
+        order=465,
+        group="item",
+        match=lambda ability: getattr(ability, "kind", None) == "item" and ability.id not in {"potion_healing", "alchemists_fire", "oil_flask", "wand_magic_missiles"} and getattr(ability, "resource", None) != "wand_charges",
+        resolve=lambda s, c, a, t: __import__("srd.item_abilities", fromlist=["resolve_item_ability"]).resolve_item_ability(s, c, a, t),
     ),
     ResolverEntry(
         name="fire_gear",

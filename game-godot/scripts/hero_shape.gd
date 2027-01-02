@@ -2,7 +2,7 @@ class_name HeroShape extends RefCounted
 ## Works out the points of one hero: body with its two dials, clothes, head (hero_head.gd).  Figure in workshop-3d/character-creator/figure.js, without its files and pictures.
 ## It may run in a thread of its own.  Whoever keeps it and calls work() again gets only what has changed worked out anew.
 const HEROES := "res://heroes/"
-const FORM := 5      ## one more whenever the same look comes out differently: finished heroes in user:// are then made anew
+const FORM := 7      ## one more whenever the same look comes out differently: finished heroes in user:// are then made anew
 const KEEP := 36      ## finished heroes that are kept
 static var folder := "user://heroes"      ## where finished figures are kept; tests have their own
 var threads := 1
@@ -15,20 +15,40 @@ var head_parts := []
 var _drape: Drape
 var _for := ""      # what body and clothes were worked out for
 
-## Everything that decides about the points, as text.
-static func form(l: Dictionary, outfit: String, species := "human", size := "medium") -> String: return JSON.stringify([FORM, HeroLook.card().version, outfit, species, size, l.body, l.face, l.height, l.build, l.sliders, l.hair, l.beard, l.get("tusks"), l.get("horns")], "", true)
+static func _norm_slots(slots: Dictionary) -> Dictionary:
+	if slots.is_empty(): return {}
+	var r := {}
+	var hp: Variant = slots.get("head_piece")
+	if hp is String and hp != "":
+		r.head_piece = hp
+		if bool(slots.get("hide_hair", false)): r.hide_hair = true
+	var cp: Variant = slots.get("cloak_piece")
+	if cp is String and cp != "": r.cloak_piece = cp
+	for k: String in ["armor_fx", "head_fx", "cloak_fx"]:
+		var fx: Variant = slots.get(k)
+		if fx is Dictionary and str(fx.get("preset", "none")) not in ["", "none"]: r[k] = fx
+	return r
 
-func work(l: Dictionary, outfit: String, species := "human", size := "medium") -> void:
-	var now := JSON.stringify([l.body, l.face, l.height, l.build, outfit])
+## Everything that decides about the points, as text.
+static func form(l: Dictionary, outfit: String, species := "human", size := "medium", slots: Dictionary = {}) -> String:
+	return JSON.stringify([FORM, HeroLook.card().version, outfit, species, size, l.body, l.face, l.height, l.build, l.sliders, l.hair, l.beard, l.get("tusks"), l.get("horns"), _norm_slots(slots)], "", true)
+
+func work(l: Dictionary, outfit: String, species := "human", size := "medium", slots: Dictionary = {}) -> void:
+	var ns := _norm_slots(slots)
+	var now := JSON.stringify([l.body, l.face, l.height, l.build, outfit, ns], "", true)
 	if now != _for:
 		_for = now
-		_dress(l, outfit)
+		_dress(l, outfit, ns)
 		body = mesh_of(parts)
 	var named := {}
 	var bones: Array = HeroLook.card().bones
 	for i in bones.size(): named[bones[i]] = joints[i]
 	var hs := 1.0 if bare_test else HeroLook.head_scale_of(species, size)
-	var h := HeroHead.new(l, {joints = named, bones = bones, drape = _drape.twin(), outfit = null if bare_test else outfit if HeroLook.card().outfits.has(outfit) else ""}, threads, hs)
+	var hide_hair := false
+	if not bare_test:
+		if ns.has("head_piece"): hide_hair = bool(ns.get("hide_hair", false))
+		elif HeroLook.card().outfits.has(outfit): hide_hair = bool(HeroLook.card().outfits[outfit][l.body].get("hide_hair", false))
+	var h := HeroHead.new(l, {joints = named, bones = bones, drape = _drape.twin(), outfit = null if bare_test else outfit if HeroLook.card().outfits.has(outfit) else "", hide_hair = hide_hair}, threads, hs)
 	head_parts = h.parts
 	head = mesh_of(head_parts)
 
@@ -70,20 +90,31 @@ static func joints_of(l: Dictionary) -> PackedVector3Array:
 		r.append(p)
 	return r
 
-func _dress(l: Dictionary, outfit: String) -> void:
+func _dress(l: Dictionary, outfit: String, slots: Dictionary = {}) -> void:
 	var c := HeroLook.card()
 	var t: String = l.body
 	var w := HeroLook.weights(l.height, l.build)
 	w.tucked = 0.0 if bare_test else 1.0      # the shirt in the hose
 	joints = joints_of(l)
 	var on: Dictionary = c.outfits[outfit if c.outfits.has(outfit) else ""][t]
+	var piece_list: Array = on.pieces.duplicate()
+	var head_piece: String = str(slots.get("head_piece", ""))
+	var cloak_piece: String = str(slots.get("cloak_piece", ""))
+	if head_piece != "" and c.pieces.has(head_piece) and c.pieces[head_piece].types.has(t):
+		piece_list = piece_list.filter(func(pk: String) -> bool: return not (c.pieces[pk].slot in ["head", "head_under"]))
+		piece_list.append(head_piece)
+	else: head_piece = ""
+	if cloak_piece != "" and c.pieces.has(cloak_piece) and c.pieces[cloak_piece].types.has(t):
+		piece_list = piece_list.filter(func(pk: String) -> bool: return c.pieces[pk].slot != "cloak")
+		piece_list.append(cloak_piece)
+	else: cloak_piece = ""
 	# the skin, without what clothes hide for good
 	var f := Shelf.at(HEROES + "shapes/%s/body.bin" % t)
 	var at := f.ints("0/at")
 	var hidden := _marks(f.meta.under, 19200)      # underclothes: everybody wears something above them
 	var under := hidden.duplicate()
 	for i in hidden.size(): hidden[i] = 0
-	for k: String in on.pieces: _join(hidden, _marks(c.pieces[k].types[t].hides, hidden.size()))
+	for k: String in piece_list: _join(hidden, _marks(c.pieces[k].types[t].hides, hidden.size()))
 	if not bare_test and on.has("skin"): _join(hidden, _marks(on.skin, hidden.size()))      # would come through the sleeves in a wide swing
 	var gone := PackedByteArray()
 	gone.resize(at.size())
@@ -117,14 +148,19 @@ func _dress(l: Dictionary, outfit: String) -> void:
 		for i in at.size(): if press[at[i]]: V[i] -= N[i] * .009
 		a[Mesh.ARRAY_VERTEX] = V
 	parts = [{name = "Body", paint = {kind = "body", mean = f.meta.mean[l.face]}, arrays = a, slot = ""}]
+	var armor_fx: Dictionary = slots.get("armor_fx", {}) if slots.get("armor_fx") is Dictionary else {}
+	var head_fx: Dictionary = slots.get("head_fx", {}) if slots.get("head_fx") is Dictionary else {}
+	var cloak_fx: Dictionary = slots.get("cloak_fx", {}) if slots.get("cloak_fx") is Dictionary else {}
 	# the clothes, inner first
-	for k: String in on.pieces:
+	for k: String in piece_list:
 		f = Shelf.at(HEROES + "shapes/%s/%s.bin" % [t, k])
 		var below := PackedByteArray()      # what lies in the armpit of a garment worn above it would fold through that one
-		if not bare_test: for o: String in on.pieces: if c.pieces[o].types[t].covers.has(k):
+		if not bare_test: for o: String in piece_list: if c.pieces[o].types[t].covers.has(k):
 			var m := _marks(c.pieces[o].types[t].covers[k], 8 * Marshalls.base64_to_raw(c.pieces[o].types[t].covers[k]).size())
 			if below: _join(below, m)
 			else: below = m
+		var p_slot: String = c.pieces[k].slot
+		var p_fx: Dictionary = head_fx if (head_piece != "" and k == head_piece) else (cloak_fx if (cloak_piece != "" and k == cloak_piece) else armor_fx)
 		var from := 0
 		for i in f.meta.meshes.size():
 			var m: Dictionary = f.meta.meshes[i]
@@ -142,7 +178,12 @@ func _dress(l: Dictionary, outfit: String) -> void:
 			from += many
 			a[Mesh.ARRAY_BONES] = f.ints(n + "/j")
 			a[Mesh.ARRAY_WEIGHTS] = f.floats(n + "/w")
-			parts.append({name = m.name, paint = {kind = "cloth", look = m.look}, arrays = a, slot = c.pieces[k].slot})
+			var paint := {kind = "cloth", look = m.look}
+			if not p_fx.is_empty():
+				paint.fx = p_fx
+				paint.slot = p_slot
+				paint.piece = k
+			parts.append({name = m.name, paint = paint, arrays = a, slot = p_slot})
 	# where hair will lie
 	var named := {}
 	for i in c.bones.size(): named[c.bones[i]] = joints[i]
@@ -150,7 +191,7 @@ func _dress(l: Dictionary, outfit: String) -> void:
 	var chin := (neck * HeroHead._vec(c.faces[l.face].chin)).y
 	_drape = Drape.new(named, chin)
 	for p: Dictionary in parts:
-		if p.slot == "back": continue      # a quiver: hair hangs in front of it
+		if p.slot in ["back", "head"]: continue      # a quiver or open crown/circlet: hair hangs naturally without drape distortion
 		var worn: bool = p.slot != ""
 		_drape.spread(p.arrays[Mesh.ARRAY_VERTEX], p.arrays[Mesh.ARRAY_INDEX], .012, worn, INF if worn else chin)
 
@@ -168,7 +209,7 @@ static func mesh_of(all: Array) -> ArrayMesh:
 	return m
 
 # ---------------------------------------------------------------- finished heroes are kept, so that a fight need not work them out again
-static func kept_at(l: Dictionary, outfit: String, species := "human", size := "medium") -> String: return folder.path_join(form(l, outfit, species, size).md5_text() + ".res")
+static func kept_at(l: Dictionary, outfit: String, species := "human", size := "medium", slots: Dictionary = {}) -> String: return folder.path_join(form(l, outfit, species, size, slots).md5_text() + ".res")
 
 ## Waits for a thread that builds figures.  It hands them to the graphics card through the main thread: that one must not simply stand still, or both would wait for each other.
 static func wait_for(t: Thread) -> Variant:
@@ -178,26 +219,26 @@ static func wait_for(t: Thread) -> Variant:
 	return t.wait_to_finish()
 
 ## The finished hero: {body, head: ArrayMesh, joints}.  Takes a second or two when nobody has seen this hero before.
-static func finished(l: Dictionary, outfit: String, threads_ := 1, species := "human", size := "medium") -> Dictionary:
-	var path := kept_at(l, outfit, species, size)
+static func finished(l: Dictionary, outfit: String, threads_ := 1, species := "human", size := "medium", slots: Dictionary = {}) -> Dictionary:
+	var path := kept_at(l, outfit, species, size, slots)
 	if FileAccess.file_exists(path):
 		var k: Resource = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE)
-		if k and k.get_meta("form", "") == form(l, outfit, species, size):
+		if k and k.get_meta("form", "") == form(l, outfit, species, size, slots):
 			return {body = k.get_meta("body"), head = k.get_meta("head"), joints = k.get_meta("joints")}
 	var s := HeroShape.new()
 	s.threads = threads_
-	s.work(l, outfit, species, size)
-	s.store(l, outfit, species, size)
+	s.work(l, outfit, species, size, slots)
+	s.store(l, outfit, species, size, slots)
 	return {body = s.body, head = s.head, joints = s.joints}
 
-func store(l: Dictionary, outfit: String, species := "human", size := "medium") -> void:
+func store(l: Dictionary, outfit: String, species := "human", size := "medium", slots: Dictionary = {}) -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	var k := Resource.new()
-	k.set_meta("form", form(l, outfit, species, size))
+	k.set_meta("form", form(l, outfit, species, size, slots))
 	k.set_meta("body", body)
 	k.set_meta("head", head)
 	k.set_meta("joints", joints)
-	var path := kept_at(l, outfit, species, size)
+	var path := kept_at(l, outfit, species, size, slots)
 	var part := path.trim_suffix(".res") + ".%d.part.res" % OS.get_process_id()
 	if ResourceSaver.save(k, part, ResourceSaver.FLAG_COMPRESS) == OK: DirAccess.rename_absolute(part, path)
 	var all := Array(DirAccess.get_files_at(folder)).map(func(n: String) -> Array: return [FileAccess.get_modified_time(folder.path_join(n)), n])

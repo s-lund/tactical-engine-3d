@@ -81,6 +81,10 @@ def death_save(unit, dice):
     # Monk L14 Disciplined Survivor (p. 51): proficiency in all saving throws including Death Saves.
     if has_disciplined_survivor(unit):
         extra += unit.proficiency_bonus
+    # Periapt of Wound Closure (SRD 5.2.1 p. 234): roll of 9 or lower becomes 10.
+    from srd.magic_items import unit_magic_meta
+    if unit_magic_meta(unit).get('death_save_floor', 0) >= 10 and face < 10:
+        face = 10
     # Defy Death (p. 49): rolling 18–20 on a Death Saving Throw counts as rolling a 20.
     if face == 20 or (defy_death and face >= 18):
         if 'healing_blocked' in unit.conditions:

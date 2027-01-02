@@ -113,11 +113,12 @@ export type CampaignSummary = RequireKeys<
   "hero_names" | "interrupted_combat"
 >;
 
-type CampaignShopOffer = Omit<GeneratedShopOffer, "quality"> & { quality: "dax" | null };
-type CampaignShopSale = Omit<GeneratedShopSale, "quality"> & { quality: "dax" | null };
-type CampaignShopView = Omit<GeneratedShopView, "offers" | "sales"> & {
+export type CampaignShopOffer = Omit<GeneratedShopOffer, "quality"> & { quality: "dax" | null };
+export type CampaignShopSale = Omit<GeneratedShopSale, "quality"> & { quality: "dax" | null };
+export type CampaignShopView = Omit<GeneratedShopView, "offers" | "sales" | "buyback"> & {
   offers: CampaignShopOffer[];
   sales: CampaignShopSale[];
+  buyback?: CampaignShopOffer[];
 };
 
 type CampaignInnerView = Omit<
@@ -151,6 +152,7 @@ export type CampaignView = Omit<
   | "quiet_cast"
   | "regional_arcs"
   | "quiet_movement"
+  | "merchant"
 > &
   Omit<DistrictPresentation, "view"> & {
     view: DistrictPresentation["view"] & CampaignInnerView;
@@ -167,6 +169,7 @@ export type CampaignView = Omit<
     }) | null;
     quiet_movement?: QuietMovementView | null;
     regional_arcs?: RegionalArcsView | null;
+    merchant?: CampaignShopView | null;
   };
 
 // --- UI-Only Room Map Selection State & Campaign Helpers ---
@@ -324,7 +327,7 @@ export function describeHealingServiceCost(
 ): HealingCostPresentation | null {
   const { intent } = row;
   if (intent.type !== "heal") return null;
-  if (intent.ability === "potion_healing") {
+  if (intent.ability.startsWith("potion_")) {
     return { kind: "potion", badge: "Potion", detail: "1 potion · 1 round" };
   }
   const isFree =

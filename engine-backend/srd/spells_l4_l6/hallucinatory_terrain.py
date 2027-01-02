@@ -1,7 +1,7 @@
 """Hallucinatory Terrain (Level 4 Illusion — Bard, Druid, Warlock, Wizard).
 
-Spell Descriptions -> Hallucinatory Terrain, rules/SRD_CC_v5.2.pdf, p. 139.
-Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105: Casting Time is 10 minutes,
+Spell Descriptions -> Hallucinatory Terrain, rules/SRD_CC_v5.2.1.pdf, p. 139.
+Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105: Casting Time is 10 minutes,
 so combat casting is restricted; exploration casts persist for 24 hours (14400
 rounds, non-Concentration) on the single backend world clock and project into
 combat arenas without altering physical collision, objects, or legal movement.
@@ -161,7 +161,7 @@ def build_ability_defs(definition: Any) -> dict[str, Any]:
             requires_los=True,
             disabled_reason=(
                 "Casting Time is 10 minutes — cast in exploration "
-                "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+                "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
             ),
             description=(
                 "10 minutes (exploration). 150-ft Cube, 24 hours. Make natural terrain "

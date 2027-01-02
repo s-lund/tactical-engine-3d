@@ -87,6 +87,23 @@ class PlayerCampaignSession(CampaignSession):
             work.notes.append(note)
         return self._transaction(expected_revision, mutate)
 
+    def barter_trade(self, shop, hero, buy, sell, *, expected_revision):
+        arc = self.active_regional_arc() if hasattr(self, 'active_regional_arc') else None
+        with self._allow_active_arc_hero_management():
+            return self.barter(shop, hero, buy, sell, expected_revision=expected_revision, active_arc=arc)
+
+    def attune_gear(self, hero, item, operation='attune', *, instance_id=None, expected_revision):
+        with self._allow_active_arc_hero_management():
+            return self.attune(hero, item, operation, instance_id=instance_id, expected_revision=expected_revision)
+
+    def identify_gear(self, hero, item, *, owner_hero=None, method='short_rest', instance_id=None, expected_revision):
+        with self._allow_active_arc_hero_management():
+            return self.identify_item(hero, item, owner_hero=owner_hero, method=method, instance_id=instance_id, expected_revision=expected_revision)
+
+    def use_carried_item(self, hero, item, *, target=None, instance_id=None, expected_revision):
+        with self._allow_active_arc_hero_management():
+            return self.use_item(hero, item, target=target, instance_id=instance_id, expected_revision=expected_revision)
+
     def _validate_create(self, record):
         self._record = record
         try:
@@ -461,13 +478,28 @@ def project(session, *, notice=None, presentation=None):
                              'Finish the pending decision first.' if pending else
                              'Recover the expedition before changing equipment.' if state.mode == 'defeated' else
                              host._switch_reason(key) if game else None)
-            equipment.append(m.Equipment(id=key, name=record.name, weight=services.source_load(state, session.program, key),
-                capacity=gear.capacity(record), equipped=record.equipped,
-                carried=[m.Carried(id=i.id, name=i.name, qty=i.qty, weight=unit_weight(i.id), quality=i.quality, charges=i.charges)
-                         for i in record.carried],
+            from adventure import merchants as _merchants
+            from srd.magic_items import attuned_stacks, max_attunement_for_record
+            equipment.append(m.Equipment(
+                id=key,
+                name=record.name,
+                weight=services.source_load(state, session.program, key),
+                capacity=gear.capacity(record),
+                equipped=record.equipped,
+                carried=[m.Carried(**_merchants.build_carried_row(record, i, unit=unit)) for i in record.carried],
                 options={slot: [m.Choice(id=item, name=gear.name(item)) for item in gear.options(record, slot)]
                          for slot in (*gear.BODY_SLOTS, 'main_hand', 'off_hand')},
-                can_manage=exploring, can_switch=switch_reason is None, switch_reason=switch_reason))
+                can_manage=exploring,
+                can_switch=switch_reason is None,
+                switch_reason=switch_reason,
+                attuned_count=len(attuned_stacks(record)),
+                max_attunement_slots=max_attunement_for_record(record, unit),
+                can_identify_spell=any(
+                    services.eligible(state, uk) and ('identify' in uu.granted_abilities or uu.class_kit in {'wizard', 'bard'})
+                    for uk, uu in units.items()
+                ),
+                equipped_visual=_merchants.hero_equipped_visual(record),
+            ))
             if in_arc_combat or state.mode not in {'explore', 'combat'}:
                 continue
             slot = next(s for s in host.party_slots if s.id == key)
@@ -594,7 +626,7 @@ def project(session, *, notice=None, presentation=None):
                 key = (healer, ability, target)
                 counts[key] = counts.get(key, 0) + 1
             for healer, ability, target, slot_level, reason in heal_rows:
-                if ability != 'potion_healing':
+                if ability not in healing.POTION_ITEM_IDS:
                     whom = '(self)' if healer == target else f'heals {names[target]}'
                     base_label = f'{get_ability(ability).label} — {names[healer]} {whom}'
                     multi = counts[(healer, ability, target)] > 1
@@ -611,10 +643,11 @@ def project(session, *, notice=None, presentation=None):
                     intent = m.Heal(type='heal', hero=healer, ability=ability, target=target, slot_level=slot_level)
                 else:
                     cid = f'heal:{healer}:{ability}:{target}'
+                    pname = get_ability(ability).label
                     if healer == target:
-                        label = f'Potion of Healing — {names[healer]} drinks one'
+                        label = f'{pname} — {names[healer]} drinks one'
                     else:
-                        label = f'Potion of Healing — {names[healer]} gives one to {names[target]}'
+                        label = f'{pname} — {names[healer]} gives one to {names[target]}'
                     intent = m.Heal(type='heal', hero=healer, ability=ability, target=target)
                 control(cid, label, intent, reason, icon=ability)
             from adventure import district_w4
@@ -727,7 +760,24 @@ def project(session, *, notice=None, presentation=None):
             arena.state_revision = getattr(runtime, 'revision', 0)
             arena.session_instance = getattr(runtime, 'incarnation', None)
         from campaign_arcs import project_regional_arcs
+        from adventure import merchants as _merchants
         regional_arcs = _ensure_regional_launch_intents(project_regional_arcs(session, _state=state))
+        active_arc_name = session.active_regional_arc() if hasattr(session, 'active_regional_arc') else None
+        avail_merchants = [
+            m.MerchantChoice(**row)
+            for row in _merchants.hub_merchants_at_location(state, session.program, active_arc=active_arc_name)
+        ] if exploring else []
+        merchant_view = (
+            _merchants.project_merchant_view(
+                state,
+                session.program,
+                shop_id=view.shop.id if view.shop else (avail_merchants[0].id if avail_merchants else None),
+                active_arc=active_arc_name,
+                text_fn=session._text,
+            )
+            if exploring and (view.shop is not None or avail_merchants)
+            else None
+        )
         road_memory = getattr(session._record, 'road_memory', None)
         from adventure.road_remarks import build_road_arrival, build_road_remarks
         keepsakes = (
@@ -768,6 +818,8 @@ def project(session, *, notice=None, presentation=None):
             spell_choices=spell_choice_views(session, state), combat=combat, object_round=object_round,
             quiet_movement=quiet_movement, quiet_cast=quiet_cast,
             regional_arcs=regional_arcs,
+            merchant=merchant_view,
+            available_merchants=avail_merchants,
             room_map_available=False if (in_regional_arc or in_arc_combat) else (session.quiet_room_map_available() and not pending),
             can_recover=state.mode == 'defeated' and session._work.checkpoint is not None, notice=notice,
             keepsakes=keepsakes, road_arrival=road_arrival, road_remarks=road_remarks)

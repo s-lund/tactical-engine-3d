@@ -1,4 +1,4 @@
-"""Spell Descriptions → Scrying, rules/SRD_CC_v5.2.pdf, p. 160; see NOTICE.
+"""Spell Descriptions → Scrying, rules/SRD_CC_v5.2.1.pdf, p. 160; see NOTICE.
 
 Level 5 Divination (Bard, Cleric, Druid, Warlock, Wizard)
 Casting Time: 10 minutes | Range: Self | Duration: Concentration, up to 10 minutes
@@ -18,7 +18,7 @@ CAST_TIME_ROUNDS: int = 100       # 10 minutes (SRD p. 160)
 DURATION_ROUNDS: int = 100        # Concentration, up to 10 minutes
 RETRY_LOCK_ROUNDS: int = 14400    # 24 hours on successful save
 
-# Knowledge & Connection Save Modifier tables, rules/SRD_CC_v5.2.pdf, p. 160.
+# Knowledge & Connection Save Modifier tables, rules/SRD_CC_v5.2.1.pdf, p. 160.
 KNOWLEDGE_MODIFIERS: dict[str, int] = {
     "secondhand": 5,   # heard of the target (+5)
     "firsthand": 0,    # met the target (+0)
@@ -98,7 +98,7 @@ def install_abilities(abilities: dict[str, Any], definition: Any) -> None:
         requires_los=False,
         disabled_reason=(
             "Casting Time is 10 minutes — cast in exploration "
-            "(Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105)."
+            "(Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105)."
         ),
         description=(
             "10 minutes (exploration). Concentration, 10 min (requires 1,000+ GP focus). Observe "

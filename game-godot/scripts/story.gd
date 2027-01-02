@@ -130,6 +130,17 @@ func travel(id: String) -> void: _do(id)
 func sends(_intent: Dictionary) -> void: pass
 func greet() -> void: pass
 
+## Fetches a specific merchant view via GET /campaigns/{id}/merchant?shop_id=... without disrupting state polling.
+func fetch_merchant(campaign_id: String, shop_id := "") -> Dictionary:
+	var parent := battle.get_parent()
+	var lk: Variant = parent.get("link") if parent else null
+	if not lk is Link or (lk as Link).url == "" or campaign_id == "": return {}
+	var path := "/campaigns/%s/merchant" % campaign_id.uri_encode()
+	if shop_id != "": path += "?shop_id=" + shop_id.uri_encode()
+	var a: Dictionary = await (lk as Link).ask(HTTPClient.METHOD_GET, path, null, Link.LONG)
+	if a.get("ok", false) and a.get("data") is Dictionary: return a.data
+	return {}
+
 func _do(id: String) -> void: hud.act.emit(Clicks.world(id))
 
 func _unfold(what: String) -> void:

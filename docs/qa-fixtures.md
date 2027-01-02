@@ -268,6 +268,7 @@ Camera: 1440×1000, yaw 0, zoom 24. Browser assertions wait for canvas data-scen
 | `?check=shelleater_chief` | `place_shelleater_chief_demo` |
 | `?check=shield_of_faith` | `place_shield_of_faith_demo` |
 | `?check=shocking_grasp` | `place_shocking_grasp_demo` |
+| `?check=shop_magic` | `place_shop_magic_demo` |
 | `?check=sleep` | `place_mage_armor_demo` |
 | `?check=sleet_storm` | `place_c5_demo` |
 | `?check=sneak_preview` | `place_sneak_preview_demo` |

@@ -121,6 +121,10 @@ def compute_move_layers(
     from srd.regional_preps import BOG_WADERS
     if BOG_WADERS in unit.conditions:
         difficult = set()
+    # Ring of Free Action (SRD 5.2.1 p. 238): Difficult Terrain doesn't cost extra movement.
+    from srd.magic_items import unit_magic_meta
+    if unit_magic_meta(unit).get("ignore_difficult_terrain"):
+        difficult = set()
     from game_botanical_scene_elapsed import local_source_areas
 
     for _, area in local_source_areas(session):

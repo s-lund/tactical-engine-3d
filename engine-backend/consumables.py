@@ -21,7 +21,8 @@ class ConsumableStock:
     def count(self, character_id: str, item_id: str = POTION) -> int:
         record = self.characters.get(character_id)
         personal = sum(item.id == item_id for item in record.stash) if record else 0
-        return max(0, self.shared.get(item_id, 0)) + personal
+        carried = sum(s.qty for s in record.carried if s.id == item_id and s.qty > 0 and s.identified) if record else 0
+        return max(0, self.shared.get(item_id, 0)) + personal + carried
 
     def spend(self, character_id: str, item_id: str = POTION) -> None:
         shared = self.shared.get(item_id, 0)
@@ -41,5 +42,14 @@ class ConsumableStock:
                     if self.persist is not None:
                         self.persist(updated)
                     record.stash = updated.stash
+                    return
+            for index, stack in enumerate(record.carried):
+                if stack.id == item_id and stack.qty > 0 and stack.identified:
+                    updated = record.model_copy(deep=True)
+                    updated.carried[index].qty -= 1
+                    updated.carried = [s for s in updated.carried if s.qty > 0]
+                    if self.persist is not None:
+                        self.persist(updated)
+                    record.carried = updated.carried
                     return
         raise ValueError("No consumables remaining")

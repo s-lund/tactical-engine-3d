@@ -318,6 +318,19 @@ def campaign_state(instance_id: str):
         raise failure(exc) from exc
 
 
+@router.get('/campaigns/{instance_id}/merchant', response_model=m.ShopView | None)
+def campaign_merchant(instance_id: str, shop_id: str | None = None):
+    try:
+        session = require_campaign(instance_id)
+        from adventure import merchants
+        active_arc = session.active_regional_arc() if hasattr(session, 'active_regional_arc') else None
+        return merchants.project_merchant_view(
+            session.state, session.program, shop_id=shop_id, active_arc=active_arc, text_fn=session._text
+        )
+    except (KeyError, ValueError) as exc:
+        raise failure(exc) from exc
+
+
 @router.get('/campaigns/{instance_id}/quiet-movement', response_model=m.QuietMovementView | None)
 def quiet_movement_state(instance_id: str, hero: str | None = None):
     with current_runtime()._action_lock:
@@ -401,6 +414,10 @@ def dispatch(session, request):
         case m.Buy(): session.buy(intent.shop, intent.offer, intent.hero, **rev)
         case m.TempleSupply(): session.buy_temple_supply(intent.item, intent.hero, **rev)
         case m.Sell(): session.sell(intent.shop, intent.hero, intent.item, quality=intent.quality, **rev)
+        case m.Barter(): session.barter_trade(intent.shop, intent.buyer_hero, intent.buy, intent.sell, **rev)
+        case m.Attune(): session.attune_gear(intent.hero, intent.item, intent.type, instance_id=intent.instance_id, **rev)
+        case m.IdentifyItem(): session.identify_gear(intent.hero, intent.item, owner_hero=intent.owner_hero, method=intent.method, instance_id=intent.instance_id, **rev)
+        case m.UseItem(): session.use_carried_item(intent.hero, intent.item, target=intent.target, instance_id=intent.instance_id, **rev)
         case m.Concede():
             if getattr(session, '_arc_combat', None) is not None:
                 from campaign_arcs import concede_active_arc_combat

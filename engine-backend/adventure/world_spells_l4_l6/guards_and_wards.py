@@ -1,6 +1,6 @@
 """Exploration-world runtime, persistence, and combat carryover for Guards and Wards (TKT-103).
 
-Source: Spell Descriptions → Guards and Wards, rules/SRD_CC_v5.2.pdf, pp. 137–138;
+Source: Spell Descriptions → Guards and Wards, rules/SRD_CC_v5.2.1.pdf, pp. 137–138;
 docs/c5-l4-l6-spell-adaptations.md (A1 + A4). See NOTICE.
 
 - Persisted in `session.equipment_state["guards_and_wards"]` on the single campaign world clock
@@ -169,7 +169,7 @@ def cast_guards_and_wards_in_world(
     if not _has_silver_rod_focus(session, caster):
         raise ValueError(
             f"Guards and Wards requires a silver rod worth at least {MIN_SILVER_ROD_GP} GP "
-            "(Spell Descriptions → Guards and Wards, rules/SRD_CC_v5.2.pdf, p. 137)."
+            "(Spell Descriptions → Guards and Wards, rules/SRD_CC_v5.2.1.pdf, p. 137)."
         )
     slot_level = _available_l6_plus_slot(caster)
     if slot_level is None:
@@ -318,7 +318,7 @@ def dispel_guards_and_wards_in_world(
     if layer_norm in ("spell", "guards_and_wards", "all"):
         raise ValueError(
             "Dispel Magic has no effect on Guards and Wards itself; dispel each of its four effects individually "
-            "(Spell Descriptions → Guards and Wards, rules/SRD_CC_v5.2.pdf, p. 138)."
+            "(Spell Descriptions → Guards and Wards, rules/SRD_CC_v5.2.1.pdf, p. 138)."
         )
     if layer_norm not in LAYER_NAMES:
         raise ValueError(f"Unknown Guards and Wards layer: {layer!r} (expected one of {LAYER_NAMES}).")

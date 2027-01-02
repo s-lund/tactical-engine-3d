@@ -114,11 +114,37 @@ class State8(State7):
     scene_positions: dict[str, ScenePositionReceipt] = Field(default_factory=dict)
     native_scene_receipts: dict[str, NativeSceneReceipt] = Field(default_factory=dict)
 
+class MerchantLedgerItem(Model):
+    """One item held in a merchant's buyback queue (Schema 15)."""
+    id: str
+    name: str
+    qty: int = 1
+    quality: Literal["dax"] | None = None
+    instance_id: str | None = None
+    identified: bool = True
+    charges: int | None = None
+    sell_price_gp: int = 0
+
+
+class MerchantState(Model):
+    """Persistent merchant purse, finite stock, buyback queue, and refresh clock (Schema 15)."""
+    gold_gp: int = Field(default=0, ge=0)
+    stock: dict[str, int] = Field(default_factory=dict)
+    buyback: list[MerchantLedgerItem] = Field(default_factory=list)
+    last_refresh_day: int = Field(default=0, ge=0)
+
+
 class State9(State8):
     k1_factions: FactionLedgerState = Field(default_factory=FactionLedgerState)
     k3_travel: TravelLedgerState = Field(default_factory=TravelLedgerState)
 
-State = State9
+
+class State10(State9):
+    merchants: dict[str, MerchantState] = Field(default_factory=dict)
+    next_acquired_seq: int = Field(default=1, ge=0)
+
+
+State = State10
 
 class Dismiss(Model):
     kind: Literal["dismiss"]
@@ -178,6 +204,28 @@ class ShopOffer(Model):
     qty: int
     quality: str | None = None
     price_gp: int
+    # Enriched BG3-style grid & inspector metadata (Schema 15 / SRD 5.2.1).
+    category: str = "gear"
+    slot: str | None = None
+    rarity: str = "mundane"
+    weight_lb: float = 1.0
+    stock: int | None = None  # None = unlimited
+    max_stock: int | None = None
+    locked_reason: str | None = None
+    from_buyback: bool = False
+    instance_id: str | None = None
+    identified: bool = True
+    requires_attunement: bool = False
+    attunement_note: str | None = None
+    charges: int | None = None
+    max_charges: int | None = None
+    icon_key: str = ""
+    icon_url: str | None = None
+    description: str = ""
+    stats_lines: list[str] = Field(default_factory=list)
+    model_status: str = "icon_only"
+    shader_fx: dict[str, object] = Field(default_factory=dict)
+    mesh_ref: dict[str, object] = Field(default_factory=dict)
 
 
 class ShopSale(Model):
@@ -187,12 +235,43 @@ class ShopSale(Model):
     quality: str | None = None
     price_gp: int
     available: int
+    instance_id: str | None = None
+    category: str = "gear"
+    slot: str | None = None
+    rarity: str = "mundane"
+    weight_lb: float = 1.0
+    identified: bool = True
+    attuned: bool = False
+    requires_attunement: bool = False
+    charges: int | None = None
+    max_charges: int | None = None
+    acquired_round: int = 0
+    acquired_seq: int = 0
+    icon_key: str = ""
+    icon_url: str | None = None
+    description: str = ""
+    stats_lines: list[str] = Field(default_factory=list)
+    model_status: str = "icon_only"
+    shader_fx: dict[str, object] = Field(default_factory=dict)
+    mesh_ref: dict[str, object] = Field(default_factory=dict)
 
 
 class ShopView(Model):
     id: str
     offers: list[ShopOffer]
     sales: list[ShopSale]
+    merchant_name: str = ""
+    merchant_title: str = ""
+    portrait_url: str | None = None
+    faction_id: str | None = None
+    price_multiplier: float = 1.0
+    gold_gp: int | None = None
+    max_gold_gp: int | None = None
+    days_until_refresh: int | None = None
+    party_tier: int = 1
+    tier_label: str = ""
+    buyback: list[ShopOffer] = Field(default_factory=list)
+    supports_barter: bool = True
 
 
 class ObjectiveView(Model):

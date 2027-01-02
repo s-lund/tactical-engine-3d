@@ -84,7 +84,7 @@ def test_l7_l9_longer_casting_times_and_class_grants():
         row = rows[sid]
         assert row["status"] == "implemented"
         assert row["contexts"]["combat"]["status"] == "restricted"
-        assert "rules/SRD_CC_v5.2.pdf" in row["contexts"]["combat"]["srd"]
+        assert "rules/SRD_CC_v5.2.1.pdf" in row["contexts"]["combat"]["srd"]
         assert row["contexts"]["exploration"]["status"] == "supported"
 
     # Bard L20 Words of Creation grants

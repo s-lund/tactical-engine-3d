@@ -140,7 +140,7 @@ class ManualSave(m.Strict):
     - `2` (P3 atomic saves): self-contained; embeds optional `RegionalSnapshot`
       covered by the versioned integrity `digest` and never consults `campaign_arcs.sqlite3`.
     """
-    version: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] = CURRENT_SCHEMA
+    version: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] = CURRENT_SCHEMA
     format_version: Literal[1, 2] = LEGACY_MANUAL_SAVE_FORMAT
     summary: Summary
     origin: CampaignRecord
@@ -517,8 +517,15 @@ _STATE_ADDED = {2: {'campaign_facts': set()}, 3: {'traps': {}, 'containers': {}}
                 13: {
                     'k1_factions': FactionLedgerState().model_dump(mode='python'),
                     'k3_travel': TravelLedgerState().model_dump(mode='python'),
-                }}
-_ITEM_ADDED = {3: {'quality': None}}
+                },
+                15: {'merchants': {}, 'next_acquired_seq': 1}}
+_ITEM_ADDED = {
+    3: {'quality': None},
+    15: {
+        'instance_id': None, 'identified': True, 'attuned': False,
+        'charges': None, 'acquired_round': 0, 'acquired_seq': 0,
+    },
+}
 _HERO_ADDED = {
     4: {'hp_max_reduction': 0},  # BM20, on party records and units
     12: {'advancement_feats': {}, 'level_choices': {}, 'magical_discoveries': []},
@@ -553,8 +560,8 @@ def _legacy_shape(state, version, *, c2_shape='feature_latch'):
             if state.get(key) == migrated:
                 state.pop(key)
         for key, migrated in _ITEM_ADDED.get(schema, {}).items():
-            for record in state['party']['records'].values():
-                for stack in record['carried']:
+            for record in state.get('party', {}).get('records', {}).values():
+                for stack in record.get('carried', ()):
                     if stack.get(key, migrated) == migrated:
                         stack.pop(key, None)
         for key, migrated in _HERO_ADDED.get(schema, {}).items():

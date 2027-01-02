@@ -428,9 +428,21 @@ def _attack_roll_flags(
     # Rogue Level 18: Elusive (SRD 5.2 p. 63) — no attack roll has Advantage against you unless Incapacitated.
     if has_elusive(defender):
         raw_adv = False
+    from srd.magic_items import unit_magic_meta
+    def_magic = unit_magic_meta(defender)
+    displacement_dis = (
+        bool(def_magic.get("displacement"))
+        and "displacement_suppressed" not in defender.conditions
+        and defender.speed_feet > 0
+        and not bool({"incapacitated", "restrained", "paralyzed", "stunned", "unconscious"} & set(defender.conditions))
+    )
+    spellguard_dis = (
+        kind in {"ranged_spell", "melee_spell"}
+        and bool(def_magic.get("spell_attack_disadvantage_against"))
+    )
     raw_dis = (
         extra_disadvantage or condition_dis or unseen_dis or dodge_dis
-        or blur_dis or sunlight_dis or 'fire_aversion' in attacker.conditions
+        or blur_dis or displacement_dis or spellguard_dis or sunlight_dis or 'fire_aversion' in attacker.conditions
         or 'enfeebled_next' in attacker.conditions
         or "foresight" in defender.conditions
         or ('enfeebled' in attacker.conditions and strength_attack)
@@ -529,6 +541,9 @@ def attack_roll_preview(
         cover_bonus(attacker, defender, units, botanical_context=botanical_context),
         tier4_half_cover_bonus(defender, units),
     )
+    from srd.magic_items import unit_magic_meta
+    if kind in {"ranged_spell", "melee_spell"} and cover_ac == 2 and unit_magic_meta(attacker).get("ignore_half_cover_spells"):
+        cover_ac = 0
     chance = estimated_hit_chance(
         base_attack_bonus,
         effective_ac(defender) + cover_ac,
@@ -688,6 +703,9 @@ def resolve_unit_attack(
         cover_bonus(attacker, defender, units, botanical_context=botanical_context),
         tier4_half_cover_bonus(defender, units),
     )
+    from srd.magic_items import unit_magic_meta
+    if kind in {"ranged_spell", "melee_spell"} and cover_ac == 2 and unit_magic_meta(attacker).get("ignore_half_cover_spells"):
+        cover_ac = 0
     result = resolve_attack(
         dice,
         attack_bonus=eff_attack_bonus,
@@ -704,6 +722,7 @@ def resolve_unit_attack(
         auto_crit=bool(set(defender.conditions) & {"paralyzed", "unconscious"}) and
             within_five,
         reroll_ones=is_halfling(attacker),
+        negate_critical=bool(unit_magic_meta(defender).get("negate_critical_hits")),
     )
     if attack_bonus is not None:
         from srd.metamagic import seeking

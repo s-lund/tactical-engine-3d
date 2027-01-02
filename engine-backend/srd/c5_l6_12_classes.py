@@ -479,8 +479,9 @@ def has_feral_instinct(unit: Unit) -> bool:
 
 
 def l6_12_initiative_advantage(unit: Unit) -> bool:
-    """True when an L6–L12 class feature grants Advantage on Initiative rolls."""
-    return has_feral_instinct(unit)
+    """True when an L6–L12 class feature or equipped magic item (Sentinel Shield / Weapon of Warning) grants Initiative Advantage."""
+    from srd.magic_items import unit_magic_meta
+    return has_feral_instinct(unit) or bool(unit_magic_meta(unit).get("initiative_advantage"))
 
 
 def has_instinctive_pounce(unit: Unit) -> bool:

@@ -2,8 +2,8 @@
 
 Imported after AbilityDef exists. Mechanics: rules/SRD_CC_v5.2.pdf.
 
-This work includes material from the System Reference Document 5.2
-(“SRD 5.2”) by Wizards of the Coast LLC. See repo-root NOTICE.
+This work includes material from the System Reference Document 5.2.1
+(“SRD 5.2.1”) by Wizards of the Coast LLC. See repo-root NOTICE.
 """
 
 from __future__ import annotations
@@ -163,7 +163,7 @@ _RESOLVE_META: dict[str, dict] = {
         target_filter="hostile",
         delivery="projectile",
         description="Action. 90 ft. Ranged spell attack. 4d4 Acid, then 2d4 at the end of the target's next turn. Miss: half initial only.",
-        projectile_asset="mage_bolt",
+        projectile_asset="acid_arrow",
         requires_los=True,
     ),
     "hold_person": dict(
@@ -289,7 +289,7 @@ _RESOLVE_META: dict[str, dict] = {
         delivery="projectile",
         description="Action. 60 ft. Constitution save. Failed: Disadvantage on Strength tests, −1d8 damage. Concentration.",
         save_ability="CON",
-        projectile_asset="mage_bolt",
+        projectile_asset="ray_of_enfeeblement",
         requires_los=True,
     ),
     "spiritual_weapon": dict(

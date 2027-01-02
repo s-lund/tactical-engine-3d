@@ -1,6 +1,6 @@
 # Engine Backend
 
-Python source of truth for the tactical battle module. Combat math follows **SRD 5.2** (`../rules/SRD_CC_v5.2.pdf`, package `srd/`). Required attribution is in repo-root `NOTICE`. Do not implement 5e rules from memory — read the PDF and `../rules/engine-mapping.md`.
+Python source of truth for the tactical battle module. Combat math follows **SRD 5.2.1** (`../rules/SRD_CC_v5.2.1.pdf`, package `srd/`). Required attribution is in repo-root `NOTICE`. Do not implement 5e rules from memory — read the PDF and `../rules/engine-mapping.md`.
 
 ## Run
 

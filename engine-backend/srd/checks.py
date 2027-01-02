@@ -282,6 +282,18 @@ def resolve_skill_check(
     if _rd_pen > 0:
         extra_bonus -= _rd_pen
     if isinstance(actor, Unit):
+        from srd.magic_items import unit_magic_meta
+        mmeta = unit_magic_meta(actor)
+        if skill == "stealth" and mmeta.get("stealth_advantage"):
+            advantage = True
+        if skill == "perception" and mmeta.get("perception_advantage"):
+            advantage = True
+        sbon = mmeta.get("skill_bonus") or {}
+        if skill in sbon:
+            extra_bonus += int(sbon[skill])
+        if "*" in sbon:
+            extra_bonus += int(sbon["*"])
+    if isinstance(actor, Unit):
         from srd.barbarian import raging, can_use_primal_knowledge
         if primal_knowledge:
             if not can_use_primal_knowledge(actor, skill):

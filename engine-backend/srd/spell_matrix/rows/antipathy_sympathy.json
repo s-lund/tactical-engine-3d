@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Antipathy/Sympathy requires a 1-hour casting time outside combat (or cast via Wish).",
-   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Spell Descriptions -> Antipathy/Sympathy (p. 109), rules/SRD_CC_v5.2.pdf"
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.1.pdf; Spell Descriptions -> Antipathy/Sympathy (p. 109), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

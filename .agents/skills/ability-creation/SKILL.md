@@ -3,7 +3,7 @@ name: ability-creation
 description: >-
   Mandatory pipeline for new hero or monster abilities in the tactical engine.
   Mechanics are grounded in the canonical SRD PDF named by rules/README.md
-  (today: rules/SRD_CC_v5.2.pdf). Reads that named entry, fills the contract,
+  (today: rules/SRD_CC_v5.2.1.pdf). Reads that named entry, fills the contract,
   implements missing engine primitives, then resolve → art → pytest plus
   Playwright check → fix. Use when the user asks to add, implement, or wire a
   spell, cantrip, class feature, heal, cure poison, fireball, fog cloud, area
@@ -36,7 +36,7 @@ User asks to add/implement/wire a spell, cantrip, class feature, heal, condition
 
 Do not implement from model memory of “5e”, a wiki, D&D Beyond exclusive text, SRD 5.1, or a newer SRD than the pin.
 
-1. Read **`rules/README.md`**. That file names the canonical PDF. Today it is **`rules/SRD_CC_v5.2.pdf`** (System Reference Document 5.2, not 5.1, not 5.2.1). If README and this skill disagree, README wins — update this skill in the same change.
+1. Read **`rules/README.md`**. That file names the canonical PDF. Today it is **`rules/SRD_CC_v5.2.1.pdf`** (System Reference Document 5.2.1, not 5.1). If README and this skill disagree, README wins — update this skill in the same change.
 2. **Open that PDF** (or a text extract of *that same file*). Find the named spell, cantrip, class feature, or item. Index: `rules/engine-mapping.md`.
 3. Fill mechanics (range, dice, save, duration, targeting, conditions) from that entry. Cite **section title + PDF filename** in comments, tests, and `learnings/`. Quote only what is needed. NOTICE / CC-BY-4.0. No D&D or Wizards branding. See `AGENTS.md`.
 
@@ -83,7 +83,7 @@ Copy and track:
 
 ```
 Ability: <srd name> (<id>)
-- [ ] Read named entry in the canonical PDF (rules/README.md pin; today rules/SRD_CC_v5.2.pdf)
+- [ ] Read named entry in the canonical PDF (rules/README.md pin; today rules/SRD_CC_v5.2.1.pdf)
 - [ ] Contract (reference.md checklist; n/a with why; each row sourced pdf/user/common-sense/web)
 - [ ] Primitives (implement missing slices this ability needs)
 - [ ] Resolve (backend + REST; visualizer paints lists only)

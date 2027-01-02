@@ -240,7 +240,7 @@ def test_atomic_manual_save_embeds_regional_snapshot_and_never_touches_legacy_si
         tmp_path,
     )
     non_reg_save = ManualStore(tmp_path).get(non_reg_summary.id)
-    assert non_reg_save.version == CURRENT_SCHEMA == 14
+    assert non_reg_save.version == CURRENT_SCHEMA == 15
     assert non_reg_save.format_version == CURRENT_MANUAL_SAVE_FORMAT == 2
     assert non_reg_save.regional_snapshot is None
     assert non_reg_save.digest == manual.digest(session, non_reg_save.version)
@@ -280,7 +280,7 @@ def test_atomic_manual_save_embeds_regional_snapshot_and_never_touches_legacy_si
     assert not (tmp_path / LEGACY_ARC_SIDECAR_FILENAME).exists()
 
     reg_save = ManualStore(tmp_path).get(reg_summary.id)
-    assert reg_save.version == CURRENT_SCHEMA == 14
+    assert reg_save.version == CURRENT_SCHEMA == 15
     assert reg_save.format_version == CURRENT_MANUAL_SAVE_FORMAT == 2
     assert reg_save.regional_snapshot is not None
     assert reg_save.regional_snapshot.campaign_id == session.instance_id
@@ -809,7 +809,7 @@ def _verify_exported_root_against_baseline_19d20985_contract(
             save_payload = json.loads(payload_text)
             # Strict 6-key format-v1 ManualSave (no format_version or regional_snapshot).
             assert set(save_payload.keys()) == expected_save_keys
-            assert save_payload["version"] == CURRENT_SCHEMA == 14
+            assert save_payload["version"] == CURRENT_SCHEMA == 15
 
 
 # ---------------------------------------------------------------------------

@@ -12,7 +12,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Casting Time is 10 minutes (exploration cast only); pre-cast illusions project into combat for study/discernment without changing collision.",
-   "srd": "Longer Casting Times (p. 105) and Hallucinatory Terrain (p. 139), rules/SRD_CC_v5.2.pdf"
+   "srd": "Longer Casting Times (p. 105) and Hallucinatory Terrain (p. 139), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

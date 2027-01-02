@@ -3,8 +3,8 @@
 Visualizer is a form. This module validates drafts, writes CharacterRecord
 fields, and turns a record into a Unit without a second combat fork.
 
-This work includes material from the System Reference Document 5.2
-(“SRD 5.2”) by Wizards of the Coast LLC. See repo-root NOTICE.
+This work includes material from the System Reference Document 5.2.1
+(“SRD 5.2.1”) by Wizards of the Coast LLC. See repo-root NOTICE.
 """
 
 from __future__ import annotations
@@ -556,10 +556,25 @@ def finalize_character(draft: CharacterDraft, character_id: str | None = None) -
 
 
 def armor_class(record: CharacterRecord) -> int | None:
+    import srd.item_registry  # noqa: F401
+    from srd.gear_pool import ALL_ARMOR, is_unarmored_attire
+    from srd.magic_items import effective_ability_scores, magic_ac_bonus
+
+    scores = effective_ability_scores(record)
     armor_id = record.equipped.armor
-    dex = ability_modifier(record.dexterity)
-    if armor_id and armor_id in ARMOR:
-        armor = ARMOR[armor_id]
+    dex = ability_modifier(scores["dexterity"])
+    if armor_id is None or is_unarmored_attire(armor_id):
+        from srd.w7_equipment import has_shield_training
+        ac = 10 + dex
+        if record.class_id == 'barbarian':
+            ac += ability_modifier(scores["constitution"])
+        elif record.class_id == 'monk' and not record.equipped.shield:
+            ac += ability_modifier(scores["wisdom"])
+        if record.equipped.shield and has_shield_training(record):
+            ac += 2
+        return ac + magic_ac_bonus(record)
+    if armor_id and armor_id in ALL_ARMOR:
+        armor = ALL_ARMOR[armor_id]
         ac = armor.base_ac
         if armor.add_dex:
             bonus = dex if armor.dex_max is None else max(min(dex, armor.dex_max), -5)
@@ -579,17 +594,7 @@ def armor_class(record: CharacterRecord) -> int | None:
         )
         if has_defense:
             ac += 1
-        return ac
-    if armor_id is None:
-        from srd.w7_equipment import has_shield_training
-        ac = 10 + ability_modifier(record.dexterity)
-        if record.class_id == 'barbarian':
-            ac += ability_modifier(record.constitution)
-        elif record.class_id == 'monk' and not record.equipped.shield:
-            ac += ability_modifier(record.wisdom)
-        if record.equipped.shield and has_shield_training(record):
-            ac += 2
-        return ac
+        return ac + magic_ac_bonus(record)
     return None
 
 
@@ -647,14 +652,17 @@ def unit_from_character(
             size=record.size,
         )
     )
+    import srd.item_registry  # noqa: F401
+    from srd.magic_items import active_weapon_magic_bonus, effective_ability_scores, sync_magic_items_to_unit
+    eff_scores = effective_ability_scores(record)
     unit.kind = record.kind
     unit.portrait = record.portrait
-    unit.strength = record.strength
-    unit.dexterity = record.dexterity
-    unit.constitution = record.constitution
-    unit.intelligence = record.intelligence
-    unit.wisdom = record.wisdom
-    unit.charisma = record.charisma
+    unit.strength = eff_scores["strength"]
+    unit.dexterity = eff_scores["dexterity"]
+    unit.constitution = eff_scores["constitution"]
+    unit.intelligence = eff_scores["intelligence"]
+    unit.wisdom = eff_scores["wisdom"]
+    unit.charisma = eff_scores["charisma"]
     # Classes → Bard → Bardic Inspiration, rules/SRD_CC_v5.2.pdf: uses equal Charisma modifier (min 1).
     if "bardic" in unit.feature_uses:
         unit.feature_uses["bardic"] = max(1, ability_modifier(unit.charisma))
@@ -713,32 +721,34 @@ def unit_from_character(
     unit.hp_max = record.hp_max
     unit.hp_max_reduction = record.hp_max_reduction
     unit.hp = max(0, min(record.hp, record.hp_max))
+    from srd.gear_pool import ALL_ARMOR, ALL_WEAPONS
+
     ac = armor_class(record)
-    unit.armor_category = ARMOR[record.equipped.armor].category if record.equipped.armor in ARMOR else 'none'
+    unit.armor_category = ALL_ARMOR[record.equipped.armor].category if record.equipped.armor in ALL_ARMOR else 'none'
     if ac is not None:
         unit.armor_class = ac
         unit.melee_defense = ac
     weapon_id = record.equipped.weapon
     if not weapon_id:
-        # Rules Glossary → Unarmed Strike (Damage), rules/SRD_CC_v5.2.pdf.
-        modifier = ability_modifier(record.strength)
+        # Rules Glossary → Unarmed Strike (Damage), rules/SRD_CC_v5.2.1.pdf.
+        modifier = ability_modifier(eff_scores["strength"])
         unit.attack_name, unit.attack_kind = 'Unarmed Strike', 'melee'
         unit.attack_bonus = unit.proficiency_bonus + modifier
         unit.damage_dice, unit.damage_die = 0, 1
         unit.damage_modifier, unit.damage_type = 1 + modifier, 'bludgeoning'
         unit.range_feet, unit.weapon_properties = 5, []
         unit.melee_attack, unit.melee_damage = unit.attack_bonus, unit.damage_modifier
-    if weapon_id and weapon_id in WEAPONS:
-        weapon = WEAPONS[weapon_id]
+    if weapon_id and weapon_id in ALL_WEAPONS:
+        weapon = ALL_WEAPONS[weapon_id]
         if weapon.finesse:
             ability = max(
-                ability_modifier(record.strength),
-                ability_modifier(record.dexterity),
+                ability_modifier(eff_scores["strength"]),
+                ability_modifier(eff_scores["dexterity"]),
             )
         elif weapon.attack_kind == "ranged_weapon":
-            ability = ability_modifier(record.dexterity)
+            ability = ability_modifier(eff_scores["dexterity"])
         else:
-            ability = ability_modifier(record.strength)
+            ability = ability_modifier(eff_scores["strength"])
         unit.attack_name = weapon.name
         unit.attack_kind = weapon.attack_kind
         unit.attack_bonus = unit.proficiency_bonus + ability
@@ -797,20 +807,21 @@ def unit_from_character(
                 setattr(unit, key, value)
     active_hands = record.equipped.weapon_sets[record.equipped.active_set]
     unit.free_hands = 2 - int(bool(active_hands.main_hand)) - int(bool(active_hands.off_hand))
-    if WEAPONS.get(weapon_id) and WEAPONS[weapon_id].two_handed:
+    if ALL_WEAPONS.get(weapon_id) and ALL_WEAPONS[weapon_id].two_handed:
         unit.free_hands = 0
-    unit.carried_weapon_ids = [item.id for item in record.carried if item.id in WEAPONS and item.qty > 0]
+    unit.carried_weapon_ids = [item.id for item in record.carried if item.id in ALL_WEAPONS and item.qty > 0]
     if record.equipped.weapon_sets:
         unit.equipment_managed = True
         off_id = record.equipped.weapon_sets[record.equipped.active_set].off_hand
-        off = WEAPONS.get(off_id)
-        main = WEAPONS.get(record.equipped.weapon)
+        off = ALL_WEAPONS.get(off_id)
+        main = ALL_WEAPONS.get(record.equipped.weapon)
         if off and main and off.light and main.light:
-            mod = max(ability_modifier(record.strength), ability_modifier(record.dexterity)) if off.finesse else ability_modifier(record.strength)
+            mod = max(ability_modifier(eff_scores["strength"]), ability_modifier(eff_scores["dexterity"])) if off.finesse else ability_modifier(eff_scores["strength"])
             dax = _dax_copies(record, off_id) >= (2 if off_id == record.equipped.weapon else 1)
+            off_atk_b, off_dmg_b, _ = active_weapon_magic_bonus(record, off_id)
             unit.offhand_profile = dict(equipped_weapon_id=off_id, attack_name=off.name, attack_kind=off.attack_kind,
-                attack_bonus=unit.proficiency_bonus + mod + int(dax), damage_dice=off.damage_dice,
-                damage_die=off.damage_die, damage_modifier=mod, damage_type=off.damage_type,
+                attack_bonus=unit.proficiency_bonus + mod + int(dax) + off_atk_b, damage_dice=off.damage_dice,
+                damage_die=off.damage_die, damage_modifier=mod + off_dmg_b, damage_type=off.damage_type,
                 range_feet=off.range_feet, weapon_properties=weapon_properties(off))
     from srd.w7_equipment import sync_unit_armor_state
     sync_unit_armor_state(record, unit, reset_movement=True)
@@ -833,6 +844,7 @@ def unit_from_character(
     from srd.c5_tier4 import sync_tier4_traits
     sync_tier4_traits(unit)
     project_record_scrolls_to_unit(record, unit)
+    sync_magic_items_to_unit(record, unit)
     return unit
 
 

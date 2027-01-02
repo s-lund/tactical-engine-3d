@@ -14,7 +14,7 @@
   "combat": {
    "status": "restricted",
    "reason": "Cast outside combat (1-minute or Ritual casting time; Contact Patron auto-succeeds).",
-   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.pdf; Casting Time 1 minute per Spell Descriptions -> Contact Other Plane (p. 119), rules/SRD_CC_v5.2.pdf"
+   "srd": "Spellcasting -> Casting a Spell -> Longer Casting Times (p. 105), rules/SRD_CC_v5.2.1.pdf; Casting Time 1 minute per Spell Descriptions -> Contact Other Plane (p. 119), rules/SRD_CC_v5.2.1.pdf"
   },
   "exploration": {
    "status": "supported",

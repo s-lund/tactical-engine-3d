@@ -1257,6 +1257,105 @@ class _DistrictSessionBase:
             devices.sell(work.state, self.program, shop, hero, item, quality)
         return self._transaction(expected_revision, mutate)
 
+    def barter(
+        self,
+        shop: str,
+        hero: str,
+        buy: list,
+        sell: list,
+        *,
+        expected_revision: int,
+        active_arc: str | None = None,
+    ) -> d.View:
+        from adventure import merchants
+        def mutate(work):
+            self._exploring(work.state)
+            note = merchants.execute_barter(
+                work.state, self.program, shop, hero, buy, sell, active_arc=active_arc
+            )
+            work.notes.append(note)
+        return self._transaction(expected_revision, mutate)
+
+    def attune(
+        self,
+        hero: str,
+        item: str,
+        operation: str = "attune",
+        *,
+        instance_id: str | None = None,
+        expected_revision: int,
+    ) -> d.View:
+        from srd.magic_items import attune_item, unattune_item
+        def mutate(work):
+            self._exploring(work.state)
+            record = work.state.party.records.get(hero)
+            unit = work.state.party.units.get(hero)
+            if record is None or unit is None or not services.eligible(work.state, hero):
+                raise IntentError("eligible_selected_hero_required")
+            if operation == "unattune":
+                note = unattune_item(record, item, instance_id=instance_id)
+            else:
+                note = attune_item(record, item, instance_id=instance_id, unit=unit)
+            gear.apply_stats(record, unit, record)
+            work.notes.append(note)
+        return self._transaction(expected_revision, mutate)
+
+    def identify_item(
+        self,
+        hero: str,
+        item: str,
+        *,
+        owner_hero: str | None = None,
+        method: str = "short_rest",
+        instance_id: str | None = None,
+        expected_revision: int,
+    ) -> d.View:
+        from adventure.resources import ROUNDS_PER_HOUR
+        from srd.magic_items import identify_item_stack
+        def mutate(work):
+            self._exploring(work.state)
+            identifier = work.state.party.records.get(hero)
+            id_unit = work.state.party.units.get(hero)
+            owner_key = owner_hero or hero
+            owner = work.state.party.records.get(owner_key)
+            if identifier is None or id_unit is None or owner is None or not services.eligible(work.state, hero):
+                raise IntentError("eligible_selected_hero_required")
+            if method == "spell":
+                if "identify" not in id_unit.granted_abilities and id_unit.class_kit not in {"wizard", "bard"}:
+                    raise IntentError("identify_spell_unavailable")
+                # Ritual casting (10 min = 100 rounds) or 1st-level slot if available
+                if id_unit.spell_slots_1 > 0:
+                    id_unit.spell_slots_1 -= 1
+                else:
+                    services.elapse(work.state, 100, work.rng, program=self.program, work=work)
+            else:
+                services.elapse(work.state, ROUNDS_PER_HOUR, work.rng, program=self.program, work=work)
+            note = identify_item_stack(
+                owner, item, instance_id=instance_id, method=method, identifier_name=identifier.name
+            )
+            gear.apply_stats(owner, work.state.party.units[owner_key], owner)
+            work.notes.append(note)
+        return self._transaction(expected_revision, mutate)
+
+    def use_item(
+        self,
+        hero: str,
+        item: str,
+        *,
+        target: str | None = None,
+        instance_id: str | None = None,
+        expected_revision: int,
+    ) -> d.View:
+        from srd.dice import Dice
+        from srd.magic_items import use_exploration_item
+        def mutate(work):
+            self._exploring(work.state)
+            note = use_exploration_item(
+                work.state, hero, item, Dice(work.rng), target_id=target, instance_id=instance_id
+            )
+            work.notes.append(note)
+        return self._transaction(expected_revision, mutate)
+
     def view(self, *, _state: d.State | None = None) -> d.View:
         with self._lock:
             state = self._work.state.model_copy(deep=True) if _state is None else _state
@@ -1373,24 +1472,12 @@ class _DistrictSessionBase:
                         confirmation=self._text(offer.confirmation))
 
     def _shop_view(self, state):
-        """Backend-owned prices; presentation only paints this list (BM14/BM15)."""
+        """Backend-owned prices; presentation only paints this list (BM14/BM15 + SRD 5.2.1)."""
         shop = next((s for s in self.program.shops if s.location == state.location), None)
         if shop is None or state.mode != "explore":
             return None
-        offers = [d.ShopOffer(id=o["offer"], item=o["item"], qty=o["qty"], quality=o["quality"],
-                              price_gp=o["price_gp"],
-                              name=self._text(o["name"]).text if o["name"] else gear.name(o["item"]))
-                  for o in devices.shop_offers(self.program, shop, state=state)]
-        sales = []
-        if shop.buys:
-            for key, record in state.party.records.items():
-                for item, quality in dict.fromkeys((s.id, s.quality) for s in record.carried):
-                    price = devices.sale_price(item)
-                    available = devices.saleable(record, item, quality)
-                    if price and available and devices.shop_buys_item(shop, item):
-                        sales.append(d.ShopSale(hero=key, item=item, name=gear.name(item),
-                                                quality=quality, price_gp=price, available=available))
-        return d.ShopView(id=shop.id, offers=offers, sales=sales)
+        from adventure import merchants
+        return merchants.project_merchant_view(state, self.program, shop_id=shop.id, text_fn=self._text)
 
 
 from adventure.district_v7_operations import DistrictV7OperationsMixin

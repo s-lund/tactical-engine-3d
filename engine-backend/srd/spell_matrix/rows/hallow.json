@@ -11,7 +11,7 @@
  "contexts": {
   "combat": {
    "status": "restricted",
-   "srd": "Longer Casting Times, rules/SRD_CC_v5.2.pdf, p. 105",
+   "srd": "Longer Casting Times, rules/SRD_CC_v5.2.1.pdf, p. 105",
    "reason": "24-hour casting time; cannot be cast in 6-second combat rounds."
   },
   "exploration": {

@@ -16,8 +16,8 @@ How later character creation picks a variant (backend-owned, not React):
 Sandbox / `?check=` heroes keep the `sandbox_*` loadouts. Unwired ids are
 catalogued, not granted. This PDF ships one subclass per class (all L3).
 
-This work includes material from the System Reference Document 5.2
-(“SRD 5.2”) by Wizards of the Coast LLC. See repo-root NOTICE.
+This work includes material from the System Reference Document 5.2.1
+(“SRD 5.2.1”) by Wizards of the Coast LLC. See repo-root NOTICE.
 """
 
 from __future__ import annotations

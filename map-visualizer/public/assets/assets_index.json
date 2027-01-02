@@ -22207,6 +22207,5293 @@
       }
     ]
   },
+  "sprites/items/catalog/adamantine_half_plate.png": {
+    "description": "Adamantine Half Plate Armor (armor, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "adamantine_half_plate"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/adamantine_plate.png": {
+    "description": "Adamantine Plate Armor (armor, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "adamantine_plate"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/alchemists_fire.png": {
+    "description": "Alchemist's Fire (consumable, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "alchemists_fire"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/amulet_of_health.png": {
+    "description": "Amulet of Health (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "amulet_of_health"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/antitoxin.png": {
+    "description": "Antitoxin (consumable, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "antitoxin"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/assassin_doublet.png": {
+    "description": "Hooded Brigandine Doublet (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "assassin_doublet"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/battleaxe.png": {
+    "description": "Battleaxe (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "battleaxe"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/battleaxe_plus1.png": {
+    "description": "+1 Battleaxe (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "battleaxe_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/bead_of_nourishment.png": {
+    "description": "Bead of Nourishment (consumable, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "bead_of_nourishment"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/belt_of_fire_giant_strength.png": {
+    "description": "Belt of Fire Giant Strength (apparel, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "belt_of_fire_giant_strength"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/belt_of_frost_giant_strength.png": {
+    "description": "Belt of Frost Giant Strength (apparel, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "belt_of_frost_giant_strength"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/belt_of_hill_giant_strength.png": {
+    "description": "Belt of Hill Giant Strength (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "belt_of_hill_giant_strength"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/beret_feathered.png": {
+    "description": "Feathered Velvet Beret (apparel, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "beret_feathered"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/blade_assassin.png": {
+    "description": "Curved Assassin Blade (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "blade_assassin"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/bolzak_acid_mantle.png": {
+    "description": "Bolzak Viz-Treated Acid Mantle (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "bolzak_acid_mantle"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/boots_of_elvenkind.png": {
+    "description": "Boots of Elvenkind (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "boots_of_elvenkind"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/boots_of_speed.png": {
+    "description": "Boots of Speed (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "boots_of_speed"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/boots_of_striding_and_springing.png": {
+    "description": "Boots of Striding and Springing (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "boots_of_striding_and_springing"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/bow_recurve.png": {
+    "description": "Recurve War-Bow (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "bow_recurve"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/bow_woodland.png": {
+    "description": "Woodland Shortbow (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "bow_woodland"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/bracers_of_defense.png": {
+    "description": "Bracers of Defense (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "bracers_of_defense"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/brass_plate_armor.png": {
+    "description": "Articulated Brass Plate (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "brass_plate_armor"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/breastplate.png": {
+    "description": "Breastplate (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "breastplate"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/breastplate_plus1.png": {
+    "description": "+1 Breastplate (armor, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "breastplate_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/centaur_breastplate.png": {
+    "description": "Outrider Steel Breastplate (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "centaur_breastplate"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/chain_mail.png": {
+    "description": "Chain Mail (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "chain_mail"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/chain_mail_plus1.png": {
+    "description": "+1 Chain Mail (armor, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "chain_mail_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/chain_shirt.png": {
+    "description": "Chain Shirt (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "chain_shirt"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/chain_shirt_plus1.png": {
+    "description": "+1 Chain Shirt (armor, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "chain_shirt_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/circlet_of_blasting.png": {
+    "description": "Circlet of Blasting (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "circlet_of_blasting"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/cleaver_orc.png": {
+    "description": "Heavy Orcish Cleaver (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "cleaver_orc"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/cloak_crimson_war.png": {
+    "description": "Crimson War-Cloak (apparel, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "cloak_crimson_war"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/cloak_marcher.png": {
+    "description": "Brooched Half-Cloak (apparel, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "cloak_marcher"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/cloak_of_displacement.png": {
+    "description": "Cloak of Displacement (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "cloak_of_displacement"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/cloak_of_elvenkind.png": {
+    "description": "Cloak of Elvenkind (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "cloak_of_elvenkind"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/cloak_of_invisibility.png": {
+    "description": "Cloak of Invisibility (apparel, legendary) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "cloak_of_invisibility"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/cloak_of_protection.png": {
+    "description": "Cloak of Protection (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "cloak_of_protection"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/cloak_of_the_manta_ray.png": {
+    "description": "Cloak of the Manta Ray (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "cloak_of_the_manta_ray"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/cloak_of_the_tides.png": {
+    "description": "Cloak of the Tides (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "cloak_of_the_tides"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/cloak_traveler.png": {
+    "description": "Forest Wool Cloak (apparel, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "cloak_traveler"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/club.png": {
+    "description": "Club (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "club"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/crowbar.png": {
+    "description": "Crowbar (gear, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "crowbar"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/dagger.png": {
+    "description": "Dagger (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "dagger"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/dagger_assassin.png": {
+    "description": "Curved Assassin Dagger (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "dagger_assassin"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/dagger_plus1.png": {
+    "description": "+1 Dagger (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "dagger_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/dagger_plus2.png": {
+    "description": "+2 Dagger (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "dagger_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/diamond_300gp.png": {
+    "description": "Diamond (300 gp) (gear, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "diamond_300gp"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/dragon_slayer_longsword.png": {
+    "description": "Dragon Slayer Longsword (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "dragon_slayer_longsword"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/dryad_garb.png": {
+    "description": "Living-Bark Garb (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "dryad_garb"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/elixir_of_health.png": {
+    "description": "Elixir of Health (potion, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "elixir_of_health"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/energy_bow.png": {
+    "description": "Energy Bow (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "energy_bow"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/flail.png": {
+    "description": "Flail (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "flail"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/flame_tongue_greatsword.png": {
+    "description": "Flame Tongue Greatsword (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "flame_tongue_greatsword"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/flame_tongue_longsword.png": {
+    "description": "Flame Tongue Longsword (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "flame_tongue_longsword"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/frost_brand_greatsword.png": {
+    "description": "Frost Brand Greatsword (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "frost_brand_greatsword"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/frost_brand_longsword.png": {
+    "description": "Frost Brand Longsword (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "frost_brand_longsword"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/gauntlets_of_ogre_power.png": {
+    "description": "Gauntlets of Ogre Power (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "gauntlets_of_ogre_power"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/giant_slayer_greataxe.png": {
+    "description": "Giant Slayer Greataxe (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "giant_slayer_greataxe"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/glaive.png": {
+    "description": "Glaive (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "glaive"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/gloves_of_missile_snaring.png": {
+    "description": "Gloves of Missile Snaring (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "gloves_of_missile_snaring"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/gloves_of_thievery.png": {
+    "description": "Gloves of Thievery (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "gloves_of_thievery"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/gmung_hide_vest.png": {
+    "description": "Bone-Stitched Hide Vest (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "gmung_hide_vest"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/greataxe.png": {
+    "description": "Greataxe (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "greataxe"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/greataxe_plus1.png": {
+    "description": "+1 Greataxe (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "greataxe_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/greataxe_plus2.png": {
+    "description": "+2 Greataxe (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "greataxe_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/greataxe_plus3.png": {
+    "description": "+3 Greataxe (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "greataxe_plus3"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/greatclub.png": {
+    "description": "Greatclub (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "greatclub"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/greatsword.png": {
+    "description": "Greatsword (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "greatsword"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/greatsword_plus1.png": {
+    "description": "+1 Greatsword (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "greatsword_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/greatsword_plus2.png": {
+    "description": "+2 Greatsword (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "greatsword_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/greatsword_plus3.png": {
+    "description": "+3 Greatsword (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "greatsword_plus3"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/halberd.png": {
+    "description": "Halberd (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "halberd"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/halberd_plus1.png": {
+    "description": "+1 Halberd (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "halberd_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/halberd_plus2.png": {
+    "description": "+2 Halberd (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "halberd_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/half_plate.png": {
+    "description": "Half Plate Armor (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "half_plate"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/half_plate_plus1.png": {
+    "description": "+1 Half Plate Armor (armor, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "half_plate_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/half_plate_plus2.png": {
+    "description": "+2 Half Plate Armor (armor, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "half_plate_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/hammer_hobgoblin.png": {
+    "description": "Rune-Etched Warhammer (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "hammer_hobgoblin"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/handaxe.png": {
+    "description": "Handaxe (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "handaxe"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/hat_of_disguise.png": {
+    "description": "Hat of Disguise (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "hat_of_disguise"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/hat_of_many_spells.png": {
+    "description": "Hat of Many Spells (apparel, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "hat_of_many_spells"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/headband_of_intellect.png": {
+    "description": "Headband of Intellect (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "headband_of_intellect"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/healers_kit.png": {
+    "description": "Healer's Kit (gear, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "healers_kit"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/helm_barbute.png": {
+    "description": "Steel Barbute Helm (apparel, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "helm_barbute"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/helm_great.png": {
+    "description": "Crusader Great Helm (apparel, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "helm_great"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/helm_kettle.png": {
+    "description": "Iron Kettle Hat (apparel, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "helm_kettle"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/helm_nasal.png": {
+    "description": "Nasal Helm (apparel, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "helm_nasal"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/helm_of_comprehending_languages.png": {
+    "description": "Helm of Comprehending Languages (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "helm_of_comprehending_languages"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/helm_of_telepathy.png": {
+    "description": "Helm of Telepathy (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "helm_of_telepathy"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/helm_sallet.png": {
+    "description": "Visored Sallet Helm (apparel, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "helm_sallet"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/hide.png": {
+    "description": "Hide Armor (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "hide"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/holy_water.png": {
+    "description": "Holy Water (Flask) (consumable, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "holy_water"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/hood_traveler.png": {
+    "description": "Green Traveler's Hood (apparel, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "hood_traveler"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/hooded_lantern.png": {
+    "description": "Hooded Lantern (gear, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "hooded_lantern"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/iron_spikes.png": {
+    "description": "Iron Spikes (gear, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "iron_spikes"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/isle_wizard_robe.png": {
+    "description": "Celestial Isle Robes (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "isle_wizard_robe"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/item_potion_healing.png": {
+    "description": "Potion of Healing (potion, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "item_potion_healing"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/javelin.png": {
+    "description": "Javelin (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "javelin"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/javelin_of_lightning.png": {
+    "description": "Javelin of Lightning (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "javelin_of_lightning"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/kinkaris_chain_mail.png": {
+    "description": "Cloaked Riveted Mail (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "kinkaris_chain_mail"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/kobold_fang_harness.png": {
+    "description": "Fang-Studded Leather Harness (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "kobold_fang_harness"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/lake_king_scale.png": {
+    "description": "Verdigris Sea-Scale Armor (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "lake_king_scale"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/lamp.png": {
+    "description": "Oil Lamp (gear, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "lamp"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/leather.png": {
+    "description": "Leather Armor (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "leather"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/light_crossbow.png": {
+    "description": "Light Crossbow (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "light_crossbow"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/light_crossbow_plus1.png": {
+    "description": "+1 Light Crossbow (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "light_crossbow_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/light_crossbow_plus2.png": {
+    "description": "+2 Light Crossbow (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "light_crossbow_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/longbow.png": {
+    "description": "Longbow (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "longbow"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/longbow_plus1.png": {
+    "description": "+1 Longbow (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "longbow_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/longbow_plus2.png": {
+    "description": "+2 Longbow (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "longbow_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/longbow_plus3.png": {
+    "description": "+3 Longbow (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "longbow_plus3"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/longsword.png": {
+    "description": "Longsword (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "longsword"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/longsword_plus1.png": {
+    "description": "+1 Longsword (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "longsword_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/longsword_plus2.png": {
+    "description": "+2 Longsword (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "longsword_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/longsword_plus3.png": {
+    "description": "+3 Longsword (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "longsword_plus3"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/mace.png": {
+    "description": "Mace (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "mace"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/mace_plus1.png": {
+    "description": "+1 Mace (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "mace_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/maul.png": {
+    "description": "Maul (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "maul"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/maul_plus1.png": {
+    "description": "+1 Maul (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "maul_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/maul_plus2.png": {
+    "description": "+2 Maul (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "maul_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/mithral_half_plate.png": {
+    "description": "Mithral Half Plate Armor (armor, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "mithral_half_plate"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/mithral_plate.png": {
+    "description": "Mithral Plate Armor (armor, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "mithral_plate"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/morningstar.png": {
+    "description": "Morningstar (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "morningstar"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/naomi_raiment.png": {
+    "description": "Emerald Sorceress Raiment (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "naomi_raiment"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/oil_flask.png": {
+    "description": "Oil (Flask) (consumable, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "oil_flask"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/padded.png": {
+    "description": "Padded Armor (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "padded"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/pearl_of_power.png": {
+    "description": "Pearl of Power (wondrous, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "pearl_of_power"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/pearl_of_viz_power.png": {
+    "description": "Viz-Bound Pearl of Power (wondrous, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "pearl_of_viz_power"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/periapt_of_proof_against_poison.png": {
+    "description": "Periapt of Proof against Poison (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "periapt_of_proof_against_poison"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/periapt_of_wound_closure.png": {
+    "description": "Periapt of Wound Closure (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "periapt_of_wound_closure"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/plate.png": {
+    "description": "Plate Armor (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "plate"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/plate_plus1.png": {
+    "description": "+1 Plate Armor (armor, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "plate_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/plate_plus2.png": {
+    "description": "+2 Plate Armor (armor, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "plate_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/plate_plus3.png": {
+    "description": "+3 Plate Armor (armor, legendary) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "plate_plus3"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_greater_healing.png": {
+    "description": "Potion of Greater Healing (potion, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_greater_healing"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_fire_giant_strength.png": {
+    "description": "Potion of Fire Giant Strength (potion, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_fire_giant_strength"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_flying.png": {
+    "description": "Potion of Flying (potion, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_flying"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_frost_giant_strength.png": {
+    "description": "Potion of Frost Giant Strength (potion, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_frost_giant_strength"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_heroism.png": {
+    "description": "Potion of Heroism (potion, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_heroism"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_hill_giant_strength.png": {
+    "description": "Potion of Hill Giant Strength (potion, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_hill_giant_strength"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_invisibility.png": {
+    "description": "Potion of Invisibility (potion, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_invisibility"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_invulnerability.png": {
+    "description": "Potion of Invulnerability (potion, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_invulnerability"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_resistance_acid.png": {
+    "description": "Potion of Acid Resistance (potion, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_resistance_acid"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_resistance_cold.png": {
+    "description": "Potion of Cold Resistance (potion, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_resistance_cold"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_resistance_fire.png": {
+    "description": "Potion of Fire Resistance (potion, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_resistance_fire"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_resistance_lightning.png": {
+    "description": "Potion of Lightning Resistance (potion, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_resistance_lightning"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_resistance_poison.png": {
+    "description": "Potion of Poison Resistance (potion, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_resistance_poison"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_speed.png": {
+    "description": "Potion of Speed (potion, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_speed"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_vitality.png": {
+    "description": "Potion of Vitality (potion, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_vitality"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_of_water_breathing.png": {
+    "description": "Potion of Water Breathing (potion, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_of_water_breathing"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_superior_healing.png": {
+    "description": "Potion of Superior Healing (potion, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_superior_healing"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/potion_supreme_healing.png": {
+    "description": "Potion of Supreme Healing (potion, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "potion_supreme_healing"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/quarterstaff.png": {
+    "description": "Quarterstaff (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "quarterstaff"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/quarterstaff_of_the_acrobat.png": {
+    "description": "Quarterstaff of the Acrobat (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "quarterstaff_of_the_acrobat"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/quarterstaff_plus1.png": {
+    "description": "+1 Quarterstaff (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "quarterstaff_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/quarterstaff_plus2.png": {
+    "description": "+2 Quarterstaff (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "quarterstaff_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/quarterstaff_plus3.png": {
+    "description": "+3 Quarterstaff (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "quarterstaff_plus3"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/rapier.png": {
+    "description": "Rapier (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "rapier"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/rapier_plus1.png": {
+    "description": "+1 Rapier (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "rapier_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/rapier_plus2.png": {
+    "description": "+2 Rapier (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "rapier_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/rapier_plus3.png": {
+    "description": "+3 Rapier (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "rapier_plus3"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/ring_mail.png": {
+    "description": "Ring Mail (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "ring_mail"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/ring_of_evasion.png": {
+    "description": "Ring of Evasion (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "ring_of_evasion"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/ring_of_free_action.png": {
+    "description": "Ring of Free Action (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "ring_of_free_action"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/ring_of_protection.png": {
+    "description": "Ring of Protection (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "ring_of_protection"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/ring_of_regeneration.png": {
+    "description": "Ring of Regeneration (apparel, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "ring_of_regeneration"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/ring_of_resistance_acid.png": {
+    "description": "Ring of Acid Resistance (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "ring_of_resistance_acid"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/ring_of_resistance_cold.png": {
+    "description": "Ring of Cold Resistance (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "ring_of_resistance_cold"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/ring_of_resistance_fire.png": {
+    "description": "Ring of Fire Resistance (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "ring_of_resistance_fire"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/ring_of_resistance_poison.png": {
+    "description": "Ring of Poison Resistance (apparel, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "ring_of_resistance_poison"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/rod_of_resurrection.png": {
+    "description": "Rod of Resurrection (rod, legendary) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "rod_of_resurrection"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/rope.png": {
+    "description": "Hempen Rope (50 ft) (gear, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "rope"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/salamander_girdle_bracers.png": {
+    "description": "Bronze-Girdled Leather Armor (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "salamander_girdle_bracers"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scale_mail.png": {
+    "description": "Scale Mail (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scale_mail"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scimitar.png": {
+    "description": "Scimitar (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scimitar"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scimitar_plus1.png": {
+    "description": "+1 Scimitar (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scimitar_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_aid.png": {
+    "description": "Spell Scroll (Aid, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_aid"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_aura_of_life.png": {
+    "description": "Spell Scroll (Aura of Life, L4, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_aura_of_life"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_banishment.png": {
+    "description": "Spell Scroll (Banishment, L4, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_banishment"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_bless.png": {
+    "description": "Spell Scroll (Bless, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_bless"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_burning_hands.png": {
+    "description": "Spell Scroll (Burning Hands, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_burning_hands"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_call_lightning.png": {
+    "description": "Spell Scroll (Call Lightning, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_call_lightning"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_chain_lightning.png": {
+    "description": "Spell Scroll (Chain Lightning, L6, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_chain_lightning"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_cone_of_cold.png": {
+    "description": "Spell Scroll (Cone of Cold, L5, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_cone_of_cold"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_counterspell.png": {
+    "description": "Spell Scroll (Counterspell, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_counterspell"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_cure_wounds.png": {
+    "description": "Spell Scroll (Cure Wounds, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_cure_wounds"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_darkvision.png": {
+    "description": "Spell Scroll (Darkvision, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_darkvision"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_daylight.png": {
+    "description": "Spell Scroll (Daylight, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_daylight"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_death_ward.png": {
+    "description": "Spell Scroll (Death Ward, L4, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_death_ward"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_detect_magic.png": {
+    "description": "Spell Scroll (Detect Magic, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_detect_magic"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_dimension_door.png": {
+    "description": "Spell Scroll (Dimension Door, L4, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_dimension_door"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_dispel_magic.png": {
+    "description": "Spell Scroll (Dispel Magic, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_dispel_magic"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_entangle.png": {
+    "description": "Spell Scroll (Entangle, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_entangle"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_faerie_fire.png": {
+    "description": "Spell Scroll (Faerie Fire, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_faerie_fire"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_fireball.png": {
+    "description": "Spell Scroll (Fireball, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_fireball"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_fly.png": {
+    "description": "Spell Scroll (Fly, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_fly"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_foresight.png": {
+    "description": "Spell Scroll (Foresight, L9, legendary) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_foresight"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_freedom_of_movement.png": {
+    "description": "Spell Scroll (Freedom of Movement, L4, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_freedom_of_movement"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_generic.png": {
+    "description": "Generic Spell Scroll fallback (scroll, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_generic"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_globe_of_invulnerability.png": {
+    "description": "Spell Scroll (Globe of Invulnerability, L6, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_globe_of_invulnerability"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_greater_invisibility.png": {
+    "description": "Spell Scroll (Greater Invisibility, L4, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_greater_invisibility"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_greater_restoration.png": {
+    "description": "Spell Scroll (Greater Restoration, L5, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_greater_restoration"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_guiding_bolt.png": {
+    "description": "Spell Scroll (Guiding Bolt, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_guiding_bolt"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_haste.png": {
+    "description": "Spell Scroll (Haste, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_haste"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_heal.png": {
+    "description": "Spell Scroll (Heal, L6, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_heal"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_healing_word.png": {
+    "description": "Spell Scroll (Healing Word, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_healing_word"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_hold_monster.png": {
+    "description": "Spell Scroll (Hold Monster, L5, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_hold_monster"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_hold_person.png": {
+    "description": "Spell Scroll (Hold Person, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_hold_person"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_hypnotic_pattern.png": {
+    "description": "Spell Scroll (Hypnotic Pattern, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_hypnotic_pattern"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_ice_storm.png": {
+    "description": "Spell Scroll (Ice Storm, L4, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_ice_storm"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_identify.png": {
+    "description": "Spell Scroll (Identify, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_identify"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_invisibility.png": {
+    "description": "Spell Scroll (Invisibility, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_invisibility"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_lesser_restoration.png": {
+    "description": "Spell Scroll (Lesser Restoration, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_lesser_restoration"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_lightning_bolt.png": {
+    "description": "Spell Scroll (Lightning Bolt, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_lightning_bolt"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_mage_armor.png": {
+    "description": "Spell Scroll (Mage Armor, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_mage_armor"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_magic_missile.png": {
+    "description": "Spell Scroll (Magic Missile, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_magic_missile"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_mass_cure_wounds.png": {
+    "description": "Spell Scroll (Mass Cure Wounds, L5, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_mass_cure_wounds"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_maze.png": {
+    "description": "Spell Scroll (Maze, L8, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_maze"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_mending.png": {
+    "description": "Spell Scroll (Mending, L0, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_mending"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_meteor_swarm.png": {
+    "description": "Spell Scroll (Meteor Swarm, L9, legendary) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_meteor_swarm"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_mirror_image.png": {
+    "description": "Spell Scroll (Mirror Image, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_mirror_image"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_misty_step.png": {
+    "description": "Spell Scroll (Misty Step, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_misty_step"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_pass_without_trace.png": {
+    "description": "Spell Scroll (Pass without Trace, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_pass_without_trace"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_polymorph.png": {
+    "description": "Spell Scroll (Polymorph, L4, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_polymorph"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_power_word_heal.png": {
+    "description": "Spell Scroll (Power Word Heal, L9, legendary) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_power_word_heal"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_power_word_kill.png": {
+    "description": "Spell Scroll (Power Word Kill, L9, legendary) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_power_word_kill"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_raise_dead.png": {
+    "description": "Spell Scroll (Raise Dead, L5, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_raise_dead"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_remove_curse.png": {
+    "description": "Spell Scroll (Remove Curse, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_remove_curse"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_revivify.png": {
+    "description": "Spell Scroll (Revivify, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_revivify"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_scorching_ray.png": {
+    "description": "Spell Scroll (Scorching Ray, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_scorching_ray"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_shatter.png": {
+    "description": "Spell Scroll (Shatter, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_shatter"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_shield.png": {
+    "description": "Spell Scroll (Shield, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_shield"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_sleep.png": {
+    "description": "Spell Scroll (Sleep, L1, common) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_sleep"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_slow.png": {
+    "description": "Spell Scroll (Slow, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_slow"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_spirit_guardians.png": {
+    "description": "Spell Scroll (Spirit Guardians, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_spirit_guardians"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_spiritual_weapon.png": {
+    "description": "Spell Scroll (Spiritual Weapon, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_spiritual_weapon"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_sunbeam.png": {
+    "description": "Spell Scroll (Sunbeam, L6, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_sunbeam"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_time_stop.png": {
+    "description": "Spell Scroll (Time Stop, L9, legendary) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_time_stop"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_true_resurrection.png": {
+    "description": "Spell Scroll (True Resurrection, L9, legendary) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_true_resurrection"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_wall_of_fire.png": {
+    "description": "Spell Scroll (Wall of Fire, L4, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_wall_of_fire"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_wall_of_force.png": {
+    "description": "Spell Scroll (Wall of Force, L5, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_wall_of_force"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_water_breathing.png": {
+    "description": "Spell Scroll (Water Breathing, L3, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_water_breathing"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_web.png": {
+    "description": "Spell Scroll (Web, L2, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_web"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/scroll_wish.png": {
+    "description": "Spell Scroll (Wish, L9, legendary) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "scroll_wish"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/sending_stones.png": {
+    "description": "Sending Stones (wondrous, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "sending_stones"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/sentinel_shield.png": {
+    "description": "Sentinel Shield (shield, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "sentinel_shield"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shelleater_shell_armor.png": {
+    "description": "Layered Shell Armor (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shelleater_shell_armor"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shield.png": {
+    "description": "Shield (shield, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shield"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shield_buckler.png": {
+    "description": "Buckler Shield (shield, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shield_buckler"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shield_heater.png": {
+    "description": "Heater Shield (shield, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shield_heater"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shield_heater_warlord.png": {
+    "description": "Steel-Rimmed War Shield (shield, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shield_heater_warlord"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shield_kite.png": {
+    "description": "Kite Shield (shield, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shield_kite"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shield_kobold.png": {
+    "description": "Riveted Wooden Shield (shield, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shield_kobold"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shield_of_the_cavalier.png": {
+    "description": "Shield of the Cavalier (shield, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shield_of_the_cavalier"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shield_plus1.png": {
+    "description": "+1 Shield (shield, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shield_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shield_plus2.png": {
+    "description": "+2 Shield (shield, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shield_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shield_plus3.png": {
+    "description": "+3 Shield (shield, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shield_plus3"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shield_shell.png": {
+    "description": "Bossed Shell Shield (shield, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shield_shell"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shortblade_kobold.png": {
+    "description": "Serrated Iron Shortblade (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shortblade_kobold"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shortbow.png": {
+    "description": "Shortbow (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shortbow"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shortbow_plus1.png": {
+    "description": "+1 Shortbow (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shortbow_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shortbow_plus2.png": {
+    "description": "+2 Shortbow (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shortbow_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shortsword.png": {
+    "description": "Shortsword (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shortsword"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/shortsword_plus1.png": {
+    "description": "+1 Shortsword (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "shortsword_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/sickle.png": {
+    "description": "Sickle (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "sickle"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/spear.png": {
+    "description": "Spear (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "spear"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/spear_hunting.png": {
+    "description": "Leaf-Bladed Hunting Spear (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "spear_hunting"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/spear_magma.png": {
+    "description": "Flame-Forged Spear (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "spear_magma"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/spear_plus1.png": {
+    "description": "+1 Spear (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "spear_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/spear_shelleater.png": {
+    "description": "Bone-Tipped Spear (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "spear_shelleater"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/spellguard_shield.png": {
+    "description": "Spellguard Shield (shield, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "spellguard_shield"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/splint.png": {
+    "description": "Splint Armor (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "splint"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/staff_blossom.png": {
+    "description": "Living-Branch Staff (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "staff_blossom"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/staff_emerald.png": {
+    "description": "Emerald-Orb Staff (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "staff_emerald"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/staff_lily.png": {
+    "description": "Water-Lily Bud Staff (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "staff_lily"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/staff_of_healing.png": {
+    "description": "Staff of Healing (staff, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "staff_of_healing"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/staff_of_power.png": {
+    "description": "Staff of Power (staff, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "staff_of_power"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/staff_of_striking.png": {
+    "description": "Staff of Striking (staff, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "staff_of_striking"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/staff_orrery.png": {
+    "description": "Armillary Arcane Staff (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "staff_orrery"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/staff_skull.png": {
+    "description": "Beast-Skull Totem Staff (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "staff_skull"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/studded_leather.png": {
+    "description": "Studded Leather Armor (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "studded_leather"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/studded_leather_plus1.png": {
+    "description": "+1 Studded Leather Armor (armor, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "studded_leather_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/studded_leather_plus2.png": {
+    "description": "+2 Studded Leather Armor (armor, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "studded_leather_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/studded_leather_plus3.png": {
+    "description": "+3 Studded Leather Armor (armor, legendary) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "studded_leather_plus3"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/suduk_chain_mail.png": {
+    "description": "Fang-Collared Hauberk (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "suduk_chain_mail"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/sun_blade.png": {
+    "description": "Sun Blade (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "sun_blade"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/thieves_tools.png": {
+    "description": "Thieves' Tools (gear, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "thieves_tools"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/thunderous_greatclub.png": {
+    "description": "Thunderous Greatclub (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "thunderous_greatclub"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/torch.png": {
+    "description": "Torch (gear, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "torch"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/trail_rations.png": {
+    "description": "Rations (1 Day) (consumable, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "trail_rations"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/trident.png": {
+    "description": "Trident (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "trident"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/trident_of_the_reef_plus1.png": {
+    "description": "Reef-Forged +1 Trident (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "trident_of_the_reef_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/trident_plus1.png": {
+    "description": "+1 Trident (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "trident_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/vicious_greataxe.png": {
+    "description": "Vicious Greataxe (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "vicious_greataxe"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/vicious_rapier.png": {
+    "description": "Vicious Rapier (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "vicious_rapier"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/wand_of_fireballs.png": {
+    "description": "Wand of Fireballs (wand, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "wand_of_fireballs"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/wand_of_lightning_bolts.png": {
+    "description": "Wand of Lightning Bolts (wand, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "wand_of_lightning_bolts"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/wand_of_magic_missiles.png": {
+    "description": "Wand of Magic Missiles (wand, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "wand_of_magic_missiles"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/wand_of_the_war_mage_plus1.png": {
+    "description": "Wand of the War Mage, +1 (wand, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "wand_of_the_war_mage_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/wand_of_the_war_mage_plus2.png": {
+    "description": "Wand of the War Mage, +2 (wand, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "wand_of_the_war_mage_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/wand_of_the_war_mage_plus3.png": {
+    "description": "Wand of the War Mage, +3 (wand, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "wand_of_the_war_mage_plus3"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/wand_of_web.png": {
+    "description": "Wand of Web (wand, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "wand_of_web"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/war_pick.png": {
+    "description": "War Pick (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "war_pick"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/warhammer.png": {
+    "description": "Warhammer (weapon, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "warhammer"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/warhammer_plus1.png": {
+    "description": "+1 Warhammer (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "warhammer_plus1"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/warhammer_plus2.png": {
+    "description": "+2 Warhammer (weapon, rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "warhammer_plus2"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/warhammer_plus3.png": {
+    "description": "+3 Warhammer (weapon, very_rare) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "warhammer_plus3"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/warlord_half_plate.png": {
+    "description": "Crested Legionary Half Plate (armor, mundane) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "warlord_half_plate"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/weapon_of_warning_dagger.png": {
+    "description": "Dagger of Warning (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "weapon_of_warning_dagger"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/weapon_of_warning_longsword.png": {
+    "description": "Longsword of Warning (weapon, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "weapon_of_warning_longsword"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/items/catalog/winged_boots.png": {
+    "description": "Winged Boots (apparel, uncommon) 256x256 catalog item icon.",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ITEM_ICONS",
+        "id": "winged_boots"
+      }
+    ],
+    "role": "item_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/items/documents/bmu_recommendation_page.png": {
     "type": "image",
     "status": "indexed",
