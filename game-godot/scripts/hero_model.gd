@@ -5,8 +5,6 @@ const EYES := preload("res://shaders/figure_eyes.gdshader")
 const ROOTS := preload("res://shaders/figure_roots.gdshader")
 const SKIN_SHADER := preload("res://shaders/figure_skin.gdshader")
 const SKIN_THIN := preload("res://shaders/figure_skin_thin.gdshader")
-const NON_METALLIC_HELD := ["bow_long", "bow_short", "bow_recurve", "bow_woodland", "staff_birch_orb", "staff_antler", "staff_blossom", "club"]
-const NON_METALLIC_HEAD := ["beret_feathered_in_bard", "hood_raised"]
 static var _clothes := {}      ## surface of clothes or weapons -> material, shared by all heroes
 static var _weapons := {}
 var look: Dictionary
@@ -119,6 +117,7 @@ static func _put_together(l: Dictionary, spec: Dictionary, way: String, made: Di
 		if hand_fx is Dictionary and str(hand_fx.get("preset", "none")) not in ["", "none"]:
 			m.set_meta("magic_fx", hand_fx)
 			m.set_meta("held_mesh", want)
+			m.set_meta("non_metallic", bool(spec.get("right_non_metallic" if bone == "hand_r" else "left_non_metallic", false)))
 		if bone == "hand_r":
 			var roll_r: float = float(spec.get("roll_r", 0.0))
 			if roll_r != 0.0: m.rotation.z = roll_r
@@ -270,12 +269,12 @@ static func _weapon(item: String, shape: Dictionary, moving: Array = []) -> Arra
 	return r
 
 ## A standalone held mesh (weapon or shield) with its shared PBR materials, for laying dropped gear on a tile.
-static func weapon_prop(item: String, fx: Dictionary = {}) -> MeshInstance3D:
+static func weapon_prop(item: String, fx: Dictionary = {}, non_metallic := false) -> MeshInstance3D:
 	var m := MeshInstance3D.new()
 	m.mesh = _weapon(item, {}, [])
 	var paints: Array = m.mesh.get_meta("paints")
 	var has_fx := not fx.is_empty() and str(fx.get("preset", "none")) not in ["", "none"]
-	var metal_only := 0.0 if item in NON_METALLIC_HELD else 1.0
+	var metal_only := 0.0 if (non_metallic or HeroGear.mesh_non_metallic("held", item)) else 1.0
 	for i in paints.size():
 		var key := JSON.stringify([paints[i].look, fx, metal_only], "", true) if has_fx else JSON.stringify(paints[i].look)
 		if not _clothes.has(key): _clothes[key] = _paint(paints[i].look, FIGURE, fx if has_fx else {}, metal_only)
@@ -376,11 +375,15 @@ static func picture(name_: Variant) -> Texture2D: return load("res://heroes/pict
 static func light(c: Vector3) -> Color: return Color(c.x, c.y, c.z).linear_to_srgb()
 
 static func _metal_only_for(m: MeshInstance3D, p: Dictionary) -> float:
+	if m.has_meta("non_metallic"):
+		return 0.0 if bool(m.get_meta("non_metallic")) else 1.0
 	if m.has_meta("held_mesh"):
-		return 0.0 if str(m.get_meta("held_mesh")) in NON_METALLIC_HELD else 1.0
+		return 0.0 if HeroGear.mesh_non_metallic("held", str(m.get_meta("held_mesh"))) else 1.0
+	if p.has("non_metallic") and bool(p.get("non_metallic")):
+		return 0.0
 	var sl := str(p.get("slot", ""))
 	if sl == "cloak": return 0.0
-	if sl == "head" and str(p.get("piece", "")) in NON_METALLIC_HEAD: return 0.0
+	if sl == "head" and HeroGear.mesh_non_metallic("head", str(p.get("piece", ""))): return 0.0
 	return 1.0
 
 func _dress(m: MeshInstance3D, i: int) -> Material:

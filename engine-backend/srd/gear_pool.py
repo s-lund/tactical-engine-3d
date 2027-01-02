@@ -484,8 +484,10 @@ def is_shield(item_id: str | None) -> bool:
 
 
 def is_unarmored_attire(armor_id: str | None) -> bool:
-    entry = EXTRA_ARMOR.get(armor_id or "")
-    return bool(entry is not None and entry.category == "none")
+    if not armor_id:
+        return False
+    entry = ALL_ARMOR.get(armor_id) or EXTRA_ARMOR.get(armor_id)
+    return bool(entry is not None and getattr(entry, "category", None) == "none")
 
 
 def armor_def(armor_id: str | None):
@@ -509,6 +511,11 @@ def item_name(item_id: str) -> str:
 
     if is_spell_scroll(item_id):
         return scroll_display_name(item_id)
+    from srd.item_registry import get_item
+
+    reg_item = get_item(item_id)
+    if reg_item is not None:
+        return reg_item.name
     return ITEM_NAMES.get(item_id, item_id.replace("_", " ").title())
 
 
@@ -528,24 +535,28 @@ def item_cost_gp(item_id: str) -> int:
 
 def mastery_base_weapon(name_or_id: str) -> str:
     key = name_or_id.strip().lower().replace(" ", "_")
-    return _MASTERY_BASE_BY_KEY.get(key, key)
+    if key in _MASTERY_BASE_BY_KEY:
+        return _MASTERY_BASE_BY_KEY[key]
+    from srd.item_registry import mastery_base_weapon as registry_mastery_base
+
+    return registry_mastery_base(name_or_id)
 
 
 def armor_strength_min(armor_id: str | None) -> int | None:
     if not armor_id:
         return None
-    extra = EXTRA_ARMOR.get(armor_id)
-    if extra is not None:
-        return extra.strength_min
+    entry = ALL_ARMOR.get(armor_id)
+    if isinstance(entry, PoolArmorDef):
+        return entry.strength_min
     return {"chain_mail": 13, "splint": 15, "plate": 15}.get(armor_id)
 
 
 def armor_stealth_disadv(armor_id: str | None) -> bool:
     if not armor_id:
         return False
-    extra = EXTRA_ARMOR.get(armor_id)
-    if extra is not None:
-        return extra.stealth_disadvantage
+    entry = ALL_ARMOR.get(armor_id)
+    if isinstance(entry, PoolArmorDef):
+        return entry.stealth_disadvantage
     return armor_id in {"padded", "scale_mail", "half_plate", "ring_mail", "chain_mail", "splint", "plate"}
 
 

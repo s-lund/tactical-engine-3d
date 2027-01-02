@@ -65,6 +65,12 @@ class RegistryItem:
     icon_source: str
     icon_key: str
     tier: int
+    shop_tier: int | None = None
+    pools: tuple[str, ...] = ()
+    merchant_tags: tuple[str, ...] = ()
+    theme_tags: tuple[str, ...] = ()
+    srd_base_weapon: str | None = None
+    srd_base_armor: str | None = None
 
 
 def _load_raw() -> dict[str, Any]:
@@ -74,8 +80,19 @@ def _load_raw() -> dict[str, Any]:
 _RAW = _load_raw()
 SHADER_PRESETS: dict[str, dict[str, Any]] = dict(_RAW.get("shader_presets", {}))
 ITEMS: dict[str, RegistryItem] = {}
+_WEAPON_MASTERY_BASE: dict[str, str] = {}
 
 for _row in _RAW.get("items", []):
+    _w = _row.get("weapon")
+    _a = _row.get("armor")
+    _mref = dict(_row.get("mesh_ref") or {"kind": "none", "id": None, "keep_head": False, "hide_hair": False, "non_metallic": False})
+    _mref.setdefault("keep_head", False)
+    _mref.setdefault("hide_hair", False)
+    _mref.setdefault("non_metallic", False)
+    _srd_bw = _row.get("srd_base_weapon") or (_w.get("base_weapon") if isinstance(_w, dict) else None)
+    _srd_ba = _row.get("srd_base_armor")
+    if _srd_ba is None and isinstance(_a, dict):
+        _srd_ba = "none" if _a.get("armor_category") == "none" else None
     _item = RegistryItem(
         id=str(_row["id"]),
         name=str(_row["name"]),
@@ -94,21 +111,32 @@ for _row in _RAW.get("items", []):
         max_charges=_row.get("max_charges"),
         recharge_dice=_row.get("recharge_dice"),
         burnout_on_one=bool(_row.get("burnout_on_one", False)),
-        weapon=_row.get("weapon"),
-        armor=_row.get("armor"),
+        weapon=_w,
+        armor=_a,
         shield_ac_bonus=int(_row.get("shield_ac_bonus", 0)),
         modifiers=dict(_row.get("modifiers") or {}),
         granted_abilities=tuple(_row.get("granted_abilities") or ()),
         exploration_effect=_row.get("exploration_effect"),
         description=str(_row.get("description", "")),
-        mesh_ref=dict(_row.get("mesh_ref") or {"kind": "none", "id": None, "hide_hair": False}),
+        mesh_ref=_mref,
         shader_fx=dict(_row.get("shader_fx") or {"preset": "none"}),
         model_status=str(_row.get("model_status", "icon_only")),
         icon_source=str(_row.get("icon_source", "painted_2d")),
         icon_key=str(_row.get("icon_key") or _row["id"].replace(".", "_")),
         tier=int(_row.get("tier", 1)),
+        shop_tier=int(_row["shop_tier"]) if _row.get("shop_tier") is not None else None,
+        pools=tuple(_row.get("pools") or ()),
+        merchant_tags=tuple(_row.get("merchant_tags") or ()),
+        theme_tags=tuple(_row.get("theme_tags") or ()),
+        srd_base_weapon=str(_srd_bw) if _srd_bw else None,
+        srd_base_armor=str(_srd_ba) if _srd_ba else None,
     )
     ITEMS[_item.id] = _item
+    if _item.srd_base_weapon:
+        _bw = _item.srd_base_weapon.strip().lower().replace(" ", "_")
+        _WEAPON_MASTERY_BASE[_item.id.lower()] = _bw
+        _WEAPON_MASTERY_BASE[_item.name.strip().lower().replace(" ", "_")] = _bw
+        _WEAPON_MASTERY_BASE[_item.name.strip().lower()] = _bw
 
 
 def _scroll_registry_item(item_id: str) -> RegistryItem | None:
@@ -146,12 +174,15 @@ def _scroll_registry_item(item_id: str) -> RegistryItem | None:
         granted_abilities=("cast_scroll",),
         exploration_effect={"spell_scroll": sid},
         description=f"Level {lvl} Spell Scroll ({classes}; Save DC {dc}, Spell Attack +{atk}). Single use.",
-        mesh_ref={"kind": "none", "id": None, "hide_hair": False},
+        mesh_ref={"kind": "none", "id": None, "keep_head": False, "hide_hair": False, "non_metallic": False},
         shader_fx={"preset": "none"},
         model_status="icon_only",
         icon_source="scroll_composite",
         icon_key=f"scroll_{sid}",
         tier=tier,
+        pools=("merchant_core", "major_hoard"),
+        merchant_tags=("arcane", "divine"),
+        theme_tags=("arcane",),
     )
 
 
@@ -189,6 +220,59 @@ def is_weapon_item(item_id: str | None) -> bool:
 def is_armor_item(item_id: str | None) -> bool:
     item = get_item(item_id)
     return bool(item and item.armor is not None)
+
+
+def mastery_base_weapon(name_or_id: str | None) -> str:
+    """Resolve any registry weapon (mundane, Wave 2+, +1/+2/+3, or relic) to its SRD 5.2.1 base weapon."""
+    if not name_or_id:
+        return ""
+    raw = str(name_or_id).strip()
+    low = raw.lower()
+    slug = low.replace(" ", "_")
+    if slug in _WEAPON_MASTERY_BASE:
+        return _WEAPON_MASTERY_BASE[slug]
+    if low in _WEAPON_MASTERY_BASE:
+        return _WEAPON_MASTERY_BASE[low]
+    item = get_item(raw) or get_item(slug)
+    if item is not None:
+        if item.srd_base_weapon:
+            return item.srd_base_weapon.strip().lower().replace(" ", "_")
+        if item.weapon and item.weapon.get("base_weapon"):
+            return str(item.weapon["base_weapon"]).strip().lower().replace(" ", "_")
+    return slug
+
+
+def query_items(
+    *,
+    merchant_tags: tuple[str, ...] | list[str] | set[str] | frozenset[str] | None = None,
+    pools: tuple[str, ...] | list[str] | set[str] | frozenset[str] | None = None,
+    theme_tags: tuple[str, ...] | list[str] | set[str] | frozenset[str] | None = None,
+    categories: tuple[str, ...] | list[str] | set[str] | frozenset[str] | None = None,
+    rarities: tuple[str, ...] | list[str] | set[str] | frozenset[str] | None = None,
+    max_tier: int | None = None,
+) -> list[RegistryItem]:
+    """Declarative tag query over `content/items/registry.json` for merchants and Loot Director."""
+    mset = set(merchant_tags) if merchant_tags is not None else None
+    pset = set(pools) if pools is not None else None
+    tset = set(theme_tags) if theme_tags is not None else None
+    cset = set(categories) if categories is not None else None
+    rset = set(rarities) if rarities is not None else None
+    out: list[RegistryItem] = []
+    for item in ITEMS.values():
+        if pset is not None and not (pset & set(item.pools)):
+            continue
+        if mset is not None and not (mset & set(item.merchant_tags)):
+            continue
+        if tset is not None and not (tset & set(item.theme_tags)):
+            continue
+        if cset is not None and item.category not in cset:
+            continue
+        if rset is not None and item.rarity not in rset:
+            continue
+        if max_tier is not None and item.tier > max_tier:
+            continue
+        out.append(item)
+    return out
 
 
 def item_base_gp(item_id: str) -> int | None:

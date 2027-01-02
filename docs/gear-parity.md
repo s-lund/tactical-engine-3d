@@ -4,12 +4,13 @@ Generated from `content/items/registry.json` (`rules/SRD_CC_v5.2.1.pdf`) by `scr
 
 ## Summary
 
-- **Total registered items:** `243` (plus dynamic L0–L9 `spell_scroll:<spell_id>` entries)
-- **3D model status:** dedicated `88` · tinted stand-in `93` · plain stand-in `5` · 2D icon-only `57`
-- **Categories:** apparel `45`, armor `41`, consumable `6`, gear `9`, potion `20`, rod `1`, shield `13`, staff `3`, wand `7`, weapon `95`, wondrous `3`
-- **Workshop 3D outfits wired / remaining:** `26` / `0` (`0` unwired)
-- **Workshop 3D held meshes wired / remaining:** `63` / `0` (`0` unwired)
-- **Workshop 3D standalone head/cloak pieces wired:** `18`
+- **Total registered items:** `300` (plus dynamic L0–L9 `spell_scroll:<spell_id>` entries)
+- **Active declarative waves:** `wave_02_workshop_gear`
+- **3D model status:** dedicated `146` · tinted stand-in `93` · plain stand-in `4` · 2D icon-only `57`
+- **Categories:** apparel `46`, armor `76`, consumable `6`, gear `9`, potion `20`, rod `1`, shield `19`, staff `3`, wand `7`, weapon `110`, wondrous `3`
+- **Playable workshop 3D outfits wired / total:** `61` / `61` (`0` unwired · `14` non-equipment excluded)
+- **Playable workshop 3D held meshes wired / total:** `85` / `85` (`0` unwired · `5` non-equipment excluded)
+- **Workshop 3D standalone head/cloak pieces wired:** `19`
 
 ## Items Using Stand-In or Shader-Tinted 3D Models (Dedicated 3D Backlog)
 
@@ -61,7 +62,6 @@ Generated from `content/items/registry.json` (`rules/SRD_CC_v5.2.1.pdf`) by `scr
 | `wand_of_the_war_mage_plus1` | Wand of the War Mage, +1 | uncommon | `tinted_standin` | `held:crystal_focus` | `plus1` |
 | `wand_of_web` | Wand of Web | uncommon | `standin` | `held:crystal_focus` | `stealth` |
 | `wand_of_the_war_mage_plus3` | Wand of the War Mage, +3 | very_rare | `tinted_standin` | `held:crystal_focus` | `plus3` |
-| `greatclub` | Greatclub | mundane | `standin` | `held:club` | `none` |
 | `dagger_plus2` | +2 Dagger | rare | `tinted_standin` | `held:dagger_long` | `plus2` |
 | `dragon_slayer_longsword` | Dragon Slayer Longsword | rare | `tinted_standin` | `held:sword_arming` | `plus2` |
 | `flame_tongue_greatsword` | Flame Tongue Greatsword | rare | `tinted_standin` | `held:sword_great` | `fire` |
@@ -114,7 +114,31 @@ Generated from `content/items/registry.json` (`rules/SRD_CC_v5.2.1.pdf`) by `scr
 | `thunderous_greatclub` | Thunderous Greatclub | very_rare | `tinted_standin` | `held:hammer_stone_oak` | `thunder` |
 | `warhammer_plus3` | +3 Warhammer | very_rare | `tinted_standin` | `held:hammer_war` | `plus3` |
 
-## Unwired Workshop 3D Assets Available for Future Waves
+## Unwired Playable Workshop 3D Assets Available for Future Waves
 
-- **Unwired 3D outfit sets (0):** _none_
-- **Unwired 3D held meshes (0):** _none_
+- **Unwired playable 3D outfit sets (0):** _none_
+- **Unwired playable 3D held meshes (0):** _none_
+
+## Intentionally Excluded Non-Equipment / Monster / NPC Workshop Assets
+
+| Asset Kind | Workshop ID | Reason |
+| --- | --- | --- |
+| `outfit` | `arcane_cuffs` | Partial overlay (forearm cuffs only; no torso or leg garment) |
+| `outfit` | `barrel_iron` | Monster-only partial overlay (living-barrel rusty pauldrons & vambraces only) |
+| `outfit` | `basalt_guard` | Monster-only partial overlay (bare-body fire-elemental pieces; helm_basalt_horned wired standalone) |
+| `outfit` | `brute_bonds` | Monster-only prisoner restraints (chained wrist shackles & tattered breeches) |
+| `outfit` | `ember_guard` | Monster-only partial overlay (girdle & vambraces only; dressed version wired as salamander) |
+| `outfit` | `golem_bonds` | Monster-only stitched flesh-golem restraints & wrist chains |
+| `outfit` | `npc_hessian` | Captive NPC outfit (iron slave collar & wrist shackles) |
+| `outfit` | `npc_ned` | Captive NPC outfit (iron slave collar & rope wrist binds) |
+| `outfit` | `npc_sela` | Captive NPC dress (iron slave collar & rope wrist binds) |
+| `outfit` | `npc_tam` | Captive NPC tunic (iron slave collar & rope wrist binds) |
+| `outfit` | `tide_raider` | Monster-only sparse aquatic overlay (single strapped pauldron & kelp loincloth; bare chest/legs) |
+| `outfit` | `wight` | Undead monster-only armor set with stowed bow |
+| `outfit` | `wren` | Specific NPC barefoot ragged peasant dress |
+| `outfit` | `zombie` | Undead monster-only bloodstained burial shift |
+| `held` | `arrow` | Bow animation / ammunition projectile sub-part |
+| `held` | `bolt` | Crossbow animation / ammunition projectile sub-part |
+| `held` | `flail_ball` | Flail animated head sub-part |
+| `held` | `goat_claw` | Crossbow goat's-foot reloading claw sub-part |
+| `held` | `goat_lever` | Crossbow goat's-foot reloading lever sub-part |

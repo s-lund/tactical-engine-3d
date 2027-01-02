@@ -27,6 +27,8 @@ static func _norm_slots(slots: Dictionary) -> Dictionary:
 	for k: String in ["armor_fx", "head_fx", "cloak_fx"]:
 		var fx: Variant = slots.get(k)
 		if fx is Dictionary and str(fx.get("preset", "none")) not in ["", "none"]: r[k] = fx
+	for k: String in ["armor_non_metallic", "head_non_metallic", "cloak_non_metallic"]:
+		if bool(slots.get(k, false)): r[k] = true
 	return r
 
 ## Everything that decides about the points, as text.
@@ -151,6 +153,9 @@ func _dress(l: Dictionary, outfit: String, slots: Dictionary = {}) -> void:
 	var armor_fx: Dictionary = slots.get("armor_fx", {}) if slots.get("armor_fx") is Dictionary else {}
 	var head_fx: Dictionary = slots.get("head_fx", {}) if slots.get("head_fx") is Dictionary else {}
 	var cloak_fx: Dictionary = slots.get("cloak_fx", {}) if slots.get("cloak_fx") is Dictionary else {}
+	var armor_nm := bool(slots.get("armor_non_metallic", false))
+	var head_nm := bool(slots.get("head_non_metallic", false))
+	var cloak_nm := bool(slots.get("cloak_non_metallic", false))
 	# the clothes, inner first
 	for k: String in piece_list:
 		f = Shelf.at(HEROES + "shapes/%s/%s.bin" % [t, k])
@@ -160,7 +165,10 @@ func _dress(l: Dictionary, outfit: String, slots: Dictionary = {}) -> void:
 			if below: _join(below, m)
 			else: below = m
 		var p_slot: String = c.pieces[k].slot
-		var p_fx: Dictionary = head_fx if (head_piece != "" and k == head_piece) else (cloak_fx if (cloak_piece != "" and k == cloak_piece) else armor_fx)
+		var is_head_p := head_piece != "" and k == head_piece
+		var is_cloak_p := cloak_piece != "" and k == cloak_piece
+		var p_fx: Dictionary = head_fx if is_head_p else (cloak_fx if is_cloak_p else armor_fx)
+		var p_nm := head_nm if is_head_p else (cloak_nm if is_cloak_p else armor_nm)
 		var from := 0
 		for i in f.meta.meshes.size():
 			var m: Dictionary = f.meta.meshes[i]
@@ -183,6 +191,7 @@ func _dress(l: Dictionary, outfit: String, slots: Dictionary = {}) -> void:
 				paint.fx = p_fx
 				paint.slot = p_slot
 				paint.piece = k
+				if p_nm: paint.non_metallic = true
 			parts.append({name = m.name, paint = paint, arrays = a, slot = p_slot})
 	# where hair will lie
 	var named := {}

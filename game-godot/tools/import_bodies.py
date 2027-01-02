@@ -39,8 +39,6 @@ EXTRA_ARMORS = dict(
     kobold_fang_harness="kobold_warrior",
     salamander_girdle_bracers="salamander",
 )
-KEEP_HEAD_OUTFITS = frozenset({"naomi", "lake_king", "honorable_assassin", "hobgoblin_warlord"})
-HIDE_HAIR_OUTFITS = frozenset({"honorable_assassin", "hobgoblin_warlord"})
 CLASSES = dict(barbarian=("as_barbarian", "axe"), bard=("bard", "daggers"), cleric=("tunic", "sword_shield"), druid=("woodland_druid", "quarterstaff"), fighter=("tunic", "sword_shield"), monk=("monk", "quarterstaff"), paladin=("tunic", "sword_shield"),
                ranger=("tunic", "bow"), rogue=("tunic", "daggers"), sorcerer=("sorcerer", "unarmed_cast"), warlock=("coven_warlock", "unarmed_cast"), wizard=("as_mage", "quarterstaff"))
 LOADOUTS = ("axe", "bow", "crossbow", "daggers", "flail_round_shield", "greatsword", "handaxes", "morningstar_shield", "quarterstaff", "scimitar", "spear", "spear_palm", "sword_dagger", "sword_long", "sword_shield", "trident_shield", "unarmed_cast", "unarmed_slam")
@@ -451,15 +449,17 @@ def load_registry():
 def card(G, B, L, W):
     reg_items = load_registry()
     reg_outfits, reg_held, reg_head, reg_cloak = set(), set(), set(), set()
+    keep_head_outfits, hide_hair_outfits, base_hose_outfits = set(), set(), set()
     registry_visuals = {}
     for it in reg_items:
         iid = it.get("id")
         if not iid: continue
-        mr = it.get("mesh_ref") if isinstance(it.get("mesh_ref"), dict) else {"kind": "none", "id": None, "hide_hair": False}
+        mr = it.get("mesh_ref") if isinstance(it.get("mesh_ref"), dict) else {"kind": "none", "id": None, "keep_head": False, "hide_hair": False, "non_metallic": False}
         fx = it.get("shader_fx") if isinstance(it.get("shader_fx"), dict) else {"preset": "none"}
         entry = dict(mesh_ref=mr, shader_fx=fx)
         if it.get("slot"): entry["slot"] = it["slot"]
         if it.get("category"): entry["category"] = it["category"]
+        if mr.get("non_metallic"): entry["non_metallic"] = True
         w = it.get("weapon")
         if isinstance(w, dict):
             if w.get("base_weapon"): entry["base_weapon"] = w["base_weapon"]
@@ -468,7 +468,11 @@ def card(G, B, L, W):
         registry_visuals[iid] = entry
         mk, mid = mr.get("kind"), mr.get("id")
         if not mid: continue
-        if mk == "outfit" and mid in G["sets"]: reg_outfits.add(mid)
+        if mk == "outfit" and mid in G["sets"]:
+            reg_outfits.add(mid)
+            if mr.get("keep_head"): keep_head_outfits.add(mid)
+            if mr.get("hide_hair"): hide_hair_outfits.add(mid)
+            if mr.get("base_hose"): base_hose_outfits.add(mid)
         elif mk == "held" and os.path.exists(J(BODIES, "held", mid + ".glb")): reg_held.add(mid)
         elif mk == "head" and mid in G["pieces"]: reg_head.add(mid)
         elif mk == "cloak" and mid in G["pieces"]: reg_cloak.add(mid)
@@ -479,14 +483,15 @@ def card(G, B, L, W):
     slot_pieces = dict(head=sorted(reg_head), cloak=sorted(reg_cloak))
     more = load(BODIES, "attacks", "skin.json"); S = load(SHOP, "character-creator", "skin.json")
     def on(s, t):
-        skip = ("head_under",) if s in KEEP_HEAD_OUTFITS else OFF
-        return list(dict.fromkeys(k for k in G["sets"][s]["wears"][t] if t in G["pieces"][k]["types"] and G["items"][G["pieces"][k]["item"]]["slot"] not in skip))
+        skip = ("head_under",) if s in keep_head_outfits else OFF
+        base = ["plain_hose"] if s in base_hose_outfits else []
+        return list(dict.fromkeys(base + [k for k in G["sets"][s]["wears"][t] if t in G["pieces"][k]["types"] and G["items"][G["pieces"][k]["item"]]["slot"] not in skip]))
     outfits = {
         s: {
             t: dict(
                 pieces=on(s, t),
                 **({"skin": more[t][s]} if s in more.get(t, {}) else {}),
-                **({"hide_hair": True} if s in HIDE_HAIR_OUTFITS else {}),
+                **({"hide_hair": True} if s in hide_hair_outfits else {}),
             )
             for t in TYPES
         }
@@ -495,7 +500,9 @@ def card(G, B, L, W):
     pieces = {}
     for s in sets:
         for t in TYPES:
-            for k in outfits[s][t]["pieces"]: x = G["pieces"][k]; y = x["types"][t]; e = pieces.setdefault(k, dict(slot=G["items"][x["item"]]["slot"], types={})); e["types"][t] = dict(hides=y["hides"], covers={a: b for a, b in y.get("covers", {}).items()})
+            for k in outfits[s][t]["pieces"]:
+                if k.startswith("plain_"): continue
+                x = G["pieces"][k]; y = x["types"][t]; e = pieces.setdefault(k, dict(slot=G["items"][x["item"]]["slot"], types={})); e["types"][t] = dict(hides=y["hides"], covers={a: b for a, b in y.get("covers", {}).items()})
     for k in sorted(reg_head | reg_cloak):
         x = G["pieces"][k]; e = pieces.setdefault(k, dict(slot=G["items"][x["item"]]["slot"], types={}))
         for t in TYPES:

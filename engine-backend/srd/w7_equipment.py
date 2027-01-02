@@ -445,7 +445,7 @@ def combat_hand_actions(
         two_h = bool(main_w and main_w.two_handed)
         don_reason = shield_reason or ("Stow two-handed weapon before donning a Shield." if two_h else None)
         untrained_suffix = " · Untrained" if not has_shield_training(record) else ""
-        for shield_id in sorted(sid for sid in ALL_SHIELD_IDS if carried_counts[sid] > 0):
+        for shield_id in sorted(sid for sid in carried_counts if carried_counts[sid] > 0 and is_shield(sid)):
             action_id = (
                 f"gear:shield:{record.id}:don"
                 if shield_id == "shield"

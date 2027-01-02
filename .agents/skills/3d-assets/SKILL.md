@@ -111,6 +111,8 @@ The size of pictures in the running game is a separate question; do not reduce i
 
 **Gear:** `python workshop-3d/gear/store.py put X`, then `python workshop-3d/gear/try_on.py OUT.png <set>` on the seven test bodies, a mix with pieces of another set, and `dress.py` on one or two finished characters in motion. Open all pictures. It is delivered when it sits on the smallest, the broadest and the dwarf, not when the file exists.
 
+**Gear parity & player-gear wave handoff:** Right after `store.py put X`, run `uv run --project engine-backend --locked python scripts/gear_parity.py` to flag newly extracted outfits or held meshes that are not yet wired into `content/items/registry.json`. If the task includes wiring player-wearable gear into the game (shops, inventory, icons, Godot), add declarative SRD 5.2.1 entries under `content/items/waves/` (e.g. a new `wave_NN_*.json` with `mesh_ref.keep_head` / `hide_hair` / `non_metallic`, `pools`, `merchant_tags`, `theme_tags`, and `srd_base_weapon` / `srd_base_armor`) and run the single sync command `uv run --project engine-backend --locked python scripts/sync_gear_wave.py` (no edits to merchant, mastery, or Godot loader code). If the extracted piece is monster-only or an animation sub-part, record it in the exclusion maps of `scripts/gear_parity.py` and refresh `docs/gear-parity.md`.
+
 ## 8. Present
 
 `A present X Y Z` makes the sheets, the viewer page and the QA pictures and prints the table. Open them all once more with fresh eyes; a fault found here goes back to step 4. Viewer off? Start `python workshop-3d/library/compare/serve_viewer.py 8155` in the background. A new kind needs its line in `GROUPS` of `workshop-3d/library/compare/build_viewer.py`.
@@ -127,7 +129,7 @@ Final message, in the language of the user:
 
 - `PLAN.md`: entry with numbers; leave the entries of others as they are. Root causes that cost a round: `learnings/`.
 - A fault that is not yet in [references/pitfalls.md](references/pitfalls.md), a trick that worked, a tool that failed: put it into this skill now. The next chat knows only what is written here.
-- `python scripts/check_invariants.py`. Commit and push only when asked. Models, sprites and `workshop-3d/` are not in Git.
+- `python scripts/check_invariants.py` (and if gear was extracted or wired, `uv run --project engine-backend --locked python scripts/gear_parity.py --check`). Commit and push only when asked. Models, sprites and `workshop-3d/` are not in Git.
 
 ## Rules that always hold
 

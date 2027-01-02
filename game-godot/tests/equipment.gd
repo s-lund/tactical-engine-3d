@@ -167,6 +167,101 @@ func _ready() -> void:
 	_check(sp_wand.left == "crystal_focus" and str(sp_wand.left_fx.get("preset", "")) == "force", "wand_magic_missiles alias must resolve crystal_focus + force shader_fx: %s" % [sp_wand])
 	print("Phase 2 gear pool checks passed (14 outfits, 15 weapons, 3 shields, hide_hair & wand alias rules)")
 
+	# 3.6. Wave 2 declarative workshop gear: registry-driven outfits, standalone helm, held meshes, hide_hair & non_metallic flags
+	var wave2_outfits := {
+		sun_guard_plate = {mesh = "sun_guard", hide_hair = true},
+		darkheart_gothic_plate = {mesh = "darkheart_wraith", hide_hair = true},
+		sea_king_scale_plate = {mesh = "sea_king", hide_hair = false},
+		azure_king_scale = {mesh = "azure_king", hide_hair = false},
+		autarch_scale_armor = {mesh = "autarch_elana", hide_hair = false},
+		bard_doublet_attire = {mesh = "bard", hide_hair = false},
+		coven_warlock_robes = {mesh = "coven_warlock", hide_hair = true},
+		mage_hooded_robes = {mesh = "as_mage", hide_hair = false},
+		monk_saffron_robes = {mesh = "monk", hide_hair = false},
+		marcher_ridged_cuirass = {mesh = "marcher", hide_hair = false},
+		vasan_huscarl_mail = {mesh = "vasan_huscarl", hide_hair = true},
+		templar_surcoat_mail = {mesh = "templar", hide_hair = true},
+		teutonic_coat_of_plates = {mesh = "teutonic", hide_hair = false},
+		dwarven_cleric_half_plate = {mesh = "as_cleric", hide_hair = false},
+		tiger_hunter_leathers = {mesh = "tiger_hunter", hide_hair = false},
+		hill_brute_hides = {mesh = "hill_brute", hide_hair = false},
+		ranger_studded_coat = {mesh = "as_ranger", hide_hair = true},
+		shore_vine_raiment = {mesh = "shore_vine", hide_hair = false},
+		paladin_surcoat_mail = {mesh = "dwarf_paladin", hide_hair = false},
+		cleric_stole_hauberk = {mesh = "human_female_cleric", hide_hair = false},
+	}
+	for aid: String in wave2_outfits:
+		var spec_w2: Dictionary = wave2_outfits[aid]
+		var o_name: String = spec_w2.mesh
+		for t: String in BODIES:
+			_check(HeroGear.outfit(aid, "fighter", t) == o_name, "wave2 armor %s mapped wrong -> %s" % [aid, HeroGear.outfit(aid, "fighter", t)])
+			_check(card.outfits.has(o_name), "missing wave2 outfit %s" % o_name)
+			for p: String in card.outfits[o_name][t].pieces:
+				_check(FileAccess.file_exists("res://heroes/shapes/%s/%s.bin" % [t, p]), "missing wave2 cloth %s/%s" % [t, p])
+		_check(bool(card.outfits[o_name]["male"].get("hide_hair", false)) == bool(spec_w2.hide_hair), "wave2 hide_hair mismatch on %s" % o_name)
+	# Stand-in upgrade: greatclub -> dedicated club_brute_tree (non_metallic)
+	var sp_gc := HeroGear.resolve_hands("greatclub", "", "barbarian", false)
+	_check(sp_gc.hold == "axe" and sp_gc.right == "club_brute_tree" and sp_gc.right_non_metallic, "greatclub upgrade mismatch: %s" % [sp_gc])
+	_check(FileAccess.file_exists("res://heroes/held/club_brute_tree.bin"), "missing club_brute_tree.bin")
+	# Wave 2 weapons & shields resolve valid holds, meshes, and non_metallic hints dynamically from registry_visuals
+	var wave2_weapons := {
+		bearded_battleaxe = {mesh = "axe_bearded", nm = false},
+		kessel_battleaxe = {mesh = "axe_kessel", nm = false},
+		dane_long_axe = {mesh = "axe_long", nm = false},
+		bastard_longsword = {mesh = "sword_long", nm = false},
+		den_notched_falchion = {mesh = "falchion_den_notched", nm = false},
+		parrying_dagger = {mesh = "dagger_parrying", nm = false},
+		utility_knife = {mesh = "knife_utility", nm = false},
+		fanatic_ritual_dagger = {mesh = "dagger_fanatic_ritual", nm = false},
+		zealot_broad_dagger = {mesh = "dagger_zealot_broad", nm = false},
+		tide_barbed_harpoon = {mesh = "harpoon_tide_barbed", nm = false},
+		ember_leaf_spear = {mesh = "spear_ember_leaf", nm = false},
+		marcher_barbed_spear = {mesh = "spear_marcher_barbed", nm = false},
+		shell_notched_spear = {mesh = "spear_shell_notched", nm = false},
+		bone_bound_staff = {mesh = "staff_bones", nm = true},
+		forked_druidic_staff = {mesh = "staff_forked", nm = true},
+	}
+	for wid: String in wave2_weapons:
+		var wspec: Dictionary = wave2_weapons[wid]
+		var sp_w2 := HeroGear.resolve_hands(wid, "", "fighter", false)
+		_check(hold_slots.has(sp_w2.hold), "unknown wave2 hold %s for %s" % [sp_w2.hold, wid])
+		_check(sp_w2.right == wspec.mesh and sp_w2.right in card.held and FileAccess.file_exists("res://heroes/held/%s.bin" % wspec.mesh), "missing wave2 weapon %s -> %s" % [wid, sp_w2.right])
+		_check(HeroGear.non_metallic_of(wid) == bool(wspec.nm), "wave2 non_metallic mismatch on %s" % wid)
+		_check(HeroGear.mesh_non_metallic("held", wspec.mesh) == bool(wspec.nm), "wave2 mesh_non_metallic mismatch on %s" % wspec.mesh)
+	var wave2_shields := {
+		shield_den_round = {mesh = "shield_den_round", nm = false},
+		shield_plank_rune = {mesh = "shield_plank_rune", nm = false},
+		shield_round_azure = {mesh = "shield_round_azure", nm = false},
+		shield_round_vasan = {mesh = "shield_round_vasan", nm = false},
+		shield_sunhammer = {mesh = "shield_sunhammer", nm = false},
+		shield_turtle_shell = {mesh = "shield_turtle_shell", nm = true},
+	}
+	for sid: String in wave2_shields:
+		var sspec: Dictionary = wave2_shields[sid]
+		_check(HeroGear.is_shield(sid), "wave2 shield not recognized by HeroGear.is_shield: %s" % sid)
+		var sp_s2 := HeroGear.resolve_hands("bearded_battleaxe", sid, "fighter", false)
+		_check(sp_s2.left == sspec.mesh and sp_s2.left in card.held and FileAccess.file_exists("res://heroes/held/%s.bin" % sspec.mesh), "missing wave2 shield %s -> %s" % [sid, sp_s2.left])
+		_check(HeroGear.non_metallic_of(sid) == bool(sspec.nm), "wave2 shield non_metallic mismatch on %s" % sid)
+	# Standalone helm_basalt_horned hides hair and sets non_metallic dynamically from registry_visuals
+	var basalt_slots := HeroGear.slots_of({armor = "marcher_ridged_cuirass", head = "helm_basalt_horned", cloak = ""})
+	_check(basalt_slots.head_piece == "helm_basalt_horned" and basalt_slots.hide_hair and basalt_slots.head_non_metallic, "helm_basalt_horned slots_of mismatch: %s" % [basalt_slots])
+	var made_basalt := HeroShape.finished(head_look, "marcher", 4, "human", "medium", basalt_slots)
+	var basalt_has_hair := false
+	for si in made_basalt.head.get_surface_count():
+		if made_basalt.head.surface_get_name(si) == "Hair": basalt_has_hair = true
+	_check(not basalt_has_hair, "helm_basalt_horned must hide Hair mesh")
+	var made_bard := HeroShape.finished(head_look, "bard", 4)
+	var bard_has_hair := false
+	for si in made_bard.head.get_surface_count():
+		if made_bard.head.surface_get_name(si) == "Hair": bard_has_hair = true
+	_check(bard_has_hair, "bard beret must keep Hair mesh")
+	var made_warlock := HeroShape.finished(head_look, "coven_warlock", 4)
+	var warlock_has_hair := false
+	for si in made_warlock.head.get_surface_count():
+		if made_warlock.head.surface_get_name(si) == "Hair": warlock_has_hair = true
+	_check(not warlock_has_hair, "coven_warlock hooded capelet must hide Hair mesh")
+	print("Wave 2 declarative workshop gear checks passed (outfits, helm_basalt_horned, greatclub, weapons, shields, non_metallic)")
+
 	# 4. Sandbox fallback, story/campaign override, weapon switching speed, drops, Fear, torch burnout, Wild Shape, non-body species
 	var fighter_rec := {
 		id = "h_fight", kind = "fighter", species_id = "human", class_id = "fighter",
