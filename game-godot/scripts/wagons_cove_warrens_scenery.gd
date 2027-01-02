@@ -17,7 +17,7 @@ const NOTES := {
 	cove = [
 		"Story    ·    Vasan 2015",
 		"Guards patrol the shingle by a smoking kettle. Driftwood screens shelter water casks, pork barrels and spare ash oars.",
-		"The pickets have lashed two screens at right angles. The gap lets one guard through at a time. Sabotage and bluffing are separate choices before combat.",
+		"The pickets have lashed two screens at right angles. The guards can turn between the screens. Sabotage and bluffing are separate choices before combat.",
 		"Screens and stores block movement and offer half cover. The casks and kettle add no loot or actions."],
 	brood = [
 		"Story    ·    Northeast 2401",
@@ -95,6 +95,7 @@ static func raise_wall(wall: Actor, at: Vector3) -> void:
 	wall.scale.y = 1. + .8*smoothstep(-6.,10.,-at.z) + .21*sin(at.x+at.z)
 
 static func ground(land: Land, site: String) -> void:
+	var extra := land.bank_margin
 	var stage := land.stage
 	var size: Vector2 = stage.ground_look.get_shader_parameter("size")
 	var mask := Image.create(int(size.x*4),int(size.y*4),false,Image.FORMAT_RGBA8)
@@ -114,7 +115,7 @@ static func ground(land: Land, site: String) -> void:
 				earth = road*.43
 				surface = Color(road*.82,0,(1.-road)*(.54+n*.54),road*(.22+.33*n)+rut*.67)
 			elif site == "cove":
-				var shore := 13.35-x-minf(1.94,.027*z*z)+.27*sin(z*1.63)+.25*n
+				var shore := 13.35+extra.x-x-minf(1.94,.027*z*z)+.27*sin(z*1.63)+.25*n
 				var sea := 1.-smoothstep(-.21,.21,shore)
 				earth = .68+.29*n
 				surface = Color(.39+.32*n,0,0,1.-smoothstep(.27,3.25,shore))
@@ -133,7 +134,7 @@ static func ground(land: Land, site: String) -> void:
 	if site == "wagons": stage.ground.add_child(stage._tufts(4300,land.w,land.h,paint,702))
 	stage.ground.add_child(land._pebbles(paint))
 	if site == "cove":
-		_shingle(stage.ground)
+		_shingle(stage.ground,extra)
 		var water := MeshInstance3D.new()
 		var plane := PlaneMesh.new()
 		plane.size = size+Vector2(24,24)
@@ -147,9 +148,9 @@ static func ground(land: Land, site: String) -> void:
 		water.position.y = Land.DEPTHS.ankle
 		water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		stage.ground.add_child(water)
-	if site != "brood": _smoke(stage.ground, Vector3(11.87,.31,2.31) if site == "wagons" else Vector3(5.73,.85,-10.49))
+	if site != "brood": _smoke(stage.ground, Vector3(11.87+extra.x,.31,2.31) if site == "wagons" else Vector3(5.73,.85,-10.49-extra.y))
 
-static func _shingle(ground: Node3D) -> void:
+static func _shingle(ground: Node3D,extra: Vector2) -> void:
 	# A broken high-water line beyond the board and a second seam along
 	# the landward ridge. The ground inside the arena stays unobstructed.
 	var stone := SphereMesh.new()
@@ -170,10 +171,10 @@ static func _shingle(ground: Node3D) -> void:
 	rng.seed = 2015
 	var palette := [Color("#8f877c"), Color("#5d5956"), Color("#978779"), Color("#bcaf9c"), Color("#58575a")]
 	for i in beach.instance_count:
-		var z := rng.randf_range(-11.5,11.5)
+		var z := rng.randf_range(-11.5-extra.y,11.5+extra.y)
 		var x := 12.63-minf(1.48,.027*z*z)+.27*sin(z*1.63)+rng.randfn(0,.48)
 		if i%4 == 0: x = -11.77+.42*sin(z*1.4)+rng.randfn(0,.55)
-		x = signf(x)*maxf(10.73,absf(x))
+		x = signf(x)*(maxf(10.73,absf(x))+extra.x)
 		var patch := .66+.19*sin(z*1.73)+.15*sin(z*3.1)
 		var w := (.053+.31*pow(rng.randf(),2.))*patch
 		var axes := Basis(Vector3.UP,rng.randf()*TAU).scaled_local(Vector3(w,w*.18,w*.69))

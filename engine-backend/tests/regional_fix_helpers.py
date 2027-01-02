@@ -105,11 +105,19 @@ def enter(root, arc: str, *, level: int = 9, seed: int = 1228):
 def start_scenery_battle(session, arc: str, eid: str):
     """Reach a reviewed site and return the actual pending deployment, including its campaign view."""
     if arc in {"greywoods_shire", "castle_intrigue"}:
-        part = 1 if eid == "encounter.bmci.thornbrush_boars" else 2
+        part = 2 if eid in {"encounter.bmgw.0302_rednut_snakes", "encounter.bmci.deep_vault_scriptorium"} else 1
         warp(session, arc, part=f"slice{part}", location_id=encounter_specs(arc)[eid]["location"],
              **({"slice2_unlocked": True, "slice_id": "slice2"} if part == 2 else {}))
         if eid == "encounter.bmci.deep_vault_scriptorium":
             _send_arc(session, arc, "survey_blood_scriptorium")
+    elif arc == "southern_frontier":
+        warp(session, arc, part="slice2", location_id=encounter_specs(arc)[eid]["location"],
+             slice2_unlocked=True, slice_id="slice2")
+        _send_arc(session, arc, "wait_for_full_moon_1709")
+    elif arc == "smoking_bay":
+        second = eid != "encounter.bmsb.1112_wreck"
+        warp(session, arc, part="slice2" if second else "slice1", location_id=encounter_specs(arc)[eid]["location"],
+             **({"slice_unlocked": 2} if second else {}))
     elif arc in {"ostrobard", "dragon_mountain"}:
         warp(session, arc, part="slice1", location_id=encounter_specs(arc)[eid]["location"])
     elif arc == "western_wilds":

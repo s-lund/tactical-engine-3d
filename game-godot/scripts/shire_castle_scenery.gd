@@ -108,7 +108,8 @@ static func ground(land: Land, site: String) -> void:
 		for i in mask.get_width():
 			var x := (i+.5)/3.-size.x*.5
 			var n := Land.fbm(x*.28,z*.28,302)
-			var bank := _shore(site,x,z)
+			var shift := land.bank_margin.x
+			var bank := _shore(site,x+shift if site == "rednut" else x-shift,z)
 			var clay := 1.-smoothstep(.72,5.2,bank+n*1.45)
 			var trail := absf(z-1.6-.41*x-1.32*sin(x*.56)) if site == "rednut" else _trail(x,z)
 			var dirt := 1.-smoothstep(.38,2.05,trail+n*.61)

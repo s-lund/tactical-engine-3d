@@ -19,6 +19,8 @@ var h := 0
 var time := "dusk"      ## one of Stage.TIMES
 var wish_time := ""      ## chosen on the command line instead
 var regional_art := true      ## the placement viewer can compare the original ground
+# Extra space to each bank of a resized regional battlefield, in metres.
+var bank_margin := Vector2.ZERO
 var site := ""
 var level := 0.0      ## how deep the water is
 var water := {}      ## tiles, as Vector2i
@@ -134,6 +136,9 @@ func show_state(s: Dictionary) -> void:
 	for u: Dictionary in s.units: if u.controller == "scenery" and (u.kind in TREES or u.kind in ["cracked_menhir", "mossy_cobble"]): things.append([u.kind, u.position.x, u.position.y])
 	var a: Dictionary = s.world if s.get("world") is Dictionary else {}
 	site = REGIONS.site_for(s) if regional_art and not Kinds.scenery_drawn else ""
+	bank_margin = Vector2.ZERO
+	if REGIONS.RESIZED.has(site):
+		bank_margin = (Vector2(s.width, s.height) - Vector2(14, 12)) * Kinds.TILE * .5
 	var key := str([site, s.width, s.height, s.get("water_tiles"), s.get("void_tiles"), s.get("elevation_tiles"), s.get("difficult_tiles"), s.get("support_heights_feet"), things, a.get("location_art"), a.get("water_depth"), s.get("arena_biome")])
 	if key != _key:
 		_key = key

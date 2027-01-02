@@ -4,6 +4,14 @@ extends RefCounted
 const FARM_MINES_FORGE := preload("res://scripts/farm_mines_forge_scenery.gd")
 const SHIRE_CASTLE := preload("res://scripts/shire_castle_scenery.gd")
 const WAGONS_COVE_WARRENS := preload("res://scripts/wagons_cove_warrens_scenery.gd")
+const BANKS := preload("res://scripts/size_banks.gd")
+# Match the exact server opening. The 14×12 comparison uses the original banks.
+const RESIZED := {
+	holms = Vector2i(24,24), ashdown = Vector2i(24,24), tave = Vector2i(18,18),
+	fleet = Vector2i(24,24), garden = Vector2i(18,16), trench = Vector2i(18,24),
+	rednut = Vector2i(24,24), thornbrush = Vector2i(18,18),
+	wagons = Vector2i(24,18), cove = Vector2i(18,24), brood = Vector2i(14,16),
+}
 const SITES := {
 	ostrobard = {"encounter.bmo.1503_hippogriffs": "farm"},
 	dragon_mountain = {"encounter.bmdm.1902_silver_mines": "silver"},
@@ -97,8 +105,9 @@ static func site_for(s: Dictionary) -> String:
 	var fight: Dictionary = region.active_combat
 	if fight.get("arc") != region.get("active_arc"): return ""
 	var site: String = SITES.get(fight.get("arc"), {}).get(fight.get("encounter_id"), "")
-	var size := Vector2i(24,24) if wide(site) else Vector2i(14,12)
-	if not site or s.width != size.x or s.height != size.y: return ""
+	var size := Vector2i(s.width,s.height)
+	var standard := Vector2i(24,24) if wide(site) else Vector2i(14,12)
+	if not site or (size != standard and size != RESIZED.get(site,standard)): return ""
 	if (fight.get("arc") == "smoking_bay") != bool(s.get("underwater", false)): return ""
 	if s.get("water_tiles") or s.get("void_tiles") or s.get("elevation_tiles") or s.get("support_heights_feet"): return ""
 	return site
@@ -133,6 +142,8 @@ static func arrange(land: Land, site: String) -> Array[Dictionary]:
 	return clusters(land, site, GROUPS[site])
 
 static func clusters(land: Land, site: String, layout: Array) -> Array[Dictionary]:
+	if land.bank_margin != Vector2.ZERO:
+		layout = BANKS.arrange(site, layout, land.bank_margin)
 	var groups: Array[Dictionary] = []
 	for cluster: Array in layout:
 		var origin := Vector3(cluster[2][1],0,cluster[2][2])
@@ -168,11 +179,15 @@ static func moonlight(stage: Stage) -> void:
 
 # Distance in metres to the water's edge. Both shores of the creek run under
 # the last two sleepers of the ford. The tidal channels skirt the rocky crest.
-static func _bank(site: String, x: float, z: float) -> float:
+static func _bank(site: String, x: float, z: float, margin := Vector2.ZERO) -> float:
 	if site == "ashdown":
+		x -= margin.x + (.94 if margin.x else 0.)
 		var bend := .55*sin((z-1.5)*.57)+.46*sin((z-1.5)*.84)+4.22*smoothstep(2.6,6.4,z)
 		var width := 1.77+.22*sin(z*1.1)+.84*exp(-pow((z-4.55)/1.31,2.))
 		return maxf(10.80-x, absf(x-12.94-bend)-width)
+	# Move each channel out with its bank. The rock at the monolith stays put along X.
+	x -= signf(x)*margin.x*smoothstep(6.,10.5+margin.x,absf(x))
+	z -= signf(z)*margin.y*smoothstep(5.,9.+margin.y,absf(z))
 	var out := Vector2(maxf(absf(x)-10.5,0.),maxf(absf(z)-9.,0.))
 	var point := maxf(0.,1.-absf(x+1.5)*.19) if z < 0 else 0.
 	var channel := 1.02 + .59*sin(x*1.28+z*.63)+.34*sin(z*1.62-x*.6) + point*3.84
@@ -195,6 +210,7 @@ static func ground(land: Land, site: String) -> void:
 		return
 	if site == "scriptorium": return
 	# Blend moss, silt, flagstone and earth without changing movement or water tiles.
+	var extra := land.bank_margin
 	var stage := land.stage
 	var mat := stage.ground_look
 	var size: Vector2 = mat.get_shader_parameter("size")
@@ -211,25 +227,25 @@ static func ground(land: Land, site: String) -> void:
 				"holms":
 					# The footpath ends at the stair. Only the stain below the
 					# grating runs toward the oozes.
-					var trail := absf(x+8.645-10.2*smoothstep(-8.,9.,z))
-					path = (1.-smoothstep(.38,1.49,trail))*smoothstep(-10.,-8.,z)
-					var apron := Vector2(x+8.645,z+9.).length()
+					var trail := absf(x+8.645-10.2*smoothstep(-8.-extra.y,9.+extra.y,z))
+					path = (1.-smoothstep(.38,1.49,trail))*smoothstep(-10.,-8.,z+extra.y)
+					var apron := Vector2(x+8.645,z+9.+extra.y).length()
 					k.g = (1.-smoothstep(.9,2.4,apron))*(.66+.36*n)
 					path *= 1.-k.g
 					k.b = smoothstep(.44,.8,n)
-					k.r = (1.-smoothstep(.35,1.8,absf(x+5.1-.58*maxf(0.,z+9.))))*smoothstep(3.,7.,-z)
+					k.r = (1.-smoothstep(.35,1.8,absf(x+5.1-.58*maxf(0.,z+9.+extra.y))))*smoothstep(3.,7.,-z-extra.y)
 				"ashdown":
-					var toward := absf(z-1.5-.077*pow(maxf(9.8-x,0.),2.))
+					var toward := absf(z-1.5-.077*pow(maxf(9.8+extra.x-x,0.),2.))
 					path = 1.-smoothstep(.56,2.1,toward)
 					k.b = (.43+.52*n)*(1.-path)
-					k.r = 1.-smoothstep(.35,2.06,_bank(site,x,z))
+					k.r = 1.-smoothstep(.35,2.06,_bank(site,x,z,extra))
 					k.a = k.r*.82
 				"tave":
-					var margin := _bank(site,x,z)
+					var margin := _bank(site,x,z,extra)
 					var tracks := absf(z+.76-.77*(x-8.))
 					var silt := (1.-smoothstep(.38,1.66,tracks))*smoothstep(2.,4.,x)
 					k.r = lerpf(.41+.4*n,1.,silt)
-					k.g = (1.-smoothstep(1.,5.,Vector2(x+1.5,z+10.).length()))*.42
+					k.g = (1.-smoothstep(1.,5.,Vector2(x+1.5,z+10.+extra.y).length()))*.42
 					k.b = .6*smoothstep(.35,.76,n)*(1.-silt)
 					k.a = maxf(1.-smoothstep(-.4,1.32,margin),.63*smoothstep(.48,.81,n)*(1.-silt))
 			mask.set_pixel(i,j,k)
@@ -244,20 +260,21 @@ static func ground(land: Land, site: String) -> void:
 		return [maxf(more.get_pixel(px,py).r,c.r*.55),c.g,c.b,c.a]
 	stage.ground.add_child(stage._tufts(2600,land.w,land.h,paint,23))
 	stage.ground.add_child(land._pebbles(paint))
-	if site != "holms": _water(stage.ground,site)
+	if site != "holms": _water(stage.ground,site,extra)
 
-static func _water(ground: Node3D,site: String) -> void:
+static func _water(ground: Node3D,site: String,extra: Vector2) -> void:
 	var water := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
 	var look := ShaderMaterial.new()
-	var half := Vector2(19.,16.)
+	var half := Vector2(19.,16.) + extra
+	if extra.x and site == "ashdown": half.x += 5. # Include both banks through the last bend.
 	var span := 2.*half+Vector2(3,3)
 	var where := Image.create(int(span.x*6),int(span.y*6),false,Image.FORMAT_R8)
 	for j in where.get_height():
 		var z := (j+.5)/6.-span.y*.5
 		for i in where.get_width():
 			var x := (i+.5)/6.-span.x*.5
-			var d := _bank(site,x,z)
+			var d := _bank(site,x,z,extra)
 			var wet := 1.-smoothstep(-.26,.26,d)
 			where.set_pixel(i,j,Color(wet,0,0))
 	look.shader = preload("res://shaders/water.gdshader")
