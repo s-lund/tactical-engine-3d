@@ -361,6 +361,7 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 		hud.show_state(s)
 	for title: String in want.panels:
 		if title == "Equipment & carried items": await _gear(s, want.panels[title])
+		elif title == "Trade": await _trade(s, want.panels[title])
 		else: await _panel(s, title, want.panels[title])
 	for p: Dictionary in c.party:
 		hud.camp.who.show_hero(p.unit.id)
@@ -380,10 +381,15 @@ func _place(s: Dictionary, want: Dictionary) -> void:
 		var sheet: Sheet = hud.camp.get(PANELS[title])
 		sheet.open()
 		hud.show_state(s)
-		_locked(title, want.busy.panels[title].buttons, _pressed(func() -> Node:
-			if not sheet.visible: sheet.open()
-			hud.show_state(s)
-			return sheet, Callable(), true))
+		if title == "Trade":
+			if is_instance_valid(hud.camp.trade._confirm_btn):
+				sums["while busy"] = sums.get("while busy", 0) + 1
+				if not hud.camp.trade._confirm_btn.disabled: fault("Trade: Confirm Barter can be pressed while the server is asked")
+		else:
+			_locked(title, want.busy.panels[title].buttons, _pressed(func() -> Node:
+				if not sheet.visible: sheet.open()
+				hud.show_state(s)
+				return sheet, Callable(), true))
 		sheet.close()
 	battle.acting = false
 
@@ -407,11 +413,9 @@ func _button(name_: String) -> Button:
 
 func _opens() -> Array:
 	var r: Array = []
-	for title: String in ["Commissions", "Supplies & rest", "Utility spells", "Equipment & carried items", "Regional arcs"]:
+	for title: String in ["Commissions", "Supplies & rest", "Utility spells", "Equipment & carried items", "Trade", "Regional arcs"]:
 		var b := _button("Open_" + title)
 		if b: r.append([b.text, b.disabled])
-	var t := _button("OpenTrade")
-	if t: r.append([t.text, t.disabled])
 	return r
 
 ## A list of the browser version, of which every choice is a button here.
@@ -462,6 +466,65 @@ func _panel(s: Dictionary, title: String, want: Dictionary) -> void:
 	sheet.close()
 	await get_tree().process_frame
 
+func _trade(s: Dictionary, want: Dictionary) -> void:
+	var tr: Camp.Trade = hud.camp.trade
+	var wt: Dictionary = want.get("trade", {})
+	tr.selected_shop = ""
+	tr.buyer = ""
+	tr.merchant_tab = "stock"
+	tr.clear_cart()
+	tr.open()
+	var c: Dictionary = s.campaign
+	var shop: Dictionary = tr._resolve_shop(c)
+	same("trade", "shop id", wt.get("shop_id", ""), str(shop.get("id", "")))
+	var m_tabs: Array = []
+	for b: Button in _buttons(tr):
+		if (b.name as String).begins_with("Merchant_"): m_tabs.append(str(b.get_meta("shop_id", (b.name as String).trim_prefix("Merchant_"))))
+	same("trade", "merchant tabs", wt.get("merchants", []), m_tabs)
+	var h_tabs: Array = []
+	for b: Button in _buttons(tr):
+		if (b.name as String).begins_with("Buyer_"): h_tabs.append(b.text)
+	same("trade", "hero tabs", wt.get("heroes", []), h_tabs)
+	var inv_tabs: Array = []
+	for tname: String in ["MerchantTab_stock", "MerchantTab_buyback"]:
+		var tb := tr.find_child(tname, true, false) as Button
+		if tb: inv_tabs.append(tb.text)
+	same("trade", "stock/buyback tabs", wt.get("tabs", []), inv_tabs)
+	same("trade", "offer count", int(wt.get("offer_count", 0)), Clicks.list(shop, "offers").size())
+	same("trade", "buyback count", int(wt.get("buyback_count", 0)), Clicks.list(shop, "buyback").size())
+	if is_instance_valid(tr._confirm_btn):
+		same("trade", "confirm initially disabled", bool(wt.get("confirm_initially_off", true)), tr._confirm_btn.disabled)
+	if wt.has("sample"):
+		var smp: Dictionary = wt.sample
+		var hero_id := tr._buyer(c)
+		if smp.get("buy_offer") != null:
+			for o: Dictionary in Clicks.list(shop, "offers"):
+				if str(o.get("id", "")) == str(smp.buy_offer):
+					tr.stage_buy(o, 1)
+					break
+		if smp.get("sell_item") is Dictionary:
+			var si: Dictionary = smp.sell_item
+			for row: Dictionary in tr._hero_grid_items(shop, tr._active_hero_row, hero_id):
+				var match_inst: bool = si.get("instance_id") != null and str(row.get("instance_id", "")) == str(si.instance_id)
+				var match_id: bool = si.get("instance_id") == null and str(row.get("item", row.get("id", ""))) == str(si.item) and (row.get("quality") == si.get("quality"))
+				if match_inst or match_id:
+					tr.stage_sell(row, 1)
+					break
+		tr._refresh_cart_ui()
+		var got_sends: Array = []
+		if is_instance_valid(tr._confirm_btn) and not tr._confirm_btn.disabled:
+			sent.clear()
+			tr._confirm_btn.pressed.emit()
+			got_sends = sent.duplicate()
+			sent.clear()
+		# Godot also guards hero carry capacity locally (preventing doomed server rejections); when both allow, intents must match verbatim!
+		if not (is_instance_valid(tr._warn_lbl) and tr._warn_lbl.visible and "exceed carry capacity" in tr._warn_lbl.text):
+			same("trade", "barter confirm disabled", bool(smp.off), tr._confirm_btn.disabled if is_instance_valid(tr._confirm_btn) else true)
+			same("trade", "barter intent", smp.sends, got_sends)
+		tr.clear_cart()
+	tr.close()
+	await get_tree().process_frame
+
 ## Everything of every hero, with every list unfolded; a hero whose things have not changed is not asked again.
 func _gear(s: Dictionary, want: Dictionary) -> void:
 	var g := hud.gear
@@ -471,23 +534,23 @@ func _gear(s: Dictionary, want: Dictionary) -> void:
 		var row: Dictionary = s.campaign.equipment.filter(func(r: Dictionary) -> bool: return r.id == id)[0]
 		var key := _json([row, s.campaign.equipment.map(func(x: Dictionary) -> String: return x.name), District.open(s.campaign)])
 		if _gears.has(key):
-			for p: String in _gears[key]: _add_seen(p)
 			continue
-		var before := _seen_parts.size()
 		sums["equipment"] = sums.get("equipment", 0) + 1
 		g.who = id
 		g._open = ""
 		g.show_state(s)
-		_look(g)
 		var mine := []
 		for b: Button in _buttons(g):
 			if b.has_meta("sends") and b.get_meta("sends"): mine.append({names = [b.accessibility_name], off = b.disabled, sends = [Gear.intent(b.get_meta("sends"))], key = b.name})
 			elif (b.name as String).begins_with("Switch_"): mine.append({names = [b.text], off = b.disabled, sends = _one(b).sends, key = b.name})
 		var theirs: Array = w.buttons.filter(func(b: Dictionary) -> bool: return not b.sends.is_empty())
-		for l: Dictionary in w.lists: for o: Dictionary in l.options: if o.value != l.now: theirs.append({name = "%s: %s" % [(l.name as String).split(" · Dax quality from ")[0] + (" from " + (l.name as String).split(" · Dax quality from ")[1] if " · Dax quality from " in l.name else ""), o.name], off = l.off, sends = o.sends})
+		for l: Dictionary in w.lists: for o: Dictionary in l.options: if o.value != l.now and not o.sends.is_empty(): theirs.append({name = "%s: %s" % [(l.name as String).split(" · Dax quality from ")[0] + (" from " + (l.name as String).split(" · Dax quality from ")[1] if " · Dax quality from " in l.name else ""), o.name], off = l.off, sends = o.sends})
 		_match("equipment, " + row.name + ",", theirs, mine)
+		if w.has("carried") and is_instance_valid(g._grid):
+			var got_carried: Array = g._grid._all_items.map(func(i: Dictionary) -> Array: return [str(i.get("id", "")), str(i.get("name", "")), int(i.get("qty", 1)), str(i.get("rarity", "mundane")), str(i.get("category", "gear")), i.get("charges")])
+			same("equipment, carried grid " + row.name, "items", w.carried, got_carried)
 		await get_tree().process_frame
-		_gears[key] = _seen_parts.slice(before)
+		_gears[key] = true
 	g.close()
 
 ## Whatever the browser version locks while the server is asked has to be locked here too.

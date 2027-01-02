@@ -404,6 +404,13 @@ def sync_magic_items_to_unit(record: CharacterRecord, unit: Unit) -> None:
                 unit.granted_abilities = [*unit.granted_abilities, abil_id]
             if meta.max_charges:
                 unit.feature_uses[f"item_charges:{stack.id}"] = item_charges[stack.id]
+                if abil_id == "wand_magic_missiles":
+                    # Mirror charges into wand_charges so the wand_magic_missiles resolver works for shop-bought wands too.
+                    unit.feature_uses["wand_charges"] = item_charges[stack.id]
+                    unit.feature_uses.setdefault("wand_destroyed", 0)
+                    for tier_id in ("wand_magic_missiles_2", "wand_magic_missiles_3"):
+                        if tier_id not in unit.granted_abilities:
+                            unit.granted_abilities = [*unit.granted_abilities, tier_id]
 
     # Project carried consumable potions/items into unit.feature_uses & granted_abilities
     consumable_counts: dict[str, int] = {}
@@ -559,13 +566,19 @@ def spend_item_charges(
     return False, remaining, burned_out
 
 
-def recharge_items_at_dawn(records: dict[str, CharacterRecord], units: dict[str, Unit], dice: Dice) -> list[str]:
+def recharge_items_at_dawn(
+    records: dict[str, CharacterRecord],
+    units: dict[str, Unit],
+    dice: Dice,
+    *,
+    skip_ids: frozenset[str] = frozenset(),
+) -> list[str]:
     """SRD 5.2.1 p. 206: recharge carried charged items daily at dawn / Long Rest."""
     notes: list[str] = []
     for hero_id, record in records.items():
         unit = units.get(hero_id)
         for stack in record.carried:
-            if stack.qty <= 0:
+            if stack.qty <= 0 or stack.id in skip_ids:
                 continue
             meta = get_item(stack.id)
             if meta is None or not meta.max_charges or not meta.recharge_dice:

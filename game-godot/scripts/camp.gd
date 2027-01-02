@@ -572,6 +572,7 @@ class Trade extends CampSheet:
 						_request_shop(c, mid)
 					_again())
 				b.set_meta("group", "merchants")
+				b.set_meta("shop_id", mid)
 				b.add_theme_font_size_override("font_size", 16)
 				var port := str(m.get("portrait", ""))
 				var pic := Ui.picture("portraits", port)
@@ -819,7 +820,7 @@ class Trade extends CampSheet:
 		_confirm_btn = part.waits(Ui.button("Confirm Barter", "TradeConfirmBarter", func() -> void:
 			var intent := barter_intent(str(shop.get("id", "")), to)
 			if (intent.buy as Array).is_empty() and (intent.sell as Array).is_empty(): return
-			_sends(intent), "gold", "Confirm staged barter trade"), free)
+			_sends(intent), "gold", "Confirm staged barter trade"), false)
 		_confirm_btn.size_flags_horizontal = SIZE_EXPAND_FILL
 		cv.add_child(_confirm_btn)
 		v.add_child(cart_panel)
@@ -986,7 +987,7 @@ class Trade extends CampSheet:
 			var cur_w := float(_active_hero_row.get("weight", 0.0))
 			var cap_w := float(_active_hero_row.get("capacity", 100.0))
 			var net_w := cur_w + float(sum.buy_weight_lb) - float(sum.sell_weight_by_hero.get(to, 0.0))
-			var w_str := Metric.of("%.1f / %s lb" % [round(maxf(0.0, net_w) * 10.0) / 10.0, Gear.number(cap_w)])
+			var w_str := "%.1f / %s lb" % [round(maxf(0.0, net_w) * 10.0) / 10.0, Gear.number(cap_w)]
 			if is_instance_valid(_weight_lbl):
 				_weight_lbl.text = "Carry: " + w_str
 				_weight_lbl.add_theme_color_override("font_color", Color("#F1B2A0") if net_w > cap_w + 0.001 else Ui.SOFT)
@@ -1015,8 +1016,8 @@ class Trade extends CampSheet:
 		_warn_lbl.text = problem
 		_warn_lbl.visible = problem != ""
 		_clear_btn.disabled = empty
-		var free := not c.is_empty() and District.open(c) and not hud.battle.acting
-		_confirm_btn.disabled = empty or problem != "" or not free or to == ""
+		var can_confirm := not empty and problem == "" and not c.is_empty() and District.open(c) and to != ""
+		part.allow(_confirm_btn, can_confirm)
 
 	func _cart_row(title_: String, qty: int, total_gp: int, on_minus: Callable, on_plus: Callable, on_del: Callable) -> HBoxContainer:
 		var r := Ui.row(4)

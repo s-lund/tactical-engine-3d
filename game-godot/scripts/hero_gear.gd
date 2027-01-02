@@ -64,10 +64,13 @@ const HEAVY_DUAL := ["handaxe", "battleaxe", "warhammer", "war_pick", "morningst
 static func _str(v: Variant) -> String: return v if v is String else ""
 
 ## Dynamic visual entry from heroes.json registry_visuals (sourced from content/items/registry.json).
+const VISUAL_ALIASES := {wand_magic_missiles = "wand_of_magic_missiles"}
+
 static func visual_of(item_id: String) -> Dictionary:
 	if item_id == "": return {}
+	var key: String = VISUAL_ALIASES.get(item_id, item_id)
 	var rv: Variant = HeroLook.card().get("registry_visuals")
-	if rv is Dictionary and rv.has(item_id) and rv[item_id] is Dictionary: return rv[item_id]
+	if rv is Dictionary and rv.has(key) and rv[key] is Dictionary: return rv[key]
 	return {}
 
 ## Active shader_fx dictionary for an item, or {} when mundane/none.

@@ -236,13 +236,12 @@ static func has_trade(c: Dictionary) -> bool:
 	return v is Dictionary and v.get("shop") is Dictionary
 
 static func _trade_button_label(c: Dictionary) -> String:
-	var avail := Clicks.list(c, "available_merchants")
-	if avail.size() > 1: return "Trade — Hub Merchants (%d)" % avail.size()
 	var m: Variant = c.get("merchant")
+	if not (m is Dictionary and str(m.get("merchant_name", "")) != ""):
+		var v: Variant = c.get("view")
+		if v is Dictionary: m = v.get("shop")
 	if m is Dictionary and str(m.get("merchant_name", "")) != "":
 		return "Trade — " + str(m.merchant_name)
-	if not avail.is_empty() and avail[0] is Dictionary and str(avail[0].get("name", "")) != "":
-		return "Trade — " + str(avail[0].name)
 	return "Trade — buy and sell"
 
 # ---------------------------------------------------------------- the pieces

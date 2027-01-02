@@ -551,7 +551,11 @@ class ItemTile extends Button:
 		return ", ".join(parts)
 
 	func _short_tip() -> String:
-		var lines: Array[String] = [str(item.get("name", "Item"))]
+		var nm := str(item.get("name", "Item"))
+		var q := _display_qty()
+		var wt := ItemGrid.stack_weight_lb(item)
+		var head := "%s ×%d · %s lb" % [nm, q, Gear.number(wt)] if grid_mode != "shop" else nm
+		var lines: Array[String] = [head]
 		var p := ItemGrid.item_price_gp(item)
 		if p > 0: lines.append("%s gp" % Metric.write(p))
 		var reason := str(item.get("locked_reason", "") if item.get("locked_reason") != null else "")

@@ -162,7 +162,10 @@ func _ready() -> void:
 	for si in made_crown.head.get_surface_count():
 		if made_crown.head.surface_get_name(si) == "Hair": crown_has_hair = true
 	_check(crown_has_hair, "lake_king antler crown must keep Hair mesh")
-	print("Phase 2 gear pool checks passed (14 outfits, 15 weapons, 3 shields, hide_hair rules)")
+	# Verify Hollowbeck wand_magic_missiles alias resolves same 3D mesh & force shader FX as wand_of_magic_missiles
+	var sp_wand := HeroGear.resolve_hands("", "wand_magic_missiles", "wizard", false)
+	_check(sp_wand.left == "crystal_focus" and str(sp_wand.left_fx.get("preset", "")) == "force", "wand_magic_missiles alias must resolve crystal_focus + force shader_fx: %s" % [sp_wand])
+	print("Phase 2 gear pool checks passed (14 outfits, 15 weapons, 3 shields, hide_hair & wand alias rules)")
 
 	# 4. Sandbox fallback, story/campaign override, weapon switching speed, drops, Fear, torch burnout, Wild Shape, non-body species
 	var fighter_rec := {

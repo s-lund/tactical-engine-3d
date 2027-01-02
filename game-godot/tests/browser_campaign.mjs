@@ -60,7 +60,7 @@ function hud(c, busy = false) {
   const opens = (title) => (now) => tagged(now, "button").find((b) => name_of(b) === title).props.onClick(event());
   const turns = (list, value) => (now) => tagged(now, "select", list)[0].props.onChange(event(value));
   const main = (now) => now.flatMap((n) => [{ ...n, inside: n.inside.filter((x) => x.tag !== "dialog") }]), dialog = (title) => (now) => tagged(now, "dialog", title);
-  const PANELS = ["Commissions", "Supplies & rest", "Utility spells", "Equipment & carried items", "Regional arcs", "Trade — buy and sell"];
+  const PANELS = ["Commissions", "Supplies & rest", "Utility spells", "Equipment & carried items", "Regional arcs", "Trade"];
   clean(); take(); draws();
   const greets = take(), first = begin(), r = { greets, said: said_in(main(first)), lists: lists(main(first)).map(({ options, ...l }) => ({ ...l, options: options.map((o) => [o.value, o.name]) })), panels: {} };
   const press = (from) => pressed(from, draws, main, (n) => PANELS.includes(n) || /^(Expand site map|Close$|Close (?!document|the ))/.test(n));
@@ -85,23 +85,69 @@ function hud(c, busy = false) {
   r.others = {};
   if (acting && !busy) for (const [id] of acting.options) if (id !== acting.now) r.others[id] = presses(() => begin(turns("Acting hero", id)));
   for (const [title] of r.opens) {
-    const label = title.startsWith("Trade") ? "Trade" : title, part = dialog(label), open = opens(title), now = begin(open), p = { said: said_in(part(now)) };
+    const label = title.startsWith("Trade") ? "Trade" : title, part = dialog(label), open = opens(title), now = begin(open), p = { said: label === "Trade" || label === "Equipment & carried items" ? [] : said_in(part(now)) };
     r.panels[label] = p;
     if (label === "Equipment & carried items") {
       p.heroes = {};
       for (const row of c.equipment) {
         const seen = begin(open, (n) => tagged(part(n), "nav", "Equipment hero")[0].inside.find((b) => name_of(b).startsWith(row.name)).props.onClick(event()));
-        p.said.push(...said_in(part(seen)));
-        p.heroes[row.id] = { lists: lists(part(seen)), buttons: tagged(part(seen), "button").filter((b) => !b.props["aria-pressed"] && b.props["aria-pressed"] !== false && name_of(b) !== "Close").map((b) => { take(); b.props.onClick(event()); return { name: name_of(b), off: off(b), sends: take() }; }) };
+        const eq_lists = lists(part(seen)).filter((l) => l.name !== "Order by" && l.name !== "Use item target").map((l) => ({ ...l, name: l.name.replace(/^List transfer /, "Transfer ") }));
+        p.heroes[row.id] = {
+          lists: eq_lists,
+          buttons: tagged(part(seen), "button").filter((b) => !b.props["aria-pressed"] && b.props["aria-pressed"] !== false && name_of(b) !== "Close" && !String(b.props["data-testid"] ?? "").startsWith("equipment-carried-grid")).map((b) => { take(); b.props.onClick(event()); return { name: name_of(b), off: off(b), sends: take() }; }),
+          carried: row.carried.map((i) => [i.id, i.name, i.qty, i.rarity ?? "mundane", i.category ?? "gear", i.charges ?? null]),
+        };
+      }
+      continue;
+    }
+    if (label === "Trade") {
+      p.lists = [];
+      p.buttons = [];
+      const shop = c.merchant ?? c.view.shop ?? null;
+      const m_tabs = tagged(part(now), "button").filter((b) => String(b.props["data-testid"] ?? "").startsWith("merchant-tab-")).map((b) => String(b.props["data-testid"]).replace("merchant-tab-", ""));
+      const h_tabs = all(part(now), (n) => n.tag === "div" && n.props["aria-label"] === "Choose hero").flatMap((d) => tagged([d], "button")).map((b) => name_of(b));
+      const inv_tabs = all(part(now), (n) => n.tag === "div" && n.props["aria-label"] === "Merchant inventory tabs").flatMap((d) => tagged([d], "button")).map((b) => name_of(b));
+      const confirm_btn = tagged(part(now), "button").find((b) => b.props["data-testid"] === "confirm-barter-btn");
+      p.trade = {
+        shop_id: shop?.id ?? "",
+        merchants: m_tabs,
+        heroes: h_tabs,
+        tabs: inv_tabs,
+        offer_count: shop?.offers?.length ?? 0,
+        buyback_count: shop?.buyback?.length ?? 0,
+        party_gold: c.view.currency_gp,
+        merchant_gold: shop?.gold_gp ?? null,
+        confirm_initially_off: confirm_btn ? off(confirm_btn) : true,
+      };
+      if (!busy && shop) {
+        const buy_offer = (shop.offers ?? []).find((o) => !o.locked_reason && (o.stock === null || o.stock === undefined || o.stock > 0));
+        const active_hero = c.eligible_heroes?.[0]?.id ?? c.equipment?.[0]?.id ?? "";
+        const sell_row = (shop.sales ?? []).find((s) => s.hero === active_hero && s.available > 0);
+        const actions = [];
+        const blockedHint = /\((Unequip|Unattune|Cannot be sold|Out of stock|Requires )/;
+        if (buy_offer) {
+          actions.push((n) => tagged(part(n), "button").find((b) => b.props["data-testid"] === `barter-merchant-grid-tile-${buy_offer.item}` && !blockedHint.test(String(b.props.title ?? "")))?.props.onClick?.(event()));
+        }
+        if (sell_row) {
+          actions.push((n) => tagged(part(n), "button").find((b) => b.props["data-testid"] === `barter-hero-grid-tile-${sell_row.item}` && !blockedHint.test(String(b.props.title ?? "")))?.props.onClick?.(event()));
+        }
+        if (actions.length) {
+          const staged = begin(open, ...actions);
+          const cbtn = tagged(part(staged), "button").find((b) => b.props["data-testid"] === "confirm-barter-btn");
+          take();
+          if (cbtn && !off(cbtn)) cbtn.props.onClick?.(event());
+          p.trade.sample = {
+            buy_offer: buy_offer?.id ?? null,
+            sell_item: sell_row ? { hero: sell_row.hero, item: sell_row.item, quality: sell_row.quality ?? null, instance_id: sell_row.instance_id ?? null } : null,
+            off: cbtn ? off(cbtn) : true,
+            sends: take(),
+          };
+        }
       }
       continue;
     }
     p.lists = lists(part(now));
     p.buttons = pressed(() => begin(open), draws, part, (n) => n === "Close");
-    if (label === "Trade" && !busy) {
-      p.others = {};
-      for (const o of p.lists[0].options) if (o.value !== p.lists[0].now) p.others[o.value] = pressed(() => begin(open, turns("Receiving hero", o.value)), draws, part, (n) => n === "Close");
-    }
   }
   clean();
   return r;

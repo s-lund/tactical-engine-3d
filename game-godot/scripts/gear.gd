@@ -166,7 +166,7 @@ func _build(s: Dictionary, rows: Array) -> void:
 	tabs.custom_minimum_size.x = v.custom_minimum_size.x
 	for r: Dictionary in rows:
 		var on: bool = r.id == who
-		var wt_str := Metric.of("%.1f / %s lb" % [round(float(r.weight) * 10.0) / 10.0, number(float(r.capacity))])
+		var wt_str := "%.1f / %s lb" % [round(float(r.weight) * 10.0) / 10.0, number(float(r.capacity))]
 		var att_n := int(r.get("attuned_count", 0))
 		var att_max := int(r.get("max_attunement_slots", 3))
 		var lbl := "%s · %s" % [r.name, wt_str]
@@ -228,7 +228,7 @@ func _build_paperdoll(s: Dictionary, r: Dictionary) -> VBoxContainer:
 	var att_col := ["#3D92EE", "#10243E", "#BAE6FD"] if att_n < att_max else ["#C2622E", "#31190B", "#FDBA74"]
 	stats.add_child(Ui.chip("Attuned %d / %d" % [att_n, att_max], att_col, 15))
 	var wt_frac := clampf(float(r.weight) / maxf(1.0, float(r.capacity)), 0.0, 1.0)
-	var wt_chip := Metric.of("Carry %.1f / %s lb" % [round(float(r.weight) * 10.0) / 10.0, number(float(r.capacity))])
+	var wt_chip := "Carry %.1f / %s lb" % [round(float(r.weight) * 10.0) / 10.0, number(float(r.capacity))]
 	stats.add_child(Ui.chip(wt_chip, ["#983F2B", "#301511", "#F1B2A0"] if wt_frac >= 0.95 else ["#5E5245", "#1E1A16", "#D2C5AC"], 15))
 
 	for w: String in Clicks.list(r, "armor_warnings"):

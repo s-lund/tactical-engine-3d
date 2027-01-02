@@ -2,7 +2,7 @@ class_name HeroShape extends RefCounted
 ## Works out the points of one hero: body with its two dials, clothes, head (hero_head.gd).  Figure in workshop-3d/character-creator/figure.js, without its files and pictures.
 ## It may run in a thread of its own.  Whoever keeps it and calls work() again gets only what has changed worked out anew.
 const HEROES := "res://heroes/"
-const FORM := 7      ## one more whenever the same look comes out differently: finished heroes in user:// are then made anew
+const FORM := 8      ## one more whenever the same look comes out differently: finished heroes in user:// are then made anew
 const KEEP := 36      ## finished heroes that are kept
 static var folder := "user://heroes"      ## where finished figures are kept; tests have their own
 var threads := 1
