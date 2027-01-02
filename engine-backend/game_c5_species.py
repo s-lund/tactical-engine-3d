@@ -519,6 +519,8 @@ class C5SpeciesMixin:
         if not victim.reaction_available or victim.feature_uses.get("giant_ancestry", 0) <= 0:
             return self.to_state()
         victim.reaction_available = False
+        if hasattr(self, "_end_merge_with_shadows"):
+            self._end_merge_with_shadows(victim, "Reaction")
         victim.feature_uses["giant_ancestry"] -= 1
         dice = Dice(self.rng)
         reduction = max(1, dice.roll(1, 12) + ability_modifier(victim.constitution))
@@ -540,6 +542,8 @@ class C5SpeciesMixin:
         if attacker is None or attacker.hp <= 0 or not victim.reaction_available or victim.feature_uses.get("giant_ancestry", 0) <= 0:
             return self.to_state()
         victim.reaction_available = False
+        if hasattr(self, "_end_merge_with_shadows"):
+            self._end_merge_with_shadows(victim, "Reaction")
         victim.feature_uses["giant_ancestry"] -= 1
         dice = Dice(self.rng)
         roll = dice.roll(1, 8)

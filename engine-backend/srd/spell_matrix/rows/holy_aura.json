@@ -1,0 +1,45 @@
+{
+ "id": "holy_aura",
+ "status": "implemented",
+ "owner": "TKT-208",
+ "closeout": "TKT-208",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l7_l9:holy_aura"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat spell in the shipped contract; no separate out-of-combat utility action is modeled."
+  }
+ },
+ "presentation": {
+  "icon": "holy_aura",
+  "asset": "assets/sprites/abilities/icons/holy_aura.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Concentration 30-ft Holy Aura Emanation follows caster and survives snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l7_l9_spells.py::test_l8_glibness_mind_blank_and_holy_aura_d20_hooks",
+   "tests/test_spell_matrix_l7_l9.py::test_l7_l9_facts_rows_and_engine_reconcile"
+  ],
+  "reload": "tests/test_c5_l7_l9_spells.py::test_l7_l9_snapshot_reload_persistence",
+  "playwright": "tmp/visual-checks/l7_l9_showcase.png (verified live HUD icons & 3D persistent zone VFX in ?check=c5_l7_l9)."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

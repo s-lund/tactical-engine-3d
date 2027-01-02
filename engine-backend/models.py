@@ -355,6 +355,13 @@ SCHEMA12_RECORD_DEFAULTS = {
     'magical_discoveries': [],
 }
 
+# C5 L13–L20 (Tier 4): explicit schema-fourteen Unit spell slots (ranks 7–9).
+SCHEMA14_UNIT_DEFAULTS = {
+    'spell_slots_7': 0, 'spell_slots_7_max': 0,
+    'spell_slots_8': 0, 'spell_slots_8_max': 0,
+    'spell_slots_9': 0, 'spell_slots_9_max': 0,
+}
+
 
 class Unit(FastCopyModel):
     # Keep untouched legacy saves byte-compatible with their complete Unit shape.
@@ -464,6 +471,13 @@ class Unit(FastCopyModel):
     spell_slots_5_max: int = Field(default=0, strict=True, ge=0)
     spell_slots_6: int = Field(default=0, strict=True, ge=0)
     spell_slots_6_max: int = Field(default=0, strict=True, ge=0)
+    # Full caster spell slots L13–L20 (ranks 7–9), rules/SRD_CC_v5.2.pdf; see NOTICE.
+    spell_slots_7: int = Field(default=0, strict=True, ge=0)
+    spell_slots_7_max: int = Field(default=0, strict=True, ge=0)
+    spell_slots_8: int = Field(default=0, strict=True, ge=0)
+    spell_slots_8_max: int = Field(default=0, strict=True, ge=0)
+    spell_slots_9: int = Field(default=0, strict=True, ge=0)
+    spell_slots_9_max: int = Field(default=0, strict=True, ge=0)
     sorcerous_restoration_used: StrictBool = False
     creature_type: str = "humanoid"
     metamagic_readied: str = ''
@@ -1294,7 +1308,7 @@ class CastAction(BaseModel):
     confirm: bool = False
     skill: str | None = None
     condition: Literal["blinded", "deafened"] | None = None
-    slot_level: Literal[1, 2, 3, 4, 5, 6] | None = None
+    slot_level: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9] | None = None
 
     @field_validator('slot_level', mode='before')
     @classmethod

@@ -298,12 +298,13 @@ def combat_magic_auras(game, caster: Unit) -> list[str]:
         pos = (unit.position.x, unit.position.y)
         if pos != origin and not has_los(origin, pos, blockers):
             continue
+        from srd.epic_boons import blindsight_range_squares, has_truesight_to
         is_hidden_invisible = (
             unit.controller != caster.controller
             and ("invisible" in unit.conditions or "hidden" in unit.conditions)
             and "see_invisibility" not in caster.conditions
-            and "truesight" not in caster.senses
-            and "blindsight" not in caster.senses
+            and not has_truesight_to(caster, unit)
+            and dist > blindsight_range_squares(caster)
         )
         # Collect spell effects on this unit
         seen_spells: list[str] = []

@@ -87,10 +87,10 @@ def test_genuine_bm15_autosaves_migrate_to_schema_four_without_reductions(tmp_pa
         assert cs._v7_to_v8(deepcopy(expected_seven)) == expected_eight
         assert record == CampaignRecord.model_validate(cs._v8_to_v9(deepcopy(expected_eight)))
         assert legacy == json.loads(BM15['campaigns'][name])
-        assert record.schema_version == cs.CURRENT_SCHEMA == 13
+        assert record.schema_version == cs.CURRENT_SCHEMA == 14
         assert historical_six['migrations'][-3:] == [RECORD_V3_TO_V4, RECORD_V4_TO_V5, RECORD_V5_TO_V6]
-        assert record.migrations[-10:] == [RECORD_V3_TO_V4, RECORD_V4_TO_V5, RECORD_V5_TO_V6,
-                                         cs.RECORD_V6_TO_V7, cs.RECORD_V7_TO_V8, cs.RECORD_V8_TO_V9, cs.RECORD_V9_TO_V10, cs.RECORD_V10_TO_V11, cs.RECORD_V11_TO_V12, cs.RECORD_V12_TO_V13]
+        assert record.migrations[-11:] == [RECORD_V3_TO_V4, RECORD_V4_TO_V5, RECORD_V5_TO_V6,
+                                         cs.RECORD_V6_TO_V7, cs.RECORD_V7_TO_V8, cs.RECORD_V8_TO_V9, cs.RECORD_V9_TO_V10, cs.RECORD_V10_TO_V11, cs.RECORD_V11_TO_V12, cs.RECORD_V12_TO_V13, cs.RECORD_V13_TO_V14]
         for snapshot in (record.snapshot, record.precombat):
             if snapshot is None:
                 continue
@@ -141,7 +141,7 @@ def test_resume_upgrades_to_three_then_joins_level_two_and_manual_saves_keep_all
     from adventure.campaign_state import CURRENT_SCHEMA
     from campaign_manual_saves import ReplayStore, digest, engine_fingerprint
     from campaign_player import PlayerCampaignSession
-    assert save.version == CURRENT_SCHEMA == 13 and [p.id for p in save.origin.packages] == [
+    assert save.version == CURRENT_SCHEMA == 14 and [p.id for p in save.origin.packages] == [
         'blackmarsh_opening', 'blackmarsh_undercastle', 'blackmarsh_undercastle_l2']
     assert save.origin == record and save.events == []
     assert save.engine_fingerprint == engine_fingerprint()

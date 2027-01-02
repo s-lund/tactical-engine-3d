@@ -253,6 +253,8 @@ def resolve_skill_check(
     advantage |= skill == "intimidation" and "thaumaturgy" in conditions
     # Character Species → Goliath → Large Form (p. 86): Advantage on Strength checks.
     advantage |= ability_for(skill) == "strength" and "large_form" in conditions
+    advantage |= "foresight" in conditions
+    disadvantage |= "resurrection_taxed" in conditions
     # Spell Descriptions → Hex (p. 140): Disadvantage on ability checks with chosen ability.
     _hex_meta = (getattr(actor, "spell_modifiers", None) or {}).get("hexed") or {}
     _ab_code = {"strength": "STR", "dexterity": "DEX", "constitution": "CON", "intelligence": "INT", "wisdom": "WIS", "charisma": "CHA"}.get(ability_for(skill))
@@ -276,6 +278,9 @@ def resolve_skill_check(
     if roster is not None:
         guided = guidance_d4(actor, skill, roster, dice)
     modifier = check_bonus(actor, skill)
+    _rd_pen = int((getattr(actor, "feature_uses", None) or {}).get("raise_dead_penalty", 0) or 0)
+    if _rd_pen > 0:
+        extra_bonus -= _rd_pen
     if isinstance(actor, Unit):
         from srd.barbarian import raging, can_use_primal_knowledge
         if primal_knowledge:
@@ -302,10 +307,18 @@ def resolve_skill_check(
     if isinstance(actor, Unit):
         from dataclasses import replace as _replace
         from srd.c5_l6_12_classes import apply_reliable_talent_d20
+        from srd.c5_tier4 import apply_indomitable_might
         floored = apply_reliable_talent_d20(actor, result.d20, skill)
+        # Glibness p. 136, rules/SRD_CC_v5.2.pdf: replace any Charisma check d20 roll below 15 with 15.
+        if "glibness" in conditions and ability_for(skill) == "charisma":
+            floored = max(floored, 15)
         if floored != result.d20:
             total = floored + result.modifier
             result = _replace(result, d20=floored, total=total, success=total >= dc)
+        if ability_for(skill) == "strength" or primal_knowledge:
+            mighty_total = apply_indomitable_might(actor, result.total)
+            if mighty_total != result.total:
+                result = _replace(result, total=mighty_total, success=mighty_total >= dc)
     from tactical_checks import finish_check
     return finish_check(dice, actor, result)
 

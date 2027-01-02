@@ -99,14 +99,14 @@ class Arcane(Strict):
     second: Annotated[int, Field(strict=True, ge=0, le=3)]
     third: Annotated[int, Field(strict=True, ge=0, le=3)] = 0
     fourth: Annotated[int, Field(strict=True, ge=0, le=3)] = 0
-    fifth: Annotated[int, Field(strict=True, ge=0, le=2)] = 0
+    fifth: Annotated[int, Field(strict=True, ge=0, le=3)] = 0
 
 
 class SorcerousRestoration(Strict):
     """Sorcerous Restoration p66, rules/SRD_CC_v5.2.pdf; see NOTICE."""
     type: Literal['sorcerous_restoration']
     hero: str
-    amount: Annotated[int, Field(strict=True, ge=1, le=6)]
+    amount: Annotated[int, Field(strict=True, ge=1, le=10)]
 
 
 class Heal(Strict):
@@ -115,13 +115,13 @@ class Heal(Strict):
     hero: str
     ability: Literal['healing_word', 'cure_wounds', 'potion_healing']
     target: str
-    slot_level: Literal[1, 2, 3, 4, 5, 6] | None = None
+    slot_level: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9] | None = None
 
     @field_validator('slot_level', mode='before')
     @classmethod
     def _exact_slot_level(cls, value):
         if value is not None and type(value) is not int:
-            raise ValueError('Choose a represented spell slot level from 1 to 6.')
+            raise ValueError('Choose a represented spell slot level from 1 to 9.')
         return value
 
 

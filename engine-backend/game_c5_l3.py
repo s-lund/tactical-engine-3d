@@ -692,6 +692,15 @@ class C5L3Mixin:
             if "charmed" in target.condition_immunities:
                 self._push_log("check", actor=target.name, text=f"{target.name} is immune to Charmed.")
                 continue
+            from srd.epic_boons import truesight_range_squares
+            if truesight_range_squares(target) > 0:
+                self._push_log(
+                    "check",
+                    actor=target.name,
+                    attack_name=ability.label,
+                    text=f"{target.name}'s Truesight automatically sees through the visual illusion of Hypnotic Pattern!",
+                )
+                continue
             save = resolve_save(dice, target=target, score=target.wisdom, dc=dc, ability="WIS",
                                 condition="charmed", source=caster, units=self.units.values())
             if not save.success:
@@ -990,7 +999,7 @@ class C5L3Mixin:
                 watcher.controller != "player" or watcher.controller == caster.controller
                 or incapacitated(watcher) or not watcher.reaction_available
                 or "slowed" in watcher.conditions
-                or not any(getattr(watcher, f"spell_slots_{r}", 0) > 0 for r in (3, 4, 5, 6))
+                or not any(getattr(watcher, f"spell_slots_{r}", 0) > 0 for r in (3, 4, 5, 6, 7, 8, 9))
                 or "counterspell" not in watcher.granted_abilities
             ):
                 continue
@@ -1013,9 +1022,15 @@ class C5L3Mixin:
             ):
                 continue
             watcher.reaction_available = False
-            for _r in (3, 4, 5, 6):
+            if hasattr(self, "_end_merge_with_shadows"):
+                self._end_merge_with_shadows(watcher, "Reaction")
+            from srd.epic_boons import spend_cast_spell_slot
+            for _r in (3, 4, 5, 6, 7, 8, 9):
                 if getattr(watcher, f"spell_slots_{_r}", 0) > 0:
-                    setattr(watcher, f"spell_slots_{_r}", getattr(watcher, f"spell_slots_{_r}") - 1)
+                    spend_cast_spell_slot(
+                        watcher, _r, self.rng,
+                        log_fn=lambda msg, _w=watcher: self._push_log("buff", actor=_w.name, text=msg),
+                    )
                     break
             dc = unit_spell_save_dc(watcher, "counterspell")
             dice = Dice(self.rng)
@@ -1114,13 +1129,27 @@ class C5L3Mixin:
         # 3. End target's <= L3 Concentration and dispellable non-concentration areas (e.g., Grease, Daylight).
         if target.concentrating_ability:
             conc_ab = get_ability(target.concentrating_ability) if target.concentrating_ability in self._all_ability_ids() else None
-            if conc_ab is None or conc_ab.slot_level <= max(3, ability.slot_level):
+            # Forcecage (p. 134) and Antimagic Field (p. 109) cannot be dispelled by Dispel Magic.
+            immune_conc = any(
+                a.ability_id == target.concentrating_ability and a.meta.get("immune_to_dispel")
+                for a in target.area_effects
+            )
+            if not immune_conc and (conc_ab is None or conc_ab.slot_level <= max(3, ability.slot_level)):
                 removed.append(target.concentrating_ability)
                 self._end_concentration(target.id)
         before_areas = len(target.area_effects)
         target.area_effects = [
-            a for a in target.area_effects if a.ability_id not in DISPELLABLE_AREA_SPELLS
+            a for a in target.area_effects
+            if a.ability_id not in DISPELLABLE_AREA_SPELLS or a.meta.get("immune_to_dispel")
         ]
+        # Prismatic Wall Layer 7 (Violet, p. 155) is destroyed by Dispel Magic when outermost.
+        for a in list(target.area_effects):
+            if a.ability_id == "prismatic_wall" and a.meta.get("layers") == [7]:
+                from game_spells_l7_l9.l9_spells import counter_prismatic_wall_layer
+                ok, msg = counter_prismatic_wall_layer(self, a, "dispel_magic")
+                if ok:
+                    removed.append("prismatic_wall_violet")
+                    self._push_log("spell", actor=caster.name, attack_name=ability.label, text=msg)
         if len(target.area_effects) < before_areas:
             removed.append("magical_area")
         self._disarm()

@@ -1,7 +1,7 @@
 {
  "class_list_pages": [
   34,
-  81
+  82
  ],
  "description_pages": [
   108,
@@ -1487,6 +1487,774 @@
    "page": 175,
    "classes": [
     "cleric"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "arcane_sword": {
+   "name": "Arcane Sword",
+   "level": 7,
+   "school": "evocation",
+   "page": 110,
+   "classes": [
+    "bard",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": true
+  },
+  "conjure_celestial": {
+   "name": "Conjure Celestial",
+   "level": 7,
+   "school": "conjuration",
+   "page": 118,
+   "classes": [
+    "cleric"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "delayed_blast_fireball": {
+   "name": "Delayed Blast Fireball",
+   "level": 7,
+   "school": "evocation",
+   "page": 122,
+   "classes": [
+    "sorcerer",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "divine_word": {
+   "name": "Divine Word",
+   "level": 7,
+   "school": "evocation",
+   "page": 125,
+   "classes": [
+    "cleric"
+   ],
+   "casting_time": "bonus_action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "etherealness": {
+   "name": "Etherealness",
+   "level": 7,
+   "school": "conjuration",
+   "page": 128,
+   "classes": [
+    "bard",
+    "cleric",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "finger_of_death": {
+   "name": "Finger of Death",
+   "level": 7,
+   "school": "necromancy",
+   "page": 131,
+   "classes": [
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "fire_storm": {
+   "name": "Fire Storm",
+   "level": 7,
+   "school": "evocation",
+   "page": 132,
+   "classes": [
+    "cleric",
+    "druid",
+    "sorcerer"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "forcecage": {
+   "name": "Forcecage",
+   "level": 7,
+   "school": "evocation",
+   "page": 134,
+   "classes": [
+    "bard",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": true
+  },
+  "magnificent_mansion": {
+   "name": "Magnificent Mansion",
+   "level": 7,
+   "school": "conjuration",
+   "page": 147,
+   "classes": [
+    "bard",
+    "wizard"
+   ],
+   "casting_time": "1_minute",
+   "concentration": false,
+   "ritual": false,
+   "material": true
+  },
+  "mirage_arcane": {
+   "name": "Mirage Arcane",
+   "level": 7,
+   "school": "illusion",
+   "page": 149,
+   "classes": [
+    "bard",
+    "druid",
+    "wizard"
+   ],
+   "casting_time": "10_minutes",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "plane_shift": {
+   "name": "Plane Shift",
+   "level": 7,
+   "school": "conjuration",
+   "page": 153,
+   "classes": [
+    "cleric",
+    "druid",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": true
+  },
+  "prismatic_spray": {
+   "name": "Prismatic Spray",
+   "level": 7,
+   "school": "evocation",
+   "page": 154,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "project_image": {
+   "name": "Project Image",
+   "level": 7,
+   "school": "illusion",
+   "page": 156,
+   "classes": [
+    "bard",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": true
+  },
+  "regenerate": {
+   "name": "Regenerate",
+   "level": 7,
+   "school": "transmutation",
+   "page": 158,
+   "classes": [
+    "bard",
+    "cleric",
+    "druid"
+   ],
+   "casting_time": "1_minute",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "resurrection": {
+   "name": "Resurrection",
+   "level": 7,
+   "school": "necromancy",
+   "page": 158,
+   "classes": [
+    "bard",
+    "cleric"
+   ],
+   "casting_time": "1_hour",
+   "concentration": false,
+   "ritual": false,
+   "material": true
+  },
+  "reverse_gravity": {
+   "name": "Reverse Gravity",
+   "level": 7,
+   "school": "transmutation",
+   "page": 159,
+   "classes": [
+    "druid",
+    "sorcerer",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "sequester": {
+   "name": "Sequester",
+   "level": 7,
+   "school": "transmutation",
+   "page": 161,
+   "classes": [
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": true
+  },
+  "simulacrum": {
+   "name": "Simulacrum",
+   "level": 7,
+   "school": "illusion",
+   "page": 162,
+   "classes": [
+    "wizard"
+   ],
+   "casting_time": "12_hours",
+   "concentration": false,
+   "ritual": false,
+   "material": true
+  },
+  "symbol": {
+   "name": "Symbol",
+   "level": 7,
+   "school": "abjuration",
+   "page": 167,
+   "classes": [
+    "bard",
+    "cleric",
+    "druid",
+    "wizard"
+   ],
+   "casting_time": "1_minute",
+   "concentration": false,
+   "ritual": false,
+   "material": true
+  },
+  "teleport": {
+   "name": "Teleport",
+   "level": 7,
+   "school": "conjuration",
+   "page": 168,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "animal_shapes": {
+   "name": "Animal Shapes",
+   "level": 8,
+   "school": "transmutation",
+   "page": 108,
+   "classes": [
+    "druid"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "antimagic_field": {
+   "name": "Antimagic Field",
+   "level": 8,
+   "school": "abjuration",
+   "page": 109,
+   "classes": [
+    "cleric",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "antipathy_sympathy": {
+   "name": "Antipathy/Sympathy",
+   "level": 8,
+   "school": "enchantment",
+   "page": 109,
+   "classes": [
+    "bard",
+    "druid",
+    "wizard"
+   ],
+   "casting_time": "1_hour",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "befuddlement": {
+   "name": "Befuddlement",
+   "level": 8,
+   "school": "enchantment",
+   "page": 112,
+   "classes": [
+    "bard",
+    "druid",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "clone": {
+   "name": "Clone",
+   "level": 8,
+   "school": "necromancy",
+   "page": 115,
+   "classes": [
+    "wizard"
+   ],
+   "casting_time": "1_hour",
+   "concentration": false,
+   "ritual": false,
+   "material": true
+  },
+  "control_weather": {
+   "name": "Control Weather",
+   "level": 8,
+   "school": "transmutation",
+   "page": 120,
+   "classes": [
+    "cleric",
+    "druid",
+    "wizard"
+   ],
+   "casting_time": "10_minutes",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "demiplane": {
+   "name": "Demiplane",
+   "level": 8,
+   "school": "conjuration",
+   "page": 122,
+   "classes": [
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "dominate_monster": {
+   "name": "Dominate Monster",
+   "level": 8,
+   "school": "enchantment",
+   "page": 125,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "earthquake": {
+   "name": "Earthquake",
+   "level": 8,
+   "school": "transmutation",
+   "page": 127,
+   "classes": [
+    "cleric",
+    "druid",
+    "sorcerer"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "glibness": {
+   "name": "Glibness",
+   "level": 8,
+   "school": "enchantment",
+   "page": 136,
+   "classes": [
+    "bard",
+    "warlock"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "holy_aura": {
+   "name": "Holy Aura",
+   "level": 8,
+   "school": "abjuration",
+   "page": 141,
+   "classes": [
+    "cleric"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": true
+  },
+  "incendiary_cloud": {
+   "name": "Incendiary Cloud",
+   "level": 8,
+   "school": "conjuration",
+   "page": 142,
+   "classes": [
+    "druid",
+    "sorcerer",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "maze": {
+   "name": "Maze",
+   "level": 8,
+   "school": "conjuration",
+   "page": 148,
+   "classes": [
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "mind_blank": {
+   "name": "Mind Blank",
+   "level": 8,
+   "school": "abjuration",
+   "page": 149,
+   "classes": [
+    "bard",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "power_word_stun": {
+   "name": "Power Word Stun",
+   "level": 8,
+   "school": "enchantment",
+   "page": 154,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "sunburst": {
+   "name": "Sunburst",
+   "level": 8,
+   "school": "evocation",
+   "page": 167,
+   "classes": [
+    "cleric",
+    "druid",
+    "sorcerer",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "tsunami": {
+   "name": "Tsunami",
+   "level": 8,
+   "school": "conjuration",
+   "page": 171,
+   "classes": [
+    "druid"
+   ],
+   "casting_time": "1_minute",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "astral_projection": {
+   "name": "Astral Projection",
+   "level": 9,
+   "school": "necromancy",
+   "page": 111,
+   "classes": [
+    "cleric",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "1_hour",
+   "concentration": false,
+   "ritual": false,
+   "material": true
+  },
+  "foresight": {
+   "name": "Foresight",
+   "level": 9,
+   "school": "divination",
+   "page": 134,
+   "classes": [
+    "bard",
+    "druid",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "1_minute",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "gate": {
+   "name": "Gate",
+   "level": 9,
+   "school": "conjuration",
+   "page": 135,
+   "classes": [
+    "cleric",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": true
+  },
+  "imprisonment": {
+   "name": "Imprisonment",
+   "level": 9,
+   "school": "abjuration",
+   "page": 142,
+   "classes": [
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "1_minute",
+   "concentration": false,
+   "ritual": false,
+   "material": true
+  },
+  "mass_heal": {
+   "name": "Mass Heal",
+   "level": 9,
+   "school": "abjuration",
+   "page": 147,
+   "classes": [
+    "cleric"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "meteor_swarm": {
+   "name": "Meteor Swarm",
+   "level": 9,
+   "school": "evocation",
+   "page": 149,
+   "classes": [
+    "sorcerer",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "power_word_heal": {
+   "name": "Power Word Heal",
+   "level": 9,
+   "school": "enchantment",
+   "page": 154,
+   "classes": [
+    "bard",
+    "cleric"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "power_word_kill": {
+   "name": "Power Word Kill",
+   "level": 9,
+   "school": "enchantment",
+   "page": 154,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "prismatic_wall": {
+   "name": "Prismatic Wall",
+   "level": 9,
+   "school": "abjuration",
+   "page": 155,
+   "classes": [
+    "bard",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "shapechange": {
+   "name": "Shapechange",
+   "level": 9,
+   "school": "transmutation",
+   "page": 161,
+   "classes": [
+    "druid",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": true
+  },
+  "storm_of_vengeance": {
+   "name": "Storm of Vengeance",
+   "level": 9,
+   "school": "conjuration",
+   "page": 165,
+   "classes": [
+    "druid"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "time_stop": {
+   "name": "Time Stop",
+   "level": 9,
+   "school": "transmutation",
+   "page": 169,
+   "classes": [
+    "sorcerer",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": false,
+   "ritual": false,
+   "material": false
+  },
+  "true_polymorph": {
+   "name": "True Polymorph",
+   "level": 9,
+   "school": "transmutation",
+   "page": 170,
+   "classes": [
+    "bard",
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "true_resurrection": {
+   "name": "True Resurrection",
+   "level": 9,
+   "school": "necromancy",
+   "page": 170,
+   "classes": [
+    "cleric",
+    "druid"
+   ],
+   "casting_time": "1_hour",
+   "concentration": false,
+   "ritual": false,
+   "material": true
+  },
+  "weird": {
+   "name": "Weird",
+   "level": 9,
+   "school": "illusion",
+   "page": 174,
+   "classes": [
+    "warlock",
+    "wizard"
+   ],
+   "casting_time": "action",
+   "concentration": true,
+   "ritual": false,
+   "material": false
+  },
+  "wish": {
+   "name": "Wish",
+   "level": 9,
+   "school": "conjuration",
+   "page": 175,
+   "classes": [
+    "sorcerer",
+    "wizard"
    ],
    "casting_time": "action",
    "concentration": false,

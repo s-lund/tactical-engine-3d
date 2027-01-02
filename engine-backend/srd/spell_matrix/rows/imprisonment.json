@@ -1,0 +1,52 @@
+{
+ "id": "imprisonment",
+ "status": "gap",
+ "owner": "TKT-224",
+ "closeout": "TKT-209",
+ "grants": [
+  "warlock/mystic_arcanum@17"
+ ],
+ "access": {
+  "selectable": false,
+  "restrictions": [
+   {
+    "classes": [
+     "warlock"
+    ],
+    "kind": "mystic_arcanum",
+    "reason": "Warlock Pact Magic slots cap at level 5; level 9 Warlock spells are selected once per Long Rest via Mystic Arcanum at class level 17.",
+    "srd": "Classes -> Warlock -> Mystic Arcanum (pp. 74-76), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "gap"
+  },
+  "exploration": {
+   "status": "gap"
+  }
+ },
+ "presentation": {
+  "icon": "imprisonment",
+  "asset": null
+ },
+ "persistence": {
+  "kind": "gap",
+  "note": "Deferred open-ended/extraplanar/polymorph/domain L7-L9 spell; tracked as an explicit matrix gap."
+ },
+ "evidence": {
+  "pytest": [],
+  "reload": null,
+  "playwright": null
+ },
+ "adaptation": {
+  "kind": "needs_decision",
+  "topics": [
+   "persistent_world_change",
+   "open_ended_command"
+  ],
+  "note": "Permanent five-mode containment (Burial, Chaining, Hedged Prison, Minimus Containment, Slumber) with custom ending conditions requires permanent prison storage."
+ },
+ "known_deviations": []
+}

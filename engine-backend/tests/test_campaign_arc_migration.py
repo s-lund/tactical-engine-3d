@@ -240,7 +240,7 @@ def test_atomic_manual_save_embeds_regional_snapshot_and_never_touches_legacy_si
         tmp_path,
     )
     non_reg_save = ManualStore(tmp_path).get(non_reg_summary.id)
-    assert non_reg_save.version == CURRENT_SCHEMA == 13
+    assert non_reg_save.version == CURRENT_SCHEMA == 14
     assert non_reg_save.format_version == CURRENT_MANUAL_SAVE_FORMAT == 2
     assert non_reg_save.regional_snapshot is None
     assert non_reg_save.digest == manual.digest(session, non_reg_save.version)
@@ -280,7 +280,7 @@ def test_atomic_manual_save_embeds_regional_snapshot_and_never_touches_legacy_si
     assert not (tmp_path / LEGACY_ARC_SIDECAR_FILENAME).exists()
 
     reg_save = ManualStore(tmp_path).get(reg_summary.id)
-    assert reg_save.version == CURRENT_SCHEMA == 13
+    assert reg_save.version == CURRENT_SCHEMA == 14
     assert reg_save.format_version == CURRENT_MANUAL_SAVE_FORMAT == 2
     assert reg_save.regional_snapshot is not None
     assert reg_save.regional_snapshot.campaign_id == session.instance_id
@@ -385,7 +385,7 @@ def test_manual_save_v2_tampering_and_unknown_versions_fail_closed_preserving_by
         raw_target["format_version"] = True
         tampered_text = json.dumps(raw_target)
     elif tamper_kind == "future_save_version":
-        raw_target["version"] = 14
+        raw_target["version"] = CURRENT_SCHEMA + 1
         tampered_text = json.dumps(raw_target)
     elif tamper_kind == "future_region_schema":
         raw_target["regional_snapshot"]["schema_version"] = CURRENT_REGION_SCHEMA + 1
@@ -397,7 +397,7 @@ def test_manual_save_v2_tampering_and_unknown_versions_fail_closed_preserving_by
         raw_target["unexpected_field"] = "rogue"
         tampered_text = json.dumps(raw_target)
     elif tamper_kind == "nan_json_constant":
-        tampered_text = json.dumps(raw_target).replace('"version": 13', '"version": NaN', 1)
+        tampered_text = json.dumps(raw_target).replace(f'"version": {CURRENT_SCHEMA}', '"version": NaN', 1)
     else:
         raise AssertionError(tamper_kind)
 
@@ -809,7 +809,7 @@ def _verify_exported_root_against_baseline_19d20985_contract(
             save_payload = json.loads(payload_text)
             # Strict 6-key format-v1 ManualSave (no format_version or regional_snapshot).
             assert set(save_payload.keys()) == expected_save_keys
-            assert save_payload["version"] == CURRENT_SCHEMA == 13
+            assert save_payload["version"] == CURRENT_SCHEMA == 14
 
 
 # ---------------------------------------------------------------------------

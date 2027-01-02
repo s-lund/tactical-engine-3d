@@ -156,9 +156,11 @@ def optional_checks(method):
             if _checks.get() is not None or not allowed:
                 return method(host, action)
             roster = host._resource_units() if world else host.units
-            from bard_checks import inspired, lore_ready, dark_ones_own_luck_ready
+            from bard_checks import inspired, lore_ready, dark_ones_own_luck_ready, tier4_optional_check_ready
             from feature_choices import eligible as feature_eligible
+            from srd.c5_tier4 import TIER4_CHOICE_IDS
             from srd.spells_l4_l6 import collect_id_set as _l4_l6_id_set
+            from srd.spells_l7_l9 import L7_L9_CHOICE_IDS
             spell_choice = action.type == 'cast' and (
                 action.ability_id in {
                 'fireball', 'command', 'alter_self', 'alter_self_change', 'turn_undead', 'sorcerous_burst',
@@ -178,15 +180,17 @@ def optional_checks(method):
                 'abjure_foes', 'brutal_strike', 'tactical_master',
                 'divine_intervention', 'natural_recovery_cast',
                 }
+                or action.ability_id in TIER4_CHOICE_IDS
                 or action.ability_id in _l4_l6_id_set("CHOICE_IDS")
+                or action.ability_id in L7_L9_CHOICE_IDS
             )
             counterspell_ready = any(
                 actor.controller == 'player' and actor.reaction_available
-                and any(getattr(actor, f'spell_slots_{r}', 0) > 0 for r in (3, 4, 5, 6))
+                and any(getattr(actor, f'spell_slots_{r}', 0) > 0 for r in (3, 4, 5, 6, 7, 8, 9))
                 and 'counterspell' in actor.granted_abilities
                 for actor in roster.values()
             )
-            if not spell_choice and not counterspell_ready and not any(eligible(actor) or inspired(actor) or lore_ready(actor) or dark_ones_own_luck_ready(actor) or feature_eligible(actor) for actor in roster.values()):
+            if not spell_choice and not counterspell_ready and not any(eligible(actor) or inspired(actor) or lore_ready(actor) or dark_ones_own_luck_ready(actor) or tier4_optional_check_ready(actor) or feature_eligible(actor) for actor in roster.values()):
                 return method(host, action)
             baseline = deepcopy(host.__dict__)
             from game_c5_revivify_inventory_delta import capture_revival_replay_snapshot
@@ -219,7 +223,23 @@ def optional_checks(method):
                 game._offer_decision(actor, awaiting.label, awaiting.detail,
                     kind=awaiting.kind, options=getattr(awaiting, 'options', [DecisionOption(id='use', label='Use')]),
                     allocations=getattr(awaiting, 'allocations', ()), pool=getattr(awaiting, 'pool', 0))
-                game.pending_decision.icon = {'sacred_damage': 'sacred_weapon', 'transmuted_spell': 'metamagic_transmuted', 'metamagic_targets': '', 'colossus_slayer': '', 'metamagic_seeking': 'metamagic_empowered', 'c5_sear': 'sear_undead', 'c5_burst_type': 'sorcerous_burst', 'c5_burst_extra': 'sorcerous_burst'}.get(awaiting.kind, awaiting.kind)
+                game.pending_decision.icon = {
+                    'sacred_damage': 'sacred_weapon',
+                    'transmuted_spell': 'metamagic_transmuted',
+                    'metamagic_targets': '',
+                    'colossus_slayer': '',
+                    'metamagic_seeking': 'metamagic_empowered',
+                    'c5_sear': 'sear_undead',
+                    'c5_burst_type': 'sorcerous_burst',
+                    'c5_burst_extra': 'sorcerous_burst',
+                    'wish_level': 'wish',
+                    'wish_spell': 'wish',
+                    'wish_target': 'wish',
+                    'wish_aim': 'wish',
+                    'dominate_monster_command': 'dominate_monster',
+                    'prismatic_wall_strike': 'prismatic_wall',
+                    'antipathy_sympathy_type': 'antipathy_sympathy',
+                }.get(awaiting.kind, awaiting.kind)
                 host._tactical_resume = dict(baseline=baseline, action=action.model_copy(deep=True),
                     answers=answers, signature=result, kind=awaiting.kind, custom=hasattr(awaiting, 'options'), moved=moved)
                 return host.to_state()

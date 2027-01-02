@@ -29,7 +29,16 @@ const IMPACT := {
 	globe_of_invulnerability = "#a5b4fc", irresistible_dance = "#e879f9", wall_of_thorns = "#15803d", eldritch_blast = "#c084fc", hex = "#7e22ce", hellish_rebuke = "#f97316", phantasmal_force = "#d946ef",
 	contact_other_plane = "#818cf8", geas = "#eab308", magical_cunning = "#a855f7", pact_of_the_blade = "#c084fc", fiendish_resilience = "#dc2626", martial_arts_strike = "#fbbf24", flurry_of_blows = "#f59e0b",
 	patient_defense = "#93c5fd", step_of_the_wind = "#67e8f9", uncanny_metabolism = "#fde047", stunning_strike = "#facc15", wholeness_of_body = "#4ade80", breath_weapon = "#f97316", draconic_flight = "#fb923c",
-	stonecunning = "#a8a29e", clouds_jaunt = "#cbd5e1", storms_thunder = "#38bdf8", large_form = "#f59e0b", adrenaline_rush = "#ef4444", spell_scroll = "#fde68a"}
+	stonecunning = "#a8a29e", clouds_jaunt = "#cbd5e1", storms_thunder = "#38bdf8", large_form = "#f59e0b", adrenaline_rush = "#ef4444", spell_scroll = "#fde68a",
+	intimidating_presence = "#dc2626", natures_sanctuary = "#4ade80", nature_magician = "#34d399", quivering_palm = "#a855f7", superior_defense = "#38bdf8", holy_nimbus = "#fef08a",
+	natures_veil = "#22c55e", dragon_wings = "#ef4444", overchannel = "#60a5fa", merge_with_shadows = "#7c3aed", hurl_through_hell = "#dc2626", stroke_of_luck = "#facc15", blink_steps = "#818cf8",
+	finger_of_death = "#4ade80", forcecage = "#67e8f9", etherealness = "#bae6fd", fire_storm = "#f97316", power_word_stun = "#facc15", dominate_monster = "#c084fc",
+	befuddlement = "#a855f7", sunburst = "#fef9c3", power_word_heal = "#fde68a", power_word_kill = "#dc2626", wish = "#e0f2fe", weird = "#9333ea",
+	foresight = "#fef08a", meteor_swarm = "#fb923c", mass_heal = "#fef9c3",
+	arcane_sword = "#38bdf8", conjure_celestial = "#fef08a", delayed_blast_fireball = "#fb923c", divine_word = "#fde047", prismatic_spray = "#e879f9",
+	regenerate = "#4ade80", resurrection = "#fef9c3", reverse_gravity = "#818cf8", antimagic_field = "#94a3b8", antipathy_sympathy = "#f472b6",
+	earthquake = "#d97706", glibness = "#facc15", holy_aura = "#fef08a", incendiary_cloud = "#f97316", maze = "#a855f7", mind_blank = "#67e8f9",
+	tsunami = "#0284c7", prismatic_wall = "#f472b6", storm_of_vengeance = "#38bdf8", time_stop = "#e0f2fe", true_resurrection = "#fef9c3"}
 const STYLE := {column = "#c9a227", heal = "#86efac", buff = "#eab308", sound = "#94a3b8"}
 static func impact(asset: Variant, style: String) -> Color: return Color(IMPACT.get(asset, STYLE.get(style, STYLE.sound)))
 

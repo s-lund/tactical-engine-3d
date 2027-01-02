@@ -6,9 +6,9 @@ This document maps the actual runtime Method Resolution Order (MRO) of `GameSess
 
 ---
 
-## 1. Complete `GameSession` MRO (50 entries)
+## 1. Complete `GameSession` MRO (52 entries)
 
-`GameSession` (`engine-backend/game.py:5619`) composes 21 outer mixins in front of `_GameSessionBase`, which in turn inherits from 25 base mixins (`DemoSetupMixin` also brings in `VisualFixturesMixin`).
+`GameSession` (`engine-backend/game.py:5619`) composes 23 outer mixins in front of `_GameSessionBase`, which in turn inherits from 25 base mixins (`DemoSetupMixin` also brings in `VisualFixturesMixin`).
 
 | Index | Class | Module | File | Layer |
 | ---: | --- | --- | --- | --- |
@@ -33,8 +33,10 @@ This document maps the actual runtime Method Resolution Order (MRO) of `GameSess
 | 18 | `C5MonkMixin` | `game_c5_monk` | `engine-backend/game_c5_monk.py` | Outer mixin (Monk features) |
 | 19 | `C5WarlockMixin` | `game_c5_warlock` | `engine-backend/game_c5_warlock.py` | Outer mixin (Warlock features) |
 | 20 | `C5ScrollMixin` | `game_c5_scrolls` | `engine-backend/game_c5_scrolls.py` | Outer mixin (spell scrolls) |
-| 21 | `SmokingBayCombatMixin` | `game_smoking_bay` | `engine-backend/game_smoking_bay.py` | Outer mixin (Smoking Bay underwater/regional) |
-| 22 | `_GameSessionBase` | `game` | `engine-backend/game.py` | Core combat session base |
+| 21 | `EpicBoonMixin` | `game_epic_boons` | `engine-backend/game_epic_boons.py` | Outer mixin (L19+ Epic Boon feats: Blink Steps, Merge with Shadows) |
+| 22 | `C5Tier4Mixin` | `game_c5_tier4` | `engine-backend/game_c5_tier4.py` | Outer mixin (L13–L20 Tier 4 class/subclass features & L7–L9 spell helpers) |
+| 23 | `SmokingBayCombatMixin` | `game_smoking_bay` | `engine-backend/game_smoking_bay.py` | Outer mixin (Smoking Bay underwater/regional) |
+| 24 | `_GameSessionBase` | `game` | `engine-backend/game.py` | Core combat session base |
 | 23 | `C5FireballMixin` | `game_c5_fireball` | `engine-backend/game_c5_fireball.py` | Base mixin (grid Fireball) |
 | 24 | `C5RevivifyMixin` | `game_c5_revivify` | `engine-backend/game_c5_revivify.py` | Base mixin (Revivify) |
 | 25 | `C5FlightMixin` | `game_c5_flight` | `engine-backend/game_c5_flight.py` | Base mixin (3D flight movement & falls) |

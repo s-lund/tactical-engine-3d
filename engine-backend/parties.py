@@ -2,7 +2,7 @@
 from uuid import uuid4
 
 from adventure.catalog import load_adventure
-from adventure.progression import XP_TO_LEVEL, level_for_xp
+from adventure.progression import MAX_ADVANCEMENT_LEVEL, XP_TO_LEVEL, level_for_xp
 from adventure.resources import durable_copy
 from adventure.world import WorldSession
 from models import CharacterRecord, SavedParty, SaveRecord
@@ -90,7 +90,7 @@ def begin_adventure(party: SavedParty, scenario_id: str) -> WorldSession:
     world.hero_xp = {member.id: member.xp for member in party.members}
     world.xp_remainder = party.xp_remainder
     world.party_xp = sum(world.hero_xp.values()) + party.xp_remainder
-    world.entry_earned_levels = {key: min(12, level_for_xp(xp, 1)) for key, xp in world.hero_xp.items()}
+    world.entry_earned_levels = {key: min(MAX_ADVANCEMENT_LEVEL, level_for_xp(xp, 1)) for key, xp in world.hero_xp.items()}
     world.party_level = max([1, *world.entry_earned_levels.values()])
     world.currency, world.currency_remainder_cp = divmod(party.money_cp, 10 if world._is_mill() else 100)
     # Adventure starting supplies appear only on the first expedition. Never

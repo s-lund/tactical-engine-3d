@@ -541,8 +541,10 @@ def _spend_slot(caster: Unit, spell_id: str, min_level: int) -> tuple[int, str]:
     if not ranks:
         raise ValueError(f"{caster.name} has no level {min_level}+ spell slot remaining.")
     rank = ranks[0]
-    setattr(caster, f"spell_slots_{rank}", getattr(caster, f"spell_slots_{rank}") - 1)
-    return rank, f"L{rank} slot"
+    from srd.epic_boons import spend_cast_spell_slot
+    import random
+    recalled = spend_cast_spell_slot(caster, rank, random.Random())
+    return rank, (f"L{rank} slot (recalled)" if recalled else f"L{rank} slot")
 
 
 def _end_concentration(state: State, caster: Unit) -> None:
@@ -1561,7 +1563,7 @@ def cast(
     # so soul-in-vessel (Magic Jar), trance controls (Dream), and portal/cloud follow-ups
     # enforce each spell's own exact SRD 5.2 eligibility rules.
     from adventure import district_w5_spells
-    if mode == "w5" or spell in district_w5_spells.BRIDGED_L4_L6_SPELLS:
+    if mode == "w5" or spell in district_w5_spells.BRIDGED_ALL_HIGH_SPELLS:
         return district_w5_spells.cast(
             session,
             work,

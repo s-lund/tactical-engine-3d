@@ -57,6 +57,8 @@ DETECT_EVIL_GOOD_TYPES: frozenset[str] = frozenset({
 # Known venomous / poisonous creature kinds in the engine catalog.
 VENOMOUS_CREATURE_KINDS: frozenset[str] = frozenset({
     "giant_spider_natural",
+    "giant_insect_centipede",
+    "giant_insect_wasp",
 })
 
 # Truthful combat disabled reasons (A3 accepted contract).
@@ -136,12 +138,13 @@ def combat_evil_good_findings(game, caster: Unit) -> list[str]:
             continue
         dist_ft = dist_sq * 5
         direction = compass_direction(pos[0] - origin[0], pos[1] - origin[1])
+        from srd.epic_boons import blindsight_range_squares, has_truesight_to
         unseen = (
             unit.controller != caster.controller
             and ("invisible" in unit.conditions or "hidden" in unit.conditions)
             and "see_invisibility" not in caster.conditions
-            and "truesight" not in caster.senses
-            and "blindsight" not in caster.senses
+            and not has_truesight_to(caster, unit)
+            and dist_sq > blindsight_range_squares(caster)
         )
         type_label = ctype.title()
         if unseen:

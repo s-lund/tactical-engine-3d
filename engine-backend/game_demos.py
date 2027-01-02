@@ -2425,6 +2425,460 @@ class DemoSetupMixin(VisualFixturesMixin):
             footprint=2,
         )
 
+    def place_c5_tier4_demo(self) -> None:
+        """Level 20 Tier 4 showcase arena (`?check=c5_tier4`) for L13-L20 features, L7-L9 spells, Epic Boons & L7-L9 scrolls.
+
+        SRD 5.2 Classes, Feats (Epic Boons), Spells (L7-L9), and Spell Scrolls (rules/SRD_CC_v5.2.pdf; NOTICE).
+        """
+        from adventure.progression import apply_class_level
+        from adventure.resources import recover
+        from srd.c5_scrolls import set_unit_scrolls
+        from srd.c5_tier4 import sync_tier4_traits
+        from srd.c5_warlock import (
+            recover_warlock_long_rest,
+            set_warlock_invocations,
+            sync_warlock_traits,
+        )
+
+        self.show_deployment_zone = False
+        for uid in [
+            k for k, u in list(self.units.items())
+            if u.controller == "scenery"
+            and 4 <= u.position.x <= 11
+            and 6 <= u.position.y <= 14
+        ]:
+            self.units.pop(uid, None)
+
+        # 1. Elara — Level 20 Evoker Wizard (Overchannel, Spell Mastery, Signature Spells, Boon of Spell Recall, L7-L9 Scrolls)
+        mage = self.units.get("mage-1")
+        if mage is not None:
+            mage.name = "Elara (L20 Evoker)"
+            mage.class_kit, mage.subclass = "wizard", "evoker"
+            mage.intelligence = 22
+            mage.constitution = 16
+            mage.dexterity = 16
+            mage.advancement_feats = {
+                "4": "ability_score_improvement",
+                "8": "alert",
+                "12": "ability_score_improvement",
+                "16": "tough",
+                "19": "boon_of_spell_recall",
+            }
+            mage.level_four_feat = "ability_score_improvement"
+            mage.level_choices = {
+                "spell_mastery_1": "shield",
+                "spell_mastery_2": "misty_step",
+                "signature_spells": "fireball,counterspell",
+            }
+            mage.granted_abilities = []
+            apply_class_level(mage, 20)
+            for aid in (
+                "meteor_swarm", "wish", "foresight", "sunburst", "power_word_stun",
+                "forcecage", "finger_of_death", "etherealness", "fireball",
+                "chain_lightning", "shield", "misty_step", "counterspell", "overchannel", "cast_scroll",
+            ):
+                if aid not in mage.granted_abilities:
+                    mage.granted_abilities.append(aid)
+            set_unit_scrolls(mage, {"fire_storm": 1, "mass_heal": 1, "power_word_kill": 1})
+            sync_tier4_traits(mage)
+            recover(mage, mage)
+
+        # 2. Seraphina — Level 20 College of Lore Bard (Words of Creation, BI d12, Boon of Fate, L7-L9 slots)
+        bard = self.units.get("cleric-1")
+        if bard is not None:
+            bard.name = "Seraphina (L20 Bard)"
+            bard.kind = "bard"
+            bard.class_kit, bard.subclass = "bard", "college_of_lore"
+            bard.divine_order = ""
+            bard.spellcasting_ability = "charisma"
+            bard.charisma = 22
+            bard.dexterity = 18
+            bard.constitution = 16
+            bard.advancement_feats = {
+                "4": "ability_score_improvement",
+                "8": "alert",
+                "12": "ability_score_improvement",
+                "16": "skilled",
+                "19": "boon_of_fate",
+            }
+            bard.level_four_feat = "ability_score_improvement"
+            bard.granted_abilities = []
+            apply_class_level(bard, 20)
+            for aid in (
+                "power_word_heal", "power_word_kill", "foresight", "dominate_monster",
+                "befuddlement", "etherealness", "mass_heal", "healing_word", "bardic_inspiration",
+            ):
+                if aid not in bard.granted_abilities:
+                    bard.granted_abilities.append(aid)
+            sync_tier4_traits(bard)
+            recover(bard, bard)
+
+        # 3. Aurelius — Level 20 Oath of Devotion Paladin (Holy Nimbus, Restoring Touch, Smite of Protection, Boon of Truesight)
+        paladin = self.units.get("fighter-1")
+        if paladin is not None:
+            paladin.name = "Aurelius (L20 Paladin)"
+            paladin.class_kit, paladin.subclass = "paladin", "devotion"
+            paladin.strength = 20
+            paladin.charisma = 20
+            paladin.constitution = 18
+            paladin.spellcasting_ability = "charisma"
+            paladin.advancement_feats = {
+                "4": "ability_score_improvement",
+                "8": "savage_attacker",
+                "12": "ability_score_improvement",
+                "16": "tough",
+                "19": "boon_of_truesight",
+            }
+            paladin.level_four_feat = "ability_score_improvement"
+            paladin.granted_abilities = []
+            apply_class_level(paladin, 20)
+            for aid in (
+                "holy_nimbus", "lay_on_hands", "divine_smite", "abjure_foes",
+                "find_steed", "beacon_of_hope", "dispel_evil_and_good",
+            ):
+                if aid not in paladin.granted_abilities:
+                    paladin.granted_abilities.append(aid)
+            sync_tier4_traits(paladin)
+            recover(paladin, paladin)
+            paladin.hp = max(1, paladin.hp_max - 30)
+
+        # 4. Vesper — Level 20 Fiend Patron Warlock (Mystic Arcanum L6-L9, Hurl Through Hell, Eldritch Master, Boon of Dimensional Travel)
+        warlock = self.units.get("rogue-1")
+        if warlock is not None:
+            warlock.name = "Vesper (L20 Warlock)"
+            warlock.class_kit, warlock.subclass = "warlock", "fiend_patron"
+            warlock.charisma = 22
+            warlock.constitution = 16
+            warlock.dexterity = 16
+            warlock.spellcasting_ability = "charisma"
+            warlock.advancement_feats = {
+                "4": "ability_score_improvement",
+                "8": "alert",
+                "12": "ability_score_improvement",
+                "16": "tough",
+                "19": "boon_of_dimensional_travel",
+            }
+            warlock.level_four_feat = "ability_score_improvement"
+            warlock.level_choices = {
+                "mystic_arcanum_6": "eyebite",
+                "mystic_arcanum_7": "finger_of_death",
+                "mystic_arcanum_8": "power_word_stun",
+                "mystic_arcanum_9": "weird",
+                "fiendish_resilience": "fire",
+            }
+            set_warlock_invocations(
+                warlock,
+                [
+                    "pact_of_the_blade", "agonizing_blast", "repelling_blast", "devils_sight",
+                    "thirsting_blade", "eldritch_smite", "lifedrinker", "devouring_blade",
+                    "witch_sight",
+                ],
+            )
+            warlock.granted_abilities = [
+                "eldritch_blast", "hex", "fireball", "wall_of_fire",
+                "eyebite", "finger_of_death", "power_word_stun", "weird", "blink_steps",
+            ]
+            apply_class_level(warlock, 20)
+            sync_warlock_traits(warlock)
+            sync_tier4_traits(warlock)
+            recover_warlock_long_rest(warlock)
+            recover(warlock, warlock)
+
+        # 4 enemies with varied HP thresholds so PWK (<=100), PWS (<=150), Meteor Swarm, Forcecage, etc. all shine
+        enemies = [u for u in self.units.values() if u.controller == "ai"][:4]
+        targets_xy = [(7, 8), (9, 8), (6, 7), (8, 6)]
+        hp_targets = [180, 95, 140, 160]
+        occ = self._occupied()
+        for enemy, (gx, gy), target_hp in zip(enemies, targets_xy, hp_targets):
+            enemy.hp = enemy.hp_max = target_hp
+            occ.discard((enemy.position.x, enemy.position.y))
+            if (gx, gy) not in occ and self.grid.is_walkable(gx, gy, occ):
+                enemy.position = Vec3(x=gx, y=gy, z=0)
+                occ.add((gx, gy))
+        if mage is not None:
+            self._focus_hero(mage.id)
+
+    def place_c5_l7_l9_demo(self) -> None:
+        """Level 20 showcase arena (`?check=c5_l7_l9`) exposing all 35+1 implemented L7–L9 spells & 3D VFX.
+
+        SRD 5.2 Spell Descriptions (pp. 108–175), rules/SRD_CC_v5.2.pdf; attribution in NOTICE.
+        """
+        from adventure.progression import apply_class_level
+        from adventure.resources import recover
+
+        self.show_deployment_zone = False
+        for uid in [
+            k for k, u in list(self.units.items())
+            if u.controller == "scenery"
+            and 4 <= u.position.x <= 11
+            and 6 <= u.position.y <= 14
+        ]:
+            self.units.pop(uid, None)
+
+        # 1. Elara — Level 20 Wizard (Arcane L7–L9: Prismatic Wall, Forcecage, Arcane Sword, Delayed Blast Fireball, Time Stop, Wish, etc.)
+        mage = self.units.get("mage-1")
+        if mage is not None:
+            mage.name = "Elara (L20 Archmage)"
+            mage.class_kit, mage.subclass = "wizard", "evoker"
+            mage.intelligence = 22
+            mage.constitution = 16
+            mage.dexterity = 16
+            mage.spellcasting_ability = "intelligence"
+            mage.granted_abilities = []
+            apply_class_level(mage, 20)
+            for aid in (
+                "arcane_sword", "delayed_blast_fireball", "finger_of_death", "forcecage",
+                "prismatic_spray", "reverse_gravity", "etherealness",
+                "antimagic_field", "dominate_monster", "incendiary_cloud", "maze",
+                "mind_blank", "power_word_stun", "sunburst",
+                "meteor_swarm", "power_word_kill", "prismatic_wall", "time_stop", "weird", "wish",
+                "fireball", "dispel_magic", "misty_step",
+            ):
+                if aid not in mage.granted_abilities:
+                    mage.granted_abilities.append(aid)
+            recover(mage, mage)
+            mage.spell_slots_7 = mage.spell_slots_7_max = 4
+            mage.spell_slots_8 = mage.spell_slots_8_max = 4
+            mage.spell_slots_9 = mage.spell_slots_9_max = 4
+
+        # 2. Seraphina — Level 20 Cleric (Divine L7–L9: Conjure Celestial, Divine Word, Holy Aura, Mass Heal, Power Word Heal, etc.)
+        cleric = self.units.get("cleric-1")
+        if cleric is not None:
+            cleric.name = "Seraphina (L20 High Cleric)"
+            cleric.class_kit, cleric.subclass = "cleric", "life_domain"
+            cleric.wisdom = 22
+            cleric.constitution = 16
+            cleric.spellcasting_ability = "wisdom"
+            cleric.granted_abilities = []
+            apply_class_level(cleric, 20)
+            for aid in (
+                "conjure_celestial", "divine_word", "fire_storm", "regenerate", "resurrection",
+                "antimagic_field", "earthquake", "holy_aura", "sunburst",
+                "mass_heal", "power_word_heal", "true_resurrection", "heal", "greater_restoration",
+            ):
+                if aid not in cleric.granted_abilities:
+                    cleric.granted_abilities.append(aid)
+            recover(cleric, cleric)
+            cleric.spell_slots_7 = cleric.spell_slots_7_max = 4
+            cleric.spell_slots_8 = cleric.spell_slots_8_max = 4
+            cleric.spell_slots_9 = cleric.spell_slots_9_max = 4
+
+        # 3. Sylva — Level 20 Druid (Primal L7–L9: Storm of Vengeance, Earthquake, Reverse Gravity, Sunburst, Befuddlement, Tsunami, etc.)
+        druid = self.units.get("fighter-1")
+        if druid is not None:
+            druid.name = "Sylva (L20 Archdruid)"
+            druid.class_kit, druid.subclass = "druid", "circle_of_the_land"
+            druid.wisdom = 22
+            druid.constitution = 16
+            druid.spellcasting_ability = "wisdom"
+            druid.granted_abilities = []
+            apply_class_level(druid, 20)
+            for aid in (
+                "fire_storm", "reverse_gravity", "regenerate",
+                "antipathy_sympathy", "befuddlement", "earthquake", "incendiary_cloud",
+                "sunburst", "tsunami", "foresight", "storm_of_vengeance", "true_resurrection",
+            ):
+                if aid not in druid.granted_abilities:
+                    druid.granted_abilities.append(aid)
+            recover(druid, druid)
+            druid.spell_slots_7 = druid.spell_slots_7_max = 4
+            druid.spell_slots_8 = druid.spell_slots_8_max = 4
+            druid.spell_slots_9 = druid.spell_slots_9_max = 4
+            druid.hp = max(1, druid.hp_max - 45)  # Injured so Mass Heal / Power Word Heal are live
+
+        # 4. Lyric — Level 20 Bard (Words of Creation + Glibness + Prismatic Wall + Forcecage)
+        bard = self.units.get("rogue-1")
+        if bard is not None:
+            bard.name = "Lyric (L20 Lore Bard)"
+            bard.class_kit, bard.subclass = "bard", "college_of_lore"
+            bard.charisma = 22
+            bard.dexterity = 18
+            bard.constitution = 16
+            bard.spellcasting_ability = "charisma"
+            bard.granted_abilities = []
+            apply_class_level(bard, 20)
+            for aid in (
+                "arcane_sword", "forcecage", "prismatic_spray",
+                "befuddlement", "dominate_monster", "glibness", "mind_blank", "power_word_stun",
+                "foresight", "power_word_heal", "power_word_kill", "prismatic_wall",
+            ):
+                if aid not in bard.granted_abilities:
+                    bard.granted_abilities.append(aid)
+            recover(bard, bard)
+            bard.spell_slots_7 = bard.spell_slots_7_max = 4
+            bard.spell_slots_8 = bard.spell_slots_8_max = 4
+            bard.spell_slots_9 = bard.spell_slots_9_max = 4
+
+        # Position 4 enemies with varied HP thresholds & creature types for full visual showcase
+        enemies = [u for u in self.units.values() if u.controller == "ai"][:4]
+        targets_xy = [(7, 7), (9, 7), (6, 6), (8, 5)]
+        hp_targets = [220, 90, 28, 145]
+        ctypes = ["humanoid", "undead", "fiend", "humanoid"]
+        occ = self._occupied()
+        for enemy, (gx, gy), target_hp, ctype in zip(enemies, targets_xy, hp_targets, ctypes):
+            enemy.hp = enemy.hp_max = target_hp
+            enemy.creature_type = ctype
+            occ.discard((enemy.position.x, enemy.position.y))
+            if (gx, gy) not in occ and self.grid.is_walkable(gx, gy, occ):
+                enemy.position = Vec3(x=gx, y=gy, z=0)
+                occ.add((gx, gy))
+        if mage is not None:
+            self._focus_hero(mage.id)
+
+    def place_epic_boons_demo(self) -> None:
+        """Level 19 Epic Boons showcase arena (`?check=epic_boons`) exercising all 7 SRD 5.2 Epic Boon feats.
+
+        Feats → Epic Boon Feats (p. 88), rules/SRD_CC_v5.2.pdf; attribution in NOTICE.
+        Dim-lit arena (`arena_dim = True`) with B/P/S-resistant and Invisible/Mirror-Imaged
+        foes so every boon (Combat Prowess, Dimensional Travel / Blink Steps, Fate ±2d4,
+        Irresistible Offense, Spell Recall, Night Spirit Merge with Shadows & Shadowy Form,
+        and 60-ft Truesight) can be exercised interactively in browser & Godot.
+        """
+        from adventure.progression import apply_class_level
+        from adventure.resources import recover
+        from srd.epic_boons import sync_epic_boon_traits
+        from srd.status import sync_status
+
+        self.show_deployment_zone = False
+        self.arena_dark = False
+        self.arena_dim = True
+        for uid in [
+            k for k, u in list(self.units.items())
+            if u.controller == "scenery"
+            and 4 <= u.position.x <= 12
+            and 5 <= u.position.y <= 14
+        ]:
+            self.units.pop(uid, None)
+
+        # 1. Rogue — Boon of the Night Spirit (Merge with Shadows + Shadowy Form badge in Dim Light)
+        rogue = self.units.get("rogue-1")
+        if rogue is not None:
+            rogue.name = "Nyx (L19 Night Spirit)"
+            rogue.class_kit, rogue.subclass = "rogue", "thief"
+            rogue.dexterity = 21
+            rogue.constitution = 16
+            rogue.advancement_feats = {
+                "4": "ability_score_improvement",
+                "8": "alert",
+                "10": "ability_score_improvement",
+                "12": "skilled",
+                "16": "ability_score_improvement",
+                "19": "boon_of_the_night_spirit",
+            }
+            rogue.level_four_feat = "ability_score_improvement"
+            apply_class_level(rogue, 19)
+            rogue.attack_bonus = rogue.melee_attack = rogue.proficiency_bonus + 5
+            rogue.damage_modifier = rogue.melee_damage = 5
+            sync_epic_boon_traits(rogue)
+            recover(rogue, rogue)
+            rogue.position = Vec3(x=6, y=10, z=0)
+
+        # 2. Fighter — Boon of Combat Prowess + Boon of Irresistible Offense (STR 22)
+        fighter = self.units.get("fighter-1")
+        if fighter is not None:
+            fighter.name = "Kael (L19 Prowess & Offense)"
+            fighter.class_kit, fighter.subclass = "fighter", "champion"
+            fighter.strength = 22
+            fighter.constitution = 18
+            fighter.advancement_feats = {
+                "4": "ability_score_improvement",
+                "6": "ability_score_improvement",
+                "8": "savage_attacker",
+                "12": "ability_score_improvement",
+                "14": "alert",
+                "16": "boon_of_irresistible_offense",
+                "19": "boon_of_combat_prowess",
+            }
+            fighter.level_four_feat = "ability_score_improvement"
+            fighter.level_choices = {**fighter.level_choices, "boon_irresistible_ability": "strength"}
+            apply_class_level(fighter, 19)
+            fighter.attack_bonus = fighter.melee_attack = fighter.proficiency_bonus + 6
+            fighter.damage_modifier = fighter.melee_damage = 6
+            sync_epic_boon_traits(fighter)
+            recover(fighter, fighter)
+            fighter.position = Vec3(x=7, y=9, z=0)
+
+        # 3. Wizard — Boon of Spell Recall + Boon of Dimensional Travel (Blink Steps)
+        mage = self.units.get("mage-1")
+        if mage is not None:
+            mage.name = "Elara (L19 Recall & Travel)"
+            mage.class_kit, mage.subclass = "wizard", "evoker"
+            mage.intelligence = 22
+            mage.constitution = 16
+            mage.dexterity = 16
+            mage.advancement_feats = {
+                "4": "ability_score_improvement",
+                "8": "alert",
+                "12": "ability_score_improvement",
+                "16": "boon_of_dimensional_travel",
+                "19": "boon_of_spell_recall",
+            }
+            mage.level_four_feat = "ability_score_improvement"
+            mage.granted_abilities = []
+            apply_class_level(mage, 19)
+            for aid in (
+                "fire_bolt", "magic_missile", "shield", "misty_step",
+                "acid_arrow", "fireball", "hypnotic_pattern", "blight", "blink_steps",
+            ):
+                if aid not in mage.granted_abilities:
+                    mage.granted_abilities.append(aid)
+            sync_epic_boon_traits(mage)
+            recover(mage, mage)
+            mage.position = Vec3(x=9, y=10, z=0)
+
+        # 4. Cleric — Boon of Fate (±2d4) + Boon of Truesight (60 ft)
+        cleric = self.units.get("cleric-1")
+        if cleric is not None:
+            cleric.name = "Sera (L19 Fate & Truesight)"
+            cleric.class_kit, cleric.subclass = "cleric", "life_domain"
+            cleric.wisdom = 22
+            cleric.constitution = 16
+            cleric.advancement_feats = {
+                "4": "ability_score_improvement",
+                "8": "alert",
+                "12": "ability_score_improvement",
+                "16": "boon_of_truesight",
+                "19": "boon_of_fate",
+            }
+            cleric.level_four_feat = "ability_score_improvement"
+            cleric.granted_abilities = []
+            apply_class_level(cleric, 19)
+            for aid in ("sacred_flame", "guiding_bolt", "bless", "cure_wounds", "healing_word", "spirit_guardians"):
+                if aid not in cleric.granted_abilities:
+                    cleric.granted_abilities.append(aid)
+            sync_epic_boon_traits(cleric)
+            recover(cleric, cleric)
+            cleric.position = Vec3(x=8, y=10, z=0)
+
+        # Position 4 enemies: (0) B/P/S-resistant heavy-AC guard, (1) Invisible + Mirror-Image stalker,
+        # (2-3) tactical targets in spell range.
+        enemies = [u for u in self.units.values() if u.controller == "ai"][:4]
+        specs = [
+            ((7, 8), "Ironclad Sentinel", 180, 22, ["bludgeoning", "piercing", "slashing"], False),
+            ((9, 8), "Veiled Illusionist", 120, 15, [], True),
+            ((6, 7), "Shadow Raider", 140, 16, [], False),
+            ((10, 7), "Dusk Archer", 120, 16, [], False),
+        ]
+        for enemy, ((gx, gy), name, hp_val, ac_val, resists, veiled) in zip(enemies, specs):
+            enemy.name = name
+            enemy.hp = enemy.hp_max = hp_val
+            enemy.armor_class = enemy.melee_defense = ac_val
+            enemy.damage_resistances = list(resists)
+            enemy.position = Vec3(x=gx, y=gy, z=0)
+            if veiled:
+                enemy.status_sources.append({
+                    "spell": "invisibility", "source": enemy.id, "side": "ai",
+                    "conditions": ["invisible"], "rounds": 10, "dc": 15,
+                })
+                enemy.status_sources.append({
+                    "spell": "mirror_image", "source": enemy.id, "side": "ai",
+                    "conditions": ["mirror_image"], "rounds": 10, "dc": 15, "duplicates": 3,
+                })
+                sync_status(enemy)
+        self._refresh_area_projection()
+        if rogue is not None:
+            self._focus_hero(rogue.id)
+
     def place_ability_demo(self, ability_id: str) -> bool:
         """`?check=<ability_id>` → `<ability_id>_demo=1`."""
         known = {key: getattr(self, method) for key, method in ABILITY_DEMOS.items()}

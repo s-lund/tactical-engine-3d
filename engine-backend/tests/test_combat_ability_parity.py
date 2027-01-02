@@ -35,6 +35,7 @@ from game_ability_dispatch import (
     C5_L3_ABILITY_REGISTRY,
     C5_L3_REMAINING_ABILITY_REGISTRY,
     C5_L4_L6_ABILITY_REGISTRY,
+    C5_L7_L9_ABILITY_REGISTRY,
     C5_L6_12_ABILITY_REGISTRY,
     C5_MONK_ABILITY_REGISTRY,
     C5_SPECIES_ABILITY_REGISTRY,
@@ -66,6 +67,7 @@ from srd.c5_l3_remaining import (
 )
 from srd.c5_l3_spells import C5_L3_FOLLOWUPS, C5_L3_SPELLS
 from srd.c5_l4_l6_spells import L4_L6_FOLLOWUPS, L4_L6_SPELLS
+from srd.spells_l7_l9 import L7_L9_FOLLOWUPS, L7_L9_SPELLS
 from srd.dice import ScriptedRng
 
 BACKEND_DIR = pathlib.Path(__file__).resolve().parents[1]
@@ -611,6 +613,16 @@ def test_c5b_every_migrated_ability_id_maps_to_explicit_resolver() -> None:
         sub_entry = C5_L4_L6_ABILITY_REGISTRY.lookup(ability, phase="mixin")
         assert entry is not None and not entry.is_batch, f"No specific registry entry for {ability_id}"
         assert entry.group == "c5_l4_l6", f"Unexpected group for {ability_id}: {entry.group}"
+        assert sub_entry is not None and sub_entry.name == entry.name
+
+    # C5 L7-L9 (all 35 spells + 10 follow-ups)
+    c5_l7_l9_expected = L7_L9_SPELLS | L7_L9_FOLLOWUPS
+    for ability_id in sorted(c5_l7_l9_expected):
+        ability = get_ability(ability_id)
+        entry = DEFAULT_ABILITY_REGISTRY.lookup(ability, phase="mixin")
+        sub_entry = C5_L7_L9_ABILITY_REGISTRY.lookup(ability, phase="mixin")
+        assert entry is not None and not entry.is_batch, f"No specific registry entry for {ability_id}"
+        assert entry.group == "c5_l7_l9", f"Unexpected group for {ability_id}: {entry.group}"
         assert sub_entry is not None and sub_entry.name == entry.name
 
     # C5 L6-12 active class features

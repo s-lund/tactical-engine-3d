@@ -41,6 +41,12 @@ from adventure.world_spells_l4_l6 import (
     dispatch_custom_world_action,
     dispatch_spell_w5_action,
 )
+from adventure.world_spells_l7_l9 import (
+    EXPLORATION_L7_L9_SPELLS,
+    collect_utility_actions as collect_l7_l9_utility_actions,
+    dispatch_l7_l9_world_action,
+    tick_effects as tick_l7_l9_effects,
+)
 from models import Unit, Vec3, WorldActionView
 from srd.abilities import get_ability
 from srd.c5_l4_l6_spells import available_l4_l6_ranks, spend_l4_l6_slot
@@ -122,6 +128,12 @@ BRIDGED_L4_L6_SPELLS: frozenset[str] = CORE_W5_BRIDGE_SPELLS | WORLD_MODULE_L4_L
 
 #: Complete set of all 52 Level 4–6 exploration spells supported in Blackmarsh districts.
 ALL_DISTRICT_L4_L6_EXPLORATION_SPELLS: frozenset[str] = NATIVE_DISTRICT_L4_L6 | BRIDGED_L4_L6_SPELLS
+
+#: All 11 Level 7–9 exploration spells bridged into Blackmarsh districts (TKT-207..TKT-209).
+BRIDGED_L7_L9_SPELLS: frozenset[str] = frozenset(EXPLORATION_L7_L9_SPELLS)
+
+#: Combined bridged L4–L9 exploration spells accepted by `district_w5_spells.cast`.
+BRIDGED_ALL_HIGH_SPELLS: frozenset[str] = BRIDGED_L4_L6_SPELLS | BRIDGED_L7_L9_SPELLS
 
 #: Modules whose `tick_effects(session, rounds)` reads post-increment `session.elapsed_rounds`.
 _POST_INCREMENT_TICK_MODULES: frozenset[str] = frozenset({
@@ -233,6 +245,18 @@ _SPELL_CATEGORY: dict[str, str] = {
     "programmed_illusion": "utility:buffs",
     "seeming": "utility:buffs",
     "telepathic_bond": "utility:buffs",
+    # Level 7–9 exploration spells (TKT-207..TKT-209)
+    "regenerate": "utility:restoration",
+    "resurrection": "utility:restoration",
+    "true_resurrection": "utility:restoration",
+    "mass_heal": "utility:restoration",
+    "power_word_heal": "utility:restoration",
+    "antipathy_sympathy": "utility:buffs",
+    "mind_blank": "utility:buffs",
+    "glibness": "utility:buffs",
+    "foresight": "utility:buffs",
+    "wish": "utility:buffs",
+    "tsunami": "utility:survival",
 }
 
 _PENDING_KEYS_BY_SPELL: dict[str, tuple[str, ...]] = {
@@ -1289,7 +1313,7 @@ def _infer_spell_and_hero(action_id: str, state: State) -> tuple[str, str]:
         (uid for uid in state.party.units if services.eligible(state, uid)),
         sorted(state.party.units)[0],
     )
-    if action_id.startswith("spell-w5:"):
+    if action_id.startswith(("spell-w5:", "spell-l7:")):
         parts = action_id.split(":")
         spell_id = parts[1] if len(parts) > 1 else "divination"
         candidate_hero = parts[2] if len(parts) > 2 else ""
@@ -1369,9 +1393,9 @@ def options(
         return []
     if not any(
         any(k != "magic_initiate" for k in u.spell_modifiers)
-        or any(sp in BRIDGED_L4_L6_SPELLS for sp in (u.granted_abilities or ()))
-        or (u.spell_selection is not None and any(sp in BRIDGED_L4_L6_SPELLS for sp in (u.spell_selection.prepared or ())))
-        or any(s.get("spell") in BRIDGED_L4_L6_SPELLS for s in (u.status_sources or ()))
+        or any(sp in BRIDGED_ALL_HIGH_SPELLS for sp in (u.granted_abilities or ()))
+        or (u.spell_selection is not None and any(sp in BRIDGED_ALL_HIGH_SPELLS for sp in (u.spell_selection.prepared or ())))
+        or any(s.get("spell") in BRIDGED_ALL_HIGH_SPELLS for s in (u.status_sources or ()))
         for u in state.party.units.values()
     ):
         return []
@@ -1390,6 +1414,7 @@ def options(
     raw_rows.extend(_core_w5_actions(bridge))
     if need_world_modules:
         raw_rows.extend(collect_utility_actions(bridge, work_state.party.units))
+        raw_rows.extend(collect_l7_l9_utility_actions(bridge, work_state.party.units))
 
     seen: set[str] = set()
     rows: list[dict[str, Any]] = []
@@ -1434,18 +1459,19 @@ def _resolve_direct_action_id(
     """Resolve a direct `(hero_id, spell, mode, target)` call to its exact `WorldActionView.id`."""
     if mode == "w5" and target:
         return target
-    if target and target.startswith(("spell-w5:", "spell-magic-jar:", "spell-plant-cross:", "spell-wind-walk:")):
+    if target and target.startswith(("spell-w5:", "spell-l7:", "spell-magic-jar:", "spell-plant-cross:", "spell-wind-walk:")):
         return target
     # Direct convenience form for tests/API callers using mode="slot" / "paid" / "ritual".
     if spell in CORE_W5_BRIDGE_SPELLS:
         return f"spell-w5:{spell}:{hero_id}"
-    candidates = collect_utility_actions(bridge, bridge._resource_units())
+    candidates = list(collect_utility_actions(bridge, bridge._resource_units()))
+    candidates.extend(collect_l7_l9_utility_actions(bridge, bridge._resource_units()))
     matching: list[WorldActionView] = []
     for row in candidates:
         sp, hid = _infer_spell_and_hero(str(row.id), bridge.state)
         if sp != spell:
             continue
-        if hid == hero_id or str(row.id).startswith(f"spell-w5:{spell}:{hero_id}"):
+        if hid == hero_id or str(row.id).startswith((f"spell-w5:{spell}:{hero_id}", f"spell-l7:{spell}:{hero_id}")):
             matching.append(row)
     if mode == "ritual":
         ritual_match = next((r for r in matching if ":ritual" in r.id), None)
@@ -1493,12 +1519,16 @@ def cast(
 
     action_id = _resolve_direct_action_id(bridge, hero_id, spell, mode, target)
     inferred_spell, inferred_hero = _infer_spell_and_hero(action_id, state)
-    if inferred_spell not in BRIDGED_L4_L6_SPELLS:
+    if inferred_spell not in BRIDGED_ALL_HIGH_SPELLS:
         raise IntentError(f"Unsupported exploration utility spell: {inferred_spell}")
 
     units = state.party.units
     try:
-        if action_id.startswith("spell-w5:"):
+        if action_id.startswith("spell-l7:"):
+            handled = dispatch_l7_l9_world_action(bridge, action_id)
+            if not handled:
+                raise ValueError(f"Unsupported Level 7–9 exploration spell action: {action_id}")
+        elif action_id.startswith("spell-w5:"):
             parts = action_id.split(":")
             spell_id = parts[1]
             caster_id = parts[2] if len(parts) > 2 else inferred_hero
@@ -1586,7 +1616,13 @@ def tick_effects(state: State, rounds: int) -> None:
         )
         for u in state.party.units.values()
     )
-    if not any(bag.values()) and not has_unit_l4_l6:
+    has_unit_l7_l9 = any(
+        any(c in u.timed_conditions for c in ("regenerate", "foresight", "mind_blank", "glibness", "antipathy_sympathy"))
+        or "antipathy_sympathy" in u.spell_modifiers
+        or "tsunami_prepared" in u.spell_modifiers
+        for u in state.party.units.values()
+    )
+    if not any(bag.values()) and not has_unit_l4_l6 and not has_unit_l7_l9:
         return
 
     post_round = state.elapsed_rounds
@@ -1610,18 +1646,25 @@ def tick_effects(state: State, rounds: int) -> None:
         mod_name = mod.__name__.rsplit(".", 1)[-1]
         bridge._clock_override = post_round if mod_name in _POST_INCREMENT_TICK_MODULES else pre_round
         fn(bridge, rounds)
+    if has_unit_l7_l9:
+        tick_l7_l9_effects(bridge, rounds)
 
     bridge._clock_override = None
     bridge.flush()
 
 
 def on_long_rest(state: State) -> None:
-    """Reset per-Long-Rest Level 4–6 exploration spell trackers in Blackmarsh."""
+    """Reset per-Long-Rest Level 4–9 exploration spell trackers in Blackmarsh."""
     from srd.spells_l4_l6.divination import reset_unit_divination_casts
+    from srd.status import remove_status, sync_status
 
     for unit in state.party.units.values():
         reset_unit_divination_casts(unit)
         recover_raise_dead_penalty_on_long_rest(unit)
+        if "resurrection_taxed" in unit.conditions:
+            remove_status(unit, spell="resurrection_taxed")
+            unit.conditions = [c for c in unit.conditions if c != "resurrection_taxed"]
+            sync_status(unit)
 
     bag = _load_w5_bag(state)
     eq = bag["equipment_state"]

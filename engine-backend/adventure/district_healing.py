@@ -83,14 +83,14 @@ def reason(state: State, lighting: str, healer_id: str, ability_id: str, target_
         if slot_level is not None:
             return 'A Potion of Healing is not cast with a spell slot.'
         return None if potion_owner(state, healer_id, target_id) else 'The party has no Potion of Healing.'
-    if slot_level is not None and (type(slot_level) is not int or slot_level not in (1, 2, 3, 4, 5, 6)):
-        return 'Choose a represented spell slot level from 1 to 6.'
+    if slot_level is not None and (type(slot_level) is not int or slot_level not in (1, 2, 3, 4, 5, 6, 7, 8, 9)):
+        return 'Choose a represented spell slot level from 1 to 9.'
     if ability_id not in granted_ability_ids_for(healer):
         return f'{healer.name} does not have {get_ability(ability_id).label} ready.'
     from srd.barbarian import raging
     if raging(healer):
         return 'You cannot cast spells while Raging.'
-    if healer.wild_shape_backup or 'wild_shape' in healer.conditions:
+    if (healer.wild_shape_backup or 'wild_shape' in healer.conditions) and not (healer.class_kit == 'druid' and healer.class_level >= 18):
         return WILD_SHAPE_FORM_REASON
     from srd.magic_initiate import free_cast_available, free_use_key_for_spell
     if slot_level is not None:
@@ -127,10 +127,15 @@ def heal(state: State, lighting: str, healer_id: str, ability_id: str, target_id
     else:
         # Explicit rank spends exactly that slot; the omitted legacy path spends a 1st-level slot.
         paid_rank = 1 if slot_level is None else slot_level
-        setattr(healer, f'spell_slots_{paid_rank}', getattr(healer, f'spell_slots_{paid_rank}') - 1)
+        from srd.epic_boons import spend_cast_spell_slot
+        spend_cast_spell_slot(healer, paid_rank, rng)
         if ability_id in SPELLS:  # Using a Higher-Level Spell Slot: +1 die set per level above 1.
             count *= paid_rank
-    faces = Dice(rng).roll_faces(count, die)
+    from srd.c5_tier4 import has_supreme_healing
+    if ability_id in SPELLS and has_supreme_healing(healer):
+        faces = [die] * count
+    else:
+        faces = Dice(rng).roll_faces(count, die)
     from srd.feature_rules import disciple_healing
     disciple_bonus = disciple_healing(healer, ability, paid_rank=paid_rank) if paid_rank else 0
     modifier = (spellcasting_modifier(healer, ability_id) if add_mod else flat) + disciple_bonus
@@ -204,7 +209,7 @@ def rank_options(state: State, lighting: str) -> list[tuple[str, str, str, int |
                 if ability not in granted_ability_ids_for(unit):
                     continue
                 has_free = free_cast_available(unit, ability)
-                paid_ranks = [r for r in (1, 2, 3, 4, 5, 6) if getattr(unit, f'spell_slots_{r}', 0) > 0]
+                paid_ranks = [r for r in (1, 2, 3, 4, 5, 6, 7, 8, 9) if getattr(unit, f'spell_slots_{r}', 0) > 0]
                 if has_free:
                     rows.append((healer, ability, target, None,
                                  reason(state, lighting, healer, ability, target, slot_level=None)))

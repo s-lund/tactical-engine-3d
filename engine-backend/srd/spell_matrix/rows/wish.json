@@ -1,0 +1,50 @@
+{
+ "id": "wish",
+ "status": "implemented",
+ "owner": "TKT-209",
+ "closeout": "TKT-209",
+ "grants": [],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l7_l9:wish"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l7_l9.exploration:dispatch_l7_l9_world_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "wish",
+  "asset": "assets/sprites/abilities/icons/wish.png"
+ },
+ "persistence": {
+  "kind": "instant",
+  "note": "Primary-mode L0-L8 duplication spends L9 slot once and persists duplicated spell effects across reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l7_l9_spells.py::test_l9_wish_primary_mode_duplicates_any_l0_to_l8_spell",
+   "tests/test_spell_matrix_l7_l9.py::test_l7_l9_facts_rows_and_engine_reconcile"
+  ],
+  "reload": "tests/test_c5_l7_l9_spells.py::test_l7_l9_snapshot_reload_persistence",
+  "playwright": "tmp/visual-checks/l7_l9_showcase.png (verified live HUD icons & 3D persistent zone VFX in ?check=c5_l7_l9)."
+ },
+ "adaptation": {
+  "kind": "decided",
+  "topics": [
+   "open_ended_command"
+  ],
+  "source": "docs/c5-l7-l9-spell-matrix.md",
+  "note": "Primary SRD 5.2 mode implemented: duplicates any implemented L0-L8 spell without slots, components, or longer casting times and with no Wish stress."
+ },
+ "known_deviations": []
+}

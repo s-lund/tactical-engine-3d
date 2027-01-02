@@ -83,6 +83,7 @@ from adventure.ir import (
 from adventure.loader import load_drowned_mill
 from adventure.progression import (
     EVENT_XP,
+    MAX_ADVANCEMENT_LEVEL,
     apply_class_level,
     level_for_xp,
 )
@@ -651,6 +652,8 @@ class WorldSession(EquipmentWorld, WandWorld, LightingWorld, TypedTrapsWorld, W4
                     and submitted_spells.warrior_cantrips
                 ):
                     submitted_spells = submitted_spells.model_copy(update={'warrior_cantrips': []})
+                from srd.spell_access import reconcile_newly_always_prepared
+                submitted_spells = reconcile_newly_always_prepared(unit, upgraded, submitted_spells, view.target_level)
                 apply_choices(
                     upgraded,
                     submitted_spells,
@@ -1137,7 +1140,8 @@ class WorldSession(EquipmentWorld, WandWorld, LightingWorld, TypedTrapsWorld, W4
             ][:5]
             if not eligible:
                 raise ValueError('All living party members already benefited from Prayer of Healing since their last Long Rest.')
-            setattr(caster, f'spell_slots_{rank}', getattr(caster, f'spell_slots_{rank}') - 1)
+            from srd.epic_boons import spend_cast_spell_slot
+            spend_cast_spell_slot(caster, rank, self.rng, log_fn=self._note_learned)
             self._elapse(100)  # 10 minutes = 100 six-second rounds
             if self.quest_failed:
                 self._note_learned('Time runs out before Prayer of Healing completes.')
@@ -1473,7 +1477,7 @@ class WorldSession(EquipmentWorld, WandWorld, LightingWorld, TypedTrapsWorld, W4
     def _earned_level(self, unit_id: str) -> int:
         if self.hero_xp is None:
             return self.party_level
-        earned = min(12, level_for_xp(self.hero_xp.get(unit_id, 0), 1))
+        earned = min(MAX_ADVANCEMENT_LEVEL, level_for_xp(self.hero_xp.get(unit_id, 0), 1))
         if not self._is_mill() and not self.quest_rewarded:
             earned = min(earned, max(2, self.entry_earned_levels.get(unit_id, 1)))
         return earned
@@ -1487,7 +1491,7 @@ class WorldSession(EquipmentWorld, WandWorld, LightingWorld, TypedTrapsWorld, W4
     def _apply_levels(self) -> None:
         # Level Advancement, rules/SRD_CC_v5.2.pdf. XP unlocks a review;
         # individual confirmation outside combat is the user-approved adaptation.
-        nxt = min(12, level_for_xp(self.party_xp, max(1, len(self.party_slots))))
+        nxt = min(MAX_ADVANCEMENT_LEVEL, level_for_xp(self.party_xp, max(1, len(self.party_slots))))
         # L3 is settle-up only (party fights Vale at 2). Character Advancement
         # thresholds still live in progression.py.
         if not self._is_mill() and not self.quest_rewarded:

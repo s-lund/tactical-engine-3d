@@ -429,7 +429,12 @@ def l6_12_extra_attack_limit(unit: Unit, *, haste_action: bool = False) -> int:
 # 2. BARBARIAN (BERSERKER) — rules/SRD_CC_v5.2.pdf pp. 28–30
 # ===========================================================================
 
-BRUTAL_STRIKE_OPTIONS: tuple[str, ...] = ("forceful_blow", "hamstring_blow")
+BRUTAL_STRIKE_OPTIONS: tuple[str, ...] = (
+    "forceful_blow",
+    "hamstring_blow",
+    "staggering_blow",
+    "sundering_blow",
+)
 
 
 def has_mindless_rage(unit: Unit) -> bool:
@@ -545,10 +550,16 @@ def arm_brutal_strike(unit: Unit, effect: str, *, own_turn: bool = True) -> str:
     if brutal_strike_used_this_turn(unit):
         raise ValueError("Brutal Strike can only be used on one attack roll per turn.")
     choice = effect.lower().strip()
-    if choice not in BRUTAL_STRIKE_OPTIONS:
-        raise ValueError("Choose Forceful Blow or Hamstring Blow.")
-    _update_meta(unit, brutal_strike_effect=choice)
-    return choice
+    parts = [p.strip() for p in choice.split("+") if p.strip()]
+    allowed = ("forceful_blow", "hamstring_blow") + (
+        ("staggering_blow", "sundering_blow") if unit.class_level >= 13 else ()
+    )
+    max_effects = 2 if unit.class_level >= 17 else 1
+    if not parts or len(parts) > max_effects or len(set(parts)) != len(parts) or any(p not in allowed for p in parts):
+        raise ValueError("Choose eligible Brutal Strike effect(s) for your Barbarian level.")
+    normalized = "+".join(parts)
+    _update_meta(unit, brutal_strike_effect=normalized)
+    return normalized
 
 
 def consume_brutal_strike_for_attack(
@@ -1225,6 +1236,10 @@ CUNNING_STRIKE_COSTS: dict[str, int] = {
     "cunning_strike_trip": 1,
     "cunning_strike_withdraw": 1,
     SUPREME_SNEAK_OPTION_ID: 1,
+    # Rogue Level 14: Devious Strikes, rules/SRD_CC_v5.2.pdf p. 63.
+    "cunning_strike_daze": 2,
+    "cunning_strike_obscure": 3,
+    "cunning_strike_knock_out": 6,
 }
 
 
@@ -1335,6 +1350,14 @@ def l6_12_cunning_strike_options(
                 label="Stealth Attack (forgo 1d6)",
             )
         )
+    if options and _kit(attacker) == "rogue" and attacker.class_level >= 14:
+        # Rogue Level 14: Devious Strikes (p. 63) — Daze (2d6), Obscure (3d6), Knock Out (6d6).
+        if sneak_dice >= 2:
+            options.append(DecisionOption(id="cunning_strike_daze", label="Daze (forgo 2d6)"))
+        if sneak_dice >= 3:
+            options.append(DecisionOption(id="cunning_strike_obscure", label="Obscure (forgo 3d6)"))
+        if sneak_dice >= 6:
+            options.append(DecisionOption(id="cunning_strike_knock_out", label="Knock Out (forgo 6d6)"))
     if has_improved_cunning_strike(attacker) and sneak_dice >= 2:
         singles = [o for o in options if o.id != "skip"]
         for i in range(len(singles)):
@@ -1664,8 +1687,10 @@ def reset_divine_intervention_long_rest(unit: Unit) -> None:
 
 def divine_intervention_eligible_spells(
     abilities_catalog: dict[str, Any] | None = None,
+    *,
+    cleric_level: int = 10,
 ) -> list[str]:
-    """Any Cleric spell of level <= 5 that does not require a Reaction to cast (p. 38)."""
+    """Any Cleric spell of level <= 5 that does not require a Reaction to cast (p. 38); L20 adds Wish."""
     if abilities_catalog is None:
         from srd.abilities import ABILITIES
         abilities_catalog = ABILITIES
@@ -1680,6 +1705,8 @@ def divine_intervention_eligible_spells(
         if ability is not None and getattr(ability, "cost", None) == "reaction":
             continue
         eligible.append(spell_id)
+    if cleric_level >= 20 and "wish" not in eligible:
+        eligible.append("wish")
     return eligible
 
 
@@ -1700,25 +1727,33 @@ def consume_divine_intervention(
     spell_id: str,
     *,
     abilities_catalog: dict[str, Any] | None = None,
+    dice: Dice | None = None,
 ) -> dict[str, Any]:
     """Spend Divine Intervention (Magic action, 1/LR) to cast a L<=5 non-Reaction Cleric spell free.
 
+    Level 20 Greater Divine Intervention (p. 38): may cast Wish, locking DI for 2d4 Long Rests.
     No spell slot and no Material components required (SRD p. 38).
     """
     reason = divine_intervention_reason(unit)
     if reason is not None:
         raise ValueError(reason)
-    if spell_id not in divine_intervention_eligible_spells(abilities_catalog):
+    if spell_id not in divine_intervention_eligible_spells(abilities_catalog, cleric_level=unit.class_level):
         raise ValueError(
-            "Divine Intervention requires a Cleric spell of level 5 or lower that does not take a Reaction."
+            "Divine Intervention requires a Cleric spell of level 5 or lower that does not take a Reaction (or Wish at level 20)."
         )
     unit.action_available = False
     unit.feature_uses["divine_intervention"] = divine_intervention_uses_remaining(unit) - 1
-    grant = {
+    cooldown = 0
+    if spell_id == "wish" and unit.class_level >= 20:
+        cooldown = dice.roll(2, 4) if dice is not None else 5
+        unit.feature_uses["divine_intervention_cooldown_rests"] = cooldown
+    grant: dict[str, Any] = {
         "spell_id": spell_id,
         "free_slot": True,
         "ignore_material": True,
     }
+    if cooldown > 0:
+        grant["cooldown_rests"] = cooldown
     _update_meta(unit, divine_intervention_cast=grant)
     return grant
 
@@ -2080,6 +2115,8 @@ def resolve_countercharm_reroll(
     if not can_use_countercharm(bard, target, save_result=save_result, condition=condition):
         raise ValueError("Countercharm cannot be used on this saving throw.")
     bard.reaction_available = False
+    from srd.epic_boons import end_merge_with_shadows
+    end_merge_with_shadows(bard, reason="Reaction")
     first, second = dice.d20(), dice.d20()
     face, other = max(first, second), min(first, second)
     total = face + save_result.modifier + save_result.extra

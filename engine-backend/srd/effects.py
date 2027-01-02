@@ -79,6 +79,41 @@ _BUFF_ROWS: dict[str, tuple[str, str, str]] = {
         "Your movement does not provoke Opportunity Attacks",
         "cunning_action_disengage",
     ),
+    "flying": (
+        "flying",
+        "Airborne with a Fly Speed",
+        "fly",
+    ),
+    "flying_capable": (
+        "flying_capable",
+        "Capable of flight",
+        "fly",
+    ),
+    "holy_nimbus": (
+        "holy_nimbus",
+        "Sunlight emanation; Advantage on saves vs Fiends/Undead; Radiant aura damage to foes",
+        "holy_nimbus",
+    ),
+    "superior_defense": (
+        "superior_defense",
+        "Resistance to all damage except Force",
+        "superior_defense",
+    ),
+    "dragon_wings": (
+        "dragon_wings",
+        "60-ft Fly Speed",
+        "dragon_wings",
+    ),
+    "etherealness": (
+        "etherealness",
+        "Border Ethereal: Invisible and intangible to the Material Plane",
+        "etherealness",
+    ),
+    "natures_veil": (
+        "natures_veil",
+        "Invisible until the end of your next turn",
+        "natures_veil",
+    ),
     "blur": (
         "blur",
         "Attack rolls against you have Disadvantage",
@@ -423,7 +458,7 @@ def _rounds_from_caster(target_id: str, condition: str, roster: Iterable[Unit]) 
     return None
 
 
-def collect_unit_effects(unit: Unit, roster: Iterable[Unit]) -> list[UnitEffectView]:
+def collect_unit_effects(unit: Unit, roster: Iterable[Unit], *, session=None) -> list[UnitEffectView]:
     """English effects from live Concentration, buffs, and Guiding Bolt marks."""
     effects: list[UnitEffectView] = []
     from srd.hunter_devotion import sense, lore, sacred_active
@@ -698,10 +733,15 @@ def collect_unit_effects(unit: Unit, roster: Iterable[Unit]) -> list[UnitEffectV
             detail = "Projecting a 15-ft Cube purely visual illusion (Concentration, up to 10 minutes)."
         elif spell == "speak_with_animals":
             detail = "Comprehending and speaking with Beasts (unlocks Parley with Beasts)."
+        elif spell == "merge_with_shadows":
+            label = "Merge with Shadows"
+            detail = "Invisible until you take an action, Bonus Action, or Reaction."
         rounds = effect.get("rounds")
         if spell == "wind_walk":
             from srd.spells_l4_l6.wind_walk import status_detail
             detail, rounds = status_detail(unit, rounds or 0), None
+        elif spell == "merge_with_shadows" or effect.get("permanent"):
+            rounds = None
         if spell == "magic_jar":
             from srd.spells_l4_l6.magic_jar import status_detail as jar_detail
             detail, rounds = jar_detail(unit), None
@@ -769,6 +809,19 @@ def collect_unit_effects(unit: Unit, roster: Iterable[Unit]) -> list[UnitEffectV
                 'vex':'Advantage on next attack against marked target.'}[mark['kind']]))
     if unit.dragging:
         effects.append(UnitEffectView(id='dragging',label='Dragging',detail='Held creatures move with you; extra movement may apply.'))
+    from srd.epic_boons import unit_in_dim_or_dark
+    from srd.feature_rules import has_feat as _eff_has_feat
+    if _eff_has_feat(unit, "boon_of_the_night_spirit") and unit_in_dim_or_dark(unit, session=session):
+        effects.append(
+            UnitEffectView(
+                id="shadowy_form",
+                label="Shadowy Form",
+                detail="In Dim Light or Darkness: Resistance to all damage except Psychic and Radiant.",
+                remaining_rounds=None,
+                icon="merge_with_shadows",
+            )
+        )
+        seen.add("shadowy_form")
     covered = set(_BUFF_ROWS) | set(unit.managed_conditions) | {"hidden"}
     for condition in unit.conditions:
         if condition in covered or condition in seen:

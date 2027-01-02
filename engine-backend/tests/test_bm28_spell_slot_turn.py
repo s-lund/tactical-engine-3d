@@ -285,7 +285,7 @@ def test_turn_ledger_is_typed_and_rejects_duplicate_payment_without_mutation():
         ledger.record('cleric', 1)
     assert ledger.model_dump() == before
     with pytest.raises(ValueError):
-        ledger.record('mage', 7)
+        ledger.record('mage', 10)
     assert ledger.model_dump() == before
     with pytest.raises(ValueError, match='checked integers'):
         ledger.record('mage', True)

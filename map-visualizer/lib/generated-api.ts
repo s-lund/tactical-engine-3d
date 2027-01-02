@@ -436,7 +436,7 @@ export interface CastAction {
   confirm?: boolean;
   effect_color?: "blue" | "green" | "violet" | null;
   skill?: string | null;
-  slot_level?: 1 | 2 | 3 | 4 | 5 | 6 | null;
+  slot_level?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | null;
   target?: Vec2 | null;
   target_height_feet?: number | null;
   target_id?: string | null;
@@ -1178,7 +1178,7 @@ export interface HandoverWandView {
 export interface Heal {
   ability: "cure_wounds" | "healing_word" | "potion_healing";
   hero: string;
-  slot_level?: 1 | 2 | 3 | 4 | 5 | 6 | null;
+  slot_level?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | null;
   target: string;
   type: "heal";
 }
@@ -2600,6 +2600,12 @@ export interface Unit {
   spell_slots_5_max?: number;
   spell_slots_6?: number;
   spell_slots_6_max?: number;
+  spell_slots_7?: number;
+  spell_slots_7_max?: number;
+  spell_slots_8?: number;
+  spell_slots_8_max?: number;
+  spell_slots_9?: number;
+  spell_slots_9_max?: number;
   spellcasting_ability?: "" | "charisma" | "intelligence" | "wisdom";
   spiritual_weapon_x?: number | null;
   spiritual_weapon_y?: number | null;

@@ -830,6 +830,8 @@ def unit_from_character(
         apply_monk_martial_arts_to_unit(unit)
     if record.class_id == "warlock":
         sync_warlock_traits(unit)
+    from srd.c5_tier4 import sync_tier4_traits
+    sync_tier4_traits(unit)
     project_record_scrolls_to_unit(record, unit)
     return unit
 

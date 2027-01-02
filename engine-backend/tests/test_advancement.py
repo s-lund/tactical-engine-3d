@@ -67,19 +67,21 @@ def test_pending_survives_save_and_combat_does_not_upgrade():
         restored.apply(LevelUpAction(unit_id=view.unit_id, target_level=2, revision=view.revision))
 
 
-def test_large_award_requires_sequential_confirmations_and_caps_at_twelve():
+def test_large_award_requires_sequential_confirmations_and_caps_at_twenty():
     world = session()
-    world._award('test', 250000)
-    assert world.party_level == 12
-    for expected in range(2, 13):
+    world._award('test', 1_500_000)  # 375,000 XP each (> 355,000 for Level 20)
+    assert world.party_level == 20
+    for expected in range(2, 21):
         view = world.to_state().advancement[0]
         assert view.current_level == expected - 1 and view.ready and view.target_level == expected
-        if expected in (4, 6, 8, 12):
-            assert any(group.id == 'ability_score_improvement' for group in view.choices)
+        if expected in (4, 6, 8, 12, 14, 16, 19):
+            feat_group = next(group for group in view.choices if group.id == 'ability_score_improvement')
+            if expected == 19:
+                assert any(opt.startswith('Boon of ') for opt in feat_group.options)
         confirm(world)
     view = world.to_state().advancement[0]
-    assert view.current_level == 12 and not view.ready and view.next_level_xp is None
-    assert world.party_xp == 250000
+    assert view.current_level == 20 and not view.ready and view.next_level_xp is None
+    assert world.party_xp == 1_500_000
 
 
 @pytest.mark.parametrize('kit,count', [('wizard', 1), ('bard', 2), ('ranger', 1)])

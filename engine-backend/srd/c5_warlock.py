@@ -70,6 +70,14 @@ WARLOCK_TABLE: dict[int, tuple[int, int, int, int, int]] = {
     10: (7, 4, 10, 2, 5),
     11: (7, 4, 11, 3, 5),
     12: (8, 4, 11, 3, 5),
+    13: (8, 4, 12, 3, 5),
+    14: (8, 4, 12, 3, 5),
+    15: (9, 4, 13, 3, 5),
+    16: (9, 4, 13, 3, 5),
+    17: (9, 4, 14, 4, 5),
+    18: (10, 4, 14, 4, 5),
+    19: (10, 4, 15, 4, 5),
+    20: (10, 4, 15, 4, 5),
 }
 
 # Fiend Patron always-prepared spells (p. 76).
@@ -78,8 +86,18 @@ FIEND_SPELLS_L5: tuple[str, ...] = ("fireball", "stinking_cloud")
 FIEND_SPELLS_L7: tuple[str, ...] = ("fire_shield", "wall_of_fire")
 FIEND_SPELLS_L9: tuple[str, ...] = ("geas", "insect_plague")
 
-# Eligible L6 Warlock Mystic Arcanum spells currently in catalog (p. 75).
+# Eligible L6–L9 Warlock Mystic Arcanum spells in catalog (SRD 5.2 pp. 75–76).
 MYSTIC_ARCANUM_L6_POOL: tuple[str, ...] = ("circle_of_death", "create_undead", "eyebite", "true_seeing")
+MYSTIC_ARCANUM_L7_POOL: tuple[str, ...] = ("etherealness", "finger_of_death", "forcecage")
+MYSTIC_ARCANUM_L8_POOL: tuple[str, ...] = ("befuddlement", "dominate_monster", "glibness", "power_word_stun")
+MYSTIC_ARCANUM_L9_POOL: tuple[str, ...] = ("foresight", "power_word_kill", "weird")
+MYSTIC_ARCANUM_POOLS: dict[int, tuple[str, ...]] = {
+    6: MYSTIC_ARCANUM_L6_POOL,
+    7: MYSTIC_ARCANUM_L7_POOL,
+    8: MYSTIC_ARCANUM_L8_POOL,
+    9: MYSTIC_ARCANUM_L9_POOL,
+}
+MYSTIC_ARCANUM_UNLOCK_LEVEL: dict[int, int] = {6: 11, 7: 13, 8: 15, 9: 17}
 
 FIENDISH_RESILIENCE_TYPES: tuple[str, ...] = (
     "acid",
@@ -119,6 +137,12 @@ WARLOCK_CLASS_SPELLS: frozenset[str] = frozenset({
     "contact_other_plane", "hold_monster",
     # L6
     "circle_of_death", "create_undead", "eyebite", "true_seeing",
+    # L7
+    "etherealness", "finger_of_death", "forcecage",
+    # L8
+    "befuddlement", "dominate_monster", "glibness", "power_word_stun",
+    # L9
+    "foresight", "power_word_kill", "weird",
 })
 
 # Exact spell metadata for the 6 newly added SRD 5.2 spells (for spell_lists.json sync).
@@ -340,6 +364,12 @@ ELDRITCH_INVOCATIONS: dict[str, InvocationDef] = {
         requires_invocation="thirsting_blade",
         description="Thirsting Blade grants two extra attacks (three total attacks per Attack action) with your pact weapon.",
     ),
+    "witch_sight": InvocationDef(
+        id="witch_sight",
+        label="Witch Sight",
+        min_level=15,
+        description="You have Truesight with a range of 30 feet.",
+    ),
 }
 
 PACT_OF_THE_TOME_SPELLS: tuple[str, ...] = (
@@ -362,13 +392,13 @@ def is_warlock(unit: Any) -> bool:
 
 def pact_slot_profile(level: int) -> tuple[int, int]:
     """Return (slot_count, slot_level) for Warlock Pact Magic at `level` (p. 71)."""
-    clamped = max(1, min(12, int(level or 1)))
+    clamped = max(1, min(20, int(level or 1)))
     row = WARLOCK_TABLE[clamped]
     return row[3], row[4]
 
 
 def warlock_invocation_count(level: int) -> int:
-    clamped = max(1, min(12, int(level or 1)))
+    clamped = max(1, min(20, int(level or 1)))
     return WARLOCK_TABLE[clamped][0]
 
 
@@ -409,10 +439,37 @@ def eligible_invocations(unit: Any, level: int, current: Iterable[str] = ()) -> 
     return out
 
 
-def mystic_arcanum_l6(unit: Any) -> str:
+def mystic_arcanum_spell(unit: Any, rank: int) -> str:
+    pool = MYSTIC_ARCANUM_POOLS.get(rank, ())
+    if not pool:
+        return ""
     lc = getattr(unit, "level_choices", None) or {}
-    val = str(lc.get("mystic_arcanum_6", "") or "").strip()
-    return val if val in MYSTIC_ARCANUM_L6_POOL else ""
+    val = str(lc.get(f"mystic_arcanum_{rank}", "") or "").strip()
+    return val if val in pool else ""
+
+
+def mystic_arcanum_l6(unit: Any) -> str:
+    return mystic_arcanum_spell(unit, 6)
+
+
+def mystic_arcanum_l7(unit: Any) -> str:
+    return mystic_arcanum_spell(unit, 7)
+
+
+def mystic_arcanum_l8(unit: Any) -> str:
+    return mystic_arcanum_spell(unit, 8)
+
+
+def mystic_arcanum_l9(unit: Any) -> str:
+    return mystic_arcanum_spell(unit, 9)
+
+
+def mystic_arcanum_rank_for(unit: Any, spell_id: str) -> int | None:
+    lvl = int(getattr(unit, "class_level", 1) or 1)
+    for rank, unlock in MYSTIC_ARCANUM_UNLOCK_LEVEL.items():
+        if lvl >= unlock and spell_id == mystic_arcanum_spell(unit, rank):
+            return rank
+    return None
 
 
 def fiendish_resilience_type(unit: Any) -> str:
@@ -516,7 +573,8 @@ def warlock_free_cast_available(unit: Unit, spell_id: str) -> bool:
         if spell_id == "invisibility" and has_invocation(unit, "one_with_shadows"):
             return True
         return True
-    if spell_id == mystic_arcanum_l6(unit) and unit.feature_uses.get("mystic_arcanum_6", 0) > 0:
+    arc_rank = mystic_arcanum_rank_for(unit, spell_id)
+    if arc_rank is not None and unit.feature_uses.get(f"mystic_arcanum_{arc_rank}", 0) > 0:
         return True
     if spell_id == "water_breathing" and has_invocation(unit, "gift_of_the_depths") and unit.feature_uses.get("gift_of_the_depths", 0) > 0:
         return True
@@ -531,8 +589,9 @@ def consume_warlock_free_cast(unit: Unit, spell_id: str) -> bool:
         return False
     if spell_id in warlock_at_will_spells(unit):
         return True
-    if spell_id == mystic_arcanum_l6(unit) and unit.feature_uses.get("mystic_arcanum_6", 0) > 0:
-        unit.feature_uses["mystic_arcanum_6"] -= 1
+    arc_rank = mystic_arcanum_rank_for(unit, spell_id)
+    if arc_rank is not None and unit.feature_uses.get(f"mystic_arcanum_{arc_rank}", 0) > 0:
+        unit.feature_uses[f"mystic_arcanum_{arc_rank}"] -= 1
         return True
     if spell_id == "water_breathing" and has_invocation(unit, "gift_of_the_depths") and unit.feature_uses.get("gift_of_the_depths", 0) > 0:
         unit.feature_uses["gift_of_the_depths"] -= 1
@@ -560,9 +619,10 @@ def warlock_always_prepared(unit: Any, level: int | None = None) -> list[str]:
             out.extend(FIEND_SPELLS_L9)
     if lvl >= 9:
         out.append("contact_other_plane")
-    arc = mystic_arcanum_l6(unit)
-    if lvl >= 11 and arc:
-        out.append(arc)
+    for rank, unlock in MYSTIC_ARCANUM_UNLOCK_LEVEL.items():
+        arc = mystic_arcanum_spell(unit, rank)
+        if lvl >= unlock and arc:
+            out.append(arc)
     for inv_id in warlock_invocations(unit):
         spec = ELDRITCH_INVOCATIONS[inv_id]
         if spec.at_will_spell:
@@ -584,8 +644,11 @@ def warlock_feature_capacity(unit: Unit) -> dict[str, int]:
         caps["dark_ones_own_luck"] = max(1, ability_modifier(unit.charisma))
     if unit.class_level >= 9:
         caps["contact_patron"] = 1
-    if unit.class_level >= 11 and mystic_arcanum_l6(unit):
-        caps["mystic_arcanum_6"] = 1
+    if unit.class_level >= 14 and is_subclass(unit, "warlock", "fiend_patron"):
+        caps["hurl_through_hell"] = 1
+    for rank, unlock in MYSTIC_ARCANUM_UNLOCK_LEVEL.items():
+        if unit.class_level >= unlock and mystic_arcanum_spell(unit, rank):
+            caps[f"mystic_arcanum_{rank}"] = 1
     if has_invocation(unit, "gift_of_the_depths"):
         caps["gift_of_the_depths"] = 1
     if has_invocation(unit, "gift_of_the_protectors"):
@@ -615,6 +678,8 @@ def sync_warlock_traits(unit: Unit) -> None:
         unit.darkvision_feet = max(unit.darkvision_feet, 120)
         if "devils_sight" not in unit.senses:
             unit.senses = [*unit.senses, "devils_sight"]
+    if has_invocation(unit, "witch_sight") and "truesight_30" not in unit.senses:
+        unit.senses = [*unit.senses, "truesight_30"]
     for res in warlock_damage_resistances(unit):
         if res not in unit.damage_resistances:
             unit.damage_resistances = [*unit.damage_resistances, res]
@@ -645,8 +710,10 @@ def recover_warlock_long_rest(unit: Unit) -> None:
 
 
 def magical_cunning_regain_count(unit: Unit) -> int:
-    """Level 2 Magical Cunning (p. 72): regain up to half max Pact slots (round up)."""
+    """Level 2 Magical Cunning (p. 72): half max Pact slots (round up); Level 20 Eldritch Master: all."""
     max_slots, _rank = pact_slot_profile(unit.class_level)
+    if unit.class_level >= 20:
+        return max_slots
     return ceil(max_slots / 2)
 
 
@@ -668,7 +735,7 @@ def install_c5_warlock_abilities(abilities_map: dict, ability_cls) -> None:
             duration_rounds=0,
             range_feet=120,
             touch=False,
-            max_targets=3,
+            max_targets=4,
             target_filter="hostile",
             multi_confirm=False,
             icon="eldritch_blast",
@@ -678,8 +745,8 @@ def install_c5_warlock_abilities(abilities_map: dict, ability_cls) -> None:
             requires_seen=False,
             description=(
                 "Evocation Cantrip (Warlock, SRD 5.2 p. 127). Range 120 ft. Hurl crackling Force "
-                "beams: 1 beam (L1), 2 beams (L5), 3 beams (L11). Ranged spell attack per beam, "
-                "1d10 Force damage (+CHA with Agonizing Blast; push 10 ft with Repelling Blast)."
+                "beams: 1 beam (L1), 2 beams (L5), 3 beams (L11), 4 beams (L17). Ranged spell attack "
+                "per beam, 1d10 Force damage (+CHA with Agonizing Blast; push 10 ft with Repelling Blast)."
             ),
         ),
         ability_cls(

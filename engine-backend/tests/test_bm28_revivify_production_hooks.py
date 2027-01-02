@@ -402,7 +402,7 @@ def test_actual_pending_named_save_replay_and_schema6_quiet_digest_load(tmp_path
     stored = ManualStore(tmp_path).get(quiet.id)
     raw = stored.model_dump(mode='json')
     from adventure.campaign_state import SCHEMA13_STATE_DEFAULTS
-    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS
+    from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS, SCHEMA14_UNIT_DEFAULTS
     # A genuine historical v6 save predates Schema-12 level_choices metadata.
     for unit in session._work.state.party.units.values():
         unit.level_choices = {}
@@ -417,6 +417,8 @@ def test_actual_pending_named_save_replay_and_schema6_quiet_digest_load(tmp_path
         schema6_state.pop(field, None)
     for hero_row in schema6_state['party']['units'].values():
         for field in SCHEMA12_UNIT_DEFAULTS:
+            hero_row.pop(field, None)
+        for field in SCHEMA14_UNIT_DEFAULTS:
             hero_row.pop(field, None)
     for rec_row in schema6_state['party']['records'].values():
         for field in SCHEMA12_RECORD_DEFAULTS:
@@ -435,6 +437,8 @@ def test_actual_pending_named_save_replay_and_schema6_quiet_digest_load(tmp_path
         raw['origin']['snapshot']['state'].pop(field, None)
     for hero_row in raw['origin']['snapshot']['state']['party']['units'].values():
         for field in SCHEMA12_UNIT_DEFAULTS:
+            hero_row.pop(field, None)
+        for field in SCHEMA14_UNIT_DEFAULTS:
             hero_row.pop(field, None)
     for rec_row in raw['origin']['snapshot']['state']['party']['records'].values():
         for field in SCHEMA12_RECORD_DEFAULTS:

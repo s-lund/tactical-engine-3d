@@ -57,8 +57,9 @@ def test_facts_json_matches_pinned_srd_5_2_pdf():
         lvl: sum(1 for s in fresh["spells"].values() if s["level"] == lvl)
         for lvl in (4, 5, 6)
     }
-    assert counts == EXPECTED_COUNTS == {4: 34, 5: 38, 6: 31}
-    assert len(fresh["spells"]) == 103
+    assert counts == {4: 34, 5: 38, 6: 31}
+    assert {lvl: EXPECTED_COUNTS[lvl] for lvl in (4, 5, 6)} == {4: 34, 5: 38, 6: 31}
+    assert sum(counts.values()) == 103
 
 
 def test_baseline_matrix_structure_engine_and_test_refs_clean():
@@ -82,14 +83,20 @@ def test_baseline_counts_warlock_split_and_49_gap_owners():
     assert len(L5_SPELLS) >= 18
     assert len(L6_SPELLS) >= 14
     assert len(L4_L6_SPELLS) == len(L4_SPELLS) + len(L5_SPELLS) + len(L6_SPELLS)
-    warlock_l4_l6 = {sid for sid in WARLOCK_NEW_SPELL_IDS if sid in facts["spells"]}
+    warlock_l4_l6 = {
+        sid for sid in WARLOCK_NEW_SPELL_IDS
+        if sid in facts["spells"] and facts["spells"][sid]["level"] in (4, 5, 6)
+    }
     assert warlock_l4_l6 == {"contact_other_plane", "geas"}
     assert L4_L6_SPELLS.isdisjoint(warlock_l4_l6)
 
     selectable_l4_l6 = {sid for sid, entry in engine.spell_lists.items() if entry["level"] in (4, 5, 6)}
     assert selectable_l4_l6 == L4_L6_SPELLS | warlock_l4_l6
 
-    gap_ids = {sid for sid, row in rows.items() if row["status"] == "gap"}
+    gap_ids = {
+        sid for sid, row in rows.items()
+        if facts["spells"][sid]["level"] in (4, 5, 6) and row["status"] == "gap"
+    }
     assert gap_ids.issubset(set(GAP_OWNERS))
     assert selectable_l4_l6.isdisjoint(gap_ids)
     assert len(selectable_l4_l6) + len(gap_ids) == 103
@@ -293,7 +300,8 @@ def test_zero_gap_gate_rejects_baseline_and_accepts_completed_level():
     rows = copy.deepcopy(load_rows())
 
     assert requested_levels("") == (4, 5, 6)  # TKT-114, TKT-115 and TKT-116 closed all three levels.
-    assert requested_levels("4") == requested_levels("all") == (4, 5, 6)
+    assert requested_levels("4") == (4, 5, 6)
+    assert requested_levels("all") == (4, 5, 6, 7, 8, 9)
     assert require_zero_gaps(facts, rows, (4, 5, 6)) == []
 
     # One missing piece of evidence reopens its level.
@@ -326,4 +334,4 @@ def test_zero_gap_gate_rejects_baseline_and_accepts_completed_level():
             "playwright": f"docs/evidence/{sid}.png",
         }
     assert require_zero_gaps(facts, rows, (4,)) == []
-    assert CLOSEOUT_OWNER == {4: "TKT-114", 5: "TKT-115", 6: "TKT-116"}
+    assert {k: CLOSEOUT_OWNER[k] for k in (4, 5, 6)} == {4: "TKT-114", 5: "TKT-115", 6: "TKT-116"}

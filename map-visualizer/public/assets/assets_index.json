@@ -2376,6 +2376,42 @@
       }
     ]
   },
+  "sprites/abilities/icons/antimagic_field.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "antimagic_field"
+      }
+    ],
+    "kind": "antimagic_field",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/abilities/icons/antipathy_sympathy.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "antipathy_sympathy"
+      }
+    ],
+    "kind": "antipathy_sympathy",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/arcane_eye.png": {
     "type": "image",
     "status": "indexed",
@@ -2449,6 +2485,24 @@
         "query": "v=4"
       }
     ]
+  },
+  "sprites/abilities/icons/arcane_sword.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "arcane_sword"
+      }
+    ],
+    "kind": "arcane_sword",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/arcanists_magic_aura.png": {
     "type": "image",
@@ -2614,6 +2668,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/befuddlement.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "befuddlement"
+      }
+    ],
+    "kind": "befuddlement",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/bestow_curse.png": {
     "type": "image",
     "status": "indexed",
@@ -2742,6 +2814,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/blink_steps.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "blink_steps"
+      }
+    ],
+    "kind": "blink_steps",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/blur.png": {
     "type": "image",
     "status": "indexed",
@@ -2759,6 +2849,42 @@
         "id": "blur"
       }
     ]
+  },
+  "sprites/abilities/icons/boon_of_combat_prowess.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "boon_of_combat_prowess"
+      }
+    ],
+    "kind": "boon_of_combat_prowess",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/abilities/icons/boon_of_fate.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "boon_of_fate"
+      }
+    ],
+    "kind": "boon_of_fate",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/breath_weapon.png": {
     "type": "image",
@@ -3178,6 +3304,24 @@
         "id": "conjure_animals"
       }
     ]
+  },
+  "sprites/abilities/icons/conjure_celestial.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "conjure_celestial"
+      }
+    ],
+    "kind": "conjure_celestial",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/conjure_elemental.png": {
     "type": "image",
@@ -3734,6 +3878,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/delayed_blast_fireball.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "delayed_blast_fireball"
+      }
+    ],
+    "kind": "delayed_blast_fireball",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/detect_evil_and_good.png": {
     "type": "image",
     "status": "indexed",
@@ -4043,6 +4205,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/divine_word.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "divine_word"
+      }
+    ],
+    "kind": "divine_word",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/dominate_beast.png": {
     "type": "image",
     "status": "indexed",
@@ -4060,6 +4240,24 @@
         "id": "dominate_beast"
       }
     ]
+  },
+  "sprites/abilities/icons/dominate_monster.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "dominate_monster"
+      }
+    ],
+    "kind": "dominate_monster",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/dominate_person.png": {
     "type": "image",
@@ -4096,6 +4294,24 @@
         "id": "draconic_flight"
       }
     ]
+  },
+  "sprites/abilities/icons/dragon_wings.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "dragon_wings"
+      }
+    ],
+    "kind": "dragon_wings",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/dragons_breath.png": {
     "type": "image",
@@ -4151,6 +4367,24 @@
         "query": "v=4"
       }
     ]
+  },
+  "sprites/abilities/icons/earthquake.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "earthquake"
+      }
+    ],
+    "kind": "earthquake",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/eldritch_blast.png": {
     "type": "image",
@@ -4298,6 +4532,24 @@
         "query": "v=2"
       }
     ]
+  },
+  "sprites/abilities/icons/etherealness.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "etherealness"
+      }
+    ],
+    "kind": "etherealness",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/expeditious_retreat.png": {
     "type": "image",
@@ -4589,6 +4841,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/finger_of_death.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "finger_of_death"
+      }
+    ],
+    "kind": "finger_of_death",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/fire_bolt.png": {
     "type": "image",
     "status": "indexed",
@@ -4625,6 +4895,24 @@
         "id": "fire_shield"
       }
     ]
+  },
+  "sprites/abilities/icons/fire_storm.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "fire_storm"
+      }
+    ],
+    "kind": "fire_storm",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/fireball.png": {
     "type": "image",
@@ -4879,6 +5167,42 @@
       }
     ]
   },
+  "sprites/abilities/icons/forcecage.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "forcecage"
+      }
+    ],
+    "kind": "forcecage",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/abilities/icons/foresight.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "foresight"
+      }
+    ],
+    "kind": "foresight",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/freedom_of_movement.png": {
     "type": "image",
     "status": "indexed",
@@ -4987,6 +5311,24 @@
         "id": "giant_insect"
       }
     ]
+  },
+  "sprites/abilities/icons/glibness.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "glibness"
+      }
+    ],
+    "kind": "glibness",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/globe_of_invulnerability.png": {
     "type": "image",
@@ -5479,6 +5821,42 @@
       }
     ]
   },
+  "sprites/abilities/icons/holy_aura.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "holy_aura"
+      }
+    ],
+    "kind": "holy_aura",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/abilities/icons/holy_nimbus.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "holy_nimbus"
+      }
+    ],
+    "kind": "holy_nimbus",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/hunters_mark.png": {
     "type": "image",
     "status": "indexed",
@@ -5497,6 +5875,24 @@
         "query": "v=4"
       }
     ]
+  },
+  "sprites/abilities/icons/hurl_through_hell.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "hurl_through_hell"
+      }
+    ],
+    "kind": "hurl_through_hell",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/hypnotic_pattern.png": {
     "type": "image",
@@ -5589,6 +5985,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/incendiary_cloud.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "incendiary_cloud"
+      }
+    ],
+    "kind": "incendiary_cloud",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/indomitable.png": {
     "type": "image",
     "status": "indexed",
@@ -5680,6 +6094,24 @@
         "id": "instant_summons"
       }
     ]
+  },
+  "sprites/abilities/icons/intimidating_presence.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "intimidating_presence"
+      }
+    ],
+    "kind": "intimidating_presence",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/invisibility.png": {
     "type": "image",
@@ -6174,6 +6606,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/mass_heal.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "mass_heal"
+      }
+    ],
+    "kind": "mass_heal",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/mass_healing_word.png": {
     "type": "image",
     "status": "indexed",
@@ -6210,6 +6660,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/maze.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "maze"
+      }
+    ],
+    "kind": "maze",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/meld_into_stone.png": {
     "type": "image",
     "status": "indexed",
@@ -6245,6 +6713,25 @@
         "id": "mending"
       }
     ]
+  },
+  "sprites/abilities/icons/merge_with_shadows.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "merge_with_shadows",
+        "query": "v=2"
+      }
+    ],
+    "kind": "merge_with_shadows",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/message.png": {
     "type": "image",
@@ -6447,6 +6934,42 @@
       }
     ]
   },
+  "sprites/abilities/icons/meteor_swarm.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "meteor_swarm"
+      }
+    ],
+    "kind": "meteor_swarm",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/abilities/icons/mind_blank.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "mind_blank"
+      }
+    ],
+    "kind": "mind_blank",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/mind_spike.png": {
     "type": "image",
     "status": "indexed",
@@ -6610,6 +7133,60 @@
       }
     ]
   },
+  "sprites/abilities/icons/nature_magician.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "nature_magician"
+      }
+    ],
+    "kind": "nature_magician",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/abilities/icons/natures_sanctuary.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "natures_sanctuary"
+      }
+    ],
+    "kind": "natures_sanctuary",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/abilities/icons/natures_veil.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "natures_veil"
+      }
+    ],
+    "kind": "natures_veil",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/nondetection.png": {
     "type": "image",
     "status": "indexed",
@@ -6646,6 +7223,24 @@
         "query": "v=1"
       }
     ]
+  },
+  "sprites/abilities/icons/overchannel.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "overchannel"
+      }
+    ],
+    "kind": "overchannel",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/pact_of_the_blade.png": {
     "type": "image",
@@ -6875,6 +7470,60 @@
       }
     ]
   },
+  "sprites/abilities/icons/power_word_heal.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "power_word_heal"
+      }
+    ],
+    "kind": "power_word_heal",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/abilities/icons/power_word_kill.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "power_word_kill"
+      }
+    ],
+    "kind": "power_word_kill",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/abilities/icons/power_word_stun.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "power_word_stun"
+      }
+    ],
+    "kind": "power_word_stun",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/prayer_of_healing.png": {
     "type": "image",
     "status": "indexed",
@@ -6929,6 +7578,42 @@
         "query": "v=4"
       }
     ]
+  },
+  "sprites/abilities/icons/prismatic_spray.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "prismatic_spray"
+      }
+    ],
+    "kind": "prismatic_spray",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/abilities/icons/prismatic_wall.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "prismatic_wall"
+      }
+    ],
+    "kind": "prismatic_wall",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/private_sanctum.png": {
     "type": "image",
@@ -7060,6 +7745,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/quivering_palm.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "quivering_palm"
+      }
+    ],
+    "kind": "quivering_palm",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/rage.png": {
     "type": "image",
     "status": "indexed",
@@ -7152,6 +7855,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/regenerate.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "regenerate"
+      }
+    ],
+    "kind": "regenerate",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/reincarnate.png": {
     "type": "image",
     "status": "indexed",
@@ -7224,6 +7945,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/resurrection.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "resurrection"
+      }
+    ],
+    "kind": "resurrection",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/retaliation.png": {
     "type": "image",
     "status": "indexed",
@@ -7241,6 +7980,24 @@
         "id": "retaliation"
       }
     ]
+  },
+  "sprites/abilities/icons/reverse_gravity.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "reverse_gravity"
+      }
+    ],
+    "kind": "reverse_gravity",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/revivify.png": {
     "type": "image",
@@ -8119,6 +8876,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/storm_of_vengeance.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "storm_of_vengeance"
+      }
+    ],
+    "kind": "storm_of_vengeance",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/storms_thunder.png": {
     "type": "image",
     "status": "indexed",
@@ -8136,6 +8911,24 @@
         "id": "storms_thunder"
       }
     ]
+  },
+  "sprites/abilities/icons/stroke_of_luck.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "stroke_of_luck"
+      }
+    ],
+    "kind": "stroke_of_luck",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/stunning_strike.png": {
     "type": "image",
@@ -8208,6 +9001,42 @@
         "id": "sunbeam"
       }
     ]
+  },
+  "sprites/abilities/icons/sunburst.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "sunburst"
+      }
+    ],
+    "kind": "sunburst",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
+  "sprites/abilities/icons/superior_defense.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "superior_defense"
+      }
+    ],
+    "kind": "superior_defense",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/tactical_master.png": {
     "type": "image",
@@ -8337,6 +9166,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/time_stop.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "time_stop"
+      }
+    ],
+    "kind": "time_stop",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/tiny_hut.png": {
     "type": "image",
     "status": "indexed",
@@ -8427,6 +9274,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/true_resurrection.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "true_resurrection"
+      }
+    ],
+    "kind": "true_resurrection",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/true_seeing.png": {
     "type": "image",
     "status": "indexed",
@@ -8462,6 +9327,24 @@
         "id": "true_strike"
       }
     ]
+  },
+  "sprites/abilities/icons/tsunami.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "tsunami"
+      }
+    ],
+    "kind": "tsunami",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/turn_undead.png": {
     "type": "image",
@@ -8763,6 +9646,24 @@
       }
     ]
   },
+  "sprites/abilities/icons/weird.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "weird"
+      }
+    ],
+    "kind": "weird",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
+  },
   "sprites/abilities/icons/wholeness_of_body.png": {
     "type": "image",
     "status": "indexed",
@@ -8871,6 +9772,24 @@
         "id": "wind_wall"
       }
     ]
+  },
+  "sprites/abilities/icons/wish.png": {
+    "category": "abilities/icons",
+    "frame_size": [
+      256,
+      256
+    ],
+    "frames": 1,
+    "frontend_bindings": [
+      {
+        "group": "ABILITY_ICONS",
+        "id": "wish"
+      }
+    ],
+    "kind": "wish",
+    "role": "hud_icon",
+    "status": "indexed",
+    "type": "image"
   },
   "sprites/abilities/icons/word_of_recall.png": {
     "type": "image",

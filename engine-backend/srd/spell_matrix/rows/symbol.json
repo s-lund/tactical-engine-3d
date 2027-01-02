@@ -1,0 +1,41 @@
+{
+ "id": "symbol",
+ "status": "gap",
+ "owner": "TKT-216",
+ "closeout": "TKT-207",
+ "grants": [],
+ "access": {
+  "selectable": false,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "gap"
+  },
+  "exploration": {
+   "status": "gap"
+  }
+ },
+ "presentation": {
+  "icon": "symbol",
+  "asset": null
+ },
+ "persistence": {
+  "kind": "gap",
+  "note": "Deferred open-ended/extraplanar/polymorph/domain L7-L9 spell; tracked as an explicit matrix gap."
+ },
+ "evidence": {
+  "pytest": [],
+  "reload": null,
+  "playwright": null
+ },
+ "adaptation": {
+  "kind": "needs_decision",
+  "topics": [
+   "persistent_world_change",
+   "open_ended_command"
+  ],
+  "note": "Permanent location-bound rune trap with open-ended trigger clauses and 1,000 GP diamond powder needs persistent trap architecture."
+ },
+ "known_deviations": []
+}

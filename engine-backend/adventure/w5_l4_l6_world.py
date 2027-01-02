@@ -345,6 +345,8 @@ class W5L4L6SpellsWorld:
                 ))
         from adventure.world_spells_l4_l6 import collect_utility_actions
         rows.extend(collect_utility_actions(self, units))
+        from adventure.world_spells_l7_l9 import collect_utility_actions as collect_l7_l9_actions
+        rows.extend(collect_l7_l9_actions(self, units))
         return rows
 
     # ------------------------------------------------------------------
@@ -353,6 +355,9 @@ class W5L4L6SpellsWorld:
 
     def _w5_l4_l6_action(self: WorldSession, action_id: str) -> bool:
         """Handle `spell-w5:<spell>:<caster>[:<target>]` exploration actions. Returns True if handled."""
+        if action_id.startswith("spell-l7:"):
+            from adventure.world_spells_l7_l9 import dispatch_l7_l9_world_action
+            return dispatch_l7_l9_world_action(self, action_id)
         if not action_id.startswith("spell-w5:"):
             from adventure.world_spells_l4_l6 import dispatch_custom_world_action
             return dispatch_custom_world_action(self, action_id)
@@ -791,3 +796,5 @@ class W5L4L6SpellsWorld:
                 self.equipment_state.pop(key, None)
         from adventure.world_spells_l4_l6 import run_tick_effects
         run_tick_effects(self, rounds)
+        from adventure.world_spells_l7_l9 import tick_effects as tick_l7_l9_effects
+        tick_l7_l9_effects(self, rounds)

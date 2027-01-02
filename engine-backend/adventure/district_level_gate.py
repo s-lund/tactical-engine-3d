@@ -61,7 +61,7 @@ def confirmed_party_level(party, level: int = 5) -> bool:
             return False
         if unit.class_kit == 'sorcerer':
             from srd.c1_choices import METAMAGIC
-            expected_mm = 4 if unit.class_level >= 10 else 2
+            expected_mm = 6 if unit.class_level >= 17 else (4 if unit.class_level >= 10 else 2)
             if (
                 len(unit.metamagic_choices) != expected_mm
                 or len(set(unit.metamagic_choices)) != expected_mm

@@ -11,8 +11,8 @@ import sys
 import pytest
 
 from adventure.campaign_state import (CampaignRecord, RECORD_V5_TO_V6,
-    SCHEMA6_STATE_DEFAULTS, SCHEMA13_STATE_DEFAULTS, validate_snapshot, CURRENT_SCHEMA, RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10, _v10_to_v11, _v11_to_v12, _v12_to_v13)
-from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS
+    SCHEMA6_STATE_DEFAULTS, SCHEMA13_STATE_DEFAULTS, validate_snapshot, CURRENT_SCHEMA, RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13, RECORD_V13_TO_V14, _v5_to_v6, _v6_to_v7, _v7_to_v8, _v8_to_v9, _v9_to_v10, _v10_to_v11, _v11_to_v12, _v12_to_v13, _v13_to_v14)
+from models import SCHEMA12_RECORD_DEFAULTS, SCHEMA12_UNIT_DEFAULTS, SCHEMA14_UNIT_DEFAULTS
 from adventure.campaign_state import migrate_record_payload
 from adventure.campaign_store import CampaignStore
 from campaign_manual_saves import _legacy_shape
@@ -37,6 +37,8 @@ def old_five(value):
             for hero in data[name]['state']['party']['units'].values():
                 for field in SCHEMA12_UNIT_DEFAULTS:
                     hero.pop(field, None)
+                for field in SCHEMA14_UNIT_DEFAULTS:
+                    hero.pop(field, None)
                 hero.pop('wild_shape_forms', None)
             for rec in data[name]['state']['party']['records'].values():
                 for field in SCHEMA12_RECORD_DEFAULTS:
@@ -57,8 +59,8 @@ def test_five_migration_changes_only_four_empty_tables_in_both_snapshots():
     original = deepcopy(old)
     migrated = CampaignRecord.model_validate(old)
     assert old == original
-    assert migrated.schema_version == CURRENT_SCHEMA == 13
-    assert migrated.migrations == [*value.migrations, RECORD_V5_TO_V6, RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13]
+    assert migrated.schema_version == CURRENT_SCHEMA == 14
+    assert migrated.migrations == [*value.migrations, RECORD_V5_TO_V6, RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13, RECORD_V13_TO_V14]
     # Check the actual raw migration before set-valued fields are rebuilt by
     # Pydantic. JSON order of known/visited-location sets is not stored history;
     # every ordered list and resource still compares exactly, without sorting.
@@ -70,8 +72,8 @@ def test_five_migration_changes_only_four_empty_tables_in_both_snapshots():
     assert historical_seven['schema_version'] == 7
     expected_eight = _v7_to_v8(deepcopy(historical_seven))
     assert expected_eight['schema_version'] == 8
-    assert successor == _v12_to_v13(_v11_to_v12(_v10_to_v11(_v9_to_v10(_v8_to_v9(deepcopy(expected_eight))))))
-    assert successor['migrations'] == [*result['migrations'], RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13]
+    assert successor == _v13_to_v14(_v12_to_v13(_v11_to_v12(_v10_to_v11(_v9_to_v10(_v8_to_v9(deepcopy(expected_eight)))))))
+    assert successor['migrations'] == [*result['migrations'], RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13, RECORD_V13_TO_V14]
     for name in ('snapshot', 'precombat'):
         for field in SCHEMA13_STATE_DEFAULTS:
             assert successor[name]['state'].pop(field) == SCHEMA13_STATE_DEFAULTS[field]
@@ -81,11 +83,14 @@ def test_five_migration_changes_only_four_empty_tables_in_both_snapshots():
         for hero in successor[name]['state']['party']['units'].values():
             for field in SCHEMA12_UNIT_DEFAULTS:
                 assert hero.pop(field) == SCHEMA12_UNIT_DEFAULTS[field]
+            for field in SCHEMA14_UNIT_DEFAULTS:
+                assert hero.pop(field) == SCHEMA14_UNIT_DEFAULTS[field]
             assert 'wild_shape_forms' not in hero
         for rec in successor[name]['state']['party']['records'].values():
             for field in SCHEMA12_RECORD_DEFAULTS:
                 assert rec.pop(field) == SCHEMA12_RECORD_DEFAULTS[field]
             assert 'wild_shape_forms' not in rec
+    assert successor['migrations'].pop() == RECORD_V13_TO_V14
     assert successor['migrations'].pop() == RECORD_V12_TO_V13
     assert successor['migrations'].pop() == RECORD_V11_TO_V12
     assert successor['migrations'].pop() == RECORD_V10_TO_V11
@@ -143,8 +148,8 @@ def test_true_new_process_reads_migration_without_rewriting_original(tmp_path):
               'print(r.model_dump_json())')
     out = subprocess.check_output([sys.executable, '-c', script], text=True)
     migrated = CampaignRecord.model_validate_json(out)
-    assert migrated.schema_version == CURRENT_SCHEMA == 13
-    assert migrated.migrations[-8:] == [RECORD_V5_TO_V6, RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13]
+    assert migrated.schema_version == CURRENT_SCHEMA == 14
+    assert migrated.migrations[-9:] == [RECORD_V5_TO_V6, RECORD_V6_TO_V7, RECORD_V7_TO_V8, RECORD_V8_TO_V9, RECORD_V9_TO_V10, RECORD_V10_TO_V11, RECORD_V11_TO_V12, RECORD_V12_TO_V13, RECORD_V13_TO_V14]
     assert migrated == CampaignRecord.model_validate(json.loads(raw))
     assert payload(store, value.id) == raw
 

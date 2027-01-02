@@ -24,7 +24,9 @@ from typing import Any, Literal
 #     (learnings/2026-12-28-regional-server-fixes.md).
 # 3 — Castle Intrigue, 29 December 2026: the Vault-Anchor Charm also stops the Life Drain of
 #     Specters and Wraiths, and a fight begun with the Solar-Prism Lantern counts as sunlit.
-COMBAT_RULES_VERSION: int = 3
+# 4 — C5 Tier 4 (Levels 13–20, Schema 14 L7–L9 spell slots, all 12 classes & subclasses
+#     L13–L20 features, 7 Epic Boon feats) and 36 Level 7–9 SRD 5.2 spells, 1 January 2027.
+COMBAT_RULES_VERSION: int = 4
 MECHANICAL_DIGEST_VERSION: int = 1
 
 DISTRICT_LEGACY_DIGEST_KIND: Literal['district-manual-v1'] = 'district-manual-v1'

@@ -10,11 +10,11 @@ def choices(unit, level):
     result = []
     gaining = level > unit.class_level
     if unit.class_kit == 'sorcerer' and level >= 2:
-        expected_meta = 4 if level >= 10 else 2
+        expected_meta = 6 if level >= 17 else (4 if level >= 10 else 2)
         if not unit.metamagic_choices:
             result.append(AdvancementChoice(id='metamagic', label='Metamagic',
                 count=expected_meta, options=list(METAMAGIC),
-                recommended=(['empowered', 'quickened', 'subtle', 'twinned'][:expected_meta]),
+                recommended=(['empowered', 'quickened', 'subtle', 'twinned', 'careful', 'heightened'][:expected_meta]),
                 optional=not gaining))
         elif len(unit.metamagic_choices) < expected_meta:
             needed = expected_meta - len(unit.metamagic_choices)

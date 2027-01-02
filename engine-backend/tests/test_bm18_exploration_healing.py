@@ -317,9 +317,9 @@ def test_potions_and_free_casts_stay_separate_from_paid_slots(tmp_path):
 
 @pytest.mark.parametrize('ability,lighting,slot,setup,message', [
     ('cure_wounds', 'bright', 3, lambda s: None, 'Need a 3rd-level slot.'),
-    ('cure_wounds', 'bright', 0, lambda s: None, 'Choose a represented spell slot level from 1 to 6.'),
-    ('cure_wounds', 'bright', 7, lambda s: None, 'Choose a represented spell slot level from 1 to 6.'),
-    ('cure_wounds', 'bright', True, lambda s: None, 'Choose a represented spell slot level from 1 to 6.'),
+    ('cure_wounds', 'bright', 0, lambda s: None, 'Choose a represented spell slot level from 1 to 9.'),
+    ('cure_wounds', 'bright', 10, lambda s: None, 'Choose a represented spell slot level from 1 to 9.'),
+    ('cure_wounds', 'bright', True, lambda s: None, 'Choose a represented spell slot level from 1 to 9.'),
     ('cure_wounds', 'bright', 2, lambda s: setattr(s.party.units['ada'], 'hp', s.party.units['ada'].hp_max),
      'That creature is already at full Hit Points.'),
     ('cure_wounds', 'bright', 2, lambda s: setattr(s.party.units['ada'], 'dead', True), 'Ada is dead.'),
@@ -514,7 +514,7 @@ def test_tkt62_api_rejects_forged_rank_potion_rank_stale_revision_and_stale_targ
     rev = before['revision']
 
     # Forged ranks fail strict Pydantic validation (422).
-    for bad_rank in (0, 7, -1, '2', True, 1.5):
+    for bad_rank in (0, 10, -1, '2', True, 1.5):
         intent(tab, {'type': 'heal', 'hero': cleric_id, 'ability': 'cure_wounds',
                      'target': target_id, 'slot_level': bad_rank}, status=422)
 

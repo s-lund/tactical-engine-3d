@@ -8,12 +8,12 @@ from pydantic import ValidationError
 from models import CastAction, DroppedHeldItem, Unit, Vec3
 
 
-@pytest.mark.parametrize('rank', [1, 2, 3, 4, 5, 6, None])
+@pytest.mark.parametrize('rank', [1, 2, 3, 4, 5, 6, 7, 8, 9, None])
 def test_paid_slot_request_accepts_only_supported_rank(rank):
     assert CastAction(unit_id='hero', ability_id='spell', slot_level=rank).slot_level == rank
 
 
-@pytest.mark.parametrize('rank', [0, 7, True, '3', 3.0])
+@pytest.mark.parametrize('rank', [0, 10, True, '3', 3.0])
 def test_invalid_paid_slot_is_refused_at_the_api_type_boundary(rank):
     with pytest.raises(ValidationError):
         CastAction(unit_id='hero', ability_id='spell', slot_level=rank)

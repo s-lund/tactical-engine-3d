@@ -140,7 +140,8 @@ def obstacles(context, observer, target, roster):
             continue
         feet = physical_foot_height(geometry, unit)
         body = (10 if unit.summon_kind == 'steed'
-                else {'giant_spider_natural': 10, 'awakened_tree_natural': 15}.get(unit.kind, 5))
+                else {'giant_spider_natural': 10, 'giant_insect_centipede': 10, 'giant_insect_wasp': 10,
+                      'awakened_tree_natural': 15}.get(unit.kind, 5))
         result.append((degree, _boxes(unit.occupied_cells(), feet, feet + body)))
     return tuple(result)
 
@@ -262,7 +263,8 @@ def _measured_can_see(context, observer, target, roster, *, fog_target, fog_rost
             return False
     if 'faerie_fire' in target.conditions:
         return True
-    if 'invisible' in target.conditions and (set(observer.senses) & {'truesight'}
+    from srd.epic_boons import has_truesight_to
+    if 'invisible' in target.conditions and (has_truesight_to(observer, target)
                                              or 'see_invisibility' in observer.conditions):
         return True
     if any(e['spell'] == 'invisibility' for e in target.status_sources):

@@ -115,6 +115,10 @@ class StatusAbilityMixin:
         if breath:
             count,die = breath['slot']+1,6
         faces = self._maybe_empower(caster, dice.roll_faces(count, die), die) if ability.id != 'faerie_fire' else []
+        if faces and hasattr(self, '_tier4_apply_overchannel'):
+            oc = self._tier4_apply_overchannel(caster, ability, dice, dice_count=len(faces), die_sides=die)
+            if oc is not None:
+                faces = oc
         total = self._cut_damage_roll(caster, dice, sum(faces), ability.label) if faces else 0
         dc = unit_spell_save_dc(caster, ability.id)
         if breath:
@@ -226,26 +230,44 @@ class StatusAbilityMixin:
             {(t.x, t.y) for _, area in local_areas if area.ability_id == 'web' for t in area.tiles}
             | {(t.x, t.y) for _, area in local_areas if area.ability_id == 'insect_plague' for t in area.tiles}
         )
+        from srd.epic_boons import blindsight_range_squares, truesight_range_squares
         for unit in self.units.values():
             radius = unit.darkvision_feet // 5
             if not unit.equipment_managed and has_darkvision(unit.kind):
                 radius = max(radius, 12)
             if 'darkvision' in unit.conditions:
                 radius = max(radius, 30)
-            unit.unlit_cells = {(x, y) for x in range(self.grid.width) for y in range(self.grid.height)
-                if self.arena_dark and (x, y) not in bright | dim
-                and math.hypot(x-unit.position.x, y-unit.position.y) > radius + 1e-9
-                and 'blindsight' not in unit.senses and 'truesight' not in unit.senses}
+            ts_range = truesight_range_squares(unit)
+            bs_range = blindsight_range_squares(unit)
+            ds_range = 24 if 'devils_sight' in unit.senses else 0
+            see_dark_range = max(ts_range, bs_range, ds_range)
+            ux, uy = unit.position.x, unit.position.y
+            unit.unlit_cells = {
+                (x, y)
+                for x in range(self.grid.width)
+                for y in range(self.grid.height)
+                if self.arena_dark
+                and (x, y) not in (bright | dim)
+                and math.hypot(x - ux, y - uy) > radius + 1e-9
+                and (see_dark_range == 0 or max(abs(x - ux), abs(y - uy)) > see_dark_range)
+            }
             illusion_cells: set[tuple[int, int]] = set()
-            if 'truesight' not in unit.senses:
-                for source in self.units.values():
-                    for area in source.area_effects:
-                        if area.ability_id == 'silent_image' or (
-                            area.ability_id == 'minor_illusion' and area.meta.get('mode') == 'image'
-                        ):
-                            if unit.id != area.source_id and unit.id not in area.meta.get('disbelieved_by', []):
-                                illusion_cells.update((t.x, t.y) for t in area.tiles)
-            unit.obscured_cells = (fog if 'truesight' in unit.senses else (fog | darkness)) | illusion_cells
+            for source in self.units.values():
+                for area in source.area_effects:
+                    if area.ability_id == 'silent_image' or (
+                        area.ability_id == 'minor_illusion' and area.meta.get('mode') == 'image'
+                    ):
+                        if unit.id != area.source_id and unit.id not in area.meta.get('disbelieved_by', []):
+                            for t in area.tiles:
+                                if ts_range == 0 or max(abs(t.x - ux), abs(t.y - uy)) > ts_range:
+                                    illusion_cells.add((t.x, t.y))
+            obscuring_darkness = {
+                cell for cell in darkness
+                if see_dark_range == 0 or max(abs(cell[0] - ux), abs(cell[1] - uy)) > see_dark_range
+            }
+            # Physical obscurement (Fog Cloud, Stinking Cloud, Cloudkill, Sleet Storm, Walls)
+            # ALWAYS obscures sight even with Truesight (SRD 5.2 Rules Glossary → Truesight p. 192).
+            unit.obscured_cells = fog | obscuring_darkness | illusion_cells
             unit.lightly_obscured_cells = set(lightly_obscured)
             unit.terrain_cover = getattr(self, 'mechanical_cover', {})
         self._sync_silence_units()
@@ -467,6 +489,28 @@ class StatusAbilityMixin:
         from srd.c5_l3_spells import C5_L3_AREAS
         from srd.c5_l3_remaining import L3_REMAINING_AREAS
         from srd.c5_l4_l6_spells import L4_L6_AREAS
+        from srd.c5_tier4 import TIER4_AREAS
+        from srd.spells_l7_l9 import L7_L9_AREAS
+        if ability.id in L7_L9_AREAS:
+            from game_spells_l7_l9 import run_valid_area_origins
+            valid = run_valid_area_origins(self, caster, ability)
+            if valid is not None:
+                return [Vec2(x=x, y=y) for x, y in valid]
+            origin = (caster.position.x, caster.position.y)
+            reach = max(1, ability.range_feet // 5)
+            return [
+                Vec2(x=x, y=y)
+                for x in range(self.grid.width) for y in range(self.grid.height)
+                if max(abs(x - origin[0]), abs(y - origin[1])) <= reach
+            ]
+        if ability.id in TIER4_AREAS:
+            origin = (caster.position.x, caster.position.y)
+            reach = max(1, ability.range_feet // 5)
+            return [
+                Vec2(x=x, y=y)
+                for x in range(self.grid.width) for y in range(self.grid.height)
+                if max(abs(x - origin[0]), abs(y - origin[1])) <= reach
+            ]
         if ability.id in L3_REMAINING_AREAS:
             valid = self._c5_l3_rem_valid_area_origins(caster, ability)
             if valid is not None:
@@ -564,6 +608,15 @@ class StatusAbilityMixin:
         from srd.c5_l3_spells import C5_L3_AREAS
         from srd.c5_l3_remaining import L3_REMAINING_AREAS
         from srd.c5_l4_l6_spells import L4_L6_AREAS
+        from srd.c5_tier4 import TIER4_AREAS
+        from srd.spells_l7_l9 import L7_L9_AREAS
+        if ability.id in L7_L9_AREAS:
+            from game_spells_l7_l9 import run_area_preview
+            preview = run_area_preview(self, caster, ability, aim)
+            return [Vec2(x=x, y=y) for x, y in preview[0]] if preview else []
+        if ability.id in TIER4_AREAS:
+            t4 = self._tier4_area_shape(caster, ability, aim)
+            return t4 if t4 is not None else []
         if ability.id in L3_REMAINING_AREAS:
             preview = self._c5_l3_rem_area_preview(caster, ability, aim)
             return [Vec2(x=x, y=y) for x, y in preview[0]] if preview else []

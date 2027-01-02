@@ -1,0 +1,56 @@
+{
+ "id": "etherealness",
+ "status": "implemented",
+ "owner": "TKT-207",
+ "closeout": "TKT-207",
+ "grants": [
+  "warlock/mystic_arcanum@13"
+ ],
+ "access": {
+  "selectable": true,
+  "restrictions": [
+   {
+    "classes": [
+     "warlock"
+    ],
+    "kind": "mystic_arcanum",
+    "reason": "Warlock Pact Magic slots cap at level 5; level 7 Warlock spells are selected once per Long Rest via Mystic Arcanum at class level 13.",
+    "srd": "Classes -> Warlock -> Mystic Arcanum (pp. 74-76), rules/SRD_CC_v5.2.pdf"
+   }
+  ]
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_tier4:etherealness"
+   ]
+  },
+  "exploration": {
+   "status": "not_applicable",
+   "reason": "Combat spell in the shipped contract; no separate out-of-combat utility action is modeled."
+  }
+ },
+ "presentation": {
+  "icon": "etherealness",
+  "asset": "assets/sprites/abilities/icons/etherealness.png"
+ },
+ "persistence": {
+  "kind": "combat_effect",
+  "note": "Border Ethereal state and spent L7 slot survive snapshot reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l7_l9_spells.py::test_l7_etherealness_tier4_cast_and_dismiss",
+   "tests/test_spell_matrix_l7_l9.py::test_l7_l9_facts_rows_and_engine_reconcile"
+  ],
+  "reload": "tests/test_c5_l7_l9_spells.py::test_l7_l9_snapshot_reload_persistence",
+  "playwright": "tmp/visual-checks/l7_l9_showcase.png (verified live HUD icons & 3D persistent zone VFX in ?check=c5_l7_l9)."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

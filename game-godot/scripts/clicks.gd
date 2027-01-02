@@ -149,7 +149,8 @@ const EMPTY_AREA := ["fog_cloud", "entangle", "web", "grease", "darkness", "sile
 	"silent_image", "move_silent_image", "sleet_storm", "stinking_cloud", "daylight", "find_steed", "steed_fey_step", "conjure_animals", "move_conjure_animals", "wind_wall", "plant_growth", "animate_dead", "magic_circle", "major_image", "move_major_image", "summon_dragon",
 	"dragon_breath", "dimension_door", "tree_stride_step", "arcane_eye", "arcane_eye_scout", "mislead_move", "move_earth", "move_earth_next", "wall_of_fire", "wall_of_stone", "wall_of_force", "wall_of_ice", "attack_ice", "wall_of_thorns", "blade_barrier", "black_tentacles",
 	"confusion", "vitriolic_sphere", "mass_cure_wounds", "cone_of_cold", "flame_strike", "animate_objects", "circle_of_death", "sunbeam", "sunbeam_bolt", "freezing_sphere", "freezing_sphere_hurl", "ice_storm", "cloudkill", "insect_plague", "guardian_of_faith", "breath_weapon",
-	"control_water", "faithful_hound", "faithful_hound_move", "giant_insect", "stone_shape", "arcane_hand", "conjure_elemental", "conjure_fey", "conjure_fey_command", "passwall"]
+	"control_water", "faithful_hound", "faithful_hound_move", "giant_insect", "stone_shape", "arcane_hand", "conjure_elemental", "conjure_fey", "conjure_fey_command", "passwall", "secret_chest_recall",
+	"natures_sanctuary", "forcecage", "fire_storm", "sunburst", "weird", "meteor_swarm", "blink_steps"]
 
 static func _limit(s: Dictionary, without := 1) -> int: return int(s.cast_target_limit) if s.get("cast_target_limit") != null else without
 

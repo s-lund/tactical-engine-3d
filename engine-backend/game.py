@@ -473,6 +473,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         self._aftermath_landing_announced = False
         self._arena_ai_start_count: int = 0
         self.arena_dark: bool = False
+        self.arena_dim: bool = False
         self.lantern_ids: set[str] = set()
         self.cultist_fled: bool = False
         self.w4_beast_parley_attempted: bool = False
@@ -708,6 +709,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         self._aftermath_landing_announced = False
         self._arena_ai_start_count = 0
         self.arena_dark = False
+        self.arena_dim = False
         self.lantern_ids = set()
         self.cultist_fled = False
         self.w4_beast_parley_attempted = False
@@ -962,7 +964,7 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
                 "portrait": effective_unit_portrait(unit),
                 "armor_class": effective_ac(unit),
                 "movement_max": self._measured_view_speed(unit),
-                "effects": collect_unit_effects(unit, self.units.values()),
+                "effects": collect_unit_effects(unit, self.units.values(), session=self),
                 "submerged": "drowning" in unit.conditions or (
                     unit.kind == "kessel" and (unit.position.x, unit.position.y) in self.water_tiles
                 ),
@@ -1256,7 +1258,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
                 attacker.concentrating_ability == "hunters_mark"
                 and defender.id in attacker.concentration_target_ids
             ):
-                mark_extra = dice.roll(2 if result.critical else 1, 6)
+                from srd.c5_l6_12_classes import hunters_mark_damage_die
+                mark_extra = dice.roll(2 if result.critical else 1, hunters_mark_damage_die(attacker))
             force_extra = mark_extra
             from srd.hunter_devotion import colossus, hit_damage_type
             hunter_extra = colossus(self, attacker, defender, dice, result.critical)
@@ -1266,6 +1269,15 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             from srd.wave_c import choose_preferred_damage_type, shillelagh_active
             if shillelagh_active(attacker):
                 weapon_type = choose_preferred_damage_type(defender, "force", weapon_type)
+            if result.d20 == 20:
+                from srd.epic_boons import irresistible_offense_nat20_bonus
+                io_bonus = irresistible_offense_nat20_bonus(attacker)
+                if io_bonus > 0:
+                    extra_lines.append((
+                        'damage',
+                        f'Overwhelming Strike (natural 20): +{io_bonus} extra {weapon_type} damage.',
+                        io_bonus,
+                    ))
             dealt = result.damage + sneak_extra + hunter_extra
             if attacker.class_kit == 'barbarian':
                 from srd.barbarian import frenzy_damage
@@ -1309,8 +1321,17 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             if hasattr(self, "_warlock_on_pact_weapon_hit"):
                 self._warlock_on_pact_weapon_hit(attacker, defender, dice=dice, critical=result.critical)
             from game_spells_l4_l6 import run_attack_hit as _run_l4_l6_attack_hit
+            from game_spells_l7_l9 import (
+                notify_time_stop_affect as _notify_ts,
+                run_attack_hit as _run_l7_l9_attack_hit,
+            )
 
             _run_l4_l6_attack_hit(self, attacker, defender, dice=dice, critical=result.critical)
+            _run_l7_l9_attack_hit(
+                self, attacker, defender, dice=dice, critical=result.critical,
+                melee=(attacker.attack_kind == "melee"),
+            )
+            _notify_ts(self, attacker, [defender])
             dispatch_attack_damage_reactions(
                 defender,
                 attacker,
@@ -1321,6 +1342,10 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             )
             if hasattr(self, "_monk_offer_stunning_strike") and attacker.attack_kind == "melee":
                 self._monk_offer_stunning_strike(attacker, defender)
+            if hasattr(self, "_tier4_offer_quivering_palm") and attacker.attack_kind == "melee":
+                self._tier4_offer_quivering_palm(attacker, defender)
+            if hasattr(self, "_tier4_offer_hurl_through_hell"):
+                self._tier4_offer_hurl_through_hell(attacker, defender)
             if hasattr(self, "_species_on_attack_hit"):
                 self._species_on_attack_hit(attacker, defender, damage_dealt=taken)
         if "enfeebled_next" in attacker.conditions:
@@ -1341,6 +1366,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
                 attacker.mastery_used.append('nick')
             else:
                 attacker.bonus_available = False
+                if hasattr(self, "_end_merge_with_shadows"):
+                    self._end_merge_with_shadows(attacker, "Bonus Action")
             attacker.light_extra_ready = False
         attacker_facing = facing_toward(origin, target)
         defender_facing = facing_toward(target, origin)
@@ -1630,6 +1657,17 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             self._recompute_reachable(unit)
         else:
             self._reachable = {}
+        if hasattr(self, "_maybe_offer_blink_steps"):
+            blink_actor = unit
+            if blink_actor is None or not blink_actor.feature_uses.get("blink_steps_auto", 0):
+                blink_actor = next(
+                    (
+                        u for u in self.units.values()
+                        if u.controller == "player" and u.feature_uses.get("blink_steps_auto", 0)
+                    ),
+                    None,
+                )
+            self._maybe_offer_blink_steps(blink_actor)
         return self.to_state()
 
     def _begin_player_turn(self) -> GameState:
@@ -1663,6 +1701,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             if unit.controller == "player" and unit.hp > 0:
                 if not self.initiative_order:
                     self._raven_start_turn(unit)
+                    if hasattr(self, "_tier4_turn_start"):
+                        self._tier4_turn_start(unit)
                 from srd.c1_support import reset_aim
                 reset_aim(unit)
                 unit.command_turn = False
@@ -1795,16 +1835,22 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         # action for Magic when a non-Magic action can use the restricted one.
         if unit.extra_action and not magic:
             unit.extra_action = False
+            if hasattr(self, "_end_merge_with_shadows"):
+                self._end_merge_with_shadows(unit, "Action")
             return
         if unit.action_available:
             unit.action_available = False
             if "slowed" in unit.conditions:
                 unit.bonus_available = False
+            if hasattr(self, "_end_merge_with_shadows"):
+                self._end_merge_with_shadows(unit, "Action")
             return
         if unit.extra_action:
             if magic:
                 raise ValueError(ACTION_SURGE_MAGIC_REASON)
             unit.extra_action = False
+            if hasattr(self, "_end_merge_with_shadows"):
+                self._end_merge_with_shadows(unit, "Action")
             return
         raise ValueError(ACTION_SPENT_REASON)
 
@@ -2077,6 +2123,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         if not ok:
             raise ValueError(reason or "Cannot Hide")
         unit.bonus_available = False
+        if hasattr(self, "_end_merge_with_shadows"):
+            self._end_merge_with_shadows(unit, "Bonus Action")
         self._resolve_hide_check(unit)
         self.show_deployment_zone = False
         return self._finish_player_after_action(unit)
@@ -2249,6 +2297,40 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         self._attack_actions.clear()
         if self.initiative_order:
             return self._finish_individual_turn()
+        # Time Stop (L9 p. 169): consecutive extra turns for the caster before enemies act.
+        ts_caster = next(
+            (
+                u for u in self.units.values()
+                if u.controller == "player" and not u.dead and u.hp > 0
+                and isinstance(u.spell_modifiers.get("time_stop"), dict)
+                and int(u.spell_modifiers["time_stop"].get("turns_left", 0)) > 0
+            ),
+            None,
+        )
+        if ts_caster is not None:
+            ts = ts_caster.spell_modifiers["time_stop"]
+            rem = int(ts.get("turns_left", 0)) - 1
+            if rem <= 0:
+                ts_caster.spell_modifiers.pop("time_stop", None)
+                ts_caster.conditions = [c for c in ts_caster.conditions if c != "time_stop"]
+            else:
+                ts["turns_left"] = rem
+            self._c5_l4_l6_turn_end(ts_caster)
+            self._spell_slot_turn.reset()
+            ts_caster.action_available = True
+            ts_caster.bonus_available = True
+            ts_caster.reaction_available = True
+            ts_caster.movement_remaining = ts_caster.movement_max
+            ts_caster.leveled_spell_this_turn = False
+            self._c5_l4_l6_turn_start(ts_caster)
+            self.selected_unit_id = ts_caster.id
+            self._disarm()
+            self._recompute_reachable(ts_caster)
+            self._push_log(
+                "spell", actor=ts_caster.name, attack_name="Time Stop",
+                text=f"Time Stop: {ts_caster.name} begins an extra turn ({rem} remaining after this turn).",
+            )
+            return self.to_state()
         from srd.barbarian import end_turn, start_turn
         for unit in self.units.values():
             if unit.class_kit == 'barbarian':
@@ -2661,6 +2743,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             actor_disadvantage=unit_untrained_armor(unit),
         )
         unit.action_available = False
+        if hasattr(self, "_end_merge_with_shadows"):
+            self._end_merge_with_shadows(unit, "Action")
         if result.success:
             unit.conditions = [
                 item for item in unit.conditions if item not in {"restrained", "drowning"}
@@ -2958,7 +3042,10 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         from game_c5_scrolls import _ScrollFizzled
         caster = self.units.get(action.unit_id)
         try:
-            return self._cast_inner(action)
+            out = self._cast_inner(action)
+            if caster is not None and hasattr(self, "_maybe_offer_blink_steps") and self._maybe_offer_blink_steps(caster):
+                return self.to_state()
+            return out
         except _ScrollFizzled:
             return self.to_state()
         finally:
@@ -3013,6 +3100,8 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
                 return self._resolve_jump_leap(caster, ability, action.target)
             if ability.id == "clouds_jaunt":
                 return self._resolve_clouds_jaunt(caster, ability, action.target)
+            if ability.id == "blink_steps":
+                return self._resolve_blink_steps(caster, ability, action.target)
             if ability.id in {"wild_companion", "familiar_reappear", "unseen_servant", "command_unseen_servant"}:
                 return self._resolve_wave_d2_empty_tile(caster, ability, action.target)
             return self._resolve_misty_step(caster, ability, action.target)
@@ -3842,11 +3931,24 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             faces = self._maybe_empower(caster, list(result.damage_faces), damage_die)
             faces = self._c5_burst_damage_faces(caster, ability, faces=faces,
                 die=damage_die, dice=dice, hit=hit)
+            io_bonus = 0
+            if result.d20 == 20:
+                from srd.epic_boons import irresistible_offense_nat20_bonus
+                io_bonus = irresistible_offense_nat20_bonus(caster)
             result = replace(
                 result,
-                damage=self._cut_damage_roll(caster, dice, sum(faces) + damage_modifier, ability.label),
+                damage=self._cut_damage_roll(caster, dice, sum(faces) + damage_modifier + io_bonus, ability.label),
                 damage_faces=tuple(faces),
             )
+            if io_bonus > 0:
+                self._push_log(
+                    "damage",
+                    actor=caster.name,
+                    target=target.name,
+                    damage=io_bonus,
+                    attack_name="Overwhelming Strike",
+                    text=f"{caster.name}'s Overwhelming Strike (natural 20) adds +{io_bonus} extra {damage_type} damage!",
+                )
         if hit:
             if not c5_damage_ready and self._offer_uncanny_dodge(target, attacker=caster, result=result,
                 components=[(result.damage, damage_type)], continuation='_finish_spell_attack',
@@ -3860,8 +3962,16 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
             if self.underwater and damage_type == 'fire' and taken < result.damage:
                 doused = taken
             from game_spells_l4_l6 import run_attack_hit as _run_l4_l6_attack_hit
+            from game_spells_l7_l9 import (
+                notify_time_stop_affect as _notify_ts,
+                run_attack_hit as _run_l7_l9_attack_hit,
+            )
 
             _run_l4_l6_attack_hit(self, caster, target, dice=dice, critical=result.critical)
+            _run_l7_l9_attack_hit(
+                self, caster, target, dice=dice, critical=result.critical, melee=bool(melee),
+            )
+            _notify_ts(self, caster, [target])
             if half:
                 self._push_log('damage', actor=target.name, target=caster.name,
                     text=f'{target.name} uses Uncanny Dodge; takes {taken} damage from this attack.', damage=taken)
@@ -4108,8 +4218,12 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
         if target.hp >= target.hp_max and not shift_paths:
             raise ValueError(FULL_HP_REASON)
         dice = Dice(self.rng)
-        # Beacon of Hope p. 112: regain the maximum number of HP possible from any healing.
-        if "beacon_of_hope" in target.conditions:
+        # Beacon of Hope p. 112 & Life Cleric L17 Supreme Healing p. 40: maximize healing dice.
+        from srd.c5_tier4 import has_supreme_healing
+        supreme = has_supreme_healing(caster) and (
+            ability.kind == "spell" or ability.id == "divine_spark_heal"
+        )
+        if "beacon_of_hope" in target.conditions or supreme:
             faces = [die] * dice_count
         else:
             faces = dice.roll_faces(dice_count, die)
@@ -4234,16 +4348,23 @@ class _GameSessionBase(C5FireballMixin, C5RevivifyMixin, C5FlightMixin, C5FearMi
     def _resolve_lay_on_hands(
         self, caster: Unit, ability, target: Unit, *, amount: int | None = None
     ) -> GameState:
+        from srd.c5_tier4 import RESTORING_TOUCH_CONDITIONS, has_restoring_touch
+        pool = caster.feature_uses.get("lay_on_hands", 0)
+        if pool <= 0:
+            raise ValueError(NO_POOL_REASON)
+        curable = sorted(RESTORING_TOUCH_CONDITIONS.intersection(target.conditions)) if (has_restoring_touch(caster) and pool >= 5) else []
+        if amount is None and not curable:
+            if 'healing_blocked' in target.conditions:
+                raise ValueError('Chill Touch prevents regaining Hit Points.')
+            if target.hp >= target.hp_max:
+                raise ValueError(FULL_HP_REASON)
+        cap = max(0, target.hp_max - max(target.hp, 0))
+        if amount is None:
+            return self._offer_healing_allocation(caster, target, pool)
         if 'healing_blocked' in target.conditions:
             raise ValueError('Chill Touch prevents regaining Hit Points.')
         if target.hp >= target.hp_max:
             raise ValueError(FULL_HP_REASON)
-        pool = caster.feature_uses.get("lay_on_hands", 0)
-        if pool <= 0:
-            raise ValueError(NO_POOL_REASON)
-        cap = max(0, target.hp_max - max(target.hp, 0))
-        if amount is None:
-            return self._offer_healing_allocation(caster, target, pool)
         healed = amount
         if not 1 <= healed <= min(pool, cap):
             raise ValueError('Invalid healing allocation.')
@@ -4822,6 +4943,8 @@ from game_c5_species import C5SpeciesMixin
 from game_c5_monk import C5MonkMixin
 from game_c5_warlock import C5WarlockMixin
 from game_c5_scrolls import C5ScrollMixin
+from game_epic_boons import EpicBoonMixin
+from game_c5_tier4 import C5Tier4Mixin
 
 
 from game_botanical_quiet_movement import QuietMovementGameMixin
@@ -4836,7 +4959,7 @@ class GameSession(
     BotanicalSceneRuntimeMixin, BotanicalFireballVolumeMixin, AuthoredObjectAttackMixin,
     MonsterWebMixin, WaveBMixin, WaveCMixin, WaveDMixin, WaveD2Mixin, W4UtilityMixin,
     C5L3Mixin, C5L3RemainingMixin, C5L4L6Mixin, C5L6To12ClassMixin,
-    C5SpeciesMixin, C5MonkMixin, C5WarlockMixin, C5ScrollMixin, SmokingBayCombatMixin, _GameSessionBase,
+    C5SpeciesMixin, C5MonkMixin, C5WarlockMixin, C5ScrollMixin, EpicBoonMixin, C5Tier4Mixin, SmokingBayCombatMixin, _GameSessionBase,
 ):
     """Object/native owners precede the existing actual apply/HP/queue methods."""
     pass

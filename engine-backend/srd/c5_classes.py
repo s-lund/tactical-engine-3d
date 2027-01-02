@@ -56,6 +56,8 @@ def extra_attack_limit(unit: Unit, *, haste_action: bool = False) -> int:
     kit = kit_of_kind(unit.kind, unit.class_kit)
     required_sub = EXTRA_ATTACK_BUILDS.get(kit)
     if required_sub and is_subclass(unit, kit, required_sub):
+        if kit == "fighter" and unit.class_level >= 20:
+            return 4  # Fighter → Level 20: Three Extra Attacks, rules/SRD_CC_v5.2.pdf p48.
         if kit == "fighter" and unit.class_level >= 11:
             return 3  # Fighter → Level 11: Two Extra Attacks, rules/SRD_CC_v5.2.pdf p48.
         return 2
@@ -85,8 +87,8 @@ def bardic_inspiration_die(level: int) -> int:
 
 
 def available_slot_ranks(unit: Unit) -> list[int]:
-    """Return all spell slot ranks (1–6) with at least one unexpended slot."""
-    return [rank for rank in (1, 2, 3, 4, 5, 6) if getattr(unit, f"spell_slots_{rank}", 0) > 0]
+    """Return all spell slot ranks (1–9) with at least one unexpended slot."""
+    return [rank for rank in (1, 2, 3, 4, 5, 6, 7, 8, 9) if getattr(unit, f"spell_slots_{rank}", 0) > 0]
 
 
 def font_of_inspiration_reason(unit: Unit) -> str | None:

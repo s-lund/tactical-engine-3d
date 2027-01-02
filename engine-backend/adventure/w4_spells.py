@@ -102,8 +102,16 @@ class W4SpellsWorld(W4DivinationWorld, W4SurvivalWorld, W4WardsWorld, W4SocialWo
         if not ranks:
             raise ValueError(f"{caster.name} has no level {min_level}+ spell slot remaining.")
         rank = ranks[0]
-        setattr(caster, f"spell_slots_{rank}", getattr(caster, f"spell_slots_{rank}") - 1)
-        return f"L{rank} slot"
+        from srd.epic_boons import spend_cast_spell_slot
+        rng = getattr(self, "rng", None) or getattr(getattr(self, "dice", None), "rng", None)
+        if rng is None:
+            import random
+            rng = random.Random()
+        recalled = spend_cast_spell_slot(
+            caster, rank, rng,
+            log_fn=(self._note_learned if hasattr(self, "_note_learned") else None),
+        )
+        return f"L{rank} slot (recalled)" if recalled else f"L{rank} slot"
 
     def _w4_slot_status(self: WorldSession, caster, spell_id: str, min_level: int) -> tuple[bool, str | None, str]:
         if min_level == 1 and free_cast_available(caster, spell_id):

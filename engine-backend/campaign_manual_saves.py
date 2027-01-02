@@ -140,7 +140,7 @@ class ManualSave(m.Strict):
     - `2` (P3 atomic saves): self-contained; embeds optional `RegionalSnapshot`
       covered by the versioned integrity `digest` and never consults `campaign_arcs.sqlite3`.
     """
-    version: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] = CURRENT_SCHEMA
+    version: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] = CURRENT_SCHEMA
     format_version: Literal[1, 2] = LEGACY_MANUAL_SAVE_FORMAT
     summary: Summary
     origin: CampaignRecord
@@ -530,6 +530,11 @@ _UNIT_ADDED = {
         'spell_slots_5': 0, 'spell_slots_5_max': 0,
         'spell_slots_6': 0, 'spell_slots_6_max': 0,
     },
+    14: {
+        'spell_slots_7': 0, 'spell_slots_7_max': 0,
+        'spell_slots_8': 0, 'spell_slots_8_max': 0,
+        'spell_slots_9': 0, 'spell_slots_9_max': 0,
+    },
 }
 
 
@@ -561,7 +566,7 @@ def _legacy_shape(state, version, *, c2_shape='feature_latch'):
             for row in state['party']['units'].values():
                 if row.get(key, migrated) == migrated:
                     row.pop(key, None)
-            if schema == 12 and isinstance(state.get('native_scene_receipts'), dict):
+            if schema in (12, 14) and isinstance(state.get('native_scene_receipts'), dict):
                 for receipt in state['native_scene_receipts'].values():
                     if isinstance(receipt, dict):
                         for bucket in ('units', 'dead_bodies'):

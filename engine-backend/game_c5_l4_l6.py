@@ -338,6 +338,8 @@ class C5L4L6Mixin:
             self._apply_fire_shield_backlash(unit, source, Dice(self.rng))
         from game_spells_l4_l6 import run_on_damage
         run_on_damage(self, unit, amount, source=source, melee=melee)
+        from game_spells_l7_l9 import run_on_damage as _run_l7_l9_on_damage
+        _run_l7_l9_on_damage(self, unit, amount, source=source, melee=melee)
 
     # ------------------------------------------------------------------
     # Area preview & valid origins
@@ -1115,6 +1117,11 @@ class C5L4L6Mixin:
         self._spend_l4_l6_cast(caster, ability)
         self._disarm()
         self.show_deployment_zone = False
+        from game_spells_l7_l9 import check_teleport_blocked
+        tp_blocked = check_teleport_blocked(self, caster, dest)
+        if tp_blocked:
+            self._push_log("spell", actor=caster.name, attack_name=ability.label, text=tp_blocked)
+            return self.to_state()
         occ = {c for u in self.units.values() if u.id != caster.id and (companion is None or u.id != companion.id) and u.hp > 0 and not u.dead for c in u.occupied_cells()}
         # SRD p. 124: arriving in an occupied/blocked space deals 4d6 Force to travelers and teleport fails!
         if dest in occ or not self.grid.is_walkable(dest[0], dest[1]):
@@ -1498,6 +1505,8 @@ class C5L4L6Mixin:
             options.append(DecisionOption(id="condition", label="End Charmed or Petrified"))
         if any(e.get("spell") == "contact_other_plane" for e in target.status_sources):
             options.append(DecisionOption(id="contact", label="Mend the mind broken by Contact Other Plane"))
+        if "befuddlement" in target.conditions or "befuddled" in target.conditions:
+            options.append(DecisionOption(id="befuddlement", label="End Befuddlement"))
         if any(c in target.conditions for c in ("bestow_curse", "cursed")):
             options.append(DecisionOption(id="curse", label="Remove curse"))
         if isinstance(target.spell_modifiers.get("ability_reductions"), dict) and target.spell_modifiers["ability_reductions"]:
@@ -1552,6 +1561,12 @@ class C5L4L6Mixin:
         elif chosen == "contact":
             remove_status(target, spell="contact_other_plane")
             detail = f"mends {target.name}'s mind"
+        elif chosen == "befuddlement":
+            remove_status(target, spell="befuddlement")
+            target.conditions = [c for c in target.conditions if c not in {"befuddlement", "befuddled"}]
+            target.spell_modifiers.pop("befuddlement", None)
+            sync_status(target)
+            detail = f"ends Befuddlement on {target.name}"
         elif chosen == "curse":
             remove_status(target, spell="bestow_curse")
             target.conditions = [c for c in target.conditions if c not in {"bestow_curse", "cursed"}]
@@ -1817,9 +1832,25 @@ class C5L4L6Mixin:
             self._disarm()
             return self.to_state()
         elem = choice if choice in DRACONIC_ELEMENTS else "fire"
+        # Sorcerer → Draconic Sorcery → Level 18: Dragon Companion (p. 70) — optional non-Concentration 1-min mode.
+        from srd.c5_tier4 import has_dragon_companion
+        no_conc = False
+        if has_dragon_companion(caster):
+            mode_pick, _ = choose(
+                caster, "dragon_companion_mode", "Dragon Companion",
+                "Modify Summon Dragon so it requires no Concentration (1-minute duration)?",
+                [
+                    DecisionOption(id="conc", label="Standard (Concentration, 1 hour)"),
+                    DecisionOption(id="no_conc", label="Dragon Companion (No Concentration, 1 minute)"),
+                ],
+            )
+            no_conc = mode_pick == "no_conc"
         rank = self._spend_l4_l6_cast(caster, ability)
-        self._begin_concentration(caster, ability, [caster])
+        if not no_conc:
+            self._begin_concentration(caster, ability, [caster])
         dragon = make_draconic_spirit_unit(caster, origin, shared_element=elem, slot_level=rank)
+        if no_conc:
+            dragon.spell_modifiers["dragon_meta"] = {**(dragon.spell_modifiers.get("dragon_meta") or {}), "non_concentration": True, "rounds": 10}
         self.units[dragon.id] = dragon
         # Shared Resistances trait (p. 166): caster gains chosen element resistance until spell ends.
         if "draconic_shared_resistance" not in caster.conditions:
@@ -2607,11 +2638,11 @@ class C5L4L6Mixin:
         return self.to_state()
 
     def _resolve_heal_spell(self: GameSession, caster: Unit, ability, target: Unit) -> GameState:
-        """Heal (p. 139, rules/SRD_CC_v5.2.pdf): 60 ft restores 70 (+10/slot) HP + ends Blinded, Deafened, Poisoned."""
-        cured_conds = [c for c in ("blinded", "deafened", "poisoned") if c in target.conditions]
+        """Heal (p. 139, rules/SRD_CC_v5.2.pdf): 60 ft restores 70 (+10/slot) HP + ends Blinded, Deafened, Poisoned, Befuddlement."""
+        cured_conds = [c for c in ("blinded", "deafened", "poisoned", "befuddlement", "befuddled") if c in target.conditions]
         can_heal = target.hp < target.hp_max and "healing_blocked" not in target.conditions
         if not can_heal and not cured_conds:
-            raise ValueError(f"{target.name} is already at full Hit Points with no Blinded, Deafened, or Poisoned conditions.")
+            raise ValueError(f"{target.name} is already at full Hit Points with no Blinded, Deafened, Poisoned, or Befuddlement conditions.")
         rank = self._spend_l4_l6_cast(caster, ability)
         base_heal = 70 + 10 * max(0, rank - 6)
         disciple = (2 + rank) if is_subclass(caster, "cleric", "life_domain") else 0
@@ -2626,8 +2657,9 @@ class C5L4L6Mixin:
             target.conditions = [c for c in target.conditions if c != cond]
         target.status_sources = [
             e for e in target.status_sources
-            if not (set(e.get("conditions", [])) & {"blinded", "deafened", "poisoned"})
+            if not (set(e.get("conditions", [])) & {"blinded", "deafened", "poisoned", "befuddlement", "befuddled"})
         ]
+        target.spell_modifiers.pop("befuddlement", None)
         sync_status(target)
         # Blessed Healer (Life Cleric L6, p. 40)
         if target.id != caster.id and gained > 0 and is_subclass(caster, "cleric", "life_domain") and caster.class_level >= 6 and caster.hp < caster.hp_max:
@@ -3153,6 +3185,8 @@ class C5L4L6Mixin:
                 u.spell_modifiers.pop("black_tentacles", None)
         from game_spells_l4_l6 import run_end_concentration
         run_end_concentration(self, caster_id, ability_id, full_duration_elapsed=full_duration_elapsed)
+        from game_spells_l7_l9 import run_end_concentration as _run_l7_l9_end_conc
+        _run_l7_l9_end_conc(self, caster_id, ability_id, full_duration_elapsed=full_duration_elapsed)
 
     def _remove_l4_l6_summon(self: GameSession, uid: str) -> None:
         self.units.pop(uid, None)
@@ -3185,6 +3219,15 @@ class C5L4L6Mixin:
             self._stand_up(unit)
             self._push_log("heal", actor=unit.name, heal=1, attack_name="Aura of Life",
                            text=f"Aura of Life restores 1 Hit Point to {unit.name} at the start of their turn!")
+        # Regenerate (p. 158): 0-HP living target regains 1 HP at start of its turn.
+        if unit.hp == 0 and "regenerate" in unit.conditions and "healing_blocked" not in unit.conditions:
+            unit.hp = 1
+            self._stand_up(unit)
+            unit.spell_modifiers["_regenerated_this_turn"] = True
+            self._push_log(
+                "heal", actor=unit.name, target=unit.name, heal=1, attack_name="Regenerate",
+                text=f"Regenerate knits {unit.name}'s wounds, restoring 1 Hit Point ({unit.hp}/{unit.hp_max} HP).",
+            )
         if unit.hp <= 0:
             return
         # Sunbeam Blinded expires at start of caster's next turn (p. 166).
@@ -3218,6 +3261,8 @@ class C5L4L6Mixin:
                     self._trigger_guardian_of_faith(src, area, unit)
         from game_spells_l4_l6 import run_turn_start
         run_turn_start(self, unit)
+        from game_spells_l7_l9 import run_turn_start as _run_l7_l9_turn_start
+        _run_l7_l9_turn_start(self, unit)
 
     def _c5_l4_l6_turn_end(self: GameSession, unit: Unit) -> None:
         """End-of-turn L4–L6 triggers (Vitriolic Sphere burn, Phantasmal Killer, Contagion 3-save tracker, Confusion/Hold Monster retries, area hazards)."""
@@ -3356,6 +3401,8 @@ class C5L4L6Mixin:
                     self._refresh_area_projection()
         from game_spells_l4_l6 import run_turn_end
         run_turn_end(self, unit)
+        from game_spells_l7_l9 import run_turn_end as _run_l7_l9_turn_end
+        _run_l7_l9_turn_end(self, unit)
 
     def _c5_l4_l6_on_unit_moved(self: GameSession, unit: Unit) -> None:
         """Movement hook: keep Aura of Life centered on caster and trigger area entries."""
@@ -3386,3 +3433,5 @@ class C5L4L6Mixin:
                     self._trigger_guardian_of_faith(src, area, unit)
         from game_spells_l4_l6 import run_on_unit_moved
         run_on_unit_moved(self, unit)
+        from game_spells_l7_l9 import run_on_unit_moved as _run_l7_l9_on_unit_moved
+        _run_l7_l9_on_unit_moved(self, unit)

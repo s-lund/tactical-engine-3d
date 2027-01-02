@@ -60,6 +60,9 @@ _SAVE_CONDITION = {
     "hold_person": "paralyzed",
     "hold_monster": "paralyzed",
     "irresistible_dance": "charmed",
+    "intimidating_presence": "frightened",
+    "dominate_monster": "charmed",
+    "weird": "frightened",
 }
 
 
@@ -79,7 +82,14 @@ def format_dice_formula(
     return base
 
 
-def damage_trait_for(target: Unit, damage_type: str) -> DamageTrait:
+def damage_trait_for(
+    target: Unit,
+    damage_type: str,
+    *,
+    attacker: Unit | None = None,
+    units=(),
+    session=None,
+) -> DamageTrait:
     """Classify the target's active defense against `damage_type`.
 
     Mirrors srd.status.damage_after_traits (Resistance and Vulnerability,
@@ -97,6 +107,7 @@ def damage_trait_for(target: Unit, damage_type: str) -> DamageTrait:
 
     from srd.barbarian import raging
     from srd.c5_l6_12_classes import l6_12_damage_resistances
+    from srd.c5_tier4 import irresistible_offense_ignores_resistance, tier4_damage_resistances
 
     pfe_type = (
         str((target.spell_modifiers.get("protection_from_energy") or {}).get("damage_type", "")).lower()
@@ -108,9 +119,10 @@ def damage_trait_for(target: Unit, damage_type: str) -> DamageTrait:
         if "fire_shield" in target.conditions
         else ""
     )
-    resistant = bool(
+    resistant = False if irresistible_offense_ignores_resistance(attacker, kind) else bool(
         kind in target.damage_resistances
         or kind in l6_12_damage_resistances(target)
+        or tier4_damage_resistances(target, kind, units, session=session)
         or "all" in target.damage_resistances
         or "petrified" in target.conditions
         or "warding_bond" in target.conditions
@@ -133,16 +145,31 @@ def damage_trait_for(target: Unit, damage_type: str) -> DamageTrait:
 def _apply_damage_bounds(
     target: Unit,
     components: list[tuple[int, int, str]],
+    *,
+    attacker: Unit | None = None,
+    units=(),
+    session=None,
 ) -> tuple[int, int]:
     """Sum trait-adjusted (min, max) across one or more (raw_min, raw_max, type) parts."""
+    from srd.c5_l6_12_classes import l6_12_damage_resistances
+    from srd.c5_tier4 import tier4_damage_resistances
     total_min = 0
     total_max = 0
     for raw_min, raw_max, dtype in components:
         rmin = max(0, raw_min)
         rmax = max(rmin, raw_max)
-        if dtype and dtype != "elemental":
-            total_min += damage_after_traits(target, rmin, dtype)
-            total_max += damage_after_traits(target, rmax, dtype)
+        kind = dtype.strip().lower() if dtype else ""
+        if kind and kind != "elemental":
+            extra_res = bool(
+                kind in l6_12_damage_resistances(target)
+                or tier4_damage_resistances(target, kind, units, session=session)
+            )
+            total_min += damage_after_traits(
+                target, rmin, kind, source=attacker, extra_resistant=extra_res
+            )
+            total_max += damage_after_traits(
+                target, rmax, kind, source=attacker, extra_resistant=extra_res
+            )
         else:
             total_min += rmin
             total_max += rmax
@@ -159,8 +186,12 @@ def _cover_info(
 ) -> tuple[CoverDegree, int]:
     if ignore_cover:
         return "none", 0
+    from srd.c5_tier4 import tier4_half_cover_bonus
     deg = cover_between(attacker, target, units, botanical_context=botanical_context)
     bonus = cover_bonus(attacker, target, units, botanical_context=botanical_context)
+    t4_cov = tier4_half_cover_bonus(target, units)
+    if t4_cov > bonus:
+        return "half", t4_cov
     return deg, bonus  # type: ignore[return-value]
 
 
@@ -327,8 +358,15 @@ def weapon_target_preview(
             attacker.concentrating_ability == "hunters_mark"
             and defender.id in attacker.concentration_target_ids
         ):
-            components.append((1, 6, "force"))
-            extra_parts.append("+1d6 force")
+            from srd.c5_l6_12_classes import hunters_mark_damage_die
+            hm_die = hunters_mark_damage_die(attacker)
+            components.append((1, hm_die, "force"))
+            extra_parts.append(f"+1d{hm_die} force")
+        from srd.c5_l6_12_classes import brutal_strike_armed_effect
+        if brutal_strike_armed_effect(attacker) and strength_attack:
+            b_dice = 2 if attacker.class_level >= 17 else 1
+            components.append((b_dice, b_dice * 10, weapon_type))
+            extra_parts.append(f"+{b_dice}d10")
         if (
             attacker.concentrating_ability == "hex"
             and defender.id in attacker.concentration_target_ids
@@ -364,8 +402,8 @@ def weapon_target_preview(
             components.append((1, 6, "necrotic"))
             extra_parts.append("+1d6 necrotic")
 
-    dmg_min, dmg_max = _apply_damage_bounds(defender, components)
-    trait = damage_trait_for(defender, weapon_type)
+    dmg_min, dmg_max = _apply_damage_bounds(defender, components, attacker=attacker, units=units, session=session)
+    trait = damage_trait_for(defender, weapon_type, attacker=attacker, units=units, session=session)
     formula = " ".join([base_formula, *extra_parts]) if extra_parts else base_formula
 
     return AttackableUnit(
@@ -402,6 +440,22 @@ def _spell_damage_or_heal_spec(
     spell_mod = spellcasting_modifier(caster, aid)
     transmuted_type = str(caster.metamagic_cast.get("damage_type", "")).lower()
 
+    units_all = list(session.units.values())
+    from srd.c5_tier4 import (
+        divine_spark_dice_count,
+        has_supreme_healing,
+        overchannel_armed,
+    )
+    from srd.spell_access import SPELLS as _SPELLS_P9
+    _overchannel_active = (
+        overchannel_armed(caster)
+        and 1 <= rank <= 5
+        and "wizard" in (_SPELLS_P9.get(aid) or {}).get("classes", [])
+    )
+    _supreme_heal = has_supreme_healing(caster) and (
+        ability.kind == "spell" or aid == "divine_spark_heal"
+    )
+
     def dmg(
         count: int,
         die: int,
@@ -412,23 +466,29 @@ def _spell_damage_or_heal_spec(
         formula_override: str | None = None,
     ) -> dict[str, object]:
         eff_type = transmuted_type or dtype
-        raw_min = max(0, count + mod) if (count > 0 and die > 1) else max(0, mod)
         raw_max = max(0, count * die + mod) if (count > 0 and die > 1) else max(0, mod)
-        adj_min, adj_max = _apply_damage_bounds(target, [(raw_min, raw_max, eff_type)])
+        raw_min = raw_max if _overchannel_active else (max(0, count + mod) if (count > 0 and die > 1) else max(0, mod))
+        adj_min, adj_max = _apply_damage_bounds(target, [(raw_min, raw_max, eff_type)], attacker=caster, units=units_all, session=session)
+        base_f = formula_override or format_dice_formula(count, die, mod)
+        if _overchannel_active and count > 0 and die > 1:
+            base_f = f"{base_f} (Overchannel MAX)"
         return {
-            "damage_formula": formula_override or format_dice_formula(count, die, mod),
+            "damage_formula": base_f,
             "damage_type": eff_type,
             "damage_min": adj_min,
             "damage_max": adj_max,
-            "damage_trait": damage_trait_for(target, eff_type),
+            "damage_trait": damage_trait_for(target, eff_type, attacker=caster, units=units_all, session=session),
             "save_half_on_success": half_on_save,
         }
 
     def heal(count: int, die: int, mod: int = 0, *, formula_override: str | None = None) -> dict[str, object]:
-        hmin = max(0, count + mod) if (count > 0 and die > 1) else max(0, mod)
         hmax = max(0, count * die + mod) if (count > 0 and die > 1) else max(0, mod)
+        hmin = hmax if _supreme_heal else (max(0, count + mod) if (count > 0 and die > 1) else max(0, mod))
+        base_f = formula_override or format_dice_formula(count, die, mod)
+        if _supreme_heal and count > 0 and die > 1:
+            base_f = f"{base_f} (Supreme MAX)"
         return {
-            "heal_formula": formula_override or format_dice_formula(count, die, mod),
+            "heal_formula": base_f,
             "heal_min": hmin,
             "heal_max": hmax,
         }
@@ -444,13 +504,13 @@ def _spell_damage_or_heal_spec(
         parts = [(max(1, 1 + ag) * beams, max(1, 10 + ag) * beams, "force")]
         if has_hex:
             parts.append((beams, 6 * beams, "necrotic"))
-        adj_min, adj_max = _apply_damage_bounds(target, parts)
+        adj_min, adj_max = _apply_damage_bounds(target, parts, attacker=caster, units=units_all, session=session)
         return {
             "damage_formula": formula,
             "damage_type": "force",
             "damage_min": adj_min,
             "damage_max": adj_max,
-            "damage_trait": damage_trait_for(target, "force"),
+            "damage_trait": damage_trait_for(target, "force", attacker=caster, units=units_all, session=session),
             "save_half_on_success": False,
         }
     if aid in {"martial_arts_strike", "flurry_of_blows"}:
@@ -558,9 +618,9 @@ def _spell_damage_or_heal_spec(
         kind = str(breath.get("damage_type", "fire")).lower() if breath else "fire"
         return dmg(slot + 1, 6, kind, half_on_save=True)
     if aid == "divine_spark_harm":
-        return dmg(1, 8, "radiant", mod=ability_modifier(caster.wisdom), half_on_save=True)
+        return dmg(divine_spark_dice_count(c_level), 8, "radiant", mod=ability_modifier(caster.wisdom), half_on_save=True)
     if aid == "divine_spark_necrotic":
-        return dmg(1, 8, "necrotic", mod=ability_modifier(caster.wisdom), half_on_save=True)
+        return dmg(divine_spark_dice_count(c_level), 8, "necrotic", mod=ability_modifier(caster.wisdom), half_on_save=True)
     if aid == "breath_weapon":
         from srd.c5_species import dragonborn_breath_damage_type, dragonborn_breath_dice
         return dmg(dragonborn_breath_dice(c_level), 10, dragonborn_breath_damage_type(caster), half_on_save=True)
@@ -579,13 +639,13 @@ def _spell_damage_or_heal_spec(
     if aid == "ice_storm":
         b_dice = 2 + max(0, rank - 4)
         parts = [(b_dice, b_dice * 8, "bludgeoning"), (4, 24, "cold")]
-        adj_min, adj_max = _apply_damage_bounds(target, parts)
+        adj_min, adj_max = _apply_damage_bounds(target, parts, attacker=caster, units=units_all, session=session)
         return {
             "damage_formula": f"{b_dice}d8 bludg + 4d6 cold",
             "damage_type": "cold",
             "damage_min": adj_min,
             "damage_max": adj_max,
-            "damage_trait": damage_trait_for(target, "cold"),
+            "damage_trait": damage_trait_for(target, "cold", attacker=caster, units=units_all, session=session),
             "save_half_on_success": True,
         }
     if aid == "vitriolic_sphere":
@@ -601,13 +661,13 @@ def _spell_damage_or_heal_spec(
     if aid == "flame_strike":
         f_dice = 5 + max(0, rank - 5)
         parts = [(f_dice, f_dice * 6, "fire"), (5, 30, "radiant")]
-        adj_min, adj_max = _apply_damage_bounds(target, parts)
+        adj_min, adj_max = _apply_damage_bounds(target, parts, attacker=caster, units=units_all, session=session)
         return {
             "damage_formula": f"{f_dice}d6 fire + 5d6 radiant",
             "damage_type": "fire",
             "damage_min": adj_min,
             "damage_max": adj_max,
-            "damage_trait": damage_trait_for(target, "fire"),
+            "damage_trait": damage_trait_for(target, "fire", attacker=caster, units=units_all, session=session),
             "save_half_on_success": True,
         }
     if aid == "cloudkill":
@@ -632,6 +692,40 @@ def _spell_damage_or_heal_spec(
     if aid == "wall_of_thorns":
         return dmg(7 + max(0, rank - 6), 8, "piercing", half_on_save=True)
 
+    # --- Level 7–9 Tier-4 Spells & Features (SRD 5.2) ---
+    if aid == "quivering_palm_end":
+        return dmg(10, 12, "force", half_on_save=True)
+    if aid == "finger_of_death":
+        return dmg(7, 8, "necrotic", mod=30, half_on_save=True)
+    if aid == "fire_storm":
+        return dmg(7, 10, "fire", half_on_save=True)
+    if aid == "befuddlement":
+        return dmg(10, 12, "psychic", half_on_save=True)
+    if aid == "sunburst":
+        return dmg(12, 6, "radiant", half_on_save=True)
+    if aid == "weird":
+        return dmg(10, 10, "psychic", half_on_save=True)
+    if aid == "power_word_kill":
+        if target.hp <= 100:
+            return dmg(0, 1, "psychic", mod=target.hp, half_on_save=False, formula_override="Slay (≤100 HP)")
+        return dmg(12, 12, "psychic", half_on_save=False)
+    if aid == "meteor_swarm":
+        parts = [(20, 120, "fire"), (20, 120, "bludgeoning")]
+        adj_min, adj_max = _apply_damage_bounds(target, parts, attacker=caster, units=units_all, session=session)
+        return {
+            "damage_formula": "20d6 fire + 20d6 bludg",
+            "damage_type": "fire",
+            "damage_min": adj_min,
+            "damage_max": adj_max,
+            "damage_trait": damage_trait_for(target, "fire", attacker=caster, units=units_all, session=session),
+            "save_half_on_success": True,
+        }
+    if aid == "power_word_heal":
+        missing = max(0, target.hp_max - max(0, target.hp))
+        return heal(0, 1, mod=missing, formula_override=f"Full HP (+{missing}) + Cleanse")
+    if aid == "mass_heal":
+        return heal(0, 1, mod=700, formula_override="Up to 700 HP (party)")
+
     # --- Healing abilities ---
     from srd.feature_rules import disciple_healing
 
@@ -653,11 +747,12 @@ def _spell_damage_or_heal_spec(
     if aid == "potion_healing":
         return heal(2, 4, mod=2)
     if aid == "divine_spark_heal":
-        return heal(1, 8, mod=ability_modifier(caster.wisdom))
+        return heal(divine_spark_dice_count(c_level), 8, mod=ability_modifier(caster.wisdom))
     if aid == "second_wind":
         return heal(1, 10, mod=c_level)
     if aid == "lands_aid":
-        return heal(2, 6, mod=0)
+        from srd.wave_d2 import lands_aid_dice
+        return heal(lands_aid_dice(c_level), 6, mod=0)
     if aid == "lay_on_hands":
         pool = int(caster.feature_uses.get("lay_on_hands", 0))
         if pool > 0:
@@ -686,12 +781,23 @@ def _save_preview_for(
     elif ability.id == "breath_weapon":
         from srd.c5_species import dragonborn_breath_dc
         dc = dragonborn_breath_dc(caster)
+    elif ability.id == "intimidating_presence":
+        dc = 8 + ability_modifier(caster.strength) + caster.proficiency_bonus
+    elif ability.id == "quivering_palm_end":
+        from srd.c5_monk import focus_save_dc
+        dc = focus_save_dc(caster)
     ignore_cover = ability.id == "sacred_flame"
     score_attr = _ABILITY_SCORE_ATTR.get(save_ab, "dexterity")
     score = getattr(target, score_attr, 10)
-    adv = save_ab == "DEX" and is_dodging(target)
+    adv = (save_ab == "DEX" and is_dodging(target)) or (
+        ability.id == "dominate_monster" and target.controller != caster.controller
+    )
     from srd.w4_wards import effective_creature_type
-    disadv = ability.id == "shatter" and effective_creature_type(target) == "construct"
+    ctype = effective_creature_type(target)
+    disadv = (
+        (ability.id == "shatter" and ctype == "construct")
+        or (ability.id == "sunburst" and ctype in {"undead", "ooze"})
+    )
     preview = estimated_save_fail_chance(
         score=score,
         dc=dc,

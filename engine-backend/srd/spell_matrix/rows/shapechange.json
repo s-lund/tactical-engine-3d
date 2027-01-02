@@ -1,0 +1,40 @@
+{
+ "id": "shapechange",
+ "status": "gap",
+ "owner": "TKT-225",
+ "closeout": "TKT-209",
+ "grants": [],
+ "access": {
+  "selectable": false,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "gap"
+  },
+  "exploration": {
+   "status": "gap"
+  }
+ },
+ "presentation": {
+  "icon": "shapechange",
+  "asset": null
+ },
+ "persistence": {
+  "kind": "gap",
+  "note": "Deferred open-ended/extraplanar/polymorph/domain L7-L9 spell; tracked as an explicit matrix gap."
+ },
+ "evidence": {
+  "pytest": [],
+  "reload": null,
+  "playwright": null
+ },
+ "adaptation": {
+  "kind": "needs_decision",
+  "topics": [
+   "possession_identity"
+  ],
+  "note": "Repeating transformation into any non-Undead/Construct creature of CR <= level while retaining class features needs full bestiary-form switching."
+ },
+ "known_deviations": []
+}

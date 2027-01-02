@@ -14,34 +14,54 @@ ROUNDS_PER_HOUR = 600  # Playing the Game → Combat: a round represents 6 secon
 
 
 def feature_capacity(unit: Unit) -> dict[str, int]:
-    """Implemented class tables through level 12 across all ten classes; SRD 5.2, NOTICE."""
+    """Implemented class tables through level 20 across all twelve classes; SRD 5.2, NOTICE."""
     from srd.barbarian import rage_capacity
     from srd.classes import kit_of_kind
     from srd.dice import ability_modifier
+    from srd.feature_rules import has_feat
     kit = kit_of_kind(unit.kind, unit.class_kit)
     lvl = max(1, unit.class_level)
     second_wind = 4 if lvl >= 10 else (3 if lvl >= 4 else 2)
-    hunters_mark = 4 if lvl >= 9 else (3 if lvl >= 5 else 2)
-    channel_divinity = 3 if (kit == 'cleric' and lvl >= 6) or (kit == 'paladin' and lvl >= 11) else 2
-    wild_shape = 3 if lvl >= 6 else 2
+    hunters_mark = 6 if lvl >= 17 else (5 if lvl >= 13 else (4 if lvl >= 9 else (3 if lvl >= 5 else 2)))
+    if kit == 'cleric':
+        channel_divinity = 4 if lvl >= 18 else (3 if lvl >= 6 else 2)
+    elif kit == 'paladin':
+        channel_divinity = 3 if lvl >= 11 else 2
+    else:
+        channel_divinity = 2
+    wild_shape = 4 if lvl >= 17 else (3 if lvl >= 6 else 2)
+    action_surge = 2 if (kit == 'fighter' and lvl >= 17) else 1
+    indomitable = 3 if lvl >= 17 else (2 if lvl >= 13 else 1)
     values = {
         "second_wind": second_wind,
-        "action_surge": 1,
-        "indomitable": 1,
+        "action_surge": action_surge,
+        "indomitable": indomitable,
         "bardic": max(1, ability_modifier(unit.charisma)),
         "innate_sorcery": 2,
         "lay_on_hands": 5 * lvl,
         "hunters_mark_free": hunters_mark,
         "tireless": max(1, ability_modifier(unit.wisdom)),
+        "natures_veil": max(1, ability_modifier(unit.wisdom)),
         "find_steed_free": 1,
         "channel_divinity": channel_divinity,
         "divine_intervention": 1,
         "sorcery_points": lvl,
         "wild_shape": wild_shape,
         "natural_recovery_free": 1,
+        "nature_magician": 1,
         "divine_smite_free": 1,
+        "holy_nimbus": 1,
         "rage": rage_capacity(lvl),
+        "intimidating_presence": 1,
+        "persistent_rage_recover": 1,
+        "dragon_wings": 1,
+        "dragon_companion_free": 1,
+        "stroke_of_luck": 1,
+        "signature_spell_1": 1,
+        "signature_spell_2": 1,
     }
+    if has_feat(unit, "boon_of_fate"):
+        values["boon_of_fate"] = 1
     from srd.magic_initiate import free_use_key, grants_of
     for grant in grants_of(unit):
         values[free_use_key(grant.spell_list)] = 1
@@ -125,7 +145,7 @@ def arena_copy(saved: Unit, placement: Unit) -> Unit:
 
 def advance_level(unit: Unit, level: int) -> None:
     """New capacity becomes available; leveling never refunds earlier spending."""
-    ranks = (1, 2, 3, 4, 5, 6)
+    ranks = (1, 2, 3, 4, 5, 6, 7, 8, 9)
     spent = {n: max(0, getattr(unit, f"spell_slots_{n}_max") -
                       getattr(unit, f"spell_slots_{n}")) for n in ranks}
     excess = {n: max(0, getattr(unit, f"spell_slots_{n}") - getattr(unit, f"spell_slots_{n}_max")) for n in ranks}
@@ -169,23 +189,42 @@ def recover(unit: Unit, fresh: Unit) -> None:
         restore_hp_max(unit)  # Rules Glossary → Long Rest: a reduced maximum returns to normal (BM20).
         unit.hp = unit.hp_max
         unit.temp_hp = 0
-    for n in (1, 2, 3, 4, 5, 6):
+    for n in (1, 2, 3, 4, 5, 6, 7, 8, 9):
         setattr(unit, f"spell_slots_{n}", getattr(unit, f"spell_slots_{n}_max"))
+    gdi_cd = int(unit.feature_uses.get('divine_intervention_cooldown_rests', 0))
     unit.feature_uses.update(feature_capacity(fresh))
+    # Cleric Level 20: Greater Divine Intervention (p. 38) — Wish locks DI for 2d4 Long Rests.
+    if gdi_cd > 0:
+        remaining_cd = gdi_cd - 1
+        if remaining_cd > 0:
+            unit.feature_uses['divine_intervention_cooldown_rests'] = remaining_cd
+            unit.feature_uses['divine_intervention'] = 0
+        else:
+            unit.feature_uses.pop('divine_intervention_cooldown_rests', None)
     from srd.magic_initiate import free_use_key, grants_of
     for grant in grants_of(unit):
         unit.feature_uses[free_use_key(grant.spell_list)] = 1
     unit.hit_dice_spent = 0
     # Contact Other Plane p. 119: Incapacitated until you finish a Long Rest.
     remove_status(unit, spell='contact_other_plane')
+    # Resurrection p. 158: caster tax ends after Long Rest; revived -4 penalty eases by 1 per Long Rest.
+    remove_status(unit, spell='resurrection_taxed')
+    unit.conditions = [c for c in unit.conditions if c != 'resurrection_taxed']
+    from adventure.w5_l4_l6_world import recover_raise_dead_penalty_on_long_rest
+    recover_raise_dead_penalty_on_long_rest(unit)
     unit.feature_uses.pop('arcane_recovery_used', None)
     unit.feature_uses.pop('natural_recovery_used', None)
     unit.feature_uses.pop('relentless_rage_dc', None)
+    unit.feature_uses.pop('relentless_rage_uses', None)
+    unit.feature_uses.pop('overchannel_uses', None)
     unit.feature_uses.pop('prayer_of_healing_rested', None)
     unit.feature_uses.pop('augury_casts', None)
     unit.feature_uses.pop('divination_casts', None)
     unit.feature_uses.pop('wild_resurgence_slot_used', None)
     unit.spell_modifiers.pop('memorize_spell', None)
+    if unit.class_kit == 'wizard' and unit.class_level >= 18:
+        unit.spell_modifiers['spell_mastery_rest_pending'] = {'pending': True}
+        unit.spell_choice_revision += 1
     steed = unit.spell_modifiers.get('steed_state')
     if isinstance(steed, dict):
         steed['bonus_used'] = False
@@ -215,8 +254,14 @@ def recover_short_rest(unit: Unit) -> None:
             unit.feature_uses[key] = min(capacity[key], unit.feature_uses[key] + 1)
     if 'action_surge' in capacity:
         unit.feature_uses['action_surge'] = capacity['action_surge']
+    # Rogue Level 20: Stroke of Luck (p. 63); Wizard Level 20: Signature Spells (p. 79);
+    # Epic Boon: Boon of Fate (p. 88) — all recharge on Short or Long Rest.
+    for sr_full_key in ('stroke_of_luck', 'signature_spell_1', 'signature_spell_2', 'boon_of_fate'):
+        if sr_full_key in capacity:
+            unit.feature_uses[sr_full_key] = capacity[sr_full_key]
     # Classes → Barbarian → Level 11: Relentless Rage p30, rules/SRD_CC_v5.2.pdf.
     unit.feature_uses.pop('relentless_rage_dc', None)
+    unit.feature_uses.pop('relentless_rage_uses', None)
     # Classes → Bard → Level 5: Font of Inspiration, rules/SRD_CC_v5.2.pdf p32.
     if unit.class_kit == 'bard' and unit.class_level >= 5 and 'bardic' in capacity:
         unit.feature_uses['bardic'] = capacity['bardic']

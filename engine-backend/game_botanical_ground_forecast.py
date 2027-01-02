@@ -205,8 +205,15 @@ class _GroundForecast:
                 return False
         if 'faerie_fire' in target.conditions:
             return True
+        ts_ft = (
+            120.0 if ('truesight' in observer.senses or 'truesight_120' in observer.senses)
+            else 60.0 if 'truesight_60' in observer.senses
+            else 30.0 if 'truesight_30' in observer.senses
+            else 0.0
+        )
         if 'invisible' in target.conditions and (
-                'truesight' in observer.senses or 'see_invisibility' in observer.conditions):
+                (ts_ft > 0.0 and _distance(bodies[observer.id], bodies[target.id]) <= ts_ft)
+                or 'see_invisibility' in observer.conditions):
             return True
         if target.invisible_source:
             return False

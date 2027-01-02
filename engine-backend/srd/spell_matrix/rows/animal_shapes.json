@@ -1,0 +1,40 @@
+{
+ "id": "animal_shapes",
+ "status": "gap",
+ "owner": "TKT-218",
+ "closeout": "TKT-208",
+ "grants": [],
+ "access": {
+  "selectable": false,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "gap"
+  },
+  "exploration": {
+   "status": "gap"
+  }
+ },
+ "presentation": {
+  "icon": "animal_shapes",
+  "asset": null
+ },
+ "persistence": {
+  "kind": "gap",
+  "note": "Deferred open-ended/extraplanar/polymorph/domain L7-L9 spell; tracked as an explicit matrix gap."
+ },
+ "evidence": {
+  "pytest": [],
+  "reload": null,
+  "playwright": null
+ },
+ "adaptation": {
+  "kind": "needs_decision",
+  "topics": [
+   "possession_identity"
+  ],
+  "note": "Mass-polymorphing arbitrary willing allies into any CR <=4 Beast with bonus-action reshaping needs a party-wide beast-form picker."
+ },
+ "known_deviations": []
+}

@@ -136,11 +136,16 @@ def cast_private_sanctum(
         distance_feet=distance_feet,
     )
 
-    # Spend chosen slot explicitly (never double-spend).
-    current_slots = getattr(caster, f"spell_slots_{chosen_rank}", 0)
-    if current_slots <= 0:
-        raise ValueError(f"No level {chosen_rank} spell slot available.")
-    setattr(caster, f"spell_slots_{chosen_rank}", current_slots - 1)
+    # Spend chosen slot explicitly (never double-spend), honoring Boon of Spell Recall on L4.
+    from srd.epic_boons import spend_cast_spell_slot
+    ps_rng = getattr(session, "rng", None) or getattr(getattr(session, "dice", None), "rng", None)
+    if ps_rng is None:
+        import random
+        ps_rng = random.Random()
+    spend_cast_spell_slot(
+        caster, chosen_rank, ps_rng,
+        log_fn=(session._note_learned if hasattr(session, "_note_learned") else None),
+    )
 
     loc_id = location_id or getattr(session, "location_id", "")
     # Read before the casting time passes: yesterday's ward may lapse during it, but its streak counts.

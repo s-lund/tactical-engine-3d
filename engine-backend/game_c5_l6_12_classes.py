@@ -337,7 +337,7 @@ class C5L6To12ClassMixin:
         Spends Magic action + 1/LR use; grants casting any non-Reaction Cleric spell
         of level <= 5 without a spell slot or Material components.
         """
-        grant = consume_divine_intervention(caster, spell_id)
+        grant = consume_divine_intervention(caster, spell_id, dice=Dice(self.rng))
         self._disarm()
         self.show_deployment_zone = False
         self._push_log(
@@ -797,24 +797,46 @@ class C5L6To12ClassMixin:
             attacker.feature_uses["primal_strike_used"] = 1
             bonuses.append((ps_dmg, ps_type, "Primal Strike"))
 
-        # Barbarian L9 Brutal Strike (+1d10 weapon damage type + Forceful/Hamstring rider).
-        if brutal_effect in {"forceful_blow", "hamstring_blow"}:
-            b_dmg = brutal_strike_damage(attacker, dice, critical=critical)
-            b_type = (weapon_damage_type or attacker.damage_type or "slashing").lower()
-            bonuses.append((b_dmg, b_type, f"Brutal Strike ({brutal_effect})"))
-            if brutal_effect == "hamstring_blow":
-                apply_hamstring_blow(attacker, defender)
-                self._push_log(
-                    "buff",
-                    actor=attacker.name,
-                    target=defender.name,
-                    attack_name="Hamstring Blow",
-                    text=f"{defender.name}'s Speed is reduced by 15 feet until the start of {attacker.name}'s next turn.",
-                )
-            elif brutal_effect == "forceful_blow":
-                self._apply_forceful_blow_movement(
-                    attacker, defender, follow_up=follow_forceful_blow
-                )
+        # Barbarian L9/L13/L17 Brutal Strike (+1d10 or +2d10 weapon type + 1 or 2 riders).
+        if brutal_effect:
+            effects = [p.strip() for p in str(brutal_effect).split("+") if p.strip()]
+            valid_effects = [e for e in effects if e in {"forceful_blow", "hamstring_blow", "staggering_blow", "sundering_blow"}]
+            if valid_effects:
+                b_dmg = brutal_strike_damage(attacker, dice, critical=critical)
+                b_type = (weapon_damage_type or attacker.damage_type or "slashing").lower()
+                bonuses.append((b_dmg, b_type, f"Brutal Strike ({'+'.join(valid_effects)})"))
+                from srd.c5_tier4 import update_tier4_meta
+                for eff in valid_effects:
+                    if eff == "hamstring_blow":
+                        apply_hamstring_blow(attacker, defender)
+                        self._push_log(
+                            "buff",
+                            actor=attacker.name,
+                            target=defender.name,
+                            attack_name="Hamstring Blow",
+                            text=f"{defender.name}'s Speed is reduced by 15 feet until the start of {attacker.name}'s next turn.",
+                        )
+                    elif eff == "forceful_blow":
+                        self._apply_forceful_blow_movement(
+                            attacker, defender, follow_up=follow_forceful_blow
+                        )
+                    elif eff == "staggering_blow":
+                        update_tier4_meta(defender, staggering_blow={"source": attacker.id})
+                        defender.status_sources.append({
+                            "spell": "staggering_blow", "source": attacker.id, "side": attacker.controller,
+                            "conditions": ["no_reactions"], "rounds": 1,
+                        })
+                        sync_status(defender)
+                        self._push_log(
+                            "buff", actor=attacker.name, target=defender.name, attack_name="Staggering Blow",
+                            text=f"Staggering Blow: {defender.name} has Disadvantage on its next saving throw and cannot make Opportunity Attacks.",
+                        )
+                    elif eff == "sundering_blow":
+                        update_tier4_meta(defender, sundering_blow={"source": attacker.id})
+                        self._push_log(
+                            "buff", actor=attacker.name, target=defender.name, attack_name="Sundering Blow",
+                            text=f"Sundering Blow: the next ally attack roll against {defender.name} gains +5!",
+                        )
 
         return bonuses
 
@@ -883,8 +905,25 @@ class C5L6To12ClassMixin:
             already_applied_this_cast=already_applied_affinity,
         )
         if is_cantrip:
-            bonus += blessed_strikes_potent_cantrip_bonus(caster, spell_id)
+            cleric_potent = blessed_strikes_potent_cantrip_bonus(caster, spell_id)
+            bonus += cleric_potent
             bonus += elemental_fury_potent_cantrip_bonus(caster, spell_id)
+            # Cleric L14 Improved Blessed Strikes (p. 38): Potent Spellcasting grants 2xWIS Temp HP within 60 ft.
+            if cleric_potent > 0 and caster.class_level >= 14:
+                from srd.dice import ability_modifier as _ab_mod
+                from srd.grapple import distance as _fp_dist
+                thp = max(2, 2 * _ab_mod(caster.wisdom))
+                allies = [
+                    u for u in self.units.values()
+                    if u.controller == caster.controller and u.hp > 0 and not u.dead and _fp_dist(caster, u) <= 12
+                ]
+                recipient = min(allies, key=lambda u: (u.temp_hp, u.hp)) if allies else caster
+                if thp > recipient.temp_hp:
+                    recipient.temp_hp = thp
+                    self._push_log(
+                        "buff", actor=caster.name, target=recipient.name, attack_name="Improved Blessed Strikes",
+                        text=f"Improved Blessed Strikes grants {recipient.name} {thp} Temporary Hit Points.",
+                    )
         return bonus
 
     def _l6_12_superior_hunters_prey(
@@ -935,21 +974,22 @@ class C5L6To12ClassMixin:
         unit: Unit,
         amount: int,
         damage_type: str,
+        *,
+        source: Unit | None = None,
     ) -> int:
-        """Apply base `damage_after_traits` plus Nature's Ward / Elemental Affinity resistances."""
+        """Apply base `damage_after_traits` plus Nature's Ward, Elemental Affinity, Tier-4 defenses & Irresistible Offense."""
+        from srd.c5_tier4 import tier4_damage_resistances
         kind = damage_type.lower()
-        # Avoid double-halving if already listed in unit.damage_resistances or immune.
-        if (
+        extra_res = bool(
             kind
-            and kind in l6_12_damage_resistances(unit)
-            and kind not in unit.damage_resistances
-            and kind not in unit.damage_immunities
-            and "all" not in unit.damage_immunities
-            and not (kind in {"bludgeoning", "piercing", "slashing"} and raging(unit))
-        ):
-            reduced = damage_after_traits(unit, amount, damage_type)
-            return reduced // 2
-        return damage_after_traits(unit, amount, damage_type)
+            and (
+                kind in l6_12_damage_resistances(unit)
+                or tier4_damage_resistances(unit, kind, self.units.values(), session=self)
+            )
+        )
+        return damage_after_traits(
+            unit, amount, damage_type, source=source, extra_resistant=extra_res
+        )
 
     def _l6_12_apply_damage_with_traits(
         self: GameSession,
@@ -962,8 +1002,8 @@ class C5L6To12ClassMixin:
         spell: str | None = None,
     ) -> int:
         """Apply damage through L6–L12 resistances + `_hurt`."""
-        adjusted = self._l6_12_damage_after_traits(target, amount, damage_type)
-        if adjusted != damage_after_traits(target, amount, damage_type):
+        adjusted = self._l6_12_damage_after_traits(target, amount, damage_type, source=source)
+        if adjusted != damage_after_traits(target, amount, damage_type, source=source):
             # Pass untyped adjusted damage so `_hurt` does not halve a second time.
             return self._hurt(target, adjusted, dice, damage_type="", source=source, spell=spell)
         return self._hurt(target, amount, dice, damage_type=damage_type, source=source, spell=spell)
@@ -1051,6 +1091,8 @@ class C5L6To12ClassMixin:
         from srd.attack import resolve_attack
 
         defender.reaction_available = False
+        if hasattr(self, "_end_merge_with_shadows"):
+            self._end_merge_with_shadows(defender, "Reaction")
         defender.facing = facing_toward(
             (defender.position.x, defender.position.y),
             (attacker.position.x, attacker.position.y),
@@ -1228,6 +1270,8 @@ class C5L6To12ClassMixin:
         clear_abjure_foes_turn_choice(unit)
         clear_multiattack_defense_turn(self.units.values())
         clear_sculpted_targets(unit)
+        if hasattr(self, "_tier4_turn_start"):
+            self._tier4_turn_start(unit)
 
     def _l6_12_turn_end(
         self: GameSession,
@@ -1235,8 +1279,10 @@ class C5L6To12ClassMixin:
         *,
         end_of_turn_cover: str = "none",
     ) -> bool:
-        """End-of-turn lifecycle hooks (Thief L9 Supreme Sneak cover check, Multiattack Defense)."""
+        """End-of-turn lifecycle hooks (Thief L9 Supreme Sneak cover check, Multiattack Defense, Tier 4)."""
         clear_multiattack_defense_turn(self.units.values())
+        if hasattr(self, "_tier4_turn_end"):
+            self._tier4_turn_end(unit)
         return resolve_stealth_attack_end_of_turn(unit, end_of_turn_cover=end_of_turn_cover)
 
     def _l6_12_apply_short_rest(self: GameSession, unit: Unit) -> None:

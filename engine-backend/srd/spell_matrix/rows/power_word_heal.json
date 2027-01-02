@@ -1,0 +1,49 @@
+{
+ "id": "power_word_heal",
+ "status": "implemented",
+ "owner": "TKT-209",
+ "closeout": "TKT-209",
+ "grants": [
+  "bard/words_of_creation@20"
+ ],
+ "access": {
+  "selectable": true,
+  "restrictions": []
+ },
+ "contexts": {
+  "combat": {
+   "status": "supported",
+   "resolver": [
+    "registry:c5_l7_l9:power_word_heal"
+   ]
+  },
+  "exploration": {
+   "status": "supported",
+   "resolver": [
+    "attr:adventure.world_spells_l7_l9.exploration:dispatch_l7_l9_world_action"
+   ]
+  }
+ },
+ "presentation": {
+  "icon": "power_word_heal",
+  "asset": "assets/sprites/abilities/icons/power_word_heal.png"
+ },
+ "persistence": {
+  "kind": "instant",
+  "note": "Full HP restoration and condition cleanse persist across reload."
+ },
+ "evidence": {
+  "pytest": [
+   "tests/test_c5_l7_l9_spells.py::test_l9_mass_heal_power_word_heal_and_power_word_kill",
+   "tests/test_spell_matrix_l7_l9.py::test_l7_l9_facts_rows_and_engine_reconcile"
+  ],
+  "reload": "tests/test_c5_l7_l9_spells.py::test_l7_l9_snapshot_reload_persistence",
+  "playwright": "tmp/visual-checks/l7_l9_showcase.png (verified live HUD icons & 3D persistent zone VFX in ?check=c5_l7_l9)."
+ },
+ "adaptation": {
+  "kind": "none",
+  "topics": [],
+  "note": ""
+ },
+ "known_deviations": []
+}

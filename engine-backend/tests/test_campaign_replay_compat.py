@@ -372,7 +372,8 @@ def _make_leveled_campaign(
 
 def test_baseline_manifest_digests_and_package_pins_match():
     assert MANIFEST["baseline_commit"] == "19d20985bc20fab1172a63313df64621e35ce6df"
-    assert MANIFEST["captured_at_schema"] == CURRENT_SCHEMA == 13
+    assert MANIFEST["captured_at_schema"] == 13
+    assert CURRENT_SCHEMA == 14
     assert len(MANIFEST["fixtures"]) == 10
 
     assert MANIFEST["package_pins"]["primary"] == pin(campaign_packages.primary_package()).model_dump(mode="json")
@@ -655,7 +656,7 @@ def test_supported_older_schema12_exploration_save_branches_and_preserves_origin
 
     # Read-only CampaignStore.get upgrades in memory without touching campaigns.sqlite3 bytes.
     migrated = CampaignStore(root).get(campaign_id)
-    assert migrated.schema_version == CURRENT_SCHEMA == 13
+    assert migrated.schema_version == CURRENT_SCHEMA == 14
     assert RECORD_V12_TO_V13 in migrated.migrations
     assert _sha256(root / "campaigns.sqlite3") == digests["campaigns.sqlite3"]
 
@@ -672,7 +673,7 @@ def test_supported_older_schema12_exploration_save_branches_and_preserves_origin
     assert branched["view"]["elapsed_rounds"] == entry["expected"]["elapsed_rounds"]
 
     branch_record = CampaignStore(root).get(branched["id"])
-    assert branch_record.schema_version == CURRENT_SCHEMA == 13
+    assert branch_record.schema_version == CURRENT_SCHEMA == 14
     assert RECORD_V12_TO_V13 in branch_record.migrations
     assert branch_record.snapshot.state.quests["quest.bm.survey"] == entry["expected"]["quest_survey"]
 

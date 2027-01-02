@@ -45,6 +45,9 @@ NO_L3_SLOTS_REASON = "Need a 3rd-level slot."
 NO_L4_SLOTS_REASON = "Need a 4th-level slot."
 NO_L5_SLOTS_REASON = "Need a 5th-level slot."
 NO_L6_SLOTS_REASON = "Need a 6th-level slot."
+NO_L7_SLOTS_REASON = "Need a 7th-level slot."
+NO_L8_SLOTS_REASON = "Need an 8th-level slot."
+NO_L9_SLOTS_REASON = "Need a 9th-level slot."
 SLOT_MISSING_REASONS = {
     1: NO_SLOTS_REASON,
     2: NO_L2_SLOTS_REASON,
@@ -52,6 +55,9 @@ SLOT_MISSING_REASONS = {
     4: NO_L4_SLOTS_REASON,
     5: NO_L5_SLOTS_REASON,
     6: NO_L6_SLOTS_REASON,
+    7: NO_L7_SLOTS_REASON,
+    8: NO_L8_SLOTS_REASON,
+    9: NO_L9_SLOTS_REASON,
 }
 LEVELED_SPELL_REASON = "You already cast a leveled spell this turn."
 WILD_SHAPE_FORM_REASON = "You cannot cast spells while in Wild Shape."
@@ -1212,6 +1218,12 @@ def granted_ability_ids_for(unit: Unit) -> tuple[str, ...]:
         base = (*base, 'font_convert_slot_5', 'font_create_slot_5')
     if kit_of_kind(unit.kind, unit.class_kit) == 'sorcerer' and unit.class_level >= 11:
         base = (*base, 'font_convert_slot_6')
+    if kit_of_kind(unit.kind, unit.class_kit) == 'sorcerer' and unit.class_level >= 13:
+        base = (*base, 'font_convert_slot_7')
+    if kit_of_kind(unit.kind, unit.class_kit) == 'sorcerer' and unit.class_level >= 15:
+        base = (*base, 'font_convert_slot_8')
+    if kit_of_kind(unit.kind, unit.class_kit) == 'sorcerer' and unit.class_level >= 17:
+        base = (*base, 'font_convert_slot_9')
     if kit_of_kind(unit.kind, unit.class_kit) == 'bard' and unit.class_level >= 5:
         base = (*base, 'font_of_inspiration')
     if kit_of_kind(unit.kind, unit.class_kit) == 'druid' and unit.class_level >= 5:
@@ -1231,6 +1243,36 @@ def granted_ability_ids_for(unit: Unit) -> tuple[str, ...]:
         base = (*base, 'natural_recovery_cast')
     if _kit == 'sorcerer' and unit.class_level >= 7:
         base = (*base, 'sorcery_incarnate')
+    # Levels 13–20 (Tier 4) active class features & Epic Boons.
+    if _kit == 'barbarian' and unit.subclass == 'berserker' and unit.class_level >= 14:
+        base = (*base, 'intimidating_presence')
+    if _kit == 'druid' and unit.subclass == 'circle_of_the_land' and unit.class_level >= 14:
+        base = (*base, 'natures_sanctuary', 'move_natures_sanctuary')
+    if _kit == 'druid' and unit.class_level >= 20:
+        base = (*base, 'nature_magician')
+    if _kit == 'monk' and unit.subclass == 'warrior_of_the_open_hand' and unit.class_level >= 17:
+        base = (*base, 'quivering_palm_end')
+    if _kit == 'monk' and unit.class_level >= 18:
+        base = (*base, 'superior_defense')
+    if _kit == 'paladin' and unit.subclass == 'devotion' and unit.class_level >= 20:
+        base = (*base, 'holy_nimbus')
+        if 'holy_nimbus' in unit.conditions:
+            base = (*base, 'end_holy_nimbus')
+    if _kit == 'ranger' and unit.class_level >= 14:
+        base = (*base, 'natures_veil')
+    if _kit == 'sorcerer' and unit.subclass == 'draconic_sorcery' and unit.class_level >= 14:
+        base = (*base, 'dragon_wings')
+        if 'dragon_wings' in unit.conditions:
+            base = (*base, 'end_dragon_wings')
+    if _kit == 'wizard' and unit.subclass == 'evoker' and unit.class_level >= 14:
+        base = (*base, 'overchannel')
+    if 'etherealness' in unit.conditions:
+        base = (*base, 'end_etherealness')
+    from srd.feature_rules import has_feat as _has_feat_grant
+    if _has_feat_grant(unit, 'boon_of_the_night_spirit'):
+        base = (*base, 'merge_with_shadows')
+    if _has_feat_grant(unit, 'boon_of_dimensional_travel'):
+        base = (*base, 'blink_steps')
     if 'dragons_breath' in unit.conditions:
         base = (*base,'exhale_dragon_breath')
     from srd.focused_spells import mode, natural_profile
@@ -1247,12 +1289,14 @@ def granted_ability_ids_for(unit: Unit) -> tuple[str, ...]:
     from srd.c5_l3_spells import C5_L3_FOLLOWUPS
     from srd.c5_l3_remaining import L3_REMAINING_FOLLOWUPS
     from srd.c5_l4_l6_spells import L4_L6_FOLLOWUPS
+    from srd.spells_l7_l9 import L7_L9_FOLLOWUPS
     base = tuple(
         key for key in base
         if key not in WAVE_B_FOLLOWUPS and key not in WAVE_C_FOLLOWUPS
         and key not in WAVE_D_FOLLOWUPS and key not in W4_UTILITY_FOLLOWUPS
         and key not in W4_BATCH_E_FOLLOWUPS and key not in C5_L3_FOLLOWUPS
         and key not in L3_REMAINING_FOLLOWUPS and key not in L4_L6_FOLLOWUPS
+        and key not in L7_L9_FOLLOWUPS
         and (key not in WAVE_D2_FOLLOWUPS or (key == 'familiar_help' and unit.summon_kind == 'familiar'))
     )
     active_areas = {a.ability_id for a in unit.area_effects}
@@ -1320,6 +1364,10 @@ def granted_ability_ids_for(unit: Unit) -> tuple[str, ...]:
     extra_l4_l6 = _l4_l6_dynamic_followups(unit)
     if extra_l4_l6:
         base = (*base, *extra_l4_l6)
+    from srd.spells_l7_l9 import dynamic_followups as _l7_l9_dynamic_followups
+    extra_l7_l9 = _l7_l9_dynamic_followups(unit)
+    if extra_l7_l9:
+        base = (*base, *extra_l7_l9)
     from srd.c5_scrolls import unit_scrolls
     if unit_scrolls(unit):
         base = (*base, 'cast_scroll')
@@ -1532,6 +1580,10 @@ def slot_detail(unit: Unit, ability: AbilityDef) -> str | None:
         return "Bonus Action · Dash"
     if ability.id == "cunning_action_disengage":
         return "Bonus Action · Disengage"
+    if ability.id == "merge_with_shadows":
+        return "Invisible in Dim Light or Darkness"
+    if ability.id == "blink_steps":
+        return "Free · Teleport 30 ft after Attack or Magic"
     if ability.id == "potion_healing":
         left = unit.feature_uses.get("potion_healing", 0)
         noun = "vial" if left == 1 else "vials"
@@ -1703,6 +1755,8 @@ def _in_range(caster: Unit, target: Unit, ability: AbilityDef, *, botanical_cont
     if ability.id == "eldritch_blast":
         from srd.c5_warlock import eldritch_blast_range_feet
         eff_range = eldritch_blast_range_feet(caster)
+    from srd.c5_tier4 import druid_cantrip_range_bonus
+    eff_range += druid_cantrip_range_bonus(caster, ability)
     return dist <= range_squares(eff_range) + 1e-9
 
 
@@ -1775,6 +1829,10 @@ def legal_targets(
 ) -> list[Unit]:
     from srd.metamagic import effective
     ability = effective(caster, ability)
+    from srd.c5_tier4 import druid_cantrip_range_bonus
+    extra_range = druid_cantrip_range_bonus(caster, ability)
+    if extra_range:
+        ability = replace(ability, range_feet=ability.range_feet + extra_range)
     if ability.id == "true_strike":
         if caster.dropped_weapon or not caster.attack_name or caster.attack_name == "Unarmed Strike":
             return []
@@ -1984,8 +2042,10 @@ def enablement(
     if ability.id.startswith('font_convert_slot'):
         rank = {'font_convert_slot': 1, 'font_convert_slot_2': 2,
                 'font_convert_slot_3': 3, 'font_convert_slot_4': 4,
-                'font_convert_slot_5': 5, 'font_convert_slot_6': 6}.get(ability.id)
-        min_level = {1: 2, 2: 3, 3: 5, 4: 7, 5: 9, 6: 11}.get(rank, 99)
+                'font_convert_slot_5': 5, 'font_convert_slot_6': 6,
+                'font_convert_slot_7': 7, 'font_convert_slot_8': 8,
+                'font_convert_slot_9': 9}.get(ability.id)
+        min_level = {1: 2, 2: 3, 3: 5, 4: 7, 5: 9, 6: 11, 7: 13, 8: 15, 9: 17}.get(rank, 99)
         if rank is None or caster.class_level < min_level:
             return False, 'That Font slot level is unavailable.', detail
         if caster.feature_uses.get('sorcery_points', 0) >= caster.class_level:
@@ -2152,7 +2212,11 @@ def enablement(
     if ("wild_shape" in caster.conditions or caster.wild_shape_backup) and (
         ability.kind in {"spell", "cantrip"} or ability.resource == "wand_charges"
     ):
-        return False, WILD_SHAPE_FORM_REASON, detail
+        from srd.c5_tier4 import can_cast_in_wild_shape
+        if ability.resource == "wand_charges" or not can_cast_in_wild_shape(caster, ability):
+            return False, WILD_SHAPE_FORM_REASON, detail
+    if ({"befuddled", "befuddlement"} & set(caster.conditions)) and (ability.kind in {"spell", "cantrip"} or is_magic_action(ability)):
+        return False, "Befuddlement prevents casting spells or taking the Magic action.", detail
     if "polymorphed" in caster.conditions and (
         ability.kind in {"spell", "cantrip"} or ability.resource == "wand_charges"
     ):
@@ -2294,12 +2358,15 @@ def enablement(
     from srd.c5_warlock import warlock_free_cast_available, warlock_disabled_reason
     from srd.c5_monk import monk_disabled_reason
     from srd.c5_scrolls import active_scroll_override, scroll_disabled_reason
+    from srd.c5_tier4 import tier4_free_cast_available, tier4_disabled_reason
+    from srd.spells_l7_l9 import l7_l9_disabled_reason
     if (
         (ability.paid_slot_level is None or ability.paid_slot_level == ability.slot_level)
         and (
             species_free_cast_available(caster, ability.id)
             or warlock_free_cast_available(caster, ability.id)
             or active_scroll_override(caster, ability.id) is not None
+            or tier4_free_cast_available(caster, ability.id, rank=ability.paid_slot_level)
         )
     ):
         needs_slot = False
@@ -2308,11 +2375,13 @@ def enablement(
         monk_disabled_reason(caster, ability, units),
         warlock_disabled_reason(caster, ability, units),
         scroll_disabled_reason(caster, ability),
+        tier4_disabled_reason(caster, ability, units),
+        l7_l9_disabled_reason(caster, ability, units),
     ):
         if extra_reason is not None:
             return False, extra_reason, detail
     paid_slot = ability.paid_slot_level if ability.paid_slot_level is not None else ability.slot_level
-    has_any_slot_max = any(getattr(caster, f'spell_slots_{r}_max', 0) for r in (1, 2, 3, 4, 5, 6))
+    has_any_slot_max = any(getattr(caster, f'spell_slots_{r}_max', 0) for r in (1, 2, 3, 4, 5, 6, 7, 8, 9))
     if needs_slot and ability.paid_slot_level is None:
         from srd.c5_slots import available_ranks
         if not available_ranks(caster, ability.slot_level, ability_id=ability.id):
@@ -2394,10 +2463,19 @@ def enablement(
             if caster.hp >= caster.hp_max and not beneficial_shift:
                 return False, SELF_FULL_HP_REASON, detail
             return True, None, detail
+        from srd.c5_tier4 import RESTORING_TOUCH_CONDITIONS, has_restoring_touch
         injured = [
             target
             for target in legal_targets(caster, ability, units, botanical_context=botanical_context)
-            if target.hp < target.hp_max and 'healing_blocked' not in target.conditions
+            if (target.hp < target.hp_max and 'healing_blocked' not in target.conditions)
+            or (
+                ability.id == "lay_on_hands"
+                and caster.feature_uses.get("lay_on_hands", 0) >= 5
+                and (
+                    "poisoned" in target.conditions
+                    or (has_restoring_touch(caster) and bool(set(target.conditions) & RESTORING_TOUCH_CONDITIONS))
+                )
+            )
         ]
         if not injured:
             if ability.id == 'mass_healing_word':
@@ -2424,6 +2502,8 @@ from srd.c5_species import install_c5_species_abilities
 from srd.c5_monk import install_c5_monk_abilities
 from srd.c5_warlock import install_c5_warlock_abilities
 from srd.c5_scrolls import install_c5_scroll_abilities
+from srd.c5_tier4 import install_c5_tier4_abilities
+from srd.spells_l7_l9 import install_l7_l9_abilities
 install_c5_class_abilities(ABILITIES, AbilityDef)
 install_c5_l3_spells(ABILITIES, AbilityDef)
 install_c5_l3_remaining_abilities(ABILITIES, AbilityDef)
@@ -2433,3 +2513,5 @@ install_c5_species_abilities(ABILITIES, AbilityDef)
 install_c5_monk_abilities(ABILITIES, AbilityDef)
 install_c5_warlock_abilities(ABILITIES, AbilityDef)
 install_c5_scroll_abilities(ABILITIES, AbilityDef)
+install_c5_tier4_abilities(ABILITIES, AbilityDef)
+install_l7_l9_abilities(ABILITIES, AbilityDef)

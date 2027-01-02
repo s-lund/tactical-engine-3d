@@ -396,6 +396,9 @@ def roll_initiative(session: Any, callbacks: InitiativeCallbacks) -> Any:
         )
         if callbacks.has_feat(unit, "alert"):
             session.initiative_counts[unit.id] += unit.proficiency_bonus
+        on_init_t4 = getattr(session, "_tier4_on_initiative", None)
+        if on_init_t4 is not None:
+            on_init_t4(unit)
     session.selected_unit_id = None
     session._reachable = {}
     session._death_save_callout = None
@@ -476,6 +479,16 @@ def finish_initiative_roll(session: Any, callbacks: InitiativeCallbacks) -> Any:
     session.selected_unit_id = None
     session._reachable = {}
     session._death_save_callout = None
+    # Rogue → Thief → Level 17: Thief's Reflexes (p. 64) — 2nd turn in Round 1 at Init - 10.
+    from srd.c5_tier4 import has_thiefs_reflexes
+    session._thief_reflexes_round1 = sorted(
+        [
+            (u.id, session.initiative_counts[u.id] - 10)
+            for u in participants
+            if has_thiefs_reflexes(u) and not u.dead and u.hp > 0
+        ],
+        key=lambda pair: (-pair[1], pair[0]),
+    )
     callbacks.disarm()
     if session.initiative_ties:
         return callbacks.to_state()
@@ -901,8 +914,34 @@ def advance_initiative(
             session._reachable = {}
             return callbacks.to_state()
         session.initiative_index = (session.initiative_index + 1) % len(session.initiative_order)
+        # Rogue → Thief → Level 17: Thief's Reflexes (p. 64) — insert 2nd Round-1 turn at Init - 10.
+        thief_r1 = getattr(session, "_thief_reflexes_round1", None)
+        if session.round_number == 1 and thief_r1:
+            next_uid = session.initiative_order[session.initiative_index]
+            next_count = session.initiative_counts.get(next_uid, -999) if session.initiative_index > 0 else -999
+            thief_uid, thief_second_count = thief_r1[0]
+            if session.initiative_index == 0 or thief_second_count > next_count:
+                thief_r1.pop(0)
+                session.initiative_index = (session.initiative_index - 1) % len(session.initiative_order)
+                t_unit = session.units.get(thief_uid)
+                if t_unit is not None and not t_unit.surrendered and not t_unit.bystander and not t_unit.dead:
+                    turn_start(t_unit)
+                    if t_unit.dead:
+                        callbacks.check_combat_over()
+                        continue
+                    if t_unit.controller == "player":
+                        session.selected_unit_id = t_unit.id
+                        callbacks.recompute_reachable(t_unit)
+                        return callbacks.to_state()
+                    if t_unit.hp > 0:
+                        callbacks.plan_enemy_turn([t_unit])
+                        if session._pending is not None or session.pending_decision is not None:
+                            return callbacks.to_state()
+                    turn_end(t_unit)
+                    continue
         if session.initiative_index == 0:
             session.round_number += 1
+            session._thief_reflexes_round1 = []
             from game_spells_l4_l6.transport_via_plants import expire_links
             expire_links(session)
             round_wrap()

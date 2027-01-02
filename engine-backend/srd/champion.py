@@ -14,4 +14,7 @@ def is_champion(actor) -> bool:
 
 
 def critical_threshold(actor, attack_kind: str) -> int:
-    return 19 if is_champion(actor) and attack_kind in {'melee', 'ranged_weapon'} else 20
+    """Champion Improved Critical (L3: 19–20) & Superior Critical (L15: 18–20), SRD p. 49."""
+    if is_champion(actor) and attack_kind in {'melee', 'ranged_weapon'}:
+        return 18 if getattr(actor, 'class_level', 1) >= 15 else 19
+    return 20

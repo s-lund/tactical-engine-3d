@@ -293,12 +293,18 @@ type PartySlotUnit = {
     spell_slots_5_max?: number;
     spell_slots_6?: number;
     spell_slots_6_max?: number;
+    spell_slots_7?: number;
+    spell_slots_7_max?: number;
+    spell_slots_8?: number;
+    spell_slots_8_max?: number;
+    spell_slots_9?: number;
+    spell_slots_9_max?: number;
   };
 };
 
 function remainingSlotsForRank(
   unit: PartySlotUnit["unit"] | undefined,
-  rank: 1 | 2 | 3 | 4 | 5 | 6,
+  rank: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9,
 ): { remaining: number; max: number | null } | null {
   if (!unit) return null;
   const remaining = unit[`spell_slots_${rank}`];
@@ -309,7 +315,7 @@ function remainingSlotsForRank(
 
 /**
  * Pure presentation projection of a backend `type: "heal"` service row.
- * Distinguishes free casts, paid spell-slot ranks (1–6), and potions using
+ * Distinguishes free casts, paid spell-slot ranks (1–9), and potions using
  * only the server-supplied intent, id, label, and caster slot counts.
  */
 export function describeHealingServiceCost(

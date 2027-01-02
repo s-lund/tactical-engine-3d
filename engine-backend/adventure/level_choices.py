@@ -8,9 +8,77 @@ SAME_LEVEL_CHOICE_IDS = frozenset({
     'rogue_language', 'lore_skills', 'metamagic', 'metamagic_add',
     'hunters_prey', 'defensive_tactics', 'fighting_style', 'additional_fighting_style',
     'elemental_affinity', 'magical_discoveries', 'blessed_strikes', 'elemental_fury',
-    'wild_shape_learn', 'warlock_invocations', 'mystic_arcanum_6', 'fiendish_resilience',
+    'wild_shape_learn', 'warlock_invocations', 'mystic_arcanum_6', 'mystic_arcanum_7',
+    'mystic_arcanum_8', 'mystic_arcanum_9', 'fiendish_resilience',
+    'spell_mastery_1', 'spell_mastery_2', 'spell_mastery_replace', 'signature_spells',
     'species_spell_ability', 'high_elf_cantrip', 'human_versatile_feat',
 })
+
+# Feats → Epic Boon Feats (Prerequisite: Level 19+), rules/SRD_CC_v5.2.pdf p. 88.
+EPIC_BOON_SPECS: dict[str, tuple[str, tuple[str, ...], bool]] = {
+    # feat_id -> (display_label, allowed_abilities, requires_spellcasting_feature)
+    'boon_of_combat_prowess': ('Boon of Combat Prowess', ('strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'), False),
+    'boon_of_dimensional_travel': ('Boon of Dimensional Travel', ('strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'), False),
+    'boon_of_fate': ('Boon of Fate', ('strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'), False),
+    'boon_of_irresistible_offense': ('Boon of Irresistible Offense', ('strength', 'dexterity'), False),
+    'boon_of_spell_recall': ('Boon of Spell Recall', ('intelligence', 'wisdom', 'charisma'), True),
+    'boon_of_the_night_spirit': ('Boon of the Night Spirit', ('strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'), False),
+    'boon_of_truesight': ('Boon of Truesight', ('strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'), False),
+}
+EPIC_BOON_LABEL_TO_ID: dict[str, str] = {spec[0]: fid for fid, spec in EPIC_BOON_SPECS.items()}
+CLASS_RECOMMENDED_EPIC_BOON: dict[str, tuple[str, str]] = {
+    'barbarian': ('boon_of_irresistible_offense', 'strength'),
+    'bard': ('boon_of_spell_recall', 'charisma'),
+    'cleric': ('boon_of_fate', 'wisdom'),
+    'druid': ('boon_of_dimensional_travel', 'wisdom'),
+    'fighter': ('boon_of_combat_prowess', 'strength'),
+    'monk': ('boon_of_irresistible_offense', 'dexterity'),
+    'paladin': ('boon_of_truesight', 'charisma'),
+    'ranger': ('boon_of_dimensional_travel', 'dexterity'),
+    'rogue': ('boon_of_the_night_spirit', 'dexterity'),
+    'sorcerer': ('boon_of_dimensional_travel', 'charisma'),
+    'warlock': ('boon_of_fate', 'charisma'),
+    'wizard': ('boon_of_spell_recall', 'intelligence'),
+}
+SPELLCASTING_FEATURE_CLASSES: frozenset[str] = frozenset({
+    'bard', 'cleric', 'druid', 'paladin', 'ranger', 'sorcerer', 'wizard',
+})
+
+
+def _eligible_spell_mastery_pool(unit: Unit, spell_level: int) -> list[str]:
+    """Wizard Level 18: Spell Mastery (p. 79) — L1/L2 Action spell in spellbook."""
+    from srd.abilities import ABILITIES
+    from srd.spell_access import SPELLS, eligible
+    if unit.spell_selection is not None and unit.spell_selection.spellbook:
+        source = [sid for sid in unit.spell_selection.spellbook if sid in SPELLS]
+    else:
+        source = eligible('wizard', max(18, unit.class_level))
+    pool = [
+        sid for sid in source
+        if SPELLS[sid]['level'] == spell_level
+        and sid in ABILITIES
+        and ABILITIES[sid].cost == 'action'
+    ]
+    if not pool:
+        pool = [sid for sid in eligible('wizard', max(18, unit.class_level))
+                if SPELLS[sid]['level'] == spell_level and sid in ABILITIES and ABILITIES[sid].cost == 'action']
+    pool.sort(key=lambda sid: (bool(ABILITIES[sid].disabled_reason), sid))
+    return list(dict.fromkeys(pool))
+
+
+def _eligible_signature_spells_pool(unit: Unit) -> list[str]:
+    """Wizard Level 20: Signature Spells (p. 79) — two L3 spells in spellbook."""
+    from srd.abilities import ABILITIES
+    from srd.spell_access import SPELLS, eligible
+    if unit.spell_selection is not None and unit.spell_selection.spellbook:
+        source = [sid for sid in unit.spell_selection.spellbook if sid in SPELLS]
+    else:
+        source = eligible('wizard', 20)
+    pool = [sid for sid in source if SPELLS[sid]['level'] == 3]
+    if len(pool) < 2:
+        pool = list(dict.fromkeys([*pool, *[sid for sid in eligible('wizard', 20) if SPELLS[sid]['level'] == 3]]))
+    pool.sort(key=lambda sid: (bool(ABILITIES[sid].disabled_reason) if sid in ABILITIES else True, sid))
+    return pool
 
 ELEMENTAL_AFFINITY_TYPES = ('acid', 'cold', 'fire', 'lightning', 'poison')
 # Feats → Fighting Style Feats, rules/SRD_CC_v5.2.pdf pp. 87–88.
@@ -61,8 +129,29 @@ def choices_for(unit: Unit, level: int) -> list[AdvancementChoice]:
             owned_styles = set(all_fighting_styles(unit))
             pool += [label for label, style_id in FIGHTING_STYLE_FEAT_LABELS.items()
                      if style_id not in owned_styles]
+        recommended_feat = pool[:1]
+        if level >= 19:
+            # Feats → Epic Boon Feats (Prerequisite: Level 19+), rules/SRD_CC_v5.2.pdf p. 88.
+            boon_options: list[str] = []
+            for boon_id, (boon_label, abilities, needs_casting) in EPIC_BOON_SPECS.items():
+                if has_feat(unit, boon_id):
+                    continue
+                if needs_casting and kit not in SPELLCASTING_FEATURE_CLASSES:
+                    continue
+                for score in abilities:
+                    if getattr(unit, score) < 30:
+                        boon_options.append(f'{boon_label}: {score.title()} +1')
+            rec_pair = CLASS_RECOMMENDED_EPIC_BOON.get(kit)
+            if rec_pair:
+                rec_label = f'{EPIC_BOON_SPECS[rec_pair[0]][0]}: {rec_pair[1].title()} +1'
+                if rec_label in boon_options:
+                    boon_options.remove(rec_label)
+                    boon_options.insert(0, rec_label)
+            if boon_options:
+                pool = [*boon_options, *pool]
+                recommended_feat = boon_options[:1]
         choices.append(AdvancementChoice(id='ability_score_improvement',
-            label=f'Level {level} feat', count=1, options=pool, recommended=pool[:1]))
+            label=f'Level {level} feat', count=1, options=pool, recommended=recommended_feat))
         from srd.checks import SKILL_ABILITY, TOOL_ABILITY
         proficiencies = [key for key in (*SKILL_ABILITY, *TOOL_ABILITY)
                          if key not in unit.skills and key not in unit.tools]
@@ -137,10 +226,11 @@ def choices_for(unit: Unit, level: int) -> list[AdvancementChoice]:
     if kit == 'warlock':
         from srd.c5_warlock import (
             FIENDISH_RESILIENCE_TYPES,
-            MYSTIC_ARCANUM_L6_POOL,
+            MYSTIC_ARCANUM_POOLS,
+            MYSTIC_ARCANUM_UNLOCK_LEVEL,
             eligible_invocations,
             fiendish_resilience_type,
-            mystic_arcanum_l6,
+            mystic_arcanum_spell,
             warlock_invocation_count,
             warlock_invocations,
         )
@@ -167,15 +257,90 @@ def choices_for(unit: Unit, level: int) -> list[AdvancementChoice]:
                 recommended=['fire'],
                 optional=not gaining,
             ))
-        if level >= 11 and not mystic_arcanum_l6(unit):
-            choices.append(AdvancementChoice(
-                id='mystic_arcanum_6',
-                label='Mystic Arcanum (Level 6 spell, 1/Long Rest)',
-                count=1,
-                options=list(MYSTIC_ARCANUM_L6_POOL),
-                recommended=['eyebite'],
-                optional=not gaining,
-            ))
+        arcanum_recs = {6: 'eyebite', 7: 'finger_of_death', 8: 'dominate_monster', 9: 'power_word_kill'}
+        for rank, unlock in MYSTIC_ARCANUM_UNLOCK_LEVEL.items():
+            if level >= unlock and not mystic_arcanum_spell(unit, rank):
+                pool = list(MYSTIC_ARCANUM_POOLS[rank])
+                rec = arcanum_recs[rank] if arcanum_recs[rank] in pool else pool[0]
+                choices.append(AdvancementChoice(
+                    id=f'mystic_arcanum_{rank}',
+                    label=f'Mystic Arcanum (Level {rank} spell, 1/Long Rest)',
+                    count=1,
+                    options=pool,
+                    recommended=[rec],
+                    optional=not gaining,
+                ))
+        if gaining:
+            replace_opts = ['keep']
+            for rank, unlock in MYSTIC_ARCANUM_UNLOCK_LEVEL.items():
+                cur_arc = mystic_arcanum_spell(unit, rank)
+                if cur_arc and unit.class_level >= unlock:
+                    for alt in MYSTIC_ARCANUM_POOLS[rank]:
+                        if alt != cur_arc:
+                            replace_opts.append(f'{rank}:{alt}')
+            if len(replace_opts) > 1:
+                choices.append(AdvancementChoice(
+                    id='mystic_arcanum_replace',
+                    label='Mystic Arcanum: optionally replace one spell',
+                    count=1,
+                    options=replace_opts,
+                    recommended=['keep'],
+                    optional=True,
+                ))
+    if kit == 'wizard':
+        if level >= 18:
+            if not unit.level_choices.get('spell_mastery_1'):
+                pool1 = _eligible_spell_mastery_pool(unit, 1)
+                if pool1:
+                    choices.append(AdvancementChoice(
+                        id='spell_mastery_1',
+                        label='Spell Mastery (Level 1 Action spell, at will)',
+                        count=1,
+                        options=pool1,
+                        recommended=pool1[:1],
+                        optional=not gaining,
+                    ))
+            if not unit.level_choices.get('spell_mastery_2'):
+                pool2 = _eligible_spell_mastery_pool(unit, 2)
+                if pool2:
+                    choices.append(AdvancementChoice(
+                        id='spell_mastery_2',
+                        label='Spell Mastery (Level 2 Action spell, at will)',
+                        count=1,
+                        options=pool2,
+                        recommended=pool2[:1],
+                        optional=not gaining,
+                    ))
+            if (unit.spell_modifiers.get('spell_mastery_rest_pending') or {}).get('pending'):
+                cur1 = unit.level_choices.get('spell_mastery_1', '')
+                cur2 = unit.level_choices.get('spell_mastery_2', '')
+                rep_opts = ['keep']
+                for sid in _eligible_spell_mastery_pool(unit, 1):
+                    if sid != cur1:
+                        rep_opts.append(f'1:{sid}')
+                for sid in _eligible_spell_mastery_pool(unit, 2):
+                    if sid != cur2:
+                        rep_opts.append(f'2:{sid}')
+                if len(rep_opts) > 1:
+                    choices.append(AdvancementChoice(
+                        id='spell_mastery_replace',
+                        label='Spell Mastery: replace one mastered spell after Long Rest',
+                        count=1,
+                        options=rep_opts,
+                        recommended=['keep'],
+                        optional=True,
+                    ))
+        if level >= 20 and not unit.level_choices.get('signature_spells'):
+            pool3 = _eligible_signature_spells_pool(unit)
+            if len(pool3) >= 2:
+                choices.append(AdvancementChoice(
+                    id='signature_spells',
+                    label='Signature Spells (two Level 3 spells, 1 free/Short or Long Rest each)',
+                    count=2,
+                    options=pool3,
+                    recommended=pool3[:2],
+                    optional=not gaining,
+                ))
     choices.extend(c1_choices(unit, level))
     from srd.magic_initiate import advancement_choices as mi_choices
     choices.extend(mi_choices(unit, level))
@@ -259,12 +424,41 @@ def apply_level_choices(unit: Unit, level: int, submitted: dict[str, list[str]])
         unit.level_choices = {**unit.level_choices, 'fiendish_resilience': res}
         if res not in unit.damage_resistances:
             unit.damage_resistances = [*unit.damage_resistances, res]
-    if 'mystic_arcanum_6' in submitted:
-        arc = submitted['mystic_arcanum_6'][0]
-        unit.level_choices = {**unit.level_choices, 'mystic_arcanum_6': arc}
-        unit.feature_uses.setdefault('mystic_arcanum_6', 1)
-        from srd.c5_warlock import sync_warlock_traits
-        sync_warlock_traits(unit)
+    for rank in (6, 7, 8, 9):
+        key = f'mystic_arcanum_{rank}'
+        if key in submitted:
+            arc = submitted[key][0]
+            unit.level_choices = {**unit.level_choices, key: arc}
+            unit.feature_uses.setdefault(key, 1)
+            from srd.c5_warlock import sync_warlock_traits
+            sync_warlock_traits(unit)
+    if 'mystic_arcanum_replace' in submitted:
+        choice = submitted['mystic_arcanum_replace'][0]
+        if choice != 'keep' and ':' in choice:
+            rank_str, alt_spell = choice.split(':', 1)
+            key = f'mystic_arcanum_{rank_str}'
+            unit.level_choices = {**unit.level_choices, key: alt_spell}
+            from srd.c5_warlock import sync_warlock_traits
+            sync_warlock_traits(unit)
+    for sm_key in ('spell_mastery_1', 'spell_mastery_2'):
+        if sm_key in submitted:
+            unit.level_choices = {**unit.level_choices, sm_key: submitted[sm_key][0]}
+            from srd.spell_access import grant_selection
+            grant_selection(unit)
+    if 'spell_mastery_replace' in submitted:
+        choice = submitted['spell_mastery_replace'][0]
+        if choice != 'keep' and ':' in choice:
+            rank_str, alt_spell = choice.split(':', 1)
+            unit.level_choices = {**unit.level_choices, f'spell_mastery_{rank_str}': alt_spell}
+            from srd.spell_access import grant_selection
+            grant_selection(unit)
+        unit.spell_modifiers.pop('spell_mastery_rest_pending', None)
+    if 'signature_spells' in submitted:
+        unit.level_choices = {**unit.level_choices, 'signature_spells': ','.join(submitted['signature_spells'])}
+        unit.feature_uses.setdefault('signature_spell_1', 1)
+        unit.feature_uses.setdefault('signature_spell_2', 1)
+        from srd.spell_access import grant_selection
+        grant_selection(unit)
     if 'species_spell_ability' in submitted:
         unit.level_choices = {**unit.level_choices, 'species_spell_ability': submitted['species_spell_ability'][0]}
     if 'high_elf_cantrip' in submitted:
@@ -300,6 +494,18 @@ def apply_level_choices(unit: Unit, level: int, submitted: dict[str, list[str]])
                 unit.armor_class += 1
                 if unit.melee_defense:
                     unit.melee_defense += 1
+        elif ': ' in choice and choice.split(': ', 1)[0] in EPIC_BOON_LABEL_TO_ID:
+            from srd.advancement_stats import apply_increases
+            from srd.epic_boons import sync_epic_boon_traits, validate_epic_boon_pick
+            boon_label, stat_part = choice.split(': ', 1)
+            boon_id = EPIC_BOON_LABEL_TO_ID[boon_label]
+            stat_key = stat_part.split()[0].lower()
+            validate_epic_boon_pick(unit, level, boon_id, stat_key)
+            apply_increases(unit, {stat_key: 1}, cap=30)
+            record_feat_at_level(unit, level, boon_id)
+            if boon_id == 'boon_of_irresistible_offense':
+                unit.level_choices = {**unit.level_choices, 'boon_irresistible_ability': stat_key}
+            sync_epic_boon_traits(unit)
         elif choice in LABEL_TO_LIST:
             pass
         else:

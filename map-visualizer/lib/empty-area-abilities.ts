@@ -81,4 +81,12 @@ export const EMPTY_AREA_ABILITIES: ReadonlySet<string> = new Set([
   "conjure_fey_command",
   "passwall",
   "secret_chest_recall",
+  // Tier 4 (Levels 13–20) area, zone, and teleport abilities (SRD 5.2; NOTICE).
+  "natures_sanctuary",
+  "forcecage",
+  "fire_storm",
+  "sunburst",
+  "weird",
+  "meteor_swarm",
+  "blink_steps",
 ]);

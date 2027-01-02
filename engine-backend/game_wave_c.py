@@ -645,6 +645,8 @@ class WaveCMixin:
             botanical_context=self.botanical_context,
         )
         self._end_hide_if_any(caster, "attack roll")
+        if hasattr(self, "_end_merge_with_shadows"):
+            self._end_merge_with_shadows(caster, "Action")
         if "vicious_mockery" in caster.conditions:
             caster.conditions = [c for c in caster.conditions if c != "vicious_mockery"]
         if gb_adv:
@@ -700,8 +702,9 @@ class WaveCMixin:
             )
             if "divine_favor" in caster.conditions:
                 radiant_extra += dice.roll(2 if result.critical else 1, 4)
+            from srd.c5_l6_12_classes import hunters_mark_damage_die
             mark_extra = (
-                dice.roll(2 if result.critical else 1, 6)
+                dice.roll(2 if result.critical else 1, hunters_mark_damage_die(caster))
                 if caster.concentrating_ability == "hunters_mark"
                 and target.id in caster.concentration_target_ids
                 else 0

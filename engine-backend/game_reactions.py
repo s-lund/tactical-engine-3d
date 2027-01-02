@@ -59,6 +59,7 @@ class ReactionCallbacks:
     parry_reaction: Callable[[Unit, Unit, Any], Any] | None = None
     counterspell_check: Callable[[Unit, Any], bool] | None = None
     on_monk_attack_damage_reaction: Callable[..., None] | None = None
+    rng: Any = None
 
 
 def session_reaction_callbacks(session: Any) -> ReactionCallbacks:
@@ -86,6 +87,7 @@ def session_reaction_callbacks(session: Any) -> ReactionCallbacks:
         parry_reaction=getattr(session, "_block_parry_reaction", None),
         counterspell_check=getattr(session, "_offer_counterspell", None),
         on_monk_attack_damage_reaction=getattr(session, "_monk_on_attack_damage_reaction", None),
+        rng=getattr(session, "rng", None),
     )
 
 
@@ -280,8 +282,21 @@ def resolve_shield_decision(
             level = int(option.id.rsplit("_", 1)[1])
             if level not in available:
                 raise ValueError("That Shield slot or Reaction is no longer available.")
-            setattr(caster, f"spell_slots_{level}", getattr(caster, f"spell_slots_{level}") - 1)
-            callbacks.record_spell_slot_turn(caster.id, level)
+            from srd.epic_boons import spend_cast_spell_slot
+            ctx_dice = data["context"].get("dice")
+            rng = callbacks.rng if callbacks.rng is not None else getattr(ctx_dice, "rng", None)
+            recalled = (
+                spend_cast_spell_slot(
+                    caster, level, rng,
+                    log_fn=lambda msg: callbacks.push_log("buff", actor=caster.name, text=msg),
+                )
+                if rng is not None
+                else False
+            )
+            if rng is None:
+                setattr(caster, f"spell_slots_{level}", getattr(caster, f"spell_slots_{level}") - 1)
+            if not recalled:
+                callbacks.record_spell_slot_turn(caster.id, level)
             slot_level = level
         if use_subtle:
             from srd.metamagic import COSTS
@@ -290,6 +305,12 @@ def resolve_shield_decision(
             if caster.metamagic_readied == "subtle":
                 caster.metamagic_readied = ""
         caster.reaction_available = False
+        from srd.epic_boons import end_merge_with_shadows
+        end_merge_with_shadows(
+            caster,
+            log_fn=lambda msg: callbacks.push_log("buff", actor=caster.name, text=msg),
+            reason="Reaction",
+        )
         if callbacks.is_own_turn(caster):
             caster.leveled_spell_this_turn = True
         callbacks.status_break_invisibility(caster)
@@ -313,6 +334,7 @@ def resolve_shield_decision(
                 outcome="miss" if blocked else result.outcome,
                 damage=0 if blocked else result.damage,
                 damage_faces=() if blocked else result.damage_faces,
+                deferred_damage=None if blocked else result.deferred_damage,
             )
     callbacks.clear_pending_decision()
     context = {**data["context"], "result": result}
@@ -355,6 +377,60 @@ def resolve_shield_decision(
                 auto_crit=bool(set(caster.conditions) & {"paralyzed", "unconscious"})
                 and distance(source, caster) <= 1,
             )
+        # Epic Boon: Boon of Combat Prowess (p. 88) can also turn a Shield-blocked
+        # weapon or spell attack miss into a hit (1/turn).
+        cp_actor = source if source is not None else context.get("attacker")
+        cur_res = context.get("result")
+        if (
+            cp_actor is not None
+            and cur_res is not None
+            and cur_res.outcome == "miss"
+            and data["result"] is not None
+            and data["result"].outcome == "hit"
+        ):
+            from bard_checks import ask as _ask_check, combat_prowess_ready as _cp_ready
+            from srd.grapple import distance as _cp_dist
+
+            if _cp_ready(cp_actor) and _ask_check(
+                cp_actor,
+                ("boon_of_combat_prowess_shield", cur_res),
+                "Boon of Combat Prowess",
+                f"{cp_actor.name}: Shield caused attack ({cur_res.d20_total} vs AC {cur_res.target_ac}) to miss. Use Boon of Combat Prowess (1/turn) to hit instead?",
+                "boon_of_combat_prowess",
+            ):
+                cp_actor.feature_uses["combat_prowess_used"] = 1
+                auto_crit = bool(set(caster.conditions) & {"paralyzed", "unconscious"}) and _cp_dist(cp_actor, caster) <= 1
+                orig_deferred = data["result"].deferred_damage
+                if orig_deferred is not None:
+                    d_count, d_die, d_mod, d_gwf = orig_deferred
+                    context["result"] = replace(
+                        cur_res,
+                        outcome="hit",
+                        critical=auto_crit,
+                        damage=0,
+                        damage_faces=(),
+                        deferred_damage=(d_count, d_die, d_mod, d_gwf),
+                    )
+                else:
+                    if source is not None and "damage_dice" in context:
+                        d_count, d_die, d_mod = context["damage_dice"], context["damage_die"], context["damage_modifier"]
+                        d_gwf = False
+                    else:
+                        d_count, d_die, d_mod = unit.damage_dice, unit.damage_die, unit.damage_modifier
+                        from srd.c5_l6_12_classes import has_fighting_style, is_two_handed_melee_grip
+                        d_gwf = has_fighting_style(cp_actor, "great_weapon_fighting") and is_two_handed_melee_grip(unit, unit.attack_kind)
+                    faces = tuple(context["dice"].roll_faces(d_count * (2 if auto_crit else 1), d_die))
+                    if d_gwf:
+                        faces = tuple(max(3, face) for face in faces)
+                    context["result"] = replace(
+                        cur_res,
+                        outcome="hit",
+                        critical=auto_crit,
+                        damage=max(0, sum(faces) + d_mod),
+                        damage_faces=faces,
+                        deferred_damage=None,
+                    )
+                callbacks.push_log("check", actor=cp_actor.name, text=f"{cp_actor.name} uses Boon of Combat Prowess: Shield-blocked attack hits instead!")
         answer = callbacks.resolve_continuation(data["continuation"], context)
         if data["weapon"] and answer is not None:
             callbacks.enqueue(answer)
@@ -465,6 +541,8 @@ def spend_opportunity_reaction(attacker: Unit) -> None:
         save_hydra_state(attacker, h_state)
     else:
         attacker.reaction_available = False
+    from srd.epic_boons import end_merge_with_shadows
+    end_merge_with_shadows(attacker, reason="Reaction")
 
 
 def spend_familiar_touch_reaction(
